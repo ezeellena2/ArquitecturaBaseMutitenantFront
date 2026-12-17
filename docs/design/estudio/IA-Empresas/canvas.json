@@ -110,95 +110,131 @@
       "x": 1500,
       "y": 4320
     },
+    "IA-Alcance.dc.html": {
+      "page": "dueno",
+      "w": 1440,
+      "h": 900,
+      "title": "06 · Datos por empresa · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 5400
+    },
+    "M-IA-Alcance.dc.html": {
+      "page": "dueno",
+      "w": 390,
+      "h": 844,
+      "title": "06 · Datos por empresa · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 5400
+    },
     "IA-Reglas.dc.html": {
       "page": "dueno",
       "w": 1440,
       "h": 900,
-      "title": "06 · Filtros y significado · Escritorio",
+      "title": "07 · Filtros y significado · Escritorio",
       "is_interactive": true,
       "x": 0,
-      "y": 5400
+      "y": 6480
     },
     "M-IA-Reglas.dc.html": {
       "page": "dueno",
       "w": 390,
       "h": 844,
-      "title": "06 · Filtros y significado · Celular",
+      "title": "07 · Filtros y significado · Celular",
       "is_interactive": true,
       "x": 1500,
-      "y": 5400
+      "y": 6480
     },
     "IA-Revision.dc.html": {
       "page": "dueno",
       "w": 1440,
       "h": 900,
-      "title": "07 · Revisar la lectura · Escritorio",
+      "title": "08 · Revisar la lectura · Escritorio",
       "is_interactive": true,
       "x": 0,
-      "y": 6480
+      "y": 7560
     },
     "M-IA-Revision.dc.html": {
       "page": "dueno",
       "w": 390,
       "h": 844,
-      "title": "07 · Revisar la lectura · Celular",
+      "title": "08 · Revisar la lectura · Celular",
       "is_interactive": true,
       "x": 1500,
-      "y": 6480
+      "y": 7560
     },
     "IA-Aprobada.dc.html": {
       "page": "dueno",
       "w": 1440,
       "h": 900,
-      "title": "08 · Lectura aprobada · Escritorio",
+      "title": "09 · Lectura aprobada · Escritorio",
       "is_interactive": true,
       "x": 0,
-      "y": 7560
+      "y": 8640
     },
     "M-IA-Aprobada.dc.html": {
       "page": "dueno",
       "w": 390,
       "h": 844,
-      "title": "08 · Lectura aprobada · Celular",
+      "title": "09 · Lectura aprobada · Celular",
       "is_interactive": true,
       "x": 1500,
-      "y": 7560
+      "y": 8640
     },
     "IA-Estructura.dc.html": {
       "page": "dueno",
       "w": 1440,
       "h": 900,
-      "title": "09 · Cambios en el origen · Escritorio",
+      "title": "10 · Cambios en el origen · Escritorio",
       "is_interactive": true,
       "x": 0,
-      "y": 8640
+      "y": 9720
     },
     "M-IA-Estructura.dc.html": {
       "page": "dueno",
       "w": 390,
       "h": 844,
-      "title": "09 · Cambios en el origen · Celular",
+      "title": "10 · Cambios en el origen · Celular",
       "is_interactive": true,
       "x": 1500,
-      "y": 8640
+      "y": 9720
     },
     "IA-Conocimiento.dc.html": {
       "page": "dueno",
       "w": 1440,
       "h": 900,
-      "title": "10 · Revisar una definición · Escritorio",
+      "title": "11 · Revisar una definición · Escritorio",
       "is_interactive": true,
       "x": 0,
-      "y": 9720
+      "y": 10800
     },
     "M-IA-Conocimiento.dc.html": {
       "page": "dueno",
       "w": 390,
       "h": 844,
-      "title": "10 · Revisar una definición · Celular",
+      "title": "11 · Revisar una definición · Celular",
       "is_interactive": true,
       "x": 1500,
-      "y": 9720
+      "y": 10800
+    },
+    "IA-Definicion.dc.html": {
+      "page": "dueno",
+      "w": 1440,
+      "h": 900,
+      "title": "12 · Aprobar un significado · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 11880
+    },
+    "M-IA-Definicion.dc.html": {
+      "page": "dueno",
+      "w": 390,
+      "h": 844,
+      "title": "12 · Aprobar un significado · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 11880
     },
     "IA-Pregunta.dc.html": {
       "page": "empleado",
@@ -218,131 +254,167 @@
       "x": 1500,
       "y": 0
     },
+    "IA-Productos.dc.html": {
+      "page": "empleado",
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Consultar sin configurar reglas · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1080
+    },
+    "M-IA-Productos.dc.html": {
+      "page": "empleado",
+      "w": 390,
+      "h": 844,
+      "title": "02 · Consultar sin configurar reglas · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 1080
+    },
     "IA-Aclarar.dc.html": {
       "page": "empleado",
       "w": 1440,
       "h": 900,
-      "title": "02 · Aclarar qué es poco stock · Escritorio",
+      "title": "03 · Aclarar qué es poco stock · Escritorio",
       "is_interactive": true,
       "x": 0,
-      "y": 1080
+      "y": 2160
     },
     "M-IA-Aclarar.dc.html": {
       "page": "empleado",
       "w": 390,
       "h": 844,
-      "title": "02 · Aclarar qué es poco stock · Celular",
+      "title": "03 · Aclarar qué es poco stock · Celular",
       "is_interactive": true,
       "x": 1500,
-      "y": 1080
+      "y": 2160
     },
     "IA-Resultado.dc.html": {
       "page": "empleado",
       "w": 1440,
       "h": 900,
-      "title": "03 · Artículos con poco stock · Escritorio",
+      "title": "04 · Artículos con poco stock · Escritorio",
       "is_interactive": true,
       "x": 0,
-      "y": 2160
+      "y": 3240
     },
     "M-IA-Resultado.dc.html": {
       "page": "empleado",
       "w": 390,
       "h": 844,
-      "title": "03 · Artículos con poco stock · Celular",
+      "title": "04 · Artículos con poco stock · Celular",
       "is_interactive": true,
       "x": 1500,
-      "y": 2160
+      "y": 3240
     },
     "IA-Detalle.dc.html": {
       "page": "empleado",
       "w": 1440,
       "h": 900,
-      "title": "04 · Origen y filtros · Escritorio",
+      "title": "05 · Origen y filtros · Escritorio",
       "is_interactive": true,
       "x": 0,
-      "y": 3240
+      "y": 4320
     },
     "M-IA-Detalle.dc.html": {
       "page": "empleado",
       "w": 390,
       "h": 844,
-      "title": "04 · Origen y filtros · Celular",
+      "title": "05 · Origen y filtros · Celular",
       "is_interactive": true,
       "x": 1500,
-      "y": 3240
+      "y": 4320
     },
     "IA-Corregir.dc.html": {
       "page": "empleado",
       "w": 1440,
       "h": 900,
-      "title": "05 · Corregir interpretación · Escritorio",
+      "title": "06 · Corregir interpretación · Escritorio",
       "is_interactive": true,
       "x": 0,
-      "y": 4320
+      "y": 5400
     },
     "M-IA-Corregir.dc.html": {
       "page": "empleado",
       "w": 390,
       "h": 844,
-      "title": "05 · Corregir interpretación · Celular",
+      "title": "06 · Corregir interpretación · Celular",
       "is_interactive": true,
       "x": 1500,
-      "y": 4320
+      "y": 5400
     },
     "IA-Clientes.dc.html": {
       "page": "empleado",
       "w": 1440,
       "h": 900,
-      "title": "06 · Contar clientes · Escritorio",
+      "title": "07 · Contar clientes · Escritorio",
       "is_interactive": true,
       "x": 0,
-      "y": 5400
+      "y": 6480
     },
     "M-IA-Clientes.dc.html": {
       "page": "empleado",
       "w": 390,
       "h": 844,
-      "title": "06 · Contar clientes · Celular",
+      "title": "07 · Contar clientes · Celular",
       "is_interactive": true,
       "x": 1500,
-      "y": 5400
+      "y": 6480
+    },
+    "IA-Proponer.dc.html": {
+      "page": "empleado",
+      "w": 1440,
+      "h": 900,
+      "title": "08 · Proponer una definición · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 7560
+    },
+    "M-IA-Proponer.dc.html": {
+      "page": "empleado",
+      "w": 390,
+      "h": 844,
+      "title": "08 · Proponer una definición · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 7560
     },
     "IA-Limite.dc.html": {
       "page": "empleado",
       "w": 1440,
       "h": 900,
-      "title": "07 · Pregunta fuera del alcance · Escritorio",
+      "title": "09 · Pregunta fuera del alcance · Escritorio",
       "is_interactive": true,
       "x": 0,
-      "y": 6480
+      "y": 8640
     },
     "M-IA-Limite.dc.html": {
       "page": "empleado",
       "w": 390,
       "h": 844,
-      "title": "07 · Pregunta fuera del alcance · Celular",
+      "title": "09 · Pregunta fuera del alcance · Celular",
       "is_interactive": true,
       "x": 1500,
-      "y": 6480
+      "y": 8640
     },
     "IA-Cambio.dc.html": {
       "page": "empleado",
       "w": 1440,
       "h": 900,
-      "title": "08 · Cambiar de empresa · Escritorio",
+      "title": "10 · Cambiar de empresa · Escritorio",
       "is_interactive": true,
       "x": 0,
-      "y": 7560
+      "y": 9720
     },
     "M-IA-Cambio.dc.html": {
       "page": "empleado",
       "w": 390,
       "h": 844,
-      "title": "08 · Cambiar de empresa · Celular",
+      "title": "10 · Cambiar de empresa · Celular",
       "is_interactive": true,
       "x": 1500,
-      "y": 7560
+      "y": 9720
     },
     "IA-Proveedor.dc.html": {
       "page": "admin",
@@ -536,6 +608,8 @@
     "M-IA-Origen.dc.html",
     "IA-Campos.dc.html",
     "M-IA-Campos.dc.html",
+    "IA-Alcance.dc.html",
+    "M-IA-Alcance.dc.html",
     "IA-Reglas.dc.html",
     "M-IA-Reglas.dc.html",
     "IA-Revision.dc.html",
@@ -546,8 +620,12 @@
     "M-IA-Estructura.dc.html",
     "IA-Conocimiento.dc.html",
     "M-IA-Conocimiento.dc.html",
+    "IA-Definicion.dc.html",
+    "M-IA-Definicion.dc.html",
     "IA-Pregunta.dc.html",
     "M-IA-Pregunta.dc.html",
+    "IA-Productos.dc.html",
+    "M-IA-Productos.dc.html",
     "IA-Aclarar.dc.html",
     "M-IA-Aclarar.dc.html",
     "IA-Resultado.dc.html",
@@ -558,6 +636,8 @@
     "M-IA-Corregir.dc.html",
     "IA-Clientes.dc.html",
     "M-IA-Clientes.dc.html",
+    "IA-Proponer.dc.html",
+    "M-IA-Proponer.dc.html",
     "IA-Limite.dc.html",
     "M-IA-Limite.dc.html",
     "IA-Cambio.dc.html",
@@ -590,7 +670,7 @@
       "y": 920,
       "w": 1890,
       "h": 112,
-      "text": "Propuesta · Lucía Fernández · Dueña · Conectar el sistema · Base T22R-Conexion y su par móvil. Elegí alcance y túnel. Compará dónde se ejecutaría el lector en la prueba. V1E y marco V2G. Ver alcance en IA-Empresas."
+      "text": "Propuesta · Lucía Fernández · Dueña · Conectar el sistema · Base T22R-Conexion y su par móvil. Elegí una base exclusiva o compartida y el modo de túnel. Compartir una base no mezcla los datos. V1E y marco V2G. Ver alcance en IA-Empresas."
     },
     "IA-Tunel": {
       "page": "dueno",
@@ -624,18 +704,26 @@
       "h": 112,
       "text": "Propuesta · Lucía Fernández · Dueña · Autorizar campos · Base T22R-Consulta y su par móvil. Revisá los campos visibles y dejá afuera el costo unitario. V1E y marco V2G. Ver alcance en IA-Empresas."
     },
-    "IA-Reglas": {
+    "IA-Alcance": {
       "page": "dueno",
       "x": 0,
       "y": 6320,
       "w": 1890,
       "h": 112,
-      "text": "Propuesta · Lucía Fernández · Dueña · Filtros y significado · Base T22R-Consulta y su par móvil. Conservá el mínimo de una unidad y revisá qué significa stock. V1E y marco V2G. Ver alcance en IA-Empresas."
+      "text": "Propuesta · Lucía Fernández · Dueña · Datos por empresa · Base T22R-Consulta y su par móvil. Vinculá cada empresa con su código en el inventario compartido. Compará con una tabla común. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-Reglas": {
+      "page": "dueno",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Dueña · Filtros y significado · Base T22R-Consulta y su par móvil. Revisá la restricción propia del inventario. Las consultas generales no exigen un filtro de negocio previo. V1E y marco V2G. Ver alcance en IA-Empresas."
     },
     "IA-Revision": {
       "page": "dueno",
       "x": 0,
-      "y": 7400,
+      "y": 8480,
       "w": 1890,
       "h": 112,
       "text": "Propuesta · Lucía Fernández · Dueña · Revisar la lectura · Base T22R-Consulta y su par móvil. Confirmá el alcance, los campos y el filtro antes de aprobar. V1E y marco V2G. Ver alcance en IA-Empresas."
@@ -643,7 +731,7 @@
     "IA-Aprobada": {
       "page": "dueno",
       "x": 0,
-      "y": 8480,
+      "y": 9560,
       "w": 1890,
       "h": 112,
       "text": "Propuesta · Lucía Fernández · Dueña · Lectura aprobada · Base T22R-Consulta y su par móvil. Solo quien también puede leer puede probar en el Asistente. V1E y marco V2G. Ver alcance en IA-Empresas."
@@ -651,7 +739,7 @@
     "IA-Estructura": {
       "page": "dueno",
       "x": 0,
-      "y": 9560,
+      "y": 10640,
       "w": 1890,
       "h": 112,
       "text": "Propuesta · Lucía Fernández · Dueña · Cambios en el origen · Base T22R-Consulta y su par móvil. Revisá el cambio de tipo y la nueva columna excluida. Volvé a validar antes de aprobar. V1E y marco V2G. Ver alcance en IA-Empresas."
@@ -659,10 +747,18 @@
     "IA-Conocimiento": {
       "page": "dueno",
       "x": 0,
-      "y": 10640,
+      "y": 11720,
       "w": 1890,
       "h": 112,
       "text": "Propuesta · Lucía Fernández · Dueña · Revisar una definición · Base T22R-Consulta y su par móvil. Revisá la propuesta para esta lectura. Probá editar, aprobar o descartar. No modifica permisos. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-Definicion": {
+      "page": "dueno",
+      "x": 0,
+      "y": 12800,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Dueña · Aprobar un significado · Base T22R-Consulta y su par móvil. Revisá «cliente activo» para Norte. Aprobá y compará el resultado en ambas empresas. V1E y marco V2G. Ver alcance en IA-Empresas."
     },
     "IA-Pregunta": {
       "page": "empleado",
@@ -672,10 +768,18 @@
       "h": 112,
       "text": "Propuesta · Bruno Silva · Empleado · Primera pregunta · Base V2G-Inicio y su par móvil. Elegí una pregunta sobre el inventario de Delta Norte. Revisá qué sale de la empresa. V1E y marco V2G. Ver alcance en IA-Empresas."
     },
-    "IA-Aclarar": {
+    "IA-Productos": {
       "page": "empleado",
       "x": 0,
       "y": 2000,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Bruno Silva · Empleado · Consultar sin configurar reglas · Base V2G-Respuesta y su par móvil. Preguntá por motivo_baja nulo. Compará con texto vacío y con «activos» sin un criterio claro. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-Aclarar": {
+      "page": "empleado",
+      "x": 0,
+      "y": 3080,
       "w": 1890,
       "h": 112,
       "text": "Propuesta · Bruno Silva · Empleado · Aclarar qué es poco stock · Base V2G-Respuesta y su par móvil. Definí un rango para esta pregunta. No cambia la regla para las demás personas. V1E y marco V2G. Ver alcance en IA-Empresas."
@@ -683,7 +787,7 @@
     "IA-Resultado": {
       "page": "empleado",
       "x": 0,
-      "y": 3080,
+      "y": 4160,
       "w": 1890,
       "h": 112,
       "text": "Propuesta · Bruno Silva · Empleado · Artículos con poco stock · Base V2G-Respuesta y su par móvil. Revisá la respuesta y abrí el origen. Probá otro orden en la tabla. V1E y marco V2G. Ver alcance en IA-Empresas."
@@ -691,7 +795,7 @@
     "IA-Detalle": {
       "page": "empleado",
       "x": 0,
-      "y": 4160,
+      "y": 5240,
       "w": 1890,
       "h": 112,
       "text": "Propuesta · Bruno Silva · Empleado · Origen y filtros · Base V2G-Respuesta y su par móvil. Distinguí la condición fija del filtro de esta pregunta y la hora del resultado. V1E y marco V2G. Ver alcance en IA-Empresas."
@@ -699,7 +803,7 @@
     "IA-Corregir": {
       "page": "empleado",
       "x": 0,
-      "y": 5240,
+      "y": 6320,
       "w": 1890,
       "h": 112,
       "text": "Propuesta · Bruno Silva · Empleado · Corregir interpretación · Base V2G-Respuesta y su par móvil. Aplicá el nuevo rango una sola vez. Proponer la definición para revisión es opcional. V1E y marco V2G. Ver alcance en IA-Empresas."
@@ -707,15 +811,23 @@
     "IA-Clientes": {
       "page": "empleado",
       "x": 0,
-      "y": 6320,
+      "y": 7400,
       "w": 1890,
       "h": 112,
-      "text": "Propuesta · Bruno Silva · Empleado · Contar clientes · Base V2G-Respuesta y su par móvil. Compará el total con la zona 3 y pedí activos. Si falta una definición, no hay conteo. V1E y marco V2G. Ver alcance en IA-Empresas."
+      "text": "Propuesta · Bruno Silva · Empleado · Contar clientes · Base V2G-Respuesta y su par móvil. Probá total y zona 3. Compará Norte y Sur en el mismo sistema sin mezclar filas ni definiciones. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-Proponer": {
+      "page": "empleado",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Bruno Silva · Empleado · Proponer una definición · Base V2G-Respuesta y su par móvil. Usá Estado = A una vez o proponelo para revisión en Norte. La sugerencia queda pendiente. V1E y marco V2G. Ver alcance en IA-Empresas."
     },
     "IA-Limite": {
       "page": "empleado",
       "x": 0,
-      "y": 7400,
+      "y": 9560,
       "w": 1890,
       "h": 112,
       "text": "Propuesta · Bruno Silva · Empleado · Pregunta fuera del alcance · Base V2G-Respuesta y su par móvil. Probá preguntar por agotados. El filtro de origen impide responder y no se devuelve un cero falso. V1E y marco V2G. Ver alcance en IA-Empresas."
@@ -723,7 +835,7 @@
     "IA-Cambio": {
       "page": "empleado",
       "x": 0,
-      "y": 8480,
+      "y": 10640,
       "w": 1890,
       "h": 112,
       "text": "Propuesta · Bruno Silva · Empleado · Cambiar de empresa · Base V2G-Historial y su par móvil. Al cambiar de empresa iniciá una conversación limpia sin arrastrar resultados. V1E y marco V2G. Ver alcance en IA-Empresas."
@@ -774,7 +886,7 @@
       "y": 6320,
       "w": 1890,
       "h": 112,
-      "text": "Propuesta · Lucía Fernández · Administradora · Permisos por empresa · Base V2G-Configuracion y su par móvil. Compará el acceso efectivo de administración y lectura en Delta Norte. V1E y marco V2G. Ver alcance en IA-Empresas."
+      "text": "Propuesta · Lucía Fernández · Administradora · Permisos por empresa · Base V2G-Configuracion y su par móvil. Compará quién administra y quién consulta en cada empresa de la base compartida. V1E y marco V2G. Ver alcance en IA-Empresas."
     },
     "IA-Ensayo": {
       "page": "admin",
@@ -790,7 +902,7 @@
       "y": 8480,
       "w": 1890,
       "h": 112,
-      "text": "Propuesta · Lucía Fernández · Administradora · Uso del Asistente · Base V2G-Dia y su par móvil. Compará consumo local, promedio y tope mensual. Abrí el detalle del proveedor. V1E y marco V2G. Ver alcance en IA-Empresas."
+      "text": "Propuesta · Lucía Fernández · Administradora · Uso del Asistente · Base V2G-Dia y su par móvil. Compará importes y topes. En Solo consumo podés ver el gasto sin editar modelos, claves ni límites. V1E y marco V2G. Ver alcance en IA-Empresas."
     },
     "IA-Costos": {
       "page": "admin",

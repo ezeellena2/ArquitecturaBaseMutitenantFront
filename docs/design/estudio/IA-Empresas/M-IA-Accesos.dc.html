@@ -15,7 +15,7 @@
 </helmet>
 <div class="viewport" data-screen="Accesos" data-case="{{scene}}"></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Permisos por empresa","Lectura suspendida"],"default":"Permisos por empresa","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Permisos por empresa","Lectura suspendida","Base compartida"],"default":"Permisos por empresa","section":"Situación"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() { return {scene: this.props.estado} }
 }

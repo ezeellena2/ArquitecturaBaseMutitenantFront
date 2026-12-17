@@ -13,6 +13,18 @@
       "titulo": "Primera pregunta",
       "texto": "Elegí una pregunta sobre el inventario de Delta Norte. Revisá qué sale de la empresa.",
       "resultado": "Elegí una pregunta sobre el inventario de Delta Norte. Revisá qué sale de la empresa.",
+      "avanzar": "Siguiente · Consultar sin configurar reglas",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "M-IA-Productos",
+      "tweaks": {
+        "estado": "Consultar sin configurar reglas"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Consultar sin configurar reglas",
+      "texto": "Preguntá por motivo_baja nulo. Compará con texto vacío y con «activos» sin un criterio claro.",
+      "resultado": "Preguntá por motivo_baja nulo. Compará con texto vacío y con «activos» sin un criterio claro.",
       "avanzar": "Siguiente · Aclarar qué es poco stock",
       "ruta": "Inicio / Asistente"
     },
@@ -71,8 +83,20 @@
       },
       "actor": "Bruno Silva · Empleado",
       "titulo": "Contar clientes",
-      "texto": "Compará el total con la zona 3 y pedí activos. Si falta una definición, no hay conteo.",
-      "resultado": "Compará el total con la zona 3 y pedí activos. Si falta una definición, no hay conteo.",
+      "texto": "Probá total y zona 3. Compará Norte y Sur en el mismo sistema sin mezclar filas ni definiciones.",
+      "resultado": "Probá total y zona 3. Compará Norte y Sur en el mismo sistema sin mezclar filas ni definiciones.",
+      "avanzar": "Siguiente · Proponer una definición",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "M-IA-Proponer",
+      "tweaks": {
+        "estado": "Proponer una definición"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Proponer una definición",
+      "texto": "Usá Estado = A una vez o proponelo para revisión en Norte. La sugerencia queda pendiente.",
+      "resultado": "Usá Estado = A una vez o proponelo para revisión en Norte. La sugerencia queda pendiente.",
       "avanzar": "Siguiente · Pregunta fuera del alcance",
       "ruta": "Inicio / Asistente"
     },
@@ -145,6 +169,42 @@
       "titulo": "Primera pregunta · Demasiadas consultas",
       "texto": "Caso independiente · Demasiadas consultas. Elegí una pregunta sobre el inventario de Delta Norte. Revisá qué sale de la empresa.",
       "resultado": "Demasiadas consultas",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "M-IA-Productos",
+      "tweaks": {
+        "estado": "Activos sin criterio"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Consultar sin configurar reglas · Activos sin criterio",
+      "texto": "Caso independiente · Activos sin criterio. Preguntá por motivo_baja nulo. Compará con texto vacío y con «activos» sin un criterio claro.",
+      "resultado": "Activos sin criterio",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "M-IA-Productos",
+      "tweaks": {
+        "estado": "Texto vacío"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Consultar sin configurar reglas · Texto vacío",
+      "texto": "Caso independiente · Texto vacío. Preguntá por motivo_baja nulo. Compará con texto vacío y con «activos» sin un criterio claro.",
+      "resultado": "Texto vacío",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "M-IA-Productos",
+      "tweaks": {
+        "estado": "Solo esta consulta"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Consultar sin configurar reglas · Solo esta consulta",
+      "texto": "Caso independiente · Solo esta consulta. Preguntá por motivo_baja nulo. Compará con texto vacío y con «activos» sin un criterio claro.",
+      "resultado": "Solo esta consulta",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Inicio / Asistente"
     },
@@ -227,7 +287,7 @@
       },
       "actor": "Bruno Silva · Empleado",
       "titulo": "Contar clientes · Zona 3",
-      "texto": "Caso independiente · Zona 3. Compará el total con la zona 3 y pedí activos. Si falta una definición, no hay conteo.",
+      "texto": "Caso independiente · Zona 3. Probá total y zona 3. Compará Norte y Sur en el mismo sistema sin mezclar filas ni definiciones.",
       "resultado": "Zona 3",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Inicio / Asistente"
@@ -239,7 +299,7 @@
       },
       "actor": "Bruno Silva · Empleado",
       "titulo": "Contar clientes · Activo sin definir",
-      "texto": "Caso independiente · Activo sin definir. Compará el total con la zona 3 y pedí activos. Si falta una definición, no hay conteo.",
+      "texto": "Caso independiente · Activo sin definir. Probá total y zona 3. Compará Norte y Sur en el mismo sistema sin mezclar filas ni definiciones.",
       "resultado": "Activo sin definir",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Inicio / Asistente"
@@ -251,8 +311,56 @@
       },
       "actor": "Bruno Silva · Empleado",
       "titulo": "Contar clientes · Filtro omitido",
-      "texto": "Caso independiente · Filtro omitido. Compará el total con la zona 3 y pedí activos. Si falta una definición, no hay conteo.",
+      "texto": "Caso independiente · Filtro omitido. Probá total y zona 3. Compará Norte y Sur en el mismo sistema sin mezclar filas ni definiciones.",
       "resultado": "Filtro omitido",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "M-IA-Clientes",
+      "tweaks": {
+        "estado": "Delta Sur"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Contar clientes · Delta Sur",
+      "texto": "Caso independiente · Delta Sur. Probá total y zona 3. Compará Norte y Sur en el mismo sistema sin mezclar filas ni definiciones.",
+      "resultado": "Delta Sur",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "M-IA-Clientes",
+      "tweaks": {
+        "estado": "Activo aprobado"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Contar clientes · Activo aprobado",
+      "texto": "Caso independiente · Activo aprobado. Probá total y zona 3. Compará Norte y Sur en el mismo sistema sin mezclar filas ni definiciones.",
+      "resultado": "Activo aprobado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "M-IA-Proponer",
+      "tweaks": {
+        "estado": "Pendiente de revisión"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Proponer una definición · Pendiente de revisión",
+      "texto": "Caso independiente · Pendiente de revisión. Usá Estado = A una vez o proponelo para revisión en Norte. La sugerencia queda pendiente.",
+      "resultado": "Pendiente de revisión",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "M-IA-Proponer",
+      "tweaks": {
+        "estado": "Solo esta pregunta"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Proponer una definición · Solo esta pregunta",
+      "texto": "Caso independiente · Solo esta pregunta. Usá Estado = A una vez o proponelo para revisión en Norte. La sugerencia queda pendiente.",
+      "resultado": "Solo esta pregunta",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Inicio / Asistente"
     },

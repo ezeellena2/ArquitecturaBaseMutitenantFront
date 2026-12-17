@@ -71,8 +71,8 @@
       },
       "actor": "Lucía Fernández · Administradora",
       "titulo": "Permisos por empresa",
-      "texto": "Compará el acceso efectivo de administración y lectura en Delta Norte.",
-      "resultado": "Compará el acceso efectivo de administración y lectura en Delta Norte.",
+      "texto": "Compará quién administra y quién consulta en cada empresa de la base compartida.",
+      "resultado": "Compará quién administra y quién consulta en cada empresa de la base compartida.",
       "avanzar": "Siguiente · Probar y confirmar",
       "ruta": "Administración / Asistente"
     },
@@ -95,8 +95,8 @@
       },
       "actor": "Lucía Fernández · Administradora",
       "titulo": "Uso del Asistente",
-      "texto": "Compará consumo local, promedio y tope mensual. Abrí el detalle del proveedor.",
-      "resultado": "Compará consumo local, promedio y tope mensual. Abrí el detalle del proveedor.",
+      "texto": "Compará importes y topes. En Solo consumo podés ver el gasto sin editar modelos, claves ni límites.",
+      "resultado": "Compará importes y topes. En Solo consumo podés ver el gasto sin editar modelos, claves ni límites.",
       "avanzar": "Siguiente · Revisar el gasto",
       "ruta": "Administración / Asistente"
     },
@@ -203,8 +203,20 @@
       },
       "actor": "Lucía Fernández · Administradora",
       "titulo": "Permisos por empresa · Lectura suspendida",
-      "texto": "Caso independiente · Lectura suspendida. Compará el acceso efectivo de administración y lectura en Delta Norte.",
+      "texto": "Caso independiente · Lectura suspendida. Compará quién administra y quién consulta en cada empresa de la base compartida.",
       "resultado": "Lectura suspendida",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "IA-Accesos",
+      "tweaks": {
+        "estado": "Base compartida"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Permisos por empresa · Base compartida",
+      "texto": "Caso independiente · Base compartida. Compará quién administra y quién consulta en cada empresa de la base compartida.",
+      "resultado": "Base compartida",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Administración / Asistente"
     },
@@ -251,7 +263,7 @@
       },
       "actor": "Lucía Fernández · Administradora",
       "titulo": "Uso del Asistente · Tope alcanzado",
-      "texto": "Caso independiente · Tope alcanzado. Compará consumo local, promedio y tope mensual. Abrí el detalle del proveedor.",
+      "texto": "Caso independiente · Tope alcanzado. Compará importes y topes. En Solo consumo podés ver el gasto sin editar modelos, claves ni límites.",
       "resultado": "Tope alcanzado",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Administración / Asistente"
@@ -263,7 +275,7 @@
       },
       "actor": "Lucía Fernández · Administradora",
       "titulo": "Uso del Asistente · Sin actividad",
-      "texto": "Caso independiente · Sin actividad. Compará consumo local, promedio y tope mensual. Abrí el detalle del proveedor.",
+      "texto": "Caso independiente · Sin actividad. Compará importes y topes. En Solo consumo podés ver el gasto sin editar modelos, claves ni límites.",
       "resultado": "Sin actividad",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Administración / Asistente"
@@ -275,7 +287,7 @@
       },
       "actor": "Lucía Fernández · Administradora",
       "titulo": "Uso del Asistente · Cambio de clave",
-      "texto": "Caso independiente · Cambio de clave. Compará consumo local, promedio y tope mensual. Abrí el detalle del proveedor.",
+      "texto": "Caso independiente · Cambio de clave. Compará importes y topes. En Solo consumo podés ver el gasto sin editar modelos, claves ni límites.",
       "resultado": "Cambio de clave",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Administración / Asistente"
@@ -287,7 +299,7 @@
       },
       "actor": "Lucía Fernández · Administradora",
       "titulo": "Uso del Asistente · Monedas distintas",
-      "texto": "Caso independiente · Monedas distintas. Compará consumo local, promedio y tope mensual. Abrí el detalle del proveedor.",
+      "texto": "Caso independiente · Monedas distintas. Compará importes y topes. En Solo consumo podés ver el gasto sin editar modelos, claves ni límites.",
       "resultado": "Monedas distintas",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Administración / Asistente"
@@ -297,9 +309,9 @@
       "tweaks": {
         "estado": "Solo consumo"
       },
-      "actor": "Lucía Fernández · Administradora",
+      "actor": "Clara Molina · Solo consumo",
       "titulo": "Uso del Asistente · Solo consumo",
-      "texto": "Caso independiente · Solo consumo. Compará consumo local, promedio y tope mensual. Abrí el detalle del proveedor.",
+      "texto": "Caso independiente · Solo consumo. Compará importes y topes. En Solo consumo podés ver el gasto sin editar modelos, claves ni límites.",
       "resultado": "Solo consumo",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Administración / Asistente"

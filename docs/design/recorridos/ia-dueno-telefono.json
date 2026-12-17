@@ -11,8 +11,8 @@
       },
       "actor": "Lucía Fernández · Dueña",
       "titulo": "Conectar el sistema",
-      "texto": "Elegí alcance y túnel. Compará dónde se ejecutaría el lector en la prueba.",
-      "resultado": "Elegí alcance y túnel. Compará dónde se ejecutaría el lector en la prueba.",
+      "texto": "Elegí una base exclusiva o compartida y el modo de túnel. Compartir una base no mezcla los datos.",
+      "resultado": "Elegí una base exclusiva o compartida y el modo de túnel. Compartir una base no mezcla los datos.",
       "avanzar": "Siguiente · Instalar el conector",
       "ruta": "Administración / Bases externas"
     },
@@ -61,6 +61,18 @@
       "titulo": "Autorizar campos",
       "texto": "Revisá los campos visibles y dejá afuera el costo unitario.",
       "resultado": "Revisá los campos visibles y dejá afuera el costo unitario.",
+      "avanzar": "Siguiente · Datos por empresa",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Alcance",
+      "tweaks": {
+        "estado": "Datos por empresa"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Datos por empresa",
+      "texto": "Vinculá cada empresa con su código en el inventario compartido. Compará con una tabla común.",
+      "resultado": "Vinculá cada empresa con su código en el inventario compartido. Compará con una tabla común.",
       "avanzar": "Siguiente · Filtros y significado",
       "ruta": "Administración / Bases externas"
     },
@@ -71,8 +83,8 @@
       },
       "actor": "Lucía Fernández · Dueña",
       "titulo": "Filtros y significado",
-      "texto": "Conservá el mínimo de una unidad y revisá qué significa stock.",
-      "resultado": "Conservá el mínimo de una unidad y revisá qué significa stock.",
+      "texto": "Revisá la restricción propia del inventario. Las consultas generales no exigen un filtro de negocio previo.",
+      "resultado": "Revisá la restricción propia del inventario. Las consultas generales no exigen un filtro de negocio previo.",
       "avanzar": "Siguiente · Revisar la lectura",
       "ruta": "Administración / Bases externas"
     },
@@ -121,6 +133,18 @@
       "titulo": "Revisar una definición",
       "texto": "Revisá la propuesta para esta lectura. Probá editar, aprobar o descartar. No modifica permisos.",
       "resultado": "Revisá la propuesta para esta lectura. Probá editar, aprobar o descartar. No modifica permisos.",
+      "avanzar": "Siguiente · Aprobar un significado",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Definicion",
+      "tweaks": {
+        "estado": "Aprobar un significado"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Aprobar un significado",
+      "texto": "Revisá «cliente activo» para Norte. Aprobá y compará el resultado en ambas empresas.",
+      "resultado": "Revisá «cliente activo» para Norte. Aprobá y compará el resultado en ambas empresas.",
       "avanzar": "A continuación, casos independientes.",
       "ruta": "Administración / Bases externas"
     },
@@ -131,7 +155,7 @@
       },
       "actor": "Lucía Fernández · Dueña",
       "titulo": "Conectar el sistema · Túnel propio",
-      "texto": "Caso independiente · Túnel propio. Elegí alcance y túnel. Compará dónde se ejecutaría el lector en la prueba.",
+      "texto": "Caso independiente · Túnel propio. Elegí una base exclusiva o compartida y el modo de túnel. Compartir una base no mezcla los datos.",
       "resultado": "Túnel propio",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Administración / Bases externas"
@@ -143,8 +167,20 @@
       },
       "actor": "Lucía Fernández · Dueña",
       "titulo": "Conectar el sistema · Plataforma no habilitada",
-      "texto": "Caso independiente · Plataforma no habilitada. Elegí alcance y túnel. Compará dónde se ejecutaría el lector en la prueba.",
+      "texto": "Caso independiente · Plataforma no habilitada. Elegí una base exclusiva o compartida y el modo de túnel. Compartir una base no mezcla los datos.",
       "resultado": "Plataforma no habilitada",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Conexion",
+      "tweaks": {
+        "estado": "Base compartida"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Conectar el sistema · Base compartida",
+      "texto": "Caso independiente · Base compartida. Elegí una base exclusiva o compartida y el modo de túnel. Compartir una base no mezcla los datos.",
+      "resultado": "Base compartida",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Administración / Bases externas"
     },
@@ -233,14 +269,74 @@
       "ruta": "Administración / Bases externas"
     },
     {
+      "tablero": "M-IA-Alcance",
+      "tweaks": {
+        "estado": "Falta una empresa"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Datos por empresa · Falta una empresa",
+      "texto": "Caso independiente · Falta una empresa. Vinculá cada empresa con su código en el inventario compartido. Compará con una tabla común.",
+      "resultado": "Falta una empresa",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Alcance",
+      "tweaks": {
+        "estado": "Código repetido"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Datos por empresa · Código repetido",
+      "texto": "Caso independiente · Código repetido. Vinculá cada empresa con su código en el inventario compartido. Compará con una tabla común.",
+      "resultado": "Código repetido",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Alcance",
+      "tweaks": {
+        "estado": "Sin partición"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Datos por empresa · Sin partición",
+      "texto": "Caso independiente · Sin partición. Vinculá cada empresa con su código en el inventario compartido. Compará con una tabla común.",
+      "resultado": "Sin partición",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Alcance",
+      "tweaks": {
+        "estado": "Datos comunes"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Datos por empresa · Datos comunes",
+      "texto": "Caso independiente · Datos comunes. Vinculá cada empresa con su código en el inventario compartido. Compará con una tabla común.",
+      "resultado": "Datos comunes",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
       "tablero": "M-IA-Reglas",
       "tweaks": {
         "estado": "Filtro inválido"
       },
       "actor": "Lucía Fernández · Dueña",
       "titulo": "Filtros y significado · Filtro inválido",
-      "texto": "Caso independiente · Filtro inválido. Conservá el mínimo de una unidad y revisá qué significa stock.",
+      "texto": "Caso independiente · Filtro inválido. Revisá la restricción propia del inventario. Las consultas generales no exigen un filtro de negocio previo.",
       "resultado": "Filtro inválido",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Reglas",
+      "tweaks": {
+        "estado": "Base compartida"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Filtros y significado · Base compartida",
+      "texto": "Caso independiente · Base compartida. Revisá la restricción propia del inventario. Las consultas generales no exigen un filtro de negocio previo.",
+      "resultado": "Base compartida",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Administración / Bases externas"
     },
@@ -281,6 +377,18 @@
       "ruta": "Administración / Bases externas"
     },
     {
+      "tablero": "M-IA-Revision",
+      "tweaks": {
+        "estado": "Base compartida"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Revisar la lectura · Base compartida",
+      "texto": "Caso independiente · Base compartida. Confirmá el alcance, los campos y el filtro antes de aprobar.",
+      "resultado": "Base compartida",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
       "tablero": "M-IA-Aprobada",
       "tweaks": {
         "estado": "Solo administración"
@@ -313,6 +421,42 @@
       "titulo": "Revisar una definición · Versión anterior",
       "texto": "Caso independiente · Versión anterior. Revisá la propuesta para esta lectura. Probá editar, aprobar o descartar. No modifica permisos.",
       "resultado": "Versión anterior",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Definicion",
+      "tweaks": {
+        "estado": "Versión anterior"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Aprobar un significado · Versión anterior",
+      "texto": "Caso independiente · Versión anterior. Revisá «cliente activo» para Norte. Aprobá y compará el resultado en ambas empresas.",
+      "resultado": "Versión anterior",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Definicion",
+      "tweaks": {
+        "estado": "Descartada"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Aprobar un significado · Descartada",
+      "texto": "Caso independiente · Descartada. Revisá «cliente activo» para Norte. Aprobá y compará el resultado en ambas empresas.",
+      "resultado": "Descartada",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Definicion",
+      "tweaks": {
+        "estado": "Publicada"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Aprobar un significado · Publicada",
+      "texto": "Caso independiente · Publicada. Revisá «cliente activo» para Norte. Aprobá y compará el resultado en ambas empresas.",
+      "resultado": "Publicada",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Administración / Bases externas"
     }
