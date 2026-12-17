@@ -3,9 +3,21 @@
   "title": "MCP e IA · Propuesta",
   "launch": {
     "view": "canvas",
-    "page": "mcp"
+    "page": "propio"
   },
   "pages": [
+    {
+      "id": "propio",
+      "name": "MCP · Organización"
+    },
+    {
+      "id": "operacion",
+      "name": "MCP · Plataforma"
+    },
+    {
+      "id": "constructor",
+      "name": "Crear MCP · Plataforma"
+    },
     {
       "id": "mcp",
       "name": "Crear y publicar un MCP"
@@ -24,6 +36,600 @@
     }
   ],
   "boards": {
+    "IA-OrgCentroMCP.dc.html": {
+      "page": "propio",
+      "w": 1440,
+      "h": 900,
+      "title": "01 · MCP e integraciones · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "M-IA-OrgCentroMCP.dc.html": {
+      "page": "propio",
+      "w": 390,
+      "h": 844,
+      "title": "01 · MCP e integraciones · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 0
+    },
+    "IA-OrgSistemaMCP.dc.html": {
+      "page": "propio",
+      "w": 1440,
+      "h": 900,
+      "title": "02 · MCP del sistema · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1080
+    },
+    "M-IA-OrgSistemaMCP.dc.html": {
+      "page": "propio",
+      "w": 390,
+      "h": 844,
+      "title": "02 · MCP del sistema · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 1080
+    },
+    "IA-OrgAutorizarMCP.dc.html": {
+      "page": "propio",
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Autorizar cliente · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2160
+    },
+    "M-IA-OrgAutorizarMCP.dc.html": {
+      "page": "propio",
+      "w": 390,
+      "h": 844,
+      "title": "03 · Autorizar cliente · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 2160
+    },
+    "IA-OrgExternosMCP.dc.html": {
+      "page": "propio",
+      "w": 1440,
+      "h": 900,
+      "title": "04 · Conexiones externas · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 3240
+    },
+    "M-IA-OrgExternosMCP.dc.html": {
+      "page": "propio",
+      "w": 390,
+      "h": 844,
+      "title": "04 · Conexiones externas · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 3240
+    },
+    "IA-OrgDestinoMCP.dc.html": {
+      "page": "propio",
+      "w": 1440,
+      "h": 900,
+      "title": "05 · Agregar conexión · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 4320
+    },
+    "M-IA-OrgDestinoMCP.dc.html": {
+      "page": "propio",
+      "w": 390,
+      "h": 844,
+      "title": "05 · Agregar conexión · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 4320
+    },
+    "IA-OrgMetodoMCP.dc.html": {
+      "page": "propio",
+      "w": 1440,
+      "h": 900,
+      "title": "06 · Autenticación · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 5400
+    },
+    "M-IA-OrgMetodoMCP.dc.html": {
+      "page": "propio",
+      "w": 390,
+      "h": 844,
+      "title": "06 · Autenticación · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 5400
+    },
+    "IA-OrgIdentidadMCP.dc.html": {
+      "page": "propio",
+      "w": 1440,
+      "h": 900,
+      "title": "07 · Vincular acceso · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 6480
+    },
+    "M-IA-OrgIdentidadMCP.dc.html": {
+      "page": "propio",
+      "w": 390,
+      "h": 844,
+      "title": "07 · Vincular acceso · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 6480
+    },
+    "IA-OrgCatalogoMCP.dc.html": {
+      "page": "propio",
+      "w": 1440,
+      "h": 900,
+      "title": "08 · Aprobar herramientas · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 7560
+    },
+    "M-IA-OrgCatalogoMCP.dc.html": {
+      "page": "propio",
+      "w": 390,
+      "h": 844,
+      "title": "08 · Aprobar herramientas · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 7560
+    },
+    "IA-OrgAsistentesMCP.dc.html": {
+      "page": "propio",
+      "w": 1440,
+      "h": 900,
+      "title": "09 · Asignar asistentes · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 8640
+    },
+    "M-IA-OrgAsistentesMCP.dc.html": {
+      "page": "propio",
+      "w": 390,
+      "h": 844,
+      "title": "09 · Asignar asistentes · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 8640
+    },
+    "IA-OrgSimularMCP.dc.html": {
+      "page": "propio",
+      "w": 1440,
+      "h": 900,
+      "title": "10 · Probar y habilitar · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 9720
+    },
+    "M-IA-OrgSimularMCP.dc.html": {
+      "page": "propio",
+      "w": 390,
+      "h": 844,
+      "title": "10 · Probar y habilitar · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 9720
+    },
+    "IA-OrgEstadoMCP.dc.html": {
+      "page": "propio",
+      "w": 1440,
+      "h": 900,
+      "title": "11 · Administrar conexión · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 10800
+    },
+    "M-IA-OrgEstadoMCP.dc.html": {
+      "page": "propio",
+      "w": 390,
+      "h": 844,
+      "title": "11 · Administrar conexión · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 10800
+    },
+    "IA-PlatCentroMCP.dc.html": {
+      "page": "operacion",
+      "w": 1440,
+      "h": 900,
+      "title": "01 · MCP e integraciones · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "M-IA-PlatCentroMCP.dc.html": {
+      "page": "operacion",
+      "w": 390,
+      "h": 844,
+      "title": "01 · MCP e integraciones · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 0
+    },
+    "IA-PlatSistemaMCP.dc.html": {
+      "page": "operacion",
+      "w": 1440,
+      "h": 900,
+      "title": "02 · MCP del sistema · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1080
+    },
+    "M-IA-PlatSistemaMCP.dc.html": {
+      "page": "operacion",
+      "w": 390,
+      "h": 844,
+      "title": "02 · MCP del sistema · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 1080
+    },
+    "IA-PlatAutorizarMCP.dc.html": {
+      "page": "operacion",
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Autorizar cliente · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2160
+    },
+    "M-IA-PlatAutorizarMCP.dc.html": {
+      "page": "operacion",
+      "w": 390,
+      "h": 844,
+      "title": "03 · Autorizar cliente · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 2160
+    },
+    "IA-PlatExternosMCP.dc.html": {
+      "page": "operacion",
+      "w": 1440,
+      "h": 900,
+      "title": "04 · Conexiones externas · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 3240
+    },
+    "M-IA-PlatExternosMCP.dc.html": {
+      "page": "operacion",
+      "w": 390,
+      "h": 844,
+      "title": "04 · Conexiones externas · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 3240
+    },
+    "IA-PlatDestinoMCP.dc.html": {
+      "page": "operacion",
+      "w": 1440,
+      "h": 900,
+      "title": "05 · Agregar conexión · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 4320
+    },
+    "M-IA-PlatDestinoMCP.dc.html": {
+      "page": "operacion",
+      "w": 390,
+      "h": 844,
+      "title": "05 · Agregar conexión · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 4320
+    },
+    "IA-PlatMetodoMCP.dc.html": {
+      "page": "operacion",
+      "w": 1440,
+      "h": 900,
+      "title": "06 · Autenticación · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 5400
+    },
+    "M-IA-PlatMetodoMCP.dc.html": {
+      "page": "operacion",
+      "w": 390,
+      "h": 844,
+      "title": "06 · Autenticación · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 5400
+    },
+    "IA-PlatIdentidadMCP.dc.html": {
+      "page": "operacion",
+      "w": 1440,
+      "h": 900,
+      "title": "07 · Vincular acceso · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 6480
+    },
+    "M-IA-PlatIdentidadMCP.dc.html": {
+      "page": "operacion",
+      "w": 390,
+      "h": 844,
+      "title": "07 · Vincular acceso · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 6480
+    },
+    "IA-PlatCatalogoMCP.dc.html": {
+      "page": "operacion",
+      "w": 1440,
+      "h": 900,
+      "title": "08 · Aprobar herramientas · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 7560
+    },
+    "M-IA-PlatCatalogoMCP.dc.html": {
+      "page": "operacion",
+      "w": 390,
+      "h": 844,
+      "title": "08 · Aprobar herramientas · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 7560
+    },
+    "IA-PlatAsistentesMCP.dc.html": {
+      "page": "operacion",
+      "w": 1440,
+      "h": 900,
+      "title": "09 · Asignar asistentes · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 8640
+    },
+    "M-IA-PlatAsistentesMCP.dc.html": {
+      "page": "operacion",
+      "w": 390,
+      "h": 844,
+      "title": "09 · Asignar asistentes · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 8640
+    },
+    "IA-PlatSimularMCP.dc.html": {
+      "page": "operacion",
+      "w": 1440,
+      "h": 900,
+      "title": "10 · Probar y habilitar · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 9720
+    },
+    "M-IA-PlatSimularMCP.dc.html": {
+      "page": "operacion",
+      "w": 390,
+      "h": 844,
+      "title": "10 · Probar y habilitar · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 9720
+    },
+    "IA-PlatEstadoMCP.dc.html": {
+      "page": "operacion",
+      "w": 1440,
+      "h": 900,
+      "title": "11 · Administrar conexión · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 10800
+    },
+    "M-IA-PlatEstadoMCP.dc.html": {
+      "page": "operacion",
+      "w": 390,
+      "h": 844,
+      "title": "11 · Administrar conexión · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 10800
+    },
+    "IA-PlatServidoresMCP.dc.html": {
+      "page": "constructor",
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Mis servidores MCP · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "M-IA-PlatServidoresMCP.dc.html": {
+      "page": "constructor",
+      "w": 390,
+      "h": 844,
+      "title": "01 · Mis servidores MCP · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 0
+    },
+    "IA-PlatCrearMCP.dc.html": {
+      "page": "constructor",
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Crear MCP · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1080
+    },
+    "M-IA-PlatCrearMCP.dc.html": {
+      "page": "constructor",
+      "w": 390,
+      "h": 844,
+      "title": "02 · Crear MCP · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 1080
+    },
+    "IA-PlatOrigenMCP.dc.html": {
+      "page": "constructor",
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Explorar la base · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2160
+    },
+    "M-IA-PlatOrigenMCP.dc.html": {
+      "page": "constructor",
+      "w": 390,
+      "h": 844,
+      "title": "03 · Explorar la base · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 2160
+    },
+    "IA-PlatCamposMCP.dc.html": {
+      "page": "constructor",
+      "w": 1440,
+      "h": 900,
+      "title": "04 · Elegir campos · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 3240
+    },
+    "M-IA-PlatCamposMCP.dc.html": {
+      "page": "constructor",
+      "w": 390,
+      "h": 844,
+      "title": "04 · Elegir campos · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 3240
+    },
+    "IA-PlatHerramientasMCP.dc.html": {
+      "page": "constructor",
+      "w": 1440,
+      "h": 900,
+      "title": "05 · Herramientas · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 4320
+    },
+    "M-IA-PlatHerramientasMCP.dc.html": {
+      "page": "constructor",
+      "w": 390,
+      "h": 844,
+      "title": "05 · Herramientas · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 4320
+    },
+    "IA-PlatEditarMCP.dc.html": {
+      "page": "constructor",
+      "w": 1440,
+      "h": 900,
+      "title": "06 · Personalizar herramienta · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 5400
+    },
+    "M-IA-PlatEditarMCP.dc.html": {
+      "page": "constructor",
+      "w": 390,
+      "h": 844,
+      "title": "06 · Personalizar herramienta · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 5400
+    },
+    "IA-PlatCanalesMCP.dc.html": {
+      "page": "constructor",
+      "w": 1440,
+      "h": 900,
+      "title": "07 · Accesos y canales · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 6480
+    },
+    "M-IA-PlatCanalesMCP.dc.html": {
+      "page": "constructor",
+      "w": 390,
+      "h": 844,
+      "title": "07 · Accesos y canales · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 6480
+    },
+    "IA-PlatPruebaMCP.dc.html": {
+      "page": "constructor",
+      "w": 1440,
+      "h": 900,
+      "title": "08 · Probar el MCP · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 7560
+    },
+    "M-IA-PlatPruebaMCP.dc.html": {
+      "page": "constructor",
+      "w": 390,
+      "h": 844,
+      "title": "08 · Probar el MCP · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 7560
+    },
+    "IA-PlatPublicarMCP.dc.html": {
+      "page": "constructor",
+      "w": 1440,
+      "h": 900,
+      "title": "09 · Revisar y publicar · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 8640
+    },
+    "M-IA-PlatPublicarMCP.dc.html": {
+      "page": "constructor",
+      "w": 390,
+      "h": 844,
+      "title": "09 · Revisar y publicar · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 8640
+    },
+    "IA-PlatConectarMCP.dc.html": {
+      "page": "constructor",
+      "w": 1440,
+      "h": 900,
+      "title": "10 · Conectar el MCP · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 9720
+    },
+    "M-IA-PlatConectarMCP.dc.html": {
+      "page": "constructor",
+      "w": 390,
+      "h": 844,
+      "title": "10 · Conectar el MCP · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 9720
+    },
+    "IA-PlatGestionMCP.dc.html": {
+      "page": "constructor",
+      "w": 1440,
+      "h": 900,
+      "title": "11 · Administrar MCP · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 10800
+    },
+    "M-IA-PlatGestionMCP.dc.html": {
+      "page": "constructor",
+      "w": 390,
+      "h": 844,
+      "title": "11 · Administrar MCP · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 10800
+    },
     "IA-ServidoresMCP.dc.html": {
       "page": "mcp",
       "w": 1440,
@@ -836,6 +1442,72 @@
     }
   },
   "order": [
+    "IA-OrgCentroMCP.dc.html",
+    "M-IA-OrgCentroMCP.dc.html",
+    "IA-OrgSistemaMCP.dc.html",
+    "M-IA-OrgSistemaMCP.dc.html",
+    "IA-OrgAutorizarMCP.dc.html",
+    "M-IA-OrgAutorizarMCP.dc.html",
+    "IA-OrgExternosMCP.dc.html",
+    "M-IA-OrgExternosMCP.dc.html",
+    "IA-OrgDestinoMCP.dc.html",
+    "M-IA-OrgDestinoMCP.dc.html",
+    "IA-OrgMetodoMCP.dc.html",
+    "M-IA-OrgMetodoMCP.dc.html",
+    "IA-OrgIdentidadMCP.dc.html",
+    "M-IA-OrgIdentidadMCP.dc.html",
+    "IA-OrgCatalogoMCP.dc.html",
+    "M-IA-OrgCatalogoMCP.dc.html",
+    "IA-OrgAsistentesMCP.dc.html",
+    "M-IA-OrgAsistentesMCP.dc.html",
+    "IA-OrgSimularMCP.dc.html",
+    "M-IA-OrgSimularMCP.dc.html",
+    "IA-OrgEstadoMCP.dc.html",
+    "M-IA-OrgEstadoMCP.dc.html",
+    "IA-PlatCentroMCP.dc.html",
+    "M-IA-PlatCentroMCP.dc.html",
+    "IA-PlatSistemaMCP.dc.html",
+    "M-IA-PlatSistemaMCP.dc.html",
+    "IA-PlatAutorizarMCP.dc.html",
+    "M-IA-PlatAutorizarMCP.dc.html",
+    "IA-PlatExternosMCP.dc.html",
+    "M-IA-PlatExternosMCP.dc.html",
+    "IA-PlatDestinoMCP.dc.html",
+    "M-IA-PlatDestinoMCP.dc.html",
+    "IA-PlatMetodoMCP.dc.html",
+    "M-IA-PlatMetodoMCP.dc.html",
+    "IA-PlatIdentidadMCP.dc.html",
+    "M-IA-PlatIdentidadMCP.dc.html",
+    "IA-PlatCatalogoMCP.dc.html",
+    "M-IA-PlatCatalogoMCP.dc.html",
+    "IA-PlatAsistentesMCP.dc.html",
+    "M-IA-PlatAsistentesMCP.dc.html",
+    "IA-PlatSimularMCP.dc.html",
+    "M-IA-PlatSimularMCP.dc.html",
+    "IA-PlatEstadoMCP.dc.html",
+    "M-IA-PlatEstadoMCP.dc.html",
+    "IA-PlatServidoresMCP.dc.html",
+    "M-IA-PlatServidoresMCP.dc.html",
+    "IA-PlatCrearMCP.dc.html",
+    "M-IA-PlatCrearMCP.dc.html",
+    "IA-PlatOrigenMCP.dc.html",
+    "M-IA-PlatOrigenMCP.dc.html",
+    "IA-PlatCamposMCP.dc.html",
+    "M-IA-PlatCamposMCP.dc.html",
+    "IA-PlatHerramientasMCP.dc.html",
+    "M-IA-PlatHerramientasMCP.dc.html",
+    "IA-PlatEditarMCP.dc.html",
+    "M-IA-PlatEditarMCP.dc.html",
+    "IA-PlatCanalesMCP.dc.html",
+    "M-IA-PlatCanalesMCP.dc.html",
+    "IA-PlatPruebaMCP.dc.html",
+    "M-IA-PlatPruebaMCP.dc.html",
+    "IA-PlatPublicarMCP.dc.html",
+    "M-IA-PlatPublicarMCP.dc.html",
+    "IA-PlatConectarMCP.dc.html",
+    "M-IA-PlatConectarMCP.dc.html",
+    "IA-PlatGestionMCP.dc.html",
+    "M-IA-PlatGestionMCP.dc.html",
     "IA-ServidoresMCP.dc.html",
     "M-IA-ServidoresMCP.dc.html",
     "IA-CrearMCP.dc.html",
@@ -928,6 +1600,270 @@
     "M-IA-Plataforma.dc.html"
   ],
   "notes": {
+    "IA-OrgCentroMCP": {
+      "page": "propio",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · MCP e integraciones · Base MCP-Integraciones-Org y su par móvil. Elegí exponer el sistema, conectar otro MCP o construir uno desde una base. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrgSistemaMCP": {
+      "page": "propio",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · MCP del sistema · Base MCP-Integraciones-Org y su par móvil. Compará el acceso de una persona y el de una integración. Revisá la URL y el catálogo efectivo. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrgAutorizarMCP": {
+      "page": "propio",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Autorizar cliente · Base MCP-Integracion-Alta y su par móvil. Revisá identidad, cliente, herramientas y alcance antes de conceder acceso. Probá revocar. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrgExternosMCP": {
+      "page": "propio",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Conexiones externas · Base MCP-Cliente y su par móvil. Agregá una conexión. Pausar una existente afecta solo a sus asistentes. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrgDestinoMCP": {
+      "page": "propio",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Agregar conexión · Base MCP-Cliente-Alta y su par móvil. Elegí el alcance y revisá la dirección antes de detectar el método de acceso. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrgMetodoMCP": {
+      "page": "propio",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Autenticación · Base MCP-Cliente-Alta y su par móvil. Compará la cuenta de cada persona, una identidad técnica y las alternativas de compatibilidad. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrgIdentidadMCP": {
+      "page": "propio",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Vincular acceso · Base MCP-Cliente-Alta y su par móvil. Revisá el emisor, el permiso solicitado y quién se identifica. La credencial es una muestra inerte. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrgCatalogoMCP": {
+      "page": "propio",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Aprobar herramientas · Base MCP-Cliente-Probar y su par móvil. Probá la identidad y revisá entradas y resultados. Las herramientas empiezan apagadas. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrgAsistentesMCP": {
+      "page": "propio",
+      "x": 0,
+      "y": 9560,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Asignar asistentes · Base MCP-Cliente-Probar y su par móvil. Elegí uno o varios asistentes y sus canales. Verificá el alcance de la identidad efectiva. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrgSimularMCP": {
+      "page": "propio",
+      "x": 0,
+      "y": 10640,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Probar y habilitar · Base MCP-Cliente-Probar y su par móvil. Compará una consulta permitida con otra denegada. Solo se habilita la versión probada. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrgEstadoMCP": {
+      "page": "propio",
+      "x": 0,
+      "y": 11720,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Administrar conexión · Base MCP-Integracion-Rotar y su par móvil. Pausá, volvé a vincular o quitá el acceso sin compartir secretos ni reutilizar permisos. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatCentroMCP": {
+      "page": "operacion",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · MCP e integraciones · Base MCP-Integraciones-Org y su par móvil. Elegí exponer el sistema, conectar otro MCP o construir uno desde una base. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatSistemaMCP": {
+      "page": "operacion",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · MCP del sistema · Base MCP-Integraciones-Org y su par móvil. Revisá el acceso delegado del operador y las funciones propias de Plataforma. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatAutorizarMCP": {
+      "page": "operacion",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Autorizar cliente · Base MCP-Integracion-Alta y su par móvil. Revisá identidad, cliente, herramientas y alcance antes de conceder acceso. Probá revocar. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatExternosMCP": {
+      "page": "operacion",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Conexiones externas · Base MCP-Cliente y su par móvil. Agregá una conexión. Pausar una existente afecta solo a sus asistentes. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatDestinoMCP": {
+      "page": "operacion",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Agregar conexión · Base MCP-Cliente-Alta y su par móvil. Elegí el alcance y revisá la dirección antes de detectar el método de acceso. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatMetodoMCP": {
+      "page": "operacion",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Autenticación · Base MCP-Cliente-Alta y su par móvil. Compará la cuenta de cada persona, una identidad técnica y las alternativas de compatibilidad. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatIdentidadMCP": {
+      "page": "operacion",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Vincular acceso · Base MCP-Cliente-Alta y su par móvil. Revisá el emisor, el permiso solicitado y quién se identifica. La credencial es una muestra inerte. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatCatalogoMCP": {
+      "page": "operacion",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Aprobar herramientas · Base MCP-Cliente-Probar y su par móvil. Probá la identidad y revisá entradas y resultados. Las herramientas empiezan apagadas. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatAsistentesMCP": {
+      "page": "operacion",
+      "x": 0,
+      "y": 9560,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Asignar asistentes · Base MCP-Cliente-Probar y su par móvil. Elegí uno o varios asistentes y sus canales. Verificá el alcance de la identidad efectiva. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatSimularMCP": {
+      "page": "operacion",
+      "x": 0,
+      "y": 10640,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Probar y habilitar · Base MCP-Cliente-Probar y su par móvil. Compará una consulta permitida con otra denegada. Solo se habilita la versión probada. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatEstadoMCP": {
+      "page": "operacion",
+      "x": 0,
+      "y": 11720,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Administrar conexión · Base MCP-Integracion-Rotar y su par móvil. Pausá, volvé a vincular o quitá el acceso sin compartir secretos ni reutilizar permisos. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatServidoresMCP": {
+      "page": "constructor",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Mis servidores MCP · Base V2A-Usuarios y su par móvil. Buscá un servidor de Plataforma, abrí uno publicado o elegí Crear MCP. Cada uno tiene su propio catálogo. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatCrearMCP": {
+      "page": "constructor",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Crear MCP · Base T22R-Conexion y su par móvil. Dale un nombre, revisá el acceso de Plataforma y elegí una conexión verificada de SQL Server. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatOrigenMCP": {
+      "page": "constructor",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Explorar la base · Base T22R-Consulta y su par móvil. Seleccioná tablas o vistas. Las relaciones detectadas son informativas y los objetos nuevos quedan sin marcar. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatCamposMCP": {
+      "page": "constructor",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Elegir campos · Base T22R-Consulta y su par móvil. Revisá cada objeto seleccionado. Elegí campos visibles y el subconjunto que puede recibir un modelo. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatHerramientasMCP": {
+      "page": "constructor",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Herramientas · Base T22R-Consulta y su par móvil. Probá el catálogo automático directamente o agregá una herramienta con nombre, parámetro y salidas. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatEditarMCP": {
+      "page": "constructor",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Personalizar herramienta · Base T22R-Consulta y su par móvil. Opcional. Elegí un objeto, editá la descripción y definí un parámetro tipado. Guardá o cancelá. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatCanalesMCP": {
+      "page": "constructor",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Accesos y canales · Base V2G-Consentimiento y su par móvil. Elegí quién puede consultar y por qué canales. La modalidad de privacidad viene de la organización. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatPruebaMCP": {
+      "page": "constructor",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Probar el MCP · Base V2G-Respuesta y su par móvil. Probá la misma lectura con acceso válido y con acceso denegado. Compará qué verían el canal y el modelo. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatPublicarMCP": {
+      "page": "constructor",
+      "x": 0,
+      "y": 9560,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Revisar y publicar · Base V2G-Consentimiento y su par móvil. Revisá servidor, empresa, versión, herramientas y destinatarios. Confirmá la publicación de ejemplo. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatConectarMCP": {
+      "page": "constructor",
+      "x": 0,
+      "y": 10640,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Conectar el MCP · Base T22R-Conexion y su par móvil. Seleccioná un canal habilitado. Revisá la URL de ejemplo y cómo se autentica cada persona. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatGestionMCP": {
+      "page": "constructor",
+      "x": 0,
+      "y": 11720,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Administrar MCP · Base V2A-Usuarios y su par móvil. Creá una revisión sin reemplazar la publicada o suspendé el acceso en todos los canales. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
     "IA-ServidoresMCP": {
       "page": "mcp",
       "x": 0,

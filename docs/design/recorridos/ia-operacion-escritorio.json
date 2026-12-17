@@ -1,0 +1,428 @@
+{
+  "id": "ia-operacion-escritorio",
+  "titulo": "IA · MCP · Plataforma · Escritorio",
+  "orden": 804,
+  "resumen": "Propuesta · Plataforma. Sesión exclusiva de ejemplo.",
+  "pasos": [
+    {
+      "tablero": "IA-PlatCentroMCP",
+      "tweaks": {
+        "estado": "MCP e integraciones"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "MCP e integraciones",
+      "texto": "Elegí exponer el sistema, conectar otro MCP o construir uno desde una base.",
+      "resultado": "Elegí exponer el sistema, conectar otro MCP o construir uno desde una base.",
+      "avanzar": "Siguiente · MCP del sistema",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatSistemaMCP",
+      "tweaks": {
+        "estado": "MCP del sistema"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "MCP del sistema",
+      "texto": "Revisá el acceso delegado del operador y las funciones propias de Plataforma.",
+      "resultado": "Revisá el acceso delegado del operador y las funciones propias de Plataforma.",
+      "avanzar": "Siguiente · Autorizar cliente",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatAutorizarMCP",
+      "tweaks": {
+        "estado": "Autorizar cliente"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Autorizar cliente",
+      "texto": "Revisá identidad, cliente, herramientas y alcance antes de conceder acceso. Probá revocar.",
+      "resultado": "Revisá identidad, cliente, herramientas y alcance antes de conceder acceso. Probá revocar.",
+      "avanzar": "Siguiente · Conexiones externas",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatExternosMCP",
+      "tweaks": {
+        "estado": "Conexiones externas"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Conexiones externas",
+      "texto": "Agregá una conexión. Pausar una existente afecta solo a sus asistentes.",
+      "resultado": "Agregá una conexión. Pausar una existente afecta solo a sus asistentes.",
+      "avanzar": "Siguiente · Agregar conexión",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatDestinoMCP",
+      "tweaks": {
+        "estado": "Agregar conexión"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Agregar conexión",
+      "texto": "Elegí el alcance y revisá la dirección antes de detectar el método de acceso.",
+      "resultado": "Elegí el alcance y revisá la dirección antes de detectar el método de acceso.",
+      "avanzar": "Siguiente · Autenticación",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatMetodoMCP",
+      "tweaks": {
+        "estado": "Autenticación"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Autenticación",
+      "texto": "Compará la cuenta de cada persona, una identidad técnica y las alternativas de compatibilidad.",
+      "resultado": "Compará la cuenta de cada persona, una identidad técnica y las alternativas de compatibilidad.",
+      "avanzar": "Siguiente · Vincular acceso",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatIdentidadMCP",
+      "tweaks": {
+        "estado": "Vincular acceso"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Vincular acceso",
+      "texto": "Revisá el emisor, el permiso solicitado y quién se identifica. La credencial es una muestra inerte.",
+      "resultado": "Revisá el emisor, el permiso solicitado y quién se identifica. La credencial es una muestra inerte.",
+      "avanzar": "Siguiente · Aprobar herramientas",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatCatalogoMCP",
+      "tweaks": {
+        "estado": "Aprobar herramientas"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Aprobar herramientas",
+      "texto": "Probá la identidad y revisá entradas y resultados. Las herramientas empiezan apagadas.",
+      "resultado": "Probá la identidad y revisá entradas y resultados. Las herramientas empiezan apagadas.",
+      "avanzar": "Siguiente · Asignar asistentes",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatAsistentesMCP",
+      "tweaks": {
+        "estado": "Asignar asistentes"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Asignar asistentes",
+      "texto": "Elegí uno o varios asistentes y sus canales. Verificá el alcance de la identidad efectiva.",
+      "resultado": "Elegí uno o varios asistentes y sus canales. Verificá el alcance de la identidad efectiva.",
+      "avanzar": "Siguiente · Probar y habilitar",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatSimularMCP",
+      "tweaks": {
+        "estado": "Probar y habilitar"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Probar y habilitar",
+      "texto": "Compará una consulta permitida con otra denegada. Solo se habilita la versión probada.",
+      "resultado": "Compará una consulta permitida con otra denegada. Solo se habilita la versión probada.",
+      "avanzar": "Siguiente · Administrar conexión",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatEstadoMCP",
+      "tweaks": {
+        "estado": "Administrar conexión"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Administrar conexión",
+      "texto": "Pausá, volvé a vincular o quitá el acceso sin compartir secretos ni reutilizar permisos.",
+      "resultado": "Pausá, volvé a vincular o quitá el acceso sin compartir secretos ni reutilizar permisos.",
+      "avanzar": "A continuación, casos independientes.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatCentroMCP",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "MCP e integraciones · Sin permiso",
+      "texto": "Caso independiente · Sin permiso. Elegí exponer el sistema, conectar otro MCP o construir uno desde una base.",
+      "resultado": "Sin permiso",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatSistemaMCP",
+      "tweaks": {
+        "estado": "Acceso limitado"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "MCP del sistema · Acceso limitado",
+      "texto": "Caso independiente · Acceso limitado. Revisá el acceso delegado del operador y las funciones propias de Plataforma.",
+      "resultado": "Acceso limitado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatAutorizarMCP",
+      "tweaks": {
+        "estado": "Cliente revocado"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Autorizar cliente · Cliente revocado",
+      "texto": "Caso independiente · Cliente revocado. Revisá identidad, cliente, herramientas y alcance antes de conceder acceso. Probá revocar.",
+      "resultado": "Cliente revocado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatExternosMCP",
+      "tweaks": {
+        "estado": "Sin conexiones"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Conexiones externas · Sin conexiones",
+      "texto": "Caso independiente · Sin conexiones. Agregá una conexión. Pausar una existente afecta solo a sus asistentes.",
+      "resultado": "Sin conexiones",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatExternosMCP",
+      "tweaks": {
+        "estado": "Conexión pausada"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Conexiones externas · Conexión pausada",
+      "texto": "Caso independiente · Conexión pausada. Agregá una conexión. Pausar una existente afecta solo a sus asistentes.",
+      "resultado": "Conexión pausada",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatDestinoMCP",
+      "tweaks": {
+        "estado": "Destino bloqueado"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Agregar conexión · Destino bloqueado",
+      "texto": "Caso independiente · Destino bloqueado. Elegí el alcance y revisá la dirección antes de detectar el método de acceso.",
+      "resultado": "Destino bloqueado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatDestinoMCP",
+      "tweaks": {
+        "estado": "Sin respuesta"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Agregar conexión · Sin respuesta",
+      "texto": "Caso independiente · Sin respuesta. Elegí el alcance y revisá la dirección antes de detectar el método de acceso.",
+      "resultado": "Sin respuesta",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatMetodoMCP",
+      "tweaks": {
+        "estado": "Sin detección"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Autenticación · Sin detección",
+      "texto": "Caso independiente · Sin detección. Compará la cuenta de cada persona, una identidad técnica y las alternativas de compatibilidad.",
+      "resultado": "Sin detección",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatMetodoMCP",
+      "tweaks": {
+        "estado": "Método especial"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Autenticación · Método especial",
+      "texto": "Caso independiente · Método especial. Compará la cuenta de cada persona, una identidad técnica y las alternativas de compatibilidad.",
+      "resultado": "Método especial",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatIdentidadMCP",
+      "tweaks": {
+        "estado": "Cuenta técnica"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Vincular acceso · Cuenta técnica",
+      "texto": "Caso independiente · Cuenta técnica. Revisá el emisor, el permiso solicitado y quién se identifica. La credencial es una muestra inerte.",
+      "resultado": "Cuenta técnica",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatIdentidadMCP",
+      "tweaks": {
+        "estado": "Token Bearer"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Vincular acceso · Token Bearer",
+      "texto": "Caso independiente · Token Bearer. Revisá el emisor, el permiso solicitado y quién se identifica. La credencial es una muestra inerte.",
+      "resultado": "Token Bearer",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatIdentidadMCP",
+      "tweaks": {
+        "estado": "Clave de API"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Vincular acceso · Clave de API",
+      "texto": "Caso independiente · Clave de API. Revisá el emisor, el permiso solicitado y quién se identifica. La credencial es una muestra inerte.",
+      "resultado": "Clave de API",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatIdentidadMCP",
+      "tweaks": {
+        "estado": "HTTP Basic"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Vincular acceso · HTTP Basic",
+      "texto": "Caso independiente · HTTP Basic. Revisá el emisor, el permiso solicitado y quién se identifica. La credencial es una muestra inerte.",
+      "resultado": "HTTP Basic",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatIdentidadMCP",
+      "tweaks": {
+        "estado": "Servicio público"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Vincular acceso · Servicio público",
+      "texto": "Caso independiente · Servicio público. Revisá el emisor, el permiso solicitado y quién se identifica. La credencial es una muestra inerte.",
+      "resultado": "Servicio público",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatIdentidadMCP",
+      "tweaks": {
+        "estado": "Consentimiento cancelado"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Vincular acceso · Consentimiento cancelado",
+      "texto": "Caso independiente · Consentimiento cancelado. Revisá el emisor, el permiso solicitado y quién se identifica. La credencial es una muestra inerte.",
+      "resultado": "Consentimiento cancelado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatCatalogoMCP",
+      "tweaks": {
+        "estado": "Esquema modificado"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Aprobar herramientas · Esquema modificado",
+      "texto": "Caso independiente · Esquema modificado. Probá la identidad y revisá entradas y resultados. Las herramientas empiezan apagadas.",
+      "resultado": "Esquema modificado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatCatalogoMCP",
+      "tweaks": {
+        "estado": "Sin herramientas"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Aprobar herramientas · Sin herramientas",
+      "texto": "Caso independiente · Sin herramientas. Probá la identidad y revisá entradas y resultados. Las herramientas empiezan apagadas.",
+      "resultado": "Sin herramientas",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatAsistentesMCP",
+      "tweaks": {
+        "estado": "Sin asignación"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Asignar asistentes · Sin asignación",
+      "texto": "Caso independiente · Sin asignación. Elegí uno o varios asistentes y sus canales. Verificá el alcance de la identidad efectiva.",
+      "resultado": "Sin asignación",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatAsistentesMCP",
+      "tweaks": {
+        "estado": "Acceso personal pendiente"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Asignar asistentes · Acceso personal pendiente",
+      "texto": "Caso independiente · Acceso personal pendiente. Elegí uno o varios asistentes y sus canales. Verificá el alcance de la identidad efectiva.",
+      "resultado": "Acceso personal pendiente",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatSimularMCP",
+      "tweaks": {
+        "estado": "Permiso retirado"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Probar y habilitar · Permiso retirado",
+      "texto": "Caso independiente · Permiso retirado. Compará una consulta permitida con otra denegada. Solo se habilita la versión probada.",
+      "resultado": "Permiso retirado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatSimularMCP",
+      "tweaks": {
+        "estado": "Espera incierta"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Probar y habilitar · Espera incierta",
+      "texto": "Caso independiente · Espera incierta. Compará una consulta permitida con otra denegada. Solo se habilita la versión probada.",
+      "resultado": "Espera incierta",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatEstadoMCP",
+      "tweaks": {
+        "estado": "Volver a vincular"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Administrar conexión · Volver a vincular",
+      "texto": "Caso independiente · Volver a vincular. Pausá, volvé a vincular o quitá el acceso sin compartir secretos ni reutilizar permisos.",
+      "resultado": "Volver a vincular",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatEstadoMCP",
+      "tweaks": {
+        "estado": "En pausa"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Administrar conexión · En pausa",
+      "texto": "Caso independiente · En pausa. Pausá, volvé a vincular o quitá el acceso sin compartir secretos ni reutilizar permisos.",
+      "resultado": "En pausa",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatEstadoMCP",
+      "tweaks": {
+        "estado": "Revisión necesaria"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Administrar conexión · Revisión necesaria",
+      "texto": "Caso independiente · Revisión necesaria. Pausá, volvé a vincular o quitá el acceso sin compartir secretos ni reutilizar permisos.",
+      "resultado": "Revisión necesaria",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    }
+  ]
+}
