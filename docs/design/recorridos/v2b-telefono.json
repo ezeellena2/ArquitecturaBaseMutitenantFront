@@ -1,0 +1,992 @@
+{
+  "id": "v2b-telefono",
+  "titulo": "V2B · Empresas · Celular",
+  "orden": 723,
+  "resumen": "Dieciséis vistas aprobadas y 66 situaciones de Organización y Plataforma. Datos ficticios y acciones simuladas.",
+  "pasos": [
+    {
+      "tablero": "M-V2B-Empresas",
+      "tweaks": {
+        "estado": "Empresas"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Empresas",
+      "texto": "Filtrá por estado o CUIT y abrí Delta S.A. La organización puede agrupar varias empresas.",
+      "resultado": "Filtrá por estado o CUIT y abrí Delta S.A. La organización puede agrupar varias empresas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-CrearEmpresa",
+      "tweaks": {
+        "estado": "Crear empresa"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Crear empresa",
+      "texto": "El nombre es obligatorio. La zona vacía hereda la de Grupo Delta. Quien crea queda como administrador.",
+      "resultado": "El nombre es obligatorio. La zona vacía hereda la de Grupo Delta. Quien crea queda como administrador.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-EditarEmpresa",
+      "tweaks": {
+        "estado": "Editar empresa"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Editar empresa",
+      "texto": "Revisá los datos fiscales y la zona de negocio sin tocar las asignaciones de miembros.",
+      "resultado": "Revisá los datos fiscales y la zona de negocio sin tocar las asignaciones de miembros.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-Miembros",
+      "tweaks": {
+        "estado": "Miembros"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Miembros",
+      "texto": "Buscá a Tomás y abrí sus acciones. Identificá el estado de la membresía y las invitaciones.",
+      "resultado": "Buscá a Tomás y abrí sus acciones. Identificá el estado de la membresía y las invitaciones.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-AgregarMiembro",
+      "tweaks": {
+        "estado": "Agregar miembro"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Agregar miembro",
+      "texto": "Elegí una persona activa de la organización que todavía no pertenezca a esta empresa.",
+      "resultado": "Elegí una persona activa de la organización que todavía no pertenezca a esta empresa.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-CambiarRoles",
+      "tweaks": {
+        "estado": "Cambiar roles"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cambiar roles",
+      "texto": "Revisá el alcance de cada rol de Tomás Acosta. Solo se cambia su acceso a Delta S.A.",
+      "resultado": "Revisá el alcance de cada rol de Tomás Acosta. Solo se cambia su acceso a Delta S.A.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-Roles",
+      "tweaks": {
+        "estado": "Roles de la empresa"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Roles de la empresa",
+      "texto": "Revisá los roles propios de Delta S.A. y compará el número de usuarios y permisos.",
+      "resultado": "Revisá los roles propios de Delta S.A. y compará el número de usuarios y permisos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-Rol",
+      "tweaks": {
+        "estado": "Editar rol de empresa"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Editar rol de empresa",
+      "texto": "Reutilizá el editor de V2A con la empresa fija. Administrar miembros incluye Ver miembros.",
+      "resultado": "Reutilizá el editor de V2A con la empresa fija. Administrar miembros incluye Ver miembros.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-Organizaciones",
+      "tweaks": {
+        "estado": "Organizaciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Organizaciones",
+      "texto": "Buscá por nombre, subdominio o contacto del dueño. Compará estados y origen de la solicitud.",
+      "resultado": "Buscá por nombre, subdominio o contacto del dueño. Compará estados y origen de la solicitud.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-CrearOrganizacion",
+      "tweaks": {
+        "estado": "Crear organización"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Crear organización",
+      "texto": "Revisá la primera empresa, el correo de la persona invitada como dueña, la cultura y la zona.",
+      "resultado": "Revisá la primera empresa, el correo de la persona invitada como dueña, la cultura y la zona.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Historial",
+      "tweaks": {
+        "estado": "Historial"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Historial",
+      "texto": "Seguí los cambios de estado del más reciente al primero. El motivo se conserva dentro de Plataforma.",
+      "resultado": "Seguí los cambios de estado del más reciente al primero. El motivo se conserva dentro de Plataforma.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Duenos",
+      "tweaks": {
+        "estado": "Dueños"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Dueños",
+      "texto": "Contrastá el acceso activo con el de una organización cuyo primer dueño todavía no aceptó.",
+      "resultado": "Contrastá el acceso activo con el de una organización cuyo primer dueño todavía no aceptó.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Modulos",
+      "tweaks": {
+        "estado": "Módulos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulos",
+      "texto": "Revisá el origen y la vigencia. La acción de Plataforma no cambia contratos comerciales.",
+      "resultado": "Revisá el origen y la vigencia. La acción de Plataforma no cambia contratos comerciales.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Dominio",
+      "tweaks": {
+        "estado": "Dominio verificado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Dominio verificado",
+      "texto": "Diferenciá el dominio verificado del pendiente. Un registro TXT de ejemplo nunca se consulta en DNS.",
+      "resultado": "Diferenciá el dominio verificado del pendiente. Un registro TXT de ejemplo nunca se consulta en DNS.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Pagina",
+      "tweaks": {
+        "estado": "Página pública"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Página pública",
+      "texto": "Revisá cuándo corresponde despublicar, permitir otra publicación o mantener el borrador.",
+      "resultado": "Revisá cuándo corresponde despublicar, permitir otra publicación o mantener el borrador.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Integraciones",
+      "tweaks": {
+        "estado": "Integraciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Integraciones",
+      "texto": "La pestaña depende del módulo y de los permisos de Plataforma. Una credencial se administra a pedido.",
+      "resultado": "La pestaña depende del módulo y de los permisos de Plataforma. Una credencial se administra a pedido.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Modulos",
+      "tweaks": {
+        "estado": "Asistente activo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Asistente activo",
+      "texto": "El origen de la habilitación y la política de clave se muestran por separado.",
+      "resultado": "El origen de la habilitación y la política de clave se muestran por separado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Modulos",
+      "tweaks": {
+        "estado": "Permitir clave propia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Permitir clave propia",
+      "texto": "Habilitar la opción no configura una clave ni cambia el proveedor del cliente.",
+      "resultado": "Habilitar la opción no configura una clave ni cambia el proveedor del cliente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Modulos",
+      "tweaks": {
+        "estado": "Solo clave de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Solo clave de Plataforma",
+      "texto": "Si la organización usa su propia clave, tiene que volver a elegir la de Plataforma para continuar.",
+      "resultado": "Si la organización usa su propia clave, tiene que volver a elegir la de Plataforma para continuar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-CambiarRoles",
+      "tweaks": {
+        "estado": "Administrador de otra empresa"
+      },
+      "actor": "Clara Pérez · Grupo Delta",
+      "titulo": "Administrador de otra empresa",
+      "texto": "La persona administradora solo puede delegar los permisos que tiene en la empresa elegida.",
+      "resultado": "La persona administradora solo puede delegar los permisos que tiene en la empresa elegida.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-CrearEmpresa",
+      "tweaks": {
+        "estado": "CUIT repetido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "CUIT repetido",
+      "texto": "El CUIT ya está en uso dentro de Grupo Delta. El formulario conserva el resto de los datos.",
+      "resultado": "El CUIT ya está en uso dentro de Grupo Delta. El formulario conserva el resto de los datos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-CrearEmpresa",
+      "tweaks": {
+        "estado": "Nombre obligatorio"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Nombre obligatorio",
+      "texto": "El mensaje queda junto al nombre. Revisá también la zona heredada.",
+      "resultado": "El mensaje queda junto al nombre. Revisá también la zona heredada.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-EditarEmpresa",
+      "tweaks": {
+        "estado": "Empresa sin CUIT"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Empresa sin CUIT",
+      "texto": "Un dato fiscal ausente no se representa como cero. La zona de negocio puede heredarse.",
+      "resultado": "Un dato fiscal ausente no se representa como cero. La zona de negocio puede heredarse.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-EditarEmpresa",
+      "tweaks": {
+        "estado": "Empresa modificada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Empresa modificada",
+      "texto": "Una versión anterior no debe sobrescribir los datos de una edición más reciente.",
+      "resultado": "Una versión anterior no debe sobrescribir los datos de una edición más reciente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-Miembros",
+      "tweaks": {
+        "estado": "Dar de baja la empresa"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Dar de baja la empresa",
+      "texto": "Se conservan miembros y datos. La empresa deja de admitir el ingreso.",
+      "resultado": "Se conservan miembros y datos. La empresa deja de admitir el ingreso.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-Miembros",
+      "tweaks": {
+        "estado": "Empresa de baja"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Empresa de baja",
+      "texto": "Reactivá antes de modificar miembros. La organización conserva las demás empresas.",
+      "resultado": "Reactivá antes de modificar miembros. La organización conserva las demás empresas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-Miembros",
+      "tweaks": {
+        "estado": "Empresa del administrador"
+      },
+      "actor": "Clara Pérez · Grupo Delta",
+      "titulo": "Empresa del administrador",
+      "texto": "La administración limitada a una empresa no habilita editarla ni consultar todas las empresas.",
+      "resultado": "La administración limitada a una empresa no habilita editarla ni consultar todas las empresas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-Miembros",
+      "tweaks": {
+        "estado": "Solo datos de empresa"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Solo datos de empresa",
+      "texto": "Ver los datos de la empresa no concede la lista de miembros.",
+      "resultado": "Ver los datos de la empresa no concede la lista de miembros.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-Miembros",
+      "tweaks": {
+        "estado": "Solo lectura de miembros"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Solo lectura de miembros",
+      "texto": "El permiso de lectura no habilita altas, bajas ni cambios de roles.",
+      "resultado": "El permiso de lectura no habilita altas, bajas ni cambios de roles.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-AgregarMiembro",
+      "tweaks": {
+        "estado": "Sin candidatos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin candidatos",
+      "texto": "La búsqueda solo devuelve personas activas de la organización que todavía pueden incorporarse.",
+      "resultado": "La búsqueda solo devuelve personas activas de la organización que todavía pueden incorporarse.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-AgregarMiembro",
+      "tweaks": {
+        "estado": "Miembro duplicado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Miembro duplicado",
+      "texto": "Otra sesión ya agregó a esta persona. Actualizá la lista antes de repetir.",
+      "resultado": "Otra sesión ya agregó a esta persona. Actualizá la lista antes de repetir.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-AgregarMiembro",
+      "tweaks": {
+        "estado": "Persona inactiva"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Persona inactiva",
+      "texto": "El estado cambió durante la selección. Una persona inactiva no puede incorporarse.",
+      "resultado": "El estado cambió durante la selección. Una persona inactiva no puede incorporarse.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-CambiarRoles",
+      "tweaks": {
+        "estado": "Último administrador"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Último administrador",
+      "texto": "Delta S.A. necesita al menos un administrador activo. La restricción se comprueba al guardar.",
+      "resultado": "Delta S.A. necesita al menos un administrador activo. La restricción se comprueba al guardar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-CambiarRoles",
+      "tweaks": {
+        "estado": "Delegación limitada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Delegación limitada",
+      "texto": "Los permisos de la organización también cuentan para determinar si se puede delegar un rol.",
+      "resultado": "Los permisos de la organización también cuentan para determinar si se puede delegar un rol.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-CambiarRoles",
+      "tweaks": {
+        "estado": "Baja de miembro"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Baja de miembro",
+      "texto": "Dar de baja a Tomás solo afecta a Delta S.A. Pierde sus roles en esta empresa.",
+      "resultado": "Dar de baja a Tomás solo afecta a Delta S.A. Pierde sus roles en esta empresa.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-Miembros",
+      "tweaks": {
+        "estado": "Miembro de baja"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Miembro de baja",
+      "texto": "El acceso de Marcos a otras empresas se conserva. Reactivar no repone automáticamente los roles perdidos.",
+      "resultado": "El acceso de Marcos a otras empresas se conserva. Reactivar no repone automáticamente los roles perdidos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-Miembros",
+      "tweaks": {
+        "estado": "Invitación vencida"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Invitación vencida",
+      "texto": "El filtro de vencidas depende del plazo del servidor. La membresía sigue siendo una invitación.",
+      "resultado": "El filtro de vencidas depende del plazo del servidor. La membresía sigue siendo una invitación.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-Miembros",
+      "tweaks": {
+        "estado": "Reenviar invitación"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Reenviar invitación",
+      "texto": "La entrega no confirmada merece revisión antes de repetir el envío.",
+      "resultado": "La entrega no confirmada merece revisión antes de repetir el envío.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-Miembros",
+      "tweaks": {
+        "estado": "Revocar invitación"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Revocar invitación",
+      "texto": "Solo se puede resolver una invitación dentro del alcance autorizado. El enlace deja de funcionar.",
+      "resultado": "Solo se puede resolver una invitación dentro del alcance autorizado. El enlace deja de funcionar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-Roles",
+      "tweaks": {
+        "estado": "Rol para Delta S.A."
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Rol para Delta S.A.",
+      "texto": "El alta parte de la empresa elegida y reutiliza el editor de Roles.",
+      "resultado": "El alta parte de la empresa elegida y reutiliza el editor de Roles.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-Roles",
+      "tweaks": {
+        "estado": "Sin roles propios"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin roles propios",
+      "texto": "El listado de roles propios no incluye Administrador, que vale en cada empresa.",
+      "resultado": "El listado de roles propios no incluye Administrador, que vale en cada empresa.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-Historial",
+      "tweaks": {
+        "estado": "Solicitud de alta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Solicitud de alta",
+      "texto": "Plataforma puede aprobar o rechazar la solicitud. El aviso al dueño omite el motivo interno.",
+      "resultado": "Plataforma puede aprobar o rechazar la solicitud. El aviso al dueño omite el motivo interno.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Historial",
+      "tweaks": {
+        "estado": "Aprobar solicitud"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Aprobar solicitud",
+      "texto": "Comprobá la organización y la versión antes de aprobar. La aprobación habilita el acceso.",
+      "resultado": "Comprobá la organización y la versión antes de aprobar. La aprobación habilita el acceso.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Historial",
+      "tweaks": {
+        "estado": "Rechazar solicitud"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Rechazar solicitud",
+      "texto": "La organización queda cerrada. El motivo de la decisión es interno.",
+      "resultado": "La organización queda cerrada. El motivo de la decisión es interno.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Historial",
+      "tweaks": {
+        "estado": "Falló el alta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Falló el alta",
+      "texto": "La recuperación reintenta el alta existente. El sistema fija el motivo de esta acción.",
+      "resultado": "La recuperación reintenta el alta existente. El sistema fija el motivo de esta acción.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Historial",
+      "tweaks": {
+        "estado": "Falta un responsable"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Falta un responsable",
+      "texto": "Si no se identifica un responsable, el reintento no activa la organización.",
+      "resultado": "Si no se identifica un responsable, el reintento no activa la organización.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Historial",
+      "tweaks": {
+        "estado": "Suspender organización"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Suspender organización",
+      "texto": "Se corta el acceso a esta organización. Las cuentas personales conservan sus otros accesos.",
+      "resultado": "Se corta el acceso a esta organización. Las cuentas personales conservan sus otros accesos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Historial",
+      "tweaks": {
+        "estado": "Organización suspendida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Organización suspendida",
+      "texto": "Revisá el último cambio y su motivo antes de reactivar o cerrar.",
+      "resultado": "Revisá el último cambio y su motivo antes de reactivar o cerrar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Historial",
+      "tweaks": {
+        "estado": "Reactivar organización"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Reactivar organización",
+      "texto": "La reactivación requiere motivo y versión vigente.",
+      "resultado": "La reactivación requiere motivo y versión vigente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Historial",
+      "tweaks": {
+        "estado": "Cerrar organización"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cerrar organización",
+      "texto": "No hay cierre directo desde Activa. La ficha cerrada queda de solo lectura.",
+      "resultado": "No hay cierre directo desde Activa. La ficha cerrada queda de solo lectura.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Historial",
+      "tweaks": {
+        "estado": "Organización cerrada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Organización cerrada",
+      "texto": "Se puede consultar el historial sin ofrecer nuevas acciones de modificación.",
+      "resultado": "Se puede consultar el historial sin ofrecer nuevas acciones de modificación.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Duenos",
+      "tweaks": {
+        "estado": "Dueño pendiente"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Dueño pendiente",
+      "texto": "La organización creada por Plataforma conserva el correo invitado hasta resolver el alta.",
+      "resultado": "La organización creada por Plataforma conserva el correo invitado hasta resolver el alta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Duenos",
+      "tweaks": {
+        "estado": "Dueño suspendido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Dueño suspendido",
+      "texto": "La membresía y el estado de la identidad se distinguen. No se presupone un destinatario activo.",
+      "resultado": "La membresía y el estado de la identidad se distinguen. No se presupone un destinatario activo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Duenos",
+      "tweaks": {
+        "estado": "Sin dueños"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin dueños",
+      "texto": "Un dato ausente no se reemplaza por un contacto de otra organización.",
+      "resultado": "Un dato ausente no se reemplaza por un contacto de otra organización.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Modulos",
+      "tweaks": {
+        "estado": "Prender módulo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Prender módulo",
+      "texto": "Se habilita el módulo por asignación manual sin fecha de fin.",
+      "resultado": "Se habilita el módulo por asignación manual sin fecha de fin.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Modulos",
+      "tweaks": {
+        "estado": "Extender prueba"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Extender prueba",
+      "texto": "La fecha de fin se interpreta en la zona de la organización, hasta el final de ese día.",
+      "resultado": "La fecha de fin se interpreta en la zona de la organización, hasta el final de ese día.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Modulos",
+      "tweaks": {
+        "estado": "Apagar módulo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Apagar módulo",
+      "texto": "Se retira el acceso concedido por Plataforma. Se conservan los datos.",
+      "resultado": "Se retira el acceso concedido por Plataforma. Se conservan los datos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Historial",
+      "tweaks": {
+        "estado": "Sin módulos disponibles"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin módulos disponibles",
+      "texto": "Si no hay módulos compatibles se omite la pestaña. La ficha conserva las demás secciones.",
+      "resultado": "Si no hay módulos compatibles se omite la pestaña. La ficha conserva las demás secciones.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Dominio",
+      "tweaks": {
+        "estado": "Dominio pendiente"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Dominio pendiente",
+      "texto": "El desafío TXT es una muestra ficticia. La verificación requiere una respuesta válida.",
+      "resultado": "El desafío TXT es una muestra ficticia. La verificación requiere una respuesta válida.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Dominio",
+      "tweaks": {
+        "estado": "TXT no encontrado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "TXT no encontrado",
+      "texto": "Diferenciá la ausencia del registro de una caída del servicio DNS.",
+      "resultado": "Diferenciá la ausencia del registro de una caída del servicio DNS.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Dominio",
+      "tweaks": {
+        "estado": "DNS no disponible"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "DNS no disponible",
+      "texto": "El error temporal no convierte al dominio en verificado.",
+      "resultado": "El error temporal no convierte al dominio en verificado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Dominio",
+      "tweaks": {
+        "estado": "Quitar dominio"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Quitar dominio",
+      "texto": "Se detienen las vinculaciones futuras. Los métodos ya vinculados siguen administrados.",
+      "resultado": "Se detienen las vinculaciones futuras. Los métodos ya vinculados siguen administrados.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Dominio",
+      "tweaks": {
+        "estado": "Sin dominio"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin dominio",
+      "texto": "La ausencia de dominios se representa sin inventar un desafío o habilitar acciones.",
+      "resultado": "La ausencia de dominios se representa sin inventar un desafío o habilitar acciones.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Pagina",
+      "tweaks": {
+        "estado": "Despublicar página"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Despublicar página",
+      "texto": "La página deja de verse y la organización no puede volver a publicarla hasta recibir autorización.",
+      "resultado": "La página deja de verse y la organización no puede volver a publicarla hasta recibir autorización.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Pagina",
+      "tweaks": {
+        "estado": "Publicación bloqueada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Publicación bloqueada",
+      "texto": "Revisá el motivo de moderación y el estado del borrador.",
+      "resultado": "Revisá el motivo de moderación y el estado del borrador.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Pagina",
+      "tweaks": {
+        "estado": "Permitir publicar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Permitir publicar",
+      "texto": "Quitar el bloqueo no publica automáticamente el borrador.",
+      "resultado": "Quitar el bloqueo no publica automáticamente el borrador.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Pagina",
+      "tweaks": {
+        "estado": "Borrador"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Borrador",
+      "texto": "Una página que nunca se publicó no tiene fecha de publicación.",
+      "resultado": "Una página que nunca se publicó no tiene fecha de publicación.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Integraciones",
+      "tweaks": {
+        "estado": "Crear integración a pedido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Crear integración a pedido",
+      "texto": "Mostrá el alcance, vencimiento y motivo. Nunca se puede delegar Dueño.",
+      "resultado": "Mostrá el alcance, vencimiento y motivo. Nunca se puede delegar Dueño.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Integraciones",
+      "tweaks": {
+        "estado": "Entrega de credencial"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Entrega de credencial",
+      "texto": "La demostración omite la credencial. El alta real exige un canal de entrega seguro.",
+      "resultado": "La demostración omite la credencial. El alta real exige un canal de entrega seguro.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Integraciones",
+      "tweaks": {
+        "estado": "Rotar credencial"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Rotar credencial",
+      "texto": "La renovación requiere revisar el impacto y registrar un motivo. No se muestra ningún secreto.",
+      "resultado": "La renovación requiere revisar el impacto y registrar un motivo. No se muestra ningún secreto.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Integraciones",
+      "tweaks": {
+        "estado": "Baja de integración"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Baja de integración",
+      "texto": "La baja retira el acceso de la integración y requiere motivo.",
+      "resultado": "La baja retira el acceso de la integración y requiere motivo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Integraciones",
+      "tweaks": {
+        "estado": "Integraciones apagado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Integraciones apagado",
+      "texto": "El módulo apagado impide autenticar, crear, rotar y dar de baja credenciales.",
+      "resultado": "El módulo apagado impide autenticar, crear, rotar y dar de baja credenciales.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Historial",
+      "tweaks": {
+        "estado": "Operador de consulta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Operador de consulta",
+      "texto": "La consulta general no concede administración de dominios, moderación ni acceso a integraciones.",
+      "resultado": "La consulta general no concede administración de dominios, moderación ni acceso a integraciones.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Historial",
+      "tweaks": {
+        "estado": "Acceso retirado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Acceso retirado",
+      "texto": "Se retiran los datos privados y se vuelve a una ruta autorizada.",
+      "resultado": "Se retiran los datos privados y se vuelve a una ruta autorizada.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Historial",
+      "tweaks": {
+        "estado": "Versión de organización"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Versión de organización",
+      "texto": "Actualizá la ficha al detectar otro cambio de estado. No repetir una operación a ciegas.",
+      "resultado": "Actualizá la ficha al detectar otro cambio de estado. No repetir una operación a ciegas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Empresas",
+      "tweaks": {
+        "estado": "Carga inicial"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Carga inicial",
+      "texto": "No confundir una consulta pendiente con una colección vacía.",
+      "resultado": "No confundir una consulta pendiente con una colección vacía.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-Organizaciones",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiar los filtros permite recuperar el listado.",
+      "resultado": "Limpiar los filtros permite recuperar el listado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Organizaciones",
+      "tweaks": {
+        "estado": "Error de lectura"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Error de lectura",
+      "texto": "El reintento corresponde a una consulta sin efectos de escritura.",
+      "resultado": "El reintento corresponde a una consulta sin efectos de escritura.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Empresas",
+      "tweaks": {
+        "estado": "Espera por cuota"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Espera por cuota",
+      "texto": "La aplicación usará la espera indicada por el servidor. El plazo de ejemplo es ficticio.",
+      "resultado": "La aplicación usará la espera indicada por el servidor. El plazo de ejemplo es ficticio.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-Miembros",
+      "tweaks": {
+        "estado": "Empresa no encontrada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Empresa no encontrada",
+      "texto": "Un identificador inexistente o de otra organización no revela datos.",
+      "resultado": "Un identificador inexistente o de otra organización no revela datos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "M-V2B-Integraciones",
+      "tweaks": {
+        "estado": "Integración de solo lectura"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Integración de solo lectura",
+      "texto": "La consulta autorizada no habilita creación, rotación ni baja.",
+      "resultado": "La consulta autorizada no habilita creación, rotación ni baja.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-V2B-Miembros",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "No se conserva una ficha privada en pantalla al perder el contexto de la organización.",
+      "resultado": "No se conserva una ficha privada en pantalla al perder el contexto de la organización.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Empresas"
+    }
+  ]
+}

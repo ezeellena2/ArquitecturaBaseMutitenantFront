@@ -1,0 +1,438 @@
+{
+  "v": 3,
+  "title": "V2B · Empresas y organizaciones",
+  "launch": {
+    "view": "canvas",
+    "page": "org"
+  },
+  "pages": [
+    {
+      "id": "org",
+      "name": "Organización · Empresas y miembros"
+    },
+    {
+      "id": "plat",
+      "name": "Plataforma · Organizaciones"
+    }
+  ],
+  "boards": {
+    "V2B-Empresas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Empresas · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 0
+    },
+    "V2B-CrearEmpresa.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Crear empresa · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 1080
+    },
+    "V2B-EditarEmpresa.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Editar empresa · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 2160
+    },
+    "V2B-Miembros.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "04 · Miembros · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 3240
+    },
+    "V2B-AgregarMiembro.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "05 · Agregar miembro · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 4320
+    },
+    "V2B-CambiarRoles.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "06 · Cambiar roles · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 5400
+    },
+    "V2B-Roles.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "07 · Roles de la empresa · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 6480
+    },
+    "V2B-Rol.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "08 · Editar rol de empresa · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 7560
+    },
+    "V2B-Organizaciones.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "09 · Organizaciones · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 0
+    },
+    "V2B-CrearOrganizacion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "10 · Crear organización · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 1080
+    },
+    "V2B-Historial.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "11 · Historial · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 2160
+    },
+    "V2B-Duenos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "12 · Dueños · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 3240
+    },
+    "V2B-Modulos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "13 · Módulos · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 4320
+    },
+    "V2B-Dominio.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "14 · Dominio verificado · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 5400
+    },
+    "V2B-Pagina.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "15 · Página pública · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 6480
+    },
+    "V2B-Integraciones.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "16 · Integraciones · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 7560
+    },
+    "M-V2B-Empresas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "01 · Empresas · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V2B-CrearEmpresa.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "02 · Crear empresa · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V2B-EditarEmpresa.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "03 · Editar empresa · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V2B-Miembros.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "04 · Miembros · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V2B-AgregarMiembro.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "05 · Agregar miembro · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 4320
+    },
+    "M-V2B-CambiarRoles.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "06 · Cambiar roles · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 5400
+    },
+    "M-V2B-Roles.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "07 · Roles de la empresa · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 6480
+    },
+    "M-V2B-Rol.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "08 · Editar rol de empresa · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 7560
+    },
+    "M-V2B-Organizaciones.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "09 · Organizaciones · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V2B-CrearOrganizacion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "10 · Crear organización · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V2B-Historial.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "11 · Historial · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V2B-Duenos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "12 · Dueños · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V2B-Modulos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "13 · Módulos · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 4320
+    },
+    "M-V2B-Dominio.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "14 · Dominio verificado · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 5400
+    },
+    "M-V2B-Pagina.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "15 · Página pública · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 6480
+    },
+    "M-V2B-Integraciones.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "16 · Integraciones · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 7560
+    }
+  },
+  "notes": {
+    "V2B-Empresas": {
+      "page": "org",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Empresas · Fuente Empresas y M-Empresas. Filtrá por estado o CUIT y abrí Delta S.A. La organización puede agrupar varias empresas. "
+    },
+    "V2B-CrearEmpresa": {
+      "page": "org",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Crear empresa · Fuente Empresas y M-Empresas. El nombre es obligatorio. La zona vacía hereda la de Grupo Delta. Quien crea queda como administrador. "
+    },
+    "V2B-EditarEmpresa": {
+      "page": "org",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Editar empresa · Fuente Empresa y M-Empresa. Revisá los datos fiscales y la zona de negocio sin tocar las asignaciones de miembros. "
+    },
+    "V2B-Miembros": {
+      "page": "org",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Miembros · Fuente Empresa y M-Empresa. Buscá a Tomás y abrí sus acciones. Identificá el estado de la membresía y las invitaciones. "
+    },
+    "V2B-AgregarMiembro": {
+      "page": "org",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Agregar miembro · Fuente Empresa y M-Empresa. Elegí una persona activa de la organización que todavía no pertenezca a esta empresa. "
+    },
+    "V2B-CambiarRoles": {
+      "page": "org",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Cambiar roles · Fuente Empresa y M-Empresa. Revisá el alcance de cada rol de Tomás Acosta. Solo se cambia su acceso a Delta S.A. "
+    },
+    "V2B-Roles": {
+      "page": "org",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Roles de la empresa · Fuente Empresa y M-Empresa. Revisá los roles propios de Delta S.A. y compará el número de usuarios y permisos. "
+    },
+    "V2B-Rol": {
+      "page": "org",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Editar rol de empresa · Fuente Empresa y M-Empresa. Reutilizá el editor de V2A con la empresa fija. Administrar miembros incluye Ver miembros. "
+    },
+    "V2B-Organizaciones": {
+      "page": "plat",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Organizaciones · Fuente Organizaciones y M-Organizaciones. Buscá por nombre, subdominio o contacto del dueño. Compará estados y origen de la solicitud. "
+    },
+    "V2B-CrearOrganizacion": {
+      "page": "plat",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Crear organización · Fuente Organizaciones y M-Organizaciones. Revisá la primera empresa, el correo de la persona invitada como dueña, la cultura y la zona. "
+    },
+    "V2B-Historial": {
+      "page": "plat",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Historial · Fuente Organizacion y M-Organizacion. Seguí los cambios de estado del más reciente al primero. El motivo se conserva dentro de Plataforma. "
+    },
+    "V2B-Duenos": {
+      "page": "plat",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Dueños · Fuente Organizacion y M-Organizacion. Contrastá el acceso activo con el de una organización cuyo primer dueño todavía no aceptó. "
+    },
+    "V2B-Modulos": {
+      "page": "plat",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Módulos · Fuente Organizacion y M-Organizacion. Revisá el origen y la vigencia. La acción de Plataforma no cambia contratos comerciales. "
+    },
+    "V2B-Dominio": {
+      "page": "plat",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Dominio verificado · Fuente Organizacion y M-Organizacion. Diferenciá el dominio verificado del pendiente. Un registro TXT de ejemplo nunca se consulta en DNS. En celular se tomó como referencia la ficha general."
+    },
+    "V2B-Pagina": {
+      "page": "plat",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Página pública · Fuente Organizacion y M-Organizacion. Revisá cuándo corresponde despublicar, permitir otra publicación o mantener el borrador. En celular se tomó como referencia la ficha general."
+    },
+    "V2B-Integraciones": {
+      "page": "plat",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Integraciones · Fuente Organizacion y M-Organizacion. La pestaña depende del módulo y de los permisos de Plataforma. Una credencial se administra a pedido. En celular se tomó como referencia la ficha general."
+    }
+  }
+}

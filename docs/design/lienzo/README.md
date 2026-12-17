@@ -192,7 +192,9 @@ La versión 156, del 3/11, redibuja la 22 con `generadores/formularios_22_biblio
 
 La versión 157, del 3/11, dibuja la 23 con `generadores/formularios_23_asistente_1004.py` y `generadores/formularios_23_chats_1004.py`: la pantalla «Asistente» de WhatsApp, como el editor de un formulario (elegido por el usuario), con Perfil, Conocimiento, Casos, Límites y Atención, un solo Guardar y «Probar» al costado; los casos en el chat de Clientes, con «Por qué respondió esto», «Necesita una persona», la ráfaga y el borrador; las preguntas sin respuesta; «Cuándo lo ofrece», la pestaña «Sugerencias» y «Armar desde un texto» en el formulario; el catálogo «Por aprobar»; lo que deja de pasar al dar de baja; de dónde vino una respuesta, y los máximos de Plataforma. Los chats, los audios, las sugerencias y el conocimiento siguen al front real de ArquitecturaBase.
 
-**V2A · decisión del 16/12/2026.** El usuario aprobó las [ocho parejas de accesos](../estudio/V2A-Accesos/README.md), incluidas las variantes de invitación y empresa. En Organización usar Usuarios y Roles. En Plataforma usar Cuentas, filtro de operadores, ficha y permisos por cuenta. Los originales siguen disponibles para comparar. V2B queda en revisión independiente.
+**V2A · decisión del 16/12/2026.** El usuario aprobó las [ocho parejas de accesos](../estudio/V2A-Accesos/README.md), incluidas las variantes de invitación y empresa. En Organización usar Usuarios y Roles. En Plataforma usar Cuentas, filtro de operadores, ficha y permisos por cuenta. Los originales siguen disponibles para comparar.
+
+**V2B · decisión del 16/12/2026.** Se aprobaron las [16 parejas de Empresas y Organizaciones](../estudio/V2B-Empresas/README.md) y sus 66 casos, en las cuatro marcas. Conservar las ocho fuentes anteriores como referencias. V2C sigue en revisión.
 
 **V1E · Biblioteca de diseño.** Consultá la [guía](../estudio/V1E-Sistema/guia.md) y [los casos de prueba](../estudio/V1E-Sistema/pruebas.md) junto con Criterio y las trece preguntas. Los recorridos de 36 pasos por dispositivo conectan cada capítulo con dos estados aplicados. Elegí el par de la tarea antes de adaptar una composición.
 

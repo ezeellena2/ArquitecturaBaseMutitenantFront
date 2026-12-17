@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2B · Miembros</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Miembros","Dar de baja la empresa","Empresa de baja","Empresa del administrador","Solo datos de empresa","Solo lectura de miembros","Miembro de baja","Invitación vencida","Reenviar invitación","Revocar invitación","Empresa no encontrada","Organización no disponible"],"default":"Miembros","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Miembros": "members",
+      "Dar de baja la empresa": "disable",
+      "Empresa de baja": "inactive",
+      "Empresa del administrador": "local",
+      "Solo datos de empresa": "basic",
+      "Solo lectura de miembros": "read",
+      "Miembro de baja": "restore",
+      "Invitación vencida": "expired",
+      "Reenviar invitación": "resend",
+      "Revocar invitación": "revoke",
+      "Empresa no encontrada": "notfound",
+      "Organización no disponible": "unavailable"
+    }
+    return {inicio: casos[this.props.estado] ?? "members"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>
