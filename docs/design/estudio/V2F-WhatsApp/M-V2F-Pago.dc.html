@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2F · Medio de pago y consumo</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Medio de pago y consumo","Cupo agotado","Comprobando el pago","Sigue faltando el pago","Pago verificado"],"default":"Medio de pago y consumo","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Medio de pago y consumo": "payment",
+      "Cupo agotado": "limit",
+      "Comprobando el pago": "check",
+      "Sigue faltando el pago": "missing",
+      "Pago verificado": "okPay"
+    }
+    return {inicio: casos[this.props.estado] ?? "payment"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

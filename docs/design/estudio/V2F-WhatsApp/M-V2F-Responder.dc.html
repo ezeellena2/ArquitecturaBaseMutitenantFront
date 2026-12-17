@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2F · Responder y dejar notas</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Responder y dejar notas","Nota interna","Nota guardada","Mensaje entregado","Mensaje vacío","Archivo recibido","Contenido vencido","Número desconectado"],"default":"Responder y dejar notas","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Responder y dejar notas": "reply",
+      "Nota interna": "note",
+      "Nota guardada": "noted",
+      "Mensaje entregado": "sent",
+      "Mensaje vacío": "blank",
+      "Archivo recibido": "attachment",
+      "Contenido vencido": "expired",
+      "Número desconectado": "readOnly"
+    }
+    return {inicio: casos[this.props.estado] ?? "reply"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2F · Opciones del menú</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Opciones del menú","Responder un texto","Editar opción","Quitar opción","Cambiar de acción","Sin equipos","Menú completo","Versión anterior"],"default":"Opciones del menú","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Opciones del menú": "option",
+      "Responder un texto": "text",
+      "Editar opción": "editOption",
+      "Quitar opción": "remove",
+      "Cambiar de acción": "changeAction",
+      "Sin equipos": "noTeams",
+      "Menú completo": "full",
+      "Versión anterior": "botConflict"
+    }
+    return {inicio: casos[this.props.estado] ?? "option"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

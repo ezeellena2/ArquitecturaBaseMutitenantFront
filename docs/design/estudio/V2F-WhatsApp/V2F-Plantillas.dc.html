@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2F · Plantillas para consultas</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Plantillas para consultas","Sin plantillas","Búsqueda sin resultados","Cargando plantillas","Error al leer plantillas","Sin acceso a plantillas","Vista de una plantilla"],"default":"Plantillas para consultas","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Plantillas para consultas": "templates",
+      "Sin plantillas": "tplEmpty",
+      "Búsqueda sin resultados": "tplNoMatch",
+      "Cargando plantillas": "tplLoading",
+      "Error al leer plantillas": "tplError",
+      "Sin acceso a plantillas": "tplDeny",
+      "Vista de una plantilla": "view"
+    }
+    return {inicio: casos[this.props.estado] ?? "templates"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

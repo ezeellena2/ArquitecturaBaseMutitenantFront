@@ -1,0 +1,854 @@
+{
+  "v": 3,
+  "title": "V2F · WhatsApp de Plataforma",
+  "launch": {
+    "view": "canvas",
+    "page": "org"
+  },
+  "pages": [
+    {
+      "id": "org",
+      "name": "Consultas y número"
+    },
+    {
+      "id": "plat",
+      "name": "Bot, equipos y plantillas"
+    }
+  ],
+  "boards": {
+    "V2F-Consultas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Consultas · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 0
+    },
+    "V2F-Filtros.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Filtros de consultas · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 1080
+    },
+    "V2F-Tomar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Tomar una consulta · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 2160
+    },
+    "V2F-Responder.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "04 · Responder y dejar notas · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 3240
+    },
+    "V2F-Acciones.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "05 · Acciones del chat · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 4320
+    },
+    "V2F-Pasar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "06 · Pasar una consulta · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 5400
+    },
+    "V2F-Ventana.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "07 · Ventana cerrada · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 6480
+    },
+    "V2F-Entrega.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "08 · Envío sin confirmar · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 7560
+    },
+    "V2F-Numero.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "09 · Número de Plataforma · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 8640
+    },
+    "V2F-Atencion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "10 · Atención de consultas · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 9720
+    },
+    "V2F-Pago.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "11 · Medio de pago y consumo · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 10800
+    },
+    "V2F-Reconectar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "12 · Reconectar el número · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 11880
+    },
+    "V2F-PrimerNumero.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "13 · Primer número · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 12960
+    },
+    "V2F-Meta.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "14 · Conectar con Meta · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 14040
+    },
+    "V2F-Reemplazar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "15 · Reemplazar el número · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 15120
+    },
+    "V2F-Conexion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "16 · Resultado de conexión · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 16200
+    },
+    "V2F-Bot.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "17 · Bot de Plataforma · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 0
+    },
+    "V2F-Horarios.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "18 · Bienvenida y horarios · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 1080
+    },
+    "V2F-Opcion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "19 · Opciones del menú · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 2160
+    },
+    "V2F-Recorrido.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "20 · Recorrido del bot · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 3240
+    },
+    "V2F-Equipos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "21 · Equipos · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 4320
+    },
+    "V2F-CrearEquipo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "22 · Crear equipo · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 5400
+    },
+    "V2F-EditarEquipo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "23 · Editar equipo · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 6480
+    },
+    "V2F-BorrarEquipo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "24 · Borrar equipo · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 7560
+    },
+    "V2F-Plantillas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "25 · Plantillas para consultas · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 8640
+    },
+    "V2F-CrearPlantilla.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "26 · Nueva plantilla · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 9720
+    },
+    "V2F-Variables.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "27 · Variables y vista previa · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 10800
+    },
+    "V2F-EnRevision.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "28 · Revisión de Meta · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 11880
+    },
+    "V2F-Rechazo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "29 · Plantilla rechazada · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 12960
+    },
+    "V2F-BorrarPlantilla.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "30 · Eliminar plantilla · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 14040
+    },
+    "V2F-Sistema.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "31 · Plantillas del sistema · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 15120
+    },
+    "V2F-Detalle.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "32 · Detalle del sistema · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 16200
+    },
+    "M-V2F-Consultas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "01 · Consultas · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V2F-Filtros.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "02 · Filtros de consultas · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V2F-Tomar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "03 · Tomar una consulta · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V2F-Responder.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "04 · Responder y dejar notas · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V2F-Acciones.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "05 · Acciones del chat · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 4320
+    },
+    "M-V2F-Pasar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "06 · Pasar una consulta · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 5400
+    },
+    "M-V2F-Ventana.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "07 · Ventana cerrada · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 6480
+    },
+    "M-V2F-Entrega.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "08 · Envío sin confirmar · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 7560
+    },
+    "M-V2F-Numero.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "09 · Número de Plataforma · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 8640
+    },
+    "M-V2F-Atencion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "10 · Atención de consultas · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 9720
+    },
+    "M-V2F-Pago.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "11 · Medio de pago y consumo · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 10800
+    },
+    "M-V2F-Reconectar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "12 · Reconectar el número · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 11880
+    },
+    "M-V2F-PrimerNumero.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "13 · Primer número · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 12960
+    },
+    "M-V2F-Meta.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "14 · Conectar con Meta · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 14040
+    },
+    "M-V2F-Reemplazar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "15 · Reemplazar el número · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 15120
+    },
+    "M-V2F-Conexion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "16 · Resultado de conexión · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 16200
+    },
+    "M-V2F-Bot.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "17 · Bot de Plataforma · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V2F-Horarios.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "18 · Bienvenida y horarios · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V2F-Opcion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "19 · Opciones del menú · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V2F-Recorrido.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "20 · Recorrido del bot · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V2F-Equipos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "21 · Equipos · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 4320
+    },
+    "M-V2F-CrearEquipo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "22 · Crear equipo · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 5400
+    },
+    "M-V2F-EditarEquipo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "23 · Editar equipo · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 6480
+    },
+    "M-V2F-BorrarEquipo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "24 · Borrar equipo · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 7560
+    },
+    "M-V2F-Plantillas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "25 · Plantillas para consultas · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 8640
+    },
+    "M-V2F-CrearPlantilla.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "26 · Nueva plantilla · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 9720
+    },
+    "M-V2F-Variables.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "27 · Variables y vista previa · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 10800
+    },
+    "M-V2F-EnRevision.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "28 · Revisión de Meta · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 11880
+    },
+    "M-V2F-Rechazo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "29 · Plantilla rechazada · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 12960
+    },
+    "M-V2F-BorrarPlantilla.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "30 · Eliminar plantilla · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 14040
+    },
+    "M-V2F-Sistema.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "31 · Plantillas del sistema · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 15120
+    },
+    "M-V2F-Detalle.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "32 · Detalle del sistema · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 16200
+    }
+  },
+  "notes": {
+    "V2F-Consultas": {
+      "page": "org",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Consultas · Fuente Plat-WA-Chats. Buscá por nombre o número. En escritorio se ven lista y conversación. En celular se abre primero la lista."
+    },
+    "V2F-Filtros": {
+      "page": "org",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Filtros de consultas · Fuente Plat-WA-Chats. Combiná equipo y estado. Al volver del chat se mantienen los filtros y el total de la bandeja."
+    },
+    "V2F-Tomar": {
+      "page": "org",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Tomar una consulta · Fuente Plat-WA-Chats. Una consulta sin tomar se puede tomar o responder. Si otra persona se adelanta, el mensaje propio no sale."
+    },
+    "V2F-Responder": {
+      "page": "org",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Responder y dejar notas · Fuente Plat-WA-Chats. Compará la respuesta a Lucía con la nota interna. La nota solo queda en el equipo."
+    },
+    "V2F-Acciones": {
+      "page": "org",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Acciones del chat · Fuente Plat-WA-Chats. Ver la cuenta exige una cuenta vinculada y permiso de lectura. No hay bandejas de Organización ni acciones del Asistente."
+    },
+    "V2F-Pasar": {
+      "page": "org",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Pasar una consulta · Fuente Plat-WA-Chats. Enviar a un equipo la deja sin tomar. Pasarla a un operador activo y autorizado se la asigna."
+    },
+    "V2F-Ventana": {
+      "page": "org",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Ventana cerrada · Fuente Plat-WA-Chats. Al pasar 24 horas se bloquea el texto libre. Continuá con una plantilla aprobada y revisá los datos."
+    },
+    "V2F-Entrega": {
+      "page": "org",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Envío sin confirmar · Fuente Plat-WA-Chats. Revisá la entrega de un mensaje pendiente. Marcarlo como revisado no lo vuelve a enviar ni acredita entrega."
+    },
+    "V2F-Numero": {
+      "page": "org",
+      "x": 0,
+      "y": 9560,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Número de Plataforma · Fuente Plat-WA-Numero. Un único número para códigos, invitaciones y avisos. Conectar otro lo reemplaza. No hay acción de desconexión."
+    },
+    "V2F-Atencion": {
+      "page": "org",
+      "x": 0,
+      "y": 10640,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Atención de consultas · Fuente Plat-WA-Numero. Compará la atención habilitada y deshabilitada. El ingreso y los avisos del sistema se mantienen."
+    },
+    "V2F-Pago": {
+      "page": "org",
+      "x": 0,
+      "y": 11720,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Medio de pago y consumo · Fuente Plat-WA-Numero. Diferenciá los mensajes de servicio dentro del cupo de los códigos y avisos que requieren medio de pago."
+    },
+    "V2F-Reconectar": {
+      "page": "org",
+      "x": 0,
+      "y": 12800,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Reconectar el número · Fuente Plat-WA-Numero. La reconexión del mismo número mantiene su identidad. Una restricción de Meta requiere otro tratamiento."
+    },
+    "V2F-PrimerNumero": {
+      "page": "org",
+      "x": 0,
+      "y": 13880,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Primer número · Fuente Plat-WA-Numero. Verificá disponibilidad del alta integrada y la salida si la conexión no está configurada."
+    },
+    "V2F-Meta": {
+      "page": "org",
+      "x": 0,
+      "y": 14960,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Conectar con Meta · Fuente Plat-WA-Alta. Ventana externa representada localmente. No ingreses credenciales. Compará cancelación, vencimiento y conectando."
+    },
+    "V2F-Reemplazar": {
+      "page": "org",
+      "x": 0,
+      "y": 16040,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Reemplazar el número · Fuente Plat-WA-Numero. Revisá qué número se reemplaza antes de continuar. La conexión anterior se conserva si se cancela. Se aprobó la confirmación del reemplazo."
+    },
+    "V2F-Conexion": {
+      "page": "org",
+      "x": 0,
+      "y": 17120,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Resultado de conexión · Fuente Plat-WA-Alta. Solo se cambia la ficha cuando hay resultado confirmado. Revisá errores y número o cuenta de Meta ya vinculados."
+    },
+    "V2F-Bot": {
+      "page": "plat",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Bot de Plataforma · Fuente Plat-WA-Bot. La bienvenida y el mensaje fuera de horario siempre existen. El primer lugar del menú pertenece al ingreso."
+    },
+    "V2F-Horarios": {
+      "page": "plat",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Bienvenida y horarios · Fuente Plat-WA-Bot. Revisá zona, días, horarios de atención y mensaje alternativo. Abrí un día para editar su tramo."
+    },
+    "V2F-Opcion": {
+      "page": "plat",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Opciones del menú · Fuente Plat-WA-Bot. Cada opción puede pasar a un equipo o responder un texto. La opción de ingreso es fija y ocupa un lugar."
+    },
+    "V2F-Recorrido": {
+      "page": "plat",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Recorrido del bot · Fuente Plat-WA-Bot-Recorrido. Contrastá una cuenta activa, un operador y una persona sin registrar según el país y la política de registro."
+    },
+    "V2F-Equipos": {
+      "page": "plat",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Equipos · Fuente Plat-WA-Equipos. Los equipos agrupan operadores y distribuyen consultas. No conceden permisos para leer la bandeja."
+    },
+    "V2F-CrearEquipo": {
+      "page": "plat",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Crear equipo · Fuente Plat-WA-Equipos. Elegí operadores activos y configurá el aviso por correo cuando nadie toma la consulta."
+    },
+    "V2F-EditarEquipo": {
+      "page": "plat",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Editar equipo · Fuente Plat-WA-Equipos. Validá nombre único, integrantes, aviso y concurrencia. Un equipo de Plataforma no usa roles de empresa."
+    },
+    "V2F-BorrarEquipo": {
+      "page": "plat",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Borrar equipo · Fuente Plat-WA-Equipos. Confirmá el efecto sobre el bot y las conversaciones. Los chats quedan sin equipo y mantienen su historia."
+    },
+    "V2F-Plantillas": {
+      "page": "plat",
+      "x": 0,
+      "y": 9560,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Plantillas para consultas · Fuente Plat-WA-Plantillas. Separá las plantillas de Utilidad de las plantillas del sistema. Buscá por nombre y compará el estado en Meta."
+    },
+    "V2F-CrearPlantilla": {
+      "page": "plat",
+      "x": 0,
+      "y": 10640,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Nueva plantilla · Fuente Plat-WA-Plantillas. Escribí el nombre y el cuerpo en el idioma elegido. En Plataforma solo se crea una plantilla de Utilidad."
+    },
+    "V2F-Variables": {
+      "page": "plat",
+      "x": 0,
+      "y": 11720,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Variables y vista previa · Fuente Plat-WA-Plantillas. Cada variable requiere nombre y ejemplo. Compará el texto de origen con la vista previa antes de mandarlo. Se aprobó la vista previa con ejemplos."
+    },
+    "V2F-EnRevision": {
+      "page": "plat",
+      "x": 0,
+      "y": 12800,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Revisión de Meta · Fuente Plat-WA-Plantillas. La recepción de una plantilla para revisión no implica aprobación. El listado muestra el último estado conocido."
+    },
+    "V2F-Rechazo": {
+      "page": "plat",
+      "x": 0,
+      "y": 13880,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Plantilla rechazada · Fuente Plat-WA-Plantillas. Consultá el motivo, duplicá y corregí. Conservá la plantilla original hasta obtener una nueva decisión."
+    },
+    "V2F-BorrarPlantilla": {
+      "page": "plat",
+      "x": 0,
+      "y": 14960,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Eliminar plantilla · Fuente Plat-WA-Plantillas. Revisá la plantilla elegida. Si el borrado no se confirma, conservar el estado pendiente sin repetirlo."
+    },
+    "V2F-Sistema": {
+      "page": "plat",
+      "x": 0,
+      "y": 16040,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Plantillas del sistema · Fuente Plat-WA-Plantillas. Inventario protegido de mensajes del núcleo. Navegación por páginas, idioma y estado. Sin altas ni borrado."
+    },
+    "V2F-Detalle": {
+      "page": "plat",
+      "x": 0,
+      "y": 17120,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Detalle del sistema · Fuente Plat-WA-Plantillas. Vista de consulta con ejemplo enmascarado. Sin acciones de edición, duplicación, envío ni borrado. Se aprobó el detalle protegido por idioma."
+    }
+  }
+}

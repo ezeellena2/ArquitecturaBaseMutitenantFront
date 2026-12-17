@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2F · Ventana cerrada</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Ventana cerrada","Elegir plantilla","Vista previa y costo","Sin plantillas aprobadas","Tarifa no disponible","Dato obligatorio","Envío solicitado","Sin medio de pago"],"default":"Ventana cerrada","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Ventana cerrada": "closed",
+      "Elegir plantilla": "choose",
+      "Vista previa y costo": "preview",
+      "Sin plantillas aprobadas": "noTemplate",
+      "Tarifa no disponible": "noRate",
+      "Dato obligatorio": "badData",
+      "Envío solicitado": "paid",
+      "Sin medio de pago": "noFunds"
+    }
+    return {inicio: casos[this.props.estado] ?? "closed"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

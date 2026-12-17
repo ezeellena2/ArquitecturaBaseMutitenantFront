@@ -1,0 +1,2144 @@
+{
+  "id": "v2f-telefono",
+  "titulo": "V2F · WhatsApp de Plataforma · Celular",
+  "orden": 731,
+  "resumen": "Treinta y dos vistas aprobadas y 146 situaciones de Plataforma. Datos ficticios y acciones simuladas.",
+  "pasos": [
+    {
+      "tablero": "M-V2F-Consultas",
+      "tweaks": {
+        "estado": "Consultas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Consultas",
+      "texto": "Buscá por nombre o número. En escritorio se ven lista y conversación. En celular se abre primero la lista.",
+      "resultado": "Buscá por nombre o número. En escritorio se ven lista y conversación. En celular se abre primero la lista.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Filtros",
+      "tweaks": {
+        "estado": "Filtros de consultas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Filtros de consultas",
+      "texto": "Combiná equipo y estado. Al volver del chat se mantienen los filtros y el total de la bandeja.",
+      "resultado": "Combiná equipo y estado. Al volver del chat se mantienen los filtros y el total de la bandeja.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Tomar",
+      "tweaks": {
+        "estado": "Tomar una consulta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Tomar una consulta",
+      "texto": "Una consulta sin tomar se puede tomar o responder. Si otra persona se adelanta, el mensaje propio no sale.",
+      "resultado": "Una consulta sin tomar se puede tomar o responder. Si otra persona se adelanta, el mensaje propio no sale.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Responder",
+      "tweaks": {
+        "estado": "Responder y dejar notas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Responder y dejar notas",
+      "texto": "Compará la respuesta a Lucía con la nota interna. La nota solo queda en el equipo.",
+      "resultado": "Compará la respuesta a Lucía con la nota interna. La nota solo queda en el equipo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Acciones",
+      "tweaks": {
+        "estado": "Acciones del chat"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Acciones del chat",
+      "texto": "Ver la cuenta exige una cuenta vinculada y permiso de lectura. No hay bandejas de Organización ni acciones del Asistente.",
+      "resultado": "Ver la cuenta exige una cuenta vinculada y permiso de lectura. No hay bandejas de Organización ni acciones del Asistente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Pasar",
+      "tweaks": {
+        "estado": "Pasar una consulta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pasar una consulta",
+      "texto": "Enviar a un equipo la deja sin tomar. Pasarla a un operador activo y autorizado se la asigna.",
+      "resultado": "Enviar a un equipo la deja sin tomar. Pasarla a un operador activo y autorizado se la asigna.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Ventana",
+      "tweaks": {
+        "estado": "Ventana cerrada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ventana cerrada",
+      "texto": "Al pasar 24 horas se bloquea el texto libre. Continuá con una plantilla aprobada y revisá los datos.",
+      "resultado": "Al pasar 24 horas se bloquea el texto libre. Continuá con una plantilla aprobada y revisá los datos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Entrega",
+      "tweaks": {
+        "estado": "Envío sin confirmar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Envío sin confirmar",
+      "texto": "Revisá la entrega de un mensaje pendiente. Marcarlo como revisado no lo vuelve a enviar ni acredita entrega.",
+      "resultado": "Revisá la entrega de un mensaje pendiente. Marcarlo como revisado no lo vuelve a enviar ni acredita entrega.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Numero",
+      "tweaks": {
+        "estado": "Número de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Número de Plataforma",
+      "texto": "Un único número para códigos, invitaciones y avisos. Conectar otro lo reemplaza. No hay acción de desconexión.",
+      "resultado": "Un único número para códigos, invitaciones y avisos. Conectar otro lo reemplaza. No hay acción de desconexión.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Atencion",
+      "tweaks": {
+        "estado": "Atención de consultas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Atención de consultas",
+      "texto": "Compará la atención habilitada y deshabilitada. El ingreso y los avisos del sistema se mantienen.",
+      "resultado": "Compará la atención habilitada y deshabilitada. El ingreso y los avisos del sistema se mantienen.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Pago",
+      "tweaks": {
+        "estado": "Medio de pago y consumo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Medio de pago y consumo",
+      "texto": "Diferenciá los mensajes de servicio dentro del cupo de los códigos y avisos que requieren medio de pago.",
+      "resultado": "Diferenciá los mensajes de servicio dentro del cupo de los códigos y avisos que requieren medio de pago.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Reconectar",
+      "tweaks": {
+        "estado": "Reconectar el número"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Reconectar el número",
+      "texto": "La reconexión del mismo número mantiene su identidad. Una restricción de Meta requiere otro tratamiento.",
+      "resultado": "La reconexión del mismo número mantiene su identidad. Una restricción de Meta requiere otro tratamiento.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-PrimerNumero",
+      "tweaks": {
+        "estado": "Primer número"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Primer número",
+      "texto": "Verificá disponibilidad del alta integrada y la salida si la conexión no está configurada.",
+      "resultado": "Verificá disponibilidad del alta integrada y la salida si la conexión no está configurada.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Meta",
+      "tweaks": {
+        "estado": "Conectar con Meta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Conectar con Meta",
+      "texto": "Ventana externa representada localmente. No ingreses credenciales. Compará cancelación, vencimiento y conectando.",
+      "resultado": "Ventana externa representada localmente. No ingreses credenciales. Compará cancelación, vencimiento y conectando.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Reemplazar",
+      "tweaks": {
+        "estado": "Reemplazar el número"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Reemplazar el número",
+      "texto": "Revisá qué número se reemplaza antes de continuar. La conexión anterior se conserva si se cancela.",
+      "resultado": "Revisá qué número se reemplaza antes de continuar. La conexión anterior se conserva si se cancela.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Conexion",
+      "tweaks": {
+        "estado": "Resultado de conexión"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Resultado de conexión",
+      "texto": "Solo se cambia la ficha cuando hay resultado confirmado. Revisá errores y número o cuenta de Meta ya vinculados.",
+      "resultado": "Solo se cambia la ficha cuando hay resultado confirmado. Revisá errores y número o cuenta de Meta ya vinculados.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Bot",
+      "tweaks": {
+        "estado": "Bot de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Bot de Plataforma",
+      "texto": "La bienvenida y el mensaje fuera de horario siempre existen. El primer lugar del menú pertenece al ingreso.",
+      "resultado": "La bienvenida y el mensaje fuera de horario siempre existen. El primer lugar del menú pertenece al ingreso.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Horarios",
+      "tweaks": {
+        "estado": "Bienvenida y horarios"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Bienvenida y horarios",
+      "texto": "Revisá zona, días, horarios de atención y mensaje alternativo. Abrí un día para editar su tramo.",
+      "resultado": "Revisá zona, días, horarios de atención y mensaje alternativo. Abrí un día para editar su tramo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Opcion",
+      "tweaks": {
+        "estado": "Opciones del menú"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Opciones del menú",
+      "texto": "Cada opción puede pasar a un equipo o responder un texto. La opción de ingreso es fija y ocupa un lugar.",
+      "resultado": "Cada opción puede pasar a un equipo o responder un texto. La opción de ingreso es fija y ocupa un lugar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Recorrido",
+      "tweaks": {
+        "estado": "Recorrido del bot"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Recorrido del bot",
+      "texto": "Contrastá una cuenta activa, un operador y una persona sin registrar según el país y la política de registro.",
+      "resultado": "Contrastá una cuenta activa, un operador y una persona sin registrar según el país y la política de registro.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Equipos",
+      "tweaks": {
+        "estado": "Equipos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Equipos",
+      "texto": "Los equipos agrupan operadores y distribuyen consultas. No conceden permisos para leer la bandeja.",
+      "resultado": "Los equipos agrupan operadores y distribuyen consultas. No conceden permisos para leer la bandeja.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-V2F-CrearEquipo",
+      "tweaks": {
+        "estado": "Crear equipo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Crear equipo",
+      "texto": "Elegí operadores activos y configurá el aviso por correo cuando nadie toma la consulta.",
+      "resultado": "Elegí operadores activos y configurá el aviso por correo cuando nadie toma la consulta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-V2F-EditarEquipo",
+      "tweaks": {
+        "estado": "Editar equipo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Editar equipo",
+      "texto": "Validá nombre único, integrantes, aviso y concurrencia. Un equipo de Plataforma no usa roles de empresa.",
+      "resultado": "Validá nombre único, integrantes, aviso y concurrencia. Un equipo de Plataforma no usa roles de empresa.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-V2F-BorrarEquipo",
+      "tweaks": {
+        "estado": "Borrar equipo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Borrar equipo",
+      "texto": "Confirmá el efecto sobre el bot y las conversaciones. Los chats quedan sin equipo y mantienen su historia.",
+      "resultado": "Confirmá el efecto sobre el bot y las conversaciones. Los chats quedan sin equipo y mantienen su historia.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-V2F-Plantillas",
+      "tweaks": {
+        "estado": "Plantillas para consultas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Plantillas para consultas",
+      "texto": "Separá las plantillas de Utilidad de las plantillas del sistema. Buscá por nombre y compará el estado en Meta.",
+      "resultado": "Separá las plantillas de Utilidad de las plantillas del sistema. Buscá por nombre y compará el estado en Meta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-CrearPlantilla",
+      "tweaks": {
+        "estado": "Nueva plantilla"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nueva plantilla",
+      "texto": "Escribí el nombre y el cuerpo en el idioma elegido. En Plataforma solo se crea una plantilla de Utilidad.",
+      "resultado": "Escribí el nombre y el cuerpo en el idioma elegido. En Plataforma solo se crea una plantilla de Utilidad.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-Variables",
+      "tweaks": {
+        "estado": "Variables y vista previa"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Variables y vista previa",
+      "texto": "Cada variable requiere nombre y ejemplo. Compará el texto de origen con la vista previa antes de mandarlo.",
+      "resultado": "Cada variable requiere nombre y ejemplo. Compará el texto de origen con la vista previa antes de mandarlo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-EnRevision",
+      "tweaks": {
+        "estado": "Revisión de Meta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Revisión de Meta",
+      "texto": "La recepción de una plantilla para revisión no implica aprobación. El listado muestra el último estado conocido.",
+      "resultado": "La recepción de una plantilla para revisión no implica aprobación. El listado muestra el último estado conocido.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-Rechazo",
+      "tweaks": {
+        "estado": "Plantilla rechazada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Plantilla rechazada",
+      "texto": "Consultá el motivo, duplicá y corregí. Conservá la plantilla original hasta obtener una nueva decisión.",
+      "resultado": "Consultá el motivo, duplicá y corregí. Conservá la plantilla original hasta obtener una nueva decisión.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-BorrarPlantilla",
+      "tweaks": {
+        "estado": "Eliminar plantilla"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Eliminar plantilla",
+      "texto": "Revisá la plantilla elegida. Si el borrado no se confirma, conservar el estado pendiente sin repetirlo.",
+      "resultado": "Revisá la plantilla elegida. Si el borrado no se confirma, conservar el estado pendiente sin repetirlo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-Sistema",
+      "tweaks": {
+        "estado": "Plantillas del sistema"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Plantillas del sistema",
+      "texto": "Inventario protegido de mensajes del núcleo. Navegación por páginas, idioma y estado. Sin altas ni borrado.",
+      "resultado": "Inventario protegido de mensajes del núcleo. Navegación por páginas, idioma y estado. Sin altas ni borrado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-Detalle",
+      "tweaks": {
+        "estado": "Detalle del sistema"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Detalle del sistema",
+      "texto": "Vista de consulta con ejemplo enmascarado. Sin acciones de edición, duplicación, envío ni borrado.",
+      "resultado": "Vista de consulta con ejemplo enmascarado. Sin acciones de edición, duplicación, envío ni borrado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-Consultas",
+      "tweaks": {
+        "estado": "Cargando consultas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cargando consultas",
+      "texto": "Cargando consultas · Buscá por nombre o número. En escritorio se ven lista y conversación. En celular se abre primero la lista.",
+      "resultado": "Cargando consultas · Buscá por nombre o número. En escritorio se ven lista y conversación. En celular se abre primero la lista.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Consultas",
+      "tweaks": {
+        "estado": "Sin consultas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin consultas",
+      "texto": "Sin consultas · Buscá por nombre o número. En escritorio se ven lista y conversación. En celular se abre primero la lista.",
+      "resultado": "Sin consultas · Buscá por nombre o número. En escritorio se ven lista y conversación. En celular se abre primero la lista.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Consultas",
+      "tweaks": {
+        "estado": "Error de lectura"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Error de lectura",
+      "texto": "Error de lectura · Buscá por nombre o número. En escritorio se ven lista y conversación. En celular se abre primero la lista.",
+      "resultado": "Error de lectura · Buscá por nombre o número. En escritorio se ven lista y conversación. En celular se abre primero la lista.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Consultas",
+      "tweaks": {
+        "estado": "Sin permiso de atención"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin permiso de atención",
+      "texto": "Retirar también el historial y los vínculos a conversaciones.",
+      "resultado": "Retirar también el historial y los vínculos a conversaciones.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Consultas",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Límite de solicitudes",
+      "texto": "Límite de solicitudes · Buscá por nombre o número. En escritorio se ven lista y conversación. En celular se abre primero la lista.",
+      "resultado": "Límite de solicitudes · Buscá por nombre o número. En escritorio se ven lista y conversación. En celular se abre primero la lista.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Consultas",
+      "tweaks": {
+        "estado": "Nombre largo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nombre largo",
+      "texto": "Nombre largo · Buscá por nombre o número. En escritorio se ven lista y conversación. En celular se abre primero la lista.",
+      "resultado": "Nombre largo · Buscá por nombre o número. En escritorio se ven lista y conversación. En celular se abre primero la lista.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Filtros",
+      "tweaks": {
+        "estado": "Solo sin tomar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Solo sin tomar",
+      "texto": "Solo sin tomar · Combiná equipo y estado. Al volver del chat se mantienen los filtros y el total de la bandeja.",
+      "resultado": "Solo sin tomar · Combiná equipo y estado. Al volver del chat se mantienen los filtros y el total de la bandeja.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Filtros",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin coincidencias",
+      "texto": "Sin coincidencias · Combiná equipo y estado. Al volver del chat se mantienen los filtros y el total de la bandeja.",
+      "resultado": "Sin coincidencias · Combiná equipo y estado. Al volver del chat se mantienen los filtros y el total de la bandeja.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Filtros",
+      "tweaks": {
+        "estado": "Equipo de soporte"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Equipo de soporte",
+      "texto": "Equipo de soporte · Combiná equipo y estado. Al volver del chat se mantienen los filtros y el total de la bandeja.",
+      "resultado": "Equipo de soporte · Combiná equipo y estado. Al volver del chat se mantienen los filtros y el total de la bandeja.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Filtros",
+      "tweaks": {
+        "estado": "Sin leer"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin leer",
+      "texto": "El indicador de lectura no es un filtro adicional del servidor.",
+      "resultado": "El indicador de lectura no es un filtro adicional del servidor.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Tomar",
+      "tweaks": {
+        "estado": "Tomando la consulta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Tomando la consulta",
+      "texto": "Tomando la consulta · Una consulta sin tomar se puede tomar o responder. Si otra persona se adelanta, el mensaje propio no sale.",
+      "resultado": "Tomando la consulta · Una consulta sin tomar se puede tomar o responder. Si otra persona se adelanta, el mensaje propio no sale.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Tomar",
+      "tweaks": {
+        "estado": "Otra persona la tomó"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Otra persona la tomó",
+      "texto": "Otra persona la tomó · Una consulta sin tomar se puede tomar o responder. Si otra persona se adelanta, el mensaje propio no sale.",
+      "resultado": "Otra persona la tomó · Una consulta sin tomar se puede tomar o responder. Si otra persona se adelanta, el mensaje propio no sale.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Tomar",
+      "tweaks": {
+        "estado": "Conversación no disponible"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Conversación no disponible",
+      "texto": "Conversación no disponible · Una consulta sin tomar se puede tomar o responder. Si otra persona se adelanta, el mensaje propio no sale.",
+      "resultado": "Conversación no disponible · Una consulta sin tomar se puede tomar o responder. Si otra persona se adelanta, el mensaje propio no sale.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Tomar",
+      "tweaks": {
+        "estado": "Error al cargar el historial"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Error al cargar el historial",
+      "texto": "Error al cargar el historial · Una consulta sin tomar se puede tomar o responder. Si otra persona se adelanta, el mensaje propio no sale.",
+      "resultado": "Error al cargar el historial · Una consulta sin tomar se puede tomar o responder. Si otra persona se adelanta, el mensaje propio no sale.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Responder",
+      "tweaks": {
+        "estado": "Nota interna"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nota interna",
+      "texto": "Nota interna · Compará la respuesta a Lucía con la nota interna. La nota solo queda en el equipo.",
+      "resultado": "Nota interna · Compará la respuesta a Lucía con la nota interna. La nota solo queda en el equipo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Responder",
+      "tweaks": {
+        "estado": "Nota guardada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nota guardada",
+      "texto": "Nota guardada · Compará la respuesta a Lucía con la nota interna. La nota solo queda en el equipo.",
+      "resultado": "Nota guardada · Compará la respuesta a Lucía con la nota interna. La nota solo queda en el equipo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Responder",
+      "tweaks": {
+        "estado": "Mensaje entregado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Mensaje entregado",
+      "texto": "Mensaje entregado · Compará la respuesta a Lucía con la nota interna. La nota solo queda en el equipo.",
+      "resultado": "Mensaje entregado · Compará la respuesta a Lucía con la nota interna. La nota solo queda en el equipo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Responder",
+      "tweaks": {
+        "estado": "Mensaje vacío"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Mensaje vacío",
+      "texto": "Mensaje vacío · Compará la respuesta a Lucía con la nota interna. La nota solo queda en el equipo.",
+      "resultado": "Mensaje vacío · Compará la respuesta a Lucía con la nota interna. La nota solo queda en el equipo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Responder",
+      "tweaks": {
+        "estado": "Archivo recibido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Archivo recibido",
+      "texto": "Archivo recibido · Compará la respuesta a Lucía con la nota interna. La nota solo queda en el equipo.",
+      "resultado": "Archivo recibido · Compará la respuesta a Lucía con la nota interna. La nota solo queda en el equipo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Responder",
+      "tweaks": {
+        "estado": "Contenido vencido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Contenido vencido",
+      "texto": "Conservar el hecho del mensaje sin revelar su contenido vencido.",
+      "resultado": "Conservar el hecho del mensaje sin revelar su contenido vencido.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Responder",
+      "tweaks": {
+        "estado": "Número desconectado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Número desconectado",
+      "texto": "Número desconectado · Compará la respuesta a Lucía con la nota interna. La nota solo queda en el equipo.",
+      "resultado": "Número desconectado · Compará la respuesta a Lucía con la nota interna. La nota solo queda en el equipo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Acciones",
+      "tweaks": {
+        "estado": "Sin vínculo de cuenta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin vínculo de cuenta",
+      "texto": "Un teléfono sin cuenta vinculada no ofrece el acceso a Cuentas.",
+      "resultado": "Un teléfono sin cuenta vinculada no ofrece el acceso a Cuentas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Acciones",
+      "tweaks": {
+        "estado": "Sin lectura de cuentas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin lectura de cuentas",
+      "texto": "La cuenta está vinculada pero el operador no puede consultar su ficha.",
+      "resultado": "La cuenta está vinculada pero el operador no puede consultar su ficha.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Acciones",
+      "tweaks": {
+        "estado": "Acceso a la ficha"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Acceso a la ficha",
+      "texto": "Solo se enlaza a Cuentas cuando hay un vínculo vigente y lectura autorizada.",
+      "resultado": "Solo se enlaza a Cuentas cuando hay un vínculo vigente y lectura autorizada.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Acciones",
+      "tweaks": {
+        "estado": "Permiso revocado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Permiso revocado",
+      "texto": "Permiso revocado · Ver la cuenta exige una cuenta vinculada y permiso de lectura. No hay bandejas de Organización ni acciones del Asistente.",
+      "resultado": "Permiso revocado · Ver la cuenta exige una cuenta vinculada y permiso de lectura. No hay bandejas de Organización ni acciones del Asistente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Pasar",
+      "tweaks": {
+        "estado": "Operadores disponibles"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Operadores disponibles",
+      "texto": "Operadores disponibles · Enviar a un equipo la deja sin tomar. Pasarla a un operador activo y autorizado se la asigna.",
+      "resultado": "Operadores disponibles · Enviar a un equipo la deja sin tomar. Pasarla a un operador activo y autorizado se la asigna.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Pasar",
+      "tweaks": {
+        "estado": "Pasada a un equipo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pasada a un equipo",
+      "texto": "El equipo recibe la consulta sin tomar.",
+      "resultado": "El equipo recibe la consulta sin tomar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Pasar",
+      "tweaks": {
+        "estado": "Pasada a una persona"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pasada a una persona",
+      "texto": "La conversación queda tomada por la operadora elegida.",
+      "resultado": "La conversación queda tomada por la operadora elegida.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Pasar",
+      "tweaks": {
+        "estado": "Sin destinos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin destinos",
+      "texto": "Sin destinos · Enviar a un equipo la deja sin tomar. Pasarla a un operador activo y autorizado se la asigna.",
+      "resultado": "Sin destinos · Enviar a un equipo la deja sin tomar. Pasarla a un operador activo y autorizado se la asigna.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Pasar",
+      "tweaks": {
+        "estado": "Operador inactivo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Operador inactivo",
+      "texto": "No asignar a una persona que perdió el permiso después de abrir la lista.",
+      "resultado": "No asignar a una persona que perdió el permiso después de abrir la lista.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Ventana",
+      "tweaks": {
+        "estado": "Elegir plantilla"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Elegir plantilla",
+      "texto": "Elegir plantilla · Al pasar 24 horas se bloquea el texto libre. Continuá con una plantilla aprobada y revisá los datos.",
+      "resultado": "Elegir plantilla · Al pasar 24 horas se bloquea el texto libre. Continuá con una plantilla aprobada y revisá los datos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Ventana",
+      "tweaks": {
+        "estado": "Vista previa y costo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Vista previa y costo",
+      "texto": "Vista previa y costo · Al pasar 24 horas se bloquea el texto libre. Continuá con una plantilla aprobada y revisá los datos.",
+      "resultado": "Vista previa y costo · Al pasar 24 horas se bloquea el texto libre. Continuá con una plantilla aprobada y revisá los datos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Ventana",
+      "tweaks": {
+        "estado": "Sin plantillas aprobadas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin plantillas aprobadas",
+      "texto": "Sin plantillas aprobadas · Al pasar 24 horas se bloquea el texto libre. Continuá con una plantilla aprobada y revisá los datos.",
+      "resultado": "Sin plantillas aprobadas · Al pasar 24 horas se bloquea el texto libre. Continuá con una plantilla aprobada y revisá los datos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Ventana",
+      "tweaks": {
+        "estado": "Tarifa no disponible"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Tarifa no disponible",
+      "texto": "Mostrar la ausencia de tarifa sin presentarla como costo cero.",
+      "resultado": "Mostrar la ausencia de tarifa sin presentarla como costo cero.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Ventana",
+      "tweaks": {
+        "estado": "Dato obligatorio"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Dato obligatorio",
+      "texto": "Dato obligatorio · Al pasar 24 horas se bloquea el texto libre. Continuá con una plantilla aprobada y revisá los datos.",
+      "resultado": "Dato obligatorio · Al pasar 24 horas se bloquea el texto libre. Continuá con una plantilla aprobada y revisá los datos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Ventana",
+      "tweaks": {
+        "estado": "Envío solicitado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Envío solicitado",
+      "texto": "Envío solicitado · Al pasar 24 horas se bloquea el texto libre. Continuá con una plantilla aprobada y revisá los datos.",
+      "resultado": "Envío solicitado · Al pasar 24 horas se bloquea el texto libre. Continuá con una plantilla aprobada y revisá los datos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Ventana",
+      "tweaks": {
+        "estado": "Sin medio de pago"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin medio de pago",
+      "texto": "Sin medio de pago · Al pasar 24 horas se bloquea el texto libre. Continuá con una plantilla aprobada y revisá los datos.",
+      "resultado": "Sin medio de pago · Al pasar 24 horas se bloquea el texto libre. Continuá con una plantilla aprobada y revisá los datos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Entrega",
+      "tweaks": {
+        "estado": "Por qué quedó sin confirmar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Por qué quedó sin confirmar",
+      "texto": "Por qué quedó sin confirmar · Revisá la entrega de un mensaje pendiente. Marcarlo como revisado no lo vuelve a enviar ni acredita entrega.",
+      "resultado": "Por qué quedó sin confirmar · Revisá la entrega de un mensaje pendiente. Marcarlo como revisado no lo vuelve a enviar ni acredita entrega.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Entrega",
+      "tweaks": {
+        "estado": "Revisado por el operador"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Revisado por el operador",
+      "texto": "Registrar la revisión interna del mensaje sin presentarla como una entrega.",
+      "resultado": "Registrar la revisión interna del mensaje sin presentarla como una entrega.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Entrega",
+      "tweaks": {
+        "estado": "No permitido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "No permitido",
+      "texto": "No permitido · Revisá la entrega de un mensaje pendiente. Marcarlo como revisado no lo vuelve a enviar ni acredita entrega.",
+      "resultado": "No permitido · Revisá la entrega de un mensaje pendiente. Marcarlo como revisado no lo vuelve a enviar ni acredita entrega.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Entrega",
+      "tweaks": {
+        "estado": "Ventana vencida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ventana vencida",
+      "texto": "Ventana vencida · Revisá la entrega de un mensaje pendiente. Marcarlo como revisado no lo vuelve a enviar ni acredita entrega.",
+      "resultado": "Ventana vencida · Revisá la entrega de un mensaje pendiente. Marcarlo como revisado no lo vuelve a enviar ni acredita entrega.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Entrega",
+      "tweaks": {
+        "estado": "No entregado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "No entregado",
+      "texto": "No entregado · Revisá la entrega de un mensaje pendiente. Marcarlo como revisado no lo vuelve a enviar ni acredita entrega.",
+      "resultado": "No entregado · Revisá la entrega de un mensaje pendiente. Marcarlo como revisado no lo vuelve a enviar ni acredita entrega.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Entrega",
+      "tweaks": {
+        "estado": "Demasiados envíos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Demasiados envíos",
+      "texto": "No repetir el envío durante la espera.",
+      "resultado": "No repetir el envío durante la espera.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Entrega",
+      "tweaks": {
+        "estado": "Reconexión necesaria"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Reconexión necesaria",
+      "texto": "Reconexión necesaria · Revisá la entrega de un mensaje pendiente. Marcarlo como revisado no lo vuelve a enviar ni acredita entrega.",
+      "resultado": "Reconexión necesaria · Revisá la entrega de un mensaje pendiente. Marcarlo como revisado no lo vuelve a enviar ni acredita entrega.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Entrega",
+      "tweaks": {
+        "estado": "Permiso de Meta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Permiso de Meta",
+      "texto": "Permiso de Meta · Revisá la entrega de un mensaje pendiente. Marcarlo como revisado no lo vuelve a enviar ni acredita entrega.",
+      "resultado": "Permiso de Meta · Revisá la entrega de un mensaje pendiente. Marcarlo como revisado no lo vuelve a enviar ni acredita entrega.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Entrega",
+      "tweaks": {
+        "estado": "Proveedor no disponible"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Proveedor no disponible",
+      "texto": "Proveedor no disponible · Revisá la entrega de un mensaje pendiente. Marcarlo como revisado no lo vuelve a enviar ni acredita entrega.",
+      "resultado": "Proveedor no disponible · Revisá la entrega de un mensaje pendiente. Marcarlo como revisado no lo vuelve a enviar ni acredita entrega.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Entrega",
+      "tweaks": {
+        "estado": "Mensaje rechazado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Mensaje rechazado",
+      "texto": "Mensaje rechazado · Revisá la entrega de un mensaje pendiente. Marcarlo como revisado no lo vuelve a enviar ni acredita entrega.",
+      "resultado": "Mensaje rechazado · Revisá la entrega de un mensaje pendiente. Marcarlo como revisado no lo vuelve a enviar ni acredita entrega.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-V2F-Numero",
+      "tweaks": {
+        "estado": "Menú del número"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Menú del número",
+      "texto": "Menú del número · Un único número para códigos, invitaciones y avisos. Conectar otro lo reemplaza. No hay acción de desconexión.",
+      "resultado": "Menú del número · Un único número para códigos, invitaciones y avisos. Conectar otro lo reemplaza. No hay acción de desconexión.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Numero",
+      "tweaks": {
+        "estado": "Cargando el número"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cargando el número",
+      "texto": "Cargando el número · Un único número para códigos, invitaciones y avisos. Conectar otro lo reemplaza. No hay acción de desconexión.",
+      "resultado": "Cargando el número · Un único número para códigos, invitaciones y avisos. Conectar otro lo reemplaza. No hay acción de desconexión.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Numero",
+      "tweaks": {
+        "estado": "No se pudo consultar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "No se pudo consultar",
+      "texto": "No se pudo consultar · Un único número para códigos, invitaciones y avisos. Conectar otro lo reemplaza. No hay acción de desconexión.",
+      "resultado": "No se pudo consultar · Un único número para códigos, invitaciones y avisos. Conectar otro lo reemplaza. No hay acción de desconexión.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Numero",
+      "tweaks": {
+        "estado": "Sin administración"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin administración",
+      "texto": "No mostrar números ni opciones de alta sin permiso de administración.",
+      "resultado": "No mostrar números ni opciones de alta sin permiso de administración.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Numero",
+      "tweaks": {
+        "estado": "Nombre comercial extenso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nombre comercial extenso",
+      "texto": "Nombre comercial extenso · Un único número para códigos, invitaciones y avisos. Conectar otro lo reemplaza. No hay acción de desconexión.",
+      "resultado": "Nombre comercial extenso · Un único número para códigos, invitaciones y avisos. Conectar otro lo reemplaza. No hay acción de desconexión.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Atencion",
+      "tweaks": {
+        "estado": "Consultas habilitadas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Consultas habilitadas",
+      "texto": "Consultas habilitadas · Compará la atención habilitada y deshabilitada. El ingreso y los avisos del sistema se mantienen.",
+      "resultado": "Consultas habilitadas · Compará la atención habilitada y deshabilitada. El ingreso y los avisos del sistema se mantienen.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Atencion",
+      "tweaks": {
+        "estado": "Guardando la atención"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Guardando la atención",
+      "texto": "Guardando la atención · Compará la atención habilitada y deshabilitada. El ingreso y los avisos del sistema se mantienen.",
+      "resultado": "Guardando la atención · Compará la atención habilitada y deshabilitada. El ingreso y los avisos del sistema se mantienen.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Atencion",
+      "tweaks": {
+        "estado": "Se modificó el número"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Se modificó el número",
+      "texto": "No aplicar la acción a un número distinto tras un cambio concurrente.",
+      "resultado": "No aplicar la acción a un número distinto tras un cambio concurrente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Atencion",
+      "tweaks": {
+        "estado": "Espera antes de guardar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Espera antes de guardar",
+      "texto": "Espera antes de guardar · Compará la atención habilitada y deshabilitada. El ingreso y los avisos del sistema se mantienen.",
+      "resultado": "Espera antes de guardar · Compará la atención habilitada y deshabilitada. El ingreso y los avisos del sistema se mantienen.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Pago",
+      "tweaks": {
+        "estado": "Cupo agotado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cupo agotado",
+      "texto": "Cupo agotado · Diferenciá los mensajes de servicio dentro del cupo de los códigos y avisos que requieren medio de pago.",
+      "resultado": "Cupo agotado · Diferenciá los mensajes de servicio dentro del cupo de los códigos y avisos que requieren medio de pago.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Pago",
+      "tweaks": {
+        "estado": "Comprobando el pago"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Comprobando el pago",
+      "texto": "Comprobando el pago · Diferenciá los mensajes de servicio dentro del cupo de los códigos y avisos que requieren medio de pago.",
+      "resultado": "Comprobando el pago · Diferenciá los mensajes de servicio dentro del cupo de los códigos y avisos que requieren medio de pago.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Pago",
+      "tweaks": {
+        "estado": "Sigue faltando el pago"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sigue faltando el pago",
+      "texto": "Sigue faltando el pago · Diferenciá los mensajes de servicio dentro del cupo de los códigos y avisos que requieren medio de pago.",
+      "resultado": "Sigue faltando el pago · Diferenciá los mensajes de servicio dentro del cupo de los códigos y avisos que requieren medio de pago.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Pago",
+      "tweaks": {
+        "estado": "Pago verificado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pago verificado",
+      "texto": "Pago verificado · Diferenciá los mensajes de servicio dentro del cupo de los códigos y avisos que requieren medio de pago.",
+      "resultado": "Pago verificado · Diferenciá los mensajes de servicio dentro del cupo de los códigos y avisos que requieren medio de pago.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Reconectar",
+      "tweaks": {
+        "estado": "Número restringido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Número restringido",
+      "texto": "Número restringido · La reconexión del mismo número mantiene su identidad. Una restricción de Meta requiere otro tratamiento.",
+      "resultado": "Número restringido · La reconexión del mismo número mantiene su identidad. Una restricción de Meta requiere otro tratamiento.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Reconectar",
+      "tweaks": {
+        "estado": "Acciones de reconexión"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Acciones de reconexión",
+      "texto": "Acciones de reconexión · La reconexión del mismo número mantiene su identidad. Una restricción de Meta requiere otro tratamiento.",
+      "resultado": "Acciones de reconexión · La reconexión del mismo número mantiene su identidad. Una restricción de Meta requiere otro tratamiento.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Reconectar",
+      "tweaks": {
+        "estado": "Reconectando"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Reconectando",
+      "texto": "Reconectando · La reconexión del mismo número mantiene su identidad. Una restricción de Meta requiere otro tratamiento.",
+      "resultado": "Reconectando · La reconexión del mismo número mantiene su identidad. Una restricción de Meta requiere otro tratamiento.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Reconectar",
+      "tweaks": {
+        "estado": "Mismo número reconectado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Mismo número reconectado",
+      "texto": "Mismo número reconectado · La reconexión del mismo número mantiene su identidad. Una restricción de Meta requiere otro tratamiento.",
+      "resultado": "Mismo número reconectado · La reconexión del mismo número mantiene su identidad. Una restricción de Meta requiere otro tratamiento.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Reconectar",
+      "tweaks": {
+        "estado": "No se pudo reconectar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "No se pudo reconectar",
+      "texto": "No se pudo reconectar · La reconexión del mismo número mantiene su identidad. Una restricción de Meta requiere otro tratamiento.",
+      "resultado": "No se pudo reconectar · La reconexión del mismo número mantiene su identidad. Una restricción de Meta requiere otro tratamiento.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-PrimerNumero",
+      "tweaks": {
+        "estado": "Alta no configurada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Alta no configurada",
+      "texto": "Alta no configurada · Verificá disponibilidad del alta integrada y la salida si la conexión no está configurada.",
+      "resultado": "Alta no configurada · Verificá disponibilidad del alta integrada y la salida si la conexión no está configurada.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-PrimerNumero",
+      "tweaks": {
+        "estado": "Preparar la conexión"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Preparar la conexión",
+      "texto": "Preparar la conexión · Verificá disponibilidad del alta integrada y la salida si la conexión no está configurada.",
+      "resultado": "Preparar la conexión · Verificá disponibilidad del alta integrada y la salida si la conexión no está configurada.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Meta",
+      "tweaks": {
+        "estado": "Cancelación en Meta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cancelación en Meta",
+      "texto": "Cancelación en Meta · Ventana externa representada localmente. No ingreses credenciales. Compará cancelación, vencimiento y conectando.",
+      "resultado": "Cancelación en Meta · Ventana externa representada localmente. No ingreses credenciales. Compará cancelación, vencimiento y conectando.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Meta",
+      "tweaks": {
+        "estado": "Autorización vencida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Autorización vencida",
+      "texto": "Autorización vencida · Ventana externa representada localmente. No ingreses credenciales. Compará cancelación, vencimiento y conectando.",
+      "resultado": "Autorización vencida · Ventana externa representada localmente. No ingreses credenciales. Compará cancelación, vencimiento y conectando.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Meta",
+      "tweaks": {
+        "estado": "Error de Meta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Error de Meta",
+      "texto": "El error del proveedor no debe reemplazar la conexión vigente.",
+      "resultado": "El error del proveedor no debe reemplazar la conexión vigente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Meta",
+      "tweaks": {
+        "estado": "Conectando"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Conectando",
+      "texto": "Conectando · Ventana externa representada localmente. No ingreses credenciales. Compará cancelación, vencimiento y conectando.",
+      "resultado": "Conectando · Ventana externa representada localmente. No ingreses credenciales. Compará cancelación, vencimiento y conectando.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Reemplazar",
+      "tweaks": {
+        "estado": "Conservar el número"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Conservar el número",
+      "texto": "Conservar el número · Revisá qué número se reemplaza antes de continuar. La conexión anterior se conserva si se cancela.",
+      "resultado": "Conservar el número · Revisá qué número se reemplaza antes de continuar. La conexión anterior se conserva si se cancela.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Reemplazar",
+      "tweaks": {
+        "estado": "Autorizar otro número"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Autorizar otro número",
+      "texto": "Autorizar otro número · Revisá qué número se reemplaza antes de continuar. La conexión anterior se conserva si se cancela.",
+      "resultado": "Autorizar otro número · Revisá qué número se reemplaza antes de continuar. La conexión anterior se conserva si se cancela.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Conexion",
+      "tweaks": {
+        "estado": "Número ocupado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Número ocupado",
+      "texto": "Número ocupado · Solo se cambia la ficha cuando hay resultado confirmado. Revisá errores y número o cuenta de Meta ya vinculados.",
+      "resultado": "Número ocupado · Solo se cambia la ficha cuando hay resultado confirmado. Revisá errores y número o cuenta de Meta ya vinculados.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Conexion",
+      "tweaks": {
+        "estado": "Cuenta de Meta ocupada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cuenta de Meta ocupada",
+      "texto": "Cuenta de Meta ocupada · Solo se cambia la ficha cuando hay resultado confirmado. Revisá errores y número o cuenta de Meta ya vinculados.",
+      "resultado": "Cuenta de Meta ocupada · Solo se cambia la ficha cuando hay resultado confirmado. Revisá errores y número o cuenta de Meta ya vinculados.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Conexion",
+      "tweaks": {
+        "estado": "Alta sin respuesta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Alta sin respuesta",
+      "texto": "Recuperá la información del canal antes de iniciar otra alta.",
+      "resultado": "Recuperá la información del canal antes de iniciar otra alta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Conexion",
+      "tweaks": {
+        "estado": "Conexión comprobada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Conexión comprobada",
+      "texto": "Conexión comprobada · Solo se cambia la ficha cuando hay resultado confirmado. Revisá errores y número o cuenta de Meta ya vinculados.",
+      "resultado": "Conexión comprobada · Solo se cambia la ficha cuando hay resultado confirmado. Revisá errores y número o cuenta de Meta ya vinculados.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "M-V2F-Bot",
+      "tweaks": {
+        "estado": "Editar bienvenida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Editar bienvenida",
+      "texto": "Editar bienvenida · La bienvenida y el mensaje fuera de horario siempre existen. El primer lugar del menú pertenece al ingreso.",
+      "resultado": "Editar bienvenida · La bienvenida y el mensaje fuera de horario siempre existen. El primer lugar del menú pertenece al ingreso.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Bot",
+      "tweaks": {
+        "estado": "Cargando el bot"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cargando el bot",
+      "texto": "Cargando el bot · La bienvenida y el mensaje fuera de horario siempre existen. El primer lugar del menú pertenece al ingreso.",
+      "resultado": "Cargando el bot · La bienvenida y el mensaje fuera de horario siempre existen. El primer lugar del menú pertenece al ingreso.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Bot",
+      "tweaks": {
+        "estado": "Falló la carga"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Falló la carga",
+      "texto": "Falló la carga · La bienvenida y el mensaje fuera de horario siempre existen. El primer lugar del menú pertenece al ingreso.",
+      "resultado": "Falló la carga · La bienvenida y el mensaje fuera de horario siempre existen. El primer lugar del menú pertenece al ingreso.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Bot",
+      "tweaks": {
+        "estado": "Sin acceso al bot"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin acceso al bot",
+      "texto": "Sin acceso al bot · La bienvenida y el mensaje fuera de horario siempre existen. El primer lugar del menú pertenece al ingreso.",
+      "resultado": "Sin acceso al bot · La bienvenida y el mensaje fuera de horario siempre existen. El primer lugar del menú pertenece al ingreso.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Bot",
+      "tweaks": {
+        "estado": "Bot guardado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Bot guardado",
+      "texto": "Bot guardado · La bienvenida y el mensaje fuera de horario siempre existen. El primer lugar del menú pertenece al ingreso.",
+      "resultado": "Bot guardado · La bienvenida y el mensaje fuera de horario siempre existen. El primer lugar del menú pertenece al ingreso.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Horarios",
+      "tweaks": {
+        "estado": "Editar un día"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Editar un día",
+      "texto": "Confirmá el inicio y el fin en la zona elegida.",
+      "resultado": "Confirmá el inicio y el fin en la zona elegida.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Horarios",
+      "tweaks": {
+        "estado": "Día cerrado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Día cerrado",
+      "texto": "Día cerrado · Revisá zona, días, horarios de atención y mensaje alternativo. Abrí un día para editar su tramo.",
+      "resultado": "Día cerrado · Revisá zona, días, horarios de atención y mensaje alternativo. Abrí un día para editar su tramo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Horarios",
+      "tweaks": {
+        "estado": "Intervalo inválido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Intervalo inválido",
+      "texto": "Intervalo inválido · Revisá zona, días, horarios de atención y mensaje alternativo. Abrí un día para editar su tramo.",
+      "resultado": "Intervalo inválido · Revisá zona, días, horarios de atención y mensaje alternativo. Abrí un día para editar su tramo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Horarios",
+      "tweaks": {
+        "estado": "Texto obligatorio"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Texto obligatorio",
+      "texto": "Texto obligatorio · Revisá zona, días, horarios de atención y mensaje alternativo. Abrí un día para editar su tramo.",
+      "resultado": "Texto obligatorio · Revisá zona, días, horarios de atención y mensaje alternativo. Abrí un día para editar su tramo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Horarios",
+      "tweaks": {
+        "estado": "Conflicto de horarios"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Conflicto de horarios",
+      "texto": "Conflicto de horarios · Revisá zona, días, horarios de atención y mensaje alternativo. Abrí un día para editar su tramo.",
+      "resultado": "Conflicto de horarios · Revisá zona, días, horarios de atención y mensaje alternativo. Abrí un día para editar su tramo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Opcion",
+      "tweaks": {
+        "estado": "Responder un texto"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Responder un texto",
+      "texto": "Responder un texto · Cada opción puede pasar a un equipo o responder un texto. La opción de ingreso es fija y ocupa un lugar.",
+      "resultado": "Responder un texto · Cada opción puede pasar a un equipo o responder un texto. La opción de ingreso es fija y ocupa un lugar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Opcion",
+      "tweaks": {
+        "estado": "Editar opción"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Editar opción",
+      "texto": "Editar opción · Cada opción puede pasar a un equipo o responder un texto. La opción de ingreso es fija y ocupa un lugar.",
+      "resultado": "Editar opción · Cada opción puede pasar a un equipo o responder un texto. La opción de ingreso es fija y ocupa un lugar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Opcion",
+      "tweaks": {
+        "estado": "Quitar opción"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Quitar opción",
+      "texto": "Quitar opción · Cada opción puede pasar a un equipo o responder un texto. La opción de ingreso es fija y ocupa un lugar.",
+      "resultado": "Quitar opción · Cada opción puede pasar a un equipo o responder un texto. La opción de ingreso es fija y ocupa un lugar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Opcion",
+      "tweaks": {
+        "estado": "Cambiar de acción"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cambiar de acción",
+      "texto": "Cambiar de acción · Cada opción puede pasar a un equipo o responder un texto. La opción de ingreso es fija y ocupa un lugar.",
+      "resultado": "Cambiar de acción · Cada opción puede pasar a un equipo o responder un texto. La opción de ingreso es fija y ocupa un lugar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Opcion",
+      "tweaks": {
+        "estado": "Sin equipos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin equipos",
+      "texto": "La opción de texto sigue disponible si no existen equipos.",
+      "resultado": "La opción de texto sigue disponible si no existen equipos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Opcion",
+      "tweaks": {
+        "estado": "Menú completo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Menú completo",
+      "texto": "Una opción de ingreso y nueve propias completan los diez lugares.",
+      "resultado": "Una opción de ingreso y nueve propias completan los diez lugares.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Opcion",
+      "tweaks": {
+        "estado": "Versión anterior"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Versión anterior",
+      "texto": "Versión anterior · Cada opción puede pasar a un equipo o responder un texto. La opción de ingreso es fija y ocupa un lugar.",
+      "resultado": "Versión anterior · Cada opción puede pasar a un equipo o responder un texto. La opción de ingreso es fija y ocupa un lugar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Recorrido",
+      "tweaks": {
+        "estado": "Operador de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Operador de Plataforma",
+      "texto": "Al operador se le muestra una respuesta neutra sin acceso directo.",
+      "resultado": "Al operador se le muestra una respuesta neutra sin acceso directo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Recorrido",
+      "tweaks": {
+        "estado": "Registro abierto"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Registro abierto",
+      "texto": "Registro abierto · Contrastá una cuenta activa, un operador y una persona sin registrar según el país y la política de registro.",
+      "resultado": "Registro abierto · Contrastá una cuenta activa, un operador y una persona sin registrar según el país y la política de registro.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Recorrido",
+      "tweaks": {
+        "estado": "Registro cerrado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Registro cerrado",
+      "texto": "Con registro cerrado se ofrecen las opciones de ingreso y recuperación.",
+      "resultado": "Con registro cerrado se ofrecen las opciones de ingreso y recuperación.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Recorrido",
+      "tweaks": {
+        "estado": "País sin alta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "País sin alta",
+      "texto": "Con el país fuera de la lista, mostrar ingreso y recuperación en lugar de alta.",
+      "resultado": "Con el país fuera de la lista, mostrar ingreso y recuperación en lugar de alta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Recorrido",
+      "tweaks": {
+        "estado": "Fuera de horario"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Fuera de horario",
+      "texto": "Fuera de horario · Contrastá una cuenta activa, un operador y una persona sin registrar según el país y la política de registro.",
+      "resultado": "Fuera de horario · Contrastá una cuenta activa, un operador y una persona sin registrar según el país y la política de registro.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Recorrido",
+      "tweaks": {
+        "estado": "Consultas apagadas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Consultas apagadas",
+      "texto": "Con la atención desactivada se conserva la respuesta de ingreso.",
+      "resultado": "Con la atención desactivada se conserva la respuesta de ingreso.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Bot"
+    },
+    {
+      "tablero": "M-V2F-Equipos",
+      "tweaks": {
+        "estado": "Sin equipos creados"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin equipos creados",
+      "texto": "Sin equipos creados · Los equipos agrupan operadores y distribuyen consultas. No conceden permisos para leer la bandeja.",
+      "resultado": "Sin equipos creados · Los equipos agrupan operadores y distribuyen consultas. No conceden permisos para leer la bandeja.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-V2F-Equipos",
+      "tweaks": {
+        "estado": "Cargando equipos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cargando equipos",
+      "texto": "Cargando equipos · Los equipos agrupan operadores y distribuyen consultas. No conceden permisos para leer la bandeja.",
+      "resultado": "Cargando equipos · Los equipos agrupan operadores y distribuyen consultas. No conceden permisos para leer la bandeja.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-V2F-Equipos",
+      "tweaks": {
+        "estado": "Error de lectura"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Error de lectura",
+      "texto": "Error de lectura · Los equipos agrupan operadores y distribuyen consultas. No conceden permisos para leer la bandeja.",
+      "resultado": "Error de lectura · Los equipos agrupan operadores y distribuyen consultas. No conceden permisos para leer la bandeja.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-V2F-Equipos",
+      "tweaks": {
+        "estado": "Sin acceso a equipos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin acceso a equipos",
+      "texto": "Sin acceso a equipos · Los equipos agrupan operadores y distribuyen consultas. No conceden permisos para leer la bandeja.",
+      "resultado": "Sin acceso a equipos · Los equipos agrupan operadores y distribuyen consultas. No conceden permisos para leer la bandeja.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-V2F-Equipos",
+      "tweaks": {
+        "estado": "Nombre extenso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nombre extenso",
+      "texto": "Nombre extenso · Los equipos agrupan operadores y distribuyen consultas. No conceden permisos para leer la bandeja.",
+      "resultado": "Nombre extenso · Los equipos agrupan operadores y distribuyen consultas. No conceden permisos para leer la bandeja.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-V2F-CrearEquipo",
+      "tweaks": {
+        "estado": "Elegir operadores"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Elegir operadores",
+      "texto": "Elegir operadores · Elegí operadores activos y configurá el aviso por correo cuando nadie toma la consulta.",
+      "resultado": "Elegir operadores · Elegí operadores activos y configurá el aviso por correo cuando nadie toma la consulta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-V2F-CrearEquipo",
+      "tweaks": {
+        "estado": "Sin operadores disponibles"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin operadores disponibles",
+      "texto": "No guardar un equipo vacío.",
+      "resultado": "No guardar un equipo vacío.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-V2F-CrearEquipo",
+      "tweaks": {
+        "estado": "Nombre obligatorio"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nombre obligatorio",
+      "texto": "Nombre obligatorio · Elegí operadores activos y configurá el aviso por correo cuando nadie toma la consulta.",
+      "resultado": "Nombre obligatorio · Elegí operadores activos y configurá el aviso por correo cuando nadie toma la consulta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-V2F-CrearEquipo",
+      "tweaks": {
+        "estado": "Equipo creado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Equipo creado",
+      "texto": "Equipo creado · Elegí operadores activos y configurá el aviso por correo cuando nadie toma la consulta.",
+      "resultado": "Equipo creado · Elegí operadores activos y configurá el aviso por correo cuando nadie toma la consulta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-V2F-EditarEquipo",
+      "tweaks": {
+        "estado": "Nombre ocupado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nombre ocupado",
+      "texto": "Nombre ocupado · Validá nombre único, integrantes, aviso y concurrencia. Un equipo de Plataforma no usa roles de empresa.",
+      "resultado": "Nombre ocupado · Validá nombre único, integrantes, aviso y concurrencia. Un equipo de Plataforma no usa roles de empresa.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-V2F-EditarEquipo",
+      "tweaks": {
+        "estado": "Sin integrantes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin integrantes",
+      "texto": "Sin integrantes · Validá nombre único, integrantes, aviso y concurrencia. Un equipo de Plataforma no usa roles de empresa.",
+      "resultado": "Sin integrantes · Validá nombre único, integrantes, aviso y concurrencia. Un equipo de Plataforma no usa roles de empresa.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-V2F-EditarEquipo",
+      "tweaks": {
+        "estado": "Aviso desactivado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Aviso desactivado",
+      "texto": "Aviso desactivado · Validá nombre único, integrantes, aviso y concurrencia. Un equipo de Plataforma no usa roles de empresa.",
+      "resultado": "Aviso desactivado · Validá nombre único, integrantes, aviso y concurrencia. Un equipo de Plataforma no usa roles de empresa.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-V2F-EditarEquipo",
+      "tweaks": {
+        "estado": "Edición simultánea"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Edición simultánea",
+      "texto": "Edición simultánea · Validá nombre único, integrantes, aviso y concurrencia. Un equipo de Plataforma no usa roles de empresa.",
+      "resultado": "Edición simultánea · Validá nombre único, integrantes, aviso y concurrencia. Un equipo de Plataforma no usa roles de empresa.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-V2F-EditarEquipo",
+      "tweaks": {
+        "estado": "Equipo actualizado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Equipo actualizado",
+      "texto": "Equipo actualizado · Validá nombre único, integrantes, aviso y concurrencia. Un equipo de Plataforma no usa roles de empresa.",
+      "resultado": "Equipo actualizado · Validá nombre único, integrantes, aviso y concurrencia. Un equipo de Plataforma no usa roles de empresa.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-V2F-BorrarEquipo",
+      "tweaks": {
+        "estado": "Borrando el equipo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Borrando el equipo",
+      "texto": "Borrando el equipo · Confirmá el efecto sobre el bot y las conversaciones. Los chats quedan sin equipo y mantienen su historia.",
+      "resultado": "Borrando el equipo · Confirmá el efecto sobre el bot y las conversaciones. Los chats quedan sin equipo y mantienen su historia.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-V2F-BorrarEquipo",
+      "tweaks": {
+        "estado": "Equipo borrado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Equipo borrado",
+      "texto": "Equipo borrado · Confirmá el efecto sobre el bot y las conversaciones. Los chats quedan sin equipo y mantienen su historia.",
+      "resultado": "Equipo borrado · Confirmá el efecto sobre el bot y las conversaciones. Los chats quedan sin equipo y mantienen su historia.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-V2F-BorrarEquipo",
+      "tweaks": {
+        "estado": "No se pudo borrar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "No se pudo borrar",
+      "texto": "No se pudo borrar · Confirmá el efecto sobre el bot y las conversaciones. Los chats quedan sin equipo y mantienen su historia.",
+      "resultado": "No se pudo borrar · Confirmá el efecto sobre el bot y las conversaciones. Los chats quedan sin equipo y mantienen su historia.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-V2F-Plantillas",
+      "tweaks": {
+        "estado": "Sin plantillas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin plantillas",
+      "texto": "Sin plantillas · Separá las plantillas de Utilidad de las plantillas del sistema. Buscá por nombre y compará el estado en Meta.",
+      "resultado": "Sin plantillas · Separá las plantillas de Utilidad de las plantillas del sistema. Buscá por nombre y compará el estado en Meta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-Plantillas",
+      "tweaks": {
+        "estado": "Búsqueda sin resultados"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Búsqueda sin resultados",
+      "texto": "Búsqueda sin resultados · Separá las plantillas de Utilidad de las plantillas del sistema. Buscá por nombre y compará el estado en Meta.",
+      "resultado": "Búsqueda sin resultados · Separá las plantillas de Utilidad de las plantillas del sistema. Buscá por nombre y compará el estado en Meta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-Plantillas",
+      "tweaks": {
+        "estado": "Cargando plantillas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cargando plantillas",
+      "texto": "Cargando plantillas · Separá las plantillas de Utilidad de las plantillas del sistema. Buscá por nombre y compará el estado en Meta.",
+      "resultado": "Cargando plantillas · Separá las plantillas de Utilidad de las plantillas del sistema. Buscá por nombre y compará el estado en Meta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-Plantillas",
+      "tweaks": {
+        "estado": "Error al leer plantillas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Error al leer plantillas",
+      "texto": "Error al leer plantillas · Separá las plantillas de Utilidad de las plantillas del sistema. Buscá por nombre y compará el estado en Meta.",
+      "resultado": "Error al leer plantillas · Separá las plantillas de Utilidad de las plantillas del sistema. Buscá por nombre y compará el estado en Meta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-Plantillas",
+      "tweaks": {
+        "estado": "Sin acceso a plantillas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin acceso a plantillas",
+      "texto": "Sin acceso a plantillas · Separá las plantillas de Utilidad de las plantillas del sistema. Buscá por nombre y compará el estado en Meta.",
+      "resultado": "Sin acceso a plantillas · Separá las plantillas de Utilidad de las plantillas del sistema. Buscá por nombre y compará el estado en Meta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-Plantillas",
+      "tweaks": {
+        "estado": "Vista de una plantilla"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Vista de una plantilla",
+      "texto": "Vista de una plantilla · Separá las plantillas de Utilidad de las plantillas del sistema. Buscá por nombre y compará el estado en Meta.",
+      "resultado": "Vista de una plantilla · Separá las plantillas de Utilidad de las plantillas del sistema. Buscá por nombre y compará el estado en Meta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-CrearPlantilla",
+      "tweaks": {
+        "estado": "Falta conectar un número"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Falta conectar un número",
+      "texto": "Falta conectar un número · Escribí el nombre y el cuerpo en el idioma elegido. En Plataforma solo se crea una plantilla de Utilidad.",
+      "resultado": "Falta conectar un número · Escribí el nombre y el cuerpo en el idioma elegido. En Plataforma solo se crea una plantilla de Utilidad.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-CrearPlantilla",
+      "tweaks": {
+        "estado": "Campos obligatorios"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Campos obligatorios",
+      "texto": "Campos obligatorios · Escribí el nombre y el cuerpo en el idioma elegido. En Plataforma solo se crea una plantilla de Utilidad.",
+      "resultado": "Campos obligatorios · Escribí el nombre y el cuerpo en el idioma elegido. En Plataforma solo se crea una plantilla de Utilidad.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-CrearPlantilla",
+      "tweaks": {
+        "estado": "Nombre ya usado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nombre ya usado",
+      "texto": "Nombre ya usado · Escribí el nombre y el cuerpo en el idioma elegido. En Plataforma solo se crea una plantilla de Utilidad.",
+      "resultado": "Nombre ya usado · Escribí el nombre y el cuerpo en el idioma elegido. En Plataforma solo se crea una plantilla de Utilidad.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-CrearPlantilla",
+      "tweaks": {
+        "estado": "Duplicar y corregir"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Duplicar y corregir",
+      "texto": "Una copia requiere un nombre propio. La plantilla original se conserva.",
+      "resultado": "Una copia requiere un nombre propio. La plantilla original se conserva.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-Variables",
+      "tweaks": {
+        "estado": "Falta el nombre"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Falta el nombre",
+      "texto": "Falta el nombre · Cada variable requiere nombre y ejemplo. Compará el texto de origen con la vista previa antes de mandarlo.",
+      "resultado": "Falta el nombre · Cada variable requiere nombre y ejemplo. Compará el texto de origen con la vista previa antes de mandarlo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-Variables",
+      "tweaks": {
+        "estado": "Falta el ejemplo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Falta el ejemplo",
+      "texto": "Falta el ejemplo · Cada variable requiere nombre y ejemplo. Compará el texto de origen con la vista previa antes de mandarlo.",
+      "resultado": "Falta el ejemplo · Cada variable requiere nombre y ejemplo. Compará el texto de origen con la vista previa antes de mandarlo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-Variables",
+      "tweaks": {
+        "estado": "Así llega"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Así llega",
+      "texto": "Así llega · Cada variable requiere nombre y ejemplo. Compará el texto de origen con la vista previa antes de mandarlo.",
+      "resultado": "Así llega · Cada variable requiere nombre y ejemplo. Compará el texto de origen con la vista previa antes de mandarlo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-EnRevision",
+      "tweaks": {
+        "estado": "Enviando a revisión"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Enviando a revisión",
+      "texto": "Enviando a revisión · La recepción de una plantilla para revisión no implica aprobación. El listado muestra el último estado conocido.",
+      "resultado": "Enviando a revisión · La recepción de una plantilla para revisión no implica aprobación. El listado muestra el último estado conocido.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-EnRevision",
+      "tweaks": {
+        "estado": "Meta no recibió el pedido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Meta no recibió el pedido",
+      "texto": "Meta no recibió el pedido · La recepción de una plantilla para revisión no implica aprobación. El listado muestra el último estado conocido.",
+      "resultado": "Meta no recibió el pedido · La recepción de una plantilla para revisión no implica aprobación. El listado muestra el último estado conocido.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-EnRevision",
+      "tweaks": {
+        "estado": "Aprobada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Aprobada",
+      "texto": "Aprobada · La recepción de una plantilla para revisión no implica aprobación. El listado muestra el último estado conocido.",
+      "resultado": "Aprobada · La recepción de una plantilla para revisión no implica aprobación. El listado muestra el último estado conocido.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-EnRevision",
+      "tweaks": {
+        "estado": "Pausada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pausada",
+      "texto": "Pausada · La recepción de una plantilla para revisión no implica aprobación. El listado muestra el último estado conocido.",
+      "resultado": "Pausada · La recepción de una plantilla para revisión no implica aprobación. El listado muestra el último estado conocido.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-EnRevision",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Límite de solicitudes",
+      "texto": "Límite de solicitudes · La recepción de una plantilla para revisión no implica aprobación. El listado muestra el último estado conocido.",
+      "resultado": "Límite de solicitudes · La recepción de una plantilla para revisión no implica aprobación. El listado muestra el último estado conocido.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-Rechazo",
+      "tweaks": {
+        "estado": "Rechazo sin motivo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Rechazo sin motivo",
+      "texto": "Rechazo sin motivo · Consultá el motivo, duplicá y corregí. Conservá la plantilla original hasta obtener una nueva decisión.",
+      "resultado": "Rechazo sin motivo · Consultá el motivo, duplicá y corregí. Conservá la plantilla original hasta obtener una nueva decisión.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-Rechazo",
+      "tweaks": {
+        "estado": "Texto corregido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Texto corregido",
+      "texto": "Texto corregido · Consultá el motivo, duplicá y corregí. Conservá la plantilla original hasta obtener una nueva decisión.",
+      "resultado": "Texto corregido · Consultá el motivo, duplicá y corregí. Conservá la plantilla original hasta obtener una nueva decisión.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-BorrarPlantilla",
+      "tweaks": {
+        "estado": "Borrado pendiente"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Borrado pendiente",
+      "texto": "Esperar la confirmación sin ordenar otra eliminación.",
+      "resultado": "Esperar la confirmación sin ordenar otra eliminación.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-BorrarPlantilla",
+      "tweaks": {
+        "estado": "Borrado confirmado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Borrado confirmado",
+      "texto": "Borrado confirmado · Revisá la plantilla elegida. Si el borrado no se confirma, conservar el estado pendiente sin repetirlo.",
+      "resultado": "Borrado confirmado · Revisá la plantilla elegida. Si el borrado no se confirma, conservar el estado pendiente sin repetirlo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-BorrarPlantilla",
+      "tweaks": {
+        "estado": "Error al borrar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Error al borrar",
+      "texto": "Error al borrar · Revisá la plantilla elegida. Si el borrado no se confirma, conservar el estado pendiente sin repetirlo.",
+      "resultado": "Error al borrar · Revisá la plantilla elegida. Si el borrado no se confirma, conservar el estado pendiente sin repetirlo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-Sistema",
+      "tweaks": {
+        "estado": "Segunda página"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Segunda página",
+      "texto": "Segunda página · Inventario protegido de mensajes del núcleo. Navegación por páginas, idioma y estado. Sin altas ni borrado.",
+      "resultado": "Segunda página · Inventario protegido de mensajes del núcleo. Navegación por páginas, idioma y estado. Sin altas ni borrado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-Sistema",
+      "tweaks": {
+        "estado": "Sin coincidencias del sistema"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin coincidencias del sistema",
+      "texto": "Sin coincidencias del sistema · Inventario protegido de mensajes del núcleo. Navegación por páginas, idioma y estado. Sin altas ni borrado.",
+      "resultado": "Sin coincidencias del sistema · Inventario protegido de mensajes del núcleo. Navegación por páginas, idioma y estado. Sin altas ni borrado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-Sistema",
+      "tweaks": {
+        "estado": "Cargando el inventario"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cargando el inventario",
+      "texto": "Cargando el inventario · Inventario protegido de mensajes del núcleo. Navegación por páginas, idioma y estado. Sin altas ni borrado.",
+      "resultado": "Cargando el inventario · Inventario protegido de mensajes del núcleo. Navegación por páginas, idioma y estado. Sin altas ni borrado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-Detalle",
+      "tweaks": {
+        "estado": "Texto en inglés"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Texto en inglés",
+      "texto": "Texto en inglés · Vista de consulta con ejemplo enmascarado. Sin acciones de edición, duplicación, envío ni borrado.",
+      "resultado": "Texto en inglés · Vista de consulta con ejemplo enmascarado. Sin acciones de edición, duplicación, envío ni borrado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-Detalle",
+      "tweaks": {
+        "estado": "Aviso de método"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Aviso de método",
+      "texto": "Aviso de método · Vista de consulta con ejemplo enmascarado. Sin acciones de edición, duplicación, envío ni borrado.",
+      "resultado": "Aviso de método · Vista de consulta con ejemplo enmascarado. Sin acciones de edición, duplicación, envío ni borrado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-V2F-Detalle",
+      "tweaks": {
+        "estado": "Invitación de organización"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Invitación de organización",
+      "texto": "Invitación de organización · Vista de consulta con ejemplo enmascarado. Sin acciones de edición, duplicación, envío ni borrado.",
+      "resultado": "Invitación de organización · Vista de consulta con ejemplo enmascarado. Sin acciones de edición, duplicación, envío ni borrado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    }
+  ]
+}

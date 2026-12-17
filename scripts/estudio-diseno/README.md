@@ -10,6 +10,8 @@ Abrí [V2D](../../docs/design/estudio/V2D-Plataforma/README.md) para los dos rec
 
 Abrí [V2E](../../docs/design/estudio/V2E-Inicio/README.md) para los dos recorridos de 128 pasos. Compará 09–11 en celular con el encabezado anterior, 13–16 para errores y 17–24 para la política y las ejecuciones de E10.
 
+Abrí [V2F](../../docs/design/estudio/V2F-WhatsApp/README.md) para revisar WhatsApp de Plataforma en ambos recorridos de 178 pasos. Los pasos 15, 27 y 32 incluyen las tres mejoras aprobadas. Los pasos 33–178 son situaciones independientes.
+
 Abrí [V2B](../../docs/design/estudio/V2B-Empresas/README.md) para los recorridos de 82 pasos. Del 01 al 08 revisá Empresas, del 09 al 16 Organizaciones y del 17 al 82 los casos adicionales en cada marca y tamaño.
 
 Abrí [V2A](../../docs/design/estudio/V2A-Accesos/README.md) en los dos recorridos de 42 pasos. En cada marca, del 01 al 04 se revisa Organización, del 05 al 08 Plataforma y del 09 al 42 las restricciones y variantes. El filtro de operadores comparte Cuentas. Para comparar usá la referencia por tarea y dispositivo.

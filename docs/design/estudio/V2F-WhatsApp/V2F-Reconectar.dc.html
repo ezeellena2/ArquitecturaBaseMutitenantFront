@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2F · Reconectar el número</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Reconectar el número","Número restringido","Acciones de reconexión","Reconectando","Mismo número reconectado","No se pudo reconectar"],"default":"Reconectar el número","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Reconectar el número": "reconnect",
+      "Número restringido": "restricted",
+      "Acciones de reconexión": "reMenu",
+      "Reconectando": "reconnecting",
+      "Mismo número reconectado": "backOn",
+      "No se pudo reconectar": "reFail"
+    }
+    return {inicio: casos[this.props.estado] ?? "reconnect"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

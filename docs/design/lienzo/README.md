@@ -200,7 +200,9 @@ La versión 157, del 3/11, dibuja la 23 con `generadores/formularios_23_asistent
 
 **V2D · decisión del 16/12/2026.** Se aprobaron [24 parejas de administración global](../estudio/V2D-Plataforma/README.md) y 104 situaciones adicionales en las cuatro marcas. Las seis fuentes anteriores quedan de referencia.
 
-**V2E · decisión del 16/12/2026.** Se aprobaron [24 parejas de Inicio, navegación y tareas](../estudio/V2E-Inicio/README.md) y 104 casos adicionales en las cuatro marcas, con los pendientes autorizados en Inicio de Plataforma desde el celular. Se conservan las trece fuentes. V2F se revisa por separado.
+**V2E · decisión del 16/12/2026.** Se aprobaron [24 parejas de Inicio, navegación y tareas](../estudio/V2E-Inicio/README.md) y 104 casos adicionales en las cuatro marcas, con los pendientes autorizados en Inicio de Plataforma desde el celular. Se conservan las trece fuentes.
+
+**V2F · decisión del 16/12/2026.** Se aprobaron [32 parejas de WhatsApp de Plataforma](../estudio/V2F-WhatsApp/README.md) y 146 situaciones adicionales para las cuatro marcas. Incluye la confirmación del reemplazo (15), la vista previa de Utilidad (27) y el detalle de sistema de solo lectura por idioma (32). Las catorce fuentes se conservan. V2G se revisa aparte.
 
 **V1E · Biblioteca de diseño.** Consultá la [guía](../estudio/V1E-Sistema/guia.md) y [los casos de prueba](../estudio/V1E-Sistema/pruebas.md) junto con Criterio y las trece preguntas. Los recorridos de 36 pasos por dispositivo conectan cada capítulo con dos estados aplicados. Elegí el par de la tarea antes de adaptar una composición.
 
