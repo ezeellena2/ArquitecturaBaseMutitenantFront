@@ -2,6 +2,10 @@
 
 Herramienta local del front para consultar el lienzo, diseñar variantes y preparar fuentes nuevas. Usa las dependencias del front. Desde la raíz de este repositorio ejecutá `npm run estudio` y abrí [el Estudio](http://127.0.0.1:4179/). Para otro puerto usá `npm run estudio -- 4180`. Si falta el navegador de pruebas para PNG, instalalo con `npx --yes playwright install chromium`. Cerrá el servidor con Ctrl+C. No hace falta levantar la aplicación, Aspire o una cuenta de Claude.
 
+## Accesos administrativos
+
+Abrí [V2A](../../docs/design/estudio/V2A-Accesos/README.md) en los dos recorridos de 42 pasos. En cada marca, del 01 al 04 se revisa Organización, del 05 al 08 Plataforma y del 09 al 42 las restricciones y variantes. El filtro de operadores comparte Cuentas. Para comparar usá la referencia por tarea y dispositivo.
+
 ## Sistema de diseño V1E
 
 Desde el front ejecutá `node scripts/estudio-diseno/servidor.mjs 4201` si el puerto está libre. Abrí [escritorio](http://127.0.0.1:4201/?tablero=V1E-Sistema&marca=generico) o [celular](http://127.0.0.1:4201/?tablero=M-V1E-Sistema&marca=generico). Si elegís otro puerto, ajustá el enlace. Usá el selector de marca o cambiá `generico` por `nexobyte`, `tower-travel` o `del-sud`.

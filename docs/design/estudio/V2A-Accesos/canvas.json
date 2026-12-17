@@ -1,0 +1,230 @@
+{
+  "v": 3,
+  "title": "V2A · Usuarios, roles y operadores",
+  "launch": {
+    "view": "canvas",
+    "page": "org"
+  },
+  "pages": [
+    {
+      "id": "org",
+      "name": "Organización · Usuarios y roles"
+    },
+    {
+      "id": "plat",
+      "name": "Plataforma · Cuentas y permisos"
+    }
+  ],
+  "boards": {
+    "V2A-Usuarios.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Usuarios · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 0
+    },
+    "V2A-Usuario.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Acceso del usuario · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 1080
+    },
+    "V2A-Roles.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Roles y permisos · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 2160
+    },
+    "V2A-Rol.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "04 · Editar rol · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 3240
+    },
+    "V2A-Cuentas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "05 · Cuentas · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 0
+    },
+    "V2A-Operadores.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "06 · Operadores · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 1080
+    },
+    "V2A-Operador.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "07 · Ficha del operador · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 2160
+    },
+    "V2A-Permisos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "08 · Cambiar permisos · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 3240
+    },
+    "M-V2A-Usuarios.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "01 · Usuarios · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V2A-Usuario.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "02 · Acceso del usuario · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V2A-Roles.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "03 · Roles y permisos · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V2A-Rol.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "04 · Editar rol · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V2A-Cuentas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "05 · Cuentas · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V2A-Operadores.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "06 · Operadores · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V2A-Operador.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "07 · Ficha del operador · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V2A-Permisos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "08 · Cambiar permisos · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 3240
+    }
+  },
+  "notes": {
+    "V2A-Usuarios": {
+      "page": "org",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Usuarios · Fuente Usuarios y M-Usuarios. Buscá a Tomás Acosta o filtrá por estado y empresa. Abrí su ficha. "
+    },
+    "V2A-Usuario": {
+      "page": "org",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Acceso del usuario · Fuente Usuario y M-Usuario. Revisá el estado, el rol general y las empresas. Probá cambiar el rol de Delta S.A. "
+    },
+    "V2A-Roles": {
+      "page": "org",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Roles y permisos · Fuente Roles y M-Roles. Compará alcance, usuarios y permisos. Abrí Recursos humanos o el rol de sistema Dueño. "
+    },
+    "V2A-Rol": {
+      "page": "org",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Editar rol · Fuente Rol y M-Rol. Probá Administrar usuarios, los permisos incluidos y el alcance de solo lectura. "
+    },
+    "V2A-Cuentas": {
+      "page": "plat",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Cuentas · Fuente Cuentas y M-Cuentas. Distinguí los perfiles personales de los operadores. Filtrá por tipo de cuenta. "
+    },
+    "V2A-Operadores": {
+      "page": "plat",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Operadores · Fuente Cuentas y M-Cuentas. La lista comparte la ruta de Cuentas. Abrí a Laura Díaz para revisar sus permisos. Es el filtro de operadores en Cuentas."
+    },
+    "V2A-Operador": {
+      "page": "plat",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Ficha del operador · Fuente Cuenta-Plat y M-Cuenta-Plat. Revisá los permisos individuales. En celular abrí el menú de tres puntos para cambiarlos. "
+    },
+    "V2A-Permisos": {
+      "page": "plat",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Cambiar permisos · Fuente Cuenta-Plat y M-Cuenta-Plat. Marcá un permiso, revisá los incluidos y completá el motivo. La demostración termina antes de confirmar identidad. Permisos individuales, sin roles de Plataforma."
+    }
+  }
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2A · Roles y permisos</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Roles y permisos","Crear rol","Rol de sistema","Rol de empresa","Rol en uso","Confirmar baja de rol"],"default":"Roles y permisos","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Roles y permisos": "roles",
+      "Crear rol": "create",
+      "Rol de sistema": "owner",
+      "Rol de empresa": "scope",
+      "Rol en uso": "used",
+      "Confirmar baja de rol": "drop"
+    }
+    return {inicio: casos[this.props.estado] ?? "roles"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

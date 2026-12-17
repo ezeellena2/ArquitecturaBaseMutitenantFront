@@ -1,0 +1,512 @@
+{
+  "id": "v2a-escritorio",
+  "titulo": "V2A · Accesos · Escritorio",
+  "orden": 720,
+  "resumen": "Ocho vistas aprobadas y 34 situaciones de Organización y Plataforma. Datos ficticios y acciones simuladas.",
+  "pasos": [
+    {
+      "tablero": "V2A-Usuarios",
+      "tweaks": {
+        "estado": "Usuarios"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Usuarios",
+      "texto": "Buscá a Tomás Acosta o filtrá por estado y empresa. Abrí su ficha.",
+      "resultado": "Distingue estado, entrega y vigencia.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Usuarios"
+    },
+    {
+      "tablero": "V2A-Usuario",
+      "tweaks": {
+        "estado": "Acceso del usuario"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Acceso del usuario",
+      "texto": "Revisá el estado, el rol general y las empresas. Probá cambiar el rol de Delta S.A.",
+      "resultado": "La edición separa organización y empresa.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Usuarios"
+    },
+    {
+      "tablero": "V2A-Roles",
+      "tweaks": {
+        "estado": "Roles y permisos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Roles y permisos",
+      "texto": "Compará alcance, usuarios y permisos. Abrí Recursos humanos o el rol de sistema Dueño.",
+      "resultado": "El alcance identifica cada rol.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Roles y permisos"
+    },
+    {
+      "tablero": "V2A-Rol",
+      "tweaks": {
+        "estado": "Editar rol"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Editar rol",
+      "texto": "Probá Administrar usuarios, los permisos incluidos y el alcance de solo lectura.",
+      "resultado": "La lectura incluida queda protegida.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Roles y permisos"
+    },
+    {
+      "tablero": "V2A-Cuentas",
+      "tweaks": {
+        "estado": "Cuentas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cuentas",
+      "texto": "Distinguí los perfiles personales de los operadores. Filtrá por tipo de cuenta.",
+      "resultado": "No mezcla la cuenta personal y la de operador.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "V2A-Operadores",
+      "tweaks": {
+        "estado": "Operadores"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Operadores",
+      "texto": "La lista comparte la ruta de Cuentas. Abrí a Laura Díaz para revisar sus permisos.",
+      "resultado": "Cuentas muestra solo operadores.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "V2A-Operador",
+      "tweaks": {
+        "estado": "Ficha del operador"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ficha del operador",
+      "texto": "Revisá los permisos individuales. En celular abrí el menú de tres puntos para cambiarlos.",
+      "resultado": "Los permisos pertenecen a una sola cuenta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "V2A-Permisos",
+      "tweaks": {
+        "estado": "Cambiar permisos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cambiar permisos",
+      "texto": "Marcá un permiso, revisá los incluidos y completá el motivo. La demostración termina antes de confirmar identidad.",
+      "resultado": "Se revisan el cambio y el motivo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "V2A-Usuarios",
+      "tweaks": {
+        "estado": "Invitar usuario"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Invitar usuario",
+      "texto": "Separá el rol de organización de los roles de empresa. Al cambiar la empresa se limpia la selección anterior.",
+      "resultado": "Separá el rol de organización de los roles de empresa. Al cambiar la empresa se limpia la selección anterior.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Usuarios"
+    },
+    {
+      "tablero": "V2A-Usuarios",
+      "tweaks": {
+        "estado": "Invitación sin confirmar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Invitación sin confirmar",
+      "texto": "Una entrega incierta requiere consultar antes de reenviar. El estado de la invitación y la entrega se muestran por separado.",
+      "resultado": "Una entrega incierta requiere consultar antes de reenviar. El estado de la invitación y la entrega se muestran por separado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Usuarios"
+    },
+    {
+      "tablero": "V2A-Usuario",
+      "tweaks": {
+        "estado": "Cambiar roles de empresa"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cambiar roles de empresa",
+      "texto": "El alcance es Delta S.A. Elegir un rol de esta empresa conserva el resto de los accesos.",
+      "resultado": "El alcance es Delta S.A. Elegir un rol de esta empresa conserva el resto de los accesos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Usuarios"
+    },
+    {
+      "tablero": "V2A-Usuario",
+      "tweaks": {
+        "estado": "Agregar empresa"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Agregar empresa",
+      "texto": "Solo deben ofrecerse empresas activas todavía disponibles y roles que correspondan a la seleccionada.",
+      "resultado": "Solo deben ofrecerse empresas activas todavía disponibles y roles que correspondan a la seleccionada.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Usuarios"
+    },
+    {
+      "tablero": "V2A-Usuario",
+      "tweaks": {
+        "estado": "Último dueño"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Último dueño",
+      "texto": "La organización necesita un dueño activo. La restricción se vuelve a comprobar al guardar.",
+      "resultado": "La organización necesita un dueño activo. La restricción se vuelve a comprobar al guardar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Usuarios"
+    },
+    {
+      "tablero": "V2A-Roles",
+      "tweaks": {
+        "estado": "Crear rol"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Crear rol",
+      "texto": "Al elegir una empresa específica, la matriz cambia a permisos de empresa. No se ofrece crear un rol para cada empresa.",
+      "resultado": "Al elegir una empresa específica, la matriz cambia a permisos de empresa. No se ofrece crear un rol para cada empresa.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Roles y permisos"
+    },
+    {
+      "tablero": "V2A-Roles",
+      "tweaks": {
+        "estado": "Rol de sistema"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Rol de sistema",
+      "texto": "Un rol de sistema conserva su nombre, alcance y permisos. No se muestra Guardar.",
+      "resultado": "Un rol de sistema conserva su nombre, alcance y permisos. No se muestra Guardar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Roles y permisos"
+    },
+    {
+      "tablero": "V2A-Roles",
+      "tweaks": {
+        "estado": "Rol de empresa"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Rol de empresa",
+      "texto": "“Solo lectura” puede existir en varias empresas. La empresa identificada en el encabezado determina el alcance.",
+      "resultado": "“Solo lectura” puede existir en varias empresas. La empresa identificada en el encabezado determina el alcance.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Roles y permisos"
+    },
+    {
+      "tablero": "V2A-Roles",
+      "tweaks": {
+        "estado": "Rol en uso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Rol en uso",
+      "texto": "Dar de baja un rol asignado se bloquea. El usuario debe revisar las asignaciones existentes.",
+      "resultado": "Dar de baja un rol asignado se bloquea. El usuario debe revisar las asignaciones existentes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Roles y permisos"
+    },
+    {
+      "tablero": "V2A-Rol",
+      "tweaks": {
+        "estado": "Cambio simultáneo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cambio simultáneo",
+      "texto": "La versión anterior no sobrescribe los cambios de otra persona. La acción devuelve a la revisión del rol.",
+      "resultado": "La versión anterior no sobrescribe los cambios de otra persona. La acción devuelve a la revisión del rol.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Roles y permisos"
+    },
+    {
+      "tablero": "V2A-Cuentas",
+      "tweaks": {
+        "estado": "Invitar operador"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Invitar operador",
+      "texto": "La cuenta de operador es exclusiva. Se necesita un correo disponible y al menos un permiso delegable.",
+      "resultado": "La cuenta de operador es exclusiva. Se necesita un correo disponible y al menos un permiso delegable.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "V2A-Cuentas",
+      "tweaks": {
+        "estado": "Cuenta personal"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cuenta personal",
+      "texto": "La cuenta personal permite consultar los métodos de ingreso y sus organizaciones. No incluye el editor de operador.",
+      "resultado": "La cuenta personal permite consultar los métodos de ingreso y sus organizaciones. No incluye el editor de operador.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "V2A-Operadores",
+      "tweaks": {
+        "estado": "Invitación de operador"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Invitación de operador",
+      "texto": "Una invitación pendiente no equivale a una cuenta con permisos efectivos. Revisá su entrega y vencimiento.",
+      "resultado": "Una invitación pendiente no equivale a una cuenta con permisos efectivos. Revisá su entrega y vencimiento.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "V2A-Operador",
+      "tweaks": {
+        "estado": "Operador actual"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Operador actual",
+      "texto": "Quien opera en Plataforma no puede modificar su propia cuenta. La ficha permite consultar sus permisos.",
+      "resultado": "Quien opera en Plataforma no puede modificar su propia cuenta. La ficha permite consultar sus permisos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "V2A-Operador",
+      "tweaks": {
+        "estado": "Historial de seguridad"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Historial de seguridad",
+      "texto": "El historial exige su permiso específico. Los eventos y fechas son ficticios.",
+      "resultado": "El historial exige su permiso específico. Los eventos y fechas son ficticios.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "V2A-Operador",
+      "tweaks": {
+        "estado": "Quitar operador"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Quitar operador",
+      "texto": "Quitar el acceso es distinto de cambiar permisos. La ficha explica los efectos sobre sesiones y recuperación.",
+      "resultado": "Quitar el acceso es distinto de cambiar permisos. La ficha explica los efectos sobre sesiones y recuperación.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "V2A-Operador",
+      "tweaks": {
+        "estado": "Último administrador"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Último administrador",
+      "texto": "El ejemplo ilustra la protección del último administrador. La cuenta propia también tiene una restricción independiente.",
+      "resultado": "El ejemplo ilustra la protección del último administrador. La cuenta propia también tiene una restricción independiente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "V2A-Permisos",
+      "tweaks": {
+        "estado": "Confirmar identidad"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Confirmar identidad",
+      "texto": "La confirmación de identidad pertenece al flujo real. Esta vista no acepta códigos ni usa autenticadores.",
+      "resultado": "La confirmación de identidad pertenece al flujo real. Esta vista no acepta códigos ni usa autenticadores.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "V2A-Permisos",
+      "tweaks": {
+        "estado": "Falta el motivo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Falta el motivo",
+      "texto": "El motivo acompaña el cambio de permisos. El mensaje aparece junto al campo a corregir.",
+      "resultado": "El motivo acompaña el cambio de permisos. El mensaje aparece junto al campo a corregir.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "V2A-Permisos",
+      "tweaks": {
+        "estado": "Permiso retirado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Permiso retirado",
+      "texto": "Si se retira el permiso de lectura se ocultan los datos de la cuenta. La vuelta también requiere autorización.",
+      "resultado": "Si se retira el permiso de lectura se ocultan los datos de la cuenta. La vuelta también requiere autorización.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "V2A-Usuarios",
+      "tweaks": {
+        "estado": "Primera carga"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Primera carga",
+      "texto": "La carga inicial se distingue de una lista vacía y del error de lectura.",
+      "resultado": "La carga inicial se distingue de una lista vacía y del error de lectura.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Usuarios"
+    },
+    {
+      "tablero": "V2A-Usuarios",
+      "tweaks": {
+        "estado": "Sin usuarios de empresa"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin usuarios de empresa",
+      "texto": "La empresa seleccionada todavía no tiene usuarios. Volvé al listado general para consultar otras empresas.",
+      "resultado": "La empresa seleccionada todavía no tiene usuarios. Volvé al listado general para consultar otras empresas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Usuarios"
+    },
+    {
+      "tablero": "V2A-Usuarios",
+      "tweaks": {
+        "estado": "Sin resultados"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin resultados",
+      "texto": "Limpiar la consulta recupera el listado de ejemplo. La búsqueda admite nombres sin tildes.",
+      "resultado": "Limpiar la consulta recupera el listado de ejemplo. La búsqueda admite nombres sin tildes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Usuarios"
+    },
+    {
+      "tablero": "V2A-Cuentas",
+      "tweaks": {
+        "estado": "Error de lectura"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Error de lectura",
+      "texto": "Un error de lectura admite reintento. No se repite una operación de escritura.",
+      "resultado": "Un error de lectura admite reintento. No se repite una operación de escritura.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "V2A-Usuarios",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "El plazo mostrado es ilustrativo. La aplicación debe respetar el tiempo indicado por el servidor.",
+      "resultado": "El plazo mostrado es ilustrativo. La aplicación debe respetar el tiempo indicado por el servidor.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Usuarios"
+    },
+    {
+      "tablero": "V2A-Usuario",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "Una organización no disponible impide continuar con la edición. No se muestran datos de otra organización.",
+      "resultado": "Una organización no disponible impide continuar con la edición. No se muestran datos de otra organización.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Usuarios"
+    },
+    {
+      "tablero": "V2A-Usuario",
+      "tweaks": {
+        "estado": "Solo lectura"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Solo lectura",
+      "texto": "Poder consultar un usuario no otorga permiso para cambiar sus roles, el estado o las empresas.",
+      "resultado": "Poder consultar un usuario no otorga permiso para cambiar sus roles, el estado o las empresas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Usuarios"
+    },
+    {
+      "tablero": "V2A-Rol",
+      "tweaks": {
+        "estado": "Cambios sin guardar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cambios sin guardar",
+      "texto": "Descartar y volver a la edición son decisiones distintas. La maqueta no conserva el borrador al cambiar de vista.",
+      "resultado": "Descartar y volver a la edición son decisiones distintas. La maqueta no conserva el borrador al cambiar de vista.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Roles y permisos"
+    },
+    {
+      "tablero": "V2A-Cuentas",
+      "tweaks": {
+        "estado": "Cuenta borrada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cuenta borrada",
+      "texto": "La cuenta borrada no vuelve a exponer los datos personales.",
+      "resultado": "La cuenta borrada no vuelve a exponer los datos personales.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "V2A-Permisos",
+      "tweaks": {
+        "estado": "Versión del operador"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Versión del operador",
+      "texto": "Los cambios de permisos dependen de la versión de la asignación. Al detectar un conflicto se debe revisar la versión vigente.",
+      "resultado": "Los cambios de permisos dependen de la versión de la asignación. Al detectar un conflicto se debe revisar la versión vigente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "V2A-Permisos",
+      "tweaks": {
+        "estado": "Permisos no delegables"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Permisos no delegables",
+      "texto": "Quien administra operadores solo puede conceder y retirar permisos que también posee.",
+      "resultado": "Quien administra operadores solo puede conceder y retirar permisos que también posee.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "V2A-Usuario",
+      "tweaks": {
+        "estado": "Quitar de la organización"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Quitar de la organización",
+      "texto": "Quitar de la organización no elimina la cuenta personal. Verificá el nombre de la persona y la organización.",
+      "resultado": "Quitar de la organización no elimina la cuenta personal. Verificá el nombre de la persona y la organización.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Usuarios"
+    },
+    {
+      "tablero": "V2A-Roles",
+      "tweaks": {
+        "estado": "Confirmar baja de rol"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Confirmar baja de rol",
+      "texto": "El ejemplo usa un rol personalizado sin usuarios. Nunca se ofrece dar de baja un rol de sistema.",
+      "resultado": "El ejemplo usa un rol personalizado sin usuarios. Nunca se ofrece dar de baja un rol de sistema.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Roles y permisos"
+    },
+    {
+      "tablero": "V2A-Usuario",
+      "tweaks": {
+        "estado": "Quitar de la empresa"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Quitar de la empresa",
+      "texto": "Quitar de una empresa conserva la membresía en la organización y los accesos independientes.",
+      "resultado": "Quitar de una empresa conserva la membresía en la organización y los accesos independientes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Usuarios"
+    }
+  ]
+}
