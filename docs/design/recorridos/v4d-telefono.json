@@ -1,0 +1,2804 @@
+{
+  "id": "v4d-telefono",
+  "titulo": "V4D · Resultados y avisos · Celular",
+  "orden": 871,
+  "resumen": "Propuesta de Diseño. 19 tareas y 233 situaciones específicas por dispositivo.",
+  "pasos": [
+    {
+      "tablero": "M-V4D-Resultados",
+      "tweaks": {
+        "estado": "Respuestas vigentes"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D01 · Respuestas vigentes",
+      "texto": "Entrá por Filtros. Aplicá los dos criterios, abrí PED-000184 y volvé a la selección. Contrastá la vista reducida y las columnas.",
+      "resultado": "Una fila por respuesta. Filtros, adjuntos, bloques, origen y estado. Probar valores largos y mantener la selección al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4D-Resultados",
+      "tweaks": {
+        "estado": "Filtros aplicados"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D01 · Filtros aplicados",
+      "texto": "Compará «Filtros aplicados» con «Respuestas vigentes». Compará PED-000184 con los demás pedidos. Abrí la fila y volvé a los filtros. Cada respuesta ocupa una sola fila aunque tenga varios productos.",
+      "resultado": "Una fila por respuesta. Filtros, adjuntos, bloques, origen y estado. Probar valores largos y mantener la selección al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4D-Resultados",
+      "tweaks": {
+        "estado": "Columnas"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D01 · Columnas",
+      "texto": "Compará «Columnas» con «Respuestas vigentes». Compará PED-000184 con los demás pedidos. Abrí la fila y volvé a los filtros. Cada respuesta ocupa una sola fila aunque tenga varios productos.",
+      "resultado": "Una fila por respuesta. Filtros, adjuntos, bloques, origen y estado. Probar valores largos y mantener la selección al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4D-Resultados",
+      "tweaks": {
+        "estado": "Valores sin dato"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D01 · Valores sin dato",
+      "texto": "Compará «Valores sin dato» con «Respuestas vigentes». Compará PED-000184 con los demás pedidos. Abrí la fila y volvé a los filtros. Cada respuesta ocupa una sola fila aunque tenga varios productos.",
+      "resultado": "Una fila por respuesta. Filtros, adjuntos, bloques, origen y estado. Probar valores largos y mantener la selección al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4D-Resultados",
+      "tweaks": {
+        "estado": "Incluir anuladas"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D01 · Incluir anuladas",
+      "texto": "Compará «Incluir anuladas» con «Respuestas vigentes». Compará PED-000184 con los demás pedidos. Abrí la fila y volvé a los filtros. Cada respuesta ocupa una sola fila aunque tenga varios productos.",
+      "resultado": "Una fila por respuesta. Filtros, adjuntos, bloques, origen y estado. Probar valores largos y mantener la selección al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4D-Resultados",
+      "tweaks": {
+        "estado": "Sin respuestas"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D01 · Sin respuestas",
+      "texto": "Compará «Sin respuestas» con «Respuestas vigentes». Compará PED-000184 con los demás pedidos. Abrí la fila y volvé a los filtros. Cada respuesta ocupa una sola fila aunque tenga varios productos.",
+      "resultado": "Una fila por respuesta. Filtros, adjuntos, bloques, origen y estado. Probar valores largos y mantener la selección al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4D-Resultados",
+      "tweaks": {
+        "estado": "Sin resultados"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D01 · Sin resultados",
+      "texto": "Compará «Sin resultados» con «Respuestas vigentes». Compará PED-000184 con los demás pedidos. Abrí la fila y volvé a los filtros. Cada respuesta ocupa una sola fila aunque tenga varios productos.",
+      "resultado": "Una fila por respuesta. Filtros, adjuntos, bloques, origen y estado. Probar valores largos y mantener la selección al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4D-Resultados",
+      "tweaks": {
+        "estado": "Solo lectura"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D01 · Solo lectura",
+      "texto": "Compará «Solo lectura» con «Respuestas vigentes». Compará PED-000184 con los demás pedidos. Abrí la fila y volvé a los filtros. Cada respuesta ocupa una sola fila aunque tenga varios productos.",
+      "resultado": "Una fila por respuesta. Filtros, adjuntos, bloques, origen y estado. Probar valores largos y mantener la selección al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4D-Resultados",
+      "tweaks": {
+        "estado": "Otra versión"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D01 · Otra versión",
+      "texto": "Compará «Otra versión» con «Respuestas vigentes». Compará PED-000184 con los demás pedidos. Abrí la fila y volvé a los filtros. Cada respuesta ocupa una sola fila aunque tenga varios productos.",
+      "resultado": "Una fila por respuesta. Filtros, adjuntos, bloques, origen y estado. Probar valores largos y mantener la selección al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4D-Resultados",
+      "tweaks": {
+        "estado": "Datos largos"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D01 · Datos largos",
+      "texto": "Compará «Datos largos» con «Respuestas vigentes». Compará PED-000184 con los demás pedidos. Abrí la fila y volvé a los filtros. Cada respuesta ocupa una sola fila aunque tenga varios productos.",
+      "resultado": "Una fila por respuesta. Filtros, adjuntos, bloques, origen y estado. Probar valores largos y mantener la selección al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4D-Resultados",
+      "tweaks": {
+        "estado": "Respuesta seleccionada"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D01 · Respuesta seleccionada",
+      "texto": "Compará «Respuesta seleccionada» con «Respuestas vigentes». Compará PED-000184 con los demás pedidos. Abrí la fila y volvé a los filtros. Cada respuesta ocupa una sola fila aunque tenga varios productos.",
+      "resultado": "Una fila por respuesta. Filtros, adjuntos, bloques, origen y estado. Probar valores largos y mantener la selección al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4D-Resultados",
+      "tweaks": {
+        "estado": "Acceso retirado"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D01 · Acceso retirado",
+      "texto": "Compará «Acceso retirado» con «Respuestas vigentes». Compará PED-000184 con los demás pedidos. Abrí la fila y volvé a los filtros. Cada respuesta ocupa una sola fila aunque tenga varios productos.",
+      "resultado": "Una fila por respuesta. Filtros, adjuntos, bloques, origen y estado. Probar valores largos y mantener la selección al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4D-Filtros",
+      "tweaks": {
+        "estado": "Por pregunta"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D02 · Por pregunta",
+      "texto": "Buscá Cemento y cantidad desde cuatro en el bloque Productos. Aplicá la selección y limpiá los filtros. Revisá el tratamiento de campos sin valor.",
+      "resultado": "Integrar en la planilla móvil la hoja de filtros. Buscar opciones remotas y recuperar el conjunto al quitar el filtro.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Filtrar respuestas"
+    },
+    {
+      "tablero": "M-V4D-Filtros",
+      "tweaks": {
+        "estado": "Opciones del catálogo"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D02 · Opciones del catálogo",
+      "texto": "Compará «Opciones del catálogo» con «Por pregunta». Buscá Cemento, elegí la cantidad mínima y aplicá los filtros. Los valores privados no forman parte del enlace. Al quitarlos vuelve el conjunto inicial.",
+      "resultado": "Integrar en la planilla móvil la hoja de filtros. Buscar opciones remotas y recuperar el conjunto al quitar el filtro.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Filtrar respuestas"
+    },
+    {
+      "tablero": "M-V4D-Filtros",
+      "tweaks": {
+        "estado": "Más opciones"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D02 · Más opciones",
+      "texto": "Compará «Más opciones» con «Por pregunta». Buscá Cemento, elegí la cantidad mínima y aplicá los filtros. Los valores privados no forman parte del enlace. Al quitarlos vuelve el conjunto inicial.",
+      "resultado": "Integrar en la planilla móvil la hoja de filtros. Buscar opciones remotas y recuperar el conjunto al quitar el filtro.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Filtrar respuestas"
+    },
+    {
+      "tablero": "M-V4D-Filtros",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D02 · Sin coincidencias",
+      "texto": "Compará «Sin coincidencias» con «Por pregunta». Buscá Cemento, elegí la cantidad mínima y aplicá los filtros. Los valores privados no forman parte del enlace. Al quitarlos vuelve el conjunto inicial.",
+      "resultado": "Integrar en la planilla móvil la hoja de filtros. Buscar opciones remotas y recuperar el conjunto al quitar el filtro.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Filtrar respuestas"
+    },
+    {
+      "tablero": "M-V4D-Filtros",
+      "tweaks": {
+        "estado": "Cantidad mínima"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D02 · Cantidad mínima",
+      "texto": "Compará «Cantidad mínima» con «Por pregunta». Buscá Cemento, elegí la cantidad mínima y aplicá los filtros. Los valores privados no forman parte del enlace. Al quitarlos vuelve el conjunto inicial.",
+      "resultado": "Integrar en la planilla móvil la hoja de filtros. Buscar opciones remotas y recuperar el conjunto al quitar el filtro.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Filtrar respuestas"
+    },
+    {
+      "tablero": "M-V4D-Filtros",
+      "tweaks": {
+        "estado": "Revisar filtros"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D02 · Revisar filtros",
+      "texto": "Compará «Revisar filtros» con «Por pregunta». Buscá Cemento, elegí la cantidad mínima y aplicá los filtros. Los valores privados no forman parte del enlace. Al quitarlos vuelve el conjunto inicial.",
+      "resultado": "Integrar en la planilla móvil la hoja de filtros. Buscar opciones remotas y recuperar el conjunto al quitar el filtro.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Filtrar respuestas"
+    },
+    {
+      "tablero": "M-V4D-Filtros",
+      "tweaks": {
+        "estado": "Quitar filtros"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D02 · Quitar filtros",
+      "texto": "Compará «Quitar filtros» con «Por pregunta». Buscá Cemento, elegí la cantidad mínima y aplicá los filtros. Los valores privados no forman parte del enlace. Al quitarlos vuelve el conjunto inicial.",
+      "resultado": "Integrar en la planilla móvil la hoja de filtros. Buscar opciones remotas y recuperar el conjunto al quitar el filtro.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Filtrar respuestas"
+    },
+    {
+      "tablero": "M-V4D-Filtros",
+      "tweaks": {
+        "estado": "Opción retirada"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D02 · Opción retirada",
+      "texto": "Compará «Opción retirada» con «Por pregunta». Buscá Cemento, elegí la cantidad mínima y aplicá los filtros. Los valores privados no forman parte del enlace. Al quitarlos vuelve el conjunto inicial.",
+      "resultado": "Integrar en la planilla móvil la hoja de filtros. Buscar opciones remotas y recuperar el conjunto al quitar el filtro.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Filtrar respuestas"
+    },
+    {
+      "tablero": "M-V4D-Filtros",
+      "tweaks": {
+        "estado": "No se preguntó"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D02 · No se preguntó",
+      "texto": "Compará «No se preguntó» con «Por pregunta». Buscá Cemento, elegí la cantidad mínima y aplicá los filtros. Los valores privados no forman parte del enlace. Al quitarlos vuelve el conjunto inicial.",
+      "resultado": "Integrar en la planilla móvil la hoja de filtros. Buscar opciones remotas y recuperar el conjunto al quitar el filtro.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Filtrar respuestas"
+    },
+    {
+      "tablero": "M-V4D-Filtros",
+      "tweaks": {
+        "estado": "Dato oculto"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D02 · Dato oculto",
+      "texto": "Compará «Dato oculto» con «Por pregunta». Buscá Cemento, elegí la cantidad mínima y aplicá los filtros. Los valores privados no forman parte del enlace. Al quitarlos vuelve el conjunto inicial.",
+      "resultado": "Integrar en la planilla móvil la hoja de filtros. Buscar opciones remotas y recuperar el conjunto al quitar el filtro.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Filtrar respuestas"
+    },
+    {
+      "tablero": "M-V4D-Filtros",
+      "tweaks": {
+        "estado": "Filtro por fecha"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D02 · Filtro por fecha",
+      "texto": "Compará «Filtro por fecha» con «Por pregunta». Buscá Cemento, elegí la cantidad mínima y aplicá los filtros. Los valores privados no forman parte del enlace. Al quitarlos vuelve el conjunto inicial.",
+      "resultado": "Integrar en la planilla móvil la hoja de filtros. Buscar opciones remotas y recuperar el conjunto al quitar el filtro.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Filtrar respuestas"
+    },
+    {
+      "tablero": "M-V4D-Filtros",
+      "tweaks": {
+        "estado": "Sin respuesta"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D02 · Sin respuesta",
+      "texto": "Compará «Sin respuesta» con «Por pregunta». Buscá Cemento, elegí la cantidad mínima y aplicá los filtros. Los valores privados no forman parte del enlace. Al quitarlos vuelve el conjunto inicial.",
+      "resultado": "Integrar en la planilla móvil la hoja de filtros. Buscar opciones remotas y recuperar el conjunto al quitar el filtro.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Planilla de resultados · Filtrar respuestas"
+    },
+    {
+      "tablero": "M-V4D-Detalle",
+      "tweaks": {
+        "estado": "Resumen"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D03 · Resumen",
+      "texto": "Alterná Productos, Archivos, Origen y Actividad. Pasá de la revisión reemplazada a la vigente. Contrastá con un origen sin acceso a Internos.",
+      "resultado": "Respetar la estructura publicada. Separar adjuntos, líneas, origen app o documento y actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Respuesta del pedido"
+    },
+    {
+      "tablero": "M-V4D-Detalle",
+      "tweaks": {
+        "estado": "Productos"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D03 · Productos",
+      "texto": "Compará «Productos» con «Resumen». Abrí las dos líneas y los adjuntos según la versión respondida. Contrastá documento, aplicación y chat. La navegación al origen exige permiso propio.",
+      "resultado": "Respetar la estructura publicada. Separar adjuntos, líneas, origen app o documento y actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Respuesta del pedido"
+    },
+    {
+      "tablero": "M-V4D-Detalle",
+      "tweaks": {
+        "estado": "Archivos"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D03 · Archivos",
+      "texto": "Compará «Archivos» con «Resumen». Abrí las dos líneas y los adjuntos según la versión respondida. Contrastá documento, aplicación y chat. La navegación al origen exige permiso propio.",
+      "resultado": "Respetar la estructura publicada. Separar adjuntos, líneas, origen app o documento y actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Respuesta del pedido"
+    },
+    {
+      "tablero": "M-V4D-Detalle",
+      "tweaks": {
+        "estado": "Origen"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D03 · Origen",
+      "texto": "Compará «Origen» con «Resumen». Abrí las dos líneas y los adjuntos según la versión respondida. Contrastá documento, aplicación y chat. La navegación al origen exige permiso propio.",
+      "resultado": "Respetar la estructura publicada. Separar adjuntos, líneas, origen app o documento y actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Respuesta del pedido"
+    },
+    {
+      "tablero": "M-V4D-Detalle",
+      "tweaks": {
+        "estado": "Actividad"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D03 · Actividad",
+      "texto": "Compará «Actividad» con «Resumen». Abrí las dos líneas y los adjuntos según la versión respondida. Contrastá documento, aplicación y chat. La navegación al origen exige permiso propio.",
+      "resultado": "Respetar la estructura publicada. Separar adjuntos, líneas, origen app o documento y actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Respuesta del pedido"
+    },
+    {
+      "tablero": "M-V4D-Detalle",
+      "tweaks": {
+        "estado": "Versión anterior"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D03 · Versión anterior",
+      "texto": "Compará «Versión anterior» con «Resumen». Abrí las dos líneas y los adjuntos según la versión respondida. Contrastá documento, aplicación y chat. La navegación al origen exige permiso propio.",
+      "resultado": "Respetar la estructura publicada. Separar adjuntos, líneas, origen app o documento y actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Respuesta del pedido"
+    },
+    {
+      "tablero": "M-V4D-Detalle",
+      "tweaks": {
+        "estado": "Desde documento"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D03 · Desde documento",
+      "texto": "Compará «Desde documento» con «Resumen». Abrí las dos líneas y los adjuntos según la versión respondida. Contrastá documento, aplicación y chat. La navegación al origen exige permiso propio.",
+      "resultado": "Respetar la estructura publicada. Separar adjuntos, líneas, origen app o documento y actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Respuesta del pedido"
+    },
+    {
+      "tablero": "M-V4D-Detalle",
+      "tweaks": {
+        "estado": "Desde la app"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D03 · Desde la app",
+      "texto": "Compará «Desde la app» con «Resumen». Abrí las dos líneas y los adjuntos según la versión respondida. Contrastá documento, aplicación y chat. La navegación al origen exige permiso propio.",
+      "resultado": "Respetar la estructura publicada. Separar adjuntos, líneas, origen app o documento y actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Respuesta del pedido"
+    },
+    {
+      "tablero": "M-V4D-Detalle",
+      "tweaks": {
+        "estado": "Sin permiso del hilo"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D03 · Sin permiso del hilo",
+      "texto": "Compará «Sin permiso del hilo» con «Resumen». Abrí las dos líneas y los adjuntos según la versión respondida. Contrastá documento, aplicación y chat. La navegación al origen exige permiso propio.",
+      "resultado": "Respetar la estructura publicada. Separar adjuntos, líneas, origen app o documento y actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Respuesta del pedido"
+    },
+    {
+      "tablero": "M-V4D-Detalle",
+      "tweaks": {
+        "estado": "Sin adjuntos"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D03 · Sin adjuntos",
+      "texto": "Compará «Sin adjuntos» con «Resumen». Abrí las dos líneas y los adjuntos según la versión respondida. Contrastá documento, aplicación y chat. La navegación al origen exige permiso propio.",
+      "resultado": "Respetar la estructura publicada. Separar adjuntos, líneas, origen app o documento y actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Respuesta del pedido"
+    },
+    {
+      "tablero": "M-V4D-Detalle",
+      "tweaks": {
+        "estado": "Respuesta corregida"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D03 · Respuesta corregida",
+      "texto": "Compará «Respuesta corregida» con «Resumen». Abrí las dos líneas y los adjuntos según la versión respondida. Contrastá documento, aplicación y chat. La navegación al origen exige permiso propio.",
+      "resultado": "Respetar la estructura publicada. Separar adjuntos, líneas, origen app o documento y actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Respuesta del pedido"
+    },
+    {
+      "tablero": "M-V4D-Detalle",
+      "tweaks": {
+        "estado": "Revisión reemplazada"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D03 · Revisión reemplazada",
+      "texto": "Compará «Revisión reemplazada» con «Resumen». Abrí las dos líneas y los adjuntos según la versión respondida. Contrastá documento, aplicación y chat. La navegación al origen exige permiso propio.",
+      "resultado": "Respetar la estructura publicada. Separar adjuntos, líneas, origen app o documento y actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Respuesta del pedido"
+    },
+    {
+      "tablero": "M-V4D-Detalle",
+      "tweaks": {
+        "estado": "Comprobante aprobado"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D03 · Comprobante aprobado",
+      "texto": "Compará «Comprobante aprobado» con «Resumen». Abrí las dos líneas y los adjuntos según la versión respondida. Contrastá documento, aplicación y chat. La navegación al origen exige permiso propio.",
+      "resultado": "Respetar la estructura publicada. Separar adjuntos, líneas, origen app o documento y actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Respuesta del pedido"
+    },
+    {
+      "tablero": "M-V4D-Completa",
+      "tweaks": {
+        "estado": "Vista completa"
+      },
+      "actor": "Organización · Respuesta completa",
+      "titulo": "D04 · Vista completa",
+      "texto": "Abrí la respuesta desde la planilla y repetí desde Mis respuestas. Verificá fecha y autoría. Revisá la copia histórica y el enlace sin permiso.",
+      "resultado": "En móvil aprovechar el detalle a pantalla completa. Verificar enlaces directos, acceso propio y archivos vencidos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Respuesta completa · Respuesta completa"
+    },
+    {
+      "tablero": "M-V4D-Completa",
+      "tweaks": {
+        "estado": "Enlace directo"
+      },
+      "actor": "Organización · Respuesta completa",
+      "titulo": "D04 · Enlace directo",
+      "texto": "Compará «Enlace directo» con «Vista completa». Seguí un enlace con acceso global y después con autoría. En la vista propia se oculta quién decidió. Un archivo vencido conserva el resto del detalle.",
+      "resultado": "En móvil aprovechar el detalle a pantalla completa. Verificar enlaces directos, acceso propio y archivos vencidos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Respuesta completa · Respuesta completa"
+    },
+    {
+      "tablero": "M-V4D-Completa",
+      "tweaks": {
+        "estado": "Solo mi respuesta"
+      },
+      "actor": "Organización · Respuesta completa",
+      "titulo": "D04 · Solo mi respuesta",
+      "texto": "Compará «Solo mi respuesta» con «Vista completa». Seguí un enlace con acceso global y después con autoría. En la vista propia se oculta quién decidió. Un archivo vencido conserva el resto del detalle.",
+      "resultado": "En móvil aprovechar el detalle a pantalla completa. Verificar enlaces directos, acceso propio y archivos vencidos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Respuesta completa · Respuesta completa"
+    },
+    {
+      "tablero": "M-V4D-Completa",
+      "tweaks": {
+        "estado": "Archivo vencido"
+      },
+      "actor": "Organización · Respuesta completa",
+      "titulo": "D04 · Archivo vencido",
+      "texto": "Compará «Archivo vencido» con «Vista completa». Seguí un enlace con acceso global y después con autoría. En la vista propia se oculta quién decidió. Un archivo vencido conserva el resto del detalle.",
+      "resultado": "En móvil aprovechar el detalle a pantalla completa. Verificar enlaces directos, acceso propio y archivos vencidos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Respuesta completa · Respuesta completa"
+    },
+    {
+      "tablero": "M-V4D-Completa",
+      "tweaks": {
+        "estado": "Sin autorización"
+      },
+      "actor": "Organización · Respuesta completa",
+      "titulo": "D04 · Sin autorización",
+      "texto": "Compará «Sin autorización» con «Vista completa». Seguí un enlace con acceso global y después con autoría. En la vista propia se oculta quién decidió. Un archivo vencido conserva el resto del detalle.",
+      "resultado": "En móvil aprovechar el detalle a pantalla completa. Verificar enlaces directos, acceso propio y archivos vencidos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Respuesta completa · Respuesta completa"
+    },
+    {
+      "tablero": "M-V4D-Completa",
+      "tweaks": {
+        "estado": "Versión publicada después"
+      },
+      "actor": "Organización · Respuesta completa",
+      "titulo": "D04 · Versión publicada después",
+      "texto": "Compará «Versión publicada después» con «Vista completa». Seguí un enlace con acceso global y después con autoría. En la vista propia se oculta quién decidió. Un archivo vencido conserva el resto del detalle.",
+      "resultado": "En móvil aprovechar el detalle a pantalla completa. Verificar enlaces directos, acceso propio y archivos vencidos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Respuesta completa · Respuesta completa"
+    },
+    {
+      "tablero": "M-V4D-Completa",
+      "tweaks": {
+        "estado": "Formulario de baja"
+      },
+      "actor": "Organización · Respuesta completa",
+      "titulo": "D04 · Formulario de baja",
+      "texto": "Compará «Formulario de baja» con «Vista completa». Seguí un enlace con acceso global y después con autoría. En la vista propia se oculta quién decidió. Un archivo vencido conserva el resto del detalle.",
+      "resultado": "En móvil aprovechar el detalle a pantalla completa. Verificar enlaces directos, acceso propio y archivos vencidos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Respuesta completa · Respuesta completa"
+    },
+    {
+      "tablero": "M-V4D-Completa",
+      "tweaks": {
+        "estado": "Actividad propia"
+      },
+      "actor": "Organización · Respuesta completa",
+      "titulo": "D04 · Actividad propia",
+      "texto": "Compará «Actividad propia» con «Vista completa». Seguí un enlace con acceso global y después con autoría. En la vista propia se oculta quién decidió. Un archivo vencido conserva el resto del detalle.",
+      "resultado": "En móvil aprovechar el detalle a pantalla completa. Verificar enlaces directos, acceso propio y archivos vencidos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Respuesta completa · Respuesta completa"
+    },
+    {
+      "tablero": "M-V4D-Completa",
+      "tweaks": {
+        "estado": "Respuesta ajena"
+      },
+      "actor": "Organización · Respuesta completa",
+      "titulo": "D04 · Respuesta ajena",
+      "texto": "Compará «Respuesta ajena» con «Vista completa». Seguí un enlace con acceso global y después con autoría. En la vista propia se oculta quién decidió. Un archivo vencido conserva el resto del detalle.",
+      "resultado": "En móvil aprovechar el detalle a pantalla completa. Verificar enlaces directos, acceso propio y archivos vencidos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Respuesta completa · Respuesta completa"
+    },
+    {
+      "tablero": "M-V4D-Completa",
+      "tweaks": {
+        "estado": "Comprobante anterior"
+      },
+      "actor": "Organización · Respuesta completa",
+      "titulo": "D04 · Comprobante anterior",
+      "texto": "Compará «Comprobante anterior» con «Vista completa». Seguí un enlace con acceso global y después con autoría. En la vista propia se oculta quién decidió. Un archivo vencido conserva el resto del detalle.",
+      "resultado": "En móvil aprovechar el detalle a pantalla completa. Verificar enlaces directos, acceso propio y archivos vencidos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Respuesta completa · Respuesta completa"
+    },
+    {
+      "tablero": "M-V4D-Cadena",
+      "tweaks": {
+        "estado": "Origen y entrega"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D05 · Origen y entrega",
+      "texto": "Entrá a Envío desde la línea temporal y revisá el mensaje en Internos. Contrastá una sugerencia con datos reservados y una carga desde la aplicación.",
+      "resultado": "Integrar en la actividad móvil. Identificar sugerencia, aprobación humana y envío original sin revelar datos internos reservados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Cómo empezó el pedido"
+    },
+    {
+      "tablero": "M-V4D-Cadena",
+      "tweaks": {
+        "estado": "Sugerencia de Delta"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D05 · Sugerencia de Delta",
+      "texto": "Compará «Sugerencia de Delta» con «Origen y entrega». Recorré propuesta, revisión de la oferta, envío y decisión. Distinguí la confirmación del operador de la aprobación de una respuesta.",
+      "resultado": "Integrar en la actividad móvil. Identificar sugerencia, aprobación humana y envío original sin revelar datos internos reservados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Cómo empezó el pedido"
+    },
+    {
+      "tablero": "M-V4D-Cadena",
+      "tweaks": {
+        "estado": "Revisión humana"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D05 · Revisión humana",
+      "texto": "Compará «Revisión humana» con «Origen y entrega». Recorré propuesta, revisión de la oferta, envío y decisión. Distinguí la confirmación del operador de la aprobación de una respuesta.",
+      "resultado": "Integrar en la actividad móvil. Identificar sugerencia, aprobación humana y envío original sin revelar datos internos reservados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Cómo empezó el pedido"
+    },
+    {
+      "tablero": "M-V4D-Cadena",
+      "tweaks": {
+        "estado": "Envío original"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D05 · Envío original",
+      "texto": "Compará «Envío original» con «Origen y entrega». Recorré propuesta, revisión de la oferta, envío y decisión. Distinguí la confirmación del operador de la aprobación de una respuesta.",
+      "resultado": "Integrar en la actividad móvil. Identificar sugerencia, aprobación humana y envío original sin revelar datos internos reservados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Cómo empezó el pedido"
+    },
+    {
+      "tablero": "M-V4D-Cadena",
+      "tweaks": {
+        "estado": "Respuesta recibida"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D05 · Respuesta recibida",
+      "texto": "Compará «Respuesta recibida» con «Origen y entrega». Recorré propuesta, revisión de la oferta, envío y decisión. Distinguí la confirmación del operador de la aprobación de una respuesta.",
+      "resultado": "Integrar en la actividad móvil. Identificar sugerencia, aprobación humana y envío original sin revelar datos internos reservados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Cómo empezó el pedido"
+    },
+    {
+      "tablero": "M-V4D-Cadena",
+      "tweaks": {
+        "estado": "Decisión posterior"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D05 · Decisión posterior",
+      "texto": "Compará «Decisión posterior» con «Origen y entrega». Recorré propuesta, revisión de la oferta, envío y decisión. Distinguí la confirmación del operador de la aprobación de una respuesta.",
+      "resultado": "Integrar en la actividad móvil. Identificar sugerencia, aprobación humana y envío original sin revelar datos internos reservados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Cómo empezó el pedido"
+    },
+    {
+      "tablero": "M-V4D-Cadena",
+      "tweaks": {
+        "estado": "Sin acceso a Internos"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D05 · Sin acceso a Internos",
+      "texto": "Compará «Sin acceso a Internos» con «Origen y entrega». Recorré propuesta, revisión de la oferta, envío y decisión. Distinguí la confirmación del operador de la aprobación de una respuesta.",
+      "resultado": "Integrar en la actividad móvil. Identificar sugerencia, aprobación humana y envío original sin revelar datos internos reservados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Cómo empezó el pedido"
+    },
+    {
+      "tablero": "M-V4D-Cadena",
+      "tweaks": {
+        "estado": "Datos reservados"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D05 · Datos reservados",
+      "texto": "Compará «Datos reservados» con «Origen y entrega». Recorré propuesta, revisión de la oferta, envío y decisión. Distinguí la confirmación del operador de la aprobación de una respuesta.",
+      "resultado": "Integrar en la actividad móvil. Identificar sugerencia, aprobación humana y envío original sin revelar datos internos reservados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Cómo empezó el pedido"
+    },
+    {
+      "tablero": "M-V4D-Cadena",
+      "tweaks": {
+        "estado": "Carga sin asistente"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D05 · Carga sin asistente",
+      "texto": "Compará «Carga sin asistente» con «Origen y entrega». Recorré propuesta, revisión de la oferta, envío y decisión. Distinguí la confirmación del operador de la aprobación de una respuesta.",
+      "resultado": "Integrar en la actividad móvil. Identificar sugerencia, aprobación humana y envío original sin revelar datos internos reservados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Cómo empezó el pedido"
+    },
+    {
+      "tablero": "M-V4D-Cadena",
+      "tweaks": {
+        "estado": "Reintento de aviso"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D05 · Reintento de aviso",
+      "texto": "Compará «Reintento de aviso» con «Origen y entrega». Recorré propuesta, revisión de la oferta, envío y decisión. Distinguí la confirmación del operador de la aprobación de una respuesta.",
+      "resultado": "Integrar en la actividad móvil. Identificar sugerencia, aprobación humana y envío original sin revelar datos internos reservados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Cómo empezó el pedido"
+    },
+    {
+      "tablero": "M-V4D-Propias",
+      "tweaks": {
+        "estado": "Cargas propias"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "D06 · Cargas propias",
+      "texto": "Filtrá por WhatsApp y abrí PED-000182. Buscá la decisión en la actividad. Contrastá PED-000178 con la propia aprobada y con el formulario de baja.",
+      "resultado": "Filtrar por autoría antes del recuento. Separar historial propio de lectura global y decisiones ajenas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Mis respuestas"
+    },
+    {
+      "tablero": "M-V4D-Propias",
+      "tweaks": {
+        "estado": "Desde WhatsApp"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "D06 · Desde WhatsApp",
+      "texto": "Compará «Desde WhatsApp» con «Cargas propias». Verificá el recuento de Lucía en su acceso de Organización. El historial y los comprobantes quedan limitados a sus respuestas y no identifican a quien decidió.",
+      "resultado": "Filtrar por autoría antes del recuento. Separar historial propio de lectura global y decisiones ajenas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Mis respuestas"
+    },
+    {
+      "tablero": "M-V4D-Propias",
+      "tweaks": {
+        "estado": "Formulario de baja"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "D06 · Formulario de baja",
+      "texto": "Compará «Formulario de baja» con «Cargas propias». Verificá el recuento de Lucía en su acceso de Organización. El historial y los comprobantes quedan limitados a sus respuestas y no identifican a quien decidió.",
+      "resultado": "Filtrar por autoría antes del recuento. Separar historial propio de lectura global y decisiones ajenas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Mis respuestas"
+    },
+    {
+      "tablero": "M-V4D-Propias",
+      "tweaks": {
+        "estado": "Ver decisión"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "D06 · Ver decisión",
+      "texto": "Compará «Ver decisión» con «Cargas propias». Verificá el recuento de Lucía en su acceso de Organización. El historial y los comprobantes quedan limitados a sus respuestas y no identifican a quien decidió.",
+      "resultado": "Filtrar por autoría antes del recuento. Separar historial propio de lectura global y decisiones ajenas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Mis respuestas"
+    },
+    {
+      "tablero": "M-V4D-Propias",
+      "tweaks": {
+        "estado": "Sin respuestas"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "D06 · Sin respuestas",
+      "texto": "Compará «Sin respuestas» con «Cargas propias». Verificá el recuento de Lucía en su acceso de Organización. El historial y los comprobantes quedan limitados a sus respuestas y no identifican a quien decidió.",
+      "resultado": "Filtrar por autoría antes del recuento. Separar historial propio de lectura global y decisiones ajenas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Mis respuestas"
+    },
+    {
+      "tablero": "M-V4D-Propias",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "D06 · Sin coincidencias",
+      "texto": "Compará «Sin coincidencias» con «Cargas propias». Verificá el recuento de Lucía en su acceso de Organización. El historial y los comprobantes quedan limitados a sus respuestas y no identifican a quien decidió.",
+      "resultado": "Filtrar por autoría antes del recuento. Separar historial propio de lectura global y decisiones ajenas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Mis respuestas"
+    },
+    {
+      "tablero": "M-V4D-Propias",
+      "tweaks": {
+        "estado": "Corrección permitida"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "D06 · Corrección permitida",
+      "texto": "Compará «Corrección permitida» con «Cargas propias». Verificá el recuento de Lucía en su acceso de Organización. El historial y los comprobantes quedan limitados a sus respuestas y no identifican a quien decidió.",
+      "resultado": "Filtrar por autoría antes del recuento. Separar historial propio de lectura global y decisiones ajenas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Mis respuestas"
+    },
+    {
+      "tablero": "M-V4D-Propias",
+      "tweaks": {
+        "estado": "Aprobada sin edición"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "D06 · Aprobada sin edición",
+      "texto": "Compará «Aprobada sin edición» con «Cargas propias». Verificá el recuento de Lucía en su acceso de Organización. El historial y los comprobantes quedan limitados a sus respuestas y no identifican a quien decidió.",
+      "resultado": "Filtrar por autoría antes del recuento. Separar historial propio de lectura global y decisiones ajenas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Mis respuestas"
+    },
+    {
+      "tablero": "M-V4D-Propias",
+      "tweaks": {
+        "estado": "Adjunto propio"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "D06 · Adjunto propio",
+      "texto": "Compará «Adjunto propio» con «Cargas propias». Verificá el recuento de Lucía en su acceso de Organización. El historial y los comprobantes quedan limitados a sus respuestas y no identifican a quien decidió.",
+      "resultado": "Filtrar por autoría antes del recuento. Separar historial propio de lectura global y decisiones ajenas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Mis respuestas"
+    },
+    {
+      "tablero": "M-V4D-Propias",
+      "tweaks": {
+        "estado": "Identidad no vinculada"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "D06 · Identidad no vinculada",
+      "texto": "Compará «Identidad no vinculada» con «Cargas propias». Verificá el recuento de Lucía en su acceso de Organización. El historial y los comprobantes quedan limitados a sus respuestas y no identifican a quien decidió.",
+      "resultado": "Filtrar por autoría antes del recuento. Separar historial propio de lectura global y decisiones ajenas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Mis respuestas"
+    },
+    {
+      "tablero": "M-V4D-Propias",
+      "tweaks": {
+        "estado": "Historial"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "D06 · Historial",
+      "texto": "Compará «Historial» con «Cargas propias». Verificá el recuento de Lucía en su acceso de Organización. El historial y los comprobantes quedan limitados a sus respuestas y no identifican a quien decidió.",
+      "resultado": "Filtrar por autoría antes del recuento. Separar historial propio de lectura global y decisiones ajenas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Mis respuestas"
+    },
+    {
+      "tablero": "M-V4D-Aprobacion",
+      "tweaks": {
+        "estado": "Decidir sobre el pedido"
+      },
+      "actor": "Organización · Decisión sobre respuesta",
+      "titulo": "D07 · Decidir sobre el pedido",
+      "texto": "Entrá desde la campana. Aprobá en dos pasos y reiniciá para rechazar. Dejá vacío el motivo obligatorio y compará con una tarea resuelta en otra sesión.",
+      "resultado": "Confirmar sobre la revisión actual. Probar decisión concurrente y regreso al pendiente autorizado desde el aviso.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Decisión sobre respuesta · Por aprobar"
+    },
+    {
+      "tablero": "M-V4D-Aprobacion",
+      "tweaks": {
+        "estado": "Revisar aprobación"
+      },
+      "actor": "Organización · Decisión sobre respuesta",
+      "titulo": "D07 · Revisar aprobación",
+      "texto": "Compará «Revisar aprobación» con «Decidir sobre el pedido». Llegá desde la campana y revisá la tarea vigente. Confirmá o rechazá con motivo según la política sellada. Si alguien decidió antes, actualizá sin repetir.",
+      "resultado": "Confirmar sobre la revisión actual. Probar decisión concurrente y regreso al pendiente autorizado desde el aviso.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Decisión sobre respuesta · Por aprobar"
+    },
+    {
+      "tablero": "M-V4D-Aprobacion",
+      "tweaks": {
+        "estado": "Motivo de rechazo"
+      },
+      "actor": "Organización · Decisión sobre respuesta",
+      "titulo": "D07 · Motivo de rechazo",
+      "texto": "Compará «Motivo de rechazo» con «Decidir sobre el pedido». Llegá desde la campana y revisá la tarea vigente. Confirmá o rechazá con motivo según la política sellada. Si alguien decidió antes, actualizá sin repetir.",
+      "resultado": "Confirmar sobre la revisión actual. Probar decisión concurrente y regreso al pendiente autorizado desde el aviso.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Decisión sobre respuesta · Por aprobar"
+    },
+    {
+      "tablero": "M-V4D-Aprobacion",
+      "tweaks": {
+        "estado": "Motivo faltante"
+      },
+      "actor": "Organización · Decisión sobre respuesta",
+      "titulo": "D07 · Motivo faltante",
+      "texto": "Compará «Motivo faltante» con «Decidir sobre el pedido». Llegá desde la campana y revisá la tarea vigente. Confirmá o rechazá con motivo según la política sellada. Si alguien decidió antes, actualizá sin repetir.",
+      "resultado": "Confirmar sobre la revisión actual. Probar decisión concurrente y regreso al pendiente autorizado desde el aviso.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Decisión sobre respuesta · Por aprobar"
+    },
+    {
+      "tablero": "M-V4D-Aprobacion",
+      "tweaks": {
+        "estado": "Aprobada"
+      },
+      "actor": "Organización · Decisión sobre respuesta",
+      "titulo": "D07 · Aprobada",
+      "texto": "Compará «Aprobada» con «Decidir sobre el pedido». Llegá desde la campana y revisá la tarea vigente. Confirmá o rechazá con motivo según la política sellada. Si alguien decidió antes, actualizá sin repetir.",
+      "resultado": "Confirmar sobre la revisión actual. Probar decisión concurrente y regreso al pendiente autorizado desde el aviso.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Decisión sobre respuesta · Por aprobar"
+    },
+    {
+      "tablero": "M-V4D-Aprobacion",
+      "tweaks": {
+        "estado": "Rechazada"
+      },
+      "actor": "Organización · Decisión sobre respuesta",
+      "titulo": "D07 · Rechazada",
+      "texto": "Compará «Rechazada» con «Decidir sobre el pedido». Llegá desde la campana y revisá la tarea vigente. Confirmá o rechazá con motivo según la política sellada. Si alguien decidió antes, actualizá sin repetir.",
+      "resultado": "Confirmar sobre la revisión actual. Probar decisión concurrente y regreso al pendiente autorizado desde el aviso.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Decisión sobre respuesta · Por aprobar"
+    },
+    {
+      "tablero": "M-V4D-Aprobacion",
+      "tweaks": {
+        "estado": "Decisión simultánea"
+      },
+      "actor": "Organización · Decisión sobre respuesta",
+      "titulo": "D07 · Decisión simultánea",
+      "texto": "Compará «Decisión simultánea» con «Decidir sobre el pedido». Llegá desde la campana y revisá la tarea vigente. Confirmá o rechazá con motivo según la política sellada. Si alguien decidió antes, actualizá sin repetir.",
+      "resultado": "Confirmar sobre la revisión actual. Probar decisión concurrente y regreso al pendiente autorizado desde el aviso.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Decisión sobre respuesta · Por aprobar"
+    },
+    {
+      "tablero": "M-V4D-Aprobacion",
+      "tweaks": {
+        "estado": "Ya no integra el rol"
+      },
+      "actor": "Organización · Decisión sobre respuesta",
+      "titulo": "D07 · Ya no integra el rol",
+      "texto": "Compará «Ya no integra el rol» con «Decidir sobre el pedido». Llegá desde la campana y revisá la tarea vigente. Confirmá o rechazá con motivo según la política sellada. Si alguien decidió antes, actualizá sin repetir.",
+      "resultado": "Confirmar sobre la revisión actual. Probar decisión concurrente y regreso al pendiente autorizado desde el aviso.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Decisión sobre respuesta · Por aprobar"
+    },
+    {
+      "tablero": "M-V4D-Aprobacion",
+      "tweaks": {
+        "estado": "Carga propia bloqueada"
+      },
+      "actor": "Organización · Decisión sobre respuesta",
+      "titulo": "D07 · Carga propia bloqueada",
+      "texto": "Compará «Carga propia bloqueada» con «Decidir sobre el pedido». Llegá desde la campana y revisá la tarea vigente. Confirmá o rechazá con motivo según la política sellada. Si alguien decidió antes, actualizá sin repetir.",
+      "resultado": "Confirmar sobre la revisión actual. Probar decisión concurrente y regreso al pendiente autorizado desde el aviso.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Decisión sobre respuesta · Por aprobar"
+    },
+    {
+      "tablero": "M-V4D-Aprobacion",
+      "tweaks": {
+        "estado": "Respuesta reemplazada"
+      },
+      "actor": "Organización · Decisión sobre respuesta",
+      "titulo": "D07 · Respuesta reemplazada",
+      "texto": "Compará «Respuesta reemplazada» con «Decidir sobre el pedido». Llegá desde la campana y revisá la tarea vigente. Confirmá o rechazá con motivo según la política sellada. Si alguien decidió antes, actualizá sin repetir.",
+      "resultado": "Confirmar sobre la revisión actual. Probar decisión concurrente y regreso al pendiente autorizado desde el aviso.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Decisión sobre respuesta · Por aprobar"
+    },
+    {
+      "tablero": "M-V4D-Aprobacion",
+      "tweaks": {
+        "estado": "Desde el aviso"
+      },
+      "actor": "Organización · Decisión sobre respuesta",
+      "titulo": "D07 · Desde el aviso",
+      "texto": "Compará «Desde el aviso» con «Decidir sobre el pedido». Llegá desde la campana y revisá la tarea vigente. Confirmá o rechazá con motivo según la política sellada. Si alguien decidió antes, actualizá sin repetir.",
+      "resultado": "Confirmar sobre la revisión actual. Probar decisión concurrente y regreso al pendiente autorizado desde el aviso.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Decisión sobre respuesta · Por aprobar"
+    },
+    {
+      "tablero": "M-V4D-Aprobacion",
+      "tweaks": {
+        "estado": "Cola sin pendientes"
+      },
+      "actor": "Organización · Decisión sobre respuesta",
+      "titulo": "D07 · Cola sin pendientes",
+      "texto": "Compará «Cola sin pendientes» con «Decidir sobre el pedido». Llegá desde la campana y revisá la tarea vigente. Confirmá o rechazá con motivo según la política sellada. Si alguien decidió antes, actualizá sin repetir.",
+      "resultado": "Confirmar sobre la revisión actual. Probar decisión concurrente y regreso al pendiente autorizado desde el aviso.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Decisión sobre respuesta · Por aprobar"
+    },
+    {
+      "tablero": "M-V4D-Aprobacion",
+      "tweaks": {
+        "estado": "Sin lectura global"
+      },
+      "actor": "Organización · Decisión sobre respuesta",
+      "titulo": "D07 · Sin lectura global",
+      "texto": "Compará «Sin lectura global» con «Decidir sobre el pedido». Llegá desde la campana y revisá la tarea vigente. Confirmá o rechazá con motivo según la política sellada. Si alguien decidió antes, actualizá sin repetir.",
+      "resultado": "Confirmar sobre la revisión actual. Probar decisión concurrente y regreso al pendiente autorizado desde el aviso.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Decisión sobre respuesta · Por aprobar"
+    },
+    {
+      "tablero": "M-V4D-Corregir",
+      "tweaks": {
+        "estado": "Editar revisión"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D08 · Editar revisión",
+      "texto": "Compará cuatro bolsas con cinco. Revisá motivo, archivos y nuevo total de $ 80.000. Volvé al original y conservá el número.",
+      "resultado": "Exigir motivo cuando corresponda, distinguir el original, mostrar la corrección y su actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Historial y revisión · Corregir respuesta"
+    },
+    {
+      "tablero": "M-V4D-Corregir",
+      "tweaks": {
+        "estado": "Comparar cambios"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D08 · Comparar cambios",
+      "texto": "Compará «Comparar cambios» con «Editar revisión». Cambiá el pedido de cuatro a cinco bolsas y compará totales. La nueva revisión conserva el número y el historial. Una respuesta propia aprobada no admite corrección por autoría.",
+      "resultado": "Exigir motivo cuando corresponda, distinguir el original, mostrar la corrección y su actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Historial y revisión · Corregir respuesta"
+    },
+    {
+      "tablero": "M-V4D-Corregir",
+      "tweaks": {
+        "estado": "Falta motivo"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D08 · Falta motivo",
+      "texto": "Compará «Falta motivo» con «Editar revisión». Cambiá el pedido de cuatro a cinco bolsas y compará totales. La nueva revisión conserva el número y el historial. Una respuesta propia aprobada no admite corrección por autoría.",
+      "resultado": "Exigir motivo cuando corresponda, distinguir el original, mostrar la corrección y su actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Historial y revisión · Corregir respuesta"
+    },
+    {
+      "tablero": "M-V4D-Corregir",
+      "tweaks": {
+        "estado": "Guardada"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D08 · Guardada",
+      "texto": "Compará «Guardada» con «Editar revisión». Cambiá el pedido de cuatro a cinco bolsas y compará totales. La nueva revisión conserva el número y el historial. Una respuesta propia aprobada no admite corrección por autoría.",
+      "resultado": "Exigir motivo cuando corresponda, distinguir el original, mostrar la corrección y su actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Historial y revisión · Corregir respuesta"
+    },
+    {
+      "tablero": "M-V4D-Corregir",
+      "tweaks": {
+        "estado": "Otra revisión"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D08 · Otra revisión",
+      "texto": "Compará «Otra revisión» con «Editar revisión». Cambiá el pedido de cuatro a cinco bolsas y compará totales. La nueva revisión conserva el número y el historial. Una respuesta propia aprobada no admite corrección por autoría.",
+      "resultado": "Exigir motivo cuando corresponda, distinguir el original, mostrar la corrección y su actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Historial y revisión · Corregir respuesta"
+    },
+    {
+      "tablero": "M-V4D-Corregir",
+      "tweaks": {
+        "estado": "Archivos que se conservan"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D08 · Archivos que se conservan",
+      "texto": "Compará «Archivos que se conservan» con «Editar revisión». Cambiá el pedido de cuatro a cinco bolsas y compará totales. La nueva revisión conserva el número y el historial. Una respuesta propia aprobada no admite corrección por autoría.",
+      "resultado": "Exigir motivo cuando corresponda, distinguir el original, mostrar la corrección y su actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Historial y revisión · Corregir respuesta"
+    },
+    {
+      "tablero": "M-V4D-Corregir",
+      "tweaks": {
+        "estado": "Original"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D08 · Original",
+      "texto": "Compará «Original» con «Editar revisión». Cambiá el pedido de cuatro a cinco bolsas y compará totales. La nueva revisión conserva el número y el historial. Una respuesta propia aprobada no admite corrección por autoría.",
+      "resultado": "Exigir motivo cuando corresponda, distinguir el original, mostrar la corrección y su actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Historial y revisión · Corregir respuesta"
+    },
+    {
+      "tablero": "M-V4D-Corregir",
+      "tweaks": {
+        "estado": "Actividad de la corrección"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D08 · Actividad de la corrección",
+      "texto": "Compará «Actividad de la corrección» con «Editar revisión». Cambiá el pedido de cuatro a cinco bolsas y compará totales. La nueva revisión conserva el número y el historial. Una respuesta propia aprobada no admite corrección por autoría.",
+      "resultado": "Exigir motivo cuando corresponda, distinguir el original, mostrar la corrección y su actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Historial y revisión · Corregir respuesta"
+    },
+    {
+      "tablero": "M-V4D-Corregir",
+      "tweaks": {
+        "estado": "Propia aprobada"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D08 · Propia aprobada",
+      "texto": "Compará «Propia aprobada» con «Editar revisión». Cambiá el pedido de cuatro a cinco bolsas y compará totales. La nueva revisión conserva el número y el historial. Una respuesta propia aprobada no admite corrección por autoría.",
+      "resultado": "Exigir motivo cuando corresponda, distinguir el original, mostrar la corrección y su actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Historial y revisión · Corregir respuesta"
+    },
+    {
+      "tablero": "M-V4D-Corregir",
+      "tweaks": {
+        "estado": "Dato inválido"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D08 · Dato inválido",
+      "texto": "Compará «Dato inválido» con «Editar revisión». Cambiá el pedido de cuatro a cinco bolsas y compará totales. La nueva revisión conserva el número y el historial. Una respuesta propia aprobada no admite corrección por autoría.",
+      "resultado": "Exigir motivo cuando corresponda, distinguir el original, mostrar la corrección y su actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Historial y revisión · Corregir respuesta"
+    },
+    {
+      "tablero": "M-V4D-Corregir",
+      "tweaks": {
+        "estado": "Resultado incierto"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D08 · Resultado incierto",
+      "texto": "Compará «Resultado incierto» con «Editar revisión». Cambiá el pedido de cuatro a cinco bolsas y compará totales. La nueva revisión conserva el número y el historial. Una respuesta propia aprobada no admite corrección por autoría.",
+      "resultado": "Exigir motivo cuando corresponda, distinguir el original, mostrar la corrección y su actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Historial y revisión · Corregir respuesta"
+    },
+    {
+      "tablero": "M-V4D-Corregir",
+      "tweaks": {
+        "estado": "Propia editable"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D08 · Propia editable",
+      "texto": "Compará «Propia editable» con «Editar revisión». Cambiá el pedido de cuatro a cinco bolsas y compará totales. La nueva revisión conserva el número y el historial. Una respuesta propia aprobada no admite corrección por autoría.",
+      "resultado": "Exigir motivo cuando corresponda, distinguir el original, mostrar la corrección y su actividad.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Historial y revisión · Corregir respuesta"
+    },
+    {
+      "tablero": "M-V4D-Anular",
+      "tweaks": {
+        "estado": "Revisar consecuencias"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D09 · Revisar consecuencias",
+      "texto": "Compará el pedido vigente con su anulación. Abrí actividad. Ante resultado incierto consultá primero y ante retiro del permiso interrumpí la acción.",
+      "resultado": "Revisar efecto y autorización. Repetir con otra sesión, sin duplicar avisos ni perder historial.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Historial y revisión · Anular respuesta"
+    },
+    {
+      "tablero": "M-V4D-Anular",
+      "tweaks": {
+        "estado": "Confirmar anulación"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D09 · Confirmar anulación",
+      "texto": "Compará «Confirmar anulación» con «Revisar consecuencias». Revisá qué pasa con la aprobación pendiente. Exigí el motivo y la versión actual. Verificá el historial y el regreso a las vigentes.",
+      "resultado": "Revisar efecto y autorización. Repetir con otra sesión, sin duplicar avisos ni perder historial.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Historial y revisión · Anular respuesta"
+    },
+    {
+      "tablero": "M-V4D-Anular",
+      "tweaks": {
+        "estado": "Motivo obligatorio"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D09 · Motivo obligatorio",
+      "texto": "Compará «Motivo obligatorio» con «Revisar consecuencias». Revisá qué pasa con la aprobación pendiente. Exigí el motivo y la versión actual. Verificá el historial y el regreso a las vigentes.",
+      "resultado": "Revisar efecto y autorización. Repetir con otra sesión, sin duplicar avisos ni perder historial.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Historial y revisión · Anular respuesta"
+    },
+    {
+      "tablero": "M-V4D-Anular",
+      "tweaks": {
+        "estado": "Anulada"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D09 · Anulada",
+      "texto": "Compará «Anulada» con «Revisar consecuencias». Revisá qué pasa con la aprobación pendiente. Exigí el motivo y la versión actual. Verificá el historial y el regreso a las vigentes.",
+      "resultado": "Revisar efecto y autorización. Repetir con otra sesión, sin duplicar avisos ni perder historial.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Historial y revisión · Anular respuesta"
+    },
+    {
+      "tablero": "M-V4D-Anular",
+      "tweaks": {
+        "estado": "Ya anulada"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D09 · Ya anulada",
+      "texto": "Compará «Ya anulada» con «Revisar consecuencias». Revisá qué pasa con la aprobación pendiente. Exigí el motivo y la versión actual. Verificá el historial y el regreso a las vigentes.",
+      "resultado": "Revisar efecto y autorización. Repetir con otra sesión, sin duplicar avisos ni perder historial.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Historial y revisión · Anular respuesta"
+    },
+    {
+      "tablero": "M-V4D-Anular",
+      "tweaks": {
+        "estado": "Cambió la respuesta"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D09 · Cambió la respuesta",
+      "texto": "Compará «Cambió la respuesta» con «Revisar consecuencias». Revisá qué pasa con la aprobación pendiente. Exigí el motivo y la versión actual. Verificá el historial y el regreso a las vigentes.",
+      "resultado": "Revisar efecto y autorización. Repetir con otra sesión, sin duplicar avisos ni perder historial.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Historial y revisión · Anular respuesta"
+    },
+    {
+      "tablero": "M-V4D-Anular",
+      "tweaks": {
+        "estado": "Resultado incierto"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D09 · Resultado incierto",
+      "texto": "Compará «Resultado incierto» con «Revisar consecuencias». Revisá qué pasa con la aprobación pendiente. Exigí el motivo y la versión actual. Verificá el historial y el regreso a las vigentes.",
+      "resultado": "Revisar efecto y autorización. Repetir con otra sesión, sin duplicar avisos ni perder historial.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Historial y revisión · Anular respuesta"
+    },
+    {
+      "tablero": "M-V4D-Anular",
+      "tweaks": {
+        "estado": "Historial conservado"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D09 · Historial conservado",
+      "texto": "Compará «Historial conservado» con «Revisar consecuencias». Revisá qué pasa con la aprobación pendiente. Exigí el motivo y la versión actual. Verificá el historial y el regreso a las vigentes.",
+      "resultado": "Revisar efecto y autorización. Repetir con otra sesión, sin duplicar avisos ni perder historial.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Historial y revisión · Anular respuesta"
+    },
+    {
+      "tablero": "M-V4D-Anular",
+      "tweaks": {
+        "estado": "Propia bloqueada"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D09 · Propia bloqueada",
+      "texto": "Compará «Propia bloqueada» con «Revisar consecuencias». Revisá qué pasa con la aprobación pendiente. Exigí el motivo y la versión actual. Verificá el historial y el regreso a las vigentes.",
+      "resultado": "Revisar efecto y autorización. Repetir con otra sesión, sin duplicar avisos ni perder historial.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Historial y revisión · Anular respuesta"
+    },
+    {
+      "tablero": "M-V4D-Anular",
+      "tweaks": {
+        "estado": "Permiso retirado"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D09 · Permiso retirado",
+      "texto": "Compará «Permiso retirado» con «Revisar consecuencias». Revisá qué pasa con la aprobación pendiente. Exigí el motivo y la versión actual. Verificá el historial y el regreso a las vigentes.",
+      "resultado": "Revisar efecto y autorización. Repetir con otra sesión, sin duplicar avisos ni perder historial.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Historial y revisión · Anular respuesta"
+    },
+    {
+      "tablero": "M-V4D-Exportar",
+      "tweaks": {
+        "estado": "Preparar archivo"
+      },
+      "actor": "Organización · Exportación de resultados",
+      "titulo": "D10 · Preparar archivo",
+      "texto": "Desde la planilla completa compará seis filas de ítem con cuatro de respuesta. Desde el ejemplo filtrado compará cuatro con dos. Revisá hoja sin resultados y descarga revocada.",
+      "resultado": "Integrar en la planilla móvil. Revisar filtros, filas de bloque y cantidad antes de exportar. Revalidar la descarga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Exportación de resultados · Exportar a Excel"
+    },
+    {
+      "tablero": "M-V4D-Exportar",
+      "tweaks": {
+        "estado": "Una fila por respuesta"
+      },
+      "actor": "Organización · Exportación de resultados",
+      "titulo": "D10 · Una fila por respuesta",
+      "texto": "Compará «Una fila por respuesta» con «Preparar archivo». Compará cantidad de respuestas con filas de producto. Mantené filtros y orden. Revalidá el acceso al archivo antes de descargar.",
+      "resultado": "Integrar en la planilla móvil. Revisar filtros, filas de bloque y cantidad antes de exportar. Revalidar la descarga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Exportación de resultados · Exportar a Excel"
+    },
+    {
+      "tablero": "M-V4D-Exportar",
+      "tweaks": {
+        "estado": "Una fila por ítem"
+      },
+      "actor": "Organización · Exportación de resultados",
+      "titulo": "D10 · Una fila por ítem",
+      "texto": "Compará «Una fila por ítem» con «Preparar archivo». Compará cantidad de respuestas con filas de producto. Mantené filtros y orden. Revalidá el acceso al archivo antes de descargar.",
+      "resultado": "Integrar en la planilla móvil. Revisar filtros, filas de bloque y cantidad antes de exportar. Revalidar la descarga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Exportación de resultados · Exportar a Excel"
+    },
+    {
+      "tablero": "M-V4D-Exportar",
+      "tweaks": {
+        "estado": "Columnas visibles"
+      },
+      "actor": "Organización · Exportación de resultados",
+      "titulo": "D10 · Columnas visibles",
+      "texto": "Compará «Columnas visibles» con «Preparar archivo». Compará cantidad de respuestas con filas de producto. Mantené filtros y orden. Revalidá el acceso al archivo antes de descargar.",
+      "resultado": "Integrar en la planilla móvil. Revisar filtros, filas de bloque y cantidad antes de exportar. Revalidar la descarga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Exportación de resultados · Exportar a Excel"
+    },
+    {
+      "tablero": "M-V4D-Exportar",
+      "tweaks": {
+        "estado": "Incluir anuladas"
+      },
+      "actor": "Organización · Exportación de resultados",
+      "titulo": "D10 · Incluir anuladas",
+      "texto": "Compará «Incluir anuladas» con «Preparar archivo». Compará cantidad de respuestas con filas de producto. Mantené filtros y orden. Revalidá el acceso al archivo antes de descargar.",
+      "resultado": "Integrar en la planilla móvil. Revisar filtros, filas de bloque y cantidad antes de exportar. Revalidar la descarga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Exportación de resultados · Exportar a Excel"
+    },
+    {
+      "tablero": "M-V4D-Exportar",
+      "tweaks": {
+        "estado": "Verificar selección"
+      },
+      "actor": "Organización · Exportación de resultados",
+      "titulo": "D10 · Verificar selección",
+      "texto": "Compará «Verificar selección» con «Preparar archivo». Compará cantidad de respuestas con filas de producto. Mantené filtros y orden. Revalidá el acceso al archivo antes de descargar.",
+      "resultado": "Integrar en la planilla móvil. Revisar filtros, filas de bloque y cantidad antes de exportar. Revalidar la descarga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Exportación de resultados · Exportar a Excel"
+    },
+    {
+      "tablero": "M-V4D-Exportar",
+      "tweaks": {
+        "estado": "Preparando"
+      },
+      "actor": "Organización · Exportación de resultados",
+      "titulo": "D10 · Preparando",
+      "texto": "Compará «Preparando» con «Preparar archivo». Compará cantidad de respuestas con filas de producto. Mantené filtros y orden. Revalidá el acceso al archivo antes de descargar.",
+      "resultado": "Integrar en la planilla móvil. Revisar filtros, filas de bloque y cantidad antes de exportar. Revalidar la descarga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Exportación de resultados · Exportar a Excel"
+    },
+    {
+      "tablero": "M-V4D-Exportar",
+      "tweaks": {
+        "estado": "Descarga disponible"
+      },
+      "actor": "Organización · Exportación de resultados",
+      "titulo": "D10 · Descarga disponible",
+      "texto": "Compará «Descarga disponible» con «Preparar archivo». Compará cantidad de respuestas con filas de producto. Mantené filtros y orden. Revalidá el acceso al archivo antes de descargar.",
+      "resultado": "Integrar en la planilla móvil. Revisar filtros, filas de bloque y cantidad antes de exportar. Revalidar la descarga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Exportación de resultados · Exportar a Excel"
+    },
+    {
+      "tablero": "M-V4D-Exportar",
+      "tweaks": {
+        "estado": "Demasiadas respuestas"
+      },
+      "actor": "Organización · Exportación de resultados",
+      "titulo": "D10 · Demasiadas respuestas",
+      "texto": "Compará «Demasiadas respuestas» con «Preparar archivo». Compará cantidad de respuestas con filas de producto. Mantené filtros y orden. Revalidá el acceso al archivo antes de descargar.",
+      "resultado": "Integrar en la planilla móvil. Revisar filtros, filas de bloque y cantidad antes de exportar. Revalidar la descarga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Exportación de resultados · Exportar a Excel"
+    },
+    {
+      "tablero": "M-V4D-Exportar",
+      "tweaks": {
+        "estado": "Demasiadas filas"
+      },
+      "actor": "Organización · Exportación de resultados",
+      "titulo": "D10 · Demasiadas filas",
+      "texto": "Compará «Demasiadas filas» con «Preparar archivo». Compará cantidad de respuestas con filas de producto. Mantené filtros y orden. Revalidá el acceso al archivo antes de descargar.",
+      "resultado": "Integrar en la planilla móvil. Revisar filtros, filas de bloque y cantidad antes de exportar. Revalidar la descarga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Exportación de resultados · Exportar a Excel"
+    },
+    {
+      "tablero": "M-V4D-Exportar",
+      "tweaks": {
+        "estado": "Plazo agotado"
+      },
+      "actor": "Organización · Exportación de resultados",
+      "titulo": "D10 · Plazo agotado",
+      "texto": "Compará «Plazo agotado» con «Preparar archivo». Compará cantidad de respuestas con filas de producto. Mantené filtros y orden. Revalidá el acceso al archivo antes de descargar.",
+      "resultado": "Integrar en la planilla móvil. Revisar filtros, filas de bloque y cantidad antes de exportar. Revalidar la descarga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Exportación de resultados · Exportar a Excel"
+    },
+    {
+      "tablero": "M-V4D-Exportar",
+      "tweaks": {
+        "estado": "Acceso revocado"
+      },
+      "actor": "Organización · Exportación de resultados",
+      "titulo": "D10 · Acceso revocado",
+      "texto": "Compará «Acceso revocado» con «Preparar archivo». Compará cantidad de respuestas con filas de producto. Mantené filtros y orden. Revalidá el acceso al archivo antes de descargar.",
+      "resultado": "Integrar en la planilla móvil. Revisar filtros, filas de bloque y cantidad antes de exportar. Revalidar la descarga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Exportación de resultados · Exportar a Excel"
+    },
+    {
+      "tablero": "M-V4D-Exportar",
+      "tweaks": {
+        "estado": "Sin resultados"
+      },
+      "actor": "Organización · Exportación de resultados",
+      "titulo": "D10 · Sin resultados",
+      "texto": "Compará «Sin resultados» con «Preparar archivo». Compará cantidad de respuestas con filas de producto. Mantené filtros y orden. Revalidá el acceso al archivo antes de descargar.",
+      "resultado": "Integrar en la planilla móvil. Revisar filtros, filas de bloque y cantidad antes de exportar. Revalidar la descarga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Exportación de resultados · Exportar a Excel"
+    },
+    {
+      "tablero": "M-V4D-Exportar",
+      "tweaks": {
+        "estado": "Archivo vencido"
+      },
+      "actor": "Organización · Exportación de resultados",
+      "titulo": "D10 · Archivo vencido",
+      "texto": "Compará «Archivo vencido» con «Preparar archivo». Compará cantidad de respuestas con filas de producto. Mantené filtros y orden. Revalidá el acceso al archivo antes de descargar.",
+      "resultado": "Integrar en la planilla móvil. Revisar filtros, filas de bloque y cantidad antes de exportar. Revalidar la descarga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Exportación de resultados · Exportar a Excel"
+    },
+    {
+      "tablero": "M-V4D-Exportar",
+      "tweaks": {
+        "estado": "Criterio de celdas"
+      },
+      "actor": "Organización · Exportación de resultados",
+      "titulo": "D10 · Criterio de celdas",
+      "texto": "Compará «Criterio de celdas» con «Preparar archivo». Compará cantidad de respuestas con filas de producto. Mantené filtros y orden. Revalidá el acceso al archivo antes de descargar.",
+      "resultado": "Integrar en la planilla móvil. Revisar filtros, filas de bloque y cantidad antes de exportar. Revalidar la descarga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Exportación de resultados · Exportar a Excel"
+    },
+    {
+      "tablero": "M-V4D-Tablero",
+      "tweaks": {
+        "estado": "Resumen semanal"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D11 · Resumen semanal",
+      "texto": "Alterná día, semana y mes. Filtrá, comprobá $ 140.000 y volvé a la planilla. Revisá monedas distintas, ajustes personales y acceso retirado.",
+      "resultado": "Contrastar totales, moneda y estado. Probar conjunto vacío, filtros y acceso retirado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Resultados del pedido"
+    },
+    {
+      "tablero": "M-V4D-Tablero",
+      "tweaks": {
+        "estado": "Por día"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D11 · Por día",
+      "texto": "Compará «Por día» con «Resumen semanal». Compará los importes con la planilla. Cambiá el período, la zona y los filtros. Separá los importes por moneda y los vacíos de los ceros.",
+      "resultado": "Contrastar totales, moneda y estado. Probar conjunto vacío, filtros y acceso retirado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Resultados del pedido"
+    },
+    {
+      "tablero": "M-V4D-Tablero",
+      "tweaks": {
+        "estado": "Por mes"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D11 · Por mes",
+      "texto": "Compará «Por mes» con «Resumen semanal». Compará los importes con la planilla. Cambiá el período, la zona y los filtros. Separá los importes por moneda y los vacíos de los ceros.",
+      "resultado": "Contrastar totales, moneda y estado. Probar conjunto vacío, filtros y acceso retirado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Resultados del pedido"
+    },
+    {
+      "tablero": "M-V4D-Tablero",
+      "tweaks": {
+        "estado": "Filtrado"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D11 · Filtrado",
+      "texto": "Compará «Filtrado» con «Resumen semanal». Compará los importes con la planilla. Cambiá el período, la zona y los filtros. Separá los importes por moneda y los vacíos de los ceros.",
+      "resultado": "Contrastar totales, moneda y estado. Probar conjunto vacío, filtros y acceso retirado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Resultados del pedido"
+    },
+    {
+      "tablero": "M-V4D-Tablero",
+      "tweaks": {
+        "estado": "Sin respuestas"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D11 · Sin respuestas",
+      "texto": "Compará «Sin respuestas» con «Resumen semanal». Compará los importes con la planilla. Cambiá el período, la zona y los filtros. Separá los importes por moneda y los vacíos de los ceros.",
+      "resultado": "Contrastar totales, moneda y estado. Probar conjunto vacío, filtros y acceso retirado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Resultados del pedido"
+    },
+    {
+      "tablero": "M-V4D-Tablero",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D11 · Sin coincidencias",
+      "texto": "Compará «Sin coincidencias» con «Resumen semanal». Compará los importes con la planilla. Cambiá el período, la zona y los filtros. Separá los importes por moneda y los vacíos de los ceros.",
+      "resultado": "Contrastar totales, moneda y estado. Probar conjunto vacío, filtros y acceso retirado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Resultados del pedido"
+    },
+    {
+      "tablero": "M-V4D-Tablero",
+      "tweaks": {
+        "estado": "Monedas distintas"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D11 · Monedas distintas",
+      "texto": "Compará «Monedas distintas» con «Resumen semanal». Compará los importes con la planilla. Cambiá el período, la zona y los filtros. Separá los importes por moneda y los vacíos de los ceros.",
+      "resultado": "Contrastar totales, moneda y estado. Probar conjunto vacío, filtros y acceso retirado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Resultados del pedido"
+    },
+    {
+      "tablero": "M-V4D-Tablero",
+      "tweaks": {
+        "estado": "Mis ajustes"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D11 · Mis ajustes",
+      "texto": "Compará «Mis ajustes» con «Resumen semanal». Compará los importes con la planilla. Cambiá el período, la zona y los filtros. Separá los importes por moneda y los vacíos de los ceros.",
+      "resultado": "Contrastar totales, moneda y estado. Probar conjunto vacío, filtros y acceso retirado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Resultados del pedido"
+    },
+    {
+      "tablero": "M-V4D-Tablero",
+      "tweaks": {
+        "estado": "Acceso revocado"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D11 · Acceso revocado",
+      "texto": "Compará «Acceso revocado» con «Resumen semanal». Compará los importes con la planilla. Cambiá el período, la zona y los filtros. Separá los importes por moneda y los vacíos de los ceros.",
+      "resultado": "Contrastar totales, moneda y estado. Probar conjunto vacío, filtros y acceso retirado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Resultados del pedido"
+    },
+    {
+      "tablero": "M-V4D-Tablero",
+      "tweaks": {
+        "estado": "Solo vigentes"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D11 · Solo vigentes",
+      "texto": "Compará «Solo vigentes» con «Resumen semanal». Compará los importes con la planilla. Cambiá el período, la zona y los filtros. Separá los importes por moneda y los vacíos de los ceros.",
+      "resultado": "Contrastar totales, moneda y estado. Probar conjunto vacío, filtros y acceso retirado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Resultados del pedido"
+    },
+    {
+      "tablero": "M-V4D-Tablero",
+      "tweaks": {
+        "estado": "Zona personal"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D11 · Zona personal",
+      "texto": "Compará «Zona personal» con «Resumen semanal». Compará los importes con la planilla. Cambiá el período, la zona y los filtros. Separá los importes por moneda y los vacíos de los ceros.",
+      "resultado": "Contrastar totales, moneda y estado. Probar conjunto vacío, filtros y acceso retirado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Resultados del pedido"
+    },
+    {
+      "tablero": "M-V4D-Tablero",
+      "tweaks": {
+        "estado": "Sin importe"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D11 · Sin importe",
+      "texto": "Compará «Sin importe» con «Resumen semanal». Compará los importes con la planilla. Cambiá el período, la zona y los filtros. Separá los importes por moneda y los vacíos de los ceros.",
+      "resultado": "Contrastar totales, moneda y estado. Probar conjunto vacío, filtros y acceso retirado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Resultado y datos de origen · Resultados del pedido"
+    },
+    {
+      "tablero": "M-V4D-Comprobante",
+      "tweaks": {
+        "estado": "Editor"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "D12 · Editor",
+      "texto": "En celular alterná Vista previa y Volver al editor. Compará las cuatro marcas. Revisá las secciones, las firmas y la copia anterior a un cambio.",
+      "resultado": "Separar plantilla exportada de la marca del panel. En celular definir el editor y la previsualización a tamaño legible.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Reglas y comprobante · Diseño del comprobante"
+    },
+    {
+      "tablero": "M-V4D-Comprobante",
+      "tweaks": {
+        "estado": "Vista previa"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "D12 · Vista previa",
+      "texto": "Compará «Vista previa» con «Editor». Alterná edición y vista previa en celular. El PDF conserva la identidad del documento aunque cambies el diseño del panel. Las copias emitidas conservan su revisión e idioma.",
+      "resultado": "Separar plantilla exportada de la marca del panel. En celular definir el editor y la previsualización a tamaño legible.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Reglas y comprobante · Diseño del comprobante"
+    },
+    {
+      "tablero": "M-V4D-Comprobante",
+      "tweaks": {
+        "estado": "Secciones"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "D12 · Secciones",
+      "texto": "Compará «Secciones» con «Editor». Alterná edición y vista previa en celular. El PDF conserva la identidad del documento aunque cambies el diseño del panel. Las copias emitidas conservan su revisión e idioma.",
+      "resultado": "Separar plantilla exportada de la marca del panel. En celular definir el editor y la previsualización a tamaño legible.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Reglas y comprobante · Diseño del comprobante"
+    },
+    {
+      "tablero": "M-V4D-Comprobante",
+      "tweaks": {
+        "estado": "Estilo y color"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "D12 · Estilo y color",
+      "texto": "Compará «Estilo y color» con «Editor». Alterná edición y vista previa en celular. El PDF conserva la identidad del documento aunque cambies el diseño del panel. Las copias emitidas conservan su revisión e idioma.",
+      "resultado": "Separar plantilla exportada de la marca del panel. En celular definir el editor y la previsualización a tamaño legible.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Reglas y comprobante · Diseño del comprobante"
+    },
+    {
+      "tablero": "M-V4D-Comprobante",
+      "tweaks": {
+        "estado": "Firmas"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "D12 · Firmas",
+      "texto": "Compará «Firmas» con «Editor». Alterná edición y vista previa en celular. El PDF conserva la identidad del documento aunque cambies el diseño del panel. Las copias emitidas conservan su revisión e idioma.",
+      "resultado": "Separar plantilla exportada de la marca del panel. En celular definir el editor y la previsualización a tamaño legible.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Reglas y comprobante · Diseño del comprobante"
+    },
+    {
+      "tablero": "M-V4D-Comprobante",
+      "tweaks": {
+        "estado": "Idioma de ejemplo"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "D12 · Idioma de ejemplo",
+      "texto": "Compará «Idioma de ejemplo» con «Editor». Alterná edición y vista previa en celular. El PDF conserva la identidad del documento aunque cambies el diseño del panel. Las copias emitidas conservan su revisión e idioma.",
+      "resultado": "Separar plantilla exportada de la marca del panel. En celular definir el editor y la previsualización a tamaño legible.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Reglas y comprobante · Diseño del comprobante"
+    },
+    {
+      "tablero": "M-V4D-Comprobante",
+      "tweaks": {
+        "estado": "Guardar diseño"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "D12 · Guardar diseño",
+      "texto": "Compará «Guardar diseño» con «Editor». Alterná edición y vista previa en celular. El PDF conserva la identidad del documento aunque cambies el diseño del panel. Las copias emitidas conservan su revisión e idioma.",
+      "resultado": "Separar plantilla exportada de la marca del panel. En celular definir el editor y la previsualización a tamaño legible.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Reglas y comprobante · Diseño del comprobante"
+    },
+    {
+      "tablero": "M-V4D-Comprobante",
+      "tweaks": {
+        "estado": "Diseño guardado"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "D12 · Diseño guardado",
+      "texto": "Compará «Diseño guardado» con «Editor». Alterná edición y vista previa en celular. El PDF conserva la identidad del documento aunque cambies el diseño del panel. Las copias emitidas conservan su revisión e idioma.",
+      "resultado": "Separar plantilla exportada de la marca del panel. En celular definir el editor y la previsualización a tamaño legible.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Reglas y comprobante · Diseño del comprobante"
+    },
+    {
+      "tablero": "M-V4D-Comprobante",
+      "tweaks": {
+        "estado": "Otra edición"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "D12 · Otra edición",
+      "texto": "Compará «Otra edición» con «Editor». Alterná edición y vista previa en celular. El PDF conserva la identidad del documento aunque cambies el diseño del panel. Las copias emitidas conservan su revisión e idioma.",
+      "resultado": "Separar plantilla exportada de la marca del panel. En celular definir el editor y la previsualización a tamaño legible.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Reglas y comprobante · Diseño del comprobante"
+    },
+    {
+      "tablero": "M-V4D-Comprobante",
+      "tweaks": {
+        "estado": "Copia anterior"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "D12 · Copia anterior",
+      "texto": "Compará «Copia anterior» con «Editor». Alterná edición y vista previa en celular. El PDF conserva la identidad del documento aunque cambies el diseño del panel. Las copias emitidas conservan su revisión e idioma.",
+      "resultado": "Separar plantilla exportada de la marca del panel. En celular definir el editor y la previsualización a tamaño legible.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Reglas y comprobante · Diseño del comprobante"
+    },
+    {
+      "tablero": "M-V4D-Comprobante",
+      "tweaks": {
+        "estado": "Sin permiso de lectura"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "D12 · Sin permiso de lectura",
+      "texto": "Compará «Sin permiso de lectura» con «Editor». Alterná edición y vista previa en celular. El PDF conserva la identidad del documento aunque cambies el diseño del panel. Las copias emitidas conservan su revisión e idioma.",
+      "resultado": "Separar plantilla exportada de la marca del panel. En celular definir el editor y la previsualización a tamaño legible.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Reglas y comprobante · Diseño del comprobante"
+    },
+    {
+      "tablero": "M-V4D-Comprobante",
+      "tweaks": {
+        "estado": "Nombre vacío"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "D12 · Nombre vacío",
+      "texto": "Compará «Nombre vacío» con «Editor». Alterná edición y vista previa en celular. El PDF conserva la identidad del documento aunque cambies el diseño del panel. Las copias emitidas conservan su revisión e idioma.",
+      "resultado": "Separar plantilla exportada de la marca del panel. En celular definir el editor y la previsualización a tamaño legible.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Reglas y comprobante · Diseño del comprobante"
+    },
+    {
+      "tablero": "M-V4D-Comprobante",
+      "tweaks": {
+        "estado": "Agregar sección"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "D12 · Agregar sección",
+      "texto": "Compará «Agregar sección» con «Editor». Alterná edición y vista previa en celular. El PDF conserva la identidad del documento aunque cambies el diseño del panel. Las copias emitidas conservan su revisión e idioma.",
+      "resultado": "Separar plantilla exportada de la marca del panel. En celular definir el editor y la previsualización a tamaño legible.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Reglas y comprobante · Diseño del comprobante"
+    },
+    {
+      "tablero": "M-V4D-Comprobante",
+      "tweaks": {
+        "estado": "Encabezado"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "D12 · Encabezado",
+      "texto": "Compará «Encabezado» con «Editor». Alterná edición y vista previa en celular. El PDF conserva la identidad del documento aunque cambies el diseño del panel. Las copias emitidas conservan su revisión e idioma.",
+      "resultado": "Separar plantilla exportada de la marca del panel. En celular definir el editor y la previsualización a tamaño legible.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Reglas y comprobante · Diseño del comprobante"
+    },
+    {
+      "tablero": "M-V4D-Documentos",
+      "tweaks": {
+        "estado": "Bandeja"
+      },
+      "actor": "Organización · Documentos recibidos",
+      "titulo": "D13 · Bandeja",
+      "texto": "Abrí el remito, leé la propuesta y detenete en posible duplicado. Contrastá el archivo de varias filas y la falta de gestión para preparar borradores.",
+      "resultado": "Distinguir documento, lectura y borrador. Verificar origen, alcance, errores y acceso al archivo al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Documentos recibidos · Documentos recibidos"
+    },
+    {
+      "tablero": "M-V4D-Documentos",
+      "tweaks": {
+        "estado": "Detalle del archivo"
+      },
+      "actor": "Organización · Documentos recibidos",
+      "titulo": "D13 · Detalle del archivo",
+      "texto": "Compará «Detalle del archivo» con «Bandeja». Comprobá quién envió el archivo y quién lo revisa. Separá lectura, propuesta de diseño y respuesta. Revisá el posible repetido antes de decidir.",
+      "resultado": "Distinguir documento, lectura y borrador. Verificar origen, alcance, errores y acceso al archivo al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Documentos recibidos · Documentos recibidos"
+    },
+    {
+      "tablero": "M-V4D-Documentos",
+      "tweaks": {
+        "estado": "Revisar lectura"
+      },
+      "actor": "Organización · Documentos recibidos",
+      "titulo": "D13 · Revisar lectura",
+      "texto": "Compará «Revisar lectura» con «Bandeja». Comprobá quién envió el archivo y quién lo revisa. Separá lectura, propuesta de diseño y respuesta. Revisá el posible repetido antes de decidir.",
+      "resultado": "Distinguir documento, lectura y borrador. Verificar origen, alcance, errores y acceso al archivo al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Documentos recibidos · Documentos recibidos"
+    },
+    {
+      "tablero": "M-V4D-Documentos",
+      "tweaks": {
+        "estado": "Posible repetido"
+      },
+      "actor": "Organización · Documentos recibidos",
+      "titulo": "D13 · Posible repetido",
+      "texto": "Compará «Posible repetido» con «Bandeja». Comprobá quién envió el archivo y quién lo revisa. Separá lectura, propuesta de diseño y respuesta. Revisá el posible repetido antes de decidir.",
+      "resultado": "Distinguir documento, lectura y borrador. Verificar origen, alcance, errores y acceso al archivo al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Documentos recibidos · Documentos recibidos"
+    },
+    {
+      "tablero": "M-V4D-Documentos",
+      "tweaks": {
+        "estado": "Lectura pendiente"
+      },
+      "actor": "Organización · Documentos recibidos",
+      "titulo": "D13 · Lectura pendiente",
+      "texto": "Compará «Lectura pendiente» con «Bandeja». Comprobá quién envió el archivo y quién lo revisa. Separá lectura, propuesta de diseño y respuesta. Revisá el posible repetido antes de decidir.",
+      "resultado": "Distinguir documento, lectura y borrador. Verificar origen, alcance, errores y acceso al archivo al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Documentos recibidos · Documentos recibidos"
+    },
+    {
+      "tablero": "M-V4D-Documentos",
+      "tweaks": {
+        "estado": "No se pudo leer"
+      },
+      "actor": "Organización · Documentos recibidos",
+      "titulo": "D13 · No se pudo leer",
+      "texto": "Compará «No se pudo leer» con «Bandeja». Comprobá quién envió el archivo y quién lo revisa. Separá lectura, propuesta de diseño y respuesta. Revisá el posible repetido antes de decidir.",
+      "resultado": "Distinguir documento, lectura y borrador. Verificar origen, alcance, errores y acceso al archivo al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Documentos recibidos · Documentos recibidos"
+    },
+    {
+      "tablero": "M-V4D-Documentos",
+      "tweaks": {
+        "estado": "Proponer formulario"
+      },
+      "actor": "Organización · Documentos recibidos",
+      "titulo": "D13 · Proponer formulario",
+      "texto": "Compará «Proponer formulario» con «Bandeja». Comprobá quién envió el archivo y quién lo revisa. Separá lectura, propuesta de diseño y respuesta. Revisá el posible repetido antes de decidir.",
+      "resultado": "Distinguir documento, lectura y borrador. Verificar origen, alcance, errores y acceso al archivo al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Documentos recibidos · Documentos recibidos"
+    },
+    {
+      "tablero": "M-V4D-Documentos",
+      "tweaks": {
+        "estado": "Sin permiso para diseñar"
+      },
+      "actor": "Organización · Documentos recibidos",
+      "titulo": "D13 · Sin permiso para diseñar",
+      "texto": "Compará «Sin permiso para diseñar» con «Bandeja». Comprobá quién envió el archivo y quién lo revisa. Separá lectura, propuesta de diseño y respuesta. Revisá el posible repetido antes de decidir.",
+      "resultado": "Distinguir documento, lectura y borrador. Verificar origen, alcance, errores y acceso al archivo al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Documentos recibidos · Documentos recibidos"
+    },
+    {
+      "tablero": "M-V4D-Documentos",
+      "tweaks": {
+        "estado": "Asistente ausente"
+      },
+      "actor": "Organización · Documentos recibidos",
+      "titulo": "D13 · Asistente ausente",
+      "texto": "Compará «Asistente ausente» con «Bandeja». Comprobá quién envió el archivo y quién lo revisa. Separá lectura, propuesta de diseño y respuesta. Revisá el posible repetido antes de decidir.",
+      "resultado": "Distinguir documento, lectura y borrador. Verificar origen, alcance, errores y acceso al archivo al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Documentos recibidos · Documentos recibidos"
+    },
+    {
+      "tablero": "M-V4D-Documentos",
+      "tweaks": {
+        "estado": "Confirmado"
+      },
+      "actor": "Organización · Documentos recibidos",
+      "titulo": "D13 · Confirmado",
+      "texto": "Compará «Confirmado» con «Bandeja». Comprobá quién envió el archivo y quién lo revisa. Separá lectura, propuesta de diseño y respuesta. Revisá el posible repetido antes de decidir.",
+      "resultado": "Distinguir documento, lectura y borrador. Verificar origen, alcance, errores y acceso al archivo al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Documentos recibidos · Documentos recibidos"
+    },
+    {
+      "tablero": "M-V4D-Documentos",
+      "tweaks": {
+        "estado": "Archivo inaccesible"
+      },
+      "actor": "Organización · Documentos recibidos",
+      "titulo": "D13 · Archivo inaccesible",
+      "texto": "Compará «Archivo inaccesible» con «Bandeja». Comprobá quién envió el archivo y quién lo revisa. Separá lectura, propuesta de diseño y respuesta. Revisá el posible repetido antes de decidir.",
+      "resultado": "Distinguir documento, lectura y borrador. Verificar origen, alcance, errores y acceso al archivo al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Documentos recibidos · Documentos recibidos"
+    },
+    {
+      "tablero": "M-V4D-Documentos",
+      "tweaks": {
+        "estado": "Sin documentos"
+      },
+      "actor": "Organización · Documentos recibidos",
+      "titulo": "D13 · Sin documentos",
+      "texto": "Compará «Sin documentos» con «Bandeja». Comprobá quién envió el archivo y quién lo revisa. Separá lectura, propuesta de diseño y respuesta. Revisá el posible repetido antes de decidir.",
+      "resultado": "Distinguir documento, lectura y borrador. Verificar origen, alcance, errores y acceso al archivo al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Documentos recibidos · Documentos recibidos"
+    },
+    {
+      "tablero": "M-V4D-Documentos",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Organización · Documentos recibidos",
+      "titulo": "D13 · Sin coincidencias",
+      "texto": "Compará «Sin coincidencias» con «Bandeja». Comprobá quién envió el archivo y quién lo revisa. Separá lectura, propuesta de diseño y respuesta. Revisá el posible repetido antes de decidir.",
+      "resultado": "Distinguir documento, lectura y borrador. Verificar origen, alcance, errores y acceso al archivo al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Documentos recibidos · Documentos recibidos"
+    },
+    {
+      "tablero": "M-V4D-Documentos",
+      "tweaks": {
+        "estado": "Revisar una fila"
+      },
+      "actor": "Organización · Documentos recibidos",
+      "titulo": "D13 · Revisar una fila",
+      "texto": "Compará «Revisar una fila» con «Bandeja». Comprobá quién envió el archivo y quién lo revisa. Separá lectura, propuesta de diseño y respuesta. Revisá el posible repetido antes de decidir.",
+      "resultado": "Distinguir documento, lectura y borrador. Verificar origen, alcance, errores y acceso al archivo al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Documentos recibidos · Documentos recibidos"
+    },
+    {
+      "tablero": "M-V4D-Documentos",
+      "tweaks": {
+        "estado": "Sin clasificar"
+      },
+      "actor": "Organización · Documentos recibidos",
+      "titulo": "D13 · Sin clasificar",
+      "texto": "Compará «Sin clasificar» con «Bandeja». Comprobá quién envió el archivo y quién lo revisa. Separá lectura, propuesta de diseño y respuesta. Revisá el posible repetido antes de decidir.",
+      "resultado": "Distinguir documento, lectura y borrador. Verificar origen, alcance, errores y acceso al archivo al volver.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Documentos recibidos · Documentos recibidos"
+    },
+    {
+      "tablero": "M-V4D-Hilo",
+      "tweaks": {
+        "estado": "Tarjeta de respuesta"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D14 · Tarjeta de respuesta",
+      "texto": "Abrí dos fotos desde el hilo. Compará con una tarjeta sin lectura, una corrección posterior y una anulación. Revisá el mensaje cuando todavía se están guardando adjuntos.",
+      "resultado": "Contrastar texto, archivos, líneas, corrección y anulación. No confundir fecha de envío con fecha de respuesta.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Respuesta en el chat"
+    },
+    {
+      "tablero": "M-V4D-Hilo",
+      "tweaks": {
+        "estado": "Solo número"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D14 · Solo número",
+      "texto": "Compará «Solo número» con «Tarjeta de respuesta». Revisá el envío original de Internos y la respuesta posterior. Sin lectura de respuestas la tarjeta solo conserva el número. Una corrección no reescribe el mensaje original.",
+      "resultado": "Contrastar texto, archivos, líneas, corrección y anulación. No confundir fecha de envío con fecha de respuesta.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Respuesta en el chat"
+    },
+    {
+      "tablero": "M-V4D-Hilo",
+      "tweaks": {
+        "estado": "Envío y respuesta"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D14 · Envío y respuesta",
+      "texto": "Compará «Envío y respuesta» con «Tarjeta de respuesta». Revisá el envío original de Internos y la respuesta posterior. Sin lectura de respuestas la tarjeta solo conserva el número. Una corrección no reescribe el mensaje original.",
+      "resultado": "Contrastar texto, archivos, líneas, corrección y anulación. No confundir fecha de envío con fecha de respuesta.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Respuesta en el chat"
+    },
+    {
+      "tablero": "M-V4D-Hilo",
+      "tweaks": {
+        "estado": "Guardando archivos"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D14 · Guardando archivos",
+      "texto": "Compará «Guardando archivos» con «Tarjeta de respuesta». Revisá el envío original de Internos y la respuesta posterior. Sin lectura de respuestas la tarjeta solo conserva el número. Una corrección no reescribe el mensaje original.",
+      "resultado": "Contrastar texto, archivos, líneas, corrección y anulación. No confundir fecha de envío con fecha de respuesta.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Respuesta en el chat"
+    },
+    {
+      "tablero": "M-V4D-Hilo",
+      "tweaks": {
+        "estado": "Productos"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D14 · Productos",
+      "texto": "Compará «Productos» con «Tarjeta de respuesta». Revisá el envío original de Internos y la respuesta posterior. Sin lectura de respuestas la tarjeta solo conserva el número. Una corrección no reescribe el mensaje original.",
+      "resultado": "Contrastar texto, archivos, líneas, corrección y anulación. No confundir fecha de envío con fecha de respuesta.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Respuesta en el chat"
+    },
+    {
+      "tablero": "M-V4D-Hilo",
+      "tweaks": {
+        "estado": "Corregida"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D14 · Corregida",
+      "texto": "Compará «Corregida» con «Tarjeta de respuesta». Revisá el envío original de Internos y la respuesta posterior. Sin lectura de respuestas la tarjeta solo conserva el número. Una corrección no reescribe el mensaje original.",
+      "resultado": "Contrastar texto, archivos, líneas, corrección y anulación. No confundir fecha de envío con fecha de respuesta.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Respuesta en el chat"
+    },
+    {
+      "tablero": "M-V4D-Hilo",
+      "tweaks": {
+        "estado": "Anulada"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D14 · Anulada",
+      "texto": "Compará «Anulada» con «Tarjeta de respuesta». Revisá el envío original de Internos y la respuesta posterior. Sin lectura de respuestas la tarjeta solo conserva el número. Una corrección no reescribe el mensaje original.",
+      "resultado": "Contrastar texto, archivos, líneas, corrección y anulación. No confundir fecha de envío con fecha de respuesta.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Respuesta en el chat"
+    },
+    {
+      "tablero": "M-V4D-Hilo",
+      "tweaks": {
+        "estado": "Acceso al hilo revocado"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D14 · Acceso al hilo revocado",
+      "texto": "Compará «Acceso al hilo revocado» con «Tarjeta de respuesta». Revisá el envío original de Internos y la respuesta posterior. Sin lectura de respuestas la tarjeta solo conserva el número. Una corrección no reescribe el mensaje original.",
+      "resultado": "Contrastar texto, archivos, líneas, corrección y anulación. No confundir fecha de envío con fecha de respuesta.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Respuesta en el chat"
+    },
+    {
+      "tablero": "M-V4D-Hilo",
+      "tweaks": {
+        "estado": "Texto extenso"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D14 · Texto extenso",
+      "texto": "Compará «Texto extenso» con «Tarjeta de respuesta». Revisá el envío original de Internos y la respuesta posterior. Sin lectura de respuestas la tarjeta solo conserva el número. Una corrección no reescribe el mensaje original.",
+      "resultado": "Contrastar texto, archivos, líneas, corrección y anulación. No confundir fecha de envío con fecha de respuesta.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Respuesta en el chat"
+    },
+    {
+      "tablero": "M-V4D-Hilo",
+      "tweaks": {
+        "estado": "Sin acceso al archivo"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D14 · Sin acceso al archivo",
+      "texto": "Compará «Sin acceso al archivo» con «Tarjeta de respuesta». Revisá el envío original de Internos y la respuesta posterior. Sin lectura de respuestas la tarjeta solo conserva el número. Una corrección no reescribe el mensaje original.",
+      "resultado": "Contrastar texto, archivos, líneas, corrección y anulación. No confundir fecha de envío con fecha de respuesta.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Respuesta en el chat"
+    },
+    {
+      "tablero": "M-V4D-Hilo",
+      "tweaks": {
+        "estado": "Solo fecha de mensaje"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D14 · Solo fecha de mensaje",
+      "texto": "Compará «Solo fecha de mensaje» con «Tarjeta de respuesta». Revisá el envío original de Internos y la respuesta posterior. Sin lectura de respuestas la tarjeta solo conserva el número. Una corrección no reescribe el mensaje original.",
+      "resultado": "Contrastar texto, archivos, líneas, corrección y anulación. No confundir fecha de envío con fecha de respuesta.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Respuesta en el chat"
+    },
+    {
+      "tablero": "M-V4D-Fotos",
+      "tweaks": {
+        "estado": "Foto 1 de 2"
+      },
+      "actor": "Organización · Fotos en respuestas y chat",
+      "titulo": "D15 · Foto 1 de 2",
+      "texto": "Alterná las dos imágenes, ampliá la segunda y revisá la etiqueta temporal. Repetí desde el chat, desde Mis respuestas y desde el borrador.",
+      "resultado": "Decisión 324. Mantener fecha de respuesta entre fotos, zona y ausencia de datos. Comprobar también Mis respuestas y tarjeta del chat.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Fotos en respuestas y chat · Fotos del remito"
+    },
+    {
+      "tablero": "M-V4D-Fotos",
+      "tweaks": {
+        "estado": "Foto 2 de 2"
+      },
+      "actor": "Organización · Fotos en respuestas y chat",
+      "titulo": "D15 · Foto 2 de 2",
+      "texto": "Compará «Foto 2 de 2» con «Foto 1 de 2». Alterná las fotos en cada origen. Según 324, la fecha de respuesta permanece estable. Si el chat solo aporta fecha del mensaje, el rótulo lo dice. No deduzcas fechas faltantes.",
+      "resultado": "Decisión 324. Mantener fecha de respuesta entre fotos, zona y ausencia de datos. Comprobar también Mis respuestas y tarjeta del chat.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Fotos en respuestas y chat · Fotos del remito"
+    },
+    {
+      "tablero": "M-V4D-Fotos",
+      "tweaks": {
+        "estado": "Desde Mis respuestas"
+      },
+      "actor": "Organización · Fotos en respuestas y chat",
+      "titulo": "D15 · Desde Mis respuestas",
+      "texto": "Compará «Desde Mis respuestas» con «Foto 1 de 2». Alterná las fotos en cada origen. Según 324, la fecha de respuesta permanece estable. Si el chat solo aporta fecha del mensaje, el rótulo lo dice. No deduzcas fechas faltantes.",
+      "resultado": "Decisión 324. Mantener fecha de respuesta entre fotos, zona y ausencia de datos. Comprobar también Mis respuestas y tarjeta del chat.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Fotos en respuestas y chat · Fotos del remito"
+    },
+    {
+      "tablero": "M-V4D-Fotos",
+      "tweaks": {
+        "estado": "Fecha del mensaje"
+      },
+      "actor": "Organización · Fotos en respuestas y chat",
+      "titulo": "D15 · Fecha del mensaje",
+      "texto": "Compará «Fecha del mensaje» con «Foto 1 de 2». Alterná las fotos en cada origen. Según 324, la fecha de respuesta permanece estable. Si el chat solo aporta fecha del mensaje, el rótulo lo dice. No deduzcas fechas faltantes.",
+      "resultado": "Decisión 324. Mantener fecha de respuesta entre fotos, zona y ausencia de datos. Comprobar también Mis respuestas y tarjeta del chat.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Fotos en respuestas y chat · Fotos del remito"
+    },
+    {
+      "tablero": "M-V4D-Fotos",
+      "tweaks": {
+        "estado": "Otra zona horaria"
+      },
+      "actor": "Organización · Fotos en respuestas y chat",
+      "titulo": "D15 · Otra zona horaria",
+      "texto": "Compará «Otra zona horaria» con «Foto 1 de 2». Alterná las fotos en cada origen. Según 324, la fecha de respuesta permanece estable. Si el chat solo aporta fecha del mensaje, el rótulo lo dice. No deduzcas fechas faltantes.",
+      "resultado": "Decisión 324. Mantener fecha de respuesta entre fotos, zona y ausencia de datos. Comprobar también Mis respuestas y tarjeta del chat.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Fotos en respuestas y chat · Fotos del remito"
+    },
+    {
+      "tablero": "M-V4D-Fotos",
+      "tweaks": {
+        "estado": "Sin fecha"
+      },
+      "actor": "Organización · Fotos en respuestas y chat",
+      "titulo": "D15 · Sin fecha",
+      "texto": "Compará «Sin fecha» con «Foto 1 de 2». Alterná las fotos en cada origen. Según 324, la fecha de respuesta permanece estable. Si el chat solo aporta fecha del mensaje, el rótulo lo dice. No deduzcas fechas faltantes.",
+      "resultado": "Decisión 324. Mantener fecha de respuesta entre fotos, zona y ausencia de datos. Comprobar también Mis respuestas y tarjeta del chat.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Fotos en respuestas y chat · Fotos del remito"
+    },
+    {
+      "tablero": "M-V4D-Fotos",
+      "tweaks": {
+        "estado": "Borrador"
+      },
+      "actor": "Organización · Fotos en respuestas y chat",
+      "titulo": "D15 · Borrador",
+      "texto": "Compará «Borrador» con «Foto 1 de 2». Alterná las fotos en cada origen. Según 324, la fecha de respuesta permanece estable. Si el chat solo aporta fecha del mensaje, el rótulo lo dice. No deduzcas fechas faltantes.",
+      "resultado": "Decisión 324. Mantener fecha de respuesta entre fotos, zona y ausencia de datos. Comprobar también Mis respuestas y tarjeta del chat.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Fotos en respuestas y chat · Fotos del remito"
+    },
+    {
+      "tablero": "M-V4D-Fotos",
+      "tweaks": {
+        "estado": "Acceso retirado"
+      },
+      "actor": "Organización · Fotos en respuestas y chat",
+      "titulo": "D15 · Acceso retirado",
+      "texto": "Compará «Acceso retirado» con «Foto 1 de 2». Alterná las fotos en cada origen. Según 324, la fecha de respuesta permanece estable. Si el chat solo aporta fecha del mensaje, el rótulo lo dice. No deduzcas fechas faltantes.",
+      "resultado": "Decisión 324. Mantener fecha de respuesta entre fotos, zona y ausencia de datos. Comprobar también Mis respuestas y tarjeta del chat.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Fotos en respuestas y chat · Fotos del remito"
+    },
+    {
+      "tablero": "M-V4D-Fotos",
+      "tweaks": {
+        "estado": "Archivo vencido"
+      },
+      "actor": "Organización · Fotos en respuestas y chat",
+      "titulo": "D15 · Archivo vencido",
+      "texto": "Compará «Archivo vencido» con «Foto 1 de 2». Alterná las fotos en cada origen. Según 324, la fecha de respuesta permanece estable. Si el chat solo aporta fecha del mensaje, el rótulo lo dice. No deduzcas fechas faltantes.",
+      "resultado": "Decisión 324. Mantener fecha de respuesta entre fotos, zona y ausencia de datos. Comprobar también Mis respuestas y tarjeta del chat.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Fotos en respuestas y chat · Fotos del remito"
+    },
+    {
+      "tablero": "M-V4D-Fotos",
+      "tweaks": {
+        "estado": "Solo una foto"
+      },
+      "actor": "Organización · Fotos en respuestas y chat",
+      "titulo": "D15 · Solo una foto",
+      "texto": "Compará «Solo una foto» con «Foto 1 de 2». Alterná las fotos en cada origen. Según 324, la fecha de respuesta permanece estable. Si el chat solo aporta fecha del mensaje, el rótulo lo dice. No deduzcas fechas faltantes.",
+      "resultado": "Decisión 324. Mantener fecha de respuesta entre fotos, zona y ausencia de datos. Comprobar también Mis respuestas y tarjeta del chat.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Fotos en respuestas y chat · Fotos del remito"
+    },
+    {
+      "tablero": "M-V4D-Fotos",
+      "tweaks": {
+        "estado": "Ampliada"
+      },
+      "actor": "Organización · Fotos en respuestas y chat",
+      "titulo": "D15 · Ampliada",
+      "texto": "Compará «Ampliada» con «Foto 1 de 2». Alterná las fotos en cada origen. Según 324, la fecha de respuesta permanece estable. Si el chat solo aporta fecha del mensaje, el rótulo lo dice. No deduzcas fechas faltantes.",
+      "resultado": "Decisión 324. Mantener fecha de respuesta entre fotos, zona y ausencia de datos. Comprobar también Mis respuestas y tarjeta del chat.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Fotos en respuestas y chat · Fotos del remito"
+    },
+    {
+      "tablero": "M-V4D-Fotos",
+      "tweaks": {
+        "estado": "Segunda foto del chat"
+      },
+      "actor": "Organización · Fotos en respuestas y chat",
+      "titulo": "D15 · Segunda foto del chat",
+      "texto": "Compará «Segunda foto del chat» con «Foto 1 de 2». Alterná las fotos en cada origen. Según 324, la fecha de respuesta permanece estable. Si el chat solo aporta fecha del mensaje, el rótulo lo dice. No deduzcas fechas faltantes.",
+      "resultado": "Decisión 324. Mantener fecha de respuesta entre fotos, zona y ausencia de datos. Comprobar también Mis respuestas y tarjeta del chat.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Fotos en respuestas y chat · Fotos del remito"
+    },
+    {
+      "tablero": "M-V4D-Fotos",
+      "tweaks": {
+        "estado": "Segunda foto propia"
+      },
+      "actor": "Organización · Fotos en respuestas y chat",
+      "titulo": "D15 · Segunda foto propia",
+      "texto": "Compará «Segunda foto propia» con «Foto 1 de 2». Alterná las fotos en cada origen. Según 324, la fecha de respuesta permanece estable. Si el chat solo aporta fecha del mensaje, el rótulo lo dice. No deduzcas fechas faltantes.",
+      "resultado": "Decisión 324. Mantener fecha de respuesta entre fotos, zona y ausencia de datos. Comprobar también Mis respuestas y tarjeta del chat.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Fotos en respuestas y chat · Fotos del remito"
+    },
+    {
+      "tablero": "M-V4D-Adjuntos",
+      "tweaks": {
+        "estado": "Archivos del hilo"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D16 · Archivos del hilo",
+      "texto": "Revisá el archivo del mensaje. Interrumpí el acceso al adjunto y volvé al hilo autorizado. Compará cada tipo y una descarga todavía en espera.",
+      "resultado": "Revocar acceso y volver al hilo. El archivo no se habilita por haber recibido una notificación.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Archivos de Internos"
+    },
+    {
+      "tablero": "M-V4D-Adjuntos",
+      "tweaks": {
+        "estado": "Documento"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D16 · Documento",
+      "texto": "Compará «Documento» con «Archivos del hilo». Separá adjuntos del mensaje y de la respuesta. Al perder acceso al archivo solo se conserva el hilo autorizado. El aviso no concede descarga.",
+      "resultado": "Revocar acceso y volver al hilo. El archivo no se habilita por haber recibido una notificación.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Archivos de Internos"
+    },
+    {
+      "tablero": "M-V4D-Adjuntos",
+      "tweaks": {
+        "estado": "Audio"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D16 · Audio",
+      "texto": "Compará «Audio» con «Archivos del hilo». Separá adjuntos del mensaje y de la respuesta. Al perder acceso al archivo solo se conserva el hilo autorizado. El aviso no concede descarga.",
+      "resultado": "Revocar acceso y volver al hilo. El archivo no se habilita por haber recibido una notificación.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Archivos de Internos"
+    },
+    {
+      "tablero": "M-V4D-Adjuntos",
+      "tweaks": {
+        "estado": "Video"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D16 · Video",
+      "texto": "Compará «Video» con «Archivos del hilo». Separá adjuntos del mensaje y de la respuesta. Al perder acceso al archivo solo se conserva el hilo autorizado. El aviso no concede descarga.",
+      "resultado": "Revocar acceso y volver al hilo. El archivo no se habilita por haber recibido una notificación.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Archivos de Internos"
+    },
+    {
+      "tablero": "M-V4D-Adjuntos",
+      "tweaks": {
+        "estado": "Bajando la foto"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D16 · Bajando la foto",
+      "texto": "Compará «Bajando la foto» con «Archivos del hilo». Separá adjuntos del mensaje y de la respuesta. Al perder acceso al archivo solo se conserva el hilo autorizado. El aviso no concede descarga.",
+      "resultado": "Revocar acceso y volver al hilo. El archivo no se habilita por haber recibido una notificación.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Archivos de Internos"
+    },
+    {
+      "tablero": "M-V4D-Adjuntos",
+      "tweaks": {
+        "estado": "Archivo no disponible"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D16 · Archivo no disponible",
+      "texto": "Compará «Archivo no disponible» con «Archivos del hilo». Separá adjuntos del mensaje y de la respuesta. Al perder acceso al archivo solo se conserva el hilo autorizado. El aviso no concede descarga.",
+      "resultado": "Revocar acceso y volver al hilo. El archivo no se habilita por haber recibido una notificación.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Archivos de Internos"
+    },
+    {
+      "tablero": "M-V4D-Adjuntos",
+      "tweaks": {
+        "estado": "Acceso revocado"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D16 · Acceso revocado",
+      "texto": "Compará «Acceso revocado» con «Archivos del hilo». Separá adjuntos del mensaje y de la respuesta. Al perder acceso al archivo solo se conserva el hilo autorizado. El aviso no concede descarga.",
+      "resultado": "Revocar acceso y volver al hilo. El archivo no se habilita por haber recibido una notificación.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Archivos de Internos"
+    },
+    {
+      "tablero": "M-V4D-Adjuntos",
+      "tweaks": {
+        "estado": "Descarga en espera"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D16 · Descarga en espera",
+      "texto": "Compará «Descarga en espera» con «Archivos del hilo». Separá adjuntos del mensaje y de la respuesta. Al perder acceso al archivo solo se conserva el hilo autorizado. El aviso no concede descarga.",
+      "resultado": "Revocar acceso y volver al hilo. El archivo no se habilita por haber recibido una notificación.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Archivos de Internos"
+    },
+    {
+      "tablero": "M-V4D-Adjuntos",
+      "tweaks": {
+        "estado": "Sin adjuntos"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D16 · Sin adjuntos",
+      "texto": "Compará «Sin adjuntos» con «Archivos del hilo». Separá adjuntos del mensaje y de la respuesta. Al perder acceso al archivo solo se conserva el hilo autorizado. El aviso no concede descarga.",
+      "resultado": "Revocar acceso y volver al hilo. El archivo no se habilita por haber recibido una notificación.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Archivos de Internos"
+    },
+    {
+      "tablero": "M-V4D-Adjuntos",
+      "tweaks": {
+        "estado": "Foto autorizada"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D16 · Foto autorizada",
+      "texto": "Compará «Foto autorizada» con «Archivos del hilo». Separá adjuntos del mensaje y de la respuesta. Al perder acceso al archivo solo se conserva el hilo autorizado. El aviso no concede descarga.",
+      "resultado": "Revocar acceso y volver al hilo. El archivo no se habilita por haber recibido una notificación.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Archivos de Internos"
+    },
+    {
+      "tablero": "M-V4D-Adjuntos",
+      "tweaks": {
+        "estado": "Volver al hilo"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D16 · Volver al hilo",
+      "texto": "Compará «Volver al hilo» con «Archivos del hilo». Separá adjuntos del mensaje y de la respuesta. Al perder acceso al archivo solo se conserva el hilo autorizado. El aviso no concede descarga.",
+      "resultado": "Revocar acceso y volver al hilo. El archivo no se habilita por haber recibido una notificación.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Archivos de Internos"
+    },
+    {
+      "tablero": "M-V4D-Avisos",
+      "tweaks": {
+        "estado": "Aviso automático"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "D17 · Aviso automático",
+      "texto": "Entrá a Por qué llegó y revisá el origen de la regla. Compará entrega al remitente y entrega al equipo sin exponer los demás destinos.",
+      "resultado": "Distinguir origen de la novedad y destinatario. Al perder el permiso, interrumpir apertura y conservar el hilo autorizado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Novedades del pedido"
+    },
+    {
+      "tablero": "M-V4D-Avisos",
+      "tweaks": {
+        "estado": "Por qué llegó"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "D17 · Por qué llegó",
+      "texto": "Compará «Por qué llegó» con «Aviso automático». Identificá la regla que originó cada novedad, el canal y su destinatario. Ante entrega incierta consultá el estado. Un hilo no expone otras entregas.",
+      "resultado": "Distinguir origen de la novedad y destinatario. Al perder el permiso, interrumpir apertura y conservar el hilo autorizado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Novedades del pedido"
+    },
+    {
+      "tablero": "M-V4D-Avisos",
+      "tweaks": {
+        "estado": "Aviso al remitente"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "D17 · Aviso al remitente",
+      "texto": "Compará «Aviso al remitente» con «Aviso automático». Identificá la regla que originó cada novedad, el canal y su destinatario. Ante entrega incierta consultá el estado. Un hilo no expone otras entregas.",
+      "resultado": "Distinguir origen de la novedad y destinatario. Al perder el permiso, interrumpir apertura y conservar el hilo autorizado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Novedades del pedido"
+    },
+    {
+      "tablero": "M-V4D-Avisos",
+      "tweaks": {
+        "estado": "Aviso al equipo"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "D17 · Aviso al equipo",
+      "texto": "Compará «Aviso al equipo» con «Aviso automático». Identificá la regla que originó cada novedad, el canal y su destinatario. Ante entrega incierta consultá el estado. Un hilo no expone otras entregas.",
+      "resultado": "Distinguir origen de la novedad y destinatario. Al perder el permiso, interrumpir apertura y conservar el hilo autorizado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Novedades del pedido"
+    },
+    {
+      "tablero": "M-V4D-Avisos",
+      "tweaks": {
+        "estado": "Bandeja Clientes"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "D17 · Bandeja Clientes",
+      "texto": "Compará «Bandeja Clientes» con «Aviso automático». Identificá la regla que originó cada novedad, el canal y su destinatario. Ante entrega incierta consultá el estado. Un hilo no expone otras entregas.",
+      "resultado": "Distinguir origen de la novedad y destinatario. Al perder el permiso, interrumpir apertura y conservar el hilo autorizado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Novedades del pedido"
+    },
+    {
+      "tablero": "M-V4D-Avisos",
+      "tweaks": {
+        "estado": "Sin acceso al origen"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "D17 · Sin acceso al origen",
+      "texto": "Compará «Sin acceso al origen» con «Aviso automático». Identificá la regla que originó cada novedad, el canal y su destinatario. Ante entrega incierta consultá el estado. Un hilo no expone otras entregas.",
+      "resultado": "Distinguir origen de la novedad y destinatario. Al perder el permiso, interrumpir apertura y conservar el hilo autorizado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Novedades del pedido"
+    },
+    {
+      "tablero": "M-V4D-Avisos",
+      "tweaks": {
+        "estado": "Entrega incierta"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "D17 · Entrega incierta",
+      "texto": "Compará «Entrega incierta» con «Aviso automático». Identificá la regla que originó cada novedad, el canal y su destinatario. Ante entrega incierta consultá el estado. Un hilo no expone otras entregas.",
+      "resultado": "Distinguir origen de la novedad y destinatario. Al perder el permiso, interrumpir apertura y conservar el hilo autorizado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Novedades del pedido"
+    },
+    {
+      "tablero": "M-V4D-Avisos",
+      "tweaks": {
+        "estado": "Corrección posterior"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "D17 · Corrección posterior",
+      "texto": "Compará «Corrección posterior» con «Aviso automático». Identificá la regla que originó cada novedad, el canal y su destinatario. Ante entrega incierta consultá el estado. Un hilo no expone otras entregas.",
+      "resultado": "Distinguir origen de la novedad y destinatario. Al perder el permiso, interrumpir apertura y conservar el hilo autorizado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Novedades del pedido"
+    },
+    {
+      "tablero": "M-V4D-Avisos",
+      "tweaks": {
+        "estado": "Acción trabada"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "D17 · Acción trabada",
+      "texto": "Compará «Acción trabada» con «Aviso automático». Identificá la regla que originó cada novedad, el canal y su destinatario. Ante entrega incierta consultá el estado. Un hilo no expone otras entregas.",
+      "resultado": "Distinguir origen de la novedad y destinatario. Al perder el permiso, interrumpir apertura y conservar el hilo autorizado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Novedades del pedido"
+    },
+    {
+      "tablero": "M-V4D-Avisos",
+      "tweaks": {
+        "estado": "Ventana cerrada"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "D17 · Ventana cerrada",
+      "texto": "Compará «Ventana cerrada» con «Aviso automático». Identificá la regla que originó cada novedad, el canal y su destinatario. Ante entrega incierta consultá el estado. Un hilo no expone otras entregas.",
+      "resultado": "Distinguir origen de la novedad y destinatario. Al perder el permiso, interrumpir apertura y conservar el hilo autorizado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Novedades del pedido"
+    },
+    {
+      "tablero": "M-V4D-Avisos",
+      "tweaks": {
+        "estado": "Privacidad del destino"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "D17 · Privacidad del destino",
+      "texto": "Compará «Privacidad del destino» con «Aviso automático». Identificá la regla que originó cada novedad, el canal y su destinatario. Ante entrega incierta consultá el estado. Un hilo no expone otras entregas.",
+      "resultado": "Distinguir origen de la novedad y destinatario. Al perder el permiso, interrumpir apertura y conservar el hilo autorizado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Novedades del pedido"
+    },
+    {
+      "tablero": "M-V4D-Campana",
+      "tweaks": {
+        "estado": "Sin leer"
+      },
+      "actor": "Organización · Campana y regreso",
+      "titulo": "D18 · Sin leer",
+      "texto": "Marcá una única novedad. Confirmá que quedan tres sin leer. Entrá a la de documentos y contrastá el acceso desde Soporte, otra cuenta y una tarea resuelta.",
+      "resultado": "Contrastar publicación, aprobación, sugerencia y documento. Reusar V2G y V3B. Abrir con la cuenta correcta y reconocer solo lo visto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Campana y regreso · Notificaciones"
+    },
+    {
+      "tablero": "M-V4D-Campana",
+      "tweaks": {
+        "estado": "Aprobación pendiente"
+      },
+      "actor": "Organización · Campana y regreso",
+      "titulo": "D18 · Aprobación pendiente",
+      "texto": "Compará «Aprobación pendiente» con «Sin leer». Probá cada origen sin reconocer los demás avisos. Al volver conservá el filtro. La cuenta, el recurso y sus permisos se comprueban antes de mostrar datos privados.",
+      "resultado": "Contrastar publicación, aprobación, sugerencia y documento. Reusar V2G y V3B. Abrir con la cuenta correcta y reconocer solo lo visto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Campana y regreso · Notificaciones"
+    },
+    {
+      "tablero": "M-V4D-Campana",
+      "tweaks": {
+        "estado": "Publicación"
+      },
+      "actor": "Organización · Campana y regreso",
+      "titulo": "D18 · Publicación",
+      "texto": "Compará «Publicación» con «Sin leer». Probá cada origen sin reconocer los demás avisos. Al volver conservá el filtro. La cuenta, el recurso y sus permisos se comprueban antes de mostrar datos privados.",
+      "resultado": "Contrastar publicación, aprobación, sugerencia y documento. Reusar V2G y V3B. Abrir con la cuenta correcta y reconocer solo lo visto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Campana y regreso · Notificaciones"
+    },
+    {
+      "tablero": "M-V4D-Campana",
+      "tweaks": {
+        "estado": "Sugerencia"
+      },
+      "actor": "Organización · Campana y regreso",
+      "titulo": "D18 · Sugerencia",
+      "texto": "Compará «Sugerencia» con «Sin leer». Probá cada origen sin reconocer los demás avisos. Al volver conservá el filtro. La cuenta, el recurso y sus permisos se comprueban antes de mostrar datos privados.",
+      "resultado": "Contrastar publicación, aprobación, sugerencia y documento. Reusar V2G y V3B. Abrir con la cuenta correcta y reconocer solo lo visto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Campana y regreso · Notificaciones"
+    },
+    {
+      "tablero": "M-V4D-Campana",
+      "tweaks": {
+        "estado": "Documento recibido"
+      },
+      "actor": "Organización · Campana y regreso",
+      "titulo": "D18 · Documento recibido",
+      "texto": "Compará «Documento recibido» con «Sin leer». Probá cada origen sin reconocer los demás avisos. Al volver conservá el filtro. La cuenta, el recurso y sus permisos se comprueban antes de mostrar datos privados.",
+      "resultado": "Contrastar publicación, aprobación, sugerencia y documento. Reusar V2G y V3B. Abrir con la cuenta correcta y reconocer solo lo visto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Campana y regreso · Notificaciones"
+    },
+    {
+      "tablero": "M-V4D-Campana",
+      "tweaks": {
+        "estado": "Cuenta distinta"
+      },
+      "actor": "Organización · Campana y regreso",
+      "titulo": "D18 · Cuenta distinta",
+      "texto": "Compará «Cuenta distinta» con «Sin leer». Probá cada origen sin reconocer los demás avisos. Al volver conservá el filtro. La cuenta, el recurso y sus permisos se comprueban antes de mostrar datos privados.",
+      "resultado": "Contrastar publicación, aprobación, sugerencia y documento. Reusar V2G y V3B. Abrir con la cuenta correcta y reconocer solo lo visto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Campana y regreso · Notificaciones"
+    },
+    {
+      "tablero": "M-V4D-Campana",
+      "tweaks": {
+        "estado": "Acceso perdido"
+      },
+      "actor": "Organización · Campana y regreso",
+      "titulo": "D18 · Acceso perdido",
+      "texto": "Compará «Acceso perdido» con «Sin leer». Probá cada origen sin reconocer los demás avisos. Al volver conservá el filtro. La cuenta, el recurso y sus permisos se comprueban antes de mostrar datos privados.",
+      "resultado": "Contrastar publicación, aprobación, sugerencia y documento. Reusar V2G y V3B. Abrir con la cuenta correcta y reconocer solo lo visto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Campana y regreso · Notificaciones"
+    },
+    {
+      "tablero": "M-V4D-Campana",
+      "tweaks": {
+        "estado": "Ya resuelta"
+      },
+      "actor": "Organización · Campana y regreso",
+      "titulo": "D18 · Ya resuelta",
+      "texto": "Compará «Ya resuelta» con «Sin leer». Probá cada origen sin reconocer los demás avisos. Al volver conservá el filtro. La cuenta, el recurso y sus permisos se comprueban antes de mostrar datos privados.",
+      "resultado": "Contrastar publicación, aprobación, sugerencia y documento. Reusar V2G y V3B. Abrir con la cuenta correcta y reconocer solo lo visto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Campana y regreso · Notificaciones"
+    },
+    {
+      "tablero": "M-V4D-Campana",
+      "tweaks": {
+        "estado": "Reconocida"
+      },
+      "actor": "Organización · Campana y regreso",
+      "titulo": "D18 · Reconocida",
+      "texto": "Compará «Reconocida» con «Sin leer». Probá cada origen sin reconocer los demás avisos. Al volver conservá el filtro. La cuenta, el recurso y sus permisos se comprueban antes de mostrar datos privados.",
+      "resultado": "Contrastar publicación, aprobación, sugerencia y documento. Reusar V2G y V3B. Abrir con la cuenta correcta y reconocer solo lo visto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Campana y regreso · Notificaciones"
+    },
+    {
+      "tablero": "M-V4D-Campana",
+      "tweaks": {
+        "estado": "Sin novedades"
+      },
+      "actor": "Organización · Campana y regreso",
+      "titulo": "D18 · Sin novedades",
+      "texto": "Compará «Sin novedades» con «Sin leer». Probá cada origen sin reconocer los demás avisos. Al volver conservá el filtro. La cuenta, el recurso y sus permisos se comprueban antes de mostrar datos privados.",
+      "resultado": "Contrastar publicación, aprobación, sugerencia y documento. Reusar V2G y V3B. Abrir con la cuenta correcta y reconocer solo lo visto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Campana y regreso · Notificaciones"
+    },
+    {
+      "tablero": "M-V4D-Campana",
+      "tweaks": {
+        "estado": "Todas"
+      },
+      "actor": "Organización · Campana y regreso",
+      "titulo": "D18 · Todas",
+      "texto": "Compará «Todas» con «Sin leer». Probá cada origen sin reconocer los demás avisos. Al volver conservá el filtro. La cuenta, el recurso y sus permisos se comprueban antes de mostrar datos privados.",
+      "resultado": "Contrastar publicación, aprobación, sugerencia y documento. Reusar V2G y V3B. Abrir con la cuenta correcta y reconocer solo lo visto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Campana y regreso · Notificaciones"
+    },
+    {
+      "tablero": "M-V4D-Campana",
+      "tweaks": {
+        "estado": "Recurso no disponible"
+      },
+      "actor": "Organización · Campana y regreso",
+      "titulo": "D18 · Recurso no disponible",
+      "texto": "Compará «Recurso no disponible» con «Sin leer». Probá cada origen sin reconocer los demás avisos. Al volver conservá el filtro. La cuenta, el recurso y sus permisos se comprueban antes de mostrar datos privados.",
+      "resultado": "Contrastar publicación, aprobación, sugerencia y documento. Reusar V2G y V3B. Abrir con la cuenta correcta y reconocer solo lo visto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Campana y regreso · Notificaciones"
+    },
+    {
+      "tablero": "M-V4D-Campana",
+      "tweaks": {
+        "estado": "Desde Soporte"
+      },
+      "actor": "Organización · Campana y regreso",
+      "titulo": "D18 · Desde Soporte",
+      "texto": "Compará «Desde Soporte» con «Sin leer». Probá cada origen sin reconocer los demás avisos. Al volver conservá el filtro. La cuenta, el recurso y sus permisos se comprueban antes de mostrar datos privados.",
+      "resultado": "Contrastar publicación, aprobación, sugerencia y documento. Reusar V2G y V3B. Abrir con la cuenta correcta y reconocer solo lo visto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Campana y regreso · Notificaciones"
+    },
+    {
+      "tablero": "M-V4D-Campana",
+      "tweaks": {
+        "estado": "Falla al abrir"
+      },
+      "actor": "Organización · Campana y regreso",
+      "titulo": "D18 · Falla al abrir",
+      "texto": "Compará «Falla al abrir» con «Sin leer». Probá cada origen sin reconocer los demás avisos. Al volver conservá el filtro. La cuenta, el recurso y sus permisos se comprueban antes de mostrar datos privados.",
+      "resultado": "Contrastar publicación, aprobación, sugerencia y documento. Reusar V2G y V3B. Abrir con la cuenta correcta y reconocer solo lo visto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Campana y regreso · Notificaciones"
+    },
+    {
+      "tablero": "M-V4D-Plantilla",
+      "tweaks": {
+        "estado": "Documento en el encabezado"
+      },
+      "actor": "Organización · Plantillas de WhatsApp",
+      "titulo": "D19 · Documento en el encabezado",
+      "texto": "Compará las opciones Con PDF y Sin documento. Revisá ejemplo, idioma y aprobación. Contrastá plantilla aceptada con falta de permiso de lectura o canal no habilitado.",
+      "resultado": "Ver el encabezado con y sin PDF y controlar uso de la plantilla por idioma. Un documento no habilita el canal.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Plantillas de WhatsApp · Plantilla de comprobante"
+    },
+    {
+      "tablero": "M-V4D-Plantilla",
+      "tweaks": {
+        "estado": "Sin documento"
+      },
+      "actor": "Organización · Plantillas de WhatsApp",
+      "titulo": "D19 · Sin documento",
+      "texto": "Compará «Sin documento» con «Documento en el encabezado». Compará con y sin PDF. Revisá el ejemplo de cada variable, el idioma y la aprobación de Meta. El documento no habilita permisos, destinatarios ni canales.",
+      "resultado": "Ver el encabezado con y sin PDF y controlar uso de la plantilla por idioma. Un documento no habilita el canal.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Plantillas de WhatsApp · Plantilla de comprobante"
+    },
+    {
+      "tablero": "M-V4D-Plantilla",
+      "tweaks": {
+        "estado": "Idioma"
+      },
+      "actor": "Organización · Plantillas de WhatsApp",
+      "titulo": "D19 · Idioma",
+      "texto": "Compará «Idioma» con «Documento en el encabezado». Compará con y sin PDF. Revisá el ejemplo de cada variable, el idioma y la aprobación de Meta. El documento no habilita permisos, destinatarios ni canales.",
+      "resultado": "Ver el encabezado con y sin PDF y controlar uso de la plantilla por idioma. Un documento no habilita el canal.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Plantillas de WhatsApp · Plantilla de comprobante"
+    },
+    {
+      "tablero": "M-V4D-Plantilla",
+      "tweaks": {
+        "estado": "Variables"
+      },
+      "actor": "Organización · Plantillas de WhatsApp",
+      "titulo": "D19 · Variables",
+      "texto": "Compará «Variables» con «Documento en el encabezado». Compará con y sin PDF. Revisá el ejemplo de cada variable, el idioma y la aprobación de Meta. El documento no habilita permisos, destinatarios ni canales.",
+      "resultado": "Ver el encabezado con y sin PDF y controlar uso de la plantilla por idioma. Un documento no habilita el canal.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Plantillas de WhatsApp · Plantilla de comprobante"
+    },
+    {
+      "tablero": "M-V4D-Plantilla",
+      "tweaks": {
+        "estado": "Revisar antes de enviar"
+      },
+      "actor": "Organización · Plantillas de WhatsApp",
+      "titulo": "D19 · Revisar antes de enviar",
+      "texto": "Compará «Revisar antes de enviar» con «Documento en el encabezado». Compará con y sin PDF. Revisá el ejemplo de cada variable, el idioma y la aprobación de Meta. El documento no habilita permisos, destinatarios ni canales.",
+      "resultado": "Ver el encabezado con y sin PDF y controlar uso de la plantilla por idioma. Un documento no habilita el canal.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Plantillas de WhatsApp · Plantilla de comprobante"
+    },
+    {
+      "tablero": "M-V4D-Plantilla",
+      "tweaks": {
+        "estado": "En revisión"
+      },
+      "actor": "Organización · Plantillas de WhatsApp",
+      "titulo": "D19 · En revisión",
+      "texto": "Compará «En revisión» con «Documento en el encabezado». Compará con y sin PDF. Revisá el ejemplo de cada variable, el idioma y la aprobación de Meta. El documento no habilita permisos, destinatarios ni canales.",
+      "resultado": "Ver el encabezado con y sin PDF y controlar uso de la plantilla por idioma. Un documento no habilita el canal.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Plantillas de WhatsApp · Plantilla de comprobante"
+    },
+    {
+      "tablero": "M-V4D-Plantilla",
+      "tweaks": {
+        "estado": "Aprobada"
+      },
+      "actor": "Organización · Plantillas de WhatsApp",
+      "titulo": "D19 · Aprobada",
+      "texto": "Compará «Aprobada» con «Documento en el encabezado». Compará con y sin PDF. Revisá el ejemplo de cada variable, el idioma y la aprobación de Meta. El documento no habilita permisos, destinatarios ni canales.",
+      "resultado": "Ver el encabezado con y sin PDF y controlar uso de la plantilla por idioma. Un documento no habilita el canal.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Plantillas de WhatsApp · Plantilla de comprobante"
+    },
+    {
+      "tablero": "M-V4D-Plantilla",
+      "tweaks": {
+        "estado": "Rechazada"
+      },
+      "actor": "Organización · Plantillas de WhatsApp",
+      "titulo": "D19 · Rechazada",
+      "texto": "Compará «Rechazada» con «Documento en el encabezado». Compará con y sin PDF. Revisá el ejemplo de cada variable, el idioma y la aprobación de Meta. El documento no habilita permisos, destinatarios ni canales.",
+      "resultado": "Ver el encabezado con y sin PDF y controlar uso de la plantilla por idioma. Un documento no habilita el canal.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Plantillas de WhatsApp · Plantilla de comprobante"
+    },
+    {
+      "tablero": "M-V4D-Plantilla",
+      "tweaks": {
+        "estado": "Idioma sin aprobar"
+      },
+      "actor": "Organización · Plantillas de WhatsApp",
+      "titulo": "D19 · Idioma sin aprobar",
+      "texto": "Compará «Idioma sin aprobar» con «Documento en el encabezado». Compará con y sin PDF. Revisá el ejemplo de cada variable, el idioma y la aprobación de Meta. El documento no habilita permisos, destinatarios ni canales.",
+      "resultado": "Ver el encabezado con y sin PDF y controlar uso de la plantilla por idioma. Un documento no habilita el canal.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Plantillas de WhatsApp · Plantilla de comprobante"
+    },
+    {
+      "tablero": "M-V4D-Plantilla",
+      "tweaks": {
+        "estado": "Falta el PDF"
+      },
+      "actor": "Organización · Plantillas de WhatsApp",
+      "titulo": "D19 · Falta el PDF",
+      "texto": "Compará «Falta el PDF» con «Documento en el encabezado». Compará con y sin PDF. Revisá el ejemplo de cada variable, el idioma y la aprobación de Meta. El documento no habilita permisos, destinatarios ni canales.",
+      "resultado": "Ver el encabezado con y sin PDF y controlar uso de la plantilla por idioma. Un documento no habilita el canal.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Plantillas de WhatsApp · Plantilla de comprobante"
+    },
+    {
+      "tablero": "M-V4D-Plantilla",
+      "tweaks": {
+        "estado": "Canal no habilitado"
+      },
+      "actor": "Organización · Plantillas de WhatsApp",
+      "titulo": "D19 · Canal no habilitado",
+      "texto": "Compará «Canal no habilitado» con «Documento en el encabezado». Compará con y sin PDF. Revisá el ejemplo de cada variable, el idioma y la aprobación de Meta. El documento no habilita permisos, destinatarios ni canales.",
+      "resultado": "Ver el encabezado con y sin PDF y controlar uso de la plantilla por idioma. Un documento no habilita el canal.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Plantillas de WhatsApp · Plantilla de comprobante"
+    },
+    {
+      "tablero": "M-V4D-Plantilla",
+      "tweaks": {
+        "estado": "Sin acceso a respuestas"
+      },
+      "actor": "Organización · Plantillas de WhatsApp",
+      "titulo": "D19 · Sin acceso a respuestas",
+      "texto": "Compará «Sin acceso a respuestas» con «Documento en el encabezado». Compará con y sin PDF. Revisá el ejemplo de cada variable, el idioma y la aprobación de Meta. El documento no habilita permisos, destinatarios ni canales.",
+      "resultado": "Ver el encabezado con y sin PDF y controlar uso de la plantilla por idioma. Un documento no habilita el canal.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Plantillas de WhatsApp · Plantilla de comprobante"
+    },
+    {
+      "tablero": "M-V4D-Plantilla",
+      "tweaks": {
+        "estado": "Falta ejemplo"
+      },
+      "actor": "Organización · Plantillas de WhatsApp",
+      "titulo": "D19 · Falta ejemplo",
+      "texto": "Compará «Falta ejemplo» con «Documento en el encabezado». Compará con y sin PDF. Revisá el ejemplo de cada variable, el idioma y la aprobación de Meta. El documento no habilita permisos, destinatarios ni canales.",
+      "resultado": "Ver el encabezado con y sin PDF y controlar uso de la plantilla por idioma. Un documento no habilita el canal.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Plantillas de WhatsApp · Plantilla de comprobante"
+    },
+    {
+      "tablero": "M-V4D-Plantilla",
+      "tweaks": {
+        "estado": "Versión del comprobante"
+      },
+      "actor": "Organización · Plantillas de WhatsApp",
+      "titulo": "D19 · Versión del comprobante",
+      "texto": "Compará «Versión del comprobante» con «Documento en el encabezado». Compará con y sin PDF. Revisá el ejemplo de cada variable, el idioma y la aprobación de Meta. El documento no habilita permisos, destinatarios ni canales.",
+      "resultado": "Ver el encabezado con y sin PDF y controlar uso de la plantilla por idioma. Un documento no habilita el canal.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Plantillas de WhatsApp · Plantilla de comprobante"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 [Catálogo completo](modernizacion.md) · [V1E](V1E-Sistema/guia.md) · [V3G](V1E-Sistema/pruebas.md#consolidación-v3g) · [Cruces V0–V3](revision-transversal.md)
 
-**Corte del 17/12/2026.** 272 fuentes registradas una sola vez, agrupadas por objetivo y acceso en 97 tareas de Diseño. Son 157 fuentes de escritorio y 115 de teléfono. La unidad de revisión puede ser una página, un panel, una confirmación o una parte de una conversación. La cantidad de tareas no fija el número de futuros lienzos. V4A se aprobó el 17/12/2026. Se mantienen los recuentos originales para trazabilidad. V4B se aprobó el mismo día. V4C se aprobó el 17/12/2026. V4D y V4E siguen sin aprobación.
+**Corte del 17/12/2026.** 272 fuentes registradas una sola vez, agrupadas por objetivo y acceso en 97 tareas de Diseño. Son 157 fuentes de escritorio y 115 de teléfono. La unidad de revisión puede ser una página, un panel, una confirmación o una parte de una conversación. La cantidad de tareas no fija el número de futuros lienzos. V4A se aprobó el 17/12/2026. Se mantienen los recuentos originales para trazabilidad. V4B se aprobó el mismo día. V4C se aprobó el 17/12/2026. V4D se aprobó el 17/12/2026. V4E sigue en revisión.
 
 | Tanda | Tareas | Escritorio | Teléfono | Ambas vistas | Adaptar a celular | Solo canal |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -123,6 +123,8 @@ En el back consultar `docs/features/formularios.md` y sus fichas de catálogo, d
 | C24 · Recibir un documento en Internos | Organización · WhatsApp · Internos | whatsapp.internal para el hilo. Revalidar el recurso de Formularios | [WA-Chats-Documento](../lienzo/WA-Chats-Documento.dc.html) | [M-WA-Chats-Documento](../lienzo/M-WA-Chats-Documento.dc.html) | 08 · Pareja | Relacionar el chat con la bandeja de documentos. Revalidar el archivo antes de mostrarlo. |
 
 ## V4D
+
+**V4D · Aprobada el 17/12/2026.** [Resultados, archivos y avisos](V4D-Resultados/README.md) reúne 19 parejas y dos recorridos de 233 pasos. Abrí V4D-Resultados o M-V4D-Resultados. D02, D04, D05, D10 y D12 suman las vistas móviles. En D15 distinguí la fecha de respuesta de la fecha del mensaje.
 
 **Resultados, archivos y avisos.** Usar la misma respuesta con datos en varias líneas, adjuntos y valores vacíos. Comparar el origen del archivo, la versión que se respondió y las decisiones posteriores. Contrastar 324, V2G, V3B, V3E y los accesos de V3F.
 

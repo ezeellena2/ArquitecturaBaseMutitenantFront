@@ -1,0 +1,39 @@
+# V4D · Resultados, archivos y avisos
+
+**Aprobación visual del 17/12/2026.** Genérico, Nexobyte, Tower Travel y Del Sud. La copia aprobada conserva los 38 lienzos y 233 situaciones específicas por dispositivo. La selección de Estados agrega seis casos comunes por pareja. En la aplicación siguen pendientes la implementación de la modernización y las verificaciones de permisos, datos, idioma inglés, dispositivos físicos y concurrencia.
+
+[Inventario y originales](../inventario-v4.md#v4d) · [Escritorio](../../recorridos/v4d-escritorio.json) · [Celular](../../recorridos/v4d-telefono.json) · [Biblioteca](../V1E-Sistema/guia.md)
+
+## Recorrido por tarea
+
+En el Estudio abrí V4D-Resultados o M-V4D-Resultados. Elegí Recorridos → V4D. Los pasos representan casos independientes. En la tabla, cada ID tiene una contraparte con el prefijo M-. Las muestras se presentan en español.
+
+| Pasos | Tarea y pareja | Permiso o alcance | Decisión de diseño |
+| --- | --- | --- | --- |
+| 1–12 | D01 · Comparar respuestas en planilla · [V4D-Resultados](V4D-Resultados.dc.html) | formrecords.read para el conjunto. Acotar lo propio y las aprobaciones | Compará PED-000184 con los demás pedidos. Abrí la fila y volvé a los filtros. Cada respuesta ocupa una sola fila aunque tenga varios productos. |
+| 13–24 | D02 · Filtrar por pregunta · [V4D-Filtros](V4D-Filtros.dc.html) | formrecords.read para el conjunto. Acotar lo propio y las aprobaciones | Buscá Cemento, elegí la cantidad mínima y aplicá los filtros. Los valores privados no forman parte del enlace. Al quitarlos vuelve el conjunto inicial. |
+| 25–37 | D03 · Inspeccionar una respuesta · [V4D-Detalle](V4D-Detalle.dc.html) | formrecords.read y alcance del recurso | Abrí las dos líneas y los adjuntos según la versión respondida. Contrastá documento, aplicación y chat. La navegación al origen exige permiso propio. |
+| 38–47 | D04 · Abrir respuesta completa · [V4D-Completa](V4D-Completa.dc.html) | formrecords.read o formrecords.create sobre respuesta propia | Seguí un enlace con acceso global y después con autoría. En la vista propia se oculta quién decidió. Un archivo vencido conserva el resto del detalle. |
+| 48–57 | D05 · Reconstruir la cadena de origen · [V4D-Cadena](V4D-Cadena.dc.html) | formrecords.read y alcance del recurso | Recorré propuesta, revisión de la oferta, envío y decisión. Distinguí la confirmación del operador de la aprobación de una respuesta. |
+| 58–68 | D06 · Consultar respuestas propias · [V4D-Propias](V4D-Propias.dc.html) | formrecords.create y autoría para lo propio | Verificá el recuento de Lucía en su acceso de Organización. El historial y los comprobantes quedan limitados a sus respuestas y no identifican a quien decidió. |
+| 69–81 | D07 · Aprobar o rechazar · [V4D-Aprobacion](V4D-Aprobacion.dc.html) | formapprovals.decide | Llegá desde la campana y revisá la tarea vigente. Confirmá o rechazá con motivo según la política sellada. Si alguien decidió antes, actualizá sin repetir. |
+| 82–93 | D08 · Corregir una respuesta · [V4D-Corregir](V4D-Corregir.dc.html) | formrecords.correct | Cambiá el pedido de cuatro a cinco bolsas y compará totales. La nueva revisión conserva el número y el historial. Una respuesta propia aprobada no admite corrección por autoría. |
+| 94–103 | D09 · Anular una respuesta · [V4D-Anular](V4D-Anular.dc.html) | formrecords.correct | Revisá qué pasa con la aprobación pendiente. Exigí el motivo y la versión actual. Verificá el historial y el regreso a las vigentes. |
+| 104–118 | D10 · Exportar la selección · [V4D-Exportar](V4D-Exportar.dc.html) | formrecords.export | Compará cantidad de respuestas con filas de producto. Mantené filtros y orden. Revalidá el acceso al archivo antes de descargar. |
+| 119–130 | D11 · Analizar resultados · [V4D-Tablero](V4D-Tablero.dc.html) | formrecords.read y alcance del recurso | Compará los importes con la planilla. Cambiá el período, la zona y los filtros. Separá los importes por moneda y los vacíos de los ceros. |
+| 131–144 | D12 · Diseñar comprobante PDF · [V4D-Comprobante](V4D-Comprobante.dc.html) | formrules.manage | Alterná edición y vista previa en celular. El PDF conserva la identidad del documento aunque cambies el diseño del panel. Las copias emitidas conservan su revisión e idioma. |
+| 145–159 | D13 · Revisar documentos recibidos · [V4D-Documentos](V4D-Documentos.dc.html) | formrecords.read. Para crear borrador, sumar forms.manage y Asistente | Comprobá quién envió el archivo y quién lo revisa. Separá lectura, propuesta de diseño y respuesta. Revisá el posible repetido antes de decidir. |
+| 160–170 | D14 · Abrir una respuesta desde el hilo · [V4D-Hilo](V4D-Hilo.dc.html) | whatsapp.internal para el hilo. Revalidar el recurso de Formularios | Revisá el envío original de Internos y la respuesta posterior. Sin lectura de respuestas la tarjeta solo conserva el número. Una corrección no reescribe el mensaje original. |
+| 171–183 | D15 · Recorrer fotos de una respuesta · [V4D-Fotos](V4D-Fotos.dc.html) | Permiso del origen, autoría cuando corresponda y acceso al archivo | Alterná las fotos en cada origen. Según 324, la fecha de respuesta permanece estable. Si el chat solo aporta fecha del mensaje, el rótulo lo dice. No deduzcas fechas faltantes. |
+| 184–194 | D16 · Consultar adjuntos del chat · [V4D-Adjuntos](V4D-Adjuntos.dc.html) | whatsapp.internal para el hilo. Revalidar el recurso de Formularios | Separá adjuntos del mensaje y de la respuesta. Al perder acceso al archivo solo se conserva el hilo autorizado. El aviso no concede descarga. |
+| 195–205 | D17 · Recibir novedades del formulario en el chat · [V4D-Avisos](V4D-Avisos.dc.html) | whatsapp.internal o whatsapp.customers según bandeja. Verificar participación y operación | Identificá la regla que originó cada novedad, el canal y su destinatario. Ante entrega incierta consultá el estado. Un hilo no expone otras entregas. |
+| 206–219 | D18 · Volver desde la campana · [V4D-Campana](V4D-Campana.dc.html) | Destinatario vigente. Revalidar el permiso del origen en cada apertura | Probá cada origen sin reconocer los demás avisos. Al volver conservá el filtro. La cuenta, el recurso y sus permisos se comprueban antes de mostrar datos privados. |
+| 220–233 | D19 · Preparar una plantilla de comprobante · [V4D-Plantilla](V4D-Plantilla.dc.html) | whatsapp.manage | Compará con y sin PDF. Revisá el ejemplo de cada variable, el idioma y la aprobación de Meta. El documento no habilita permisos, destinatarios ni canales. |
+
+## Accesos, resultados y decisiones
+
+- D01–D05 comparan el mismo pedido en planilla, detalle, vista completa y actividad. En celular, D02, D04 y D05 suman filtros, detalle y cadena de origen. Conservar el conjunto al volver. Los filtros privados no se incluyen en un enlace. La versión respondida determina las preguntas.
+- D06 limita la consulta por autoría antes de contar. En el historial propio mostrar la decisión sin identificar a quien decidió. D07 comprueba permiso, rol, revisión y política de autoaprobación. La tarea no abre la planilla global. D08 y D09 conservan el motivo y el historial. Ante resultado incierto consultar antes de repetir.
+- D10 y D12 incorporan exportación y diseño del comprobante en celular. D10 conserva la consulta de D01 y diferencia respuestas de ítems. D11 separa las monedas. D12 conserva diseño e idioma de cada copia emitida, con marca del documento independiente del panel.
+- D13 separa lectura de documento, generación de borrador y respuesta. D14–D16 revalidan bandeja, respuesta y archivo. En D15 aplicar 324 al navegar entre fotos. Si solo hay fecha del mensaje identificarla como tal. No agregar nuevos adjuntos a Personal.
+- D17–D19 distinguen aviso, lectura, permiso de origen y plantilla aprobada por idioma. Contrastar V2G-Campana, V3B-Abrir, V3E-Recuperacion y V3F-Avisos. Un PDF no autoriza la entrega. Los comprobantes, pedidos y remitos de ejemplo son ficticios.

@@ -1,0 +1,716 @@
+{
+  "v": 3,
+  "title": "V4D · Resultados, archivos y avisos · Aprobada",
+  "launch": {
+    "view": "canvas",
+    "page": "a1"
+  },
+  "pages": [
+    {
+      "id": "a1",
+      "name": "Resultados y actividad"
+    },
+    {
+      "id": "a2",
+      "name": "Decisiones y exportación"
+    },
+    {
+      "id": "a3",
+      "name": "Análisis y archivos"
+    },
+    {
+      "id": "a4",
+      "name": "Chats y avisos"
+    }
+  ],
+  "boards": {
+    "V4D-Resultados.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D01 · Pedido de materiales · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "M-V4D-Resultados.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D01 · Pedido de materiales · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 0
+    },
+    "V4D-Filtros.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D02 · Filtrar respuestas · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 0
+    },
+    "M-V4D-Filtros.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D02 · Filtrar respuestas · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 0
+    },
+    "V4D-Detalle.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D03 · Respuesta del pedido · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 0
+    },
+    "M-V4D-Detalle.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D03 · Respuesta del pedido · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 0
+    },
+    "V4D-Completa.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D04 · Respuesta completa · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1220
+    },
+    "M-V4D-Completa.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D04 · Respuesta completa · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 1220
+    },
+    "V4D-Cadena.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D05 · Cómo empezó el pedido · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 1220
+    },
+    "M-V4D-Cadena.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D05 · Cómo empezó el pedido · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 1220
+    },
+    "V4D-Propias.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D06 · Mis respuestas · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 1220
+    },
+    "M-V4D-Propias.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D06 · Mis respuestas · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 1220
+    },
+    "V4D-Aprobacion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D07 · Por aprobar · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2440
+    },
+    "M-V4D-Aprobacion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D07 · Por aprobar · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 2440
+    },
+    "V4D-Corregir.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D08 · Corregir respuesta · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 2440
+    },
+    "M-V4D-Corregir.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D08 · Corregir respuesta · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 2440
+    },
+    "V4D-Anular.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D09 · Anular respuesta · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 2440
+    },
+    "M-V4D-Anular.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D09 · Anular respuesta · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 2440
+    },
+    "V4D-Exportar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D10 · Exportar a Excel · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 0,
+      "y": 3660
+    },
+    "M-V4D-Exportar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D10 · Exportar a Excel · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 3660
+    },
+    "V4D-Tablero.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D11 · Resultados del pedido · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 3660
+    },
+    "M-V4D-Tablero.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D11 · Resultados del pedido · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 3660
+    },
+    "V4D-Comprobante.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D12 · Diseño del comprobante · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 3660
+    },
+    "M-V4D-Comprobante.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D12 · Diseño del comprobante · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 3660
+    },
+    "V4D-Documentos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D13 · Documentos recibidos · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 0,
+      "y": 4880
+    },
+    "M-V4D-Documentos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D13 · Documentos recibidos · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 4880
+    },
+    "V4D-Hilo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D14 · Respuesta en el chat · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 4880
+    },
+    "M-V4D-Hilo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D14 · Respuesta en el chat · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 4880
+    },
+    "V4D-Fotos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D15 · Fotos del remito · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 4880
+    },
+    "M-V4D-Fotos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D15 · Fotos del remito · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 4880
+    },
+    "V4D-Adjuntos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D16 · Archivos de Internos · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 0,
+      "y": 6100
+    },
+    "M-V4D-Adjuntos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D16 · Archivos de Internos · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 6100
+    },
+    "V4D-Avisos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D17 · Novedades del pedido · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 6100
+    },
+    "M-V4D-Avisos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D17 · Novedades del pedido · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 6100
+    },
+    "V4D-Campana.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D18 · Notificaciones · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 6100
+    },
+    "M-V4D-Campana.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D18 · Notificaciones · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 6100
+    },
+    "V4D-Plantilla.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D19 · Plantilla de comprobante · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 0,
+      "y": 7320
+    },
+    "M-V4D-Plantilla.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D19 · Plantilla de comprobante · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 7320
+    }
+  },
+  "notes": {
+    "V4D-Resultados": {
+      "page": "a1",
+      "x": 0,
+      "y": 920,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · D01 · Comparar respuestas en planilla · Organización · Planilla de resultados · formrecords.read para el conjunto. Acotar lo propio y las aprobaciones · V1E 03 · Consolidar · Compará PED-000184 con los demás pedidos. Abrí la fila y volvé a los filtros. Cada respuesta ocupa una sola fila aunque tenga varios productos. · src/modules/forms/components/records/FormRecordsSheet.tsx · FRM-Respuestas, FRM-Respuestas-16, FRM-Respuestas-18, FRM-Respuestas-19, FRM-Respuestas-20, FRM-Respuestas-21 / M-FRM-Respuestas, M-FRM-Respuestas-16, M-FRM-Respuestas-18, M-FRM-Respuestas-19, M-FRM-Respuestas-20, M-FRM-Respuestas-21"
+    },
+    "V4D-Filtros": {
+      "page": "a1",
+      "x": 2140,
+      "y": 920,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · D02 · Filtrar por pregunta · Organización · Planilla de resultados · formrecords.read para el conjunto. Acotar lo propio y las aprobaciones · V1E 03 · Adaptar · Buscá Cemento, elegí la cantidad mínima y aplicá los filtros. Los valores privados no forman parte del enlace. Al quitarlos vuelve el conjunto inicial. · src/modules/forms/components/records/RecordFiltersMenu.tsx · FRM-Respuestas-Filtros / Nueva adaptación móvil"
+    },
+    "V4D-Detalle": {
+      "page": "a1",
+      "x": 4280,
+      "y": 920,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · D03 · Inspeccionar una respuesta · Organización · Resultado y datos de origen · formrecords.read y alcance del recurso · V1E 04 · Consolidar · Abrí las dos líneas y los adjuntos según la versión respondida. Contrastá documento, aplicación y chat. La navegación al origen exige permiso propio. · src/modules/forms/components/records/RecordValues.tsx · FRM-Respuesta, FRM-Respuesta-18, FRM-Respuesta-19, FRM-Respuesta-20, FRM-Respuesta-25 / M-FRM-Respuesta, M-FRM-Respuesta-18, M-FRM-Respuesta-19, M-FRM-Respuesta-20, M-FRM-Respuesta-25"
+    },
+    "V4D-Completa": {
+      "page": "a1",
+      "x": 0,
+      "y": 2140,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · D04 · Abrir respuesta completa · Organización · Respuesta completa · formrecords.read o formrecords.create sobre respuesta propia · V1E 04 · Adaptar · Seguí un enlace con acceso global y después con autoría. En la vista propia se oculta quién decidió. Un archivo vencido conserva el resto del detalle. · src/modules/forms/pages/RecordFullPage.tsx · FRM-Respuesta-Completa, FRM-Respuesta-Completa-18 / Nueva adaptación móvil"
+    },
+    "V4D-Cadena": {
+      "page": "a1",
+      "x": 2140,
+      "y": 2140,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · D05 · Reconstruir la cadena de origen · Organización · Resultado y datos de origen · formrecords.read y alcance del recurso · V1E 07 · Adaptar · Recorré propuesta, revisión de la oferta, envío y decisión. Distinguí la confirmación del operador de la aprobación de una respuesta. · src/modules/forms/components/records/RecordOrigin.tsx · FRM-Respuesta-Cadena / Nueva adaptación móvil"
+    },
+    "V4D-Propias": {
+      "page": "a2",
+      "x": 4280,
+      "y": 2140,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · D06 · Consultar respuestas propias · Organización · Carga y respuestas propias · formrecords.create y autoría para lo propio · V1E 03 · Consolidar · Verificá el recuento de Lucía en su acceso de Organización. El historial y los comprobantes quedan limitados a sus respuestas y no identifican a quien decidió. · src/modules/forms/pages/FormRecordsPage.tsx · FRM-Respuestas-Propias, FRM-Respuestas-Propias-21 / M-FRM-Respuestas-Propias, M-FRM-Respuestas-Propias-21"
+    },
+    "V4D-Aprobacion": {
+      "page": "a2",
+      "x": 0,
+      "y": 3360,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · D07 · Aprobar o rechazar · Organización · Decisión sobre respuesta · formapprovals.decide · V1E 06 · Pareja · Llegá desde la campana y revisá la tarea vigente. Confirmá o rechazá con motivo según la política sellada. Si alguien decidió antes, actualizá sin repetir. · src/modules/forms/components/records/ApprovalQueue.tsx · FRM-Respuesta-Aprobacion / M-FRM-Respuesta-Aprobacion"
+    },
+    "V4D-Corregir": {
+      "page": "a2",
+      "x": 2140,
+      "y": 3360,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · D08 · Corregir una respuesta · Organización · Historial y revisión · formrecords.correct · V1E 05 · Pareja · Cambiá el pedido de cuatro a cinco bolsas y compará totales. La nueva revisión conserva el número y el historial. Una respuesta propia aprobada no admite corrección por autoría. · src/modules/forms/components/records/RecordCorrection.tsx · FRM-Respuesta-Corregir / M-FRM-Respuesta-Corregir"
+    },
+    "V4D-Anular": {
+      "page": "a2",
+      "x": 4280,
+      "y": 3360,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · D09 · Anular una respuesta · Organización · Historial y revisión · formrecords.correct · V1E 06 · Pareja · Revisá qué pasa con la aprobación pendiente. Exigí el motivo y la versión actual. Verificá el historial y el regreso a las vigentes. · src/modules/forms/components/records/RecordRevision.tsx · FRM-Respuesta-Anular / M-FRM-Respuesta-Anular"
+    },
+    "V4D-Exportar": {
+      "page": "a2",
+      "x": 0,
+      "y": 4580,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · D10 · Exportar la selección · Organización · Exportación de resultados · formrecords.export · V1E 07 · Adaptar · Compará cantidad de respuestas con filas de producto. Mantené filtros y orden. Revalidá el acceso al archivo antes de descargar. · src/modules/forms/components/records/ExportDialog.tsx · FRM-Respuestas-Exportar, FRM-Respuestas-Exportar-19 / Nueva adaptación móvil"
+    },
+    "V4D-Tablero": {
+      "page": "a3",
+      "x": 2140,
+      "y": 4580,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · D11 · Analizar resultados · Organización · Resultado y datos de origen · formrecords.read y alcance del recurso · V1E 04 · Consolidar · Compará los importes con la planilla. Cambiá el período, la zona y los filtros. Separá los importes por moneda y los vacíos de los ceros. · src/modules/forms/components/records/FormDashboard.tsx · FRM-Tablero, FRM-Tablero-19, FRM-Tablero-21 / M-FRM-Tablero, M-FRM-Tablero-19, M-FRM-Tablero-21"
+    },
+    "V4D-Comprobante": {
+      "page": "a3",
+      "x": 4280,
+      "y": 4580,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · D12 · Diseñar comprobante PDF · Organización · Reglas y comprobante · formrules.manage · V1E 04 · Adaptar · Alterná edición y vista previa en celular. El PDF conserva la identidad del documento aunque cambies el diseño del panel. Las copias emitidas conservan su revisión e idioma. · src/modules/forms/pages/PdfDesignPage.tsx · FRM-Pdf / Nueva adaptación móvil"
+    },
+    "V4D-Documentos": {
+      "page": "a3",
+      "x": 0,
+      "y": 5800,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · D13 · Revisar documentos recibidos · Organización · Documentos recibidos · formrecords.read. Para crear borrador, sumar forms.manage y Asistente · V1E 03 · Pareja · Comprobá quién envió el archivo y quién lo revisa. Separá lectura, propuesta de diseño y respuesta. Revisá el posible repetido antes de decidir. · src/modules/forms/documents/components/DocumentPanel.tsx · FRM-Documentos / M-FRM-Documentos"
+    },
+    "V4D-Hilo": {
+      "page": "a3",
+      "x": 2140,
+      "y": 5800,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · D14 · Abrir una respuesta desde el hilo · Organización · WhatsApp · Internos · whatsapp.internal para el hilo. Revalidar el recurso de Formularios · V1E 09 · Consolidar · Revisá el envío original de Internos y la respuesta posterior. Sin lectura de respuestas la tarjeta solo conserva el número. Una corrección no reescribe el mensaje original. · src/modules/whatsapp/chats/components/FormMessageCard.tsx · WA-Chats-Respuesta, WA-Chats-Respuesta-18, WA-Chats-Respuesta-19, WA-Chats-Respuesta-21 / M-WA-Conversacion-Respuesta, M-WA-Conversacion-Respuesta-18, M-WA-Conversacion-Respuesta-19, M-WA-Conversacion-Respuesta-21"
+    },
+    "V4D-Fotos": {
+      "page": "a3",
+      "x": 4280,
+      "y": 5800,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · D15 · Recorrer fotos de una respuesta · Organización · Fotos en respuestas y chat · Permiso del origen, autoría cuando corresponda y acceso al archivo · V1E 04 · Consolidar · Alterná las fotos en cada origen. Según 324, la fecha de respuesta permanece estable. Si el chat solo aporta fecha del mensaje, el rótulo lo dice. No deduzcas fechas faltantes. · src/shared/ui/PhotoViewer.tsx · WA-Chats-Visor, T22R-Visor / M-WA-Chats-Visor, M-T22R-Visor"
+    },
+    "V4D-Adjuntos": {
+      "page": "a4",
+      "x": 0,
+      "y": 7020,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · D16 · Consultar adjuntos del chat · Organización · WhatsApp · Internos · whatsapp.internal para el hilo. Revalidar el recurso de Formularios · V1E 08 · Pareja · Separá adjuntos del mensaje y de la respuesta. Al perder acceso al archivo solo se conserva el hilo autorizado. El aviso no concede descarga. · src/modules/whatsapp/chats/components/ChatMessageFile.tsx · WA-Chats-Adjuntos / M-WA-Chats-Adjuntos"
+    },
+    "V4D-Avisos": {
+      "page": "a4",
+      "x": 2140,
+      "y": 7020,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · D17 · Recibir novedades del formulario en el chat · Organización · WhatsApp · Chats · whatsapp.internal o whatsapp.customers según bandeja. Verificar participación y operación · V1E 09 · Pareja · Identificá la regla que originó cada novedad, el canal y su destinatario. Ante entrega incierta consultá el estado. Un hilo no expone otras entregas. · src/modules/whatsapp/chats/components/MessageThread.tsx · WA-Chats-Avisos / M-WA-Conversacion-Avisos"
+    },
+    "V4D-Campana": {
+      "page": "a4",
+      "x": 4280,
+      "y": 7020,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · D18 · Volver desde la campana · Organización · Campana y regreso · Destinatario vigente. Revalidar el permiso del origen en cada apertura · V1E 09 · Consolidar · Probá cada origen sin reconocer los demás avisos. Al volver conservá el filtro. La cuenta, el recurso y sus permisos se comprueban antes de mostrar datos privados. · src/layouts/notifications/NotificationBell.tsx · Campana-14, Campana-21, Campana-23, Campana-25 / M-Campana-14, M-Campana-21, M-Campana-23, M-Campana-25"
+    },
+    "V4D-Plantilla": {
+      "page": "a4",
+      "x": 0,
+      "y": 8240,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · D19 · Preparar una plantilla de comprobante · Organización · Plantillas de WhatsApp · whatsapp.manage · V1E 08 · Pareja · Compará con y sin PDF. Revisá el ejemplo de cada variable, el idioma y la aprobación de Meta. El documento no habilita permisos, destinatarios ni canales. · src/modules/whatsapp/templates/components/TemplateDialog.tsx · WA-Plantilla-Nueva-21 / M-WA-Plantilla-Nueva-21"
+    }
+  },
+  "controles": {
+    "V4D-Resultados": {
+      "spec": "Formularios · D01",
+      "ruta": "Organización · Planilla de resultados",
+      "control": "Una fila por respuesta. Filtros, adjuntos, bloques, origen y estado. Probar valores largos y mantener la selección al volver.",
+      "limite": "formrecords.read para el conjunto. Acotar lo propio y las aprobaciones",
+      "revisiones": {
+        "V4D-Resultados": "b718686557b5e5b0a97c116c3cef133eb653ca3f31796572292e56b43b2cb194",
+        "M-V4D-Resultados": "d937974346ad60f0632740ec6f3974cd4a068f8aa83bcedce58426c2f7161548"
+      }
+    },
+    "V4D-Filtros": {
+      "spec": "Formularios · D02",
+      "ruta": "Organización · Planilla de resultados",
+      "control": "Integrar en la planilla móvil la hoja de filtros. Buscar opciones remotas y recuperar el conjunto al quitar el filtro.",
+      "limite": "formrecords.read para el conjunto. Acotar lo propio y las aprobaciones",
+      "revisiones": {
+        "V4D-Filtros": "41dfb571a6fed867439850f99397cfdf14dff4fef9bb6bc0bb17d80a345398a5",
+        "M-V4D-Filtros": "ed56fb3cb2f7cf1e0226b70f05ba2234bca7f06079e48dd7b052f3d47399d5b4"
+      }
+    },
+    "V4D-Detalle": {
+      "spec": "Formularios · D03",
+      "ruta": "Organización · Resultado y datos de origen",
+      "control": "Respetar la estructura publicada. Separar adjuntos, líneas, origen app o documento y actividad.",
+      "limite": "formrecords.read y alcance del recurso",
+      "revisiones": {
+        "V4D-Detalle": "65b73b78b547451b15c35529dbef5b32a908acfeef02da77793631d2d44ed2a4",
+        "M-V4D-Detalle": "c23e03c6b1bb6d3603d2ef7fbcf311e4738f69de7e7b4c64303471f8d2a06b43"
+      }
+    },
+    "V4D-Completa": {
+      "spec": "Formularios · D04",
+      "ruta": "Organización · Respuesta completa",
+      "control": "En móvil aprovechar el detalle a pantalla completa. Verificar enlaces directos, acceso propio y archivos vencidos.",
+      "limite": "formrecords.read o formrecords.create sobre respuesta propia",
+      "revisiones": {
+        "V4D-Completa": "18ba17b5af23de7ec559b67bcca17c2cef10b9a8a62de34c513a2224f099f907",
+        "M-V4D-Completa": "739c794074517876cf04b354cebdcc010b1681516ea4366dc7f7fdafdb5b99db"
+      }
+    },
+    "V4D-Cadena": {
+      "spec": "Formularios · D05",
+      "ruta": "Organización · Resultado y datos de origen",
+      "control": "Integrar en la actividad móvil. Identificar sugerencia, aprobación humana y envío original sin revelar datos internos reservados.",
+      "limite": "formrecords.read y alcance del recurso",
+      "revisiones": {
+        "V4D-Cadena": "ec8d82e9f0bef200e98aea5d33ed89ef9b70e0d6015e9dff6cd00ed0de07245f",
+        "M-V4D-Cadena": "2d4fe14482042e84d054c693e572f49774dd68e5767e0c3cb16134ef0fb7b91f"
+      }
+    },
+    "V4D-Propias": {
+      "spec": "Formularios · D06",
+      "ruta": "Organización · Carga y respuestas propias",
+      "control": "Filtrar por autoría antes del recuento. Separar historial propio de lectura global y decisiones ajenas.",
+      "limite": "formrecords.create y autoría para lo propio",
+      "revisiones": {
+        "V4D-Propias": "dc3e367877ce507fcd763088fa5788964a2900cbdac3bb1f5b2e1ae99aada304",
+        "M-V4D-Propias": "cbace20c1dd16a543aaceeaad20d28f9479ce168dbd271b674c2bb92b43d01fe"
+      }
+    },
+    "V4D-Aprobacion": {
+      "spec": "Formularios · D07",
+      "ruta": "Organización · Decisión sobre respuesta",
+      "control": "Confirmar sobre la revisión actual. Probar decisión concurrente y regreso al pendiente autorizado desde el aviso.",
+      "limite": "formapprovals.decide",
+      "revisiones": {
+        "V4D-Aprobacion": "c2723129a5df008d54e61d914a577adadd62dcf5ad70631fb923d934f26cb7a6",
+        "M-V4D-Aprobacion": "e27e8e2e5bb2e2a6b71956e4305330069557ce502b7f30c4d7bec3fdbe043434"
+      }
+    },
+    "V4D-Corregir": {
+      "spec": "Formularios · D08",
+      "ruta": "Organización · Historial y revisión",
+      "control": "Exigir motivo cuando corresponda, distinguir el original, mostrar la corrección y su actividad.",
+      "limite": "formrecords.correct",
+      "revisiones": {
+        "V4D-Corregir": "489a8682b997da76398d136b3cd138b27be136b375eccdd62f25f80b521ec37f",
+        "M-V4D-Corregir": "b74b6316eb4d3a87586155d5429896d2ad23d4cebb39abb1dff9752eedfda113"
+      }
+    },
+    "V4D-Anular": {
+      "spec": "Formularios · D09",
+      "ruta": "Organización · Historial y revisión",
+      "control": "Revisar efecto y autorización. Repetir con otra sesión, sin duplicar avisos ni perder historial.",
+      "limite": "formrecords.correct",
+      "revisiones": {
+        "V4D-Anular": "87c39630c4d098162d9ca7c4362fe93b544cc528983cd8ab9368fa058a9a30e7",
+        "M-V4D-Anular": "014fc5bbcd884ba7fa3321fff2d9c343e2d291bc258d9ed688a36505a56c944c"
+      }
+    },
+    "V4D-Exportar": {
+      "spec": "Formularios · D10",
+      "ruta": "Organización · Exportación de resultados",
+      "control": "Integrar en la planilla móvil. Revisar filtros, filas de bloque y cantidad antes de exportar. Revalidar la descarga.",
+      "limite": "formrecords.export",
+      "revisiones": {
+        "V4D-Exportar": "474dbe16e6147a04529ec06e70ad784d0dd8cb419255087a277af17bcf356ead",
+        "M-V4D-Exportar": "24d45a32efceb5f2a4def9821d14f09111d80930a31fe3b209d1bb66686a1d66"
+      }
+    },
+    "V4D-Tablero": {
+      "spec": "Formularios · D11",
+      "ruta": "Organización · Resultado y datos de origen",
+      "control": "Contrastar totales, moneda y estado. Probar conjunto vacío, filtros y acceso retirado.",
+      "limite": "formrecords.read y alcance del recurso",
+      "revisiones": {
+        "V4D-Tablero": "496f7346bc59c1fcf1bd796c793a6934cf3c287e9134a9b9b374c8d25795311a",
+        "M-V4D-Tablero": "2a94ab9c14061729ce6cb4c35679ef2d3d36c734a5545bd51dde079c7402095d"
+      }
+    },
+    "V4D-Comprobante": {
+      "spec": "Formularios · D12",
+      "ruta": "Organización · Reglas y comprobante",
+      "control": "Separar plantilla exportada de la marca del panel. En celular definir el editor y la previsualización a tamaño legible.",
+      "limite": "formrules.manage",
+      "revisiones": {
+        "V4D-Comprobante": "47d784e630620bdb61320ddff603d8e066ca1f0dc7de24bf933810b340a294f7",
+        "M-V4D-Comprobante": "45ea3f9542a70e81629dc800cc3400b904c37900035c217fa3307481ff5e9bb6"
+      }
+    },
+    "V4D-Documentos": {
+      "spec": "Formularios · D13",
+      "ruta": "Organización · Documentos recibidos",
+      "control": "Distinguir documento, lectura y borrador. Verificar origen, alcance, errores y acceso al archivo al volver.",
+      "limite": "formrecords.read. Para crear borrador, sumar forms.manage y Asistente",
+      "revisiones": {
+        "V4D-Documentos": "2ced7f1b93a1b610c37fb59dc34eeefba14f1a1d814c6f1e6bba8e4023395b69",
+        "M-V4D-Documentos": "810cd5e154e1ed105001481b0bc612da31a7e008ec912a470fe953b21c99aa12"
+      }
+    },
+    "V4D-Hilo": {
+      "spec": "WhatsApp · D14",
+      "ruta": "Organización · WhatsApp · Internos",
+      "control": "Contrastar texto, archivos, líneas, corrección y anulación. No confundir fecha de envío con fecha de respuesta.",
+      "limite": "whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "revisiones": {
+        "V4D-Hilo": "35a8791d8010415ba302c6a966d60c749b45746ba291e9cf553f102749ac2824",
+        "M-V4D-Hilo": "c4eb18af26825ecea70331a2c01471bbf44d2686dde49e857704e2be103c0e29"
+      }
+    },
+    "V4D-Fotos": {
+      "spec": "Formularios · D15",
+      "ruta": "Organización · Fotos en respuestas y chat",
+      "control": "Decisión 324. Mantener fecha de respuesta entre fotos, zona y ausencia de datos. Comprobar también Mis respuestas y tarjeta del chat.",
+      "limite": "Permiso del origen, autoría cuando corresponda y acceso al archivo",
+      "revisiones": {
+        "V4D-Fotos": "fbc5b648ea7a52cc8faa0c9dccbbec1dab6282af036528a877a52cda2d446fc9",
+        "M-V4D-Fotos": "90565ea1938f846c295a33519cde05c72b60cd21989b6414fb8bf91acf200356"
+      }
+    },
+    "V4D-Adjuntos": {
+      "spec": "WhatsApp · D16",
+      "ruta": "Organización · WhatsApp · Internos",
+      "control": "Revocar acceso y volver al hilo. El archivo no se habilita por haber recibido una notificación.",
+      "limite": "whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "revisiones": {
+        "V4D-Adjuntos": "ac9d612fd590e639b495a8db0cd9207248cb6b532959bce02378f0b080bfec82",
+        "M-V4D-Adjuntos": "2a512c547ebfebba052bf0ac3980b12e16dd10a97340090e88b9c5a7cb7abf79"
+      }
+    },
+    "V4D-Avisos": {
+      "spec": "WhatsApp · D17",
+      "ruta": "Organización · WhatsApp · Chats",
+      "control": "Distinguir origen de la novedad y destinatario. Al perder el permiso, interrumpir apertura y conservar el hilo autorizado.",
+      "limite": "whatsapp.internal o whatsapp.customers según bandeja. Verificar participación y operación",
+      "revisiones": {
+        "V4D-Avisos": "33a6611a6b940a05797101af8e0e8c1ff5b940f28ca5977ce872693b5f06c282",
+        "M-V4D-Avisos": "458506ba9d01bfe1afc00cbf6262db1fb137a6b13f82e8f56345ca5c6f391579"
+      }
+    },
+    "V4D-Campana": {
+      "spec": "Notificaciones · D18",
+      "ruta": "Organización · Campana y regreso",
+      "control": "Contrastar publicación, aprobación, sugerencia y documento. Reusar V2G y V3B. Abrir con la cuenta correcta y reconocer solo lo visto.",
+      "limite": "Destinatario vigente. Revalidar el permiso del origen en cada apertura",
+      "revisiones": {
+        "V4D-Campana": "8f7dbe9387dcce9146f493067029107278de6023de8a9591f3515a26eeb77437",
+        "M-V4D-Campana": "3ff1afdd0d251c15bd3a50d308c6becbd805d4843c0168a2262bed2d5ffe1530"
+      }
+    },
+    "V4D-Plantilla": {
+      "spec": "WhatsApp · D19",
+      "ruta": "Organización · Plantillas de WhatsApp",
+      "control": "Ver el encabezado con y sin PDF y controlar uso de la plantilla por idioma. Un documento no habilita el canal.",
+      "limite": "whatsapp.manage",
+      "revisiones": {
+        "V4D-Plantilla": "ac268f5bee03038a841093e4744296229064aab6151402633c6b22ead00b0bec",
+        "M-V4D-Plantilla": "b24cb5e6c56725c61811b564a1d659b5ac063f7f053a7c5607e427ce435e82ec"
+      }
+    }
+  }
+}

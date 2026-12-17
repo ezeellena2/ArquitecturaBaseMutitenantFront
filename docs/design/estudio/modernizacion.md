@@ -4,6 +4,10 @@
 
 [V3G](V1E-Sistema/pruebas.md#consolidación-v3g) ajusta la pareja de Suscribirme, seis acciones móviles y cuatro capítulos de V1E. Dos recorridos de 15 pasos reutilizan las fuentes. El [inventario de V4](inventario-v4.md) distribuye los 272 tableros de partida por acceso y tarea. Las etiquetas históricas de página agrupan fuentes y no determinan permisos.
 
+## Incorporación de V4D
+
+**V4D · Aprobada el 17/12/2026.** [Resultados, archivos y avisos](V4D-Resultados/README.md) reúne 19 parejas y dos recorridos de 233 pasos. Abrí V4D-Resultados o M-V4D-Resultados. D02, D04, D05, D10 y D12 suman las vistas móviles. En D15 distinguí la fecha de respuesta de la fecha del mensaje. V4 suma 87 de 97 tareas aprobadas en las cuatro marcas. Los 73 originales de esta tanda se conservan para comparar.
+
 ## Incorporación de V4C
 
 **V4C · Aprobada el 17/12/2026.** [Carga, conversaciones y atención](V4C-Carga/README.md) reúne 24 parejas y dos recorridos de 257 pasos. Abrí V4C-Carga o M-V4C-Carga. C14, C15 y C17–C19 integran las nuevas vistas móviles. C12 compara el canal externo en celular con el contexto del envío en escritorio. V4 suma 68 de 97 tareas aprobadas en las cuatro marcas. Los 54 originales de esta tanda se conservan para comparar.
