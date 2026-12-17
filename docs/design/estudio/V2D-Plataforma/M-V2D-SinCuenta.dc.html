@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2D · Pedido sin cuenta</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Pedido sin cuenta","Rechazo sin motivo","Rechazar sin cuenta"],"default":"Pedido sin cuenta","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Pedido sin cuenta": "orphan",
+      "Rechazo sin motivo": "orphreason",
+      "Rechazar sin cuenta": "orphproof"
+    }
+    return {inicio: casos[this.props.estado] ?? "orphan"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

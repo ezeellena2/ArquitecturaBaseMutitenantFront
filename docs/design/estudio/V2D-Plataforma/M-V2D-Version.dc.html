@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2D · Nueva versión</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Nueva versión","Nueva política de privacidad","Fecha obligatoria","Vigencia anterior","Fecha inexistente","Falta contenido en español","Falta contenido en inglés","Otra cultura habilitada","Salir del editor"],"default":"Nueva versión","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Nueva versión": "editor",
+      "Nueva política de privacidad": "privacynew",
+      "Fecha obligatoria": "blankdate",
+      "Vigencia anterior": "past",
+      "Fecha inexistente": "baddate",
+      "Falta contenido en español": "missinges",
+      "Falta contenido en inglés": "missingen",
+      "Otra cultura habilitada": "locale",
+      "Salir del editor": "lback"
+    }
+    return {inicio: casos[this.props.estado] ?? "editor"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

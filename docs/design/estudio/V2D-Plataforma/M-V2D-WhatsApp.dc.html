@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2D · WhatsApp de Plataforma</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["WhatsApp de Plataforma","Módulo ausente","No se pudo leer WhatsApp","Ayuda de formularios","Máximo fuera de rango","Límite de chats inválido"],"default":"WhatsApp de Plataforma","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "WhatsApp de Plataforma": "wa",
+      "Módulo ausente": "nowa",
+      "No se pudo leer WhatsApp": "waerr",
+      "Ayuda de formularios": "flow",
+      "Máximo fuera de rango": "badflow",
+      "Límite de chats inválido": "walimit"
+    }
+    return {inicio: casos[this.props.estado] ?? "wa"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

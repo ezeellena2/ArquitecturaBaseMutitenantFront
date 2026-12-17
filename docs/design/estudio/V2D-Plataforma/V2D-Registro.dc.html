@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2D · Registro y altas</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Registro y altas","Operador de consulta","Alta inmediata","Registro cerrado","Tope fuera de rango","Cambios pendientes","Configuración modificada","Cargando configuración","Lectura fallida","Acceso retirado"],"default":"Registro y altas","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Registro y altas": "signup",
+      "Operador de consulta": "readonly",
+      "Alta inmediata": "opened",
+      "Registro cerrado": "closed",
+      "Tope fuera de rango": "cap",
+      "Cambios pendientes": "changed",
+      "Configuración modificada": "conflict",
+      "Cargando configuración": "sload",
+      "Lectura fallida": "serr",
+      "Acceso retirado": "sdeny"
+    }
+    return {inicio: casos[this.props.estado] ?? "signup"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

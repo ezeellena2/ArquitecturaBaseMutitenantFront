@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2D · Contacto</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Contacto","Contacto sin completar","Correo de ventas incorrecto","Soporte obligatorio","Dirección extensa"],"default":"Contacto","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Contacto": "contact",
+      "Contacto sin completar": "first",
+      "Correo de ventas incorrecto": "sales",
+      "Soporte obligatorio": "support",
+      "Dirección extensa": "long"
+    }
+    return {inicio: casos[this.props.estado] ?? "contact"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

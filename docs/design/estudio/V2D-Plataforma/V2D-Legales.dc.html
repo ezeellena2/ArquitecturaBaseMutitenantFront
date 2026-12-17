@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2D · Documentos legales</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Documentos legales","Cargando documentos","Error de documentos","Acceso a legales retirado","Sin versión programada","Acciones de Privacidad"],"default":"Documentos legales","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Documentos legales": "legal",
+      "Cargando documentos": "lload",
+      "Error de documentos": "lerr",
+      "Acceso a legales retirado": "ldeny",
+      "Sin versión programada": "noscheduled",
+      "Acciones de Privacidad": "menu"
+    }
+    return {inicio: casos[this.props.estado] ?? "legal"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

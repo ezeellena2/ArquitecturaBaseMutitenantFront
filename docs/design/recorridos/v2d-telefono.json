@@ -1,0 +1,1544 @@
+{
+  "id": "v2d-telefono",
+  "titulo": "V2D · Administración global · Celular",
+  "orden": 727,
+  "resumen": "Veinticuatro vistas aprobadas y 104 situaciones de Plataforma. Datos ficticios y acciones simuladas.",
+  "pasos": [
+    {
+      "tablero": "M-V2D-Registro",
+      "tweaks": {
+        "estado": "Registro y altas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Registro y altas",
+      "texto": "Compará el ingreso de personas con el alta de organizaciones. La política elegida no modifica las cuentas existentes.",
+      "resultado": "Compará el ingreso de personas con el alta de organizaciones. La política elegida no modifica las cuentas existentes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Contacto",
+      "tweaks": {
+        "estado": "Contacto"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Contacto",
+      "texto": "Revisá qué correos se muestran en Ingreso y Registro. Ventas y soporte son obligatorios al guardar.",
+      "resultado": "Revisá qué correos se muestran en Ingreso y Registro. Ventas y soporte son obligatorios al guardar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Correos",
+      "tweaks": {
+        "estado": "Nombre y correos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nombre y correos",
+      "texto": "Separá el nombre de la aplicación, el remitente visible y la dirección de envío de solo lectura.",
+      "resultado": "Separá el nombre de la aplicación, el remitente visible y la dirección de envío de solo lectura.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Correo",
+      "tweaks": {
+        "estado": "Vista del correo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Vista del correo",
+      "texto": "Verificá cómo queda el nombre y el remitente en un mensaje de ejemplo, sin enviar un correo ni usar un código real.",
+      "resultado": "Verificá cómo queda el nombre y el remitente en un mensaje de ejemplo, sin enviar un correo ni usar un código real.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Retencion",
+      "tweaks": {
+        "estado": "Privacidad y retención"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Privacidad y retención",
+      "texto": "Distinguí días y meses, el plazo de comentarios MCP y la retención del Asistente si está disponible.",
+      "resultado": "Distinguí días y meses, el plazo de comentarios MCP y la retención del Asistente si está disponible.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Cola",
+      "tweaks": {
+        "estado": "Cola de salida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cola de salida",
+      "texto": "Revisá cinco plazos y sus unidades. Los cambios aplican a nuevos envíos y respetan los vencimientos especiales.",
+      "resultado": "Revisá cinco plazos y sus unidades. Los cambios aplican a nuevos envíos y respetan los vencimientos especiales.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-WhatsApp",
+      "tweaks": {
+        "estado": "WhatsApp de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "WhatsApp de Plataforma",
+      "texto": "Revisá países, mensajes de Plataforma, máximo por organización y plazo máximo para responder formularios.",
+      "resultado": "Revisá países, mensajes de Plataforma, máximo por organización y plazo máximo para responder formularios.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Paises",
+      "tweaks": {
+        "estado": "Países y costo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Países y costo",
+      "texto": "Elegí un país y revisá el aviso de costo antes de guardar. El ejemplo no contacta a Meta.",
+      "resultado": "Elegí un país y revisá el aviso de costo antes de guardar. El ejemplo no contacta a Meta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Limites",
+      "tweaks": {
+        "estado": "Límites del servicio"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Límites del servicio",
+      "texto": "Compará pedidos y ventana por IP, páginas públicas, cuenta y organización. Abrí también los cuatro límites de ingreso.",
+      "resultado": "Compará pedidos y ventana por IP, páginas públicas, cuenta y organización. Abrí también los cuatro límites de ingreso.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-LimitesModulos",
+      "tweaks": {
+        "estado": "Límites de módulos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Límites de módulos",
+      "texto": "Revisá los perfiles de Asistente, WhatsApp e integraciones MCP. No confundir la cuota con un permiso.",
+      "resultado": "Revisá los perfiles de Asistente, WhatsApp e integraciones MCP. No confundir la cuota con un permiso.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Guardar",
+      "tweaks": {
+        "estado": "Guardar configuración"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Guardar configuración",
+      "texto": "Identificá los cambios globales antes de escribir el motivo. Las partes de módulos guardan su propia versión.",
+      "resultado": "Identificá los cambios globales antes de escribir el motivo. Las partes de módulos guardan su propia versión.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Identidad",
+      "tweaks": {
+        "estado": "Confirmar identidad"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Confirmar identidad",
+      "texto": "Si la sesión necesita una prueba reciente, comprobá para qué acción se pide. Este ejemplo no recibe secretos.",
+      "resultado": "Si la sesión necesita una prueba reciente, comprobá para qué acción se pide. Este ejemplo no recibe secretos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Recuperaciones",
+      "tweaks": {
+        "estado": "Recuperaciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Recuperaciones",
+      "texto": "Contrastá el total y los pendientes. Buscá por cuenta, correo o teléfono y abrí un pedido.",
+      "resultado": "Contrastá el total y los pendientes. Buscá por cuenta, correo o teléfono y abrí un pedido.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Filtros",
+      "tweaks": {
+        "estado": "Filtrar pedidos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Filtrar pedidos",
+      "texto": "Elegí un estado y comprobá que el filtro se mantiene al volver del detalle.",
+      "resultado": "Elegí un estado y comprobá que el filtro se mantiene al volver del detalle.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Revision",
+      "tweaks": {
+        "estado": "Revisar solicitud"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Revisar solicitud",
+      "texto": "Compará el método anterior y el nuevo verificado. La decisión requiere motivo y conserva los otros métodos.",
+      "resultado": "Compará el método anterior y el nuevo verificado. La decisión requiere motivo y conserva los otros métodos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-SinCuenta",
+      "tweaks": {
+        "estado": "Pedido sin cuenta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedido sin cuenta",
+      "texto": "La falta de cuenta inhabilita la aprobación. Solo se puede rechazar con motivo.",
+      "resultado": "La falta de cuenta inhabilita la aprobación. Solo se puede rechazar con motivo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Aprobar",
+      "tweaks": {
+        "estado": "Confirmar aprobación"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Confirmar aprobación",
+      "texto": "Comprobá el pedido y el destino. Si la prueba está vigente no hace falta renovarla.",
+      "resultado": "Comprobá el pedido y el destino. Si la prueba está vigente no hace falta renovarla.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Rechazar",
+      "tweaks": {
+        "estado": "Confirmar rechazo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Confirmar rechazo",
+      "texto": "Verificá qué decisión se va a confirmar. Un rechazo mantiene los métodos de ingreso.",
+      "resultado": "Verificá qué decisión se va a confirmar. Un rechazo mantiene los métodos de ingreso.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Aprobada",
+      "tweaks": {
+        "estado": "Pedido aprobado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedido aprobado",
+      "texto": "Revisá responsable, momento y motivo interno. El nuevo método pasa a principal, sin crear sesión.",
+      "resultado": "Revisá responsable, momento y motivo interno. El nuevo método pasa a principal, sin crear sesión.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Rechazada",
+      "tweaks": {
+        "estado": "Pedido rechazado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedido rechazado",
+      "texto": "El pedido se consulta sin acciones de decisión. El aviso al destino no incluye el motivo interno.",
+      "resultado": "El pedido se consulta sin acciones de decisión. El aviso al destino no incluye el motivo interno.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Legales",
+      "tweaks": {
+        "estado": "Documentos legales"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Documentos legales",
+      "texto": "Compará la versión vigente y la próxima por tipo. La fecha futura no obliga hoy.",
+      "resultado": "Compará la versión vigente y la próxima por tipo. La fecha futura no obliga hoy.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Version",
+      "tweaks": {
+        "estado": "Nueva versión"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nueva versión",
+      "texto": "Elegí documento, fecha civil y contenido por idioma habilitado. Los textos son ficticios y no tienen validez legal.",
+      "resultado": "Elegí documento, fecha civil y contenido por idioma habilitado. Los textos son ficticios y no tienen validez legal.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Confirmar",
+      "tweaks": {
+        "estado": "Confirmar publicación"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Confirmar publicación",
+      "texto": "Contrastá tipo, número y vigencia antes de publicar. La versión será inmutable y no requiere motivo.",
+      "resultado": "Contrastá tipo, número y vigencia antes de publicar. La versión será inmutable y no requiere motivo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Publicar",
+      "tweaks": {
+        "estado": "Identidad para publicar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Identidad para publicar",
+      "texto": "Cuando se necesita prueba reciente, la acción debe identificar el documento y la versión. No ingreses códigos reales.",
+      "resultado": "Cuando se necesita prueba reciente, la acción debe identificar el documento y la versión. No ingreses códigos reales.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Registro",
+      "tweaks": {
+        "estado": "Operador de consulta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Operador de consulta",
+      "texto": "Se ven valores sin controles de guardado. Los aportes de módulos dependen de su disponibilidad y autorización.",
+      "resultado": "Se ven valores sin controles de guardado. Los aportes de módulos dependen de su disponibilidad y autorización.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Registro",
+      "tweaks": {
+        "estado": "Alta inmediata"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Alta inmediata",
+      "texto": "Las organizaciones nuevas quedan activas al crearlas.",
+      "resultado": "Las organizaciones nuevas quedan activas al crearlas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Registro",
+      "tweaks": {
+        "estado": "Registro cerrado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Registro cerrado",
+      "texto": "Solo se admiten personas invitadas y solo Plataforma crea organizaciones.",
+      "resultado": "Solo se admiten personas invitadas y solo Plataforma crea organizaciones.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Registro",
+      "tweaks": {
+        "estado": "Tope fuera de rango"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Tope fuera de rango",
+      "texto": "El tope de organizaciones propias admite de 1 a 50.",
+      "resultado": "El tope de organizaciones propias admite de 1 a 50.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Registro",
+      "tweaks": {
+        "estado": "Cambios pendientes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cambios pendientes",
+      "texto": "Descartá la modificación y volvé a los valores originales.",
+      "resultado": "Descartá la modificación y volvé a los valores originales.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Registro",
+      "tweaks": {
+        "estado": "Configuración modificada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración modificada",
+      "texto": "Un conflicto no guarda ni registra el intento como un cambio efectivo.",
+      "resultado": "Un conflicto no guarda ni registra el intento como un cambio efectivo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Registro",
+      "tweaks": {
+        "estado": "Cargando configuración"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cargando configuración",
+      "texto": "No se muestran valores por defecto como si ya fueran los guardados.",
+      "resultado": "No se muestran valores por defecto como si ya fueran los guardados.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Registro",
+      "tweaks": {
+        "estado": "Lectura fallida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Lectura fallida",
+      "texto": "Recuperá los datos antes de editar.",
+      "resultado": "Recuperá los datos antes de editar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Registro",
+      "tweaks": {
+        "estado": "Acceso retirado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Acceso retirado",
+      "texto": "La configuración privada sale de pantalla.",
+      "resultado": "La configuración privada sale de pantalla.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Contacto",
+      "tweaks": {
+        "estado": "Contacto sin completar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Contacto sin completar",
+      "texto": "La carga inicial puede no tener correos. Ambos son necesarios para guardar.",
+      "resultado": "La carga inicial puede no tener correos. Ambos son necesarios para guardar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Contacto",
+      "tweaks": {
+        "estado": "Correo de ventas incorrecto"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Correo de ventas incorrecto",
+      "texto": "El error queda junto al campo y conserva el contacto de soporte.",
+      "resultado": "El error queda junto al campo y conserva el contacto de soporte.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Contacto",
+      "tweaks": {
+        "estado": "Soporte obligatorio"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Soporte obligatorio",
+      "texto": "No reemplaces el dato faltante con el remitente del servicio.",
+      "resultado": "No reemplaces el dato faltante con el remitente del servicio.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Contacto",
+      "tweaks": {
+        "estado": "Dirección extensa"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Dirección extensa",
+      "texto": "Revisá la edición en celular de un contacto con nombre largo.",
+      "resultado": "Revisá la edición en celular de un contacto con nombre largo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Correos",
+      "tweaks": {
+        "estado": "Nombre modificado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nombre modificado",
+      "texto": "La muestra del correo refleja el nombre en edición.",
+      "resultado": "La muestra del correo refleja el nombre en edición.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Correos",
+      "tweaks": {
+        "estado": "Nombre faltante"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nombre faltante",
+      "texto": "Pedí el nombre antes de continuar.",
+      "resultado": "Pedí el nombre antes de continuar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Correos",
+      "tweaks": {
+        "estado": "Remitente faltante"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Remitente faltante",
+      "texto": "Diferenciá el nombre editable de la dirección de envío.",
+      "resultado": "Diferenciá el nombre editable de la dirección de envío.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Correos",
+      "tweaks": {
+        "estado": "Logo con URL inválida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Logo con URL inválida",
+      "texto": "La dirección del logo debe comenzar con HTTPS.",
+      "resultado": "La dirección del logo debe comenzar con HTTPS.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Correos",
+      "tweaks": {
+        "estado": "Retirar el logo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Retirar el logo",
+      "texto": "Un valor vacío quita el logo al guardar. No cambia la marca del panel.",
+      "resultado": "Un valor vacío quita el logo al guardar. No cambia la marca del panel.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Correo",
+      "tweaks": {
+        "estado": "Correo sin logo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Correo sin logo",
+      "texto": "La identidad sigue siendo legible sin imagen.",
+      "resultado": "La identidad sigue siendo legible sin imagen.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Correo",
+      "tweaks": {
+        "estado": "Correo con nombre nuevo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Correo con nombre nuevo",
+      "texto": "Verificá asunto y cuerpo con el nombre modificado.",
+      "resultado": "Verificá asunto y cuerpo con el nombre modificado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Retencion",
+      "tweaks": {
+        "estado": "Ayuda de retención"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ayuda de retención",
+      "texto": "Los plazos comunicados en Privacidad deben ser coherentes con los valores del servicio.",
+      "resultado": "Los plazos comunicados en Privacidad deben ser coherentes con los valores del servicio.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Retencion",
+      "tweaks": {
+        "estado": "Plazo fuera de rango"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Plazo fuera de rango",
+      "texto": "Las invitaciones cerradas requieren al menos siete días.",
+      "resultado": "Las invitaciones cerradas requieren al menos siete días.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Retencion",
+      "tweaks": {
+        "estado": "Sin aporte del Asistente"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin aporte del Asistente",
+      "texto": "Ocultá la retención de conversaciones si falta la capacidad de configuración.",
+      "resultado": "Ocultá la retención de conversaciones si falta la capacidad de configuración.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Retencion",
+      "tweaks": {
+        "estado": "Asistente no disponible"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Asistente no disponible",
+      "texto": "Una falla de lectura no sustituye el plazo del módulo por cero.",
+      "resultado": "Una falla de lectura no sustituye el plazo del módulo por cero.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Retencion",
+      "tweaks": {
+        "estado": "Comentarios de MCP"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Comentarios de MCP",
+      "texto": "El plazo de los comentarios de agentes externos se configura en días.",
+      "resultado": "El plazo de los comentarios de agentes externos se configura en días.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Cola",
+      "tweaks": {
+        "estado": "Excepciones de vigencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Excepciones de vigencia",
+      "texto": "Diferenciá códigos, invitaciones, formularios, difusión programada y ventana de chat.",
+      "resultado": "Diferenciá códigos, invitaciones, formularios, difusión programada y ventana de chat.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Cola",
+      "tweaks": {
+        "estado": "Respuesta automática inválida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Respuesta automática inválida",
+      "texto": "La respuesta del bot usa minutos, entre 1 y 60.",
+      "resultado": "La respuesta del bot usa minutos, entre 1 y 60.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Cola",
+      "tweaks": {
+        "estado": "Aviso obligatorio inválido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Aviso obligatorio inválido",
+      "texto": "El aviso obligatorio admite de 24 a 168 horas.",
+      "resultado": "El aviso obligatorio admite de 24 a 168 horas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Cola",
+      "tweaks": {
+        "estado": "Versión anterior del servicio"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Versión anterior del servicio",
+      "texto": "La lectura no incluye vigencias. No se reemplazan por valores inventados.",
+      "resultado": "La lectura no incluye vigencias. No se reemplazan por valores inventados.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Cola",
+      "tweaks": {
+        "estado": "Conflicto en vigencias"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Conflicto en vigencias",
+      "texto": "Volvé a leer la configuración sin repetir automáticamente la escritura.",
+      "resultado": "Volvé a leer la configuración sin repetir automáticamente la escritura.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Cola",
+      "tweaks": {
+        "estado": "Motivo de cambio de plazo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Motivo de cambio de plazo",
+      "texto": "El plazo afecta nuevos envíos. La confirmación agrupa las cinco vigencias.",
+      "resultado": "El plazo afecta nuevos envíos. La confirmación agrupa las cinco vigencias.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-WhatsApp",
+      "tweaks": {
+        "estado": "Módulo ausente"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulo ausente",
+      "texto": "La configuración del núcleo sigue disponible sin la sección de WhatsApp.",
+      "resultado": "La configuración del núcleo sigue disponible sin la sección de WhatsApp.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-WhatsApp",
+      "tweaks": {
+        "estado": "No se pudo leer WhatsApp"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "No se pudo leer WhatsApp",
+      "texto": "Se distingue un error de carga de una lista de países vacía.",
+      "resultado": "Se distingue un error de carga de una lista de países vacía.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-WhatsApp",
+      "tweaks": {
+        "estado": "Ayuda de formularios"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ayuda de formularios",
+      "texto": "Reducir el máximo cambia formularios enviados después del ajuste.",
+      "resultado": "Reducir el máximo cambia formularios enviados después del ajuste.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-WhatsApp",
+      "tweaks": {
+        "estado": "Máximo fuera de rango"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Máximo fuera de rango",
+      "texto": "La vigencia máxima de respuesta admite de 1 a 168 horas.",
+      "resultado": "La vigencia máxima de respuesta admite de 1 a 168 horas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-WhatsApp",
+      "tweaks": {
+        "estado": "Límite de chats inválido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Límite de chats inválido",
+      "texto": "El máximo por organización se expresa en días.",
+      "resultado": "El máximo por organización se expresa en días.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Paises",
+      "tweaks": {
+        "estado": "Elegir países"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Elegir países",
+      "texto": "Buscá en los ejemplos y elegí varios países desde el catálogo.",
+      "resultado": "Buscá en los ejemplos y elegí varios países desde el catálogo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Paises",
+      "tweaks": {
+        "estado": "Sin países"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin países",
+      "texto": "La lista vacía no equivale a todos los países.",
+      "resultado": "La lista vacía no equivale a todos los países.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Paises",
+      "tweaks": {
+        "estado": "País agregado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "País agregado",
+      "texto": "Queda visible el aviso de tarifa del país incorporado.",
+      "resultado": "Queda visible el aviso de tarifa del país incorporado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Limites",
+      "tweaks": {
+        "estado": "Límites de ingreso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Límites de ingreso",
+      "texto": "Compará pedir y escribir códigos con abrir y aceptar invitaciones.",
+      "resultado": "Compará pedir y escribir códigos con abrir y aceptar invitaciones.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Limites",
+      "tweaks": {
+        "estado": "Cantidad inválida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cantidad inválida",
+      "texto": "Cada perfil necesita un entero positivo dentro de los límites.",
+      "resultado": "Cada perfil necesita un entero positivo dentro de los límites.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Limites",
+      "tweaks": {
+        "estado": "Ventana inválida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ventana inválida",
+      "texto": "Un período no puede superar las 24 horas.",
+      "resultado": "Un período no puede superar las 24 horas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Limites",
+      "tweaks": {
+        "estado": "Ventana en segundos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ventana en segundos",
+      "texto": "Un intervalo de 90 segundos no se redondea en minutos.",
+      "resultado": "Un intervalo de 90 segundos no se redondea en minutos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-LimitesModulos",
+      "tweaks": {
+        "estado": "Consultas del Asistente"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Consultas del Asistente",
+      "texto": "Diferenciá consultas fijas, conversaciones y prueba de clave nueva.",
+      "resultado": "Diferenciá consultas fijas, conversaciones y prueba de clave nueva.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-LimitesModulos",
+      "tweaks": {
+        "estado": "Pedidos por credencial MCP"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos por credencial MCP",
+      "texto": "El límite se refiere a llamadas, independientemente del permiso para usar herramientas.",
+      "resultado": "El límite se refiere a llamadas, independientemente del permiso para usar herramientas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-LimitesModulos",
+      "tweaks": {
+        "estado": "Avisos de Meta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Avisos de Meta",
+      "texto": "El perfil de avisos de Meta es independiente de los envíos salientes.",
+      "resultado": "El perfil de avisos de Meta es independiente de los envíos salientes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Guardar",
+      "tweaks": {
+        "estado": "Motivo faltante"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Motivo faltante",
+      "texto": "El núcleo exige una explicación antes de continuar.",
+      "resultado": "El núcleo exige una explicación antes de continuar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Guardar",
+      "tweaks": {
+        "estado": "Guardando"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Guardando",
+      "texto": "Se evita una segunda confirmación mientras se espera respuesta.",
+      "resultado": "Se evita una segunda confirmación mientras se espera respuesta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Guardar",
+      "tweaks": {
+        "estado": "Configuración guardada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración guardada",
+      "texto": "Se informa que la operación terminó. El ejemplo no persiste datos.",
+      "resultado": "Se informa que la operación terminó. El ejemplo no persiste datos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Guardar",
+      "tweaks": {
+        "estado": "Solo cambió WhatsApp"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Solo cambió WhatsApp",
+      "texto": "Se guarda la parte modificada sin pedir motivo del núcleo.",
+      "resultado": "Se guarda la parte modificada sin pedir motivo del núcleo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Guardar",
+      "tweaks": {
+        "estado": "Guardado parcial"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Guardado parcial",
+      "texto": "La configuración general ya se guardó. Revisá la parte pendiente sin repetir lo confirmado.",
+      "resultado": "La configuración general ya se guardó. Revisá la parte pendiente sin repetir lo confirmado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Guardar",
+      "tweaks": {
+        "estado": "Salir con cambios"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Salir con cambios",
+      "texto": "Distinguí seguir editando de descartar.",
+      "resultado": "Distinguí seguir editando de descartar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Identidad",
+      "tweaks": {
+        "estado": "Identidad vigente"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Identidad vigente",
+      "texto": "El ejemplo continúa al resultado sin otro desafío.",
+      "resultado": "El ejemplo continúa al resultado sin otro desafío.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Identidad",
+      "tweaks": {
+        "estado": "Código inválido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Código inválido",
+      "texto": "La acción no se completa. No se expone el código.",
+      "resultado": "La acción no se completa. No se expone el código.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Identidad",
+      "tweaks": {
+        "estado": "Código de recuperación"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Código de recuperación",
+      "texto": "La muestra permite reconocer la alternativa sin ingresar una clave.",
+      "resultado": "La muestra permite reconocer la alternativa sin ingresar una clave.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Identidad",
+      "tweaks": {
+        "estado": "Espera por intentos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Espera por intentos",
+      "texto": "La interfaz informa la espera del servidor sin insistir.",
+      "resultado": "La interfaz informa la espera del servidor sin insistir.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Recuperaciones",
+      "tweaks": {
+        "estado": "Cargando pedidos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cargando pedidos",
+      "texto": "La bandeja no informa un total hasta tener la lectura.",
+      "resultado": "La bandeja no informa un total hasta tener la lectura.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Recuperaciones",
+      "tweaks": {
+        "estado": "Sin pedidos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin pedidos",
+      "texto": "La lista vacía se distingue de una búsqueda sin resultados.",
+      "resultado": "La lista vacía se distingue de una búsqueda sin resultados.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Recuperaciones",
+      "tweaks": {
+        "estado": "Error de lectura"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Error de lectura",
+      "texto": "El operador puede reintentar la consulta.",
+      "resultado": "El operador puede reintentar la consulta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Recuperaciones",
+      "tweaks": {
+        "estado": "Permiso de recuperación retirado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Permiso de recuperación retirado",
+      "texto": "No se vuelve a mostrar la lista ni el detalle.",
+      "resultado": "No se vuelve a mostrar la lista ni el detalle.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Recuperaciones",
+      "tweaks": {
+        "estado": "Límite temporal"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Límite temporal",
+      "texto": "Respetá la espera indicada antes del reintento.",
+      "resultado": "Respetá la espera indicada antes del reintento.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Filtros",
+      "tweaks": {
+        "estado": "Solo pendientes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Solo pendientes",
+      "texto": "El resumen de todos los pedidos se distingue del conjunto filtrado.",
+      "resultado": "El resumen de todos los pedidos se distingue del conjunto filtrado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Filtros",
+      "tweaks": {
+        "estado": "Solo aprobados"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Solo aprobados",
+      "texto": "Los resultados ya resueltos se abren en modo de consulta.",
+      "resultado": "Los resultados ya resueltos se abren en modo de consulta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Filtros",
+      "tweaks": {
+        "estado": "Solo rechazados"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Solo rechazados",
+      "texto": "La decisión no se vuelve a ofrecer.",
+      "resultado": "La decisión no se vuelve a ofrecer.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Filtros",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá los filtros y recuperá el listado.",
+      "resultado": "Limpiá los filtros y recuperá el listado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Revision",
+      "tweaks": {
+        "estado": "Nuevo teléfono verificado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nuevo teléfono verificado",
+      "texto": "Compará un teléfono nuevo con un correo de ingreso anterior.",
+      "resultado": "Compará un teléfono nuevo con un correo de ingreso anterior.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Revision",
+      "tweaks": {
+        "estado": "Falta el motivo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Falta el motivo",
+      "texto": "El motivo es obligatorio para cualquiera de las dos decisiones.",
+      "resultado": "El motivo es obligatorio para cualquiera de las dos decisiones.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Revision",
+      "tweaks": {
+        "estado": "Método ya utilizado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Método ya utilizado",
+      "texto": "No se revela la identidad de la otra cuenta. El caso sigue pendiente.",
+      "resultado": "No se revela la identidad de la otra cuenta. El caso sigue pendiente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Revision",
+      "tweaks": {
+        "estado": "Método ya asociado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Método ya asociado",
+      "texto": "No se duplica el método en la misma cuenta.",
+      "resultado": "No se duplica el método en la misma cuenta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Revision",
+      "tweaks": {
+        "estado": "Cuenta de operador"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cuenta de operador",
+      "texto": "No se permite recuperar una cuenta exclusiva de Plataforma por esta vía.",
+      "resultado": "No se permite recuperar una cuenta exclusiva de Plataforma por esta vía.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Revision",
+      "tweaks": {
+        "estado": "Otra persona resolvió el pedido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Otra persona resolvió el pedido",
+      "texto": "Hay que actualizar la lista antes de decidir de nuevo.",
+      "resultado": "Hay que actualizar la lista antes de decidir de nuevo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Revision",
+      "tweaks": {
+        "estado": "Versión distinta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Versión distinta",
+      "texto": "La decisión no se reaplica sobre datos diferentes.",
+      "resultado": "La decisión no se reaplica sobre datos diferentes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Revision",
+      "tweaks": {
+        "estado": "Pedido no encontrado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedido no encontrado",
+      "texto": "No se conserva la información del pedido ausente.",
+      "resultado": "No se conserva la información del pedido ausente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-SinCuenta",
+      "tweaks": {
+        "estado": "Rechazo sin motivo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Rechazo sin motivo",
+      "texto": "La ausencia de cuenta no exime de escribir un motivo.",
+      "resultado": "La ausencia de cuenta no exime de escribir un motivo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-SinCuenta",
+      "tweaks": {
+        "estado": "Rechazar sin cuenta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Rechazar sin cuenta",
+      "texto": "El propósito de confirmación no inventa una identidad.",
+      "resultado": "El propósito de confirmación no inventa una identidad.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Aprobar",
+      "tweaks": {
+        "estado": "Aprobación en curso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Aprobación en curso",
+      "texto": "Se evita confirmar dos veces el mismo pedido.",
+      "resultado": "Se evita confirmar dos veces el mismo pedido.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Aprobar",
+      "tweaks": {
+        "estado": "Prueba de aprobación fallida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Prueba de aprobación fallida",
+      "texto": "No se indica que el método cambió.",
+      "resultado": "No se indica que el método cambió.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Aprobar",
+      "tweaks": {
+        "estado": "Aprobación con prueba vigente"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Aprobación con prueba vigente",
+      "texto": "El nuevo destino pasa a ser el método principal sin otro desafío.",
+      "resultado": "El nuevo destino pasa a ser el método principal sin otro desafío.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Rechazar",
+      "tweaks": {
+        "estado": "Rechazo en curso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Rechazo en curso",
+      "texto": "La decisión espera la respuesta antes de comunicar el resultado.",
+      "resultado": "La decisión espera la respuesta antes de comunicar el resultado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Rechazar",
+      "tweaks": {
+        "estado": "Prueba de rechazo fallida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Prueba de rechazo fallida",
+      "texto": "No se muestra una decisión final.",
+      "resultado": "No se muestra una decisión final.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Aprobada",
+      "tweaks": {
+        "estado": "Aprobación completada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Aprobación completada",
+      "texto": "El destino nuevo recibe la aprobación. Los demás métodos reciben aviso del cambio.",
+      "resultado": "El destino nuevo recibe la aprobación. Los demás métodos reciben aviso del cambio.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Rechazada",
+      "tweaks": {
+        "estado": "Rechazo completado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Rechazo completado",
+      "texto": "Se avisa al destino nuevo y se conservan los métodos actuales.",
+      "resultado": "Se avisa al destino nuevo y se conservan los métodos actuales.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2D-Legales",
+      "tweaks": {
+        "estado": "Cargando documentos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cargando documentos",
+      "texto": "Evitá deducir que no hay una versión vigente.",
+      "resultado": "Evitá deducir que no hay una versión vigente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Legales",
+      "tweaks": {
+        "estado": "Error de documentos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Error de documentos",
+      "texto": "La lectura se puede reintentar.",
+      "resultado": "La lectura se puede reintentar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Legales",
+      "tweaks": {
+        "estado": "Acceso a legales retirado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Acceso a legales retirado",
+      "texto": "Los borradores y la opción de publicar dejan de verse.",
+      "resultado": "Los borradores y la opción de publicar dejan de verse.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Legales",
+      "tweaks": {
+        "estado": "Sin versión programada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin versión programada",
+      "texto": "La versión vigente se conserva sin inventar otra fecha.",
+      "resultado": "La versión vigente se conserva sin inventar otra fecha.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Legales",
+      "tweaks": {
+        "estado": "Acciones de Privacidad"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Acciones de Privacidad",
+      "texto": "Se ofrece publicar una nueva versión. Las ya publicadas no se editan.",
+      "resultado": "Se ofrece publicar una nueva versión. Las ya publicadas no se editan.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Version",
+      "tweaks": {
+        "estado": "Nueva política de privacidad"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nueva política de privacidad",
+      "texto": "El número se calcula por tipo de documento.",
+      "resultado": "El número se calcula por tipo de documento.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Version",
+      "tweaks": {
+        "estado": "Fecha obligatoria"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Fecha obligatoria",
+      "texto": "La vigencia se expresa como fecha civil en la zona del operador.",
+      "resultado": "La vigencia se expresa como fecha civil en la zona del operador.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Version",
+      "tweaks": {
+        "estado": "Vigencia anterior"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Vigencia anterior",
+      "texto": "No se admite publicar con una fecha anterior a hoy.",
+      "resultado": "No se admite publicar con una fecha anterior a hoy.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Version",
+      "tweaks": {
+        "estado": "Fecha inexistente"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Fecha inexistente",
+      "texto": "Se muestra el formato local y se conserva el contenido.",
+      "resultado": "Se muestra el formato local y se conserva el contenido.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Version",
+      "tweaks": {
+        "estado": "Falta contenido en español"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Falta contenido en español",
+      "texto": "Indicá el idioma faltante junto a su campo.",
+      "resultado": "Indicá el idioma faltante junto a su campo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Version",
+      "tweaks": {
+        "estado": "Falta contenido en inglés"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Falta contenido en inglés",
+      "texto": "Conservá el texto de las otras culturas.",
+      "resultado": "Conservá el texto de las otras culturas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Version",
+      "tweaks": {
+        "estado": "Otra cultura habilitada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Otra cultura habilitada",
+      "texto": "El formulario se adapta a las culturas recibidas. La tercera es ilustrativa.",
+      "resultado": "El formulario se adapta a las culturas recibidas. La tercera es ilustrativa.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Version",
+      "tweaks": {
+        "estado": "Salir del editor"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Salir del editor",
+      "texto": "El operador puede volver a la edición sin publicar.",
+      "resultado": "El operador puede volver a la edición sin publicar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Confirmar",
+      "tweaks": {
+        "estado": "Vigencia desde hoy"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Vigencia desde hoy",
+      "texto": "Al entrar en vigencia alcanza a las cuentas de operadores.",
+      "resultado": "Al entrar en vigencia alcanza a las cuentas de operadores.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Confirmar",
+      "tweaks": {
+        "estado": "Confirmación de Privacidad"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Confirmación de Privacidad",
+      "texto": "Comprobá documento, número y fecha. No se solicita motivo.",
+      "resultado": "Comprobá documento, número y fecha. No se solicita motivo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Confirmar",
+      "tweaks": {
+        "estado": "Publicando"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Publicando",
+      "texto": "La acción queda pendiente sin habilitar otro envío.",
+      "resultado": "La acción queda pendiente sin habilitar otro envío.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Confirmar",
+      "tweaks": {
+        "estado": "Error de publicación"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Error de publicación",
+      "texto": "No se anuncia una versión creada sin la confirmación del servicio.",
+      "resultado": "No se anuncia una versión creada sin la confirmación del servicio.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Publicar",
+      "tweaks": {
+        "estado": "Identidad sin confirmar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Identidad sin confirmar",
+      "texto": "El error mantiene el propósito de la acción y no publica.",
+      "resultado": "El error mantiene el propósito de la acción y no publica.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Publicar",
+      "tweaks": {
+        "estado": "Método alternativo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Método alternativo",
+      "texto": "Solo se ilustra el estado de la verificación alternativa.",
+      "resultado": "Solo se ilustra el estado de la verificación alternativa.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Publicar",
+      "tweaks": {
+        "estado": "Publicación programada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Publicación programada",
+      "texto": "La versión futura no obliga hasta la fecha indicada.",
+      "resultado": "La versión futura no obliga hasta la fecha indicada.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Publicar",
+      "tweaks": {
+        "estado": "Versión vigente"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Versión vigente",
+      "texto": "La aceptación se exigirá también a los operadores.",
+      "resultado": "La aceptación se exigirá también a los operadores.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-V2D-Publicar",
+      "tweaks": {
+        "estado": "Privacidad programada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Privacidad programada",
+      "texto": "El listado muestra la nueva versión programada para Privacidad.",
+      "resultado": "El listado muestra la nueva versión programada para Privacidad.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Documentos legales"
+    }
+  ]
+}

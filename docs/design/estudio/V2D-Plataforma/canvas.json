@@ -1,0 +1,646 @@
+{
+  "v": 3,
+  "title": "V2D · Administración global de Plataforma",
+  "launch": {
+    "view": "canvas",
+    "page": "org"
+  },
+  "pages": [
+    {
+      "id": "org",
+      "name": "Plataforma · Configuración"
+    },
+    {
+      "id": "plat",
+      "name": "Plataforma · Recuperaciones y legales"
+    }
+  ],
+  "boards": {
+    "V2D-Registro.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Registro y altas · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 0
+    },
+    "V2D-Contacto.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Contacto · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 1080
+    },
+    "V2D-Correos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Nombre y correos · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 2160
+    },
+    "V2D-Correo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "04 · Vista del correo · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 3240
+    },
+    "V2D-Retencion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "05 · Privacidad y retención · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 4320
+    },
+    "V2D-Cola.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "06 · Cola de salida · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 5400
+    },
+    "V2D-WhatsApp.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "07 · WhatsApp de Plataforma · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 6480
+    },
+    "V2D-Paises.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "08 · Países y costo · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 7560
+    },
+    "V2D-Limites.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "09 · Límites del servicio · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 8640
+    },
+    "V2D-LimitesModulos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "10 · Límites de módulos · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 9720
+    },
+    "V2D-Guardar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "11 · Guardar configuración · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 10800
+    },
+    "V2D-Identidad.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "12 · Confirmar identidad · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 11880
+    },
+    "V2D-Recuperaciones.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "13 · Recuperaciones · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 0
+    },
+    "V2D-Filtros.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "14 · Filtrar pedidos · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 1080
+    },
+    "V2D-Revision.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "15 · Revisar solicitud · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 2160
+    },
+    "V2D-SinCuenta.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "16 · Pedido sin cuenta · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 3240
+    },
+    "V2D-Aprobar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "17 · Confirmar aprobación · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 4320
+    },
+    "V2D-Rechazar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "18 · Confirmar rechazo · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 5400
+    },
+    "V2D-Aprobada.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "19 · Pedido aprobado · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 6480
+    },
+    "V2D-Rechazada.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "20 · Pedido rechazado · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 7560
+    },
+    "V2D-Legales.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "21 · Documentos legales · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 8640
+    },
+    "V2D-Version.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "22 · Nueva versión · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 9720
+    },
+    "V2D-Confirmar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "23 · Confirmar publicación · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 10800
+    },
+    "V2D-Publicar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "24 · Identidad para publicar · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 11880
+    },
+    "M-V2D-Registro.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "01 · Registro y altas · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V2D-Contacto.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "02 · Contacto · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V2D-Correos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "03 · Nombre y correos · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V2D-Correo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "04 · Vista del correo · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V2D-Retencion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "05 · Privacidad y retención · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 4320
+    },
+    "M-V2D-Cola.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "06 · Cola de salida · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 5400
+    },
+    "M-V2D-WhatsApp.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "07 · WhatsApp de Plataforma · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 6480
+    },
+    "M-V2D-Paises.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "08 · Países y costo · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 7560
+    },
+    "M-V2D-Limites.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "09 · Límites del servicio · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 8640
+    },
+    "M-V2D-LimitesModulos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "10 · Límites de módulos · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 9720
+    },
+    "M-V2D-Guardar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "11 · Guardar configuración · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 10800
+    },
+    "M-V2D-Identidad.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "12 · Confirmar identidad · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 11880
+    },
+    "M-V2D-Recuperaciones.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "13 · Recuperaciones · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V2D-Filtros.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "14 · Filtrar pedidos · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V2D-Revision.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "15 · Revisar solicitud · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V2D-SinCuenta.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "16 · Pedido sin cuenta · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V2D-Aprobar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "17 · Confirmar aprobación · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 4320
+    },
+    "M-V2D-Rechazar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "18 · Confirmar rechazo · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 5400
+    },
+    "M-V2D-Aprobada.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "19 · Pedido aprobado · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 6480
+    },
+    "M-V2D-Rechazada.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "20 · Pedido rechazado · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 7560
+    },
+    "M-V2D-Legales.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "21 · Documentos legales · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 8640
+    },
+    "M-V2D-Version.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "22 · Nueva versión · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 9720
+    },
+    "M-V2D-Confirmar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "23 · Confirmar publicación · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 10800
+    },
+    "M-V2D-Publicar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "24 · Identidad para publicar · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 11880
+    }
+  },
+  "notes": {
+    "V2D-Registro": {
+      "page": "org",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Registro y altas · Fuente Config-Plat y M-Config-Plat. Compará el ingreso de personas con el alta de organizaciones. La política elegida no modifica las cuentas existentes. Contrastar también con Config-Plat-Base2."
+    },
+    "V2D-Contacto": {
+      "page": "org",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Contacto · Fuente Config-Plat y M-Config-Plat. Revisá qué correos se muestran en Ingreso y Registro. Ventas y soporte son obligatorios al guardar. Contrastar también con Config-Plat-Base2."
+    },
+    "V2D-Correos": {
+      "page": "org",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Nombre y correos · Fuente Config-Plat y M-Config-Plat. Separá el nombre de la aplicación, el remitente visible y la dirección de envío de solo lectura. Contrastar también con Config-Plat-Base2."
+    },
+    "V2D-Correo": {
+      "page": "org",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Vista del correo · Fuente Config-Plat y M-Config-Plat. Verificá cómo queda el nombre y el remitente en un mensaje de ejemplo, sin enviar un correo ni usar un código real. Contrastar también con Config-Plat-Base2."
+    },
+    "V2D-Retencion": {
+      "page": "org",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Privacidad y retención · Fuente Config-Plat y M-Config-Plat. Distinguí días y meses, el plazo de comentarios MCP y la retención del Asistente si está disponible. Contrastar también con Config-Plat-Base2."
+    },
+    "V2D-Cola": {
+      "page": "org",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Cola de salida · Fuente Config-Plat y M-Config-Plat. Revisá cinco plazos y sus unidades. Los cambios aplican a nuevos envíos y respetan los vencimientos especiales. Contrastar también con Config-Plat-Base2."
+    },
+    "V2D-WhatsApp": {
+      "page": "org",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · WhatsApp de Plataforma · Fuente Config-Plat y M-Config-Plat. Revisá países, mensajes de Plataforma, máximo por organización y plazo máximo para responder formularios. Contrastar también con Config-Plat-Base2."
+    },
+    "V2D-Paises": {
+      "page": "org",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Países y costo · Fuente Config-Plat y M-Config-Plat. Elegí un país y revisá el aviso de costo antes de guardar. El ejemplo no contacta a Meta. Contrastar también con Config-Plat-Base2."
+    },
+    "V2D-Limites": {
+      "page": "org",
+      "x": 0,
+      "y": 9560,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Límites del servicio · Fuente Config-Plat y M-Config-Plat. Compará pedidos y ventana por IP, páginas públicas, cuenta y organización. Abrí también los cuatro límites de ingreso. Contrastar también con Config-Plat-Base2."
+    },
+    "V2D-LimitesModulos": {
+      "page": "org",
+      "x": 0,
+      "y": 10640,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Límites de módulos · Fuente Config-Plat y M-Config-Plat. Revisá los perfiles de Asistente, WhatsApp e integraciones MCP. No confundir la cuota con un permiso. Contrastar también con Config-Plat-Base2."
+    },
+    "V2D-Guardar": {
+      "page": "org",
+      "x": 0,
+      "y": 11720,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Guardar configuración · Fuente Config-Plat y M-Config-Plat. Identificá los cambios globales antes de escribir el motivo. Las partes de módulos guardan su propia versión. Contrastar también con Config-Plat-Base2."
+    },
+    "V2D-Identidad": {
+      "page": "org",
+      "x": 0,
+      "y": 12800,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Confirmar identidad · Fuente Config-Plat y M-Config-Plat. Si la sesión necesita una prueba reciente, comprobá para qué acción se pide. Este ejemplo no recibe secretos. Contrastar también con Config-Plat-Base2."
+    },
+    "V2D-Recuperaciones": {
+      "page": "plat",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Recuperaciones · Fuente Recuperaciones y M-Recuperaciones. Contrastá el total y los pendientes. Buscá por cuenta, correo o teléfono y abrí un pedido. En celular se conserva la ficha histórica más cercana."
+    },
+    "V2D-Filtros": {
+      "page": "plat",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Filtrar pedidos · Fuente Recuperaciones y M-Recuperaciones. Elegí un estado y comprobá que el filtro se mantiene al volver del detalle. En celular se conserva la ficha histórica más cercana."
+    },
+    "V2D-Revision": {
+      "page": "plat",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Revisar solicitud · Fuente Recuperaciones y M-Recuperaciones. Compará el método anterior y el nuevo verificado. La decisión requiere motivo y conserva los otros métodos. En celular se conserva la ficha histórica más cercana."
+    },
+    "V2D-SinCuenta": {
+      "page": "plat",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Pedido sin cuenta · Fuente Recuperaciones y M-Recuperaciones. La falta de cuenta inhabilita la aprobación. Solo se puede rechazar con motivo. En celular se conserva la ficha histórica más cercana."
+    },
+    "V2D-Aprobar": {
+      "page": "plat",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Confirmar aprobación · Fuente Recuperaciones y M-Recuperaciones. Comprobá el pedido y el destino. Si la prueba está vigente no hace falta renovarla. En celular se conserva la ficha histórica más cercana."
+    },
+    "V2D-Rechazar": {
+      "page": "plat",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Confirmar rechazo · Fuente Recuperaciones y M-Recuperaciones. Verificá qué decisión se va a confirmar. Un rechazo mantiene los métodos de ingreso. En celular se conserva la ficha histórica más cercana."
+    },
+    "V2D-Aprobada": {
+      "page": "plat",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Pedido aprobado · Fuente Recuperaciones y M-Recuperaciones. Revisá responsable, momento y motivo interno. El nuevo método pasa a principal, sin crear sesión. En celular se conserva la ficha histórica más cercana."
+    },
+    "V2D-Rechazada": {
+      "page": "plat",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Pedido rechazado · Fuente Recuperaciones y M-Recuperaciones. El pedido se consulta sin acciones de decisión. El aviso al destino no incluye el motivo interno. En celular se conserva la ficha histórica más cercana."
+    },
+    "V2D-Legales": {
+      "page": "plat",
+      "x": 0,
+      "y": 9560,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Documentos legales · Fuente Legales y M-Legales. Compará la versión vigente y la próxima por tipo. La fecha futura no obliga hoy. En celular se conserva la ficha histórica más cercana."
+    },
+    "V2D-Version": {
+      "page": "plat",
+      "x": 0,
+      "y": 10640,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Nueva versión · Fuente Legales y M-Legales. Elegí documento, fecha civil y contenido por idioma habilitado. Los textos son ficticios y no tienen validez legal. En celular se conserva la ficha histórica más cercana."
+    },
+    "V2D-Confirmar": {
+      "page": "plat",
+      "x": 0,
+      "y": 11720,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Confirmar publicación · Fuente Legales y M-Legales. Contrastá tipo, número y vigencia antes de publicar. La versión será inmutable y no requiere motivo. En celular se conserva la ficha histórica más cercana."
+    },
+    "V2D-Publicar": {
+      "page": "plat",
+      "x": 0,
+      "y": 12800,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Identidad para publicar · Fuente Legales y M-Legales. Cuando se necesita prueba reciente, la acción debe identificar el documento y la versión. No ingreses códigos reales. En celular se conserva la ficha histórica más cercana."
+    }
+  }
+}

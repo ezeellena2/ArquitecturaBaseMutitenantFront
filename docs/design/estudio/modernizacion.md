@@ -4,9 +4,9 @@
 
 ## Fuentes del Estudio
 
-956 tableros y 136 recorridos en el catálogo. Cada ID aparece una vez. **×2** indica ambos IDs del par. Un nombre sin esa marca requiere comprobar si existe una contraparte con otra convención, si es una pieza auxiliar o si falta diseñarla. El conteo corresponde a tableros, incluidos mapas y antecedentes.
+1004 tableros y 138 recorridos en el catálogo. Cada ID aparece una vez. **×2** indica ambos IDs del par. Un nombre sin esa marca requiere comprobar si existe una contraparte con otra convención, si es una pieza auxiliar o si falta diseñarla. El conteo corresponde a tableros, incluidos mapas y antecedentes.
 
-**Referencia** agrupa material que sirve para comparar. **Control** agrupa criterios, guías e índices que deben seguir la decisión al cerrar una tanda. Las letras V agrupan tareas de diseño según el plan. El ajuste aprobado del 16/12 incorpora [T22R](T22R-Modalidad/README.md) y [E26](E26-CM1/README.md). Los 32 T22 anteriores pasan a referencia. Los cuatro pares de SQL quedan sujetos a K0 de KAN-477. Aprobadas V0 y V1A–D para las cuatro marcas en ambos tamaños. Las 13 parejas MS quedan modernizadas. [V1E](V1E-Sistema/guia.md) agrega dos tableros de control y [dos recorridos de 36 pasos](V1E-Sistema/pruebas.md). [V2A aprobada](V2A-Accesos/README.md) agrega 16 tableros y dos recorridos de 42 pasos. [V2B aprobada](V2B-Empresas/README.md) agrega 32 tableros y dos recorridos de 82 pasos. [V2C aprobada](V2C-Configuracion/README.md) agrega 32 tableros y dos recorridos de 92 pasos. V2D se revisa aparte. Conservar las aprobaciones anteriores hasta que exista un reemplazo explícito.
+**Referencia** agrupa material que sirve para comparar. **Control** agrupa criterios, guías e índices que deben seguir la decisión al cerrar una tanda. Las letras V agrupan tareas de diseño según el plan. El ajuste aprobado del 16/12 incorpora [T22R](T22R-Modalidad/README.md) y [E26](E26-CM1/README.md). Los 32 T22 anteriores pasan a referencia. Los cuatro pares de SQL quedan sujetos a K0 de KAN-477. Aprobadas V0 y V1A–D para las cuatro marcas en ambos tamaños. Las 13 parejas MS quedan modernizadas. [V1E](V1E-Sistema/guia.md) agrega dos tableros de control y [dos recorridos de 36 pasos](V1E-Sistema/pruebas.md). [V2A aprobada](V2A-Accesos/README.md) agrega 16 tableros y dos recorridos de 42 pasos. [V2B aprobada](V2B-Empresas/README.md) agrega 32 tableros y dos recorridos de 82 pasos. [V2C aprobada](V2C-Configuracion/README.md) agrega 32 tableros y dos recorridos de 92 pasos. [V2D aprobada](V2D-Plataforma/README.md) agrega 48 tableros y dos recorridos de 128 pasos. V2E se revisa aparte. Conservar las aprobaciones anteriores hasta que exista un reemplazo explícito.
 
 | Tanda | Página del catálogo | Tableros | Identificadores |
 | --- | --- | ---: | --- |
@@ -33,13 +33,13 @@
 | V2B | Plataforma · Administración | 8 | `V2B-Modulos` ×2, `V2B-Dominio` ×2, `V2B-Pagina` ×2, `V2B-Integraciones` ×2 |
 | Referencia | V2B · Antecedentes de Organización | 4 | `Empresas` ×2, `Empresa` ×2 |
 | Referencia | V2B · Antecedentes de Plataforma | 4 | `Organizaciones` ×2, `Organizacion` ×2 |
-| V2 | Organización | 2 | `Inicio-Org` ×2 |
+| V2E | Organización | 2 | `Inicio-Org` ×2 |
 | V2C | Organización · Configuración y dominios | 8 | `V2C-Configuracion` ×2, `V2C-AgregarDominio` ×2, `V2C-VerificarDominio` ×2, `V2C-QuitarDominio` ×2 |
 | V2C | Organización · Página pública | 8 | `V2C-Pagina` ×2, `V2C-VistaPrevia` ×2, `V2C-Publicada` ×2, `V2C-Despublicar` ×2 |
 | V2C | Organización · Auditoría | 8 | `V2C-Auditoria` ×2, `V2C-Filtros` ×2, `V2C-Cambio` ×2, `V2C-Accion` ×2 |
 | V2C | Plataforma · Auditoría | 8 | `V2C-Seguridad` ×2, `V2C-FiltrosSeguridad` ×2, `V2C-Evento` ×2, `V2C-Ingreso` ×2 |
 | Referencia | V2C · Configuración | 2 | `Configuracion` ×2 |
-| V2 | Organización | 6 | `Inicio-Miembro` ×2, `Error-Org` ×2, `Avisos` ×2 |
+| V2E | Organización | 6 | `Inicio-Miembro` ×2, `Error-Org` ×2, `Avisos` ×2 |
 | Referencia | V2C · Auditoría, página y dominios | 11 | `Auditoria-Org` ×2, `Pagina-Org` ×2, `Pagina-Org-Despublicar`, `Configuracion-Dominio` ×2, `Configuracion-Verificar` ×2, `Configuracion-Quitar` ×2 |
 | V2 | Organización | 8 | `Asistente-Org` ×2, `Asistente-Config-Org` ×2, `Asistente-Uso-Org` ×2, `Campana` ×2 |
 | V3 | Organización · Acciones del asistente | 13 | `Asistente-Org-Acciones` ×2, `Usuarios-Invitar-Propuesta` ×2, `Usuario-Propuesta` ×2, `Rol-Propuesta` ×2, `Confirmar-Propuesta` ×2, `Asistente-Org-Reporte` ×2, `M320-Asistente-Org-Reporte` |
@@ -67,8 +67,15 @@
 | V4 | Organización · Formularios | 11 | `FRM-Editor-Lectura` ×2, `FRM-Plantilla-25` ×2, `WA-Asistente-Casos-25`, `Asistente-Org-25` ×2, `FRM-Catalogo-Propuesta-25`, `FRM-Formularios-25`, `FRM-Catalogos-25`, `FRM-Faltan-25` |
 | V4 | Organización · Formularios | 5 | `M-WA-Flow-Prellenado`, `M-WA-Armar-Con-IA`, `FRM-Config-Org` ×2, `FRM-Config-Plat` |
 | Referencia | V2C · Auditoría de Plataforma | 3 | `Auditoria-Plat` ×2, `M-Auditoria-Plat-Detalle` |
-| V2D | Plataforma · Administración global | 6 | `Config-Plat` ×2, `Recuperaciones` ×2, `Legales` ×2 |
-| V2 | Plataforma | 12 | `M-Mas-Plat`, `Plat-WA-Chats` ×2, `Plat-WA-Numero` ×2, `Plat-WA-Alta` ×2, `Plat-WA-Bot` ×2, `Plat-WA-Bot-Recorrido`, `Plat-WA-Equipos` ×2 |
+| V2D | Plataforma · Registro y contacto | 8 | `V2D-Registro` ×2, `V2D-Contacto` ×2, `V2D-Correos` ×2, `V2D-Correo` ×2 |
+| V2D | Plataforma · Retención y canales | 8 | `V2D-Retencion` ×2, `V2D-Cola` ×2, `V2D-WhatsApp` ×2, `V2D-Paises` ×2 |
+| V2D | Plataforma · Límites y guardado | 8 | `V2D-Limites` ×2, `V2D-LimitesModulos` ×2, `V2D-Guardar` ×2, `V2D-Identidad` ×2 |
+| V2D | Plataforma · Pedidos de recuperación | 8 | `V2D-Recuperaciones` ×2, `V2D-Filtros` ×2, `V2D-Revision` ×2, `V2D-SinCuenta` ×2 |
+| V2D | Plataforma · Decisión de recuperación | 8 | `V2D-Aprobar` ×2, `V2D-Rechazar` ×2, `V2D-Aprobada` ×2, `V2D-Rechazada` ×2 |
+| V2D | Plataforma · Documentos legales | 8 | `V2D-Legales` ×2, `V2D-Version` ×2, `V2D-Confirmar` ×2, `V2D-Publicar` ×2 |
+| Referencia | V2D · Administración global | 6 | `Config-Plat` ×2, `Recuperaciones` ×2, `Legales` ×2 |
+| V2E | Plataforma · Navegación | 1 | `M-Mas-Plat` |
+| V2 | Plataforma | 11 | `Plat-WA-Chats` ×2, `Plat-WA-Numero` ×2, `Plat-WA-Alta` ×2, `Plat-WA-Bot` ×2, `Plat-WA-Bot-Recorrido`, `Plat-WA-Equipos` ×2 |
 | V2 | Plataforma | 11 | `Plat-WA-Plantillas` ×2, `M-Plat-WA-Conversacion`, `Asistente-Plat` ×2, `Plat-Asistente-Config` ×2, `Plat-Asistente-Uso` ×2, `Campana-Plat` ×2 |
 | V4 | Plataforma · Formularios | 9 | `Plat-FRM-Biblioteca` ×2, `Plat-FRM-Plantilla-Nueva`, `Plat-FRM-Plantilla`, `Plat-FRM-Publicar`, `Plat-FRM-Retirar`, `Plat-FRM-Categorias`, `Plat-FRM-Plantilla-Reglas`, `Plat-FRM-Plantilla-Lectura` |
 | V4 | Plataforma · Formularios | 3 | `Plat-FRM-Pdf`, `Plat-Asistente-Config-23` ×2 |
@@ -117,7 +124,7 @@
 | Referencia | 324 · Corte inicial · KAN-664 · Fotos | 2 | `T22-Visor` ×2 |
 | V4 | 317 · Formularios por WhatsApp | 8 | `T22R-Modalidad` ×2, `T22R-Participante` ×2, `T22R-Carga` ×2, `T22R-Limites` ×2 |
 | V6 | 318 · Proveedores y modelos | 4 | `T22R-Proveedor` ×2, `T22R-Modelos` ×2 |
-| V2 | 319 · Tareas de Plataforma | 4 | `T22R-Tareas` ×2, `T22R-Horario` ×2 |
+| V2E | 319 · Tareas de Plataforma | 4 | `T22R-Tareas` ×2, `T22R-Horario` ×2 |
 | V4 | 320 · Catálogos | 2 | `T22R-Catalogos` ×2 |
 | V3 | 321 · Fuera de las 24 horas | 2 | `T22R-Plantilla` ×2 |
 | V6 | 322 · KAN-784 · Bases externas · SQL sujeto a K0 | 8 | `T22R-Bases` ×2, `T22R-Conexion` ×2, `T22R-Consulta` ×2, `T22R-Asistencia` ×2 |

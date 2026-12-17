@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2D · Cola de salida</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Cola de salida","Excepciones de vigencia","Respuesta automática inválida","Aviso obligatorio inválido","Versión anterior del servicio","Conflicto en vigencias","Motivo de cambio de plazo"],"default":"Cola de salida","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Cola de salida": "outbox",
+      "Excepciones de vigencia": "expiry",
+      "Respuesta automática inválida": "badbot",
+      "Aviso obligatorio inválido": "badnotice",
+      "Versión anterior del servicio": "outold",
+      "Conflicto en vigencias": "outconf",
+      "Motivo de cambio de plazo": "outreason"
+    }
+    return {inicio: casos[this.props.estado] ?? "outbox"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>
