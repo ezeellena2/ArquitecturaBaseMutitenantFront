@@ -1,0 +1,3092 @@
+{
+  "id": "v4c-telefono",
+  "titulo": "V4C · Carga y atención · Celular",
+  "orden": 861,
+  "resumen": "Propuesta de Diseño. 24 tareas y 257 situaciones específicas por dispositivo.",
+  "pasos": [
+    {
+      "tablero": "M-V4C-Carga",
+      "tweaks": {
+        "estado": "Nueva respuesta"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C01 · Nueva respuesta",
+      "texto": "Pasá de página a panel. En la carga iniciada desde documento revisá la fecha, el correo y la ubicación. Probá error de fila y cambio de versión.",
+      "resultado": "Unificar página, panel y correo. Conservar el progreso al validar. Contrastar carga propia y respuesta iniciada desde documento.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Carga",
+      "tweaks": {
+        "estado": "Panel de carga"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C01 · Panel de carga",
+      "texto": "Compará «Panel de carga» con «Nueva respuesta». Completá los datos, abrí el panel y probá otra versión. Solo se mantienen los valores compatibles. La ubicación se pide a voluntad.",
+      "resultado": "Unificar página, panel y correo. Conservar el progreso al validar. Contrastar carga propia y respuesta iniciada desde documento.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Carga",
+      "tweaks": {
+        "estado": "Desde un documento"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C01 · Desde un documento",
+      "texto": "Compará «Desde un documento» con «Nueva respuesta». Completá los datos, abrí el panel y probá otra versión. Solo se mantienen los valores compatibles. La ubicación se pide a voluntad.",
+      "resultado": "Unificar página, panel y correo. Conservar el progreso al validar. Contrastar carga propia y respuesta iniciada desde documento.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Carga",
+      "tweaks": {
+        "estado": "Revisar correo"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C01 · Revisar correo",
+      "texto": "Compará «Revisar correo» con «Nueva respuesta». Completá los datos, abrí el panel y probá otra versión. Solo se mantienen los valores compatibles. La ubicación se pide a voluntad.",
+      "resultado": "Unificar página, panel y correo. Conservar el progreso al validar. Contrastar carga propia y respuesta iniciada desde documento.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Carga",
+      "tweaks": {
+        "estado": "Faltan datos"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C01 · Faltan datos",
+      "texto": "Compará «Faltan datos» con «Nueva respuesta». Completá los datos, abrí el panel y probá otra versión. Solo se mantienen los valores compatibles. La ubicación se pide a voluntad.",
+      "resultado": "Unificar página, panel y correo. Conservar el progreso al validar. Contrastar carga propia y respuesta iniciada desde documento.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Carga",
+      "tweaks": {
+        "estado": "Versión actualizada"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C01 · Versión actualizada",
+      "texto": "Compará «Versión actualizada» con «Nueva respuesta». Completá los datos, abrí el panel y probá otra versión. Solo se mantienen los valores compatibles. La ubicación se pide a voluntad.",
+      "resultado": "Unificar página, panel y correo. Conservar el progreso al validar. Contrastar carga propia y respuesta iniciada desde documento.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Carga",
+      "tweaks": {
+        "estado": "Agregar producto"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C01 · Agregar producto",
+      "texto": "Compará «Agregar producto» con «Nueva respuesta». Completá los datos, abrí el panel y probá otra versión. Solo se mantienen los valores compatibles. La ubicación se pide a voluntad.",
+      "resultado": "Unificar página, panel y correo. Conservar el progreso al validar. Contrastar carga propia y respuesta iniciada desde documento.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Carga",
+      "tweaks": {
+        "estado": "Ubicación"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C01 · Ubicación",
+      "texto": "Compará «Ubicación» con «Nueva respuesta». Completá los datos, abrí el panel y probá otra versión. Solo se mantienen los valores compatibles. La ubicación se pide a voluntad.",
+      "resultado": "Unificar página, panel y correo. Conservar el progreso al validar. Contrastar carga propia y respuesta iniciada desde documento.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Carga",
+      "tweaks": {
+        "estado": "Mantener respuestas"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C01 · Mantener respuestas",
+      "texto": "Compará «Mantener respuestas» con «Nueva respuesta». Completá los datos, abrí el panel y probá otra versión. Solo se mantienen los valores compatibles. La ubicación se pide a voluntad.",
+      "resultado": "Unificar página, panel y correo. Conservar el progreso al validar. Contrastar carga propia y respuesta iniciada desde documento.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Carga",
+      "tweaks": {
+        "estado": "Solo Clientes"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C01 · Solo Clientes",
+      "texto": "Compará «Solo Clientes» con «Nueva respuesta». Completá los datos, abrí el panel y probá otra versión. Solo se mantienen los valores compatibles. La ubicación se pide a voluntad.",
+      "resultado": "Unificar página, panel y correo. Conservar el progreso al validar. Contrastar carga propia y respuesta iniciada desde documento.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Carga",
+      "tweaks": {
+        "estado": "Sin ubicación"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C01 · Sin ubicación",
+      "texto": "Compará «Sin ubicación» con «Nueva respuesta». Completá los datos, abrí el panel y probá otra versión. Solo se mantienen los valores compatibles. La ubicación se pide a voluntad.",
+      "resultado": "Unificar página, panel y correo. Conservar el progreso al validar. Contrastar carga propia y respuesta iniciada desde documento.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Carga",
+      "tweaks": {
+        "estado": "Ubicación tomada"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C01 · Ubicación tomada",
+      "texto": "Compará «Ubicación tomada» con «Nueva respuesta». Completá los datos, abrí el panel y probá otra versión. Solo se mantienen los valores compatibles. La ubicación se pide a voluntad.",
+      "resultado": "Unificar página, panel y correo. Conservar el progreso al validar. Contrastar carga propia y respuesta iniciada desde documento.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Opciones",
+      "tweaks": {
+        "estado": "Proveedores"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C02 · Proveedores",
+      "texto": "Filtrá por Sur, seleccioná y volvé al pedido. Abrí Cambió la zona y Opción retirada desde el selector de escenas.",
+      "resultado": "Probar lista extensa, búsqueda, cambio de respuesta previa y opción retirada durante la edición.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Elegir proveedor"
+    },
+    {
+      "tablero": "M-V4C-Opciones",
+      "tweaks": {
+        "estado": "Buscar"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C02 · Buscar",
+      "texto": "Compará «Buscar» con «Proveedores». Buscá por nombre en la zona elegida. Cambiá la zona y revisá qué pasa si el proveedor desaparece antes del envío.",
+      "resultado": "Probar lista extensa, búsqueda, cambio de respuesta previa y opción retirada durante la edición.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Elegir proveedor"
+    },
+    {
+      "tablero": "M-V4C-Opciones",
+      "tweaks": {
+        "estado": "Más resultados"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C02 · Más resultados",
+      "texto": "Compará «Más resultados» con «Proveedores». Buscá por nombre en la zona elegida. Cambiá la zona y revisá qué pasa si el proveedor desaparece antes del envío.",
+      "resultado": "Probar lista extensa, búsqueda, cambio de respuesta previa y opción retirada durante la edición.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Elegir proveedor"
+    },
+    {
+      "tablero": "M-V4C-Opciones",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C02 · Sin coincidencias",
+      "texto": "Compará «Sin coincidencias» con «Proveedores». Buscá por nombre en la zona elegida. Cambiá la zona y revisá qué pasa si el proveedor desaparece antes del envío.",
+      "resultado": "Probar lista extensa, búsqueda, cambio de respuesta previa y opción retirada durante la edición.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Elegir proveedor"
+    },
+    {
+      "tablero": "M-V4C-Opciones",
+      "tweaks": {
+        "estado": "Cambió la zona"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C02 · Cambió la zona",
+      "texto": "Compará «Cambió la zona» con «Proveedores». Buscá por nombre en la zona elegida. Cambiá la zona y revisá qué pasa si el proveedor desaparece antes del envío.",
+      "resultado": "Probar lista extensa, búsqueda, cambio de respuesta previa y opción retirada durante la edición.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Elegir proveedor"
+    },
+    {
+      "tablero": "M-V4C-Opciones",
+      "tweaks": {
+        "estado": "Opción retirada"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C02 · Opción retirada",
+      "texto": "Compará «Opción retirada» con «Proveedores». Buscá por nombre en la zona elegida. Cambiá la zona y revisá qué pasa si el proveedor desaparece antes del envío.",
+      "resultado": "Probar lista extensa, búsqueda, cambio de respuesta previa y opción retirada durante la edición.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Elegir proveedor"
+    },
+    {
+      "tablero": "M-V4C-Opciones",
+      "tweaks": {
+        "estado": "Selección revisada"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C02 · Selección revisada",
+      "texto": "Compará «Selección revisada» con «Proveedores». Buscá por nombre en la zona elegida. Cambiá la zona y revisá qué pasa si el proveedor desaparece antes del envío.",
+      "resultado": "Probar lista extensa, búsqueda, cambio de respuesta previa y opción retirada durante la edición.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Elegir proveedor"
+    },
+    {
+      "tablero": "M-V4C-Opciones",
+      "tweaks": {
+        "estado": "Sin opciones"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C02 · Sin opciones",
+      "texto": "Compará «Sin opciones» con «Proveedores». Buscá por nombre en la zona elegida. Cambiá la zona y revisá qué pasa si el proveedor desaparece antes del envío.",
+      "resultado": "Probar lista extensa, búsqueda, cambio de respuesta previa y opción retirada durante la edición.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Elegir proveedor"
+    },
+    {
+      "tablero": "M-V4C-Archivos",
+      "tweaks": {
+        "estado": "Adjuntos"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C03 · Adjuntos",
+      "texto": "Compará cámara y galería. Desde Carga interrumpida reintentá. Quitá la foto conservando el PDF y revisá el espacio utilizado.",
+      "resultado": "Mostrar cuota, permisos de cámara y galería, adjunto inválido, interrupción y reintento sin duplicar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Fotos y documentos"
+    },
+    {
+      "tablero": "M-V4C-Archivos",
+      "tweaks": {
+        "estado": "Cámara"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C03 · Cámara",
+      "texto": "Compará «Cámara» con «Adjuntos». Compará el máximo de la versión y lo adjuntado por pregunta. Ante una interrupción retomá el mismo archivo.",
+      "resultado": "Mostrar cuota, permisos de cámara y galería, adjunto inválido, interrupción y reintento sin duplicar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Fotos y documentos"
+    },
+    {
+      "tablero": "M-V4C-Archivos",
+      "tweaks": {
+        "estado": "Galería"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C03 · Galería",
+      "texto": "Compará «Galería» con «Adjuntos». Compará el máximo de la versión y lo adjuntado por pregunta. Ante una interrupción retomá el mismo archivo.",
+      "resultado": "Mostrar cuota, permisos de cámara y galería, adjunto inválido, interrupción y reintento sin duplicar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Fotos y documentos"
+    },
+    {
+      "tablero": "M-V4C-Archivos",
+      "tweaks": {
+        "estado": "Sin permiso de cámara"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C03 · Sin permiso de cámara",
+      "texto": "Compará «Sin permiso de cámara» con «Adjuntos». Compará el máximo de la versión y lo adjuntado por pregunta. Ante una interrupción retomá el mismo archivo.",
+      "resultado": "Mostrar cuota, permisos de cámara y galería, adjunto inválido, interrupción y reintento sin duplicar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Fotos y documentos"
+    },
+    {
+      "tablero": "M-V4C-Archivos",
+      "tweaks": {
+        "estado": "Tipo no admitido"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C03 · Tipo no admitido",
+      "texto": "Compará «Tipo no admitido» con «Adjuntos». Compará el máximo de la versión y lo adjuntado por pregunta. Ante una interrupción retomá el mismo archivo.",
+      "resultado": "Mostrar cuota, permisos de cámara y galería, adjunto inválido, interrupción y reintento sin duplicar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Fotos y documentos"
+    },
+    {
+      "tablero": "M-V4C-Archivos",
+      "tweaks": {
+        "estado": "Supera el máximo"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C03 · Supera el máximo",
+      "texto": "Compará «Supera el máximo» con «Adjuntos». Compará el máximo de la versión y lo adjuntado por pregunta. Ante una interrupción retomá el mismo archivo.",
+      "resultado": "Mostrar cuota, permisos de cámara y galería, adjunto inválido, interrupción y reintento sin duplicar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Fotos y documentos"
+    },
+    {
+      "tablero": "M-V4C-Archivos",
+      "tweaks": {
+        "estado": "Carga interrumpida"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C03 · Carga interrumpida",
+      "texto": "Compará «Carga interrumpida» con «Adjuntos». Compará el máximo de la versión y lo adjuntado por pregunta. Ante una interrupción retomá el mismo archivo.",
+      "resultado": "Mostrar cuota, permisos de cámara y galería, adjunto inválido, interrupción y reintento sin duplicar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Fotos y documentos"
+    },
+    {
+      "tablero": "M-V4C-Archivos",
+      "tweaks": {
+        "estado": "Reintento"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C03 · Reintento",
+      "texto": "Compará «Reintento» con «Adjuntos». Compará el máximo de la versión y lo adjuntado por pregunta. Ante una interrupción retomá el mismo archivo.",
+      "resultado": "Mostrar cuota, permisos de cámara y galería, adjunto inválido, interrupción y reintento sin duplicar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Fotos y documentos"
+    },
+    {
+      "tablero": "M-V4C-Archivos",
+      "tweaks": {
+        "estado": "Quitar foto"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C03 · Quitar foto",
+      "texto": "Compará «Quitar foto» con «Adjuntos». Compará el máximo de la versión y lo adjuntado por pregunta. Ante una interrupción retomá el mismo archivo.",
+      "resultado": "Mostrar cuota, permisos de cámara y galería, adjunto inválido, interrupción y reintento sin duplicar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Fotos y documentos"
+    },
+    {
+      "tablero": "M-V4C-Archivos",
+      "tweaks": {
+        "estado": "Foto retirada"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C03 · Foto retirada",
+      "texto": "Compará «Foto retirada» con «Adjuntos». Compará el máximo de la versión y lo adjuntado por pregunta. Ante una interrupción retomá el mismo archivo.",
+      "resultado": "Mostrar cuota, permisos de cámara y galería, adjunto inválido, interrupción y reintento sin duplicar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Fotos y documentos"
+    },
+    {
+      "tablero": "M-V4C-Archivos",
+      "tweaks": {
+        "estado": "Sin espacio"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C03 · Sin espacio",
+      "texto": "Compará «Sin espacio» con «Adjuntos». Compará el máximo de la versión y lo adjuntado por pregunta. Ante una interrupción retomá el mismo archivo.",
+      "resultado": "Mostrar cuota, permisos de cámara y galería, adjunto inválido, interrupción y reintento sin duplicar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Fotos y documentos"
+    },
+    {
+      "tablero": "M-V4C-Entrega",
+      "tweaks": {
+        "estado": "Comprobante"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C04 · Comprobante",
+      "texto": "Desde Resultado incierto consultá la entrega. Verificá el mismo número en el comprobante y Mis respuestas. Contrastá Sin autoría.",
+      "resultado": "Distinguir espera de número asignado. Al recuperar una entrega incierta no repetir la carga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Entrega del pedido"
+    },
+    {
+      "tablero": "M-V4C-Entrega",
+      "tweaks": {
+        "estado": "Revisar envío"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C04 · Revisar envío",
+      "texto": "Compará «Revisar envío» con «Comprobante». Contrastá el número asignado con una entrega sin confirmar. Consultá el resultado antes de repetir. Revisá el alcance propio.",
+      "resultado": "Distinguir espera de número asignado. Al recuperar una entrega incierta no repetir la carga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Entrega del pedido"
+    },
+    {
+      "tablero": "M-V4C-Entrega",
+      "tweaks": {
+        "estado": "Enviando"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C04 · Enviando",
+      "texto": "Compará «Enviando» con «Comprobante». Contrastá el número asignado con una entrega sin confirmar. Consultá el resultado antes de repetir. Revisá el alcance propio.",
+      "resultado": "Distinguir espera de número asignado. Al recuperar una entrega incierta no repetir la carga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Entrega del pedido"
+    },
+    {
+      "tablero": "M-V4C-Entrega",
+      "tweaks": {
+        "estado": "Resultado incierto"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C04 · Resultado incierto",
+      "texto": "Compará «Resultado incierto» con «Comprobante». Contrastá el número asignado con una entrega sin confirmar. Consultá el resultado antes de repetir. Revisá el alcance propio.",
+      "resultado": "Distinguir espera de número asignado. Al recuperar una entrega incierta no repetir la carga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Entrega del pedido"
+    },
+    {
+      "tablero": "M-V4C-Entrega",
+      "tweaks": {
+        "estado": "Ya guardado"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C04 · Ya guardado",
+      "texto": "Compará «Ya guardado» con «Comprobante». Contrastá el número asignado con una entrega sin confirmar. Consultá el resultado antes de repetir. Revisá el alcance propio.",
+      "resultado": "Distinguir espera de número asignado. Al recuperar una entrega incierta no repetir la carga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Entrega del pedido"
+    },
+    {
+      "tablero": "M-V4C-Entrega",
+      "tweaks": {
+        "estado": "Falta corregir"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C04 · Falta corregir",
+      "texto": "Compará «Falta corregir» con «Comprobante». Contrastá el número asignado con una entrega sin confirmar. Consultá el resultado antes de repetir. Revisá el alcance propio.",
+      "resultado": "Distinguir espera de número asignado. Al recuperar una entrega incierta no repetir la carga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Entrega del pedido"
+    },
+    {
+      "tablero": "M-V4C-Entrega",
+      "tweaks": {
+        "estado": "Nueva versión"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C04 · Nueva versión",
+      "texto": "Compará «Nueva versión» con «Comprobante». Contrastá el número asignado con una entrega sin confirmar. Consultá el resultado antes de repetir. Revisá el alcance propio.",
+      "resultado": "Distinguir espera de número asignado. Al recuperar una entrega incierta no repetir la carga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Entrega del pedido"
+    },
+    {
+      "tablero": "M-V4C-Entrega",
+      "tweaks": {
+        "estado": "Mis respuestas"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C04 · Mis respuestas",
+      "texto": "Compará «Mis respuestas» con «Comprobante». Contrastá el número asignado con una entrega sin confirmar. Consultá el resultado antes de repetir. Revisá el alcance propio.",
+      "resultado": "Distinguir espera de número asignado. Al recuperar una entrega incierta no repetir la carga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Entrega del pedido"
+    },
+    {
+      "tablero": "M-V4C-Entrega",
+      "tweaks": {
+        "estado": "Historial"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C04 · Historial",
+      "texto": "Compará «Historial» con «Comprobante». Contrastá el número asignado con una entrega sin confirmar. Consultá el resultado antes de repetir. Revisá el alcance propio.",
+      "resultado": "Distinguir espera de número asignado. Al recuperar una entrega incierta no repetir la carga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Entrega del pedido"
+    },
+    {
+      "tablero": "M-V4C-Entrega",
+      "tweaks": {
+        "estado": "Sin autoría"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C04 · Sin autoría",
+      "texto": "Compará «Sin autoría» con «Comprobante». Contrastá el número asignado con una entrega sin confirmar. Consultá el resultado antes de repetir. Revisá el alcance propio.",
+      "resultado": "Distinguir espera de número asignado. Al recuperar una entrega incierta no repetir la carga.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · Carga y respuestas propias · Entrega del pedido"
+    },
+    {
+      "tablero": "M-V4C-Internos",
+      "tweaks": {
+        "estado": "Elegir formulario"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C05 · Elegir formulario",
+      "texto": "Enviá Visita a cliente a Tomás. Contrastá Solo en la app, Zona faltante, vínculo perdido y ventana vencida.",
+      "resultado": "Distinguir formulario disponible, incompatible y solo app. Comprobar participante autorizado y ventana vigente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Enviar formulario"
+    },
+    {
+      "tablero": "M-V4C-Internos",
+      "tweaks": {
+        "estado": "Revisar envío"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C05 · Revisar envío",
+      "texto": "Compará «Revisar envío» con «Elegir formulario». Revisá el vínculo del miembro, su permiso de carga, la modalidad y la ventana. La oferta no otorga acceso.",
+      "resultado": "Distinguir formulario disponible, incompatible y solo app. Comprobar participante autorizado y ventana vigente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Enviar formulario"
+    },
+    {
+      "tablero": "M-V4C-Internos",
+      "tweaks": {
+        "estado": "Falta un dato"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C05 · Falta un dato",
+      "texto": "Compará «Falta un dato» con «Elegir formulario». Revisá el vínculo del miembro, su permiso de carga, la modalidad y la ventana. La oferta no otorga acceso.",
+      "resultado": "Distinguir formulario disponible, incompatible y solo app. Comprobar participante autorizado y ventana vigente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Enviar formulario"
+    },
+    {
+      "tablero": "M-V4C-Internos",
+      "tweaks": {
+        "estado": "Solo en la app"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C05 · Solo en la app",
+      "texto": "Compará «Solo en la app» con «Elegir formulario». Revisá el vínculo del miembro, su permiso de carga, la modalidad y la ventana. La oferta no otorga acceso.",
+      "resultado": "Distinguir formulario disponible, incompatible y solo app. Comprobar participante autorizado y ventana vigente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Enviar formulario"
+    },
+    {
+      "tablero": "M-V4C-Internos",
+      "tweaks": {
+        "estado": "Incompatible"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C05 · Incompatible",
+      "texto": "Compará «Incompatible» con «Elegir formulario». Revisá el vínculo del miembro, su permiso de carga, la modalidad y la ventana. La oferta no otorga acceso.",
+      "resultado": "Distinguir formulario disponible, incompatible y solo app. Comprobar participante autorizado y ventana vigente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Enviar formulario"
+    },
+    {
+      "tablero": "M-V4C-Internos",
+      "tweaks": {
+        "estado": "Ventana vencida"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C05 · Ventana vencida",
+      "texto": "Compará «Ventana vencida» con «Elegir formulario». Revisá el vínculo del miembro, su permiso de carga, la modalidad y la ventana. La oferta no otorga acceso.",
+      "resultado": "Distinguir formulario disponible, incompatible y solo app. Comprobar participante autorizado y ventana vigente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Enviar formulario"
+    },
+    {
+      "tablero": "M-V4C-Internos",
+      "tweaks": {
+        "estado": "Vínculo inactivo"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C05 · Vínculo inactivo",
+      "texto": "Compará «Vínculo inactivo» con «Elegir formulario». Revisá el vínculo del miembro, su permiso de carga, la modalidad y la ventana. La oferta no otorga acceso.",
+      "resultado": "Distinguir formulario disponible, incompatible y solo app. Comprobar participante autorizado y ventana vigente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Enviar formulario"
+    },
+    {
+      "tablero": "M-V4C-Internos",
+      "tweaks": {
+        "estado": "Versión reemplazada"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C05 · Versión reemplazada",
+      "texto": "Compará «Versión reemplazada» con «Elegir formulario». Revisá el vínculo del miembro, su permiso de carga, la modalidad y la ventana. La oferta no otorga acceso.",
+      "resultado": "Distinguir formulario disponible, incompatible y solo app. Comprobar participante autorizado y ventana vigente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Enviar formulario"
+    },
+    {
+      "tablero": "M-V4C-Internos",
+      "tweaks": {
+        "estado": "Enviado"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C05 · Enviado",
+      "texto": "Compará «Enviado» con «Elegir formulario». Revisá el vínculo del miembro, su permiso de carga, la modalidad y la ventana. La oferta no otorga acceso.",
+      "resultado": "Distinguir formulario disponible, incompatible y solo app. Comprobar participante autorizado y ventana vigente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Enviar formulario"
+    },
+    {
+      "tablero": "M-V4C-Internos",
+      "tweaks": {
+        "estado": "En conversación"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C05 · En conversación",
+      "texto": "Compará «En conversación» con «Elegir formulario». Revisá el vínculo del miembro, su permiso de carga, la modalidad y la ventana. La oferta no otorga acceso.",
+      "resultado": "Distinguir formulario disponible, incompatible y solo app. Comprobar participante autorizado y ventana vigente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Enviar formulario"
+    },
+    {
+      "tablero": "M-V4C-Clientes",
+      "tweaks": {
+        "estado": "Revisar destinataria"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C06 · Revisar destinataria",
+      "texto": "Revisá el destino de Martina. Repetí desde Contacto sin cuenta, Número distinto y Entrega incierta.",
+      "resultado": "Separar destinatario externo de miembro interno. Revisar identidad y formulario antes de enviar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Clientes · Confirmar entrega"
+    },
+    {
+      "tablero": "M-V4C-Clientes",
+      "tweaks": {
+        "estado": "Contacto sin cuenta"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C06 · Contacto sin cuenta",
+      "texto": "Compará «Contacto sin cuenta» con «Revisar destinataria». Contrastá una cuenta vinculada y un contacto externo autorizado. Los requisitos del miembro interno no se trasladan al cliente.",
+      "resultado": "Separar destinatario externo de miembro interno. Revisar identidad y formulario antes de enviar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Clientes · Confirmar entrega"
+    },
+    {
+      "tablero": "M-V4C-Clientes",
+      "tweaks": {
+        "estado": "Número distinto"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C06 · Número distinto",
+      "texto": "Compará «Número distinto» con «Revisar destinataria». Contrastá una cuenta vinculada y un contacto externo autorizado. Los requisitos del miembro interno no se trasladan al cliente.",
+      "resultado": "Separar destinatario externo de miembro interno. Revisar identidad y formulario antes de enviar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Clientes · Confirmar entrega"
+    },
+    {
+      "tablero": "M-V4C-Clientes",
+      "tweaks": {
+        "estado": "Solo Internos"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C06 · Solo Internos",
+      "texto": "Compará «Solo Internos» con «Revisar destinataria». Contrastá una cuenta vinculada y un contacto externo autorizado. Los requisitos del miembro interno no se trasladan al cliente.",
+      "resultado": "Separar destinatario externo de miembro interno. Revisar identidad y formulario antes de enviar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Clientes · Confirmar entrega"
+    },
+    {
+      "tablero": "M-V4C-Clientes",
+      "tweaks": {
+        "estado": "Ventana cerrada"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C06 · Ventana cerrada",
+      "texto": "Compará «Ventana cerrada» con «Revisar destinataria». Contrastá una cuenta vinculada y un contacto externo autorizado. Los requisitos del miembro interno no se trasladan al cliente.",
+      "resultado": "Separar destinatario externo de miembro interno. Revisar identidad y formulario antes de enviar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Clientes · Confirmar entrega"
+    },
+    {
+      "tablero": "M-V4C-Clientes",
+      "tweaks": {
+        "estado": "Revisar texto"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C06 · Revisar texto",
+      "texto": "Compará «Revisar texto» con «Revisar destinataria». Contrastá una cuenta vinculada y un contacto externo autorizado. Los requisitos del miembro interno no se trasladan al cliente.",
+      "resultado": "Separar destinatario externo de miembro interno. Revisar identidad y formulario antes de enviar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Clientes · Confirmar entrega"
+    },
+    {
+      "tablero": "M-V4C-Clientes",
+      "tweaks": {
+        "estado": "Enviado"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C06 · Enviado",
+      "texto": "Compará «Enviado» con «Revisar destinataria». Contrastá una cuenta vinculada y un contacto externo autorizado. Los requisitos del miembro interno no se trasladan al cliente.",
+      "resultado": "Separar destinatario externo de miembro interno. Revisar identidad y formulario antes de enviar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Clientes · Confirmar entrega"
+    },
+    {
+      "tablero": "M-V4C-Clientes",
+      "tweaks": {
+        "estado": "Sin autorización"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C06 · Sin autorización",
+      "texto": "Compará «Sin autorización» con «Revisar destinataria». Contrastá una cuenta vinculada y un contacto externo autorizado. Los requisitos del miembro interno no se trasladan al cliente.",
+      "resultado": "Separar destinatario externo de miembro interno. Revisar identidad y formulario antes de enviar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Clientes · Confirmar entrega"
+    },
+    {
+      "tablero": "M-V4C-Clientes",
+      "tweaks": {
+        "estado": "Entrega incierta"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C06 · Entrega incierta",
+      "texto": "Compará «Entrega incierta» con «Revisar destinataria». Contrastá una cuenta vinculada y un contacto externo autorizado. Los requisitos del miembro interno no se trasladan al cliente.",
+      "resultado": "Separar destinatario externo de miembro interno. Revisar identidad y formulario antes de enviar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Clientes · Confirmar entrega"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Revisar resumen"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Revisar resumen",
+      "texto": "Corregí la cantidad, revisá el resumen nuevo, confirmá y consultá el resultado. Repetí quitando el adjunto. Compará el estado En WhatsApp en teléfono.",
+      "resultado": "Decisión 317. Resumen, dato ambiguo, corrección, adjuntos y confirmación única. No ofrecer navegación administrativa.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Cantidad ambigua"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Cantidad ambigua",
+      "texto": "Compará «Cantidad ambigua» con «Revisar resumen». Recorré la corrección de cuatro a seis bolsas. El resumen anterior vence. Una confirmación pendiente bloquea otro intento y el descarte.",
+      "resultado": "Decisión 317. Resumen, dato ambiguo, corrección, adjuntos y confirmación única. No ofrecer navegación administrativa.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Corregir cantidad"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Corregir cantidad",
+      "texto": "Compará «Corregir cantidad» con «Revisar resumen». Recorré la corrección de cuatro a seis bolsas. El resumen anterior vence. Una confirmación pendiente bloquea otro intento y el descarte.",
+      "resultado": "Decisión 317. Resumen, dato ambiguo, corrección, adjuntos y confirmación única. No ofrecer navegación administrativa.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Nuevo resumen"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Nuevo resumen",
+      "texto": "Compará «Nuevo resumen» con «Revisar resumen». Recorré la corrección de cuatro a seis bolsas. El resumen anterior vence. Una confirmación pendiente bloquea otro intento y el descarte.",
+      "resultado": "Decisión 317. Resumen, dato ambiguo, corrección, adjuntos y confirmación única. No ofrecer navegación administrativa.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Comprobante"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Comprobante",
+      "texto": "Compará «Comprobante» con «Revisar resumen». Recorré la corrección de cuatro a seis bolsas. El resumen anterior vence. Una confirmación pendiente bloquea otro intento y el descarte.",
+      "resultado": "Decisión 317. Resumen, dato ambiguo, corrección, adjuntos y confirmación única. No ofrecer navegación administrativa.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Quitar adjunto"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Quitar adjunto",
+      "texto": "Compará «Quitar adjunto» con «Revisar resumen». Recorré la corrección de cuatro a seis bolsas. El resumen anterior vence. Una confirmación pendiente bloquea otro intento y el descarte.",
+      "resultado": "Decisión 317. Resumen, dato ambiguo, corrección, adjuntos y confirmación única. No ofrecer navegación administrativa.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Confirmar una vez"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Confirmar una vez",
+      "texto": "Compará «Confirmar una vez» con «Revisar resumen». Recorré la corrección de cuatro a seis bolsas. El resumen anterior vence. Una confirmación pendiente bloquea otro intento y el descarte.",
+      "resultado": "Decisión 317. Resumen, dato ambiguo, corrección, adjuntos y confirmación única. No ofrecer navegación administrativa.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Entrega pendiente"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Entrega pendiente",
+      "texto": "Compará «Entrega pendiente» con «Revisar resumen». Recorré la corrección de cuatro a seis bolsas. El resumen anterior vence. Una confirmación pendiente bloquea otro intento y el descarte.",
+      "resultado": "Decisión 317. Resumen, dato ambiguo, corrección, adjuntos y confirmación única. No ofrecer navegación administrativa.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Guardado"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Guardado",
+      "texto": "Compará «Guardado» con «Revisar resumen». Recorré la corrección de cuatro a seis bolsas. El resumen anterior vence. Una confirmación pendiente bloquea otro intento y el descarte.",
+      "resultado": "Decisión 317. Resumen, dato ambiguo, corrección, adjuntos y confirmación única. No ofrecer navegación administrativa.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Pausa"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Pausa",
+      "texto": "Compará «Pausa» con «Revisar resumen». Recorré la corrección de cuatro a seis bolsas. El resumen anterior vence. Una confirmación pendiente bloquea otro intento y el descarte.",
+      "resultado": "Decisión 317. Resumen, dato ambiguo, corrección, adjuntos y confirmación única. No ofrecer navegación administrativa.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Cancelar carga"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Cancelar carga",
+      "texto": "Compará «Cancelar carga» con «Revisar resumen». Recorré la corrección de cuatro a seis bolsas. El resumen anterior vence. Una confirmación pendiente bloquea otro intento y el descarte.",
+      "resultado": "Decisión 317. Resumen, dato ambiguo, corrección, adjuntos y confirmación única. No ofrecer navegación administrativa.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Cancelada"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Cancelada",
+      "texto": "Compará «Cancelada» con «Revisar resumen». Recorré la corrección de cuatro a seis bolsas. El resumen anterior vence. Una confirmación pendiente bloquea otro intento y el descarte.",
+      "resultado": "Decisión 317. Resumen, dato ambiguo, corrección, adjuntos y confirmación única. No ofrecer navegación administrativa.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Nueva versión"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Nueva versión",
+      "texto": "Compará «Nueva versión» con «Revisar resumen». Recorré la corrección de cuatro a seis bolsas. El resumen anterior vence. Una confirmación pendiente bloquea otro intento y el descarte.",
+      "resultado": "Decisión 317. Resumen, dato ambiguo, corrección, adjuntos y confirmación única. No ofrecer navegación administrativa.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Sin vínculo"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Sin vínculo",
+      "texto": "Compará «Sin vínculo» con «Revisar resumen». Recorré la corrección de cuatro a seis bolsas. El resumen anterior vence. Una confirmación pendiente bloquea otro intento y el descarte.",
+      "resultado": "Decisión 317. Resumen, dato ambiguo, corrección, adjuntos y confirmación única. No ofrecer navegación administrativa.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Audio y foto"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Audio y foto",
+      "texto": "Compará «Audio y foto» con «Revisar resumen». Recorré la corrección de cuatro a seis bolsas. El resumen anterior vence. Una confirmación pendiente bloquea otro intento y el descarte.",
+      "resultado": "Decisión 317. Resumen, dato ambiguo, corrección, adjuntos y confirmación única. No ofrecer navegación administrativa.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Resumen anterior"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Resumen anterior",
+      "texto": "Compará «Resumen anterior» con «Revisar resumen». Recorré la corrección de cuatro a seis bolsas. El resumen anterior vence. Una confirmación pendiente bloquea otro intento y el descarte.",
+      "resultado": "Decisión 317. Resumen, dato ambiguo, corrección, adjuntos y confirmación única. No ofrecer navegación administrativa.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Dato faltante"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Dato faltante",
+      "texto": "Compará «Dato faltante» con «Revisar resumen». Recorré la corrección de cuatro a seis bolsas. El resumen anterior vence. Una confirmación pendiente bloquea otro intento y el descarte.",
+      "resultado": "Decisión 317. Resumen, dato ambiguo, corrección, adjuntos y confirmación única. No ofrecer navegación administrativa.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "En WhatsApp"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · En WhatsApp",
+      "texto": "Compará «En WhatsApp» con «Revisar resumen». Recorré la corrección de cuatro a seis bolsas. El resumen anterior vence. Una confirmación pendiente bloquea otro intento y el descarte.",
+      "resultado": "Decisión 317. Resumen, dato ambiguo, corrección, adjuntos y confirmación única. No ofrecer navegación administrativa.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Seguimiento",
+      "tweaks": {
+        "estado": "En curso"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "C08 · En curso",
+      "texto": "Entrá desde el aviso. Tomá el control, pausá y confirmá el descarte. Contrastá Resultado incierto y Con lectura.",
+      "resultado": "Mostrar franja, pausa, descarte y adjuntos vencidos. Conservar la lectura restringida mientras se gestiona la atención.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Carga en conversación"
+    },
+    {
+      "tablero": "M-V4C-Seguimiento",
+      "tweaks": {
+        "estado": "Tomar el control"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "C08 · Tomar el control",
+      "texto": "Compará «Tomar el control» con «En curso». Tomá el hilo antes de descartar. Exigí pausa y revisión actual. La lectura de respuestas se verifica aparte.",
+      "resultado": "Mostrar franja, pausa, descarte y adjuntos vencidos. Conservar la lectura restringida mientras se gestiona la atención.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Carga en conversación"
+    },
+    {
+      "tablero": "M-V4C-Seguimiento",
+      "tweaks": {
+        "estado": "En pausa"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "C08 · En pausa",
+      "texto": "Compará «En pausa» con «En curso». Tomá el hilo antes de descartar. Exigí pausa y revisión actual. La lectura de respuestas se verifica aparte.",
+      "resultado": "Mostrar franja, pausa, descarte y adjuntos vencidos. Conservar la lectura restringida mientras se gestiona la atención.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Carga en conversación"
+    },
+    {
+      "tablero": "M-V4C-Seguimiento",
+      "tweaks": {
+        "estado": "Sin lectura de valores"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "C08 · Sin lectura de valores",
+      "texto": "Compará «Sin lectura de valores» con «En curso». Tomá el hilo antes de descartar. Exigí pausa y revisión actual. La lectura de respuestas se verifica aparte.",
+      "resultado": "Mostrar franja, pausa, descarte y adjuntos vencidos. Conservar la lectura restringida mientras se gestiona la atención.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Carga en conversación"
+    },
+    {
+      "tablero": "M-V4C-Seguimiento",
+      "tweaks": {
+        "estado": "Adjunto vencido"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "C08 · Adjunto vencido",
+      "texto": "Compará «Adjunto vencido» con «En curso». Tomá el hilo antes de descartar. Exigí pausa y revisión actual. La lectura de respuestas se verifica aparte.",
+      "resultado": "Mostrar franja, pausa, descarte y adjuntos vencidos. Conservar la lectura restringida mientras se gestiona la atención.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Carga en conversación"
+    },
+    {
+      "tablero": "M-V4C-Seguimiento",
+      "tweaks": {
+        "estado": "Confirmar descarte"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "C08 · Confirmar descarte",
+      "texto": "Compará «Confirmar descarte» con «En curso». Tomá el hilo antes de descartar. Exigí pausa y revisión actual. La lectura de respuestas se verifica aparte.",
+      "resultado": "Mostrar franja, pausa, descarte y adjuntos vencidos. Conservar la lectura restringida mientras se gestiona la atención.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Carga en conversación"
+    },
+    {
+      "tablero": "M-V4C-Seguimiento",
+      "tweaks": {
+        "estado": "Descartada"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "C08 · Descartada",
+      "texto": "Compará «Descartada» con «En curso». Tomá el hilo antes de descartar. Exigí pausa y revisión actual. La lectura de respuestas se verifica aparte.",
+      "resultado": "Mostrar franja, pausa, descarte y adjuntos vencidos. Conservar la lectura restringida mientras se gestiona la atención.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Carga en conversación"
+    },
+    {
+      "tablero": "M-V4C-Seguimiento",
+      "tweaks": {
+        "estado": "Resultado incierto"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "C08 · Resultado incierto",
+      "texto": "Compará «Resultado incierto» con «En curso». Tomá el hilo antes de descartar. Exigí pausa y revisión actual. La lectura de respuestas se verifica aparte.",
+      "resultado": "Mostrar franja, pausa, descarte y adjuntos vencidos. Conservar la lectura restringida mientras se gestiona la atención.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Carga en conversación"
+    },
+    {
+      "tablero": "M-V4C-Seguimiento",
+      "tweaks": {
+        "estado": "Otra persona tomó el chat"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "C08 · Otra persona tomó el chat",
+      "texto": "Compará «Otra persona tomó el chat» con «En curso». Tomá el hilo antes de descartar. Exigí pausa y revisión actual. La lectura de respuestas se verifica aparte.",
+      "resultado": "Mostrar franja, pausa, descarte y adjuntos vencidos. Conservar la lectura restringida mientras se gestiona la atención.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Carga en conversación"
+    },
+    {
+      "tablero": "M-V4C-Seguimiento",
+      "tweaks": {
+        "estado": "Reanudada"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "C08 · Reanudada",
+      "texto": "Compará «Reanudada» con «En curso». Tomá el hilo antes de descartar. Exigí pausa y revisión actual. La lectura de respuestas se verifica aparte.",
+      "resultado": "Mostrar franja, pausa, descarte y adjuntos vencidos. Conservar la lectura restringida mientras se gestiona la atención.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Carga en conversación"
+    },
+    {
+      "tablero": "M-V4C-Seguimiento",
+      "tweaks": {
+        "estado": "Con lectura"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "C08 · Con lectura",
+      "texto": "Compará «Con lectura» con «En curso». Tomá el hilo antes de descartar. Exigí pausa y revisión actual. La lectura de respuestas se verifica aparte.",
+      "resultado": "Mostrar franja, pausa, descarte y adjuntos vencidos. Conservar la lectura restringida mientras se gestiona la atención.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Carga en conversación"
+    },
+    {
+      "tablero": "M-V4C-Seguimiento",
+      "tweaks": {
+        "estado": "Desde un aviso"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "C08 · Desde un aviso",
+      "texto": "Compará «Desde un aviso» con «En curso». Tomá el hilo antes de descartar. Exigí pausa y revisión actual. La lectura de respuestas se verifica aparte.",
+      "resultado": "Mostrar franja, pausa, descarte y adjuntos vencidos. Conservar la lectura restringida mientras se gestiona la atención.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Chats · Carga en conversación"
+    },
+    {
+      "tablero": "M-V4C-TopeCarga",
+      "tweaks": {
+        "estado": "Límite de la carga"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C09 · Límite de la carga",
+      "texto": "Configurá la derivación y revisá el máximo. Contrastá Cuota mensual, un equipo ausente y un tope modificado por Plataforma.",
+      "resultado": "Separar el máximo de conversación de la cuota general. Probar exceso y derivación a una persona.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Mensajes por carga"
+    },
+    {
+      "tablero": "M-V4C-TopeCarga",
+      "tweaks": {
+        "estado": "Supera el máximo"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C09 · Supera el máximo",
+      "texto": "Compará «Supera el máximo» con «Límite de la carga». Separá mensajes por carga, ofrecimientos por chat y consumo del mes. Elegí el equipo que recibe la derivación.",
+      "resultado": "Separar el máximo de conversación de la cuota general. Probar exceso y derivación a una persona.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Mensajes por carga"
+    },
+    {
+      "tablero": "M-V4C-TopeCarga",
+      "tweaks": {
+        "estado": "Derivar"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C09 · Derivar",
+      "texto": "Compará «Derivar» con «Límite de la carga». Separá mensajes por carga, ofrecimientos por chat y consumo del mes. Elegí el equipo que recibe la derivación.",
+      "resultado": "Separar el máximo de conversación de la cuota general. Probar exceso y derivación a una persona.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Mensajes por carga"
+    },
+    {
+      "tablero": "M-V4C-TopeCarga",
+      "tweaks": {
+        "estado": "Límite alcanzado"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C09 · Límite alcanzado",
+      "texto": "Compará «Límite alcanzado» con «Límite de la carga». Separá mensajes por carga, ofrecimientos por chat y consumo del mes. Elegí el equipo que recibe la derivación.",
+      "resultado": "Separar el máximo de conversación de la cuota general. Probar exceso y derivación a una persona.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Mensajes por carga"
+    },
+    {
+      "tablero": "M-V4C-TopeCarga",
+      "tweaks": {
+        "estado": "Sin equipo"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C09 · Sin equipo",
+      "texto": "Compará «Sin equipo» con «Límite de la carga». Separá mensajes por carga, ofrecimientos por chat y consumo del mes. Elegí el equipo que recibe la derivación.",
+      "resultado": "Separar el máximo de conversación de la cuota general. Probar exceso y derivación a una persona.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Mensajes por carga"
+    },
+    {
+      "tablero": "M-V4C-TopeCarga",
+      "tweaks": {
+        "estado": "Guardado"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C09 · Guardado",
+      "texto": "Compará «Guardado» con «Límite de la carga». Separá mensajes por carga, ofrecimientos por chat y consumo del mes. Elegí el equipo que recibe la derivación.",
+      "resultado": "Separar el máximo de conversación de la cuota general. Probar exceso y derivación a una persona.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Mensajes por carga"
+    },
+    {
+      "tablero": "M-V4C-TopeCarga",
+      "tweaks": {
+        "estado": "Nuevo máximo"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C09 · Nuevo máximo",
+      "texto": "Compará «Nuevo máximo» con «Límite de la carga». Separá mensajes por carga, ofrecimientos por chat y consumo del mes. Elegí el equipo que recibe la derivación.",
+      "resultado": "Separar el máximo de conversación de la cuota general. Probar exceso y derivación a una persona.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Mensajes por carga"
+    },
+    {
+      "tablero": "M-V4C-TopeCarga",
+      "tweaks": {
+        "estado": "Cuota mensual"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C09 · Cuota mensual",
+      "texto": "Compará «Cuota mensual» con «Límite de la carga». Separá mensajes por carga, ofrecimientos por chat y consumo del mes. Elegí el equipo que recibe la derivación.",
+      "resultado": "Separar el máximo de conversación de la cuota general. Probar exceso y derivación a una persona.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Mensajes por carga"
+    },
+    {
+      "tablero": "M-V4C-Mensajes",
+      "tweaks": {
+        "estado": "Conversación"
+      },
+      "actor": "Persona · Mensajes",
+      "titulo": "C10 · Conversación",
+      "texto": "Entrá a Tu respuesta y abrí el comprobante. Volvé y revisá el acceso a WhatsApp con vínculo suspendido.",
+      "resultado": "Relacionar Mensajes y conversación móvil. Ver comprobante propio y desvincular sin conceder acceso empresarial.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona · Mensajes · La Clementina"
+    },
+    {
+      "tablero": "M-V4C-Mensajes",
+      "tweaks": {
+        "estado": "Tu respuesta"
+      },
+      "actor": "Persona · Mensajes",
+      "titulo": "C10 · Tu respuesta",
+      "texto": "Compará «Tu respuesta» con «Conversación». Abrí el comprobante de retiro desde el acceso personal. Verificá el número antes de continuar por el canal.",
+      "resultado": "Relacionar Mensajes y conversación móvil. Ver comprobante propio y desvincular sin conceder acceso empresarial.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona · Mensajes · La Clementina"
+    },
+    {
+      "tablero": "M-V4C-Mensajes",
+      "tweaks": {
+        "estado": "Seguir en WhatsApp"
+      },
+      "actor": "Persona · Mensajes",
+      "titulo": "C10 · Seguir en WhatsApp",
+      "texto": "Compará «Seguir en WhatsApp» con «Conversación». Abrí el comprobante de retiro desde el acceso personal. Verificá el número antes de continuar por el canal.",
+      "resultado": "Relacionar Mensajes y conversación móvil. Ver comprobante propio y desvincular sin conceder acceso empresarial.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona · Mensajes · La Clementina"
+    },
+    {
+      "tablero": "M-V4C-Mensajes",
+      "tweaks": {
+        "estado": "Vínculo suspendido"
+      },
+      "actor": "Persona · Mensajes",
+      "titulo": "C10 · Vínculo suspendido",
+      "texto": "Compará «Vínculo suspendido» con «Conversación». Abrí el comprobante de retiro desde el acceso personal. Verificá el número antes de continuar por el canal.",
+      "resultado": "Relacionar Mensajes y conversación móvil. Ver comprobante propio y desvincular sin conceder acceso empresarial.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona · Mensajes · La Clementina"
+    },
+    {
+      "tablero": "M-V4C-Mensajes",
+      "tweaks": {
+        "estado": "Sin módulo"
+      },
+      "actor": "Persona · Mensajes",
+      "titulo": "C10 · Sin módulo",
+      "texto": "Compará «Sin módulo» con «Conversación». Abrí el comprobante de retiro desde el acceso personal. Verificá el número antes de continuar por el canal.",
+      "resultado": "Relacionar Mensajes y conversación móvil. Ver comprobante propio y desvincular sin conceder acceso empresarial.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona · Mensajes · La Clementina"
+    },
+    {
+      "tablero": "M-V4C-Mensajes",
+      "tweaks": {
+        "estado": "Comprobante propio"
+      },
+      "actor": "Persona · Mensajes",
+      "titulo": "C10 · Comprobante propio",
+      "texto": "Compará «Comprobante propio» con «Conversación». Abrí el comprobante de retiro desde el acceso personal. Verificá el número antes de continuar por el canal.",
+      "resultado": "Relacionar Mensajes y conversación móvil. Ver comprobante propio y desvincular sin conceder acceso empresarial.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona · Mensajes · La Clementina"
+    },
+    {
+      "tablero": "M-V4C-Mensajes",
+      "tweaks": {
+        "estado": "Otra cuenta"
+      },
+      "actor": "Persona · Mensajes",
+      "titulo": "C10 · Otra cuenta",
+      "texto": "Compará «Otra cuenta» con «Conversación». Abrí el comprobante de retiro desde el acceso personal. Verificá el número antes de continuar por el canal.",
+      "resultado": "Relacionar Mensajes y conversación móvil. Ver comprobante propio y desvincular sin conceder acceso empresarial.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona · Mensajes · La Clementina"
+    },
+    {
+      "tablero": "M-V4C-Mensajes",
+      "tweaks": {
+        "estado": "Desvincular"
+      },
+      "actor": "Persona · Mensajes",
+      "titulo": "C10 · Desvincular",
+      "texto": "Compará «Desvincular» con «Conversación». Abrí el comprobante de retiro desde el acceso personal. Verificá el número antes de continuar por el canal.",
+      "resultado": "Relacionar Mensajes y conversación móvil. Ver comprobante propio y desvincular sin conceder acceso empresarial.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona · Mensajes · La Clementina"
+    },
+    {
+      "tablero": "M-V4C-Cuenta",
+      "tweaks": {
+        "estado": "Organizaciones"
+      },
+      "actor": "Persona · Mi cuenta",
+      "titulo": "C11 · Organizaciones",
+      "texto": "Revocá el vínculo de Grupo Delta. Verificá el estado de Beta, el número de la cuenta y el vencimiento independiente de los avisos.",
+      "resultado": "Comparar Cuenta y Mensajes. Revocar acceso al canal sin mostrar conversaciones de otra persona.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona · Mi cuenta · Chat de WhatsApp"
+    },
+    {
+      "tablero": "M-V4C-Cuenta",
+      "tweaks": {
+        "estado": "Detalle del vínculo"
+      },
+      "actor": "Persona · Mi cuenta",
+      "titulo": "C11 · Detalle del vínculo",
+      "texto": "Compará «Detalle del vínculo» con «Organizaciones». Distinguí el vínculo de cada organización de la vigencia de sus avisos. Revocar uno conserva el resto.",
+      "resultado": "Comparar Cuenta y Mensajes. Revocar acceso al canal sin mostrar conversaciones de otra persona.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona · Mi cuenta · Chat de WhatsApp"
+    },
+    {
+      "tablero": "M-V4C-Cuenta",
+      "tweaks": {
+        "estado": "Revocar vínculo"
+      },
+      "actor": "Persona · Mi cuenta",
+      "titulo": "C11 · Revocar vínculo",
+      "texto": "Compará «Revocar vínculo» con «Organizaciones». Distinguí el vínculo de cada organización de la vigencia de sus avisos. Revocar uno conserva el resto.",
+      "resultado": "Comparar Cuenta y Mensajes. Revocar acceso al canal sin mostrar conversaciones de otra persona.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona · Mi cuenta · Chat de WhatsApp"
+    },
+    {
+      "tablero": "M-V4C-Cuenta",
+      "tweaks": {
+        "estado": "Desvinculado"
+      },
+      "actor": "Persona · Mi cuenta",
+      "titulo": "C11 · Desvinculado",
+      "texto": "Compará «Desvinculado» con «Organizaciones». Distinguí el vínculo de cada organización de la vigencia de sus avisos. Revocar uno conserva el resto.",
+      "resultado": "Comparar Cuenta y Mensajes. Revocar acceso al canal sin mostrar conversaciones de otra persona.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona · Mi cuenta · Chat de WhatsApp"
+    },
+    {
+      "tablero": "M-V4C-Cuenta",
+      "tweaks": {
+        "estado": "Suspendido"
+      },
+      "actor": "Persona · Mi cuenta",
+      "titulo": "C11 · Suspendido",
+      "texto": "Compará «Suspendido» con «Organizaciones». Distinguí el vínculo de cada organización de la vigencia de sus avisos. Revocar uno conserva el resto.",
+      "resultado": "Comparar Cuenta y Mensajes. Revocar acceso al canal sin mostrar conversaciones de otra persona.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona · Mi cuenta · Chat de WhatsApp"
+    },
+    {
+      "tablero": "M-V4C-Cuenta",
+      "tweaks": {
+        "estado": "Avisos vencidos"
+      },
+      "actor": "Persona · Mi cuenta",
+      "titulo": "C11 · Avisos vencidos",
+      "texto": "Compará «Avisos vencidos» con «Organizaciones». Distinguí el vínculo de cada organización de la vigencia de sus avisos. Revocar uno conserva el resto.",
+      "resultado": "Comparar Cuenta y Mensajes. Revocar acceso al canal sin mostrar conversaciones de otra persona.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona · Mi cuenta · Chat de WhatsApp"
+    },
+    {
+      "tablero": "M-V4C-Cuenta",
+      "tweaks": {
+        "estado": "Verificar número"
+      },
+      "actor": "Persona · Mi cuenta",
+      "titulo": "C11 · Verificar número",
+      "texto": "Compará «Verificar número» con «Organizaciones». Distinguí el vínculo de cada organización de la vigencia de sus avisos. Revocar uno conserva el resto.",
+      "resultado": "Comparar Cuenta y Mensajes. Revocar acceso al canal sin mostrar conversaciones de otra persona.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona · Mi cuenta · Chat de WhatsApp"
+    },
+    {
+      "tablero": "M-V4C-Cuenta",
+      "tweaks": {
+        "estado": "Número cambiado"
+      },
+      "actor": "Persona · Mi cuenta",
+      "titulo": "C11 · Número cambiado",
+      "texto": "Compará «Número cambiado» con «Organizaciones». Distinguí el vínculo de cada organización de la vigencia de sus avisos. Revocar uno conserva el resto.",
+      "resultado": "Comparar Cuenta y Mensajes. Revocar acceso al canal sin mostrar conversaciones de otra persona.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Persona · Mi cuenta · Chat de WhatsApp"
+    },
+    {
+      "tablero": "M-V4C-Prellenado",
+      "tweaks": {
+        "estado": "Datos del comprobante"
+      },
+      "actor": "WhatsApp externo · Datos prellenados",
+      "titulo": "C12 · Datos del comprobante",
+      "texto": "En el teléfono revisá operación, concepto y confirmación. En el escritorio compará el origen con la entrega confirmada usando el selector.",
+      "resultado": "Superficie del proveedor en teléfono. Ver origen, destino y comprobante. Confirmar lo autorizado sin copiar el portal dentro de WhatsApp.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "WhatsApp externo · Datos prellenados · Cobro a cliente"
+    },
+    {
+      "tablero": "M-V4C-Prellenado",
+      "tweaks": {
+        "estado": "Revisar operación"
+      },
+      "actor": "WhatsApp externo · Datos prellenados",
+      "titulo": "C12 · Revisar operación",
+      "texto": "Compará «Revisar operación» con «Datos del comprobante». En celular revisá lo leído en el canal externo. En escritorio contrastá el estado desde Internos con lectura autorizada. Los cambios del participante son privados hasta la entrega.",
+      "resultado": "Superficie del proveedor en teléfono. Ver origen, destino y comprobante. Confirmar lo autorizado sin copiar el portal dentro de WhatsApp.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "WhatsApp externo · Datos prellenados · Cobro a cliente"
+    },
+    {
+      "tablero": "M-V4C-Prellenado",
+      "tweaks": {
+        "estado": "Completar concepto"
+      },
+      "actor": "WhatsApp externo · Datos prellenados",
+      "titulo": "C12 · Completar concepto",
+      "texto": "Compará «Completar concepto» con «Datos del comprobante». En celular revisá lo leído en el canal externo. En escritorio contrastá el estado desde Internos con lectura autorizada. Los cambios del participante son privados hasta la entrega.",
+      "resultado": "Superficie del proveedor en teléfono. Ver origen, destino y comprobante. Confirmar lo autorizado sin copiar el portal dentro de WhatsApp.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "WhatsApp externo · Datos prellenados · Cobro a cliente"
+    },
+    {
+      "tablero": "M-V4C-Prellenado",
+      "tweaks": {
+        "estado": "Revisión final"
+      },
+      "actor": "WhatsApp externo · Datos prellenados",
+      "titulo": "C12 · Revisión final",
+      "texto": "Compará «Revisión final» con «Datos del comprobante». En celular revisá lo leído en el canal externo. En escritorio contrastá el estado desde Internos con lectura autorizada. Los cambios del participante son privados hasta la entrega.",
+      "resultado": "Superficie del proveedor en teléfono. Ver origen, destino y comprobante. Confirmar lo autorizado sin copiar el portal dentro de WhatsApp.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "WhatsApp externo · Datos prellenados · Cobro a cliente"
+    },
+    {
+      "tablero": "M-V4C-Prellenado",
+      "tweaks": {
+        "estado": "Confirmado"
+      },
+      "actor": "WhatsApp externo · Datos prellenados",
+      "titulo": "C12 · Confirmado",
+      "texto": "Compará «Confirmado» con «Datos del comprobante». En celular revisá lo leído en el canal externo. En escritorio contrastá el estado desde Internos con lectura autorizada. Los cambios del participante son privados hasta la entrega.",
+      "resultado": "Superficie del proveedor en teléfono. Ver origen, destino y comprobante. Confirmar lo autorizado sin copiar el portal dentro de WhatsApp.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "WhatsApp externo · Datos prellenados · Cobro a cliente"
+    },
+    {
+      "tablero": "M-V4C-Prellenado",
+      "tweaks": {
+        "estado": "Ventana cerrada"
+      },
+      "actor": "WhatsApp externo · Datos prellenados",
+      "titulo": "C12 · Ventana cerrada",
+      "texto": "Compará «Ventana cerrada» con «Datos del comprobante». En celular revisá lo leído en el canal externo. En escritorio contrastá el estado desde Internos con lectura autorizada. Los cambios del participante son privados hasta la entrega.",
+      "resultado": "Superficie del proveedor en teléfono. Ver origen, destino y comprobante. Confirmar lo autorizado sin copiar el portal dentro de WhatsApp.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "WhatsApp externo · Datos prellenados · Cobro a cliente"
+    },
+    {
+      "tablero": "M-V4C-Prellenado",
+      "tweaks": {
+        "estado": "Versión vencida"
+      },
+      "actor": "WhatsApp externo · Datos prellenados",
+      "titulo": "C12 · Versión vencida",
+      "texto": "Compará «Versión vencida» con «Datos del comprobante». En celular revisá lo leído en el canal externo. En escritorio contrastá el estado desde Internos con lectura autorizada. Los cambios del participante son privados hasta la entrega.",
+      "resultado": "Superficie del proveedor en teléfono. Ver origen, destino y comprobante. Confirmar lo autorizado sin copiar el portal dentro de WhatsApp.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "WhatsApp externo · Datos prellenados · Cobro a cliente"
+    },
+    {
+      "tablero": "M-V4C-Prellenado",
+      "tweaks": {
+        "estado": "Archivo ilegible"
+      },
+      "actor": "WhatsApp externo · Datos prellenados",
+      "titulo": "C12 · Archivo ilegible",
+      "texto": "Compará «Archivo ilegible» con «Datos del comprobante». En celular revisá lo leído en el canal externo. En escritorio contrastá el estado desde Internos con lectura autorizada. Los cambios del participante son privados hasta la entrega.",
+      "resultado": "Superficie del proveedor en teléfono. Ver origen, destino y comprobante. Confirmar lo autorizado sin copiar el portal dentro de WhatsApp.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "WhatsApp externo · Datos prellenados · Cobro a cliente"
+    },
+    {
+      "tablero": "M-V4C-Prellenado",
+      "tweaks": {
+        "estado": "Entrega incierta"
+      },
+      "actor": "WhatsApp externo · Datos prellenados",
+      "titulo": "C12 · Entrega incierta",
+      "texto": "Compará «Entrega incierta» con «Datos del comprobante». En celular revisá lo leído en el canal externo. En escritorio contrastá el estado desde Internos con lectura autorizada. Los cambios del participante son privados hasta la entrega.",
+      "resultado": "Superficie del proveedor en teléfono. Ver origen, destino y comprobante. Confirmar lo autorizado sin copiar el portal dentro de WhatsApp.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "WhatsApp externo · Datos prellenados · Cobro a cliente"
+    },
+    {
+      "tablero": "M-V4C-Prellenado",
+      "tweaks": {
+        "estado": "Volver al chat"
+      },
+      "actor": "WhatsApp externo · Datos prellenados",
+      "titulo": "C12 · Volver al chat",
+      "texto": "Compará «Volver al chat» con «Datos del comprobante». En celular revisá lo leído en el canal externo. En escritorio contrastá el estado desde Internos con lectura autorizada. Los cambios del participante son privados hasta la entrega.",
+      "resultado": "Superficie del proveedor en teléfono. Ver origen, destino y comprobante. Confirmar lo autorizado sin copiar el portal dentro de WhatsApp.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "WhatsApp externo · Datos prellenados · Cobro a cliente"
+    },
+    {
+      "tablero": "M-V4C-Atencion",
+      "tweaks": {
+        "estado": "Asistente activo"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C13 · Asistente activo",
+      "texto": "Arrancá en Turno pendiente. Tomá la atención y verificá el borrador retenido. Compará con la devolución sin gestión.",
+      "resultado": "Alternar atención humana y asistida en Internos. El operador tiene prioridad. Probar revocación durante el turno.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Atención en Internos"
+    },
+    {
+      "tablero": "M-V4C-Atencion",
+      "tweaks": {
+        "estado": "Tomar atención"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C13 · Tomar atención",
+      "texto": "Compará «Tomar atención» con «Asistente activo». Tomá la conversación durante un turno. La respuesta queda en borrador. Volver al asistente requiere gestionar y atender la bandeja.",
+      "resultado": "Alternar atención humana y asistida en Internos. El operador tiene prioridad. Probar revocación durante el turno.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Atención en Internos"
+    },
+    {
+      "tablero": "M-V4C-Atencion",
+      "tweaks": {
+        "estado": "Turno pendiente"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C13 · Turno pendiente",
+      "texto": "Compará «Turno pendiente» con «Asistente activo». Tomá la conversación durante un turno. La respuesta queda en borrador. Volver al asistente requiere gestionar y atender la bandeja.",
+      "resultado": "Alternar atención humana y asistida en Internos. El operador tiene prioridad. Probar revocación durante el turno.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Atención en Internos"
+    },
+    {
+      "tablero": "M-V4C-Atencion",
+      "tweaks": {
+        "estado": "Borrador retenido"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C13 · Borrador retenido",
+      "texto": "Compará «Borrador retenido» con «Asistente activo». Tomá la conversación durante un turno. La respuesta queda en borrador. Volver al asistente requiere gestionar y atender la bandeja.",
+      "resultado": "Alternar atención humana y asistida en Internos. El operador tiene prioridad. Probar revocación durante el turno.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Atención en Internos"
+    },
+    {
+      "tablero": "M-V4C-Atencion",
+      "tweaks": {
+        "estado": "Atención manual"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C13 · Atención manual",
+      "texto": "Compará «Atención manual» con «Asistente activo». Tomá la conversación durante un turno. La respuesta queda en borrador. Volver al asistente requiere gestionar y atender la bandeja.",
+      "resultado": "Alternar atención humana y asistida en Internos. El operador tiene prioridad. Probar revocación durante el turno.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Atención en Internos"
+    },
+    {
+      "tablero": "M-V4C-Atencion",
+      "tweaks": {
+        "estado": "Devolver al asistente"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C13 · Devolver al asistente",
+      "texto": "Compará «Devolver al asistente» con «Asistente activo». Tomá la conversación durante un turno. La respuesta queda en borrador. Volver al asistente requiere gestionar y atender la bandeja.",
+      "resultado": "Alternar atención humana y asistida en Internos. El operador tiene prioridad. Probar revocación durante el turno.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Atención en Internos"
+    },
+    {
+      "tablero": "M-V4C-Atencion",
+      "tweaks": {
+        "estado": "Falta permiso de gestión"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C13 · Falta permiso de gestión",
+      "texto": "Compará «Falta permiso de gestión» con «Asistente activo». Tomá la conversación durante un turno. La respuesta queda en borrador. Volver al asistente requiere gestionar y atender la bandeja.",
+      "resultado": "Alternar atención humana y asistida en Internos. El operador tiene prioridad. Probar revocación durante el turno.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Atención en Internos"
+    },
+    {
+      "tablero": "M-V4C-Atencion",
+      "tweaks": {
+        "estado": "Permiso revocado"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C13 · Permiso revocado",
+      "texto": "Compará «Permiso revocado» con «Asistente activo». Tomá la conversación durante un turno. La respuesta queda en borrador. Volver al asistente requiere gestionar y atender la bandeja.",
+      "resultado": "Alternar atención humana y asistida en Internos. El operador tiene prioridad. Probar revocación durante el turno.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Atención en Internos"
+    },
+    {
+      "tablero": "M-V4C-Atencion",
+      "tweaks": {
+        "estado": "Historial"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C13 · Historial",
+      "texto": "Compará «Historial» con «Asistente activo». Tomá la conversación durante un turno. La respuesta queda en borrador. Volver al asistente requiere gestionar y atender la bandeja.",
+      "resultado": "Alternar atención humana y asistida en Internos. El operador tiene prioridad. Probar revocación durante el turno.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Atención en Internos"
+    },
+    {
+      "tablero": "M-V4C-Atencion",
+      "tweaks": {
+        "estado": "Módulo inactivo"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C13 · Módulo inactivo",
+      "texto": "Compará «Módulo inactivo» con «Asistente activo». Tomá la conversación durante un turno. La respuesta queda en borrador. Volver al asistente requiere gestionar y atender la bandeja.",
+      "resultado": "Alternar atención humana y asistida en Internos. El operador tiene prioridad. Probar revocación durante el turno.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Atención en Internos"
+    },
+    {
+      "tablero": "M-V4C-Sugerencia",
+      "tweaks": {
+        "estado": "Revisar sugerencia"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C14 · Revisar sugerencia",
+      "texto": "Desmarcá Monto. La vista previa debe conservar los otros dos datos. Contrastá destino cambiado y versión nueva antes de enviar.",
+      "resultado": "En celular integrar en la conversación asistida. Elegir datos prellenados y revalidar el destino.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4C-Sugerencia",
+      "tweaks": {
+        "estado": "Elegir datos"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C14 · Elegir datos",
+      "texto": "Compará «Elegir datos» con «Revisar sugerencia». En el hilo de Internos seleccioná los campos a compartir y revisá el mensaje. Un destino cambiado detiene la salida.",
+      "resultado": "En celular integrar en la conversación asistida. Elegir datos prellenados y revalidar el destino.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4C-Sugerencia",
+      "tweaks": {
+        "estado": "Vista previa"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C14 · Vista previa",
+      "texto": "Compará «Vista previa» con «Revisar sugerencia». En el hilo de Internos seleccioná los campos a compartir y revisá el mensaje. Un destino cambiado detiene la salida.",
+      "resultado": "En celular integrar en la conversación asistida. Elegir datos prellenados y revalidar el destino.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4C-Sugerencia",
+      "tweaks": {
+        "estado": "Omitida"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C14 · Omitida",
+      "texto": "Compará «Omitida» con «Revisar sugerencia». En el hilo de Internos seleccioná los campos a compartir y revisá el mensaje. Un destino cambiado detiene la salida.",
+      "resultado": "En celular integrar en la conversación asistida. Elegir datos prellenados y revalidar el destino.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4C-Sugerencia",
+      "tweaks": {
+        "estado": "Destino cambiado"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C14 · Destino cambiado",
+      "texto": "Compará «Destino cambiado» con «Revisar sugerencia». En el hilo de Internos seleccioná los campos a compartir y revisá el mensaje. Un destino cambiado detiene la salida.",
+      "resultado": "En celular integrar en la conversación asistida. Elegir datos prellenados y revalidar el destino.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4C-Sugerencia",
+      "tweaks": {
+        "estado": "Ventana vencida"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C14 · Ventana vencida",
+      "texto": "Compará «Ventana vencida» con «Revisar sugerencia». En el hilo de Internos seleccioná los campos a compartir y revisá el mensaje. Un destino cambiado detiene la salida.",
+      "resultado": "En celular integrar en la conversación asistida. Elegir datos prellenados y revalidar el destino.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4C-Sugerencia",
+      "tweaks": {
+        "estado": "Formulario enviado"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C14 · Formulario enviado",
+      "texto": "Compará «Formulario enviado» con «Revisar sugerencia». En el hilo de Internos seleccioná los campos a compartir y revisá el mensaje. Un destino cambiado detiene la salida.",
+      "resultado": "En celular integrar en la conversación asistida. Elegir datos prellenados y revalidar el destino.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4C-Sugerencia",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C14 · Sin datos",
+      "texto": "Compará «Sin datos» con «Revisar sugerencia». En el hilo de Internos seleccioná los campos a compartir y revisá el mensaje. Un destino cambiado detiene la salida.",
+      "resultado": "En celular integrar en la conversación asistida. Elegir datos prellenados y revalidar el destino.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4C-Sugerencia",
+      "tweaks": {
+        "estado": "Versión nueva"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C14 · Versión nueva",
+      "texto": "Compará «Versión nueva» con «Revisar sugerencia». En el hilo de Internos seleccioná los campos a compartir y revisá el mensaje. Un destino cambiado detiene la salida.",
+      "resultado": "En celular integrar en la conversación asistida. Elegir datos prellenados y revalidar el destino.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4C-Audio",
+      "tweaks": {
+        "estado": "Audio recibido"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C15 · Audio recibido",
+      "texto": "Reproducí, pausá y pedí transcripción. Compará espera, texto, error, vencimiento y función deshabilitada.",
+      "resultado": "Incluir en el hilo móvil reproducción, espera y error de transcripción. No enviar el texto automáticamente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Nota de voz"
+    },
+    {
+      "tablero": "M-V4C-Audio",
+      "tweaks": {
+        "estado": "Reproduciendo"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C15 · Reproduciendo",
+      "texto": "Compará «Reproduciendo» con «Audio recibido». Revisá los controles de audio y revisá la transcripción en el hilo. No se envía ni se reutiliza como mensaje automáticamente.",
+      "resultado": "Incluir en el hilo móvil reproducción, espera y error de transcripción. No enviar el texto automáticamente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Nota de voz"
+    },
+    {
+      "tablero": "M-V4C-Audio",
+      "tweaks": {
+        "estado": "En pausa"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C15 · En pausa",
+      "texto": "Compará «En pausa» con «Audio recibido». Revisá los controles de audio y revisá la transcripción en el hilo. No se envía ni se reutiliza como mensaje automáticamente.",
+      "resultado": "Incluir en el hilo móvil reproducción, espera y error de transcripción. No enviar el texto automáticamente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Nota de voz"
+    },
+    {
+      "tablero": "M-V4C-Audio",
+      "tweaks": {
+        "estado": "Transcribiendo"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C15 · Transcribiendo",
+      "texto": "Compará «Transcribiendo» con «Audio recibido». Revisá los controles de audio y revisá la transcripción en el hilo. No se envía ni se reutiliza como mensaje automáticamente.",
+      "resultado": "Incluir en el hilo móvil reproducción, espera y error de transcripción. No enviar el texto automáticamente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Nota de voz"
+    },
+    {
+      "tablero": "M-V4C-Audio",
+      "tweaks": {
+        "estado": "Transcripción"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C15 · Transcripción",
+      "texto": "Compará «Transcripción» con «Audio recibido». Revisá los controles de audio y revisá la transcripción en el hilo. No se envía ni se reutiliza como mensaje automáticamente.",
+      "resultado": "Incluir en el hilo móvil reproducción, espera y error de transcripción. No enviar el texto automáticamente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Nota de voz"
+    },
+    {
+      "tablero": "M-V4C-Audio",
+      "tweaks": {
+        "estado": "No se pudo transcribir"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C15 · No se pudo transcribir",
+      "texto": "Compará «No se pudo transcribir» con «Audio recibido». Revisá los controles de audio y revisá la transcripción en el hilo. No se envía ni se reutiliza como mensaje automáticamente.",
+      "resultado": "Incluir en el hilo móvil reproducción, espera y error de transcripción. No enviar el texto automáticamente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Nota de voz"
+    },
+    {
+      "tablero": "M-V4C-Audio",
+      "tweaks": {
+        "estado": "Audio vencido"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C15 · Audio vencido",
+      "texto": "Compará «Audio vencido» con «Audio recibido». Revisá los controles de audio y revisá la transcripción en el hilo. No se envía ni se reutiliza como mensaje automáticamente.",
+      "resultado": "Incluir en el hilo móvil reproducción, espera y error de transcripción. No enviar el texto automáticamente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Nota de voz"
+    },
+    {
+      "tablero": "M-V4C-Audio",
+      "tweaks": {
+        "estado": "Transcripción desactivada"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C15 · Transcripción desactivada",
+      "texto": "Compará «Transcripción desactivada» con «Audio recibido». Revisá los controles de audio y revisá la transcripción en el hilo. No se envía ni se reutiliza como mensaje automáticamente.",
+      "resultado": "Incluir en el hilo móvil reproducción, espera y error de transcripción. No enviar el texto automáticamente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Nota de voz"
+    },
+    {
+      "tablero": "M-V4C-Audio",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C15 · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Audio recibido». Revisá los controles de audio y revisá la transcripción en el hilo. No se envía ni se reutiliza como mensaje automáticamente.",
+      "resultado": "Incluir en el hilo móvil reproducción, espera y error de transcripción. No enviar el texto automáticamente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Nota de voz"
+    },
+    {
+      "tablero": "M-V4C-Asistentes",
+      "tweaks": {
+        "estado": "Lista"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C16 · Lista",
+      "texto": "Abrí Delta Ventas, revisá el impacto, dá de baja y reactivá. La elección del equipo se revisa por separado. Contrastá con el principal.",
+      "resultado": "Comparar principal y secundarios, altas, edición, baja y reactivación. Mantener ámbito de la bandeja.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Asistentes"
+    },
+    {
+      "tablero": "M-V4C-Asistentes",
+      "tweaks": {
+        "estado": "Nuevo asistente"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C16 · Nuevo asistente",
+      "texto": "Compará «Nuevo asistente» con «Lista». Revisá perfil y equipos antes de desactivar un secundario. Sus equipos vuelven al principal y se descarta el turno en curso.",
+      "resultado": "Comparar principal y secundarios, altas, edición, baja y reactivación. Mantener ámbito de la bandeja.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Asistentes"
+    },
+    {
+      "tablero": "M-V4C-Asistentes",
+      "tweaks": {
+        "estado": "Editar perfil"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C16 · Editar perfil",
+      "texto": "Compará «Editar perfil» con «Lista». Revisá perfil y equipos antes de desactivar un secundario. Sus equipos vuelven al principal y se descarta el turno en curso.",
+      "resultado": "Comparar principal y secundarios, altas, edición, baja y reactivación. Mantener ámbito de la bandeja.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Asistentes"
+    },
+    {
+      "tablero": "M-V4C-Asistentes",
+      "tweaks": {
+        "estado": "Principal"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C16 · Principal",
+      "texto": "Compará «Principal» con «Lista». Revisá perfil y equipos antes de desactivar un secundario. Sus equipos vuelven al principal y se descarta el turno en curso.",
+      "resultado": "Comparar principal y secundarios, altas, edición, baja y reactivación. Mantener ámbito de la bandeja.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Asistentes"
+    },
+    {
+      "tablero": "M-V4C-Asistentes",
+      "tweaks": {
+        "estado": "Confirmar baja"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C16 · Confirmar baja",
+      "texto": "Compará «Confirmar baja» con «Lista». Revisá perfil y equipos antes de desactivar un secundario. Sus equipos vuelven al principal y se descarta el turno en curso.",
+      "resultado": "Comparar principal y secundarios, altas, edición, baja y reactivación. Mantener ámbito de la bandeja.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Asistentes"
+    },
+    {
+      "tablero": "M-V4C-Asistentes",
+      "tweaks": {
+        "estado": "Inactivo"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C16 · Inactivo",
+      "texto": "Compará «Inactivo» con «Lista». Revisá perfil y equipos antes de desactivar un secundario. Sus equipos vuelven al principal y se descarta el turno en curso.",
+      "resultado": "Comparar principal y secundarios, altas, edición, baja y reactivación. Mantener ámbito de la bandeja.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Asistentes"
+    },
+    {
+      "tablero": "M-V4C-Asistentes",
+      "tweaks": {
+        "estado": "Reactivar"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C16 · Reactivar",
+      "texto": "Compará «Reactivar» con «Lista». Revisá perfil y equipos antes de desactivar un secundario. Sus equipos vuelven al principal y se descarta el turno en curso.",
+      "resultado": "Comparar principal y secundarios, altas, edición, baja y reactivación. Mantener ámbito de la bandeja.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Asistentes"
+    },
+    {
+      "tablero": "M-V4C-Asistentes",
+      "tweaks": {
+        "estado": "Activo"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C16 · Activo",
+      "texto": "Compará «Activo» con «Lista». Revisá perfil y equipos antes de desactivar un secundario. Sus equipos vuelven al principal y se descarta el turno en curso.",
+      "resultado": "Comparar principal y secundarios, altas, edición, baja y reactivación. Mantener ámbito de la bandeja.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Asistentes"
+    },
+    {
+      "tablero": "M-V4C-Asistentes",
+      "tweaks": {
+        "estado": "Nombre repetido"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C16 · Nombre repetido",
+      "texto": "Compará «Nombre repetido» con «Lista». Revisá perfil y equipos antes de desactivar un secundario. Sus equipos vuelven al principal y se descarta el turno en curso.",
+      "resultado": "Comparar principal y secundarios, altas, edición, baja y reactivación. Mantener ámbito de la bandeja.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Asistentes"
+    },
+    {
+      "tablero": "M-V4C-Asistentes",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C16 · Sin coincidencias",
+      "texto": "Compará «Sin coincidencias» con «Lista». Revisá perfil y equipos antes de desactivar un secundario. Sus equipos vuelven al principal y se descarta el turno en curso.",
+      "resultado": "Comparar principal y secundarios, altas, edición, baja y reactivación. Mantener ámbito de la bandeja.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Asistentes"
+    },
+    {
+      "tablero": "M-V4C-Asistentes",
+      "tweaks": {
+        "estado": "Equipos afectados"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C16 · Equipos afectados",
+      "texto": "Compará «Equipos afectados» con «Lista». Revisá perfil y equipos antes de desactivar un secundario. Sus equipos vuelven al principal y se descarta el turno en curso.",
+      "resultado": "Comparar principal y secundarios, altas, edición, baja y reactivación. Mantener ámbito de la bandeja.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Asistentes"
+    },
+    {
+      "tablero": "M-V4C-Casos",
+      "tweaks": {
+        "estado": "Prioridad"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C17 · Prioridad",
+      "texto": "Intercambiá los primeros casos. Revisá el caso de documento y la derivación. Compará texto, botones, propuesta autorizada y regla general.",
+      "resultado": "Integrar en la ficha móvil del asistente. Diferenciar texto, documento y derivación a Soporte.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "M-V4C-Casos",
+      "tweaks": {
+        "estado": "Texto exacto"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C17 · Texto exacto",
+      "texto": "Compará «Texto exacto» con «Prioridad». Compará la prioridad y la salida por bandeja. Derivar no crea ni comparte un pedido de Soporte automáticamente.",
+      "resultado": "Integrar en la ficha móvil del asistente. Diferenciar texto, documento y derivación a Soporte.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "M-V4C-Casos",
+      "tweaks": {
+        "estado": "Documento"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C17 · Documento",
+      "texto": "Compará «Documento» con «Prioridad». Compará la prioridad y la salida por bandeja. Derivar no crea ni comparte un pedido de Soporte automáticamente.",
+      "resultado": "Integrar en la ficha móvil del asistente. Diferenciar texto, documento y derivación a Soporte.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "M-V4C-Casos",
+      "tweaks": {
+        "estado": "Derivar a Soporte"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C17 · Derivar a Soporte",
+      "texto": "Compará «Derivar a Soporte» con «Prioridad». Compará la prioridad y la salida por bandeja. Derivar no crea ni comparte un pedido de Soporte automáticamente.",
+      "resultado": "Integrar en la ficha móvil del asistente. Diferenciar texto, documento y derivación a Soporte.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "M-V4C-Casos",
+      "tweaks": {
+        "estado": "Sin destino"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C17 · Sin destino",
+      "texto": "Compará «Sin destino» con «Prioridad». Compará la prioridad y la salida por bandeja. Derivar no crea ni comparte un pedido de Soporte automáticamente.",
+      "resultado": "Integrar en la ficha móvil del asistente. Diferenciar texto, documento y derivación a Soporte.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "M-V4C-Casos",
+      "tweaks": {
+        "estado": "Falta conocimiento"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C17 · Falta conocimiento",
+      "texto": "Compará «Falta conocimiento» con «Prioridad». Compará la prioridad y la salida por bandeja. Derivar no crea ni comparte un pedido de Soporte automáticamente.",
+      "resultado": "Integrar en la ficha móvil del asistente. Diferenciar texto, documento y derivación a Soporte.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "M-V4C-Casos",
+      "tweaks": {
+        "estado": "Cambiar prioridad"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C17 · Cambiar prioridad",
+      "texto": "Compará «Cambiar prioridad» con «Prioridad». Compará la prioridad y la salida por bandeja. Derivar no crea ni comparte un pedido de Soporte automáticamente.",
+      "resultado": "Integrar en la ficha móvil del asistente. Diferenciar texto, documento y derivación a Soporte.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "M-V4C-Casos",
+      "tweaks": {
+        "estado": "Orden revisado"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C17 · Orden revisado",
+      "texto": "Compará «Orden revisado» con «Prioridad». Compará la prioridad y la salida por bandeja. Derivar no crea ni comparte un pedido de Soporte automáticamente.",
+      "resultado": "Integrar en la ficha móvil del asistente. Diferenciar texto, documento y derivación a Soporte.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "M-V4C-Casos",
+      "tweaks": {
+        "estado": "Caso inactivo"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C17 · Caso inactivo",
+      "texto": "Compará «Caso inactivo» con «Prioridad». Compará la prioridad y la salida por bandeja. Derivar no crea ni comparte un pedido de Soporte automáticamente.",
+      "resultado": "Integrar en la ficha móvil del asistente. Diferenciar texto, documento y derivación a Soporte.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "M-V4C-Casos",
+      "tweaks": {
+        "estado": "Formulario"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C17 · Formulario",
+      "texto": "Compará «Formulario» con «Prioridad». Compará la prioridad y la salida por bandeja. Derivar no crea ni comparte un pedido de Soporte automáticamente.",
+      "resultado": "Integrar en la ficha móvil del asistente. Diferenciar texto, documento y derivación a Soporte.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "M-V4C-Casos",
+      "tweaks": {
+        "estado": "Sin integración"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C17 · Sin integración",
+      "texto": "Compará «Sin integración» con «Prioridad». Compará la prioridad y la salida por bandeja. Derivar no crea ni comparte un pedido de Soporte automáticamente.",
+      "resultado": "Integrar en la ficha móvil del asistente. Diferenciar texto, documento y derivación a Soporte.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "M-V4C-Casos",
+      "tweaks": {
+        "estado": "Propuesta autorizada"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C17 · Propuesta autorizada",
+      "texto": "Compará «Propuesta autorizada» con «Prioridad». Compará la prioridad y la salida por bandeja. Derivar no crea ni comparte un pedido de Soporte automáticamente.",
+      "resultado": "Integrar en la ficha móvil del asistente. Diferenciar texto, documento y derivación a Soporte.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "M-V4C-Casos",
+      "tweaks": {
+        "estado": "Preguntar con botones"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C17 · Preguntar con botones",
+      "texto": "Compará «Preguntar con botones» con «Prioridad». Compará la prioridad y la salida por bandeja. Derivar no crea ni comparte un pedido de Soporte automáticamente.",
+      "resultado": "Integrar en la ficha móvil del asistente. Diferenciar texto, documento y derivación a Soporte.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "M-V4C-Casos",
+      "tweaks": {
+        "estado": "Caso general"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C17 · Caso general",
+      "texto": "Compará «Caso general» con «Prioridad». Compará la prioridad y la salida por bandeja. Derivar no crea ni comparte un pedido de Soporte automáticamente.",
+      "resultado": "Integrar en la ficha móvil del asistente. Diferenciar texto, documento y derivación a Soporte.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "M-V4C-Casos",
+      "tweaks": {
+        "estado": "Nuevo caso"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C17 · Nuevo caso",
+      "texto": "Compará «Nuevo caso» con «Prioridad». Compará la prioridad y la salida por bandeja. Derivar no crea ni comparte un pedido de Soporte automáticamente.",
+      "resultado": "Integrar en la ficha móvil del asistente. Diferenciar texto, documento y derivación a Soporte.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "M-V4C-Ensayo",
+      "tweaks": {
+        "estado": "Prueba de horario"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C18 · Prueba de horario",
+      "texto": "Probá horario, falta de información y pase a Soporte. Revisá la versión sin lectura de respuestas y el presupuesto agotado.",
+      "resultado": "Ensayo en la ficha de asistente sin enviar a contactos. Mostrar origen del caso, resultado y salida.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Probar conversación"
+    },
+    {
+      "tablero": "M-V4C-Ensayo",
+      "tweaks": {
+        "estado": "Consulta de entrega"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C18 · Consulta de entrega",
+      "texto": "Compará «Consulta de entrega» con «Prueba de horario». Simulá coincidencia y excepción. Revisá origen y motivo. El ensayo no entrega mensajes, registra preguntas ni crea pedidos.",
+      "resultado": "Ensayo en la ficha de asistente sin enviar a contactos. Mostrar origen del caso, resultado y salida.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Probar conversación"
+    },
+    {
+      "tablero": "M-V4C-Ensayo",
+      "tweaks": {
+        "estado": "Sin información"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C18 · Sin información",
+      "texto": "Compará «Sin información» con «Prueba de horario». Simulá coincidencia y excepción. Revisá origen y motivo. El ensayo no entrega mensajes, registra preguntas ni crea pedidos.",
+      "resultado": "Ensayo en la ficha de asistente sin enviar a contactos. Mostrar origen del caso, resultado y salida.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Probar conversación"
+    },
+    {
+      "tablero": "M-V4C-Ensayo",
+      "tweaks": {
+        "estado": "Documento"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C18 · Documento",
+      "texto": "Compará «Documento» con «Prueba de horario». Simulá coincidencia y excepción. Revisá origen y motivo. El ensayo no entrega mensajes, registra preguntas ni crea pedidos.",
+      "resultado": "Ensayo en la ficha de asistente sin enviar a contactos. Mostrar origen del caso, resultado y salida.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Probar conversación"
+    },
+    {
+      "tablero": "M-V4C-Ensayo",
+      "tweaks": {
+        "estado": "Pase a Soporte"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C18 · Pase a Soporte",
+      "texto": "Compará «Pase a Soporte» con «Prueba de horario». Simulá coincidencia y excepción. Revisá origen y motivo. El ensayo no entrega mensajes, registra preguntas ni crea pedidos.",
+      "resultado": "Ensayo en la ficha de asistente sin enviar a contactos. Mostrar origen del caso, resultado y salida.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Probar conversación"
+    },
+    {
+      "tablero": "M-V4C-Ensayo",
+      "tweaks": {
+        "estado": "Sin caso"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C18 · Sin caso",
+      "texto": "Compará «Sin caso» con «Prueba de horario». Simulá coincidencia y excepción. Revisá origen y motivo. El ensayo no entrega mensajes, registra preguntas ni crea pedidos.",
+      "resultado": "Ensayo en la ficha de asistente sin enviar a contactos. Mostrar origen del caso, resultado y salida.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Probar conversación"
+    },
+    {
+      "tablero": "M-V4C-Ensayo",
+      "tweaks": {
+        "estado": "Nueva prueba"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C18 · Nueva prueba",
+      "texto": "Compará «Nueva prueba» con «Prueba de horario». Simulá coincidencia y excepción. Revisá origen y motivo. El ensayo no entrega mensajes, registra preguntas ni crea pedidos.",
+      "resultado": "Ensayo en la ficha de asistente sin enviar a contactos. Mostrar origen del caso, resultado y salida.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Probar conversación"
+    },
+    {
+      "tablero": "M-V4C-Ensayo",
+      "tweaks": {
+        "estado": "Salir"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C18 · Salir",
+      "texto": "Compará «Salir» con «Prueba de horario». Simulá coincidencia y excepción. Revisá origen y motivo. El ensayo no entrega mensajes, registra preguntas ni crea pedidos.",
+      "resultado": "Ensayo en la ficha de asistente sin enviar a contactos. Mostrar origen del caso, resultado y salida.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Probar conversación"
+    },
+    {
+      "tablero": "M-V4C-Ensayo",
+      "tweaks": {
+        "estado": "Falta mensaje"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C18 · Falta mensaje",
+      "texto": "Compará «Falta mensaje» con «Prueba de horario». Simulá coincidencia y excepción. Revisá origen y motivo. El ensayo no entrega mensajes, registra preguntas ni crea pedidos.",
+      "resultado": "Ensayo en la ficha de asistente sin enviar a contactos. Mostrar origen del caso, resultado y salida.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Probar conversación"
+    },
+    {
+      "tablero": "M-V4C-Ensayo",
+      "tweaks": {
+        "estado": "Límite del ensayo"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C18 · Límite del ensayo",
+      "texto": "Compará «Límite del ensayo» con «Prueba de horario». Simulá coincidencia y excepción. Revisá origen y motivo. El ensayo no entrega mensajes, registra preguntas ni crea pedidos.",
+      "resultado": "Ensayo en la ficha de asistente sin enviar a contactos. Mostrar origen del caso, resultado y salida.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Probar conversación"
+    },
+    {
+      "tablero": "M-V4C-Ensayo",
+      "tweaks": {
+        "estado": "Sin lectura de respuestas"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C18 · Sin lectura de respuestas",
+      "texto": "Compará «Sin lectura de respuestas» con «Prueba de horario». Simulá coincidencia y excepción. Revisá origen y motivo. El ensayo no entrega mensajes, registra preguntas ni crea pedidos.",
+      "resultado": "Ensayo en la ficha de asistente sin enviar a contactos. Mostrar origen del caso, resultado y salida.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Probar conversación"
+    },
+    {
+      "tablero": "M-V4C-Ensayo",
+      "tweaks": {
+        "estado": "Forma de prueba"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C18 · Forma de prueba",
+      "texto": "Compará «Forma de prueba» con «Prueba de horario». Simulá coincidencia y excepción. Revisá origen y motivo. El ensayo no entrega mensajes, registra preguntas ni crea pedidos.",
+      "resultado": "Ensayo en la ficha de asistente sin enviar a contactos. Mostrar origen del caso, resultado y salida.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Probar conversación"
+    },
+    {
+      "tablero": "M-V4C-Conocimiento",
+      "tweaks": {
+        "estado": "Topes efectivos"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C19 · Topes efectivos",
+      "texto": "Desde Conocimiento revisá la fuente. Probá confirmar sin marcar y después de marcar. Contrastá una edición simultánea y una oferta rechazada.",
+      "resultado": "Contrastar topes efectivos y conocimiento confirmado en la ficha móvil. No confundirlos con los límites globales.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Límites y conocimiento"
+    },
+    {
+      "tablero": "M-V4C-Conocimiento",
+      "tweaks": {
+        "estado": "Conocimiento"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C19 · Conocimiento",
+      "texto": "Compará «Conocimiento» con «Topes efectivos». Revisá la fuente antes de confirmar. Separá los límites del agente de los máximos de Plataforma y la cuota general.",
+      "resultado": "Contrastar topes efectivos y conocimiento confirmado en la ficha móvil. No confundirlos con los límites globales.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Límites y conocimiento"
+    },
+    {
+      "tablero": "M-V4C-Conocimiento",
+      "tweaks": {
+        "estado": "Editar fuente"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C19 · Editar fuente",
+      "texto": "Compará «Editar fuente» con «Topes efectivos». Revisá la fuente antes de confirmar. Separá los límites del agente de los máximos de Plataforma y la cuota general.",
+      "resultado": "Contrastar topes efectivos y conocimiento confirmado en la ficha móvil. No confundirlos con los límites globales.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Límites y conocimiento"
+    },
+    {
+      "tablero": "M-V4C-Conocimiento",
+      "tweaks": {
+        "estado": "Confirmar revisión"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C19 · Confirmar revisión",
+      "texto": "Compará «Confirmar revisión» con «Topes efectivos». Revisá la fuente antes de confirmar. Separá los límites del agente de los máximos de Plataforma y la cuota general.",
+      "resultado": "Contrastar topes efectivos y conocimiento confirmado en la ficha móvil. No confundirlos con los límites globales.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Límites y conocimiento"
+    },
+    {
+      "tablero": "M-V4C-Conocimiento",
+      "tweaks": {
+        "estado": "Confirmado"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C19 · Confirmado",
+      "texto": "Compará «Confirmado» con «Topes efectivos». Revisá la fuente antes de confirmar. Separá los límites del agente de los máximos de Plataforma y la cuota general.",
+      "resultado": "Contrastar topes efectivos y conocimiento confirmado en la ficha móvil. No confundirlos con los límites globales.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Límites y conocimiento"
+    },
+    {
+      "tablero": "M-V4C-Conocimiento",
+      "tweaks": {
+        "estado": "Tope excedido"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C19 · Tope excedido",
+      "texto": "Compará «Tope excedido» con «Topes efectivos». Revisá la fuente antes de confirmar. Separá los límites del agente de los máximos de Plataforma y la cuota general.",
+      "resultado": "Contrastar topes efectivos y conocimiento confirmado en la ficha móvil. No confundirlos con los límites globales.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Límites y conocimiento"
+    },
+    {
+      "tablero": "M-V4C-Conocimiento",
+      "tweaks": {
+        "estado": "Sin conocimiento"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C19 · Sin conocimiento",
+      "texto": "Compará «Sin conocimiento» con «Topes efectivos». Revisá la fuente antes de confirmar. Separá los límites del agente de los máximos de Plataforma y la cuota general.",
+      "resultado": "Contrastar topes efectivos y conocimiento confirmado en la ficha móvil. No confundirlos con los límites globales.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Límites y conocimiento"
+    },
+    {
+      "tablero": "M-V4C-Conocimiento",
+      "tweaks": {
+        "estado": "Acciones permitidas"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C19 · Acciones permitidas",
+      "texto": "Compará «Acciones permitidas» con «Topes efectivos». Revisá la fuente antes de confirmar. Separá los límites del agente de los máximos de Plataforma y la cuota general.",
+      "resultado": "Contrastar topes efectivos y conocimiento confirmado en la ficha móvil. No confundirlos con los límites globales.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Límites y conocimiento"
+    },
+    {
+      "tablero": "M-V4C-Conocimiento",
+      "tweaks": {
+        "estado": "Cambió la fuente"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C19 · Cambió la fuente",
+      "texto": "Compará «Cambió la fuente» con «Topes efectivos». Revisá la fuente antes de confirmar. Separá los límites del agente de los máximos de Plataforma y la cuota general.",
+      "resultado": "Contrastar topes efectivos y conocimiento confirmado en la ficha móvil. No confundirlos con los límites globales.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Límites y conocimiento"
+    },
+    {
+      "tablero": "M-V4C-Conocimiento",
+      "tweaks": {
+        "estado": "Oferta rechazada"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C19 · Oferta rechazada",
+      "texto": "Compará «Oferta rechazada» con «Topes efectivos». Revisá la fuente antes de confirmar. Separá los límites del agente de los máximos de Plataforma y la cuota general.",
+      "resultado": "Contrastar topes efectivos y conocimiento confirmado en la ficha móvil. No confundirlos con los límites globales.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Límites y conocimiento"
+    },
+    {
+      "tablero": "M-V4C-Conocimiento",
+      "tweaks": {
+        "estado": "Exclusiones y promesas"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C19 · Exclusiones y promesas",
+      "texto": "Compará «Exclusiones y promesas» con «Topes efectivos». Revisá la fuente antes de confirmar. Separá los límites del agente de los máximos de Plataforma y la cuota general.",
+      "resultado": "Contrastar topes efectivos y conocimiento confirmado en la ficha móvil. No confundirlos con los límites globales.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Límites y conocimiento"
+    },
+    {
+      "tablero": "M-V4C-Conocimiento",
+      "tweaks": {
+        "estado": "Extensión máxima"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C19 · Extensión máxima",
+      "texto": "Compará «Extensión máxima» con «Topes efectivos». Revisá la fuente antes de confirmar. Separá los límites del agente de los máximos de Plataforma y la cuota general.",
+      "resultado": "Contrastar topes efectivos y conocimiento confirmado en la ficha móvil. No confundirlos con los límites globales.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Límites y conocimiento"
+    },
+    {
+      "tablero": "M-V4C-Modo",
+      "tweaks": {
+        "estado": "Atención automática"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C20 · Atención automática",
+      "texto": "Entrá a Manual y a sus sugerencias. Compará el retorno al resolver, por inactividad y nunca. Revisá chats fijados y módulo ausente.",
+      "resultado": "Distinguir intervención manual, sugerencia y atención automática. Verificar disponibilidad del módulo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Modo de atención"
+    },
+    {
+      "tablero": "M-V4C-Modo",
+      "tweaks": {
+        "estado": "Manual"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C20 · Manual",
+      "texto": "Compará «Manual» con «Atención automática». Elegí el modo inicial por bandeja. Probá la regla de retorno con un hilo fijado. Una toma humana invalida el turno pendiente.",
+      "resultado": "Distinguir intervención manual, sugerencia y atención automática. Verificar disponibilidad del módulo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Modo de atención"
+    },
+    {
+      "tablero": "M-V4C-Modo",
+      "tweaks": {
+        "estado": "Sugerencias"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C20 · Sugerencias",
+      "texto": "Compará «Sugerencias» con «Atención automática». Elegí el modo inicial por bandeja. Probá la regla de retorno con un hilo fijado. Una toma humana invalida el turno pendiente.",
+      "resultado": "Distinguir intervención manual, sugerencia y atención automática. Verificar disponibilidad del módulo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Modo de atención"
+    },
+    {
+      "tablero": "M-V4C-Modo",
+      "tweaks": {
+        "estado": "Retorno por inactividad"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C20 · Retorno por inactividad",
+      "texto": "Compará «Retorno por inactividad» con «Atención automática». Elegí el modo inicial por bandeja. Probá la regla de retorno con un hilo fijado. Una toma humana invalida el turno pendiente.",
+      "resultado": "Distinguir intervención manual, sugerencia y atención automática. Verificar disponibilidad del módulo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Modo de atención"
+    },
+    {
+      "tablero": "M-V4C-Modo",
+      "tweaks": {
+        "estado": "Fuera de rango"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C20 · Fuera de rango",
+      "texto": "Compará «Fuera de rango» con «Atención automática». Elegí el modo inicial por bandeja. Probá la regla de retorno con un hilo fijado. Una toma humana invalida el turno pendiente.",
+      "resultado": "Distinguir intervención manual, sugerencia y atención automática. Verificar disponibilidad del módulo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Modo de atención"
+    },
+    {
+      "tablero": "M-V4C-Modo",
+      "tweaks": {
+        "estado": "Chat fijado"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C20 · Chat fijado",
+      "texto": "Compará «Chat fijado» con «Atención automática». Elegí el modo inicial por bandeja. Probá la regla de retorno con un hilo fijado. Una toma humana invalida el turno pendiente.",
+      "resultado": "Distinguir intervención manual, sugerencia y atención automática. Verificar disponibilidad del módulo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Modo de atención"
+    },
+    {
+      "tablero": "M-V4C-Modo",
+      "tweaks": {
+        "estado": "Sin Asistente"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C20 · Sin Asistente",
+      "texto": "Compará «Sin Asistente» con «Atención automática». Elegí el modo inicial por bandeja. Probá la regla de retorno con un hilo fijado. Una toma humana invalida el turno pendiente.",
+      "resultado": "Distinguir intervención manual, sugerencia y atención automática. Verificar disponibilidad del módulo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Modo de atención"
+    },
+    {
+      "tablero": "M-V4C-Modo",
+      "tweaks": {
+        "estado": "Cambios guardados"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C20 · Cambios guardados",
+      "texto": "Compará «Cambios guardados» con «Atención automática». Elegí el modo inicial por bandeja. Probá la regla de retorno con un hilo fijado. Una toma humana invalida el turno pendiente.",
+      "resultado": "Distinguir intervención manual, sugerencia y atención automática. Verificar disponibilidad del módulo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Modo de atención"
+    },
+    {
+      "tablero": "M-V4C-Modo",
+      "tweaks": {
+        "estado": "Internos"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C20 · Internos",
+      "texto": "Compará «Internos» con «Atención automática». Elegí el modo inicial por bandeja. Probá la regla de retorno con un hilo fijado. Una toma humana invalida el turno pendiente.",
+      "resultado": "Distinguir intervención manual, sugerencia y atención automática. Verificar disponibilidad del módulo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Modo de atención"
+    },
+    {
+      "tablero": "M-V4C-Modo",
+      "tweaks": {
+        "estado": "Sin retorno"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C20 · Sin retorno",
+      "texto": "Compará «Sin retorno» con «Atención automática». Elegí el modo inicial por bandeja. Probá la regla de retorno con un hilo fijado. Una toma humana invalida el turno pendiente.",
+      "resultado": "Distinguir intervención manual, sugerencia y atención automática. Verificar disponibilidad del módulo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Modo de atención"
+    },
+    {
+      "tablero": "M-V4C-Modo",
+      "tweaks": {
+        "estado": "Al resolver"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C20 · Al resolver",
+      "texto": "Compará «Al resolver» con «Atención automática». Elegí el modo inicial por bandeja. Probá la regla de retorno con un hilo fijado. Una toma humana invalida el turno pendiente.",
+      "resultado": "Distinguir intervención manual, sugerencia y atención automática. Verificar disponibilidad del módulo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Modo de atención"
+    },
+    {
+      "tablero": "M-V4C-Preguntas",
+      "tweaks": {
+        "estado": "Por tema"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C21 · Por tema",
+      "texto": "Filtrá por pendientes. Abrí Envíos al interior, revisá el origen agregado y volvé al tema. Descartá y compará Reabierta.",
+      "resultado": "Filtrar pendientes, abrir origen autorizado y volver. La revisión no amplía conocimiento automáticamente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Preguntas sin respuesta"
+    },
+    {
+      "tablero": "M-V4C-Preguntas",
+      "tweaks": {
+        "estado": "Pendientes"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C21 · Pendientes",
+      "texto": "Compará «Pendientes» con «Por tema». Filtrá temas agregados y volvé desde el detalle sin exponer el mensaje ni la persona. Revisar un tema no edita el conocimiento.",
+      "resultado": "Filtrar pendientes, abrir origen autorizado y volver. La revisión no amplía conocimiento automáticamente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Preguntas sin respuesta"
+    },
+    {
+      "tablero": "M-V4C-Preguntas",
+      "tweaks": {
+        "estado": "Ver tema"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C21 · Ver tema",
+      "texto": "Compará «Ver tema» con «Por tema». Filtrá temas agregados y volvé desde el detalle sin exponer el mensaje ni la persona. Revisar un tema no edita el conocimiento.",
+      "resultado": "Filtrar pendientes, abrir origen autorizado y volver. La revisión no amplía conocimiento automáticamente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Preguntas sin respuesta"
+    },
+    {
+      "tablero": "M-V4C-Preguntas",
+      "tweaks": {
+        "estado": "Origen permitido"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C21 · Origen permitido",
+      "texto": "Compará «Origen permitido» con «Por tema». Filtrá temas agregados y volvé desde el detalle sin exponer el mensaje ni la persona. Revisar un tema no edita el conocimiento.",
+      "resultado": "Filtrar pendientes, abrir origen autorizado y volver. La revisión no amplía conocimiento automáticamente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Preguntas sin respuesta"
+    },
+    {
+      "tablero": "M-V4C-Preguntas",
+      "tweaks": {
+        "estado": "Marcar revisada"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C21 · Marcar revisada",
+      "texto": "Compará «Marcar revisada» con «Por tema». Filtrá temas agregados y volvé desde el detalle sin exponer el mensaje ni la persona. Revisar un tema no edita el conocimiento.",
+      "resultado": "Filtrar pendientes, abrir origen autorizado y volver. La revisión no amplía conocimiento automáticamente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Preguntas sin respuesta"
+    },
+    {
+      "tablero": "M-V4C-Preguntas",
+      "tweaks": {
+        "estado": "Revisada"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C21 · Revisada",
+      "texto": "Compará «Revisada» con «Por tema». Filtrá temas agregados y volvé desde el detalle sin exponer el mensaje ni la persona. Revisar un tema no edita el conocimiento.",
+      "resultado": "Filtrar pendientes, abrir origen autorizado y volver. La revisión no amplía conocimiento automáticamente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Preguntas sin respuesta"
+    },
+    {
+      "tablero": "M-V4C-Preguntas",
+      "tweaks": {
+        "estado": "Descartar"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C21 · Descartar",
+      "texto": "Compará «Descartar» con «Por tema». Filtrá temas agregados y volvé desde el detalle sin exponer el mensaje ni la persona. Revisar un tema no edita el conocimiento.",
+      "resultado": "Filtrar pendientes, abrir origen autorizado y volver. La revisión no amplía conocimiento automáticamente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Preguntas sin respuesta"
+    },
+    {
+      "tablero": "M-V4C-Preguntas",
+      "tweaks": {
+        "estado": "Descartada"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C21 · Descartada",
+      "texto": "Compará «Descartada» con «Por tema». Filtrá temas agregados y volvé desde el detalle sin exponer el mensaje ni la persona. Revisar un tema no edita el conocimiento.",
+      "resultado": "Filtrar pendientes, abrir origen autorizado y volver. La revisión no amplía conocimiento automáticamente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Preguntas sin respuesta"
+    },
+    {
+      "tablero": "M-V4C-Preguntas",
+      "tweaks": {
+        "estado": "Reabierta"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C21 · Reabierta",
+      "texto": "Compará «Reabierta» con «Por tema». Filtrá temas agregados y volvé desde el detalle sin exponer el mensaje ni la persona. Revisar un tema no edita el conocimiento.",
+      "resultado": "Filtrar pendientes, abrir origen autorizado y volver. La revisión no amplía conocimiento automáticamente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Preguntas sin respuesta"
+    },
+    {
+      "tablero": "M-V4C-Preguntas",
+      "tweaks": {
+        "estado": "Sin acceso al origen"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C21 · Sin acceso al origen",
+      "texto": "Compará «Sin acceso al origen» con «Por tema». Filtrá temas agregados y volvé desde el detalle sin exponer el mensaje ni la persona. Revisar un tema no edita el conocimiento.",
+      "resultado": "Filtrar pendientes, abrir origen autorizado y volver. La revisión no amplía conocimiento automáticamente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Preguntas sin respuesta"
+    },
+    {
+      "tablero": "M-V4C-Preguntas",
+      "tweaks": {
+        "estado": "Sin pendientes"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C21 · Sin pendientes",
+      "texto": "Compará «Sin pendientes» con «Por tema». Filtrá temas agregados y volvé desde el detalle sin exponer el mensaje ni la persona. Revisar un tema no edita el conocimiento.",
+      "resultado": "Filtrar pendientes, abrir origen autorizado y volver. La revisión no amplía conocimiento automáticamente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Preguntas sin respuesta"
+    },
+    {
+      "tablero": "M-V4C-Autor",
+      "tweaks": {
+        "estado": "Conversación"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C22 · Conversación",
+      "texto": "Compará bot, caso exacto y operador. Pasá a Soporte y revisá el próximo responsable. Contrastá el acceso desde Soporte con una revocación.",
+      "resultado": "En Clientes distinguir operador, caso y asistente del equipo. Comprobar continuidad al reasignar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Clientes · Atención en Clientes"
+    },
+    {
+      "tablero": "M-V4C-Autor",
+      "tweaks": {
+        "estado": "Por qué respondió"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C22 · Por qué respondió",
+      "texto": "Compará «Por qué respondió» con «Conversación». Diferenciá menú, caso, asistente y persona. Al cambiar de equipo el siguiente turno usa el destino y conserva el historial.",
+      "resultado": "En Clientes distinguir operador, caso y asistente del equipo. Comprobar continuidad al reasignar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Clientes · Atención en Clientes"
+    },
+    {
+      "tablero": "M-V4C-Autor",
+      "tweaks": {
+        "estado": "Menú del bot"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C22 · Menú del bot",
+      "texto": "Compará «Menú del bot» con «Conversación». Diferenciá menú, caso, asistente y persona. Al cambiar de equipo el siguiente turno usa el destino y conserva el historial.",
+      "resultado": "En Clientes distinguir operador, caso y asistente del equipo. Comprobar continuidad al reasignar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Clientes · Atención en Clientes"
+    },
+    {
+      "tablero": "M-V4C-Autor",
+      "tweaks": {
+        "estado": "Tomar manualmente"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C22 · Tomar manualmente",
+      "texto": "Compará «Tomar manualmente» con «Conversación». Diferenciá menú, caso, asistente y persona. Al cambiar de equipo el siguiente turno usa el destino y conserva el historial.",
+      "resultado": "En Clientes distinguir operador, caso y asistente del equipo. Comprobar continuidad al reasignar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Clientes · Atención en Clientes"
+    },
+    {
+      "tablero": "M-V4C-Autor",
+      "tweaks": {
+        "estado": "Pasar de equipo"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C22 · Pasar de equipo",
+      "texto": "Compará «Pasar de equipo» con «Conversación». Diferenciá menú, caso, asistente y persona. Al cambiar de equipo el siguiente turno usa el destino y conserva el historial.",
+      "resultado": "En Clientes distinguir operador, caso y asistente del equipo. Comprobar continuidad al reasignar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Clientes · Atención en Clientes"
+    },
+    {
+      "tablero": "M-V4C-Autor",
+      "tweaks": {
+        "estado": "Asignada a Soporte"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C22 · Asignada a Soporte",
+      "texto": "Compará «Asignada a Soporte» con «Conversación». Diferenciá menú, caso, asistente y persona. Al cambiar de equipo el siguiente turno usa el destino y conserva el historial.",
+      "resultado": "En Clientes distinguir operador, caso y asistente del equipo. Comprobar continuidad al reasignar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Clientes · Atención en Clientes"
+    },
+    {
+      "tablero": "M-V4C-Autor",
+      "tweaks": {
+        "estado": "Caso exacto"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C22 · Caso exacto",
+      "texto": "Compará «Caso exacto» con «Conversación». Diferenciá menú, caso, asistente y persona. Al cambiar de equipo el siguiente turno usa el destino y conserva el historial.",
+      "resultado": "En Clientes distinguir operador, caso y asistente del equipo. Comprobar continuidad al reasignar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Clientes · Atención en Clientes"
+    },
+    {
+      "tablero": "M-V4C-Autor",
+      "tweaks": {
+        "estado": "Sin acceso"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C22 · Sin acceso",
+      "texto": "Compará «Sin acceso» con «Conversación». Diferenciá menú, caso, asistente y persona. Al cambiar de equipo el siguiente turno usa el destino y conserva el historial.",
+      "resultado": "En Clientes distinguir operador, caso y asistente del equipo. Comprobar continuidad al reasignar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Clientes · Atención en Clientes"
+    },
+    {
+      "tablero": "M-V4C-Autor",
+      "tweaks": {
+        "estado": "Turno descartado"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C22 · Turno descartado",
+      "texto": "Compará «Turno descartado» con «Conversación». Diferenciá menú, caso, asistente y persona. Al cambiar de equipo el siguiente turno usa el destino y conserva el historial.",
+      "resultado": "En Clientes distinguir operador, caso y asistente del equipo. Comprobar continuidad al reasignar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Clientes · Atención en Clientes"
+    },
+    {
+      "tablero": "M-V4C-Autor",
+      "tweaks": {
+        "estado": "Respuesta del operador"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C22 · Respuesta del operador",
+      "texto": "Compará «Respuesta del operador» con «Conversación». Diferenciá menú, caso, asistente y persona. Al cambiar de equipo el siguiente turno usa el destino y conserva el historial.",
+      "resultado": "En Clientes distinguir operador, caso y asistente del equipo. Comprobar continuidad al reasignar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Clientes · Atención en Clientes"
+    },
+    {
+      "tablero": "M-V4C-Autor",
+      "tweaks": {
+        "estado": "Desde Soporte"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C22 · Desde Soporte",
+      "texto": "Compará «Desde Soporte» con «Conversación». Diferenciá menú, caso, asistente y persona. Al cambiar de equipo el siguiente turno usa el destino y conserva el historial.",
+      "resultado": "En Clientes distinguir operador, caso y asistente del equipo. Comprobar continuidad al reasignar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Clientes · Atención en Clientes"
+    },
+    {
+      "tablero": "M-V4C-Equipo",
+      "tweaks": {
+        "estado": "Editar equipo"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C23 · Editar equipo",
+      "texto": "Cambiá al principal, revisá la asignación y confirmá. Contrastá baja del secundario, otra bandeja y aviso por demora.",
+      "resultado": "Ver alternativa y vigencia. Impedir una asignación incompatible o revocada.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Equipo de Ventas"
+    },
+    {
+      "tablero": "M-V4C-Equipo",
+      "tweaks": {
+        "estado": "Elegir asistente"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C23 · Elegir asistente",
+      "texto": "Compará «Elegir asistente» con «Editar equipo». Compará el secundario con el principal y revisá la vigencia al guardar. El aviso de espera no asigna el chat.",
+      "resultado": "Ver alternativa y vigencia. Impedir una asignación incompatible o revocada.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Equipo de Ventas"
+    },
+    {
+      "tablero": "M-V4C-Equipo",
+      "tweaks": {
+        "estado": "Principal"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C23 · Principal",
+      "texto": "Compará «Principal» con «Editar equipo». Compará el secundario con el principal y revisá la vigencia al guardar. El aviso de espera no asigna el chat.",
+      "resultado": "Ver alternativa y vigencia. Impedir una asignación incompatible o revocada.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Equipo de Ventas"
+    },
+    {
+      "tablero": "M-V4C-Equipo",
+      "tweaks": {
+        "estado": "Asistente inactivo"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C23 · Asistente inactivo",
+      "texto": "Compará «Asistente inactivo» con «Editar equipo». Compará el secundario con el principal y revisá la vigencia al guardar. El aviso de espera no asigna el chat.",
+      "resultado": "Ver alternativa y vigencia. Impedir una asignación incompatible o revocada.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Equipo de Ventas"
+    },
+    {
+      "tablero": "M-V4C-Equipo",
+      "tweaks": {
+        "estado": "Bandeja incompatible"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C23 · Bandeja incompatible",
+      "texto": "Compará «Bandeja incompatible» con «Editar equipo». Compará el secundario con el principal y revisá la vigencia al guardar. El aviso de espera no asigna el chat.",
+      "resultado": "Ver alternativa y vigencia. Impedir una asignación incompatible o revocada.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Equipo de Ventas"
+    },
+    {
+      "tablero": "M-V4C-Equipo",
+      "tweaks": {
+        "estado": "Confirmar asignación"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C23 · Confirmar asignación",
+      "texto": "Compará «Confirmar asignación» con «Editar equipo». Compará el secundario con el principal y revisá la vigencia al guardar. El aviso de espera no asigna el chat.",
+      "resultado": "Ver alternativa y vigencia. Impedir una asignación incompatible o revocada.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Equipo de Ventas"
+    },
+    {
+      "tablero": "M-V4C-Equipo",
+      "tweaks": {
+        "estado": "Guardado"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C23 · Guardado",
+      "texto": "Compará «Guardado» con «Editar equipo». Compará el secundario con el principal y revisá la vigencia al guardar. El aviso de espera no asigna el chat.",
+      "resultado": "Ver alternativa y vigencia. Impedir una asignación incompatible o revocada.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Equipo de Ventas"
+    },
+    {
+      "tablero": "M-V4C-Equipo",
+      "tweaks": {
+        "estado": "Asignación revocada"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C23 · Asignación revocada",
+      "texto": "Compará «Asignación revocada» con «Editar equipo». Compará el secundario con el principal y revisá la vigencia al guardar. El aviso de espera no asigna el chat.",
+      "resultado": "Ver alternativa y vigencia. Impedir una asignación incompatible o revocada.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Equipo de Ventas"
+    },
+    {
+      "tablero": "M-V4C-Equipo",
+      "tweaks": {
+        "estado": "Sin integrantes"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C23 · Sin integrantes",
+      "texto": "Compará «Sin integrantes» con «Editar equipo». Compará el secundario con el principal y revisá la vigencia al guardar. El aviso de espera no asigna el chat.",
+      "resultado": "Ver alternativa y vigencia. Impedir una asignación incompatible o revocada.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Equipo de Ventas"
+    },
+    {
+      "tablero": "M-V4C-Equipo",
+      "tweaks": {
+        "estado": "Aviso al equipo"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C23 · Aviso al equipo",
+      "texto": "Compará «Aviso al equipo» con «Editar equipo». Compará el secundario con el principal y revisá la vigencia al guardar. El aviso de espera no asigna el chat.",
+      "resultado": "Ver alternativa y vigencia. Impedir una asignación incompatible o revocada.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Asistente · Equipo de Ventas"
+    },
+    {
+      "tablero": "M-V4C-Documento",
+      "tweaks": {
+        "estado": "Comprobante entrante"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C24 · Comprobante entrante",
+      "texto": "Desde el chat abrí Documentos y revisá el dato dudoso. Contrastá duplicado, archivo vencido, lectura deshabilitada y falta de acceso.",
+      "resultado": "Relacionar el chat con la bandeja de documentos. Revalidar el archivo antes de mostrarlo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Documento recibido"
+    },
+    {
+      "tablero": "M-V4C-Documento",
+      "tweaks": {
+        "estado": "Revisar archivo"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C24 · Revisar archivo",
+      "texto": "Compará «Revisar archivo» con «Comprobante entrante». Verificá permisos al pasar de Internos a Documentos. Diferenciá archivo, propuesta y respuesta confirmada. No vuelvas a cargar un duplicado.",
+      "resultado": "Relacionar el chat con la bandeja de documentos. Revalidar el archivo antes de mostrarlo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Documento recibido"
+    },
+    {
+      "tablero": "M-V4C-Documento",
+      "tweaks": {
+        "estado": "Bandeja de documentos"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C24 · Bandeja de documentos",
+      "texto": "Compará «Bandeja de documentos» con «Comprobante entrante». Verificá permisos al pasar de Internos a Documentos. Diferenciá archivo, propuesta y respuesta confirmada. No vuelvas a cargar un duplicado.",
+      "resultado": "Relacionar el chat con la bandeja de documentos. Revalidar el archivo antes de mostrarlo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Documento recibido"
+    },
+    {
+      "tablero": "M-V4C-Documento",
+      "tweaks": {
+        "estado": "Leyendo"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C24 · Leyendo",
+      "texto": "Compará «Leyendo» con «Comprobante entrante». Verificá permisos al pasar de Internos a Documentos. Diferenciá archivo, propuesta y respuesta confirmada. No vuelvas a cargar un duplicado.",
+      "resultado": "Relacionar el chat con la bandeja de documentos. Revalidar el archivo antes de mostrarlo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Documento recibido"
+    },
+    {
+      "tablero": "M-V4C-Documento",
+      "tweaks": {
+        "estado": "Dato dudoso"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C24 · Dato dudoso",
+      "texto": "Compará «Dato dudoso» con «Comprobante entrante». Verificá permisos al pasar de Internos a Documentos. Diferenciá archivo, propuesta y respuesta confirmada. No vuelvas a cargar un duplicado.",
+      "resultado": "Relacionar el chat con la bandeja de documentos. Revalidar el archivo antes de mostrarlo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Documento recibido"
+    },
+    {
+      "tablero": "M-V4C-Documento",
+      "tweaks": {
+        "estado": "Ya recibido"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C24 · Ya recibido",
+      "texto": "Compará «Ya recibido» con «Comprobante entrante». Verificá permisos al pasar de Internos a Documentos. Diferenciá archivo, propuesta y respuesta confirmada. No vuelvas a cargar un duplicado.",
+      "resultado": "Relacionar el chat con la bandeja de documentos. Revalidar el archivo antes de mostrarlo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Documento recibido"
+    },
+    {
+      "tablero": "M-V4C-Documento",
+      "tweaks": {
+        "estado": "Sin acceso al archivo"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C24 · Sin acceso al archivo",
+      "texto": "Compará «Sin acceso al archivo» con «Comprobante entrante». Verificá permisos al pasar de Internos a Documentos. Diferenciá archivo, propuesta y respuesta confirmada. No vuelvas a cargar un duplicado.",
+      "resultado": "Relacionar el chat con la bandeja de documentos. Revalidar el archivo antes de mostrarlo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Documento recibido"
+    },
+    {
+      "tablero": "M-V4C-Documento",
+      "tweaks": {
+        "estado": "Archivo vencido"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C24 · Archivo vencido",
+      "texto": "Compará «Archivo vencido» con «Comprobante entrante». Verificá permisos al pasar de Internos a Documentos. Diferenciá archivo, propuesta y respuesta confirmada. No vuelvas a cargar un duplicado.",
+      "resultado": "Relacionar el chat con la bandeja de documentos. Revalidar el archivo antes de mostrarlo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Documento recibido"
+    },
+    {
+      "tablero": "M-V4C-Documento",
+      "tweaks": {
+        "estado": "No se pudo leer"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C24 · No se pudo leer",
+      "texto": "Compará «No se pudo leer» con «Comprobante entrante». Verificá permisos al pasar de Internos a Documentos. Diferenciá archivo, propuesta y respuesta confirmada. No vuelvas a cargar un duplicado.",
+      "resultado": "Relacionar el chat con la bandeja de documentos. Revalidar el archivo antes de mostrarlo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Documento recibido"
+    },
+    {
+      "tablero": "M-V4C-Documento",
+      "tweaks": {
+        "estado": "Propuesta de formulario"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C24 · Propuesta de formulario",
+      "texto": "Compará «Propuesta de formulario» con «Comprobante entrante». Verificá permisos al pasar de Internos a Documentos. Diferenciá archivo, propuesta y respuesta confirmada. No vuelvas a cargar un duplicado.",
+      "resultado": "Relacionar el chat con la bandeja de documentos. Revalidar el archivo antes de mostrarlo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Documento recibido"
+    },
+    {
+      "tablero": "M-V4C-Documento",
+      "tweaks": {
+        "estado": "Sin acceso a bandeja"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C24 · Sin acceso a bandeja",
+      "texto": "Compará «Sin acceso a bandeja» con «Comprobante entrante». Verificá permisos al pasar de Internos a Documentos. Diferenciá archivo, propuesta y respuesta confirmada. No vuelvas a cargar un duplicado.",
+      "resultado": "Relacionar el chat con la bandeja de documentos. Revalidar el archivo antes de mostrarlo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Documento recibido"
+    },
+    {
+      "tablero": "M-V4C-Documento",
+      "tweaks": {
+        "estado": "Lectura desactivada"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C24 · Lectura desactivada",
+      "texto": "Compará «Lectura desactivada» con «Comprobante entrante». Verificá permisos al pasar de Internos a Documentos. Diferenciá archivo, propuesta y respuesta confirmada. No vuelvas a cargar un duplicado.",
+      "resultado": "Relacionar el chat con la bandeja de documentos. Revalidar el archivo antes de mostrarlo.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Organización · WhatsApp · Internos · Documento recibido"
+    }
+  ]
+}

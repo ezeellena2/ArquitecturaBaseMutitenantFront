@@ -100,6 +100,8 @@ Adaptá ambos archivos, las notas y el manifiesto antes de presentarlos. Las rut
 
 **V3F · Aprobada el 17/12/2026.** [Soporte S1–S7](../../docs/design/estudio/V3F-Soporte/README.md) reúne 18 parejas y 279 situaciones por dispositivo. Abrí V3F-Pedidos o M-V3F-Pedidos. En Recorridos elegí V3F · Soporte y Notificaciones para los 39 cruces, o [Modernización · Cruces V0 a V3](../../docs/design/estudio/revision-transversal.md) para comparar doce circuitos en 66 pasos por tamaño. Los tableros SO permiten comparar el corte anterior.
 
+**V4C · Aprobada el 17/12/2026.** [Carga, conversaciones y atención](../../docs/design/estudio/V4C-Carga/README.md) reúne 24 parejas y dos recorridos de 257 pasos. Abrí V4C-Carga o M-V4C-Carga. C14, C15 y C17–C19 integran las nuevas vistas móviles. C12 compara el canal externo en celular con el contexto del envío en escritorio.
+
 **V4B · Aprobada el 17/12/2026.** [Edición, reglas y publicación](../../docs/design/estudio/V4B-Editor/README.md) reúne 21 parejas y dos recorridos de 218 pasos. Abrí V4B-Editor o M-V4B-Editor. B03, B09, B19 y B21 integran las adaptaciones móviles. B12 distingue el pedido externo del borrador interno.
 
 **V4A · Aprobada el 17/12/2026.** [Formularios, carpetas y catálogos](../../docs/design/estudio/V4A-Formularios/README.md) incorpora 23 parejas y dos recorridos de 180 pasos. En el Estudio buscá V4A-Formularios o M-V4A-Formularios. A13 y A19 suman importación y copia desde plantilla en celular. El alcance de la aprobación se limita a V4A en las cuatro marcas.

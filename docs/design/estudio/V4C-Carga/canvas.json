@@ -1,0 +1,896 @@
+{
+  "v": 3,
+  "title": "V4C · Carga y conversaciones · Aprobada",
+  "launch": {
+    "view": "canvas",
+    "page": "a1"
+  },
+  "pages": [
+    {
+      "id": "a1",
+      "name": "Carga y oferta"
+    },
+    {
+      "id": "a2",
+      "name": "Participación y vínculo"
+    },
+    {
+      "id": "a3",
+      "name": "Atención y casos"
+    },
+    {
+      "id": "a4",
+      "name": "Límites y equipos"
+    }
+  ],
+  "boards": {
+    "V4C-Carga.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C01 · Pedido de materiales · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "M-V4C-Carga.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C01 · Pedido de materiales · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 0
+    },
+    "V4C-Opciones.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C02 · Elegir proveedor · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 0
+    },
+    "M-V4C-Opciones.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C02 · Elegir proveedor · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 0
+    },
+    "V4C-Archivos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C03 · Fotos y documentos · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 0
+    },
+    "M-V4C-Archivos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C03 · Fotos y documentos · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 0
+    },
+    "V4C-Entrega.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C04 · Entrega del pedido · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1220
+    },
+    "M-V4C-Entrega.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C04 · Entrega del pedido · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 1220
+    },
+    "V4C-Internos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C05 · Enviar formulario · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 1220
+    },
+    "M-V4C-Internos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C05 · Enviar formulario · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 1220
+    },
+    "V4C-Clientes.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C06 · Confirmar entrega · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 1220
+    },
+    "M-V4C-Clientes.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C06 · Confirmar entrega · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 1220
+    },
+    "V4C-Participante.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C07 · Pedido de materiales · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2440
+    },
+    "M-V4C-Participante.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C07 · Pedido de materiales · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 2440
+    },
+    "V4C-Seguimiento.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C08 · Carga en conversación · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 2440
+    },
+    "M-V4C-Seguimiento.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C08 · Carga en conversación · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 2440
+    },
+    "V4C-TopeCarga.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C09 · Mensajes por carga · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 2440
+    },
+    "M-V4C-TopeCarga.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C09 · Mensajes por carga · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 2440
+    },
+    "V4C-Mensajes.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C10 · La Clementina · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 0,
+      "y": 3660
+    },
+    "M-V4C-Mensajes.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C10 · La Clementina · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 3660
+    },
+    "V4C-Cuenta.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C11 · Chat de WhatsApp · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 3660
+    },
+    "M-V4C-Cuenta.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C11 · Chat de WhatsApp · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 3660
+    },
+    "V4C-Prellenado.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C12 · Cobro a cliente · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 3660
+    },
+    "M-V4C-Prellenado.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C12 · Cobro a cliente · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 3660
+    },
+    "V4C-Atencion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C13 · Atención en Internos · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 0,
+      "y": 4880
+    },
+    "M-V4C-Atencion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C13 · Atención en Internos · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 4880
+    },
+    "V4C-Sugerencia.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C14 · Visita a cliente · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 4880
+    },
+    "M-V4C-Sugerencia.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C14 · Visita a cliente · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 4880
+    },
+    "V4C-Audio.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C15 · Nota de voz · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 4880
+    },
+    "M-V4C-Audio.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C15 · Nota de voz · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 4880
+    },
+    "V4C-Asistentes.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C16 · Asistentes · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 0,
+      "y": 6100
+    },
+    "M-V4C-Asistentes.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C16 · Asistentes · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 6100
+    },
+    "V4C-Casos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C17 · Casos de atención · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 6100
+    },
+    "M-V4C-Casos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C17 · Casos de atención · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 6100
+    },
+    "V4C-Ensayo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C18 · Probar conversación · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 6100
+    },
+    "M-V4C-Ensayo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C18 · Probar conversación · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 6100
+    },
+    "V4C-Conocimiento.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C19 · Límites y conocimiento · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 0,
+      "y": 7320
+    },
+    "M-V4C-Conocimiento.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C19 · Límites y conocimiento · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 7320
+    },
+    "V4C-Modo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C20 · Modo de atención · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 7320
+    },
+    "M-V4C-Modo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C20 · Modo de atención · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 7320
+    },
+    "V4C-Preguntas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C21 · Preguntas sin respuesta · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 7320
+    },
+    "M-V4C-Preguntas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C21 · Preguntas sin respuesta · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 7320
+    },
+    "V4C-Autor.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C22 · Atención en Clientes · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 0,
+      "y": 8540
+    },
+    "M-V4C-Autor.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C22 · Atención en Clientes · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 8540
+    },
+    "V4C-Equipo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C23 · Equipo de Ventas · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 8540
+    },
+    "M-V4C-Equipo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C23 · Equipo de Ventas · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 8540
+    },
+    "V4C-Documento.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C24 · Documento recibido · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 8540
+    },
+    "M-V4C-Documento.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C24 · Documento recibido · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 8540
+    }
+  },
+  "notes": {
+    "V4C-Carga": {
+      "page": "a1",
+      "x": 0,
+      "y": 920,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C01 · Cargar desde la aplicación · Organización · Carga y respuestas propias · formrecords.create y autoría para lo propio · V1E 05 · Consolidar · Completá los datos, abrí el panel y probá otra versión. Solo se mantienen los valores compatibles. La ubicación se pide a voluntad. · src/modules/forms/components/entry/EntryPanel.tsx · FRM-Cargar-Respuesta, FRM-Cargar-Panel, FRM-Cargar-Respuesta-21 / M-FRM-Cargar-Respuesta, M-FRM-Cargar-Respuesta-21"
+    },
+    "V4C-Opciones": {
+      "page": "a1",
+      "x": 2140,
+      "y": 920,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C02 · Elegir opciones durante la carga · Organización · Carga y respuestas propias · formrecords.create y autoría para lo propio · V1E 03 · Pareja · Buscá por nombre en la zona elegida. Cambiá la zona y revisá qué pasa si el proveedor desaparece antes del envío. · src/modules/forms/components/entry/EntryField.tsx · FRM-Cargar-Lista / M-FRM-Cargar-Lista"
+    },
+    "V4C-Archivos": {
+      "page": "a1",
+      "x": 4280,
+      "y": 920,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C03 · Adjuntar fotos y documentos · Organización · Carga y respuestas propias · formrecords.create y autoría para lo propio · V1E 08 · Pareja · Compará el máximo de la versión y lo adjuntado por pregunta. Ante una interrupción retomá el mismo archivo. · src/modules/forms/components/entry/EntryFiles.tsx · FRM-Cargar-Archivos / M-FRM-Cargar-Archivos"
+    },
+    "V4C-Entrega": {
+      "page": "a1",
+      "x": 0,
+      "y": 2140,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C04 · Confirmar la entrega · Organización · Carga y respuestas propias · formrecords.create y autoría para lo propio · V1E 07 · Pareja · Contrastá el número asignado con una entrega sin confirmar. Consultá el resultado antes de repetir. Revisá el alcance propio. · src/modules/forms/components/entry/EntrySent.tsx · FRM-Cargar-Enviada / M-FRM-Cargar-Enviada"
+    },
+    "V4C-Internos": {
+      "page": "a1",
+      "x": 2140,
+      "y": 2140,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C05 · Ofrecer formulario en Internos · Organización · WhatsApp · Internos · whatsapp.internal para el hilo. Revalidar el recurso de Formularios · V1E 09 · Consolidar · Revisá el vínculo del miembro, su permiso de carga, la modalidad y la ventana. La oferta no otorga acceso. · src/modules/whatsapp/chats/components/SendFormDialog.tsx · WA-Chats-Formulario, WA-Chats-Formulario-16, WA-Chats-Formulario-20 / M-WA-Chats-Formulario, M-WA-Chats-Formulario-16, M-WA-Chats-Formulario-20"
+    },
+    "V4C-Clientes": {
+      "page": "a1",
+      "x": 4280,
+      "y": 2140,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C06 · Ofrecer formulario a un cliente · Organización · WhatsApp · Clientes · whatsapp.customers para el hilo. Revalidar destinatario y recurso · V1E 09 · Pareja · Contrastá una cuenta vinculada y un contacto externo autorizado. Los requisitos del miembro interno no se trasladan al cliente. · src/modules/whatsapp/chats/components/SendFormDialog.tsx · WA-Chats-Formulario-Cliente / M-WA-Chats-Formulario-Cliente"
+    },
+    "V4C-Participante": {
+      "page": "a2",
+      "x": 0,
+      "y": 3360,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C07 · Responder desde Mensajes o WhatsApp · Persona o contacto · Persona o contacto · Mensajes · Identidad vinculada o participante autorizado. Sin permisos administrativos · V1E 05 · Pareja · Recorré la corrección de cuatro a seis bolsas. El resumen anterior vence. Una confirmación pendiente bloquea otro intento y el descarte. · src/modules/whatsapp/personal/pages/MessagesPage.tsx · T22R-Participante / M-T22R-Participante"
+    },
+    "V4C-Seguimiento": {
+      "page": "a2",
+      "x": 2140,
+      "y": 3360,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C08 · Seguir una carga en el chat · Organización · WhatsApp · Chats · whatsapp.internal o whatsapp.customers según bandeja. Verificar participación y operación · V1E 07 · Pareja · Tomá el hilo antes de descartar. Exigí pausa y revisión actual. La lectura de respuestas se verifica aparte. · src/modules/whatsapp/chats/components/ConversationView.tsx · T22R-Carga / M-T22R-Carga"
+    },
+    "V4C-TopeCarga": {
+      "page": "a2",
+      "x": 4280,
+      "y": 3360,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C09 · Limitar mensajes de una carga · Organización · WhatsApp · Asistente · whatsapp.manage y disponibilidad de Asistente · V1E 05 · Pareja · Separá mensajes por carga, ofrecimientos por chat y consumo del mes. Elegí el equipo que recibe la derivación. · src/modules/whatsapp/assistant/components/AgentLimitFields.tsx · T22R-Limites / M-T22R-Limites"
+    },
+    "V4C-Mensajes": {
+      "page": "a2",
+      "x": 0,
+      "y": 4580,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C10 · Consultar una respuesta personal · Persona · Mensajes · Acceso personal y módulo. Conversación propia · V1E 09 · Pareja · Abrí el comprobante de retiro desde el acceso personal. Verificá el número antes de continuar por el canal. · src/modules/whatsapp/personal/pages/MessagesPage.tsx · WA-Mensajes-14 / M-WA-Mensaje-14"
+    },
+    "V4C-Cuenta": {
+      "page": "a2",
+      "x": 2140,
+      "y": 4580,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C11 · Administrar la vinculación · Persona · Mi cuenta · Titular de la cuenta, con vínculo de canal verificado · V1E 08 · Pareja · Distinguí el vínculo de cada organización de la vigencia de sus avisos. Revocar uno conserva el resto. · src/modules/whatsapp/personal/components/AccountChatsSection.tsx · Cuenta-21 / M-Cuenta-21"
+    },
+    "V4C-Prellenado": {
+      "page": "a2",
+      "x": 4280,
+      "y": 4580,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C12 · Revisar datos prellenados · WhatsApp externo · Datos prellenados · Identidad del participante y formulario vigente. Sin navegación interna · V1E 06 · Solo canal · En celular revisá lo leído en el canal externo. En escritorio contrastá el estado desde Internos con lectura autorizada. Los cambios del participante son privados hasta la entrega. · src/modules/whatsapp/chats/components/FormMessageCard.tsx · Contexto desde Internos / M-WA-Flow-Prellenado"
+    },
+    "V4C-Atencion": {
+      "page": "a3",
+      "x": 0,
+      "y": 5800,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C13 · Atender con el Asistente · Organización · WhatsApp · Internos · whatsapp.internal para el hilo. Revalidar el recurso de Formularios · V1E 10 · Pareja · Tomá la conversación durante un turno. La respuesta queda en borrador. Volver al asistente requiere gestionar y atender la bandeja. · src/modules/whatsapp/chats/components/ConversationAttention.tsx · WA-Chats-Asistente / M-WA-Conversacion-Asistente"
+    },
+    "V4C-Sugerencia": {
+      "page": "a3",
+      "x": 2140,
+      "y": 5800,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C14 · Revisar una sugerencia antes de enviar · Organización · WhatsApp · Internos · whatsapp.internal para el hilo. Revalidar el recurso de Formularios · V1E 10 · Adaptar · En el hilo de Internos seleccioná los campos a compartir y revisá el mensaje. Un destino cambiado detiene la salida. · src/modules/whatsapp/chats/components/AssistantSuggestionCard.tsx · WA-Chats-Sugerencia / Nueva adaptación móvil"
+    },
+    "V4C-Audio": {
+      "page": "a3",
+      "x": 4280,
+      "y": 5800,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C15 · Escuchar y transcribir · Organización · WhatsApp · Internos · whatsapp.internal para el hilo. Revalidar el recurso de Formularios · V1E 08 · Adaptar · Revisá los controles de audio y revisá la transcripción en el hilo. No se envía ni se reutiliza como mensaje automáticamente. · src/modules/whatsapp/chats/components/ChatMessageFile.tsx · WA-Chats-Audio / Nueva adaptación móvil"
+    },
+    "V4C-Asistentes": {
+      "page": "a3",
+      "x": 0,
+      "y": 7020,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C16 · Administrar asistentes · Organización · WhatsApp · Asistente · whatsapp.manage y disponibilidad de Asistente · V1E 03 · Consolidar · Revisá perfil y equipos antes de desactivar un secundario. Sus equipos vuelven al principal y se descarta el turno en curso. · src/modules/whatsapp/assistant/pages/AssistantsPage.tsx · WA-Asistente, WA-Asistentes / M-WA-Asistente, M-WA-Asistentes"
+    },
+    "V4C-Casos": {
+      "page": "a3",
+      "x": 2140,
+      "y": 7020,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C17 · Configurar casos de atención · Organización · WhatsApp · Asistente · whatsapp.manage y disponibilidad de Asistente · V1E 05 · Adaptar · Compará la prioridad y la salida por bandeja. Derivar no crea ni comparte un pedido de Soporte automáticamente. · src/modules/whatsapp/assistant/components/AgentCaseFields.tsx · WA-Asistente-Casos, WA-Asistente-Casos-25 / Nueva adaptación móvil"
+    },
+    "V4C-Ensayo": {
+      "page": "a3",
+      "x": 4280,
+      "y": 7020,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C18 · Probar una conversación · Organización · WhatsApp · Asistente · whatsapp.manage y disponibilidad de Asistente · V1E 08 · Adaptar · Simulá coincidencia y excepción. Revisá origen y motivo. El ensayo no entrega mensajes, registra preguntas ni crea pedidos. · src/modules/whatsapp/assistant/pages/AssistantPage.tsx · WA-Asistente-Probar / Nueva adaptación móvil"
+    },
+    "V4C-Conocimiento": {
+      "page": "a4",
+      "x": 0,
+      "y": 8240,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C19 · Gestionar límites y conocimiento · Organización · WhatsApp · Asistente · whatsapp.manage y disponibilidad de Asistente · V1E 05 · Adaptar · Revisá la fuente antes de confirmar. Separá los límites del agente de los máximos de Plataforma y la cuota general. · src/modules/whatsapp/assistant/components/AgentKnowledgeFields.tsx · WA-Asistente-Limites / Nueva adaptación móvil"
+    },
+    "V4C-Modo": {
+      "page": "a4",
+      "x": 2140,
+      "y": 8240,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C20 · Elegir modo de atención · Organización · WhatsApp · Asistente · whatsapp.manage y disponibilidad de Asistente · V1E 10 · Pareja · Elegí el modo inicial por bandeja. Probá la regla de retorno con un hilo fijado. Una toma humana invalida el turno pendiente. · src/modules/whatsapp/assistant/components/AgentAttentionFields.tsx · WA-Modo-Atencion / M-WA-Modo-Atencion"
+    },
+    "V4C-Preguntas": {
+      "page": "a4",
+      "x": 4280,
+      "y": 8240,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C21 · Revisar preguntas sin respuesta · Organización · WhatsApp · Asistente · whatsapp.manage y disponibilidad de Asistente · V1E 03 · Pareja · Filtrá temas agregados y volvé desde el detalle sin exponer el mensaje ni la persona. Revisar un tema no edita el conocimiento. · src/modules/whatsapp/assistant/pages/UnansweredTopicsPage.tsx · WA-Preguntas-Sin-Respuesta / M-WA-Preguntas-Sin-Respuesta"
+    },
+    "V4C-Autor": {
+      "page": "a4",
+      "x": 0,
+      "y": 9460,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C22 · Reconocer quién responde · Organización · WhatsApp · Clientes · whatsapp.customers para el hilo. Revalidar destinatario y recurso · V1E 09 · Consolidar · Diferenciá menú, caso, asistente y persona. Al cambiar de equipo el siguiente turno usa el destino y conserva el historial. · src/modules/whatsapp/chats/components/MessageThread.tsx · WA-Chats-Casos, WA-Chats-Casos-24 / M-WA-Chats-Casos, M-WA-Chats-Casos-24"
+    },
+    "V4C-Equipo": {
+      "page": "a4",
+      "x": 2140,
+      "y": 9460,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C23 · Asignar asistente al equipo · Organización · WhatsApp · Asistente · whatsapp.manage y disponibilidad de Asistente · V1E 05 · Pareja · Compará el secundario con el principal y revisá la vigencia al guardar. El aviso de espera no asigna el chat. · src/modules/whatsapp/teams/components/TeamAssistantPicker.tsx · WA-Equipo-Asistente / M-WA-Equipo-Asistente"
+    },
+    "V4C-Documento": {
+      "page": "a4",
+      "x": 4280,
+      "y": 9460,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · C24 · Recibir un documento en Internos · Organización · WhatsApp · Internos · whatsapp.internal para el hilo. Revalidar el recurso de Formularios · V1E 08 · Pareja · Verificá permisos al pasar de Internos a Documentos. Diferenciá archivo, propuesta y respuesta confirmada. No vuelvas a cargar un duplicado. · src/modules/forms/documents/pages/DocumentsPage.tsx · WA-Chats-Documento / M-WA-Chats-Documento"
+    }
+  },
+  "controles": {
+    "V4C-Carga": {
+      "spec": "Formularios · C01",
+      "ruta": "Organización · Carga y respuestas propias",
+      "control": "Unificar página, panel y correo. Conservar el progreso al validar. Contrastar carga propia y respuesta iniciada desde documento.",
+      "limite": "formrecords.create y autoría para lo propio",
+      "revisiones": {
+        "V4C-Carga": "d4ee41c0ea09e0525c894a422bcbc0ccd0d4821d8ebb5dc12cea2155190234a3",
+        "M-V4C-Carga": "38392374da73947b069a4f0cb191d6a58b32af3dddc934201b04a0844f445e41"
+      }
+    },
+    "V4C-Opciones": {
+      "spec": "Formularios · C02",
+      "ruta": "Organización · Carga y respuestas propias",
+      "control": "Probar lista extensa, búsqueda, cambio de respuesta previa y opción retirada durante la edición.",
+      "limite": "formrecords.create y autoría para lo propio",
+      "revisiones": {
+        "V4C-Opciones": "3aba946b5ae4e34c0d42f6bb851d580c87aea9b354829a5f62426df8cb36064c",
+        "M-V4C-Opciones": "ac4876cdc486a00b144cd295b7befd0d9323a8209c60a87fc56c0cd817d7c22b"
+      }
+    },
+    "V4C-Archivos": {
+      "spec": "Formularios · C03",
+      "ruta": "Organización · Carga y respuestas propias",
+      "control": "Mostrar cuota, permisos de cámara y galería, adjunto inválido, interrupción y reintento sin duplicar.",
+      "limite": "formrecords.create y autoría para lo propio",
+      "revisiones": {
+        "V4C-Archivos": "972f6f98746ec97b1e42576938001b49c2032cf077dd390b651cc4e62cac3218",
+        "M-V4C-Archivos": "2575007646051a488b126b3054b05fef69c38a6c8c3e6fbe24abe4f168939254"
+      }
+    },
+    "V4C-Entrega": {
+      "spec": "Formularios · C04",
+      "ruta": "Organización · Carga y respuestas propias",
+      "control": "Distinguir espera de número asignado. Al recuperar una entrega incierta no repetir la carga.",
+      "limite": "formrecords.create y autoría para lo propio",
+      "revisiones": {
+        "V4C-Entrega": "dba229aff56a4ab782334633073c8a4c6a3907e8696df3102021cda84ad04b81",
+        "M-V4C-Entrega": "69eea02699ecbf2348b1830c5a08e7c5cc6c62592577a9c70f4c8ae161a7d49c"
+      }
+    },
+    "V4C-Internos": {
+      "spec": "WhatsApp · C05",
+      "ruta": "Organización · WhatsApp · Internos",
+      "control": "Distinguir formulario disponible, incompatible y solo app. Comprobar participante autorizado y ventana vigente.",
+      "limite": "whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "revisiones": {
+        "V4C-Internos": "ec6153195dbc992b7c590cda1441863505ccf65a989b2de56153d57a0ead116e",
+        "M-V4C-Internos": "b0a1e0bcc308f3f85cecd14ff799212da668826475da103cc28e1a1ea56bea6d"
+      }
+    },
+    "V4C-Clientes": {
+      "spec": "WhatsApp · C06",
+      "ruta": "Organización · WhatsApp · Clientes",
+      "control": "Separar destinatario externo de miembro interno. Revisar identidad y formulario antes de enviar.",
+      "limite": "whatsapp.customers para el hilo. Revalidar destinatario y recurso",
+      "revisiones": {
+        "V4C-Clientes": "dd4533fec5718b7b8129422480409678c015969ee9dc62637e1ff66cb2a26a37",
+        "M-V4C-Clientes": "63a83e08dfe185bdc0cc88e411ceee81138659f10ecb7da7b264611ce15356b3"
+      }
+    },
+    "V4C-Participante": {
+      "spec": "Formularios · C07",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes",
+      "control": "Decisión 317. Resumen, dato ambiguo, corrección, adjuntos y confirmación única. No ofrecer navegación administrativa.",
+      "limite": "Identidad vinculada o participante autorizado. Sin permisos administrativos",
+      "revisiones": {
+        "V4C-Participante": "2f735fa157957cfb849eebcbcd0c31d026ce090c103ad94e9c8ded9839432e32",
+        "M-V4C-Participante": "432b512d25f3e5aec93c71c96ee3f88bbd4779287bc83f5208535de583e5cce8"
+      }
+    },
+    "V4C-Seguimiento": {
+      "spec": "WhatsApp · C08",
+      "ruta": "Organización · WhatsApp · Chats",
+      "control": "Mostrar franja, pausa, descarte y adjuntos vencidos. Conservar la lectura restringida mientras se gestiona la atención.",
+      "limite": "whatsapp.internal o whatsapp.customers según bandeja. Verificar participación y operación",
+      "revisiones": {
+        "V4C-Seguimiento": "34f06eb85cac77dc58448d8ea890122375ab8d5020e992456d7e77964dab71a5",
+        "M-V4C-Seguimiento": "48bc66aab12405fdad99b2470447f618ba5e2f55df36580263618ca48004f345"
+      }
+    },
+    "V4C-TopeCarga": {
+      "spec": "WhatsApp · C09",
+      "ruta": "Organización · WhatsApp · Asistente",
+      "control": "Separar el máximo de conversación de la cuota general. Probar exceso y derivación a una persona.",
+      "limite": "whatsapp.manage y disponibilidad de Asistente",
+      "revisiones": {
+        "V4C-TopeCarga": "92d44dea5ee281a5f4cc329049e9ba94f7afafecfb880ecbe767f0cec3bb59c0",
+        "M-V4C-TopeCarga": "16280c03085540c5f7e4fc132f27a0b1aa3ea997e1aba064c3ccb80ce7f9e2fc"
+      }
+    },
+    "V4C-Mensajes": {
+      "spec": "Formularios · C10",
+      "ruta": "Persona · Mensajes",
+      "control": "Relacionar Mensajes y conversación móvil. Ver comprobante propio y desvincular sin conceder acceso empresarial.",
+      "limite": "Acceso personal y módulo. Conversación propia",
+      "revisiones": {
+        "V4C-Mensajes": "5d8880cb1e3ee06d4d2c537bf33b2dfa86f952d7104e9ae02b2dfea8a3a6c5ea",
+        "M-V4C-Mensajes": "ae17eb9959a6e66d8c087e223e588a116e297fbf9b6f520fe0cb8cabea3371e6"
+      }
+    },
+    "V4C-Cuenta": {
+      "spec": "Formularios · C11",
+      "ruta": "Persona · Mi cuenta",
+      "control": "Comparar Cuenta y Mensajes. Revocar acceso al canal sin mostrar conversaciones de otra persona.",
+      "limite": "Titular de la cuenta, con vínculo de canal verificado",
+      "revisiones": {
+        "V4C-Cuenta": "5d2bf8b6ae1b1c5bc6b98d657305de99fd6242b2ba48e0c0d068abe2c039f527",
+        "M-V4C-Cuenta": "1ebbf7921a40d4df27f1ef0cb6e031db3647670d87c8837b3ffe5ccddbce401f"
+      }
+    },
+    "V4C-Prellenado": {
+      "spec": "WhatsApp · C12",
+      "ruta": "WhatsApp externo · Datos prellenados",
+      "control": "Superficie del proveedor en teléfono. Ver origen, destino y comprobante. Confirmar lo autorizado sin copiar el portal dentro de WhatsApp.",
+      "limite": "Identidad del participante y formulario vigente. Sin navegación interna",
+      "revisiones": {
+        "V4C-Prellenado": "3d58064737550f57c92a0bf81ad4c6c810b7af68c964b1af8e7f2f551175e936",
+        "M-V4C-Prellenado": "2c475bfb80b59f555a56dcb996dc1759dd38634f9d95821eab8085d2f768aa03"
+      }
+    },
+    "V4C-Atencion": {
+      "spec": "WhatsApp · C13",
+      "ruta": "Organización · WhatsApp · Internos",
+      "control": "Alternar atención humana y asistida en Internos. El operador tiene prioridad. Probar revocación durante el turno.",
+      "limite": "whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "revisiones": {
+        "V4C-Atencion": "975ea50285356bd63a64b98818f0194f40ccffccbcc3b758b408edbe2562b3b6",
+        "M-V4C-Atencion": "2edc54c39248de4761004f9185c741c45bf58ebacc094e2c31649dacaa4a0502"
+      }
+    },
+    "V4C-Sugerencia": {
+      "spec": "WhatsApp · C14",
+      "ruta": "Organización · WhatsApp · Internos",
+      "control": "En celular integrar en la conversación asistida. Elegir datos prellenados y revalidar el destino.",
+      "limite": "whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "revisiones": {
+        "V4C-Sugerencia": "adbcfa67a573fd2614103574e99f8764c478c130f0aeb62398884da819e0a911",
+        "M-V4C-Sugerencia": "b353227647948502d8d202e3553edce657ebe4c56e06702512f52100b5152752"
+      }
+    },
+    "V4C-Audio": {
+      "spec": "WhatsApp · C15",
+      "ruta": "Organización · WhatsApp · Internos",
+      "control": "Incluir en el hilo móvil reproducción, espera y error de transcripción. No enviar el texto automáticamente.",
+      "limite": "whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "revisiones": {
+        "V4C-Audio": "f60fe05642202b12d838fa4413ce30dfecc0f67c8c76c88a13cb54a5717dcb3d",
+        "M-V4C-Audio": "8db58ece4b7037ca598987d21ccf1f299fe98c4400441e5ac30694113cabd242"
+      }
+    },
+    "V4C-Asistentes": {
+      "spec": "WhatsApp · C16",
+      "ruta": "Organización · WhatsApp · Asistente",
+      "control": "Comparar principal y secundarios, altas, edición, baja y reactivación. Mantener ámbito de la bandeja.",
+      "limite": "whatsapp.manage y disponibilidad de Asistente",
+      "revisiones": {
+        "V4C-Asistentes": "8c823f601541a3712cb3c649508e45f6183da516fa150dc52245f1171881b9cb",
+        "M-V4C-Asistentes": "4e5e2bbc2f2f3c0dc95037d8f48c041f3ef6015283e92a59fc9c735c82e08e01"
+      }
+    },
+    "V4C-Casos": {
+      "spec": "WhatsApp · C17",
+      "ruta": "Organización · WhatsApp · Asistente",
+      "control": "Integrar en la ficha móvil del asistente. Diferenciar texto, documento y derivación a Soporte.",
+      "limite": "whatsapp.manage y disponibilidad de Asistente",
+      "revisiones": {
+        "V4C-Casos": "81558428b864045a839e8804bdab364b3b495a84bc426045671ce1f054532a03",
+        "M-V4C-Casos": "85e430ecfd26a700067b2c933a8595290631b5c590a16444bb4c4c334e405fe1"
+      }
+    },
+    "V4C-Ensayo": {
+      "spec": "WhatsApp · C18",
+      "ruta": "Organización · WhatsApp · Asistente",
+      "control": "Ensayo en la ficha de asistente sin enviar a contactos. Mostrar origen del caso, resultado y salida.",
+      "limite": "whatsapp.manage y disponibilidad de Asistente",
+      "revisiones": {
+        "V4C-Ensayo": "ee9025e449bb2ff1557b6ba8432419fc9ece5074fd67d1855d55141689436e56",
+        "M-V4C-Ensayo": "f99125bb00380f38585e10a3adae4233451b2e5d74ff83818aeddaaa3979c5cb"
+      }
+    },
+    "V4C-Conocimiento": {
+      "spec": "WhatsApp · C19",
+      "ruta": "Organización · WhatsApp · Asistente",
+      "control": "Contrastar topes efectivos y conocimiento confirmado en la ficha móvil. No confundirlos con los límites globales.",
+      "limite": "whatsapp.manage y disponibilidad de Asistente",
+      "revisiones": {
+        "V4C-Conocimiento": "6fd082896af40f041884003cc1d1e4f7873f779020b2d9110a2f473bcc3ea2f0",
+        "M-V4C-Conocimiento": "1971fcd7d2a3fd28de54e8544c68988236dca2a1e62ff1138ba7ea0fd43ebbc7"
+      }
+    },
+    "V4C-Modo": {
+      "spec": "WhatsApp · C20",
+      "ruta": "Organización · WhatsApp · Asistente",
+      "control": "Distinguir intervención manual, sugerencia y atención automática. Verificar disponibilidad del módulo.",
+      "limite": "whatsapp.manage y disponibilidad de Asistente",
+      "revisiones": {
+        "V4C-Modo": "f22d05f8ea156a9dea8472d4a7b3b0f6d8c2ac6c01052c1484d3fe99602413a7",
+        "M-V4C-Modo": "c014a802ab92d59252477f108ad51b417b61b1894c9eb36dc5b110ea255d38e2"
+      }
+    },
+    "V4C-Preguntas": {
+      "spec": "WhatsApp · C21",
+      "ruta": "Organización · WhatsApp · Asistente",
+      "control": "Filtrar pendientes, abrir origen autorizado y volver. La revisión no amplía conocimiento automáticamente.",
+      "limite": "whatsapp.manage y disponibilidad de Asistente",
+      "revisiones": {
+        "V4C-Preguntas": "a01ca64a8475dbac353b4f9bdfa2e454388f3e7f87de21f8bb44044ca09ec1a8",
+        "M-V4C-Preguntas": "eb4853712283f0f920f775196417d9fea3db24f16584a6750fde7d1f6163591b"
+      }
+    },
+    "V4C-Autor": {
+      "spec": "WhatsApp · C22",
+      "ruta": "Organización · WhatsApp · Clientes",
+      "control": "En Clientes distinguir operador, caso y asistente del equipo. Comprobar continuidad al reasignar.",
+      "limite": "whatsapp.customers para el hilo. Revalidar destinatario y recurso",
+      "revisiones": {
+        "V4C-Autor": "9a36d44371d22e18b3de330900fb25ba2a6b890ad860a5bd7e793069c2b852d7",
+        "M-V4C-Autor": "c381495d0a399de61f37308291f0119224508d15f6a3929d6d5b239fa63dfd09"
+      }
+    },
+    "V4C-Equipo": {
+      "spec": "WhatsApp · C23",
+      "ruta": "Organización · WhatsApp · Asistente",
+      "control": "Ver alternativa y vigencia. Impedir una asignación incompatible o revocada.",
+      "limite": "whatsapp.manage y disponibilidad de Asistente",
+      "revisiones": {
+        "V4C-Equipo": "9363fd631a2ea9e0aceac623afb6e16a13995e11e98d1dfbbd44f05b6537a6d7",
+        "M-V4C-Equipo": "c06b8ab33e730b0640072553da114f4b3e5980cd0809f04734778622c893a3d5"
+      }
+    },
+    "V4C-Documento": {
+      "spec": "WhatsApp · C24",
+      "ruta": "Organización · WhatsApp · Internos",
+      "control": "Relacionar el chat con la bandeja de documentos. Revalidar el archivo antes de mostrarlo.",
+      "limite": "whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "revisiones": {
+        "V4C-Documento": "95e30829dfd2191e02f3b35ed08b2acedc7f80df13939faae90c1fd8b0573ef5",
+        "M-V4C-Documento": "378327ef3c5c3c6d14910cf6a13cc8496ab43cf590f311532e8ca33397eae0eb"
+      }
+    }
+  }
+}

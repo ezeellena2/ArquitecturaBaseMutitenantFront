@@ -2,7 +2,7 @@
 
 [Catálogo completo](modernizacion.md) · [V1E](V1E-Sistema/guia.md) · [V3G](V1E-Sistema/pruebas.md#consolidación-v3g) · [Cruces V0–V3](revision-transversal.md)
 
-**Corte del 17/12/2026.** 272 fuentes registradas una sola vez, agrupadas por objetivo y acceso en 97 tareas de Diseño. Son 157 fuentes de escritorio y 115 de teléfono. La unidad de revisión puede ser una página, un panel, una confirmación o una parte de una conversación. La cantidad de tareas no fija el número de futuros lienzos. V4A se aprobó el 17/12/2026. Se mantienen los recuentos originales para trazabilidad. V4B se aprobó el mismo día. V4C–E siguen sin aprobación.
+**Corte del 17/12/2026.** 272 fuentes registradas una sola vez, agrupadas por objetivo y acceso en 97 tareas de Diseño. Son 157 fuentes de escritorio y 115 de teléfono. La unidad de revisión puede ser una página, un panel, una confirmación o una parte de una conversación. La cantidad de tareas no fija el número de futuros lienzos. V4A se aprobó el 17/12/2026. Se mantienen los recuentos originales para trazabilidad. V4B se aprobó el mismo día. V4C se aprobó el 17/12/2026. V4D y V4E siguen sin aprobación.
 
 | Tanda | Tareas | Escritorio | Teléfono | Ambas vistas | Adaptar a celular | Solo canal |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -90,6 +90,8 @@ En el back consultar `docs/features/formularios.md` y sus fichas de catálogo, d
 | B21 · Reactivar o eliminar | Organización · Ciclo de vida | forms.publish para baja o reactivación. forms.manage para eliminar | [FRM-Reactivar-Eliminar](../lienzo/FRM-Reactivar-Eliminar.dc.html) | Adaptar en el anfitrión | 06 · Adaptar | Separar las consecuencias. Verificar dependencias vigentes y relectura ante operación concurrente. |
 
 ## V4C
+
+**V4C · Aprobada el 17/12/2026.** [Carga, conversaciones y atención](V4C-Carga/README.md) reúne 24 parejas y dos recorridos de 257 pasos. Abrí V4C-Carga o M-V4C-Carga. C14, C15 y C17–C19 integran las nuevas vistas móviles. C12 compara el canal externo en celular con el contexto del envío en escritorio.
 
 **Carga, conversaciones y atención.** Comparar el formulario en la aplicación, Mensajes personales y el canal de WhatsApp. Revisar el acceso a Internos y Clientes por separado. Contrastar V3A, V3D y Soporte 14–18. Para las vistas exclusivas del proveedor documentar el retorno al anfitrión sin dibujar navegación de Organización.
 
