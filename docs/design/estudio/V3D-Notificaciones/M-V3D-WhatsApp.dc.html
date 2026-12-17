@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3D · WhatsApp de la campaña</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["WhatsApp de la campaña","Plantilla retirada","Ventana cerrada","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Módulo inactivo","Cuenta ajena","Parámetros de la plantilla","Falta asociar una fecha","Canal cambiado","Canal guardado","Servicio fuera de ventana","Canal de una regla"],"default":"WhatsApp de la campaña","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "WhatsApp de la campaña": "wa",
+      "Plantilla retirada": "withdrawn0",
+      "Ventana cerrada": "closed0",
+      "Cargando": "load0",
+      "Sin datos": "empty0",
+      "Sin coincidencias": "none0",
+      "Error recuperable": "error0",
+      "Cobertura parcial": "partial0",
+      "Sin conexión": "offline0",
+      "Hay cambios": "conflict0",
+      "Límite de solicitudes": "rate0",
+      "Mantenimiento": "maintenance0",
+      "Sin permiso": "denied0",
+      "Organización no disponible": "unavailable0",
+      "No disponible": "missing0",
+      "Texto largo": "long0",
+      "Módulo inactivo": "module0",
+      "Cuenta ajena": "foreign0",
+      "Parámetros de la plantilla": "binding",
+      "Falta asociar una fecha": "invalid",
+      "Canal cambiado": "changed",
+      "Canal guardado": "waSaved",
+      "Servicio fuera de ventana": "utility",
+      "Canal de una regla": "ruleWA"
+    }
+    return {inicio: casos[this.props.estado] ?? "wa"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

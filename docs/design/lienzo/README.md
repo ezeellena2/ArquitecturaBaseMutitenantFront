@@ -802,3 +802,5 @@ Se publica desde Claude Code, con la herramienta Artifact y la `url` de arriba:
 **V3B · Aprobada el 17/12/2026.** [Notificaciones N1 a N3](../estudio/V3B-Notificaciones/README.md) tiene 14 parejas y 306 situaciones en las cuatro marcas. Abrí V3B-Bandeja o M-V3B-Bandeja. Los dos recorridos tienen 320 pasos cada uno. Revisá el paso 118 para el efecto de la pausa en 06. El panel NT conserva los antecedentes de las 61 pantallas.
 
 **V3C · Aprobada el 17/12/2026.** [Notificaciones N4 a N6](../estudio/V3C-Notificaciones/README.md) tiene 21 parejas y 454 situaciones en las cuatro marcas. Abrí V3C-Politicas o M-V3C-Politicas. Los dos recorridos tienen 475 pasos cada uno. El panel NT conserva los antecedentes de las 61 pantallas.
+
+**V3D · Aprobada el 17/12/2026.** [Notificaciones N7 a N9](../estudio/V3D-Notificaciones/README.md) tiene 12 parejas y 270 situaciones en las cuatro marcas. Abrí V3D-WhatsApp o M-V3D-WhatsApp. Los dos recorridos tienen 282 pasos cada uno. El paso 122 conserva la hora repetida de 41. El panel NT conserva los antecedentes de las 61 pantallas.

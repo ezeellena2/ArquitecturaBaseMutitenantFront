@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3D · Estado de WhatsApp</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Estado de WhatsApp","Número desconectado","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Módulo inactivo","Comprobación actualizada","Confirmación pendiente","Resultado en Difusiones","Plantilla no disponible"],"default":"Estado de WhatsApp","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Estado de WhatsApp": "health",
+      "Número desconectado": "disconnected1",
+      "Cargando": "load1",
+      "Sin datos": "empty1",
+      "Sin coincidencias": "none1",
+      "Error recuperable": "error1",
+      "Cobertura parcial": "partial1",
+      "Sin conexión": "offline1",
+      "Hay cambios": "conflict1",
+      "Límite de solicitudes": "rate1",
+      "Mantenimiento": "maintenance1",
+      "Sin permiso": "denied1",
+      "Organización no disponible": "unavailable1",
+      "No disponible": "missing1",
+      "Texto largo": "long1",
+      "Módulo inactivo": "module1",
+      "Comprobación actualizada": "synced",
+      "Confirmación pendiente": "unsure",
+      "Resultado en Difusiones": "result",
+      "Plantilla no disponible": "banned"
+    }
+    return {inicio: casos[this.props.estado] ?? "health"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

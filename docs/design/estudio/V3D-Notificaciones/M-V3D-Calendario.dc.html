@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3D · Calendario de atención</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Calendario de atención","Hora repetida","Día sin atención","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Módulo inactivo","Hora inexistente","Excepción de calendario","Impacto en reglas","Revisión guardada","Fin de mes","Período ejecutado"],"default":"Calendario de atención","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Calendario de atención": "calendar",
+      "Hora repetida": "twice5",
+      "Día sin atención": "holiday5",
+      "Cargando": "load5",
+      "Sin datos": "empty5",
+      "Sin coincidencias": "none5",
+      "Error recuperable": "error5",
+      "Cobertura parcial": "partial5",
+      "Sin conexión": "offline5",
+      "Hay cambios": "conflict5",
+      "Límite de solicitudes": "rate5",
+      "Mantenimiento": "maintenance5",
+      "Sin permiso": "denied5",
+      "Organización no disponible": "unavailable5",
+      "No disponible": "missing5",
+      "Texto largo": "long5",
+      "Módulo inactivo": "module5",
+      "Hora inexistente": "gap5",
+      "Excepción de calendario": "except",
+      "Impacto en reglas": "impact",
+      "Revisión guardada": "calSaved",
+      "Fin de mes": "lastDay",
+      "Período ejecutado": "executed"
+    }
+    return {inicio: casos[this.props.estado] ?? "calendar"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

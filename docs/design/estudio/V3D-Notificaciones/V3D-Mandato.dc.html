@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3D · Mandato de integración</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Mandato de integración","Credencial revocada","Revocada","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Módulo inactivo","Autorizar mandato","Mandato vigente","Revocar mandato","Solo consulta","Límite inválido","Prueba vencida","Ampliación de alcance"],"default":"Mandato de integración","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Mandato de integración": "mandate",
+      "Credencial revocada": "expiredCred10",
+      "Revocada": "withdrawnMandate10",
+      "Cargando": "load10",
+      "Sin datos": "empty10",
+      "Sin coincidencias": "none10",
+      "Error recuperable": "error10",
+      "Cobertura parcial": "partial10",
+      "Sin conexión": "offline10",
+      "Hay cambios": "conflict10",
+      "Límite de solicitudes": "rate10",
+      "Mantenimiento": "maintenance10",
+      "Sin permiso": "denied10",
+      "Organización no disponible": "unavailable10",
+      "No disponible": "missing10",
+      "Texto largo": "long10",
+      "Módulo inactivo": "module10",
+      "Autorizar mandato": "sign",
+      "Mandato vigente": "signed",
+      "Revocar mandato": "revoke",
+      "Solo consulta": "readMandate",
+      "Límite inválido": "badLimit",
+      "Prueba vencida": "badProof",
+      "Ampliación de alcance": "scope"
+    }
+    return {inicio: casos[this.props.estado] ?? "mandate"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

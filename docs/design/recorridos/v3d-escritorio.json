@@ -1,0 +1,3392 @@
+{
+  "id": "v3d-escritorio",
+  "titulo": "V3D · Notificaciones N7 a N9 · Escritorio",
+  "orden": 780,
+  "resumen": "12 vistas aprobadas y 270 situaciones de WhatsApp, secuencias, Asistente e integraciones. Datos ficticios y acciones simuladas.",
+  "pasos": [
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "WhatsApp de la campaña"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "WhatsApp de la campaña",
+      "texto": "Elegí cuenta, número, idioma y plantilla",
+      "resultado": "La cuenta seleccionada limita sus números. No se ofrecen números ajenos ni plantillas retiradas.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-Estado",
+      "tweaks": {
+        "estado": "Estado de WhatsApp"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Estado de WhatsApp",
+      "texto": "Seguí la aceptación y entrega del mensaje antes de abrir la conversación",
+      "resultado": "La desconexión conserva la comprobación más reciente y la historia de la difusión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/whatsapp"
+    },
+    {
+      "tablero": "V3D-Conversacion",
+      "tweaks": {
+        "estado": "Conversación de WhatsApp"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Conversación de WhatsApp",
+      "texto": "Identificá de qué difusión proviene el mensaje y revisá cómo continuar la atención",
+      "resultado": "La conversación simple conserva la atención aun sin automatizaciones y oculta la referencia de campaña.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "V3D-Origenes",
+      "tweaks": {
+        "estado": "Orígenes de eventos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Orígenes de eventos",
+      "texto": "Compará los hechos de Formularios y Catálogos y los operadores que admite cada campo",
+      "resultado": "Los orígenes retirados desaparecen del listado. La regla dependiente continúa en pausa.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Secuencia de avisos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Secuencia de avisos",
+      "texto": "Mové un paso y revisá las esperas, las condiciones y la salida de la secuencia",
+      "resultado": "La secuencia admite reordenamiento por teclado. Ciclos y ramas incompletas impiden revisar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Calendario de atención"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Calendario de atención",
+      "texto": "Revisá el horario hábil y las excepciones antes de guardar otra revisión",
+      "resultado": "Una hora repetida usa la primera aparición válida y genera una sola ejecución. Un día cerrado desplaza la próxima apertura.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Simulacion",
+      "tweaks": {
+        "estado": "Simular horario"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Simular horario",
+      "texto": "Compará el cálculo anterior con el nuevo al cambiar la hora o el calendario",
+      "resultado": "La simulación por revisión distingue el freno por frecuencia y retira el ejemplo ante pérdida de permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Reglas de Delta S.A."
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Reglas de Delta S.A.",
+      "texto": "Verificá la empresa seleccionada y revisá qué reglas están dentro de tu alcance",
+      "resultado": "El ámbito incluye empresa y revisión. Al perder la asignación se descartan las reglas y sus acciones.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Seguimiento de S-082"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Seguimiento de S-082",
+      "texto": "Silenciá esta solicitud hasta la fecha elegida y comprobá qué preferencia general conservarás",
+      "resultado": "El silencio afecta solo a S-082. La pérdida de acceso elimina el editor y los datos de fondo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Asistente"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Asistente",
+      "texto": "Revisá la propuesta del Asistente y abrí el borrador para comprobar el alcance ampliado",
+      "resultado": "El chat solicita desambiguación antes de abrir el borrador. El cambio de alcance vuelve a una persona.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Mandato de integración"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mandato de integración",
+      "texto": "Contrastá regla, revisión, credencial y vencimiento antes de autorizar la integración",
+      "resultado": "Revocar la credencial deja el mandato inactivo sin acciones de disparo ni material secreto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Ejecución EX-240"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Ejecución EX-240",
+      "texto": "Compará la solicitud original y la repetida",
+      "resultado": "Una solicitud repetida conserva EX-240. El mandato vencido no ofrece otro destinatario.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "Plantilla retirada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Plantilla retirada",
+      "texto": "Plantilla retirada · La cuenta seleccionada limita sus números. No se ofrecen números ajenos ni plantillas retiradas.",
+      "resultado": "Plantilla retirada · La cuenta seleccionada limita sus números. No se ofrecen números ajenos ni plantillas retiradas.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "Ventana cerrada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Ventana cerrada",
+      "texto": "Ventana cerrada · La cuenta seleccionada limita sus números. No se ofrecen números ajenos ni plantillas retiradas.",
+      "resultado": "Ventana cerrada · La cuenta seleccionada limita sus números. No se ofrecen números ajenos ni plantillas retiradas.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "Módulo inactivo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Módulo inactivo",
+      "texto": "Verificá qué queda disponible al quitar el módulo.",
+      "resultado": "Verificá qué queda disponible al quitar el módulo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "Cuenta ajena"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cuenta ajena",
+      "texto": "Cuenta ajena · La cuenta seleccionada limita sus números. No se ofrecen números ajenos ni plantillas retiradas.",
+      "resultado": "Cuenta ajena · La cuenta seleccionada limita sus números. No se ofrecen números ajenos ni plantillas retiradas.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "Parámetros de la plantilla"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Parámetros de la plantilla",
+      "texto": "Vinculá el campo Fecha de inicio. Sin un valor elegible la vista previa queda pendiente.",
+      "resultado": "Vinculá el campo Fecha de inicio. Sin un valor elegible la vista previa queda pendiente.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "Falta asociar una fecha"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Falta asociar una fecha",
+      "texto": "El error de fecha impide guardar. Volvé a asociar parámetros.",
+      "resultado": "El error de fecha impide guardar. Volvé a asociar parámetros.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "Canal cambiado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Canal cambiado",
+      "texto": "Comprobá la línea 5620, el nuevo alcance de 84 y el máximo de ARS 2.520.",
+      "resultado": "Comprobá la línea 5620, el nuevo alcance de 84 y el máximo de ARS 2.520.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "Canal guardado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Canal guardado",
+      "texto": "Guardar conserva el borrador sin enviar ni cobrar.",
+      "resultado": "Guardar conserva el borrador sin enviar ni cobrar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "Servicio fuera de ventana"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Servicio fuera de ventana",
+      "texto": "Fuera de ventana usá una plantilla de servicio autorizada para el turno.",
+      "resultado": "Fuera de ventana usá una plantilla de servicio autorizada para el turno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "Canal de una regla"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Canal de una regla",
+      "texto": "Contrastá la finalidad de servicio y la referencia a una regla.",
+      "resultado": "Contrastá la finalidad de servicio y la referencia a una regla.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3D-Estado",
+      "tweaks": {
+        "estado": "Número desconectado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Número desconectado",
+      "texto": "Número desconectado · La desconexión conserva la comprobación más reciente y la historia de la difusión.",
+      "resultado": "Número desconectado · La desconexión conserva la comprobación más reciente y la historia de la difusión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/whatsapp"
+    },
+    {
+      "tablero": "V3D-Estado",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/whatsapp"
+    },
+    {
+      "tablero": "V3D-Estado",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/whatsapp"
+    },
+    {
+      "tablero": "V3D-Estado",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/whatsapp"
+    },
+    {
+      "tablero": "V3D-Estado",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/whatsapp"
+    },
+    {
+      "tablero": "V3D-Estado",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/whatsapp"
+    },
+    {
+      "tablero": "V3D-Estado",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/whatsapp"
+    },
+    {
+      "tablero": "V3D-Estado",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/whatsapp"
+    },
+    {
+      "tablero": "V3D-Estado",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/whatsapp"
+    },
+    {
+      "tablero": "V3D-Estado",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/whatsapp"
+    },
+    {
+      "tablero": "V3D-Estado",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/whatsapp"
+    },
+    {
+      "tablero": "V3D-Estado",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/whatsapp"
+    },
+    {
+      "tablero": "V3D-Estado",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/whatsapp"
+    },
+    {
+      "tablero": "V3D-Estado",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/whatsapp"
+    },
+    {
+      "tablero": "V3D-Estado",
+      "tweaks": {
+        "estado": "Módulo inactivo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Módulo inactivo",
+      "texto": "Verificá qué queda disponible al quitar el módulo.",
+      "resultado": "Verificá qué queda disponible al quitar el módulo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/whatsapp"
+    },
+    {
+      "tablero": "V3D-Estado",
+      "tweaks": {
+        "estado": "Comprobación actualizada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Comprobación actualizada",
+      "texto": "Comprobá la nueva hora del control y la conservación del historial.",
+      "resultado": "Comprobá la nueva hora del control y la conservación del historial.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/whatsapp"
+    },
+    {
+      "tablero": "V3D-Estado",
+      "tweaks": {
+        "estado": "Confirmación pendiente"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Confirmación pendiente",
+      "texto": "Mantené el intento en conciliación hasta recibir evidencia, sin repetirlo.",
+      "resultado": "Mantené el intento en conciliación hasta recibir evidencia, sin repetirlo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/whatsapp"
+    },
+    {
+      "tablero": "V3D-Estado",
+      "tweaks": {
+        "estado": "Resultado en Difusiones"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Resultado en Difusiones",
+      "texto": "Abrí la conversación desde la misma entrega E-417.",
+      "resultado": "Abrí la conversación desde la misma entrega E-417.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/whatsapp"
+    },
+    {
+      "tablero": "V3D-Estado",
+      "tweaks": {
+        "estado": "Plantilla no disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Plantilla no disponible",
+      "texto": "La línea conectada no sustituye la autorización de la plantilla.",
+      "resultado": "La línea conectada no sustituye la autorización de la plantilla.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/whatsapp"
+    },
+    {
+      "tablero": "V3D-Conversacion",
+      "tweaks": {
+        "estado": "Acceso retirado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Acceso retirado",
+      "texto": "Acceso retirado · La conversación simple conserva la atención aun sin automatizaciones y oculta la referencia de campaña.",
+      "resultado": "Acceso retirado · La conversación simple conserva la atención aun sin automatizaciones y oculta la referencia de campaña.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "V3D-Conversacion",
+      "tweaks": {
+        "estado": "Sin automatizaciones"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin automatizaciones",
+      "texto": "Sin automatizaciones · La conversación simple conserva la atención aun sin automatizaciones y oculta la referencia de campaña.",
+      "resultado": "Sin automatizaciones · La conversación simple conserva la atención aun sin automatizaciones y oculta la referencia de campaña.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "V3D-Conversacion",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "V3D-Conversacion",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "V3D-Conversacion",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "V3D-Conversacion",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "V3D-Conversacion",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "V3D-Conversacion",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "V3D-Conversacion",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "V3D-Conversacion",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "V3D-Conversacion",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "V3D-Conversacion",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "V3D-Conversacion",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "V3D-Conversacion",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "V3D-Conversacion",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "V3D-Conversacion",
+      "tweaks": {
+        "estado": "Módulo inactivo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Módulo inactivo",
+      "texto": "Verificá qué queda disponible al quitar el módulo.",
+      "resultado": "Verificá qué queda disponible al quitar el módulo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "V3D-Conversacion",
+      "tweaks": {
+        "estado": "Derivar atención"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Derivar atención",
+      "texto": "Elegí Recepción e indicá por qué derivás la atención.",
+      "resultado": "Elegí Recepción e indicá por qué derivás la atención.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "V3D-Conversacion",
+      "tweaks": {
+        "estado": "Atención derivada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Atención derivada",
+      "texto": "La conversación conserva la respuesta y cambia el equipo.",
+      "resultado": "La conversación conserva la respuesta y cambia el equipo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "V3D-Conversacion",
+      "tweaks": {
+        "estado": "Baja comercial"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Baja comercial",
+      "texto": "Confirmá qué promociones se suspenden antes de registrar la baja.",
+      "resultado": "Confirmá qué promociones se suspenden antes de registrar la baja.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "V3D-Conversacion",
+      "tweaks": {
+        "estado": "Baja registrada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Baja registrada",
+      "texto": "Conservá la atención y los avisos de servicio.",
+      "resultado": "Conservá la atención y los avisos de servicio.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "V3D-Conversacion",
+      "tweaks": {
+        "estado": "Respuesta recibida"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Respuesta recibida",
+      "texto": "Verificá el mensaje de Bruno sin atribuirle un consentimiento.",
+      "resultado": "Verificá el mensaje de Bruno sin atribuirle un consentimiento.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "V3D-Origenes",
+      "tweaks": {
+        "estado": "Origen desactivado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Origen desactivado",
+      "texto": "Origen desactivado · Los orígenes retirados desaparecen del listado. La regla dependiente continúa en pausa.",
+      "resultado": "Origen desactivado · Los orígenes retirados desaparecen del listado. La regla dependiente continúa en pausa.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "V3D-Origenes",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "V3D-Origenes",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "V3D-Origenes",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "V3D-Origenes",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "V3D-Origenes",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "V3D-Origenes",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "V3D-Origenes",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "V3D-Origenes",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "V3D-Origenes",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "V3D-Origenes",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "V3D-Origenes",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "V3D-Origenes",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "V3D-Origenes",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "V3D-Origenes",
+      "tweaks": {
+        "estado": "Módulo inactivo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Módulo inactivo",
+      "texto": "Verificá qué queda disponible al quitar el módulo.",
+      "resultado": "Verificá qué queda disponible al quitar el módulo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "V3D-Origenes",
+      "tweaks": {
+        "estado": "Filtrar orígenes"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Filtrar orígenes",
+      "texto": "Combiná Catálogos con Empresa y comprobá el resultado.",
+      "resultado": "Combiná Catálogos con Empresa y comprobá el resultado.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "V3D-Origenes",
+      "tweaks": {
+        "estado": "Campos de solicitud"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Campos de solicitud",
+      "texto": "Revisá los tipos y operadores de la revisión 4 antes de crear la regla.",
+      "resultado": "Revisá los tipos y operadores de la revisión 4 antes de crear la regla.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "V3D-Origenes",
+      "tweaks": {
+        "estado": "Disponibilidad del catálogo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Disponibilidad del catálogo",
+      "texto": "Comprobá que el estado pertenece a un catálogo de empresa.",
+      "resultado": "Comprobá que el estado pertenece a un catálogo de empresa.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "V3D-Origenes",
+      "tweaks": {
+        "estado": "Regla desde origen"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Regla desde origen",
+      "texto": "Revisá nombre, plantilla y origen. El resultado es un borrador.",
+      "resultado": "Revisá nombre, plantilla y origen. El resultado es un borrador.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "V3D-Origenes",
+      "tweaks": {
+        "estado": "Nueva revisión del formulario"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Nueva revisión del formulario",
+      "texto": "Revisá de nuevo las referencias tras cambiar la versión de origen.",
+      "resultado": "Revisá de nuevo las referencias tras cambiar la versión de origen.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Ciclo detectado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Ciclo detectado",
+      "texto": "Ciclo detectado · La secuencia admite reordenamiento por teclado. Ciclos y ramas incompletas impiden revisar.",
+      "resultado": "Ciclo detectado · La secuencia admite reordenamiento por teclado. Ciclos y ramas incompletas impiden revisar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Rama sin salida"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Rama sin salida",
+      "texto": "Rama sin salida · La secuencia admite reordenamiento por teclado. Ciclos y ramas incompletas impiden revisar.",
+      "resultado": "Rama sin salida · La secuencia admite reordenamiento por teclado. Ciclos y ramas incompletas impiden revisar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Módulo inactivo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Módulo inactivo",
+      "texto": "Verificá qué queda disponible al quitar el módulo.",
+      "resultado": "Verificá qué queda disponible al quitar el módulo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Referencia cruzada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Referencia cruzada",
+      "texto": "Referencia cruzada · La secuencia admite reordenamiento por teclado. Ciclos y ramas incompletas impiden revisar.",
+      "resultado": "Referencia cruzada · La secuencia admite reordenamiento por teclado. Ciclos y ramas incompletas impiden revisar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Pasos reordenados"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Pasos reordenados",
+      "texto": "Intercambiá la condición y la espera con las flechas. Devolvelas al orden inicial.",
+      "resultado": "Intercambiá la condición y la espera con las flechas. Devolvelas al orden inicial.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Editar espera"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Editar espera",
+      "texto": "Comprobá que la espera es de dos horas hábiles.",
+      "resultado": "Comprobá que la espera es de dos horas hábiles.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Editar condición"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Editar condición",
+      "texto": "Verificá la salida cuando la solicitud ya se resolvió.",
+      "resultado": "Verificá la salida cuando la solicitud ya se resolvió.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Agregar paso"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Agregar paso",
+      "texto": "Insertá una espera de 15 minutos antes de escalar.",
+      "resultado": "Insertá una espera de 15 minutos antes de escalar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Paso agregado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Paso agregado",
+      "texto": "Confirmá que el escalamiento queda último.",
+      "resultado": "Confirmá que el escalamiento queda último.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Lectura desconocida"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Lectura desconocida",
+      "texto": "Sin señal confiable de lectura, no deduzcas una falta de lectura.",
+      "resultado": "Sin señal confiable de lectura, no deduzcas una falta de lectura.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Revisar secuencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Revisar secuencia",
+      "texto": "Comprobá el cierre de todas las ramas y la ausencia de ciclos.",
+      "resultado": "Comprobá el cierre de todas las ramas y la ausencia de ciclos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Revisión preparada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Revisión preparada",
+      "texto": "Preparar la revisión no activa la regla.",
+      "resultado": "Preparar la revisión no activa la regla.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Secuencia",
+      "tweaks": {
+        "estado": "Acuse recibido"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Acuse recibido",
+      "texto": "Un acuse válido cancela el escalamiento pendiente.",
+      "resultado": "Un acuse válido cancela el escalamiento pendiente.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Hora repetida"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hora repetida",
+      "texto": "Hora repetida · Una hora repetida usa la primera aparición válida y genera una sola ejecución. Un día cerrado desplaza la próxima apertura.",
+      "resultado": "Hora repetida · Una hora repetida usa la primera aparición válida y genera una sola ejecución. Un día cerrado desplaza la próxima apertura.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Día sin atención"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Día sin atención",
+      "texto": "Día sin atención · Una hora repetida usa la primera aparición válida y genera una sola ejecución. Un día cerrado desplaza la próxima apertura.",
+      "resultado": "Día sin atención · Una hora repetida usa la primera aparición válida y genera una sola ejecución. Un día cerrado desplaza la próxima apertura.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Módulo inactivo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Módulo inactivo",
+      "texto": "Verificá qué queda disponible al quitar el módulo.",
+      "resultado": "Verificá qué queda disponible al quitar el módulo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Hora inexistente"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hora inexistente",
+      "texto": "Hora inexistente · Una hora repetida usa la primera aparición válida y genera una sola ejecución. Un día cerrado desplaza la próxima apertura.",
+      "resultado": "Hora inexistente · Una hora repetida usa la primera aparición válida y genera una sola ejecución. Un día cerrado desplaza la próxima apertura.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Excepción de calendario"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Excepción de calendario",
+      "texto": "Revisá el motivo y el cierre del 25 de diciembre.",
+      "resultado": "Revisá el motivo y el cierre del 25 de diciembre.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Impacto en reglas"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Impacto en reglas",
+      "texto": "Revisá las dos reglas y localizá la única que cambia.",
+      "resultado": "Revisá las dos reglas y localizá la única que cambia.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Revisión guardada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Revisión guardada",
+      "texto": "La revisión 4 mantiene cerrados los períodos ejecutados.",
+      "resultado": "La revisión 4 mantiene cerrados los períodos ejecutados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Fin de mes"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Fin de mes",
+      "texto": "El día 31 solicitado se ajusta al 28 de febrero de 2027.",
+      "resultado": "El día 31 solicitado se ajusta al 28 de febrero de 2027.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Período ejecutado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Período ejecutado",
+      "texto": "Una modificación posterior no revive el período ya ejecutado.",
+      "resultado": "Una modificación posterior no revive el período ya ejecutado.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Simulacion",
+      "tweaks": {
+        "estado": "Límite de frecuencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Límite de frecuencia",
+      "texto": "Límite de frecuencia · La simulación por revisión distingue el freno por frecuencia y retira el ejemplo ante pérdida de permiso.",
+      "resultado": "Límite de frecuencia · La simulación por revisión distingue el freno por frecuencia y retira el ejemplo ante pérdida de permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Simulacion",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Simulacion",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Simulacion",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Simulacion",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Simulacion",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Simulacion",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Simulacion",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Simulacion",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Simulacion",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Simulacion",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Simulacion",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Simulacion",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Simulacion",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Simulacion",
+      "tweaks": {
+        "estado": "Módulo inactivo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Módulo inactivo",
+      "texto": "Verificá qué queda disponible al quitar el módulo.",
+      "resultado": "Verificá qué queda disponible al quitar el módulo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Simulacion",
+      "tweaks": {
+        "estado": "Caso revocado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Caso revocado",
+      "texto": "Caso revocado · La simulación por revisión distingue el freno por frecuencia y retira el ejemplo ante pérdida de permiso.",
+      "resultado": "Caso revocado · La simulación por revisión distingue el freno por frecuencia y retira el ejemplo ante pérdida de permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Simulacion",
+      "tweaks": {
+        "estado": "Comparar revisiones"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Comparar revisiones",
+      "texto": "Compará el cierre anterior a las 18 con el nuevo cierre a las 12.",
+      "resultado": "Compará el cierre anterior a las 18 con el nuevo cierre a las 12.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Simulacion",
+      "tweaks": {
+        "estado": "Fin de vigencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Fin de vigencia",
+      "texto": "Si la próxima apertura supera la vigencia, no hay salida.",
+      "resultado": "Si la próxima apertura supera la vigencia, no hay salida.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Simulacion",
+      "tweaks": {
+        "estado": "Cálculo actualizado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cálculo actualizado",
+      "texto": "La simulación conserva la posición de la regla.",
+      "resultado": "La simulación conserva la posición de la regla.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Simulacion",
+      "tweaks": {
+        "estado": "Resolución anticipada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Resolución anticipada",
+      "texto": "La resolución detiene los pasos pendientes.",
+      "resultado": "La resolución detiene los pasos pendientes.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Simulacion",
+      "tweaks": {
+        "estado": "Resultado incierto"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Resultado incierto",
+      "texto": "Un resultado sin confirmar requiere conciliación.",
+      "resultado": "Un resultado sin confirmar requiere conciliación.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Asignación retirada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Asignación retirada",
+      "texto": "Asignación retirada · El ámbito incluye empresa y revisión. Al perder la asignación se descartan las reglas y sus acciones.",
+      "resultado": "Asignación retirada · El ámbito incluye empresa y revisión. Al perder la asignación se descartan las reglas y sus acciones.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Cambio de empresa"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cambio de empresa",
+      "texto": "Cambio de empresa · El ámbito incluye empresa y revisión. Al perder la asignación se descartan las reglas y sus acciones.",
+      "resultado": "Cambio de empresa · El ámbito incluye empresa y revisión. Al perder la asignación se descartan las reglas y sus acciones.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Módulo inactivo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Módulo inactivo",
+      "texto": "Verificá qué queda disponible al quitar el módulo.",
+      "resultado": "Verificá qué queda disponible al quitar el módulo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Filtrar reglas"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Filtrar reglas",
+      "texto": "Filtrá por estado dentro de la empresa activa.",
+      "resultado": "Filtrá por estado dentro de la empresa activa.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Regla de empresa"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Regla de empresa",
+      "texto": "Verificá empresa y revisión antes de pausar.",
+      "resultado": "Verificá empresa y revisión antes de pausar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Otra empresa activa"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Otra empresa activa",
+      "texto": "Solo se conserva el remito de Norte y su regla.",
+      "resultado": "Solo se conserva el remito de Norte y su regla.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Pausar regla"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Pausar regla",
+      "texto": "Indicá el motivo y verificá que la revisión sea de Delta S.A.",
+      "resultado": "Indicá el motivo y verificá que la revisión sea de Delta S.A.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Regla pausada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Regla pausada",
+      "texto": "La revisión 3 deja de admitir nuevas salidas.",
+      "resultado": "La revisión 3 deja de admitir nuevas salidas.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Consulta de empresa"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Consulta de empresa",
+      "texto": "Comprobá que no aparece Nueva regla.",
+      "resultado": "Comprobá que no aparece Nueva regla.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Nueva regla de empresa"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Nueva regla de empresa",
+      "texto": "La lista de orígenes pertenece a la empresa activa.",
+      "resultado": "La lista de orígenes pertenece a la empresa activa.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Reposición de material"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Reposición de material",
+      "texto": "El catálogo y la revisión 2 corresponden a la misma empresa.",
+      "resultado": "El catálogo y la revisión 2 corresponden a la misma empresa.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Acceso perdido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Acceso perdido",
+      "texto": "Acceso perdido · El silencio afecta solo a S-082. La pérdida de acceso elimina el editor y los datos de fondo.",
+      "resultado": "Acceso perdido · El silencio afecta solo a S-082. La pérdida de acceso elimina el editor y los datos de fondo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Módulo inactivo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulo inactivo",
+      "texto": "Verificá qué queda disponible al quitar el módulo.",
+      "resultado": "Verificá qué queda disponible al quitar el módulo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Correo silenciado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Correo silenciado",
+      "texto": "El correo de S-082 se silencia hasta el 22/12. Conservá la campana.",
+      "resultado": "El correo de S-082 se silencia hasta el 22/12. Conservá la campana.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Silenciar campana"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Silenciar campana",
+      "texto": "La elección de campana mantiene activo el correo.",
+      "resultado": "La elección de campana mantiene activo el correo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Seguir solicitud"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Seguir solicitud",
+      "texto": "Seguir no concede acceso al objeto ni supera una baja.",
+      "resultado": "Seguir no concede acceso al objeto ni supera una baja.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Restablecer preferencias"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Restablecer preferencias",
+      "texto": "Revisá qué canales volverán a la configuración general.",
+      "resultado": "Revisá qué canales volverán a la configuración general.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Preferencias generales"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Preferencias generales",
+      "texto": "Ambos canales recuperan la preferencia general.",
+      "resultado": "Ambos canales recuperan la preferencia general.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Segundo objeto"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Segundo objeto",
+      "texto": "S-083 sigue con ambos canales activos.",
+      "resultado": "S-083 sigue con ambos canales activos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Comunicación obligatoria"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Comunicación obligatoria",
+      "texto": "El silencio opcional no afecta un aviso obligatorio.",
+      "resultado": "El silencio opcional no afecta un aviso obligatorio.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Seguimiento sin Automatizaciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Seguimiento sin Automatizaciones",
+      "texto": "La preferencia personal subsiste con un origen accesible.",
+      "resultado": "La preferencia personal subsiste con un origen accesible.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Silenciar opcionales"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Silenciar opcionales",
+      "texto": "Comprobá cómo cambia cada canal al silenciar ambos.",
+      "resultado": "Comprobá cómo cambia cada canal al silenciar ambos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Referencia ambigua"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Referencia ambigua",
+      "texto": "Referencia ambigua · El chat solicita desambiguación antes de abrir el borrador. El cambio de alcance vuelve a una persona.",
+      "resultado": "Referencia ambigua · El chat solicita desambiguación antes de abrir el borrador. El cambio de alcance vuelve a una persona.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Sin permiso de edición"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin permiso de edición",
+      "texto": "Sin permiso de edición · El chat solicita desambiguación antes de abrir el borrador. El cambio de alcance vuelve a una persona.",
+      "resultado": "Sin permiso de edición · El chat solicita desambiguación antes de abrir el borrador. El cambio de alcance vuelve a una persona.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Módulo inactivo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Módulo inactivo",
+      "texto": "Verificá qué queda disponible al quitar el módulo.",
+      "resultado": "Verificá qué queda disponible al quitar el módulo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Revisar borrador"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Revisar borrador",
+      "texto": "Verificá en Campañas el aumento y el costo antes de guardar.",
+      "resultado": "Verificá en Campañas el aumento y el costo antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Borrador guardado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Borrador guardado",
+      "texto": "El borrador sigue pendiente de aprobación humana.",
+      "resultado": "El borrador sigue pendiente de aprobación humana.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Revisión desde WhatsApp"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Revisión desde WhatsApp",
+      "texto": "El mensaje de WhatsApp dirige a la aplicación para revisar.",
+      "resultado": "El mensaje de WhatsApp dirige a la aplicación para revisar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Ampliación de público"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Ampliación de público",
+      "texto": "Una persona debe confirmar los 60 contactos nuevos.",
+      "resultado": "Una persona debe confirmar los 60 contactos nuevos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Autorización vencida"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Autorización vencida",
+      "texto": "El chat no puede renovar una autorización.",
+      "resultado": "El chat no puede renovar una autorización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Volver al chat"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Volver al chat",
+      "texto": "Volvé al chat sin guardar cambios.",
+      "resultado": "Volvé al chat sin guardar cambios.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Segundo segmento autorizado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Segundo segmento autorizado",
+      "texto": "La primera semana restringe el alcance a 320 destinatarios.",
+      "resultado": "La primera semana restringe el alcance a 320 destinatarios.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Credencial revocada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Credencial revocada",
+      "texto": "Credencial revocada · Revocar la credencial deja el mandato inactivo sin acciones de disparo ni material secreto.",
+      "resultado": "Credencial revocada · Revocar la credencial deja el mandato inactivo sin acciones de disparo ni material secreto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Revocada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Revocada",
+      "texto": "Revocada · Revocar la credencial deja el mandato inactivo sin acciones de disparo ni material secreto.",
+      "resultado": "Revocada · Revocar la credencial deja el mandato inactivo sin acciones de disparo ni material secreto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Módulo inactivo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Módulo inactivo",
+      "texto": "Verificá qué queda disponible al quitar el módulo.",
+      "resultado": "Verificá qué queda disponible al quitar el módulo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Autorizar mandato"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Autorizar mandato",
+      "texto": "Comprobá revisión, identidad, motivo y vencimiento antes de autorizar.",
+      "resultado": "Comprobá revisión, identidad, motivo y vencimiento antes de autorizar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Mandato vigente"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mandato vigente",
+      "texto": "Verificá la aprobación vigente y el límite diario.",
+      "resultado": "Verificá la aprobación vigente y el límite diario.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Revocar mandato"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Revocar mandato",
+      "texto": "La revocación exige prueba y motivo. Comprobá que desaparezca el disparo.",
+      "resultado": "La revocación exige prueba y motivo. Comprobá que desaparezca el disparo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Solo consulta"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Solo consulta",
+      "texto": "Sin operación de ejecución solo se ofrece lectura.",
+      "resultado": "Sin operación de ejecución solo se ofrece lectura.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Límite inválido"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Límite inválido",
+      "texto": "Un máximo nulo impide emitir el mandato.",
+      "resultado": "Un máximo nulo impide emitir el mandato.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Prueba vencida"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Prueba vencida",
+      "texto": "Renová la prueba antes de revocar.",
+      "resultado": "Renová la prueba antes de revocar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Ampliación de alcance"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Ampliación de alcance",
+      "texto": "Un cambio de alcance vuelve a decisión humana.",
+      "resultado": "Un cambio de alcance vuelve a decisión humana.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Mandato vencido"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mandato vencido",
+      "texto": "Mandato vencido · Una solicitud repetida conserva EX-240. El mandato vencido no ofrece otro destinatario.",
+      "resultado": "Mandato vencido · Una solicitud repetida conserva EX-240. El mandato vencido no ofrece otro destinatario.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Solicitud repetida"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Solicitud repetida",
+      "texto": "Solicitud repetida · Una solicitud repetida conserva EX-240. El mandato vencido no ofrece otro destinatario.",
+      "resultado": "Solicitud repetida · Una solicitud repetida conserva EX-240. El mandato vencido no ofrece otro destinatario.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Módulo inactivo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Módulo inactivo",
+      "texto": "Verificá qué queda disponible al quitar el módulo.",
+      "resultado": "Verificá qué queda disponible al quitar el módulo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Revisión vencida"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Revisión vencida",
+      "texto": "Revisión vencida · Una solicitud repetida conserva EX-240. El mandato vencido no ofrece otro destinatario.",
+      "resultado": "Revisión vencida · Una solicitud repetida conserva EX-240. El mandato vencido no ofrece otro destinatario.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Solicitud por hecho"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Solicitud por hecho",
+      "texto": "Usá una ocurrencia existente de S-082 y la revisión 3.",
+      "resultado": "Usá una ocurrencia existente de S-082 y la revisión 3.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Origen retirado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Origen retirado",
+      "texto": "Retirá el recibo cuando deje de ser visible el origen.",
+      "resultado": "Retirá el recibo cuando deje de ser visible el origen.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Solicitud modificada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Solicitud modificada",
+      "texto": "La misma referencia con otro contenido queda rechazada.",
+      "resultado": "La misma referencia con otro contenido queda rechazada.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Cupo agotado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cupo agotado",
+      "texto": "Con el cupo agotado no se ofrece otro destinatario.",
+      "resultado": "Con el cupo agotado no se ofrece otro destinatario.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Resultado por conciliar"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Resultado por conciliar",
+      "texto": "Conservá el recibo sin repetir un efecto incierto.",
+      "resultado": "Conservá el recibo sin repetir un efecto incierto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Consulta autorizada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Consulta autorizada",
+      "texto": "El recibo permanece visible sin opción de ejecutar.",
+      "resultado": "El recibo permanece visible sin opción de ejecutar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Sin mandato"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin mandato",
+      "texto": "Sin mandato se retiran cuerpo y acciones.",
+      "resultado": "Sin mandato se retiran cuerpo y acciones.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    }
+  ]
+}

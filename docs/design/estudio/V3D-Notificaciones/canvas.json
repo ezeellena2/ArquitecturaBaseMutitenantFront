@@ -1,0 +1,338 @@
+{
+  "v": 3,
+  "title": "V3D · Notificaciones N7 a N9",
+  "launch": {
+    "view": "canvas",
+    "page": "n7"
+  },
+  "pages": [
+    {
+      "id": "n7",
+      "name": "N7 · WhatsApp"
+    },
+    {
+      "id": "n8",
+      "name": "N8 · Secuencias y calendario"
+    },
+    {
+      "id": "n9",
+      "name": "N9 · Asistente y MCP"
+    }
+  ],
+  "boards": {
+    "V3D-WhatsApp.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "36 · WhatsApp de la campaña · Escritorio",
+      "is_interactive": true,
+      "page": "n7",
+      "x": 0,
+      "y": 0
+    },
+    "V3D-Estado.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "37 · Estado de WhatsApp · Escritorio",
+      "is_interactive": true,
+      "page": "n7",
+      "x": 0,
+      "y": 1080
+    },
+    "V3D-Conversacion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "38 · Conversación de WhatsApp · Escritorio",
+      "is_interactive": true,
+      "page": "n7",
+      "x": 0,
+      "y": 2160
+    },
+    "V3D-Origenes.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "39 · Orígenes de eventos · Escritorio",
+      "is_interactive": true,
+      "page": "n8",
+      "x": 0,
+      "y": 0
+    },
+    "V3D-Secuencia.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "40 · Secuencia de avisos · Escritorio",
+      "is_interactive": true,
+      "page": "n8",
+      "x": 0,
+      "y": 1080
+    },
+    "V3D-Calendario.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "41 · Calendario de atención · Escritorio",
+      "is_interactive": true,
+      "page": "n8",
+      "x": 0,
+      "y": 2160
+    },
+    "V3D-Simulacion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "42 · Simular horario · Escritorio",
+      "is_interactive": true,
+      "page": "n8",
+      "x": 0,
+      "y": 3240
+    },
+    "V3D-Empresa.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "43 · Reglas de Delta S.A. · Escritorio",
+      "is_interactive": true,
+      "page": "n8",
+      "x": 0,
+      "y": 4320
+    },
+    "V3D-Seguimiento.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "44 · Seguimiento de S-082 · Escritorio",
+      "is_interactive": true,
+      "page": "n8",
+      "x": 0,
+      "y": 5400
+    },
+    "V3D-Asistente.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "45 · Asistente · Escritorio",
+      "is_interactive": true,
+      "page": "n9",
+      "x": 0,
+      "y": 0
+    },
+    "V3D-Mandato.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "46 · Mandato de integración · Escritorio",
+      "is_interactive": true,
+      "page": "n9",
+      "x": 0,
+      "y": 1080
+    },
+    "V3D-Ejecucion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "47 · Ejecución EX-240 · Escritorio",
+      "is_interactive": true,
+      "page": "n9",
+      "x": 0,
+      "y": 2160
+    },
+    "M-V3D-WhatsApp.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "36 · WhatsApp de la campaña · Celular",
+      "is_interactive": true,
+      "page": "n7",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3D-Estado.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "37 · Estado de WhatsApp · Celular",
+      "is_interactive": true,
+      "page": "n7",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V3D-Conversacion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "38 · Conversación de WhatsApp · Celular",
+      "is_interactive": true,
+      "page": "n7",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V3D-Origenes.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "39 · Orígenes de eventos · Celular",
+      "is_interactive": true,
+      "page": "n8",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3D-Secuencia.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "40 · Secuencia de avisos · Celular",
+      "is_interactive": true,
+      "page": "n8",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V3D-Calendario.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "41 · Calendario de atención · Celular",
+      "is_interactive": true,
+      "page": "n8",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V3D-Simulacion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "42 · Simular horario · Celular",
+      "is_interactive": true,
+      "page": "n8",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V3D-Empresa.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "43 · Reglas de Delta S.A. · Celular",
+      "is_interactive": true,
+      "page": "n8",
+      "x": 1500,
+      "y": 4320
+    },
+    "M-V3D-Seguimiento.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "44 · Seguimiento de S-082 · Celular",
+      "is_interactive": true,
+      "page": "n8",
+      "x": 1500,
+      "y": 5400
+    },
+    "M-V3D-Asistente.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "45 · Asistente · Celular",
+      "is_interactive": true,
+      "page": "n9",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3D-Mandato.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "46 · Mandato de integración · Celular",
+      "is_interactive": true,
+      "page": "n9",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V3D-Ejecucion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "47 · Ejecución EX-240 · Celular",
+      "is_interactive": true,
+      "page": "n9",
+      "x": 1500,
+      "y": 2160
+    }
+  },
+  "notes": {
+    "V3D-WhatsApp": {
+      "page": "n7",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · WhatsApp de la campaña · Fuente NT-WhatsApp / M-NT-WhatsApp. La cuenta seleccionada limita sus números. No se ofrecen números ajenos ni plantillas retiradas. · Noelia Ruiz · Grupo Delta · V1E, V3A y NT. Guía en V3D-Notificaciones."
+    },
+    "V3D-Estado": {
+      "page": "n7",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Estado de WhatsApp · Fuente NT-Canal-Estado / M-NT-Canal-Estado. La desconexión conserva la comprobación más reciente y la historia de la difusión. · Noelia Ruiz · Grupo Delta · V1E, V3A y NT. Guía en V3D-Notificaciones."
+    },
+    "V3D-Conversacion": {
+      "page": "n7",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Conversación de WhatsApp · Fuente NT-Conversacion / M-NT-Conversacion. La conversación simple conserva la atención aun sin automatizaciones y oculta la referencia de campaña. · Noelia Ruiz · Grupo Delta · V1E, V3A y NT. Guía en V3D-Notificaciones."
+    },
+    "V3D-Origenes": {
+      "page": "n8",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Orígenes de eventos · Fuente NT-Origenes / M-NT-Origenes. Los orígenes retirados desaparecen del listado. La regla dependiente continúa en pausa. · Noelia Ruiz · Grupo Delta · V1E, V3A y NT. Guía en V3D-Notificaciones."
+    },
+    "V3D-Secuencia": {
+      "page": "n8",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Secuencia de avisos · Fuente NT-Secuencia / M-NT-Secuencia. La secuencia admite reordenamiento por teclado. Ciclos y ramas incompletas impiden revisar. · Noelia Ruiz · Grupo Delta · V1E, V3A y NT. Guía en V3D-Notificaciones."
+    },
+    "V3D-Calendario": {
+      "page": "n8",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Calendario de atención · Fuente NT-Calendario / M-NT-Calendario. Una hora repetida usa la primera aparición válida y genera una sola ejecución. Un día cerrado desplaza la próxima apertura. · Noelia Ruiz · Grupo Delta · V1E, V3A y NT. Guía en V3D-Notificaciones."
+    },
+    "V3D-Simulacion": {
+      "page": "n8",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Simular horario · Fuente NT-Simulacion-Temporal / M-NT-Simulacion-Temporal. La simulación por revisión distingue el freno por frecuencia y retira el ejemplo ante pérdida de permiso. · Noelia Ruiz · Grupo Delta · V1E, V3A y NT. Guía en V3D-Notificaciones."
+    },
+    "V3D-Empresa": {
+      "page": "n8",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Reglas de Delta S.A. · Fuente NT-Empresa / M-NT-Empresa. El ámbito incluye empresa y revisión. Al perder la asignación se descartan las reglas y sus acciones. · Noelia Ruiz · Grupo Delta · V1E, V3A y NT. Guía en V3D-Notificaciones."
+    },
+    "V3D-Seguimiento": {
+      "page": "n8",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Seguimiento de S-082 · Fuente NT-Seguimiento / M-NT-Seguimiento. El silencio afecta solo a S-082. La pérdida de acceso elimina el editor y los datos de fondo. · Lucía Fernández · Grupo Delta · V1E, V3A y NT. Guía en V3D-Notificaciones."
+    },
+    "V3D-Asistente": {
+      "page": "n9",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Asistente · Fuente NT-Asistente / M-NT-Asistente. El chat solicita desambiguación antes de abrir el borrador. El cambio de alcance vuelve a una persona. · Noelia Ruiz · Grupo Delta · V1E, V3A y NT. Guía en V3D-Notificaciones."
+    },
+    "V3D-Mandato": {
+      "page": "n9",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Mandato de integración · Fuente NT-Integraciones / M-NT-Integraciones. Revocar la credencial deja el mandato inactivo sin acciones de disparo ni material secreto. · Noelia Ruiz · Grupo Delta · V1E, V3A y NT. Guía en V3D-Notificaciones."
+    },
+    "V3D-Ejecucion": {
+      "page": "n9",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Ejecución EX-240 · Fuente NT-Ejecucion / M-NT-Ejecucion. Una solicitud repetida conserva EX-240. El mandato vencido no ofrece otro destinatario. · Noelia Ruiz · Grupo Delta · V1E, V3A y NT. Guía en V3D-Notificaciones."
+    }
+  }
+}

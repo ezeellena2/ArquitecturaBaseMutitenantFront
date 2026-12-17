@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3D · Ejecución EX-240</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Ejecución EX-240","Mandato vencido","Solicitud repetida","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Módulo inactivo","Revisión vencida","Solicitud por hecho","Origen retirado","Solicitud modificada","Cupo agotado","Resultado por conciliar","Consulta autorizada","Sin mandato"],"default":"Ejecución EX-240","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Ejecución EX-240": "execution",
+      "Mandato vencido": "expired11",
+      "Solicitud repetida": "repeat11",
+      "Cargando": "load11",
+      "Sin datos": "empty11",
+      "Sin coincidencias": "none11",
+      "Error recuperable": "error11",
+      "Cobertura parcial": "partial11",
+      "Sin conexión": "offline11",
+      "Hay cambios": "conflict11",
+      "Límite de solicitudes": "rate11",
+      "Mantenimiento": "maintenance11",
+      "Sin permiso": "denied11",
+      "Organización no disponible": "unavailable11",
+      "No disponible": "missing11",
+      "Texto largo": "long11",
+      "Módulo inactivo": "module11",
+      "Revisión vencida": "stale11",
+      "Solicitud por hecho": "request",
+      "Origen retirado": "deniedFact",
+      "Solicitud modificada": "mismatch",
+      "Cupo agotado": "full",
+      "Resultado por conciliar": "unclear",
+      "Consulta autorizada": "readExec",
+      "Sin mandato": "noMandate"
+    }
+    return {inicio: casos[this.props.estado] ?? "execution"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>
