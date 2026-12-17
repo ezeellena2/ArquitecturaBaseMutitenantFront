@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3A · Clientes y bandejas</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Clientes y bandejas","Cargando chats","Bandeja vacía","Sin acceso a las bandejas","Error al consultar","Nombre largo","Menú de WhatsApp"],"default":"Clientes y bandejas","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Clientes y bandejas": "inbox",
+      "Cargando chats": "load",
+      "Bandeja vacía": "empty",
+      "Sin acceso a las bandejas": "lostAcc",
+      "Error al consultar": "readFail",
+      "Nombre largo": "long",
+      "Menú de WhatsApp": "more"
+    }
+    return {inicio: casos[this.props.estado] ?? "inbox"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

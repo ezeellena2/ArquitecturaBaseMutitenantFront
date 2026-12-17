@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3A · Retomar o enviar Flow</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Retomar o enviar Flow","Enviar el Flow","Solo conversación","Falta aprobación","Plantilla retirada","Flow distinto","Contacto de baja","Resultado incierto","Envío aceptado","Servicio no disponible","Sin consentimiento","Cargando opciones","Error recuperable","Sin permiso","Límite de solicitudes","Organización no disponible","Módulo apagado","Sin tarifa","Costo aproximado","Sin plantilla compatible","Otro envío en el chat"],"default":"Retomar o enviar Flow","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Retomar o enviar Flow": "resume",
+      "Enviar el Flow": "flow",
+      "Solo conversación": "chatOnly",
+      "Falta aprobación": "notYet",
+      "Plantilla retirada": "withdrawn",
+      "Flow distinto": "different",
+      "Contacto de baja": "unsub",
+      "Resultado incierto": "uncertain",
+      "Envío aceptado": "accepted",
+      "Servicio no disponible": "cannot",
+      "Sin consentimiento": "noConsent",
+      "Cargando opciones": "wait321",
+      "Error recuperable": "failed321",
+      "Sin permiso": "denied321",
+      "Límite de solicitudes": "rate321",
+      "Organización no disponible": "away321",
+      "Módulo apagado": "off321",
+      "Sin tarifa": "noRate",
+      "Costo aproximado": "approx",
+      "Sin plantilla compatible": "incompatible",
+      "Otro envío en el chat": "race321"
+    }
+    return {inicio: casos[this.props.estado] ?? "resume"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

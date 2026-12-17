@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3A · Invitar por teléfono</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Invitar por teléfono","Sin empresa","Subir archivo","Sin teléfonos","Más de 200 teléfonos"],"default":"Invitar por teléfono","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Invitar por teléfono": "phones",
+      "Sin empresa": "noCompany",
+      "Subir archivo": "filePhones",
+      "Sin teléfonos": "noPhones",
+      "Más de 200 teléfonos": "manyPhones"
+    }
+    return {inicio: casos[this.props.estado] ?? "phones"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

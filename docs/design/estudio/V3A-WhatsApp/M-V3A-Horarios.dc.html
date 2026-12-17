@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3A · Horario y mensajes</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Horario y mensajes","Editar bienvenida","Horarios incompatibles","Horario actualizado"],"default":"Horario y mensajes","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Horario y mensajes": "hours",
+      "Editar bienvenida": "greet",
+      "Horarios incompatibles": "badHours",
+      "Horario actualizado": "hoursSaved"
+    }
+    return {inicio: casos[this.props.estado] ?? "hours"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3A · Reporte del Asistente</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Reporte del Asistente","Cargando reporte","Sin permiso sobre la fuente","Módulo de datos apagado","Persona dada de baja","Error de lectura","Exportación Excel","Exportación CSV","Referencia de 320 px"],"default":"Reporte del Asistente","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Reporte del Asistente": "report",
+      "Cargando reporte": "loadingReport",
+      "Sin permiso sobre la fuente": "reportDenied",
+      "Módulo de datos apagado": "reportOff",
+      "Persona dada de baja": "reportDeleted",
+      "Error de lectura": "reportFail",
+      "Exportación Excel": "xlsx",
+      "Exportación CSV": "csv",
+      "Referencia de 320 px": "smallReport"
+    }
+    return {inicio: casos[this.props.estado] ?? "report"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

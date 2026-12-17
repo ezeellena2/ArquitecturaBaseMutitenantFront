@@ -12,7 +12,9 @@ Abrí [V2E](../../docs/design/estudio/V2E-Inicio/README.md) para los dos recorri
 
 Abrí [V2F](../../docs/design/estudio/V2F-WhatsApp/README.md) para revisar WhatsApp de Plataforma en ambos recorridos de 178 pasos. Los pasos 15, 27 y 32 incluyen las tres mejoras aprobadas. Los pasos 33–178 son situaciones independientes.
 
-Abrí [V2G](../../docs/design/estudio/V2G-Asistente/README.md) para los 229 pasos de Asistente y Campana por dispositivo. Pasos 01–20 y 37–38 de Organización, 21–36 y 39–40 de Plataforma. Los casos independientes empiezan en el 41. Cierre visual de V2, con V3A en revisión separada.
+Abrí [V2G](../../docs/design/estudio/V2G-Asistente/README.md) para los 229 pasos de Asistente y Campana por dispositivo. Pasos 01–20 y 37–38 de Organización, 21–36 y 39–40 de Plataforma. Los casos independientes empiezan en el 41. Cierre visual de V2.
+
+Abrí [V3A](../../docs/design/estudio/V3A-WhatsApp/README.md) para los 333 pasos por dispositivo. Los pasos 43–44 corresponden al acceso personal, los demás al de Organización. Revisá la ventana de 24 horas en 09–12 y la reactivación en 45–48. El bloque 49–56 ilustra propuestas sujetas a calificación y reportes.
 
 Abrí [V2B](../../docs/design/estudio/V2B-Empresas/README.md) para los recorridos de 82 pasos. Del 01 al 08 revisá Empresas, del 09 al 16 Organizaciones y del 17 al 82 los casos adicionales en cada marca y tamaño.
 

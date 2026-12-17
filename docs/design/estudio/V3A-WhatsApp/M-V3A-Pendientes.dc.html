@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3A · Entradas pendientes</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Entradas pendientes","Fuera de ventana","Entrada vencida","Ya resuelta","Entrega incierta","Entrada resuelta","Sin pendientes","Cambió de equipo","Baja del contacto","Sin ventana ni plantilla","Cargando entradas","Error recuperable","Sin permiso","Demasiadas solicitudes","Organización no disponible","Módulo apagado","Conflicto de resolución","Contacto nuevo","Flow registrado","Eco conciliado","Flow vencido"],"default":"Entradas pendientes","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Entradas pendientes": "pending",
+      "Fuera de ventana": "outWindow",
+      "Entrada vencida": "expiredEntry",
+      "Ya resuelta": "alreadyDone",
+      "Entrega incierta": "unclear",
+      "Entrada resuelta": "resolved",
+      "Sin pendientes": "pendingEmpty",
+      "Cambió de equipo": "switchTeam",
+      "Baja del contacto": "opted",
+      "Sin ventana ni plantilla": "noOption",
+      "Cargando entradas": "waitEntry",
+      "Error recuperable": "failEntry",
+      "Sin permiso": "denyEntry",
+      "Demasiadas solicitudes": "rateEntry",
+      "Organización no disponible": "awayEntry",
+      "Módulo apagado": "offEntry",
+      "Conflicto de resolución": "conflictEntry",
+      "Contacto nuevo": "newContact",
+      "Flow registrado": "validFlow",
+      "Eco conciliado": "echo",
+      "Flow vencido": "expiredFlow"
+    }
+    return {inicio: casos[this.props.estado] ?? "pending"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

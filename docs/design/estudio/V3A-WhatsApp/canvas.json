@@ -1,0 +1,1486 @@
+{
+  "v": 3,
+  "title": "V3A · WhatsApp, Mensajes y Asistente",
+  "launch": {
+    "view": "canvas",
+    "page": "org"
+  },
+  "pages": [
+    {
+      "id": "org",
+      "name": "Atención y difusiones"
+    },
+    {
+      "id": "canal",
+      "name": "Números y administración"
+    },
+    {
+      "id": "accesos",
+      "name": "Invitaciones, Mensajes y reactivación"
+    },
+    {
+      "id": "ia",
+      "name": "Propuestas y reportes"
+    }
+  ],
+  "boards": {
+    "V3A-Clientes.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Clientes y bandejas · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 0
+    },
+    "V3A-Internos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Internos · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 1080
+    },
+    "V3A-Filtros.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Filtros y sin tomar · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 2160
+    },
+    "V3A-Chat.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "04 · Conversación de cliente · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 3240
+    },
+    "V3A-Respuesta.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "05 · Responder y adjuntar · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 4320
+    },
+    "V3A-Nota.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "06 · Nota interna · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 5400
+    },
+    "V3A-Pasar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "07 · Pasar la conversación · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 6480
+    },
+    "V3A-Asistente.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "08 · Atención con Asistente · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 7560
+    },
+    "V3A-Ventana.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "09 · Ventana de 24 horas · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 8640
+    },
+    "V3A-PlantillaChat.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "10 · Plantilla para el chat · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 9720
+    },
+    "V3A-Formulario.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "11 · Enviar un formulario · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 10800
+    },
+    "V3A-Retomar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "12 · Retomar o enviar Flow · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 11880
+    },
+    "V3A-Contactos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "13 · Contactos · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 12960
+    },
+    "V3A-Contacto.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "14 · Ficha del contacto · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 14040
+    },
+    "V3A-EditarContacto.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "15 · Editar contacto · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 15120
+    },
+    "V3A-Importar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "16 · Importar contactos · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 16200
+    },
+    "V3A-Difusiones.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "17 · Difusiones · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 17280
+    },
+    "V3A-NuevaDifusion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "18 · Nueva difusión · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 18360
+    },
+    "V3A-Programar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "19 · Programar y confirmar · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 19440
+    },
+    "V3A-Resultados.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "20 · Resultados y recuperación · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 20520
+    },
+    "V3A-Numeros.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "21 · Números de la organización · Escritorio",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 0,
+      "y": 0
+    },
+    "V3A-PrimerNumero.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "22 · Primer número · Escritorio",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 0,
+      "y": 1080
+    },
+    "V3A-Conectar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "23 · Conectar un número · Escritorio",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 0,
+      "y": 2160
+    },
+    "V3A-Meta.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "24 · Autorización en Meta · Escritorio",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 0,
+      "y": 3240
+    },
+    "V3A-Coexistencia.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "25 · Coexistencia · Escritorio",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 0,
+      "y": 4320
+    },
+    "V3A-Asignacion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "26 · Asignación y desconexión · Escritorio",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 0,
+      "y": 5400
+    },
+    "V3A-Pago.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "27 · Medio de pago y calidad · Escritorio",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 0,
+      "y": 6480
+    },
+    "V3A-Reconectar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "28 · Reconectar · Escritorio",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 0,
+      "y": 7560
+    },
+    "V3A-Bot.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "29 · Bot por número · Escritorio",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 0,
+      "y": 8640
+    },
+    "V3A-Horarios.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "30 · Horario y mensajes · Escritorio",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 0,
+      "y": 9720
+    },
+    "V3A-Opcion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "31 · Opción del menú · Escritorio",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 0,
+      "y": 10800
+    },
+    "V3A-Recorrido.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "32 · Recorrido del bot · Escritorio",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 0,
+      "y": 11880
+    },
+    "V3A-Equipos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "33 · Equipos · Escritorio",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 0,
+      "y": 12960
+    },
+    "V3A-Equipo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "34 · Crear o editar equipo · Escritorio",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 0,
+      "y": 14040
+    },
+    "V3A-EliminarEquipo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "35 · Eliminar equipo · Escritorio",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 0,
+      "y": 15120
+    },
+    "V3A-Conservacion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "36 · Conservación y sesiones · Escritorio",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 0,
+      "y": 16200
+    },
+    "V3A-Plantillas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "37 · Plantillas de organización · Escritorio",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 0,
+      "y": 17280
+    },
+    "V3A-CrearPlantilla.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "38 · Crear plantilla · Escritorio",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 0,
+      "y": 18360
+    },
+    "V3A-VistaPrevia.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "39 · Vista previa y baja · Escritorio",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 0,
+      "y": 19440
+    },
+    "V3A-Revision.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "40 · Revisión de la plantilla · Escritorio",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 0,
+      "y": 20520
+    },
+    "V3A-Telefonos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "41 · Invitar por teléfono · Escritorio",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 0,
+      "y": 0
+    },
+    "V3A-Invitaciones.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "42 · Revisión de invitaciones · Escritorio",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 0,
+      "y": 1080
+    },
+    "V3A-Mensajes.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "43 · Mensajes personales · Escritorio",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 0,
+      "y": 2160
+    },
+    "V3A-Mensaje.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "44 · Conversación personal · Escritorio",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 0,
+      "y": 3240
+    },
+    "V3A-Reactivar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "45 · Reactivar WhatsApp · Escritorio",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 0,
+      "y": 4320
+    },
+    "V3A-Pendientes.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "46 · Entradas pendientes · Escritorio",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 0,
+      "y": 5400
+    },
+    "V3A-ResponderPendiente.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "47 · Responder un pendiente · Escritorio",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 0,
+      "y": 6480
+    },
+    "V3A-Descartar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "48 · Descartar un pendiente · Escritorio",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 0,
+      "y": 7560
+    },
+    "V3A-Propuesta.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "49 · Propuesta del Asistente · Escritorio",
+      "is_interactive": true,
+      "page": "ia",
+      "x": 0,
+      "y": 0
+    },
+    "V3A-Invitar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "50 · Invitación propuesta · Escritorio",
+      "is_interactive": true,
+      "page": "ia",
+      "x": 0,
+      "y": 1080
+    },
+    "V3A-Miembro.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "51 · Cambio de roles · Escritorio",
+      "is_interactive": true,
+      "page": "ia",
+      "x": 0,
+      "y": 2160
+    },
+    "V3A-Quitar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "52 · Quitar de la organización · Escritorio",
+      "is_interactive": true,
+      "page": "ia",
+      "x": 0,
+      "y": 3240
+    },
+    "V3A-CrearRol.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "53 · Nuevo rol propuesto · Escritorio",
+      "is_interactive": true,
+      "page": "ia",
+      "x": 0,
+      "y": 4320
+    },
+    "V3A-Rol.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "54 · Cambio de permisos · Escritorio",
+      "is_interactive": true,
+      "page": "ia",
+      "x": 0,
+      "y": 5400
+    },
+    "V3A-BajaRol.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "55 · Dar de baja un rol · Escritorio",
+      "is_interactive": true,
+      "page": "ia",
+      "x": 0,
+      "y": 6480
+    },
+    "V3A-Reporte.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "56 · Reporte del Asistente · Escritorio",
+      "is_interactive": true,
+      "page": "ia",
+      "x": 0,
+      "y": 7560
+    },
+    "M-V3A-Clientes.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "01 · Clientes y bandejas · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3A-Internos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "02 · Internos · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V3A-Filtros.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "03 · Filtros y sin tomar · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V3A-Chat.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "04 · Conversación de cliente · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V3A-Respuesta.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "05 · Responder y adjuntar · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 4320
+    },
+    "M-V3A-Nota.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "06 · Nota interna · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 5400
+    },
+    "M-V3A-Pasar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "07 · Pasar la conversación · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 6480
+    },
+    "M-V3A-Asistente.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "08 · Atención con Asistente · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 7560
+    },
+    "M-V3A-Ventana.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "09 · Ventana de 24 horas · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 8640
+    },
+    "M-V3A-PlantillaChat.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "10 · Plantilla para el chat · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 9720
+    },
+    "M-V3A-Formulario.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "11 · Enviar un formulario · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 10800
+    },
+    "M-V3A-Retomar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "12 · Retomar o enviar Flow · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 11880
+    },
+    "M-V3A-Contactos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "13 · Contactos · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 12960
+    },
+    "M-V3A-Contacto.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "14 · Ficha del contacto · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 14040
+    },
+    "M-V3A-EditarContacto.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "15 · Editar contacto · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 15120
+    },
+    "M-V3A-Importar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "16 · Importar contactos · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 16200
+    },
+    "M-V3A-Difusiones.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "17 · Difusiones · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 17280
+    },
+    "M-V3A-NuevaDifusion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "18 · Nueva difusión · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 18360
+    },
+    "M-V3A-Programar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "19 · Programar y confirmar · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 19440
+    },
+    "M-V3A-Resultados.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "20 · Resultados y recuperación · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 20520
+    },
+    "M-V3A-Numeros.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "21 · Números de la organización · Celular",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3A-PrimerNumero.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "22 · Primer número · Celular",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V3A-Conectar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "23 · Conectar un número · Celular",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V3A-Meta.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "24 · Autorización en Meta · Celular",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V3A-Coexistencia.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "25 · Coexistencia · Celular",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 1500,
+      "y": 4320
+    },
+    "M-V3A-Asignacion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "26 · Asignación y desconexión · Celular",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 1500,
+      "y": 5400
+    },
+    "M-V3A-Pago.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "27 · Medio de pago y calidad · Celular",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 1500,
+      "y": 6480
+    },
+    "M-V3A-Reconectar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "28 · Reconectar · Celular",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 1500,
+      "y": 7560
+    },
+    "M-V3A-Bot.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "29 · Bot por número · Celular",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 1500,
+      "y": 8640
+    },
+    "M-V3A-Horarios.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "30 · Horario y mensajes · Celular",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 1500,
+      "y": 9720
+    },
+    "M-V3A-Opcion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "31 · Opción del menú · Celular",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 1500,
+      "y": 10800
+    },
+    "M-V3A-Recorrido.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "32 · Recorrido del bot · Celular",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 1500,
+      "y": 11880
+    },
+    "M-V3A-Equipos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "33 · Equipos · Celular",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 1500,
+      "y": 12960
+    },
+    "M-V3A-Equipo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "34 · Crear o editar equipo · Celular",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 1500,
+      "y": 14040
+    },
+    "M-V3A-EliminarEquipo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "35 · Eliminar equipo · Celular",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 1500,
+      "y": 15120
+    },
+    "M-V3A-Conservacion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "36 · Conservación y sesiones · Celular",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 1500,
+      "y": 16200
+    },
+    "M-V3A-Plantillas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "37 · Plantillas de organización · Celular",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 1500,
+      "y": 17280
+    },
+    "M-V3A-CrearPlantilla.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "38 · Crear plantilla · Celular",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 1500,
+      "y": 18360
+    },
+    "M-V3A-VistaPrevia.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "39 · Vista previa y baja · Celular",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 1500,
+      "y": 19440
+    },
+    "M-V3A-Revision.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "40 · Revisión de la plantilla · Celular",
+      "is_interactive": true,
+      "page": "canal",
+      "x": 1500,
+      "y": 20520
+    },
+    "M-V3A-Telefonos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "41 · Invitar por teléfono · Celular",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3A-Invitaciones.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "42 · Revisión de invitaciones · Celular",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V3A-Mensajes.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "43 · Mensajes personales · Celular",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V3A-Mensaje.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "44 · Conversación personal · Celular",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V3A-Reactivar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "45 · Reactivar WhatsApp · Celular",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 1500,
+      "y": 4320
+    },
+    "M-V3A-Pendientes.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "46 · Entradas pendientes · Celular",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 1500,
+      "y": 5400
+    },
+    "M-V3A-ResponderPendiente.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "47 · Responder un pendiente · Celular",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 1500,
+      "y": 6480
+    },
+    "M-V3A-Descartar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "48 · Descartar un pendiente · Celular",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 1500,
+      "y": 7560
+    },
+    "M-V3A-Propuesta.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "49 · Propuesta del Asistente · Celular",
+      "is_interactive": true,
+      "page": "ia",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3A-Invitar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "50 · Invitación propuesta · Celular",
+      "is_interactive": true,
+      "page": "ia",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V3A-Miembro.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "51 · Cambio de roles · Celular",
+      "is_interactive": true,
+      "page": "ia",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V3A-Quitar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "52 · Quitar de la organización · Celular",
+      "is_interactive": true,
+      "page": "ia",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V3A-CrearRol.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "53 · Nuevo rol propuesto · Celular",
+      "is_interactive": true,
+      "page": "ia",
+      "x": 1500,
+      "y": 4320
+    },
+    "M-V3A-Rol.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "54 · Cambio de permisos · Celular",
+      "is_interactive": true,
+      "page": "ia",
+      "x": 1500,
+      "y": 5400
+    },
+    "M-V3A-BajaRol.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "55 · Dar de baja un rol · Celular",
+      "is_interactive": true,
+      "page": "ia",
+      "x": 1500,
+      "y": 6480
+    },
+    "M-V3A-Reporte.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "56 · Reporte del Asistente · Celular",
+      "is_interactive": true,
+      "page": "ia",
+      "x": 1500,
+      "y": 7560
+    }
+  },
+  "notes": {
+    "V3A-Clientes": {
+      "page": "org",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Clientes y bandejas · Fuente WA-Chats / M-WA-Chats. Verificá los totales de cada bandeja y buscá una conversación por nombre o número. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Internos": {
+      "page": "org",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Internos · Fuente WA-Chats / M-WA-Chats. Un teléfono verificado de un miembro activo va a Internos. Separá las dos bandejas por permiso. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Filtros": {
+      "page": "org",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Filtros y sin tomar · Fuente WA-Chats-SinTomar / M-WA-Chats-SinTomar. Filtrá por equipo y responsable. Los indicadores de bandeja conservan el total. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Chat": {
+      "page": "org",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Conversación de cliente · Fuente WA-Chats / M-WA-Conversacion. Tomar y responder cambian la atención a manual. Comprobá el número y quién atiende. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Respuesta": {
+      "page": "org",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Responder y adjuntar · Fuente WA-Chats / M-WA-Conversacion. Probá el envío con foto, audio o documento y comprobá el estado de entrega. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Nota": {
+      "page": "org",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Nota interna · Fuente WA-Chats-Nota / M-WA-Chats-Nota. El color, el rótulo y la acción distinguen una nota privada de una respuesta al contacto. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Pasar": {
+      "page": "org",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Pasar la conversación · Fuente WA-Chats-Pasar / M-WA-Chats-Pasar. Pasar al equipo deja el chat sin tomar. Pasar a una persona lo asigna directamente. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Asistente": {
+      "page": "org",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Atención con Asistente · Fuente WA-Chats / M-WA-Menu. Cambiar al Asistente exige permiso adicional y disponibilidad. Revisá el borrador si interviene una persona. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Ventana": {
+      "page": "org",
+      "x": 0,
+      "y": 9560,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Ventana de 24 horas · Fuente WA-Chats-24h / M-WA-24h. Al vencer se conserva el historial y se limita la respuesta libre. No se transforma el borrador en un envío pago. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-PlantillaChat": {
+      "page": "org",
+      "x": 0,
+      "y": 10640,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Plantilla para el chat · Fuente WA-Chats-Plantilla / M-WA-Chats-Plantilla. Revisá la cuenta, el idioma, las variables, la vista previa y el cargo posible antes de confirmar. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Formulario": {
+      "page": "org",
+      "x": 0,
+      "y": 11720,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Enviar un formulario · Fuente T22R-Plantilla / M-T22R-Plantilla. Con ventana vigente, verificar versión, destinatario y permisos antes de enviar directamente. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Retomar": {
+      "page": "org",
+      "x": 0,
+      "y": 12800,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Retomar o enviar Flow · Fuente T22R-Plantilla / M-T22R-Plantilla. Decisión 321. Compará las dos plantillas y su costo. Retomar requiere respuesta del contacto para reabrir la ventana. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Contactos": {
+      "page": "org",
+      "x": 0,
+      "y": 13880,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Contactos · Fuente WA-Contactos / M-WA-Contactos. Buscá por nombre o número y compará etiquetas y consentimiento. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Contacto": {
+      "page": "org",
+      "x": 0,
+      "y": 14960,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Ficha del contacto · Fuente WA-Contacto / M-WA-Contacto. Revisá el vínculo, los chats y las difusiones de esta organización. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-EditarContacto": {
+      "page": "org",
+      "x": 0,
+      "y": 16040,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Editar contacto · Fuente WA-Contacto / M-WA-Contacto. Una baja explícita solo puede revertirla la persona. Revisá origen, fecha y etiquetas. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Importar": {
+      "page": "org",
+      "x": 0,
+      "y": 17120,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Importar contactos · Fuente WA-Contactos-Importar / M-WA-Contactos-Importar. Excel o CSV. Antes de guardar, revisar filas, teléfonos, etiquetas y confirmación de consentimiento. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Difusiones": {
+      "page": "org",
+      "x": 0,
+      "y": 18200,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Difusiones · Fuente WA-Difusiones / M-WA-Difusiones. Compará estado, fechas y destinatarios. Comprobá pausa, duplicación y cancelación. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-NuevaDifusion": {
+      "page": "org",
+      "x": 0,
+      "y": 19280,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Nueva difusión · Fuente WA-Difusion-Nueva / M-WA-Difusion-Nueva. Elegí una plantilla de Marketing aprobada con baja y únicamente contactos con autorización. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Programar": {
+      "page": "org",
+      "x": 0,
+      "y": 20360,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Programar y confirmar · Fuente WA-Difusion-Nueva / M-WA-Difusion-Nueva. Revisá la zona, el plazo, la cantidad elegible y el importe estimado. Confirmar fija los destinatarios. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Resultados": {
+      "page": "org",
+      "x": 0,
+      "y": 21440,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Resultados y recuperación · Fuente WA-Difusion-Resultados / M-WA-Difusion-Resultados. Separá la reserva del envío y la entrega. Reprogramar solo alcanza pendientes elegibles. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Numeros": {
+      "page": "canal",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Números de la organización · Fuente WA-Admin / M-WA-Admin. Identificá empresa, estado, calidad y medio de pago de cada número. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-PrimerNumero": {
+      "page": "canal",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Primer número · Fuente WA-Admin-Vacio / M-WA-Admin-Vacio. Compará la primera alta disponible con la configuración de Meta pendiente. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Conectar": {
+      "page": "canal",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Conectar un número · Fuente WA-Alta / M-WA-Alta. Elegí el alcance antes de autorizar. Nunca se muestran credenciales ni un QR real. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Meta": {
+      "page": "canal",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Autorización en Meta · Fuente WA-Alta-Meta / M-WA-Alta. Recorrido ilustrativo del alta normal, con selección y comprobación del número. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Coexistencia": {
+      "page": "canal",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Coexistencia · Fuente WA-Alta-Coexistencia / M-WA-Alta. Repasá la autorización manteniendo el uso de la aplicación móvil. Pasos externos simulados. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Asignacion": {
+      "page": "canal",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Asignación y desconexión · Fuente WA-Admin / M-WA-Admin. Cambiar empresa y desconectar son operaciones distintas. Confirmá el impacto sobre los chats. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Pago": {
+      "page": "canal",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Medio de pago y calidad · Fuente WA-Admin-Pago / M-WA-Admin-Pago. Comprobar relee lo informado por Meta. Diferenciá un límite de pago de una restricción. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Reconectar": {
+      "page": "canal",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Reconectar · Fuente WA-Admin / M-WA-Admin. Renovar el acceso conserva el número, el bot y los chats. Rechazá un número diferente. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Bot": {
+      "page": "canal",
+      "x": 0,
+      "y": 9560,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Bot por número · Fuente WA-Respuestas / M-WA-Respuestas. Bienvenida y fuera de horario se conservan siempre. El menú corresponde a Clientes. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Horarios": {
+      "page": "canal",
+      "x": 0,
+      "y": 10640,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Horario y mensajes · Fuente WA-Respuestas / M-WA-Respuestas. Revisá zona horaria, intervalos válidos y el mensaje fuera de horario. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Opcion": {
+      "page": "canal",
+      "x": 0,
+      "y": 11720,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Opción del menú · Fuente WA-Admin-Editar / M-WA-Editar. Una opción contesta un texto o deriva a un equipo de Clientes. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Recorrido": {
+      "page": "canal",
+      "x": 0,
+      "y": 12800,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Recorrido del bot · Fuente WA-Bot-Recorrido / M-WA-Bot-Recorrido. Compará el recorrido del cliente y el de un miembro activo. No repetir la pregunta de promociones. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Equipos": {
+      "page": "canal",
+      "x": 0,
+      "y": 13880,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Equipos · Fuente WA-Equipos / M-WA-Equipos. Cada equipo pertenece a una bandeja. El filtro de equipo no concede acceso. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Equipo": {
+      "page": "canal",
+      "x": 0,
+      "y": 14960,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Crear o editar equipo · Fuente WA-Equipos-Crear / M-WA-Equipos-Crear. Seleccioná integrantes activos y revisá quién recibe el aviso. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-EliminarEquipo": {
+      "page": "canal",
+      "x": 0,
+      "y": 16040,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Eliminar equipo · Fuente WA-Equipos / M-WA-Equipos. Comprobá las derivaciones que se quitan y las conversaciones sin equipo antes de confirmar. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Conservacion": {
+      "page": "canal",
+      "x": 0,
+      "y": 17120,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Conservación y sesiones · Fuente WA-Respuestas / M-WA-Respuestas. Vista vigente adicional. Separá conservación de chats y vigencia de sesiones de Flow. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Plantillas": {
+      "page": "canal",
+      "x": 0,
+      "y": 18200,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Plantillas de organización · Fuente WA-Plantillas / M-WA-Plantillas. El estado de aprobación corresponde a la cuenta de Meta del número elegido. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-CrearPlantilla": {
+      "page": "canal",
+      "x": 0,
+      "y": 19280,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Crear plantilla · Fuente WA-Plantilla-Nueva / M-WA-Plantilla-Nueva. Elegí categoría e idioma. Revisá texto, ejemplos y encabezado cuando esté habilitado. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-VistaPrevia": {
+      "page": "canal",
+      "x": 0,
+      "y": 20360,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Vista previa y baja · Fuente WA-Plantilla-Nueva / M-WA-Plantilla-Nueva. Marketing debe conservar el botón de baja. Compará variables y datos de ejemplo. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Revision": {
+      "page": "canal",
+      "x": 0,
+      "y": 21440,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Revisión de la plantilla · Fuente WA-Plantillas / M-WA-Plantillas. Diferenciá rechazo, pausa y eliminación pendiente. Corregí una copia sin perder el original. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Telefonos": {
+      "page": "accesos",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Invitar por teléfono · Fuente WA-Telefonos / M-WA-Telefonos. Elegí empresa y roles cuando corresponda. Pegar o subir teléfonos no envía invitaciones. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Invitaciones": {
+      "page": "accesos",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Revisión de invitaciones · Fuente WA-Telefonos / M-WA-Telefonos. Revisá quién puede recibir la invitación y acreditá consentimiento antes de confirmar. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Mensajes": {
+      "page": "accesos",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Mensajes personales · Fuente WA-Mensajes / M-WA-Mensajes. Solo conversaciones vinculadas a la cuenta personal. No se muestran notas internas. · Personal · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Mensaje": {
+      "page": "accesos",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Conversación personal · Fuente WA-Mensajes / M-WA-Mensaje. Historial personal de lectura. Al desvincular se eliminan las copias del espacio personal. · Personal · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Reactivar": {
+      "page": "accesos",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Reactivar WhatsApp · Fuente T22R-Reactivar / M-T22R-Reactivar. Decisión 323. Distinguir el derecho del módulo del permiso de atender. No se generan respuestas automáticas. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Pendientes": {
+      "page": "accesos",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Entradas pendientes · Fuente T22R-Pendientes / M-T22R-Pendientes. Solo se presentan mensajes vigentes en la bandeja autorizada. El Flow y el eco siguen otro tratamiento. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-ResponderPendiente": {
+      "page": "accesos",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Responder un pendiente · Fuente T22R-Pendientes / M-T22R-Pendientes. Verificá equipo, versión, vigencia, baja y ventana al decidir. Recuperá el resultado incierto. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Descartar": {
+      "page": "accesos",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Descartar un pendiente · Fuente T22R-Pendientes / M-T22R-Pendientes. Registrar motivo y responsable. Dos operadores no pueden resolver dos veces la misma entrada. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Propuesta": {
+      "page": "ia",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Propuesta del Asistente · Fuente Asistente-Org-Acciones / M-Asistente-Org-Acciones. Ejemplo condicionado a calificación. El chat prepara una propuesta y el usuario revisa en el área de origen. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Invitar": {
+      "page": "ia",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Invitación propuesta · Fuente Usuarios-Invitar-Propuesta / M-Usuarios-Invitar-Propuesta. Comprobá el destinatario, los roles delegables de Organización y los de Empresa antes de invitar. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Miembro": {
+      "page": "ia",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Cambio de roles · Fuente Usuario-Propuesta / M-Usuario-Propuesta. Contrastá las asignaciones actuales con el cambio solicitado. Revalidá versión y permisos. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Quitar": {
+      "page": "ia",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Quitar de la organización · Fuente Confirmar-Propuesta / M-Confirmar-Propuesta. Explicitar el alcance. Quitar de la organización conserva la cuenta personal. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-CrearRol": {
+      "page": "ia",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Nuevo rol propuesto · Fuente Rol-Propuesta / M-Rol-Propuesta. Verificá permisos incluidos, implicaciones y límites de delegación. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Rol": {
+      "page": "ia",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Cambio de permisos · Fuente Rol-Propuesta / M-Rol-Propuesta. Revisá las diferencias y el impacto antes de guardar el rol. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-BajaRol": {
+      "page": "ia",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Dar de baja un rol · Fuente Confirmar-Propuesta / M-Confirmar-Propuesta. Una asignación posterior a la propuesta puede impedir la baja. Verificá otra vez. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    },
+    "V3A-Reporte": {
+      "page": "ia",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Reporte del Asistente · Fuente Asistente-Org-Reporte / M-Asistente-Org-Reporte. Vista previa y exportación autorizada en Excel o CSV. Incluye una comparación específica a 320 px. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
+    }
+  }
+}

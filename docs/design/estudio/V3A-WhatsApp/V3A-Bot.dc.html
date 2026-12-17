@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3A · Bot por número</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Bot por número","Elegir número","Menú vacío","Diez opciones","Promociones desactivadas","Internos sin equipo","Cambios en otra sesión"],"default":"Bot por número","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Bot por número": "bot",
+      "Elegir número": "botChoose",
+      "Menú vacío": "botEmpty",
+      "Diez opciones": "full",
+      "Promociones desactivadas": "promosOff",
+      "Internos sin equipo": "noInternalTeam",
+      "Cambios en otra sesión": "botStale"
+    }
+    return {inicio: casos[this.props.estado] ?? "bot"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

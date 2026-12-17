@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3A · Medio de pago y calidad</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Medio de pago y calidad","Todavía sin medio de pago","Medio de pago confirmado","Cupo del mes agotado","Calidad baja","Comprobación fallida"],"default":"Medio de pago y calidad","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Medio de pago y calidad": "payment",
+      "Todavía sin medio de pago": "checkMissing",
+      "Medio de pago confirmado": "payOK",
+      "Cupo del mes agotado": "exhausted",
+      "Calidad baja": "quality",
+      "Comprobación fallida": "checkFailed"
+    }
+    return {inicio: casos[this.props.estado] ?? "payment"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

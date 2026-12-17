@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3A · Reactivar WhatsApp</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Reactivar WhatsApp","Reactivado","Otro derecho vigente","Suspensión global","Sin bandeja","Cargando estado","Error recuperable","Sin permiso","Límite de solicitudes","Organización no disponible","Módulo apagado","Solo Formularios"],"default":"Reactivar WhatsApp","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Reactivar WhatsApp": "reactivate",
+      "Reactivado": "active",
+      "Otro derecho vigente": "entitled",
+      "Suspensión global": "globalOff",
+      "Sin bandeja": "noTray",
+      "Cargando estado": "wait323",
+      "Error recuperable": "fail323",
+      "Sin permiso": "deny323",
+      "Límite de solicitudes": "rate323",
+      "Organización no disponible": "away323",
+      "Módulo apagado": "off323",
+      "Solo Formularios": "justForms"
+    }
+    return {inicio: casos[this.props.estado] ?? "reactivate"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

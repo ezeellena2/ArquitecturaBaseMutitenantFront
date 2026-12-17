@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3A · Propuesta del Asistente</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Propuesta del Asistente","Sin acciones calificadas","Invitación para revisar","Propuesta reemplazada","Sin permiso actual","El recurso ya no existe","Cuenta eliminada","Otra versión","Sin confirmar"],"default":"Propuesta del Asistente","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Propuesta del Asistente": "proposal",
+      "Sin acciones calificadas": "unqualified",
+      "Invitación para revisar": "attention",
+      "Propuesta reemplazada": "replaced",
+      "Sin permiso actual": "lost",
+      "El recurso ya no existe": "gone",
+      "Cuenta eliminada": "accountGone",
+      "Otra versión": "version",
+      "Sin confirmar": "unknown"
+    }
+    return {inicio: casos[this.props.estado] ?? "proposal"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

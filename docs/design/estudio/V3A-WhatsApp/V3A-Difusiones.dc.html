@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3A · Difusiones</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Difusiones","Acciones de la programada","Cancelar difusión","Difusión cancelada","Difusión pausada","Sin difusiones","Sin permiso de difusiones"],"default":"Difusiones","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Difusiones": "campaigns",
+      "Acciones de la programada": "campaignDetail",
+      "Cancelar difusión": "cancelBroadcast",
+      "Difusión cancelada": "cancelled",
+      "Difusión pausada": "paused",
+      "Sin difusiones": "noCampaigns",
+      "Sin permiso de difusiones": "noBroadcast"
+    }
+    return {inicio: casos[this.props.estado] ?? "campaigns"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

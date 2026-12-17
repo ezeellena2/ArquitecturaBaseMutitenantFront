@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3A · Nueva difusión</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Nueva difusión","Enviar ahora","Falta la variable","Difusión duplicada","Sin destinatarios autorizados","Falta el botón de baja"],"default":"Nueva difusión","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Nueva difusión": "compose",
+      "Enviar ahora": "now",
+      "Falta la variable": "badVariable",
+      "Difusión duplicada": "copy",
+      "Sin destinatarios autorizados": "nobody",
+      "Falta el botón de baja": "noButton"
+    }
+    return {inicio: casos[this.props.estado] ?? "compose"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

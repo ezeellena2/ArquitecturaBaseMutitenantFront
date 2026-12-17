@@ -1,12 +1,12 @@
 # Modernización visual · Inventario de partida
 
-**Corte del 16/12/2026.** El plan de Diseño vive en el back, en `docs/plans/2026-12-16-modernizacion-visual.md`. Esta lista permite localizar cada fuente incluso cuando se renueva la navegación. Para abrir una, buscá el ID en el Estudio. El prefijo `M-` identifica su vista de teléfono por convención. No deducir la aprobación, el acceso ni la existencia de una ruta por el nombre.
+**Corte del 17/12/2026 · V3A.** El plan de Diseño vive en el back, en `docs/plans/2026-12-16-modernizacion-visual.md`. Esta lista permite localizar cada fuente incluso cuando se renueva la navegación. Para abrir una, buscá el ID en el Estudio. El prefijo `M-` identifica su vista de teléfono por convención. No deducir la aprobación, el acceso ni la existencia de una ruta por el nombre.
 
 ## Fuentes del Estudio
 
-1196 tableros y 144 recorridos en el catálogo. Cada ID aparece una vez. **×2** indica ambos IDs del par. Un nombre sin esa marca requiere comprobar si existe una contraparte con otra convención, si es una pieza auxiliar o si falta diseñarla. El conteo corresponde a tableros, incluidos mapas y antecedentes.
+1350 tableros y 152 recorridos en el corte de V3A. Incluye las 21 parejas y seis recorridos de la [propuesta independiente de IA](IA-Empresas/README.md), sin darla por aprobada. Cada ID aparece una vez. **×2** indica ambos IDs del par. Un nombre sin esa marca requiere comprobar si existe una contraparte con otra convención, si es una pieza auxiliar o si falta diseñarla. El conteo corresponde a tableros, incluidos mapas y antecedentes.
 
-**Referencia** agrupa material que sirve para comparar. **Control** agrupa criterios, guías e índices que deben seguir la decisión al cerrar una tanda. Las letras V agrupan tareas de diseño según el plan. El ajuste aprobado del 16/12 incorpora [T22R](T22R-Modalidad/README.md) y [E26](E26-CM1/README.md). Los 32 T22 anteriores pasan a referencia. Los cuatro pares de SQL quedan sujetos a K0 de KAN-477. Aprobadas V0 y V1A–D para las cuatro marcas en ambos tamaños. Las 13 parejas MS quedan modernizadas. [V1E](V1E-Sistema/guia.md) agrega dos tableros de control y [dos recorridos de 36 pasos](V1E-Sistema/pruebas.md). [V2A aprobada](V2A-Accesos/README.md) agrega 16 tableros y dos recorridos de 42 pasos. [V2B aprobada](V2B-Empresas/README.md) agrega 32 tableros y dos recorridos de 82 pasos. [V2C aprobada](V2C-Configuracion/README.md) agrega 32 tableros y dos recorridos de 92 pasos. [V2D aprobada](V2D-Plataforma/README.md) agrega 48 tableros y dos recorridos de 128 pasos. [V2E aprobada](V2E-Inicio/README.md) agrega 48 tableros y dos recorridos de 128 pasos con Inicio móvil de Plataforma. [V2F aprobada](V2F-WhatsApp/README.md) agrega 64 tableros y dos recorridos de 178 pasos con las mejoras de 15, 27 y 32. [V2G aprobada](V2G-Asistente/README.md) agrega 80 tableros y dos recorridos de 229 pasos. V2 queda cerrada con 160 parejas. V3A reúne 74 antecedentes en revisión. Conservar las aprobaciones anteriores hasta que exista un reemplazo explícito.
+**Referencia** agrupa material que sirve para comparar. **Control** agrupa criterios, guías e índices que deben seguir la decisión al cerrar una tanda. Las letras V agrupan tareas de diseño según el plan. El ajuste aprobado del 16/12 incorpora [T22R](T22R-Modalidad/README.md) y [E26](E26-CM1/README.md). Los 32 T22 anteriores pasan a referencia. Los cuatro pares de SQL quedan sujetos a K0 de KAN-477. Aprobadas V0 y V1A–D para las cuatro marcas en ambos tamaños. Las 13 parejas MS quedan modernizadas. [V1E](V1E-Sistema/guia.md) agrega dos tableros de control y [dos recorridos de 36 pasos](V1E-Sistema/pruebas.md). [V2A aprobada](V2A-Accesos/README.md) agrega 16 tableros y dos recorridos de 42 pasos. [V2B aprobada](V2B-Empresas/README.md) agrega 32 tableros y dos recorridos de 82 pasos. [V2C aprobada](V2C-Configuracion/README.md) agrega 32 tableros y dos recorridos de 92 pasos. [V2D aprobada](V2D-Plataforma/README.md) agrega 48 tableros y dos recorridos de 128 pasos. [V2E aprobada](V2E-Inicio/README.md) agrega 48 tableros y dos recorridos de 128 pasos con Inicio móvil de Plataforma. [V2F aprobada](V2F-WhatsApp/README.md) agrega 64 tableros y dos recorridos de 178 pasos con las mejoras de 15, 27 y 32. [V2G aprobada](V2G-Asistente/README.md) agrega 80 tableros y dos recorridos de 229 pasos. V2 queda cerrada con 160 parejas. [V3A aprobada](V3A-WhatsApp/README.md) suma 112 tableros y dos recorridos de 333 pasos. V3B conserva los 28 tableros vigentes de N1–N3 durante la revisión. Conservar las aprobaciones anteriores hasta que exista un reemplazo explícito.
 
 | Tanda | Página del catálogo | Tableros | Identificadores |
 | --- | --- | ---: | --- |
@@ -58,11 +58,25 @@
 | V2G | Consumo y política por organización | 8 | `V2G-Consumo` ×2, `V2G-Costos` ×2, `V2G-Consulta` ×2, `V2G-Politica` ×2 |
 | V2G | Campana y avisos | 8 | `V2G-Campana` ×2, `V2G-Abrir` ×2, `V2G-CampanaPlataforma` ×2, `V2G-Version` ×2 |
 | Referencia | Organización | 8 | `Asistente-Org` ×2, `Asistente-Config-Org` ×2, `Asistente-Uso-Org` ×2, `Campana` ×2 |
-| V3A | Organización · Acciones del asistente | 13 | `Asistente-Org-Acciones` ×2, `Usuarios-Invitar-Propuesta` ×2, `Usuario-Propuesta` ×2, `Rol-Propuesta` ×2, `Confirmar-Propuesta` ×2, `Asistente-Org-Reporte` ×2, `M320-Asistente-Org-Reporte` |
-| V3A | Organización · WhatsApp | 13 | `WA-Chats` ×2, `WA-Contacto` ×2, `WA-Admin` ×2, `WA-Admin-Vacio` ×2, `WA-Alta` ×2, `WA-Alta-Meta`, `WA-Alta-Coexistencia`, `WA-Admin-Editar` |
-| V3A | Organización · WhatsApp | 12 | `M-WA-Conversacion`, `M-WA-24h`, `M-WA-Editar`, `WA-Contactos` ×2, `WA-Respuestas` ×2, `WA-Plantillas` ×2, `M-WA-Menu`, `WA-Chats-SinTomar` ×2 |
-| V3A | Organización · WhatsApp | 15 | `WA-Chats-Pasar` ×2, `WA-Chats-Nota` ×2, `WA-Chats-24h`, `WA-Chats-Plantilla` ×2, `WA-Contactos-Importar` ×2, `WA-Difusiones` ×2, `WA-Difusion-Nueva` ×2, `WA-Difusion-Resultados` ×2 |
-| V3A | Organización · WhatsApp | 15 | `WA-Admin-Pago` ×2, `WA-Bot-Recorrido` ×2, `WA-Equipos` ×2, `WA-Equipos-Crear` ×2, `WA-Plantilla-Nueva` ×2, `WA-Telefonos` ×2, `WA-Mensajes` ×2, `M-WA-Mensaje` |
+| V3A | Bandejas, búsqueda y conversación | 8 | `V3A-Clientes` ×2, `V3A-Internos` ×2, `V3A-Filtros` ×2, `V3A-Chat` ×2 |
+| V3A | Respuesta, nota, derivación y Asistente | 8 | `V3A-Respuesta` ×2, `V3A-Nota` ×2, `V3A-Pasar` ×2, `V3A-Asistente` ×2 |
+| V3A | Ventana de 24 horas, plantillas y Flow | 8 | `V3A-Ventana` ×2, `V3A-PlantillaChat` ×2, `V3A-Formulario` ×2, `V3A-Retomar` ×2 |
+| V3A | Contactos y consentimiento | 8 | `V3A-Contactos` ×2, `V3A-Contacto` ×2, `V3A-EditarContacto` ×2, `V3A-Importar` ×2 |
+| V3A | Difusiones y resultados | 8 | `V3A-Difusiones` ×2, `V3A-NuevaDifusion` ×2, `V3A-Programar` ×2, `V3A-Resultados` ×2 |
+| V3A | Números y autorización | 8 | `V3A-Numeros` ×2, `V3A-PrimerNumero` ×2, `V3A-Conectar` ×2, `V3A-Meta` ×2 |
+| V3A | Coexistencia, medio de pago y reconexión | 8 | `V3A-Coexistencia` ×2, `V3A-Asignacion` ×2, `V3A-Pago` ×2, `V3A-Reconectar` ×2 |
+| V3A | Bot y horarios | 8 | `V3A-Bot` ×2, `V3A-Horarios` ×2, `V3A-Opcion` ×2, `V3A-Recorrido` ×2 |
+| V3A | Equipos y conservación | 8 | `V3A-Equipos` ×2, `V3A-Equipo` ×2, `V3A-EliminarEquipo` ×2, `V3A-Conservacion` ×2 |
+| V3A | Plantillas de Organización | 8 | `V3A-Plantillas` ×2, `V3A-CrearPlantilla` ×2, `V3A-VistaPrevia` ×2, `V3A-Revision` ×2 |
+| V3A | Invitaciones y Mensajes personales | 8 | `V3A-Telefonos` ×2, `V3A-Invitaciones` ×2, `V3A-Mensajes` ×2, `V3A-Mensaje` ×2 |
+| V3A | Reactivación y resolución de pendientes | 8 | `V3A-Reactivar` ×2, `V3A-Pendientes` ×2, `V3A-ResponderPendiente` ×2, `V3A-Descartar` ×2 |
+| V3A | Propuestas sobre usuarios | 8 | `V3A-Propuesta` ×2, `V3A-Invitar` ×2, `V3A-Miembro` ×2, `V3A-Quitar` ×2 |
+| V3A | Roles y reportes | 8 | `V3A-CrearRol` ×2, `V3A-Rol` ×2, `V3A-BajaRol` ×2, `V3A-Reporte` ×2 |
+| Referencia | Organización · Acciones del asistente | 13 | `Asistente-Org-Acciones` ×2, `Usuarios-Invitar-Propuesta` ×2, `Usuario-Propuesta` ×2, `Rol-Propuesta` ×2, `Confirmar-Propuesta` ×2, `Asistente-Org-Reporte` ×2, `M320-Asistente-Org-Reporte` |
+| Referencia | Organización · WhatsApp | 13 | `WA-Chats` ×2, `WA-Contacto` ×2, `WA-Admin` ×2, `WA-Admin-Vacio` ×2, `WA-Alta` ×2, `WA-Alta-Meta`, `WA-Alta-Coexistencia`, `WA-Admin-Editar` |
+| Referencia | Organización · WhatsApp | 12 | `M-WA-Conversacion`, `M-WA-24h`, `M-WA-Editar`, `WA-Contactos` ×2, `WA-Respuestas` ×2, `WA-Plantillas` ×2, `M-WA-Menu`, `WA-Chats-SinTomar` ×2 |
+| Referencia | Organización · WhatsApp | 15 | `WA-Chats-Pasar` ×2, `WA-Chats-Nota` ×2, `WA-Chats-24h`, `WA-Chats-Plantilla` ×2, `WA-Contactos-Importar` ×2, `WA-Difusiones` ×2, `WA-Difusion-Nueva` ×2, `WA-Difusion-Resultados` ×2 |
+| Referencia | Organización · WhatsApp | 15 | `WA-Admin-Pago` ×2, `WA-Bot-Recorrido` ×2, `WA-Equipos` ×2, `WA-Equipos-Crear` ×2, `WA-Plantilla-Nueva` ×2, `WA-Telefonos` ×2, `WA-Mensajes` ×2, `M-WA-Mensaje` |
 | V4 | Organización · Formularios | 13 | `FRM-Publicar`, `WA-Chats-Formulario` ×2, `WA-Chats-Respuesta`, `M-WA-Conversacion-Respuesta`, `FRM-Catalogos` ×2, `FRM-Catalogo` ×2, `FRM-Catalogo-Filtros` ×2, `FRM-Biblioteca` ×2 |
 | V4 | Organización · Formularios | 13 | `FRM-Plantilla` ×2, `FRM-Plantilla-Usar`, `FRM-Editor` ×2, `FRM-Publicando`, `FRM-Vista-Oficial` ×2, `WA-Chats-Visor` ×2, `FRM-Respuestas` ×2, `FRM-Respuestas-Filtros` |
 | V4 | Organización · Formularios | 10 | `FRM-Respuesta` ×2, `FRM-Respuestas-Exportar`, `FRM-Editor-Reglas`, `FRM-Editor-Reglas-Bloque`, `FRM-Pdf`, `FRM-Respuesta-Aprobacion` ×2, `WA-Chats-Avisos`, `WA-Chats-Respuesta-21` |
@@ -120,9 +134,12 @@
 | V1C | Plataforma · Gestión comercial | 8 | `MS-Catalogo` ×2, `MS-Ficha` ×2, `MS-Precio` ×2, `MS-Pedidos` ×2 |
 | V1D | Plataforma · Configuración | 2 | `MS-Configuracion` ×2 |
 | V1D | Avisos · Correo y WhatsApp | 2 | `MS-Mensajes` ×2 |
-| V3 | N1 · Bandeja y preferencias | 6 | `NT-Bandeja` ×2, `NT-Preferencias` ×2, `NT-Abrir` ×2 |
-| V3 | N2 · Recordatorios y reglas | 12 | `NT-Recordatorios` ×2, `NT-Recordatorio` ×2, `NT-Reglas` ×2, `NT-Regla` ×2, `NT-Simulacion` ×2, `NT-Agenda` ×2 |
-| V3 | N3 · Correo y diagnóstico | 10 | `NT-Resumen` ×2, `NT-Entregas` ×2, `NT-Diagnostico` ×2, `NT-Revision` ×2, `Plat-NT-Remitentes` ×2 |
+| V3B | N1 · Bandeja y preferencias | 6 | `NT-Bandeja` ×2, `NT-Preferencias` ×2, `NT-Abrir` ×2 |
+| V3B | N2 · Recordatorios y reglas | 12 | `NT-Recordatorios` ×2, `NT-Recordatorio` ×2, `NT-Reglas` ×2, `NT-Regla` ×2, `NT-Simulacion` ×2, `NT-Agenda` ×2 |
+| V3B | N3 · Correo y diagnóstico | 10 | `NT-Resumen` ×2, `NT-Entregas` ×2, `NT-Diagnostico` ×2, `NT-Revision` ×2, `Plat-NT-Remitentes` ×2 |
+| Propuesta independiente | IA · Conectar el sistema | 16 | `IA-Conexion` ×2, `IA-Tunel` ×2, `IA-Prueba` ×2, `IA-Origen` ×2, `IA-Campos` ×2, `IA-Reglas` ×2, `IA-Revision` ×2, `IA-Aprobada` ×2 |
+| Propuesta independiente | IA · Administrar IA y gasto | 14 | `IA-Proveedor` ×2, `IA-Modelos` ×2, `IA-Privacidad` ×2, `IA-Accesos` ×2, `IA-Ensayo` ×2, `IA-Uso` ×2, `IA-Costos` ×2 |
+| Propuesta independiente | IA · Consultar el inventario | 12 | `IA-Pregunta` ×2, `IA-Aclarar` ×2, `IA-Resultado` ×2, `IA-Detalle` ×2, `IA-Limite` ×2, `IA-Cambio` ×2 |
 | V3 | N4 · Políticas y aprobación | 16 | `Plat-NT-Politicas` ×2, `NT-Politicas` ×2, `NT-Plantillas` ×2, `NT-Plantilla` ×2, `Plat-NT-Plantillas` ×2, `NT-Aprobaciones` ×2, `Plat-NT-Aprobaciones` ×2, `NT-Ensayo` ×2 |
 | V3 | N5 · Comunicados de Plataforma | 10 | `Plat-NT-Comunicados` ×2, `Plat-NT-Editor` ×2, `Plat-NT-Resultado` ×2, `NT-Responsables` ×2, `NT-Comunicado-Lectura` ×2 |
 | V3 | N6 · Públicos y campañas | 16 | `NT-Publicos` ×2, `NT-Campana` ×2, `NT-Campana-Revision` ×2, `NT-Consentimientos` ×2, `NT-Importacion` ×2, `NT-Suscripciones-Organizaciones` ×2, `NT-Baja` ×2, `NT-Dominio` ×2 |
@@ -151,9 +168,9 @@
 | V6 | 318 · Proveedores y modelos | 4 | `T22R-Proveedor` ×2, `T22R-Modelos` ×2 |
 | Referencia | 319 · Tareas de Plataforma | 4 | `T22R-Tareas` ×2, `T22R-Horario` ×2 |
 | V4 | 320 · Catálogos | 2 | `T22R-Catalogos` ×2 |
-| V3A | 321 · Fuera de las 24 horas | 2 | `T22R-Plantilla` ×2 |
+| Referencia | 321 · Fuera de las 24 horas | 2 | `T22R-Plantilla` ×2 |
 | V6 | 322 · KAN-784 · Bases externas · SQL sujeto a K0 | 8 | `T22R-Bases` ×2, `T22R-Conexion` ×2, `T22R-Consulta` ×2, `T22R-Asistencia` ×2 |
-| V3A | 323 · KAN-825 · Reactivación | 4 | `T22R-Reactivar` ×2, `T22R-Pendientes` ×2 |
+| Referencia | 323 · KAN-825 · Reactivación | 4 | `T22R-Reactivar` ×2, `T22R-Pendientes` ×2 |
 | V4 | 324 · KAN-664 · Fotos | 2 | `T22R-Visor` ×2 |
 | V4 | E26 · Carpetas | 12 | `E26-CM1` ×2, `E26-CM2` ×2, `E26-CM3` ×2, `E26-CM4` ×2, `E26-CM5` ×2, `E26-CM6` ×2 |
 

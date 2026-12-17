@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3A · Programar y confirmar</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Programar y confirmar","Confirmar envío inmediato","Programada","En curso","Cierre anterior al inicio","Estimación modificada"],"default":"Programar y confirmar","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Programar y confirmar": "schedule",
+      "Confirmar envío inmediato": "approveNow",
+      "Programada": "scheduled",
+      "En curso": "sending",
+      "Cierre anterior al inicio": "invalidTime",
+      "Estimación modificada": "priceChanged"
+    }
+    return {inicio: casos[this.props.estado] ?? "schedule"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

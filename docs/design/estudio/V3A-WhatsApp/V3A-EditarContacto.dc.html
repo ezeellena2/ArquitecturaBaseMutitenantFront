@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3A · Editar contacto</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Editar contacto","Baja de la persona","Crear etiqueta","Etiqueta agregada","Contacto actualizado","Contacto modificado en otra sesión"],"default":"Editar contacto","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Editar contacto": "editContact",
+      "Baja de la persona": "optedOut",
+      "Crear etiqueta": "addTag",
+      "Etiqueta agregada": "tagged",
+      "Contacto actualizado": "changed",
+      "Contacto modificado en otra sesión": "stale"
+    }
+    return {inicio: casos[this.props.estado] ?? "editContact"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

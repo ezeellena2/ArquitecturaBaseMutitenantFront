@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3A · Conectar un número</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Conectar un número","Alcance por empresa","Elegir número","Número elegido","Otro número ya conectado","Conectando","Número conectado","Autorización cancelada","Error de Meta","Alta vencida","Cuenta no disponible","Verificación en dos pasos"],"default":"Conectar un número","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Conectar un número": "connect",
+      "Alcance por empresa": "chooseScope",
+      "Elegir número": "selectNo",
+      "Número elegido": "selected",
+      "Otro número ya conectado": "used",
+      "Conectando": "connecting",
+      "Número conectado": "connected",
+      "Autorización cancelada": "cancelMeta",
+      "Error de Meta": "metaFail",
+      "Alta vencida": "metaExpired",
+      "Cuenta no disponible": "badOwner",
+      "Verificación en dos pasos": "twoStep"
+    }
+    return {inicio: casos[this.props.estado] ?? "connect"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

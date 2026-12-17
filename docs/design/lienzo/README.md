@@ -204,7 +204,9 @@ La versión 157, del 3/11, dibuja la 23 con `generadores/formularios_23_asistent
 
 **V2F · decisión del 16/12/2026.** Se aprobaron [32 parejas de WhatsApp de Plataforma](../estudio/V2F-WhatsApp/README.md) y 146 situaciones adicionales para las cuatro marcas. Incluye la confirmación del reemplazo (15), la vista previa de Utilidad (27) y el detalle de sistema de solo lectura por idioma (32). Las catorce fuentes se conservan.
 
-**V2G · decisión del 16/12/2026.** Quedaron aprobadas [40 parejas de Asistente y Campana](../estudio/V2G-Asistente/README.md) y 189 situaciones adicionales en las cuatro marcas. Conservar las 16 fuentes originales. Se cierra el diseño de V2A–G. V3A se revisa por separado.
+**V2G · decisión del 16/12/2026.** Quedaron aprobadas [40 parejas de Asistente y Campana](../estudio/V2G-Asistente/README.md) y 189 situaciones adicionales en las cuatro marcas. Conservar las 16 fuentes originales. Se cierra el diseño de V2A–G.
+
+**V3A · decisión del 17/12/2026.** Se aprobaron [56 parejas de WhatsApp, Mensajes y Asistente](../estudio/V3A-WhatsApp/README.md) con 277 casos adicionales en las cuatro marcas y ambos tamaños. Conservar los 74 antecedentes y las decisiones 321 y 323. V3B se revisa por separado.
 
 **V1E · Biblioteca de diseño.** Consultá la [guía](../estudio/V1E-Sistema/guia.md) y [los casos de prueba](../estudio/V1E-Sistema/pruebas.md) junto con Criterio y las trece preguntas. Los recorridos de 36 pasos por dispositivo conectan cada capítulo con dos estados aplicados. Elegí el par de la tarea antes de adaptar una composición.
 
