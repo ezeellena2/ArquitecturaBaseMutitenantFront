@@ -194,7 +194,9 @@ La versión 157, del 3/11, dibuja la 23 con `generadores/formularios_23_asistent
 
 **V2A · decisión del 16/12/2026.** El usuario aprobó las [ocho parejas de accesos](../estudio/V2A-Accesos/README.md), incluidas las variantes de invitación y empresa. En Organización usar Usuarios y Roles. En Plataforma usar Cuentas, filtro de operadores, ficha y permisos por cuenta. Los originales siguen disponibles para comparar.
 
-**V2B · decisión del 16/12/2026.** Se aprobaron las [16 parejas de Empresas y Organizaciones](../estudio/V2B-Empresas/README.md) y sus 66 casos, en las cuatro marcas. Conservar las ocho fuentes anteriores como referencias. V2C sigue en revisión.
+**V2B · decisión del 16/12/2026.** Se aprobaron las [16 parejas de Empresas y Organizaciones](../estudio/V2B-Empresas/README.md) y sus 66 casos, en las cuatro marcas. Conservar las ocho fuentes anteriores como referencias.
+
+**V2C · decisión del 16/12/2026.** Se aprobaron [16 parejas de Configuración, página y auditorías](../estudio/V2C-Configuracion/README.md) y sus 76 situaciones en las cuatro marcas. Las 16 fuentes previas se conservan como antecedentes. V2D está en revisión.
 
 **V1E · Biblioteca de diseño.** Consultá la [guía](../estudio/V1E-Sistema/guia.md) y [los casos de prueba](../estudio/V1E-Sistema/pruebas.md) junto con Criterio y las trece preguntas. Los recorridos de 36 pasos por dispositivo conectan cada capítulo con dos estados aplicados. Elegí el par de la tarea antes de adaptar una composición.
 

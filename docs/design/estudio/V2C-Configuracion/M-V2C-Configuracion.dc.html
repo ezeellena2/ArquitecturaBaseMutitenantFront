@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2C · Configuración</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Configuración","Configuración de solo lectura","Cambios pendientes","Nombre obligatorio","Configuración modificada","Configuración guardada","Sin dominios","Solo pendientes","Datos extensos","Error al leer dominios"],"default":"Configuración","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Configuración": "prefs",
+      "Configuración de solo lectura": "read",
+      "Cambios pendientes": "edit",
+      "Nombre obligatorio": "blank",
+      "Configuración modificada": "conflict",
+      "Configuración guardada": "saved",
+      "Sin dominios": "empty",
+      "Solo pendientes": "pending",
+      "Datos extensos": "long",
+      "Error al leer dominios": "domerr"
+    }
+    return {inicio: casos[this.props.estado] ?? "prefs"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

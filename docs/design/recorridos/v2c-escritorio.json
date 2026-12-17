@@ -1,0 +1,1112 @@
+{
+  "id": "v2c-escritorio",
+  "titulo": "V2C · Configuración y auditoría · Escritorio",
+  "orden": 724,
+  "resumen": "Dieciséis vistas aprobadas y 76 situaciones de Organización y Plataforma. Datos ficticios y acciones simuladas.",
+  "pasos": [
+    {
+      "tablero": "V2C-Configuracion",
+      "tweaks": {
+        "estado": "Configuración"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Configuración",
+      "texto": "Revisá el nombre, la región, la zona y la moneda. Un dominio de correo no cambia la dirección de la página.",
+      "resultado": "Revisá el nombre, la región, la zona y la moneda. Un dominio de correo no cambia la dirección de la página.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-AgregarDominio",
+      "tweaks": {
+        "estado": "Agregar dominio"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Agregar dominio",
+      "texto": "Escribí el dominio sin arroba. Agregarlo inicia la verificación y todavía no administra correos.",
+      "resultado": "Escribí el dominio sin arroba. Agregarlo inicia la verificación y todavía no administra correos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-VerificarDominio",
+      "tweaks": {
+        "estado": "Verificar dominio"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Verificar dominio",
+      "texto": "Compará el TXT de ejemplo y comprobá qué métodos de ingreso pasan a estar administrados.",
+      "resultado": "Compará el TXT de ejemplo y comprobá qué métodos de ingreso pasan a estar administrados.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-QuitarDominio",
+      "tweaks": {
+        "estado": "Quitar dominio"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Quitar dominio",
+      "texto": "Revisá el dominio exacto y los 10 correos que siguen administrados. Solo se detienen las asociaciones nuevas.",
+      "resultado": "Revisá el dominio exacto y los 10 correos que siguen administrados. Solo se detienen las asociaciones nuevas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-Pagina",
+      "tweaks": {
+        "estado": "Página en borrador"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Página en borrador",
+      "texto": "Distinguí los datos guardados de las ediciones locales. La publicación se decide aparte.",
+      "resultado": "Distinguí los datos guardados de las ediciones locales. La publicación se decide aparte.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-VistaPrevia",
+      "tweaks": {
+        "estado": "Vista previa"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Vista previa",
+      "texto": "Revisá la identidad de Grupo Delta y sus datos de contacto. El visitante no ve controles privados.",
+      "resultado": "Revisá la identidad de Grupo Delta y sus datos de contacto. El visitante no ve controles privados.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Publicada",
+      "tweaks": {
+        "estado": "Página publicada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Página publicada",
+      "texto": "La dirección visible corresponde a la versión guardada. Ver página abre una muestra local.",
+      "resultado": "La dirección visible corresponde a la versión guardada. Ver página abre una muestra local.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Despublicar",
+      "tweaks": {
+        "estado": "Despublicar página"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Despublicar página",
+      "texto": "Confirmá qué dirección deja de verse. El contenido sigue disponible para editarlo.",
+      "resultado": "Confirmá qué dirección deja de verse. El contenido sigue disponible para editarlo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Auditoria",
+      "tweaks": {
+        "estado": "Auditoría de Organización"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Auditoría de Organización",
+      "texto": "Leé los movimientos en la zona de Grupo Delta y abrí un cambio. La lista avanza sin calcular el total.",
+      "resultado": "Leé los movimientos en la zona de Grupo Delta y abrí un cambio. La lista avanza sin calcular el total.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "V2C-Filtros",
+      "tweaks": {
+        "estado": "Filtrar movimientos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Filtrar movimientos",
+      "texto": "Combiná período, tema y autor. La búsqueda se conserva al volver de un detalle.",
+      "resultado": "Combiná período, tema y autor. La búsqueda se conserva al volver de un detalle.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "V2C-Cambio",
+      "tweaks": {
+        "estado": "Detalle de un cambio"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Detalle de un cambio",
+      "texto": "Compará los valores anterior y nuevo. Una modificación de roles deja una sola entrada por ámbito.",
+      "resultado": "Compará los valores anterior y nuevo. Una modificación de roles deja una sola entrada por ámbito.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "V2C-Accion",
+      "tweaks": {
+        "estado": "Acción de Plataforma"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Acción de Plataforma",
+      "texto": "La organización ve quién actuó como Plataforma y el cambio de estado. Identidad interna, motivo e IP quedan reservados.",
+      "resultado": "La organización ve quién actuó como Plataforma y el cambio de estado. Identidad interna, motivo e IP quedan reservados.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "V2C-Seguridad",
+      "tweaks": {
+        "estado": "Auditoría de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Auditoría de Plataforma",
+      "texto": "Revisá eventos e ingresos como operador con permiso individual. El día se calcula en tu zona.",
+      "resultado": "Revisá eventos e ingresos como operador con permiso individual. El día se calcula en tu zona.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "V2C-FiltrosSeguridad",
+      "tweaks": {
+        "estado": "Filtrar eventos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Filtrar eventos",
+      "texto": "Buscá organizaciones con actividad sin entrar en sus datos privados. Combiná tipo y período.",
+      "resultado": "Buscá organizaciones con actividad sin entrar en sus datos privados. Combiná tipo y período.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "V2C-Evento",
+      "tweaks": {
+        "estado": "Detalle de seguridad"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Detalle de seguridad",
+      "texto": "Compará la misma aprobación del paso 12. Este acceso permite conocer el operador, el motivo y la IP parcial.",
+      "resultado": "Compará la misma aprobación del paso 12. Este acceso permite conocer el operador, el motivo y la IP parcial.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "V2C-Ingreso",
+      "tweaks": {
+        "estado": "Detalle de ingreso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Detalle de ingreso",
+      "texto": "Revisá el método y el resultado sin exponer IP, credenciales ni códigos.",
+      "resultado": "Revisá el método y el resultado sin exponer IP, credenciales ni códigos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "V2C-Configuracion",
+      "tweaks": {
+        "estado": "Configuración de solo lectura"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Configuración de solo lectura",
+      "texto": "Los datos y dominios siguen visibles. No hay controles de edición ni TXT.",
+      "resultado": "Los datos y dominios siguen visibles. No hay controles de edición ni TXT.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-Configuracion",
+      "tweaks": {
+        "estado": "Cambios pendientes"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cambios pendientes",
+      "texto": "El nombre sigue en edición hasta guardar. Descartar recupera los valores iniciales.",
+      "resultado": "El nombre sigue en edición hasta guardar. Descartar recupera los valores iniciales.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-Configuracion",
+      "tweaks": {
+        "estado": "Nombre obligatorio"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Nombre obligatorio",
+      "texto": "Corregí el nombre junto al campo sin perder la región elegida.",
+      "resultado": "Corregí el nombre junto al campo sin perder la región elegida.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-Configuracion",
+      "tweaks": {
+        "estado": "Configuración modificada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Configuración modificada",
+      "texto": "Conservá el borrador y revisá la última versión antes de intentar guardar.",
+      "resultado": "Conservá el borrador y revisá la última versión antes de intentar guardar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-Configuracion",
+      "tweaks": {
+        "estado": "Configuración guardada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Configuración guardada",
+      "texto": "El ejemplo confirma el guardado. Ningún otro dato de la organización cambia.",
+      "resultado": "El ejemplo confirma el guardado. Ningún otro dato de la organización cambia.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-Configuracion",
+      "tweaks": {
+        "estado": "Sin dominios"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin dominios",
+      "texto": "El primer dominio se agrega desde la sección de correo.",
+      "resultado": "El primer dominio se agrega desde la sección de correo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-Configuracion",
+      "tweaks": {
+        "estado": "Solo pendientes"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Solo pendientes",
+      "texto": "Quitá el filtro recibido desde Inicio para recuperar todos los dominios.",
+      "resultado": "Quitá el filtro recibido desde Inicio para recuperar todos los dominios.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-Configuracion",
+      "tweaks": {
+        "estado": "Datos extensos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Datos extensos",
+      "texto": "Revisá el salto de línea del dominio y el acceso al contenido del nombre largo.",
+      "resultado": "Revisá el salto de línea del dominio y el acceso al contenido del nombre largo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-Configuracion",
+      "tweaks": {
+        "estado": "Error al leer dominios"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Error al leer dominios",
+      "texto": "Reintentá esa sección sin confundir un fallo con una lista vacía.",
+      "resultado": "Reintentá esa sección sin confundir un fallo con una lista vacía.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-AgregarDominio",
+      "tweaks": {
+        "estado": "Dominio obligatorio"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Dominio obligatorio",
+      "texto": "Pedí solo el dominio de correo.",
+      "resultado": "Pedí solo el dominio de correo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-AgregarDominio",
+      "tweaks": {
+        "estado": "Formato incorrecto"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Formato incorrecto",
+      "texto": "No se admite una dirección de correo como dominio.",
+      "resultado": "No se admite una dirección de correo como dominio.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-AgregarDominio",
+      "tweaks": {
+        "estado": "Dominio ya registrado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Dominio ya registrado",
+      "texto": "La respuesta no revela qué organización lo registró.",
+      "resultado": "La respuesta no revela qué organización lo registró.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-VerificarDominio",
+      "tweaks": {
+        "estado": "Verificando"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Verificando",
+      "texto": "Evitá otro intento mientras se comprueba el registro.",
+      "resultado": "Evitá otro intento mientras se comprueba el registro.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-VerificarDominio",
+      "tweaks": {
+        "estado": "TXT no encontrado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "TXT no encontrado",
+      "texto": "Revisá el valor y esperá la propagación antes de volver a comprobar.",
+      "resultado": "Revisá el valor y esperá la propagación antes de volver a comprobar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-VerificarDominio",
+      "tweaks": {
+        "estado": "DNS no disponible"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "DNS no disponible",
+      "texto": "Una consulta fallida no equivale a un registro ausente.",
+      "resultado": "Una consulta fallida no equivale a un registro ausente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-VerificarDominio",
+      "tweaks": {
+        "estado": "Registro copiado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Registro copiado",
+      "texto": "La confirmación es local. La maqueta no modifica el portapapeles.",
+      "resultado": "La confirmación es local. La maqueta no modifica el portapapeles.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-VerificarDominio",
+      "tweaks": {
+        "estado": "Dominio verificado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Dominio verificado",
+      "texto": "Los correos de ese dominio quedan administrados, incluidos los ya existentes.",
+      "resultado": "Los correos de ese dominio quedan administrados, incluidos los ya existentes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-QuitarDominio",
+      "tweaks": {
+        "estado": "Un correo administrado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Un correo administrado",
+      "texto": "El texto en singular evita interpretar que se libera ese método de ingreso.",
+      "resultado": "El texto en singular evita interpretar que se libera ese método de ingreso.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-QuitarDominio",
+      "tweaks": {
+        "estado": "Sin correos asociados"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin correos asociados",
+      "texto": "Omití la cantidad cuando todavía no hay correos administrados.",
+      "resultado": "Omití la cantidad cuando todavía no hay correos administrados.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-QuitarDominio",
+      "tweaks": {
+        "estado": "Quitar un pendiente"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Quitar un pendiente",
+      "texto": "Diferenciá el registro pendiente del dominio ya verificado.",
+      "resultado": "Diferenciá el registro pendiente del dominio ya verificado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-QuitarDominio",
+      "tweaks": {
+        "estado": "Dominio retirado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Dominio retirado",
+      "texto": "La lista deja de ofrecer acciones sobre el registro retirado.",
+      "resultado": "La lista deja de ofrecer acciones sobre el registro retirado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-QuitarDominio",
+      "tweaks": {
+        "estado": "Dominio modificado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Dominio modificado",
+      "texto": "Revisá el estado actual antes de volver a quitar el dominio.",
+      "resultado": "Revisá el estado actual antes de volver a quitar el dominio.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "V2C-Pagina",
+      "tweaks": {
+        "estado": "Primera configuración"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Primera configuración",
+      "texto": "La página nace al guardar por primera vez.",
+      "resultado": "La página nace al guardar por primera vez.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Pagina",
+      "tweaks": {
+        "estado": "Sin dirección guardada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin dirección guardada",
+      "texto": "La publicación queda bloqueada hasta guardar una dirección válida.",
+      "resultado": "La publicación queda bloqueada hasta guardar una dirección válida.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Pagina",
+      "tweaks": {
+        "estado": "Cómo habilitar la dirección"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cómo habilitar la dirección",
+      "texto": "Mostrá los dos pasos para desbloquear la publicación.",
+      "resultado": "Mostrá los dos pasos para desbloquear la publicación.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Pagina",
+      "tweaks": {
+        "estado": "Dirección disponible"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Dirección disponible",
+      "texto": "El indicador de disponibilidad no reserva la dirección.",
+      "resultado": "El indicador de disponibilidad no reserva la dirección.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Pagina",
+      "tweaks": {
+        "estado": "Dirección ocupada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Dirección ocupada",
+      "texto": "No se identifica al dueño del subdominio.",
+      "resultado": "No se identifica al dueño del subdominio.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Pagina",
+      "tweaks": {
+        "estado": "Dirección reservada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Dirección reservada",
+      "texto": "Elegí otra dirección sin descartar la descripción.",
+      "resultado": "Elegí otra dirección sin descartar la descripción.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Pagina",
+      "tweaks": {
+        "estado": "Imagen no admitida"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Imagen no admitida",
+      "texto": "Conservá el logo anterior y explicá formatos y tamaño.",
+      "resultado": "Conservá el logo anterior y explicá formatos y tamaño.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Pagina",
+      "tweaks": {
+        "estado": "Sin logo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin logo",
+      "texto": "La página conserva su nombre y ofrece subir una imagen.",
+      "resultado": "La página conserva su nombre y ofrece subir una imagen.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Pagina",
+      "tweaks": {
+        "estado": "Datos de contacto"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Datos de contacto",
+      "texto": "Revisá correo, teléfono, dirección y sitio web en la parte inferior del editor.",
+      "resultado": "Revisá correo, teléfono, dirección y sitio web en la parte inferior del editor.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Pagina",
+      "tweaks": {
+        "estado": "Correo inválido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Correo inválido",
+      "texto": "Marcá el error en el contacto sin ocultar los demás campos.",
+      "resultado": "Marcá el error en el contacto sin ocultar los demás campos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Pagina",
+      "tweaks": {
+        "estado": "Retirada por Plataforma"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Retirada por Plataforma",
+      "texto": "Se puede corregir la página. El bloqueo impide volver a publicarla.",
+      "resultado": "Se puede corregir la página. El bloqueo impide volver a publicarla.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Pagina",
+      "tweaks": {
+        "estado": "Motivo y recuperación"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Motivo y recuperación",
+      "texto": "Mostrá el motivo comunicable y los pasos para solicitar la habilitación.",
+      "resultado": "Mostrá el motivo comunicable y los pasos para solicitar la habilitación.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Pagina",
+      "tweaks": {
+        "estado": "Bloqueo sin motivo visible"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Bloqueo sin motivo visible",
+      "texto": "Usá el mensaje de respaldo sin revelar el motivo de auditoría.",
+      "resultado": "Usá el mensaje de respaldo sin revelar el motivo de auditoría.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-VistaPrevia",
+      "tweaks": {
+        "estado": "Vista previa mínima"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Vista previa mínima",
+      "texto": "Comprobá cómo queda una página sin logo ni información de contacto.",
+      "resultado": "Comprobá cómo queda una página sin logo ni información de contacto.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-VistaPrevia",
+      "tweaks": {
+        "estado": "Vista publicada local"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Vista publicada local",
+      "texto": "El ejemplo del sitio no hereda la marca del panel administrativo.",
+      "resultado": "El ejemplo del sitio no hereda la marca del panel administrativo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Publicada",
+      "tweaks": {
+        "estado": "Cambios sin guardar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cambios sin guardar",
+      "texto": "El subdominio nuevo y la dirección visible pueden diferir hasta guardar.",
+      "resultado": "El subdominio nuevo y la dirección visible pueden diferir hasta guardar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Publicada",
+      "tweaks": {
+        "estado": "Error al guardar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Error al guardar",
+      "texto": "La página visible sigue con la versión anterior. El contenido escrito queda disponible.",
+      "resultado": "La página visible sigue con la versión anterior. El contenido escrito queda disponible.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Publicada",
+      "tweaks": {
+        "estado": "Otra versión de página"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Otra versión de página",
+      "texto": "Evitá sobrescribir cambios ajenos sin revisarlos.",
+      "resultado": "Evitá sobrescribir cambios ajenos sin revisarlos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Publicada",
+      "tweaks": {
+        "estado": "Publicación en curso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Publicación en curso",
+      "texto": "El interruptor espera la respuesta de la operación.",
+      "resultado": "El interruptor espera la respuesta de la operación.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Publicada",
+      "tweaks": {
+        "estado": "Página publicada con éxito"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Página publicada con éxito",
+      "texto": "La confirmación identifica la página y su dirección guardada.",
+      "resultado": "La confirmación identifica la página y su dirección guardada.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Despublicar",
+      "tweaks": {
+        "estado": "Despublicando"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Despublicando",
+      "texto": "La confirmación espera el resultado y bloquea otro envío.",
+      "resultado": "La confirmación espera el resultado y bloquea otro envío.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Despublicar",
+      "tweaks": {
+        "estado": "Página despublicada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Página despublicada",
+      "texto": "El contenido continúa como borrador con posibilidad de publicar de nuevo.",
+      "resultado": "El contenido continúa como borrador con posibilidad de publicar de nuevo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Despublicar",
+      "tweaks": {
+        "estado": "No se pudo despublicar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "No se pudo despublicar",
+      "texto": "El error vuelve al editor y mantiene el estado publicado.",
+      "resultado": "El error vuelve al editor y mantiene el estado publicado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "V2C-Auditoria",
+      "tweaks": {
+        "estado": "Cargando movimientos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cargando movimientos",
+      "texto": "La lista aún no conoce el resultado.",
+      "resultado": "La lista aún no conoce el resultado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "V2C-Auditoria",
+      "tweaks": {
+        "estado": "Sin movimientos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin movimientos",
+      "texto": "No se ofrecen filtros para limpiar cuando no hay ninguno aplicado.",
+      "resultado": "No se ofrecen filtros para limpiar cuando no hay ninguno aplicado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "V2C-Auditoria",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la consulta y recuperá los movimientos.",
+      "resultado": "Limpiá la consulta y recuperá los movimientos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "V2C-Auditoria",
+      "tweaks": {
+        "estado": "Falló la consulta"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Falló la consulta",
+      "texto": "Reintentá la lectura sin iniciar operaciones sobre los registros.",
+      "resultado": "Reintentá la lectura sin iniciar operaciones sobre los registros.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "V2C-Auditoria",
+      "tweaks": {
+        "estado": "Movimientos anteriores"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Movimientos anteriores",
+      "texto": "La navegación se hace por cursor y no muestra un total inventado.",
+      "resultado": "La navegación se hace por cursor y no muestra un total inventado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "V2C-Auditoria",
+      "tweaks": {
+        "estado": "Se retiró el permiso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Se retiró el permiso",
+      "texto": "Limpiá los datos visibles al perder el acceso a la auditoría.",
+      "resultado": "Limpiá los datos visibles al perder el acceso a la auditoría.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "V2C-Filtros",
+      "tweaks": {
+        "estado": "Elegir autor"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Elegir autor",
+      "texto": "Diferenciá personas, Sistema, Plataforma e Integración. Solo se ofrecen actores con actividad.",
+      "resultado": "Diferenciá personas, Sistema, Plataforma e Integración. Solo se ofrecen actores con actividad.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "V2C-Filtros",
+      "tweaks": {
+        "estado": "Roles filtrados"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Roles filtrados",
+      "texto": "Un único tema reduce el listado y mantiene el filtro accesible.",
+      "resultado": "Un único tema reduce el listado y mantiene el filtro accesible.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "V2C-Filtros",
+      "tweaks": {
+        "estado": "Filtro de Plataforma"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Filtro de Plataforma",
+      "texto": "El filtro agrupa acciones sin identificar al operador.",
+      "resultado": "El filtro agrupa acciones sin identificar al operador.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "V2C-Cambio",
+      "tweaks": {
+        "estado": "Invitación"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Invitación",
+      "texto": "Enmascará el correo del destinatario y separá empresa y rol.",
+      "resultado": "Enmascará el correo del destinatario y separá empresa y rol.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "V2C-Cambio",
+      "tweaks": {
+        "estado": "Invitación revocada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Invitación revocada",
+      "texto": "La entrada conserva solo la transición de la invitación.",
+      "resultado": "La entrada conserva solo la transición de la invitación.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "V2C-Cambio",
+      "tweaks": {
+        "estado": "Acción del sistema"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Acción del sistema",
+      "texto": "El autor automático se distingue de una persona.",
+      "resultado": "El autor automático se distingue de una persona.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "V2C-Cambio",
+      "tweaks": {
+        "estado": "Acción de integración"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Acción de integración",
+      "texto": "La actividad se lee sin identificadores ni secretos de integración.",
+      "resultado": "La actividad se lee sin identificadores ni secretos de integración.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "V2C-Cambio",
+      "tweaks": {
+        "estado": "Miembro anterior"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Miembro anterior",
+      "texto": "El autor ya no pertenece a la organización. Solo se muestra su nombre.",
+      "resultado": "El autor ya no pertenece a la organización. Solo se muestra su nombre.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "V2C-Accion",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "No se conserva el detalle anterior al perder el contexto.",
+      "resultado": "No se conserva el detalle anterior al perder el contexto.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "V2C-Seguridad",
+      "tweaks": {
+        "estado": "Cargando eventos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cargando eventos",
+      "texto": "No anticipes un estado vacío durante la lectura.",
+      "resultado": "No anticipes un estado vacío durante la lectura.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "V2C-Seguridad",
+      "tweaks": {
+        "estado": "Sin eventos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin eventos",
+      "texto": "El listado no incluye datos privados de otras pantallas.",
+      "resultado": "El listado no incluye datos privados de otras pantallas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "V2C-Seguridad",
+      "tweaks": {
+        "estado": "Búsqueda sin resultados"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Búsqueda sin resultados",
+      "texto": "Restablecé la búsqueda y los filtros del operador.",
+      "resultado": "Restablecé la búsqueda y los filtros del operador.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "V2C-Seguridad",
+      "tweaks": {
+        "estado": "Error de auditoría"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Error de auditoría",
+      "texto": "El reintento queda disponible sin incluir información técnica.",
+      "resultado": "El reintento queda disponible sin incluir información técnica.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "V2C-Seguridad",
+      "tweaks": {
+        "estado": "Acceso de operador retirado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Acceso de operador retirado",
+      "texto": "El detalle desaparece aunque el operador haya consultado antes.",
+      "resultado": "El detalle desaparece aunque el operador haya consultado antes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "V2C-Seguridad",
+      "tweaks": {
+        "estado": "Espera por cuota"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Espera por cuota",
+      "texto": "Respetá la espera indicada antes de volver a consultar.",
+      "resultado": "Respetá la espera indicada antes de volver a consultar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "V2C-Seguridad",
+      "tweaks": {
+        "estado": "Eventos anteriores"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Eventos anteriores",
+      "texto": "El listado mantiene su orden al avanzar a registros más antiguos.",
+      "resultado": "El listado mantiene su orden al avanzar a registros más antiguos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "V2C-FiltrosSeguridad",
+      "tweaks": {
+        "estado": "Selector de organización"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Selector de organización",
+      "texto": "Mostrá las organizaciones que aparecen como destino de eventos.",
+      "resultado": "Mostrá las organizaciones que aparecen como destino de eventos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "V2C-FiltrosSeguridad",
+      "tweaks": {
+        "estado": "Una organización"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Una organización",
+      "texto": "Solo se ven eventos cuyo destino coincide. No concede acceso a la organización.",
+      "resultado": "Solo se ven eventos cuyo destino coincide. No concede acceso a la organización.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "V2C-FiltrosSeguridad",
+      "tweaks": {
+        "estado": "Solo ingresos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Solo ingresos",
+      "texto": "Compará métodos y resultados sin mostrar direcciones IP.",
+      "resultado": "Compará métodos y resultados sin mostrar direcciones IP.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "V2C-Evento",
+      "tweaks": {
+        "estado": "Dirección IPv6"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Dirección IPv6",
+      "texto": "La IP queda reducida a sus primeros 48 bits.",
+      "resultado": "La IP queda reducida a sus primeros 48 bits.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "V2C-Evento",
+      "tweaks": {
+        "estado": "Acción automática"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Acción automática",
+      "texto": "Mostrá el origen automático sin inventar una persona responsable.",
+      "resultado": "Mostrá el origen automático sin inventar una persona responsable.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "V2C-Evento",
+      "tweaks": {
+        "estado": "Evento sin motivo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Evento sin motivo",
+      "texto": "La ausencia de motivo se representa sin inferir una justificación.",
+      "resultado": "La ausencia de motivo se representa sin inferir una justificación.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "V2C-Ingreso",
+      "tweaks": {
+        "estado": "Ingreso fallido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ingreso fallido",
+      "texto": "Mostrá el resultado sin revelar códigos ni el identificador de acceso.",
+      "resultado": "Mostrá el resultado sin revelar códigos ni el identificador de acceso.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "V2C-Ingreso",
+      "tweaks": {
+        "estado": "Segundo factor"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Segundo factor",
+      "texto": "Distinguí una confirmación de identidad de un ingreso común.",
+      "resultado": "Distinguí una confirmación de identidad de un ingreso común.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "V2C-Ingreso",
+      "tweaks": {
+        "estado": "Ingreso por WhatsApp"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ingreso por WhatsApp",
+      "texto": "El módulo aporta el texto sin mostrar número ni enlace.",
+      "resultado": "El módulo aporta el texto sin mostrar número ni enlace.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Auditoría"
+    }
+  ]
+}

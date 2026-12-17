@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2C · Página publicada</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Página publicada","Cambios sin guardar","Error al guardar","Otra versión de página","Publicación en curso","Página publicada con éxito"],"default":"Página publicada","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Página publicada": "live",
+      "Cambios sin guardar": "changed",
+      "Error al guardar": "siteerror",
+      "Otra versión de página": "pageconflict",
+      "Publicación en curso": "publishing",
+      "Página publicada con éxito": "ready"
+    }
+    return {inicio: casos[this.props.estado] ?? "live"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

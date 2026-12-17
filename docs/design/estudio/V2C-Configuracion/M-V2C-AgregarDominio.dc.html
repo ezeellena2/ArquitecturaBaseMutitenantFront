@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2C · Agregar dominio</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Agregar dominio","Dominio obligatorio","Formato incorrecto","Dominio ya registrado"],"default":"Agregar dominio","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Agregar dominio": "add",
+      "Dominio obligatorio": "missing",
+      "Formato incorrecto": "invalid",
+      "Dominio ya registrado": "duplicate"
+    }
+    return {inicio: casos[this.props.estado] ?? "add"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

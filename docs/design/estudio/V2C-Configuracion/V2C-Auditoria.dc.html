@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2C · Auditoría de Organización</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Auditoría de Organización","Cargando movimientos","Sin movimientos","Sin coincidencias","Falló la consulta","Movimientos anteriores","Se retiró el permiso"],"default":"Auditoría de Organización","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Auditoría de Organización": "audit",
+      "Cargando movimientos": "aload",
+      "Sin movimientos": "ano",
+      "Sin coincidencias": "anone",
+      "Falló la consulta": "aerr",
+      "Movimientos anteriores": "older",
+      "Se retiró el permiso": "denied"
+    }
+    return {inicio: casos[this.props.estado] ?? "audit"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

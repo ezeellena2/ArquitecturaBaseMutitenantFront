@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2C · Despublicar página</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Despublicar página","Despublicando","Página despublicada","No se pudo despublicar"],"default":"Despublicar página","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Despublicar página": "unpublish",
+      "Despublicando": "unpublishing",
+      "Página despublicada": "offline",
+      "No se pudo despublicar": "failed"
+    }
+    return {inicio: casos[this.props.estado] ?? "unpublish"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

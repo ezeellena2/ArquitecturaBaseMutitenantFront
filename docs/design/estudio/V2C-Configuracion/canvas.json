@@ -1,0 +1,438 @@
+{
+  "v": 3,
+  "title": "V2C · Configuración, página y auditorías",
+  "launch": {
+    "view": "canvas",
+    "page": "org"
+  },
+  "pages": [
+    {
+      "id": "org",
+      "name": "Organización · Configuración y página"
+    },
+    {
+      "id": "plat",
+      "name": "Auditorías · Organización y Plataforma"
+    }
+  ],
+  "boards": {
+    "V2C-Configuracion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Configuración · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 0
+    },
+    "V2C-AgregarDominio.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Agregar dominio · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 1080
+    },
+    "V2C-VerificarDominio.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Verificar dominio · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 2160
+    },
+    "V2C-QuitarDominio.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "04 · Quitar dominio · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 3240
+    },
+    "V2C-Pagina.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "05 · Página en borrador · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 4320
+    },
+    "V2C-VistaPrevia.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "06 · Vista previa · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 5400
+    },
+    "V2C-Publicada.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "07 · Página publicada · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 6480
+    },
+    "V2C-Despublicar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "08 · Despublicar página · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 7560
+    },
+    "V2C-Auditoria.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "09 · Auditoría de Organización · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 0
+    },
+    "V2C-Filtros.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "10 · Filtrar movimientos · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 1080
+    },
+    "V2C-Cambio.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "11 · Detalle de un cambio · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 2160
+    },
+    "V2C-Accion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "12 · Acción de Plataforma · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 3240
+    },
+    "V2C-Seguridad.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "13 · Auditoría de Plataforma · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 4320
+    },
+    "V2C-FiltrosSeguridad.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "14 · Filtrar eventos · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 5400
+    },
+    "V2C-Evento.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "15 · Detalle de seguridad · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 6480
+    },
+    "V2C-Ingreso.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "16 · Detalle de ingreso · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 7560
+    },
+    "M-V2C-Configuracion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "01 · Configuración · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V2C-AgregarDominio.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "02 · Agregar dominio · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V2C-VerificarDominio.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "03 · Verificar dominio · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V2C-QuitarDominio.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "04 · Quitar dominio · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V2C-Pagina.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "05 · Página en borrador · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 4320
+    },
+    "M-V2C-VistaPrevia.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "06 · Vista previa · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 5400
+    },
+    "M-V2C-Publicada.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "07 · Página publicada · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 6480
+    },
+    "M-V2C-Despublicar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "08 · Despublicar página · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 7560
+    },
+    "M-V2C-Auditoria.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "09 · Auditoría de Organización · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V2C-Filtros.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "10 · Filtrar movimientos · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V2C-Cambio.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "11 · Detalle de un cambio · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V2C-Accion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "12 · Acción de Plataforma · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V2C-Seguridad.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "13 · Auditoría de Plataforma · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 4320
+    },
+    "M-V2C-FiltrosSeguridad.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "14 · Filtrar eventos · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 5400
+    },
+    "M-V2C-Evento.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "15 · Detalle de seguridad · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 6480
+    },
+    "M-V2C-Ingreso.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "16 · Detalle de ingreso · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 7560
+    }
+  },
+  "notes": {
+    "V2C-Configuracion": {
+      "page": "org",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Configuración · Fuente Configuracion y M-Configuracion. Revisá el nombre, la región, la zona y la moneda. Un dominio de correo no cambia la dirección de la página. "
+    },
+    "V2C-AgregarDominio": {
+      "page": "org",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Agregar dominio · Fuente Configuracion-Dominio y M-Configuracion-Dominio. Escribí el dominio sin arroba. Agregarlo inicia la verificación y todavía no administra correos. "
+    },
+    "V2C-VerificarDominio": {
+      "page": "org",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Verificar dominio · Fuente Configuracion-Verificar y M-Configuracion-Verificar. Compará el TXT de ejemplo y comprobá qué métodos de ingreso pasan a estar administrados. "
+    },
+    "V2C-QuitarDominio": {
+      "page": "org",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Quitar dominio · Fuente Configuracion-Quitar y M-Configuracion-Quitar. Revisá el dominio exacto y los 10 correos que siguen administrados. Solo se detienen las asociaciones nuevas. "
+    },
+    "V2C-Pagina": {
+      "page": "org",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Página en borrador · Fuente Pagina-Org y M-Pagina-Org. Distinguí los datos guardados de las ediciones locales. La publicación se decide aparte. "
+    },
+    "V2C-VistaPrevia": {
+      "page": "org",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Vista previa · Fuente Pagina-Org y M-Pagina-Org. Revisá la identidad de Grupo Delta y sus datos de contacto. El visitante no ve controles privados. "
+    },
+    "V2C-Publicada": {
+      "page": "org",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Página publicada · Fuente Pagina-Org y M-Pagina-Org. La dirección visible corresponde a la versión guardada. Ver página abre una muestra local. "
+    },
+    "V2C-Despublicar": {
+      "page": "org",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Despublicar página · Fuente Pagina-Org y M-Pagina-Org. Confirmá qué dirección deja de verse. El contenido sigue disponible para editarlo. Despublicación en Pagina-Org-Despublicar."
+    },
+    "V2C-Auditoria": {
+      "page": "plat",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Auditoría de Organización · Fuente Auditoria-Org y M-Auditoria-Org. Leé los movimientos en la zona de Grupo Delta y abrí un cambio. La lista avanza sin calcular el total. "
+    },
+    "V2C-Filtros": {
+      "page": "plat",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Filtrar movimientos · Fuente Auditoria-Org y M-Auditoria-Org. Combiná período, tema y autor. La búsqueda se conserva al volver de un detalle. "
+    },
+    "V2C-Cambio": {
+      "page": "plat",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Detalle de un cambio · Fuente Auditoria-Org y M-Auditoria-Org. Compará los valores anterior y nuevo. Una modificación de roles deja una sola entrada por ámbito. "
+    },
+    "V2C-Accion": {
+      "page": "plat",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Acción de Plataforma · Fuente Auditoria-Org y M-Auditoria-Org. La organización ve quién actuó como Plataforma y el cambio de estado. Identidad interna, motivo e IP quedan reservados. "
+    },
+    "V2C-Seguridad": {
+      "page": "plat",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Auditoría de Plataforma · Fuente Auditoria-Plat y M-Auditoria-Plat. Revisá eventos e ingresos como operador con permiso individual. El día se calcula en tu zona. "
+    },
+    "V2C-FiltrosSeguridad": {
+      "page": "plat",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Filtrar eventos · Fuente Auditoria-Plat y M-Auditoria-Plat. Buscá organizaciones con actividad sin entrar en sus datos privados. Combiná tipo y período. "
+    },
+    "V2C-Evento": {
+      "page": "plat",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Detalle de seguridad · Fuente Auditoria-Plat y M-Auditoria-Plat. Compará la misma aprobación del paso 12. Este acceso permite conocer el operador, el motivo y la IP parcial. Detalle móvil en M-Auditoria-Plat-Detalle."
+    },
+    "V2C-Ingreso": {
+      "page": "plat",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Detalle de ingreso · Fuente Auditoria-Plat y M-Auditoria-Plat. Revisá el método y el resultado sin exponer IP, credenciales ni códigos. Detalle móvil en M-Auditoria-Plat-Detalle."
+    }
+  }
+}
