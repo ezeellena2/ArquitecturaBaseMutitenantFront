@@ -250,13 +250,6 @@ footer span:last-child {
   color: var(--marca);
   font-weight: 680;
 }
-body {
-  --t1: #172b40;
-  --t2: #526579;
-  --borde: #d9e2eb;
-  --fondo: #f5f7fa;
-  --marca: #00695e;
-}
 button,
 select,
 input,
@@ -1861,4 +1854,7 @@ input[type="checkbox"] {
 }
 .hero:has(.av) .who {
   overflow-wrap: anywhere;
+}
+.deskHead .identity b {
+  color: var(--marca);
 }
