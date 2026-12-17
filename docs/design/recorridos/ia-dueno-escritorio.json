@@ -11,8 +11,8 @@
       },
       "actor": "Lucía Fernández · Dueña",
       "titulo": "Conectar el sistema",
-      "texto": "Elegí empresa y modo de túnel. El alcance se conserva en toda la prueba.",
-      "resultado": "Elegí empresa y modo de túnel. El alcance se conserva en toda la prueba.",
+      "texto": "Elegí alcance y túnel. Compará dónde se ejecutaría el lector en la prueba.",
+      "resultado": "Elegí alcance y túnel. Compará dónde se ejecutaría el lector en la prueba.",
       "avanzar": "Siguiente · Instalar el conector",
       "ruta": "Administración / Bases externas"
     },
@@ -97,6 +97,30 @@
       "titulo": "Lectura aprobada",
       "texto": "Solo quien también puede leer puede probar en el Asistente.",
       "resultado": "Solo quien también puede leer puede probar en el Asistente.",
+      "avanzar": "Siguiente · Cambios en el origen",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "IA-Estructura",
+      "tweaks": {
+        "estado": "Cambios en el origen"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Cambios en el origen",
+      "texto": "Revisá el cambio de tipo y la nueva columna excluida. Volvé a validar antes de aprobar.",
+      "resultado": "Revisá el cambio de tipo y la nueva columna excluida. Volvé a validar antes de aprobar.",
+      "avanzar": "Siguiente · Revisar una definición",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "IA-Conocimiento",
+      "tweaks": {
+        "estado": "Revisar una definición"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Revisar una definición",
+      "texto": "Revisá la propuesta para esta lectura. Probá editar, aprobar o descartar. No modifica permisos.",
+      "resultado": "Revisá la propuesta para esta lectura. Probá editar, aprobar o descartar. No modifica permisos.",
       "avanzar": "A continuación, casos independientes.",
       "ruta": "Administración / Bases externas"
     },
@@ -107,7 +131,7 @@
       },
       "actor": "Lucía Fernández · Dueña",
       "titulo": "Conectar el sistema · Túnel propio",
-      "texto": "Caso independiente · Túnel propio. Elegí empresa y modo de túnel. El alcance se conserva en toda la prueba.",
+      "texto": "Caso independiente · Túnel propio. Elegí alcance y túnel. Compará dónde se ejecutaría el lector en la prueba.",
       "resultado": "Túnel propio",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Administración / Bases externas"
@@ -119,7 +143,7 @@
       },
       "actor": "Lucía Fernández · Dueña",
       "titulo": "Conectar el sistema · Plataforma no habilitada",
-      "texto": "Caso independiente · Plataforma no habilitada. Elegí empresa y modo de túnel. El alcance se conserva en toda la prueba.",
+      "texto": "Caso independiente · Plataforma no habilitada. Elegí alcance y túnel. Compará dónde se ejecutaría el lector en la prueba.",
       "resultado": "Plataforma no habilitada",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Administración / Bases externas"
@@ -185,6 +209,18 @@
       "ruta": "Administración / Bases externas"
     },
     {
+      "tablero": "IA-Origen",
+      "tweaks": {
+        "estado": "Objeto no disponible"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Descubrir tablas y vistas · Objeto no disponible",
+      "texto": "Caso independiente · Objeto no disponible. Buscá inventario y elegí la vista por depósito. Descubrir un objeto no lo habilita.",
+      "resultado": "Objeto no disponible",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
       "tablero": "IA-Campos",
       "tweaks": {
         "estado": "Sin selección"
@@ -233,6 +269,18 @@
       "ruta": "Administración / Bases externas"
     },
     {
+      "tablero": "IA-Revision",
+      "tweaks": {
+        "estado": "Cambios sin guardar"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Revisar la lectura · Cambios sin guardar",
+      "texto": "Caso independiente · Cambios sin guardar. Confirmá el alcance, los campos y el filtro antes de aprobar.",
+      "resultado": "Cambios sin guardar",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
       "tablero": "IA-Aprobada",
       "tweaks": {
         "estado": "Solo administración"
@@ -241,6 +289,30 @@
       "titulo": "Lectura aprobada · Solo administración",
       "texto": "Caso independiente · Solo administración. Solo quien también puede leer puede probar en el Asistente.",
       "resultado": "Solo administración",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "IA-Estructura",
+      "tweaks": {
+        "estado": "Campo eliminado"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Cambios en el origen · Campo eliminado",
+      "texto": "Caso independiente · Campo eliminado. Revisá el cambio de tipo y la nueva columna excluida. Volvé a validar antes de aprobar.",
+      "resultado": "Campo eliminado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "IA-Conocimiento",
+      "tweaks": {
+        "estado": "Versión anterior"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Revisar una definición · Versión anterior",
+      "texto": "Caso independiente · Versión anterior. Revisá la propuesta para esta lectura. Probá editar, aprobar o descartar. No modifica permisos.",
+      "resultado": "Versión anterior",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Administración / Bases externas"
     }

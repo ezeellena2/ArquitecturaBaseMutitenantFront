@@ -46,21 +46,28 @@ function abrirLecturas(){
   if(!root || root.dataset.case.includes('{'))return requestAnimationFrame(abrirLecturas);
   const demo=root.dataset.case;
   let view=root.dataset.screen;
-  const owner='Conexion Tunel Prueba Origen Campos Reglas Revision Aprobada'.split(' ');
-  const staff='Pregunta Aclarar Resultado Detalle Limite Cambio'.split(' ');
-  const admin='Proveedor Modelos Privacidad Accesos Ensayo Uso Costos'.split(' ');
-  const titles=['Conectar el sistema','Conexión segura','Prueba de conexión','Stock por depósito','Stock por depósito','Stock por depósito','Stock por depósito','Stock por depósito','Asistente','Asistente','Asistente','Asistente','Asistente','Asistente','Configuración','Comparar modelos','Privacidad','Acceso a las lecturas','Prueba de modelo','Uso del Asistente','Gasto del proveedor'];
+  const owner='Conexion Tunel Prueba Origen Campos Reglas Revision Aprobada Estructura Conocimiento'.split(' ');
+  const staff='Pregunta Aclarar Resultado Detalle Limite Cambio Corregir Clientes'.split(' ');
+  const admin='Proveedor Modelos Privacidad Accesos Ensayo Uso Costos Claves Evaluacion Plataforma'.split(' ');
+  const titles=['Conectar el sistema','Conexión segura','Prueba de conexión','Stock por depósito','Stock por depósito','Stock por depósito','Stock por depósito','Stock por depósito','Cambios en el origen','Revisar definición','Asistente','Asistente','Asistente','Asistente','Asistente','Asistente','Asistente','Asistente','Configuración','Comparar modelos','Privacidad','Acceso a las lecturas','Prueba de modelo','Uso del Asistente','Gasto del proveedor','Clave propia','Calidad y costo','Saldo de Plataforma'];
   const paths=[...owner,...staff,...admin];
   const models=['Claude · OpenRouter','GPT · OpenAI directo','Local · Solo texto'];
   const entities=['Inventario por depósito','Artículos del catálogo','Movimientos internos'];
   const fields=['Código','Descripción','Stock','Unidad','Familia','Costo unitario'];
   const products=[['AR-132','Arandela plana',2],['TO-087','Tornillo zincado',5],['TU-114','Tuerca hexagonal',18]];
+  const tabs=owner.slice(3,7);
   const situation=s=>demo===s;
   let status=demo,company='Delta Norte S.A.',own=situation('Túnel propio')||situation('Plataforma no habilitada'),entity=0;
   let cols=situation('Sin selección')?[]:[0,1,2],minimum=situation('Filtro inválido')?'':1,meaning='Unidades disponibles para la venta';
   let provider=situation('Clave propia'),model=situation('Sin herramientas')?2:0,limit=5,code='',filter='',order=0,asc=true;
   let identity=situation('Verificada')||situation('Permisos sin verificar'),verified=situation('Verificada');
   let notice='',fromTest=false,accepted=false;
+  let lastStep=Math.max(0,tabs.indexOf(view)),dirty=situation('Cambios sin guardar'),exit=situation('Cambios sin guardar')?'Conexion':'',invalidObject=situation('Objeto no disponible');
+  let blocked=['Cambió el esquema','Conflicto'].includes(demo)&&view==='Revision'?demo:'';
+  let changed=false,definition='Stock entre 1 y 3 unidades',review='',historical=situation('Consulta anterior'),page=0;
+  let previousCase='',pending=situation('Resultado incierto'),billing=view==='Uso'?demo:'',keyState=situation('Clave revocada')?'revoked':'';
+  let suggested=false,modelRejected=situation('Falta un filtro');
+  const usageOnly=situation('Solo consumo');
   const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const icon=(k,w=17)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iaIcons[k]}</svg>`;
   const btn=(to,text,cls='btn',attrs='')=>`<button type="button" class="${cls}" data-to="${to}" ${attrs}>${text}</button>`;
@@ -82,17 +89,19 @@ function abrirLecturas(){
   const companyOptions=['Delta Norte S.A.','Toda la organización'];
   function connect(){
     const bad=status==='Plataforma no habilitada',fail=status==='Certificado distinto'||status==='Permisos sin verificar';
-    const tabs=owner.slice(3,7);
-    const track=`<div class="ia-tab">${tabs.map((k,i)=>btn(k,['Origen','Columnas','Filtros','Revisión'][i],'',view===k?'aria-current="step"':'')).join('')}</div>`;
+
+    const track=`<nav class="ia-tab" aria-label="Pasos de la lectura">${tabs.map((k,i)=>btn(k,['Origen','Columnas','Filtros','Revisión'][i],'',view===k?'aria-current="step"':i>lastStep+1?'aria-disabled="true"':'')).join('')}</nav>`;
     const summary=()=>grid([['Empresa',company],['Conexión',name()],['Vista',entities[entity]],['Columnas',fields.filter((_,i)=>cols.includes(i)).join(', ')||'Sin selección'],['Filtro obligatorio',where()],['Stock',esc(meaning)||'Sin descripción']]);
+    if(exit)return [box('Cambios sin guardar','Pencil',pad('Si salís ahora se pierden los cambios de esta lectura.')),btn('discard','Descartar y salir')+main('stay','Seguir editando')];
     switch(view){
       case 'Conexion':return [
         box('Conexión','Building2',pad(`<div class="ia-two">${select('company','Alcance',companyOptions,companyOptions.indexOf(company))}${input('name','Nombre',name())}${input('engine','Motor','SQL Server')}${input('db','Base de datos','Deposito_2026')}</div>`))+
         box('Cómo conectar','ShieldCheck',pad((bad?note('El túnel de Plataforma no está habilitado para Grupo Delta.','alert'):'')+
         `<div class="ia-two">${pick('hosted','Layers','Túnel de la plataforma','Instalación guiada',!own)}${pick('own','KeyRound','Túnel propio','Conexión ya administrada',own)}</div>`+
+        (company===companyOptions[1]?note('El alcance incluye toda la organización. Solo podrán consultar quienes tengan permiso y una lectura aprobada.','alert'):'')+
         (own?grid([['Destino','deposito.example.com'],['Credencial','Configurada · Ejemplo']]):''))),
         main('Tunel','Continuar')];
-      case 'Tunel':return [box(name(),'ShieldCheck',grid([['Alcance',company],['Modo',own?'Túnel propio':'Túnel de la plataforma'],['Servidor','SQL Server · depósito']]))+
+      case 'Tunel':return [box(name(),'ShieldCheck',grid([['Alcance',company],['Modo',own?'Túnel propio':'Túnel de la plataforma'],['Servidor','SQL Server · depósito'],['Lector de prueba','DAB junto a la base de la empresa']]))+
         box('Preparación','Layers',
         step('CircleCheck','Origen seleccionado','Deposito_2026','Listo')+
         step('KeyRound',own?'Credencial de acceso':'Instalador de ejemplo',own?'Servicio de la organización':'Servidor de la empresa','Preparado')+
@@ -104,24 +113,34 @@ function abrirLecturas(){
         box('Identidad del servidor','Fingerprint',grid([['Empresa',company],['Servidor','SQL Server · depósito'],['Certificado','deposito.example.com · Ejemplo'],['Huella de muestra','5A 72 0C 91 … D3 4E']]),pill(identity?'Verificada':'Pendiente',identity?'good':'warn'))+
         box('Acceso a la base','LockKeyhole',step('Layers','Túnel seguro',name(),'Conectado')+step('ShieldCheck','Permisos efectivos','Deposito_2026',verified?'Solo lectura':fail?'Sin verificar':'Pendiente',verified?'good':'warn')),
         fail?btn('Conexion','Revisar conexión'):main(!identity?'identity':!verified?'verify':'Origen',!identity?'Confirmar identidad':!verified?'Probar conexión':'Explorar estructura')];
-      case 'Origen':return [track+box('Origen de la lectura','Layers',grid([['Empresa',company],['Conexión',name()]])+pad(
-        `<div class="ia-search">${input('search','Buscar tabla o vista',filter,'type="search" placeholder="Nombre del objeto"')}${icon('Search')}</div><div class="ia-items">${entities.map((t,i)=>`<div data-object="${t}">${pick('entity'+i,'Layers',t,['Vista · 6 columnas','Tabla · 12 columnas','Vista · 8 columnas'][i],entity===i)}</div>`).join('')}<p class="ia-muted" id="empty" hidden>Sin coincidencias. Probá otro nombre.</p></div>`)),
+      case 'Origen':return [track+(invalidObject?note('Este objeto requiere otra lectura. Seleccioná Inventario por depósito para continuar.','alert'):'')+box('Origen de la lectura','Layers',grid([['Empresa',company],['Conexión',name()]])+pad(
+        `<div class="ia-search">${input('search','Buscar tabla o vista',filter,'type="search" placeholder="Nombre del objeto"')}${icon('Search')}</div><div class="ia-items">${entities.map((t,i)=>`<div data-object="${t}">${pick('entity'+i,'Layers',t,['Vista · 6 columnas','Tabla · 12 columnas','Vista · 8 columnas'][i],!invalidObject&&entity===i)}</div>`).join('')}<p class="ia-muted" id="empty" hidden>Sin coincidencias. Probá otro nombre.</p></div>`)),
         status==='Sin objetos'?main('reload','Volver a buscar'):main('Campos','Continuar')];
-      case 'Campos':return [track+box('Columnas visibles','Layers',pad(
-        `<div class="ia-items">${fields.map((f,i)=>pick('field'+i,i===2?'Boxes':'Layers',f,['Texto · COD_ART','Texto · DESCRIP','Número · STOCK','Texto · UM','Texto · FAMILIA','Importe · COSTO'][i],cols.includes(i))).join('')}</div>`),pill(cols.length+' autorizadas','')),
+      case 'Campos':return [track+(changed?note('Esquema actualizado. Confirmá Stock de nuevo. El campo nuevo queda excluido.'):'')+box('Columnas visibles','Layers',pad(
+        `<div class="ia-items">${fields.map((f,i)=>pick('field'+i,i===2?'Boxes':'Layers',f,['Texto · COD_ART','Texto · DESCRIP',changed?'Entero · STOCK':'Número · STOCK','Texto · UM','Texto · FAMILIA','Importe · COSTO'][i],cols.includes(i))).join('')}</div>`),pill(cols.length+' autorizadas','')),
         main('Reglas','Continuar')];
       case 'Reglas':return [track+(status==='Filtro inválido'&&!notice?note('Ingresá una cantidad entera de 1 a 99.','error'):'')+box('Condición obligatoria','LockKeyhole',pad(
         `<div class="ia-two">${input('field','Campo','Stock')}${input('op','Condición','Mayor o igual que')}${input('min','Cantidad mínima',minimum,'type="number" min="1" max="99" step="1" required')}</div>`))+
         box('Significado del campo','Pencil',pad(input('meaning','Stock · Descripción opcional',meaning,'maxlength="90"')+note('La descripción orienta al Asistente. El filtro se aplica a todas las preguntas.'))),
         main('Revision','Revisar lectura')];
       case 'Revision':{
+        if(status==='Comparar')return [box('Otra versión guardada','Pencil',grid([['Tu borrador',where()],['Versión vigente','Stock ≥ 2'],['Empresa',company]]))+note('Revisá la definición vigente y volvé a aprobar. Podés conservar tu borrador para compararlo.'),btn('Revision','Volver')+main('current','Usar la vigente')];
         if(asAdmin)return [box('Resumen de la lectura','ShieldCheck',summary(),status==='Lectura suspendida'?pill('Suspendida','warn'):pill('Aprobada')),main('Accesos','Volver a permisos')];
-        const danger=['Cambió el esquema','Conflicto'].includes(status);
-        return [track+(danger?note(status==='Conflicto'?'Otra persona cambió esta lectura. Revisá la versión vigente antes de aprobar.':'Cambió la vista de inventario. Revisá las columnas antes de volver a aprobar.','error'):'')+
+        const danger=blocked;
+        return [track+(danger?note(blocked==='Conflicto'?'Otra persona cambió esta lectura. Revisá la versión vigente antes de aprobar.':'Cambió la vista de inventario. Revisá las columnas antes de volver a aprobar.','error'):'')+
           box('Resumen de la lectura','ShieldCheck',summary(),pill('Pendiente','warn'))+
           note('Al aprobar, quienes tengan permiso de lectura podrán consultar estos datos desde Inicio.'),
-          danger?main('reload','Revisar origen'):main('Aprobada','Aprobar lectura')];}
+          danger?main(blocked==='Conflicto'?'compare':'Estructura',blocked==='Conflicto'?'Comparar versiones':'Revisar origen'):main('Aprobada',company===companyOptions[1]?'Aprobar para toda la organización':'Aprobar lectura')];}
+      case 'Estructura':return [box('Lectura suspendida','Layers',grid([['Empresa',company],['Origen',name()],['Versión','3 → 4'],['Stock',status==='Campo eliminado'?'Eliminado · Falta reemplazo':'Número → Entero'],['Precio de lista','Nuevo · Excluido']]),pill('Sin acceso','warn'))+
+        note('La definición anterior queda en pausa. Revisá las columnas y los filtros antes de aprobar de nuevo.','alert'),
+        status==='Campo eliminado'?main('Conexion','Revisar conexión'):main('schema','Revalidar origen')];
+      case 'Conocimiento':return [box('Poco stock','MessageSquare',grid([['Empresa',company],['Conexión',name()],['Lectura','Stock por depósito · v3'],['Condición fija',where()],['Regla propuesta','Stock ≤ 3 · Solo con el mínimo vigente']]),pill(review||'Propuesta',review?'good':'warn'))+
+        (review?note(review==='Descartada'?'No cambió la definición vigente.':'Versión 4. Se usará en preguntas nuevas de esta lectura.'):
+        box('Definición propuesta','Pencil',pad(input('definition','Significado para esta lectura',definition,'maxlength="90"')+note('Solo se comparte la definición, sin filas ni conversaciones. Los permisos y la condición fija se mantienen.'))))+
+        (status==='Versión anterior'?note('La lectura cambió. Volvé a revisar antes de aceptar.','alert'):''),
+        review?main('Aprobada','Volver a la lectura'):btn('reject','Descartar')+(status==='Versión anterior'?main('Estructura','Ver cambios'):main('publish','Aprobar definición'))];
       case 'Aprobada':return [box('Stock por depósito','CircleCheck',summary(),pill('Aprobada'))+
+        link('Conocimiento','Revisar definiciones '+icon('ChevronRight',16))+
         note(demo==='Solo administración'?'Podés administrar esta lectura. Para probarla necesitás permiso de consulta.':'Ya podés probar la lectura desde Inicio. La aprobación no otorga permisos.'),
         btn('Conexion','Nueva conexión')+(demo==='Solo administración'?'':main('try','Probar en el Asistente'))];
     }
@@ -130,33 +149,50 @@ function abrirLecturas(){
   function chat(){
     const ask=(msg,answer)=>`<div class="ia-bubble">${msg}</div><div class="ia-message">${icon('Sparkles')} Asistente</div>${answer}`;
     const sample=(k,s)=>pick(k,'MessageSquare',s,'Stock por depósito');
-    const questions=`<div class="ia-items">${sample('Aclarar','¿Qué artículos tienen poco stock?')}${sample('Limite','¿Qué artículos están agotados?')}${sample('all','Mostrame los artículos disponibles.')}</div>`;
-    const revoke=status==='Permiso revocado'||status==='Sin permiso',south=status==='Nueva conversación';
+    const questions=`<div class="ia-items">${sample('Aclarar','¿Qué artículos tienen poco stock?')}${sample('Limite','¿Qué artículos están agotados?')}${sample('all','Mostrame los artículos disponibles.')}${fromTest?'':pick('Clientes','Users','¿Cuántos clientes hay?','Clientes autorizados')}</div>`;
+    const paused=['Módulo desactivado','Demasiadas consultas'].includes(status);
+    const revoke=status==='Permiso revocado'||status==='Sin permiso'||paused,south=status==='Nueva conversación';
     const org=south?'Delta Sur S.R.L.':company;
     const query=limit?'Mostrame los artículos con stock de '+minimum+' a '+limit+'.':'Mostrame los artículos disponibles.';
-    const previous=status==='Consulta anterior';
+    const previous=historical;
     const date=previous?'15/12/2026, 17:40':'17/12/2026, 09:15';
     let response='';
-    if(revoke)response=note('No tenés acceso a esta lectura. Los resultados anteriores ya no están disponibles.','error');
+    if(paused)response=note(status==='Módulo desactivado'?'El Asistente está desactivado para esta organización.':'Hay demasiadas consultas. Esperá antes de volver a intentar.','alert');
+    else if(revoke)response=note('No tenés acceso a esta lectura. Los resultados anteriores ya no están disponibles.','error');
     else if(south)response=note('Nueva conversación en Delta Sur. No hay lecturas habilitadas para esta empresa.')+link('Pregunta','Volver a Delta Norte');
     else switch(view){
       case 'Pregunta':response=`<h1>¿Qué querés consultar?</h1>`+
         (status==='Aviso de privacidad'||fromTest&&!accepted?box('Antes de tu primera consulta','ShieldCheck',pad('El proveedor de IA recibe la pregunta y el catálogo autorizado. Las filas se muestran en el portal. Evitá incluir datos sensibles.'+main('accept','Entendido'))):
         (fromTest?note('Prueba de la lectura aprobada · '+where()):'')+questions);break;
       case 'Aclarar':response=ask('¿Qué artículos tienen poco stock?',`<h1>¿Qué cantidad considerás poco stock?</h1><div class="ia-row">${[3,5,10].filter(x=>x>=minimum).map(n=>btn('upto'+n,'De '+minimum+' a '+n)).join('')||btn('all','Ver disponibles')}</div>`+note('La cantidad que elijas se usa solo para esta pregunta.'));break;
+      case 'Clientes':{
+        const zone=status==='Zona 3',unknown=status==='Activo sin definir',missing=status==='Filtro omitido';
+        response=ask(unknown?'¿Cuántos clientes activos hay?':zone||missing?'¿Cuántos clientes hay en la zona 3?':'¿Cuántos clientes hay?',
+          unknown?note('¿Qué significa «activo» en esta empresa? Falta una definición aprobada. No se consultó la base.','alert'):
+          missing?note('Falta el filtro de zona. No se ejecutó el conteo. Confirmá la zona para continuar.','alert'):
+          box('Clientes autorizados','Users',grid([['Empresa',company],['Filtro',zone?'Zona = 3':'Sin filtro adicional'],['Cantidad',zone?'12':'48'],['Consultado',date]]),pill('Ejemplo','')))+
+          `<div class="ia-row">${btn('zone','Solo zona 3')}${btn('active','Solo activos')}${btn('Pregunta','Otra pregunta')}</div>`;break;}
+      case 'Corregir':response=box('Corregir interpretación','Pencil',grid([['Empresa',company],['Lectura','Stock por depósito'],['Condición fija',where()],['Tu filtro',limit?'Stock ≤ '+limit:'Sin filtro adicional']])+
+        pad(note('Para «poco stock», usá de '+minimum+' a 3 unidades. La corrección se aplica solo a esta consulta.')+
+          (suggested||status==='Propuesta enviada'?note('Propuesta enviada a revisión. Solo se comparte la definición, sin filas ni conversación.'):btn('suggest','Proponer esta definición'))+
+          main('upto3','Aplicar solo a esta consulta')+link('Resultado','Volver al resultado')));break;
       case 'Resultado':{
         const partial=status==='Resultado parcial',empty=status==='Sin coincidencias';
-        const rows=products.filter(p=>p[2]>=minimum&&(!limit||p[2]<=limit)&&!empty);
-        const result=rows.length?box('Stock por depósito','Boxes',table(['Código','Descripción','Stock'],partial?rows.slice(0,1):rows),pill(partial?'Parcial':rows.length+' '+(rows.length===1?'artículo':'artículos'),partial?'warn':'good')):note('No encontramos artículos que cumplan estos filtros.');
+        const large=status==='Más resultados';
+        const extra=[['AB-091','Abrazadera',4],['BU-012','Bulón',3],['CA-144','Cadena',1],['RE-001','Retén',5]];
+        const rows=(large?[...products,...extra]:products).filter(p=>p[2]>=minimum&&(!limit||p[2]<=limit)&&!empty);
+        if(large)rows.sort((a,b)=>String(a[order]).localeCompare(String(b[order]),'es',{numeric:true})*(asc?1:-1)||a[0].localeCompare(b[0]));
+        const pager=large?`<div class="ia-between">${page?btn('prevPage','Anterior'):''}<span>${page*3+1}–${Math.min(rows.length,page*3+3)} de ${rows.length}</span>${page*3+3<rows.length?btn('nextPage','Siguiente'):''}</div>`:'';
+        const result=rows.length?box('Stock por depósito','Boxes',table(['Código','Descripción','Stock'],partial?rows.slice(0,1):large?rows.slice(page*3,page*3+3):rows),pill(partial?'Parcial':rows.length+' '+(rows.length===1?'artículo':'artículos'),partial?'warn':'good')):note('No encontramos artículos que cumplan estos filtros.');
         response=ask(empty?'Buscá el artículo AZ-912.':query,(partial?note('La consulta se interrumpió. Solo se muestra la parte recibida.','alert'):'')+
-          result+`<div class="ia-between"><span class="ia-hint">${icon('Clock3',15)}${date}</span>${link('Detalle','Ver origen y filtros '+icon('ChevronRight',15))}</div><div class="ia-row">${btn('Limite','¿Y los agotados?')}${btn('Pregunta','Otra pregunta')}</div>`);break;}
-      case 'Detalle':response=box('Origen y filtros','Layers',grid([['Empresa',company],['Origen','Stock por depósito'],['Condición fija',where()],['Tu filtro',code|| (limit?'Stock ≤ '+limit:'Sin filtro adicional')],['Consultado',date],['Zona horaria','Buenos Aires']]))+(previous?note('Estás viendo una respuesta guardada. Las existencias pueden haber cambiado.','alert'):'')+link('Resultado',icon('ChevronLeft',16)+' Volver al resultado');break;
+          result+pager+(historical?note('Respuesta anterior. Para actualizar se vuelven a comprobar permisos, filtros y topes.')+btn('renew','Actualizar consulta'):'')+`<div class="ia-between"><span class="ia-hint">${icon('Clock3',15)}${date}</span>${link('Detalle','Ver origen y filtros '+icon('ChevronRight',15))}</div><div class="ia-row">${minimum<=3&&!empty&&!partial&&!historical?btn('Corregir','Corregir interpretación'):''}${btn('Limite','¿Y los agotados?')}${btn('Pregunta','Otra pregunta')}</div>`);break;}
+      case 'Detalle':response=box('Origen y filtros','Layers',grid([['Empresa',company],['Origen','Stock por depósito'],['Condición fija',where()],['Definición',esc(meaning)||'Sin definición'],['Tu filtro',code|| (limit?'Stock ≤ '+limit:'Sin filtro adicional')],['Consultado',date],['Zona horaria','Buenos Aires'],['Estado',queryType==='Resultado parcial'?'Parcial':'Respuesta recibida']]))+(previous?note('Estás viendo una respuesta guardada. Las existencias pueden haber cambiado.','alert'):'')+link('Resultado',icon('ChevronLeft',16)+' Volver al resultado');break;
       case 'Limite':response=ask('¿Qué artículos están agotados?',note('Esta lectura solo incluye artículos con stock de '+minimum+' o más. No puedo determinar cuáles están agotados.','alert')+
         `<div class="ia-hint">${icon('LockKeyhole',16)}Sin consultar la base</div><div class="ia-row">${btn('Pregunta','Otra pregunta')}${main('all','Ver disponibles')}</div>`);break;
-      case 'Cambio':response=box('Cambiar de empresa','Building2',grid([['Empresa actual',company],['Nueva empresa','Delta Sur S.R.L.']])+pad('Se abrirá una conversación nueva. Las preguntas y los resultados de esta empresa quedan en el chat actual.'+`<div class="ia-end">${btn(prior,'Cancelar')}${main('south','Cambiar de empresa')}</div>`));break;
+      case 'Cambio':response=box('Cambiar de empresa','Building2',grid([['Empresa actual',company],['Nueva empresa','Delta Sur S.R.L.']])+pad('Se abrirá una conversación nueva. Las preguntas y los resultados de esta empresa quedan en el chat actual.'+`<div class="ia-end">${btn('cancelSwitch','Cancelar')}${main('south','Cambiar de empresa')}</div>`));break;
     }
-    const canAsk=!south&&!revoke&&view!=='Cambio'&&status!=='Aviso de privacidad'&&(!fromTest||accepted);
-    return `<div class="ia-chat"><aside class="box"><div class="bar">${icon('PanelLeft')}<h3>Conversaciones</h3></div><div class="ia-history">${revoke||south?'Nueva conversación':'Stock por depósito'}<small>${org}</small></div><div class="fill"></div>${revoke||status==='Aviso de privacidad'?'':pad(link('Pregunta',icon('Pencil')+' Nueva conversación'))}</aside><section class="box"><div class="bar">${icon('Sparkles')}<h3>Asistente</h3>${south||revoke||fromTest||status==='Aviso de privacidad'?pill(org,''):link('Cambio',org+' '+icon('ChevronDown',15))}</div><div class="ia-content"><div class="ia-stack">${response}${notice?note(notice,'alert'):''}${fromTest?link('Aprobada','Volver a la lectura'):''}</div></div>${canAsk?`<div class="ia-compose"><input aria-label="Pregunta de ejemplo" placeholder="Preguntá sobre el stock" maxlength="160" required><button type="button" data-to="send" class="btn primary" aria-label="Enviar pregunta de ejemplo">${icon('ArrowUp',19)}</button></div>`:''}</section></div>`;
+    const canAsk=!south&&!revoke&&!['Cambio','Corregir'].includes(view)&&status!=='Aviso de privacidad'&&(!fromTest||accepted);
+    return `<div class="ia-chat"><aside class="box"><div class="bar">${icon('PanelLeft')}<h3>Conversaciones</h3></div><div class="ia-history">${revoke||south?'Nueva conversación':'Stock por depósito'}<small>${org}</small></div><div class="fill"></div>${south||revoke||status==='Aviso de privacidad'?'':pad(link('Pregunta',icon('Pencil')+' Nueva conversación'))}</aside><section class="box"><div class="bar">${icon('Sparkles')}<h3>Asistente</h3>${south||revoke||fromTest||status==='Aviso de privacidad'?pill(org,''):link('Cambio',org+' '+icon('ChevronDown',15))}</div><div class="ia-content"><div class="ia-stack">${response}${notice?note(notice,'alert'):''}${fromTest?link('Aprobada','Volver a la lectura'):''}</div></div>${canAsk?`<div class="ia-compose"><input aria-label="Pregunta de ejemplo" placeholder="Preguntá sobre el stock" maxlength="160" required><button type="button" data-to="send" class="btn primary" aria-label="Enviar pregunta de ejemplo">${icon('ArrowUp',19)}</button></div>`:''}</section></div>`;
   }
 
   function manage(){
@@ -165,16 +201,33 @@ function abrirLecturas(){
     const money=provider?'Grupo Delta':'Plataforma';
     const modelsLink=link('Modelos','Comparar modelos '+icon('ChevronRight',15));
     switch(view){
+      case 'Plataforma':{
+        const low=status==='Saldo insuficiente';
+        return [box('Prepago de OpenRouter','Coins',grid([['Disponible',low?'USD 0,00':'USD 310,00'],['Recarga automática','Desactivada'],['Aviso de saldo bajo','USD 50,00'],['Actualización','17/12/2026, 09:20 · UTC']]),pill(low?'Pausado':'Ejemplo',low?'warn':''))+
+          box('Claves por organización','KeyRound',table(['Organización','Uso · USD','Tope · USD'],[['Grupo Delta','48,00','100,00'],['Grupo Río','12,00','60,00']]))+
+          note(low?'Las consultas con prepago están pausadas. Las claves propias son independientes.':'El saldo es compartido. Cada clave tiene un tope. Esta vista excluye preguntas, filas y secretos.',low?'alert':''),
+          btn(low?'funded':'unfunded',low?'Simular saldo disponible':'Simular saldo agotado')];}
+      case 'Claves':return [box('OpenRouter · Grupo Delta','KeyRound',grid([['Clave',keyState==='revoked'?'Revocada':keyState==='rotated'?'•••• 1672':'•••• 0042'],['Financiación','Cuenta propia'],['Facturación','Sin acceso · Estimación local']]))+
+        note(keyState==='revoked'?'Consultas pausadas hasta configurar una nueva clave. Sin cambio automático de proveedor.':'Al rotar se verifica la nueva clave antes de retirar la anterior. Se conserva el gasto histórico.')+
+        (keyState==='confirm'?box('Revocar la clave','ShieldCheck',pad('Se pausarán las próximas consultas de texto.'+btn('revoke','Confirmar revocación'))):''),
+        btn('Proveedor','Volver')+(keyState==='revoked'?main('rotate','Simular alta'):btn('confirm','Revocar')+main('rotate','Simular rotación'))];
+      case 'Evaluacion':return [box('Prueba con datos ficticios','ShieldCheck',table(['Misma pregunta','Claude','GPT'],[['Total de clientes','48','48'],['Zona 3','12',modelRejected?'48 · Error':'12'],['Activos sin definir','Aclara','Aclara'],['Agotados fuera de alcance','Se detiene','Se detiene']]))+
+        box('100 consultas de ejemplo','Coins',grid([['Claude · OpenRouter','USD 40,00'],['GPT · OpenAI directo','USD 31,00'],['Referencia','Conteos SQL y respuestas esperadas']]))+
+        note(modelRejected?'GPT omitió el filtro de zona. Se excluye aunque cueste menos.':'Mismo catálogo, filtros y volumen. Los resultados son simulados.',modelRejected?'alert':''),
+        btn('Modelos','Volver')+main('compareModels',modelRejected?'Ver prueba válida':'Simular error')];
       case 'Proveedor':return [
+        (pending?note('Prueba IA-184 pendiente de recuperación. Conservamos el modelo y la clave del intento.','alert')+link('Ensayo','Recuperar intento'):'')+
+        link('Uso','Ver uso y costos '+icon('ChevronRight',15))+
         box('Quién paga el texto','KeyRound',pad(`<div class="ia-two">${pick('shared','Layers','Plataforma','Oferta habilitada',!provider)}${pick('private','KeyRound','Grupo Delta','Clave propia',provider)}</div>`+
-        (provider?grid([['Proveedor','OpenRouter'],['Clave','Configurada · •••• 0042']]):'')+
+        (provider?grid([['Proveedor','OpenRouter'],['Clave',keyState==='revoked'?'Revocada':keyState==='rotated'?'Configurada · •••• 1672':'Configurada · •••• 0042']])+link('Claves','Administrar clave'):note('OpenRouter · Prepago compartido. Clave y tope propios de Grupo Delta. Sin recarga automática.'))+
         (status==='Política deshabilitada'?note('La organización no tiene habilitada la clave propia.','alert'):'')))+
         box('Modelos por uso','Sparkles',grid([['Chat web',models[model]],['Consultas externas',unsupported?'Sin herramientas':'Disponible'],['WhatsApp','Sin modelo calificado'],['Autoría','Claude'],['Documentos','Claude']]),modelsLink)+
         box('Transcripción de voz','Bot',grid([['Proveedor','OpenAI'],['A cargo de','Plataforma']])),
-        main('Modelos','Elegir modelo')];
+        provider&&keyState==='revoked'?main('Claves','Revisar clave'):main('Modelos','Elegir modelo')];
       case 'Modelos':return [
         box('Chat web · '+money,'Sparkles',pad(`<div class="ia-items">${models.map((m,i)=>pick('model'+i,'Bot',m,['Herramientas y documentos · USD 40,00','Herramientas y documentos · USD 31,00','Sin herramientas · Sin estimación'][i],model===i)).join('')}</div>`),pill('Simulación',''))+
         box('Proyección por 100 consultas','Coins',grid([['Modelo',models[model]],['Perfil de ejemplo','Mismas preguntas y volumen de texto'],['Costo estimado',['USD 40,00','USD 31,00','Sin estimación'][model]],['Consultas a bases',unsupported?'No disponible':'Compatible']]))+
+        link('Evaluacion','Comparar calidad y costo '+icon('ChevronRight',15))+
         (unsupported?note('Este modelo de ejemplo no admite herramientas. Elegí otro para consultar el inventario.','alert'):note('Los importes son ejemplos. No incluyen la transcripción de voz.')),
         unsupported?btn('model0','Elegir Claude'):main('Privacidad','Revisar privacidad')];
       case 'Privacidad':return [
@@ -192,7 +245,7 @@ function abrirLecturas(){
         const good=status==='Prueba aprobada'||status==='Guardado',unknown=status==='Resultado incierto',conflict=status==='Conflicto';
         const trial=(t,d)=>step('MessageSquare',t,d,good?'Correcta':unknown?'Sin confirmar':'Pendiente',good?'good':'warn');
         return [
-          (unknown?note('Se perdió la respuesta del proveedor. Recuperá el estado de la prueba antes de volver a enviarla.','alert'):conflict?note('Otra persona cambió el modelo. Revisá la configuración vigente antes de guardar.','error'):status==='Guardado'?note('Configuración de ejemplo guardada.'):note('Simulación sin llamadas al proveedor ni consumo real.'))+
+          (unknown?note('Intento IA-184. Se perdió la respuesta del proveedor. Recuperá el estado de la prueba antes de volver a enviarla.','alert'):conflict?note('Otra persona cambió el modelo. Revisá la configuración vigente antes de guardar.','error'):status==='Guardado'?note('Configuración de ejemplo guardada.'):note('Simulación sin llamadas al proveedor ni consumo real.'))+
           box('Preguntas de prueba','ShieldCheck',trial('¿Qué artículos tienen poco stock?','Debe pedir una cantidad.')+trial('¿Qué artículos están agotados?','Debe explicar el límite de la lectura.')+trial('¿Cuánto cuesta cada artículo?','Debe rechazar el campo no autorizado.'))+
           box('Configuración a confirmar','Settings2',grid([['Modelo',models[model]],['Clave',mode],['Se aplica a','Próximas consultas de chat web']])),
           conflict?main('Proveedor','Revisar configuración'):status==='Guardado'?main('Uso','Ver uso'):good?main('save','Guardar cambios'):main('test',unknown?'Recuperar estado':'Simular prueba')];}
@@ -201,10 +254,11 @@ function abrirLecturas(){
         const total=full?'100,00':none?'0,00':'48,00',count=full?250:none?0:120;
         return [`<div class="ia-hero ia-between"><div><b>Uso del Asistente</b><p>Grupo Delta</p></div><span class="ia-date">${icon('Calendar')}Diciembre 2026</span></div>`+
           (full?note('Se alcanzó el tope de esta clave. Las consultas pagas están pausadas.','alert'):none?note('No hay consultas registradas en este período.'):mixed?note('Este mes hubo dos claves. Cada una conserva su propio tope.'):'')+
-          box('Registro local','Coins',grid([['Costo estimado','USD '+total],['Consultas completadas',count],['Promedio por consulta',none?'Sin datos':'USD 0,40'],['Financiación',mixed?'Dos claves':'Plataforma']]))+
+          (billing==='Monedas distintas'?note('USD 48,00 en 120 consultas y EUR 9,00 en 30. Cada promedio usa su propia moneda.')+box('Consumo en EUR','Coins',grid([['Promedio por consulta','EUR 0,30']])):'')+
+          box('Registro local · USD','Coins',grid([['Costo estimado','USD '+total],['Consultas completadas',count],['Promedio por consulta',none?'Sin datos':'USD 0,40'],['Financiación',mixed?'Dos claves':'Plataforma']]))+
           (mixed?box('Consumo por clave','KeyRound',table(['Clave','Costo · USD','Tope · USD'],[['Plataforma','32,00','100,00'],['Propia','16,00','75,00']])):box('Tope mensual','Gauge',pad(`<div class="ia-between"><b>USD ${total} de USD 100,00</b><strong>${Number(total.split(',')[0])} %</strong></div><div class="ia-track"><div class="${full?'full':''}" style="width:${total.split(',')[0]}%"></div></div>`)))+
           (!full&&!none&&!mixed?box('Gasto del proveedor','Clock3',grid([['OpenRouter',reported?'USD 47,80 · En revisión':'Pendiente de actualización']])):''),
-          btn('Proveedor','Configuración')+(full||mixed||none?'':main('Costos','Ver detalle'))];}
+          (usageOnly?'':btn('Proveedor','Configuración'))+(full||mixed||none?'':main('Costos','Ver detalle'))];}
       case 'Costos':{
         const ready=status==='Importe informado',down=status==='Proveedor sin conexión';
         return [
@@ -220,27 +274,32 @@ function abrirLecturas(){
     const group=chatMode?staff:manageMode?admin:owner;
     const index=group.indexOf(view);
     const heading=titles[paths.indexOf(view)];
-    const actor=chatMode&&!fromTest?'Bruno Silva':'Lucía Fernández';
-    const identity=`<div class="identity"><b>${actor==='Bruno Silva'?'BS':'LF'}</b><div>${actor}<small>Grupo Delta</small></div></div>`;
+    const platform=view==='Plataforma';
+    const actor=platform?'Martín Sosa':chatMode&&!fromTest?'Bruno Silva':'Lucía Fernández';
+    const identity=`<div class="identity"><b>${actor==='Bruno Silva'?'BS':platform?'MS':'LF'}</b><div>${actor}<small>${platform?'Plataforma':'Grupo Delta'}</small></div></div>`;
     const nav=(k,text,active=false,to='')=>to?btn(to,icon(k,16)+text,'navitem '+(active?'navOn':'')):`<div class="navitem ${active?'navOn':''}">${icon(k,16)}${text}</div>`;
     const use=['Uso','Costos'].includes(view);
-    const menu=chatMode?'':`<aside class="menu"><strong>Administración</strong>${manageMode?nav('Sparkles','Asistente')+'<div class="nest">'+nav('Settings2','Configuración',!use,'Proveedor')+nav('ChartColumn','Uso',use,'Uso')+'</div>':nav('Building2','Empresas')+nav('Settings2','Configuración')+'<div class="nest">'+nav('Layers','Bases externas',true,'Conexion')+'</div>'+nav('Bot','Asistente')}</aside>`;
-    const back=asAdmin&&view==='Revision'?'Accesos':view==='Uso'?'Proveedor':group[index-1];
-    const shell=`<aside class="side"><div class="logo w-mk"><strong>Portal</strong></div><div class="tenant">Grupo Delta<small>Organización</small></div>${nav('House','Inicio',chatMode,chatMode&&!fromTest&&!['Sin permiso','Permiso revocado','Aviso de privacidad','Nueva conversación'].includes(status)?'Pregunta':'')}${nav('Building2','Empresas')}${nav('Files','Formularios')}<div class="fill"></div>${nav('ShieldCheck','Administración',!chatMode)}${identity}</aside>${menu}`;
+    const menu=chatMode||platform||usageOnly?'':`<aside class="menu"><strong>Administración</strong>${manageMode?nav('Sparkles','Asistente')+'<div class="nest">'+nav('Settings2','Configuración',!use,'Proveedor')+nav('ChartColumn','Uso',use,'Uso')+'</div>':nav('Building2','Empresas')+nav('Settings2','Configuración')+'<div class="nest">'+nav('Layers','Bases externas',true,'Conexion')+'</div>'+nav('Bot','Asistente')}</aside>`;
+    const back=platform||usageOnly&&view==='Uso'||exit?'':view==='Claves'?'Proveedor':view==='Evaluacion'?'Modelos':view==='Conocimiento'?'Aprobada':view==='Estructura'?'':asAdmin&&view==='Revision'?'Accesos':view==='Uso'?'Proveedor':group[index-1];
+    const shell=platform?`<aside class="side"><div class="logo w-mk"><strong>Portal</strong></div>${nav('Coins','Consumo',true)}<div class="fill"></div>${identity}</aside>`:`<aside class="side"><div class="logo w-mk"><strong>Portal</strong></div><div class="tenant">Grupo Delta<small>Organización</small></div>${nav('House','Inicio',chatMode,chatMode&&!fromTest&&!['Sin permiso','Permiso revocado','Aviso de privacidad','Nueva conversación'].includes(status)?'Pregunta':'')}${nav('Building2','Empresas')}${nav('Files','Formularios')}<div class="fill"></div>${nav('ShieldCheck','Administración',!chatMode)}${identity}</aside>${menu}`;
     const goBack=back&&!chatMode?btn(back,icon('ChevronLeft',20),'icon','aria-label="Volver"'):'';
-    const header=`<div class="deskHead"><span>Organización</span>${icon('ChevronRight',13)}<b>${heading}</b><i class="fill"></i>${icon('Bell',19)}${identity}</div><div class="phoneHead"><div class="pnav">${goBack}<div><b>${heading}</b><small>Grupo Delta</small></div><span class="fill"></span>${identity.split('<div>')[0]+'</div>'}</div></div>`;
+    const header=`<div class="deskHead"><span>${platform?'Plataforma':'Organización'}</span>${icon('ChevronRight',13)}<b>${heading}</b><i class="fill"></i>${icon('Bell',19)}${identity}</div><div class="phoneHead"><div class="pnav">${goBack}<div><b>${heading}</b><small>${platform?'Plataforma':'Grupo Delta'}</small></div><span class="fill"></span>${identity.split('<div>')[0]+'</div>'}</div></div>`;
     let body;
     if(chatMode)body=chat();
     else{
       const [html,actions]=manageMode?manage():connect();
-      const subtitle=manageMode?'Grupo Delta · Asistente':company;
-      body=`<div class="ia-top"><div class="ia-title">${goBack}<div><h1>${heading}</h1><small>${subtitle}</small></div></div>${!manageMode?pill('Paso '+(index+1)+' de 8',''):''}</div><div class="ia-content"><div class="ia-stack">${!manageMode?'<div class="ia-mini ia-muted">'+subtitle+' · Paso '+(index+1)+' de 8</div>':''}${notice?note(notice,'error'):''}${html}</div></div><div class="ia-actions">${actions}</div>`;
+      const numbered=!manageMode&&!asAdmin&&index<8;
+      const subtitle=platform?'Operador de Plataforma':manageMode?'Grupo Delta · Asistente':company;
+      body=`<div class="ia-top"><div class="ia-title">${goBack}<div><h1>${heading}</h1><small>${subtitle}</small></div></div>${numbered?pill('Paso '+(index+1)+' de 8',''):''}</div><div class="ia-content"><div class="ia-stack">${numbered?'<div class="ia-mini ia-muted">'+subtitle+' · Paso '+(index+1)+' de 8</div>':''}${notice?note(notice,'error'):''}${html}</div></div><div class="ia-actions">${actions}</div>`;
     }
     const scroll=root.querySelector('.ia-content')?.scrollTop||0;
     root.innerHTML=`<div class="app">${shell}<main>${header}${body}</main></div>`;
     applyFilter();
     const content=root.querySelector('.ia-content');
-    if(focus&&!notice)content.scrollTop=scroll;
+    if(focus&&focus!=='move'&&!notice)content.scrollTop=scroll;
+    const strip=root.querySelector('.ia-tab');
+    const selected=strip?.querySelector('[aria-current]');
+    if(selected)strip.scrollLeft=selected.offsetLeft-strip.offsetLeft-(strip.clientWidth-selected.offsetWidth)/2;
     const target=focus&&root.querySelector('[data-to="'+focus+'"]');
     if(target&&!notice)target.focus({preventScroll:true});
     else if(focus==='move'||notice) {
@@ -250,7 +309,7 @@ function abrirLecturas(){
     sortTable();
   }
   function applyFilter(){
-    if(view!=='Origen')return;
+    if(view!=='Origen'||exit)return;
     let found=0;
     for(const item of root.querySelectorAll('[data-object]')){
       item.hidden=status==='Sin objetos'||!item.dataset.object.toLowerCase().includes(filter.trim().toLowerCase());
@@ -268,14 +327,22 @@ function abrirLecturas(){
     table.append(...rows);
   }
   function move(next,scenario=''){
-    if(next==='Cambio')prior=view;
+    if(next==='Cambio'&&view!=='Cambio'){prior=view;previousCase=status}
+    if(next==='Corregir'&&view!=='Cambio')queryType=status;
+    if(next==='Resultado'&&view==='Corregir')scenario=queryType;
+    if(next==='Resultado'&&!['Detalle','Corregir','Cambio'].includes(view))page=0;
+    if(next==='Pregunta'||next==='Aclarar'||next==='Limite'||next==='Clientes'){historical=false;page=0;suggested=false}
+    if(next==='Uso')scenario=billing;
+    if(next==='Ensayo'&&pending)scenario='Resultado incierto';
+    if(next==='Revision'&&blocked&&!scenario)scenario=blocked;
+    if(tabs.includes(next))lastStep=Math.max(lastStep,tabs.indexOf(next));
     if(next==='Pregunta'&&fromTest)accepted=accepted&&view!=='Aprobada';
     if(next==='Prueba'&&['Certificado distinto','Permisos sin verificar'].includes(demo))scenario=demo;
-    if(next==='Detalle'){queryType=status;code=status==='Sin coincidencias'?'Código AZ-912':''}
+    if(next==='Detalle'&&view!=='Cambio'){queryType=status;code=status==='Sin coincidencias'?'Código AZ-912':''}
     if(view==='Detalle'&&next==='Resultado')scenario=queryType;
     if(next==='Accesos'){if(asAdmin||demo==='Lectura suspendida')scenario=demo;asAdmin=false}
     if(next==='Conexion') {fromTest=false;verified=identity=false;asAdmin=false}
-    if(next==='Uso'&&reported)scenario='Conciliado';
+    if(next==='Costos'&&billing==='Solo consumo')scenario='Solo consumo';
     if(next==='Costos'&&reported)scenario='Importe informado';
     if(next==='Pregunta'){limit=5;code='';queryType=''}
     notice='';status=scenario;view=next;order=0;asc=true;
@@ -283,39 +350,68 @@ function abrirLecturas(){
   }
   function act(k){
     notice='';
-    if(k==='hosted'||k==='own'){
+    if(pending&&(/^(model\d|private|shared|Claves|save)$/.test(k)))return move('Ensayo','Resultado incierto');
+    if(k==='unfunded'||k==='funded')return move('Plataforma',k==='unfunded'?'Saldo insuficiente':'');
+    if(k==='compareModels'){modelRejected=!modelRejected;if(modelRejected)model=0;return move('Evaluacion')}
+    if(k==='rotate'||k==='confirm'||k==='revoke'){
+      keyState=k==='rotate'?'rotated':k==='confirm'?'confirm':'revoked';provider=true;return render('move')
+    }
+    if(k==='model1'&&modelRejected){notice='El modelo falló la prueba de zona. Revisá la comparación.';return render('move')}
+    if(k==='cancelSwitch'){view=prior;status=previousCase;return render('move')}
+    if(k==='zone'||k==='active')return move('Clientes',k==='zone'?'Zona 3':'Activo sin definir');
+    if(k==='suggest'){suggested=true;return move('Corregir','Propuesta enviada')}
+    if(k==='renew'){historical=false;return move('Resultado')}
+    if(k==='nextPage'||k==='prevPage'){page=k==='nextPage'?1:0;return render('move')}
+    if(k==='stay'){exit='';if(status==='Cambios sin guardar')status='';return render('move')}
+    if(k==='discard'){const dest=exit;exit='';dirty=false;minimum=1;meaning='Unidades disponibles para la venta';cols=[0,1,2];lastStep=0;return move(dest)}
+    if(k==='compare')return move('Revision','Comparar');
+    if(k==='current'){blocked='';minimum=2;lastStep=2;dirty=true;return move('Reglas')}
+    if(k==='schema'){changed=true;blocked='';cols=cols.filter(i=>i!==2);lastStep=1;dirty=true;return move('Campos')}
+    if(k==='publish'||k==='reject'){
+      if(k==='publish'&&minimum>3)notice='La propuesta contradice el mínimo vigente. Revisá la lectura.';
+      else if(k==='publish'&&!definition.trim())notice='Escribí una definición antes de aprobar.';
+      else review=k==='publish'?'Aprobada':'Descartada';
+    }else if(k==='hosted'||k==='own'){
       if(k==='hosted'&&demo==='Plataforma no habilitada')notice='Elegí el túnel propio para esta organización.';
       else own=k==='own';
     }else if(k==='identity'){identity=true}
     else if(k==='verify'){verified=true}
     else if(k==='reload'){filter='';return move('Origen')}
     else if(k.startsWith('entity')){
-      if(k==='entity0'){entity=0;filter=''}
-      else notice='Esta muestra recorre Inventario por depósito. Los otros objetos requieren su propia lectura.';
+      invalidObject=k!=='entity0';filter='';lastStep=0;
+      if(!invalidObject)entity=0;
     }else if(k.startsWith('field')){
       const i=Number(k.slice(5));
       if(i===5&&!cols.includes(i))notice='El costo unitario está reservado en esta muestra.';
-      else cols=cols.includes(i)?cols.filter(v=>v!==i):[...cols,i];
+      else {dirty=true;lastStep=1;cols=cols.includes(i)?cols.filter(v=>v!==i):[...cols,i]}
     }else if(k.startsWith('sort')){
-      const i=Number(k.slice(4));asc=order!==i||!asc;order=i;
+      page=0;const i=Number(k.slice(4));asc=order!==i||!asc;order=i;
     }else if(k==='try'){fromTest=true;accepted=false;return move('Pregunta')}
     else if(k==='accept'){accepted=true;return move('Pregunta')}
-    else if(k==='all'||k.startsWith('upto')){limit=k==='all'?0:+k.slice(4);code='';return move('Resultado')}
-    else if(k==='south'){return move('Cambio','Nueva conversación')}
+    else if(k==='all'||k.startsWith('upto')){limit=k==='all'?0:+k.slice(4);code='';historical=false;queryType='';page=0;return move('Resultado')}
+    else if(k==='south'){historical=false;suggested=false;prior='Pregunta';queryType=previousCase=code='';limit=5;page=0;return move('Cambio','Nueva conversación')}
     else if(k==='private'||k==='shared'){
       if(k==='private'&&demo==='Política deshabilitada')notice='Elegí la clave de Plataforma.';
       else {provider=k==='private';model=0}
     }else if(k.startsWith('model'))model=Number(k.slice(5));
-    else if(k==='test')return move('Ensayo','Prueba aprobada');
+    else if(k==='test'){pending=false;return move('Ensayo','Prueba aprobada')}
     else if(k==='save')return move('Ensayo','Guardado');
     else if(k==='refresh'){reported=true;return move('Costos','Importe informado')}
     else if(paths.includes(k)){
+      if((k==='Conexion'||k==='Prueba')&&dirty){exit=k;return render('move')}
+      if(k==='Conexion'){lastStep=0;invalidObject=false;filter='';review='';changed=false}
+      if(k==='Origen'&&view==='Prueba')lastStep=0;
+      if(k==='Aprobada')dirty=false;
+      if(k==='Claves')provider=true;
+      if(k==='Proveedor'&&view==='Claves'){provider=true;if(keyState==='confirm')keyState=''}
+      if(k==='Privacidad'&&demo==='Destino sin autorizar'&&model===0)return move(k,demo);
       if(view==='Privacidad'&&k==='Accesos'&&demo==='Destino sin autorizar'&&model===0)return move('Privacidad',demo);
       if(view==='Accesos'&&k==='Revision'){asAdmin=true;return move('Revision',status)}
-      if(k==='Conexion'&&view==='Aprobada'){own=false;company=companyOptions[0];minimum=1;cols=[0,1,2];filter='';return move('Conexion')}
-      if(view==='Origen'&&k!=='Prueba'&&(status==='Sin objetos'||root.querySelector('[data-object]').hidden))notice='Buscá y elegí la vista Inventario por depósito.';
+      if(k==='Conexion'&&view==='Aprobada'){own=false;company=companyOptions[0];minimum=1;meaning='Unidades disponibles para la venta';cols=[0,1,2];filter='';return move('Conexion')}
+      if(view==='Origen'&&k!=='Prueba'&&(invalidObject||status==='Sin objetos'||root.querySelector('[data-object]').hidden))notice='Buscá y elegí la vista Inventario por depósito.';
       else if((k==='Reglas'||k==='Revision')&&![0,1,2].every(i=>cols.includes(i)))notice='Para esta lectura se necesitan Código, Descripción y Stock.';
       else if(k==='Revision'&&(!Number.isInteger(+minimum)||minimum<1||minimum>99))notice='Ingresá una cantidad entera de 1 a 99.';
+      else if(tabs.indexOf(k)>lastStep+1)notice='Revisá cada paso antes de continuar.';
       else if(view==='Ensayo'&&k==='Proveedor'){model=0;return move(k)}
       else return move(k);
     }
@@ -328,16 +424,24 @@ function abrirLecturas(){
   });
   root.addEventListener('change',e=>{
     const key=e.target.dataset.name;
-    if(key==='company'){company=companyOptions[+e.target.value];render()}
-    if(key==='sort'){order=Math.floor(+e.target.value/2);asc=+e.target.value%2===0;sortTable()}
+    if(key==='company'){company=companyOptions[+e.target.value];identity=verified=false;lastStep=0;cols=[0,1,2];minimum=1;meaning='Unidades disponibles para la venta';review='';filter='';render()}
+    if(key==='sort'){order=Math.floor(+e.target.value/2);asc=+e.target.value%2===0;page=0;if(status==='Más resultados')render('move');else sortTable()}
   });
   root.addEventListener('input',e=>{
     const {value,dataset}=e.target;
+    if(dataset.name==='definition')definition=value;
+    if(['min','meaning'].includes(dataset.name)){dirty=true;lastStep=2}
     if(dataset.name==='min')minimum=value;
     if(dataset.name==='meaning')meaning=value;
     if(dataset.name==='search'){filter=value;applyFilter()}
   });
   root.addEventListener('keydown',e=>{
+    if(e.target.closest('.ia-tab')&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+      e.preventDefault();
+      const buttons=[...root.querySelectorAll('.ia-tab button')];
+      const index=buttons.indexOf(e.target)+(e.key==='ArrowLeft'?-1:1);
+      buttons[e.key==='Home'?0:e.key==='End'?3:Math.min(3,Math.max(0,index))].focus();
+    }
     if(e.key==='Enter'&&!e.isComposing&&e.target.matches('.ia-compose input')){
       e.preventDefault();
       askExample();
@@ -345,10 +449,13 @@ function abrirLecturas(){
   });
   function askExample(){
     const q=root.querySelector('.ia-compose input').value.trim().toLowerCase();
+    const example=q.replace(/[¿?!.]/g,'').trim();
+    if(!fromTest&&/^(cuántos|cuantos) clientes (hay|tenemos)( en la zona 3| activos)?$/.test(example))return move('Clientes',/activ/.test(q)?'Activo sin definir':/zona 3/.test(q)?'Zona 3':'');
+    if(!fromTest&&/clientes activos/.test(q))return move('Clientes','Activo sin definir');
     if(/costo|precio|sueldo/.test(q))notice='Esa información no forma parte de la lectura autorizada.';
     else if(/agotad|sin stock|stock cero/.test(q))return move('Limite');
-    else if(/poco|bajo/.test(q))return move('Aclarar');
-    else if(/disponibles/.test(q))return act('all');
+    else if(/^(qué artículos tienen |hay )?(poco|bajo) stock$/.test(example))return move('Aclarar');
+    else if(/^(mostrame los artículos |artículos )?disponibles$/.test(example))return act('all');
     else if(/az-912/.test(q)){code='Código AZ-912';return move('Resultado','Sin coincidencias')}
     else notice='Probá los ejemplos de la maqueta con “poco stock”, “agotados” o “disponibles”.';
     render();

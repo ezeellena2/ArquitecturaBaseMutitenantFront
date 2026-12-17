@@ -36,7 +36,11 @@ main{display:flex;flex:1;flex-direction:column;min-width:0}.deskHead{--edge:var(
 .ia-title h1,.ia-chat h1{font-size:19px;letter-spacing:-.03em;line-height:1.25}
 .ia-title small,.ia-muted{color:var(--t2);font-size:13px}
 .ia-actions{padding:13px 24px;border-top:var(--line);background:var(--superficie);flex:none}
-.ia-tab{border-radius:12px;background:white;display:flex;flex-wrap:wrap;align-items:stretch;border:var(--line);padding-inline:5px}
+.ia-tab{display:flex;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;background:white;border:var(--line);border-radius:12px;padding:4px;gap:4px}
+.ia-tab button{flex:1 0 auto;white-space:nowrap;border-radius:8px;position:relative}
+.ia-tab button+button:not([aria-current]):before{content:"";position:absolute;left:-3px;top:11px;height:22px;border-left:var(--line)}
+.ia-tab button[aria-current]{background:var(--marca-t)}
+.ia-tab button:focus-visible{outline-offset:-2px}
 .ia-tab button{height:44px;padding-inline:15px;font-size:13.5px;color:var(--t2);border-bottom:3px solid transparent}
 .ia-tab [aria-current]{color:var(--marca);border-color:currentColor;font-weight:650}
 .ia-notice{background:white;border:var(--line);border-left:3px solid currentColor;border-radius:10px;padding:14px 16px;display:flex;gap:11px;align-items:flex-start;color:var(--marca-tx,var(--marca))}
@@ -85,8 +89,8 @@ main{display:flex;flex:1;flex-direction:column;min-width:0}.deskHead{--edge:var(
 .ia-chat .ia-notice{background:var(--fondo)}
 .ia-message{display:flex;gap:9px;align-items:center;font-size:13px;font-weight:630;color:var(--marca)}
 .ia-compose{padding:14px 18px;display:flex;align-items:center;gap:9px;border-top:var(--line)}
-.ia-compose input{font-size:14px;min-height:43px;border:var(--line);border-radius:12px}
-.ia-compose .btn{width:43px;height:43px;border-radius:12px;padding:0;flex:none}
+.ia-compose input{font-size:14px;min-height:44px;border:var(--line);border-radius:12px}
+.ia-compose .btn{width:44px;height:44px;border-radius:12px;padding:0;flex:none}
 .ia-chat .ia-field{max-width:375px}
 .ia-card{padding:18px;display:grid;gap:6px}
 .ia-amount{font-size:23px;letter-spacing:-.035em;font-weight:650;font-variant-numeric:tabular-nums}
@@ -121,8 +125,7 @@ main{display:flex;flex:1;flex-direction:column;min-width:0}.deskHead{--edge:var(
  .ia-two{grid-template-columns:minmax(0,1fr);gap:10px}
  .ia-fields{gap:10px}
  .ia-picker,.ia-item{padding:11px;gap:9px}
- .ia-tab{display:grid;grid-template-columns:1fr 1fr;padding:0}
- .ia-tab button{padding:0}
+ .ia-tab button{padding-inline:19px}
  .ia-data{grid-template-columns:40% 1fr}
  .ia-data>*{padding:10px 11px;font-size:13px}
  .ia-actions{padding:10px 12px max(10px,env(safe-area-inset-bottom));gap:8px}

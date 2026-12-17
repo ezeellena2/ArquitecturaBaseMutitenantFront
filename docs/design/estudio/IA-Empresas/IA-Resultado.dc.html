@@ -15,7 +15,7 @@
 </helmet>
 <div class="viewport" data-screen="Resultado" data-case="{{scene}}"></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Artículos con poco stock","Sin coincidencias","Resultado parcial","Permiso revocado"],"default":"Artículos con poco stock","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Artículos con poco stock","Sin coincidencias","Resultado parcial","Permiso revocado","Más resultados"],"default":"Artículos con poco stock","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
   renderVals() { return {scene: this.props.estado} }
 }

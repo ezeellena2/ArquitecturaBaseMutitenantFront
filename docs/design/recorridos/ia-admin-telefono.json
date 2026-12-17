@@ -13,6 +13,18 @@
       "titulo": "Proveedor y financiación",
       "texto": "Revisá quién paga el texto y la voz. La clave propia se muestra solo con datos de ejemplo.",
       "resultado": "Revisá quién paga el texto y la voz. La clave propia se muestra solo con datos de ejemplo.",
+      "avanzar": "Siguiente · Administrar la clave",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Claves",
+      "tweaks": {
+        "estado": "Administrar la clave"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Administrar la clave",
+      "texto": "Simulá rotación o baja de una clave propia sin exponerla. El historial se conserva.",
+      "resultado": "Simulá rotación o baja de una clave propia sin exponerla. El historial se conserva.",
       "avanzar": "Siguiente · Comparar modelos",
       "ruta": "Administración / Asistente"
     },
@@ -25,6 +37,18 @@
       "titulo": "Comparar modelos",
       "texto": "Compará opciones habilitadas para la misma tarea y el mismo volumen. La proyección es ficticia.",
       "resultado": "Compará opciones habilitadas para la misma tarea y el mismo volumen. La proyección es ficticia.",
+      "avanzar": "Siguiente · Calidad y costo",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Evaluacion",
+      "tweaks": {
+        "estado": "Calidad y costo"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Calidad y costo",
+      "texto": "Compará los mismos casos de referencia. Una respuesta sin el filtro exigido descalifica al modelo.",
+      "resultado": "Compará los mismos casos de referencia. Una respuesta sin el filtro exigido descalifica al modelo.",
       "avanzar": "Siguiente · Destino de los datos",
       "ruta": "Administración / Asistente"
     },
@@ -85,8 +109,20 @@
       "titulo": "Revisar el gasto",
       "texto": "Actualizá el importe informado sin duplicar el estimado. Compará la misma clave y período.",
       "resultado": "Actualizá el importe informado sin duplicar el estimado. Compará la misma clave y período.",
-      "avanzar": "A continuación, casos independientes.",
+      "avanzar": "Siguiente · Saldo de Plataforma",
       "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Plataforma",
+      "tweaks": {
+        "estado": "Saldo de Plataforma"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Saldo de Plataforma",
+      "texto": "Acceso independiente de operador. Revisá saldo compartido, alertas y topes por organización sin abrir conversaciones.",
+      "resultado": "Acceso independiente de operador. Revisá saldo compartido, alertas y topes por organización sin abrir conversaciones.",
+      "avanzar": "A continuación, casos independientes.",
+      "ruta": "Plataforma / Consumo"
     },
     {
       "tablero": "M-IA-Proveedor",
@@ -113,6 +149,18 @@
       "ruta": "Administración / Asistente"
     },
     {
+      "tablero": "M-IA-Claves",
+      "tweaks": {
+        "estado": "Clave revocada"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Administrar la clave · Clave revocada",
+      "texto": "Caso independiente · Clave revocada. Simulá rotación o baja de una clave propia sin exponerla. El historial se conserva.",
+      "resultado": "Clave revocada",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Asistente"
+    },
+    {
       "tablero": "M-IA-Modelos",
       "tweaks": {
         "estado": "Sin herramientas"
@@ -121,6 +169,18 @@
       "titulo": "Comparar modelos · Sin herramientas",
       "texto": "Caso independiente · Sin herramientas. Compará opciones habilitadas para la misma tarea y el mismo volumen. La proyección es ficticia.",
       "resultado": "Sin herramientas",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Evaluacion",
+      "tweaks": {
+        "estado": "Falta un filtro"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Calidad y costo · Falta un filtro",
+      "texto": "Caso independiente · Falta un filtro. Compará los mismos casos de referencia. Una respuesta sin el filtro exigido descalifica al modelo.",
+      "resultado": "Falta un filtro",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Administración / Asistente"
     },
@@ -221,6 +281,30 @@
       "ruta": "Administración / Asistente"
     },
     {
+      "tablero": "M-IA-Uso",
+      "tweaks": {
+        "estado": "Monedas distintas"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Uso del Asistente · Monedas distintas",
+      "texto": "Caso independiente · Monedas distintas. Compará consumo local, promedio y tope mensual. Abrí el detalle del proveedor.",
+      "resultado": "Monedas distintas",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Uso",
+      "tweaks": {
+        "estado": "Solo consumo"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Uso del Asistente · Solo consumo",
+      "texto": "Caso independiente · Solo consumo. Compará consumo local, promedio y tope mensual. Abrí el detalle del proveedor.",
+      "resultado": "Solo consumo",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Asistente"
+    },
+    {
       "tablero": "M-IA-Costos",
       "tweaks": {
         "estado": "Importe informado"
@@ -243,6 +327,18 @@
       "resultado": "Proveedor sin conexión",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Plataforma",
+      "tweaks": {
+        "estado": "Saldo insuficiente"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Saldo de Plataforma · Saldo insuficiente",
+      "texto": "Caso independiente · Saldo insuficiente. Acceso independiente de operador. Revisá saldo compartido, alertas y topes por organización sin abrir conversaciones.",
+      "resultado": "Saldo insuficiente",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / Consumo"
     }
   ]
 }

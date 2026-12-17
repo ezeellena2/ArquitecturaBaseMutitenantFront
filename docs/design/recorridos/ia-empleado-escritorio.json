@@ -49,6 +49,30 @@
       "titulo": "Origen y filtros",
       "texto": "Distinguí la condición fija del filtro de esta pregunta y la hora del resultado.",
       "resultado": "Distinguí la condición fija del filtro de esta pregunta y la hora del resultado.",
+      "avanzar": "Siguiente · Corregir interpretación",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Corregir",
+      "tweaks": {
+        "estado": "Corregir interpretación"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Corregir interpretación",
+      "texto": "Aplicá el nuevo rango una sola vez. Proponer la definición para revisión es opcional.",
+      "resultado": "Aplicá el nuevo rango una sola vez. Proponer la definición para revisión es opcional.",
+      "avanzar": "Siguiente · Contar clientes",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Clientes",
+      "tweaks": {
+        "estado": "Contar clientes"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Contar clientes",
+      "texto": "Compará el total con la zona 3 y pedí activos. Si falta una definición, no hay conteo.",
+      "resultado": "Compará el total con la zona 3 y pedí activos. Si falta una definición, no hay conteo.",
       "avanzar": "Siguiente · Pregunta fuera del alcance",
       "ruta": "Inicio / Asistente"
     },
@@ -101,6 +125,30 @@
       "ruta": "Inicio / Asistente"
     },
     {
+      "tablero": "IA-Pregunta",
+      "tweaks": {
+        "estado": "Módulo desactivado"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Primera pregunta · Módulo desactivado",
+      "texto": "Caso independiente · Módulo desactivado. Elegí una pregunta sobre el inventario de Delta Norte. Revisá qué sale de la empresa.",
+      "resultado": "Módulo desactivado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Pregunta",
+      "tweaks": {
+        "estado": "Demasiadas consultas"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Primera pregunta · Demasiadas consultas",
+      "texto": "Caso independiente · Demasiadas consultas. Elegí una pregunta sobre el inventario de Delta Norte. Revisá qué sale de la empresa.",
+      "resultado": "Demasiadas consultas",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
       "tablero": "IA-Resultado",
       "tweaks": {
         "estado": "Sin coincidencias"
@@ -137,6 +185,18 @@
       "ruta": "Inicio / Asistente"
     },
     {
+      "tablero": "IA-Resultado",
+      "tweaks": {
+        "estado": "Más resultados"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Artículos con poco stock · Más resultados",
+      "texto": "Caso independiente · Más resultados. Revisá la respuesta y abrí el origen. Probá otro orden en la tabla.",
+      "resultado": "Más resultados",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
       "tablero": "IA-Detalle",
       "tweaks": {
         "estado": "Consulta anterior"
@@ -145,6 +205,54 @@
       "titulo": "Origen y filtros · Consulta anterior",
       "texto": "Caso independiente · Consulta anterior. Distinguí la condición fija del filtro de esta pregunta y la hora del resultado.",
       "resultado": "Consulta anterior",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Corregir",
+      "tweaks": {
+        "estado": "Propuesta enviada"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Corregir interpretación · Propuesta enviada",
+      "texto": "Caso independiente · Propuesta enviada. Aplicá el nuevo rango una sola vez. Proponer la definición para revisión es opcional.",
+      "resultado": "Propuesta enviada",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Clientes",
+      "tweaks": {
+        "estado": "Zona 3"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Contar clientes · Zona 3",
+      "texto": "Caso independiente · Zona 3. Compará el total con la zona 3 y pedí activos. Si falta una definición, no hay conteo.",
+      "resultado": "Zona 3",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Clientes",
+      "tweaks": {
+        "estado": "Activo sin definir"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Contar clientes · Activo sin definir",
+      "texto": "Caso independiente · Activo sin definir. Compará el total con la zona 3 y pedí activos. Si falta una definición, no hay conteo.",
+      "resultado": "Activo sin definir",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Clientes",
+      "tweaks": {
+        "estado": "Filtro omitido"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Contar clientes · Filtro omitido",
+      "texto": "Caso independiente · Filtro omitido. Compará el total con la zona 3 y pedí activos. Si falta una definición, no hay conteo.",
+      "resultado": "Filtro omitido",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Inicio / Asistente"
     },

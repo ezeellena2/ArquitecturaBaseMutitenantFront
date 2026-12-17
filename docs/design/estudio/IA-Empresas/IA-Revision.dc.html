@@ -15,7 +15,7 @@
 </helmet>
 <div class="viewport" data-screen="Revision" data-case="{{scene}}"></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Revisar la lectura","Cambió el esquema","Conflicto"],"default":"Revisar la lectura","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Revisar la lectura","Cambió el esquema","Conflicto","Cambios sin guardar"],"default":"Revisar la lectura","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
   renderVals() { return {scene: this.props.estado} }
 }
