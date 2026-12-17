@@ -15,7 +15,7 @@
 </helmet>
 <div class="viewport" data-screen="Pregunta" data-case="{{scene}}"></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Primera pregunta","Aviso de privacidad","Sin permiso","Módulo desactivado","Demasiadas consultas"],"default":"Primera pregunta","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Primera pregunta","Aviso de privacidad","Sin permiso","Módulo desactivado","Demasiadas consultas","Privacidad estricta"],"default":"Primera pregunta","section":"Situación"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() { return {scene: this.props.estado} }
 }

@@ -15,7 +15,7 @@
 </helmet>
 <div class="viewport" data-screen="Privacidad" data-case="{{scene}}"></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Destino de los datos","Destino sin autorizar"],"default":"Destino de los datos","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Destino de los datos","Destino sin autorizar","Privacidad estricta"],"default":"Destino de los datos","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
   renderVals() { return {scene: this.props.estado} }
 }

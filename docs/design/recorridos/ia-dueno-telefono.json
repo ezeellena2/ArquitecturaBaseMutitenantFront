@@ -85,6 +85,18 @@
       "titulo": "Filtros y significado",
       "texto": "Revisá la restricción propia del inventario. Las consultas generales no exigen un filtro de negocio previo.",
       "resultado": "Revisá la restricción propia del inventario. Las consultas generales no exigen un filtro de negocio previo.",
+      "avanzar": "Siguiente · Resultados para la IA",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-DatosIA",
+      "tweaks": {
+        "estado": "Resultados para la IA"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Resultados para la IA",
+      "texto": "Comprobá la modalidad de toda la organización. En Conversacional revisá los campos permitidos antes de aprobar.",
+      "resultado": "Comprobá la modalidad de toda la organización. En Conversacional revisá los campos permitidos antes de aprobar.",
       "avanzar": "Siguiente · Revisar la lectura",
       "ruta": "Administración / Bases externas"
     },
@@ -341,6 +353,30 @@
       "ruta": "Administración / Bases externas"
     },
     {
+      "tablero": "M-IA-DatosIA",
+      "tweaks": {
+        "estado": "Privacidad estricta"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Resultados para la IA · Privacidad estricta",
+      "texto": "Caso independiente · Privacidad estricta. Comprobá la modalidad de toda la organización. En Conversacional revisá los campos permitidos antes de aprobar.",
+      "resultado": "Privacidad estricta",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-DatosIA",
+      "tweaks": {
+        "estado": "Destino modificado"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Resultados para la IA · Destino modificado",
+      "texto": "Caso independiente · Destino modificado. Comprobá la modalidad de toda la organización. En Conversacional revisá los campos permitidos antes de aprobar.",
+      "resultado": "Destino modificado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
       "tablero": "M-IA-Revision",
       "tweaks": {
         "estado": "Cambió el esquema"
@@ -385,6 +421,18 @@
       "titulo": "Revisar la lectura · Base compartida",
       "texto": "Caso independiente · Base compartida. Confirmá el alcance, los campos y el filtro antes de aprobar.",
       "resultado": "Base compartida",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Revision",
+      "tweaks": {
+        "estado": "Privacidad estricta"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Revisar la lectura · Privacidad estricta",
+      "texto": "Caso independiente · Privacidad estricta. Confirmá el alcance, los campos y el filtro antes de aprobar.",
+      "resultado": "Privacidad estricta",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Administración / Bases externas"
     },

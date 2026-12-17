@@ -59,8 +59,8 @@
       },
       "actor": "Lucía Fernández · Administradora",
       "titulo": "Destino de los datos",
-      "texto": "Revisá el destino de la pregunta, el catálogo y las filas antes de probar.",
-      "resultado": "Revisá el destino de la pregunta, el catálogo y las filas antes de probar.",
+      "texto": "Elegí una modalidad para toda la organización. Revisá el destino y confirmá tras la prueba. El empleado no puede cambiarla.",
+      "resultado": "Elegí una modalidad para toda la organización. Revisá el destino y confirmá tras la prueba. El empleado no puede cambiarla.",
       "avanzar": "Siguiente · Permisos por empresa",
       "ruta": "Administración / Asistente"
     },
@@ -191,8 +191,20 @@
       },
       "actor": "Lucía Fernández · Administradora",
       "titulo": "Destino de los datos · Destino sin autorizar",
-      "texto": "Caso independiente · Destino sin autorizar. Revisá el destino de la pregunta, el catálogo y las filas antes de probar.",
+      "texto": "Caso independiente · Destino sin autorizar. Elegí una modalidad para toda la organización. Revisá el destino y confirmá tras la prueba. El empleado no puede cambiarla.",
       "resultado": "Destino sin autorizar",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "IA-Privacidad",
+      "tweaks": {
+        "estado": "Privacidad estricta"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Destino de los datos · Privacidad estricta",
+      "texto": "Caso independiente · Privacidad estricta. Elegí una modalidad para toda la organización. Revisá el destino y confirmá tras la prueba. El empleado no puede cambiarla.",
+      "resultado": "Privacidad estricta",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Administración / Asistente"
     },

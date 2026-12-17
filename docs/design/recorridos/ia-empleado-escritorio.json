@@ -13,6 +13,18 @@
       "titulo": "Primera pregunta",
       "texto": "Elegí una pregunta sobre el inventario de Delta Norte. Revisá qué sale de la empresa.",
       "resultado": "Elegí una pregunta sobre el inventario de Delta Norte. Revisá qué sale de la empresa.",
+      "avanzar": "Siguiente · Conversar sobre el stock",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Dialogo",
+      "tweaks": {
+        "estado": "Conversar sobre el stock"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Conversar sobre el stock",
+      "texto": "Preguntá por el depósito Norte. Abrí el origen y compará con el mismo caso en una organización con privacidad estricta.",
+      "resultado": "Preguntá por el depósito Norte. Abrí el origen y compará con el mismo caso en una organización con privacidad estricta.",
       "avanzar": "Siguiente · Consultar sin configurar reglas",
       "ruta": "Inicio / Asistente"
     },
@@ -169,6 +181,66 @@
       "titulo": "Primera pregunta · Demasiadas consultas",
       "texto": "Caso independiente · Demasiadas consultas. Elegí una pregunta sobre el inventario de Delta Norte. Revisá qué sale de la empresa.",
       "resultado": "Demasiadas consultas",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Pregunta",
+      "tweaks": {
+        "estado": "Privacidad estricta"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Primera pregunta · Privacidad estricta",
+      "texto": "Caso independiente · Privacidad estricta. Elegí una pregunta sobre el inventario de Delta Norte. Revisá qué sale de la empresa.",
+      "resultado": "Privacidad estricta",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Dialogo",
+      "tweaks": {
+        "estado": "Privacidad estricta"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Conversar sobre el stock · Privacidad estricta",
+      "texto": "Caso independiente · Privacidad estricta. Preguntá por el depósito Norte. Abrí el origen y compará con el mismo caso en una organización con privacidad estricta.",
+      "resultado": "Privacidad estricta",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Dialogo",
+      "tweaks": {
+        "estado": "Respuesta incompleta"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Conversar sobre el stock · Respuesta incompleta",
+      "texto": "Caso independiente · Respuesta incompleta. Preguntá por el depósito Norte. Abrí el origen y compará con el mismo caso en una organización con privacidad estricta.",
+      "resultado": "Respuesta incompleta",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Dialogo",
+      "tweaks": {
+        "estado": "Acceso retirado"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Conversar sobre el stock · Acceso retirado",
+      "texto": "Caso independiente · Acceso retirado. Preguntá por el depósito Norte. Abrí el origen y compará con el mismo caso en una organización con privacidad estricta.",
+      "resultado": "Acceso retirado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Dialogo",
+      "tweaks": {
+        "estado": "Cambio de origen"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Conversar sobre el stock · Cambio de origen",
+      "texto": "Caso independiente · Cambio de origen. Preguntá por el depósito Norte. Abrí el origen y compará con el mismo caso en una organización con privacidad estricta.",
+      "resultado": "Cambio de origen",
       "avanzar": "Revisá el estado alternativo.",
       "ruta": "Inicio / Asistente"
     },
