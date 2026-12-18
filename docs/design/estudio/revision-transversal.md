@@ -164,7 +164,7 @@ Seguir la navegación del acceso, las rutas de cada módulo y los diálogos de c
 | Tanda | Tableros | Pares literales | Sin par por nombre | Revisión necesaria |
 | --- | ---: | ---: | ---: | --- |
 | V5 | 44 | 20 | 4 | [Inventario definitivo](inventario-v5.md). Landing y Landing-Movil son pareja funcional. Más y Campana personales se comparan con el menú y la campana de escritorio. V5A–D aprobadas. V5E aprobada y V5 cerrada. |
-| V6 | 95 | 44 | 7 | Cotejar las dos conversaciones de Base2 con sus bandejas. Determinar el anfitrión de Legales, Difusiones y Filas. Mantener sujeto a K0 el alcance SQL. |
+| V6 | 95 | 44 | 7 | [Inventario definitivo](inventario-v6.md). Dos parejas funcionales de chat, adaptaciones móviles de Legales y Difusiones y comparación de Filas con 12 anfitriones. V6A en revisión. Mantener sujeto a K0 el alcance SQL. |
 
 Para esta cuenta se busca el prefijo M- en la misma tanda. Un ID sin par literal puede ser una variante, una integración o un paso dentro de otra tarea. Las 92 parejas de [IA](IA-Empresas/README.md) siguen en evaluación aparte. No reemplazan V2G ni anticipan aprobación de V6.
 

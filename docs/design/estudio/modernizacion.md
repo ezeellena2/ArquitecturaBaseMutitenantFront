@@ -4,6 +4,10 @@
 
 [V3G](V1E-Sistema/pruebas.md#consolidación-v3g) ajusta la pareja de Suscribirme, seis acciones móviles y cuatro capítulos de V1E. Dos recorridos de 15 pasos reutilizan las fuentes. El [inventario de V4](inventario-v4.md) distribuye los 272 tableros de partida por acceso y tarea. Las etiquetas históricas de página agrupan fuentes y no determinan permisos.
 
+## V6 · Inventario definitivo
+
+[Distribución de las 95 fuentes](inventario-v6.md) entre 48 tareas y una comparación de listas. A está en revisión visual con 20 tareas y 13 situaciones de A21. B conserva 12 tareas de bases externas y la condición de K0. C reúne 14 de MCP y vigencias. D cubre 2 de proveedores y modelos. V6 no aumenta todavía el acumulado aprobado.
+
 ## V5 · Inventario definitivo
 
 [Acceso, cuenta y sitio público](inventario-v5.md) distribuye 44 originales en 37 unidades de revisión. [V5A](V5A-Ingreso/README.md) aprobada el 18/12/2026 con 19 parejas y 172 situaciones por tamaño. [V5B](V5B-Accesos/README.md) aprobada el 18/12/2026 con cinco parejas y 60 situaciones por dispositivo. [V5C](V5C-Personal/README.md) aprobada el 18/12/2026 con nueve tareas y 168 situaciones por dispositivo. [V5D](V5D-Publico/README.md) aprobada el 18/12/2026 con cuatro parejas y 64 situaciones por dispositivo. Total aprobado de 442 tareas. [V5E](revision-v5.md) revisa los cruces de las 37 parejas de V5. H01–H09 aprobados e incorporados. V5 cerrada en diseño el 18/12/2026.

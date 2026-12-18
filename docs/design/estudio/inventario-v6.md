@@ -1,0 +1,117 @@
+# V6 · Inventario definitivo por tarea y acceso
+
+**18/12/2026 · Alcance de diseño.** V5 cerrada con H01–H09 incorporados. Las 442 parejas aprobadas no incluyen V6. A está en revisión visual. B, C y D conservan las referencias existentes. Ninguna de estas clasificaciones autoriza implementar, conectar proveedores, acreditar un permiso ni habilitar una herramienta.
+
+[Inventario de partida](modernizacion.md) · [Cierre de V5](revision-v5.md) · [Sistema visual](V1E-Sistema/guia.md) · [Cambios de T22R](T22R-Modalidad/README.md)
+
+## Cómo contar
+
+El corte de partida asigna 95 archivos a V6. Se conserva cada identificador una sola vez. Hay 44 parejas por nombre, dos parejas de chat por tarea, dos vistas de escritorio sin teléfono y una lámina móvil transversal. En total se revisan 48 tareas y una comparación. Son referencias para adaptar o contrastar con vistas anteriores. No se suman automáticamente al acumulado aprobado. Cada variante de estado es una opción del selector de una fuente. Los estados de una misma tarea se unifican por intención en la propuesta.
+
+| Tanda | Archivos | Escritorio | Celular | Estados de origen | Tareas | Criterio |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [V6A](#v6a) | 39 | 20 | 19 | 201 | 20 | Segunda parte de la base y contraste A21 |
+| [V6B](#v6b) | 24 | 12 | 12 | 234 | 12 | Conexiones externas y lectura condicionada por K0 |
+| [V6C](#v6c) | 28 | 14 | 14 | 162 | 14 | MCP propio, cliente externo y vigencias |
+| [V6D](#v6d) | 4 | 2 | 2 | 68 | 2 | Proveedores y oferta de modelos |
+| **Total** | 95 | 48 | 47 | 665 | **48** | **Una comparación adicional** |
+
+## V6A
+
+La propuesta presenta 20 parejas de tarea y una pareja de comparación. Hay 147 situaciones en cada tamaño, incluidas las 13 de A21. El contador incluye situaciones de control nuevas. Las referencias de pantalla de esta tabla corresponden al diseño anterior. Se conservan las fichas y los contratos vigentes. La nueva presentación todavía no tiene aprobación.
+
+| ID | Objetivo y acceso | Origen de escritorio | Origen móvil | Referencia aprobada y capítulo V1E | Situaciones | Control |
+| --- | --- | --- | --- | --- | ---: | --- |
+| A01 | Permisos del rol · Organización · roles | [Rol-Base2](../lienzo/Rol-Base2.dc.html) | [M-Rol-Base2](../lienzo/M-Rol-Base2.dc.html) | [V2A-Rol](V2A-Accesos/V2A-Rol.dc.html) · 10 · [RoleEditorPage](../../../src/areas/business/roles/pages/RoleEditorPage.tsx) | 1–12 | Elegí alcance antes de permisos. Compará una inclusión doble con un permiso que no podés otorgar. |
+| A02 | Usuarios · Organización · invitaciones | [Usuarios-Base2](../lienzo/Usuarios-Base2.dc.html) | [M-Usuarios-Base2](../lienzo/M-Usuarios-Base2.dc.html) | [V2A-Usuarios](V2A-Accesos/V2A-Usuarios.dc.html) · 03 · [UsersPage](../../../src/areas/business/users/pages/UsersPage.tsx) | 13–18 | Revisá si salió la invitación antes de reenviar. El estado de entrega no acredita la incorporación. |
+| A03 | Ficha del usuario · Organización · usuarios | [Usuario-Base2](../lienzo/Usuario-Base2.dc.html) | [M-Usuario-Base2](../lienzo/M-Usuario-Base2.dc.html) | [V2A-Usuario](V2A-Accesos/V2A-Usuario.dc.html) · 04 · [UserDetailPage](../../../src/areas/business/users/pages/UserDetailPage.tsx) | 19–26 | Separá pendiente, enviada, incierta y fallida. Revisá el canal antes de volver a invitar. |
+| A04 | Miembros de empresa · Empresa · administración de miembros | [Empresa-Base2](../lienzo/Empresa-Base2.dc.html) | [M-Empresa-Base2](../lienzo/M-Empresa-Base2.dc.html) | [V2B-Miembros](V2B-Empresas/V2B-Miembros.dc.html) · 10 · [CompanyMembersTab](../../../src/areas/business/companies/tabs/CompanyMembersTab.tsx) | 27–32 | Los roles de Delta S.A. no confieren permisos en otra empresa. |
+| A05 | Cuentas y operadores · Plataforma · invitaciones | [Cuentas-Base2](../lienzo/Cuentas-Base2.dc.html) | [M-Cuentas-Base2](../lienzo/M-Cuentas-Base2.dc.html) | [V2A-Cuentas](V2A-Accesos/V2A-Cuentas.dc.html) · 10 · [AccountsPage](../../../src/areas/platform/accounts/pages/AccountsPage.tsx) | 33–39 | Invitá a un operador exclusivo con permisos individuales. Conservá el límite de quien invita. |
+| A06 | Permisos del operador · Plataforma · administración de cuentas | [Cuenta-Plat-Base2](../lienzo/Cuenta-Plat-Base2.dc.html) | [M-Cuenta-Plat-Base2](../lienzo/M-Cuenta-Plat-Base2.dc.html) | [V2A-Permisos](V2A-Accesos/V2A-Permisos.dc.html) · 10 · [AccountPermissionsTab](../../../src/areas/platform/accounts/tabs/AccountPermissionsTab.tsx) | 40–49 | Contrastá lo incluido con lo no otorgable y la entrega de la invitación. No asignes roles. |
+| A07 | Auditoría de seguridad · Plataforma · consulta autorizada | [Auditoria-Plat-Base2](../lienzo/Auditoria-Plat-Base2.dc.html) | [M-Auditoria-Plat-Base2](../lienzo/M-Auditoria-Plat-Base2.dc.html) | [V2C-Seguridad](V2C-Configuracion/V2C-Seguridad.dc.html) · 03 · [SecurityAuditPage](../../../src/areas/platform/audit/pages/SecurityAuditPage.tsx) | 50–52 | El plazo de los ingresos exceptúa el último de cada cuenta. No muestres IP en los ingresos. |
+| A08 | Chats de clientes · Organización · atención de WhatsApp | [WA-Chats-Base2](../lienzo/WA-Chats-Base2.dc.html) | [M-WA-Conversacion-Base2](../lienzo/M-WA-Conversacion-Base2.dc.html) | [V3A-Chat](V3A-WhatsApp/V3A-Chat.dc.html) · 09 · [ChatsWorkspace](../../../src/modules/whatsapp/chats/components/ChatsWorkspace.tsx) | 53–63 | Revisá la entrega incierta antes de registrar la revisión. No dupliques el envío. |
+| A09 | Consultas de Plataforma · Plataforma · atención de consultas | [Plat-WA-Chats-Base2](../lienzo/Plat-WA-Chats-Base2.dc.html) | [M-Plat-WA-Conversacion-Base2](../lienzo/M-Plat-WA-Conversacion-Base2.dc.html) | [V2F-Entrega](V2F-WhatsApp/V2F-Entrega.dc.html) · 09 · [ChatsWorkspace](../../../src/modules/whatsapp/chats/components/ChatsWorkspace.tsx) | 64–74 | Conservá el número de Plataforma y el contexto de la consulta. No abras chats privados de la organización. |
+| A10 | Resultados de difusión · Organización · difusión autorizada | [WA-Difusion-Resultados-Base2](../lienzo/WA-Difusion-Resultados-Base2.dc.html) | [M-WA-Difusion-Resultados-Base2](../lienzo/M-WA-Difusion-Resultados-Base2.dc.html) | [V3A-Resultados](V3A-WhatsApp/V3A-Resultados.dc.html) · 07 · [BroadcastPage](../../../src/modules/whatsapp/broadcasts/pages/BroadcastPage.tsx) | 75–77 | Contrastá 124 destinatarios con las seis filas de ejemplo. Un envío incierto no se convierte en entregado. |
+| A11 | Configuración de Plataforma · Plataforma · configuración | [Config-Plat-Base2](../lienzo/Config-Plat-Base2.dc.html) | [M-Config-Plat-Base2](../lienzo/M-Config-Plat-Base2.dc.html) | [V2D-Retencion](V2D-Plataforma/V2D-Retencion.dc.html) · 05 · [PlatformSettingsPage](../../../src/areas/platform/settings/pages/PlatformSettingsPage.tsx) | 78–89 | Compará nombre, retención, país y costo. Revisá cambios ajenos antes de guardar. |
+| A12 | Configuración de WhatsApp · Organización · configuración | [WA-Config-Base2](../lienzo/WA-Config-Base2.dc.html) | [M-WA-Config-Base2](../lienzo/M-WA-Config-Base2.dc.html) | [V3A-Conservacion](V3A-WhatsApp/V3A-Conservacion.dc.html) · 05 · [WhatsAppSettingsPage](../../../src/modules/whatsapp/settings/pages/WhatsAppSettingsPage.tsx) | 90–99 | Comprobá rango y máximo de Plataforma. No cambies el plazo de un formulario ya enviado. |
+| A13 | Asistente de la organización · Organización · conversación propia | [Asistente-Org-Base2](../lienzo/Asistente-Org-Base2.dc.html) | [M-Asistente-Org-Base2](../lienzo/M-Asistente-Org-Base2.dc.html) | [V2G-Inicio](V2G-Asistente/V2G-Inicio.dc.html) · 09 · [ConversationList](../../../src/modules/assistant/components/ConversationList.tsx) | 100–102 | El cupo corresponde a esta organización. Cambiar de acceso no transfiere el contexto. |
+| A14 | Asistente personal · Persona · conversación propia | [Asistente-Personal-Base2](../lienzo/Asistente-Personal-Base2.dc.html) | [M-Asistente-Personal-Base2](../lienzo/M-Asistente-Personal-Base2.dc.html) | [V5C-C07](V5C-Personal/V5C-C07.dc.html) · 09 · [AssistantPhonePage](../../../src/modules/assistant/pages/AssistantPhonePage.tsx) | 103–105 | Diferenciá la renovación del cupo diario del tope mensual del servicio. |
+| A15 | Asistente de Plataforma · Plataforma · operador autorizado | [Asistente-Plat-Base2](../lienzo/Asistente-Plat-Base2.dc.html) | [M-Asistente-Plat-Base2](../lienzo/M-Asistente-Plat-Base2.dc.html) | [V2G-Operador](V2G-Asistente/V2G-Operador.dc.html) · 09 · [ConversationList](../../../src/modules/assistant/components/ConversationList.tsx) | 106–107 | Separá el uso del operador de la organización consultada. La conversación preservada queda en lectura y exportación. |
+| A16 | Idioma y zona personal · Persona · titular | [Cuenta-Base2](../lienzo/Cuenta-Base2.dc.html) | [M-Cuenta-Base2](../lienzo/M-Cuenta-Base2.dc.html) | [V5C-C02](V5C-Personal/V5C-C02.dc.html) · 05 · [AccountProfileForm](../../../src/areas/personal/account/components/AccountProfileForm.tsx) | 108–112 | Revisá la región, buscá la zona y comprobá que el cambio se aplique solo a tu perfil. |
+| A17 | Idioma y zona de la organización · Organización · configuración | [Configuracion-Base2](../lienzo/Configuracion-Base2.dc.html) | [M-Configuracion-Base2](../lienzo/M-Configuracion-Base2.dc.html) | [V2C-Configuracion](V2C-Configuracion/V2C-Configuracion.dc.html) · 05 · [SettingsPage](../../../src/areas/business/settings/pages/SettingsPage.tsx) | 113–117 | Diferenciá los valores de la organización de las preferencias de la cuenta. |
+| A18 | Fuera de horario · Organización · bot de WhatsApp | [WA-Respuestas-Base2](../lienzo/WA-Respuestas-Base2.dc.html) | [M-WA-Respuestas-Base2](../lienzo/M-WA-Respuestas-Base2.dc.html) | [V3A-Horarios](V3A-WhatsApp/V3A-Horarios.dc.html) · 05 · [OutOfHoursDialog](../../../src/modules/whatsapp/bot/components/OutOfHoursDialog.tsx) | 118–122 | Revisá la zona, modificá un día y distinguí un día cerrado de un intervalo de atención. |
+| A19 | Documentos legales · Plataforma · documentos | [Legales-Base2](../lienzo/Legales-Base2.dc.html) | Adaptación | [V2D-Legales](V2D-Plataforma/V2D-Legales.dc.html) · 04 · [LegalDocumentsPage](../../../src/areas/platform/legal/pages/LegalDocumentsPage.tsx) | 123–124 | Contrastá versión vigente, fecha y programación. La lectura del documento no implica aceptación. |
+| A20 | Difusiones · Organización · gestión de difusión | [WA-Difusiones-Base2](../lienzo/WA-Difusiones-Base2.dc.html) | Adaptación | [V3A-Difusiones](V3A-WhatsApp/V3A-Difusiones.dc.html) · 07 · [BroadcastsPage](../../../src/modules/whatsapp/broadcasts/pages/BroadcastsPage.tsx) | 125–134 | Revisá el motivo de pausa y el saldo. Solo reanudá tras resolverlo. Cancelar preserva lo ya enviado. |
+| A21 | Listas del núcleo · Según la lista · solo consulta | Adaptación | [M-Filas-Base2](../lienzo/M-Filas-Base2.dc.html) | [V2A-Roles](V2A-Accesos/V2A-Roles.dc.html) · 03 · [DataTable](../../../src/shared/ui/DataTable.tsx) | 135–147 | Compará el mismo objeto por columnas y tarjeta. Cada ejemplo conserva su acceso propio. |
+
+- **A01–A07.** Leer y otorgar se evalúan por separado. Un rol de sistema es de consulta. Usuarios, miembros de empresa y operadores tienen acciones distintas. El permiso de asignar roles por sí solo no autoriza una modificación. Reenviar una invitación cuya entrega es incierta requiere una decisión humana. El último ingreso de cada cuenta se conserva. A04 incluye tanto agregar como cambiar los roles de un miembro.
+- **A08–A12.** Chats y conversación son una misma tarea en cada acceso. La entrega incierta no se repite automáticamente. Registrar una revisión no acredita entrega. A10 conserva seis filas y diferencia los 39 entregados del envío incierto y los 84 pendientes. A11 recupera la vista previa que solo traía el teléfono. A12 contrasta el rango de ejemplo con el máximo efectivo. Los valores son ilustrativos, se leen del servicio en producto.
+- **A13–A18.** Tres accesos y tres conversaciones separadas. Un archivo de conversación que incluye datos de una cuenta eliminada queda para lectura y exportación autorizadas. Distinguir región personal, zona de la organización y horario del bot. A18 conserva el editor de un día y el día sin atención.
+- **A19 y A20.** Las adaptaciones móviles parten de Legales y Difusiones vigentes. Contrastar fecha, versión, causa de pausa y acción posible. El saldo del envío no incluye contactos ya procesados. La muestra no inicia sesiones ni escribe en el proveedor.
+
+### A21 · Comparación con las listas aprobadas
+
+M-Filas-Base2 se cuenta una vez. Ordenar por es un segundo estado de Roles. La contraparte de escritorio de cada situación proviene del listado correspondiente. El selector cambia el contexto completo, nunca el acceso de una sesión. Un control existente conserva su autorización en la aplicación.
+
+| Situación | Anfitrión | Celular | Acceso |
+| --- | --- | --- | --- |
+| Roles | [V2A-Roles](V2A-Accesos/V2A-Roles.dc.html) | [M-V2A-Roles](V2A-Accesos/M-V2A-Roles.dc.html) | Organización |
+| Ordenar por | [V2A-Roles](V2A-Accesos/V2A-Roles.dc.html) | [M-V2A-Roles](V2A-Accesos/M-V2A-Roles.dc.html) | Organización |
+| Empresas | [V2B-Empresas](V2B-Empresas/V2B-Empresas.dc.html) | [M-V2B-Empresas](V2B-Empresas/M-V2B-Empresas.dc.html) | Organización |
+| Organizaciones | [V2B-Organizaciones](V2B-Empresas/V2B-Organizaciones.dc.html) | [M-V2B-Organizaciones](V2B-Empresas/M-V2B-Organizaciones.dc.html) | Plataforma |
+| Recuperaciones | [V2D-Recuperaciones](V2D-Plataforma/V2D-Recuperaciones.dc.html) | [M-V2D-Recuperaciones](V2D-Plataforma/M-V2D-Recuperaciones.dc.html) | Plataforma |
+| Auditoría de la organización | [V2C-Auditoria](V2C-Configuracion/V2C-Auditoria.dc.html) | [M-V2C-Auditoria](V2C-Configuracion/M-V2C-Auditoria.dc.html) | Organización |
+| Auditoría de Plataforma | [V2C-Seguridad](V2C-Configuracion/V2C-Seguridad.dc.html) | [M-V2C-Seguridad](V2C-Configuracion/M-V2C-Seguridad.dc.html) | Plataforma |
+| Contactos | [V3A-Contactos](V3A-WhatsApp/V3A-Contactos.dc.html) | [M-V3A-Contactos](V3A-WhatsApp/M-V3A-Contactos.dc.html) | Organización |
+| Difusiones | [V3A-Difusiones](V3A-WhatsApp/V3A-Difusiones.dc.html) | [M-V3A-Difusiones](V3A-WhatsApp/M-V3A-Difusiones.dc.html) | Organización |
+| Equipos | [V3A-Equipos](V3A-WhatsApp/V3A-Equipos.dc.html) | [M-V3A-Equipos](V3A-WhatsApp/M-V3A-Equipos.dc.html) | Organización |
+| Plantillas | [V3A-Plantillas](V3A-WhatsApp/V3A-Plantillas.dc.html) | [M-V3A-Plantillas](V3A-WhatsApp/M-V3A-Plantillas.dc.html) | Organización |
+| Documentos legales | [V2D-Legales](V2D-Plataforma/V2D-Legales.dc.html) | [M-V2D-Legales](V2D-Plataforma/M-V2D-Legales.dc.html) | Plataforma |
+| Números de WhatsApp | [V3A-Numeros](V3A-WhatsApp/V3A-Numeros.dc.html) | [M-V3A-Numeros](V3A-WhatsApp/M-V3A-Numeros.dc.html) | Organización |
+
+## V6B
+
+| ID | Tarea | Escritorio | Celular | Control de salida |
+| --- | --- | --- | --- | --- |
+| B01 | Configuración · Bases externas | [BX-Configuracion](../lienzo/BX-Configuracion.dc.html) | [M-BX-Configuracion](../lienzo/M-BX-Configuracion.dc.html) | Listar solo el alcance habilitado. Distinguir módulo ausente de lista vacía. |
+| B02 | Nueva conexión y edición · los dos modos | [BX-Conexion](../lienzo/BX-Conexion.dc.html) | [M-BX-Conexion](../lienzo/M-BX-Conexion.dc.html) | Alta y edición según modo. No recuperar una contraseña guardada. |
+| B03 | Probar conexión · cada resultado | [BX-Probar](../lienzo/BX-Probar.dc.html) | [M-BX-Probar](../lienzo/M-BX-Probar.dc.html) | Separar conectividad, identidad y permisos. No ejecutar una lectura de negocio. |
+| B04 | Ficha de una organización · Bases externas | [Organizacion-BX](../lienzo/Organizacion-BX.dc.html) | [M-Organizacion-BX](../lienzo/M-Organizacion-BX.dc.html) | Separar consulta y asistencia autorizada por la organización. |
+| B05 | Una consulta de una organización | [Plat-BX-Consulta](../lienzo/Plat-BX-Consulta.dc.html) | [M-Plat-BX-Consulta](../lienzo/M-Plat-BX-Consulta.dc.html) | Comprobar el alcance al volver a abrir. No mostrar valores privados por defecto. |
+| B06 | Configuración de la plataforma · las cuentas de Cloudflare | [Config-Plat-BX](../lienzo/Config-Plat-BX.dc.html) | [M-Config-Plat-BX](../lienzo/M-Config-Plat-BX.dc.html) | Cuenta de Cloudflare, estado y retiro sin mostrar credenciales. |
+| B07 | Editar un rol | [Rol-BX](../lienzo/Rol-BX.dc.html) | [M-Rol-BX](../lienzo/M-Rol-BX.dc.html) | Distinguir lectura, administración y uso. No ampliar el alcance por una inclusión. |
+| B08 | Cuenta en la plataforma · Bases externas | [Cuenta-Plat-BX](../lienzo/Cuenta-Plat-BX.dc.html) | [M-Cuenta-Plat-BX](../lienzo/M-Cuenta-Plat-BX.dc.html) | Limitar la cuenta del operador al permiso efectivo y conservar auditoría. |
+| B09 | Alcance de conexiones | [T22R-Bases](T22R-Modalidad/T22R-Bases.dc.html) | [M-T22R-Bases](T22R-Modalidad/M-T22R-Bases.dc.html) | Decisión 322. Diferenciar organización y empresa, túnel y alcance de la conexión. |
+| B10 | Empresa y verificación | [T22R-Conexion](T22R-Modalidad/T22R-Conexion.dc.html) | [M-T22R-Conexion](T22R-Modalidad/M-T22R-Conexion.dc.html) | Decisión 322. Verificar destino y certificado antes de probar y ante cambios. |
+| B11 | Constructor de lecturas | [T22R-Consulta](T22R-Modalidad/T22R-Consulta.dc.html) | [M-T22R-Consulta](T22R-Modalidad/M-T22R-Consulta.dc.html) | Decisión 322. Constructor de lecturas sujeto a K0. Sin SQL libre ni ejecución anticipada. |
+| B12 | Asistencia de Plataforma | [T22R-Asistencia](T22R-Modalidad/T22R-Asistencia.dc.html) | [M-T22R-Asistencia](T22R-Modalidad/M-T22R-Asistencia.dc.html) | Decisión 322. Asistencia acotada, revocable y con vencimiento. |
+
+## V6C
+
+| ID | Tarea | Escritorio | Celular | Control de salida |
+| --- | --- | --- | --- | --- |
+| C01 | Configuración de la plataforma · la vigencia de la cola de salida y el plazo de los comentarios de las integraciones | [Config-Plat-MCP](../lienzo/Config-Plat-MCP.dc.html) | [M-Config-Plat-MCP](../lienzo/M-Config-Plat-MCP.dc.html) | Distinguir plazos de cola, credenciales y mandatos. |
+| C02 | Configuración · Integraciones | [MCP-Integraciones-Org](../lienzo/MCP-Integraciones-Org.dc.html) | [M-MCP-Integraciones-Org](../lienzo/M-MCP-Integraciones-Org.dc.html) | Inventario autorizado con estado, vencimiento y acciones según permiso. |
+| C03 | Nueva integración | [MCP-Integracion-Alta](../lienzo/MCP-Integracion-Alta.dc.html) | [M-MCP-Integracion-Alta](../lienzo/M-MCP-Integracion-Alta.dc.html) | Mostrar titular, finalidad, alcance mínimo y vencimiento antes de confirmar. |
+| C04 | El secreto de una integración, una sola vez | [MCP-Integracion-Secreto](../lienzo/MCP-Integracion-Secreto.dc.html) | [M-MCP-Integracion-Secreto](../lienzo/M-MCP-Integracion-Secreto.dc.html) | Entrega única sin incluir secretos en la muestra ni en capturas. |
+| C05 | Rotar el secreto de una integración | [MCP-Integracion-Rotar](../lienzo/MCP-Integracion-Rotar.dc.html) | [M-MCP-Integracion-Rotar](../lienzo/M-MCP-Integracion-Rotar.dc.html) | Aclarar qué credencial deja de funcionar antes de rotar. |
+| C06 | Dar de baja una integración | [MCP-Integracion-Baja](../lienzo/MCP-Integracion-Baja.dc.html) | [M-MCP-Integracion-Baja](../lienzo/M-MCP-Integracion-Baja.dc.html) | Revocar y comprobar el estado al volver. |
+| C07 | Ficha de una integración · los comentarios del agente | [MCP-Integracion-Comentarios](../lienzo/MCP-Integracion-Comentarios.dc.html) | [M-MCP-Integracion-Comentarios](../lienzo/M-MCP-Integracion-Comentarios.dc.html) | Comentarios del agente separados de instrucciones y autorizaciones. |
+| C08 | Configuración · Conexiones MCP | [MCP-Cliente](../lienzo/MCP-Cliente.dc.html) | [M-MCP-Cliente](../lienzo/M-MCP-Cliente.dc.html) | Cliente externo separado de las integraciones entrantes. |
+| C09 | Nueva conexión MCP y edición | [MCP-Cliente-Alta](../lienzo/MCP-Cliente-Alta.dc.html) | [M-MCP-Cliente-Alta](../lienzo/M-MCP-Cliente-Alta.dc.html) | Destino validado y credencial reemplazable sin revelar la guardada. |
+| C10 | Probar y aprobar herramientas | [MCP-Cliente-Probar](../lienzo/MCP-Cliente-Probar.dc.html) | [M-MCP-Cliente-Probar](../lienzo/M-MCP-Cliente-Probar.dc.html) | Descubrir no equivale a aprobar. Revisar herramientas y cambios de alcance. |
+| C11 | Ficha de una organización · Vigencias e integraciones MCP | [Organizacion-MCP](../lienzo/Organizacion-MCP.dc.html) | [M-Organizacion-MCP](../lienzo/M-Organizacion-MCP.dc.html) | Mostrar permisos efectivos, vigencia y retiro en asistencia. |
+| C12 | Avisos · la campana · Vigencias e integraciones MCP | [Campana-MCP](../lienzo/Campana-MCP.dc.html) | [M-Campana-MCP](../lienzo/M-Campana-MCP.dc.html) | Leer el aviso no confiere acceso ni resuelve el pedido. |
+| C13 | Editar un rol | [Rol-MCP](../lienzo/Rol-MCP.dc.html) | [M-Rol-MCP](../lienzo/M-Rol-MCP.dc.html) | Revalidar lo delegable y el acceso efectivo por organización. |
+| C14 | Cuenta en la plataforma · Vigencias e integraciones MCP | [Cuenta-Plat-MCP](../lienzo/Cuenta-Plat-MCP.dc.html) | [M-Cuenta-Plat-MCP](../lienzo/M-Cuenta-Plat-MCP.dc.html) | Permisos individuales del operador, separados de los roles de la organización. |
+
+## V6D
+
+| ID | Tarea | Escritorio | Celular | Control de salida |
+| --- | --- | --- | --- | --- |
+| D01 | Clave y modelo | [T22R-Proveedor](T22R-Modalidad/T22R-Proveedor.dc.html) | [M-T22R-Proveedor](T22R-Modalidad/M-T22R-Proveedor.dc.html) | Decisión 318. Diferenciar clave de Plataforma y propia, costo y modelo permitido. Sin claves reales. |
+| D02 | Oferta de modelos | [T22R-Modelos](T22R-Modalidad/T22R-Modelos.dc.html) | [M-T22R-Modelos](T22R-Modalidad/M-T22R-Modelos.dc.html) | Decisión 318. Capacidades, oferta disponible, modelo retirado y alternativas. Comparar con el catálogo de V2G. |
+
+## Revisión transversal de salida
+
+Para cada tanda comprobar Genérico, Nexobyte, Tower Travel y Del Sud, escritorio y teléfono. Repetir a 768 y 320, con foco, texto largo, cierre y regreso al origen. Contrastar el módulo ausente, la revocación entre lista y detalle, la edición simultánea y el rechazo sin efectos repetidos. En B–D añadir cambio de empresa, credencial vencida y destino modificado. El Asistente y MCP conservan los permisos efectivos de quien actúa. No enviar claves, llamadas, datos de clientes ni pruebas reales desde los lienzos. Mantener separadas la decisión visual, la implementación y su prueba de producto.
