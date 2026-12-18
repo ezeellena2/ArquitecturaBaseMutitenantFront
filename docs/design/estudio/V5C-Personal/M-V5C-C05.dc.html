@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C05 · Administrar métodos · Celular</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head><body>
+<x-dc><helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet><div id="auth5" data-view="{{vista}}" data-page="5"></div></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Acciones de WhatsApp","Quitar WhatsApp","WhatsApp como principal","Quitar correo","Vincular Google","Desvincular Google","Acciones de correo","Correo como principal","Acciones de Google","Google como principal","Último método disponible","Último método propio","Correo administrado","Google de otra cuenta","Correo de Google sin verificar","Vínculo de Google fallido","Cambio simultáneo","Guardando cambio","Error al quitar","WhatsApp quitado","Pendiente sin verificar"],"default":"Acciones de WhatsApp","section":"Escena"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals(){return {vista:this.props.estado ?? "Acciones de WhatsApp"}}}
+</script>
+<script src="./escenas.js"></script></body></html>

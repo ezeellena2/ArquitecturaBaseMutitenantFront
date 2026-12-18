@@ -1,0 +1,286 @@
+{
+  "v": 3,
+  "title": "V5C · Perfil y cuenta personal · Aprobada",
+  "launch": {
+    "view": "canvas",
+    "page": "a1"
+  },
+  "pages": [
+    {
+      "id": "a1",
+      "name": "Inicio y Mi cuenta"
+    },
+    {
+      "id": "a2",
+      "name": "Métodos de ingreso"
+    },
+    {
+      "id": "a3",
+      "name": "Privacidad"
+    },
+    {
+      "id": "a4",
+      "name": "Asistente personal"
+    },
+    {
+      "id": "a5",
+      "name": "Más y Avisos"
+    }
+  ],
+  "boards": {
+    "V5C-C01.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C01 · Inicio personal · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V5C-C02.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C02 · Mi cuenta · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1010
+    },
+    "V5C-C03.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C03 · Agregar un método · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V5C-C04.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C04 · Verificar un método · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1010
+    },
+    "V5C-C05.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C05 · Administrar métodos · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2020
+    },
+    "V5C-C06.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C06 · Borrar mi cuenta · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V5C-C07.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C07 · Asistente personal · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V5C-C08.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C08 · Más y perfiles · Escritorio",
+      "page": "a5",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V5C-C09.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C09 · Avisos personales · Escritorio",
+      "page": "a5",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1010
+    },
+    "M-V5C-C01.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C01 · Inicio personal · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V5C-C02.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C02 · Mi cuenta · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 1010
+    },
+    "M-V5C-C03.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C03 · Agregar un método · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V5C-C04.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C04 · Verificar un método · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 1010
+    },
+    "M-V5C-C05.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C05 · Administrar métodos · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 2020
+    },
+    "M-V5C-C06.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C06 · Borrar mi cuenta · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V5C-C07.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C07 · Asistente personal · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V5C-C08.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C08 · Más y perfiles · Celular",
+      "page": "a5",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V5C-C09.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C09 · Avisos personales · Celular",
+      "page": "a5",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 1010
+    }
+  },
+  "controles": {
+    "V5C-C01": {
+      "spec": "Identidad · V5C · C01",
+      "ruta": "/ · Personal",
+      "control": "Abrí Mi cuenta, la campana y los módulos habilitados. En escritorio el Asistente puede ocupar Inicio. En teléfono tiene sección propia.",
+      "limite": "Persona",
+      "revisiones": {
+        "V5C-C01": "f8ebf7558ca45fdf528d581cfe71f51634b59c363261405ba20767365fa1eba8",
+        "M-V5C-C01": "12ba33819a76e95e95fe73c407f95e6fa994329a9174ff65a359b4716a98493b"
+      }
+    },
+    "V5C-C02": {
+      "spec": "Identidad · V5C · C02",
+      "ruta": "/cuenta",
+      "control": "Separá datos, métodos, chats y privacidad. Los cambios del perfil usan su propia confirmación. La exportación se presenta aparte como diseño previsto.",
+      "limite": "Titular",
+      "revisiones": {
+        "V5C-C02": "78c68b2cdcd7d3ba5315f61c4933a29eeffb6a97acf8944a62d97bb2e5eb2a60",
+        "M-V5C-C02": "b887119fc5b84d594a7316ad7cb7b7a8963d332c823fedf827ef486fe80783f9"
+      }
+    },
+    "V5C-C03": {
+      "spec": "Identidad · V5C · C03",
+      "ruta": "Mi cuenta · Agregar",
+      "control": "Elegí correo o WhatsApp. El número requiere un país habilitado. Enviar un código todavía no activa el nuevo método.",
+      "limite": "Titular",
+      "revisiones": {
+        "V5C-C03": "c3237fbeecca636dbbcf304b8053fbb5dbd6b86f01d766f527bcbfd6546b2b09",
+        "M-V5C-C03": "013433150a39f360287236af0fa785dea324b2971c7fe03526214f05ed37046c"
+      }
+    },
+    "V5C-C04": {
+      "spec": "Identidad · V5C · C04",
+      "ruta": "Mi cuenta · Verificar",
+      "control": "El código corresponde a este método pendiente. Revisá destino, espera y vencimiento. Cancelar no elimina un método pendiente.",
+      "limite": "Titular",
+      "revisiones": {
+        "V5C-C04": "d7ac905b6a4b544c533ac7216bdf053146d937aba3a373da49872b607df00f80",
+        "M-V5C-C04": "7d66fff46e906a8deb84ad3312d470dbef368e6f0ca5c02053b2e2beccd48f4a"
+      }
+    },
+    "V5C-C05": {
+      "spec": "Identidad · V5C · C05",
+      "ruta": "Mi cuenta · Cómo entrás",
+      "control": "Diferenciá principal, pendiente, administrado y propio. Las acciones dependen de las capacidades devueltas para cada método.",
+      "limite": "Titular",
+      "revisiones": {
+        "V5C-C05": "d93db5fa4403a6689fdd1921e56adb1cc6322116a6185dee5cbd0739bee5ad23",
+        "M-V5C-C05": "aabf517c6bd9ce665bee24d1adcef7f4bf3d1dbac60044a44887e8e1c68d92ab"
+      }
+    },
+    "V5C-C06": {
+      "spec": "Identidad · V5C · C06",
+      "ruta": "Mi cuenta · Privacidad",
+      "control": "Revisá motivo, sesiones, fecha y membresías. La única persona con rol Dueño tiene que resolver la titularidad antes de pedir la baja.",
+      "limite": "Titular",
+      "revisiones": {
+        "V5C-C06": "f7a18fc37e2a79b6bd864ebef6f09b4926e57657c043f938b5ac33b470ef269b",
+        "M-V5C-C06": "fafed018be1acdbc846a627e6034332032e7815db117a4d2827d9ecaaa1c3ac7"
+      }
+    },
+    "V5C-C07": {
+      "spec": "Identidad · V5C · C07",
+      "ruta": "Inicio · /asistente en celular",
+      "control": "Consultas personales, conversaciones y archivos del acceso actual. Un enlace a una organización requiere el cambio de perfil. Sin acciones de administración.",
+      "limite": "Persona habilitada",
+      "revisiones": {
+        "V5C-C07": "f81eee40e7f8534c0936bee0fec1c9376fca9d95e4ba4dca1ff256adec6461a7",
+        "M-V5C-C07": "59d0b74d57612c02bfa6f33916a285e279a88969f2bcac1769cb8a1724b42a62"
+      }
+    },
+    "V5C-C08": {
+      "spec": "Identidad · V5C · C08",
+      "ruta": "Menú de cuenta · /mas en celular",
+      "control": "Compará el menú de la cuenta en escritorio con Más en celular. Revisá el perfil actual, la disponibilidad de cada organización y la salida.",
+      "limite": "Persona",
+      "revisiones": {
+        "V5C-C08": "00bb64d1d55eb8fd3070bdfbffc91eb839476d97aaa51c50055d8fa315f387cf",
+        "M-V5C-C08": "dad0ba6eb46a41fd22bc7a7e40a1df2c98aaa08623a5da0292fc4d8f80b0ca9d"
+      }
+    },
+    "V5C-C09": {
+      "spec": "Identidad · V5C · C09",
+      "ruta": "Campana · /avisos en celular",
+      "control": "Abrir el aviso reduce el contador y lleva a Mi cuenta. El pendiente desaparece al verificar un método propio. No se mezclan avisos de empresa.",
+      "limite": "Persona",
+      "revisiones": {
+        "V5C-C09": "40298d4decf8e2e41e8ddc87fd1f398805703037c8621f4a8c8358996900b2df",
+        "M-V5C-C09": "6e6fb96b318abd93a7d9910e6fc9ba7aa236e42620ed94897d83d1cd24009a99"
+      }
+    }
+  }
+}

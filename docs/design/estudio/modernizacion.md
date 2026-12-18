@@ -6,7 +6,7 @@
 
 ## V5 · Inventario definitivo
 
-[Acceso, cuenta y sitio público](inventario-v5.md) distribuye 44 originales en 37 unidades de revisión. [V5A](V5A-Ingreso/README.md) aprobada el 18/12/2026 con 19 parejas y 172 situaciones por tamaño. [V5B](V5B-Accesos/README.md) aprobada el 18/12/2026 con cinco parejas y 60 situaciones por dispositivo. Total aprobado de 429 tareas. [V5C](inventario-v5.md#v5c) en revisión con nueve tareas y 168 situaciones por dispositivo.
+[Acceso, cuenta y sitio público](inventario-v5.md) distribuye 44 originales en 37 unidades de revisión. [V5A](V5A-Ingreso/README.md) aprobada el 18/12/2026 con 19 parejas y 172 situaciones por tamaño. [V5B](V5B-Accesos/README.md) aprobada el 18/12/2026 con cinco parejas y 60 situaciones por dispositivo. [V5C](V5C-Personal/README.md) aprobada el 18/12/2026 con nueve tareas y 168 situaciones por dispositivo. Total aprobado de 438 tareas. [V5D](inventario-v5.md#v5d) en revisión con cuatro parejas y 64 situaciones por dispositivo.
 
 ## Consolidación V4F
 

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C03 · Agregar un método · Celular</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head><body>
+<x-dc><helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet><div id="auth5" data-view="{{vista}}" data-page="3"></div></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Correo","Correo inválido","Correo de otra cuenta","WhatsApp","Número de otra cuenta","Elegir país","País sin WhatsApp habilitado","Solo correo","Ya verificado","Número incompleto","Enviando código","Cupo de envíos agotado","Error de conexión","Sin coincidencias de país"],"default":"Correo","section":"Escena"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals(){return {vista:this.props.estado ?? "Correo"}}}
+</script>
+<script src="./escenas.js"></script></body></html>

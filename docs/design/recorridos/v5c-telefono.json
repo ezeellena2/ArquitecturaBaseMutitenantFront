@@ -1,0 +1,2024 @@
+{
+  "id": "v5c-telefono",
+  "titulo": "V5C · Perfil y cuenta personal · Celular",
+  "orden": 925,
+  "resumen": "Diseño aprobado el 18/12/2026. 9 tareas y 168 situaciones. Datos de ejemplo, sin autenticación ni envíos.",
+  "pasos": [
+    {
+      "tablero": "M-V5C-C01",
+      "tweaks": {
+        "estado": "Con aviso de respaldo"
+      },
+      "actor": "Persona",
+      "titulo": "C01 · Con aviso de respaldo",
+      "texto": "Inicio personal · Con aviso de respaldo · / · Personal",
+      "resultado": "El contador de la campana lleva al aviso de respaldo de la cuenta.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · Personal"
+    },
+    {
+      "tablero": "M-V5C-C01",
+      "tweaks": {
+        "estado": "Sin avisos"
+      },
+      "actor": "Persona",
+      "titulo": "C01 · Sin avisos",
+      "texto": "Inicio personal · Sin avisos · / · Personal",
+      "resultado": "Abrí la campana y comprobá la salida del vacío.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · Personal"
+    },
+    {
+      "tablero": "M-V5C-C01",
+      "tweaks": {
+        "estado": "Sin Asistente"
+      },
+      "actor": "Persona",
+      "titulo": "C01 · Sin Asistente",
+      "texto": "Inicio personal · Sin Asistente · / · Personal",
+      "resultado": "Desaparecen el acceso al Asistente, las sugerencias y su pestaña móvil.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · Personal"
+    },
+    {
+      "tablero": "M-V5C-C01",
+      "tweaks": {
+        "estado": "Sin WhatsApp"
+      },
+      "actor": "Persona",
+      "titulo": "C01 · Sin WhatsApp",
+      "texto": "Inicio personal · Sin WhatsApp · / · Personal",
+      "resultado": "Se omiten Mensajes y sus sugerencias. La cuenta sigue disponible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · Personal"
+    },
+    {
+      "tablero": "M-V5C-C01",
+      "tweaks": {
+        "estado": "Solo núcleo"
+      },
+      "actor": "Persona",
+      "titulo": "C01 · Solo núcleo",
+      "texto": "Inicio personal · Solo núcleo · / · Personal",
+      "resultado": "Conservá Mi cuenta, Avisos y el menú del perfil sin espacios reservados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · Personal"
+    },
+    {
+      "tablero": "M-V5C-C01",
+      "tweaks": {
+        "estado": "Sin nombre cargado"
+      },
+      "actor": "Persona",
+      "titulo": "C01 · Sin nombre cargado",
+      "texto": "Inicio personal · Sin nombre cargado · / · Personal",
+      "resultado": "El saludo sigue siendo legible sin inventar el nombre de la persona.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · Personal"
+    },
+    {
+      "tablero": "M-V5C-C01",
+      "tweaks": {
+        "estado": "Cargando el perfil"
+      },
+      "actor": "Persona",
+      "titulo": "C01 · Cargando el perfil",
+      "texto": "Inicio personal · Cargando el perfil · / · Personal",
+      "resultado": "El estado de espera reemplaza los datos privados hasta identificar el perfil.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · Personal"
+    },
+    {
+      "tablero": "M-V5C-C01",
+      "tweaks": {
+        "estado": "Error de carga"
+      },
+      "actor": "Persona",
+      "titulo": "C01 · Error de carga",
+      "texto": "Inicio personal · Error de carga · / · Personal",
+      "resultado": "Reintentar recupera el inicio en el mismo acceso.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · Personal"
+    },
+    {
+      "tablero": "M-V5C-C01",
+      "tweaks": {
+        "estado": "Sesión vencida"
+      },
+      "actor": "Persona",
+      "titulo": "C01 · Sesión vencida",
+      "texto": "Inicio personal · Sesión vencida · / · Personal",
+      "resultado": "La salida es volver a ingresar. No quedan datos privados en el cuerpo de la pantalla.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · Personal"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Datos y métodos"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Datos y métodos",
+      "texto": "Mi cuenta · Datos y métodos · /cuenta",
+      "resultado": "Revisá el orden de las cuatro secciones y el último control de Privacidad al desplazar el celular.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Cambios sin guardar"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Cambios sin guardar",
+      "texto": "Mi cuenta · Cambios sin guardar · /cuenta",
+      "resultado": "Se ofrecen Guardar y Descartar. Volver en celular abre la confirmación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Guardando"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Guardando",
+      "texto": "Mi cuenta · Guardando · /cuenta",
+      "resultado": "Verificá que el botón de guardar no admita un segundo pedido.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Perfil actualizado"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Perfil actualizado",
+      "texto": "Mi cuenta · Perfil actualizado · /cuenta",
+      "resultado": "El nuevo nombre y el mensaje de éxito confirman qué se guardó.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Conflicto de versión"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Conflicto de versión",
+      "texto": "Mi cuenta · Conflicto de versión · /cuenta",
+      "resultado": "Revisá la versión actual antes de repetir los cambios. No sobrescribir automáticamente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Nombre demasiado largo"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Nombre demasiado largo",
+      "texto": "Mi cuenta · Nombre demasiado largo · /cuenta",
+      "resultado": "Identificá el problema junto al nombre y conservá el resto del formulario.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Elegir idioma y región"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Elegir idioma y región",
+      "texto": "Mi cuenta · Elegir idioma y región · /cuenta",
+      "resultado": "La lista muestra la combinación de idioma y región seleccionada.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Elegir zona horaria"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Elegir zona horaria",
+      "texto": "Mi cuenta · Elegir zona horaria · /cuenta",
+      "resultado": "La zona horaria se elige por separado de la región.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Sin WhatsApp"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Sin WhatsApp",
+      "texto": "Mi cuenta · Sin WhatsApp · /cuenta",
+      "resultado": "Sin el módulo se omiten teléfono, chat y la opción de agregar WhatsApp.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Sin Google"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Sin Google",
+      "texto": "Mi cuenta · Sin Google · /cuenta",
+      "resultado": "El proveedor ausente no deja una acción de vínculo vacía.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Sin método propio"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Sin método propio",
+      "texto": "Mi cuenta · Sin método propio · /cuenta",
+      "resultado": "La marca Principal corresponde al correo administrado. Agregá un método personal para mantener el acceso.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Se agregó el correo"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Se agregó el correo",
+      "texto": "Mi cuenta · Se agregó el correo · /cuenta",
+      "resultado": "El correo nuevo aparece verificado junto al principal. Abrí sus acciones.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Se quitó un correo"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Se quitó un correo",
+      "texto": "Mi cuenta · Se quitó un correo · /cuenta",
+      "resultado": "Se confirma el correo que salió de la lista. Los otros métodos permanecen.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Cambió el principal"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Cambió el principal",
+      "texto": "Mi cuenta · Cambió el principal · /cuenta",
+      "resultado": "El nuevo principal se distingue del correo anterior y de los administrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Google vinculado"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Google vinculado",
+      "texto": "Mi cuenta · Google vinculado · /cuenta",
+      "resultado": "Revisá la dirección devuelta por Google y el menú del vínculo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Google desvinculado"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Google desvinculado",
+      "texto": "Mi cuenta · Google desvinculado · /cuenta",
+      "resultado": "Volvé a vincular desde la misma fila si necesitás recuperar el acceso.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Única persona con rol Dueño"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Única persona con rol Dueño",
+      "texto": "Mi cuenta · Única persona con rol Dueño · /cuenta",
+      "resultado": "Ver motivo abre la explicación del bloqueo en lugar de confirmar un borrado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Carga de métodos"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Carga de métodos",
+      "texto": "Mi cuenta · Carga de métodos · /cuenta",
+      "resultado": "Los datos de perfil se mantienen mientras se resuelve la lista de métodos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Error de métodos"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Error de métodos",
+      "texto": "Mi cuenta · Error de métodos · /cuenta",
+      "resultado": "El reintento queda dentro de la sección que falló.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Sin conexión",
+      "texto": "Mi cuenta · Sin conexión · /cuenta",
+      "resultado": "Reintentá antes de mostrar datos que podrían haber cambiado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Descartar al salir"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Descartar al salir",
+      "texto": "Mi cuenta · Descartar al salir · /cuenta",
+      "resultado": "Descartar sale. Cancelar permite revisar los datos pendientes.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Chats con empresas"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Chats con empresas",
+      "texto": "Mi cuenta · Chats con empresas · /cuenta",
+      "resultado": "Diferenciá abrir WhatsApp de vincular un chat ya existente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Chat vinculado"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Chat vinculado",
+      "texto": "Mi cuenta · Chat vinculado · /cuenta",
+      "resultado": "Los avisos por plantilla dependen del vínculo con la empresa. El chat no verifica el teléfono de ingreso.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Sin chats"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Sin chats",
+      "texto": "Mi cuenta · Sin chats · /cuenta",
+      "resultado": "El estado vacío no inventa chats ni mensajes.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Exportar mis datos"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Exportar mis datos",
+      "texto": "Mi cuenta · Exportar mis datos · /cuenta",
+      "resultado": "Diseño previsto · Exportación sin ruta. Pedí la copia solo si reconocés el correo de entrega.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Preparando pedido"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Preparando pedido",
+      "texto": "Mi cuenta · Preparando pedido · /cuenta",
+      "resultado": "Diseño previsto · Exportación sin ruta. Mientras se registra la solicitud no hay un segundo envío.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Pedido recibido"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Pedido recibido",
+      "texto": "Mi cuenta · Pedido recibido · /cuenta",
+      "resultado": "Diseño previsto · Exportación sin ruta. El acuse identifica el destino de la copia sin prometer una entrega inmediata.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Error al pedir"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Error al pedir",
+      "texto": "Mi cuenta · Error al pedir · /cuenta",
+      "resultado": "Diseño previsto · Exportación sin ruta. Reintentá la solicitud, sin abrir una descarga.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Demasiados pedidos"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Demasiados pedidos",
+      "texto": "Mi cuenta · Demasiados pedidos · /cuenta",
+      "resultado": "Diseño previsto · Exportación sin ruta. Separá el límite temporal del fallo de red.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Sin correo verificado"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Sin correo verificado",
+      "texto": "Mi cuenta · Sin correo verificado · /cuenta",
+      "resultado": "Diseño previsto · Exportación sin ruta. La falta de correo ofrece una explicación antes de pedir la copia.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Por qué falta un correo"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Por qué falta un correo",
+      "texto": "Mi cuenta · Por qué falta un correo · /cuenta",
+      "resultado": "Diseño previsto · Exportación sin ruta. La salida propone agregar y verificar un correo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Descargando"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Descargando",
+      "texto": "Mi cuenta · Descargando · /cuenta",
+      "resultado": "Diseño previsto · Exportación sin ruta. La espera de la descarga no vuelve a pedir la exportación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Descarga completa"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Descarga completa",
+      "texto": "Mi cuenta · Descarga completa · /cuenta",
+      "resultado": "Diseño previsto · Exportación sin ruta. Diferenciá la descarga terminada de un pedido recién recibido.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Enlace vencido"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Enlace vencido",
+      "texto": "Mi cuenta · Enlace vencido · /cuenta",
+      "resultado": "Diseño previsto · Exportación sin ruta. Volvé a solicitar la copia sin reutilizar un enlace vencido.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Otra cuenta"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Otra cuenta",
+      "texto": "Mi cuenta · Otra cuenta · /cuenta",
+      "resultado": "Diseño previsto · Exportación sin ruta. La sesión equivocada no recibe datos ni la dirección de otra persona.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Descarga fallida"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Descarga fallida",
+      "texto": "Mi cuenta · Descarga fallida · /cuenta",
+      "resultado": "Diseño previsto · Exportación sin ruta. La recuperación vuelve a la descarga si el enlace todavía es válido.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "WhatsApp verificado"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · WhatsApp verificado",
+      "texto": "Mi cuenta · WhatsApp verificado · /cuenta",
+      "resultado": "El número ya está verificado. El cambio de principal requiere otra decisión.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Cuenta con método de origen laboral"
+      },
+      "actor": "Titular",
+      "titulo": "C02 · Cuenta con método de origen laboral",
+      "texto": "Mi cuenta · Cuenta con método de origen laboral · /cuenta",
+      "resultado": "Distinguí el origen por invitación y el método propio. Abrí la información del correo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C03",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Titular",
+      "titulo": "C03 · Correo",
+      "texto": "Agregar un método · Correo · Mi cuenta · Agregar",
+      "resultado": "Seleccioná correo. Enviar código abre C04 con el destino enmascarado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Agregar"
+    },
+    {
+      "tablero": "M-V5C-C03",
+      "tweaks": {
+        "estado": "Correo inválido"
+      },
+      "actor": "Titular",
+      "titulo": "C03 · Correo inválido",
+      "texto": "Agregar un método · Correo inválido · Mi cuenta · Agregar",
+      "resultado": "Corregí el formato en el mismo campo sin abandonar el diálogo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Agregar"
+    },
+    {
+      "tablero": "M-V5C-C03",
+      "tweaks": {
+        "estado": "Correo de otra cuenta"
+      },
+      "actor": "Titular",
+      "titulo": "C03 · Correo de otra cuenta",
+      "texto": "Agregar un método · Correo de otra cuenta · Mi cuenta · Agregar",
+      "resultado": "No se muestra el titular de la otra cuenta ni se propone fusionar accesos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Agregar"
+    },
+    {
+      "tablero": "M-V5C-C03",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Titular",
+      "titulo": "C03 · WhatsApp",
+      "texto": "Agregar un método · WhatsApp · Mi cuenta · Agregar",
+      "resultado": "Verificá país y número local antes de pedir el código por WhatsApp.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Agregar"
+    },
+    {
+      "tablero": "M-V5C-C03",
+      "tweaks": {
+        "estado": "Número de otra cuenta"
+      },
+      "actor": "Titular",
+      "titulo": "C03 · Número de otra cuenta",
+      "texto": "Agregar un método · Número de otra cuenta · Mi cuenta · Agregar",
+      "resultado": "El número no se traslada desde otra cuenta.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Agregar"
+    },
+    {
+      "tablero": "M-V5C-C03",
+      "tweaks": {
+        "estado": "Elegir país"
+      },
+      "actor": "Titular",
+      "titulo": "C03 · Elegir país",
+      "texto": "Agregar un método · Elegir país · Mi cuenta · Agregar",
+      "resultado": "Buscá por país y verificá que el prefijo acompaña al número.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Agregar"
+    },
+    {
+      "tablero": "M-V5C-C03",
+      "tweaks": {
+        "estado": "País sin WhatsApp habilitado"
+      },
+      "actor": "Titular",
+      "titulo": "C03 · País sin WhatsApp habilitado",
+      "texto": "Agregar un método · País sin WhatsApp habilitado · Mi cuenta · Agregar",
+      "resultado": "Explicá por qué ese destino no admite códigos antes del envío.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Agregar"
+    },
+    {
+      "tablero": "M-V5C-C03",
+      "tweaks": {
+        "estado": "Solo correo"
+      },
+      "actor": "Titular",
+      "titulo": "C03 · Solo correo",
+      "texto": "Agregar un método · Solo correo · Mi cuenta · Agregar",
+      "resultado": "La variante sin WhatsApp usa un título y un solo campo de correo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Agregar"
+    },
+    {
+      "tablero": "M-V5C-C03",
+      "tweaks": {
+        "estado": "Ya verificado"
+      },
+      "actor": "Titular",
+      "titulo": "C03 · Ya verificado",
+      "texto": "Agregar un método · Ya verificado · Mi cuenta · Agregar",
+      "resultado": "Identificá el método ya verificado sin duplicarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Agregar"
+    },
+    {
+      "tablero": "M-V5C-C03",
+      "tweaks": {
+        "estado": "Número incompleto"
+      },
+      "actor": "Titular",
+      "titulo": "C03 · Número incompleto",
+      "texto": "Agregar un método · Número incompleto · Mi cuenta · Agregar",
+      "resultado": "Conservá el país y completá el número local.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Agregar"
+    },
+    {
+      "tablero": "M-V5C-C03",
+      "tweaks": {
+        "estado": "Enviando código"
+      },
+      "actor": "Titular",
+      "titulo": "C03 · Enviando código",
+      "texto": "Agregar un método · Enviando código · Mi cuenta · Agregar",
+      "resultado": "El envío en curso impide repetir el pedido.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Agregar"
+    },
+    {
+      "tablero": "M-V5C-C03",
+      "tweaks": {
+        "estado": "Cupo de envíos agotado"
+      },
+      "actor": "Titular",
+      "titulo": "C03 · Cupo de envíos agotado",
+      "texto": "Agregar un método · Cupo de envíos agotado · Mi cuenta · Agregar",
+      "resultado": "La espera indica cuándo podrá volver a enviarse un código.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Agregar"
+    },
+    {
+      "tablero": "M-V5C-C03",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Titular",
+      "titulo": "C03 · Error de conexión",
+      "texto": "Agregar un método · Error de conexión · Mi cuenta · Agregar",
+      "resultado": "Recuperá el intento sin cambiar de cuenta.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Agregar"
+    },
+    {
+      "tablero": "M-V5C-C03",
+      "tweaks": {
+        "estado": "Sin coincidencias de país"
+      },
+      "actor": "Titular",
+      "titulo": "C03 · Sin coincidencias de país",
+      "texto": "Agregar un método · Sin coincidencias de país · Mi cuenta · Agregar",
+      "resultado": "Limpiar búsqueda vuelve a mostrar las opciones del catálogo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Agregar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Titular",
+      "titulo": "C04 · Correo",
+      "texto": "Verificar un método · Correo · Mi cuenta · Verificar",
+      "resultado": "Confirmá el destino de correo y el código del ejemplo. El éxito regresa a Mi cuenta.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Código de correo incorrecto"
+      },
+      "actor": "Titular",
+      "titulo": "C04 · Código de correo incorrecto",
+      "texto": "Verificar un método · Código de correo incorrecto · Mi cuenta · Verificar",
+      "resultado": "El error indica los intentos restantes junto al código.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Titular",
+      "titulo": "C04 · WhatsApp",
+      "texto": "Verificar un método · WhatsApp · Mi cuenta · Verificar",
+      "resultado": "La instrucción para consultar WhatsApp en el teléfono acompaña al destino enmascarado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Código de WhatsApp incorrecto"
+      },
+      "actor": "Titular",
+      "titulo": "C04 · Código de WhatsApp incorrecto",
+      "texto": "Verificar un método · Código de WhatsApp incorrecto · Mi cuenta · Verificar",
+      "resultado": "Corregí el código de WhatsApp sin cambiar el número.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Código de WhatsApp vencido"
+      },
+      "actor": "Titular",
+      "titulo": "C04 · Código de WhatsApp vencido",
+      "texto": "Verificar un método · Código de WhatsApp vencido · Mi cuenta · Verificar",
+      "resultado": "Pedí otro código para el mismo teléfono.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Código incompleto"
+      },
+      "actor": "Titular",
+      "titulo": "C04 · Código incompleto",
+      "texto": "Verificar un método · Código incompleto · Mi cuenta · Verificar",
+      "resultado": "La acción de confirmar espera a que se completen los seis números.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Código de correo vencido"
+      },
+      "actor": "Titular",
+      "titulo": "C04 · Código de correo vencido",
+      "texto": "Verificar un método · Código de correo vencido · Mi cuenta · Verificar",
+      "resultado": "El vencimiento ofrece un código nuevo para el correo actual.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Código usado"
+      },
+      "actor": "Titular",
+      "titulo": "C04 · Código usado",
+      "texto": "Verificar un método · Código usado · Mi cuenta · Verificar",
+      "resultado": "Un código consumido no permite repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Sin intentos"
+      },
+      "actor": "Titular",
+      "titulo": "C04 · Sin intentos",
+      "texto": "Verificar un método · Sin intentos · Mi cuenta · Verificar",
+      "resultado": "Al agotar intentos se ofrece otra prueba cuando esté habilitada.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Reenvío habilitado"
+      },
+      "actor": "Titular",
+      "titulo": "C04 · Reenvío habilitado",
+      "texto": "Verificar un método · Reenvío habilitado · Mi cuenta · Verificar",
+      "resultado": "El reenvío disponible conserva el destino de correo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Código reenviado"
+      },
+      "actor": "Titular",
+      "titulo": "C04 · Código reenviado",
+      "texto": "Verificar un método · Código reenviado · Mi cuenta · Verificar",
+      "resultado": "Se distingue el aviso de reenvío de una verificación exitosa.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Verificando"
+      },
+      "actor": "Titular",
+      "titulo": "C04 · Verificando",
+      "texto": "Verificar un método · Verificando · Mi cuenta · Verificar",
+      "resultado": "La confirmación en curso evita el doble toque.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Titular",
+      "titulo": "C04 · Error de conexión",
+      "texto": "Verificar un método · Error de conexión · Mi cuenta · Verificar",
+      "resultado": "El corte de conexión no implica que el método se haya verificado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Método ya verificado"
+      },
+      "actor": "Titular",
+      "titulo": "C04 · Método ya verificado",
+      "texto": "Verificar un método · Método ya verificado · Mi cuenta · Verificar",
+      "resultado": "Releé la lista actualizada si cambió desde otro dispositivo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Retomar un pendiente"
+      },
+      "actor": "Titular",
+      "titulo": "C04 · Retomar un pendiente",
+      "texto": "Verificar un método · Retomar un pendiente · Mi cuenta · Verificar",
+      "resultado": "Retomá el método pendiente desde sus acciones y pedí el código.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Sin cupo de reenvío"
+      },
+      "actor": "Titular",
+      "titulo": "C04 · Sin cupo de reenvío",
+      "texto": "Verificar un método · Sin cupo de reenvío · Mi cuenta · Verificar",
+      "resultado": "El límite bloquea reenvíos sin cambiar la cuenta seleccionada.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Reenvío de WhatsApp habilitado"
+      },
+      "actor": "Titular",
+      "titulo": "C04 · Reenvío de WhatsApp habilitado",
+      "texto": "Verificar un método · Reenvío de WhatsApp habilitado · Mi cuenta · Verificar",
+      "resultado": "Se conserva el teléfono al solicitar otro código.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Código de WhatsApp reenviado"
+      },
+      "actor": "Titular",
+      "titulo": "C04 · Código de WhatsApp reenviado",
+      "texto": "Verificar un método · Código de WhatsApp reenviado · Mi cuenta · Verificar",
+      "resultado": "El aviso confirma el nuevo envío al teléfono, no el alta.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Acciones de WhatsApp"
+      },
+      "actor": "Titular",
+      "titulo": "C05 · Acciones de WhatsApp",
+      "texto": "Administrar métodos · Acciones de WhatsApp · Mi cuenta · Cómo entrás",
+      "resultado": "Abrí las acciones del número verificado y contrastalas con el pendiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Quitar WhatsApp"
+      },
+      "actor": "Titular",
+      "titulo": "C05 · Quitar WhatsApp",
+      "texto": "Administrar métodos · Quitar WhatsApp · Mi cuenta · Cómo entrás",
+      "resultado": "Revisá qué número dejaría de servir para ingresar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "WhatsApp como principal"
+      },
+      "actor": "Titular",
+      "titulo": "C05 · WhatsApp como principal",
+      "texto": "Administrar métodos · WhatsApp como principal · Mi cuenta · Cómo entrás",
+      "resultado": "Comprobá el número antes de cambiar el destino principal de avisos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Quitar correo"
+      },
+      "actor": "Titular",
+      "titulo": "C05 · Quitar correo",
+      "texto": "Administrar métodos · Quitar correo · Mi cuenta · Cómo entrás",
+      "resultado": "La confirmación identifica el correo que se va a quitar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Vincular Google"
+      },
+      "actor": "Titular",
+      "titulo": "C05 · Vincular Google",
+      "texto": "Administrar métodos · Vincular Google · Mi cuenta · Cómo entrás",
+      "resultado": "La vuelta del proveedor es ilustrativa. No se inicia una sesión externa.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Desvincular Google"
+      },
+      "actor": "Titular",
+      "titulo": "C05 · Desvincular Google",
+      "texto": "Administrar métodos · Desvincular Google · Mi cuenta · Cómo entrás",
+      "resultado": "Verificá qué cuenta de Google se desvincula.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Acciones de correo"
+      },
+      "actor": "Titular",
+      "titulo": "C05 · Acciones de correo",
+      "texto": "Administrar métodos · Acciones de correo · Mi cuenta · Cómo entrás",
+      "resultado": "Solo el correo alternativo seleccionado recibe la acción.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Correo como principal"
+      },
+      "actor": "Titular",
+      "titulo": "C05 · Correo como principal",
+      "texto": "Administrar métodos · Correo como principal · Mi cuenta · Cómo entrás",
+      "resultado": "El cambio de principal se confirma mostrando el correo elegido.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Acciones de Google"
+      },
+      "actor": "Titular",
+      "titulo": "C05 · Acciones de Google",
+      "texto": "Administrar métodos · Acciones de Google · Mi cuenta · Cómo entrás",
+      "resultado": "La cuenta vinculada identifica el ingreso de Google sobre el que se opera.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Google como principal"
+      },
+      "actor": "Titular",
+      "titulo": "C05 · Google como principal",
+      "texto": "Administrar métodos · Google como principal · Mi cuenta · Cómo entrás",
+      "resultado": "La confirmación muestra el correo informado por Google.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Último método disponible"
+      },
+      "actor": "Titular",
+      "titulo": "C05 · Último método disponible",
+      "texto": "Administrar métodos · Último método disponible · Mi cuenta · Cómo entrás",
+      "resultado": "El último método disponible se conserva. Agregá y verificá otro.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Último método propio"
+      },
+      "actor": "Titular",
+      "titulo": "C05 · Último método propio",
+      "texto": "Administrar métodos · Último método propio · Mi cuenta · Cómo entrás",
+      "resultado": "Evitá depender exclusivamente de accesos administrados por una organización.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Correo administrado"
+      },
+      "actor": "Titular",
+      "titulo": "C05 · Correo administrado",
+      "texto": "Administrar métodos · Correo administrado · Mi cuenta · Cómo entrás",
+      "resultado": "Identificá quién administra el correo y qué pasa si se pierde la membresía.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Google de otra cuenta"
+      },
+      "actor": "Titular",
+      "titulo": "C05 · Google de otra cuenta",
+      "texto": "Administrar métodos · Google de otra cuenta · Mi cuenta · Cómo entrás",
+      "resultado": "No se vincula una identidad ya asociada a otra cuenta.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Correo de Google sin verificar"
+      },
+      "actor": "Titular",
+      "titulo": "C05 · Correo de Google sin verificar",
+      "texto": "Administrar métodos · Correo de Google sin verificar · Mi cuenta · Cómo entrás",
+      "resultado": "Primero verificá la dirección con el proveedor.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Vínculo de Google fallido"
+      },
+      "actor": "Titular",
+      "titulo": "C05 · Vínculo de Google fallido",
+      "texto": "Administrar métodos · Vínculo de Google fallido · Mi cuenta · Cómo entrás",
+      "resultado": "El intento fallido permite reiniciar el vínculo de forma explícita.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Cambio simultáneo"
+      },
+      "actor": "Titular",
+      "titulo": "C05 · Cambio simultáneo",
+      "texto": "Administrar métodos · Cambio simultáneo · Mi cuenta · Cómo entrás",
+      "resultado": "Actualizá la lista antes de operar sobre una versión anterior.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Guardando cambio"
+      },
+      "actor": "Titular",
+      "titulo": "C05 · Guardando cambio",
+      "texto": "Administrar métodos · Guardando cambio · Mi cuenta · Cómo entrás",
+      "resultado": "La espera representa un único cambio en curso.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Error al quitar"
+      },
+      "actor": "Titular",
+      "titulo": "C05 · Error al quitar",
+      "texto": "Administrar métodos · Error al quitar · Mi cuenta · Cómo entrás",
+      "resultado": "Revisá el método y reintentá la baja fallida.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "WhatsApp quitado"
+      },
+      "actor": "Titular",
+      "titulo": "C05 · WhatsApp quitado",
+      "texto": "Administrar métodos · WhatsApp quitado · Mi cuenta · Cómo entrás",
+      "resultado": "El número quitado desaparece de la lista de accesos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Pendiente sin verificar"
+      },
+      "actor": "Titular",
+      "titulo": "C05 · Pendiente sin verificar",
+      "texto": "Administrar métodos · Pendiente sin verificar · Mi cuenta · Cómo entrás",
+      "resultado": "Un pendiente permite retomar la verificación o quitarlo. No se ofrece como principal.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C06",
+      "tweaks": {
+        "estado": "Confirmar con motivo"
+      },
+      "actor": "Titular",
+      "titulo": "C06 · Confirmar con motivo",
+      "texto": "Borrar mi cuenta · Confirmar con motivo · Mi cuenta · Privacidad",
+      "resultado": "Revisá motivo, fecha, cierre de sesiones y pérdida de membresías antes de confirmar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Privacidad"
+    },
+    {
+      "tablero": "M-V5C-C06",
+      "tweaks": {
+        "estado": "Falta el motivo"
+      },
+      "actor": "Titular",
+      "titulo": "C06 · Falta el motivo",
+      "texto": "Borrar mi cuenta · Falta el motivo · Mi cuenta · Privacidad",
+      "resultado": "Falta completar el motivo. Conservá visibles las consecuencias.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Privacidad"
+    },
+    {
+      "tablero": "M-V5C-C06",
+      "tweaks": {
+        "estado": "Única persona con rol Dueño"
+      },
+      "actor": "Titular",
+      "titulo": "C06 · Única persona con rol Dueño",
+      "texto": "Borrar mi cuenta · Única persona con rol Dueño · Mi cuenta · Privacidad",
+      "resultado": "El único Dueño necesita resolver la titularidad antes de pedir la baja.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Privacidad"
+    },
+    {
+      "tablero": "M-V5C-C06",
+      "tweaks": {
+        "estado": "Varias organizaciones a cargo"
+      },
+      "actor": "Titular",
+      "titulo": "C06 · Varias organizaciones a cargo",
+      "texto": "Borrar mi cuenta · Varias organizaciones a cargo · Mi cuenta · Privacidad",
+      "resultado": "La revisión incluye cada organización, también las suspendidas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Privacidad"
+    },
+    {
+      "tablero": "M-V5C-C06",
+      "tweaks": {
+        "estado": "Bloqueo de un módulo"
+      },
+      "actor": "Titular",
+      "titulo": "C06 · Bloqueo de un módulo",
+      "texto": "Borrar mi cuenta · Bloqueo de un módulo · Mi cuenta · Privacidad",
+      "resultado": "Resolvé la condición del módulo sin ofrecer otra confirmación de borrado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Privacidad"
+    },
+    {
+      "tablero": "M-V5C-C06",
+      "tweaks": {
+        "estado": "Borrado ya solicitado"
+      },
+      "actor": "Titular",
+      "titulo": "C06 · Borrado ya solicitado",
+      "texto": "Borrar mi cuenta · Borrado ya solicitado · Mi cuenta · Privacidad",
+      "resultado": "Un pedido en curso no se duplica.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Privacidad"
+    },
+    {
+      "tablero": "M-V5C-C06",
+      "tweaks": {
+        "estado": "Procesando solicitud"
+      },
+      "actor": "Titular",
+      "titulo": "C06 · Procesando solicitud",
+      "texto": "Borrar mi cuenta · Procesando solicitud · Mi cuenta · Privacidad",
+      "resultado": "La confirmación queda en espera hasta conocer el resultado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Privacidad"
+    },
+    {
+      "tablero": "M-V5C-C06",
+      "tweaks": {
+        "estado": "Sesiones cerradas"
+      },
+      "actor": "Titular",
+      "titulo": "C06 · Sesiones cerradas",
+      "texto": "Borrar mi cuenta · Sesiones cerradas · Mi cuenta · Privacidad",
+      "resultado": "Tras el cierre de sesiones, A05 permite cancelar de forma explícita durante el plazo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Privacidad"
+    },
+    {
+      "tablero": "M-V5C-C06",
+      "tweaks": {
+        "estado": "Error al solicitar"
+      },
+      "actor": "Titular",
+      "titulo": "C06 · Error al solicitar",
+      "texto": "Borrar mi cuenta · Error al solicitar · Mi cuenta · Privacidad",
+      "resultado": "Conservá el motivo y permití reintentar sin dar el pedido por registrado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Privacidad"
+    },
+    {
+      "tablero": "M-V5C-C06",
+      "tweaks": {
+        "estado": "Plazo de cancelación vencido"
+      },
+      "actor": "Titular",
+      "titulo": "C06 · Plazo de cancelación vencido",
+      "texto": "Borrar mi cuenta · Plazo de cancelación vencido · Mi cuenta · Privacidad",
+      "resultado": "El aviso evita ofrecer una cancelación fuera de plazo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Privacidad"
+    },
+    {
+      "tablero": "M-V5C-C06",
+      "tweaks": {
+        "estado": "Cuenta suspendida"
+      },
+      "actor": "Titular",
+      "titulo": "C06 · Cuenta suspendida",
+      "texto": "Borrar mi cuenta · Cuenta suspendida · Mi cuenta · Privacidad",
+      "resultado": "La suspensión impide presentar una cancelación como realizada.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Mi cuenta · Privacidad"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Bienvenida"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Bienvenida",
+      "texto": "Asistente personal · Bienvenida · Inicio · /asistente en celular",
+      "resultado": "Elegí una consulta personal. En escritorio compará el historial lateral con la hoja móvil.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Primera vez"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Primera vez",
+      "texto": "Asistente personal · Primera vez · Inicio · /asistente en celular",
+      "resultado": "El primer uso deja el mayor espacio posible a las sugerencias.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Con adjuntos"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Con adjuntos",
+      "texto": "Asistente personal · Con adjuntos · Inicio · /asistente en celular",
+      "resultado": "Revisá el nombre, peso y opción de quitar el archivo antes de enviarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Archivo demasiado grande"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Archivo demasiado grande",
+      "texto": "Asistente personal · Archivo demasiado grande · Inicio · /asistente en celular",
+      "resultado": "El archivo supera el máximo del ejemplo. Retiralo para continuar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Sin cupo de archivos"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Sin cupo de archivos",
+      "texto": "Asistente personal · Sin cupo de archivos · Inicio · /asistente en celular",
+      "resultado": "El cupo de adjuntos está agotado. No se trata de un fallo del proveedor.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Una subida a la vez"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Una subida a la vez",
+      "texto": "Asistente personal · Una subida a la vez · Inicio · /asistente en celular",
+      "resultado": "La carga en curso evita superponer envíos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Consultando"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Consultando",
+      "texto": "Asistente personal · Consultando · Inicio · /asistente en celular",
+      "resultado": "La consulta muestra la espera y permite detenerla.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Escribiendo"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Escribiendo",
+      "texto": "Asistente personal · Escribiendo · Inicio · /asistente en celular",
+      "resultado": "El texto parcial se diferencia de la respuesta final.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Respuesta"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Respuesta",
+      "texto": "Asistente personal · Respuesta · Inicio · /asistente en celular",
+      "resultado": "El acceso a Mi cuenta permite completar la verificación pendiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Historial plegado"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Historial plegado",
+      "texto": "Asistente personal · Historial plegado · Inicio · /asistente en celular",
+      "resultado": "Volvé a desplegar el historial. En celular usá el icono superior.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Respuesta detenida"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Respuesta detenida",
+      "texto": "Asistente personal · Respuesta detenida · Inicio · /asistente en celular",
+      "resultado": "El estado detenido conserva la pregunta.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Falló la respuesta"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Falló la respuesta",
+      "texto": "Asistente personal · Falló la respuesta · Inicio · /asistente en celular",
+      "resultado": "Reintentá una respuesta fallida sin cambiar de perfil.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Conexión interrumpida"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Conexión interrumpida",
+      "texto": "Asistente personal · Conexión interrumpida · Inicio · /asistente en celular",
+      "resultado": "La respuesta interrumpida deja visible hasta dónde llegó el texto.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Acciones de conversación"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Acciones de conversación",
+      "texto": "Asistente personal · Acciones de conversación · Inicio · /asistente en celular",
+      "resultado": "En la conversación elegida compará guardar, renombrar y borrar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Renombrar"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Renombrar",
+      "texto": "Asistente personal · Renombrar · Inicio · /asistente en celular",
+      "resultado": "Revisá el nombre nuevo antes de guardarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Borrar conversación"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Borrar conversación",
+      "texto": "Asistente personal · Borrar conversación · Inicio · /asistente en celular",
+      "resultado": "La confirmación aclara el alcance sobre mensajes y archivos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Conversación no disponible"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Conversación no disponible",
+      "texto": "Asistente personal · Conversación no disponible · Inicio · /asistente en celular",
+      "resultado": "El historial permite volver a una conversación disponible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Quedan 10 consultas"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Quedan 10 consultas",
+      "texto": "Asistente personal · Quedan 10 consultas · Inicio · /asistente en celular",
+      "resultado": "El contador anticipa el límite diario sin bloquear la consulta.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Tope del día"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Tope del día",
+      "texto": "Asistente personal · Tope del día · Inicio · /asistente en celular",
+      "resultado": "Al alcanzar el límite diario se conserva la lectura.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Sin configurar"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Sin configurar",
+      "texto": "Asistente personal · Sin configurar · Inicio · /asistente en celular",
+      "resultado": "La falta de configuración ofrece volver al inicio.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Sin mensajes con empresas"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Sin mensajes con empresas",
+      "texto": "Asistente personal · Sin mensajes con empresas · Inicio · /asistente en celular",
+      "resultado": "Una consulta sin mensajes tiene un resultado vacío explícito.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Con mensajes de empresas"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Con mensajes de empresas",
+      "texto": "Asistente personal · Con mensajes de empresas · Inicio · /asistente en celular",
+      "resultado": "La respuesta remite a los mensajes personales con la empresa.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Historial abierto"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Historial abierto",
+      "texto": "Asistente personal · Historial abierto · Inicio · /asistente en celular",
+      "resultado": "En escritorio revisá la columna lateral. En celular cerrá la hoja para volver al hilo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "No disponible en la lista"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · No disponible en la lista",
+      "texto": "Asistente personal · No disponible en la lista · Inicio · /asistente en celular",
+      "resultado": "Una conversación de la lista puede haber dejado de estar disponible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Acciones de una conversación no disponible"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Acciones de una conversación no disponible",
+      "texto": "Asistente personal · Acciones de una conversación no disponible · Inicio · /asistente en celular",
+      "resultado": "El menú obsoleto no ofrece acciones sobre un hilo inaccesible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Conversación guardada"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Conversación guardada",
+      "texto": "Asistente personal · Conversación guardada · Inicio · /asistente en celular",
+      "resultado": "La confirmación se refiere a la conversación seleccionada.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Confirmar nombre nuevo"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Confirmar nombre nuevo",
+      "texto": "Asistente personal · Confirmar nombre nuevo · Inicio · /asistente en celular",
+      "resultado": "Verificá el nombre nuevo en el historial de escritorio.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Conversación borrada"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Conversación borrada",
+      "texto": "Asistente personal · Conversación borrada · Inicio · /asistente en celular",
+      "resultado": "El aviso confirma el borrado del hilo, sin afectar la cuenta.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Límite mensual"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Límite mensual",
+      "texto": "Asistente personal · Límite mensual · Inicio · /asistente en celular",
+      "resultado": "El límite mensual se distingue del tope individual del día.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Sin permiso o módulo retirado"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Sin permiso o módulo retirado",
+      "texto": "Asistente personal · Sin permiso o módulo retirado · Inicio · /asistente en celular",
+      "resultado": "La sesión sin acceso sale al inicio sin mostrar historial privado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Error de adjunto"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Error de adjunto",
+      "texto": "Asistente personal · Error de adjunto · Inicio · /asistente en celular",
+      "resultado": "Reintentá la carga del adjunto o retiralo antes de enviar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Mis organizaciones"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Mis organizaciones",
+      "texto": "Asistente personal · Mis organizaciones · Inicio · /asistente en celular",
+      "resultado": "Ver Grupo Delta se detiene antes de cambiar al perfil de empresa.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Cambio simultáneo"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Cambio simultáneo",
+      "texto": "Asistente personal · Cambio simultáneo · Inicio · /asistente en celular",
+      "resultado": "Abrí el historial actualizado tras cambios desde otra sesión.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Sin WhatsApp"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Sin WhatsApp",
+      "texto": "Asistente personal · Sin WhatsApp · Inicio · /asistente en celular",
+      "resultado": "Sin WhatsApp se retiran la sugerencia y los accesos a Mensajes.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Historial vacío"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Historial vacío",
+      "texto": "Asistente personal · Historial vacío · Inicio · /asistente en celular",
+      "resultado": "El vacío conserva Nueva conversación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Resultado de Mi cuenta"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "C07 · Resultado de Mi cuenta",
+      "texto": "Asistente personal · Resultado de Mi cuenta · Inicio · /asistente en celular",
+      "resultado": "El enlace a Mi cuenta permite revisar el principal sin modificarlo desde la respuesta.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C08",
+      "tweaks": {
+        "estado": "Cuenta y perfiles"
+      },
+      "actor": "Persona",
+      "titulo": "C08 · Cuenta y perfiles",
+      "texto": "Más y perfiles · Cuenta y perfiles · Menú de cuenta · /mas en celular",
+      "resultado": "Identificá Personal, el perfil disponible y la organización suspendida.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Menú de cuenta · /mas en celular"
+    },
+    {
+      "tablero": "M-V5C-C08",
+      "tweaks": {
+        "estado": "Solo Personal"
+      },
+      "actor": "Persona",
+      "titulo": "C08 · Solo Personal",
+      "texto": "Más y perfiles · Solo Personal · Menú de cuenta · /mas en celular",
+      "resultado": "Solo se ofrece el acceso personal y se conserva la salida.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Menú de cuenta · /mas en celular"
+    },
+    {
+      "tablero": "M-V5C-C08",
+      "tweaks": {
+        "estado": "Varias organizaciones"
+      },
+      "actor": "Persona",
+      "titulo": "C08 · Varias organizaciones",
+      "texto": "Más y perfiles · Varias organizaciones · Menú de cuenta · /mas en celular",
+      "resultado": "Revisá el final de la lista, las organizaciones y la acción Salir.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Menú de cuenta · /mas en celular"
+    },
+    {
+      "tablero": "M-V5C-C08",
+      "tweaks": {
+        "estado": "Sin módulos opcionales"
+      },
+      "actor": "Persona",
+      "titulo": "C08 · Sin módulos opcionales",
+      "texto": "Más y perfiles · Sin módulos opcionales · Menú de cuenta · /mas en celular",
+      "resultado": "Sin módulos opcionales quedan los perfiles, Mi cuenta y Salir.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Menú de cuenta · /mas en celular"
+    },
+    {
+      "tablero": "M-V5C-C08",
+      "tweaks": {
+        "estado": "Perfil no disponible"
+      },
+      "actor": "Persona",
+      "titulo": "C08 · Perfil no disponible",
+      "texto": "Más y perfiles · Perfil no disponible · Menú de cuenta · /mas en celular",
+      "resultado": "La opción bloqueada explica por qué no se puede abrir.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Menú de cuenta · /mas en celular"
+    },
+    {
+      "tablero": "M-V5C-C08",
+      "tweaks": {
+        "estado": "Cambiando de perfil"
+      },
+      "actor": "Persona",
+      "titulo": "C08 · Cambiando de perfil",
+      "texto": "Más y perfiles · Cambiando de perfil · Menú de cuenta · /mas en celular",
+      "resultado": "Durante la transición no se expone información del destino.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Menú de cuenta · /mas en celular"
+    },
+    {
+      "tablero": "M-V5C-C08",
+      "tweaks": {
+        "estado": "Error de cambio"
+      },
+      "actor": "Persona",
+      "titulo": "C08 · Error de cambio",
+      "texto": "Más y perfiles · Error de cambio · Menú de cuenta · /mas en celular",
+      "resultado": "El fallo mantiene la selección en el perfil personal.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Menú de cuenta · /mas en celular"
+    },
+    {
+      "tablero": "M-V5C-C08",
+      "tweaks": {
+        "estado": "Cerrando sesión"
+      },
+      "actor": "Persona",
+      "titulo": "C08 · Cerrando sesión",
+      "texto": "Más y perfiles · Cerrando sesión · Menú de cuenta · /mas en celular",
+      "resultado": "La espera de salida retira los datos de la cuenta.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Menú de cuenta · /mas en celular"
+    },
+    {
+      "tablero": "M-V5C-C08",
+      "tweaks": {
+        "estado": "Cuenta sin nombre"
+      },
+      "actor": "Persona",
+      "titulo": "C08 · Cuenta sin nombre",
+      "texto": "Más y perfiles · Cuenta sin nombre · Menú de cuenta · /mas en celular",
+      "resultado": "La presentación se conserva aunque falte el nombre.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Menú de cuenta · /mas en celular"
+    },
+    {
+      "tablero": "M-V5C-C08",
+      "tweaks": {
+        "estado": "Una organización disponible"
+      },
+      "actor": "Persona",
+      "titulo": "C08 · Una organización disponible",
+      "texto": "Más y perfiles · Una organización disponible · Menú de cuenta · /mas en celular",
+      "resultado": "No hace falta un selector intermedio para una única organización disponible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Menú de cuenta · /mas en celular"
+    },
+    {
+      "tablero": "M-V5C-C09",
+      "tweaks": {
+        "estado": "Aviso sin leer"
+      },
+      "actor": "Persona",
+      "titulo": "C09 · Aviso sin leer",
+      "texto": "Avisos personales · Aviso sin leer · Campana · /avisos en celular",
+      "resultado": "Abrí el aviso y revisá en Mi cuenta qué método administra la organización.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Campana · /avisos en celular"
+    },
+    {
+      "tablero": "M-V5C-C09",
+      "tweaks": {
+        "estado": "Sin avisos"
+      },
+      "actor": "Persona",
+      "titulo": "C09 · Sin avisos",
+      "texto": "Avisos personales · Sin avisos · Campana · /avisos en celular",
+      "resultado": "El vacío conserva la navegación del perfil personal.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Campana · /avisos en celular"
+    },
+    {
+      "tablero": "M-V5C-C09",
+      "tweaks": {
+        "estado": "Leído y todavía pendiente"
+      },
+      "actor": "Persona",
+      "titulo": "C09 · Leído y todavía pendiente",
+      "texto": "Avisos personales · Leído y todavía pendiente · Campana · /avisos en celular",
+      "resultado": "El contador se limpia al leer. El aviso sigue disponible mientras falte el respaldo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Campana · /avisos en celular"
+    },
+    {
+      "tablero": "M-V5C-C09",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Persona",
+      "titulo": "C09 · Cargando",
+      "texto": "Avisos personales · Cargando · Campana · /avisos en celular",
+      "resultado": "La espera no se confunde con una bandeja vacía.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Campana · /avisos en celular"
+    },
+    {
+      "tablero": "M-V5C-C09",
+      "tweaks": {
+        "estado": "No se pudieron cargar"
+      },
+      "actor": "Persona",
+      "titulo": "C09 · No se pudieron cargar",
+      "texto": "Avisos personales · No se pudieron cargar · Campana · /avisos en celular",
+      "resultado": "Reintentar mantiene el perfil y el origen del aviso.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Campana · /avisos en celular"
+    },
+    {
+      "tablero": "M-V5C-C09",
+      "tweaks": {
+        "estado": "Reintentando"
+      },
+      "actor": "Persona",
+      "titulo": "C09 · Reintentando",
+      "texto": "Avisos personales · Reintentando · Campana · /avisos en celular",
+      "resultado": "El reintento en curso no admite nuevos toques.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Campana · /avisos en celular"
+    },
+    {
+      "tablero": "M-V5C-C09",
+      "tweaks": {
+        "estado": "Volvió a fallar"
+      },
+      "actor": "Persona",
+      "titulo": "C09 · Volvió a fallar",
+      "texto": "Avisos personales · Volvió a fallar · Campana · /avisos en celular",
+      "resultado": "El segundo fallo conserva una salida y permite volver a intentar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Campana · /avisos en celular"
+    },
+    {
+      "tablero": "M-V5C-C09",
+      "tweaks": {
+        "estado": "Sin WhatsApp"
+      },
+      "actor": "Persona",
+      "titulo": "C09 · Sin WhatsApp",
+      "texto": "Avisos personales · Sin WhatsApp · Campana · /avisos en celular",
+      "resultado": "Cuando falta WhatsApp el aviso propone únicamente un correo personal.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Campana · /avisos en celular"
+    },
+    {
+      "tablero": "M-V5C-C09",
+      "tweaks": {
+        "estado": "Método propio verificado"
+      },
+      "actor": "Persona",
+      "titulo": "C09 · Método propio verificado",
+      "texto": "Avisos personales · Método propio verificado · Campana · /avisos en celular",
+      "resultado": "Al verificar un método propio desaparece el pendiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Campana · /avisos en celular"
+    },
+    {
+      "tablero": "M-V5C-C09",
+      "tweaks": {
+        "estado": "Destino no disponible"
+      },
+      "actor": "Persona",
+      "titulo": "C09 · Destino no disponible",
+      "texto": "Avisos personales · Destino no disponible · Campana · /avisos en celular",
+      "resultado": "Un destino que dejó de estar disponible permite volver al inicio.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Campana · /avisos en celular"
+    },
+    {
+      "tablero": "M-V5C-C09",
+      "tweaks": {
+        "estado": "Sesión vencida"
+      },
+      "actor": "Persona",
+      "titulo": "C09 · Sesión vencida",
+      "texto": "Avisos personales · Sesión vencida · Campana · /avisos en celular",
+      "resultado": "La sesión vencida exige ingresar antes de consultar avisos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Campana · /avisos en celular"
+    }
+  ]
+}
