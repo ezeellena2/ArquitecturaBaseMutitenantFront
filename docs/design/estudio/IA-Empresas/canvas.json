@@ -65,6 +65,10 @@
     {
       "id": "contexto",
       "name": "Asistente · En contexto"
+    },
+    {
+      "id": "identidad",
+      "name": "Mapa · Identidad y canales"
     }
   ],
   "boards": {
@@ -2317,6 +2321,168 @@
       "is_interactive": true,
       "x": 1500,
       "y": 7560
+    },
+    "IA-IdMapa.dc.html": {
+      "page": "identidad",
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Mapa de la aplicación · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "IA-IdCuenta.dc.html": {
+      "page": "identidad",
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Aplicaciones conectadas · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1080
+    },
+    "IA-IdAutorizar.dc.html": {
+      "page": "identidad",
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Conectar una aplicación · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2160
+    },
+    "IA-IdWhatsApp.dc.html": {
+      "page": "identidad",
+      "w": 1440,
+      "h": 900,
+      "title": "04 · WhatsApp interno · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 3240
+    },
+    "IA-IdPersona.dc.html": {
+      "page": "identidad",
+      "w": 1440,
+      "h": 900,
+      "title": "05 · WhatsApp de clientes · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 4320
+    },
+    "IA-IdPolitica.dc.html": {
+      "page": "identidad",
+      "w": 1440,
+      "h": 900,
+      "title": "06 · Canales habilitados · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 5400
+    },
+    "IA-IdConexion.dc.html": {
+      "page": "identidad",
+      "w": 1440,
+      "h": 900,
+      "title": "07 · Conexiones externas · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 6480
+    },
+    "IA-IdCorte.dc.html": {
+      "page": "identidad",
+      "w": 1440,
+      "h": 900,
+      "title": "08 · Revocar acceso · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 7560
+    },
+    "IA-IdOperador.dc.html": {
+      "page": "identidad",
+      "w": 1440,
+      "h": 900,
+      "title": "09 · Operación de Plataforma · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 8640
+    },
+    "M-IA-IdMapa.dc.html": {
+      "page": "identidad",
+      "w": 390,
+      "h": 844,
+      "title": "01 · Mapa de la aplicación · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 0
+    },
+    "M-IA-IdCuenta.dc.html": {
+      "page": "identidad",
+      "w": 390,
+      "h": 844,
+      "title": "02 · Aplicaciones conectadas · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 1080
+    },
+    "M-IA-IdAutorizar.dc.html": {
+      "page": "identidad",
+      "w": 390,
+      "h": 844,
+      "title": "03 · Conectar una aplicación · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 2160
+    },
+    "M-IA-IdWhatsApp.dc.html": {
+      "page": "identidad",
+      "w": 390,
+      "h": 844,
+      "title": "04 · WhatsApp interno · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 3240
+    },
+    "M-IA-IdPersona.dc.html": {
+      "page": "identidad",
+      "w": 390,
+      "h": 844,
+      "title": "05 · WhatsApp de clientes · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 4320
+    },
+    "M-IA-IdPolitica.dc.html": {
+      "page": "identidad",
+      "w": 390,
+      "h": 844,
+      "title": "06 · Canales habilitados · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 5400
+    },
+    "M-IA-IdConexion.dc.html": {
+      "page": "identidad",
+      "w": 390,
+      "h": 844,
+      "title": "07 · Conexiones externas · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 6480
+    },
+    "M-IA-IdCorte.dc.html": {
+      "page": "identidad",
+      "w": 390,
+      "h": 844,
+      "title": "08 · Revocar acceso · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 7560
+    },
+    "M-IA-IdOperador.dc.html": {
+      "page": "identidad",
+      "w": 390,
+      "h": 844,
+      "title": "09 · Operación de Plataforma · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 8640
     }
   },
   "order": [
@@ -2569,7 +2735,25 @@
     "IA-CtxDatos.dc.html",
     "M-IA-CtxDatos.dc.html",
     "IA-CtxPersona.dc.html",
-    "M-IA-CtxPersona.dc.html"
+    "M-IA-CtxPersona.dc.html",
+    "IA-IdMapa.dc.html",
+    "M-IA-IdMapa.dc.html",
+    "IA-IdCuenta.dc.html",
+    "M-IA-IdCuenta.dc.html",
+    "IA-IdAutorizar.dc.html",
+    "M-IA-IdAutorizar.dc.html",
+    "IA-IdWhatsApp.dc.html",
+    "M-IA-IdWhatsApp.dc.html",
+    "IA-IdPersona.dc.html",
+    "M-IA-IdPersona.dc.html",
+    "IA-IdPolitica.dc.html",
+    "M-IA-IdPolitica.dc.html",
+    "IA-IdConexion.dc.html",
+    "M-IA-IdConexion.dc.html",
+    "IA-IdCorte.dc.html",
+    "M-IA-IdCorte.dc.html",
+    "IA-IdOperador.dc.html",
+    "M-IA-IdOperador.dc.html"
   ],
   "notes": {
     "IA-OrgCentroMCP": {
@@ -3571,6 +3755,78 @@
       "w": 1890,
       "h": 112,
       "text": "Propuesta · Camila · Persona · Mis solicitudes. Base IA-AtConsulta y su par móvil. Consultá solo una solicitud propia. Cambiá de acceso, probá la verificación y el pase humano sin revelar contenido. V1E, V2G y V3A. Ejemplo sin efectos."
+    },
+    "IA-IdMapa": {
+      "page": "identidad",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Guía visual · Mapa de la aplicación. Base V2E · Inicio y par móvil. Recorré el mapa y seguí una pregunta desde el canal hasta la respuesta. Referencia visual de Roles. Sin efectos reales."
+    },
+    "IA-IdCuenta": {
+      "page": "identidad",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Bruno · Mi cuenta · Aplicaciones conectadas. Base V2G · Inicio y par móvil. Desde Seguridad revisá quién puede actuar por vos. Desconectá un acceso sin afectar los demás. Referencia visual de Roles. Sin efectos reales."
+    },
+    "IA-IdAutorizar": {
+      "page": "identidad",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Bruno · Autorización personal · Conectar una aplicación. Base V1E · Consentimiento y par móvil. Elegí la empresa para una aplicación personal. Revisá lo solicitado y probá cancelar o rechazar. Referencia visual de Roles. Sin efectos reales."
+    },
+    "IA-IdWhatsApp": {
+      "page": "identidad",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Bruno · Empleado · WhatsApp interno. Base V3A · Internos y par móvil. Contrastá un número agendado con un teléfono verificado y un miembro activo. Referencia visual de Roles. Sin efectos reales."
+    },
+    "IA-IdPersona": {
+      "page": "identidad",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Camila · Persona · WhatsApp de clientes. Base IA-AtIdentidad y par móvil. Empezá con una pregunta pública. Consultá un dato propio solo después de verificar la cuenta. Referencia visual de Roles. Sin efectos reales."
+    },
+    "IA-IdPolitica": {
+      "page": "identidad",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía · Administración · Canales habilitados. Base V2A · Roles y par móvil. Limitá canales sin otorgar permisos de negocio. Revisá el impacto del cambio. Referencia visual de Roles. Sin efectos reales."
+    },
+    "IA-IdConexion": {
+      "page": "identidad",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía · Integraciones · Conexiones externas. Base IA-OrgCentroMCP y par móvil. Diferenciá vincular una cuenta externa de registrar una automatización técnica. Referencia visual de Roles. Sin efectos reales."
+    },
+    "IA-IdCorte": {
+      "page": "identidad",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Bruno · Seguridad · Revocar acceso. Base V1E · Acceso y decisión y par móvil. Comprobá el efecto de revocar una conexión mientras hay una respuesta en curso. Referencia visual de Roles. Sin efectos reales."
+    },
+    "IA-IdOperador": {
+      "page": "identidad",
+      "x": 0,
+      "y": 9560,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín · Operador · Operación de Plataforma. Base V2A · Operadores y par móvil. Verificá que administrar el servicio no permite consultar datos privados de una organización. Referencia visual de Roles. Sin efectos reales."
     }
   }
 }

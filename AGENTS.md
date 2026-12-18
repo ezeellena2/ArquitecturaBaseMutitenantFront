@@ -6,6 +6,8 @@ SPA del multitenant. La arquitectura canónica está en [`docs/architecture/fron
 
 ## Antes de escribir código: el arnés
 
+**Identidad por canal.** Toda operación en nombre de una persona exige su cuenta registrada, autenticada y autorizada. El canal solo puede restringir los permisos vigentes. Revalidá antes de descubrir, ejecutar y entregar, incluso si la operación ya estaba en curso. El teléfono, el modelo y la clave del proveedor no otorgan permisos. [Regla y matriz por operación](../ArquitecturaBaseMutitenant/docs/guides/nuevo-desarrollo.md#matriz-por-operación).
+
 **[Regla del asistente contextual](docs/rules/estructura-y-features.md).** Toda funcionalidad debe poder descubrirse, entenderse y utilizarse mediante el Asistente, por voz o texto, con el contexto de la tarea, los permisos vigentes y los canales habilitados. Agregar una función o conectar una herramienta compatible no debe requerir reprogramar el agente. Revisá la matriz por operación y las exclusiones antes de planificar y al cerrar.
 
 Al crear o modificar una regla, revisá los tests y creá o actualizá el arnés en el mismo cambio ([tests](docs/rules/tests.md)).

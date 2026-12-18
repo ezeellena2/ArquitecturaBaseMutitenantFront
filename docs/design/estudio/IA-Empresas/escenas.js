@@ -372,6 +372,7 @@ function abrirLecturas(){
   let asAdmin=false,prior='Pregunta',queryType='',reported=false;
   const esCentro=/^(Org|Plat).*MCP$/.test(view);
   const ui={root,btn,main,link,pill,box,note,pad,grid,pick,input,select,step,esc,render,plataforma:view.startsWith('Plat')};
+  if(view.startsWith('Id'))return identidadDemo(root,view,demo,icon);
   if(view.startsWith('Ctx'))return contextoDemo(root,view,demo,icon,esc);
   if(view.startsWith('At'))return atencionDemo(view,demo,{...ui,icon});
   const mcp=esCentro?centroIntegraciones(view,demo,ui):view.endsWith('MCP')?muestraMCP(view,demo,ui):null;
@@ -1593,6 +1594,149 @@ function atencionDemo(inicio, caso, ui) {
     if(key==='derivar'){equipo=Number(e.target.value);editado=true;publicado=false}
   });
   dibujar();
+}
+
+// Mapa y escenas de identidad. Las decisiones se simulan en memoria dentro del tablero.
+function identidadDemo(root, inicio, caso, icon) {
+  const vistas={
+    Mapa:["Mapa de la aplicación","Guía visual",[
+      ["Quién es quién","Plataforma administra el servicio. Cada organización conserva sus propios datos.","","","Áreas de la aplicación","Mapa1","Seguir una pregunta","Mapa2"],
+      ["Áreas de la aplicación","Explorá las áreas por acceso. Las capacidades propuestas figuran por separado.","","","Seguir una pregunta","Mapa2","Quién es quién","Mapa0"],
+      ["Recorrido de una pregunta","Bruno pide por audio las invitaciones pendientes de Norte.","","","Probar WhatsApp","WhatsApp0","Ver conexiones","Cuenta0"]
+    ]],
+    Cuenta:["Aplicaciones conectadas","Bruno · Mi cuenta",[
+      ["Mis conexiones","Tus accesos personales","Elegí una conexión para revisar su alcance.","WhatsApp|Verificado · ••• 0142|WhatsApp7;Claude|Grupo Delta · Norte|Cuenta1;Codex|Sin conectar|Autorizar0;Gemini|Por validar|Cuenta2","Conectar aplicación","Autorizar0","Ver actividad","Corte3"],
+      ["Detalle de Claude","Claude","Esta aplicación puede consultar el inventario de Norte en tu nombre.","Organización|Grupo Delta;Empresa|Norte;Permiso|Consultar inventario;Último uso|Hoy · 10:24","Revocar acceso","Corte0","Volver","Cuenta0"],
+      ["Cliente sin validar","Compatibilidad pendiente","Todavía no está habilitado el ingreso personal para este cliente de ejemplo. No se solicitaron claves.","Método|Por validar;Acceso concedido|Ninguno","Volver a conexiones","Cuenta0"]
+    ]],
+    Autorizar:["Conectar una aplicación","Bruno · Autorización personal",[
+      ["Ingreso al portal","Codex pide conectarse","Ingresá en el portal con tu cuenta habitual. El cliente no recibe tu contraseña ni tu sesión.","Método del portal|Correo, WhatsApp o Google;Destino|MCP de la aplicación","Simular ingreso","Autorizar1","Cancelar","Autorizar5"],
+      ["Elegir acceso","¿Con qué acceso querés seguir?","Solo se muestran accesos vigentes y admitidos por esta conexión.","Organización|Grupo Delta|Autorizar2;Otra organización|Grupo Río|Autorizar6","Cancelar","Autorizar5"],
+      ["Elegir empresa","Elegí una empresa","La autorización queda limitada a la empresa elegida.","Norte|Consultar inventario|Autorizar3;Sur|Solo ver solicitudes|Autorizar6","Cambiar organización","Autorizar1"],
+      ["Consentimiento","¿Autorizar a Codex?","Podrá consultar el inventario en tu nombre. Podés revocarlo desde Mi cuenta.","Organización|Grupo Delta;Empresa|Norte;Consultar inventario|Permitido;Modificar costos|Excluido;Vigencia|Hasta el 31/12/2026","Autorizar consulta","Autorizar4","Rechazar","Autorizar5"],
+      ["Autorizada","Conexión autorizada","Volvé al cliente para continuar. Cada consulta requiere permisos vigentes.","Aplicación|Codex;Alcance|Grupo Delta · Norte;Permiso|Consultar inventario","Revocar esta conexión","Corte4","Finalizar","fin"],
+      ["Cancelada","No se concedió acceso","La aplicación no recibió autorización. Podés intentarlo de nuevo.","Solicitud|Cerrada","Volver a Mi cuenta","Cuenta0"],
+      ["Acceso insuficiente","La consulta no está habilitada","El acceso elegido no permite esta operación. No cambiaste de empresa automáticamente.","Acceso concedido|Ninguno","Elegir otro acceso","Autorizar1","Cancelar","Autorizar5"]
+    ]],
+    WhatsApp:["WhatsApp interno","Bruno · Empleado",[
+      ["Audio recibido","«¿Cuántas invitaciones pendientes tenemos?»","El número está verificado y tu cuenta pertenece a Grupo Delta. ¿Qué empresa querés consultar?","Norte|Invitaciones habilitadas|WhatsApp1;Sur|Sin este permiso|WhatsApp2","Simular contacto sin verificar","WhatsApp3"],
+      ["Consulta autorizada","12 invitaciones pendientes","Consulté todas las invitaciones pendientes de Norte. No envié los nombres.","Organización|Grupo Delta;Empresa|Norte;Fuente|Usuarios · Invitaciones","Preparar una invitación","WhatsApp4","Cambiar empresa","WhatsApp0"],
+      ["Empresa sin permiso","Consulta no disponible","No puedo mostrarte invitaciones de esta empresa. No consulté otra en su lugar.","Acción realizada|Ninguna","Cambiar empresa","WhatsApp0"],
+      ["Número agendado","Verificá tu cuenta","Para usar funciones internas, ingresá al portal y vinculá un teléfono verificado. Podés pedir ayuda.","Datos internos visibles|Ninguno","Abrir Mi cuenta","WhatsApp5","Cancelar","fin"],
+      ["Acción sensible","Revisá la invitación en Usuarios","Para continuar, volvé a identificarte en el portal y revisá el destinatario. No envié la invitación.","Empresa|Norte;Invitación|Sin enviar","Simular referencia vencida","WhatsApp6","Cancelar","WhatsApp1"],
+      ["Vincular mi teléfono","Confirmá tu teléfono en Mi cuenta","Se requiere una sesión válida y verificar el control del número. El vínculo de historial se gestiona por separado.","Destino|••• 0142;Uso|Asistente interno;Organización|Grupo Delta","Simular validación","WhatsApp0","Cancelar","fin"],
+      ["Vínculo vencido","Volvé a identificarte","El acceso venció o cambió el teléfono. No se recuperaron datos del mensaje anterior.","Operación|Interrumpida","Volver al portal","WhatsApp5","Cancelar","fin"],
+      ["Desvincular teléfono","¿Desvincular WhatsApp interno?","Se cerrará el acceso del asistente en este número. Los otros canales siguen disponibles. Quitar el teléfono como método de ingreso es otra acción.","Teléfono|••• 0142;Organización|Grupo Delta","Desvincular","WhatsApp8","Cancelar","Cuenta0"],
+      ["Acceso desvinculado","Se cerró el acceso interno","Para volver a usar el asistente interno necesitás renovar el vínculo. Los datos privados no se entregan.","WhatsApp interno|Desvinculado","Finalizar","fin"]
+    ]],
+    Persona:["WhatsApp de clientes","Camila · Persona",[
+      ["Consulta pública","«Hola, ¿a qué hora abren?»","Hoy abrimos de 9 a 18. ¿Querés consultar algo más?","Fuente|Horario publicado","Consultar mi solicitud","Persona1","Hablar con alguien","Persona4"],
+      ["Dato privado","Confirmá tu identidad","Ingresá en el portal como Persona para consultar tu solicitud. No envíes documentos ni códigos por el chat.","Destino|Portal personal;Alcance|Una consulta","Simular verificación","Persona2","Probar otra cuenta","Persona3"],
+      ["Titular verificada","Tu solicitud está en revisión","El detalle queda en tu portal personal. Esta autorización no habilita otras consultas.","Acceso|Persona;Alcance|Solo esta solicitud","Pedir ayuda","Persona4","Volver","Persona0"],
+      ["Verificación fallida","No se pudo completar la consulta","Podés volver a intentarlo o pedir ayuda. El chat no muestra datos privados.","Acción realizada|Ninguna","Volver a intentar","Persona1","Pedir ayuda","Persona4"],
+      ["Pase humano","Esperando a una persona","La respuesta automática está en pausa. El equipo recibe el motivo sin documentos ni resultados privados.","Motivo|Ayuda con el acceso","Finalizar","fin"]
+    ]],
+    Politica:["Canales habilitados","Lucía · Administración",[
+      ["Política de la organización","Grupo Delta","Cada persona conserva los permisos que tiene en la aplicación. El canal puede reducirlos.","Portal|Habilitado;WhatsApp interno|Solo verificados;MCP personal|Solo clientes admitidos|Politica1;Automatizaciones|Credencial propia|Conexion2","Ver alcance efectivo","Politica2"],
+      ["Revisar suspensión","¿Suspender Claude en Grupo Delta?","Corta nuevas llamadas y respuestas pendientes en todas sus empresas. No afecta a otras organizaciones.","Solicitudes en curso|Se interrumpen;Conexiones personales|2 afectadas","Suspender en el ejemplo","Politica3","Cancelar","Politica0"],
+      ["Permiso efectivo","Bruno · Norte","Puede consultar inventario desde Claude. No puede editar costos, aunque la aplicación lo solicite.","Rol asignado|Ventas · Norte;Permiso vigente|Consultar inventario;Canal|Solo lectura;Consentimiento|Solo Norte","Revisar suspensión","Politica1","Volver","Politica0"],
+      ["Canal suspendido","Claude quedó suspendido","El portal sigue disponible. Rehabilitar el canal requerirá una nueva revisión del acceso.","Organización|Grupo Delta;Respuesta pendiente|Descartada","Volver al mapa","Mapa0"]
+    ]],
+    Conexion:["Conexiones externas","Lucía · Integraciones",[
+      ["Elegir identidad","Mesa externa","Este servidor recibe consultas de nuestro asistente. Elegí qué identidad permite el proveedor.","Cuenta personal|Cada usuario se vincula|Conexion1;Cuenta técnica|Solo tareas autorizadas|Conexion2","Simular vínculo ausente","Conexion3"],
+      ["Vínculo individual","Conectar mi cuenta externa","Vas a identificarte en el proveedor. No se reenvía la sesión del portal.","Aplicación|Mesa externa;Cuenta local|Lucía;Empresa|Norte;Operación|Mis tareas","Simular consentimiento","Conexion4","Cancelar","Conexion0"],
+      ["Servicio técnico","Sin representación personal","Solo puede leer el catálogo común autorizado. No puede responder «mis tareas» ni actuar como el administrador.","Titular|Servicio de catálogo;Empresa|Norte;Finalidad|Sincronización;Acceso personal|Excluido","Probar consulta personal","Conexion3","Volver","Conexion0"],
+      ["Falta vinculación","Vinculá tu propia cuenta","No usé la credencial del equipo para consultar tus tareas. El resto del asistente sigue disponible.","Consulta externa|Sin enviar","Vincular cuenta","Conexion1","Cancelar","Conexion0"],
+      ["Vinculada","Cuenta externa vinculada","Solo podés consultar tus tareas dentro del alcance autorizado por ambos sistemas.","Proveedor|Mesa externa;Acceso|Personal","Desvincular","Conexion5","Finalizar","fin"],
+      ["Desvinculada","Acceso local retirado","El proveedor no respondió. La revocación remota sigue pendiente. No se permite otra llamada.","Estado local|Bloqueado","Finalizar","fin"]
+    ]],
+    Corte:["Revocar acceso","Bruno · Seguridad",[
+      ["Confirmar revocación","¿Revocar el acceso de Claude?","Se bloquean nuevas consultas y se descarta la respuesta pendiente. Lo ya entregado al cliente no puede retirarse.","Organización|Grupo Delta;Empresa|Norte;Consulta en curso|1","Revocar acceso","Corte1","Cancelar","Cuenta1"],
+      ["Acceso revocado","Claude quedó desconectado","La sesión del portal y las demás aplicaciones autorizadas siguen disponibles.","Nueva consulta|Denegada;Respuesta pendiente|Descartada","Ver actividad","Corte2","Finalizar","fin"],
+      ["Actividad de revocación","Actividad de Claude","No se guardaron preguntas, filas ni credenciales en el registro.","Actor|Bruno;Empresa|Norte;Hora|10:26;Resultado|Revocado;Operación|Consulta interrumpida","Finalizar","fin"],
+      ["Actividad de la cuenta","Actividad reciente","Se muestran decisiones de acceso de esta cuenta, sin el contenido de las consultas.","Hoy · 10:24|Claude · Consulta;Hoy · 09:18|Portal · Ingreso","Finalizar","fin"],
+      ["Revocar Codex","¿Revocar el acceso de Codex?","Las consultas pendientes no se entregarán. No se modifica la sesión de otras aplicaciones.","Empresa|Norte;Aplicación|Codex","Revocar acceso","Corte5","Cancelar","Autorizar4"],
+      ["Codex revocado","Conexión retirada","Codex necesita una autorización nueva para volver a consultar.","Aplicación|Codex;Acceso|Revocado","Finalizar","fin"]
+    ]],
+    Operador:["Operación de Plataforma","Martín · Operador",[
+      ["Acceso exclusivo","Plataforma","Operás con cuenta exclusiva, segundo factor y permisos individuales.","Administrar organizaciones|Permitido;Ver operación del servicio|Permitido;Leer inventario de Norte|Sin acceso","Probar consulta ajena","Operador1","Revisar soporte","Operador2"],
+      ["Sin acceso comercial","No se puede consultar ese recurso","Tu cuenta de Plataforma no representa a una persona de la organización.","Acción realizada|Ninguna","Volver","Operador0"],
+      ["Asistencia excepcional","Soporte con alcance limitado","Solo mediante una operación administrativa prevista, permiso específico y registro de seguridad previo. No crea una sesión de empleado.","Alcance|Acción de soporte;Lecturas comerciales|Excluidas","Volver","Operador0"]
+    ]]
+  };
+  const areas=[
+    ['Building2','Plataforma','Dueños del sistema','Organizaciones y módulos|Alta, aprobación, planes y estado del servicio;Operadores y cuentas|Segundo factor, permisos individuales y recuperaciones;Operación|Configuración, seguridad, auditoría, legales y avisos','Operador0','Ver al operador'],
+    ['Users','Organización','Cliente del servicio','Administración|Empresas, miembros, roles, permisos e invitaciones;Experiencia|Inicio, página pública, notificaciones y configuración;Canales|Bandejas, equipos, WhatsApp y atención humana','Politica0','Ver política de canales'],
+    ['Layers','Empresas','Norte y Sur','Datos|Cada una tiene sus recursos y permisos aplicables;Trabajo|Formularios, catálogos, respuestas, adjuntos y reportes según el alcance del módulo;Integraciones|Fuentes y publicaciones limitadas por empresa cuando corresponda','Politica2','Ver permisos en Norte'],
+    ['House','Persona y visitante','Acceso independiente','Sin sesión|Directorio, páginas públicas, consultas generales y contacto;Mi cuenta|Identidad, seguridad, mensajes y avisos;Mis gestiones|Formularios, solicitudes y datos propios con titularidad comprobada','Persona0','Probar atención'],
+    ['Sparkles','Asistente e integraciones','Capacidades compartidas','Disponible según módulo|Inicio, turnos, atención y MCP técnico;Propuesta|Panel contextual, voz entre canales, autorización personal y conexiones MCP externas;Datos externos en evaluación|Conectores genéricos, lecturas y publicaciones personalizadas','Cuenta0','Ver aplicaciones conectadas'],
+    ['ShieldCheck','Servicios transversales','Controles del sistema','Identidad|Cuenta, ingreso, membresía, permisos, límites y privacidad;Persistencia|Transacciones, aislamiento por organización, auditoría y archivos;Continuidad|Eventos, colas, recuperación, caché y control de consumo','Corte0','Probar revocación']
+  ];
+  const original=inicio.slice(2);
+  const primero=Math.max(0,vistas[original][2].findIndex(x=>x[0]===caso));
+  let key=original,num=primero,area=0,fin=false;
+  const b=(to,html,cls='')=>'<button type="button" data-idto="'+to+'" class="id-btn '+cls+'">'+html+'</button>';
+  const linea=(a,v,to)=>{const html='<span>'+a+'</span><b>'+v+'</b>'+(to?icon('ChevronRight',16):'');return to?b(to,html,'id-line'):'<div class="id-line">'+html+'</div>'};
+  const lista=items=>'<div class="id-list">'+items.split(';').map(x=>linea(...x.split('|'))).join('')+'</div>';
+  const tile=(k,t,d,dest)=>b(dest,icon(k,21)+'<span><strong>'+t+'</strong><small>'+d+'</small></span>'+icon('ChevronRight',16),'id-tile');
+  const card=(h,c)=>'<section class="id-card"><h3>'+h+'</h3>'+c+'</section>';
+  function mapa(){
+    if(num===0)return '<div class="id-tree">'+
+      '<div class="id-top">'+tile('Building2','Plataforma · Nosotros','Administramos el servicio','Operador0')+'</div>'+
+      '<div class="id-stem"></div><div class="id-fork">'+
+      '<div class="id-org">'+tile('Users','Grupo Delta','Organización cliente','Politica0')+'<div class="id-branch"><span>Empresa <b>Norte</b></span><span>Empresa <b>Sur</b></span></div></div>'+
+      '<div class="id-org">'+tile('Users','Grupo Río','Otra organización cliente','area1')+'<div class="id-branch"><span>Empresa <b>Centro</b></span></div></div></div>'+
+      '<div class="id-account">'+icon('Fingerprint',22)+'<div><strong>Una cuenta, dos accesos separados</strong><p>Bruno puede entrar como persona o trabajar en las organizaciones que lo invitaron. En Delta tiene permisos distintos en Norte y Sur.</p></div></div></div>';
+    if(num===1){
+      const [ic,t,d,items,to,action]=areas[area];
+      return '<div class="id-areas"><div class="id-choices">'+areas.map(([i,label],j)=>b('area'+j,icon(i,17)+label+(area===j?icon('Check',16):''),area===j?'id-sel':'')).join('')+'</div><div class="id-current">'+card(t,lista(items))+b(to,action+icon('ArrowRight',16),'id-primary')+'</div></div>'
+    }
+    return '<div class="id-stages">'+[
+      ['MessageSquare','Canal','WhatsApp interno recibe el audio. En la web se admite texto o voz.'],
+      ['Fingerprint','Identidad','Se confirma la cuenta de Bruno, el número y la membresía activa.'],
+      ['Building2','Ámbito','Grupo Delta · Norte. Si hay dos empresas posibles, preguntamos.'],
+      ['ShieldCheck','Permiso','La cuenta y el canal permiten consultar invitaciones de Norte.'],
+      ['Layers','Herramienta','Usuarios resuelve la lectura con los filtros y límites vigentes.'],
+      ['CircleCheck','Entrega','Se vuelve a comprobar el permiso y se informa el total de 12.']
+    ].map(([i,t,v],j)=>'<div><b>'+(j+1)+'</b><section><strong>'+icon(i,16)+t+'</strong><p>'+v+'</p></section></div>').join('')+'</div>';
+  }
+  function render(focus){
+    const [title,actor,steps]=vistas[key], [estado,h,d,rows,a,to,alt,other]=steps[num],map=key==='Mapa';
+    const links=map?'<div class="id-tabs">'+steps.map(([label],j)=>b('Mapa'+j,(j+1)+' · '+label,j===num?'id-sel':'')).join('')+'</div>':'';
+    const sidebar='<aside class="side"><div class="logo w-mk"><strong>Portal</strong></div><div class="tenant">'+(map?'Guía del sistema':actor.split(' · ')[0])+'<small>'+(map?'Ejemplos ficticios':actor.split(' · ')[1])+'</small></div>'+
+      (map?['Estructura','Áreas','Una pregunta'].map((t,j)=>b('Mapa'+j,icon(['Building2','Layers','MessageSquare'][j])+t,'navitem '+(num===j?'navOn':''))).join(''):'<div class="navitem navOn">'+icon('ShieldCheck')+'Identidad y acceso</div>')+
+      '<div class="fill"></div><div class="tenant"><small>Estudio · Sin operaciones reales</small></div></aside>';
+    const old=fin?'<div class="id-result">'+icon('CircleCheck',24)+'<strong>Ejemplo finalizado</strong><p>No se guardó ningún cambio real.</p></div>':
+      '<div class="id-label">'+(map?'Mapa interactivo':actor)+'</div><h1 tabindex="-1">'+(map?estado:h)+'</h1><p class="id-intro">'+(map?h:d)+'</p>'+links+
+      (map?mapa():card(title,lista(rows)));
+    const primary=fin?b('inicio','Reiniciar ejemplo','id-primary'):b(to,a+icon('ArrowRight',16),'id-primary');
+    const aside=map?(num===0?card('Explorá el mapa',tile('KeyRound','Mi cuenta','Aplicaciones y permisos','Cuenta0')+tile('MessageSquare','WhatsApp','Teléfono y titular','WhatsApp0')+tile('Layers','Integraciones','Identidad personal o técnica','Conexion0')+tile('House','Persona','Atención pública y privada','Persona0')):num===1?card('Cómo leerlo','<p>Elegí un área para ver sus responsabilidades. Las funciones del asistente en propuesta todavía requieren validación.</p>'):card('¿Y desde un cliente MCP?','<p>Con su propia autorización, el cliente pide la misma operación al servicio. No hereda la sesión web ni recibe permisos nuevos.</p>'+b('Autorizar0','Probar autorización','id-soft'))):
+      card('Alcance de este ejemplo','<p>'+({
+        Cuenta:'Revisá o revocá cada conexión desde tu cuenta. La organización también puede limitarla.',
+        Autorizar:'El ingreso lo resuelve el portal. El acceso concedido queda limitado al cliente, al destino y a la empresa elegida.',
+        WhatsApp:'Agendar un número no le da permisos. La cuenta y la membresía deben seguir activas.',
+        Persona:'La atención pública permite pedir ayuda. Los datos propios requieren verificar a la persona y el trámite.',
+        Politica:'La política puede restringir permisos. No habilita operaciones que el rol no conceda.',
+        Conexion:'Una credencial técnica tiene una finalidad propia. Nunca reemplaza una autorización personal ausente.',
+        Corte:'La revocación impide usos posteriores. La actividad registra la decisión sin conservar datos de la consulta.',
+        Operador:'La cuenta de operador es exclusiva de Plataforma y requiere segundo factor. No hereda roles de los clientes.'
+      })[key]+'</p>');
+    root.innerHTML='<div class="app cx-app id-app">'+sidebar+'<main><header class="id-head">'+icon('ShieldCheck',19)+'<strong>'+title+'</strong><span class="fill"></span>'+(!map?b('Mapa0',icon('Layers',16)+'Mapa','id-plain'):'<span>Guía visual</span>')+'</header>'+
+      '<div class="id-scroll"><div class="id-wrap"><article>'+old+'<div class="id-actions">'+primary+(!fin&&alt?b(other,alt):'')+'</div></article><aside>'+aside+'</aside></div></div>'+
+      '<div class="id-bottom">'+b('inicio',icon('RefreshCw',15)+'Reiniciar','id-plain')+'<span>Simulación · Sin efectos reales</span></div></main></div>';
+    root.querySelectorAll('.id-sel').forEach(el=>el.setAttribute('aria-pressed','true'));
+    if(focus){const target=root.querySelector(focus==='area'?'.id-current h3':'h1')||root.querySelector('.id-result');target.tabIndex=-1;target.focus()}
+  }
+  function ir(to){
+    fin=to==='fin';
+    if(to==='inicio'){key=original;num=primero;area=0}
+    else if(to.startsWith('area')){key='Mapa';num=1;area=Number(to.slice(4))}
+    else if(!fin){key=to.slice(0,-1);num=Number(to.slice(-1))}
+    render(to.startsWith('area')?'area':'titulo')
+  }
+  root.addEventListener('click',e=>{const el=e.target.closest('[data-idto]');if(el)ir(el.dataset.idto)});
+  root.addEventListener('keydown',e=>{if(e.key==='Escape')ir('inicio')});
+  render();
 }
 
 abrirLecturas();

@@ -484,6 +484,7 @@ test("contexto del asistente revisa la declaración de una pantalla modificada",
   const texto = "export function RolesPage() {\n  return null;\n}";
   const avisos = a => revisarCambio(".",[a]).filter(h => h.real.includes("contexto del Asistente"));
   for (const fuente of [texto, "export const RolesPage = () => null;"]) {
+    assert.match(avisos(archivo(pagina,fuente))[0].real,/identidad por canal/);
     assert.deepEqual(avisos(archivo(pagina,fuente)).map(h=>[h.tema,h.aviso,h.linea]),[["estructura-y-features",true,1]]);
   }
   assert.deepEqual(avisos({ruta:pagina,texto,antes:texto,lineas:new Set([2])}),[]);

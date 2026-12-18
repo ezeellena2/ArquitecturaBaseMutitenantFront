@@ -133,7 +133,7 @@ export function revisarManual(n,ruta,marcar) {
       n.name && ts.isIdentifier(n.name) && /^[A-Z]\w*Page$/.test(n.name.text) &&
       /^src\/(areas|modules)\/.+\/pages\/[^/]+\.tsx$/.test(ruta) &&
       (ts.isFunctionDeclaration(n) || (n.initializer && (ts.isArrowFunction(n.initializer) || ts.isFunctionExpression(n.initializer)))))
-    marcar(n.name,"estructura-y-features","Revisá el contexto del Asistente, el permiso y la ayuda de la pantalla. Probá quitar la referencia y volver sin perder filtros ni borrador.",true);
+    marcar(n.name,"estructura-y-features","Revisá el contexto del Asistente, la identidad por canal, el permiso y la ayuda de la pantalla. Probá revocar el acceso, quitar la referencia y volver sin perder filtros ni borrador.",true);
   if (ts.isCatchClause(n)) captura(n,marcar);
   else if (ts.isFunctionDeclaration(n) || ts.isArrowFunction(n) || ts.isFunctionExpression(n)) componenteLocal(n,marcar);
   else if (ts.isBinaryExpression(n) || ts.isTemplateExpression(n)) concatenacion(n,marcar);

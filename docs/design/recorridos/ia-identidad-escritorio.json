@@ -1,0 +1,560 @@
+{
+  "id": "ia-identidad-escritorio",
+  "titulo": "IA · Identidad y permisos por canal · Escritorio",
+  "orden": 832,
+  "resumen": "Guía del sistema y propuesta con datos ficticios. Las autorizaciones son simuladas.",
+  "pasos": [
+    {
+      "tablero": "IA-IdMapa",
+      "tweaks": {
+        "estado": "Quién es quién"
+      },
+      "actor": "Guía visual",
+      "titulo": "Mapa de la aplicación · Quién es quién",
+      "texto": "Recorré el mapa y seguí una pregunta desde el canal hasta la respuesta.",
+      "resultado": "Plataforma administra el servicio. Cada organización conserva sus propios datos.",
+      "avanzar": "Siguiente · Áreas de la aplicación",
+      "ruta": "Guía visual / Mapa de la aplicación"
+    },
+    {
+      "tablero": "IA-IdMapa",
+      "tweaks": {
+        "estado": "Áreas de la aplicación"
+      },
+      "actor": "Guía visual",
+      "titulo": "Mapa de la aplicación · Áreas de la aplicación",
+      "texto": "Recorré el mapa y seguí una pregunta desde el canal hasta la respuesta.",
+      "resultado": "Explorá las áreas por acceso. Las capacidades propuestas figuran por separado.",
+      "avanzar": "Siguiente · Recorrido de una pregunta",
+      "ruta": "Guía visual / Mapa de la aplicación"
+    },
+    {
+      "tablero": "IA-IdMapa",
+      "tweaks": {
+        "estado": "Recorrido de una pregunta"
+      },
+      "actor": "Guía visual",
+      "titulo": "Mapa de la aplicación · Recorrido de una pregunta",
+      "texto": "Recorré el mapa y seguí una pregunta desde el canal hasta la respuesta.",
+      "resultado": "Bruno pide por audio las invitaciones pendientes de Norte.",
+      "avanzar": "Siguiente · Mis conexiones",
+      "ruta": "Guía visual / Mapa de la aplicación"
+    },
+    {
+      "tablero": "IA-IdCuenta",
+      "tweaks": {
+        "estado": "Mis conexiones"
+      },
+      "actor": "Bruno · Mi cuenta",
+      "titulo": "Aplicaciones conectadas · Mis conexiones",
+      "texto": "Desde Seguridad revisá quién puede actuar por vos. Desconectá un acceso sin afectar los demás.",
+      "resultado": "Tus accesos personales Elegí una conexión para revisar su alcance.",
+      "avanzar": "Siguiente · Detalle de Claude",
+      "ruta": "Bruno · Mi cuenta / Aplicaciones conectadas"
+    },
+    {
+      "tablero": "IA-IdCuenta",
+      "tweaks": {
+        "estado": "Detalle de Claude"
+      },
+      "actor": "Bruno · Mi cuenta",
+      "titulo": "Aplicaciones conectadas · Detalle de Claude",
+      "texto": "Desde Seguridad revisá quién puede actuar por vos. Desconectá un acceso sin afectar los demás.",
+      "resultado": "Claude Esta aplicación puede consultar el inventario de Norte en tu nombre.",
+      "avanzar": "Siguiente · Cliente sin validar",
+      "ruta": "Bruno · Mi cuenta / Aplicaciones conectadas"
+    },
+    {
+      "tablero": "IA-IdCuenta",
+      "tweaks": {
+        "estado": "Cliente sin validar"
+      },
+      "actor": "Bruno · Mi cuenta",
+      "titulo": "Aplicaciones conectadas · Cliente sin validar",
+      "texto": "Desde Seguridad revisá quién puede actuar por vos. Desconectá un acceso sin afectar los demás.",
+      "resultado": "Compatibilidad pendiente Todavía no está habilitado el ingreso personal para este cliente de ejemplo. No se solicitaron claves.",
+      "avanzar": "Siguiente · Ingreso al portal",
+      "ruta": "Bruno · Mi cuenta / Aplicaciones conectadas"
+    },
+    {
+      "tablero": "IA-IdAutorizar",
+      "tweaks": {
+        "estado": "Ingreso al portal"
+      },
+      "actor": "Bruno · Autorización personal",
+      "titulo": "Conectar una aplicación · Ingreso al portal",
+      "texto": "Elegí la empresa para una aplicación personal. Revisá lo solicitado y probá cancelar o rechazar.",
+      "resultado": "Codex pide conectarse Ingresá en el portal con tu cuenta habitual. El cliente no recibe tu contraseña ni tu sesión.",
+      "avanzar": "Siguiente · Elegir acceso",
+      "ruta": "Bruno · Autorización personal / Conectar una aplicación"
+    },
+    {
+      "tablero": "IA-IdAutorizar",
+      "tweaks": {
+        "estado": "Elegir acceso"
+      },
+      "actor": "Bruno · Autorización personal",
+      "titulo": "Conectar una aplicación · Elegir acceso",
+      "texto": "Elegí la empresa para una aplicación personal. Revisá lo solicitado y probá cancelar o rechazar.",
+      "resultado": "¿Con qué acceso querés seguir? Solo se muestran accesos vigentes y admitidos por esta conexión.",
+      "avanzar": "Siguiente · Elegir empresa",
+      "ruta": "Bruno · Autorización personal / Conectar una aplicación"
+    },
+    {
+      "tablero": "IA-IdAutorizar",
+      "tweaks": {
+        "estado": "Elegir empresa"
+      },
+      "actor": "Bruno · Autorización personal",
+      "titulo": "Conectar una aplicación · Elegir empresa",
+      "texto": "Elegí la empresa para una aplicación personal. Revisá lo solicitado y probá cancelar o rechazar.",
+      "resultado": "Elegí una empresa La autorización queda limitada a la empresa elegida.",
+      "avanzar": "Siguiente · Consentimiento",
+      "ruta": "Bruno · Autorización personal / Conectar una aplicación"
+    },
+    {
+      "tablero": "IA-IdAutorizar",
+      "tweaks": {
+        "estado": "Consentimiento"
+      },
+      "actor": "Bruno · Autorización personal",
+      "titulo": "Conectar una aplicación · Consentimiento",
+      "texto": "Elegí la empresa para una aplicación personal. Revisá lo solicitado y probá cancelar o rechazar.",
+      "resultado": "¿Autorizar a Codex? Podrá consultar el inventario en tu nombre. Podés revocarlo desde Mi cuenta.",
+      "avanzar": "Siguiente · Autorizada",
+      "ruta": "Bruno · Autorización personal / Conectar una aplicación"
+    },
+    {
+      "tablero": "IA-IdAutorizar",
+      "tweaks": {
+        "estado": "Autorizada"
+      },
+      "actor": "Bruno · Autorización personal",
+      "titulo": "Conectar una aplicación · Autorizada",
+      "texto": "Elegí la empresa para una aplicación personal. Revisá lo solicitado y probá cancelar o rechazar.",
+      "resultado": "Conexión autorizada Volvé al cliente para continuar. Cada consulta requiere permisos vigentes.",
+      "avanzar": "Siguiente · Cancelada",
+      "ruta": "Bruno · Autorización personal / Conectar una aplicación"
+    },
+    {
+      "tablero": "IA-IdAutorizar",
+      "tweaks": {
+        "estado": "Cancelada"
+      },
+      "actor": "Bruno · Autorización personal",
+      "titulo": "Conectar una aplicación · Cancelada",
+      "texto": "Elegí la empresa para una aplicación personal. Revisá lo solicitado y probá cancelar o rechazar.",
+      "resultado": "No se concedió acceso La aplicación no recibió autorización. Podés intentarlo de nuevo.",
+      "avanzar": "Siguiente · Acceso insuficiente",
+      "ruta": "Bruno · Autorización personal / Conectar una aplicación"
+    },
+    {
+      "tablero": "IA-IdAutorizar",
+      "tweaks": {
+        "estado": "Acceso insuficiente"
+      },
+      "actor": "Bruno · Autorización personal",
+      "titulo": "Conectar una aplicación · Acceso insuficiente",
+      "texto": "Elegí la empresa para una aplicación personal. Revisá lo solicitado y probá cancelar o rechazar.",
+      "resultado": "La consulta no está habilitada El acceso elegido no permite esta operación. No cambiaste de empresa automáticamente.",
+      "avanzar": "Siguiente · Audio recibido",
+      "ruta": "Bruno · Autorización personal / Conectar una aplicación"
+    },
+    {
+      "tablero": "IA-IdWhatsApp",
+      "tweaks": {
+        "estado": "Audio recibido"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "WhatsApp interno · Audio recibido",
+      "texto": "Contrastá un número agendado con un teléfono verificado y un miembro activo.",
+      "resultado": "«¿Cuántas invitaciones pendientes tenemos?» El número está verificado y tu cuenta pertenece a Grupo Delta. ¿Qué empresa querés consultar?",
+      "avanzar": "Siguiente · Consulta autorizada",
+      "ruta": "Bruno · Empleado / WhatsApp interno"
+    },
+    {
+      "tablero": "IA-IdWhatsApp",
+      "tweaks": {
+        "estado": "Consulta autorizada"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "WhatsApp interno · Consulta autorizada",
+      "texto": "Contrastá un número agendado con un teléfono verificado y un miembro activo.",
+      "resultado": "12 invitaciones pendientes Consulté todas las invitaciones pendientes de Norte. No envié los nombres.",
+      "avanzar": "Siguiente · Empresa sin permiso",
+      "ruta": "Bruno · Empleado / WhatsApp interno"
+    },
+    {
+      "tablero": "IA-IdWhatsApp",
+      "tweaks": {
+        "estado": "Empresa sin permiso"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "WhatsApp interno · Empresa sin permiso",
+      "texto": "Contrastá un número agendado con un teléfono verificado y un miembro activo.",
+      "resultado": "Consulta no disponible No puedo mostrarte invitaciones de esta empresa. No consulté otra en su lugar.",
+      "avanzar": "Siguiente · Número agendado",
+      "ruta": "Bruno · Empleado / WhatsApp interno"
+    },
+    {
+      "tablero": "IA-IdWhatsApp",
+      "tweaks": {
+        "estado": "Número agendado"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "WhatsApp interno · Número agendado",
+      "texto": "Contrastá un número agendado con un teléfono verificado y un miembro activo.",
+      "resultado": "Verificá tu cuenta Para usar funciones internas, ingresá al portal y vinculá un teléfono verificado. Podés pedir ayuda.",
+      "avanzar": "Siguiente · Acción sensible",
+      "ruta": "Bruno · Empleado / WhatsApp interno"
+    },
+    {
+      "tablero": "IA-IdWhatsApp",
+      "tweaks": {
+        "estado": "Acción sensible"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "WhatsApp interno · Acción sensible",
+      "texto": "Contrastá un número agendado con un teléfono verificado y un miembro activo.",
+      "resultado": "Revisá la invitación en Usuarios Para continuar, volvé a identificarte en el portal y revisá el destinatario. No envié la invitación.",
+      "avanzar": "Siguiente · Vincular mi teléfono",
+      "ruta": "Bruno · Empleado / WhatsApp interno"
+    },
+    {
+      "tablero": "IA-IdWhatsApp",
+      "tweaks": {
+        "estado": "Vincular mi teléfono"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "WhatsApp interno · Vincular mi teléfono",
+      "texto": "Contrastá un número agendado con un teléfono verificado y un miembro activo.",
+      "resultado": "Confirmá tu teléfono en Mi cuenta Se requiere una sesión válida y verificar el control del número. El vínculo de historial se gestiona por separado.",
+      "avanzar": "Siguiente · Vínculo vencido",
+      "ruta": "Bruno · Empleado / WhatsApp interno"
+    },
+    {
+      "tablero": "IA-IdWhatsApp",
+      "tweaks": {
+        "estado": "Vínculo vencido"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "WhatsApp interno · Vínculo vencido",
+      "texto": "Contrastá un número agendado con un teléfono verificado y un miembro activo.",
+      "resultado": "Volvé a identificarte El acceso venció o cambió el teléfono. No se recuperaron datos del mensaje anterior.",
+      "avanzar": "Siguiente · Desvincular teléfono",
+      "ruta": "Bruno · Empleado / WhatsApp interno"
+    },
+    {
+      "tablero": "IA-IdWhatsApp",
+      "tweaks": {
+        "estado": "Desvincular teléfono"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "WhatsApp interno · Desvincular teléfono",
+      "texto": "Contrastá un número agendado con un teléfono verificado y un miembro activo.",
+      "resultado": "¿Desvincular WhatsApp interno? Se cerrará el acceso del asistente en este número. Los otros canales siguen disponibles. Quitar el teléfono como método de ingreso es otra acción.",
+      "avanzar": "Siguiente · Acceso desvinculado",
+      "ruta": "Bruno · Empleado / WhatsApp interno"
+    },
+    {
+      "tablero": "IA-IdWhatsApp",
+      "tweaks": {
+        "estado": "Acceso desvinculado"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "WhatsApp interno · Acceso desvinculado",
+      "texto": "Contrastá un número agendado con un teléfono verificado y un miembro activo.",
+      "resultado": "Se cerró el acceso interno Para volver a usar el asistente interno necesitás renovar el vínculo. Los datos privados no se entregan.",
+      "avanzar": "Siguiente · Consulta pública",
+      "ruta": "Bruno · Empleado / WhatsApp interno"
+    },
+    {
+      "tablero": "IA-IdPersona",
+      "tweaks": {
+        "estado": "Consulta pública"
+      },
+      "actor": "Camila · Persona",
+      "titulo": "WhatsApp de clientes · Consulta pública",
+      "texto": "Empezá con una pregunta pública. Consultá un dato propio solo después de verificar la cuenta.",
+      "resultado": "«Hola, ¿a qué hora abren?» Hoy abrimos de 9 a 18. ¿Querés consultar algo más?",
+      "avanzar": "Siguiente · Dato privado",
+      "ruta": "Camila · Persona / WhatsApp de clientes"
+    },
+    {
+      "tablero": "IA-IdPersona",
+      "tweaks": {
+        "estado": "Dato privado"
+      },
+      "actor": "Camila · Persona",
+      "titulo": "WhatsApp de clientes · Dato privado",
+      "texto": "Empezá con una pregunta pública. Consultá un dato propio solo después de verificar la cuenta.",
+      "resultado": "Confirmá tu identidad Ingresá en el portal como Persona para consultar tu solicitud. No envíes documentos ni códigos por el chat.",
+      "avanzar": "Siguiente · Titular verificada",
+      "ruta": "Camila · Persona / WhatsApp de clientes"
+    },
+    {
+      "tablero": "IA-IdPersona",
+      "tweaks": {
+        "estado": "Titular verificada"
+      },
+      "actor": "Camila · Persona",
+      "titulo": "WhatsApp de clientes · Titular verificada",
+      "texto": "Empezá con una pregunta pública. Consultá un dato propio solo después de verificar la cuenta.",
+      "resultado": "Tu solicitud está en revisión El detalle queda en tu portal personal. Esta autorización no habilita otras consultas.",
+      "avanzar": "Siguiente · Verificación fallida",
+      "ruta": "Camila · Persona / WhatsApp de clientes"
+    },
+    {
+      "tablero": "IA-IdPersona",
+      "tweaks": {
+        "estado": "Verificación fallida"
+      },
+      "actor": "Camila · Persona",
+      "titulo": "WhatsApp de clientes · Verificación fallida",
+      "texto": "Empezá con una pregunta pública. Consultá un dato propio solo después de verificar la cuenta.",
+      "resultado": "No se pudo completar la consulta Podés volver a intentarlo o pedir ayuda. El chat no muestra datos privados.",
+      "avanzar": "Siguiente · Pase humano",
+      "ruta": "Camila · Persona / WhatsApp de clientes"
+    },
+    {
+      "tablero": "IA-IdPersona",
+      "tweaks": {
+        "estado": "Pase humano"
+      },
+      "actor": "Camila · Persona",
+      "titulo": "WhatsApp de clientes · Pase humano",
+      "texto": "Empezá con una pregunta pública. Consultá un dato propio solo después de verificar la cuenta.",
+      "resultado": "Esperando a una persona La respuesta automática está en pausa. El equipo recibe el motivo sin documentos ni resultados privados.",
+      "avanzar": "Siguiente · Política de la organización",
+      "ruta": "Camila · Persona / WhatsApp de clientes"
+    },
+    {
+      "tablero": "IA-IdPolitica",
+      "tweaks": {
+        "estado": "Política de la organización"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Canales habilitados · Política de la organización",
+      "texto": "Limitá canales sin otorgar permisos de negocio. Revisá el impacto del cambio.",
+      "resultado": "Grupo Delta Cada persona conserva los permisos que tiene en la aplicación. El canal puede reducirlos.",
+      "avanzar": "Siguiente · Revisar suspensión",
+      "ruta": "Lucía · Administración / Canales habilitados"
+    },
+    {
+      "tablero": "IA-IdPolitica",
+      "tweaks": {
+        "estado": "Revisar suspensión"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Canales habilitados · Revisar suspensión",
+      "texto": "Limitá canales sin otorgar permisos de negocio. Revisá el impacto del cambio.",
+      "resultado": "¿Suspender Claude en Grupo Delta? Corta nuevas llamadas y respuestas pendientes en todas sus empresas. No afecta a otras organizaciones.",
+      "avanzar": "Siguiente · Permiso efectivo",
+      "ruta": "Lucía · Administración / Canales habilitados"
+    },
+    {
+      "tablero": "IA-IdPolitica",
+      "tweaks": {
+        "estado": "Permiso efectivo"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Canales habilitados · Permiso efectivo",
+      "texto": "Limitá canales sin otorgar permisos de negocio. Revisá el impacto del cambio.",
+      "resultado": "Bruno · Norte Puede consultar inventario desde Claude. No puede editar costos, aunque la aplicación lo solicite.",
+      "avanzar": "Siguiente · Canal suspendido",
+      "ruta": "Lucía · Administración / Canales habilitados"
+    },
+    {
+      "tablero": "IA-IdPolitica",
+      "tweaks": {
+        "estado": "Canal suspendido"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Canales habilitados · Canal suspendido",
+      "texto": "Limitá canales sin otorgar permisos de negocio. Revisá el impacto del cambio.",
+      "resultado": "Claude quedó suspendido El portal sigue disponible. Rehabilitar el canal requerirá una nueva revisión del acceso.",
+      "avanzar": "Siguiente · Elegir identidad",
+      "ruta": "Lucía · Administración / Canales habilitados"
+    },
+    {
+      "tablero": "IA-IdConexion",
+      "tweaks": {
+        "estado": "Elegir identidad"
+      },
+      "actor": "Lucía · Integraciones",
+      "titulo": "Conexiones externas · Elegir identidad",
+      "texto": "Diferenciá vincular una cuenta externa de registrar una automatización técnica.",
+      "resultado": "Mesa externa Este servidor recibe consultas de nuestro asistente. Elegí qué identidad permite el proveedor.",
+      "avanzar": "Siguiente · Vínculo individual",
+      "ruta": "Lucía · Integraciones / Conexiones externas"
+    },
+    {
+      "tablero": "IA-IdConexion",
+      "tweaks": {
+        "estado": "Vínculo individual"
+      },
+      "actor": "Lucía · Integraciones",
+      "titulo": "Conexiones externas · Vínculo individual",
+      "texto": "Diferenciá vincular una cuenta externa de registrar una automatización técnica.",
+      "resultado": "Conectar mi cuenta externa Vas a identificarte en el proveedor. No se reenvía la sesión del portal.",
+      "avanzar": "Siguiente · Servicio técnico",
+      "ruta": "Lucía · Integraciones / Conexiones externas"
+    },
+    {
+      "tablero": "IA-IdConexion",
+      "tweaks": {
+        "estado": "Servicio técnico"
+      },
+      "actor": "Lucía · Integraciones",
+      "titulo": "Conexiones externas · Servicio técnico",
+      "texto": "Diferenciá vincular una cuenta externa de registrar una automatización técnica.",
+      "resultado": "Sin representación personal Solo puede leer el catálogo común autorizado. No puede responder «mis tareas» ni actuar como el administrador.",
+      "avanzar": "Siguiente · Falta vinculación",
+      "ruta": "Lucía · Integraciones / Conexiones externas"
+    },
+    {
+      "tablero": "IA-IdConexion",
+      "tweaks": {
+        "estado": "Falta vinculación"
+      },
+      "actor": "Lucía · Integraciones",
+      "titulo": "Conexiones externas · Falta vinculación",
+      "texto": "Diferenciá vincular una cuenta externa de registrar una automatización técnica.",
+      "resultado": "Vinculá tu propia cuenta No usé la credencial del equipo para consultar tus tareas. El resto del asistente sigue disponible.",
+      "avanzar": "Siguiente · Vinculada",
+      "ruta": "Lucía · Integraciones / Conexiones externas"
+    },
+    {
+      "tablero": "IA-IdConexion",
+      "tweaks": {
+        "estado": "Vinculada"
+      },
+      "actor": "Lucía · Integraciones",
+      "titulo": "Conexiones externas · Vinculada",
+      "texto": "Diferenciá vincular una cuenta externa de registrar una automatización técnica.",
+      "resultado": "Cuenta externa vinculada Solo podés consultar tus tareas dentro del alcance autorizado por ambos sistemas.",
+      "avanzar": "Siguiente · Desvinculada",
+      "ruta": "Lucía · Integraciones / Conexiones externas"
+    },
+    {
+      "tablero": "IA-IdConexion",
+      "tweaks": {
+        "estado": "Desvinculada"
+      },
+      "actor": "Lucía · Integraciones",
+      "titulo": "Conexiones externas · Desvinculada",
+      "texto": "Diferenciá vincular una cuenta externa de registrar una automatización técnica.",
+      "resultado": "Acceso local retirado El proveedor no respondió. La revocación remota sigue pendiente. No se permite otra llamada.",
+      "avanzar": "Siguiente · Confirmar revocación",
+      "ruta": "Lucía · Integraciones / Conexiones externas"
+    },
+    {
+      "tablero": "IA-IdCorte",
+      "tweaks": {
+        "estado": "Confirmar revocación"
+      },
+      "actor": "Bruno · Seguridad",
+      "titulo": "Revocar acceso · Confirmar revocación",
+      "texto": "Comprobá el efecto de revocar una conexión mientras hay una respuesta en curso.",
+      "resultado": "¿Revocar el acceso de Claude? Se bloquean nuevas consultas y se descarta la respuesta pendiente. Lo ya entregado al cliente no puede retirarse.",
+      "avanzar": "Siguiente · Acceso revocado",
+      "ruta": "Bruno · Seguridad / Revocar acceso"
+    },
+    {
+      "tablero": "IA-IdCorte",
+      "tweaks": {
+        "estado": "Acceso revocado"
+      },
+      "actor": "Bruno · Seguridad",
+      "titulo": "Revocar acceso · Acceso revocado",
+      "texto": "Comprobá el efecto de revocar una conexión mientras hay una respuesta en curso.",
+      "resultado": "Claude quedó desconectado La sesión del portal y las demás aplicaciones autorizadas siguen disponibles.",
+      "avanzar": "Siguiente · Actividad de revocación",
+      "ruta": "Bruno · Seguridad / Revocar acceso"
+    },
+    {
+      "tablero": "IA-IdCorte",
+      "tweaks": {
+        "estado": "Actividad de revocación"
+      },
+      "actor": "Bruno · Seguridad",
+      "titulo": "Revocar acceso · Actividad de revocación",
+      "texto": "Comprobá el efecto de revocar una conexión mientras hay una respuesta en curso.",
+      "resultado": "Actividad de Claude No se guardaron preguntas, filas ni credenciales en el registro.",
+      "avanzar": "Siguiente · Actividad de la cuenta",
+      "ruta": "Bruno · Seguridad / Revocar acceso"
+    },
+    {
+      "tablero": "IA-IdCorte",
+      "tweaks": {
+        "estado": "Actividad de la cuenta"
+      },
+      "actor": "Bruno · Seguridad",
+      "titulo": "Revocar acceso · Actividad de la cuenta",
+      "texto": "Comprobá el efecto de revocar una conexión mientras hay una respuesta en curso.",
+      "resultado": "Actividad reciente Se muestran decisiones de acceso de esta cuenta, sin el contenido de las consultas.",
+      "avanzar": "Siguiente · Revocar Codex",
+      "ruta": "Bruno · Seguridad / Revocar acceso"
+    },
+    {
+      "tablero": "IA-IdCorte",
+      "tweaks": {
+        "estado": "Revocar Codex"
+      },
+      "actor": "Bruno · Seguridad",
+      "titulo": "Revocar acceso · Revocar Codex",
+      "texto": "Comprobá el efecto de revocar una conexión mientras hay una respuesta en curso.",
+      "resultado": "¿Revocar el acceso de Codex? Las consultas pendientes no se entregarán. No se modifica la sesión de otras aplicaciones.",
+      "avanzar": "Siguiente · Codex revocado",
+      "ruta": "Bruno · Seguridad / Revocar acceso"
+    },
+    {
+      "tablero": "IA-IdCorte",
+      "tweaks": {
+        "estado": "Codex revocado"
+      },
+      "actor": "Bruno · Seguridad",
+      "titulo": "Revocar acceso · Codex revocado",
+      "texto": "Comprobá el efecto de revocar una conexión mientras hay una respuesta en curso.",
+      "resultado": "Conexión retirada Codex necesita una autorización nueva para volver a consultar.",
+      "avanzar": "Siguiente · Acceso exclusivo",
+      "ruta": "Bruno · Seguridad / Revocar acceso"
+    },
+    {
+      "tablero": "IA-IdOperador",
+      "tweaks": {
+        "estado": "Acceso exclusivo"
+      },
+      "actor": "Martín · Operador",
+      "titulo": "Operación de Plataforma · Acceso exclusivo",
+      "texto": "Verificá que administrar el servicio no permite consultar datos privados de una organización.",
+      "resultado": "Plataforma Operás con cuenta exclusiva, segundo factor y permisos individuales.",
+      "avanzar": "Siguiente · Sin acceso comercial",
+      "ruta": "Martín · Operador / Operación de Plataforma"
+    },
+    {
+      "tablero": "IA-IdOperador",
+      "tweaks": {
+        "estado": "Sin acceso comercial"
+      },
+      "actor": "Martín · Operador",
+      "titulo": "Operación de Plataforma · Sin acceso comercial",
+      "texto": "Verificá que administrar el servicio no permite consultar datos privados de una organización.",
+      "resultado": "No se puede consultar ese recurso Tu cuenta de Plataforma no representa a una persona de la organización.",
+      "avanzar": "Siguiente · Asistencia excepcional",
+      "ruta": "Martín · Operador / Operación de Plataforma"
+    },
+    {
+      "tablero": "IA-IdOperador",
+      "tweaks": {
+        "estado": "Asistencia excepcional"
+      },
+      "actor": "Martín · Operador",
+      "titulo": "Operación de Plataforma · Asistencia excepcional",
+      "texto": "Verificá que administrar el servicio no permite consultar datos privados de una organización.",
+      "resultado": "Soporte con alcance limitado Solo mediante una operación administrativa prevista, permiso específico y registro de seguridad previo. No crea una sesión de empleado.",
+      "avanzar": "Finalizar",
+      "ruta": "Martín · Operador / Operación de Plataforma"
+    }
+  ]
+}
