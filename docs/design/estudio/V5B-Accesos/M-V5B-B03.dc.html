@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B03 · Enlace de empresa · Celular</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head><body>
+<x-dc><helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet><div id="auth5" data-view="{{vista}}" data-page="3"></div></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Una organización","Varias organizaciones","Selector abierto","Otra organización elegida","Cambiando de perfil","Cambio fallido","Destino ajeno o revocado","Organización indicada en el enlace","De empresa a otra empresa","Sin permiso sobre el recurso","Reabrir con Norte elegida","Confirmar Norte desde Personal","Confirmar Norte desde Grupo Delta","Error al entrar a Norte"],"default":"Una organización","section":"Escena"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals(){return {vista:this.props.estado ?? "Una organización"}}}
+</script>
+<script src="./escenas.js"></script></body></html>

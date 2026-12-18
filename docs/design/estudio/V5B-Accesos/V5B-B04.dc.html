@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B04 · Enlace personal · Escritorio</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head><body>
+<x-dc><helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet><div id="auth5" data-view="{{vista}}" data-page="4"></div></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Desde la empresa","Cambiando a Personal","Error al cambiar","Sesión vencida","Recurso no disponible","Sin permiso"],"default":"Desde la empresa","section":"Escena"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic { renderVals(){return {vista:this.props.estado ?? "Desde la empresa"}}}
+</script>
+<script src="./escenas.js"></script></body></html>

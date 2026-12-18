@@ -1,0 +1,728 @@
+{
+  "id": "v5b-telefono",
+  "titulo": "V5B · Invitación y cambio de acceso · Celular",
+  "orden": 923,
+  "resumen": "Diseño aprobado el 18/12/2026. 5 tareas y 60 situaciones. Datos de ejemplo, sin autenticación ni envíos.",
+  "pasos": [
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Sin cuenta"
+      },
+      "actor": "Persona invitada",
+      "titulo": "B01 · Sin cuenta",
+      "texto": "Invitación a una organización · Sin cuenta · /invitacion",
+      "resultado": "Antes de aceptar se ven el correo, la organización, la empresa, los roles, la vigencia y el efecto legal de crear la cuenta. No se crea un perfil personal.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Cargando invitación"
+      },
+      "actor": "Persona invitada",
+      "titulo": "B01 · Cargando invitación",
+      "texto": "Invitación a una organización · Cargando invitación · /invitacion",
+      "resultado": "Esperar sin mostrar el destino, los roles ni datos de la consulta anterior.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Aceptando"
+      },
+      "actor": "Persona invitada",
+      "titulo": "B01 · Aceptando",
+      "texto": "Invitación a una organización · Aceptando · /invitacion",
+      "resultado": "La misma acción queda ocupada. Un segundo toque no agrega otra membresía.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Error al aceptar"
+      },
+      "actor": "Persona invitada",
+      "titulo": "B01 · Error al aceptar",
+      "texto": "Invitación a una organización · Error al aceptar · /invitacion",
+      "resultado": "Mantener el contexto del pedido y permitir un reintento del mismo intento lógico.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Cuenta sin sesión"
+      },
+      "actor": "Persona invitada",
+      "titulo": "B01 · Cuenta sin sesión",
+      "texto": "Invitación a una organización · Cuenta sin sesión · /invitacion",
+      "resultado": "Ingresar con el método invitado y regresar a la invitación. Comprobar de nuevo si sigue pendiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Invitación por WhatsApp"
+      },
+      "actor": "Persona invitada",
+      "titulo": "B01 · Invitación por WhatsApp",
+      "texto": "Invitación a una organización · Invitación por WhatsApp · /invitacion",
+      "resultado": "Ir al ingreso de empresa con el número invitado. El código se pide en esa pantalla.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "WhatsApp no disponible"
+      },
+      "actor": "Persona invitada",
+      "titulo": "B01 · WhatsApp no disponible",
+      "texto": "Invitación a una organización · WhatsApp no disponible · /invitacion",
+      "resultado": "No ofrecer aceptar por correo una invitación al teléfono ni inventar otro canal de verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Sesión del destinatario"
+      },
+      "actor": "Persona invitada",
+      "titulo": "B01 · Sesión del destinatario",
+      "texto": "Invitación a una organización · Sesión del destinatario · /invitacion",
+      "resultado": "Aceptar agrega la organización a los perfiles de la cuenta correcta. No presentar el texto de creación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Sesión de otra persona"
+      },
+      "actor": "Persona invitada",
+      "titulo": "B01 · Sesión de otra persona",
+      "texto": "Invitación a una organización · Sesión de otra persona · /invitacion",
+      "resultado": "Salir y continuar con el destino invitado o volver al acceso actual. La sesión equivocada nunca acepta.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Invitación vencida"
+      },
+      "actor": "Persona invitada",
+      "titulo": "B01 · Invitación vencida",
+      "texto": "Invitación a una organización · Invitación vencida · /invitacion",
+      "resultado": "Pedir una invitación nueva a quien la envió. No reactivar desde el enlace vencido.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Enlace sin vigencia"
+      },
+      "actor": "Persona invitada",
+      "titulo": "B01 · Enlace sin vigencia",
+      "texto": "Invitación a una organización · Enlace sin vigencia · /invitacion",
+      "resultado": "Un enlace revocado o ya usado no permite repetir el alta. Ofrecer el ingreso sin revelar datos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Organización suspendida"
+      },
+      "actor": "Persona invitada",
+      "titulo": "B01 · Organización suspendida",
+      "texto": "Invitación a una organización · Organización suspendida · /invitacion",
+      "resultado": "Conservar el aviso sin permitir aceptar mientras la organización no esté disponible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Falta método personal"
+      },
+      "actor": "Persona invitada",
+      "titulo": "B01 · Falta método personal",
+      "texto": "Invitación a una organización · Falta método personal · /invitacion",
+      "resultado": "Después de aceptar con el correo de trabajo ofrecer agregar un método propio desde Mi cuenta o entrar más tarde.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Sin conexión al consultar"
+      },
+      "actor": "Persona invitada",
+      "titulo": "B01 · Sin conexión al consultar",
+      "texto": "Invitación a una organización · Sin conexión al consultar · /invitacion",
+      "resultado": "Reintentar la vista previa sin dar por consumida la invitación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Varias empresas y roles"
+      },
+      "actor": "Persona invitada",
+      "titulo": "B01 · Varias empresas y roles",
+      "texto": "Invitación a una organización · Varias empresas y roles · /invitacion",
+      "resultado": "Distinguir atribuciones de la persona que invita y alcance ofrecido. Revisar nombres largos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Sin empresa indicada"
+      },
+      "actor": "Persona invitada",
+      "titulo": "B01 · Sin empresa indicada",
+      "texto": "Invitación a una organización · Sin empresa indicada · /invitacion",
+      "resultado": "Omitir campos ausentes. No deducir permisos de todas las empresas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Error al cerrar sesión"
+      },
+      "actor": "Persona invitada",
+      "titulo": "B01 · Error al cerrar sesión",
+      "texto": "Invitación a una organización · Error al cerrar sesión · /invitacion",
+      "resultado": "Conservar la sesión actual y no iniciar el ingreso de la otra cuenta.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Entrando a la organización"
+      },
+      "actor": "Persona invitada",
+      "titulo": "B01 · Entrando a la organización",
+      "texto": "Invitación a una organización · Entrando a la organización · /invitacion",
+      "resultado": "Tras aceptar y sin aviso pendiente, continuar al acceso de empresa ya confirmado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Correo largo"
+      },
+      "actor": "Persona invitada",
+      "titulo": "B01 · Correo largo",
+      "texto": "Invitación a una organización · Correo largo · /invitacion",
+      "resultado": "Comprobar lectura del destinatario y alcance de los dos botones sin cortar el correo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Aceptada por código"
+      },
+      "actor": "Persona invitada",
+      "titulo": "B01 · Aceptada por código",
+      "texto": "Invitación a una organización · Aceptada por código · /invitacion",
+      "resultado": "Al regresar después del código, no volver a aceptar la misma invitación. Exigir términos pendientes si corresponde.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B02",
+      "tweaks": {
+        "estado": "Cambiaron ambos documentos"
+      },
+      "actor": "Cuenta identificada",
+      "titulo": "B02 · Cambiaron ambos documentos",
+      "texto": "Actualización de términos · Cambiaron ambos documentos · /aceptar-terminos",
+      "resultado": "Se ven las dos versiones pendientes. Antes de continuar hace falta una decisión expresa.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/aceptar-terminos"
+    },
+    {
+      "tablero": "M-V5B-B02",
+      "tweaks": {
+        "estado": "Solo cambiaron los términos"
+      },
+      "actor": "Cuenta identificada",
+      "titulo": "B02 · Solo cambiaron los términos",
+      "texto": "Actualización de términos · Solo cambiaron los términos · /aceptar-terminos",
+      "resultado": "Informar únicamente la versión nueva de Términos. Conservar el acuerdo legal de la cuenta.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/aceptar-terminos"
+    },
+    {
+      "tablero": "M-V5B-B02",
+      "tweaks": {
+        "estado": "Solo cambió la privacidad"
+      },
+      "actor": "Cuenta identificada",
+      "titulo": "B02 · Solo cambió la privacidad",
+      "texto": "Actualización de términos · Solo cambió la privacidad · /aceptar-terminos",
+      "resultado": "Informar únicamente la versión nueva de Privacidad. No inventar otra versión pendiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/aceptar-terminos"
+    },
+    {
+      "tablero": "M-V5B-B02",
+      "tweaks": {
+        "estado": "Falta aceptar"
+      },
+      "actor": "Cuenta identificada",
+      "titulo": "B02 · Falta aceptar",
+      "texto": "Actualización de términos · Falta aceptar · /aceptar-terminos",
+      "resultado": "Al intentar continuar sin marcar el acuerdo, ubicar el error junto al control.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/aceptar-terminos"
+    },
+    {
+      "tablero": "M-V5B-B02",
+      "tweaks": {
+        "estado": "Acuerdo marcado"
+      },
+      "actor": "Cuenta identificada",
+      "titulo": "B02 · Acuerdo marcado",
+      "texto": "Actualización de términos · Acuerdo marcado · /aceptar-terminos",
+      "resultado": "La selección todavía no registra una aceptación. Se confirma con Aceptar y seguir.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/aceptar-terminos"
+    },
+    {
+      "tablero": "M-V5B-B02",
+      "tweaks": {
+        "estado": "Guardando aceptación"
+      },
+      "actor": "Cuenta identificada",
+      "titulo": "B02 · Guardando aceptación",
+      "texto": "Actualización de términos · Guardando aceptación · /aceptar-terminos",
+      "resultado": "Evitar otra presentación mientras se procesa la versión elegida.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/aceptar-terminos"
+    },
+    {
+      "tablero": "M-V5B-B02",
+      "tweaks": {
+        "estado": "Versión actualizada mientras leías"
+      },
+      "actor": "Cuenta identificada",
+      "titulo": "B02 · Versión actualizada mientras leías",
+      "texto": "Actualización de términos · Versión actualizada mientras leías · /aceptar-terminos",
+      "resultado": "Descartar la selección previa, mostrar la versión nueva y exigir una nueva lectura y decisión.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/aceptar-terminos"
+    },
+    {
+      "tablero": "M-V5B-B02",
+      "tweaks": {
+        "estado": "Error al guardar"
+      },
+      "actor": "Cuenta identificada",
+      "titulo": "B02 · Error al guardar",
+      "texto": "Actualización de términos · Error al guardar · /aceptar-terminos",
+      "resultado": "Conservar el acuerdo si la versión no cambió. Permitir reintentar o salir.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/aceptar-terminos"
+    },
+    {
+      "tablero": "M-V5B-B02",
+      "tweaks": {
+        "estado": "Error al salir"
+      },
+      "actor": "Cuenta identificada",
+      "titulo": "B02 · Error al salir",
+      "texto": "Actualización de términos · Error al salir · /aceptar-terminos",
+      "resultado": "Permanecer en el control legal sin exponer el recurso solicitado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/aceptar-terminos"
+    },
+    {
+      "tablero": "M-V5B-B02",
+      "tweaks": {
+        "estado": "Sin documentos pendientes"
+      },
+      "actor": "Cuenta identificada",
+      "titulo": "B02 · Sin documentos pendientes",
+      "texto": "Actualización de términos · Sin documentos pendientes · /aceptar-terminos",
+      "resultado": "Actualizar la sesión y volver al destino interno válido o al inicio. No mostrar un formulario vacío.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/aceptar-terminos"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Una organización"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "B03 · Una organización",
+      "texto": "Enlace de empresa · Una organización · Acceso personal → Empresa",
+      "resultado": "Identificar el destino y ofrecer entrar como empresa sin selector redundante.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Varias organizaciones"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "B03 · Varias organizaciones",
+      "texto": "Enlace de empresa · Varias organizaciones · Acceso personal → Empresa",
+      "resultado": "Mostrar el nombre y el rol de la opción elegida. No cambiar hasta confirmar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Selector abierto"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "B03 · Selector abierto",
+      "texto": "Enlace de empresa · Selector abierto · Acceso personal → Empresa",
+      "resultado": "Mostrar solo organizaciones seleccionables. Marcar la elegida con tilde además del color.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Otra organización elegida"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "B03 · Otra organización elegida",
+      "texto": "Enlace de empresa · Otra organización elegida · Acceso personal → Empresa",
+      "resultado": "El selector refleja la elección. El marco sigue siendo el de origen hasta confirmar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Cambiando de perfil"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "B03 · Cambiando de perfil",
+      "texto": "Enlace de empresa · Cambiando de perfil · Acceso personal → Empresa",
+      "resultado": "Bloquear la repetición mientras se solicita la nueva sesión.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Cambio fallido"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "B03 · Cambio fallido",
+      "texto": "Enlace de empresa · Cambio fallido · Acceso personal → Empresa",
+      "resultado": "Mantener el acceso original y permitir reintentar sin mostrar el recurso privado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Destino ajeno o revocado"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "B03 · Destino ajeno o revocado",
+      "texto": "Enlace de empresa · Destino ajeno o revocado · Acceso personal → Empresa",
+      "resultado": "Si no existe una opción elegible para el enlace, mostrar el estado de página no encontrada sin nombre de destino.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Organización indicada en el enlace"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "B03 · Organización indicada en el enlace",
+      "texto": "Enlace de empresa · Organización indicada en el enlace · Acceso personal → Empresa",
+      "resultado": "Aunque haya varias membresías, solo se ofrece la organización válida solicitada.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "De empresa a otra empresa"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "B03 · De empresa a otra empresa",
+      "texto": "Enlace de empresa · De empresa a otra empresa · Acceso personal → Empresa",
+      "resultado": "El enlace pertenece a una organización habilitada distinta de la actual. Conservar el contexto anterior hasta confirmar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Sin permiso sobre el recurso"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "B03 · Sin permiso sobre el recurso",
+      "texto": "Enlace de empresa · Sin permiso sobre el recurso · Acceso personal → Empresa",
+      "resultado": "Tras el cambio de acceso, volver a autorizar la página. Una membresía vigente por sí sola no concede permiso.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Reabrir con Norte elegida"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "B03 · Reabrir con Norte elegida",
+      "texto": "Enlace de empresa · Reabrir con Norte elegida · Acceso personal → Empresa",
+      "resultado": "La tilde y el destino conservan Norte S.A. al abrir nuevamente el selector. Escape cierra sin cambiar la elección.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Confirmar Norte desde Personal"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "B03 · Confirmar Norte desde Personal",
+      "texto": "Enlace de empresa · Confirmar Norte desde Personal · Acceso personal → Empresa",
+      "resultado": "Mientras cambia la sesión, el destino sigue siendo Norte S.A. y nunca vuelve a la primera fila.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Confirmar Norte desde Grupo Delta"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "B03 · Confirmar Norte desde Grupo Delta",
+      "texto": "Enlace de empresa · Confirmar Norte desde Grupo Delta · Acceso personal → Empresa",
+      "resultado": "Mantener ambos nombres visibles al pasar entre organizaciones. El destino no hereda permisos de la anterior.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Error al entrar a Norte"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "B03 · Error al entrar a Norte",
+      "texto": "Enlace de empresa · Error al entrar a Norte · Acceso personal → Empresa",
+      "resultado": "Reintentar con la misma organización elegida. No volver a la primera opción después de un error.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B04",
+      "tweaks": {
+        "estado": "Desde la empresa"
+      },
+      "actor": "Miembro de organización",
+      "titulo": "B04 · Desde la empresa",
+      "texto": "Enlace personal · Desde la empresa · Empresa → Acceso personal",
+      "resultado": "El marco muestra la organización de origen y la acción indica que se va a Personal.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Empresa → Acceso personal"
+    },
+    {
+      "tablero": "M-V5B-B04",
+      "tweaks": {
+        "estado": "Cambiando a Personal"
+      },
+      "actor": "Miembro de organización",
+      "titulo": "B04 · Cambiando a Personal",
+      "texto": "Enlace personal · Cambiando a Personal · Empresa → Acceso personal",
+      "resultado": "Mantener el recurso oculto durante el cambio y evitar acciones repetidas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Empresa → Acceso personal"
+    },
+    {
+      "tablero": "M-V5B-B04",
+      "tweaks": {
+        "estado": "Error al cambiar"
+      },
+      "actor": "Miembro de organización",
+      "titulo": "B04 · Error al cambiar",
+      "texto": "Enlace personal · Error al cambiar · Empresa → Acceso personal",
+      "resultado": "La cuenta sigue en el perfil de empresa. Permitir reintentar desde la misma pantalla.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Empresa → Acceso personal"
+    },
+    {
+      "tablero": "M-V5B-B04",
+      "tweaks": {
+        "estado": "Sesión vencida"
+      },
+      "actor": "Miembro de organización",
+      "titulo": "B04 · Sesión vencida",
+      "texto": "Enlace personal · Sesión vencida · Empresa → Acceso personal",
+      "resultado": "Pedir identificación antes de usar el enlace. No conservar contenido privado en el aviso.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Empresa → Acceso personal"
+    },
+    {
+      "tablero": "M-V5B-B04",
+      "tweaks": {
+        "estado": "Recurso no disponible"
+      },
+      "actor": "Miembro de organización",
+      "titulo": "B04 · Recurso no disponible",
+      "texto": "Enlace personal · Recurso no disponible · Empresa → Acceso personal",
+      "resultado": "Si el recurso ya no existe o es ajeno, ofrecer volver al inicio del acceso personal.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Empresa → Acceso personal"
+    },
+    {
+      "tablero": "M-V5B-B04",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Miembro de organización",
+      "titulo": "B04 · Sin permiso",
+      "texto": "Enlace personal · Sin permiso · Empresa → Acceso personal",
+      "resultado": "Distinguir acceso válido de autorización efectiva sobre la página solicitada.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Empresa → Acceso personal"
+    },
+    {
+      "tablero": "M-V5B-B05",
+      "tweaks": {
+        "estado": "Suspendida"
+      },
+      "actor": "Cuenta con acceso afectado",
+      "titulo": "B05 · Suspendida",
+      "texto": "Organización no disponible · Suspendida · Estado de la organización",
+      "resultado": "Identificar la restricción temporal y ofrecer Personal y otra organización seleccionable.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Estado de la organización"
+    },
+    {
+      "tablero": "M-V5B-B05",
+      "tweaks": {
+        "estado": "Pendiente de aprobación"
+      },
+      "actor": "Cuenta con acceso afectado",
+      "titulo": "B05 · Pendiente de aprobación",
+      "texto": "Organización no disponible · Pendiente de aprobación · Estado de la organización",
+      "resultado": "Explicar que se avisará por correo. No habilitar acceso a la organización en revisión.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Estado de la organización"
+    },
+    {
+      "tablero": "M-V5B-B05",
+      "tweaks": {
+        "estado": "Cerrada"
+      },
+      "actor": "Cuenta con acceso afectado",
+      "titulo": "B05 · Cerrada",
+      "texto": "Organización no disponible · Cerrada · Estado de la organización",
+      "resultado": "Explicar que dejó de estar disponible. No ofrecer reactivarla ni volver a entrar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Estado de la organización"
+    },
+    {
+      "tablero": "M-V5B-B05",
+      "tweaks": {
+        "estado": "Solo acceso personal"
+      },
+      "actor": "Cuenta con acceso afectado",
+      "titulo": "B05 · Solo acceso personal",
+      "texto": "Organización no disponible · Solo acceso personal · Estado de la organización",
+      "resultado": "No listar empresas inactivas, suspendidas, cerradas o sin pertenencia vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Estado de la organización"
+    },
+    {
+      "tablero": "M-V5B-B05",
+      "tweaks": {
+        "estado": "Sin espacio personal"
+      },
+      "actor": "Cuenta con acceso afectado",
+      "titulo": "B05 · Sin espacio personal",
+      "texto": "Organización no disponible · Sin espacio personal · Estado de la organización",
+      "resultado": "Mostrar únicamente las otras organizaciones seleccionables. Una invitación no crea un perfil personal.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Estado de la organización"
+    },
+    {
+      "tablero": "M-V5B-B05",
+      "tweaks": {
+        "estado": "Sin otros perfiles"
+      },
+      "actor": "Cuenta con acceso afectado",
+      "titulo": "B05 · Sin otros perfiles",
+      "texto": "Organización no disponible · Sin otros perfiles · Estado de la organización",
+      "resultado": "Omitir el grupo vacío y conservar Salir como salida disponible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Estado de la organización"
+    },
+    {
+      "tablero": "M-V5B-B05",
+      "tweaks": {
+        "estado": "Varias alternativas"
+      },
+      "actor": "Cuenta con acceso afectado",
+      "titulo": "B05 · Varias alternativas",
+      "texto": "Organización no disponible · Varias alternativas · Estado de la organización",
+      "resultado": "Permitir distinguir perfiles por nombre, iniciales y rol. Verificar el final de la lista en teléfono.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Estado de la organización"
+    },
+    {
+      "tablero": "M-V5B-B05",
+      "tweaks": {
+        "estado": "Cambiando de perfil"
+      },
+      "actor": "Cuenta con acceso afectado",
+      "titulo": "B05 · Cambiando de perfil",
+      "texto": "Organización no disponible · Cambiando de perfil · Estado de la organización",
+      "resultado": "La transición a otro perfil no conserva datos ni acciones del bloqueado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Estado de la organización"
+    },
+    {
+      "tablero": "M-V5B-B05",
+      "tweaks": {
+        "estado": "Error de cambio"
+      },
+      "actor": "Cuenta con acceso afectado",
+      "titulo": "B05 · Error de cambio",
+      "texto": "Organización no disponible · Error de cambio · Estado de la organización",
+      "resultado": "Si falla la transición, mostrar el error de sesión con regreso al ingreso de empresa.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Estado de la organización"
+    },
+    {
+      "tablero": "M-V5B-B05",
+      "tweaks": {
+        "estado": "Cerrando sesión"
+      },
+      "actor": "Cuenta con acceso afectado",
+      "titulo": "B05 · Cerrando sesión",
+      "texto": "Organización no disponible · Cerrando sesión · Estado de la organización",
+      "resultado": "Mostrar la espera de cierre sin exponer los datos de la organización.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Estado de la organización"
+    }
+  ]
+}
