@@ -1,6 +1,6 @@
 # V6 · Inventario definitivo por tarea y acceso
 
-**18/12/2026 · Alcance de diseño.** V5 cerrada con H01–H09 incorporados. V6A, V6B y V6C aprobadas e incorporadas. El acumulado llega a 489 parejas visuales, incluida A21. V6D en revisión. [Dictamen y 30 circuitos transversales](revision-v6.md). Ninguna de estas clasificaciones autoriza implementar, conectar proveedores, acreditar un permiso ni habilitar una herramienta.
+**18/12/2026 · Alcance de diseño.** V5 cerrada con H01–H09 incorporados. V6 cerrada. A–D aprobadas e incorporadas. El acumulado llega a 491 parejas visuales, incluida A21. [Revisión integral V1–V6](revision-integral.md). [Dictamen y 30 circuitos transversales](revision-v6.md). Ninguna de estas clasificaciones autoriza implementar, conectar proveedores, acreditar un permiso ni habilitar una herramienta.
 
 [Inventario de partida](modernizacion.md) · [Cierre de V5](revision-v5.md) · [Sistema visual](V1E-Sistema/guia.md) · [Cambios de T22R](T22R-Modalidad/README.md)
 
@@ -186,7 +186,7 @@ Los ejemplos son navegables y reiniciables. El selector permite comparar respues
 | D01 | Clave y modelo | [T22R-Proveedor](T22R-Modalidad/T22R-Proveedor.dc.html) | [M-T22R-Proveedor](T22R-Modalidad/M-T22R-Proveedor.dc.html) | Decisión 318. Diferenciar clave de Plataforma y propia, costo y modelo permitido. Sin claves reales. |
 | D02 | Oferta de modelos | [T22R-Modelos](T22R-Modalidad/T22R-Modelos.dc.html) | [M-T22R-Modelos](T22R-Modalidad/M-T22R-Modelos.dc.html) | Decisión 318. Capacidades, oferta disponible, modelo retirado y alternativas. Comparar con el catálogo de V2G. |
 
-**V6D en revisión visual · 18/12/2026.** Dos tareas de escritorio y celular, con 114 situaciones por tamaño en Genérico, Nexobyte, Tower Travel y Del Sud. La decisión 318 y las referencias T22R orientan la propuesta. El diseño anticipa partes de P2. Los pilotos, nombres comerciales, capacidades, regiones, plazos de ejemplo y valores en USD no constituyen una oferta real ni un resultado de pruebas de proveedores.
+**[V6D aprobada e incorporada](V6D-IA/README.md) · 18/12/2026.** Dos tareas de escritorio y celular, con 114 situaciones por tamaño en Genérico, Nexobyte, Tower Travel y Del Sud. La decisión 318 y las referencias T22R orientan la propuesta. El diseño anticipa partes de P2. Los pilotos, nombres comerciales, capacidades, regiones, plazos de ejemplo y valores en USD no constituyen una oferta real ni un resultado de pruebas de proveedores.
 
 ### D01 · Proveedor y consumo · 59 situaciones
 

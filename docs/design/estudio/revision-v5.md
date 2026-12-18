@@ -14,7 +14,7 @@
 | [V5D](V5D-Publico/README.md) | 4 | 64 | Portada, directorio, sitio y legales |
 | **V5** | **37** | **464** | **74 lienzos y 928 pasos de base en ambos recorridos por familia** |
 
-Hasta V5D hay 442 parejas aprobadas, 884 lienzos y 9982 situaciones por tamaño. Los dos recorridos de V5E reutilizan 232 pasos cada uno y no incrementan esos totales. El inventario de origen de V5 sigue siendo de 44 fuentes.
+Hasta V5D hay 442 parejas aprobadas, 884 lienzos y 5223 situaciones por tamaño. Los dos recorridos de V5E reutilizan 232 pasos cada uno y no incrementan esos totales. El inventario de origen de V5 sigue siendo de 44 fuentes.
 
 ## Comparación inicial, anterior a los ajustes
 

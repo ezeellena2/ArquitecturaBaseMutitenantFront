@@ -1,0 +1,1376 @@
+{
+  "id": "v6d-escritorio",
+  "titulo": "V6D · Proveedores y modelos de IA · Escritorio",
+  "orden": 936,
+  "resumen": "Diseño aprobado el 18/12/2026. 2 tareas y 114 situaciones. Datos de ejemplo, sin autenticación ni envíos.",
+  "pasos": [
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Clave propia"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Clave propia",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Clave propia · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Plataforma"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Plataforma",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Plataforma · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Cambiar proveedor"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Cambiar proveedor",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Cambiar proveedor · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Sin herramientas"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Sin herramientas",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Sin herramientas · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Prueba correcta"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Prueba correcta",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Prueba correcta · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Prueba fallida"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Prueba fallida",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Prueba fallida · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Resultado incierto"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Resultado incierto",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Resultado incierto · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Guardado"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Guardado",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Guardado · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Personal"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Personal",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Personal · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Cambio de región"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Cambio de región",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Cambio de región · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Credencial revocada"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Credencial revocada",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Credencial revocada · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Cargando",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Cargando · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Error recuperable",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Error recuperable · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Sin permiso",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Sin permiso · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Límite de solicitudes",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Límite de solicitudes · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Organización no disponible",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Organización no disponible · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Módulo apagado"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Módulo apagado",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Módulo apagado · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Conflicto"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Conflicto",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Conflicto · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Sin modelo de canal"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Sin modelo de canal",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Sin modelo de canal · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Sin modelo de documentos"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Sin modelo de documentos",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Sin modelo de documentos · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Voz no disponible"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Voz no disponible",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Voz no disponible · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Elección de proveedor"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Elección de proveedor",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Elección de proveedor · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Nueva clave protegida"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Nueva clave protegida",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Nueva clave protegida · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Prueba en curso"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Prueba en curso",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Prueba en curso · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Revisión antes de guardar"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Revisión antes de guardar",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Revisión antes de guardar · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Clave propia no permitida"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Clave propia no permitida",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Clave propia no permitida · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Falta Dueño verificado"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Falta Dueño verificado",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Falta Dueño verificado · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Privacidad estricta"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Privacidad estricta",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Privacidad estricta · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Conversacional con consentimiento"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Conversacional con consentimiento",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Conversacional con consentimiento · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Destino no aprobado"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Destino no aprobado",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Destino no aprobado · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Datos insuficientes"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Datos insuficientes",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Datos insuficientes · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Consumo de diciembre"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Consumo de diciembre",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Consumo de diciembre · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Solo consumo"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Solo consumo",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Solo consumo · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Detalle por canal y motivo"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Detalle por canal y motivo",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Detalle por canal y motivo · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Saldo externo desconocido"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Saldo externo desconocido",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Saldo externo desconocido · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Conciliación pendiente"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Conciliación pendiente",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Conciliación pendiente · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Tope mensual alcanzado"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Tope mensual alcanzado",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Tope mensual alcanzado · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Cupo diario agotado"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Cupo diario agotado",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Cupo diario agotado · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Actualizar saldo"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Actualizar saldo",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Actualizar saldo · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Actualización limitada"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Actualización limitada",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Actualización limitada · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Modelo retirado"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Modelo retirado",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Modelo retirado · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Elegir esfuerzo"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Elegir esfuerzo",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Elegir esfuerzo · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Cambiar a clave de Plataforma"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Cambiar a clave de Plataforma",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Cambiar a clave de Plataforma · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Reemplazar clave"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Reemplazar clave",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Reemplazar clave · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Prepago no verificable"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Prepago no verificable",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Prepago no verificable · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Permiso retirado en curso"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Permiso retirado en curso",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Permiso retirado en curso · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Respuesta conciliada"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Respuesta conciliada",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Respuesta conciliada · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Estado sin configurar"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Estado sin configurar",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Estado sin configurar · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Modelo por finalidad"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Modelo por finalidad",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Modelo por finalidad · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Otra alternativa"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Otra alternativa",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Otra alternativa · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Piloto sin habilitar"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Piloto sin habilitar",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Piloto sin habilitar · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Uso de operadores"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Uso de operadores",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Uso de operadores · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Datos externos restringidos"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Datos externos restringidos",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Datos externos restringidos · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Voz y transcripción"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Voz y transcripción",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Voz y transcripción · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Fuente y actualización"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Fuente y actualización",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Fuente y actualización · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Consumo anterior"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Consumo anterior",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Consumo anterior · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Detalle de solo consumo"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Detalle de solo consumo",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Detalle de solo consumo · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Comprobar resultado"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Comprobar resultado",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Comprobar resultado · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D01",
+      "tweaks": {
+        "estado": "Consumo de Plataforma"
+      },
+      "actor": "Organización · Configuración del Asistente",
+      "titulo": "D01 · Consumo de Plataforma",
+      "texto": "Proveedor y consumo · Configuración › Asistente",
+      "resultado": "Consumo de Plataforma · Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Asistente"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Catálogo"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Catálogo",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Catálogo · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Editar"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Editar",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Editar · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Sin calificar"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Sin calificar",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Sin calificar · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Prueba correcta"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Prueba correcta",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Prueba correcta · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Prueba fallida"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Prueba fallida",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Prueba fallida · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Revocado"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Revocado",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Revocado · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Guardado"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Guardado",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Guardado · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Cargando",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Cargando · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Error recuperable",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Error recuperable · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Sin permiso",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Sin permiso · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Límite de solicitudes",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Límite de solicitudes · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Conflicto"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Conflicto",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Conflicto · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Por finalidad"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Por finalidad",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Por finalidad · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Nuevo modelo"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Nuevo modelo",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Nuevo modelo · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Capacidades"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Capacidades",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Capacidades · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Precios y límites"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Precios y límites",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Precios y límites · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Caché y contexto largo"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Caché y contexto largo",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Caché y contexto largo · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Validación de tarifa"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Validación de tarifa",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Validación de tarifa · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Revisión antes de publicar"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Revisión antes de publicar",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Revisión antes de publicar · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Retirar modelo"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Retirar modelo",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Retirar modelo · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Retiro registrado"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Retiro registrado",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Retiro registrado · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Comparar alternativas"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Comparar alternativas",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Comparar alternativas · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Sin resultados"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Sin resultados",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Sin resultados · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Catálogo vacío"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Catálogo vacío",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Catálogo vacío · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Probar finalidad"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Probar finalidad",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Probar finalidad · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Prueba pendiente"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Prueba pendiente",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Prueba pendiente · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Resultado incierto"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Resultado incierto",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Resultado incierto · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Calificación por canal"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Calificación por canal",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Calificación por canal · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Calificación de documentos"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Calificación de documentos",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Calificación de documentos · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Calificación de autoría"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Calificación de autoría",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Calificación de autoría · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Calificación de carga"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Calificación de carga",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Calificación de carga · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Oferta a organizaciones"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Oferta a organizaciones",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Oferta a organizaciones · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Elegir modelo predeterminado"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Elegir modelo predeterminado",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Elegir modelo predeterminado · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Modelo en uso"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Modelo en uso",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Modelo en uso · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Permiso de lectura"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Permiso de lectura",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Permiso de lectura · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Ruta intermediada"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Ruta intermediada",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Ruta intermediada · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Destino no autorizado"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Destino no autorizado",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Destino no autorizado · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Privacidad incompatible"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Privacidad incompatible",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Privacidad incompatible · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Revisión cambiada"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Revisión cambiada",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Revisión cambiada · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Prueba por voz"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Prueba por voz",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Prueba por voz · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Criterios del piloto"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Criterios del piloto",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Criterios del piloto · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Confirmar identidad"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Confirmar identidad",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Confirmar identidad · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Resultado recuperado"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Resultado recuperado",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Resultado recuperado · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Cupo de la prueba"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Cupo de la prueba",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Cupo de la prueba · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Modelo disponible"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Modelo disponible",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Modelo disponible · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "General"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · General",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "General · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Modelo sin alternativa"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Modelo sin alternativa",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Modelo sin alternativa · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Motivo del cambio"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Motivo del cambio",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Motivo del cambio · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Identificador duplicado"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Identificador duplicado",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Identificador duplicado · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "No hay capacidades"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · No hay capacidades",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "No hay capacidades · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Modelo sin revisión"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Modelo sin revisión",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Modelo sin revisión · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Uso de operadores"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Uso de operadores",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Uso de operadores · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Oferta actualizada"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Oferta actualizada",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Oferta actualizada · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Cambio de región"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Cambio de región",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Cambio de región · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    },
+    {
+      "tablero": "V6D-D02",
+      "tweaks": {
+        "estado": "Tarifa anterior"
+      },
+      "actor": "Plataforma · Configuración del Asistente",
+      "titulo": "D02 · Tarifa anterior",
+      "texto": "Catálogo de modelos · Plataforma › Asistente › Modelos",
+      "resultado": "Tarifa anterior · Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Asistente › Modelos"
+    }
+  ]
+}

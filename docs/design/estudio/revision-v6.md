@@ -1,17 +1,17 @@
 # V6 · Revisión transversal de diseño
 
-**18/12/2026.** [Inventario de V6](inventario-v6.md) · [V6A](V6A-Base/README.md) · [V6B](V6B-Bases/README.md) · [V6C](V6C-MCP/README.md) · [V6D en revisión](inventario-v6.md#v6d) · [Matriz del sistema visual](V1E-Sistema/pruebas.md).
+**18/12/2026.** [Inventario de V6](inventario-v6.md) · [V6A](V6A-Base/README.md) · [V6B](V6B-Bases/README.md) · [V6C](V6C-MCP/README.md) · [V6D aprobada](V6D-IA/README.md) · [Matriz del sistema visual](V1E-Sistema/pruebas.md).
 
 ## Dictamen
 
-La tanda C quedó incorporada al Estudio con las cuatro marcas. D conserva sus cuatro fuentes T22R en el catálogo de referencia. Sus dos parejas nuevas requieren aprobación. Con A–C se alcanzan 489 parejas aprobadas en la modernización, 978 vistas y 10.649 situaciones por tamaño. Si D se acepta sin cambios, serán 491 parejas, 982 vistas y 10.763 situaciones por tamaño. Estas cifras incluyen la comparación A21 y no miden rutas ni funciones desarrolladas.
+V6 cerrada en diseño el 18/12/2026. A–D están incorporadas al Estudio en las cuatro marcas. Las referencias T22R se conservan. La modernización alcanza 491 parejas y 982 vistas, con 6004 situaciones por tamaño. Incluye A21. El total de situaciones corrige la suma histórica de dispositivos. [Revisión integral V1–V6](revision-integral.md).
 
 | Tanda | Unidades visuales | Vistas | Situaciones por dispositivo | Estado de diseño |
 | --- | ---: | ---: | ---: | --- |
 | A | 20 tareas y A21 | 42 | 147 | Aprobada |
 | B | 12 tareas | 24 | 240 | Aprobada · SQL sujeto a K0 de KAN-477 |
 | C | 14 tareas | 28 | 280 | Aprobada · distinguir entrada técnica, salida y propuestas de P5 |
-| D | 2 tareas | 4 | 114 | En revisión · decisión 318 y propuesta de P2 |
+| D | 2 tareas | 4 | 114 | Aprobada · decisión 318 y propuesta de P2 |
 | V6 | 48 tareas y una comparación | 98 | 781 | 95 referencias originales, 49 parejas de presentación |
 
 El cotejo de manifiestos y recorridos verifica los identificadores, cada selector de estado y sus pares móviles. El control acumulado de las cuatro tandas cubre 12.496 combinaciones de situación, marca y ancho. Se conservaron las mediciones anteriores de A–C tras cotejar las revisiones publicadas. La pasada transversal montó los 209 pasos de abajo con las dos medidas y cuatro marcas. Los controles de ancho, nombre de botón y superficie de toque no sustituyen la evaluación con lector de pantalla ni la prueba de los permisos reales.
@@ -31,7 +31,7 @@ El cotejo de manifiestos y recorridos verifica los identificadores, cada selecto
 
 ## Circuitos para reproducir
 
-El número siguiente al punto indica la posición de la situación contando desde 1 en su tarea. Por ejemplo, A01.08 es la octava situación de A01. Los circuitos comparan casos independientes y a veces varios actores. El cambio de ejemplo no representa navegación autorizada entre cuentas. En el visor transversal elegí el circuito y usá Paso siguiente. En el Estudio aprobado buscá las tareas A–C por identificador.
+El número siguiente al punto indica la posición de la situación contando desde 1 en su tarea. Por ejemplo, A01.08 es la octava situación de A01. Los circuitos comparan casos independientes y a veces varios actores. El cambio de ejemplo no representa navegación autorizada entre cuentas. En el visor transversal elegí el circuito y usá Paso siguiente. En el Estudio aprobado buscá las tareas A–D por identificador.
 
 | Nº | Circuito | Situaciones | Control |
 | --- | --- | --- | --- |

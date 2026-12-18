@@ -1,0 +1,78 @@
+{
+  "v": 3,
+  "title": "V6D · Proveedores y modelos de IA · Aprobada",
+  "launch": {
+    "view": "canvas",
+    "page": "a1"
+  },
+  "pages": [
+    {
+      "id": "a1",
+      "name": "Proveedor y consumo"
+    },
+    {
+      "id": "a2",
+      "name": "Catálogo de modelos"
+    }
+  ],
+  "boards": {
+    "V6D-D01.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D01 · Proveedor y consumo · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6D-D02.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D02 · Catálogo de modelos · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "M-V6D-D01.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D01 · Proveedor y consumo · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6D-D02.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D02 · Catálogo de modelos · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    }
+  },
+  "controles": {
+    "V6D-D01": {
+      "spec": "Proveedores y modelos de IA · V6D · D01",
+      "ruta": "Configuración › Asistente",
+      "control": "Compará quién paga texto y voz. Un cambio de destino exige clave y prueba nuevas. Un resultado incierto no permite repetir el cargo.",
+      "limite": "Organización · Configuración del Asistente",
+      "revisiones": {
+        "V6D-D01": "b460289d004845bfd297d7c26f1ad196f0e912e4cf840fcb06eefac1c506e53d",
+        "M-V6D-D01": "e42b640ea51a86784d1d67eb4c7ed82479b7f6e4c2c91e8b233eabe1c7c59cdd"
+      }
+    },
+    "V6D-D02": {
+      "spec": "Proveedores y modelos de IA · V6D · D02",
+      "ruta": "Plataforma › Asistente › Modelos",
+      "control": "Compará calificación por uso, precios y revisión. Retirar un modelo bloquea usos nuevos y conserva consumos ya registrados.",
+      "limite": "Plataforma · Configuración del Asistente",
+      "revisiones": {
+        "V6D-D02": "c0b1a882d937499ca9138eb8d37e2d096387fd6e90edb9bf3220b3a5ae761126",
+        "M-V6D-D02": "add77bc6c893ad8cd6870aa9321c0d21aa78857a7ef324a240a9a7b55adfd647"
+      }
+    }
+  }
+}
