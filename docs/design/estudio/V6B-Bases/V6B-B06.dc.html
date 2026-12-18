@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B06 · Cuentas de Cloudflare · Escritorio</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head><body>
+<x-dc><helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet><div id="base6" data-view="{{vista}}" data-page="6"></div></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["12 de 50","45 de 50","50 de 50","Sin cuentas","Agregar cuenta","Llave inválida","Acciones","Rotar llave","Retiro bloqueado","Confirmar retiro","Cuenta retirada","Cuenta validada","Cuenta sin uso","Confirmar identidad"],"default":"12 de 50","section":"Escena"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic { renderVals(){return {vista:this.props.estado ?? "12 de 50"}}}
+</script>
+<script src="./escenas.js"></script></body></html>

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B03 · Probar conexión · Escritorio</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head><body>
+<x-dc><helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet><div id="base6" data-view="{{vista}}" data-page="3"></div></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Probando","Solo lectura verificada","Sin respuesta","Sin protección de Access","Permisos excesivos","Llave vencida","Visibilidad insuficiente","Certificado distinto","Prueba descartada","Ejecución habilitada en origen","Túnel de Plataforma"],"default":"Probando","section":"Escena"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic { renderVals(){return {vista:this.props.estado ?? "Probando"}}}
+</script>
+<script src="./escenas.js"></script></body></html>

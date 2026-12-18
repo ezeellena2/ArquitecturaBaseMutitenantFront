@@ -1,0 +1,2888 @@
+{
+  "id": "v6b-telefono",
+  "titulo": "V6B · Bases externas · Celular",
+  "orden": 933,
+  "resumen": "Diseño aprobado el 18/12/2026. 12 tareas y 240 situaciones. Datos de ejemplo, sin autenticación ni envíos.",
+  "pasos": [
+    {
+      "tablero": "M-V6B-B01",
+      "tweaks": {
+        "estado": "Con conexiones"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B01 · Con conexiones",
+      "texto": "Bases externas · /org/configuracion › Bases externas",
+      "resultado": "Con conexiones · Diferenciá conexión pausada, suspensión y baja. Verificá que al salir no se borre el historial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B01",
+      "tweaks": {
+        "estado": "Sin conexiones"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B01 · Sin conexiones",
+      "texto": "Bases externas · /org/configuracion › Bases externas",
+      "resultado": "Sin conexiones · Diferenciá conexión pausada, suspensión y baja. Verificá que al salir no se borre el historial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B01",
+      "tweaks": {
+        "estado": "El ⋮ de una activa"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B01 · El ⋮ de una activa",
+      "texto": "Bases externas · /org/configuracion › Bases externas",
+      "resultado": "El ⋮ de una activa · Diferenciá conexión pausada, suspensión y baja. Verificá que al salir no se borre el historial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B01",
+      "tweaks": {
+        "estado": "El ⋮ de una pausada"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B01 · El ⋮ de una pausada",
+      "texto": "Bases externas · /org/configuracion › Bases externas",
+      "resultado": "El ⋮ de una pausada · Diferenciá conexión pausada, suspensión y baja. Verificá que al salir no se borre el historial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B01",
+      "tweaks": {
+        "estado": "El ⋮ de una pendiente de instalar"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B01 · El ⋮ de una pendiente de instalar",
+      "texto": "Bases externas · /org/configuracion › Bases externas",
+      "resultado": "El ⋮ de una pendiente de instalar · Diferenciá conexión pausada, suspensión y baja. Verificá que al salir no se borre el historial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B01",
+      "tweaks": {
+        "estado": "El ⋮ de una suspendida por Plataforma"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B01 · El ⋮ de una suspendida por Plataforma",
+      "texto": "Bases externas · /org/configuracion › Bases externas",
+      "resultado": "El ⋮ de una suspendida por Plataforma · Diferenciá conexión pausada, suspensión y baja. Verificá que al salir no se borre el historial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B01",
+      "tweaks": {
+        "estado": "Pausar: confirmación"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B01 · Pausar: confirmación",
+      "texto": "Bases externas · /org/configuracion › Bases externas",
+      "resultado": "Pausar: confirmación · Diferenciá conexión pausada, suspensión y baja. Verificá que al salir no se borre el historial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B01",
+      "tweaks": {
+        "estado": "Pausada: el aviso"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B01 · Pausada: el aviso",
+      "texto": "Bases externas · /org/configuracion › Bases externas",
+      "resultado": "Pausada: el aviso · Diferenciá conexión pausada, suspensión y baja. Verificá que al salir no se borre el historial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B01",
+      "tweaks": {
+        "estado": "Dar de baja: confirmación"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B01 · Dar de baja: confirmación",
+      "texto": "Bases externas · /org/configuracion › Bases externas",
+      "resultado": "Dar de baja: confirmación · Diferenciá conexión pausada, suspensión y baja. Verificá que al salir no se borre el historial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B01",
+      "tweaks": {
+        "estado": "Borrar: confirmación"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B01 · Borrar: confirmación",
+      "texto": "Bases externas · /org/configuracion › Bases externas",
+      "resultado": "Borrar: confirmación · Diferenciá conexión pausada, suspensión y baja. Verificá que al salir no se borre el historial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B01",
+      "tweaks": {
+        "estado": "La (i) de No responde"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B01 · La (i) de No responde",
+      "texto": "Bases externas · /org/configuracion › Bases externas",
+      "resultado": "La (i) de No responde · Diferenciá conexión pausada, suspensión y baja. Verificá que al salir no se borre el historial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B01",
+      "tweaks": {
+        "estado": "La (i) de Pausada sola"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B01 · La (i) de Pausada sola",
+      "texto": "Bases externas · /org/configuracion › Bases externas",
+      "resultado": "La (i) de Pausada sola · Diferenciá conexión pausada, suspensión y baja. Verificá que al salir no se borre el historial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B01",
+      "tweaks": {
+        "estado": "La (i) de Suspendida por Plataforma"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B01 · La (i) de Suspendida por Plataforma",
+      "texto": "Bases externas · /org/configuracion › Bases externas",
+      "resultado": "La (i) de Suspendida por Plataforma · Diferenciá conexión pausada, suspensión y baja. Verificá que al salir no se borre el historial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B01",
+      "tweaks": {
+        "estado": "La (i) de Llave vencida"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B01 · La (i) de Llave vencida",
+      "texto": "Bases externas · /org/configuracion › Bases externas",
+      "resultado": "La (i) de Llave vencida · Diferenciá conexión pausada, suspensión y baja. Verificá que al salir no se borre el historial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B01",
+      "tweaks": {
+        "estado": "Configuración"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B01 · Configuración",
+      "texto": "Bases externas · /org/configuracion › Bases externas",
+      "resultado": "Configuración · Diferenciá conexión pausada, suspensión y baja. Verificá que al salir no se borre el historial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B01",
+      "tweaks": {
+        "estado": "Baja registrada"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B01 · Baja registrada",
+      "texto": "Bases externas · /org/configuracion › Bases externas",
+      "resultado": "Baja registrada · Diferenciá conexión pausada, suspensión y baja. Verificá que al salir no se borre el historial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B01",
+      "tweaks": {
+        "estado": "Borrador eliminado"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B01 · Borrador eliminado",
+      "texto": "Bases externas · /org/configuracion › Bases externas",
+      "resultado": "Borrador eliminado · Diferenciá conexión pausada, suspensión y baja. Verificá que al salir no se borre el historial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Elegir túnel"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Elegir túnel",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Elegir túnel · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Servicio desactivado"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Servicio desactivado",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Servicio desactivado · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Elegir alcance"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Elegir alcance",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Elegir alcance · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Requisitos del túnel propio"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Requisitos del túnel propio",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Requisitos del túnel propio · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Datos de conexión"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Datos de conexión",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Datos de conexión · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Faltan datos"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Faltan datos",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Faltan datos · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Guardando"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Guardando",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Guardando · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Crear con Plataforma"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Crear con Plataforma",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Crear con Plataforma · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Creando"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Creando",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Creando · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Error de alta"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Error de alta",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Error de alta · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Instalación única"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Instalación única",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Instalación única · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Servicio ya instalado"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Servicio ya instalado",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Servicio ya instalado · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Instalación pendiente"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Instalación pendiente",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Instalación pendiente · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Renovar instalación"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Renovar instalación",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Renovar instalación · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Editar conexión"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Editar conexión",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Editar conexión · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Reemplazar llave"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Reemplazar llave",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Reemplazar llave · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Alcance general"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Alcance general",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Alcance general · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Instalación confirmada"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Instalación confirmada",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Instalación confirmada · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Reemplazar acceso SQL"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Reemplazar acceso SQL",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Reemplazar acceso SQL · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Propio · general"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Propio · general",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Propio · general · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Plataforma · general"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Plataforma · general",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Plataforma · general · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Instalación general"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Instalación general",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Instalación general · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B02",
+      "tweaks": {
+        "estado": "Instalación general confirmada"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B02 · Instalación general confirmada",
+      "texto": "Conectar SQL Server · /org/configuracion › Bases externas › Conexión",
+      "resultado": "Instalación general confirmada · Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Conexión"
+    },
+    {
+      "tablero": "M-V6B-B03",
+      "tweaks": {
+        "estado": "Probando"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B03 · Probando",
+      "texto": "Probar conexión · /org/configuracion › Bases externas › Prueba",
+      "resultado": "Probando · Revisá identidad, protección de red y privilegios efectivos. La sonda no trae registros comerciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Prueba"
+    },
+    {
+      "tablero": "M-V6B-B03",
+      "tweaks": {
+        "estado": "Solo lectura verificada"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B03 · Solo lectura verificada",
+      "texto": "Probar conexión · /org/configuracion › Bases externas › Prueba",
+      "resultado": "Solo lectura verificada · Revisá identidad, protección de red y privilegios efectivos. La sonda no trae registros comerciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Prueba"
+    },
+    {
+      "tablero": "M-V6B-B03",
+      "tweaks": {
+        "estado": "Sin respuesta"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B03 · Sin respuesta",
+      "texto": "Probar conexión · /org/configuracion › Bases externas › Prueba",
+      "resultado": "Sin respuesta · Revisá identidad, protección de red y privilegios efectivos. La sonda no trae registros comerciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Prueba"
+    },
+    {
+      "tablero": "M-V6B-B03",
+      "tweaks": {
+        "estado": "Sin protección de Access"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B03 · Sin protección de Access",
+      "texto": "Probar conexión · /org/configuracion › Bases externas › Prueba",
+      "resultado": "Sin protección de Access · Revisá identidad, protección de red y privilegios efectivos. La sonda no trae registros comerciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Prueba"
+    },
+    {
+      "tablero": "M-V6B-B03",
+      "tweaks": {
+        "estado": "Permisos excesivos"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B03 · Permisos excesivos",
+      "texto": "Probar conexión · /org/configuracion › Bases externas › Prueba",
+      "resultado": "Permisos excesivos · Revisá identidad, protección de red y privilegios efectivos. La sonda no trae registros comerciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Prueba"
+    },
+    {
+      "tablero": "M-V6B-B03",
+      "tweaks": {
+        "estado": "Llave vencida"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B03 · Llave vencida",
+      "texto": "Probar conexión · /org/configuracion › Bases externas › Prueba",
+      "resultado": "Llave vencida · Revisá identidad, protección de red y privilegios efectivos. La sonda no trae registros comerciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Prueba"
+    },
+    {
+      "tablero": "M-V6B-B03",
+      "tweaks": {
+        "estado": "Visibilidad insuficiente"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B03 · Visibilidad insuficiente",
+      "texto": "Probar conexión · /org/configuracion › Bases externas › Prueba",
+      "resultado": "Visibilidad insuficiente · Revisá identidad, protección de red y privilegios efectivos. La sonda no trae registros comerciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Prueba"
+    },
+    {
+      "tablero": "M-V6B-B03",
+      "tweaks": {
+        "estado": "Certificado distinto"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B03 · Certificado distinto",
+      "texto": "Probar conexión · /org/configuracion › Bases externas › Prueba",
+      "resultado": "Certificado distinto · Revisá identidad, protección de red y privilegios efectivos. La sonda no trae registros comerciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Prueba"
+    },
+    {
+      "tablero": "M-V6B-B03",
+      "tweaks": {
+        "estado": "Prueba descartada"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B03 · Prueba descartada",
+      "texto": "Probar conexión · /org/configuracion › Bases externas › Prueba",
+      "resultado": "Prueba descartada · Revisá identidad, protección de red y privilegios efectivos. La sonda no trae registros comerciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Prueba"
+    },
+    {
+      "tablero": "M-V6B-B03",
+      "tweaks": {
+        "estado": "Ejecución habilitada en origen"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B03 · Ejecución habilitada en origen",
+      "texto": "Probar conexión · /org/configuracion › Bases externas › Prueba",
+      "resultado": "Ejecución habilitada en origen · Revisá identidad, protección de red y privilegios efectivos. La sonda no trae registros comerciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Prueba"
+    },
+    {
+      "tablero": "M-V6B-B03",
+      "tweaks": {
+        "estado": "Túnel de Plataforma"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B03 · Túnel de Plataforma",
+      "texto": "Probar conexión · /org/configuracion › Bases externas › Prueba",
+      "resultado": "Túnel de Plataforma · Revisá identidad, protección de red y privilegios efectivos. La sonda no trae registros comerciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Prueba"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Bases externas"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Bases externas",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Bases externas · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Acciones de conexión"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Acciones de conexión",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Acciones de conexión · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Habilitar túnel"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Habilitar túnel",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Habilitar túnel · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Agregar a pedido"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Agregar a pedido",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Agregar a pedido · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Suspender"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Suspender",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Suspender · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Reactivar"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Reactivar",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Reactivar · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Baja a pedido"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Baja a pedido",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Baja a pedido · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Sin capacidad"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Sin capacidad",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Sin capacidad · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Acciones de consulta"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Acciones de consulta",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Acciones de consulta · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Retirar consulta"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Retirar consulta",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Retirar consulta · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Consultas"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Consultas",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Consultas · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Historial"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Historial",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Historial · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Módulos"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Módulos",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Módulos · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Asistente"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Asistente",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Asistente · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Dueños"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Dueños",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Dueños · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Sin dueño"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Sin dueño",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Sin dueño · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Dueño suspendido"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Dueño suspendido",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Dueño suspendido · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Alta fallida"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Alta fallida",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Alta fallida · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "En aprobación"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · En aprobación",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "En aprobación · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Suspendida"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Suspendida",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Suspendida · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Cerrada"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Cerrada",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Cerrada · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Identidad reciente"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Identidad reciente",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Identidad reciente · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Suspensión registrada"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Suspensión registrada",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Suspensión registrada · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Dominio"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Dominio",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Dominio · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Página pública"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Página pública",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Página pública · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Sin autorización"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Sin autorización",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Sin autorización · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Confirmar habilitación"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Confirmar habilitación",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Confirmar habilitación · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Confirmar alta a pedido"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Confirmar alta a pedido",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Confirmar alta a pedido · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Confirmar reactivación"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Confirmar reactivación",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Confirmar reactivación · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Confirmar baja"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Confirmar baja",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Confirmar baja · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Túnel habilitado"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Túnel habilitado",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Túnel habilitado · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Alta iniciada"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Alta iniciada",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Alta iniciada · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Pendiente de verificar"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Pendiente de verificar",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Pendiente de verificar · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B04",
+      "tweaks": {
+        "estado": "Baja registrada"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B04 · Baja registrada",
+      "texto": "Ficha de organización · Organizaciones › Grupo Delta › Bases externas",
+      "resultado": "Baja registrada · Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B05",
+      "tweaks": {
+        "estado": "Revisada"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B05 · Revisada",
+      "texto": "Revisar una lectura · Organizaciones › Grupo Delta › Consultas",
+      "resultado": "Revisada · Revisá la definición y los destinos autorizados. El constructor reemplaza al editor histórico. No se muestran filas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Consultas"
+    },
+    {
+      "tablero": "M-V6B-B05",
+      "tweaks": {
+        "estado": "Sin definición"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B05 · Sin definición",
+      "texto": "Revisar una lectura · Organizaciones › Grupo Delta › Consultas",
+      "resultado": "Sin definición · Revisá la definición y los destinos autorizados. El constructor reemplaza al editor histórico. No se muestran filas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Consultas"
+    },
+    {
+      "tablero": "M-V6B-B05",
+      "tweaks": {
+        "estado": "Operación rechazada"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B05 · Operación rechazada",
+      "texto": "Revisar una lectura · Organizaciones › Grupo Delta › Consultas",
+      "resultado": "Operación rechazada · Revisá la definición y los destinos autorizados. El constructor reemplaza al editor histórico. No se muestran filas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Consultas"
+    },
+    {
+      "tablero": "M-V6B-B05",
+      "tweaks": {
+        "estado": "Destinos"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B05 · Destinos",
+      "texto": "Revisar una lectura · Organizaciones › Grupo Delta › Consultas",
+      "resultado": "Destinos · Revisá la definición y los destinos autorizados. El constructor reemplaza al editor histórico. No se muestran filas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Consultas"
+    },
+    {
+      "tablero": "M-V6B-B05",
+      "tweaks": {
+        "estado": "Parámetro tipado"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B05 · Parámetro tipado",
+      "texto": "Revisar una lectura · Organizaciones › Grupo Delta › Consultas",
+      "resultado": "Parámetro tipado · Revisá la definición y los destinos autorizados. El constructor reemplaza al editor histórico. No se muestran filas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Consultas"
+    },
+    {
+      "tablero": "M-V6B-B05",
+      "tweaks": {
+        "estado": "Motivo de la revisión"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B05 · Motivo de la revisión",
+      "texto": "Revisar una lectura · Organizaciones › Grupo Delta › Consultas",
+      "resultado": "Motivo de la revisión · Revisá la definición y los destinos autorizados. El constructor reemplaza al editor histórico. No se muestran filas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Consultas"
+    },
+    {
+      "tablero": "M-V6B-B05",
+      "tweaks": {
+        "estado": "Cambió la definición"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B05 · Cambió la definición",
+      "texto": "Revisar una lectura · Organizaciones › Grupo Delta › Consultas",
+      "resultado": "Cambió la definición · Revisá la definición y los destinos autorizados. El constructor reemplaza al editor histórico. No se muestran filas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Consultas"
+    },
+    {
+      "tablero": "M-V6B-B05",
+      "tweaks": {
+        "estado": "Retirar con motivo"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B05 · Retirar con motivo",
+      "texto": "Revisar una lectura · Organizaciones › Grupo Delta › Consultas",
+      "resultado": "Retirar con motivo · Revisá la definición y los destinos autorizados. El constructor reemplaza al editor histórico. No se muestran filas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Consultas"
+    },
+    {
+      "tablero": "M-V6B-B05",
+      "tweaks": {
+        "estado": "Detalle"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B05 · Detalle",
+      "texto": "Revisar una lectura · Organizaciones › Grupo Delta › Consultas",
+      "resultado": "Detalle · Revisá la definición y los destinos autorizados. El constructor reemplaza al editor histórico. No se muestran filas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Consultas"
+    },
+    {
+      "tablero": "M-V6B-B05",
+      "tweaks": {
+        "estado": "Retirada"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B05 · Retirada",
+      "texto": "Revisar una lectura · Organizaciones › Grupo Delta › Consultas",
+      "resultado": "Retirada · Revisá la definición y los destinos autorizados. El constructor reemplaza al editor histórico. No se muestran filas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Consultas"
+    },
+    {
+      "tablero": "M-V6B-B05",
+      "tweaks": {
+        "estado": "Revisión registrada"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B05 · Revisión registrada",
+      "texto": "Revisar una lectura · Organizaciones › Grupo Delta › Consultas",
+      "resultado": "Revisión registrada · Revisá la definición y los destinos autorizados. El constructor reemplaza al editor histórico. No se muestran filas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Consultas"
+    },
+    {
+      "tablero": "M-V6B-B05",
+      "tweaks": {
+        "estado": "Confirmar identidad"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B05 · Confirmar identidad",
+      "texto": "Revisar una lectura · Organizaciones › Grupo Delta › Consultas",
+      "resultado": "Confirmar identidad · Revisá la definición y los destinos autorizados. El constructor reemplaza al editor histórico. No se muestran filas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Consultas"
+    },
+    {
+      "tablero": "M-V6B-B05",
+      "tweaks": {
+        "estado": "Confirmar retiro"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B05 · Confirmar retiro",
+      "texto": "Revisar una lectura · Organizaciones › Grupo Delta › Consultas",
+      "resultado": "Confirmar retiro · Revisá la definición y los destinos autorizados. El constructor reemplaza al editor histórico. No se muestran filas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Consultas"
+    },
+    {
+      "tablero": "M-V6B-B06",
+      "tweaks": {
+        "estado": "12 de 50"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B06 · 12 de 50",
+      "texto": "Cuentas de Cloudflare · Configuración de Plataforma › Bases externas",
+      "resultado": "12 de 50 · Contrastá capacidad disponible, advertencia y cupo agotado. Rotá sin mostrar secretos y protegé las conexiones activas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración de Plataforma › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B06",
+      "tweaks": {
+        "estado": "45 de 50"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B06 · 45 de 50",
+      "texto": "Cuentas de Cloudflare · Configuración de Plataforma › Bases externas",
+      "resultado": "45 de 50 · Contrastá capacidad disponible, advertencia y cupo agotado. Rotá sin mostrar secretos y protegé las conexiones activas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración de Plataforma › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B06",
+      "tweaks": {
+        "estado": "50 de 50"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B06 · 50 de 50",
+      "texto": "Cuentas de Cloudflare · Configuración de Plataforma › Bases externas",
+      "resultado": "50 de 50 · Contrastá capacidad disponible, advertencia y cupo agotado. Rotá sin mostrar secretos y protegé las conexiones activas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración de Plataforma › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B06",
+      "tweaks": {
+        "estado": "Sin cuentas"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B06 · Sin cuentas",
+      "texto": "Cuentas de Cloudflare · Configuración de Plataforma › Bases externas",
+      "resultado": "Sin cuentas · Contrastá capacidad disponible, advertencia y cupo agotado. Rotá sin mostrar secretos y protegé las conexiones activas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración de Plataforma › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B06",
+      "tweaks": {
+        "estado": "Agregar cuenta"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B06 · Agregar cuenta",
+      "texto": "Cuentas de Cloudflare · Configuración de Plataforma › Bases externas",
+      "resultado": "Agregar cuenta · Contrastá capacidad disponible, advertencia y cupo agotado. Rotá sin mostrar secretos y protegé las conexiones activas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración de Plataforma › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B06",
+      "tweaks": {
+        "estado": "Llave inválida"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B06 · Llave inválida",
+      "texto": "Cuentas de Cloudflare · Configuración de Plataforma › Bases externas",
+      "resultado": "Llave inválida · Contrastá capacidad disponible, advertencia y cupo agotado. Rotá sin mostrar secretos y protegé las conexiones activas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración de Plataforma › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B06",
+      "tweaks": {
+        "estado": "Acciones"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B06 · Acciones",
+      "texto": "Cuentas de Cloudflare · Configuración de Plataforma › Bases externas",
+      "resultado": "Acciones · Contrastá capacidad disponible, advertencia y cupo agotado. Rotá sin mostrar secretos y protegé las conexiones activas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración de Plataforma › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B06",
+      "tweaks": {
+        "estado": "Rotar llave"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B06 · Rotar llave",
+      "texto": "Cuentas de Cloudflare · Configuración de Plataforma › Bases externas",
+      "resultado": "Rotar llave · Contrastá capacidad disponible, advertencia y cupo agotado. Rotá sin mostrar secretos y protegé las conexiones activas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración de Plataforma › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B06",
+      "tweaks": {
+        "estado": "Retiro bloqueado"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B06 · Retiro bloqueado",
+      "texto": "Cuentas de Cloudflare · Configuración de Plataforma › Bases externas",
+      "resultado": "Retiro bloqueado · Contrastá capacidad disponible, advertencia y cupo agotado. Rotá sin mostrar secretos y protegé las conexiones activas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración de Plataforma › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B06",
+      "tweaks": {
+        "estado": "Confirmar retiro"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B06 · Confirmar retiro",
+      "texto": "Cuentas de Cloudflare · Configuración de Plataforma › Bases externas",
+      "resultado": "Confirmar retiro · Contrastá capacidad disponible, advertencia y cupo agotado. Rotá sin mostrar secretos y protegé las conexiones activas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración de Plataforma › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B06",
+      "tweaks": {
+        "estado": "Cuenta retirada"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B06 · Cuenta retirada",
+      "texto": "Cuentas de Cloudflare · Configuración de Plataforma › Bases externas",
+      "resultado": "Cuenta retirada · Contrastá capacidad disponible, advertencia y cupo agotado. Rotá sin mostrar secretos y protegé las conexiones activas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración de Plataforma › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B06",
+      "tweaks": {
+        "estado": "Cuenta validada"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B06 · Cuenta validada",
+      "texto": "Cuentas de Cloudflare · Configuración de Plataforma › Bases externas",
+      "resultado": "Cuenta validada · Contrastá capacidad disponible, advertencia y cupo agotado. Rotá sin mostrar secretos y protegé las conexiones activas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración de Plataforma › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B06",
+      "tweaks": {
+        "estado": "Cuenta sin uso"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B06 · Cuenta sin uso",
+      "texto": "Cuentas de Cloudflare · Configuración de Plataforma › Bases externas",
+      "resultado": "Cuenta sin uso · Contrastá capacidad disponible, advertencia y cupo agotado. Rotá sin mostrar secretos y protegé las conexiones activas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración de Plataforma › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B06",
+      "tweaks": {
+        "estado": "Confirmar identidad"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B06 · Confirmar identidad",
+      "texto": "Cuentas de Cloudflare · Configuración de Plataforma › Bases externas",
+      "resultado": "Confirmar identidad · Contrastá capacidad disponible, advertencia y cupo agotado. Rotá sin mostrar secretos y protegé las conexiones activas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración de Plataforma › Bases externas"
+    },
+    {
+      "tablero": "M-V6B-B07",
+      "tweaks": {
+        "estado": "Sistemas"
+      },
+      "actor": "Organización · roles",
+      "titulo": "B07 · Sistemas",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Sistemas · Administrar una conexión requiere acceso efectivo a su empresa. El permiso de gestión no habilita la lectura de negocio.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "M-V6B-B07",
+      "tweaks": {
+        "estado": "Solo lectura"
+      },
+      "actor": "Organización · roles",
+      "titulo": "B07 · Solo lectura",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Solo lectura · Administrar una conexión requiere acceso efectivo a su empresa. El permiso de gestión no habilita la lectura de negocio.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "M-V6B-B07",
+      "tweaks": {
+        "estado": "Recursos humanos"
+      },
+      "actor": "Organización · roles",
+      "titulo": "B07 · Recursos humanos",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Recursos humanos · Administrar una conexión requiere acceso efectivo a su empresa. El permiso de gestión no habilita la lectura de negocio.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "M-V6B-B07",
+      "tweaks": {
+        "estado": "Crear rol"
+      },
+      "actor": "Organización · roles",
+      "titulo": "B07 · Crear rol",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Crear rol · Administrar una conexión requiere acceso efectivo a su empresa. El permiso de gestión no habilita la lectura de negocio.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "M-V6B-B07",
+      "tweaks": {
+        "estado": "Dueño"
+      },
+      "actor": "Organización · roles",
+      "titulo": "B07 · Dueño",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Dueño · Administrar una conexión requiere acceso efectivo a su empresa. El permiso de gestión no habilita la lectura de negocio.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "M-V6B-B07",
+      "tweaks": {
+        "estado": "Demasiados pedidos"
+      },
+      "actor": "Organización · roles",
+      "titulo": "B07 · Demasiados pedidos",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Demasiados pedidos · Administrar una conexión requiere acceso efectivo a su empresa. El permiso de gestión no habilita la lectura de negocio.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "M-V6B-B07",
+      "tweaks": {
+        "estado": "Alcance de Usuarios"
+      },
+      "actor": "Organización · roles",
+      "titulo": "B07 · Alcance de Usuarios",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Alcance de Usuarios · Administrar una conexión requiere acceso efectivo a su empresa. El permiso de gestión no habilita la lectura de negocio.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "M-V6B-B07",
+      "tweaks": {
+        "estado": "Cambios guardados"
+      },
+      "actor": "Organización · roles",
+      "titulo": "B07 · Cambios guardados",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Cambios guardados · Administrar una conexión requiere acceso efectivo a su empresa. El permiso de gestión no habilita la lectura de negocio.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "M-V6B-B07",
+      "tweaks": {
+        "estado": "Sin capacidad de otorgar"
+      },
+      "actor": "Organización · roles",
+      "titulo": "B07 · Sin capacidad de otorgar",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Sin capacidad de otorgar · Administrar una conexión requiere acceso efectivo a su empresa. El permiso de gestión no habilita la lectura de negocio.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "M-V6B-B07",
+      "tweaks": {
+        "estado": "Conflicto de versión"
+      },
+      "actor": "Organización · roles",
+      "titulo": "B07 · Conflicto de versión",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Conflicto de versión · Administrar una conexión requiere acceso efectivo a su empresa. El permiso de gestión no habilita la lectura de negocio.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Persona"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Persona",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Persona · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Operador"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Operador",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Operador · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Acciones"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Acciones",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Acciones · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Cambiar permisos"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Cambiar permisos",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Cambiar permisos · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Quitar operador"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Quitar operador",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Quitar operador · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Restablecer autenticador"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Restablecer autenticador",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Restablecer autenticador · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Confirmar identidad"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Confirmar identidad",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Confirmar identidad · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Código incorrecto"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Código incorrecto",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Código incorrecto · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Usar recuperación"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Usar recuperación",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Usar recuperación · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Recuperación incorrecta"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Recuperación incorrecta",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Recuperación incorrecta · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Demasiados intentos"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Demasiados intentos",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Demasiados intentos · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Cancelar confirmación"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Cancelar confirmación",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Cancelar confirmación · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Invitación pendiente"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Invitación pendiente",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Invitación pendiente · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Invitación vencida"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Invitación vencida",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Invitación vencida · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Suspendida"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Suspendida",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Suspendida · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Requiere recuperación"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Requiere recuperación",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Requiere recuperación · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Por borrar"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Por borrar",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Por borrar · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Baja iniciada"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Baja iniciada",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Baja iniciada · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Borrada"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Borrada",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Borrada · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Historial"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Historial",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Historial · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Métodos de ingreso"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Métodos de ingreso",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Métodos de ingreso · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Organizaciones"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Organizaciones",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Organizaciones · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Cambio registrado"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Cambio registrado",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Cambio registrado · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Confirmar retiro"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Confirmar retiro",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Confirmar retiro · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Confirmar restablecimiento"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Confirmar restablecimiento",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Confirmar restablecimiento · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Operador retirado"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Operador retirado",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Operador retirado · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B08",
+      "tweaks": {
+        "estado": "Restablecimiento registrado"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B08 · Restablecimiento registrado",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas › Permisos individuales",
+      "resultado": "Restablecimiento registrado · Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas › Permisos individuales"
+    },
+    {
+      "tablero": "M-V6B-B09",
+      "tweaks": {
+        "estado": "Conexiones"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B09 · Conexiones",
+      "texto": "Alcance de conexiones · /org/configuracion › Bases externas › Acceso",
+      "resultado": "Conexiones · Contrastá acceso general y restringido. Retirar una empresa suspende la conexión y su copia. Nunca la vuelve general.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Acceso"
+    },
+    {
+      "tablero": "M-V6B-B09",
+      "tweaks": {
+        "estado": "Solo Norte"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B09 · Solo Norte",
+      "texto": "Alcance de conexiones · /org/configuracion › Bases externas › Acceso",
+      "resultado": "Solo Norte · Contrastá acceso general y restringido. Retirar una empresa suspende la conexión y su copia. Nunca la vuelve general.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Acceso"
+    },
+    {
+      "tablero": "M-V6B-B09",
+      "tweaks": {
+        "estado": "Empresa retirada"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B09 · Empresa retirada",
+      "texto": "Alcance de conexiones · /org/configuracion › Bases externas › Acceso",
+      "resultado": "Empresa retirada · Contrastá acceso general y restringido. Retirar una empresa suspende la conexión y su copia. Nunca la vuelve general.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Acceso"
+    },
+    {
+      "tablero": "M-V6B-B09",
+      "tweaks": {
+        "estado": "Sin conexiones"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B09 · Sin conexiones",
+      "texto": "Alcance de conexiones · /org/configuracion › Bases externas › Acceso",
+      "resultado": "Sin conexiones · Contrastá acceso general y restringido. Retirar una empresa suspende la conexión y su copia. Nunca la vuelve general.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Acceso"
+    },
+    {
+      "tablero": "M-V6B-B09",
+      "tweaks": {
+        "estado": "Sin resultados"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B09 · Sin resultados",
+      "texto": "Alcance de conexiones · /org/configuracion › Bases externas › Acceso",
+      "resultado": "Sin resultados · Contrastá acceso general y restringido. Retirar una empresa suspende la conexión y su copia. Nunca la vuelve general.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Acceso"
+    },
+    {
+      "tablero": "M-V6B-B09",
+      "tweaks": {
+        "estado": "Datos largos"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B09 · Datos largos",
+      "texto": "Alcance de conexiones · /org/configuracion › Bases externas › Acceso",
+      "resultado": "Datos largos · Contrastá acceso general y restringido. Retirar una empresa suspende la conexión y su copia. Nunca la vuelve general.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Acceso"
+    },
+    {
+      "tablero": "M-V6B-B09",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B09 · Cargando",
+      "texto": "Alcance de conexiones · /org/configuracion › Bases externas › Acceso",
+      "resultado": "Cargando · Contrastá acceso general y restringido. Retirar una empresa suspende la conexión y su copia. Nunca la vuelve general.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Acceso"
+    },
+    {
+      "tablero": "M-V6B-B09",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B09 · Error recuperable",
+      "texto": "Alcance de conexiones · /org/configuracion › Bases externas › Acceso",
+      "resultado": "Error recuperable · Contrastá acceso general y restringido. Retirar una empresa suspende la conexión y su copia. Nunca la vuelve general.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Acceso"
+    },
+    {
+      "tablero": "M-V6B-B09",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B09 · Sin permiso",
+      "texto": "Alcance de conexiones · /org/configuracion › Bases externas › Acceso",
+      "resultado": "Sin permiso · Contrastá acceso general y restringido. Retirar una empresa suspende la conexión y su copia. Nunca la vuelve general.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Acceso"
+    },
+    {
+      "tablero": "M-V6B-B09",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B09 · Límite de solicitudes",
+      "texto": "Alcance de conexiones · /org/configuracion › Bases externas › Acceso",
+      "resultado": "Límite de solicitudes · Contrastá acceso general y restringido. Retirar una empresa suspende la conexión y su copia. Nunca la vuelve general.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Acceso"
+    },
+    {
+      "tablero": "M-V6B-B09",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B09 · Organización no disponible",
+      "texto": "Alcance de conexiones · /org/configuracion › Bases externas › Acceso",
+      "resultado": "Organización no disponible · Contrastá acceso general y restringido. Retirar una empresa suspende la conexión y su copia. Nunca la vuelve general.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Acceso"
+    },
+    {
+      "tablero": "M-V6B-B09",
+      "tweaks": {
+        "estado": "Módulo apagado"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B09 · Módulo apagado",
+      "texto": "Alcance de conexiones · /org/configuracion › Bases externas › Acceso",
+      "resultado": "Módulo apagado · Contrastá acceso general y restringido. Retirar una empresa suspende la conexión y su copia. Nunca la vuelve general.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Acceso"
+    },
+    {
+      "tablero": "M-V6B-B09",
+      "tweaks": {
+        "estado": "Solo Sur"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B09 · Solo Sur",
+      "texto": "Alcance de conexiones · /org/configuracion › Bases externas › Acceso",
+      "resultado": "Solo Sur · Contrastá acceso general y restringido. Retirar una empresa suspende la conexión y su copia. Nunca la vuelve general.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Acceso"
+    },
+    {
+      "tablero": "M-V6B-B09",
+      "tweaks": {
+        "estado": "Detalle general"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B09 · Detalle general",
+      "texto": "Alcance de conexiones · /org/configuracion › Bases externas › Acceso",
+      "resultado": "Detalle general · Contrastá acceso general y restringido. Retirar una empresa suspende la conexión y su copia. Nunca la vuelve general.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Acceso"
+    },
+    {
+      "tablero": "M-V6B-B09",
+      "tweaks": {
+        "estado": "Detalle de Norte"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B09 · Detalle de Norte",
+      "texto": "Alcance de conexiones · /org/configuracion › Bases externas › Acceso",
+      "resultado": "Detalle de Norte · Contrastá acceso general y restringido. Retirar una empresa suspende la conexión y su copia. Nunca la vuelve general.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Acceso"
+    },
+    {
+      "tablero": "M-V6B-B09",
+      "tweaks": {
+        "estado": "Detalle de Sur"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B09 · Detalle de Sur",
+      "texto": "Alcance de conexiones · /org/configuracion › Bases externas › Acceso",
+      "resultado": "Detalle de Sur · Contrastá acceso general y restringido. Retirar una empresa suspende la conexión y su copia. Nunca la vuelve general.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Acceso"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Una empresa"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Una empresa",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Una empresa · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Toda la organización"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Toda la organización",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Toda la organización · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Túnel de la plataforma"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Túnel de la plataforma",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Túnel de la plataforma · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Cambio de alcance"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Cambio de alcance",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Cambio de alcance · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Verificar identidad"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Verificar identidad",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Verificar identidad · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Verificada"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Verificada",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Verificada · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Empresa retirada"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Empresa retirada",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Empresa retirada · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Resultado anterior"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Resultado anterior",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Resultado anterior · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Guardada"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Guardada",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Guardada · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Cargando",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Cargando · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Error recuperable",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Error recuperable · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Sin permiso",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Sin permiso · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Límite de solicitudes",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Límite de solicitudes · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Organización no disponible",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Organización no disponible · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Módulo apagado"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Módulo apagado",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Módulo apagado · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Conflicto"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Conflicto",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Conflicto · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Certificado distinto"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Certificado distinto",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Certificado distinto · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Identidad aprobada"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Identidad aprobada",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Identidad aprobada · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Destino no autorizado"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Destino no autorizado",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Destino no autorizado · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Falta certificado"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Falta certificado",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Falta certificado · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Certificado cargado"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Certificado cargado",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Certificado cargado · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Destino modificado"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Destino modificado",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Destino modificado · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Huella sin confirmar"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Huella sin confirmar",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Huella sin confirmar · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Toda la organización · Plataforma"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Toda la organización · Plataforma",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Toda la organización · Plataforma · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Identidad general aprobada"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Identidad general aprobada",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Identidad general aprobada · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "General verificada"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · General verificada",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "General verificada · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "General guardada"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · General guardada",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "General guardada · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Identidad de Plataforma aprobada"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Identidad de Plataforma aprobada",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Identidad de Plataforma aprobada · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Plataforma verificada"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Plataforma verificada",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Plataforma verificada · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Plataforma guardada"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Plataforma guardada",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Plataforma guardada · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Identidad general de Plataforma aprobada"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Identidad general de Plataforma aprobada",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Identidad general de Plataforma aprobada · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "General de Plataforma verificada"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · General de Plataforma verificada",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "General de Plataforma verificada · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "General de Plataforma guardada"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · General de Plataforma guardada",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "General de Plataforma guardada · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B10",
+      "tweaks": {
+        "estado": "Cambio de alcance administrado"
+      },
+      "actor": "Organización · gestión",
+      "titulo": "B10 · Cambio de alcance administrado",
+      "texto": "Identidad del servidor · /org/configuracion › Bases externas › Verificación",
+      "resultado": "Cambio de alcance administrado · Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Verificación"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Definición"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Definición",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Definición · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Columnas"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Columnas",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Columnas · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Filtros"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Filtros",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Filtros · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Revisión"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Revisión",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Revisión · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Aprobada"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Aprobada",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Aprobada · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Esquema modificado"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Esquema modificado",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Esquema modificado · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Campo no permitido"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Campo no permitido",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Campo no permitido · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Filtro inválido"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Filtro inválido",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Filtro inválido · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Sin acceso a la empresa"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Sin acceso a la empresa",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Sin acceso a la empresa · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Sin objetos"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Sin objetos",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Sin objetos · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Cargando",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Cargando · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Conflicto"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Conflicto",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Conflicto · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Sin permiso",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Sin permiso · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Error recuperable",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Error recuperable · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Límite de solicitudes",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Límite de solicitudes · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Organización no disponible",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Organización no disponible · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Módulo apagado"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Módulo apagado",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Módulo apagado · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Destinos"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Destinos",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Destinos · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Revocación en curso"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Revocación en curso",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Revocación en curso · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Límite de filas"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Límite de filas",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Límite de filas · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Objeto no habilitado"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Objeto no habilitado",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Objeto no habilitado · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Revisión sustituida"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Revisión sustituida",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Revisión sustituida · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Destino sin permiso"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Destino sin permiso",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Destino sin permiso · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B11",
+      "tweaks": {
+        "estado": "Filtro obligatorio ausente"
+      },
+      "actor": "Organización · definición autorizada",
+      "titulo": "B11 · Filtro obligatorio ausente",
+      "texto": "Constructor de lecturas · /org/configuracion › Bases externas › Lecturas",
+      "resultado": "Filtro obligatorio ausente · Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion › Bases externas › Lecturas"
+    },
+    {
+      "tablero": "M-V6B-B12",
+      "tweaks": {
+        "estado": "Autorizada"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B12 · Autorizada",
+      "texto": "Asistencia de Plataforma · Organizaciones › Grupo Delta › Asistencia",
+      "resultado": "Autorizada · Contrastá mandato vigente, vencido y revocado. Mostrá responsable, motivo y vencimiento sin filas ni credenciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Asistencia"
+    },
+    {
+      "tablero": "M-V6B-B12",
+      "tweaks": {
+        "estado": "Sin autorización"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B12 · Sin autorización",
+      "texto": "Asistencia de Plataforma · Organizaciones › Grupo Delta › Asistencia",
+      "resultado": "Sin autorización · Contrastá mandato vigente, vencido y revocado. Mostrá responsable, motivo y vencimiento sin filas ni credenciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Asistencia"
+    },
+    {
+      "tablero": "M-V6B-B12",
+      "tweaks": {
+        "estado": "Empresa retirada"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B12 · Empresa retirada",
+      "texto": "Asistencia de Plataforma · Organizaciones › Grupo Delta › Asistencia",
+      "resultado": "Empresa retirada · Contrastá mandato vigente, vencido y revocado. Mostrá responsable, motivo y vencimiento sin filas ni credenciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Asistencia"
+    },
+    {
+      "tablero": "M-V6B-B12",
+      "tweaks": {
+        "estado": "Acceso vencido"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B12 · Acceso vencido",
+      "texto": "Asistencia de Plataforma · Organizaciones › Grupo Delta › Asistencia",
+      "resultado": "Acceso vencido · Contrastá mandato vigente, vencido y revocado. Mostrá responsable, motivo y vencimiento sin filas ni credenciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Asistencia"
+    },
+    {
+      "tablero": "M-V6B-B12",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B12 · Cargando",
+      "texto": "Asistencia de Plataforma · Organizaciones › Grupo Delta › Asistencia",
+      "resultado": "Cargando · Contrastá mandato vigente, vencido y revocado. Mostrá responsable, motivo y vencimiento sin filas ni credenciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Asistencia"
+    },
+    {
+      "tablero": "M-V6B-B12",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B12 · Error recuperable",
+      "texto": "Asistencia de Plataforma · Organizaciones › Grupo Delta › Asistencia",
+      "resultado": "Error recuperable · Contrastá mandato vigente, vencido y revocado. Mostrá responsable, motivo y vencimiento sin filas ni credenciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Asistencia"
+    },
+    {
+      "tablero": "M-V6B-B12",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B12 · Sin permiso",
+      "texto": "Asistencia de Plataforma · Organizaciones › Grupo Delta › Asistencia",
+      "resultado": "Sin permiso · Contrastá mandato vigente, vencido y revocado. Mostrá responsable, motivo y vencimiento sin filas ni credenciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Asistencia"
+    },
+    {
+      "tablero": "M-V6B-B12",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B12 · Límite de solicitudes",
+      "texto": "Asistencia de Plataforma · Organizaciones › Grupo Delta › Asistencia",
+      "resultado": "Límite de solicitudes · Contrastá mandato vigente, vencido y revocado. Mostrá responsable, motivo y vencimiento sin filas ni credenciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Asistencia"
+    },
+    {
+      "tablero": "M-V6B-B12",
+      "tweaks": {
+        "estado": "Esquema modificado"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B12 · Esquema modificado",
+      "texto": "Asistencia de Plataforma · Organizaciones › Grupo Delta › Asistencia",
+      "resultado": "Esquema modificado · Contrastá mandato vigente, vencido y revocado. Mostrá responsable, motivo y vencimiento sin filas ni credenciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Asistencia"
+    },
+    {
+      "tablero": "M-V6B-B12",
+      "tweaks": {
+        "estado": "Revocada"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B12 · Revocada",
+      "texto": "Asistencia de Plataforma · Organizaciones › Grupo Delta › Asistencia",
+      "resultado": "Revocada · Contrastá mandato vigente, vencido y revocado. Mostrá responsable, motivo y vencimiento sin filas ni credenciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Asistencia"
+    },
+    {
+      "tablero": "M-V6B-B12",
+      "tweaks": {
+        "estado": "Motivo y alcance"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B12 · Motivo y alcance",
+      "texto": "Asistencia de Plataforma · Organizaciones › Grupo Delta › Asistencia",
+      "resultado": "Motivo y alcance · Contrastá mandato vigente, vencido y revocado. Mostrá responsable, motivo y vencimiento sin filas ni credenciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Asistencia"
+    },
+    {
+      "tablero": "M-V6B-B12",
+      "tweaks": {
+        "estado": "Confirmar identidad"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B12 · Confirmar identidad",
+      "texto": "Asistencia de Plataforma · Organizaciones › Grupo Delta › Asistencia",
+      "resultado": "Confirmar identidad · Contrastá mandato vigente, vencido y revocado. Mostrá responsable, motivo y vencimiento sin filas ni credenciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Asistencia"
+    },
+    {
+      "tablero": "M-V6B-B12",
+      "tweaks": {
+        "estado": "Cerrar asistencia"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B12 · Cerrar asistencia",
+      "texto": "Asistencia de Plataforma · Organizaciones › Grupo Delta › Asistencia",
+      "resultado": "Cerrar asistencia · Contrastá mandato vigente, vencido y revocado. Mostrá responsable, motivo y vencimiento sin filas ni credenciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Asistencia"
+    },
+    {
+      "tablero": "M-V6B-B12",
+      "tweaks": {
+        "estado": "Cerrada"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B12 · Cerrada",
+      "texto": "Asistencia de Plataforma · Organizaciones › Grupo Delta › Asistencia",
+      "resultado": "Cerrada · Contrastá mandato vigente, vencido y revocado. Mostrá responsable, motivo y vencimiento sin filas ni credenciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Asistencia"
+    },
+    {
+      "tablero": "M-V6B-B12",
+      "tweaks": {
+        "estado": "Registro de asistencia"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B12 · Registro de asistencia",
+      "texto": "Asistencia de Plataforma · Organizaciones › Grupo Delta › Asistencia",
+      "resultado": "Registro de asistencia · Contrastá mandato vigente, vencido y revocado. Mostrá responsable, motivo y vencimiento sin filas ni credenciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Asistencia"
+    },
+    {
+      "tablero": "M-V6B-B12",
+      "tweaks": {
+        "estado": "Cambio de revisión"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B12 · Cambio de revisión",
+      "texto": "Asistencia de Plataforma · Organizaciones › Grupo Delta › Asistencia",
+      "resultado": "Cambio de revisión · Contrastá mandato vigente, vencido y revocado. Mostrá responsable, motivo y vencimiento sin filas ni credenciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Asistencia"
+    },
+    {
+      "tablero": "M-V6B-B12",
+      "tweaks": {
+        "estado": "Permiso retirado durante el uso"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "B12 · Permiso retirado durante el uso",
+      "texto": "Asistencia de Plataforma · Organizaciones › Grupo Delta › Asistencia",
+      "resultado": "Permiso retirado durante el uso · Contrastá mandato vigente, vencido y revocado. Mostrá responsable, motivo y vencimiento sin filas ni credenciales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta › Asistencia"
+    }
+  ]
+}

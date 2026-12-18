@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B12 · Asistencia de Plataforma · Celular</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head><body>
+<x-dc><helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet><div id="base6" data-view="{{vista}}" data-page="12"></div></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Autorizada","Sin autorización","Empresa retirada","Acceso vencido","Cargando","Error recuperable","Sin permiso","Límite de solicitudes","Esquema modificado","Revocada","Motivo y alcance","Confirmar identidad","Cerrar asistencia","Cerrada","Registro de asistencia","Cambio de revisión","Permiso retirado durante el uso"],"default":"Autorizada","section":"Escena"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals(){return {vista:this.props.estado ?? "Autorizada"}}}
+</script>
+<script src="./escenas.js"></script></body></html>

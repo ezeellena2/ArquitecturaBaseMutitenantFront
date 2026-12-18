@@ -1,6 +1,6 @@
 # V6 · Inventario definitivo por tarea y acceso
 
-**18/12/2026 · Alcance de diseño.** V5 cerrada con H01–H09 incorporados. V6A aprobada e incorporada. El acumulado pasa de 442 a 463 parejas visuales, incluidas las comparaciones. V6B está en revisión. C y D conservan las referencias existentes. Ninguna de estas clasificaciones autoriza implementar, conectar proveedores, acreditar un permiso ni habilitar una herramienta.
+**18/12/2026 · Alcance de diseño.** V5 cerrada con H01–H09 incorporados. V6A y V6B aprobadas e incorporadas. El acumulado llega a 475 parejas visuales, incluidas las comparaciones. V6C en revisión y V6D pendiente. Ninguna de estas clasificaciones autoriza implementar, conectar proveedores, acreditar un permiso ni habilitar una herramienta.
 
 [Inventario de partida](modernizacion.md) · [Cierre de V5](revision-v5.md) · [Sistema visual](V1E-Sistema/guia.md) · [Cambios de T22R](T22R-Modalidad/README.md)
 
@@ -90,7 +90,7 @@ M-Filas-Base2 se cuenta una vez. Ordenar por es un segundo estado de Roles. La c
 | B11 | Constructor de lecturas | [T22R-Consulta](T22R-Modalidad/T22R-Consulta.dc.html) | [M-T22R-Consulta](T22R-Modalidad/M-T22R-Consulta.dc.html) | Decisión 322. Constructor de lecturas sujeto a K0. Sin SQL libre ni ejecución anticipada. |
 | B12 | Asistencia de Plataforma | [T22R-Asistencia](T22R-Modalidad/T22R-Asistencia.dc.html) | [M-T22R-Asistencia](T22R-Modalidad/M-T22R-Asistencia.dc.html) | Decisión 322. Asistencia acotada, revocable y con vencimiento. |
 
-**V6B · Propuesta para revisión visual del 18/12/2026.** 12 tareas y 240 situaciones por dispositivo. Son 24 vistas de trabajo, todavía fuera del catálogo aprobado. Se conservan las 24 fuentes de referencia. Los dos tamaños muestran las mismas decisiones en Genérico, Nexobyte, Tower Travel y Del Sud. Cada escena es autónoma y usa datos ficticios. Los estados de espera y rechazo se eligen en el selector. Las escenas de confirmación representan el resultado esperado una vez satisfechas las condiciones. No solicitan claves ni realizan operaciones.
+**[V6B aprobada e incorporada el 18/12/2026](V6B-Bases/README.md).** 12 tareas y 240 situaciones por dispositivo. [Escritorio](../recorridos/v6b-escritorio.json) · [Celular](../recorridos/v6b-telefono.json). Se conservan las 24 fuentes de referencia. Los dos tamaños muestran las mismas decisiones en Genérico, Nexobyte, Tower Travel y Del Sud. Cada escena es autónoma y usa datos ficticios. Los estados de espera y rechazo se eligen en el selector. Las escenas de confirmación representan el resultado esperado una vez satisfechas las condiciones. No solicitan claves ni realizan operaciones.
 
 ### Guía de revisión por resultado
 
@@ -137,6 +137,47 @@ La decisión 322 prevalece sobre los antecedentes BX. El constructor sustituye l
 | C12 | Avisos · la campana · Vigencias e integraciones MCP | [Campana-MCP](../lienzo/Campana-MCP.dc.html) | [M-Campana-MCP](../lienzo/M-Campana-MCP.dc.html) | Leer el aviso no confiere acceso ni resuelve el pedido. |
 | C13 | Editar un rol | [Rol-MCP](../lienzo/Rol-MCP.dc.html) | [M-Rol-MCP](../lienzo/M-Rol-MCP.dc.html) | Revalidar lo delegable y el acceso efectivo por organización. |
 | C14 | Cuenta en la plataforma · Vigencias e integraciones MCP | [Cuenta-Plat-MCP](../lienzo/Cuenta-Plat-MCP.dc.html) | [M-Cuenta-Plat-MCP](../lienzo/M-Cuenta-Plat-MCP.dc.html) | Permisos individuales del operador, separados de los roles de la organización. |
+
+**V6C · Revisión visual del 18/12/2026.** 14 tareas, 28 lienzos propuestos y 280 situaciones por dispositivo en Genérico, Nexobyte, Tower Travel y Del Sud. Se conservan los originales de canvas-mcp.json. Esta tanda se revisa fuera del catálogo aprobado. La cobertura de estados abarca 1440 × 900, 390 × 844, 768 × 1024 y 320 × 640. Las capturas de referencia representan la variante histórica más cercana. Los ejemplos ocultan incluso los secretos ficticios.
+
+### Qué representa cada dirección
+
+- **Sistema externo → Grupo Delta.** El servidor técnico de la organización ya existe. El cliente usa una credencial con roles propios. La dirección acaba en /mcp. La sesión del portal, los permisos personales del emisor y el historial del navegador quedan fuera. El servidor puede ofrecer lecturas, informes y acciones autorizadas. Esta tanda trabaja sobre la administración del acceso.
+- **Asistente de Inicio → servidor externo.** Diseño previsto para KAN-476 bajo ADR 0079. Una tanda de lecturas por HTTPS público, alcance general o empresa autorizada, sin herramientas internas sensibles en el mismo turno. Guardar, comprobar el catálogo, aprobar, asignar y activar son decisiones separadas. Los pasos de asignación, selección de origen y activación anticipan la propuesta P5.
+- **Plataforma → asistencia a pedido.** El operador tiene su propia cuenta. Distinguir permiso individual, finalidad, alcance efectivo, motivo y registro. Los ejemplos de vigencia y mandato representan controles propuestos. No sustituyen la autorización del servicio.
+
+### Matriz de revisión y reutilización
+
+Las piezas identifican el lugar que hay que contrastar al implementar. En C08–C10 el patrón visual de Integraciones sirve como antecedente. Las pantallas de salida no están implementadas por este trabajo.
+
+| Tarea · pasos | Acceso y datos | Antecedente aprobado · capítulo V1E · pieza de referencia | Resultado visual y rechazo |
+| --- | --- | --- | --- |
+| C01 · 1–14 | Plataforma · configuración y retención | V6A A11 · 05 · PlatformSettingsPage | Revisá la cola de salida, los comentarios y el rango. Compará conflicto con solo lectura. Cambiar la cola no extiende credenciales o mandatos. |
+| C02 · 15–33 | Organización · integrations.manage · lista paginada | V2A Usuarios · 03 · IntegrationList | Filtrá por estado. Una vencida se puede rotar. Una baja solo conserva consulta. Distinguir módulo ausente, cero registros y cero resultados. |
+| C03 · 34–50 | Organización · alta, roles delegables y empresa | V6A A01 · 05 · IntegrationCredentialFields | Indicá nombre y finalidad. Elegí 30, 90, 180 o 365 días. Excluir Dueño, roles fuera de alcance y empresa retirada. Repetir el alta no recupera el secreto. |
+| C04 · 51–59 | Organización · respuesta de emisión | V1E Conexiones · 08 · IntegrationSecretDialog | Entrega única, dirección y encabezado protegido. Compará cierre, pérdida de respuesta y copia fallida. El ejemplo no cambia el portapapeles. |
+| C05 · 60–71 | Organización · vigencia y revisión | V1E Consentimiento · 06 · IntegrationList | Antes de rotar mostrar sistema, plazo y corte inmediato del secreto previo. Ante resultado incierto consultar el estado antes de repetir. |
+| C06 · 72–80 | Organización · baja y retención | V1E Consentimiento · 06 · IntegrationList | Baja definitiva de activa o vencida. No reactivar. Los comentarios siguen su plazo y las invitaciones ya emitidas conservan su vigencia. |
+| C07 · 81–98 | Organización · ficha y comentarios paginados | V2A Usuarios · 04 · IntegrationFeedback | Separar edición de datos del texto no confiable de terceros. Un comentario no concede permisos ni dispara acciones. Tratar conflicto y acceso retirado. |
+| C08 · 99–124 | Organización · mcp.manage previsto · destinos | V6B B01 · 03 · IntegrationList | Revisar activos, pendientes y pausados. Bloquear ante esquema cambiado, retiro de empresa o revocación. La baja local no espera al proveedor. |
+| C09 · 125–147 | Organización · servidor y alcance | V6B B02 · 08 · IntegrationCredentialFields | Borrador sin llamada. Exigir HTTPS público. Reemplazar o retirar autenticación sin recuperar la anterior. Ampliar alcance invalida la aprobación. |
+| C10 · 148–179 | Organización · catálogo, revisión y uso | V6B B10 y B11 · 08 · selección de IntegrationCredentialFields | Descubrir, excluir escrituras, revisar entradas, sellar, asignar y activar. Cambiar el esquema bloquea el uso. Ante origen ambiguo preguntar antes de transmitir. |
+| C11 · 180–220 | Plataforma · ficha y métricas | V6B B04 · 10 · PlatformIntegrationTab | Separar consulta y gestión a pedido. Mostrar cantidades por tipo y herramienta. Excluir texto de comentarios y edición de roles de la credencial. Registrar motivo. |
+| C12 · 221–234 | Organización · aviso de vencimiento | V5C C09 · 09 · NotificationBell | Marcar leído sin rotar. Revalidar al abrir. Comparar aviso de una credencial ya rotada, revocada, vencida o inaccesible. |
+| C13 · 235–249 | Organización · rol y ámbito | V6A A01 · 10 · RoleEditorPage | Separar administración entrante y saliente. Una credencial nunca ejerce integrations.manage. Proteger un rol en uso incluso por una vencida. |
+| C14 · 250–280 | Plataforma · cuenta y permisos individuales | V6B B08 · 10 · AccountPage | Contrastar persona, operador, invitación, consulta y gestión. Verificar identidad, recuperación, cancelación y errores. No usar roles de empresa para operar Plataforma. |
+
+### Pruebas cruzadas para decidir
+
+1. **Alta y rotación.** C13 → C02 → C03 → C04 → C05 → C06. Mirá primero un acceso delegado de Norte. Cambiá el plazo y revisá la fecha. Cerrá la entrega y comprobá que no se ofrece recuperar la clave. Contrastá una credencial vencida y otra de baja.
+2. **Vencimiento y comentarios.** C01 → C12 → C07 → C05. Leer el aviso deja la credencial intacta. El detalle exige el permiso actual. El texto del agente no es una aprobación. El cambio de plazo de retención no cambia la fecha de expiración.
+3. **Salida a terceros.** C08 → C09 → C10. Compará Norte y toda la organización. Guardá el borrador de muestra, revisá el catálogo permitido, descartá escrituras y asigná a Inicio. Repetí con esquema cambiado, destino rechazado y empresa retirada. No reenviar a otro origen ante un fallo.
+4. **Intervención.** C14 → C11. Contrastar platform.integrations.read con platform.integrations.manage. Compará métricas con los comentarios de C07, pedido vencido con vigente y módulos apagados por separado. Un permiso de acceso entrante no habilita la conexión saliente.
+5. **Cruce con Bases externas.** V6B B11–B12 → C10–C11. Una lectura SQL revisada no se publica automáticamente por MCP. Una herramienta externa tampoco se republica en el servidor entrante. Las propuestas de autorización personal, puente local, otros canales y publicación de orígenes pertenecen a P5/P6 y requieren sus propias decisiones.
+
+### Límites de la muestra
+
+Los ejemplos son navegables y reiniciables. El selector permite comparar respuestas de error sin generarlas. Los nombres, datos, plazos de ejemplo y horarios son ilustrativos. No hay autenticación, consultas, cambios de permisos, envíos, persistencia ni conexión de red a proveedores. En producto quedan por demostrar revocación durante el uso, aislamiento entre empresas, no duplicación entre réplicas, controles de salida, auditoría, idempotencia, protección de secretos, traducciones y accesibilidad con lector y dispositivo físico.
 
 ## V6D
 

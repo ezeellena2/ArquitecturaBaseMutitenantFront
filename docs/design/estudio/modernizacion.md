@@ -6,7 +6,7 @@
 
 ## V6 · Inventario definitivo
 
-[Distribución de las 95 fuentes](inventario-v6.md) entre 48 tareas y una comparación de listas. [V6A aprobada](V6A-Base/README.md) incorpora 20 tareas y A21 con 13 situaciones de listas. [V6B en revisión](inventario-v6.md#v6b) reúne 12 tareas y 240 situaciones de bases externas por dispositivo, sujetas a K0. C reúne 14 de MCP y vigencias. D cubre 2 de proveedores y modelos. El acumulado llega a 463 parejas visuales con V6A.
+[Distribución de las 95 fuentes](inventario-v6.md) entre 48 tareas y una comparación de listas. [V6A aprobada](V6A-Base/README.md) incorpora 20 tareas y A21 con 13 situaciones de listas. [V6B aprobada](V6B-Bases/README.md) reúne 12 tareas y 240 situaciones de bases externas por dispositivo, sujetas a K0. [V6C en revisión](inventario-v6.md#v6c) incluye 14 tareas y 280 situaciones de MCP y vigencias por tamaño. D cubre 2 de proveedores y modelos. El acumulado llega a 475 parejas visuales con V6B.
 
 ## V5 · Inventario definitivo
 

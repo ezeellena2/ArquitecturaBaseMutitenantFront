@@ -1,0 +1,398 @@
+{
+  "v": 3,
+  "title": "V6B · Bases externas · Aprobada",
+  "launch": {
+    "view": "canvas",
+    "page": "a1"
+  },
+  "pages": [
+    {
+      "id": "a1",
+      "name": "Bases externas"
+    },
+    {
+      "id": "a2",
+      "name": "Conectar SQL Server"
+    },
+    {
+      "id": "a3",
+      "name": "Probar conexión"
+    },
+    {
+      "id": "a4",
+      "name": "Ficha de organización"
+    },
+    {
+      "id": "a5",
+      "name": "Revisar una lectura"
+    },
+    {
+      "id": "a6",
+      "name": "Cuentas de Cloudflare"
+    },
+    {
+      "id": "a7",
+      "name": "Permisos del rol"
+    },
+    {
+      "id": "a8",
+      "name": "Cuenta de Plataforma"
+    },
+    {
+      "id": "a9",
+      "name": "Alcance de conexiones"
+    },
+    {
+      "id": "a10",
+      "name": "Identidad del servidor"
+    },
+    {
+      "id": "a11",
+      "name": "Constructor de lecturas"
+    },
+    {
+      "id": "a12",
+      "name": "Asistencia de Plataforma"
+    }
+  ],
+  "boards": {
+    "V6B-B01.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B01 · Bases externas · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6B-B02.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B02 · Conectar SQL Server · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6B-B03.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B03 · Probar conexión · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6B-B04.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B04 · Ficha de organización · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6B-B05.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B05 · Revisar una lectura · Escritorio",
+      "page": "a5",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6B-B06.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B06 · Cuentas de Cloudflare · Escritorio",
+      "page": "a6",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6B-B07.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B07 · Permisos del rol · Escritorio",
+      "page": "a7",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6B-B08.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B08 · Cuenta de Plataforma · Escritorio",
+      "page": "a8",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6B-B09.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B09 · Alcance de conexiones · Escritorio",
+      "page": "a9",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6B-B10.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B10 · Identidad del servidor · Escritorio",
+      "page": "a10",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6B-B11.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B11 · Constructor de lecturas · Escritorio",
+      "page": "a11",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6B-B12.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B12 · Asistencia de Plataforma · Escritorio",
+      "page": "a12",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "M-V6B-B01.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B01 · Bases externas · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6B-B02.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B02 · Conectar SQL Server · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6B-B03.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B03 · Probar conexión · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6B-B04.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B04 · Ficha de organización · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6B-B05.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B05 · Revisar una lectura · Celular",
+      "page": "a5",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6B-B06.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B06 · Cuentas de Cloudflare · Celular",
+      "page": "a6",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6B-B07.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B07 · Permisos del rol · Celular",
+      "page": "a7",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6B-B08.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B08 · Cuenta de Plataforma · Celular",
+      "page": "a8",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6B-B09.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B09 · Alcance de conexiones · Celular",
+      "page": "a9",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6B-B10.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B10 · Identidad del servidor · Celular",
+      "page": "a10",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6B-B11.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B11 · Constructor de lecturas · Celular",
+      "page": "a11",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6B-B12.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B12 · Asistencia de Plataforma · Celular",
+      "page": "a12",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    }
+  },
+  "controles": {
+    "V6B-B01": {
+      "spec": "Bases externas · V6B · B01",
+      "ruta": "/org/configuracion › Bases externas",
+      "control": "Diferenciá conexión pausada, suspensión y baja. Verificá que al salir no se borre el historial.",
+      "limite": "Organización · gestión",
+      "revisiones": {
+        "V6B-B01": "aa8a066e9f4f796774b0b10bb479eac20386b26f742da8c5199d5161fa68c2d1",
+        "M-V6B-B01": "77008f94027152b7e28de9c02a3d6e12a706a3b8ad76e266b4946443de0d0cb7"
+      }
+    },
+    "V6B-B02": {
+      "spec": "Bases externas · V6B · B02",
+      "ruta": "/org/configuracion › Bases externas › Conexión",
+      "control": "Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
+      "limite": "Organización · gestión",
+      "revisiones": {
+        "V6B-B02": "53c67f3cf28f5b4c3b635c97ac4c5323548d1da2bfa7702a2a080739d2c0c9f6",
+        "M-V6B-B02": "5f7fb4d45c9b8563fe802d6abbea8b939f712feb37efe2d89ca77fccc1ed1b08"
+      }
+    },
+    "V6B-B03": {
+      "spec": "Bases externas · V6B · B03",
+      "ruta": "/org/configuracion › Bases externas › Prueba",
+      "control": "Revisá identidad, protección de red y privilegios efectivos. La sonda no trae registros comerciales.",
+      "limite": "Organización · gestión",
+      "revisiones": {
+        "V6B-B03": "c50f3cbbaecb0fba463bbd0e296e3e726ca16ddd18dedb747bca955dcb985bd1",
+        "M-V6B-B03": "4688cf28faf0336dddb809cf7060d86740cc795928b92f3fdd1d8ae2c60385b3"
+      }
+    },
+    "V6B-B04": {
+      "spec": "Bases externas · V6B · B04",
+      "ruta": "Organizaciones › Grupo Delta › Bases externas",
+      "control": "Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
+      "limite": "Plataforma · operador autorizado",
+      "revisiones": {
+        "V6B-B04": "c742d38c1ca8db25d49b3321321b24f8c5c638e77171257094acd2e5e97ef47f",
+        "M-V6B-B04": "f1b6a98b3bf9b7b2e8a21bd2f92f3bdbbb61aea9815f721046155493b9df18e9"
+      }
+    },
+    "V6B-B05": {
+      "spec": "Bases externas · V6B · B05",
+      "ruta": "Organizaciones › Grupo Delta › Consultas",
+      "control": "Revisá la definición y los destinos autorizados. El constructor reemplaza al editor histórico. No se muestran filas.",
+      "limite": "Plataforma · operador autorizado",
+      "revisiones": {
+        "V6B-B05": "a35e6f9d7d3eda0899614c6d303f81bf37239501c760373c45229403b65e3266",
+        "M-V6B-B05": "f2438eea5cef4832712cca5e4be3d551a2b925aa9c6c0aa550eb99557d071c18"
+      }
+    },
+    "V6B-B06": {
+      "spec": "Bases externas · V6B · B06",
+      "ruta": "Configuración de Plataforma › Bases externas",
+      "control": "Contrastá capacidad disponible, advertencia y cupo agotado. Rotá sin mostrar secretos y protegé las conexiones activas.",
+      "limite": "Plataforma · operador autorizado",
+      "revisiones": {
+        "V6B-B06": "acb3584779f6cf20775d0cea4a9be43531fdf820d1a07027c39e741f8592cd41",
+        "M-V6B-B06": "9548199f00da0bd964474a3f08a8822a929effab79073977df0326972daac6d3"
+      }
+    },
+    "V6B-B07": {
+      "spec": "Bases externas · V6B · B07",
+      "ruta": "/org/roles/:id",
+      "control": "Administrar una conexión requiere acceso efectivo a su empresa. El permiso de gestión no habilita la lectura de negocio.",
+      "limite": "Organización · roles",
+      "revisiones": {
+        "V6B-B07": "acab68e080c8af14f371bb85cc6c9f8019f77b54c9dacaa149fb93f3de052a1d",
+        "M-V6B-B07": "b53b00988d8a18ea5b531ddc5fec124e08de3c09509b4fc6c5f17d6cc08bfee1"
+      }
+    },
+    "V6B-B08": {
+      "spec": "Bases externas · V6B · B08",
+      "ruta": "Plataforma › Cuentas › Permisos individuales",
+      "control": "Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
+      "limite": "Plataforma · operador autorizado",
+      "revisiones": {
+        "V6B-B08": "c1c3fe7ba89642cfb03fc23052f2185a79921f9187ee312b5583460aacbdc487",
+        "M-V6B-B08": "29867c4265fbfd5bb127e9d192b839beb7fd8c95d9ce57ba3955dc971835e915"
+      }
+    },
+    "V6B-B09": {
+      "spec": "Bases externas · V6B · B09",
+      "ruta": "/org/configuracion › Bases externas › Acceso",
+      "control": "Contrastá acceso general y restringido. Retirar una empresa suspende la conexión y su copia. Nunca la vuelve general.",
+      "limite": "Organización · gestión",
+      "revisiones": {
+        "V6B-B09": "d67fb10dfcf0d8da666c0e174be961601d0c2a1fb9118802a0f795ae2fd83615",
+        "M-V6B-B09": "2bb340c82b5ffaa018e61f996c7781d4f3e4a3113f9ecd258d6044dda04bb7fa"
+      }
+    },
+    "V6B-B10": {
+      "spec": "Bases externas · V6B · B10",
+      "ruta": "/org/configuracion › Bases externas › Verificación",
+      "control": "Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
+      "limite": "Organización · gestión",
+      "revisiones": {
+        "V6B-B10": "e5335ba320e5319d12e6d2549636cc2964074ae9b468106a7ad7edbcb383af02",
+        "M-V6B-B10": "ffc653ba298d710941ed09a8f247ac3f115a72ded04cdc20353902525f49dd59"
+      }
+    },
+    "V6B-B11": {
+      "spec": "Bases externas · V6B · B11",
+      "ruta": "/org/configuracion › Bases externas › Lecturas",
+      "control": "Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
+      "limite": "Organización · definición autorizada",
+      "revisiones": {
+        "V6B-B11": "e946dbcb117984f68b36bf19be464e6b4435892ee6765d10c7c3f7b6a99d59fd",
+        "M-V6B-B11": "22905beb8c24e09f3cbba381f8500d7a05f303134efe2fd4a1e97e25bcad07bf"
+      }
+    },
+    "V6B-B12": {
+      "spec": "Bases externas · V6B · B12",
+      "ruta": "Organizaciones › Grupo Delta › Asistencia",
+      "control": "Contrastá mandato vigente, vencido y revocado. Mostrá responsable, motivo y vencimiento sin filas ni credenciales.",
+      "limite": "Plataforma · operador autorizado",
+      "revisiones": {
+        "V6B-B12": "2d4fa5f1d1ff6e88567f1353b64c58c420f6c089cc47a57ad57022e9efd6b173",
+        "M-V6B-B12": "b111dbce09b0d18a6a8eae5d272c51ea22c94efb98741de991cb3da278cc0a50"
+      }
+    }
+  }
+}
