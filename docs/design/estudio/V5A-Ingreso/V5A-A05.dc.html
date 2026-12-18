@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A05 · Acceso restringido · Escritorio</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head><body>
+<x-dc><helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet><div id="auth5" data-view="{{vista}}" data-page="5"></div></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Sin organización","Acceso de baja","Cuenta bloqueada","Cuenta suspendida","Solo Plataforma","Organización suspendida","Organización pendiente","Organización cerrada","Cuenta por borrar","Error al cancelar"],"default":"Sin organización","section":"Escena"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic { renderVals(){return {vista:this.props.estado ?? "Sin organización"}}}
+</script>
+<script src="./escenas.js"></script></body></html>

@@ -1,0 +1,570 @@
+{
+  "v": 3,
+  "title": "V5A · Acceso y recuperación · Aprobada",
+  "launch": {
+    "view": "canvas",
+    "page": "a1"
+  },
+  "pages": [
+    {
+      "id": "a1",
+      "name": "Ingreso"
+    },
+    {
+      "id": "a2",
+      "name": "Operadores"
+    },
+    {
+      "id": "a3",
+      "name": "Sesión"
+    },
+    {
+      "id": "a4",
+      "name": "Cuenta personal"
+    },
+    {
+      "id": "a5",
+      "name": "Registro de empresa"
+    },
+    {
+      "id": "a6",
+      "name": "Recuperación"
+    }
+  ],
+  "boards": {
+    "V5A-A01.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A01 · Ingreso personal · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V5A-A02.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A02 · Ingreso de empresa · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1010
+    },
+    "V5A-A03.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A03 · Confirmar el ingreso · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2020
+    },
+    "V5A-A04.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A04 · Volver de Google · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 0,
+      "y": 3030
+    },
+    "V5A-A05.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A05 · Acceso restringido · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 0,
+      "y": 4040
+    },
+    "V5A-A06.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A06 · Segundo factor · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V5A-A07.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A07 · Vincular autenticador · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1010
+    },
+    "V5A-A08.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A08 · Guardar códigos · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2020
+    },
+    "V5A-A09.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A09 · Transiciones de sesión · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V5A-A10.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A10 · Crear cuenta personal · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V5A-A11.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A11 · Verificar la cuenta · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1010
+    },
+    "V5A-A12.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A12 · Registrar empresa · Escritorio",
+      "page": "a5",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V5A-A13.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A13 · Verificar el contacto · Escritorio",
+      "page": "a5",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1010
+    },
+    "V5A-A14.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A14 · Organización y empresa · Escritorio",
+      "page": "a5",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2020
+    },
+    "V5A-A15.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A15 · Resultado del alta · Escritorio",
+      "page": "a5",
+      "is_interactive": true,
+      "x": 0,
+      "y": 3030
+    },
+    "V5A-A16.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A16 · Contacto anterior · Escritorio",
+      "page": "a6",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V5A-A17.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A17 · Contacto nuevo · Escritorio",
+      "page": "a6",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1010
+    },
+    "V5A-A18.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A18 · Verificar el nuevo contacto · Escritorio",
+      "page": "a6",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2020
+    },
+    "V5A-A19.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A19 · Pedido recibido · Escritorio",
+      "page": "a6",
+      "is_interactive": true,
+      "x": 0,
+      "y": 3030
+    },
+    "M-V5A-A01.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A01 · Ingreso personal · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V5A-A02.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A02 · Ingreso de empresa · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 1010
+    },
+    "M-V5A-A03.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A03 · Confirmar el ingreso · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 2020
+    },
+    "M-V5A-A04.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A04 · Volver de Google · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 3030
+    },
+    "M-V5A-A05.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A05 · Acceso restringido · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 4040
+    },
+    "M-V5A-A06.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A06 · Segundo factor · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V5A-A07.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A07 · Vincular autenticador · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 1010
+    },
+    "M-V5A-A08.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A08 · Guardar códigos · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 2020
+    },
+    "M-V5A-A09.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A09 · Transiciones de sesión · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V5A-A10.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A10 · Crear cuenta personal · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V5A-A11.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A11 · Verificar la cuenta · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 1010
+    },
+    "M-V5A-A12.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A12 · Registrar empresa · Celular",
+      "page": "a5",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V5A-A13.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A13 · Verificar el contacto · Celular",
+      "page": "a5",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 1010
+    },
+    "M-V5A-A14.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A14 · Organización y empresa · Celular",
+      "page": "a5",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 2020
+    },
+    "M-V5A-A15.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A15 · Resultado del alta · Celular",
+      "page": "a5",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 3030
+    },
+    "M-V5A-A16.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A16 · Contacto anterior · Celular",
+      "page": "a6",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V5A-A17.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A17 · Contacto nuevo · Celular",
+      "page": "a6",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 1010
+    },
+    "M-V5A-A18.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A18 · Verificar el nuevo contacto · Celular",
+      "page": "a6",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 2020
+    },
+    "M-V5A-A19.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A19 · Pedido recibido · Celular",
+      "page": "a6",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 3030
+    }
+  },
+  "controles": {
+    "V5A-A01": {
+      "spec": "Identidad · V5A · A01",
+      "ruta": "/login",
+      "control": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "limite": "Persona · método vinculado",
+      "revisiones": {
+        "V5A-A01": "8cfbe222b766ceacf687ca08b356c51a8037ee0d1041ca528f4e9269f598edff",
+        "M-V5A-A01": "e35ed91dbf4781ae0e02d73d13bf2814d4f1409929665d36e11b85b916d659df"
+      }
+    },
+    "V5A-A02": {
+      "spec": "Identidad · V5A · A02",
+      "ruta": "/login/empresa",
+      "control": "Usá el contacto de la invitación. Una misma cuenta puede tener dos accesos separados.",
+      "limite": "Empresa · pertenencia vigente",
+      "revisiones": {
+        "V5A-A02": "b221b15d96552925f36e64e8ea3759cfb5a3445b98ab32ab3a0ac3532f5d538c",
+        "M-V5A-A02": "99166e6177105ecf4d12c5a304c52266146f56995f9ce7c62b26678a0ae647d3"
+      }
+    },
+    "V5A-A03": {
+      "spec": "Identidad · V5A · A03",
+      "ruta": "/login · /login/empresa",
+      "control": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "limite": "Destino y finalidad del desafío",
+      "revisiones": {
+        "V5A-A03": "561e5cdbe7e77ffea9f9ac46c79e631a8bbb75d4743e60c607a1f6230ff83afd",
+        "M-V5A-A03": "c6358aa3e69e406a4a8887d687debe0b0d609567f1e178189d8f99fbcd8027d9"
+      }
+    },
+    "V5A-A04": {
+      "spec": "Identidad · V5A · A04",
+      "ruta": "/auth/callback",
+      "control": "La vuelta del proveedor conserva el acceso de origen. Un correo sin vínculo no crea una cuenta por sí solo.",
+      "limite": "Retorno de Google · sin alta implícita",
+      "revisiones": {
+        "V5A-A04": "7f0ab2f1991ec4ce9de07d9ffd789fe389fd2f5282c143bc68c26889a543cad0",
+        "M-V5A-A04": "0785825bc3212e3fc282fc3237224d765e530436266c68eed6d00c4dd0d6155e"
+      }
+    },
+    "V5A-A05": {
+      "spec": "Identidad · V5A · A05",
+      "ruta": "/login · /login/empresa",
+      "control": "Revisá las salidas de cada situación. Entrar como persona nunca reactiva la pertenencia a una organización.",
+      "limite": "Estado de cuenta o pertenencia",
+      "revisiones": {
+        "V5A-A05": "ce0631e33c41e33e89fd279416aec74a750d0cded2bb2620a862970a02876339",
+        "M-V5A-A05": "63bd8bece39b0019663c03431b14d5cae83d8bdd39f5bd05a253c3b969e8a958"
+      }
+    },
+    "V5A-A06": {
+      "spec": "Identidad · V5A · A06",
+      "ruta": "/login",
+      "control": "Solo el operador identificado llega a este paso. Puede alternar entre autenticador y respaldo de un solo uso.",
+      "limite": "Solo operador identificado",
+      "revisiones": {
+        "V5A-A06": "38af51097a2cf5128db925f64a333ebde868bb5013975f2043c9f517d5f9457a",
+        "M-V5A-A06": "18c6c46e0c3f519dc212edb248a7b11bc9d4e888680a66a5d70bff7deccd9ae0"
+      }
+    },
+    "V5A-A07": {
+      "spec": "Identidad · V5A · A07",
+      "ruta": "/login",
+      "control": "Primer ingreso del operador. Revisá la alternativa manual en un único celular y la validación antes de activar.",
+      "limite": "Primer acceso de operador",
+      "revisiones": {
+        "V5A-A07": "04072b85ff72b0a2c397021ae736eef933ea9dab6c42a2bced51cc82345f384a",
+        "M-V5A-A07": "ba46a2d15c69876d9a29dd44b67d05f78efbb64e92c7a2acce4a4cca7972e3f1"
+      }
+    },
+    "V5A-A08": {
+      "spec": "Identidad · V5A · A08",
+      "ruta": "/login",
+      "control": "La confirmación explícita habilita continuar. En esta muestra los códigos están ocultos y no se descargan ni copian.",
+      "limite": "Confirmación de guardado",
+      "revisiones": {
+        "V5A-A08": "4aa041757843e98be66a3ae84ead375769128ab10eb76ea330d2aec90ec38045",
+        "M-V5A-A08": "f8c707e0d44bbe58a5c606eb3b2e78ba33ed5e390c7e8c2823a6628bda88c4ad"
+      }
+    },
+    "V5A-A09": {
+      "spec": "Identidad · V5A · A09",
+      "ruta": "Transición de acceso",
+      "control": "Durante el cambio no quedan datos del acceso anterior. La salida por borrado es distinta del cierre voluntario.",
+      "limite": "Transición sin datos anteriores",
+      "revisiones": {
+        "V5A-A09": "ad44645ff953eeafa966899c3274f2fc540d95bb26945a25648dc87e09e9ed62",
+        "M-V5A-A09": "84431a115d8fbb6f4e2758d3b3ed6a28ed782d8d18fe0e60deec84dc8ae48159"
+      }
+    },
+    "V5A-A10": {
+      "spec": "Identidad · V5A · A10",
+      "ruta": "/registro",
+      "control": "Aceptá los documentos vigentes antes de usar Google o solicitar un código. Si el contacto ya existe, volvé a ingresar.",
+      "limite": "Registro personal habilitado",
+      "revisiones": {
+        "V5A-A10": "92a61512d64a229ef9341a0a1119ae39192e93c6500769dfaf58f8c79390cbac",
+        "M-V5A-A10": "685c53fca686fb4abc32eca1da1be2a3799a92072d0c9400326e86d13aa1297a"
+      }
+    },
+    "V5A-A11": {
+      "spec": "Identidad · V5A · A11",
+      "ruta": "/registro",
+      "control": "Confirmar el canal crea el acceso personal. No se pide la primera empresa ni se conceden permisos de gestión.",
+      "limite": "Prueba de contacto personal",
+      "revisiones": {
+        "V5A-A11": "3c7f49dabd1ea538bc5cb04601615ca840a06198818d2ddeca51beb00cc9f8cd",
+        "M-V5A-A11": "2ea160d550f8ae1397b7e766e6f25387de5f4a7652c835fa5e737b615c751275"
+      }
+    },
+    "V5A-A12": {
+      "spec": "Identidad · V5A · A12",
+      "ruta": "/registro/empresa",
+      "control": "Separá registro de empresa de ingreso por invitación. Confirmá los términos también con Google.",
+      "limite": "Registro empresarial habilitado",
+      "revisiones": {
+        "V5A-A12": "0915c4cfe2c4a4552402dcb2f7cbbac8e3346ea01bc920dee8840a7b39b2e02e",
+        "M-V5A-A12": "786b906b532011a8f687d2eaa3ee9222859fb4f0d9e8e194911f6ae5bcd10dd4"
+      }
+    },
+    "V5A-A13": {
+      "spec": "Identidad · V5A · A13",
+      "ruta": "/registro/empresa",
+      "control": "Probar el contacto permite continuar con la organización. Todavía no se creó una empresa.",
+      "limite": "Prueba del solicitante",
+      "revisiones": {
+        "V5A-A13": "68ce2cb8e220e623a57c7e7e7d4a4322b280aa150f433ec16529fef5839ef45f",
+        "M-V5A-A13": "ad29916b14ec36f46d3997d3509b99050bd5f2aa0626285bb06045dde729bc54"
+      }
+    },
+    "V5A-A14": {
+      "spec": "Identidad · V5A · A14",
+      "ruta": "/registro/empresa",
+      "control": "Diferenciá nombre, dirección pública y primera empresa. Revisá el CUIT cuando el tipo esté disponible y el error de carrera al crear.",
+      "limite": "Dirección disponible y cupo",
+      "revisiones": {
+        "V5A-A14": "0febe190d6601e25376c4f096ecb3feac6a875aeafe8ac9ddfbc09093a60b511",
+        "M-V5A-A14": "632b75830fdf930f3280eb62046646bee86d02910833c7ca6e4b4d1bfb9f103d"
+      }
+    },
+    "V5A-A15": {
+      "spec": "Identidad · V5A · A15",
+      "ruta": "/registro/empresa",
+      "control": "La aprobación manual no habilita el espacio. Comprobá el resultado sin correo y el límite del titular.",
+      "limite": "Aprobación según política",
+      "revisiones": {
+        "V5A-A15": "fcf823ca7f00cec211b638507fe2ad816b6039f5ee7834bf81b2a2604af65dde",
+        "M-V5A-A15": "6b6e55827934c39b7b9b86d8da4fd0ee03201af31275fd791b2143c6a8549ed4"
+      }
+    },
+    "V5A-A16": {
+      "spec": "Identidad · V5A · A16",
+      "ruta": "/recuperar",
+      "control": "Identificá el método anterior. Este paso no manda un código al contacto perdido.",
+      "limite": "Titular sin sesión",
+      "revisiones": {
+        "V5A-A16": "130a721cd844ccc7f572cf23cfce901bdafa18e63f4d9716e3539f6085d4fbce",
+        "M-V5A-A16": "e05456d12640bea8f4ab768bbcbb14071328323fbfa5d70f0a4366e0d2b5f472"
+      }
+    },
+    "V5A-A17": {
+      "spec": "Identidad · V5A · A17",
+      "ruta": "/recuperar",
+      "control": "Elegí un destino nuevo bajo tu control. Se puede cambiar de canal. Revisá repetido y ocupado por separado.",
+      "limite": "Contacto distinto y disponible",
+      "revisiones": {
+        "V5A-A17": "ac87e3a783b53a2ecbeef7b7130e8decbbd4a5e7e7ab15cda5ec605cb558b63c",
+        "M-V5A-A17": "d0e542734340d3e90bb84c326c9397bea822dc9b321447fbb03c53ee5fdf9230"
+      }
+    },
+    "V5A-A18": {
+      "spec": "Identidad · V5A · A18",
+      "ruta": "/recuperar",
+      "control": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
+      "limite": "Prueba del nuevo contacto",
+      "revisiones": {
+        "V5A-A18": "26fa39866dd054c5e6f27bdb96026676537d742145d8e726ff681941590875f9",
+        "M-V5A-A18": "7a94b1ed09d5047f71612bd545af215c7caa89726d292a52be87877a90e34874"
+      }
+    },
+    "V5A-A19": {
+      "spec": "Identidad · V5A · A19",
+      "ruta": "/recuperar",
+      "control": "La recepción deja el caso en revisión por un operador. Todavía no cambió el método ni se inició sesión.",
+      "limite": "Revisión humana pendiente",
+      "revisiones": {
+        "V5A-A19": "ded9d422914bf177a49ab3a1ab16f8468569c6b5950284be078b106ff08cebe7",
+        "M-V5A-A19": "bf391445cf6d040917687a9456d2339e1248a6be334965510c5c8b62c0cd9657"
+      }
+    }
+  }
+}

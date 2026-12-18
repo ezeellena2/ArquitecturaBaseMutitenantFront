@@ -1,0 +1,2072 @@
+{
+  "id": "v5a-escritorio",
+  "titulo": "V5A · Acceso y recuperación · Escritorio",
+  "orden": 920,
+  "resumen": "Diseño aprobado el 18/12/2026. 19 tareas y 172 situaciones. Datos de ejemplo, sin autenticación ni envíos.",
+  "pasos": [
+    {
+      "tablero": "V5A-A01",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Persona · método vinculado",
+      "titulo": "A01 · Correo",
+      "texto": "Ingreso personal · Correo · /login",
+      "resultado": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A01",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Persona · método vinculado",
+      "titulo": "A01 · WhatsApp",
+      "texto": "Ingreso personal · WhatsApp · /login",
+      "resultado": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A01",
+      "tweaks": {
+        "estado": "Correo inválido"
+      },
+      "actor": "Persona · método vinculado",
+      "titulo": "A01 · Correo inválido",
+      "texto": "Ingreso personal · Correo inválido · /login",
+      "resultado": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A01",
+      "tweaks": {
+        "estado": "Correo sin cuenta"
+      },
+      "actor": "Persona · método vinculado",
+      "titulo": "A01 · Correo sin cuenta",
+      "texto": "Ingreso personal · Correo sin cuenta · /login",
+      "resultado": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A01",
+      "tweaks": {
+        "estado": "Número sin cuenta"
+      },
+      "actor": "Persona · método vinculado",
+      "titulo": "A01 · Número sin cuenta",
+      "texto": "Ingreso personal · Número sin cuenta · /login",
+      "resultado": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A01",
+      "tweaks": {
+        "estado": "Esperá para reenviar"
+      },
+      "actor": "Persona · método vinculado",
+      "titulo": "A01 · Esperá para reenviar",
+      "texto": "Ingreso personal · Esperá para reenviar · /login",
+      "resultado": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A01",
+      "tweaks": {
+        "estado": "Demasiados pedidos"
+      },
+      "actor": "Persona · método vinculado",
+      "titulo": "A01 · Demasiados pedidos",
+      "texto": "Ingreso personal · Demasiados pedidos · /login",
+      "resultado": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A01",
+      "tweaks": {
+        "estado": "Límite de red"
+      },
+      "actor": "Persona · método vinculado",
+      "titulo": "A01 · Límite de red",
+      "texto": "Ingreso personal · Límite de red · /login",
+      "resultado": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A01",
+      "tweaks": {
+        "estado": "Sin WhatsApp"
+      },
+      "actor": "Persona · método vinculado",
+      "titulo": "A01 · Sin WhatsApp",
+      "texto": "Ingreso personal · Sin WhatsApp · /login",
+      "resultado": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A01",
+      "tweaks": {
+        "estado": "Sin Google"
+      },
+      "actor": "Persona · método vinculado",
+      "titulo": "A01 · Sin Google",
+      "texto": "Ingreso personal · Sin Google · /login",
+      "resultado": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A01",
+      "tweaks": {
+        "estado": "Solo correo"
+      },
+      "actor": "Persona · método vinculado",
+      "titulo": "A01 · Solo correo",
+      "texto": "Ingreso personal · Solo correo · /login",
+      "resultado": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A01",
+      "tweaks": {
+        "estado": "Sesión vencida"
+      },
+      "actor": "Persona · método vinculado",
+      "titulo": "A01 · Sesión vencida",
+      "texto": "Ingreso personal · Sesión vencida · /login",
+      "resultado": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A01",
+      "tweaks": {
+        "estado": "Enviando"
+      },
+      "actor": "Persona · método vinculado",
+      "titulo": "A01 · Enviando",
+      "texto": "Ingreso personal · Enviando · /login",
+      "resultado": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A01",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Persona · método vinculado",
+      "titulo": "A01 · Sin conexión",
+      "texto": "Ingreso personal · Sin conexión · /login",
+      "resultado": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A02",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Empresa · pertenencia vigente",
+      "titulo": "A02 · Correo",
+      "texto": "Ingreso de empresa · Correo · /login/empresa",
+      "resultado": "Usá el contacto de la invitación. Una misma cuenta puede tener dos accesos separados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login/empresa"
+    },
+    {
+      "tablero": "V5A-A02",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Empresa · pertenencia vigente",
+      "titulo": "A02 · WhatsApp",
+      "texto": "Ingreso de empresa · WhatsApp · /login/empresa",
+      "resultado": "Usá el contacto de la invitación. Una misma cuenta puede tener dos accesos separados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login/empresa"
+    },
+    {
+      "tablero": "V5A-A02",
+      "tweaks": {
+        "estado": "Correo sin cuenta"
+      },
+      "actor": "Empresa · pertenencia vigente",
+      "titulo": "A02 · Correo sin cuenta",
+      "texto": "Ingreso de empresa · Correo sin cuenta · /login/empresa",
+      "resultado": "Usá el contacto de la invitación. Una misma cuenta puede tener dos accesos separados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login/empresa"
+    },
+    {
+      "tablero": "V5A-A02",
+      "tweaks": {
+        "estado": "Número sin cuenta"
+      },
+      "actor": "Empresa · pertenencia vigente",
+      "titulo": "A02 · Número sin cuenta",
+      "texto": "Ingreso de empresa · Número sin cuenta · /login/empresa",
+      "resultado": "Usá el contacto de la invitación. Una misma cuenta puede tener dos accesos separados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login/empresa"
+    },
+    {
+      "tablero": "V5A-A02",
+      "tweaks": {
+        "estado": "Invitación pendiente"
+      },
+      "actor": "Empresa · pertenencia vigente",
+      "titulo": "A02 · Invitación pendiente",
+      "texto": "Ingreso de empresa · Invitación pendiente · /login/empresa",
+      "resultado": "Usá el contacto de la invitación. Una misma cuenta puede tener dos accesos separados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login/empresa"
+    },
+    {
+      "tablero": "V5A-A02",
+      "tweaks": {
+        "estado": "Sin WhatsApp"
+      },
+      "actor": "Empresa · pertenencia vigente",
+      "titulo": "A02 · Sin WhatsApp",
+      "texto": "Ingreso de empresa · Sin WhatsApp · /login/empresa",
+      "resultado": "Usá el contacto de la invitación. Una misma cuenta puede tener dos accesos separados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login/empresa"
+    },
+    {
+      "tablero": "V5A-A02",
+      "tweaks": {
+        "estado": "Sin Google"
+      },
+      "actor": "Empresa · pertenencia vigente",
+      "titulo": "A02 · Sin Google",
+      "texto": "Ingreso de empresa · Sin Google · /login/empresa",
+      "resultado": "Usá el contacto de la invitación. Una misma cuenta puede tener dos accesos separados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login/empresa"
+    },
+    {
+      "tablero": "V5A-A02",
+      "tweaks": {
+        "estado": "Sesión vencida"
+      },
+      "actor": "Empresa · pertenencia vigente",
+      "titulo": "A02 · Sesión vencida",
+      "texto": "Ingreso de empresa · Sesión vencida · /login/empresa",
+      "resultado": "Usá el contacto de la invitación. Una misma cuenta puede tener dos accesos separados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login/empresa"
+    },
+    {
+      "tablero": "V5A-A02",
+      "tweaks": {
+        "estado": "Enviando"
+      },
+      "actor": "Empresa · pertenencia vigente",
+      "titulo": "A02 · Enviando",
+      "texto": "Ingreso de empresa · Enviando · /login/empresa",
+      "resultado": "Usá el contacto de la invitación. Una misma cuenta puede tener dos accesos separados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login/empresa"
+    },
+    {
+      "tablero": "V5A-A02",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Empresa · pertenencia vigente",
+      "titulo": "A02 · Sin conexión",
+      "texto": "Ingreso de empresa · Sin conexión · /login/empresa",
+      "resultado": "Usá el contacto de la invitación. Una misma cuenta puede tener dos accesos separados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login/empresa"
+    },
+    {
+      "tablero": "V5A-A03",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Destino y finalidad del desafío",
+      "titulo": "A03 · Correo",
+      "texto": "Confirmar el ingreso · Correo · /login · /login/empresa",
+      "resultado": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A03",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Destino y finalidad del desafío",
+      "titulo": "A03 · WhatsApp",
+      "texto": "Confirmar el ingreso · WhatsApp · /login · /login/empresa",
+      "resultado": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A03",
+      "tweaks": {
+        "estado": "Empresa por correo"
+      },
+      "actor": "Destino y finalidad del desafío",
+      "titulo": "A03 · Empresa por correo",
+      "texto": "Confirmar el ingreso · Empresa por correo · /login · /login/empresa",
+      "resultado": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A03",
+      "tweaks": {
+        "estado": "Empresa por WhatsApp"
+      },
+      "actor": "Destino y finalidad del desafío",
+      "titulo": "A03 · Empresa por WhatsApp",
+      "texto": "Confirmar el ingreso · Empresa por WhatsApp · /login · /login/empresa",
+      "resultado": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A03",
+      "tweaks": {
+        "estado": "Incompleto"
+      },
+      "actor": "Destino y finalidad del desafío",
+      "titulo": "A03 · Incompleto",
+      "texto": "Confirmar el ingreso · Incompleto · /login · /login/empresa",
+      "resultado": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A03",
+      "tweaks": {
+        "estado": "Incorrecto"
+      },
+      "actor": "Destino y finalidad del desafío",
+      "titulo": "A03 · Incorrecto",
+      "texto": "Confirmar el ingreso · Incorrecto · /login · /login/empresa",
+      "resultado": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A03",
+      "tweaks": {
+        "estado": "Vencido"
+      },
+      "actor": "Destino y finalidad del desafío",
+      "titulo": "A03 · Vencido",
+      "texto": "Confirmar el ingreso · Vencido · /login · /login/empresa",
+      "resultado": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A03",
+      "tweaks": {
+        "estado": "Ya usado"
+      },
+      "actor": "Destino y finalidad del desafío",
+      "titulo": "A03 · Ya usado",
+      "texto": "Confirmar el ingreso · Ya usado · /login · /login/empresa",
+      "resultado": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A03",
+      "tweaks": {
+        "estado": "Sin intentos"
+      },
+      "actor": "Destino y finalidad del desafío",
+      "titulo": "A03 · Sin intentos",
+      "texto": "Confirmar el ingreso · Sin intentos · /login · /login/empresa",
+      "resultado": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A03",
+      "tweaks": {
+        "estado": "Reenvío habilitado"
+      },
+      "actor": "Destino y finalidad del desafío",
+      "titulo": "A03 · Reenvío habilitado",
+      "texto": "Confirmar el ingreso · Reenvío habilitado · /login · /login/empresa",
+      "resultado": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A03",
+      "tweaks": {
+        "estado": "Reenviado"
+      },
+      "actor": "Destino y finalidad del desafío",
+      "titulo": "A03 · Reenviado",
+      "texto": "Confirmar el ingreso · Reenviado · /login · /login/empresa",
+      "resultado": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A03",
+      "tweaks": {
+        "estado": "Verificando"
+      },
+      "actor": "Destino y finalidad del desafío",
+      "titulo": "A03 · Verificando",
+      "texto": "Confirmar el ingreso · Verificando · /login · /login/empresa",
+      "resultado": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A03",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Destino y finalidad del desafío",
+      "titulo": "A03 · Sin conexión",
+      "texto": "Confirmar el ingreso · Sin conexión · /login · /login/empresa",
+      "resultado": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A04",
+      "tweaks": {
+        "estado": "Volviendo"
+      },
+      "actor": "Retorno de Google · sin alta implícita",
+      "titulo": "A04 · Volviendo",
+      "texto": "Volver de Google · Volviendo · /auth/callback",
+      "resultado": "La vuelta del proveedor conserva el acceso de origen. Un correo sin vínculo no crea una cuenta por sí solo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/auth/callback"
+    },
+    {
+      "tablero": "V5A-A04",
+      "tweaks": {
+        "estado": "Error de Google"
+      },
+      "actor": "Retorno de Google · sin alta implícita",
+      "titulo": "A04 · Error de Google",
+      "texto": "Volver de Google · Error de Google · /auth/callback",
+      "resultado": "La vuelta del proveedor conserva el acceso de origen. Un correo sin vínculo no crea una cuenta por sí solo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/auth/callback"
+    },
+    {
+      "tablero": "V5A-A04",
+      "tweaks": {
+        "estado": "Sin cuenta personal"
+      },
+      "actor": "Retorno de Google · sin alta implícita",
+      "titulo": "A04 · Sin cuenta personal",
+      "texto": "Volver de Google · Sin cuenta personal · /auth/callback",
+      "resultado": "La vuelta del proveedor conserva el acceso de origen. Un correo sin vínculo no crea una cuenta por sí solo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/auth/callback"
+    },
+    {
+      "tablero": "V5A-A04",
+      "tweaks": {
+        "estado": "Sin cuenta de empresa"
+      },
+      "actor": "Retorno de Google · sin alta implícita",
+      "titulo": "A04 · Sin cuenta de empresa",
+      "texto": "Volver de Google · Sin cuenta de empresa · /auth/callback",
+      "resultado": "La vuelta del proveedor conserva el acceso de origen. Un correo sin vínculo no crea una cuenta por sí solo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/auth/callback"
+    },
+    {
+      "tablero": "V5A-A04",
+      "tweaks": {
+        "estado": "Enlace vencido"
+      },
+      "actor": "Retorno de Google · sin alta implícita",
+      "titulo": "A04 · Enlace vencido",
+      "texto": "Volver de Google · Enlace vencido · /auth/callback",
+      "resultado": "La vuelta del proveedor conserva el acceso de origen. Un correo sin vínculo no crea una cuenta por sí solo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/auth/callback"
+    },
+    {
+      "tablero": "V5A-A05",
+      "tweaks": {
+        "estado": "Sin organización"
+      },
+      "actor": "Estado de cuenta o pertenencia",
+      "titulo": "A05 · Sin organización",
+      "texto": "Acceso restringido · Sin organización · /login · /login/empresa",
+      "resultado": "Revisá las salidas de cada situación. Entrar como persona nunca reactiva la pertenencia a una organización.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A05",
+      "tweaks": {
+        "estado": "Acceso de baja"
+      },
+      "actor": "Estado de cuenta o pertenencia",
+      "titulo": "A05 · Acceso de baja",
+      "texto": "Acceso restringido · Acceso de baja · /login · /login/empresa",
+      "resultado": "Revisá las salidas de cada situación. Entrar como persona nunca reactiva la pertenencia a una organización.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A05",
+      "tweaks": {
+        "estado": "Cuenta bloqueada"
+      },
+      "actor": "Estado de cuenta o pertenencia",
+      "titulo": "A05 · Cuenta bloqueada",
+      "texto": "Acceso restringido · Cuenta bloqueada · /login · /login/empresa",
+      "resultado": "Revisá las salidas de cada situación. Entrar como persona nunca reactiva la pertenencia a una organización.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A05",
+      "tweaks": {
+        "estado": "Cuenta suspendida"
+      },
+      "actor": "Estado de cuenta o pertenencia",
+      "titulo": "A05 · Cuenta suspendida",
+      "texto": "Acceso restringido · Cuenta suspendida · /login · /login/empresa",
+      "resultado": "Revisá las salidas de cada situación. Entrar como persona nunca reactiva la pertenencia a una organización.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A05",
+      "tweaks": {
+        "estado": "Solo Plataforma"
+      },
+      "actor": "Estado de cuenta o pertenencia",
+      "titulo": "A05 · Solo Plataforma",
+      "texto": "Acceso restringido · Solo Plataforma · /login · /login/empresa",
+      "resultado": "Revisá las salidas de cada situación. Entrar como persona nunca reactiva la pertenencia a una organización.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A05",
+      "tweaks": {
+        "estado": "Organización suspendida"
+      },
+      "actor": "Estado de cuenta o pertenencia",
+      "titulo": "A05 · Organización suspendida",
+      "texto": "Acceso restringido · Organización suspendida · /login · /login/empresa",
+      "resultado": "Revisá las salidas de cada situación. Entrar como persona nunca reactiva la pertenencia a una organización.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A05",
+      "tweaks": {
+        "estado": "Organización pendiente"
+      },
+      "actor": "Estado de cuenta o pertenencia",
+      "titulo": "A05 · Organización pendiente",
+      "texto": "Acceso restringido · Organización pendiente · /login · /login/empresa",
+      "resultado": "Revisá las salidas de cada situación. Entrar como persona nunca reactiva la pertenencia a una organización.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A05",
+      "tweaks": {
+        "estado": "Organización cerrada"
+      },
+      "actor": "Estado de cuenta o pertenencia",
+      "titulo": "A05 · Organización cerrada",
+      "texto": "Acceso restringido · Organización cerrada · /login · /login/empresa",
+      "resultado": "Revisá las salidas de cada situación. Entrar como persona nunca reactiva la pertenencia a una organización.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A05",
+      "tweaks": {
+        "estado": "Cuenta por borrar"
+      },
+      "actor": "Estado de cuenta o pertenencia",
+      "titulo": "A05 · Cuenta por borrar",
+      "texto": "Acceso restringido · Cuenta por borrar · /login · /login/empresa",
+      "resultado": "Revisá las salidas de cada situación. Entrar como persona nunca reactiva la pertenencia a una organización.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A05",
+      "tweaks": {
+        "estado": "Error al cancelar"
+      },
+      "actor": "Estado de cuenta o pertenencia",
+      "titulo": "A05 · Error al cancelar",
+      "texto": "Acceso restringido · Error al cancelar · /login · /login/empresa",
+      "resultado": "Revisá las salidas de cada situación. Entrar como persona nunca reactiva la pertenencia a una organización.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "V5A-A06",
+      "tweaks": {
+        "estado": "Autenticador"
+      },
+      "actor": "Solo operador identificado",
+      "titulo": "A06 · Autenticador",
+      "texto": "Segundo factor · Autenticador · /login",
+      "resultado": "Solo el operador identificado llega a este paso. Puede alternar entre autenticador y respaldo de un solo uso.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A06",
+      "tweaks": {
+        "estado": "Incorrecto"
+      },
+      "actor": "Solo operador identificado",
+      "titulo": "A06 · Incorrecto",
+      "texto": "Segundo factor · Incorrecto · /login",
+      "resultado": "Solo el operador identificado llega a este paso. Puede alternar entre autenticador y respaldo de un solo uso.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A06",
+      "tweaks": {
+        "estado": "Demasiados intentos"
+      },
+      "actor": "Solo operador identificado",
+      "titulo": "A06 · Demasiados intentos",
+      "texto": "Segundo factor · Demasiados intentos · /login",
+      "resultado": "Solo el operador identificado llega a este paso. Puede alternar entre autenticador y respaldo de un solo uso.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A06",
+      "tweaks": {
+        "estado": "Respaldo"
+      },
+      "actor": "Solo operador identificado",
+      "titulo": "A06 · Respaldo",
+      "texto": "Segundo factor · Respaldo · /login",
+      "resultado": "Solo el operador identificado llega a este paso. Puede alternar entre autenticador y respaldo de un solo uso.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A06",
+      "tweaks": {
+        "estado": "Respaldo incompleto"
+      },
+      "actor": "Solo operador identificado",
+      "titulo": "A06 · Respaldo incompleto",
+      "texto": "Segundo factor · Respaldo incompleto · /login",
+      "resultado": "Solo el operador identificado llega a este paso. Puede alternar entre autenticador y respaldo de un solo uso.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A06",
+      "tweaks": {
+        "estado": "Respaldo usado"
+      },
+      "actor": "Solo operador identificado",
+      "titulo": "A06 · Respaldo usado",
+      "texto": "Segundo factor · Respaldo usado · /login",
+      "resultado": "Solo el operador identificado llega a este paso. Puede alternar entre autenticador y respaldo de un solo uso.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A06",
+      "tweaks": {
+        "estado": "Desafío vencido"
+      },
+      "actor": "Solo operador identificado",
+      "titulo": "A06 · Desafío vencido",
+      "texto": "Segundo factor · Desafío vencido · /login",
+      "resultado": "Solo el operador identificado llega a este paso. Puede alternar entre autenticador y respaldo de un solo uso.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A06",
+      "tweaks": {
+        "estado": "Verificando"
+      },
+      "actor": "Solo operador identificado",
+      "titulo": "A06 · Verificando",
+      "texto": "Segundo factor · Verificando · /login",
+      "resultado": "Solo el operador identificado llega a este paso. Puede alternar entre autenticador y respaldo de un solo uso.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A07",
+      "tweaks": {
+        "estado": "Configuración"
+      },
+      "actor": "Primer acceso de operador",
+      "titulo": "A07 · Configuración",
+      "texto": "Vincular autenticador · Configuración · /login",
+      "resultado": "Primer ingreso del operador. Revisá la alternativa manual en un único celular y la validación antes de activar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A07",
+      "tweaks": {
+        "estado": "Incompleto"
+      },
+      "actor": "Primer acceso de operador",
+      "titulo": "A07 · Incompleto",
+      "texto": "Vincular autenticador · Incompleto · /login",
+      "resultado": "Primer ingreso del operador. Revisá la alternativa manual en un único celular y la validación antes de activar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A07",
+      "tweaks": {
+        "estado": "Incorrecto"
+      },
+      "actor": "Primer acceso de operador",
+      "titulo": "A07 · Incorrecto",
+      "texto": "Vincular autenticador · Incorrecto · /login",
+      "resultado": "Primer ingreso del operador. Revisá la alternativa manual en un único celular y la validación antes de activar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A07",
+      "tweaks": {
+        "estado": "Activando"
+      },
+      "actor": "Primer acceso de operador",
+      "titulo": "A07 · Activando",
+      "texto": "Vincular autenticador · Activando · /login",
+      "resultado": "Primer ingreso del operador. Revisá la alternativa manual en un único celular y la validación antes de activar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A07",
+      "tweaks": {
+        "estado": "Desafío vencido"
+      },
+      "actor": "Primer acceso de operador",
+      "titulo": "A07 · Desafío vencido",
+      "texto": "Vincular autenticador · Desafío vencido · /login",
+      "resultado": "Primer ingreso del operador. Revisá la alternativa manual en un único celular y la validación antes de activar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A08",
+      "tweaks": {
+        "estado": "Guardar"
+      },
+      "actor": "Confirmación de guardado",
+      "titulo": "A08 · Guardar",
+      "texto": "Guardar códigos · Guardar · /login",
+      "resultado": "La confirmación explícita habilita continuar. En esta muestra los códigos están ocultos y no se descargan ni copian.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A08",
+      "tweaks": {
+        "estado": "Copiados"
+      },
+      "actor": "Confirmación de guardado",
+      "titulo": "A08 · Copiados",
+      "texto": "Guardar códigos · Copiados · /login",
+      "resultado": "La confirmación explícita habilita continuar. En esta muestra los códigos están ocultos y no se descargan ni copian.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A08",
+      "tweaks": {
+        "estado": "Descargados"
+      },
+      "actor": "Confirmación de guardado",
+      "titulo": "A08 · Descargados",
+      "texto": "Guardar códigos · Descargados · /login",
+      "resultado": "La confirmación explícita habilita continuar. En esta muestra los códigos están ocultos y no se descargan ni copian.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A08",
+      "tweaks": {
+        "estado": "Error al copiar"
+      },
+      "actor": "Confirmación de guardado",
+      "titulo": "A08 · Error al copiar",
+      "texto": "Guardar códigos · Error al copiar · /login",
+      "resultado": "La confirmación explícita habilita continuar. En esta muestra los códigos están ocultos y no se descargan ni copian.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A08",
+      "tweaks": {
+        "estado": "Guardados"
+      },
+      "actor": "Confirmación de guardado",
+      "titulo": "A08 · Guardados",
+      "texto": "Guardar códigos · Guardados · /login",
+      "resultado": "La confirmación explícita habilita continuar. En esta muestra los códigos están ocultos y no se descargan ni copian.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A08",
+      "tweaks": {
+        "estado": "Entrando"
+      },
+      "actor": "Confirmación de guardado",
+      "titulo": "A08 · Entrando",
+      "texto": "Guardar códigos · Entrando · /login",
+      "resultado": "La confirmación explícita habilita continuar. En esta muestra los códigos están ocultos y no se descargan ni copian.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "V5A-A09",
+      "tweaks": {
+        "estado": "Iniciar"
+      },
+      "actor": "Transición sin datos anteriores",
+      "titulo": "A09 · Iniciar",
+      "texto": "Transiciones de sesión · Iniciar · Transición de acceso",
+      "resultado": "Durante el cambio no quedan datos del acceso anterior. La salida por borrado es distinta del cierre voluntario.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Transición de acceso"
+    },
+    {
+      "tablero": "V5A-A09",
+      "tweaks": {
+        "estado": "Ir a Grupo Delta"
+      },
+      "actor": "Transición sin datos anteriores",
+      "titulo": "A09 · Ir a Grupo Delta",
+      "texto": "Transiciones de sesión · Ir a Grupo Delta · Transición de acceso",
+      "resultado": "Durante el cambio no quedan datos del acceso anterior. La salida por borrado es distinta del cierre voluntario.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Transición de acceso"
+    },
+    {
+      "tablero": "V5A-A09",
+      "tweaks": {
+        "estado": "Ir a Personal"
+      },
+      "actor": "Transición sin datos anteriores",
+      "titulo": "A09 · Ir a Personal",
+      "texto": "Transiciones de sesión · Ir a Personal · Transición de acceso",
+      "resultado": "Durante el cambio no quedan datos del acceso anterior. La salida por borrado es distinta del cierre voluntario.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Transición de acceso"
+    },
+    {
+      "tablero": "V5A-A09",
+      "tweaks": {
+        "estado": "Cerrar"
+      },
+      "actor": "Transición sin datos anteriores",
+      "titulo": "A09 · Cerrar",
+      "texto": "Transiciones de sesión · Cerrar · Transición de acceso",
+      "resultado": "Durante el cambio no quedan datos del acceso anterior. La salida por borrado es distinta del cierre voluntario.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Transición de acceso"
+    },
+    {
+      "tablero": "V5A-A09",
+      "tweaks": {
+        "estado": "Error de sesión"
+      },
+      "actor": "Transición sin datos anteriores",
+      "titulo": "A09 · Error de sesión",
+      "texto": "Transiciones de sesión · Error de sesión · Transición de acceso",
+      "resultado": "Durante el cambio no quedan datos del acceso anterior. La salida por borrado es distinta del cierre voluntario.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Transición de acceso"
+    },
+    {
+      "tablero": "V5A-A09",
+      "tweaks": {
+        "estado": "Cierre por borrado"
+      },
+      "actor": "Transición sin datos anteriores",
+      "titulo": "A09 · Cierre por borrado",
+      "texto": "Transiciones de sesión · Cierre por borrado · Transición de acceso",
+      "resultado": "Durante el cambio no quedan datos del acceso anterior. La salida por borrado es distinta del cierre voluntario.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Transición de acceso"
+    },
+    {
+      "tablero": "V5A-A10",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Registro personal habilitado",
+      "titulo": "A10 · Correo",
+      "texto": "Crear cuenta personal · Correo · /registro",
+      "resultado": "Aceptá los documentos vigentes antes de usar Google o solicitar un código. Si el contacto ya existe, volvé a ingresar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A10",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Registro personal habilitado",
+      "titulo": "A10 · WhatsApp",
+      "texto": "Crear cuenta personal · WhatsApp · /registro",
+      "resultado": "Aceptá los documentos vigentes antes de usar Google o solicitar un código. Si el contacto ya existe, volvé a ingresar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A10",
+      "tweaks": {
+        "estado": "Falta aceptar"
+      },
+      "actor": "Registro personal habilitado",
+      "titulo": "A10 · Falta aceptar",
+      "texto": "Crear cuenta personal · Falta aceptar · /registro",
+      "resultado": "Aceptá los documentos vigentes antes de usar Google o solicitar un código. Si el contacto ya existe, volvé a ingresar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A10",
+      "tweaks": {
+        "estado": "Correo inválido"
+      },
+      "actor": "Registro personal habilitado",
+      "titulo": "A10 · Correo inválido",
+      "texto": "Crear cuenta personal · Correo inválido · /registro",
+      "resultado": "Aceptá los documentos vigentes antes de usar Google o solicitar un código. Si el contacto ya existe, volvé a ingresar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A10",
+      "tweaks": {
+        "estado": "Correo con cuenta"
+      },
+      "actor": "Registro personal habilitado",
+      "titulo": "A10 · Correo con cuenta",
+      "texto": "Crear cuenta personal · Correo con cuenta · /registro",
+      "resultado": "Aceptá los documentos vigentes antes de usar Google o solicitar un código. Si el contacto ya existe, volvé a ingresar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A10",
+      "tweaks": {
+        "estado": "Número con cuenta"
+      },
+      "actor": "Registro personal habilitado",
+      "titulo": "A10 · Número con cuenta",
+      "texto": "Crear cuenta personal · Número con cuenta · /registro",
+      "resultado": "Aceptá los documentos vigentes antes de usar Google o solicitar un código. Si el contacto ya existe, volvé a ingresar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A10",
+      "tweaks": {
+        "estado": "Registro cerrado"
+      },
+      "actor": "Registro personal habilitado",
+      "titulo": "A10 · Registro cerrado",
+      "texto": "Crear cuenta personal · Registro cerrado · /registro",
+      "resultado": "Aceptá los documentos vigentes antes de usar Google o solicitar un código. Si el contacto ya existe, volvé a ingresar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A10",
+      "tweaks": {
+        "estado": "Sin WhatsApp"
+      },
+      "actor": "Registro personal habilitado",
+      "titulo": "A10 · Sin WhatsApp",
+      "texto": "Crear cuenta personal · Sin WhatsApp · /registro",
+      "resultado": "Aceptá los documentos vigentes antes de usar Google o solicitar un código. Si el contacto ya existe, volvé a ingresar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A10",
+      "tweaks": {
+        "estado": "Sin Google"
+      },
+      "actor": "Registro personal habilitado",
+      "titulo": "A10 · Sin Google",
+      "texto": "Crear cuenta personal · Sin Google · /registro",
+      "resultado": "Aceptá los documentos vigentes antes de usar Google o solicitar un código. Si el contacto ya existe, volvé a ingresar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A10",
+      "tweaks": {
+        "estado": "Solo correo"
+      },
+      "actor": "Registro personal habilitado",
+      "titulo": "A10 · Solo correo",
+      "texto": "Crear cuenta personal · Solo correo · /registro",
+      "resultado": "Aceptá los documentos vigentes antes de usar Google o solicitar un código. Si el contacto ya existe, volvé a ingresar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A10",
+      "tweaks": {
+        "estado": "Enviando"
+      },
+      "actor": "Registro personal habilitado",
+      "titulo": "A10 · Enviando",
+      "texto": "Crear cuenta personal · Enviando · /registro",
+      "resultado": "Aceptá los documentos vigentes antes de usar Google o solicitar un código. Si el contacto ya existe, volvé a ingresar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A10",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Registro personal habilitado",
+      "titulo": "A10 · Sin conexión",
+      "texto": "Crear cuenta personal · Sin conexión · /registro",
+      "resultado": "Aceptá los documentos vigentes antes de usar Google o solicitar un código. Si el contacto ya existe, volvé a ingresar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A11",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Prueba de contacto personal",
+      "titulo": "A11 · Correo",
+      "texto": "Verificar la cuenta · Correo · /registro",
+      "resultado": "Confirmar el canal crea el acceso personal. No se pide la primera empresa ni se conceden permisos de gestión.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A11",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Prueba de contacto personal",
+      "titulo": "A11 · WhatsApp",
+      "texto": "Verificar la cuenta · WhatsApp · /registro",
+      "resultado": "Confirmar el canal crea el acceso personal. No se pide la primera empresa ni se conceden permisos de gestión.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A11",
+      "tweaks": {
+        "estado": "Incompleto"
+      },
+      "actor": "Prueba de contacto personal",
+      "titulo": "A11 · Incompleto",
+      "texto": "Verificar la cuenta · Incompleto · /registro",
+      "resultado": "Confirmar el canal crea el acceso personal. No se pide la primera empresa ni se conceden permisos de gestión.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A11",
+      "tweaks": {
+        "estado": "Incorrecto"
+      },
+      "actor": "Prueba de contacto personal",
+      "titulo": "A11 · Incorrecto",
+      "texto": "Verificar la cuenta · Incorrecto · /registro",
+      "resultado": "Confirmar el canal crea el acceso personal. No se pide la primera empresa ni se conceden permisos de gestión.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A11",
+      "tweaks": {
+        "estado": "Vencido"
+      },
+      "actor": "Prueba de contacto personal",
+      "titulo": "A11 · Vencido",
+      "texto": "Verificar la cuenta · Vencido · /registro",
+      "resultado": "Confirmar el canal crea el acceso personal. No se pide la primera empresa ni se conceden permisos de gestión.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A11",
+      "tweaks": {
+        "estado": "Ya usado"
+      },
+      "actor": "Prueba de contacto personal",
+      "titulo": "A11 · Ya usado",
+      "texto": "Verificar la cuenta · Ya usado · /registro",
+      "resultado": "Confirmar el canal crea el acceso personal. No se pide la primera empresa ni se conceden permisos de gestión.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A11",
+      "tweaks": {
+        "estado": "Sin intentos"
+      },
+      "actor": "Prueba de contacto personal",
+      "titulo": "A11 · Sin intentos",
+      "texto": "Verificar la cuenta · Sin intentos · /registro",
+      "resultado": "Confirmar el canal crea el acceso personal. No se pide la primera empresa ni se conceden permisos de gestión.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A11",
+      "tweaks": {
+        "estado": "Reenvío habilitado"
+      },
+      "actor": "Prueba de contacto personal",
+      "titulo": "A11 · Reenvío habilitado",
+      "texto": "Verificar la cuenta · Reenvío habilitado · /registro",
+      "resultado": "Confirmar el canal crea el acceso personal. No se pide la primera empresa ni se conceden permisos de gestión.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A11",
+      "tweaks": {
+        "estado": "Reenviado"
+      },
+      "actor": "Prueba de contacto personal",
+      "titulo": "A11 · Reenviado",
+      "texto": "Verificar la cuenta · Reenviado · /registro",
+      "resultado": "Confirmar el canal crea el acceso personal. No se pide la primera empresa ni se conceden permisos de gestión.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A11",
+      "tweaks": {
+        "estado": "Verificando"
+      },
+      "actor": "Prueba de contacto personal",
+      "titulo": "A11 · Verificando",
+      "texto": "Verificar la cuenta · Verificando · /registro",
+      "resultado": "Confirmar el canal crea el acceso personal. No se pide la primera empresa ni se conceden permisos de gestión.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A11",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Prueba de contacto personal",
+      "titulo": "A11 · Sin conexión",
+      "texto": "Verificar la cuenta · Sin conexión · /registro",
+      "resultado": "Confirmar el canal crea el acceso personal. No se pide la primera empresa ni se conceden permisos de gestión.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "V5A-A12",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Registro empresarial habilitado",
+      "titulo": "A12 · Correo",
+      "texto": "Registrar empresa · Correo · /registro/empresa",
+      "resultado": "Separá registro de empresa de ingreso por invitación. Confirmá los términos también con Google.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A12",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Registro empresarial habilitado",
+      "titulo": "A12 · WhatsApp",
+      "texto": "Registrar empresa · WhatsApp · /registro/empresa",
+      "resultado": "Separá registro de empresa de ingreso por invitación. Confirmá los términos también con Google.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A12",
+      "tweaks": {
+        "estado": "Falta aceptar"
+      },
+      "actor": "Registro empresarial habilitado",
+      "titulo": "A12 · Falta aceptar",
+      "texto": "Registrar empresa · Falta aceptar · /registro/empresa",
+      "resultado": "Separá registro de empresa de ingreso por invitación. Confirmá los términos también con Google.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A12",
+      "tweaks": {
+        "estado": "Correo inválido"
+      },
+      "actor": "Registro empresarial habilitado",
+      "titulo": "A12 · Correo inválido",
+      "texto": "Registrar empresa · Correo inválido · /registro/empresa",
+      "resultado": "Separá registro de empresa de ingreso por invitación. Confirmá los términos también con Google.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A12",
+      "tweaks": {
+        "estado": "Alta cerrada"
+      },
+      "actor": "Registro empresarial habilitado",
+      "titulo": "A12 · Alta cerrada",
+      "texto": "Registrar empresa · Alta cerrada · /registro/empresa",
+      "resultado": "Separá registro de empresa de ingreso por invitación. Confirmá los términos también con Google.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A12",
+      "tweaks": {
+        "estado": "Sin WhatsApp"
+      },
+      "actor": "Registro empresarial habilitado",
+      "titulo": "A12 · Sin WhatsApp",
+      "texto": "Registrar empresa · Sin WhatsApp · /registro/empresa",
+      "resultado": "Separá registro de empresa de ingreso por invitación. Confirmá los términos también con Google.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A12",
+      "tweaks": {
+        "estado": "Sin Google"
+      },
+      "actor": "Registro empresarial habilitado",
+      "titulo": "A12 · Sin Google",
+      "texto": "Registrar empresa · Sin Google · /registro/empresa",
+      "resultado": "Separá registro de empresa de ingreso por invitación. Confirmá los términos también con Google.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A12",
+      "tweaks": {
+        "estado": "Solo correo"
+      },
+      "actor": "Registro empresarial habilitado",
+      "titulo": "A12 · Solo correo",
+      "texto": "Registrar empresa · Solo correo · /registro/empresa",
+      "resultado": "Separá registro de empresa de ingreso por invitación. Confirmá los términos también con Google.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A12",
+      "tweaks": {
+        "estado": "Enviando"
+      },
+      "actor": "Registro empresarial habilitado",
+      "titulo": "A12 · Enviando",
+      "texto": "Registrar empresa · Enviando · /registro/empresa",
+      "resultado": "Separá registro de empresa de ingreso por invitación. Confirmá los términos también con Google.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A12",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Registro empresarial habilitado",
+      "titulo": "A12 · Sin conexión",
+      "texto": "Registrar empresa · Sin conexión · /registro/empresa",
+      "resultado": "Separá registro de empresa de ingreso por invitación. Confirmá los términos también con Google.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A13",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Prueba del solicitante",
+      "titulo": "A13 · Correo",
+      "texto": "Verificar el contacto · Correo · /registro/empresa",
+      "resultado": "Probar el contacto permite continuar con la organización. Todavía no se creó una empresa.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A13",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Prueba del solicitante",
+      "titulo": "A13 · WhatsApp",
+      "texto": "Verificar el contacto · WhatsApp · /registro/empresa",
+      "resultado": "Probar el contacto permite continuar con la organización. Todavía no se creó una empresa.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A13",
+      "tweaks": {
+        "estado": "Incompleto"
+      },
+      "actor": "Prueba del solicitante",
+      "titulo": "A13 · Incompleto",
+      "texto": "Verificar el contacto · Incompleto · /registro/empresa",
+      "resultado": "Probar el contacto permite continuar con la organización. Todavía no se creó una empresa.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A13",
+      "tweaks": {
+        "estado": "Incorrecto"
+      },
+      "actor": "Prueba del solicitante",
+      "titulo": "A13 · Incorrecto",
+      "texto": "Verificar el contacto · Incorrecto · /registro/empresa",
+      "resultado": "Probar el contacto permite continuar con la organización. Todavía no se creó una empresa.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A13",
+      "tweaks": {
+        "estado": "Vencido"
+      },
+      "actor": "Prueba del solicitante",
+      "titulo": "A13 · Vencido",
+      "texto": "Verificar el contacto · Vencido · /registro/empresa",
+      "resultado": "Probar el contacto permite continuar con la organización. Todavía no se creó una empresa.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A13",
+      "tweaks": {
+        "estado": "Ya usado"
+      },
+      "actor": "Prueba del solicitante",
+      "titulo": "A13 · Ya usado",
+      "texto": "Verificar el contacto · Ya usado · /registro/empresa",
+      "resultado": "Probar el contacto permite continuar con la organización. Todavía no se creó una empresa.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A13",
+      "tweaks": {
+        "estado": "Sin intentos"
+      },
+      "actor": "Prueba del solicitante",
+      "titulo": "A13 · Sin intentos",
+      "texto": "Verificar el contacto · Sin intentos · /registro/empresa",
+      "resultado": "Probar el contacto permite continuar con la organización. Todavía no se creó una empresa.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A13",
+      "tweaks": {
+        "estado": "Reenvío habilitado"
+      },
+      "actor": "Prueba del solicitante",
+      "titulo": "A13 · Reenvío habilitado",
+      "texto": "Verificar el contacto · Reenvío habilitado · /registro/empresa",
+      "resultado": "Probar el contacto permite continuar con la organización. Todavía no se creó una empresa.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A13",
+      "tweaks": {
+        "estado": "Reenviado"
+      },
+      "actor": "Prueba del solicitante",
+      "titulo": "A13 · Reenviado",
+      "texto": "Verificar el contacto · Reenviado · /registro/empresa",
+      "resultado": "Probar el contacto permite continuar con la organización. Todavía no se creó una empresa.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A13",
+      "tweaks": {
+        "estado": "Verificando"
+      },
+      "actor": "Prueba del solicitante",
+      "titulo": "A13 · Verificando",
+      "texto": "Verificar el contacto · Verificando · /registro/empresa",
+      "resultado": "Probar el contacto permite continuar con la organización. Todavía no se creó una empresa.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A13",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Prueba del solicitante",
+      "titulo": "A13 · Sin conexión",
+      "texto": "Verificar el contacto · Sin conexión · /registro/empresa",
+      "resultado": "Probar el contacto permite continuar con la organización. Todavía no se creó una empresa.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A14",
+      "tweaks": {
+        "estado": "Disponible"
+      },
+      "actor": "Dirección disponible y cupo",
+      "titulo": "A14 · Disponible",
+      "texto": "Organización y empresa · Disponible · /registro/empresa",
+      "resultado": "Diferenciá nombre, dirección pública y primera empresa. Revisá el CUIT cuando el tipo esté disponible y el error de carrera al crear.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A14",
+      "tweaks": {
+        "estado": "Comprobando dirección"
+      },
+      "actor": "Dirección disponible y cupo",
+      "titulo": "A14 · Comprobando dirección",
+      "texto": "Organización y empresa · Comprobando dirección · /registro/empresa",
+      "resultado": "Diferenciá nombre, dirección pública y primera empresa. Revisá el CUIT cuando el tipo esté disponible y el error de carrera al crear.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A14",
+      "tweaks": {
+        "estado": "Dirección reservada"
+      },
+      "actor": "Dirección disponible y cupo",
+      "titulo": "A14 · Dirección reservada",
+      "texto": "Organización y empresa · Dirección reservada · /registro/empresa",
+      "resultado": "Diferenciá nombre, dirección pública y primera empresa. Revisá el CUIT cuando el tipo esté disponible y el error de carrera al crear.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A14",
+      "tweaks": {
+        "estado": "Dirección ocupada"
+      },
+      "actor": "Dirección disponible y cupo",
+      "titulo": "A14 · Dirección ocupada",
+      "texto": "Organización y empresa · Dirección ocupada · /registro/empresa",
+      "resultado": "Diferenciá nombre, dirección pública y primera empresa. Revisá el CUIT cuando el tipo esté disponible y el error de carrera al crear.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A14",
+      "tweaks": {
+        "estado": "Formato inválido"
+      },
+      "actor": "Dirección disponible y cupo",
+      "titulo": "A14 · Formato inválido",
+      "texto": "Organización y empresa · Formato inválido · /registro/empresa",
+      "resultado": "Diferenciá nombre, dirección pública y primera empresa. Revisá el CUIT cuando el tipo esté disponible y el error de carrera al crear.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A14",
+      "tweaks": {
+        "estado": "Nombre obligatorio"
+      },
+      "actor": "Dirección disponible y cupo",
+      "titulo": "A14 · Nombre obligatorio",
+      "texto": "Organización y empresa · Nombre obligatorio · /registro/empresa",
+      "resultado": "Diferenciá nombre, dirección pública y primera empresa. Revisá el CUIT cuando el tipo esté disponible y el error de carrera al crear.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A14",
+      "tweaks": {
+        "estado": "Falta primera empresa"
+      },
+      "actor": "Dirección disponible y cupo",
+      "titulo": "A14 · Falta primera empresa",
+      "texto": "Organización y empresa · Falta primera empresa · /registro/empresa",
+      "resultado": "Diferenciá nombre, dirección pública y primera empresa. Revisá el CUIT cuando el tipo esté disponible y el error de carrera al crear.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A14",
+      "tweaks": {
+        "estado": "CUIT inválido"
+      },
+      "actor": "Dirección disponible y cupo",
+      "titulo": "A14 · CUIT inválido",
+      "texto": "Organización y empresa · CUIT inválido · /registro/empresa",
+      "resultado": "Diferenciá nombre, dirección pública y primera empresa. Revisá el CUIT cuando el tipo esté disponible y el error de carrera al crear.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A14",
+      "tweaks": {
+        "estado": "Sin tipo CUIT"
+      },
+      "actor": "Dirección disponible y cupo",
+      "titulo": "A14 · Sin tipo CUIT",
+      "texto": "Organización y empresa · Sin tipo CUIT · /registro/empresa",
+      "resultado": "Diferenciá nombre, dirección pública y primera empresa. Revisá el CUIT cuando el tipo esté disponible y el error de carrera al crear.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A14",
+      "tweaks": {
+        "estado": "Creando"
+      },
+      "actor": "Dirección disponible y cupo",
+      "titulo": "A14 · Creando",
+      "texto": "Organización y empresa · Creando · /registro/empresa",
+      "resultado": "Diferenciá nombre, dirección pública y primera empresa. Revisá el CUIT cuando el tipo esté disponible y el error de carrera al crear.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A14",
+      "tweaks": {
+        "estado": "Error al crear"
+      },
+      "actor": "Dirección disponible y cupo",
+      "titulo": "A14 · Error al crear",
+      "texto": "Organización y empresa · Error al crear · /registro/empresa",
+      "resultado": "Diferenciá nombre, dirección pública y primera empresa. Revisá el CUIT cuando el tipo esté disponible y el error de carrera al crear.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A15",
+      "tweaks": {
+        "estado": "Lista"
+      },
+      "actor": "Aprobación según política",
+      "titulo": "A15 · Lista",
+      "texto": "Resultado del alta · Lista · /registro/empresa",
+      "resultado": "La aprobación manual no habilita el espacio. Comprobá el resultado sin correo y el límite del titular.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A15",
+      "tweaks": {
+        "estado": "Espera aprobación"
+      },
+      "actor": "Aprobación según política",
+      "titulo": "A15 · Espera aprobación",
+      "texto": "Resultado del alta · Espera aprobación · /registro/empresa",
+      "resultado": "La aprobación manual no habilita el espacio. Comprobá el resultado sin correo y el límite del titular.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A15",
+      "tweaks": {
+        "estado": "Aprobación sin correo"
+      },
+      "actor": "Aprobación según política",
+      "titulo": "A15 · Aprobación sin correo",
+      "texto": "Resultado del alta · Aprobación sin correo · /registro/empresa",
+      "resultado": "La aprobación manual no habilita el espacio. Comprobá el resultado sin correo y el límite del titular.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A15",
+      "tweaks": {
+        "estado": "Límite alcanzado"
+      },
+      "actor": "Aprobación según política",
+      "titulo": "A15 · Límite alcanzado",
+      "texto": "Resultado del alta · Límite alcanzado · /registro/empresa",
+      "resultado": "La aprobación manual no habilita el espacio. Comprobá el resultado sin correo y el límite del titular.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A15",
+      "tweaks": {
+        "estado": "Límite sin cantidad"
+      },
+      "actor": "Aprobación según política",
+      "titulo": "A15 · Límite sin cantidad",
+      "texto": "Resultado del alta · Límite sin cantidad · /registro/empresa",
+      "resultado": "La aprobación manual no habilita el espacio. Comprobá el resultado sin correo y el límite del titular.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A15",
+      "tweaks": {
+        "estado": "Alta cerrada"
+      },
+      "actor": "Aprobación según política",
+      "titulo": "A15 · Alta cerrada",
+      "texto": "Resultado del alta · Alta cerrada · /registro/empresa",
+      "resultado": "La aprobación manual no habilita el espacio. Comprobá el resultado sin correo y el límite del titular.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "V5A-A16",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Titular sin sesión",
+      "titulo": "A16 · Correo",
+      "texto": "Contacto anterior · Correo · /recuperar",
+      "resultado": "Identificá el método anterior. Este paso no manda un código al contacto perdido.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A16",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Titular sin sesión",
+      "titulo": "A16 · WhatsApp",
+      "texto": "Contacto anterior · WhatsApp · /recuperar",
+      "resultado": "Identificá el método anterior. Este paso no manda un código al contacto perdido.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A16",
+      "tweaks": {
+        "estado": "Sin WhatsApp"
+      },
+      "actor": "Titular sin sesión",
+      "titulo": "A16 · Sin WhatsApp",
+      "texto": "Contacto anterior · Sin WhatsApp · /recuperar",
+      "resultado": "Identificá el método anterior. Este paso no manda un código al contacto perdido.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A16",
+      "tweaks": {
+        "estado": "Correo inválido"
+      },
+      "actor": "Titular sin sesión",
+      "titulo": "A16 · Correo inválido",
+      "texto": "Contacto anterior · Correo inválido · /recuperar",
+      "resultado": "Identificá el método anterior. Este paso no manda un código al contacto perdido.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A16",
+      "tweaks": {
+        "estado": "Correo sin cuenta"
+      },
+      "actor": "Titular sin sesión",
+      "titulo": "A16 · Correo sin cuenta",
+      "texto": "Contacto anterior · Correo sin cuenta · /recuperar",
+      "resultado": "Identificá el método anterior. Este paso no manda un código al contacto perdido.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A16",
+      "tweaks": {
+        "estado": "Número sin cuenta"
+      },
+      "actor": "Titular sin sesión",
+      "titulo": "A16 · Número sin cuenta",
+      "texto": "Contacto anterior · Número sin cuenta · /recuperar",
+      "resultado": "Identificá el método anterior. Este paso no manda un código al contacto perdido.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A16",
+      "tweaks": {
+        "estado": "Consultando"
+      },
+      "actor": "Titular sin sesión",
+      "titulo": "A16 · Consultando",
+      "texto": "Contacto anterior · Consultando · /recuperar",
+      "resultado": "Identificá el método anterior. Este paso no manda un código al contacto perdido.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A16",
+      "tweaks": {
+        "estado": "Límite de red"
+      },
+      "actor": "Titular sin sesión",
+      "titulo": "A16 · Límite de red",
+      "texto": "Contacto anterior · Límite de red · /recuperar",
+      "resultado": "Identificá el método anterior. Este paso no manda un código al contacto perdido.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A16",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Titular sin sesión",
+      "titulo": "A16 · Sin conexión",
+      "texto": "Contacto anterior · Sin conexión · /recuperar",
+      "resultado": "Identificá el método anterior. Este paso no manda un código al contacto perdido.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A17",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Contacto distinto y disponible",
+      "titulo": "A17 · Correo",
+      "texto": "Contacto nuevo · Correo · /recuperar",
+      "resultado": "Elegí un destino nuevo bajo tu control. Se puede cambiar de canal. Revisá repetido y ocupado por separado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A17",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Contacto distinto y disponible",
+      "titulo": "A17 · WhatsApp",
+      "texto": "Contacto nuevo · WhatsApp · /recuperar",
+      "resultado": "Elegí un destino nuevo bajo tu control. Se puede cambiar de canal. Revisá repetido y ocupado por separado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A17",
+      "tweaks": {
+        "estado": "Sin WhatsApp"
+      },
+      "actor": "Contacto distinto y disponible",
+      "titulo": "A17 · Sin WhatsApp",
+      "texto": "Contacto nuevo · Sin WhatsApp · /recuperar",
+      "resultado": "Elegí un destino nuevo bajo tu control. Se puede cambiar de canal. Revisá repetido y ocupado por separado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A17",
+      "tweaks": {
+        "estado": "Correo inválido"
+      },
+      "actor": "Contacto distinto y disponible",
+      "titulo": "A17 · Correo inválido",
+      "texto": "Contacto nuevo · Correo inválido · /recuperar",
+      "resultado": "Elegí un destino nuevo bajo tu control. Se puede cambiar de canal. Revisá repetido y ocupado por separado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A17",
+      "tweaks": {
+        "estado": "Correo repetido"
+      },
+      "actor": "Contacto distinto y disponible",
+      "titulo": "A17 · Correo repetido",
+      "texto": "Contacto nuevo · Correo repetido · /recuperar",
+      "resultado": "Elegí un destino nuevo bajo tu control. Se puede cambiar de canal. Revisá repetido y ocupado por separado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A17",
+      "tweaks": {
+        "estado": "Número repetido"
+      },
+      "actor": "Contacto distinto y disponible",
+      "titulo": "A17 · Número repetido",
+      "texto": "Contacto nuevo · Número repetido · /recuperar",
+      "resultado": "Elegí un destino nuevo bajo tu control. Se puede cambiar de canal. Revisá repetido y ocupado por separado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A17",
+      "tweaks": {
+        "estado": "Correo ocupado"
+      },
+      "actor": "Contacto distinto y disponible",
+      "titulo": "A17 · Correo ocupado",
+      "texto": "Contacto nuevo · Correo ocupado · /recuperar",
+      "resultado": "Elegí un destino nuevo bajo tu control. Se puede cambiar de canal. Revisá repetido y ocupado por separado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A17",
+      "tweaks": {
+        "estado": "Número ocupado"
+      },
+      "actor": "Contacto distinto y disponible",
+      "titulo": "A17 · Número ocupado",
+      "texto": "Contacto nuevo · Número ocupado · /recuperar",
+      "resultado": "Elegí un destino nuevo bajo tu control. Se puede cambiar de canal. Revisá repetido y ocupado por separado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A17",
+      "tweaks": {
+        "estado": "Enviando"
+      },
+      "actor": "Contacto distinto y disponible",
+      "titulo": "A17 · Enviando",
+      "texto": "Contacto nuevo · Enviando · /recuperar",
+      "resultado": "Elegí un destino nuevo bajo tu control. Se puede cambiar de canal. Revisá repetido y ocupado por separado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A17",
+      "tweaks": {
+        "estado": "Demasiados pedidos"
+      },
+      "actor": "Contacto distinto y disponible",
+      "titulo": "A17 · Demasiados pedidos",
+      "texto": "Contacto nuevo · Demasiados pedidos · /recuperar",
+      "resultado": "Elegí un destino nuevo bajo tu control. Se puede cambiar de canal. Revisá repetido y ocupado por separado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A17",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Contacto distinto y disponible",
+      "titulo": "A17 · Sin conexión",
+      "texto": "Contacto nuevo · Sin conexión · /recuperar",
+      "resultado": "Elegí un destino nuevo bajo tu control. Se puede cambiar de canal. Revisá repetido y ocupado por separado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A18",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Prueba del nuevo contacto",
+      "titulo": "A18 · Correo",
+      "texto": "Verificar el nuevo contacto · Correo · /recuperar",
+      "resultado": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A18",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Prueba del nuevo contacto",
+      "titulo": "A18 · WhatsApp",
+      "texto": "Verificar el nuevo contacto · WhatsApp · /recuperar",
+      "resultado": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A18",
+      "tweaks": {
+        "estado": "Incompleto"
+      },
+      "actor": "Prueba del nuevo contacto",
+      "titulo": "A18 · Incompleto",
+      "texto": "Verificar el nuevo contacto · Incompleto · /recuperar",
+      "resultado": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A18",
+      "tweaks": {
+        "estado": "Incorrecto"
+      },
+      "actor": "Prueba del nuevo contacto",
+      "titulo": "A18 · Incorrecto",
+      "texto": "Verificar el nuevo contacto · Incorrecto · /recuperar",
+      "resultado": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A18",
+      "tweaks": {
+        "estado": "Vencido"
+      },
+      "actor": "Prueba del nuevo contacto",
+      "titulo": "A18 · Vencido",
+      "texto": "Verificar el nuevo contacto · Vencido · /recuperar",
+      "resultado": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A18",
+      "tweaks": {
+        "estado": "Ya usado"
+      },
+      "actor": "Prueba del nuevo contacto",
+      "titulo": "A18 · Ya usado",
+      "texto": "Verificar el nuevo contacto · Ya usado · /recuperar",
+      "resultado": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A18",
+      "tweaks": {
+        "estado": "Sin intentos"
+      },
+      "actor": "Prueba del nuevo contacto",
+      "titulo": "A18 · Sin intentos",
+      "texto": "Verificar el nuevo contacto · Sin intentos · /recuperar",
+      "resultado": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A18",
+      "tweaks": {
+        "estado": "Reenvío habilitado"
+      },
+      "actor": "Prueba del nuevo contacto",
+      "titulo": "A18 · Reenvío habilitado",
+      "texto": "Verificar el nuevo contacto · Reenvío habilitado · /recuperar",
+      "resultado": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A18",
+      "tweaks": {
+        "estado": "Reenviado"
+      },
+      "actor": "Prueba del nuevo contacto",
+      "titulo": "A18 · Reenviado",
+      "texto": "Verificar el nuevo contacto · Reenviado · /recuperar",
+      "resultado": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A18",
+      "tweaks": {
+        "estado": "Verificando"
+      },
+      "actor": "Prueba del nuevo contacto",
+      "titulo": "A18 · Verificando",
+      "texto": "Verificar el nuevo contacto · Verificando · /recuperar",
+      "resultado": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A18",
+      "tweaks": {
+        "estado": "Error al presentar"
+      },
+      "actor": "Prueba del nuevo contacto",
+      "titulo": "A18 · Error al presentar",
+      "texto": "Verificar el nuevo contacto · Error al presentar · /recuperar",
+      "resultado": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A18",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Prueba del nuevo contacto",
+      "titulo": "A18 · Sin conexión",
+      "texto": "Verificar el nuevo contacto · Sin conexión · /recuperar",
+      "resultado": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A19",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Revisión humana pendiente",
+      "titulo": "A19 · Correo",
+      "texto": "Pedido recibido · Correo · /recuperar",
+      "resultado": "La recepción deja el caso en revisión por un operador. Todavía no cambió el método ni se inició sesión.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "V5A-A19",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Revisión humana pendiente",
+      "titulo": "A19 · WhatsApp",
+      "texto": "Pedido recibido · WhatsApp · /recuperar",
+      "resultado": "La recepción deja el caso en revisión por un operador. Todavía no cambió el método ni se inició sesión.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/recuperar"
+    }
+  ]
+}

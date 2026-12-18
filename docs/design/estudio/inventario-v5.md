@@ -1,6 +1,6 @@
 # V5 · Inventario definitivo de acceso, cuenta y sitio público
 
-**18/12/2026 · Diseño.** V4F aprobada en Genérico, Nexobyte, Tower Travel y Del Sud para escritorio y celular. Se mantienen las [405 tareas](revision-transversal.md) hasta V4E, las 77 revisiones de superficies, los 14 recorridos adicionales y los controles de [V1E](V1E-Sistema/pruebas.md#consolidación-v4f). V5 tiene inventario cerrado. V5A queda a revisión de producto, fuera del catálogo aprobado. B, C, D y el cruce final esperan diseño o revisión.
+**18/12/2026 · Diseño.** V4F aprobada en Genérico, Nexobyte, Tower Travel y Del Sud para escritorio y celular. Se mantienen las [405 tareas](revision-transversal.md) hasta V4E, las 77 revisiones de superficies, los 14 recorridos adicionales y los controles de [V1E](V1E-Sistema/pruebas.md#consolidación-v4f). V5 tiene inventario cerrado. [V5A aprobada](V5A-Ingreso/README.md) el 18/12/2026 en ambas vistas y cuatro marcas. Suma 19 parejas y lleva el total a 424. V5B se presenta a revisión. V5C, V5D y el cruce final quedan pendientes.
 
 ## Cómo contar
 
@@ -8,8 +8,8 @@ Los [44 originales](modernizacion.md) se reparten una sola vez. Hay 20 pares lit
 
 | Tanda | Escritorio de origen | Celular de origen | Unidades de revisión | Salida |
 | --- | ---: | ---: | ---: | --- |
-| A · Ingreso, registro, recuperación | 5 | 5 | 19 | 19 parejas propuestas, 172 situaciones por tamaño |
-| B · Invitación, consentimiento y enlaces | 5 | 5 | 5 | 5 parejas |
+| A · Ingreso, registro, recuperación | 5 | 5 | 19 | 19 parejas aprobadas, 172 situaciones por tamaño |
+| B · Invitación, consentimiento y enlaces | 5 | 5 | 5 | 5 parejas en revisión, 60 situaciones por tamaño |
 | C · Perfil y cuenta | 7 | 9 | 9 | 7 parejas y 2 cotejos con menú y campana de escritorio |
 | D · Público | 4 | 4 | 4 | 4 parejas, incluida la portada |
 | E · Revisión transversal | 0 | 0 | 0 | Reutilizar A–D sin sumar superficies |
@@ -25,9 +25,9 @@ Los [44 originales](modernizacion.md) se reparten una sola vez. Hay 20 pares lit
 | A12–A15 | Alta de organización · Solicitante de empresa | [Registro-Empresa](../lienzo/Registro-Empresa.dc.html) | [M-Registro-Empresa](../lienzo/M-Registro-Empresa.dc.html) | Rediseñar | Alta separada. Comprobar dirección, empresa, cupo, aprobación pendiente e ingreso como Dueño. |
 | A16–A19 | Recuperación · Titular sin sesión | [Recuperar](../lienzo/Recuperar.dc.html) | [M-Recuperar](../lienzo/M-Recuperar.dc.html) | Rediseñar | Anterior, nuevo, verificación del nuevo y pedido recibido. Sin cambio automático. |
 
-### Recorrido de la propuesta
+### Recorrido aprobado de V5A
 
-Fuentes de trabajo V5A-A01 a V5A-A19 y sus equivalentes M-. Los recorridos v5a-escritorio y v5a-telefono se mantienen con la propuesta hasta su aprobación. Una situación agrupa una instantánea demostrativa, no una ruta adicional. Hay 56 opciones históricas principales en Ingreso, Sesion, Registro, Registro-Empresa y Recuperar. Los selectores de puerta, cuenta y canal aportan contexto. Las 172 escenas no representan el producto cartesiano de los selectores.
+[V5A-A01 a V5A-A19 y sus equivalentes M-](V5A-Ingreso/README.md) cuentan con dos recorridos en el Estudio, [escritorio](../recorridos/v5a-escritorio.json) y [celular](../recorridos/v5a-telefono.json). Una situación agrupa una instantánea demostrativa, no una ruta adicional. Hay 56 opciones históricas principales en Ingreso, Sesion, Registro, Registro-Empresa y Recuperar. Los selectores de puerta, cuenta y canal aportan contexto. Las 172 escenas no representan el producto cartesiano de los selectores.
 
 | Paso | Entrada | Escenas | Objetivo y salida |
 | --- | --- | ---: | --- |
@@ -60,6 +60,23 @@ Fuentes de trabajo V5A-A01 a V5A-A19 y sus equivalentes M-. Los recorridos v5a-e
 | B03 | Abrir enlace de empresa · Persona | [Otro-Acceso](../lienzo/Otro-Acceso.dc.html) | [M-Otro-Acceso](../lienzo/M-Otro-Acceso.dc.html) | Ajustar | Probar una y varias organizaciones. Elegir solo entre las vigentes y revalidar el destino. |
 | B04 | Abrir enlace personal · Empresa | [Otro-Acceso-Persona](../lienzo/Otro-Acceso-Persona.dc.html) | [M-Otro-Acceso-Persona](../lienzo/M-Otro-Acceso-Persona.dc.html) | Ajustar | Ofrecer cambio explícito. No trasladar ficha, permisos ni conversación al otro perfil. |
 | B05 | Organización indisponible · Miembro | [Perfil-Suspendido](../lienzo/Perfil-Suspendido.dc.html) | [M-Perfil-Suspendido](../lienzo/M-Perfil-Suspendido.dc.html) | Ajustar | Distinguir suspendida, en espera y cerrada. Comparar A05 antes de entrar. Ofrecer solo salidas habilitadas. |
+
+### Recorrido propuesto de V5B
+
+Cinco parejas externas al catálogo aprobado. El orden conserva los 22 casos principales de los antecedentes y agrega variantes del front y controles de borde. Revisar cada paso con Genérico, Nexobyte, Tower Travel y Del Sud. Las transiciones a login, a Mi cuenta o al inicio son límites de la muestra.
+
+| Paso | Pantalla y actor | Situaciones | Decisión para revisar |
+| --- | --- | ---: | --- |
+| B01 | Invitación a una organización · Persona invitada | 20 | Revisá a quién invitaron, quién lo hizo y qué alcance ofrece. Compará el enlace por correo con el código de WhatsApp y la sesión de otra persona. |
+| B02 | Actualización de términos · Cuenta identificada | 10 | Abrí los documentos y revisá las versiones. Leerlos no marca la aceptación. Si cambian durante la confirmación, la selección se limpia. |
+| B03 | Enlace de empresa · Persona con membresía | 14 | Revisá el perfil actual y el destino. Una organización indicada por el enlace debe pertenecer a la cuenta y continuar habilitada. |
+| B04 | Enlace personal · Miembro de organización | 6 | Confirmá el cambio antes de abrir el enlace personal. No arrastrar historial, permisos ni filtros de la organización. |
+| B05 | Organización no disponible · Cuenta con acceso afectado | 10 | Diferenciá suspensión, aprobación pendiente y cierre. Solo se ofrecen otros perfiles habilitados de la cuenta y la salida. |
+
+- **B01 · Invitación.** En InvitationPage revisar invitante, rol ofrecido, empresa, vigencia y cuenta actual. Si no existe cuenta, aceptar desde el enlace de correo incluye el consentimiento indicado y no crea un espacio personal. El ingreso por código resuelve las invitaciones vigentes del método probado. Para el teléfono se va a A02 con el número invitado. El código no acepta documentos legales. Una sesión ajena debe salir antes de continuar o volver a su propio perfil.
+- **B02 · Consentimiento.** En AcceptTermsPage mostrar solo las versiones pendientes. La variante propuesta conserva la foto de A01 sin lema en el espacio de escritorio que hoy usa fondo liso. En celular se omite la portada. Leer no marca el acuerdo. Si cambió una versión, limpiar la elección y volver a solicitarla. El retorno es interno y no puede apuntar al mismo formulario.
+- **B03 y B04 · Enlaces.** AccessRoute delimita el acceso, OtherAccessPage muestra el destino y useSwitchAccess resuelve el cambio. Una organización indicada restringe la lista a la coincidencia elegible. Si no existe, no mostrar nombres ni selector. Con varias conservar la elección, incluso al reabrir y reintentar. No mostrar el recurso antes de validar sesión y permiso. El acceso de Plataforma queda fuera del selector personal. Después de cambiar limpiar el contexto anterior y validar el retorno. Probar también un destino externo, el inicio y un enlace de empresa a otra empresa.
+- **B05 · Organización no disponible.** OrganizationUnavailablePage filtra por membresía y organización activas y por posibilidad de selección. Omitir el origen. Mostrar Personal solo cuando la cuenta tiene ese espacio. Si la lista queda vacía, conservar Salir. Verificar vuelta al ingreso ante una transición fallida y el cierre sin datos anteriores de A09.
 
 ## V5C
 
@@ -95,4 +112,4 @@ Fuentes de trabajo V5A-A01 a V5A-A19 y sus equivalentes M-. Los recorridos v5a-e
 
 ### Límites de la propuesta
 
-Aprobación pendiente de quien define producto. Los contactos, valores fiscales, tiempos y límites son ilustrativos. Diseño valida jerarquía, textos y continuidad. Implementación debe cotejar las rutas en src/app/routes.tsx, el acceso en src/tenancy/access.ts, el marco AuthLayout y las páginas de src/areas/public/auth/pages con la ficha de Identidad del back. No se cambian API, métodos de ingreso, permisos, política de aceptación ni mensajes de proveedores. A09 ilustra el cambio de sesión. B resuelve quién puede iniciarlo. A05 ilustra la respuesta al ingresar. B05 cubre la pérdida de disponibilidad ya dentro del perfil.
+V5A tiene aprobación visual. V5B requiere decisión de producto. Los contactos, valores fiscales, tiempos y límites son ilustrativos. Diseño valida jerarquía, textos y continuidad. Implementación debe cotejar las rutas en src/app/routes.tsx, el acceso en src/tenancy/access.ts, el marco AuthLayout y las páginas de src/areas/public/auth/pages con la ficha de Identidad del back. No se cambian API, métodos de ingreso, permisos, política de aceptación ni mensajes de proveedores. A09 ilustra el cambio de sesión. B resuelve quién puede iniciarlo. A05 ilustra la respuesta al ingresar. B05 cubre la pérdida de disponibilidad ya dentro del perfil.
