@@ -61,6 +61,10 @@
     {
       "id": "agente",
       "name": "Atención · Configurar y probar"
+    },
+    {
+      "id": "contexto",
+      "name": "Asistente · En contexto"
     }
   ],
   "boards": {
@@ -2169,6 +2173,150 @@
       "is_interactive": true,
       "x": 1500,
       "y": 3240
+    },
+    "IA-CtxRol.dc.html": {
+      "page": "contexto",
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Rol Vendedores · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "IA-CtxLista.dc.html": {
+      "page": "contexto",
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Invitaciones · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1080
+    },
+    "IA-CtxBorrador.dc.html": {
+      "page": "contexto",
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Formulario de alta · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2160
+    },
+    "IA-CtxCosto.dc.html": {
+      "page": "contexto",
+      "w": 1440,
+      "h": 900,
+      "title": "04 · Uso de IA · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 3240
+    },
+    "IA-CtxCanal.dc.html": {
+      "page": "contexto",
+      "w": 1440,
+      "h": 900,
+      "title": "05 · WhatsApp interno · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 4320
+    },
+    "IA-CtxOrigen.dc.html": {
+      "page": "contexto",
+      "w": 1440,
+      "h": 900,
+      "title": "06 · Herramientas conectadas · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 5400
+    },
+    "IA-CtxDatos.dc.html": {
+      "page": "contexto",
+      "w": 1440,
+      "h": 900,
+      "title": "07 · Stock por depósito · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 6480
+    },
+    "IA-CtxPersona.dc.html": {
+      "page": "contexto",
+      "w": 1440,
+      "h": 900,
+      "title": "08 · Mis solicitudes · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 7560
+    },
+    "M-IA-CtxRol.dc.html": {
+      "page": "contexto",
+      "w": 390,
+      "h": 844,
+      "title": "01 · Rol Vendedores · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 0
+    },
+    "M-IA-CtxLista.dc.html": {
+      "page": "contexto",
+      "w": 390,
+      "h": 844,
+      "title": "02 · Invitaciones · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 1080
+    },
+    "M-IA-CtxBorrador.dc.html": {
+      "page": "contexto",
+      "w": 390,
+      "h": 844,
+      "title": "03 · Formulario de alta · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 2160
+    },
+    "M-IA-CtxCosto.dc.html": {
+      "page": "contexto",
+      "w": 390,
+      "h": 844,
+      "title": "04 · Uso de IA · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 3240
+    },
+    "M-IA-CtxCanal.dc.html": {
+      "page": "contexto",
+      "w": 390,
+      "h": 844,
+      "title": "05 · WhatsApp interno · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 4320
+    },
+    "M-IA-CtxOrigen.dc.html": {
+      "page": "contexto",
+      "w": 390,
+      "h": 844,
+      "title": "06 · Herramientas conectadas · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 5400
+    },
+    "M-IA-CtxDatos.dc.html": {
+      "page": "contexto",
+      "w": 390,
+      "h": 844,
+      "title": "07 · Stock por depósito · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 6480
+    },
+    "M-IA-CtxPersona.dc.html": {
+      "page": "contexto",
+      "w": 390,
+      "h": 844,
+      "title": "08 · Mis solicitudes · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 7560
     }
   },
   "order": [
@@ -2405,7 +2553,23 @@
     "IA-AtEnsayo.dc.html",
     "M-IA-AtEnsayo.dc.html",
     "IA-AtWeb.dc.html",
-    "M-IA-AtWeb.dc.html"
+    "M-IA-AtWeb.dc.html",
+    "IA-CtxRol.dc.html",
+    "M-IA-CtxRol.dc.html",
+    "IA-CtxLista.dc.html",
+    "M-IA-CtxLista.dc.html",
+    "IA-CtxBorrador.dc.html",
+    "M-IA-CtxBorrador.dc.html",
+    "IA-CtxCosto.dc.html",
+    "M-IA-CtxCosto.dc.html",
+    "IA-CtxCanal.dc.html",
+    "M-IA-CtxCanal.dc.html",
+    "IA-CtxOrigen.dc.html",
+    "M-IA-CtxOrigen.dc.html",
+    "IA-CtxDatos.dc.html",
+    "M-IA-CtxDatos.dc.html",
+    "IA-CtxPersona.dc.html",
+    "M-IA-CtxPersona.dc.html"
   ],
   "notes": {
     "IA-OrgCentroMCP": {
@@ -3343,6 +3507,70 @@
       "w": 1890,
       "h": 112,
       "text": "Propuesta · Lucía · Administradora · Asistente en Inicio · Base V2G-Inicio y su par móvil. Probá la misma intención desde una sesión de persona y desde una empresa. No se comparten historiales. V1E, V2G y V3A. Ver alcance en IA-Empresas."
+    },
+    "IA-CtxRol": {
+      "page": "contexto",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía · Administración · Rol Vendedores. Base V2A-Rol y su par móvil. Preguntá por el permiso de este rol. Revisá el cambio en la ficha antes de guardarlo. V1E, V2G y V3A. Ejemplo sin efectos."
+    },
+    "IA-CtxLista": {
+      "page": "contexto",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía · Administración · Invitaciones. Base V2A-Usuarios y su par móvil. Contá las invitaciones del filtro completo. Distinguí página y selección. Cambiá el filtro y verificá qué se consulta. V1E, V2G y V3A. Ejemplo sin efectos."
+    },
+    "IA-CtxBorrador": {
+      "page": "contexto",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía · Diseño · Formulario de alta. Base V2G-Inicio y su par móvil. Compartí solo el campo elegido. Compará la propuesta con el borrador y volvé sin publicarlo. V1E, V2G y V3A. Ejemplo sin efectos."
+    },
+    "IA-CtxCosto": {
+      "page": "contexto",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Clara · Solo consumo · Uso de IA. Base V2G-Inicio y su par móvil. Explicá el gasto del período. Probá el límite del permiso de consulta y distinguí al operador de Plataforma. V1E, V2G y V3A. Ejemplo sin efectos."
+    },
+    "IA-CtxCanal": {
+      "page": "contexto",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Bruno · Empresa · WhatsApp interno. Base IA-AtWeb y su par móvil. Revisá la transcripción del audio de ejemplo. Revisá empresa y alcance antes de continuar. V1E, V2G y V3A. Ejemplo sin efectos."
+    },
+    "IA-CtxOrigen": {
+      "page": "contexto",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía · Integraciones · Herramientas conectadas. Base IA-OrgCentroMCP y su par móvil. Diferenciá catálogo propio, MCP externo y publicación. Resolvé un nombre repetido antes de enviar datos. V1E, V2G y V3A. Ejemplo sin efectos."
+    },
+    "IA-CtxDatos": {
+      "page": "contexto",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Bruno · Norte · Stock por depósito. Base IA-Productos y su par móvil. Seguí el pedido que combina datos, tareas y formulario. Confirmá cada destino y verificá las fuentes por separado. V1E, V2G y V3A. Ejemplo sin efectos."
+    },
+    "IA-CtxPersona": {
+      "page": "contexto",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Camila · Persona · Mis solicitudes. Base IA-AtConsulta y su par móvil. Consultá solo una solicitud propia. Cambiá de acceso, probá la verificación y el pase humano sin revelar contenido. V1E, V2G y V3A. Ejemplo sin efectos."
     }
   }
 }

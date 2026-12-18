@@ -6,6 +6,8 @@ SPA del multitenant. La arquitectura canónica está en [`docs/architecture/fron
 
 ## Antes de escribir código: el arnés
 
+**[Regla del asistente contextual](docs/rules/estructura-y-features.md).** Toda funcionalidad debe poder descubrirse, entenderse y utilizarse mediante el Asistente, por voz o texto, con el contexto de la tarea, los permisos vigentes y los canales habilitados. Agregar una función o conectar una herramienta compatible no debe requerir reprogramar el agente. Revisá la matriz por operación y las exclusiones antes de planificar y al cerrar.
+
 Al crear o modificar una regla, revisá los tests y creá o actualizá el arnés en el mismo cambio ([tests](docs/rules/tests.md)).
 
 **No inventes componentes, formatos, hooks ni textos que ya existen.** Para cada tema hay una ficha en [`docs/rules/`](docs/rules/README.md), y cada carpeta tiene un `AGENTS.md` corto que dice qué va ahí. Cómo funciona: [`docs/architecture/arnes.md`](docs/architecture/arnes.md). Antes de armar utilidades locales de descarga, portapapeles, conflictos 409, plegado de texto o mapeo de errores en una feature o módulo, revisá `src/shared/` (`shared/lib/`, `shared/api/`, `shared/hooks/`, `shared/format/`, `shared/ui/`) para reutilizar o extender ahí la pieza común.

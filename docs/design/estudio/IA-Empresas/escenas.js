@@ -372,6 +372,7 @@ function abrirLecturas(){
   let asAdmin=false,prior='Pregunta',queryType='',reported=false;
   const esCentro=/^(Org|Plat).*MCP$/.test(view);
   const ui={root,btn,main,link,pill,box,note,pad,grid,pick,input,select,step,esc,render,plataforma:view.startsWith('Plat')};
+  if(view.startsWith('Ctx'))return contextoDemo(root,view,demo,icon,esc);
   if(view.startsWith('At'))return atencionDemo(view,demo,{...ui,icon});
   const mcp=esCentro?centroIntegraciones(view,demo,ui):view.endsWith('MCP')?muestraMCP(view,demo,ui):null;
   function render(focus=''){
@@ -1595,3 +1596,149 @@ function atencionDemo(inicio, caso, ui) {
 }
 
 abrirLecturas();
+
+// Propuesta del Estudio. Cada caso es local y reproducible desde el selector de estados.
+function contextoDemo(root, inicio, caso, icon, esc) {
+  const ejemplos=[
+    ["Rol","Rol Vendedores","Lucía · Administración",[
+      ["Explicar permiso","¿Por qué este rol no puede consultar costos?","Vendedores puede consultar productos y precios. El permiso «Consultar costos» está desactivado.","Revisar cambio","Ver ayuda"],
+      ["Panel cerrado","","",""],
+      ["Revisar propuesta","Habilitá la consulta de costos.","Preparé un cambio para Vendedores. Revisá el permiso en la ficha. Afecta a las 8 personas con este rol.","Confirmar en la ficha","Cancelar"],
+      ["Versión desactualizada","¿Puedo guardar la propuesta?","Otra persona modificó este rol. Volvé a leer los permisos antes de preparar el cambio.","Actualizar ficha"],
+      ["Permiso retirado","¿Qué permisos tiene?","Tu acceso cambió. Se descartaron los datos y la propuesta de esta consulta.","Cerrar"],
+      ["Sin referencia","¿Qué podés hacer?","Puedo explicar un permiso o ayudarte a preparar un cambio. Elegí una referencia para consultar datos.","Usar esta pantalla"],
+      ["Asistente apagado","","",""]
+    ]],
+    ["Lista","Invitaciones","Lucía · Administración",[
+      ["Todas las coincidencias","¿Cuántas de estas invitaciones están pendientes?","Hay 12 invitaciones pendientes en Norte. Conté todas las que coinciden con los filtros, incluidas las de otras páginas.","Solo las seleccionadas","Cambiar filtro"],
+      ["Solo selección","¿Y entre las que marqué?","Las 2 invitaciones seleccionadas están pendientes. El total del filtro sigue siendo 12.","Usar todo el filtro"],
+      ["Filtro cambiado","¿Y ahora?","Cambiaste de Pendientes a Vencidas. La respuesta anterior quedó fuera de contexto.","Consultar vencidas"],
+      ["Sin coincidencias","¿Queda alguna vencida?","Ninguna invitación coincide con el filtro Vencidas en Norte.","Volver a pendientes"],
+      ["Cargando","¿Cuántas hay?","Consultando las invitaciones de Norte…","Cancelar consulta"],
+      ["Error de lectura","¿Cuántas hay?","No pude verificar el total. El filtro y la selección se conservaron.","Reintentar"]
+    ]],
+    ["Borrador","Formulario de alta","Lucía · Diseño",[
+      ["Borrador privado","¿Cómo puedo pedir un teléfono de contacto?","Podés marcar una pregunta de tipo Teléfono como obligatoria. Para revisar tu borrador, compartí solo la pregunta seleccionada.","Compartir pregunta","Ver guía"],
+      ["Campo compartido","Hacé obligatoria esta pregunta.","Recibí solo el tipo y el título de «Teléfono de contacto». Puedo preparar el cambio sin recibir respuestas de clientes.","Revisar cambio","Dejar de compartir"],
+      ["Revisión del campo","¿Cómo quedaría?","La pregunta pasaría de opcional a obligatoria. Aplicar el cambio mantiene el formulario en borrador.","Aplicar al borrador","Cancelar"],
+      ["Ayuda del manual","¿Cómo se publica un formulario?","En Formularios abrí el borrador, revisá las preguntas y elegí Publicar cuando esté listo. La guía se puede consultar sin compartir tu edición.","Volver al borrador"]
+    ]],
+    ["Costo","Uso de IA","Clara · Solo consumo",[
+      ["Solo consumo","¿En qué gastamos más este mes?","WhatsApp representa USD 32 de los USD 48 estimados en diciembre. Inicio suma USD 16. El informe del proveedor sigue pendiente.","Modificar tope","Ver fuente"],
+      ["Sin permiso de edición","Aumentá el tope.","Tu permiso permite ver consumo y fuentes. Para cambiar el tope necesitás que lo revise quien configura IA.","Volver al consumo"],
+      ["Plataforma","¿Cuánto lleva Plataforma este mes?","El agregado autorizado de Plataforma es de USD 120 estimados. Incluye sus operaciones propias.","Ver fuente"],
+      ["Saldo sin confirmar","¿Cuánto queda en la cuenta?","El proveedor aún no confirmó el saldo. El tope local y el gasto estimado se muestran por separado.","Volver al consumo"]
+    ]],
+    ["Canal","WhatsApp interno","Bruno · Empresa",[
+      ["Audio recibido","🎙  Invitá a Martín al equipo de Ventas.","Entendí el pedido del audio. Tenés acceso a dos empresas. Necesito que elijas dónde preparar la invitación.","Elegir empresa"],
+      ["Elegir empresa","Quiero invitarlo a Ventas.","¿En qué empresa? Cuando elijas una, te voy a pedir su correo y vas a poder revisar la invitación en Usuarios.","Delta Norte","Delta Sur"],
+      ["Continuar en WhatsApp","Quiero continuar desde WhatsApp.","Se compartirá una referencia temporal a la tarea. Para recuperarla tendrás que verificar tu cuenta y empresa. Tu conversación web queda acá.","Simular verificación","Cancelar"],
+      ["Vínculo vencido","Continuar con la invitación.","Venció la referencia. No se realizó ningún cambio. Podés volver al portal o solicitar ayuda.","Volver al portal","Pedir ayuda"],
+      ["Pase humano","Quiero hablar con una persona.","Pausé las respuestas automáticas. El equipo recibe el motivo de la consulta. Tus borradores quedan privados.","Ver espera"]
+    ]],
+    ["Origen","Herramientas conectadas","Lucía · Integraciones",[
+      ["Elegir origen","Buscá las tareas abiertas.","Hay dos fuentes autorizadas con tareas. ¿Dónde querés buscar? El pedido todavía no salió de la aplicación.","Sistema propio","MCP externo"],
+      ["Sistema propio","En nuestro sistema.","Encontré 3 tareas abiertas de Norte. Se consultó el servicio de tareas con tus permisos, sin contactar al proveedor.","Cambiar origen"],
+      ["MCP externo","En la mesa externa.","Hay 2 tareas abiertas. La consulta se limitó al conector Mesa externa de Norte.","Cambiar origen"],
+      ["MCP personalizado","¿Quién puede consultar este MCP?","La publicación Comercial permite leer código y stock en Norte. Solo está habilitada para Ventas. No incluye costos ni el catálogo completo.","Ver permisos"],
+      ["Origen desconectado","¿Cuántas quedan?","Mesa externa está desconectada. No consulté el sistema propio en su lugar.","Elegir otro origen"]
+    ]],
+    ["Datos","Stock por depósito","Bruno · Norte",[
+      ["Pedido combinado","Consultá el stock de TO-087 en Norte, revisá si tiene tareas y prepará una solicitud.","Primero voy a consultar el inventario. Para la mesa externa voy a pedirte autorización por separado.","Consultar stock"],
+      ["Stock del ERP","¿Cuántas unidades hay?","Hay 5 unidades de TO-087 en el depósito Norte. Para buscar tareas en Mesa externa se enviará solo el código TO-087 que escribiste.","Consultar Mesa externa","Terminar aquí"],
+      ["Tarea externa","Buscá TO-087 en Mesa externa.","Encontré la tarea abierta T-204. La mesa recibió solo el código. Podés iniciar un borrador interno para TO-087 sin copiar datos externos.","Preparar solicitud","Terminar aquí"],
+      ["Preparar formulario","Prepará el borrador para TO-087.","El formulario interno tiene el código que ingresaste. Falta la cantidad. Revisalo en Formularios antes de guardar.","Abrir borrador"],
+      ["Privacidad estricta","¿Qué stock tengo?","El resultado está en la tabla privada del portal. El modelo no recibió filas ni cantidades.","Ver tabla privada"],
+      ["Criterio omitido","Solo en el depósito Norte.","La consulta propuesta omitió el depósito. Se detuvo antes de consultar. ¿Querés limitarla a Norte?","Incluir depósito Norte"]
+    ]],
+    ["Persona","Mis solicitudes","Camila · Persona",[
+      ["Mi solicitud","¿Cómo va esta solicitud?","Tu solicitud sigue en revisión. No tenés que volver a enviarla.","Pedir ayuda"],
+      ["Verificar identidad","¿Cómo va mi solicitud?","Confirmá tu identidad en el portal para consultar el estado. Podés pedir atención humana sin verificarte.","Verificar en el portal","Pedir ayuda"],
+      ["Cambio de acceso","¿Puedo seguir como empresa?","Al cambiar de acceso se inicia otro contexto. No se trasladan los mensajes ni los datos de tu cuenta personal.","Seguir como persona"],
+      ["Atención humana","Quiero que me atienda una persona.","El pedido quedó en espera. El equipo recibe el motivo sin el contenido privado del trámite.","Ver espera"]
+    ]]
+  ];
+  const [key,title,actor,estados]=ejemplos.find(x=>'Ctx'+x[0]===inicio);
+  const initial=Math.max(0,estados.findIndex(e=>e[0]===caso));
+  let pos=initial, panel=!(key==='Rol'&&[1,6].includes(pos)), quitado=false, detalle=false, mensaje='', cambio=false, texto='';
+  const ruta={
+    Rol:[[2,'ayuda'],[],['ficha',0],[0],['cerrar'],[0],[]],
+    Lista:[[1,2],[0],[3],[0],[0],[0]],
+    Borrador:[[1,3],[2,0],['ficha',0],[0]],
+    Costo:[[1,'detalle'],[0],['detalle'],[0]],
+    Canal:[[1],['norte','sur'],['verificar','cerrar'],['cerrar',4],['espera']],
+    Origen:[[1,2],[0],[0],['detalle'],[0]],
+    Datos:[[1],[2,'cerrar'],[3,'cerrar'],['ficha'],['cerrar'],[0]],
+    Persona:[[3],['verificar',3],[0],['espera']]
+  };
+  const b=(k,t,c='')=>'<button type="button" class="cx-btn '+c+'" data-cx="'+k+'">'+t+'</button>';
+  const area=['Roles','Usuarios','Formularios','Asistente','WhatsApp','MCP e integraciones','Inventario','Mis gestiones'][ejemplos.findIndex(x=>x[0]===key)];
+  const fila=(a,v,on=false)=>'<div class="cx-line"><span>'+a+'</span><b class="'+(on?'cx-ok':'')+'">'+(on?icon('Check',15):'')+v+'</b></div>';
+  const seccion=(t,contenido)=>'<section class="cx-card"><h3>'+t+'</h3>'+contenido+'</section>';
+  const pausa=()=>{texto=root.querySelector('input')?.value??texto};
+  function dibujar(foco=''){
+    const [estado,pregunta,respuesta,primaria,secundaria]=estados[pos];
+    const persona=key==='Persona',plat=key==='Costo'&&pos===2,privado=key==='Rol'&&pos===4,apagado=key==='Rol'&&pos===6;
+    const nombre=plat?'Martín':actor.split(' ')[0],acceso=plat?'Plataforma':persona?'Persona':'Grupo Delta';
+    const sin=quitado||privado||key==='Rol'&&pos===5||key==='Persona'&&pos===2;
+    const actual=privado?'Roles':title;
+    const filtro=pos===2||pos===3?'Vencidas':'Pendientes';
+    const referencia={Rol:'Rol · Vendedores',Lista:'Norte · '+filtro+(pos===1?' · 2 elegidas':''),Borrador:pos===1||pos===2?'Campo · Teléfono de contacto':'Formularios · Solo ayuda',Costo:acceso+' · Diciembre',Canal:pos===0||pos===1?'Internos · Sin empresa':'Internos · Invitación',Origen:pos===3?'Publicación · Comercial':'Tareas · Norte',Datos:'TO-087 · Depósito Norte',Persona:pos===1?'Portal personal':'Solicitud 1042'}[key];
+    const origen={Rol:'Permisos del rol',Lista:'Usuarios · Invitaciones',Borrador:pos===1||pos===2?'Pregunta compartida':'Manual · Formularios',Costo:'Consumo · Registro local',Canal:'WhatsApp · Internos',Origen:['Catálogo autorizado','Herramienta interna','MCP · Mesa externa','MCP propio · Comercial','Mesa externa'][pos],Datos:['Pedido original','ERP · Inventario','MCP · Mesa externa','Formularios · Interno','Portal · Vista privada','ERP · Revisión'][pos],Persona:'Portal personal'}[key];
+    let body='';
+    if(key==='Rol') body=privado?seccion('Acceso retirado',fila('Permisos','Sin acceso')):seccion('Información del rol',fila('Nombre','Vendedores')+fila('Personas asignadas','8'))+
+      seccion('Permisos de productos',fila('Consultar productos','Habilitado',true)+fila('Consultar precios','Habilitado',true)+fila('Consultar costos',cambio?'Habilitado':pos===2?'Cambio propuesto':'Desactivado',cambio)+fila('Editar precios','Desactivado'));
+    if(key==='Lista')body=seccion('Empresa Norte',fila('Estado',filtro)+fila('Seleccionadas',pos<2?'2':'0'))+
+      seccion('Invitaciones',pos===3?fila('Sin coincidencias','0'):pos===2?fila('Filtro nuevo','Sin consultar'):fila('Ana Ruiz',filtro,pos<2)+fila('Luis Gil',filtro,pos<2)+fila('Inés Mora',filtro)+fila('Página','1 de 4'));
+    if(key==='Borrador')body=seccion('Nueva solicitud · Borrador',fila('Nombre completo','Obligatoria')+fila('Correo','Obligatoria')+fila('Teléfono de contacto',cambio?'Obligatoria':pos===2?'Cambio propuesto':'Opcional',cambio))+seccion('Visibilidad',fila('Publicación','Sin publicar')+fila('Contenido compartido',pos===1||pos===2?'1 pregunta':'Ninguno'));
+    if(key==='Costo')body=seccion('Diciembre 2026',fila('Titular',acceso)+fila('Estimación local',plat?'USD 120,00':'USD 48,00')+fila('WhatsApp',plat?'USD 90,00':'USD 32,00')+fila('Inicio',plat?'USD 30,00':'USD 16,00'))+seccion('Fuente',fila('Proveedor','Pendiente')+fila('Último cálculo','18/12/2026 · 10:30'));
+    if(key==='Canal')body=seccion('Conversación interna',fila('Cuenta','Bruno Silva')+fila('Empresa',pos<2?'Sin elegir':'Requiere verificación')+fila('Acción','Invitar a Ventas'))+seccion('Continuidad',fila('Mensajes web','Privados')+fila('Invitación','Sin enviar'));
+    if(key==='Origen')body=seccion('Herramientas en Norte',fila('Tareas','Sistema propio',pos===1)+fila('Mesa externa',pos===4?'Sin conexión':'MCP externo',pos===2)+fila('Comercial','MCP publicado',pos===3))+seccion('Alcance de la consulta',fila('Empresa','Delta Norte')+fila('Operación','Solo lectura'));
+    if(key==='Datos')body=seccion('Artículo · TO-087',fila('Descripción','Tornillo zincado')+fila('Depósito','Norte')+fila('Stock',pos===0||pos===5?'Sin consultar':'5 unidades'))+
+      seccion('Solicitud de reposición',fila('1. Inventario',pos===5?'Falta un filtro':pos===0?'Pendiente':'Consultado',pos>0&&pos<5)+fila('2. Mesa externa',[2,3].includes(pos)?'T-204':'Sin enviar',[2,3].includes(pos))+fila('3. Formulario',pos===3?'Borrador':'Sin crear'));
+    if(persona)body=seccion('Portal personal',fila('Acceso','Persona')+fila('Estado',pos===1?'Verificá tu identidad':pos===2?'Sesión cerrada':'En revisión'));
+    const sidebar='<aside class="side"><div class="logo w-mk"><strong>Portal</strong></div><div class="tenant">'+acceso+'<small>'+(plat?'Operación propia':persona?'Mi cuenta':'Organización')+'</small></div><div class="navitem">'+icon('House')+'Inicio</div><div class="navitem navOn">'+icon(persona?'Files':plat?'Coins':'Layers')+area+'</div><div class="fill"></div><div class="identity"><b>'+nombre[0]+'</b><div>'+nombre+'<small>'+acceso+'</small></div></div></aside>';
+    const head='<div class="cx-head">'+icon('PanelLeft')+'<span>'+acceso+'</span>'+icon('ChevronRight',14)+'<b>'+area+'</b><i class="fill"></i>'+(!panel&&!apagado&&!privado?b('abrir',icon('Sparkles')+'Asistente','cx-primary'):'')+'</div>';
+    const review=!panel&&!cambio&&(key==='Rol'&&pos===2||key==='Borrador'&&pos===2);
+    const task='<main class="cx-task">'+head+'<div class="cx-doc"><h1>'+actual+'</h1>'+body+(review?'<div class="cx-review"><strong>'+(key==='Rol'?'Habilitar «Consultar costos» para Vendedores':'Marcar «Teléfono de contacto» como obligatoria')+'</strong><div>'+b('cancelar','Cancelar')+b('guardar',key==='Rol'?'Guardar cambio':'Aplicar al borrador','cx-primary')+'</div></div>':'')+
+      (mensaje&&!panel?'<p role="status" class="cx-nota">'+mensaje+'</p>':'')+'</div></main>';
+    const extra=detalle?'<div class="cx-nota">'+({Rol:'Manual · Roles y permisos. Los permisos del rol se aplican a todas las personas asignadas.',Costo:'Cálculo local del 18/12/2026 a las 10:30. El importe informado por el proveedor sigue pendiente.',Origen:'Comercial · Ventas · Norte. Lectura de código y stock. Sin acceso directo a la base.'}[key]||origen)+'</div>':'';
+    const chip=sin?'<span>Sin referencia</span>':icon('Layers',16)+'<b>'+referencia+'</b>';
+    const ask=cambio&&!quitado?'¿Se aplicó el cambio?':quitado?'¿Cómo puedo consultar una pantalla?':pregunta;
+    const reply=cambio&&!quitado?'Ya aplicaste el cambio en la ficha de ejemplo.':quitado?'Elegí una referencia para hacer una consulta sobre la pantalla. También podés seguir con una pregunta general.':respuesta;
+    const opciones=cambio&&!quitado?b('cerrar','Volver a la ficha','cx-primary'):quitado?b('restaurar','Usar esta pantalla','cx-primary'):(primaria?b('primaria',primaria,'cx-primary'):'')+(secundaria?b('secundaria',secundaria):'');
+    const hilo=key==='Datos'&&!sin&&pos<4?'<ol class="cx-steps">'+['Stock · ERP','Tareas · Mesa externa','Solicitud · Formularios'].map((nombre,i)=>'<li class="'+(pos>i?'cx-done':i===pos?'cx-active':'')+'"><b>'+(pos>i?icon('Check',15):i+1)+'</b>'+nombre+'<span>'+(pos>i?['5 unidades','T-204','Borrador'][i]:i===pos?'Ahora':'Después')+'</span></li>').join('')+'</ol>':'';
+    const chat='<section class="cx-panel" aria-label="Asistente contextual"><header>'+icon('Sparkles',21)+'<h2>Asistente</h2><i class="fill"></i>'+b('cerrar',icon('ChevronLeft')+'Volver','cx-plain')+'</header>'+
+      '<div class="cx-ref">'+chip+'<i class="fill"></i>'+(!sin?b('quitar','Quitar','cx-plain'):'')+'</div>'+
+      '<div class="cx-log"><div class="cx-q">'+ask+'</div><div class="cx-by">'+icon('Sparkles',16)+' Asistente</div><p>'+reply+'</p>'+
+      (!sin?'<div class="cx-source">'+icon('ShieldCheck',15)+origen+'</div>':'')+hilo+extra+
+      '<div class="cx-actions">'+opciones+'</div>'+(mensaje?'<p role="status" class="cx-nota">'+mensaje+'</p>':'')+'</div>'+
+      '<div class="cx-foot"><div>'+b('audio','<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg><span class="cx-sr">Probar audio de ejemplo</span>','cx-round')+
+      '<input type="text" placeholder="Preguntá algo…" aria-label="Mensaje de ejemplo" value="'+esc(texto)+'">'+b('enviar',icon('ArrowUp',19)+'<span class="cx-sr">Enviar ejemplo</span>','cx-primary cx-round')+'</div><small>Simulación · Sin envíos ni consumo</small></div></section>';
+    root.innerHTML='<div class="app cx-app '+(panel?'cx-open':'')+'">'+sidebar+task+(panel?chat:'')+'</div>';
+    if(foco){
+      const target=root.querySelector(foco)||root.querySelector('.cx-log p, h1');
+      if(target){if(!target.matches('input,button'))target.tabIndex=-1;target.focus()}
+    }
+  }
+  function act(k){
+    pausa();mensaje='';detalle=false;
+    if(k==='primaria'||k==='secundaria') k=ruta[key][pos][k==='primaria'?0:1];
+    if(typeof k==='number'){pos=k;texto=''}
+    else if(k==='abrir'){panel=true;if(key==='Rol'&&pos===1)pos=0}
+    else if(k==='cerrar'||k==='ficha'){panel=false;if(k==='ficha'&&key==='Datos')mensaje='Borrador de ejemplo · TO-087 · Falta completar la cantidad en Formularios.'}
+    else if(k==='cancelar'){pos=0;mensaje='Propuesta descartada.'}
+    else if(k==='guardar'){cambio=true;pos=0;mensaje=key==='Rol'?'Ejemplo guardado. Se habilitó Consultar costos.':'Ejemplo aplicado al borrador. Sigue sin publicar.'}
+    else if(k==='quitar'||k==='restaurar'){quitado=k==='quitar';texto='';if(key==='Rol'&&pos===2||key==='Borrador'&&pos<3)pos=0}
+    else if(k==='ayuda'||k==='detalle')detalle=true;
+    else if(k==='audio'){texto=estados[pos][1].replace('🎙  ','');mensaje='Transcripción de ejemplo. No se usó el micrófono.'}
+    else if(k==='enviar'){mensaje=texto.trim()?'Esta muestra responde con las opciones del ejemplo. Elegí una para continuar.':'Escribí una pregunta o probá el audio de ejemplo.'}
+    else if(k==='verificar'){if(key==='Persona'){pos=0}else{pos=1;mensaje='Cuenta verificada en el ejemplo. Elegí la empresa.'}}
+    else if(k==='espera')mensaje='En espera de una persona. No se envió otro mensaje automático.';
+    else if(k==='norte'||k==='sur')mensaje='Delta '+(k==='norte'?'Norte':'Sur')+' · Falta el correo de Martín. No se envió la invitación.';
+    dibujar(k==='audio'?'input':mensaje?'[role=status]':!panel?'[data-cx=abrir]':'.cx-log p');
+  }
+  root.addEventListener('click',e=>{const button=e.target.closest('[data-cx]');if(button)act(button.dataset.cx)});
+  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel)act('cerrar');if(e.key==='Enter'&&e.target.matches('input')&&!e.isComposing)act('enviar')});
+  dibujar();
+}

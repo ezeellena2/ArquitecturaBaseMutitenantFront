@@ -479,3 +479,14 @@ test("una reserva usa la traducción de HEAD, ignora el índice ajeno e incluye 
   assert.deepEqual(salida.map(h=>[h.ruta,h.linea]),[[pagina,2],["src/nuevo.ts",1],[es,1]]);
   assert.deepEqual(revisarCambio(dir,[cambio(es),cambio(en)]),[]);
 });
+
+test("contexto del asistente revisa la declaración de una pantalla modificada", () => {
+  const texto = "export function RolesPage() {\n  return null;\n}";
+  const avisos = a => revisarCambio(".",[a]).filter(h => h.real.includes("contexto del Asistente"));
+  for (const fuente of [texto, "export const RolesPage = () => null;"]) {
+    assert.deepEqual(avisos(archivo(pagina,fuente)).map(h=>[h.tema,h.aviso,h.linea]),[["estructura-y-features",true,1]]);
+  }
+  assert.deepEqual(avisos({ruta:pagina,texto,antes:texto,lineas:new Set([2])}),[]);
+  assert.deepEqual(avisos(archivo(prueba,texto)),[]);
+  assert.deepEqual(avisos(archivo(pagina,"function helper() { return null; }")),[]);
+});

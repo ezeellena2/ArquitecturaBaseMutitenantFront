@@ -1,0 +1,500 @@
+{
+  "id": "ia-contexto-telefono",
+  "titulo": "IA · Asistente contextual · Celular",
+  "orden": 831,
+  "resumen": "Propuesta · Datos de ejemplo. Sin consultas, micrófono, gasto ni cambios reales.",
+  "pasos": [
+    {
+      "tablero": "M-IA-CtxRol",
+      "tweaks": {
+        "estado": "Explicar permiso"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Rol Vendedores · Explicar permiso",
+      "texto": "Preguntá por el permiso de este rol. Revisá el cambio en la ficha antes de guardarlo.",
+      "resultado": "Vendedores puede consultar productos y precios. El permiso «Consultar costos» está desactivado.",
+      "avanzar": "Siguiente · Panel cerrado",
+      "ruta": "Organización / Rol Vendedores"
+    },
+    {
+      "tablero": "M-IA-CtxRol",
+      "tweaks": {
+        "estado": "Panel cerrado"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Rol Vendedores · Panel cerrado",
+      "texto": "Preguntá por el permiso de este rol. Revisá el cambio en la ficha antes de guardarlo.",
+      "resultado": "Se ve el rol y el botón Asistente. Abrilo y regresá con Volver.",
+      "avanzar": "Siguiente · Revisar propuesta",
+      "ruta": "Organización / Rol Vendedores"
+    },
+    {
+      "tablero": "M-IA-CtxRol",
+      "tweaks": {
+        "estado": "Revisar propuesta"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Rol Vendedores · Revisar propuesta",
+      "texto": "Preguntá por el permiso de este rol. Revisá el cambio en la ficha antes de guardarlo.",
+      "resultado": "Preparé un cambio para Vendedores. Revisá el permiso en la ficha. Afecta a las 8 personas con este rol.",
+      "avanzar": "Siguiente · Versión desactualizada",
+      "ruta": "Organización / Rol Vendedores"
+    },
+    {
+      "tablero": "M-IA-CtxRol",
+      "tweaks": {
+        "estado": "Versión desactualizada"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Rol Vendedores · Versión desactualizada",
+      "texto": "Preguntá por el permiso de este rol. Revisá el cambio en la ficha antes de guardarlo.",
+      "resultado": "Otra persona modificó este rol. Volvé a leer los permisos antes de preparar el cambio.",
+      "avanzar": "Siguiente · Permiso retirado",
+      "ruta": "Organización / Rol Vendedores"
+    },
+    {
+      "tablero": "M-IA-CtxRol",
+      "tweaks": {
+        "estado": "Permiso retirado"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Rol Vendedores · Permiso retirado",
+      "texto": "Preguntá por el permiso de este rol. Revisá el cambio en la ficha antes de guardarlo.",
+      "resultado": "Tu acceso cambió. Se descartaron los datos y la propuesta de esta consulta.",
+      "avanzar": "Siguiente · Sin referencia",
+      "ruta": "Organización / Rol Vendedores"
+    },
+    {
+      "tablero": "M-IA-CtxRol",
+      "tweaks": {
+        "estado": "Sin referencia"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Rol Vendedores · Sin referencia",
+      "texto": "Preguntá por el permiso de este rol. Revisá el cambio en la ficha antes de guardarlo.",
+      "resultado": "Puedo explicar un permiso o ayudarte a preparar un cambio. Elegí una referencia para consultar datos.",
+      "avanzar": "Siguiente · Asistente apagado",
+      "ruta": "Organización / Rol Vendedores"
+    },
+    {
+      "tablero": "M-IA-CtxRol",
+      "tweaks": {
+        "estado": "Asistente apagado"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Rol Vendedores · Asistente apagado",
+      "texto": "Preguntá por el permiso de este rol. Revisá el cambio en la ficha antes de guardarlo.",
+      "resultado": "La ficha se puede consultar sin el botón Asistente.",
+      "avanzar": "Siguiente · Todas las coincidencias",
+      "ruta": "Organización / Rol Vendedores"
+    },
+    {
+      "tablero": "M-IA-CtxLista",
+      "tweaks": {
+        "estado": "Todas las coincidencias"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Invitaciones · Todas las coincidencias",
+      "texto": "Contá las invitaciones del filtro completo. Distinguí página y selección. Cambiá el filtro y verificá qué se consulta.",
+      "resultado": "Hay 12 invitaciones pendientes en Norte. Conté todas las que coinciden con los filtros, incluidas las de otras páginas.",
+      "avanzar": "Siguiente · Solo selección",
+      "ruta": "Organización / Invitaciones"
+    },
+    {
+      "tablero": "M-IA-CtxLista",
+      "tweaks": {
+        "estado": "Solo selección"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Invitaciones · Solo selección",
+      "texto": "Contá las invitaciones del filtro completo. Distinguí página y selección. Cambiá el filtro y verificá qué se consulta.",
+      "resultado": "Las 2 invitaciones seleccionadas están pendientes. El total del filtro sigue siendo 12.",
+      "avanzar": "Siguiente · Filtro cambiado",
+      "ruta": "Organización / Invitaciones"
+    },
+    {
+      "tablero": "M-IA-CtxLista",
+      "tweaks": {
+        "estado": "Filtro cambiado"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Invitaciones · Filtro cambiado",
+      "texto": "Contá las invitaciones del filtro completo. Distinguí página y selección. Cambiá el filtro y verificá qué se consulta.",
+      "resultado": "Cambiaste de Pendientes a Vencidas. La respuesta anterior quedó fuera de contexto.",
+      "avanzar": "Siguiente · Sin coincidencias",
+      "ruta": "Organización / Invitaciones"
+    },
+    {
+      "tablero": "M-IA-CtxLista",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Invitaciones · Sin coincidencias",
+      "texto": "Contá las invitaciones del filtro completo. Distinguí página y selección. Cambiá el filtro y verificá qué se consulta.",
+      "resultado": "Ninguna invitación coincide con el filtro Vencidas en Norte.",
+      "avanzar": "Siguiente · Cargando",
+      "ruta": "Organización / Invitaciones"
+    },
+    {
+      "tablero": "M-IA-CtxLista",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Invitaciones · Cargando",
+      "texto": "Contá las invitaciones del filtro completo. Distinguí página y selección. Cambiá el filtro y verificá qué se consulta.",
+      "resultado": "Consultando las invitaciones de Norte…",
+      "avanzar": "Siguiente · Error de lectura",
+      "ruta": "Organización / Invitaciones"
+    },
+    {
+      "tablero": "M-IA-CtxLista",
+      "tweaks": {
+        "estado": "Error de lectura"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Invitaciones · Error de lectura",
+      "texto": "Contá las invitaciones del filtro completo. Distinguí página y selección. Cambiá el filtro y verificá qué se consulta.",
+      "resultado": "No pude verificar el total. El filtro y la selección se conservaron.",
+      "avanzar": "Siguiente · Borrador privado",
+      "ruta": "Organización / Invitaciones"
+    },
+    {
+      "tablero": "M-IA-CtxBorrador",
+      "tweaks": {
+        "estado": "Borrador privado"
+      },
+      "actor": "Lucía · Diseño",
+      "titulo": "Formulario de alta · Borrador privado",
+      "texto": "Compartí solo el campo elegido. Compará la propuesta con el borrador y volvé sin publicarlo.",
+      "resultado": "Podés marcar una pregunta de tipo Teléfono como obligatoria. Para revisar tu borrador, compartí solo la pregunta seleccionada.",
+      "avanzar": "Siguiente · Campo compartido",
+      "ruta": "Organización / Formulario de alta"
+    },
+    {
+      "tablero": "M-IA-CtxBorrador",
+      "tweaks": {
+        "estado": "Campo compartido"
+      },
+      "actor": "Lucía · Diseño",
+      "titulo": "Formulario de alta · Campo compartido",
+      "texto": "Compartí solo el campo elegido. Compará la propuesta con el borrador y volvé sin publicarlo.",
+      "resultado": "Recibí solo el tipo y el título de «Teléfono de contacto». Puedo preparar el cambio sin recibir respuestas de clientes.",
+      "avanzar": "Siguiente · Revisión del campo",
+      "ruta": "Organización / Formulario de alta"
+    },
+    {
+      "tablero": "M-IA-CtxBorrador",
+      "tweaks": {
+        "estado": "Revisión del campo"
+      },
+      "actor": "Lucía · Diseño",
+      "titulo": "Formulario de alta · Revisión del campo",
+      "texto": "Compartí solo el campo elegido. Compará la propuesta con el borrador y volvé sin publicarlo.",
+      "resultado": "La pregunta pasaría de opcional a obligatoria. Aplicar el cambio mantiene el formulario en borrador.",
+      "avanzar": "Siguiente · Ayuda del manual",
+      "ruta": "Organización / Formulario de alta"
+    },
+    {
+      "tablero": "M-IA-CtxBorrador",
+      "tweaks": {
+        "estado": "Ayuda del manual"
+      },
+      "actor": "Lucía · Diseño",
+      "titulo": "Formulario de alta · Ayuda del manual",
+      "texto": "Compartí solo el campo elegido. Compará la propuesta con el borrador y volvé sin publicarlo.",
+      "resultado": "En Formularios abrí el borrador, revisá las preguntas y elegí Publicar cuando esté listo. La guía se puede consultar sin compartir tu edición.",
+      "avanzar": "Siguiente · Solo consumo",
+      "ruta": "Organización / Formulario de alta"
+    },
+    {
+      "tablero": "M-IA-CtxCosto",
+      "tweaks": {
+        "estado": "Solo consumo"
+      },
+      "actor": "Clara · Solo consumo",
+      "titulo": "Uso de IA · Solo consumo",
+      "texto": "Explicá el gasto del período. Probá el límite del permiso de consulta y distinguí al operador de Plataforma.",
+      "resultado": "WhatsApp representa USD 32 de los USD 48 estimados en diciembre. Inicio suma USD 16. El informe del proveedor sigue pendiente.",
+      "avanzar": "Siguiente · Sin permiso de edición",
+      "ruta": "Organización / Uso de IA"
+    },
+    {
+      "tablero": "M-IA-CtxCosto",
+      "tweaks": {
+        "estado": "Sin permiso de edición"
+      },
+      "actor": "Clara · Solo consumo",
+      "titulo": "Uso de IA · Sin permiso de edición",
+      "texto": "Explicá el gasto del período. Probá el límite del permiso de consulta y distinguí al operador de Plataforma.",
+      "resultado": "Tu permiso permite ver consumo y fuentes. Para cambiar el tope necesitás que lo revise quien configura IA.",
+      "avanzar": "Siguiente · Plataforma",
+      "ruta": "Organización / Uso de IA"
+    },
+    {
+      "tablero": "M-IA-CtxCosto",
+      "tweaks": {
+        "estado": "Plataforma"
+      },
+      "actor": "Martín · Operador",
+      "titulo": "Uso de IA · Plataforma",
+      "texto": "Explicá el gasto del período. Probá el límite del permiso de consulta y distinguí al operador de Plataforma.",
+      "resultado": "El agregado autorizado de Plataforma es de USD 120 estimados. Incluye sus operaciones propias.",
+      "avanzar": "Siguiente · Saldo sin confirmar",
+      "ruta": "Plataforma / Uso de IA"
+    },
+    {
+      "tablero": "M-IA-CtxCosto",
+      "tweaks": {
+        "estado": "Saldo sin confirmar"
+      },
+      "actor": "Clara · Solo consumo",
+      "titulo": "Uso de IA · Saldo sin confirmar",
+      "texto": "Explicá el gasto del período. Probá el límite del permiso de consulta y distinguí al operador de Plataforma.",
+      "resultado": "El proveedor aún no confirmó el saldo. El tope local y el gasto estimado se muestran por separado.",
+      "avanzar": "Siguiente · Audio recibido",
+      "ruta": "Organización / Uso de IA"
+    },
+    {
+      "tablero": "M-IA-CtxCanal",
+      "tweaks": {
+        "estado": "Audio recibido"
+      },
+      "actor": "Bruno · Empresa",
+      "titulo": "WhatsApp interno · Audio recibido",
+      "texto": "Revisá la transcripción del audio de ejemplo. Revisá empresa y alcance antes de continuar.",
+      "resultado": "Entendí el pedido del audio. Tenés acceso a dos empresas. Necesito que elijas dónde preparar la invitación.",
+      "avanzar": "Siguiente · Elegir empresa",
+      "ruta": "Organización / WhatsApp interno"
+    },
+    {
+      "tablero": "M-IA-CtxCanal",
+      "tweaks": {
+        "estado": "Elegir empresa"
+      },
+      "actor": "Bruno · Empresa",
+      "titulo": "WhatsApp interno · Elegir empresa",
+      "texto": "Revisá la transcripción del audio de ejemplo. Revisá empresa y alcance antes de continuar.",
+      "resultado": "¿En qué empresa? Cuando elijas una, te voy a pedir su correo y vas a poder revisar la invitación en Usuarios.",
+      "avanzar": "Siguiente · Continuar en WhatsApp",
+      "ruta": "Organización / WhatsApp interno"
+    },
+    {
+      "tablero": "M-IA-CtxCanal",
+      "tweaks": {
+        "estado": "Continuar en WhatsApp"
+      },
+      "actor": "Bruno · Empresa",
+      "titulo": "WhatsApp interno · Continuar en WhatsApp",
+      "texto": "Revisá la transcripción del audio de ejemplo. Revisá empresa y alcance antes de continuar.",
+      "resultado": "Se compartirá una referencia temporal a la tarea. Para recuperarla tendrás que verificar tu cuenta y empresa. Tu conversación web queda acá.",
+      "avanzar": "Siguiente · Vínculo vencido",
+      "ruta": "Organización / WhatsApp interno"
+    },
+    {
+      "tablero": "M-IA-CtxCanal",
+      "tweaks": {
+        "estado": "Vínculo vencido"
+      },
+      "actor": "Bruno · Empresa",
+      "titulo": "WhatsApp interno · Vínculo vencido",
+      "texto": "Revisá la transcripción del audio de ejemplo. Revisá empresa y alcance antes de continuar.",
+      "resultado": "Venció la referencia. No se realizó ningún cambio. Podés volver al portal o solicitar ayuda.",
+      "avanzar": "Siguiente · Pase humano",
+      "ruta": "Organización / WhatsApp interno"
+    },
+    {
+      "tablero": "M-IA-CtxCanal",
+      "tweaks": {
+        "estado": "Pase humano"
+      },
+      "actor": "Bruno · Empresa",
+      "titulo": "WhatsApp interno · Pase humano",
+      "texto": "Revisá la transcripción del audio de ejemplo. Revisá empresa y alcance antes de continuar.",
+      "resultado": "Pausé las respuestas automáticas. El equipo recibe el motivo de la consulta. Tus borradores quedan privados.",
+      "avanzar": "Siguiente · Elegir origen",
+      "ruta": "Organización / WhatsApp interno"
+    },
+    {
+      "tablero": "M-IA-CtxOrigen",
+      "tweaks": {
+        "estado": "Elegir origen"
+      },
+      "actor": "Lucía · Integraciones",
+      "titulo": "Herramientas conectadas · Elegir origen",
+      "texto": "Diferenciá catálogo propio, MCP externo y publicación. Resolvé un nombre repetido antes de enviar datos.",
+      "resultado": "Hay dos fuentes autorizadas con tareas. ¿Dónde querés buscar? El pedido todavía no salió de la aplicación.",
+      "avanzar": "Siguiente · Sistema propio",
+      "ruta": "Organización / Herramientas conectadas"
+    },
+    {
+      "tablero": "M-IA-CtxOrigen",
+      "tweaks": {
+        "estado": "Sistema propio"
+      },
+      "actor": "Lucía · Integraciones",
+      "titulo": "Herramientas conectadas · Sistema propio",
+      "texto": "Diferenciá catálogo propio, MCP externo y publicación. Resolvé un nombre repetido antes de enviar datos.",
+      "resultado": "Encontré 3 tareas abiertas de Norte. Se consultó el servicio de tareas con tus permisos, sin contactar al proveedor.",
+      "avanzar": "Siguiente · MCP externo",
+      "ruta": "Organización / Herramientas conectadas"
+    },
+    {
+      "tablero": "M-IA-CtxOrigen",
+      "tweaks": {
+        "estado": "MCP externo"
+      },
+      "actor": "Lucía · Integraciones",
+      "titulo": "Herramientas conectadas · MCP externo",
+      "texto": "Diferenciá catálogo propio, MCP externo y publicación. Resolvé un nombre repetido antes de enviar datos.",
+      "resultado": "Hay 2 tareas abiertas. La consulta se limitó al conector Mesa externa de Norte.",
+      "avanzar": "Siguiente · MCP personalizado",
+      "ruta": "Organización / Herramientas conectadas"
+    },
+    {
+      "tablero": "M-IA-CtxOrigen",
+      "tweaks": {
+        "estado": "MCP personalizado"
+      },
+      "actor": "Lucía · Integraciones",
+      "titulo": "Herramientas conectadas · MCP personalizado",
+      "texto": "Diferenciá catálogo propio, MCP externo y publicación. Resolvé un nombre repetido antes de enviar datos.",
+      "resultado": "La publicación Comercial permite leer código y stock en Norte. Solo está habilitada para Ventas. No incluye costos ni el catálogo completo.",
+      "avanzar": "Siguiente · Origen desconectado",
+      "ruta": "Organización / Herramientas conectadas"
+    },
+    {
+      "tablero": "M-IA-CtxOrigen",
+      "tweaks": {
+        "estado": "Origen desconectado"
+      },
+      "actor": "Lucía · Integraciones",
+      "titulo": "Herramientas conectadas · Origen desconectado",
+      "texto": "Diferenciá catálogo propio, MCP externo y publicación. Resolvé un nombre repetido antes de enviar datos.",
+      "resultado": "Mesa externa está desconectada. No consulté el sistema propio en su lugar.",
+      "avanzar": "Siguiente · Pedido combinado",
+      "ruta": "Organización / Herramientas conectadas"
+    },
+    {
+      "tablero": "M-IA-CtxDatos",
+      "tweaks": {
+        "estado": "Pedido combinado"
+      },
+      "actor": "Bruno · Norte",
+      "titulo": "Stock por depósito · Pedido combinado",
+      "texto": "Seguí el pedido que combina datos, tareas y formulario. Confirmá cada destino y verificá las fuentes por separado.",
+      "resultado": "Primero voy a consultar el inventario. Para la mesa externa voy a pedirte autorización por separado.",
+      "avanzar": "Siguiente · Stock del ERP",
+      "ruta": "Organización / Stock por depósito"
+    },
+    {
+      "tablero": "M-IA-CtxDatos",
+      "tweaks": {
+        "estado": "Stock del ERP"
+      },
+      "actor": "Bruno · Norte",
+      "titulo": "Stock por depósito · Stock del ERP",
+      "texto": "Seguí el pedido que combina datos, tareas y formulario. Confirmá cada destino y verificá las fuentes por separado.",
+      "resultado": "Hay 5 unidades de TO-087 en el depósito Norte. Para buscar tareas en Mesa externa se enviará solo el código TO-087 que escribiste.",
+      "avanzar": "Siguiente · Tarea externa",
+      "ruta": "Organización / Stock por depósito"
+    },
+    {
+      "tablero": "M-IA-CtxDatos",
+      "tweaks": {
+        "estado": "Tarea externa"
+      },
+      "actor": "Bruno · Norte",
+      "titulo": "Stock por depósito · Tarea externa",
+      "texto": "Seguí el pedido que combina datos, tareas y formulario. Confirmá cada destino y verificá las fuentes por separado.",
+      "resultado": "Encontré la tarea abierta T-204. La mesa recibió solo el código. Podés iniciar un borrador interno para TO-087 sin copiar datos externos.",
+      "avanzar": "Siguiente · Preparar formulario",
+      "ruta": "Organización / Stock por depósito"
+    },
+    {
+      "tablero": "M-IA-CtxDatos",
+      "tweaks": {
+        "estado": "Preparar formulario"
+      },
+      "actor": "Bruno · Norte",
+      "titulo": "Stock por depósito · Preparar formulario",
+      "texto": "Seguí el pedido que combina datos, tareas y formulario. Confirmá cada destino y verificá las fuentes por separado.",
+      "resultado": "El formulario interno tiene el código que ingresaste. Falta la cantidad. Revisalo en Formularios antes de guardar.",
+      "avanzar": "Siguiente · Privacidad estricta",
+      "ruta": "Organización / Stock por depósito"
+    },
+    {
+      "tablero": "M-IA-CtxDatos",
+      "tweaks": {
+        "estado": "Privacidad estricta"
+      },
+      "actor": "Bruno · Norte",
+      "titulo": "Stock por depósito · Privacidad estricta",
+      "texto": "Seguí el pedido que combina datos, tareas y formulario. Confirmá cada destino y verificá las fuentes por separado.",
+      "resultado": "El resultado está en la tabla privada del portal. El modelo no recibió filas ni cantidades.",
+      "avanzar": "Siguiente · Criterio omitido",
+      "ruta": "Organización / Stock por depósito"
+    },
+    {
+      "tablero": "M-IA-CtxDatos",
+      "tweaks": {
+        "estado": "Criterio omitido"
+      },
+      "actor": "Bruno · Norte",
+      "titulo": "Stock por depósito · Criterio omitido",
+      "texto": "Seguí el pedido que combina datos, tareas y formulario. Confirmá cada destino y verificá las fuentes por separado.",
+      "resultado": "La consulta propuesta omitió el depósito. Se detuvo antes de consultar. ¿Querés limitarla a Norte?",
+      "avanzar": "Siguiente · Mi solicitud",
+      "ruta": "Organización / Stock por depósito"
+    },
+    {
+      "tablero": "M-IA-CtxPersona",
+      "tweaks": {
+        "estado": "Mi solicitud"
+      },
+      "actor": "Camila · Persona",
+      "titulo": "Mis solicitudes · Mi solicitud",
+      "texto": "Consultá solo una solicitud propia. Cambiá de acceso, probá la verificación y el pase humano sin revelar contenido.",
+      "resultado": "Tu solicitud sigue en revisión. No tenés que volver a enviarla.",
+      "avanzar": "Siguiente · Verificar identidad",
+      "ruta": "Persona / Mis solicitudes"
+    },
+    {
+      "tablero": "M-IA-CtxPersona",
+      "tweaks": {
+        "estado": "Verificar identidad"
+      },
+      "actor": "Camila · Persona",
+      "titulo": "Mis solicitudes · Verificar identidad",
+      "texto": "Consultá solo una solicitud propia. Cambiá de acceso, probá la verificación y el pase humano sin revelar contenido.",
+      "resultado": "Confirmá tu identidad en el portal para consultar el estado. Podés pedir atención humana sin verificarte.",
+      "avanzar": "Siguiente · Cambio de acceso",
+      "ruta": "Persona / Mis solicitudes"
+    },
+    {
+      "tablero": "M-IA-CtxPersona",
+      "tweaks": {
+        "estado": "Cambio de acceso"
+      },
+      "actor": "Camila · Persona",
+      "titulo": "Mis solicitudes · Cambio de acceso",
+      "texto": "Consultá solo una solicitud propia. Cambiá de acceso, probá la verificación y el pase humano sin revelar contenido.",
+      "resultado": "Al cambiar de acceso se inicia otro contexto. No se trasladan los mensajes ni los datos de tu cuenta personal.",
+      "avanzar": "Siguiente · Atención humana",
+      "ruta": "Persona / Mis solicitudes"
+    },
+    {
+      "tablero": "M-IA-CtxPersona",
+      "tweaks": {
+        "estado": "Atención humana"
+      },
+      "actor": "Camila · Persona",
+      "titulo": "Mis solicitudes · Atención humana",
+      "texto": "Consultá solo una solicitud propia. Cambiá de acceso, probá la verificación y el pase humano sin revelar contenido.",
+      "resultado": "El pedido quedó en espera. El equipo recibe el motivo sin el contenido privado del trámite.",
+      "avanzar": "Finalizar",
+      "ruta": "Persona / Mis solicitudes"
+    }
+  ]
+}

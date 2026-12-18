@@ -3,6 +3,7 @@
 **Regla:** el código vive en `src/areas/{public,storefront,personal,business,platform}/<feature>/`, siempre con la misma forma. Una feature no importa de otra y un área no importa de otra. Lo común sube a `shared/`.
 
 ## Cómo se hace
+- **Asistente contextual.** Toda funcionalidad debe poder descubrirse, entenderse y utilizarse mediante el Asistente, por voz o texto, con el contexto de la tarea, los permisos vigentes y los canales habilitados. Agregar una función o conectar una herramienta compatible no debe requerir reprogramar el agente. Declarar la referencia de la pantalla en el módulo y su ayuda por acceso. Permitir quitarla, conservar filtros, selección y borrador al volver y compartir solo campos elegidos. Confirmar en la ficha real. Justificar y probar las exclusiones por canal. [Matriz común](../../../ArquitecturaBaseMutitenant/docs/guides/nuevo-desarrollo.md#matriz-por-operación).
 ```
 <feature>/
 ├── api/<recurso>.ts     query keys + funciones (tipos de generated/); un archivo por recurso, con sus subrecursos (ej. companies.ts lleva también los miembros y los roles de una empresa)
@@ -44,6 +45,7 @@ Las carpetas que la feature no necesita no se crean (`audit/` tiene solo `api/` 
 - `src/areas/platform/tenants/` y `src/shared/platform/ReasonDialog.tsx` (E5): features separadas por recurso y confirmación compartida; `src/shared/hooks/useDialogFailure.ts`, `src/shared/ui/DetailGrid.tsx` y `src/tenancy/publicSite.ts` son las extracciones de T20d.
 
 ## Lo verifica
+- El arnés del cambio avisa al tocar una declaración de página con nombre terminado en Page en pages de áreas o módulos. Lo prueba scripts/reglas/cambio.test.mjs. Revisar también diálogos, rutas distintas, contexto obsoleto, voz, navegación móvil y módulo apagado. El aviso no certifica la experiencia.
 - `structure.test.ts` (E0): ninguna feature importa otra ni un área otra, y ningún módulo importa otro módulo ni un área (sus tests sí, para componerlos)
 
 ## Detalle
