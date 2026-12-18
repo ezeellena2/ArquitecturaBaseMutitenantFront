@@ -1,6 +1,6 @@
 # V5E · Revisión transversal de acceso, cuenta y sitio público
 
-**18/12/2026 · Revisión visual realizada.** V5A–D tienen aprobación visual para Genérico, Nexobyte, Tower Travel y Del Sud en escritorio y celular. La revisión identificó **nueve hallazgos de continuidad** en la muestra. Las correcciones propuestas quedan a decisión de producto. Se mantienen los lienzos aprobados. No se certifica el comportamiento de la aplicación.
+**18/12/2026 · Aprobación visual y cierre de V5.** V5A–D tienen aprobación visual para Genérico, Nexobyte, Tower Travel y Del Sud en escritorio y celular. La revisión identificó **nueve hallazgos de continuidad** en la muestra. Las nueve correcciones están incorporadas en las escenas compartidas de A, C y D. B conserva la renovación del consentimiento. No se certifica el comportamiento de la aplicación.
 
 [Inventario y fuentes de V5](inventario-v5.md) · [Recorrido de escritorio](../recorridos/v5e-escritorio.json) · [Recorrido de celular](../recorridos/v5e-telefono.json) · [Criterios V1E](V1E-Sistema/pruebas.md)
 
@@ -16,13 +16,31 @@
 
 Hasta V5D hay 442 parejas aprobadas, 884 lienzos y 9982 situaciones por tamaño. Los dos recorridos de V5E reutilizan 232 pasos cada uno y no incrementan esos totales. El inventario de origen de V5 sigue siendo de 44 fuentes.
 
-## Cómo interpretar la revisión
+## Comparación inicial, anterior a los ajustes
 
 - **Fuentes.** Se cotejaron los HTML de las 74 vistas y sus hojas y escenas compartidas con la propuesta aprobada de cada familia. Se comprobó correspondencia de identificador, revisión, orden, estado y par móvil en el catálogo. Los ocho recorridos de base y los dos de cruce tienen fines distintos.
 - **Medidas.** En Chromium local se montaron las escenas de cada familia a 1440 × 900, 390 × 844, 768 × 1024 y 320 × 640 en las cuatro marcas. Son 7424 combinaciones. Se comprobaron las zonas principales, el ancho, el nombre de los botones visibles y la coincidencia de las acciones habilitadas entre marcas. Se evaluaron centro, lados y esquinas de un cuadrado de 44 px en 64 680 instancias de botones y buscadores habilitados. Sin desbordes ni interferencias detectados en ese conjunto. Los campos simulados no equivalen a entradas nativas.
 - **Continuidad.** Se probaron transiciones locales de las cuatro familias con las cuatro marcas y ambos tamaños principales. Los nueve hallazgos se reprodujeron en esas variantes. Los cambios entre familias y los estados de espera son comparaciones guiadas. La fecha de H05 es una diferencia entre ejemplos enlazados. Los recorridos plantean resultados esperados, no son pruebas transaccionales.
 - **Controles positivos.** El ejemplo de recuperación llegó al acuse de revisión humana en las cuatro combinaciones del contacto anterior y nuevo. Reintentar la presentación no volvió a pedir un código. B02 limpió la selección al cambiar de versión. B03 conservó Norte al reabrir y reintentar. B05 mantuvo Salir sin perfiles. C09 distinguió lectura de resolución. D03 presentó la misma salida para los cuatro ejemplos de indisponibilidad. La consulta corta JACARANDA conservó el término al volver.
 - **Prioridad.** Alta cuando la demostración puede enseñar un cambio equivocado de acceso, canal, método, identidad o destino. Media cuando afecta la continuidad de datos, navegación o teclado. Seis altas y tres medias. Esta clasificación corresponde a la revisión de diseño. Un defecto de la maqueta no implica un fallo del servicio.
+
+## Cómo probar las correcciones
+
+En Probar usá los botones de la primera escena. Seleccionar otro estado de la lista muestra un ejemplo independiente. Por ejemplo, empezá en A10 «WhatsApp», intentá crear la cuenta y aceptá en el mismo formulario. Para la prueba de H07 entrá a Privacidad desde Albor. Para H08 escribí «a» y avanzá desde el paginador. En H09 entrá desde el botón de agregar en C02 y usá Enter, Tab, Mayús + Tab y Escape. El valor de muestra de H05 es 17/01/2027. La fecha y el plazo reales vienen del servicio.
+
+En el conjunto aprobado se revisaron 65 situaciones en cuatro marcas y cuatro anchos. Se comprobó el recorrido del foco con dos variantes de disponibilidad. El control de 7424 combinaciones tras los ajustes cubre 64 584 instancias habilitadas. Los estados de código parcial quedan inhabilitados. Las comprobaciones de proveedor, autorización, traducción, lector y dispositivo real quedan para producto.
+
+| Ajuste | Casos comparados | Salida |
+| --- | --- | --- |
+| [H01](#h01) | Ingreso personal · Alta personal · Alta de empresa · Recuperación · Respaldo del operador · Activación del operador · Código completo de muestra · Respaldo completo de muestra | El código parcial conserva el error y la acción queda deshabilitada. Los estados completos muestran las seis cifras o el respaldo enmascarado. |
+| [H02](#h02) | Persona · Sin aceptar · Persona · Acepto los términos · Persona · Destino del código · Persona · Inicio de la prueba · Empresa · Sin aceptar · Empresa · Acepto los términos · Empresa · Destino del código · Empresa · Inicio de la prueba | El error aparece junto al consentimiento y conserva el teléfono. Al aceptar, la verificación se dirige al mismo número. |
+| [H03](#h03) | Agregar un método · Abrir Mi cuenta · Volver sin resolver · Verificar el correo · Volver después de verificar · Control con WhatsApp habilitado · Aviso inicial | Desde el aviso hasta la verificación y el regreso, la cuenta ofrece únicamente los canales habilitados. Leer deja el aviso pendiente. |
+| [H04](#h04) | Después de verificar · Antes de agregar · Cancelar antes del envío · Cancelar tras el envío · Quitar el número pendiente · Cancelar la eliminación · Confirmar la eliminación · Volver a la cuenta | Se conserva el principal y se agrega solo el método solicitado. Cancelar la verificación deja el correo pendiente. Quitar un teléfono sin verificar requiere confirmación. |
+| [H05](#h05) | Retomar el ingreso · Confirmación y motivo · Sesiones cerradas · Error al cancelar · Cancelar y entrar | El ejemplo usa el 17/01/2027 en la confirmación, el cierre de sesiones y el regreso. La cancelación exige una acción explícita. |
+| [H06](#h06) | Abrir como Grupo Delta · Cerrar el menú · Cerrar con Escape · Abrir como Personal · Sesión de empresa | El sitio visitado sigue siendo Estudio Jacarandá. La marca de selección corresponde al perfil con el que entró Lucía. |
+| [H07](#h07) | Directorio · leer Privacidad · Albor · volver desde Privacidad · Albor · cambiar a Términos · Jacarandá · volver al sitio · Directorio · conservar filtro y página · Registro · leer Privacidad · Renovación · leer Términos · Origen desconocido · Publicación retirada · Albor · página de origen | El destino se conserva al alternar documentos. El origen desconocido o un sitio retirado ofrecen una salida pública segura. |
+| [H08](#h08) | Segunda página filtrada · Fin de la segunda página · Volver a la primera · Cambiar la búsqueda · Limpiar y avanzar · Regresar de una organización · Primera página filtrada · Inicio de la prueba | Al buscar «a» coinciden 12 empresas. La segunda página muestra las dos restantes. Limpiar devuelve las 13 de la muestra. |
+| [H09](#h09) | Abrir con el teclado · Cerrar con Escape · Cancelar con el botón · Control de origen · Solo correo · abrir · Solo correo · cerrar | El foco entra en el diálogo y vuelve al botón de alta al cerrarlo. Probá Tab, Mayús + Tab y Escape en la propuesta. |
 
 ## Circuitos del Estudio
 
@@ -55,9 +73,9 @@ Elegí Recorridos → V5E para el dispositivo deseado. Los números son posicion
 | E23 · 211–221 | Aislamiento y extensiones | Datos y concurrencia | Sin observación adicional |
 | E24 · 222–232 | Marca y accesibilidad | Navegación, lectura y foco | [H09](#h09) |
 
-## Hallazgos y decisión pendiente
+## Correcciones aprobadas
 
-Se propone un ajuste acotado de las escenas afectadas y repetir sus casos. Diseño prepara las variantes, Producto decide la aprobación visual y el equipo de implementación verifica el comportamiento con los servicios reales. Se mantienen sin cambios permisos, políticas de negocio y contratos.
+Se aprobaron las nueve correcciones en las dos vistas y cuatro marcas. «Observado antes» corresponde al [corte original](https://github.com/ezeellena2/ArquitecturaBaseMutitenantFront/blob/e6510115a7f32bdcdf38b185c1114f2878ecc58d/docs/design/estudio/revision-v5.md). El equipo de implementación verifica el comportamiento con los servicios reales. Se mantienen sin cambios permisos, políticas de negocio y contratos.
 
 ### H01
 
@@ -66,8 +84,8 @@ Se propone un ajuste acotado de las escenas afectadas y repetir sus casos. Dise�
 A03 «Incompleto» · A11 «Incompleto» · A13 «Incompleto» · A18 «Incompleto» · A06 «Respaldo incompleto» · A07 «Incompleto».
 
 - **Reproducción.** En cada ejemplo incompleto, pulsá la acción principal.
-- **Observado.** Las seis variantes saltan al inicio de sesión, los datos de la empresa, el acuse de recuperación o los códigos de respaldo. C04 con código incompleto sí detiene el avance.
-- **Corrección propuesta.** Conservar el error y el destino. La acción puede validar localmente, pero el ejemplo de éxito necesita mostrar la prueba completa. Distinguir el formato del respaldo del de seis cifras.
+- **Observado antes.** Las seis variantes saltan al inicio de sesión, los datos de la empresa, el acuse de recuperación o los códigos de respaldo. C04 con código incompleto sí detiene el avance.
+- **Decisión aprobada.** Conservar el error y el destino. La acción puede validar localmente, pero el ejemplo de éxito necesita mostrar la prueba completa. Distinguir el formato del respaldo del de seis cifras.
 - **Contraste.** AuthCodeStep valida la longitud antes de onVerify. El respaldo y la configuración del operador tienen su propia prueba. No se ensayó ninguna autenticación real.
 - **Aceptación.** Intentar continuar con uno o más caracteres faltantes. Debe mantenerse la etapa y no simularse un alta, un pedido ni una sesión.
 
@@ -78,8 +96,8 @@ A03 «Incompleto» · A11 «Incompleto» · A13 «Incompleto» · A18 «Incomple
 A10 «WhatsApp» · A10 «Falta aceptar» · A12 «WhatsApp» · A12 «Falta aceptar».
 
 - **Reproducción.** Elegí WhatsApp y continuá sin marcar la casilla. Luego marcala y volvé a continuar.
-- **Observado.** La escena de error se abre en Correo. Al aceptar sigue seleccionada esa vía. Ocurre en los dos registros.
-- **Corrección propuesta.** Mantener puerta, canal y número al mostrar y corregir el error. Pedir una nueva aceptación si cambia la versión aplicable.
+- **Observado antes.** La escena de error se abre en Correo. Al aceptar sigue seleccionada esa vía. Ocurre en los dos registros.
+- **Decisión aprobada.** Mantener puerta, canal y número al mostrar y corregir el error. Pedir una nueva aceptación si cambia la versión aplicable.
 - **Contraste.** Revisar SignupPage y BusinessSignupPage. El formulario de alta personal trata el consentimiento como un error de campo. La maqueta sustituye la escena completa.
 - **Aceptación.** Los dos caminos deben terminar en la verificación del teléfono elegido. Leer términos no marca la casilla.
 
@@ -90,8 +108,8 @@ A10 «WhatsApp» · A10 «Falta aceptar» · A12 «WhatsApp» · A12 «Falta ace
 C09 «Sin WhatsApp» · C02 «Sin método propio» · C03 «Correo» · C03 «Solo correo».
 
 - **Reproducción.** Abrí el aviso sin WhatsApp y elegí agregar un método desde Mi cuenta.
-- **Observado.** El aviso propone solo correo. La cuenta pasa a ofrecer teléfono y el alta vuelve a mostrar WhatsApp y correo.
-- **Corrección propuesta.** Combinar el caso de correo administrado sin método propio con la ausencia del canal. Conservar esa disponibilidad hasta volver a la campana.
+- **Observado antes.** El aviso propone solo correo. La cuenta pasa a ofrecer teléfono y el alta vuelve a mostrar WhatsApp y correo.
+- **Decisión aprobada.** Combinar el caso de correo administrado sin método propio con la ausencia del canal. Conservar esa disponibilidad hasta volver a la campana.
 - **Contraste.** AccountPage consulta useHasLoginChannel y filtra teléfonos. No deducir el canal de autenticación de la existencia de un chat. Revalidar antes del envío.
 - **Aceptación.** Sin canal, únicamente correo en los tres pasos. Con canal habilitado, recuperar ambas opciones sin perder el aviso.
 
@@ -102,8 +120,8 @@ C09 «Sin WhatsApp» · C02 «Sin método propio» · C03 «Correo» · C03 «So
 C02 «Sin método propio» · C02 «Se agregó el correo» · C05 «Pendiente sin verificar» · C05 «Quitar WhatsApp».
 
 - **Reproducción.** Desde la cuenta que solo tiene un correo de trabajo, agregá un correo. En otra prueba, elegí Quitar en el WhatsApp pendiente.
-- **Observado.** Tras el alta, la lista pasa de dos filas a cinco, incluida la fila de Google. Aparecen otro correo y un teléfono ajenos al paso. Al abrir Quitar se ve «Verificamos tu WhatsApp» detrás del diálogo.
-- **Corrección propuesta.** Conservar los mismos métodos desde la consulta inicial. Sumar solo el correo de ejemplo. Al quitar un pendiente, mantener su estado hasta confirmar el resultado.
+- **Observado antes.** Tras el alta, la lista pasa de dos filas a cinco, incluida la fila de Google. Aparecen otro correo y un teléfono ajenos al paso. Al abrir Quitar se ve «Verificamos tu WhatsApp» detrás del diálogo.
+- **Decisión aprobada.** Conservar los mismos métodos desde la consulta inicial. Sumar solo el correo de ejemplo. Al quitar un pendiente, mantener su estado hasta confirmar el resultado.
 - **Contraste.** AccountPage, LoginMethodsTable y ChangeLoginMethodDialog dependen de la lista y capacidades devueltas. Distinguir quitar de verificar y no confundir el último disponible con el último propio.
 - **Aceptación.** Comprobar inventario, principal, pendiente y aviso antes, después y al cancelar. No debe aparecer un éxito de verificación al abrir Quitar.
 
@@ -114,8 +132,8 @@ C02 «Sin método propio» · C02 «Se agregó el correo» · C05 «Pendiente si
 C06 «Confirmar con motivo» · C06 «Sesiones cerradas» · A09 «Cierre por borrado» · A05 «Cuenta por borrar».
 
 - **Reproducción.** Leé la fecha en la confirmación y en el cierre. Retomá la cancelación de A05 como la misma persona.
-- **Observado.** C06 muestra 17/01/2027 y A05 indica 28 de diciembre de 2026. Son muestras independientes que se contradicen al encadenarlas.
-- **Corrección propuesta.** Usar una sola fecha de ejemplo en todo el circuito. No fijar plazos de negocio en el lienzo de implementación.
+- **Observado antes.** C06 muestra 17/01/2027 y A05 indica 28 de diciembre de 2026. Son muestras independientes que se contradicen al encadenarlas.
+- **Decisión aprobada.** Usar una sola fecha de ejemplo en todo el circuito. No fijar plazos de negocio en el lienzo de implementación.
 - **Contraste.** AccountDeletionDialog recibe graceDays y el resultado scheduledForUtc. DeletionRequestedPage muestra la fecha. La cancelación depende del estado vigente.
 - **Aceptación.** La confirmación, el acuse y el regreso corresponden a la misma solicitud y zona. La cancelación sigue siendo explícita y dentro de plazo.
 
@@ -126,8 +144,8 @@ C06 «Confirmar con motivo» · C06 «Sesiones cerradas» · A09 «Cierre por bo
 D03 «Sesión de otra organización» · D03 «Menú de cuenta».
 
 - **Reproducción.** Abrí el menú de cuenta de la visita a Estudio Jacarandá con sesión de Grupo Delta.
-- **Observado.** El disparador indica Grupo Delta o GD. El menú marca Personal y al cerrar se pierde la variante de empresa.
-- **Corrección propuesta.** Derivar el perfil marcado y el cierre de la sesión representada. Mantener el nombre de la organización visitada en su ficha.
+- **Observado antes.** El disparador indica Grupo Delta o GD. El menú marca Personal y al cerrar se pierde la variante de empresa.
+- **Decisión aprobada.** Derivar el perfil marcado y el cierre de la sesión representada. Mantener el nombre de la organización visitada en su ficha.
 - **Contraste.** PublicAccessMenu lee useProfiles. El sitio mostrado por el host no concede acceso. La prueba reproduce una incoherencia visual, sin indicios de cambio real de permisos.
 - **Aceptación.** Abrir y cerrar conserva el perfil activo. Solo elegir otro perfil habilitado inicia un cambio sujeto a autorización.
 
@@ -138,8 +156,8 @@ D03 «Sesión de otra organización» · D03 «Menú de cuenta».
 D04 «Desde el directorio» · D04 «Política de privacidad» · D03 «Segunda organización» · D04 «Desde una página de organización» · D03 «Publicada sin sesión».
 
 - **Reproducción.** Desde el directorio, pasá de Términos a Privacidad. En una segunda prueba, abrí Privacidad desde Albor y elegí volver al sitio.
-- **Observado.** En el primer caso el regreso pasa a Inicio. En el segundo vuelve a Estudio Jacarandá en lugar de Albor.
-- **Corrección propuesta.** Conservar el origen permitido al cambiar de documento. Revalidar la publicación e identificar el sitio por su destino verificado. Ante un origen desconocido, volver a la portada.
+- **Observado antes.** En el primer caso el regreso pasa a Inicio. En el segundo vuelve a Estudio Jacarandá en lugar de Albor.
+- **Decisión aprobada.** Conservar el origen permitido al cambiar de documento. Revalidar la publicación e identificar el sitio por su destino verificado. Ante un origen desconocido, volver a la portada.
 - **Contraste.** SiteLayout y LegalDocumentPage sirven de referencia. El regreso contextual es una mejora de diseño, pendiente en producto. Nunca tomar una URL libre como autorización de regreso.
 - **Aceptación.** Probar dos sitios, consulta y página, registro y renovación. El regreso no debe cambiar de empresa ni aceptar términos. Si se retiró el sitio, ofrecer una salida pública segura.
 
@@ -150,8 +168,8 @@ D04 «Desde el directorio» · D04 «Política de privacidad» · D03 «Segunda 
 D02 «Empresas publicadas» · D02 «Resultados de búsqueda» · D02 «Segunda página».
 
 - **Reproducción.** En el directorio buscá la letra a, avanzá a la segunda página y regresá.
-- **Observado.** La muestra encuentra 12 empresas. Al avanzar borra el término y vuelve a mostrar un total de 13. El caso corto Jacarandá sí conserva su consulta al volver.
-- **Corrección propuesta.** Conservar filtro y total en avance y retroceso. Cambiar la búsqueda vuelve a la primera página. Limpiar recupera las trece empresas de muestra.
+- **Observado antes.** La muestra encuentra 12 empresas. Al avanzar borra el término y vuelve a mostrar un total de 13. El caso corto Jacarandá sí conserva su consulta al volver.
+- **Decisión aprobada.** Conservar filtro y total en avance y retroceso. Cambiar la búsqueda vuelve a la primera página. Limpiar recupera las trece empresas de muestra.
 - **Contraste.** DirectoryPage delega consulta y paginación en usePagedQuery. El visor usa trece registros locales. La cifra es exclusiva del ejemplo.
 - **Aceptación.** Con a, la segunda página tiene dos resultados y al retroceder hay diez. Sin filtro, la última página tiene tres.
 
@@ -162,8 +180,8 @@ D02 «Empresas publicadas» · D02 «Resultados de búsqueda» · D02 «Segunda 
 C02 «Datos y métodos» · C03 «Correo» · C02 «Datos y métodos».
 
 - **Reproducción.** En Mi cuenta, enfocá Agregar correo o teléfono. Presioná Enter y cerrá con Escape.
-- **Observado.** El foco del documento queda en BODY al abrir el diálogo y también al cerrarlo. La superficie táctil correcta no garantiza la navegación con teclado.
-- **Corrección propuesta.** Mover el foco al contenido del diálogo y restaurarlo en la acción que lo abrió, incluso en la hoja inferior. Si desaparece la acción, elegir un control vigente del mismo grupo.
+- **Observado antes.** El foco del documento queda en BODY al abrir el diálogo y también al cerrarlo. La superficie táctil correcta no garantiza la navegación con teclado.
+- **Decisión aprobada.** Mover el foco al contenido del diálogo y restaurarlo en la acción que lo abrió, incluso en la hoja inferior. Si desaparece la acción, elegir un control vigente del mismo grupo.
 - **Contraste.** Comprobar AccountPage, AddLoginMethodDialog y el componente compartido de diálogo. La medición corresponde al navegador de la maqueta.
 - **Aceptación.** Verificar Enter, Tab, Mayús con Tab, Escape y regreso visible al disparador. Probar con lector y teclado virtual en producto.
 

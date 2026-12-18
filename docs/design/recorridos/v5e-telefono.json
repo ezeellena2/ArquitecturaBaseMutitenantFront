@@ -2,7 +2,7 @@
   "id": "v5e-telefono",
   "titulo": "V5E · Cruces de acceso, cuenta y sitio · Celular",
   "orden": 929,
-  "resumen": "24 circuitos de revisión. Las variantes se comparan como escenas independientes. Las observaciones H01 a H09 están en revision-v5.md.",
+  "resumen": "24 circuitos de revisión. Las variantes se comparan como escenas independientes. Ajustes H01 a H09 aprobados. Seguí las acciones desde la escena de origen según revision-v5.md.",
   "pasos": [
     {
       "tablero": "M-V5D-D01",
@@ -12,7 +12,7 @@
       "actor": "Visitante",
       "titulo": "E01 · 1/8 · D01 · Empresas publicadas",
       "texto": "Buscar y volver · Buscá Jacarandá sin tilde. Abrí el estudio, regresá a la consulta y limpiá el filtro antes de ir a la segunda página.",
-      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. Revisar H08 · Se pierde la búsqueda al paginar.",
+      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. H08 · Conservar filtro, página y total.",
       "avanzar": "Se muestran como máximo tres empresas. Cada tarjeta abre su página pública.",
       "ruta": "/ · dominio principal"
     },
@@ -24,7 +24,7 @@
       "actor": "Visitante",
       "titulo": "E01 · 2/8 · D01 · Búsqueda preparada",
       "texto": "Buscar y volver · Buscá Jacarandá sin tilde. Abrí el estudio, regresá a la consulta y limpiá el filtro antes de ir a la segunda página.",
-      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. Revisar H08 · Se pierde la búsqueda al paginar.",
+      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. H08 · Conservar filtro, página y total.",
       "avanzar": "La búsqueda lleva al directorio por nombre y conserva el texto sin espacios exteriores.",
       "ruta": "/ · dominio principal"
     },
@@ -36,7 +36,7 @@
       "actor": "Visitante",
       "titulo": "E01 · 3/8 · D02 · Resultados de búsqueda",
       "texto": "Buscar y volver · Buscá Jacarandá sin tilde. Abrí el estudio, regresá a la consulta y limpiá el filtro antes de ir a la segunda página.",
-      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. Revisar H08 · Se pierde la búsqueda al paginar.",
+      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. H08 · Conservar filtro, página y total.",
       "avanzar": "Dos coincidencias muestran destinos diferentes. Abrí la primera y volvé a los resultados.",
       "ruta": "/empresas"
     },
@@ -48,7 +48,7 @@
       "actor": "Visitante o cuenta identificada",
       "titulo": "E01 · 4/8 · D03 · Volver a los resultados",
       "texto": "Buscar y volver · Buscá Jacarandá sin tilde. Abrí el estudio, regresá a la consulta y limpiá el filtro antes de ir a la segunda página.",
-      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. Revisar H08 · Se pierde la búsqueda al paginar.",
+      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. H08 · Conservar filtro, página y total.",
       "avanzar": "El origen del recorrido conserva la búsqueda. El vínculo de regreso es una ayuda de navegación propuesta.",
       "ruta": "/ · subdominio publicado"
     },
@@ -60,7 +60,7 @@
       "actor": "Visitante",
       "titulo": "E01 · 5/8 · D02 · Resultados de búsqueda",
       "texto": "Buscar y volver · Buscá Jacarandá sin tilde. Abrí el estudio, regresá a la consulta y limpiá el filtro antes de ir a la segunda página.",
-      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. Revisar H08 · Se pierde la búsqueda al paginar.",
+      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. H08 · Conservar filtro, página y total.",
       "avanzar": "Dos coincidencias muestran destinos diferentes. Abrí la primera y volvé a los resultados.",
       "ruta": "/empresas"
     },
@@ -72,7 +72,7 @@
       "actor": "Visitante",
       "titulo": "E01 · 6/8 · D02 · Empresas publicadas",
       "texto": "Buscar y volver · Buscá Jacarandá sin tilde. Abrí el estudio, regresá a la consulta y limpiá el filtro antes de ir a la segunda página.",
-      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. Revisar H08 · Se pierde la búsqueda al paginar.",
+      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. H08 · Conservar filtro, página y total.",
       "avanzar": "Compará logo, iniciales, descripción y host. Se ofrecen diez empresas en la primera página.",
       "ruta": "/empresas"
     },
@@ -84,7 +84,7 @@
       "actor": "Visitante",
       "titulo": "E01 · 7/8 · D02 · Pie de la primera página",
       "texto": "Buscar y volver · Buscá Jacarandá sin tilde. Abrí el estudio, regresá a la consulta y limpiá el filtro antes de ir a la segunda página.",
-      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. Revisar H08 · Se pierde la búsqueda al paginar.",
+      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. H08 · Conservar filtro, página y total.",
       "avanzar": "Revisá los registros 1 a 10, el total y el avance. No hay selector de tamaño.",
       "ruta": "/empresas"
     },
@@ -96,7 +96,7 @@
       "actor": "Visitante",
       "titulo": "E01 · 8/8 · D02 · Segunda página",
       "texto": "Buscar y volver · Buscá Jacarandá sin tilde. Abrí el estudio, regresá a la consulta y limpiá el filtro antes de ir a la segunda página.",
-      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. Revisar H08 · Se pierde la búsqueda al paginar.",
+      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. H08 · Conservar filtro, página y total.",
       "avanzar": "Cierre del circuito. La última página conserva el total y permite regresar a la primera.",
       "ruta": "/empresas"
     },
@@ -204,7 +204,7 @@
       "actor": "Visitante o cuenta identificada",
       "titulo": "E03 · 1/8 · D03 · Publicada sin sesión",
       "texto": "Sitio y perfil activo · Volvé al mismo sitio después de ingresar como persona. Repetí desde una sesión de Grupo Delta y abrí el menú.",
-      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. Revisar H06 · El menú señala otro perfil activo.",
+      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. H06 · Distinguir el perfil activo de la página pública.",
       "avanzar": "Revisá los cuatro datos de contacto y el ingreso como persona con regreso al mismo sitio.",
       "ruta": "/ · subdominio publicado"
     },
@@ -216,7 +216,7 @@
       "actor": "Persona · método vinculado",
       "titulo": "E03 · 2/8 · A01 · Correo",
       "texto": "Sitio y perfil activo · Volvé al mismo sitio después de ingresar como persona. Repetí desde una sesión de Grupo Delta y abrí el menú.",
-      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. Revisar H06 · El menú señala otro perfil activo.",
+      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. H06 · Distinguir el perfil activo de la página pública.",
       "avanzar": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
       "ruta": "/login"
     },
@@ -228,7 +228,7 @@
       "actor": "Destino y finalidad del desafío",
       "titulo": "E03 · 3/8 · A03 · Correo",
       "texto": "Sitio y perfil activo · Volvé al mismo sitio después de ingresar como persona. Repetí desde una sesión de Grupo Delta y abrí el menú.",
-      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. Revisar H06 · El menú señala otro perfil activo.",
+      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. H06 · Distinguir el perfil activo de la página pública.",
       "avanzar": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
       "ruta": "/login · /login/empresa"
     },
@@ -240,7 +240,7 @@
       "actor": "Transición sin datos anteriores",
       "titulo": "E03 · 4/8 · A09 · Iniciar",
       "texto": "Sitio y perfil activo · Volvé al mismo sitio después de ingresar como persona. Repetí desde una sesión de Grupo Delta y abrí el menú.",
-      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. Revisar H06 · El menú señala otro perfil activo.",
+      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. H06 · Distinguir el perfil activo de la página pública.",
       "avanzar": "Durante el cambio no quedan datos del acceso anterior. La salida por borrado es distinta del cierre voluntario.",
       "ruta": "Transición de acceso"
     },
@@ -252,7 +252,7 @@
       "actor": "Visitante o cuenta identificada",
       "titulo": "E03 · 5/8 · D03 · Regreso del ingreso personal",
       "texto": "Sitio y perfil activo · Volvé al mismo sitio después de ingresar como persona. Repetí desde una sesión de Grupo Delta y abrí el menú.",
-      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. Revisar H06 · El menú señala otro perfil activo.",
+      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. H06 · Distinguir el perfil activo de la página pública.",
       "avanzar": "Se conserva la organización pública. La sesión se reconoce por su menú y desaparece el acceso para ingresar.",
       "ruta": "/ · subdominio publicado"
     },
@@ -264,7 +264,7 @@
       "actor": "Visitante o cuenta identificada",
       "titulo": "E03 · 6/8 · D03 · Sesión de otra organización",
       "texto": "Sitio y perfil activo · Volvé al mismo sitio después de ingresar como persona. Repetí desde una sesión de Grupo Delta y abrí el menú.",
-      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. Revisar H06 · El menú señala otro perfil activo.",
+      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. H06 · Distinguir el perfil activo de la página pública.",
       "avanzar": "El perfil activo pertenece a otra organización. No mostrar herramientas de edición ni conceder acceso al sitio visitado.",
       "ruta": "/ · subdominio publicado"
     },
@@ -276,7 +276,7 @@
       "actor": "Visitante o cuenta identificada",
       "titulo": "E03 · 7/8 · D03 · Menú de cuenta",
       "texto": "Sitio y perfil activo · Volvé al mismo sitio después de ingresar como persona. Repetí desde una sesión de Grupo Delta y abrí el menú.",
-      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. Revisar H06 · El menú señala otro perfil activo.",
+      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. H06 · Distinguir el perfil activo de la página pública.",
       "avanzar": "El menú toma los perfiles de la sesión. La página visitada no se incorpora a la lista.",
       "ruta": "/ · subdominio publicado"
     },
@@ -288,7 +288,7 @@
       "actor": "Persona",
       "titulo": "E03 · 8/8 · C08 · Cuenta y perfiles",
       "texto": "Sitio y perfil activo · Volvé al mismo sitio después de ingresar como persona. Repetí desde una sesión de Grupo Delta y abrí el menú.",
-      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. Revisar H06 · El menú señala otro perfil activo.",
+      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. H06 · Distinguir el perfil activo de la página pública.",
       "avanzar": "Cierre del circuito. Identificá Personal, el perfil disponible y la organización suspendida.",
       "ruta": "Menú de cuenta · /mas en celular"
     },
@@ -408,7 +408,7 @@
       "actor": "Visitante",
       "titulo": "E05 · 1/8 · D02 · Resultados de búsqueda",
       "texto": "Conservar el origen de lectura · Desde la búsqueda leé los términos y pasá a privacidad. Desde Albor repetí en sentido inverso.",
-      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. Revisar H07 · El regreso desde legales pierde el origen.",
+      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. H07 · Volver al origen conocido al alternar documentos.",
       "avanzar": "Dos coincidencias muestran destinos diferentes. Abrí la primera y volvé a los resultados.",
       "ruta": "/empresas"
     },
@@ -420,7 +420,7 @@
       "actor": "Lectura pública",
       "titulo": "E05 · 2/8 · D04 · Desde el directorio",
       "texto": "Conservar el origen de lectura · Desde la búsqueda leé los términos y pasá a privacidad. Desde Albor repetí en sentido inverso.",
-      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. Revisar H07 · El regreso desde legales pierde el origen.",
+      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. H07 · Volver al origen conocido al alternar documentos.",
       "avanzar": "Volvé a los resultados de la consulta de ejemplo después de leer los términos.",
       "ruta": "/terminos · /privacidad"
     },
@@ -432,7 +432,7 @@
       "actor": "Lectura pública",
       "titulo": "E05 · 3/8 · D04 · Política de privacidad",
       "texto": "Conservar el origen de lectura · Desde la búsqueda leé los términos y pasá a privacidad. Desde Albor repetí en sentido inverso.",
-      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. Revisar H07 · El regreso desde legales pierde el origen.",
+      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. H07 · Volver al origen conocido al alternar documentos.",
       "avanzar": "La política conserva su versión y su propia fecha, independientemente de los términos.",
       "ruta": "/terminos · /privacidad"
     },
@@ -444,7 +444,7 @@
       "actor": "Visitante o cuenta identificada",
       "titulo": "E05 · 4/8 · D03 · Segunda organización",
       "texto": "Conservar el origen de lectura · Desde la búsqueda leé los términos y pasá a privacidad. Desde Albor repetí en sentido inverso.",
-      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. Revisar H07 · El regreso desde legales pierde el origen.",
+      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. H07 · Volver al origen conocido al alternar documentos.",
       "avanzar": "Comprobá que cambian nombre, logo y contactos según el sitio publicado. El diseño del portal se mantiene.",
       "ruta": "/ · subdominio publicado"
     },
@@ -456,7 +456,7 @@
       "actor": "Lectura pública",
       "titulo": "E05 · 5/8 · D04 · Desde una página de organización",
       "texto": "Conservar el origen de lectura · Desde la búsqueda leé los términos y pasá a privacidad. Desde Albor repetí en sentido inverso.",
-      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. Revisar H07 · El regreso desde legales pierde el origen.",
+      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. H07 · Volver al origen conocido al alternar documentos.",
       "avanzar": "La política se lee en el dominio principal. Solo un origen público conocido permite el regreso propuesto.",
       "ruta": "/terminos · /privacidad"
     },
@@ -468,7 +468,7 @@
       "actor": "Lectura pública",
       "titulo": "E05 · 6/8 · D04 · Términos y condiciones",
       "texto": "Conservar el origen de lectura · Desde la búsqueda leé los términos y pasá a privacidad. Desde Albor repetí en sentido inverso.",
-      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. Revisar H07 · El regreso desde legales pierde el origen.",
+      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. H07 · Volver al origen conocido al alternar documentos.",
       "avanzar": "Verificá título, versión y fecha de vigencia. El texto de muestra no reemplaza al publicado por Plataforma.",
       "ruta": "/terminos · /privacidad"
     },
@@ -480,7 +480,7 @@
       "actor": "Lectura pública",
       "titulo": "E05 · 7/8 · D04 · Origen desconocido",
       "texto": "Conservar el origen de lectura · Desde la búsqueda leé los términos y pasá a privacidad. Desde Albor repetí en sentido inverso.",
-      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. Revisar H07 · El regreso desde legales pierde el origen.",
+      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. H07 · Volver al origen conocido al alternar documentos.",
       "avanzar": "Sin un regreso interno conocido, la salida propuesta vuelve a la portada principal.",
       "ruta": "/terminos · /privacidad"
     },
@@ -492,7 +492,7 @@
       "actor": "Visitante",
       "titulo": "E05 · 8/8 · D01 · Con empresas",
       "texto": "Conservar el origen de lectura · Desde la búsqueda leé los términos y pasá a privacidad. Desde Albor repetí en sentido inverso.",
-      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. Revisar H07 · El regreso desde legales pierde el origen.",
+      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. H07 · Volver al origen conocido al alternar documentos.",
       "avanzar": "Cierre del circuito. Elegí entre crear tu cuenta y registrar una organización. La tarjeta de perfiles es un ejemplo sin datos de sesión.",
       "ruta": "/ · dominio principal"
     },
@@ -1152,7 +1152,7 @@
       "actor": "Registro personal habilitado",
       "titulo": "E12 · 1/6 · A10 · WhatsApp",
       "texto": "Alta por WhatsApp y consentimiento · En cada alta elegí WhatsApp, seguí sin aceptar, marcá el acuerdo y volvé a continuar.",
-      "resultado": "El primer intento debe pedir consentimiento conservando canal y número. El segundo debe llevar al mismo destino por WhatsApp. Revisar H02 · El consentimiento cambia el canal de alta.",
+      "resultado": "El primer intento debe pedir consentimiento conservando canal y número. El segundo debe llevar al mismo destino por WhatsApp. H02 · Mantener canal y contacto al aceptar.",
       "avanzar": "Aceptá los documentos vigentes antes de usar Google o solicitar un código. Si el contacto ya existe, volvé a ingresar.",
       "ruta": "/registro"
     },
@@ -1164,7 +1164,7 @@
       "actor": "Registro personal habilitado",
       "titulo": "E12 · 2/6 · A10 · Falta aceptar",
       "texto": "Alta por WhatsApp y consentimiento · En cada alta elegí WhatsApp, seguí sin aceptar, marcá el acuerdo y volvé a continuar.",
-      "resultado": "El primer intento debe pedir consentimiento conservando canal y número. El segundo debe llevar al mismo destino por WhatsApp. Revisar H02 · El consentimiento cambia el canal de alta.",
+      "resultado": "El primer intento debe pedir consentimiento conservando canal y número. El segundo debe llevar al mismo destino por WhatsApp. H02 · Mantener canal y contacto al aceptar.",
       "avanzar": "Aceptá los documentos vigentes antes de usar Google o solicitar un código. Si el contacto ya existe, volvé a ingresar.",
       "ruta": "/registro"
     },
@@ -1176,7 +1176,7 @@
       "actor": "Prueba de contacto personal",
       "titulo": "E12 · 3/6 · A11 · WhatsApp",
       "texto": "Alta por WhatsApp y consentimiento · En cada alta elegí WhatsApp, seguí sin aceptar, marcá el acuerdo y volvé a continuar.",
-      "resultado": "El primer intento debe pedir consentimiento conservando canal y número. El segundo debe llevar al mismo destino por WhatsApp. Revisar H02 · El consentimiento cambia el canal de alta.",
+      "resultado": "El primer intento debe pedir consentimiento conservando canal y número. El segundo debe llevar al mismo destino por WhatsApp. H02 · Mantener canal y contacto al aceptar.",
       "avanzar": "Confirmar el canal crea el acceso personal. No se pide la primera empresa ni se conceden permisos de gestión.",
       "ruta": "/registro"
     },
@@ -1188,7 +1188,7 @@
       "actor": "Registro empresarial habilitado",
       "titulo": "E12 · 4/6 · A12 · WhatsApp",
       "texto": "Alta por WhatsApp y consentimiento · En cada alta elegí WhatsApp, seguí sin aceptar, marcá el acuerdo y volvé a continuar.",
-      "resultado": "El primer intento debe pedir consentimiento conservando canal y número. El segundo debe llevar al mismo destino por WhatsApp. Revisar H02 · El consentimiento cambia el canal de alta.",
+      "resultado": "El primer intento debe pedir consentimiento conservando canal y número. El segundo debe llevar al mismo destino por WhatsApp. H02 · Mantener canal y contacto al aceptar.",
       "avanzar": "Separá registro de empresa de ingreso por invitación. Confirmá los términos también con Google.",
       "ruta": "/registro/empresa"
     },
@@ -1200,7 +1200,7 @@
       "actor": "Registro empresarial habilitado",
       "titulo": "E12 · 5/6 · A12 · Falta aceptar",
       "texto": "Alta por WhatsApp y consentimiento · En cada alta elegí WhatsApp, seguí sin aceptar, marcá el acuerdo y volvé a continuar.",
-      "resultado": "El primer intento debe pedir consentimiento conservando canal y número. El segundo debe llevar al mismo destino por WhatsApp. Revisar H02 · El consentimiento cambia el canal de alta.",
+      "resultado": "El primer intento debe pedir consentimiento conservando canal y número. El segundo debe llevar al mismo destino por WhatsApp. H02 · Mantener canal y contacto al aceptar.",
       "avanzar": "Separá registro de empresa de ingreso por invitación. Confirmá los términos también con Google.",
       "ruta": "/registro/empresa"
     },
@@ -1212,7 +1212,7 @@
       "actor": "Prueba del solicitante",
       "titulo": "E12 · 6/6 · A13 · WhatsApp",
       "texto": "Alta por WhatsApp y consentimiento · En cada alta elegí WhatsApp, seguí sin aceptar, marcá el acuerdo y volvé a continuar.",
-      "resultado": "El primer intento debe pedir consentimiento conservando canal y número. El segundo debe llevar al mismo destino por WhatsApp. Revisar H02 · El consentimiento cambia el canal de alta.",
+      "resultado": "El primer intento debe pedir consentimiento conservando canal y número. El segundo debe llevar al mismo destino por WhatsApp. H02 · Mantener canal y contacto al aceptar.",
       "avanzar": "Cierre del circuito. Probar el contacto permite continuar con la organización. Todavía no se creó una empresa.",
       "ruta": "/registro/empresa"
     },
@@ -1224,7 +1224,7 @@
       "actor": "Destino y finalidad del desafío",
       "titulo": "E13 · 1/13 · A03 · Incompleto",
       "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
-      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
       "ruta": "/login · /login/empresa"
     },
@@ -1236,7 +1236,7 @@
       "actor": "Destino y finalidad del desafío",
       "titulo": "E13 · 2/13 · A03 · Vencido",
       "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
-      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
       "ruta": "/login · /login/empresa"
     },
@@ -1248,7 +1248,7 @@
       "actor": "Destino y finalidad del desafío",
       "titulo": "E13 · 3/13 · A03 · Ya usado",
       "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
-      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
       "ruta": "/login · /login/empresa"
     },
@@ -1260,7 +1260,7 @@
       "actor": "Destino y finalidad del desafío",
       "titulo": "E13 · 4/13 · A03 · Reenvío habilitado",
       "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
-      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
       "ruta": "/login · /login/empresa"
     },
@@ -1272,7 +1272,7 @@
       "actor": "Destino y finalidad del desafío",
       "titulo": "E13 · 5/13 · A03 · Reenviado",
       "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
-      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
       "ruta": "/login · /login/empresa"
     },
@@ -1284,7 +1284,7 @@
       "actor": "Prueba de contacto personal",
       "titulo": "E13 · 6/13 · A11 · Incompleto",
       "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
-      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "Confirmar el canal crea el acceso personal. No se pide la primera empresa ni se conceden permisos de gestión.",
       "ruta": "/registro"
     },
@@ -1296,7 +1296,7 @@
       "actor": "Prueba de contacto personal",
       "titulo": "E13 · 7/13 · A11 · Ya usado",
       "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
-      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "Confirmar el canal crea el acceso personal. No se pide la primera empresa ni se conceden permisos de gestión.",
       "ruta": "/registro"
     },
@@ -1308,7 +1308,7 @@
       "actor": "Prueba del solicitante",
       "titulo": "E13 · 8/13 · A13 · Incompleto",
       "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
-      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "Probar el contacto permite continuar con la organización. Todavía no se creó una empresa.",
       "ruta": "/registro/empresa"
     },
@@ -1320,7 +1320,7 @@
       "actor": "Prueba del solicitante",
       "titulo": "E13 · 9/13 · A13 · Sin intentos",
       "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
-      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "Probar el contacto permite continuar con la organización. Todavía no se creó una empresa.",
       "ruta": "/registro/empresa"
     },
@@ -1332,7 +1332,7 @@
       "actor": "Prueba del nuevo contacto",
       "titulo": "E13 · 10/13 · A18 · Incompleto",
       "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
-      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
       "ruta": "/recuperar"
     },
@@ -1344,7 +1344,7 @@
       "actor": "Titular",
       "titulo": "E13 · 11/13 · C04 · Código incompleto",
       "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
-      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "La acción de confirmar espera a que se completen los seis números.",
       "ruta": "Mi cuenta · Verificar"
     },
@@ -1356,7 +1356,7 @@
       "actor": "Titular",
       "titulo": "E13 · 12/13 · C04 · Código usado",
       "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
-      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "Un código consumido no permite repetir la verificación.",
       "ruta": "Mi cuenta · Verificar"
     },
@@ -1368,7 +1368,7 @@
       "actor": "Titular",
       "titulo": "E13 · 13/13 · C04 · Sin intentos",
       "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
-      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "Cierre del circuito. Al agotar intentos se ofrece otra prueba cuando esté habilitada.",
       "ruta": "Mi cuenta · Verificar"
     },
@@ -1920,7 +1920,7 @@
       "actor": "Estado de cuenta o pertenencia",
       "titulo": "E18 · 1/12 · A05 · Solo Plataforma",
       "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
-      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "Revisá las salidas de cada situación. Entrar como persona nunca reactiva la pertenencia a una organización.",
       "ruta": "/login · /login/empresa"
     },
@@ -1932,7 +1932,7 @@
       "actor": "Solo operador identificado",
       "titulo": "E18 · 2/12 · A06 · Autenticador",
       "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
-      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "Solo el operador identificado llega a este paso. Puede alternar entre autenticador y respaldo de un solo uso.",
       "ruta": "/login"
     },
@@ -1944,7 +1944,7 @@
       "actor": "Solo operador identificado",
       "titulo": "E18 · 3/12 · A06 · Respaldo",
       "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
-      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "Solo el operador identificado llega a este paso. Puede alternar entre autenticador y respaldo de un solo uso.",
       "ruta": "/login"
     },
@@ -1956,7 +1956,7 @@
       "actor": "Solo operador identificado",
       "titulo": "E18 · 4/12 · A06 · Respaldo incompleto",
       "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
-      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "Solo el operador identificado llega a este paso. Puede alternar entre autenticador y respaldo de un solo uso.",
       "ruta": "/login"
     },
@@ -1968,7 +1968,7 @@
       "actor": "Solo operador identificado",
       "titulo": "E18 · 5/12 · A06 · Respaldo usado",
       "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
-      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "Solo el operador identificado llega a este paso. Puede alternar entre autenticador y respaldo de un solo uso.",
       "ruta": "/login"
     },
@@ -1980,7 +1980,7 @@
       "actor": "Primer acceso de operador",
       "titulo": "E18 · 6/12 · A07 · Configuración",
       "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
-      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "Primer ingreso del operador. Revisá la alternativa manual en un único celular y la validación antes de activar.",
       "ruta": "/login"
     },
@@ -1992,7 +1992,7 @@
       "actor": "Primer acceso de operador",
       "titulo": "E18 · 7/12 · A07 · Incompleto",
       "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
-      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "Primer ingreso del operador. Revisá la alternativa manual en un único celular y la validación antes de activar.",
       "ruta": "/login"
     },
@@ -2004,7 +2004,7 @@
       "actor": "Primer acceso de operador",
       "titulo": "E18 · 8/12 · A07 · Activando",
       "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
-      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "Primer ingreso del operador. Revisá la alternativa manual en un único celular y la validación antes de activar.",
       "ruta": "/login"
     },
@@ -2016,7 +2016,7 @@
       "actor": "Confirmación de guardado",
       "titulo": "E18 · 9/12 · A08 · Guardar",
       "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
-      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "La confirmación explícita habilita continuar. En esta muestra los códigos están ocultos y no se descargan ni copian.",
       "ruta": "/login"
     },
@@ -2028,7 +2028,7 @@
       "actor": "Confirmación de guardado",
       "titulo": "E18 · 10/12 · A08 · Error al copiar",
       "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
-      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "La confirmación explícita habilita continuar. En esta muestra los códigos están ocultos y no se descargan ni copian.",
       "ruta": "/login"
     },
@@ -2040,7 +2040,7 @@
       "actor": "Confirmación de guardado",
       "titulo": "E18 · 11/12 · A08 · Guardados",
       "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
-      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "La confirmación explícita habilita continuar. En esta muestra los códigos están ocultos y no se descargan ni copian.",
       "ruta": "/login"
     },
@@ -2052,7 +2052,7 @@
       "actor": "Confirmación de guardado",
       "titulo": "E18 · 12/12 · A08 · Entrando",
       "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
-      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. H01 · Bloquear los seis casos incompletos.",
       "avanzar": "Cierre del circuito. La confirmación explícita habilita continuar. En esta muestra los códigos están ocultos y no se descargan ni copian.",
       "ruta": "/login"
     },
@@ -2064,7 +2064,7 @@
       "actor": "Titular",
       "titulo": "E19 · 1/11 · C02 · Única persona con rol Dueño",
       "texto": "Titularidad, cierre y cancelación · Simulá bloqueo por único Dueño, incluso en una suspendida. Contrastá el plazo al solicitar y al ingresar otra vez.",
-      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. Revisar H05 · Dos fechas para un mismo ejemplo de baja.",
+      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. H05 · Mostrar 17/01/2027 en la misma solicitud.",
       "avanzar": "Ver motivo abre la explicación del bloqueo en lugar de confirmar un borrado.",
       "ruta": "/cuenta"
     },
@@ -2076,7 +2076,7 @@
       "actor": "Titular",
       "titulo": "E19 · 2/11 · C06 · Única persona con rol Dueño",
       "texto": "Titularidad, cierre y cancelación · Simulá bloqueo por único Dueño, incluso en una suspendida. Contrastá el plazo al solicitar y al ingresar otra vez.",
-      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. Revisar H05 · Dos fechas para un mismo ejemplo de baja.",
+      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. H05 · Mostrar 17/01/2027 en la misma solicitud.",
       "avanzar": "El único Dueño necesita resolver la titularidad antes de pedir la baja.",
       "ruta": "Mi cuenta · Privacidad"
     },
@@ -2088,7 +2088,7 @@
       "actor": "Titular",
       "titulo": "E19 · 3/11 · C06 · Varias organizaciones a cargo",
       "texto": "Titularidad, cierre y cancelación · Simulá bloqueo por único Dueño, incluso en una suspendida. Contrastá el plazo al solicitar y al ingresar otra vez.",
-      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. Revisar H05 · Dos fechas para un mismo ejemplo de baja.",
+      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. H05 · Mostrar 17/01/2027 en la misma solicitud.",
       "avanzar": "La revisión incluye cada organización, también las suspendidas.",
       "ruta": "Mi cuenta · Privacidad"
     },
@@ -2100,7 +2100,7 @@
       "actor": "Titular",
       "titulo": "E19 · 4/11 · C06 · Bloqueo de un módulo",
       "texto": "Titularidad, cierre y cancelación · Simulá bloqueo por único Dueño, incluso en una suspendida. Contrastá el plazo al solicitar y al ingresar otra vez.",
-      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. Revisar H05 · Dos fechas para un mismo ejemplo de baja.",
+      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. H05 · Mostrar 17/01/2027 en la misma solicitud.",
       "avanzar": "Resolvé la condición del módulo sin ofrecer otra confirmación de borrado.",
       "ruta": "Mi cuenta · Privacidad"
     },
@@ -2112,7 +2112,7 @@
       "actor": "Titular",
       "titulo": "E19 · 5/11 · C06 · Confirmar con motivo",
       "texto": "Titularidad, cierre y cancelación · Simulá bloqueo por único Dueño, incluso en una suspendida. Contrastá el plazo al solicitar y al ingresar otra vez.",
-      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. Revisar H05 · Dos fechas para un mismo ejemplo de baja.",
+      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. H05 · Mostrar 17/01/2027 en la misma solicitud.",
       "avanzar": "Revisá motivo, fecha, cierre de sesiones y pérdida de membresías antes de confirmar.",
       "ruta": "Mi cuenta · Privacidad"
     },
@@ -2124,7 +2124,7 @@
       "actor": "Titular",
       "titulo": "E19 · 6/11 · C06 · Sesiones cerradas",
       "texto": "Titularidad, cierre y cancelación · Simulá bloqueo por único Dueño, incluso en una suspendida. Contrastá el plazo al solicitar y al ingresar otra vez.",
-      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. Revisar H05 · Dos fechas para un mismo ejemplo de baja.",
+      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. H05 · Mostrar 17/01/2027 en la misma solicitud.",
       "avanzar": "Tras el cierre de sesiones, A05 permite cancelar de forma explícita durante el plazo.",
       "ruta": "Mi cuenta · Privacidad"
     },
@@ -2136,7 +2136,7 @@
       "actor": "Transición sin datos anteriores",
       "titulo": "E19 · 7/11 · A09 · Cierre por borrado",
       "texto": "Titularidad, cierre y cancelación · Simulá bloqueo por único Dueño, incluso en una suspendida. Contrastá el plazo al solicitar y al ingresar otra vez.",
-      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. Revisar H05 · Dos fechas para un mismo ejemplo de baja.",
+      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. H05 · Mostrar 17/01/2027 en la misma solicitud.",
       "avanzar": "Durante el cambio no quedan datos del acceso anterior. La salida por borrado es distinta del cierre voluntario.",
       "ruta": "Transición de acceso"
     },
@@ -2148,7 +2148,7 @@
       "actor": "Estado de cuenta o pertenencia",
       "titulo": "E19 · 8/11 · A05 · Cuenta por borrar",
       "texto": "Titularidad, cierre y cancelación · Simulá bloqueo por único Dueño, incluso en una suspendida. Contrastá el plazo al solicitar y al ingresar otra vez.",
-      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. Revisar H05 · Dos fechas para un mismo ejemplo de baja.",
+      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. H05 · Mostrar 17/01/2027 en la misma solicitud.",
       "avanzar": "Revisá las salidas de cada situación. Entrar como persona nunca reactiva la pertenencia a una organización.",
       "ruta": "/login · /login/empresa"
     },
@@ -2160,7 +2160,7 @@
       "actor": "Estado de cuenta o pertenencia",
       "titulo": "E19 · 9/11 · A05 · Error al cancelar",
       "texto": "Titularidad, cierre y cancelación · Simulá bloqueo por único Dueño, incluso en una suspendida. Contrastá el plazo al solicitar y al ingresar otra vez.",
-      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. Revisar H05 · Dos fechas para un mismo ejemplo de baja.",
+      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. H05 · Mostrar 17/01/2027 en la misma solicitud.",
       "avanzar": "Revisá las salidas de cada situación. Entrar como persona nunca reactiva la pertenencia a una organización.",
       "ruta": "/login · /login/empresa"
     },
@@ -2172,7 +2172,7 @@
       "actor": "Titular",
       "titulo": "E19 · 10/11 · C06 · Plazo de cancelación vencido",
       "texto": "Titularidad, cierre y cancelación · Simulá bloqueo por único Dueño, incluso en una suspendida. Contrastá el plazo al solicitar y al ingresar otra vez.",
-      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. Revisar H05 · Dos fechas para un mismo ejemplo de baja.",
+      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. H05 · Mostrar 17/01/2027 en la misma solicitud.",
       "avanzar": "El aviso evita ofrecer una cancelación fuera de plazo.",
       "ruta": "Mi cuenta · Privacidad"
     },
@@ -2184,7 +2184,7 @@
       "actor": "Titular",
       "titulo": "E19 · 11/11 · C06 · Cuenta suspendida",
       "texto": "Titularidad, cierre y cancelación · Simulá bloqueo por único Dueño, incluso en una suspendida. Contrastá el plazo al solicitar y al ingresar otra vez.",
-      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. Revisar H05 · Dos fechas para un mismo ejemplo de baja.",
+      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. H05 · Mostrar 17/01/2027 en la misma solicitud.",
       "avanzar": "Cierre del circuito. La suspensión impide presentar una cancelación como realizada.",
       "ruta": "Mi cuenta · Privacidad"
     },
@@ -2196,7 +2196,7 @@
       "actor": "Persona",
       "titulo": "E20 · 1/7 · C01 · Con aviso de respaldo",
       "texto": "Aviso de respaldo sin WhatsApp · Abrí el aviso que solo propone correo y continuá hasta la cuenta y el alta del método.",
-      "resultado": "La indisponibilidad del canal debe mantenerse durante todo el recorrido. Leer el aviso no lo resuelve. Revisar H03 · Reaparece WhatsApp después del aviso de solo correo.",
+      "resultado": "La indisponibilidad del canal debe mantenerse durante todo el recorrido. Leer el aviso no lo resuelve. H03 · Ofrecer solo los canales disponibles.",
       "avanzar": "El contador de la campana lleva al aviso de respaldo de la cuenta.",
       "ruta": "/ · Personal"
     },
@@ -2208,7 +2208,7 @@
       "actor": "Persona",
       "titulo": "E20 · 2/7 · C09 · Sin WhatsApp",
       "texto": "Aviso de respaldo sin WhatsApp · Abrí el aviso que solo propone correo y continuá hasta la cuenta y el alta del método.",
-      "resultado": "La indisponibilidad del canal debe mantenerse durante todo el recorrido. Leer el aviso no lo resuelve. Revisar H03 · Reaparece WhatsApp después del aviso de solo correo.",
+      "resultado": "La indisponibilidad del canal debe mantenerse durante todo el recorrido. Leer el aviso no lo resuelve. H03 · Ofrecer solo los canales disponibles.",
       "avanzar": "Cuando falta WhatsApp el aviso propone únicamente un correo personal.",
       "ruta": "Campana · /avisos en celular"
     },
@@ -2220,7 +2220,7 @@
       "actor": "Titular",
       "titulo": "E20 · 3/7 · C02 · Sin método propio",
       "texto": "Aviso de respaldo sin WhatsApp · Abrí el aviso que solo propone correo y continuá hasta la cuenta y el alta del método.",
-      "resultado": "La indisponibilidad del canal debe mantenerse durante todo el recorrido. Leer el aviso no lo resuelve. Revisar H03 · Reaparece WhatsApp después del aviso de solo correo.",
+      "resultado": "La indisponibilidad del canal debe mantenerse durante todo el recorrido. Leer el aviso no lo resuelve. H03 · Ofrecer solo los canales disponibles.",
       "avanzar": "La marca Principal corresponde al correo administrado. Agregá un método personal para mantener el acceso.",
       "ruta": "/cuenta"
     },
@@ -2232,7 +2232,7 @@
       "actor": "Titular",
       "titulo": "E20 · 4/7 · C03 · Solo correo",
       "texto": "Aviso de respaldo sin WhatsApp · Abrí el aviso que solo propone correo y continuá hasta la cuenta y el alta del método.",
-      "resultado": "La indisponibilidad del canal debe mantenerse durante todo el recorrido. Leer el aviso no lo resuelve. Revisar H03 · Reaparece WhatsApp después del aviso de solo correo.",
+      "resultado": "La indisponibilidad del canal debe mantenerse durante todo el recorrido. Leer el aviso no lo resuelve. H03 · Ofrecer solo los canales disponibles.",
       "avanzar": "La variante sin WhatsApp usa un título y un solo campo de correo.",
       "ruta": "Mi cuenta · Agregar"
     },
@@ -2244,7 +2244,7 @@
       "actor": "Titular",
       "titulo": "E20 · 5/7 · C04 · Correo",
       "texto": "Aviso de respaldo sin WhatsApp · Abrí el aviso que solo propone correo y continuá hasta la cuenta y el alta del método.",
-      "resultado": "La indisponibilidad del canal debe mantenerse durante todo el recorrido. Leer el aviso no lo resuelve. Revisar H03 · Reaparece WhatsApp después del aviso de solo correo.",
+      "resultado": "La indisponibilidad del canal debe mantenerse durante todo el recorrido. Leer el aviso no lo resuelve. H03 · Ofrecer solo los canales disponibles.",
       "avanzar": "Confirmá el destino de correo y el código del ejemplo. El éxito regresa a Mi cuenta.",
       "ruta": "Mi cuenta · Verificar"
     },
@@ -2256,7 +2256,7 @@
       "actor": "Titular",
       "titulo": "E20 · 6/7 · C02 · Se agregó el correo",
       "texto": "Aviso de respaldo sin WhatsApp · Abrí el aviso que solo propone correo y continuá hasta la cuenta y el alta del método.",
-      "resultado": "La indisponibilidad del canal debe mantenerse durante todo el recorrido. Leer el aviso no lo resuelve. Revisar H03 · Reaparece WhatsApp después del aviso de solo correo.",
+      "resultado": "La indisponibilidad del canal debe mantenerse durante todo el recorrido. Leer el aviso no lo resuelve. H03 · Ofrecer solo los canales disponibles.",
       "avanzar": "El correo nuevo aparece verificado junto al principal. Abrí sus acciones.",
       "ruta": "/cuenta"
     },
@@ -2268,7 +2268,7 @@
       "actor": "Persona",
       "titulo": "E20 · 7/7 · C09 · Método propio verificado",
       "texto": "Aviso de respaldo sin WhatsApp · Abrí el aviso que solo propone correo y continuá hasta la cuenta y el alta del método.",
-      "resultado": "La indisponibilidad del canal debe mantenerse durante todo el recorrido. Leer el aviso no lo resuelve. Revisar H03 · Reaparece WhatsApp después del aviso de solo correo.",
+      "resultado": "La indisponibilidad del canal debe mantenerse durante todo el recorrido. Leer el aviso no lo resuelve. H03 · Ofrecer solo los canales disponibles.",
       "avanzar": "Cierre del circuito. Al verificar un método propio desaparece el pendiente.",
       "ruta": "Campana · /avisos en celular"
     },
@@ -2280,7 +2280,7 @@
       "actor": "Persona",
       "titulo": "E21 · 1/12 · C09 · Aviso sin leer",
       "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
-      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. H04 · Conservar el principal, el pendiente y el inventario.",
       "avanzar": "Abrí el aviso y revisá en Mi cuenta qué método administra la organización.",
       "ruta": "Campana · /avisos en celular"
     },
@@ -2292,7 +2292,7 @@
       "actor": "Titular",
       "titulo": "E21 · 2/12 · C02 · Sin método propio",
       "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
-      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. H04 · Conservar el principal, el pendiente y el inventario.",
       "avanzar": "La marca Principal corresponde al correo administrado. Agregá un método personal para mantener el acceso.",
       "ruta": "/cuenta"
     },
@@ -2304,7 +2304,7 @@
       "actor": "Persona",
       "titulo": "E21 · 3/12 · C09 · Leído y todavía pendiente",
       "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
-      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. H04 · Conservar el principal, el pendiente y el inventario.",
       "avanzar": "El contador se limpia al leer. El aviso sigue disponible mientras falte el respaldo.",
       "ruta": "Campana · /avisos en celular"
     },
@@ -2316,7 +2316,7 @@
       "actor": "Titular",
       "titulo": "E21 · 4/12 · C02 · Sin método propio",
       "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
-      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. H04 · Conservar el principal, el pendiente y el inventario.",
       "avanzar": "La marca Principal corresponde al correo administrado. Agregá un método personal para mantener el acceso.",
       "ruta": "/cuenta"
     },
@@ -2328,7 +2328,7 @@
       "actor": "Titular",
       "titulo": "E21 · 5/12 · C03 · Correo",
       "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
-      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. H04 · Conservar el principal, el pendiente y el inventario.",
       "avanzar": "Seleccioná correo. Enviar código abre C04 con el destino enmascarado.",
       "ruta": "Mi cuenta · Agregar"
     },
@@ -2340,7 +2340,7 @@
       "actor": "Titular",
       "titulo": "E21 · 6/12 · C04 · Correo",
       "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
-      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. H04 · Conservar el principal, el pendiente y el inventario.",
       "avanzar": "Confirmá el destino de correo y el código del ejemplo. El éxito regresa a Mi cuenta.",
       "ruta": "Mi cuenta · Verificar"
     },
@@ -2352,7 +2352,7 @@
       "actor": "Titular",
       "titulo": "E21 · 7/12 · C02 · Se agregó el correo",
       "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
-      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. H04 · Conservar el principal, el pendiente y el inventario.",
       "avanzar": "El correo nuevo aparece verificado junto al principal. Abrí sus acciones.",
       "ruta": "/cuenta"
     },
@@ -2364,7 +2364,7 @@
       "actor": "Titular",
       "titulo": "E21 · 8/12 · C05 · Pendiente sin verificar",
       "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
-      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. H04 · Conservar el principal, el pendiente y el inventario.",
       "avanzar": "Un pendiente permite retomar la verificación o quitarlo. No se ofrece como principal.",
       "ruta": "Mi cuenta · Cómo entrás"
     },
@@ -2376,7 +2376,7 @@
       "actor": "Titular",
       "titulo": "E21 · 9/12 · C05 · Quitar WhatsApp",
       "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
-      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. H04 · Conservar el principal, el pendiente y el inventario.",
       "avanzar": "Revisá qué número dejaría de servir para ingresar.",
       "ruta": "Mi cuenta · Cómo entrás"
     },
@@ -2388,7 +2388,7 @@
       "actor": "Titular",
       "titulo": "E21 · 10/12 · C05 · Último método disponible",
       "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
-      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. H04 · Conservar el principal, el pendiente y el inventario.",
       "avanzar": "El último método disponible se conserva. Agregá y verificá otro.",
       "ruta": "Mi cuenta · Cómo entrás"
     },
@@ -2400,7 +2400,7 @@
       "actor": "Titular",
       "titulo": "E21 · 11/12 · C05 · Último método propio",
       "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
-      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. H04 · Conservar el principal, el pendiente y el inventario.",
       "avanzar": "Evitá depender exclusivamente de accesos administrados por una organización.",
       "ruta": "Mi cuenta · Cómo entrás"
     },
@@ -2412,7 +2412,7 @@
       "actor": "Titular",
       "titulo": "E21 · 12/12 · C05 · Correo administrado",
       "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
-      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. H04 · Conservar el principal, el pendiente y el inventario.",
       "avanzar": "Cierre del circuito. Identificá quién administra el correo y qué pasa si se pierde la membresía.",
       "ruta": "Mi cuenta · Cómo entrás"
     },
@@ -2664,7 +2664,7 @@
       "actor": "Visitante",
       "titulo": "E24 · 1/11 · D01 · Menú de secciones",
       "texto": "Navegación, lectura y foco · Compará los cuatro anchos, el menú, los textos extensos, el último control y la salida con Escape. Repetí a escala real.",
-      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. Revisar H09 · Foco de teclado al abrir y cerrar el alta de método.",
+      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. H09 · Entrar al diálogo y restituir el foco al cerrar.",
       "avanzar": "En celular y tableta el menú se despliega bajo el encabezado. En escritorio las opciones ya están visibles.",
       "ruta": "/ · dominio principal"
     },
@@ -2676,7 +2676,7 @@
       "actor": "Visitante",
       "titulo": "E24 · 2/11 · D02 · Menú y sección activa",
       "texto": "Navegación, lectura y foco · Compará los cuatro anchos, el menú, los textos extensos, el último control y la salida con Escape. Repetí a escala real.",
-      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. Revisar H09 · Foco de teclado al abrir y cerrar el alta de método.",
+      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. H09 · Entrar al diálogo y restituir el foco al cerrar.",
       "avanzar": "En celular, Empresas queda identificada en el menú. En escritorio conserva su selección en el encabezado.",
       "ruta": "/empresas"
     },
@@ -2688,7 +2688,7 @@
       "actor": "Visitante",
       "titulo": "E24 · 3/11 · D02 · Nombre y dirección largos",
       "texto": "Navegación, lectura y foco · Compará los cuatro anchos, el menú, los textos extensos, el último control y la salida con Escape. Repetí a escala real.",
-      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. Revisar H09 · Foco de teclado al abrir y cerrar el alta de método.",
+      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. H09 · Entrar al diálogo y restituir el foco al cerrar.",
       "avanzar": "Comprobá el salto de línea de nombre y subdominio en el teléfono más angosto.",
       "ruta": "/empresas"
     },
@@ -2700,7 +2700,7 @@
       "actor": "Visitante o cuenta identificada",
       "titulo": "E24 · 4/11 · D03 · Datos extensos",
       "texto": "Navegación, lectura y foco · Compará los cuatro anchos, el menú, los textos extensos, el último control y la salida con Escape. Repetí a escala real.",
-      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. Revisar H09 · Foco de teclado al abrir y cerrar el alta de método.",
+      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. H09 · Entrar al diálogo y restituir el foco al cerrar.",
       "avanzar": "El nombre largo, la descripción y los contactos tienen que poder leerse completos al desplazarse.",
       "ruta": "/ · subdominio publicado"
     },
@@ -2712,7 +2712,7 @@
       "actor": "Lectura pública",
       "titulo": "E24 · 5/11 · D04 · Documento extenso",
       "texto": "Navegación, lectura y foco · Compará los cuatro anchos, el menú, los textos extensos, el último control y la salida con Escape. Repetí a escala real.",
-      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. Revisar H09 · Foco de teclado al abrir y cerrar el alta de método.",
+      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. H09 · Entrar al diálogo y restituir el foco al cerrar.",
       "avanzar": "Probá el desplazamiento y los saltos de línea. La muestra respeta párrafos de texto plano.",
       "ruta": "/terminos · /privacidad"
     },
@@ -2724,7 +2724,7 @@
       "actor": "Lectura pública",
       "titulo": "E24 · 6/11 · D04 · Fin del documento",
       "texto": "Navegación, lectura y foco · Compará los cuatro anchos, el menú, los textos extensos, el último control y la salida con Escape. Repetí a escala real.",
-      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. Revisar H09 · Foco de teclado al abrir y cerrar el alta de método.",
+      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. H09 · Entrar al diálogo y restituir el foco al cerrar.",
       "avanzar": "Conservá la lectura del último párrafo y la posibilidad de volver al comienzo.",
       "ruta": "/terminos · /privacidad"
     },
@@ -2736,7 +2736,7 @@
       "actor": "Dirección disponible y cupo",
       "titulo": "E24 · 7/11 · A14 · Falta primera empresa",
       "texto": "Navegación, lectura y foco · Compará los cuatro anchos, el menú, los textos extensos, el último control y la salida con Escape. Repetí a escala real.",
-      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. Revisar H09 · Foco de teclado al abrir y cerrar el alta de método.",
+      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. H09 · Entrar al diálogo y restituir el foco al cerrar.",
       "avanzar": "Diferenciá nombre, dirección pública y primera empresa. Revisá el CUIT cuando el tipo esté disponible y el error de carrera al crear.",
       "ruta": "/registro/empresa"
     },
@@ -2748,7 +2748,7 @@
       "actor": "Persona invitada",
       "titulo": "E24 · 8/11 · B01 · Correo largo",
       "texto": "Navegación, lectura y foco · Compará los cuatro anchos, el menú, los textos extensos, el último control y la salida con Escape. Repetí a escala real.",
-      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. Revisar H09 · Foco de teclado al abrir y cerrar el alta de método.",
+      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. H09 · Entrar al diálogo y restituir el foco al cerrar.",
       "avanzar": "Comprobar lectura del destinatario y alcance de los dos botones sin cortar el correo.",
       "ruta": "/invitacion"
     },
@@ -2760,7 +2760,7 @@
       "actor": "Titular",
       "titulo": "E24 · 9/11 · C02 · Cambios sin guardar",
       "texto": "Navegación, lectura y foco · Compará los cuatro anchos, el menú, los textos extensos, el último control y la salida con Escape. Repetí a escala real.",
-      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. Revisar H09 · Foco de teclado al abrir y cerrar el alta de método.",
+      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. H09 · Entrar al diálogo y restituir el foco al cerrar.",
       "avanzar": "Se ofrecen Guardar y Descartar. Volver en celular abre la confirmación.",
       "ruta": "/cuenta"
     },
@@ -2772,7 +2772,7 @@
       "actor": "Persona habilitada",
       "titulo": "E24 · 10/11 · C07 · Historial abierto",
       "texto": "Navegación, lectura y foco · Compará los cuatro anchos, el menú, los textos extensos, el último control y la salida con Escape. Repetí a escala real.",
-      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. Revisar H09 · Foco de teclado al abrir y cerrar el alta de método.",
+      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. H09 · Entrar al diálogo y restituir el foco al cerrar.",
       "avanzar": "En escritorio revisá la columna lateral. En celular cerrá la hoja para volver al hilo.",
       "ruta": "Inicio · /asistente en celular"
     },
@@ -2784,7 +2784,7 @@
       "actor": "Persona",
       "titulo": "E24 · 11/11 · C08 · Varias organizaciones",
       "texto": "Navegación, lectura y foco · Compará los cuatro anchos, el menú, los textos extensos, el último control y la salida con Escape. Repetí a escala real.",
-      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. Revisar H09 · Foco de teclado al abrir y cerrar el alta de método.",
+      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. H09 · Entrar al diálogo y restituir el foco al cerrar.",
       "avanzar": "Cierre del circuito. Revisá el final de la lista, las organizaciones y la acción Salir.",
       "ruta": "Menú de cuenta · /mas en celular"
     }

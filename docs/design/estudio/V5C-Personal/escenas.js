@@ -24,7 +24,7 @@ function nav(n,j,disabled,wa,ai,unread){
 let name=j===5&&n===1||j===8&&n===8?'Mi cuenta':'Lucía Fernández'
 let links=[['house','Inicio','1.0',1],...(wa?[['messages-square','Mensajes','messages',0]]:[]),['user-round','Mi cuenta','2.0',2]]
 let row=([k,title,to,id])=>B(title,to,'nav '+(n===id||id===1&&[7,8,9].includes(n)||id===2&&[3,4,5,6].includes(n)?'active':''),k)
-return '<aside class="rail" '+(disabled?'inert':'')+'><div class="w-mk">Portal</div><div class="profile">'+init('P')+names('Personal','Tu perfil personal')+'</div><nav>'+links.map(row).join('')+'</nav>'+B(init('L','round')+names(name,unread||n===9&&j===2||n===2&&[10,37].includes(j)?work:email)+I('chevrons-up-down'),'8.0','userRail')+'</aside>'
+return '<aside class="rail" '+(disabled?'inert':'')+'><div class="w-mk">Portal</div><div class="profile">'+init('P')+names('Personal','Tu perfil personal')+'</div><nav>'+links.map(row).join('')+'</nav>'+B(init('L','round')+names(name,ctx.workOnly||unread||n===9&&j===2||n===2&&[10,37].includes(j)?work:email)+I('chevrons-up-down'),'8.0','userRail')+'</aside>'
 }
 function bar(n,j,disabled,unread){
 let title=n===7?'Asistente':n===8?'Más':n===9?'Avisos':n===1?'Inicio':'Mi cuenta',root=[1,7,8,9].includes(n)
@@ -41,8 +41,15 @@ return '<div class="home"><div class="welcome"><div class="eyebrow">Personal</di
 (ai?'<div class="prompt"><div class="lead">'+tile('sparkles')+'<h2>¿Qué querés consultar?</h2></div>'+B('Preguntá sobre tu cuenta y tus organizaciones'+I('arrow-up'),'7.0','promptInput')+'<div class="suggest">'+link('Mis organizaciones','7.31','building-2')+link('Cómo entro a mi cuenta','7.8','key-round')+(wa?link('Mis mensajes','7.21','message-circle'):'')+'</div></div>':'')+
 group('Accesos',action('user-round','Mi cuenta','Tus datos y métodos de ingreso','2.0')+(wa?action('messages-square','Mensajes','Conversaciones con empresas','messages'):'')+(ai?action('sparkles','Asistente','Consultas e historial personal','7.0'):'')+action('bell','Avisos','Pendientes de este perfil',j===0?'9.0':'9.1'),'','access')+'</div>'
 }
+// Estado local de la cuenta de ejemplo. Elegir un caso desde el visor reinicia la muestra.
+let ctx={}
+function reset(n,j=0){
+ ctx={mailOnly:n===9&&j===7||n===2&&j===8||n===3&&j===7||n===1&&[3,4].includes(j),
+ workOnly:n===9&&[0,2,7].includes(j)||n===2&&[10,37].includes(j),pendingPhone:n===5&&j===20,read:n===9&&j===2||n===2&&[10,37].includes(j)}
+ show(n,j)
+}
 function account(j,demo=0){
-let personal=j!==10&&j!==37,wa=j!==8,verified=[13,36].includes(j),changed=[1,2,4,5,20].includes(j),google=j===14
+let personal=!ctx.workOnly&&j!==10&&j!==37,wa=!ctx.mailOnly&&j!==8,verified=ctx.addedPhone||[13,36].includes(j),changed=[1,2,4,5,20].includes(j),google=j===14
 let toasts={3:'Guardamos tus datos.',4:'Tu perfil cambió en otra sesión. Revisá los datos antes de guardar.',11:'Agregamos '+newmail+'.',12:'Quitamos '+newmail+'.',13:'Desde ahora te avisamos a '+phone+'.',14:'Vinculamos tu cuenta de Google.',15:'Desvinculamos tu cuenta de Google.',36:'Verificamos tu WhatsApp.'}
 if(j===19)return empty('wifi-off','No pudimos cargar Mi cuenta','Revisá tu conexión y volvé a intentar.',B('Reintentar','2.0','secondary'))
 let profile=group('Tus datos','<div class="fields">'+field('Nombre',j===5?'Lucía Fernanda Gabriela':changed||j===3?'Lucía Sol':'Lucía','2.1','',j===5?'El nombre es demasiado largo.':'')+field('Apellido','Fernández','2.1')+field('Idioma y región','Español (Argentina)','2.6','chevron-down')+field('Zona horaria','Buenos Aires (GMT−3)','2.7','chevron-down')+'</div>')
@@ -50,8 +57,9 @@ let dots=(t,label)=>mini('ellipsis-vertical',t,'Acciones de '+label)
 let methods=group('Cómo entrás',j===17?wait('Cargando métodos…'):j===18?empty('wifi-off','No pudimos cargar los métodos','',B('Reintentar','2.0','secondary')):
 (personal?line('mail',email,j===13||demo===7||demo===9?'': '<em>Principal</em>',''):'')+
 line('building-2',work,(personal?'':'<em>Principal</em> · ')+(j===37?'Agregado por invitación':'Administrado por Grupo Delta'),mini('info','5.12','Método de la organización'))+
-(j===11||demo===7?line('mail',newmail,demo===7?'<em>Principal</em>':'',dots('5.6',newmail)):'')+
-(wa&&personal&&demo!==19?line('message-circle',phone,verified?(j===13?'<em>Principal</em>':''):'<em class="pending">Sin verificar</em>',dots(verified?'5.0':'5.20','WhatsApp')):'')+
+(ctx.pendingMail?line('mail',newmail,'<em class="pending">Sin verificar</em>',link('Verificar','4.0')):'')+
+(ctx.addedMail||j===11||demo===7?line('mail',newmail,demo===7?'<em>Principal</em>':'',dots('5.6',newmail)):'')+
+(wa&&(personal||ctx.addedPhone||ctx.waitPhone)&&demo!==19&&!ctx.removed?line('message-circle',phone,verified?(j===13?'<em>Principal</em>':''):'<em class="pending">Sin verificar</em>',dots(verified?'5.0':'5.20','WhatsApp')):'')+
 (j===9?'':line('globe','Google',google?(demo===9?'<em>Principal</em> · ':'')+email:'Sin vincular',google?dots('5.8','Google'):link('Vincular','5.4'))),
 link(wa?'Agregar correo o teléfono':'Agregar correo',wa?'3.0':'3.7','plus'),'methods')
 let privacy=group('Privacidad',line('trash-2','Borrar mi cuenta',j===16?'Sos la única persona con el rol Dueño.':'',j===16?link('Ver motivo','6.2'):B('Borrar','6.0','link red')))
@@ -69,7 +77,7 @@ let details=['Te vamos a enviar un enlace a '+email+' para descargar una copia d
 return box(heads[k],'<div class="future">Diseño previsto</div>'+tile('download')+'<p>'+details[k]+'</p>',k===0?pair('Pedir copia','2.26'):k===5?B('Ver motivo','2.30'):k===6?B('Agregar correo','3.0'):k===3||k===11?B('Reintentar',k===3?'2.26':'2.32'):k===9?B('Pedir otra copia','2.24'):B('Volver a Mi cuenta','2.0','secondary'))
 }
 function add(j){
-let wa=[3,4,5,6,9,13].includes(j),only=j===7
+let wa=[3,4,5,6,9,13].includes(j),only=ctx.mailOnly||j===7
 if(j===5||j===13)return box('Elegí el país',field('Buscar',j===13?'Ningún país':'Argentina','3.13','search')+(j===5?B('Argentina · +54','3.3','option selected','check'):empty('search','Sin coincidencias','Probá con otro nombre.',link('Limpiar búsqueda','3.5'))),'','3.3')
 let err={1:'Ingresá un correo electrónico válido.',2:'Ese correo ya está verificado en otra cuenta.',4:'Ese número ya está verificado en otra cuenta.',6:'WhatsApp no permite enviar códigos a este país.',8:'Ese correo ya está verificado en tu cuenta.',9:'Completá el número de celular.'}
 return box(only?'Agregar correo':'Agregar correo o teléfono',(only?'':'<div class="tabs">'+B('Correo','3.0',wa?'':'selected','mail')+B('WhatsApp','3.3',wa?'selected':'','message-circle')+'</div>')+
@@ -89,15 +97,16 @@ msg(err[j])+(j===10||j===17?msg('Te mandamos un código nuevo.','good'):'')+link
 }
 function manage(j){
 let close='2.0',menu=([0,6,8,20].includes(j)),g=[4,5,8,9,13,14,15].includes(j),tel=[0,1,2,19,20].includes(j),name=g?'Google':tel?phone:newmail
+if(menu&&ctx.workOnly&&j===6)return box(name,B('Hacer principal','5.7','option','star')+B('Quitar','5.11','option red','trash-2'),'','2.0','compact')
 if(menu)return box(name,(g?'<p>'+email+'</p>':'')+'<div class="choiceList">'+(j===20?B('Verificar','4.14','option','shield-check'):B('Hacer principal',g?'5.9':tel?'5.2':'5.7','option','star'))+B(g?'Desvincular':'Quitar',g?'5.5':tel?'5.1':'5.3','option red','trash-2')+'</div>','',close,'compact')
 if([1,2,3,5,7,9].includes(j)){
 let primary=[2,7,9].includes(j),what=g?'tu cuenta de Google':tel?'este WhatsApp':'este correo'
-return box('¿'+(primary?'Hacer principal ':g?'Desvincular ':'Quitar ')+what+'?',line(g?'globe':tel?'message-circle':'mail',g?email:name,'')+'<p>'+(primary?'Desde ahora te vamos a enviar los avisos a este método.':'Ya no vas a poder entrar con este método.')+'</p>',pair(primary?'Hacer principal':g?'Desvincular':'Quitar',primary?tel?'2.13':'5.17':g?'2.15':tel?'5.19':'2.12',close,!primary))
+return box('¿'+(primary?'Hacer principal ':g?'Desvincular ':'Quitar ')+what+'?',line(g?'globe':tel?'message-circle':'mail',g?email:name,'')+'<p>'+(ctx.pendingPhone&&j===1?'El número sigue sin verificar. Si lo quitás, vas a tener que agregarlo de nuevo.':primary?'Desde ahora te vamos a enviar los avisos a este método.':'Ya no vas a poder entrar con este método.')+'</p>',pair(primary?'Hacer principal':g?'Desvincular':'Quitar',primary?tel?'2.13':'5.17':g?'2.15':tel?'5.19':'2.12',close,!primary))
 }
 if(j===4)return box('Vincular Google',tile('globe')+'<p>Elegí tu cuenta en Google. El vínculo se confirma cuando volvés a Mi cuenta.</p>',pair('Seguir con Google','2.14'))
-let info={10:['No podés quitar este método','Es el último método disponible para entrar a tu cuenta. Agregá y verificá otro antes de quitarlo.'],11:['Conservá un método propio','Solo te quedarían métodos administrados por una organización. Verificá otro método personal antes de continuar.'],12:['Correo administrado','Grupo Delta administra '+work+'. Si dejás la organización, este correo puede dejar de servirte para entrar.'],13:['No pudimos vincular Google','Esa cuenta de Google ya está vinculada a otra cuenta.'],14:['Verificá tu correo en Google','Google no confirmó este correo. Volvé a intentar cuando esté verificado.'],15:['No pudimos vincular Google','El ingreso no se completó. Podés volver a intentarlo.'],16:['Tus métodos cambiaron','Revisá la lista actualizada antes de realizar otro cambio.'],17:['Guardando el cambio…','Esperá a que termine la actualización.'],18:['No pudimos quitar el correo','Revisá tu conexión y volvé a intentar.'],19:['Quitamos el WhatsApp','Ya no podés entrar con ese número.']}
+let info={10:['No podés quitar este método','Es el último método disponible para entrar a tu cuenta. Agregá y verificá otro antes de quitarlo.'],11:['Conservá un método propio','Solo te quedarían métodos administrados por una organización. Verificá otro método personal antes de continuar.'],12:['Correo administrado','Grupo Delta administra '+work+'. Si dejás la organización, este correo puede dejar de servirte para entrar.'],13:['No pudimos vincular Google','Esa cuenta de Google ya está vinculada a otra cuenta.'],14:['Verificá tu correo en Google','Google no confirmó este correo. Volvé a intentar cuando esté verificado.'],15:['No pudimos vincular Google','El ingreso no se completó. Podés volver a intentarlo.'],16:['Tus métodos cambiaron','Revisá la lista actualizada antes de realizar otro cambio.'],17:['Guardando el cambio…','Esperá a que termine la actualización.'],18:['No pudimos quitar el correo','Revisá tu conexión y volvé a intentar.'],19:['Quitamos el WhatsApp',ctx.pendingPhone?'Quitamos el número pendiente de verificación.':'Ya no podés entrar con ese número.']}
 let [title,desc]=info[j]
-return box(title,tile(j===19?'circle-check':j===17?'loader-circle':'info')+'<p>'+desc+'</p>',j===19?B('Listo','1.1'):[10,11,12].includes(j)?B('Agregar método','3.0'):j===15||j===18?B('Reintentar',j===15?'5.4':'5.3'):B('Ver métodos',j===17?null:close))
+return box(title,tile(j===19?'circle-check':j===17?'loader-circle':'info')+'<p>'+desc+'</p>',j===19?B('Listo','2.0'):[10,11,12].includes(j)?B('Agregar método','3.0'):j===15||j===18?B('Reintentar',j===15?'5.4':'5.3'):B('Ver métodos',j===17?null:close))
 }
 function deletion(j){
 if([2,3].includes(j))return box('No podés borrar tu cuenta',msg('Sos la única persona con el rol Dueño en '+(j===2?'Grupo Delta.':'Grupo Delta y Beta S.R.L. Aunque Beta esté suspendida, sigue necesitando un Dueño.'),'warn')+'<p>Sumá otra persona con el rol Dueño en cada organización o pedile a Plataforma que la cierre.</p>',B('Entendido','2.16'))
@@ -119,7 +128,7 @@ return '<div class="popover more"><div class="popHead">'+init(j===8?'P':'L','rou
 }
 function notices(j){
 let content=[1,8].includes(j)?empty('bell','No tenés avisos'):j===3?wait('Cargando avisos…'):[4,5,6].includes(j)?empty('wifi-off',j===4?'No pudimos cargar tus avisos':j===5?'Cargando avisos…':'Seguimos sin poder cargar tus avisos','',B(j===5?'Reintentando…':'Reintentar',j===5?null:'9.0','secondary','refresh-cw')):j===9?empty('file-question-mark','Este aviso ya no está disponible','',B('Volver al inicio','1.0','secondary')):
-'<button class="alertRow '+(j===2?'seen':'')+'" data-to="2.10">'+tile('shield-check')+'<span class="names"><strong>Agregá un correo personal'+(j===7?'':' o tu WhatsApp')+' para no perder tu cuenta si dejás la empresa.</strong><small>18/12/2026, 10:12</small></span>'+(j===2?'':'<i class="dot" aria-label="Sin leer"></i>')+'</button>'
+'<button class="alertRow '+(j===2?'seen':'')+'" data-to="2.10">'+tile('shield-check')+'<span class="names"><strong>Agregá un correo personal'+(ctx.mailOnly||j===7?'':' o tu WhatsApp')+' para no perder tu cuenta si dejás la empresa.</strong><small>18/12/2026, 10:12</small></span>'+(j===2?'':'<i class="dot" aria-label="Sin leer"></i>')+'</button>'
 return '<div class="popover notices"><div class="popHead desktop"><h2>Avisos</h2>'+mini('x','1.0','Cerrar')+'</div>'+content+'</div>'
 }
 function conversationList(j){
@@ -153,10 +162,10 @@ return ''
 }
 function show(n,j=0){
 const el=document.querySelector('#auth5');if(!el)return
-let ai=!(n===1&&[2,4].includes(j)||n===8&&j===3||n===7&&j===29),wa=!(n===2&&j===8||n===1&&[3,4].includes(j)||n===3&&j===7||n===7&&j===33||n===8&&j===3||n===9&&j===7),unread=n===1&&j===0||n===9&&[0,7].includes(j)
+let ai=!(n===1&&[2,4].includes(j)||n===8&&j===3||n===7&&j===29),wa=!ctx.mailOnly&&!(n===2&&j===8||n===1&&[3,4].includes(j)||n===3&&j===7||n===7&&j===33||n===8&&j===3||n===9&&j===7),unread=n===1&&j===0||n===9&&[0,7].includes(j)
 let overlay=n===2?accountOverlay(j):n===3?add(j):n===4?verify(j):n===5?manage(j):n===6?deletion(j):n===7?assistantOverlay(j):''
 let desk=innerWidth>=768,focusPop=desk&&n>=8,layer=overlay||focusPop
-let base=n===1?dashboard(j,ai,wa):n===7?assistant(j):n>=8?dashboard(1,ai,wa):account(n===2?j:n===5&&[0,1,2].includes(j)?36:n===5&&[3,6,7].includes(j)?11:n===5&&[5,8,9].includes(j)?14:n===6&&[2,3].includes(j)?16:0,n===2?j:n===5&&j===19?19:0)
+let base=n===1?dashboard(j,ai,wa):n===7?assistant(j):n>=8?dashboard(1,ai,wa):account(n===2?j:n===5&&[0,1,2].includes(j)&&!ctx.pendingPhone?36:n===5&&[3,6,7].includes(j)&&!ctx.workOnly?11:n===5&&[5,8,9].includes(j)?14:n===6&&[2,3].includes(j)?16:0,n===2?j:n===5&&j===19?19:0)
 let floating=n===8?more(j,wa,ai):n===9?notices(j):''
 let html='<div class="appC" '+(layer?'inert':'')+'>'+nav(n,j,layer,wa,ai,unread)+'<div class="bodyC">'+bar(n,j,layer,unread)+'<main class="content '+(n===7?'talk':'')+'">'+(desk||!floating?base:floating)+'</main>'+(![2,3,4,5,6].includes(n)?bottom(n,ai,wa):'')+'</div></div>'+(desk&&floating?'<div class="float" role="dialog" aria-label="'+T[n-1].title+'">'+floating+'</div>':'')+overlay
 if(n===9&&j===10||n===1&&j===8)html=session(true)
@@ -167,14 +176,56 @@ let h=el.querySelector('h1,h2,.empty strong');if(h)h.setAttribute('tabindex','-1
 if(n===2&&[16,21,22,23].includes(j)&&!desk)el.querySelector('.content').scrollTop=2000
 }
 function move(t){
+ const root=document.querySelector('#auth5'),from=+root.dataset.num
+ const opener=root.querySelector('.methods .link[data-to^="3."]')
+ if(from===9&&t==='2.10')ctx.read=true
+ if(t==='2.10')ctx.workOnly=true
+ if(t==='9.0'||t==='9.1'||t==='9.2'){
+  if(ctx.addedMail||ctx.addedPhone)t='9.1'
+  else if(ctx.workOnly)t=ctx.read?'9.2':ctx.mailOnly?'9.7':'9.0'
+ }
+ if(t==='2.0'&&ctx.workOnly&&!ctx.addedMail&&!ctx.addedPhone)t='2.10'
+ if(t==='3.0'&&ctx.mailOnly)t='3.7'
+ if(t==='5.20')ctx.pendingPhone=true
+ if(t==='5.0')ctx.pendingPhone=false
+ if(t==='5.1'&&ctx.pendingPhone&&ctx.workOnly)ctx.waitPhone=true
+ if(t==='5.19')ctx.removed=true
+ if(from===3&&t==='4.0')ctx.pendingMail=true
+ if(from===3&&t==='4.2'){ctx.waitPhone=true;ctx.removed=false}
+ if(t==='2.11'){ctx.addedMail=true;ctx.pendingMail=false}
+ if(t==='2.36'){ctx.addedPhone=true;ctx.pendingPhone=ctx.waitPhone=ctx.removed=false}
+ if(from===2&&t.startsWith('3.')&&opener)ctx.restore=true
+
 if(!/^\d/.test(t)){parent.postMessage({preview5:t},'*');return}
 let [a,b]=t.split('.').map(Number);if(parent!==window)parent.postMessage({preview5:'step',a,b:b||0},'*')
 show(a,b||0)
+ if(a===3||a===4){
+  const initial=root.querySelector('.sheetBody .input')||root.querySelector('.sheetHead button')
+  initial?.focus({preventScroll:true})
+  if(initial)initial.scrollIntoView({block:'nearest'})
+ }else if(a===2&&ctx.restore){
+  const el=root.querySelector('.methods .link[data-to^="3."]')||root.querySelector('.methods button:enabled')
+  el?.focus({preventScroll:true})
+  el?.scrollIntoView({block:'center'})
+  ctx.restore=false
+ }
+
 }
 document.addEventListener('click',e=>{let b=e.target.closest('[data-to]');if(b)move(b.dataset.to);else if(e.target.closest('.float')===null&&document.querySelector('.float'))move('1.0')})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){let close=document.querySelector('.sheetHead button');if(close)move(close.dataset.to);else if(document.querySelector('.float'))move('1.0')}})
-window.show5=show
-addEventListener('message',e=>{if(e.source===parent&&e.data?.scene5)show(...e.data.scene5)})
-function start(){let el=document.querySelector('#auth5');if(!el||el.dataset.view.includes('{{'))return requestAnimationFrame(start);let n=+el.dataset.page;show(n,Math.max(0,T[n-1].states.indexOf(el.dataset.view)));parent.postMessage({preview5:'ready'},'*')}
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Tab')return
+ const sheet=document.querySelector('#auth5 .sheet')
+ if(!sheet)return
+ const all=[...sheet.querySelectorAll('button:enabled')].filter(b=>b.getClientRects().length)
+ const i=all.indexOf(document.activeElement)
+ if(i<0||e.shiftKey&&i===0||!e.shiftKey&&i===all.length-1){
+  e.preventDefault()
+  all[e.shiftKey?all.length-1:0]?.focus()
+ }
+})
+window.show5=reset
+addEventListener('message',e=>{if(e.source===parent&&e.data?.scene5)reset(...e.data.scene5)})
+function start(){let el=document.querySelector('#auth5');if(!el||el.dataset.view.includes('{{'))return requestAnimationFrame(start);let n=+el.dataset.page;reset(n,Math.max(0,T[n-1].states.indexOf(el.dataset.view)));parent.postMessage({preview5:'ready'},'*')}
 requestAnimationFrame(start)
 })();

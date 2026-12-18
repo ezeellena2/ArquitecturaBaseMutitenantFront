@@ -31,7 +31,7 @@ let portal=n<3,shop=n===3,session=shop&&[1,3,4,17].includes(j),menu=n===1&&j===6
 let nav=B('Personas','1.2')+B('Cómo empezar','1.5')+B('Empresas',n===1?'1.3':'2.0',n===2?'active':'')
 let dots='<div class="swatches" role="group" aria-label="Diseño">'+mark.map((name,i)=>B('<i style="background:'+['#00695e','#476d09','#163675','#00529a'][i]+'"></i>'+(k===i?'<span>'+name+'</span>':''),'brand'+i,k===i?'chosen':'','',name)).join('')+'</div>'
 let company=B('Ingresá como empresa','enterprise','biz')
-return '<header class="'+(portal?'portal':shop?'shop':'legal')+'"><div class="wrap bar">'+B(shop?'ArquitecturaBase':'<span class="w-mk auth-top">Portal</span>','1.0','brand','','Volver a la portada')+(portal?'<nav>'+nav+'</nav>'+dots:'')+'<div class="tools">'+(shop?session?B(j===4?'<em>GD</em><span>Grupo Delta</span>':'<em>LF</em><span>Lucía Fernández</span>',j===3?'3.1':'3.3','user','chevron-down','Tu cuenta'):'':company+sign+(portal?B('',menu?n+'.0':n===1?'1.6':'2.17','toggle',menu?'x':'menu',menu?'Cerrar menú':'Abrir el menú'):''))+'</div></div>'+(menu?'<div class="mobilemenu">'+nav+company+'</div>':'')+'</header>'
+return '<header class="'+(portal?'portal':shop?'shop':'legal')+'"><div class="wrap bar">'+B(shop?'ArquitecturaBase':'<span class="w-mk auth-top">Portal</span>','1.0','brand','','Volver a la portada')+(portal?'<nav>'+nav+'</nav>'+dots:'')+'<div class="tools">'+(shop?session?B((j===4||j===3&&sessionPage===4)?'<em>GD</em><span>Grupo Delta</span>':'<em>LF</em><span>Lucía Fernández</span>',j===3?'3.1':'3.3','user','chevron-down','Tu cuenta'):'':company+sign+(portal?B('',menu?n+'.0':n===1?'1.6':'2.17','toggle',menu?'x':'menu',menu?'Cerrar menú':'Abrir el menú'):''))+'</div></div>'+(menu?'<div class="mobilemenu">'+nav+company+'</div>':'')+'</header>'
 }
 function footer(n,j,org=''){
 return '<footer><div class="wrap"><small>© 2026 '+(org?org+' · en ':'')+'ArquitecturaBase</small><div>'+B('Términos',n===2?'4.6':'4.0')+B('Privacidad',n===3?'4.7':'4.1')+(n===1?B('Ayuda','help'):'')+'</div></div></footer>'
@@ -59,29 +59,44 @@ return '<main><section class="hero wrap"><div><h1>Para vos <br><strong>y para tu
 '<section class="steps wrap" id="steps"><h2>Tu empresa, en tres pasos</h2><div>'+['Registrá tu empresa','Sumá las otras empresas','Invitá a tu equipo'].map((x,i)=>'<div><em>'+(i+1)+'</em><h3>'+x+'</h3><p>'+['Elegí el nombre de la organización. Vas a tener el rol Dueño.','Agrupá las empresas que administrás en un mismo lugar.','Cada persona entra con su cuenta y los permisos que le asignes.'][i]+'</p></div>').join('')+'</div></section><div class="wrap"><section id="end"><h2>¿Empezamos?</h2><div class="acts">'+business+people+'</div></section></div></main>'+footer(1,j)
 }
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
-let query=null,sample=0
+let query=null,sample=0,sessionPage=1,results=null,origin=null
+const signups=[2,3],renewals=[4,5]
+function defaultOrigin(j){
+ if(signups.includes(j))return ['Volver al registro','signup']
+ if(renewals.includes(j))return ['Volver a la aceptación','consentPage']
+ if(j===6)return ['Volver al directorio','2.4','Jacarandá']
+ if(j===7)return ['Volver al sitio','3.0',null,0]
+ return ['Volver al inicio','1.0']
+}
+function reset(n,j=0,q=null,pick=0){
+ sessionPage=n===3&&[1,4,17].includes(j)?j:1
+ results=n===3&&j===19?['2.4',q??'Jacarandá']:null
+ origin=n===4?defaultOrigin(j):null
+ show(n,j,q,pick)
+}
 function directory(j){
 let term=query??({1:'Mar Azul',3:'Jacarandá',4:'Jacarandá',8:'Jacarandá',10:'Jacarandá',14:'JACARANDA',15:'%_'}[j]||'')
 let filtered=j===3?orgs:orgs.filter(o=>norm(o[0]).includes(norm(term.trim()))),pg=j===5?2:1,one=filtered.slice((pg-1)*10,pg*10)
 if(j===12)one[0]=long
 if([11,13].includes(j))one=[orgs[2]]
 let body=j===2?state('store','Todavía no hay empresas publicadas','Cuando una empresa publique su página, la vas a encontrar acá.',B('Volver al inicio','1.0','outline')):[7,8].includes(j)?wait(j===7?'Cargando empresas…':'Buscando empresas…'):[9,10].includes(j)?again(j===9?'2.0':'2.4'):j===16?state('file-question-mark','Esta página ya no tiene resultados','Hay 13 empresas publicadas.',B('Volver a la primera página','2.0','outline')):one.length===0?state('search','Ninguna empresa coincide con la búsqueda','Probá con otro nombre.',B('Limpiar búsqueda','2.0','outline clearSearch')):'<div class="count">'+(one.length===1?'1 empresa':filtered.length+' empresas')+'</div><div class="cards">'+one.map(o=>card(o,j,!!term&&j!==3)).join('')+'</div>'+
-(filtered.length>10&&one.length>1?'<div id="pager"><span>'+(pg===1?'1–10':'11–13')+' de 13 empresas</span><div>'+B('',pg===2?'2.0':null,'outline','chevron-left','Página anterior')+'<b>'+pg+' de 2</b>'+B('',pg===1?'2.5':null,'outline','chevron-right','Página siguiente')+'</div></div>':'')
+(filtered.length>10&&one.length>1?'<div id="pager"><span>'+((pg-1)*10+1)+'–'+((pg-1)*10+one.length)+' de '+filtered.length+' empresas</span><div>'+B('',pg===2?'2.0':null,'outline','chevron-left','Página anterior')+'<b>'+pg+' de 2</b>'+B('',pg===1?'2.5':null,'outline','chevron-right','Página siguiente')+'</div></div>':'')
 return '<main class="directory"><section class="wrap"><div class="row"><h1>Empresas</h1>'+finder(term)+'</div>'+body+'</section></main>'+footer(2,j)
 }
-function profileMenu(){return '<div class="pop" role="dialog" aria-label="Tu cuenta">'+B('Lucía Fernández','3.1','close','x','Cerrar menú de cuenta')+B('Personal','3.1','active','check')+B('Grupo Delta','profile','','building-2')+B('Mi cuenta','account','','user-round')+B('Salir','logout','','log-out')+'</div>'}
+function profileMenu(){return '<div class="pop" role="dialog" aria-label="Tu cuenta">'+B('Lucía Fernández','3.1','close','x','Cerrar menú de cuenta')+B('Personal',sessionPage===4?'profile':'3.1',sessionPage===4?'':'active',sessionPage===4?'user-round':'check')+B('Grupo Delta',sessionPage===4?'3.4':'profile',sessionPage===4?'active':'',sessionPage===4?'check':'building-2')+B('Mi cuenta','account','','user-round')+B('Salir','logout','','log-out')+'</div>'}
 function shop(j){
 let miss=[2,14,15,16].includes(j),o=j===10?long:j===18?(orgs[sample]||orgs[0]):orgs[2],signed=[1,3,4,17].includes(j)
 if(miss||[12,13].includes(j))return '<main class="store"><section class="empty">'+(miss?state('file-question-mark','Esta página no está disponible','',B('Ir a ArquitecturaBase','1.0','primary','arrow-right')):j===12?wait('Cargando la página…'):again('3.0'))+'</section></main>'+footer(3,j)
 let data=[['map-pin','Dirección',j===18?'San Martín 321, Rosario':'Av. del Libertador 1450, Buenos Aires'],['phone','Teléfono','+54 11 5555 0124','call'],['mail','Correo',j===10?'consultas.proyectos@cooperativa-litoral.example':'hola@'+o[1]+'.example','mail'],['globe','Sitio web',j===11?'sitio en revisión':'www.'+o[1]+'.example',j===11?'':'web']]
 let contacts=[5,7].includes(j)?[]:j===8?data.slice(1,3):j===9?[data[0],data[3]]:data
 let block='<div class="bio">'+logo(o,[5,6].includes(j))+'<h1>'+o[0]+'</h1>'+(j===5?'':'<p>'+o[2]+'</p>')+'</div>'
-return '<main class="store"><div class="storeInner">'+(j===19?B('Volver a los resultados','2.4','text back','arrow-left'):'')+'<section class="visit '+(!contacts.length?'only':'')+'">'+block+
+return '<main class="store"><div class="storeInner">'+(results?B('Volver a los resultados',results[0],'text back','arrow-left'):'')+'<section class="visit '+(!contacts.length?'only':'')+'">'+block+
 (contacts.length?'<div class="contacts"><h2>Contacto</h2>'+contacts.map(([icon,label,value,to])=>{let row=I(icon)+'<span><small>'+label+'</small><b>'+value+'</b></span>';return to?B(row,to,'contact','arrow-up-right'):'<div class="contact">'+row+'</div>'}).join('')+'</div>':'')+
 (signed?'':'<div class="entry">'+B('Ingresá para continuar','consumer','primary','arrow-right')+'</div>')+'</section></div></main>'+footer(3,j,o[0])+(j===3?profileMenu():'')
 }
 function legal(j){
 let priv=[1,3,5,7].includes(j),title=priv?'Política de privacidad':'Términos y condiciones',label=['Volver al inicio','Volver al inicio','Volver al registro','Volver al registro','Volver a la aceptación','Volver a la aceptación','Volver al directorio','Volver al sitio'][j]||'Volver al inicio',dest=['1.0','1.0','signup','signup','consentPage','consentPage','2.4','3.0'][j]||'1.0'
+if(origin)[label,dest]=origin
 let paragraphs=priv?[
 ['Información de tu cuenta','Al registrarte, indicás un nombre y un medio de contacto. Podés consultar esos datos en Mi cuenta.'],
 ['Tus perfiles','La información que usás como persona y la de tus organizaciones se presentan en espacios separados.'],
@@ -116,7 +131,24 @@ if(back)el.querySelector(back)?.focus({preventScroll:true})
 function move(t,q=null,pick=0){
 if(t.startsWith('sample')){pick=Number(t.slice(6));t='3.18'}
 let current=document.querySelector('#auth5')
-if(t==='3.19'||t==='2.4'&&current.dataset.num==='3')q=query
+let a=+current.dataset.num,b=+current.dataset.index
+ if(a===3&&b===3&&t==='3.1')t='3.'+sessionPage
+ if(a===3&&t==='3.3')sessionPage=b
+ const term=()=>query??current.querySelector('input')?.defaultValue??''
+ if(a===2&&t.startsWith('3.'))results=[b===5?'2.5':term()?'2.4':'2.0',term()]
+ if(a===3&&results&&t===results[0])q=results[1]
+ if(t.startsWith('4.')&&a!==4){
+  if(a===2)origin=['Volver al directorio',b===5?'2.5':term()?'2.4':'2.0',term()]
+  else if(a===3&&![2,12,13,14,15,16].includes(b))origin=['Volver al sitio','3.'+b,null,sample]
+  else origin=defaultOrigin(0)
+ }
+ if(a===4&&origin&&t===origin[1]){
+  q=origin[2]??null;pick=origin[3]??0
+  if(t==='3.18'&&!orgs[pick])t='1.0'
+ }
+ if(t.startsWith('1.'))results=null
+ if(a===2&&t==='2.5')q=term()
+
 if(!/^\d/.test(t)){parent.postMessage({preview5:t},'*');return}
 let [n,j]=t.split('.').map(Number)
 if(parent!==window)parent.postMessage({preview5:'step',a:n,b:j,q,pick},'*')
@@ -133,6 +165,10 @@ if(!b){if(el.querySelector('.pop'))move('3.1');else if(el.querySelector('.mobile
 if(b.dataset.go==='up'){el.scrollTop=0;return}
 if(b.dataset.go==='search'){search();return}
 if(b.classList.contains('clear')&&el.dataset.num==='1'){move('1.3');return}
+if(b.closest('#pager')){
+ const term=query??el.querySelector('input').defaultValue
+ move(b.dataset.go==='2.0'&&term?'2.4':b.dataset.go,term);return
+}
 move(b.dataset.go)
 })
 document.addEventListener('keydown',e=>{
@@ -143,8 +179,8 @@ if(el.querySelector('.pop'))move('3.1')
 else if(el.querySelector('.mobilemenu'))move(el.dataset.num+'.0')
 else if(e.target.matches('input'))move(el.dataset.num+'.0')
 }})
-window.show5=show
-addEventListener('message',e=>{if(e.source===parent&&e.data?.scene5)show(...e.data.scene5)})
-function start(){let el=document.querySelector('#auth5');if(!el||el.dataset.view.includes('{{'))return requestAnimationFrame(start);let n=+el.dataset.page;show(n,Math.max(0,T[n-1].states.indexOf(el.dataset.view)));parent.postMessage({preview5:'ready'},'*')}
+window.show5=reset
+addEventListener('message',e=>{if(e.source===parent&&e.data?.scene5)reset(...e.data.scene5)})
+function start(){let el=document.querySelector('#auth5');if(!el||el.dataset.view.includes('{{'))return requestAnimationFrame(start);let n=+el.dataset.page;reset(n,Math.max(0,T[n-1].states.indexOf(el.dataset.view)));parent.postMessage({preview5:'ready'},'*')}
 requestAnimationFrame(start)
 })();

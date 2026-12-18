@@ -7,12 +7,12 @@ const head=(title,desc='',tag='')=>(tag?'<div class="eyebrow">'+tag+'</div>':'')
 const msg=(txt,kind='error')=>txt?'<div role="status" class="notice '+kind+'">'+icon(kind==='ok'?'circle-check':kind==='info'?'info':'circle-alert')+'<span>'+txt+'</span></div>':'';
 const line=(q,txt,to)=>'<div class="row">'+q+' '+go(txt,to)+'</div>';
 const field=(name,value,placeholder='',sym='',suffix='',err='',suppress=false)=>'<label class="field">'+(suppress?'':name)+'<span class="box '+(err?'wrong':'')+'">'+(sym==='smartphone'?'<strong>AR +54</strong>':sym?icon(sym):'')+'<input readonly aria-label="'+name+'" placeholder="'+placeholder+'" value="'+value+'">'+(suffix?'<span>'+suffix+'</span>':'')+'</span>'+(err?'<small>'+err+'</small>':'')+'</label>';
-const code=(short=false)=>'<div class="digits" role="img" aria-label="Código de seis dígitos, ejemplo">'+[...(short?'24    ':'243   ')].map((x,i)=>'<b class="'+(i===(short?2:3)?'cursor':'')+'">'+x+'</b>').join('')+'</div>';
+const code=(short=false)=>'<div class="digits" role="img" aria-label="Código de seis dígitos, ejemplo">'+[...(short?'24    ':'243816')].map((x,i)=>'<b class="'+(short&&i===2?'cursor':'')+'">'+x+'</b>').join('')+'</div>';
 const split=(a,b)=>'<div class="pair">'+a+b+'</div>';
 const Google='<svg viewBox="0 0 24 24" style="stroke:none!important"><path fill="#4285f4" d="M22.6 12.2q0-1-.2-2H12v4.1h6c-.3 1.5-1.2 2.7-2.5 3.5l3.6 2.7q3.5-3 3.5-8.3"/><path fill="#34a853" d="M12 23q4.4 0 7.1-2.5l-3.6-2.7Q14 18.9 12 18.8a6.6 6.6 0 0 1-6.2-4.5L2.2 17Q5 23 12 23"/><path fill="#fbbc05" d="M5.8 14.3q-.8-2.3 0-4.6L2.2 7q-2.4 5 0 10z"/><path fill="#ea4335" d="M2.2 7 5.8 9.7A6.6 6.6 0 0 1 12 5.2Q14.8 5.2 16.6 7l3.2-3.1A11 11 0 0 0 2.2 7"/></svg>';
-let accepted=false,origin=1,wa=false,prior=1,prevWa=false;
+let errorWa=false,accepted=false,origin=1,wa=false,prior=1,prevWa=false;
 function scene(n,j){
-let s=T[n-1].states[j],is=(...opts)=>opts.includes(s),phone=/WhatsApp|Número/.test(s)&&s!=='Sin WhatsApp',org=n===2||n===12||n===13||n===14||n===15||s.startsWith('Empresa por'),sign=n===10||n===12,recover=n>=16,
+let s=T[n-1].states[j],is=(...opts)=>opts.includes(s),phone=(errorWa&&j===2&&[10,12].includes(n)||/WhatsApp|Número/.test(s))&&s!=='Sin WhatsApp',org=n===2||n===12||n===13||n===14||n===15||s.startsWith('Empresa por'),sign=n===10||n===12,recover=n>=16,
 to=(a,b=0)=>a+'.'+b, on=(x)=>to(n,T[n-1].states.indexOf(x)),busy=is('Enviando','Consultando','Verificando','Activando','Entrando','Creando'),mail=recover&&n>16?'nuevo@ejemplo.com':'lucia@ejemplo.com',target=phone?'+54 9 11 •••• 0124':mail,login=org?2:1;
 const status=(sym,title,detail,actions,kind='')=>'<div class="stamp '+kind+'">'+icon(sym)+'</div>'+head(title,detail)+'<div class="actions">'+actions+'</div>';
 let issue=({'Sin conexión':'No pudimos conectarnos. Revisá tu conexión y reintentá.','Límite de red':'Demasiadas solicitudes desde esta red. Probá más tarde.','Demasiados pedidos':'Pediste demasiados códigos. Probá más tarde.','Correo inválido':'Ingresá un correo electrónico válido.','Correo repetido':'Usá un correo distinto del anterior.','Número repetido':'Usá un número distinto del anterior.','Correo ocupado':'Ese correo ya está vinculado a otra cuenta.','Número ocupado':'Ese número ya está vinculado a otra cuenta.','Correo sin cuenta':'No encontramos una cuenta con ese correo.','Número sin cuenta':'No encontramos una cuenta con ese número.','Correo con cuenta':'Ya existe una cuenta con ese correo.','Número con cuenta':'Ya existe una cuenta con ese número.','Esperá para reenviar':'Esperá un momento antes de pedir otro código.','Falta aceptar':'Aceptá los Términos y la Política de privacidad.','Incompleto':'Completá los seis números del código.','Incorrecto':'El código no es válido. Te quedan 2 intentos.','Vencido':'El código venció. Pedí uno nuevo.','Ya usado':'El código ya se usó. Pedí uno nuevo.','Sin intentos':'Agotaste los intentos. Pedí un código nuevo.'})[s];
@@ -30,7 +30,7 @@ return (again?back('Atrás',to(16,+prevWa)):'')+head(title,desc,recover?'Recuper
 (sign?'<div class="terms"><label><input type="checkbox" id="terms" '+(accepted?'checked':'')+'>Acepto los</label> '+go('Términos','terms')+' y la '+go('Política de privacidad','privacy')+'</div>'+(is('Falta aceptar')?msg(issue):''):'')+
 (google?btn(Google+(sign?org?'Seguir con Google':'Registrarte con Google':'Ingresar con Google'),sign?'g'+n:4,'secondary')+'<div class="or">o</div>':'')+
 (!hide?'<div class="channels"><span>'+(phone?(again?'WhatsApp nuevo':'WhatsApp'):(again?'Correo nuevo':'Correo electrónico'))+'</span>'+btn(phone?'Usar correo':'Usar WhatsApp',to(n,+!phone),'link',phone?'mail':'message-circle')+'</div>':'')+
-(phone?field(again?'Número de WhatsApp nuevo':'Número de WhatsApp',issue||busy?'11 5555 0124':'','11 2345 6789','smartphone','','',!hide):field(again?'Correo electrónico nuevo':'Correo electrónico',is('Correo inválido')?'lucia@':issue||busy||inv?mail:'','nombre@ejemplo.com','mail','','',!hide))+
+(phone?field(again?'Número de WhatsApp nuevo':'Número de WhatsApp',sign||issue||busy?'11 5555 0124':'','11 2345 6789','smartphone','','',!hide):field(again?'Correo electrónico nuevo':'Correo electrónico',is('Correo inválido')?'lucia@':sign||issue||busy||inv?mail:'','nombre@ejemplo.com','mail','','',!hide))+
 (issue&&!is('Falta aceptar')?msg(issue):'')+
 (noc&&!recover?btn(org?'Registrá tu empresa':'Crear mi cuenta',to(org?12:10,+phone)):exists?btn('Ingresar',to(1,+phone)):btn(label,blocked?null:sign?'s'+next:next))+
 '<div class="links">'+(recover?go('Volver a ingresar',1):sign?line(org?'¿Tu empresa ya está registrada?':'¿Ya tenés cuenta?',org?'Ingresá como empresa':'Ingresá',login)+(org?'':line('¿Tenés una empresa?','Registrala',12)):line(org?'¿Tu empresa no está registrada?':'¿No tenés cuenta?',org?'Registrala':'Creá una',org?12:10)+line('¿No podés entrar?','Recuperá tu cuenta',16))+'</div>'
@@ -40,7 +40,7 @@ let expired=is('Ya usado','Vencido','Sin intentos'),ready=expired||is('Reenvío 
 return back(phone?'Usar otro número':'Usar otro correo',to(base,+phone))+head(phone?'Revisá tu WhatsApp':'Revisá tu correo','Te mandamos un código a <strong>'+target+'</strong>. Vence en 10 minutos.',recover?'Recuperación · 3 de 3':n===3?(org?'Ingreso de empresa':'Ingreso personal'):org?'Registro de empresa':'Registro personal')+
 (phone?msg('Abrí WhatsApp en tu celular. El código no aparece en WhatsApp Web.','info'):'')+
 (retry?msg('Verificamos el contacto, pero no pudimos presentar el pedido. Reintentá sin pedir otro código.'):code(is('Incompleto'))+(is('Reenviado')?msg('Te mandamos un código nuevo.','ok'):msg(issue)))+
-btn(busy?'Verificando…':retry?'Reintentar pedido':n===11?'Verificar y crear la cuenta':recover?'Verificar y enviar pedido':'Verificar',busy||expired?null:recover?to(19,+phone):n===13?14:9)+
+btn(busy?'Verificando…':retry?'Reintentar pedido':n===11?'Verificar y crear la cuenta':recover?'Verificar y enviar pedido':'Verificar',busy||expired||is('Incompleto')?null:recover?to(19,+phone):n===13?14:9)+
 (retry?'':btn(ready?'Reenviar código':'Reenviar en 32 s',ready?on('Reenviado'):null,'link'))}
 const exit=btn('Salir','9.3','secondary'),person=btn('Entrar como persona','9.2'),again=btn('Volver a ingresar',1);
 if(n===4)return [status('loader-circle','Volviendo de Google','Estamos comprobando tu acceso.',''),status('circle-alert','No pudimos ingresar con Google','Probá de nuevo o entrá con tu correo.',again),status('user-round','No encontramos tu cuenta','Este correo de Google no está vinculado a una cuenta.',btn('Crear cuenta con Google',10)+btn('Volver a ingresar',1,'secondary')),status('building-2','No encontramos tu cuenta','Si te invitaron, usá el correo de la invitación.',btn('Registrar mi empresa con Google',12)+btn('Ingresar como empresa',2,'secondary')),status('clock','El enlace venció','Volvé al ingreso para empezar de nuevo.',again)][j];
@@ -50,18 +50,18 @@ if(j===1)return status('ban','Tu acceso a Grupo Delta está dado de baja','Pedil
 if(j===2||j===3)return status('lock-keyhole',j===2?'Tu cuenta está bloqueada':'Tu cuenta está suspendida',j===2?'Hubo demasiados intentos fallidos. Probá de nuevo en unos minutos.':'Si creés que es un error, escribinos a soporte@ejemplo.com.',again,'warn')
 if(j===4)return status('shield-check','Esta cuenta es de Plataforma','Como operador, solo podés entrar a Plataforma.',btn('Ir a Plataforma',6)+exit)
 if(j<=7)return status('building-2',['Grupo Delta está suspendida','Grupo Delta espera aprobación','Grupo Delta está cerrada'][j-5],['Por ahora no podés entrar a la organización.','Te vamos a avisar cuando termine la revisión.','Ya no se puede ingresar a esta organización.'][j-5],person+exit)
-return status('calendar-clock','Tu cuenta está por borrarse','Se borra el 28 de diciembre de 2026.',(j===9?msg('No pudimos cancelar el borrado. Volvé a intentarlo.'):'')+btn('Cancelar el borrado y entrar',9)+exit,'warn')
+return status('calendar-clock','Tu cuenta está por borrarse','Se borra el 17/01/2027.',(j===9?msg('No pudimos cancelar el borrado. Volvé a intentarlo.'):'')+btn('Cancelar el borrado y entrar',9)+exit,'warn')
 }
 if(is('Desafío vencido'))return status('clock','La verificación venció','Volvé a ingresar para continuar.',again)
 if(n===6){
 let alt=j>=3&&j<=5;
 if(j===2)return status('lock-keyhole','Demasiados intentos','Por seguridad, esperá antes de volver a ingresar.',again,'warn')
 return head('Verificación en dos pasos',alt?'Usá uno de los códigos de recuperación que guardaste.':'Escribí los seis números de tu app de autenticación.','Plataforma · Operador')+
-(alt?field('Código de recuperación',j===4?'••••':'','XXXX-XXXX','key-round'):code())+
-msg(j===1?'Código incorrecto. Revisá la hora del celular.':j===4?'Completá el código de recuperación.':j===5?'Ese código no es válido o ya lo usaste.':'')+btn(busy?'Verificando…':'Verificar',busy?null:9)+go(alt?'Usar la app de autenticación':'Usar un código de recuperación',alt?6:'6.3')
+(alt?field('Código de recuperación',j===4?'••••':'••••-••••','XXXX-XXXX','key-round'):code())+
+msg(j===1?'Código incorrecto. Revisá la hora del celular.':j===4?'Completá el código de recuperación.':j===5?'Ese código no es válido o ya lo usaste.':'')+btn(busy?'Verificando…':'Verificar',busy||j===4?null:9)+go(alt?'Usar la app de autenticación':'Usar un código de recuperación',alt?6:'6.3')
 }
 if(n===7)return head('Protegé tu cuenta de operador','Escaneá el QR con tu app de autenticación.','Plataforma · Seguridad')+
-'<div class="setup"><div>'+icon('qr-code')+'<small>Muestra</small></div><p>Si no podés escanearlo, escribí esta clave en la app.<strong>•••• •••• •••• ••••</strong></p></div><label>Código de la app</label>'+code(j===1)+msg(j===2?'Revisá el código y la hora de tu celular.':issue)+btn(busy?'Activando…':'Activar',busy?null:8)
+'<div class="setup"><div>'+icon('qr-code')+'<small>Muestra</small></div><p>Si no podés escanearlo, escribí esta clave en la app.<strong>•••• •••• •••• ••••</strong></p></div><label>Código de la app</label>'+code(j===1)+msg(j===2?'Revisá el código y la hora de tu celular.':issue)+btn(busy?'Activando…':'Activar',busy||j===1?null:8)
 if(n===8)return head('Guardá tus códigos de recuperación','Si perdés el celular, cada código te permite entrar una sola vez.','Plataforma · Seguridad')+
 '<div class="codes">'+Array.from({length:10},(_,i)=>'<span>•••• – ••'+String(i+1).padStart(2,'0')+'</span>').join('')+'</div>'+
 split(btn('Descargar','8.2','secondary','download'),btn('Copiar','8.1','secondary','copy'))+(j===3?msg('No pudimos copiar los códigos. Descargalos o anotalos.'):j===1||j===2?msg(j===1?'Códigos copiados.':'Descarga completa.','ok'):'')+
@@ -89,17 +89,18 @@ el.querySelector('.auth-form').scrollTop=0
 function move(t){
 let el=document.querySelector('#auth5'),n=+el.dataset.num,j=+el.dataset.index;
 if(/^brand|^home|^lang|^terms|^privacy/.test(t)){parent.postMessage({preview5:t},'*');return}
-if(/^[sg]/.test(t)){if(!accepted)t=n+'.2';else t=t.startsWith('s')?t.slice(1):n===12?'14':'9'}
+if(/^[sg]/.test(t)){if(!accepted){errorWa=j===1||j===2&&errorWa;t=n+'.2'}else t=t.startsWith('s')?t.slice(1):n===12?'14':'9'}
 if(n===16)prevWa=j===1||j===5
 let [a,b]=String(t).split('.').map(Number);
 if(parent!==window)parent.postMessage({preview5:'step',a,b:b||0,accepted,prevWa},'*')
+if(a!==n&&[10,12].includes(a))accepted=errorWa=false
 show(a,b||0)
 }
-document.addEventListener('change',e=>{if(e.target.id==='terms'){accepted=e.target.checked;if(accepted&&+document.querySelector('#auth5').dataset.index===2)move(document.querySelector('#auth5').dataset.num)}
+document.addEventListener('change',e=>{if(e.target.id==='terms'){accepted=e.target.checked;if(accepted&&+document.querySelector('#auth5').dataset.index===2)move(document.querySelector('#auth5').dataset.num+(errorWa?'.1':'.0'))}
 if(e.target.id==='saved')move(e.target.checked?'8.4':'8')})
 document.addEventListener('click',e=>{let b=e.target.closest('[data-to]');if(b)move(b.dataset.to)})
-window.show5=show
-addEventListener('message',e=>{if(e.source!==parent||!e.data?.scene5)return;let [n,j,check,previous]=e.data.scene5;accepted=!!check;prevWa=!!previous;show(n,j)})
+window.show5=(n,j=0)=>{accepted=errorWa=prevWa=false;show(n,j)}
+addEventListener('message',e=>{if(e.source!==parent||!e.data?.scene5)return;let [n,j,check,previous]=e.data.scene5;errorWa=false;accepted=!!check;prevWa=!!previous;show(n,j)})
 function cover(){
 if(document.documentElement.dataset.brand!=='nexobyte')return
 const theme=document.querySelector('style[data-estudio-tema]');

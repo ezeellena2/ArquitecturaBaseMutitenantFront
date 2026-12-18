@@ -1,6 +1,6 @@
 # V5 · Inventario definitivo de acceso, cuenta y sitio público
 
-**18/12/2026 · Diseño.** V4F aprobada en Genérico, Nexobyte, Tower Travel y Del Sud para escritorio y celular. Se mantienen las [405 tareas](revision-transversal.md) hasta V4E, las 77 revisiones de superficies, los 14 recorridos adicionales y los controles de [V1E](V1E-Sistema/pruebas.md#consolidación-v4f). V5 tiene inventario cerrado. [V5A aprobada](V5A-Ingreso/README.md) el 18/12/2026 en ambas vistas y cuatro marcas. [V5B aprobada](V5B-Accesos/README.md) en la misma fecha, tamaños y marcas. [V5C aprobada](V5C-Personal/README.md) el 18/12/2026 en ambas vistas y las cuatro marcas. [V5D aprobada](V5D-Publico/README.md) el 18/12/2026 en las dos vistas y cuatro marcas. Las 37 tareas de V5 llevan el acumulado a 442. La [revisión de V5E](revision-v5.md) deja nueve ajustes por decidir.
+**18/12/2026 · Diseño.** V4F aprobada en Genérico, Nexobyte, Tower Travel y Del Sud para escritorio y celular. Se mantienen las [405 tareas](revision-transversal.md) hasta V4E, las 77 revisiones de superficies, los 14 recorridos adicionales y los controles de [V1E](V1E-Sistema/pruebas.md#consolidación-v4f). V5 tiene inventario cerrado. [V5A aprobada](V5A-Ingreso/README.md) el 18/12/2026 en ambas vistas y cuatro marcas. [V5B aprobada](V5B-Accesos/README.md) en la misma fecha, tamaños y marcas. [V5C aprobada](V5C-Personal/README.md) el 18/12/2026 en ambas vistas y las cuatro marcas. [V5D aprobada](V5D-Publico/README.md) el 18/12/2026 en las dos vistas y cuatro marcas. Las 37 tareas de V5 llevan el acumulado a 442. La [revisión de V5E](revision-v5.md) cierra las nueve correcciones aprobadas el 18/12/2026. V5 cerrada en diseño.
 
 ## Cómo contar
 
@@ -144,7 +144,7 @@ Cuatro parejas [V5D-D01 a V5D-D04 y sus equivalentes M-](V5D-Publico/README.md) 
 
 ## V5E · Pruebas de cruce
 
-[Revisión del 18/12/2026](revision-v5.md) sobre las 37 parejas. Los recorridos de [escritorio](../recorridos/v5e-escritorio.json) y [celular](../recorridos/v5e-telefono.json) reutilizan los ejemplos aprobados. H01–H09 documentan las diferencias al relacionar estados. Las pruebas con servicios y dispositivos reales quedan para producto.
+[Revisión del 18/12/2026](revision-v5.md) sobre las 37 parejas. Los recorridos de [escritorio](../recorridos/v5e-escritorio.json) y [celular](../recorridos/v5e-telefono.json) reutilizan los ejemplos aprobados. H01–H09 documentan la comparación y la decisión aprobada. Las pruebas con servicios y dispositivos reales quedan para producto.
 
 1. **Dominio y regreso.** D01 → D02 → D03 → regreso. Abrir también un host desconocido y un vínculo vencido. No trasladar el subdominio ni la identidad del sitio a la autorización privada. D04 desde alta y renovación vuelve al mismo contexto sin marcar aceptación.
 2. **Invitación y acceso.** B01 → A02 → A03 o A04 → B02 si corresponde → A09. Repetir con destinatario diferente, operador exclusivo, membresía revocada y organización suspendida. B03 y B04 exigen el cambio antes de mostrar datos protegidos. El fallo debe dejar una salida segura.
@@ -155,4 +155,4 @@ Cuatro parejas [V5D-D01 a V5D-D04 y sus equivalentes M-](V5D-Publico/README.md) 
 
 ### Límites de la propuesta
 
-V5A, V5B, V5C y V5D tienen aprobación visual. Las correcciones de V5E esperan decisión de producto. Los contactos, valores fiscales, tiempos y límites son ilustrativos. Diseño valida jerarquía, textos y continuidad. Implementación debe cotejar las rutas en src/app/routes.tsx, el acceso en src/tenancy/access.ts, el marco AuthLayout y las páginas de src/areas/public/auth/pages con la ficha de Identidad del back. No se cambian API, métodos de ingreso, permisos, política de aceptación ni mensajes de proveedores. A09 ilustra el cambio de sesión. B resuelve quién puede iniciarlo. A05 ilustra la respuesta al ingresar. B05 cubre la pérdida de disponibilidad ya dentro del perfil.
+V5A, V5B, V5C y V5D tienen aprobación visual. Las nueve correcciones de V5E están incorporadas en A, C y D. Los contactos, valores fiscales, tiempos y límites son ilustrativos. Diseño valida jerarquía, textos y continuidad. Implementación debe cotejar las rutas en src/app/routes.tsx, el acceso en src/tenancy/access.ts, el marco AuthLayout y las páginas de src/areas/public/auth/pages con la ficha de Identidad del back. No se cambian API, métodos de ingreso, permisos, política de aceptación ni mensajes de proveedores. A09 ilustra el cambio de sesión. B resuelve quién puede iniciarlo. A05 ilustra la respuesta al ingresar. B05 cubre la pérdida de disponibilidad ya dentro del perfil.
