@@ -47,7 +47,7 @@ Las carpetas que la feature no necesita no se crean (`audit/` tiene solo `api/` 
 - `src/areas/platform/tenants/` y `src/shared/platform/ReasonDialog.tsx` (E5): features separadas por recurso y confirmación compartida; `src/shared/hooks/useDialogFailure.ts`, `src/shared/ui/DetailGrid.tsx` y `src/tenancy/publicSite.ts` son las extracciones de T20d.
 
 ## Lo verifica
-- El arnés del cambio avisa al tocar una declaración de página con nombre terminado en Page en pages de áreas o módulos. Lo prueba scripts/reglas/cambio.test.mjs. Revisar también identidad por canal, revocación, diálogos, rutas distintas, contexto obsoleto, voz, navegación móvil y módulo apagado. El aviso no certifica la experiencia.
+- El arnés del cambio avisa al tocar una declaración de página con nombre terminado en Page en pages de áreas o módulos. Lo prueba `scripts/reglas/cambio.test.mjs` (arneses posteriores a E25). Revisar también identidad por canal, revocación, diálogos, rutas distintas, contexto obsoleto, voz, navegación móvil y módulo apagado. El aviso no certifica la experiencia.
 - `structure.test.ts` (E0): ninguna feature importa otra ni un área otra, y ningún módulo importa otro módulo ni un área (sus tests sí, para componerlos)
 
 ## Detalle

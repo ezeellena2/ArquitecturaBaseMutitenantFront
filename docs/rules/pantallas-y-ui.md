@@ -50,7 +50,7 @@
 ## Copiá de
 - el tablero correspondiente de [`docs/design/lienzo/`](../design/lienzo/README.md) (solo los tableros validados); para la convención de código, `src/areas/business/roles/pages/RolesPage.tsx` y `RoleEditorPage.tsx` (E4), `src/shared/ui/Page.tsx`, `Section.tsx`, `DetailGrid.tsx` (el detalle de Auditoría), `FilterBar.tsx`, `SegmentedControl.tsx`, `src/layouts/components/AdminPanel.tsx` (el segundo panel) y `docs/architecture/tema.md`
 ## Lo verifica
-- `sistema-visual.test.mjs` controla las referencias y estados de ambos recorridos V1E. Revisá la composición y el foco en el navegador con las cuatro marcas.
+- `sistema-visual.test.mjs` (V1E, después de E25) controla las referencias y estados de ambos recorridos V1E. Revisá la composición y el foco en el navegador con las cuatro marcas.
 - `theme-tokens.test.ts` (E0): los tokens; que las medidas estén en `rem`; y que todo color, también entre corchetes (`bg-[var(--…)]`, `bg-(--…)`), en un estilo en línea, en un atributo de SVG o en otra hoja de estilos, sea un token de tema.md, sin alias de shadcn, variables sueltas ni colores con nombre (`red`, `white`)
 - `DetailGrid.test.tsx` (E5, 291): la pieza única de etiqueta y valor (`1fr/2fr` en la compu, `2fr/3fr` en el teléfono y `flush`), con axe
 - `FilterBar.test.tsx` (E1), `SegmentedControl.test.tsx` (E1) y `AdminPanel.test.tsx` (E3): los filtros con «Limpiar», las dos vistas y el segundo panel
