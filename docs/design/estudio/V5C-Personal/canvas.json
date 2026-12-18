@@ -198,8 +198,8 @@
       "control": "Abrí Mi cuenta, la campana y los módulos habilitados. En escritorio el Asistente puede ocupar Inicio. En teléfono tiene sección propia.",
       "limite": "Persona",
       "revisiones": {
-        "V5C-C01": "f8ebf7558ca45fdf528d581cfe71f51634b59c363261405ba20767365fa1eba8",
-        "M-V5C-C01": "12ba33819a76e95e95fe73c407f95e6fa994329a9174ff65a359b4716a98493b"
+        "V5C-C01": "a15f25794ea805ecaeb4fd2843ba982d489cb853ece69563a2f44c95ca597277",
+        "M-V5C-C01": "e417a367de2b9104d6a4cc0e0ff6b1e10cd57968ef055080988f6f0f81435dc7"
       }
     },
     "V5C-C02": {
@@ -208,8 +208,8 @@
       "control": "Separá datos, métodos, chats y privacidad. Los cambios del perfil usan su propia confirmación. La exportación se presenta aparte como diseño previsto.",
       "limite": "Titular",
       "revisiones": {
-        "V5C-C02": "78c68b2cdcd7d3ba5315f61c4933a29eeffb6a97acf8944a62d97bb2e5eb2a60",
-        "M-V5C-C02": "b887119fc5b84d594a7316ad7cb7b7a8963d332c823fedf827ef486fe80783f9"
+        "V5C-C02": "191f7f41e0c04943f260f284556344c7544228d71567b3eb44f5cdb38ea314dd",
+        "M-V5C-C02": "e4b80c63838f64495cb63e8f7976188ce6d4889a5fe404ed0526c373c13ff2b2"
       }
     },
     "V5C-C03": {
@@ -218,8 +218,8 @@
       "control": "Elegí correo o WhatsApp. El número requiere un país habilitado. Enviar un código todavía no activa el nuevo método.",
       "limite": "Titular",
       "revisiones": {
-        "V5C-C03": "c3237fbeecca636dbbcf304b8053fbb5dbd6b86f01d766f527bcbfd6546b2b09",
-        "M-V5C-C03": "013433150a39f360287236af0fa785dea324b2971c7fe03526214f05ed37046c"
+        "V5C-C03": "9835109e16aca889995eacce7d76980c1c8a3902c6ea6a120960abe13ecddee4",
+        "M-V5C-C03": "027111b66dc720115f5270351238a3f8f044d92c9628e402b5a378dd6d0f78bb"
       }
     },
     "V5C-C04": {
@@ -228,8 +228,8 @@
       "control": "El código corresponde a este método pendiente. Revisá destino, espera y vencimiento. Cancelar no elimina un método pendiente.",
       "limite": "Titular",
       "revisiones": {
-        "V5C-C04": "d7ac905b6a4b544c533ac7216bdf053146d937aba3a373da49872b607df00f80",
-        "M-V5C-C04": "7d66fff46e906a8deb84ad3312d470dbef368e6f0ca5c02053b2e2beccd48f4a"
+        "V5C-C04": "d15c66d3336e0d64baf63b5555bb0bc13875b942e63d2f86f6394c19e1ff4523",
+        "M-V5C-C04": "ae6f0eb6039ad3c700b2462e77e5d463d329e6dd58b7043c0c4e19c9644f8c3b"
       }
     },
     "V5C-C05": {
@@ -238,8 +238,8 @@
       "control": "Diferenciá principal, pendiente, administrado y propio. Las acciones dependen de las capacidades devueltas para cada método.",
       "limite": "Titular",
       "revisiones": {
-        "V5C-C05": "d93db5fa4403a6689fdd1921e56adb1cc6322116a6185dee5cbd0739bee5ad23",
-        "M-V5C-C05": "aabf517c6bd9ce665bee24d1adcef7f4bf3d1dbac60044a44887e8e1c68d92ab"
+        "V5C-C05": "c622a48717a781738f90d400d0cb2c881751e3b6313053987613da6e3495771b",
+        "M-V5C-C05": "3dae2b18a416590fd395d1f802a9ae50da400953e15f95b0a74114a7fa682dee"
       }
     },
     "V5C-C06": {
@@ -248,8 +248,8 @@
       "control": "Revisá motivo, sesiones, fecha y membresías. La única persona con rol Dueño tiene que resolver la titularidad antes de pedir la baja.",
       "limite": "Titular",
       "revisiones": {
-        "V5C-C06": "f7a18fc37e2a79b6bd864ebef6f09b4926e57657c043f938b5ac33b470ef269b",
-        "M-V5C-C06": "fafed018be1acdbc846a627e6034332032e7815db117a4d2827d9ecaaa1c3ac7"
+        "V5C-C06": "ef3e71294b45c6b06b74d73dfdcd3a8629900bef78860b135e9ec7889a073c09",
+        "M-V5C-C06": "86580c36d61079b3e75ff7ec92658963fe2cc53f72c76df47d1892722a11ac1b"
       }
     },
     "V5C-C07": {
@@ -258,8 +258,8 @@
       "control": "Consultas personales, conversaciones y archivos del acceso actual. Un enlace a una organización requiere el cambio de perfil. Sin acciones de administración.",
       "limite": "Persona habilitada",
       "revisiones": {
-        "V5C-C07": "f81eee40e7f8534c0936bee0fec1c9376fca9d95e4ba4dca1ff256adec6461a7",
-        "M-V5C-C07": "59d0b74d57612c02bfa6f33916a285e279a88969f2bcac1769cb8a1724b42a62"
+        "V5C-C07": "dcbba371cd669981c0f0c0caa8c8081b63ec229b6b40750e8920cdbf7e58acfa",
+        "M-V5C-C07": "bdd3751aa8918e6c668beee76e014a8166085672cde4f3107a782cf972f124d7"
       }
     },
     "V5C-C08": {
@@ -268,8 +268,8 @@
       "control": "Compará el menú de la cuenta en escritorio con Más en celular. Revisá el perfil actual, la disponibilidad de cada organización y la salida.",
       "limite": "Persona",
       "revisiones": {
-        "V5C-C08": "00bb64d1d55eb8fd3070bdfbffc91eb839476d97aaa51c50055d8fa315f387cf",
-        "M-V5C-C08": "dad0ba6eb46a41fd22bc7a7e40a1df2c98aaa08623a5da0292fc4d8f80b0ca9d"
+        "V5C-C08": "edb0f209053ff242125027e652c4328233ec0ea789d571420a2bfac2b1482573",
+        "M-V5C-C08": "95b59ffb7057416f8ea47351600dff78e87697eff8ab969078ad8cd436750344"
       }
     },
     "V5C-C09": {
@@ -278,8 +278,8 @@
       "control": "Abrir el aviso reduce el contador y lleva a Mi cuenta. El pendiente desaparece al verificar un método propio. No se mezclan avisos de empresa.",
       "limite": "Persona",
       "revisiones": {
-        "V5C-C09": "40298d4decf8e2e41e8ddc87fd1f398805703037c8621f4a8c8358996900b2df",
-        "M-V5C-C09": "6e6fb96b318abd93a7d9910e6fc9ba7aa236e42620ed94897d83d1cd24009a99"
+        "V5C-C09": "49794008c635489a1b360c5fcbd50606268db687fa2079ed731e16902ad38b72",
+        "M-V5C-C09": "b234f3f8e13eb76ce7df70c0e422ffac8434cbfd7e2ce304d0b16956610bc52d"
       }
     }
   }
