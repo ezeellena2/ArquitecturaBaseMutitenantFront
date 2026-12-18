@@ -46,3 +46,23 @@ targetRules = ["generic-api-key"]
 condition = "AND"
 paths = ['''^(?:b/)?docs/design/capturas/etapa-8/informe\.md$''']
 regexes = ['''^9BB3828BCB0EBE4E3217B8B70E3E153BD618E857CBB4223234C5C70967FC4078$''']
+
+[[allowlists]]
+description = "Huellas SHA-256 de V2G-Tokens y M-V2G-Tokens calculadas por scripts/estudio-diseno/catalogo.mjs"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^(?:b/)?docs/design/estudio/V2G-Asistente/canvas\.json$''']
+regexes = [
+  '''^b1166cd32249b9b354cd89215ae8f05cd3314b21e09e0e8747d256d04ea20ff0$''',
+  '''^9c8e15c34d6b0e8f2da4e95fa72975eef0dc6b8d1e3f4a9d2db09eda749c2649$''',
+]
+
+[[allowlists]]
+description = "Huellas SHA-256 de V2G-Consumo y M-V2G-Consumo calculadas por scripts/estudio-diseno/catalogo.mjs"
+targetRules = ["sumologic-access-token"]
+condition = "AND"
+paths = ['''^(?:b/)?docs/design/estudio/V2G-Asistente/canvas\.json$''']
+regexes = [
+  '''^01664cf23b07f85bceb324ef5e16a4ecc40c0f7c1f45dd256b8d24a90ead89aa$''',
+  '''^26744304a6cb0c491063359c97bb2623d52561b676d6ab0973a07eb02222bc4d$''',
+]
