@@ -1,0 +1,1772 @@
+{
+  "id": "v6a-escritorio",
+  "titulo": "V6A · Segunda parte de la base · Escritorio",
+  "orden": 930,
+  "resumen": "Diseño aprobado el 18/12/2026. 20 tareas, una comparación y 147 situaciones. Datos de ejemplo, sin autenticación ni envíos.",
+  "pasos": [
+    {
+      "tablero": "V6A-A01",
+      "tweaks": {
+        "estado": "Editar el rol Recursos humanos"
+      },
+      "actor": "Organización · roles",
+      "titulo": "A01 · Editar el rol Recursos humanos",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Elegí alcance antes de permisos. Compará una inclusión doble con un permiso que no podés otorgar. Compará «Editar el rol Recursos humanos» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6A-A01",
+      "tweaks": {
+        "estado": "Lo incluido: su motivo"
+      },
+      "actor": "Organización · roles",
+      "titulo": "A01 · Lo incluido: su motivo",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Elegí alcance antes de permisos. Compará una inclusión doble con un permiso que no podés otorgar. Compará «Lo incluido: su motivo» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6A-A01",
+      "tweaks": {
+        "estado": "Lo incluyen dos"
+      },
+      "actor": "Organización · roles",
+      "titulo": "A01 · Lo incluyen dos",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Elegí alcance antes de permisos. Compará una inclusión doble con un permiso que no podés otorgar. Compará «Lo incluyen dos» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6A-A01",
+      "tweaks": {
+        "estado": "Qué permite un área"
+      },
+      "actor": "Organización · roles",
+      "titulo": "A01 · Qué permite un área",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Elegí alcance antes de permisos. Compará una inclusión doble con un permiso que no podés otorgar. Compará «Qué permite un área» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6A-A01",
+      "tweaks": {
+        "estado": "Crear un rol"
+      },
+      "actor": "Organización · roles",
+      "titulo": "A01 · Crear un rol",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Elegí alcance antes de permisos. Compará una inclusión doble con un permiso que no podés otorgar. Compará «Crear un rol» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6A-A01",
+      "tweaks": {
+        "estado": "Ver el rol Dueño"
+      },
+      "actor": "Organización · roles",
+      "titulo": "A01 · Ver el rol Dueño",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Elegí alcance antes de permisos. Compará una inclusión doble con un permiso que no podés otorgar. Compará «Ver el rol Dueño» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6A-A01",
+      "tweaks": {
+        "estado": "Ver el rol Dueño: un área abierta"
+      },
+      "actor": "Organización · roles",
+      "titulo": "A01 · Ver el rol Dueño: un área abierta",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Elegí alcance antes de permisos. Compará una inclusión doble con un permiso que no podés otorgar. Compará «Ver el rol Dueño: un área abierta» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6A-A01",
+      "tweaks": {
+        "estado": "Lo que no podés dar"
+      },
+      "actor": "Organización · roles",
+      "titulo": "A01 · Lo que no podés dar",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Elegí alcance antes de permisos. Compará una inclusión doble con un permiso que no podés otorgar. Compará «Lo que no podés dar» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6A-A01",
+      "tweaks": {
+        "estado": "Lo que no podés dar: un área"
+      },
+      "actor": "Organización · roles",
+      "titulo": "A01 · Lo que no podés dar: un área",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Elegí alcance antes de permisos. Compará una inclusión doble con un permiso que no podés otorgar. Compará «Lo que no podés dar: un área» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6A-A01",
+      "tweaks": {
+        "estado": "Un rol de una empresa"
+      },
+      "actor": "Organización · roles",
+      "titulo": "A01 · Un rol de una empresa",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Elegí alcance antes de permisos. Compará una inclusión doble con un permiso que no podés otorgar. Compará «Un rol de una empresa» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6A-A01",
+      "tweaks": {
+        "estado": "Actualizar el rol"
+      },
+      "actor": "Organización · roles",
+      "titulo": "A01 · Actualizar el rol",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Elegí alcance antes de permisos. Compará una inclusión doble con un permiso que no podés otorgar. Compará «Actualizar el rol» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6A-A01",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · roles",
+      "titulo": "A01 · Cambios simultáneos",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Elegí alcance antes de permisos. Compará una inclusión doble con un permiso que no podés otorgar. Compará «Cambios simultáneos» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6A-A02",
+      "tweaks": {
+        "estado": "Lista"
+      },
+      "actor": "Organización · invitaciones",
+      "titulo": "A02 · Lista",
+      "texto": "Usuarios · /org/usuarios",
+      "resultado": "Revisá si salió la invitación antes de reenviar. El estado de entrega no acredita la incorporación. Compará «Lista» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/usuarios"
+    },
+    {
+      "tablero": "V6A-A02",
+      "tweaks": {
+        "estado": "Entrega: por qué"
+      },
+      "actor": "Organización · invitaciones",
+      "titulo": "A02 · Entrega: por qué",
+      "texto": "Usuarios · /org/usuarios",
+      "resultado": "Revisá si salió la invitación antes de reenviar. El estado de entrega no acredita la incorporación. Compará «Entrega: por qué» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/usuarios"
+    },
+    {
+      "tablero": "V6A-A02",
+      "tweaks": {
+        "estado": "Reenviar una invitación sin confirmar"
+      },
+      "actor": "Organización · invitaciones",
+      "titulo": "A02 · Reenviar una invitación sin confirmar",
+      "texto": "Usuarios · /org/usuarios",
+      "resultado": "Revisá si salió la invitación antes de reenviar. El estado de entrega no acredita la incorporación. Compará «Reenviar una invitación sin confirmar» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/usuarios"
+    },
+    {
+      "tablero": "V6A-A02",
+      "tweaks": {
+        "estado": "Invitar usuario: lo que no podés dar"
+      },
+      "actor": "Organización · invitaciones",
+      "titulo": "A02 · Invitar usuario: lo que no podés dar",
+      "texto": "Usuarios · /org/usuarios",
+      "resultado": "Revisá si salió la invitación antes de reenviar. El estado de entrega no acredita la incorporación. Compará «Invitar usuario: lo que no podés dar» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/usuarios"
+    },
+    {
+      "tablero": "V6A-A02",
+      "tweaks": {
+        "estado": "Invitación reenviada"
+      },
+      "actor": "Organización · invitaciones",
+      "titulo": "A02 · Invitación reenviada",
+      "texto": "Usuarios · /org/usuarios",
+      "resultado": "Revisá si salió la invitación antes de reenviar. El estado de entrega no acredita la incorporación. Compará «Invitación reenviada» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/usuarios"
+    },
+    {
+      "tablero": "V6A-A02",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Organización · invitaciones",
+      "titulo": "A02 · Sin coincidencias",
+      "texto": "Usuarios · /org/usuarios",
+      "resultado": "Revisá si salió la invitación antes de reenviar. El estado de entrega no acredita la incorporación. Compará «Sin coincidencias» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/usuarios"
+    },
+    {
+      "tablero": "V6A-A03",
+      "tweaks": {
+        "estado": "Invitación: pendiente"
+      },
+      "actor": "Organización · usuarios",
+      "titulo": "A03 · Invitación: pendiente",
+      "texto": "Ficha del usuario · /org/usuarios/:id",
+      "resultado": "Separá pendiente, enviada, incierta y fallida. Revisá el canal antes de volver a invitar. Compará «Invitación: pendiente» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/usuarios/:id"
+    },
+    {
+      "tablero": "V6A-A03",
+      "tweaks": {
+        "estado": "Invitación: enviada"
+      },
+      "actor": "Organización · usuarios",
+      "titulo": "A03 · Invitación: enviada",
+      "texto": "Ficha del usuario · /org/usuarios/:id",
+      "resultado": "Separá pendiente, enviada, incierta y fallida. Revisá el canal antes de volver a invitar. Compará «Invitación: enviada» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/usuarios/:id"
+    },
+    {
+      "tablero": "V6A-A03",
+      "tweaks": {
+        "estado": "Invitación: sin confirmar"
+      },
+      "actor": "Organización · usuarios",
+      "titulo": "A03 · Invitación: sin confirmar",
+      "texto": "Ficha del usuario · /org/usuarios/:id",
+      "resultado": "Separá pendiente, enviada, incierta y fallida. Revisá el canal antes de volver a invitar. Compará «Invitación: sin confirmar» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/usuarios/:id"
+    },
+    {
+      "tablero": "V6A-A03",
+      "tweaks": {
+        "estado": "Reenviar una invitación sin confirmar"
+      },
+      "actor": "Organización · usuarios",
+      "titulo": "A03 · Reenviar una invitación sin confirmar",
+      "texto": "Ficha del usuario · /org/usuarios/:id",
+      "resultado": "Separá pendiente, enviada, incierta y fallida. Revisá el canal antes de volver a invitar. Compará «Reenviar una invitación sin confirmar» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/usuarios/:id"
+    },
+    {
+      "tablero": "V6A-A03",
+      "tweaks": {
+        "estado": "Invitación: no se pudo enviar"
+      },
+      "actor": "Organización · usuarios",
+      "titulo": "A03 · Invitación: no se pudo enviar",
+      "texto": "Ficha del usuario · /org/usuarios/:id",
+      "resultado": "Separá pendiente, enviada, incierta y fallida. Revisá el canal antes de volver a invitar. Compará «Invitación: no se pudo enviar» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/usuarios/:id"
+    },
+    {
+      "tablero": "V6A-A03",
+      "tweaks": {
+        "estado": "Invitación por teléfono: sin confirmar"
+      },
+      "actor": "Organización · usuarios",
+      "titulo": "A03 · Invitación por teléfono: sin confirmar",
+      "texto": "Ficha del usuario · /org/usuarios/:id",
+      "resultado": "Separá pendiente, enviada, incierta y fallida. Revisá el canal antes de volver a invitar. Compará «Invitación por teléfono: sin confirmar» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/usuarios/:id"
+    },
+    {
+      "tablero": "V6A-A03",
+      "tweaks": {
+        "estado": "Roles: lo que no podés dar"
+      },
+      "actor": "Organización · usuarios",
+      "titulo": "A03 · Roles: lo que no podés dar",
+      "texto": "Ficha del usuario · /org/usuarios/:id",
+      "resultado": "Separá pendiente, enviada, incierta y fallida. Revisá el canal antes de volver a invitar. Compará «Roles: lo que no podés dar» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/usuarios/:id"
+    },
+    {
+      "tablero": "V6A-A03",
+      "tweaks": {
+        "estado": "Invitación reenviada"
+      },
+      "actor": "Organización · usuarios",
+      "titulo": "A03 · Invitación reenviada",
+      "texto": "Ficha del usuario · /org/usuarios/:id",
+      "resultado": "Separá pendiente, enviada, incierta y fallida. Revisá el canal antes de volver a invitar. Compará «Invitación reenviada» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/usuarios/:id"
+    },
+    {
+      "tablero": "V6A-A04",
+      "tweaks": {
+        "estado": "Miembros"
+      },
+      "actor": "Empresa · administración de miembros",
+      "titulo": "A04 · Miembros",
+      "texto": "Miembros de empresa · /org/empresas/:id",
+      "resultado": "Los roles de Delta S.A. no confieren permisos en otra empresa. Compará «Miembros» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/empresas/:id"
+    },
+    {
+      "tablero": "V6A-A04",
+      "tweaks": {
+        "estado": "Entrega: por qué"
+      },
+      "actor": "Empresa · administración de miembros",
+      "titulo": "A04 · Entrega: por qué",
+      "texto": "Miembros de empresa · /org/empresas/:id",
+      "resultado": "Los roles de Delta S.A. no confieren permisos en otra empresa. Compará «Entrega: por qué» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/empresas/:id"
+    },
+    {
+      "tablero": "V6A-A04",
+      "tweaks": {
+        "estado": "Reenviar una invitación sin confirmar"
+      },
+      "actor": "Empresa · administración de miembros",
+      "titulo": "A04 · Reenviar una invitación sin confirmar",
+      "texto": "Miembros de empresa · /org/empresas/:id",
+      "resultado": "Los roles de Delta S.A. no confieren permisos en otra empresa. Compará «Reenviar una invitación sin confirmar» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/empresas/:id"
+    },
+    {
+      "tablero": "V6A-A04",
+      "tweaks": {
+        "estado": "Agregar miembro: lo que no podés dar"
+      },
+      "actor": "Empresa · administración de miembros",
+      "titulo": "A04 · Agregar miembro: lo que no podés dar",
+      "texto": "Miembros de empresa · /org/empresas/:id",
+      "resultado": "Los roles de Delta S.A. no confieren permisos en otra empresa. Compará «Agregar miembro: lo que no podés dar» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/empresas/:id"
+    },
+    {
+      "tablero": "V6A-A04",
+      "tweaks": {
+        "estado": "Invitación reenviada"
+      },
+      "actor": "Empresa · administración de miembros",
+      "titulo": "A04 · Invitación reenviada",
+      "texto": "Miembros de empresa · /org/empresas/:id",
+      "resultado": "Los roles de Delta S.A. no confieren permisos en otra empresa. Compará «Invitación reenviada» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/empresas/:id"
+    },
+    {
+      "tablero": "V6A-A04",
+      "tweaks": {
+        "estado": "Roles de un miembro · no otorgables"
+      },
+      "actor": "Empresa · administración de miembros",
+      "titulo": "A04 · Roles de un miembro · no otorgables",
+      "texto": "Miembros de empresa · /org/empresas/:id",
+      "resultado": "Los roles de Delta S.A. no confieren permisos en otra empresa. Compará «Roles de un miembro · no otorgables» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/empresas/:id"
+    },
+    {
+      "tablero": "V6A-A05",
+      "tweaks": {
+        "estado": "Lista"
+      },
+      "actor": "Plataforma · invitaciones",
+      "titulo": "A05 · Lista",
+      "texto": "Cuentas y operadores · /plataforma/cuentas",
+      "resultado": "Invitá a un operador exclusivo con permisos individuales. Conservá el límite de quien invita. Compará «Lista» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/plataforma/cuentas"
+    },
+    {
+      "tablero": "V6A-A05",
+      "tweaks": {
+        "estado": "Entrega: por qué"
+      },
+      "actor": "Plataforma · invitaciones",
+      "titulo": "A05 · Entrega: por qué",
+      "texto": "Cuentas y operadores · /plataforma/cuentas",
+      "resultado": "Invitá a un operador exclusivo con permisos individuales. Conservá el límite de quien invita. Compará «Entrega: por qué» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/plataforma/cuentas"
+    },
+    {
+      "tablero": "V6A-A05",
+      "tweaks": {
+        "estado": "Reenviar una invitación sin confirmar"
+      },
+      "actor": "Plataforma · invitaciones",
+      "titulo": "A05 · Reenviar una invitación sin confirmar",
+      "texto": "Cuentas y operadores · /plataforma/cuentas",
+      "resultado": "Invitá a un operador exclusivo con permisos individuales. Conservá el límite de quien invita. Compará «Reenviar una invitación sin confirmar» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/plataforma/cuentas"
+    },
+    {
+      "tablero": "V6A-A05",
+      "tweaks": {
+        "estado": "Invitar operador"
+      },
+      "actor": "Plataforma · invitaciones",
+      "titulo": "A05 · Invitar operador",
+      "texto": "Cuentas y operadores · /plataforma/cuentas",
+      "resultado": "Invitá a un operador exclusivo con permisos individuales. Conservá el límite de quien invita. Compará «Invitar operador» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/plataforma/cuentas"
+    },
+    {
+      "tablero": "V6A-A05",
+      "tweaks": {
+        "estado": "Invitar operador: lo incluido"
+      },
+      "actor": "Plataforma · invitaciones",
+      "titulo": "A05 · Invitar operador: lo incluido",
+      "texto": "Cuentas y operadores · /plataforma/cuentas",
+      "resultado": "Invitá a un operador exclusivo con permisos individuales. Conservá el límite de quien invita. Compará «Invitar operador: lo incluido» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/plataforma/cuentas"
+    },
+    {
+      "tablero": "V6A-A05",
+      "tweaks": {
+        "estado": "Invitar operador: lo que no podés dar"
+      },
+      "actor": "Plataforma · invitaciones",
+      "titulo": "A05 · Invitar operador: lo que no podés dar",
+      "texto": "Cuentas y operadores · /plataforma/cuentas",
+      "resultado": "Invitá a un operador exclusivo con permisos individuales. Conservá el límite de quien invita. Compará «Invitar operador: lo que no podés dar» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/plataforma/cuentas"
+    },
+    {
+      "tablero": "V6A-A05",
+      "tweaks": {
+        "estado": "Invitación reenviada"
+      },
+      "actor": "Plataforma · invitaciones",
+      "titulo": "A05 · Invitación reenviada",
+      "texto": "Cuentas y operadores · /plataforma/cuentas",
+      "resultado": "Invitá a un operador exclusivo con permisos individuales. Conservá el límite de quien invita. Compará «Invitación reenviada» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/plataforma/cuentas"
+    },
+    {
+      "tablero": "V6A-A06",
+      "tweaks": {
+        "estado": "Operador: sus permisos"
+      },
+      "actor": "Plataforma · administración de cuentas",
+      "titulo": "A06 · Operador: sus permisos",
+      "texto": "Permisos del operador · Plataforma / Permisos del operador",
+      "resultado": "Contrastá lo incluido con lo no otorgable y la entrega de la invitación. No asignes roles. Compará «Operador: sus permisos» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Permisos del operador"
+    },
+    {
+      "tablero": "V6A-A06",
+      "tweaks": {
+        "estado": "Cambiar permisos"
+      },
+      "actor": "Plataforma · administración de cuentas",
+      "titulo": "A06 · Cambiar permisos",
+      "texto": "Permisos del operador · Plataforma / Permisos del operador",
+      "resultado": "Contrastá lo incluido con lo no otorgable y la entrega de la invitación. No asignes roles. Compará «Cambiar permisos» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Permisos del operador"
+    },
+    {
+      "tablero": "V6A-A06",
+      "tweaks": {
+        "estado": "Cambiar permisos: lo incluido"
+      },
+      "actor": "Plataforma · administración de cuentas",
+      "titulo": "A06 · Cambiar permisos: lo incluido",
+      "texto": "Permisos del operador · Plataforma / Permisos del operador",
+      "resultado": "Contrastá lo incluido con lo no otorgable y la entrega de la invitación. No asignes roles. Compará «Cambiar permisos: lo incluido» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Permisos del operador"
+    },
+    {
+      "tablero": "V6A-A06",
+      "tweaks": {
+        "estado": "Cambiar permisos: lo que no podés dar"
+      },
+      "actor": "Plataforma · administración de cuentas",
+      "titulo": "A06 · Cambiar permisos: lo que no podés dar",
+      "texto": "Permisos del operador · Plataforma / Permisos del operador",
+      "resultado": "Contrastá lo incluido con lo no otorgable y la entrega de la invitación. No asignes roles. Compará «Cambiar permisos: lo que no podés dar» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Permisos del operador"
+    },
+    {
+      "tablero": "V6A-A06",
+      "tweaks": {
+        "estado": "Invitación: pendiente"
+      },
+      "actor": "Plataforma · administración de cuentas",
+      "titulo": "A06 · Invitación: pendiente",
+      "texto": "Permisos del operador · Plataforma / Permisos del operador",
+      "resultado": "Contrastá lo incluido con lo no otorgable y la entrega de la invitación. No asignes roles. Compará «Invitación: pendiente» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Permisos del operador"
+    },
+    {
+      "tablero": "V6A-A06",
+      "tweaks": {
+        "estado": "Invitación: enviada"
+      },
+      "actor": "Plataforma · administración de cuentas",
+      "titulo": "A06 · Invitación: enviada",
+      "texto": "Permisos del operador · Plataforma / Permisos del operador",
+      "resultado": "Contrastá lo incluido con lo no otorgable y la entrega de la invitación. No asignes roles. Compará «Invitación: enviada» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Permisos del operador"
+    },
+    {
+      "tablero": "V6A-A06",
+      "tweaks": {
+        "estado": "Invitación: sin confirmar"
+      },
+      "actor": "Plataforma · administración de cuentas",
+      "titulo": "A06 · Invitación: sin confirmar",
+      "texto": "Permisos del operador · Plataforma / Permisos del operador",
+      "resultado": "Contrastá lo incluido con lo no otorgable y la entrega de la invitación. No asignes roles. Compará «Invitación: sin confirmar» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Permisos del operador"
+    },
+    {
+      "tablero": "V6A-A06",
+      "tweaks": {
+        "estado": "Reenviar una invitación sin confirmar"
+      },
+      "actor": "Plataforma · administración de cuentas",
+      "titulo": "A06 · Reenviar una invitación sin confirmar",
+      "texto": "Permisos del operador · Plataforma / Permisos del operador",
+      "resultado": "Contrastá lo incluido con lo no otorgable y la entrega de la invitación. No asignes roles. Compará «Reenviar una invitación sin confirmar» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Permisos del operador"
+    },
+    {
+      "tablero": "V6A-A06",
+      "tweaks": {
+        "estado": "Invitación: no se pudo enviar"
+      },
+      "actor": "Plataforma · administración de cuentas",
+      "titulo": "A06 · Invitación: no se pudo enviar",
+      "texto": "Permisos del operador · Plataforma / Permisos del operador",
+      "resultado": "Contrastá lo incluido con lo no otorgable y la entrega de la invitación. No asignes roles. Compará «Invitación: no se pudo enviar» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Permisos del operador"
+    },
+    {
+      "tablero": "V6A-A06",
+      "tweaks": {
+        "estado": "Invitación reenviada"
+      },
+      "actor": "Plataforma · administración de cuentas",
+      "titulo": "A06 · Invitación reenviada",
+      "texto": "Permisos del operador · Plataforma / Permisos del operador",
+      "resultado": "Contrastá lo incluido con lo no otorgable y la entrega de la invitación. No asignes roles. Compará «Invitación reenviada» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Permisos del operador"
+    },
+    {
+      "tablero": "V6A-A07",
+      "tweaks": {
+        "estado": "Auditoría de seguridad"
+      },
+      "actor": "Plataforma · consulta autorizada",
+      "titulo": "A07 · Auditoría de seguridad",
+      "texto": "Auditoría de seguridad · /plataforma/auditoria",
+      "resultado": "El plazo de los ingresos exceptúa el último de cada cuenta. No muestres IP en los ingresos. Compará «Auditoría de seguridad» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/plataforma/auditoria"
+    },
+    {
+      "tablero": "V6A-A07",
+      "tweaks": {
+        "estado": "Plazo de los ingresos"
+      },
+      "actor": "Plataforma · consulta autorizada",
+      "titulo": "A07 · Plazo de los ingresos",
+      "texto": "Auditoría de seguridad · /plataforma/auditoria",
+      "resultado": "El plazo de los ingresos exceptúa el último de cada cuenta. No muestres IP en los ingresos. Compará «Plazo de los ingresos» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/plataforma/auditoria"
+    },
+    {
+      "tablero": "V6A-A07",
+      "tweaks": {
+        "estado": "Ordenar eventos"
+      },
+      "actor": "Plataforma · consulta autorizada",
+      "titulo": "A07 · Ordenar eventos",
+      "texto": "Auditoría de seguridad · /plataforma/auditoria",
+      "resultado": "El plazo de los ingresos exceptúa el último de cada cuenta. No muestres IP en los ingresos. Compará «Ordenar eventos» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/plataforma/auditoria"
+    },
+    {
+      "tablero": "V6A-A08",
+      "tweaks": {
+        "estado": "Sin confirmar"
+      },
+      "actor": "Organización · atención de WhatsApp",
+      "titulo": "A08 · Sin confirmar",
+      "texto": "Chats de clientes · Organización / Chats de clientes",
+      "resultado": "Revisá la entrega incierta antes de registrar la revisión. No dupliques el envío. Compará «Sin confirmar» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Chats de clientes"
+    },
+    {
+      "tablero": "V6A-A08",
+      "tweaks": {
+        "estado": "Sin confirmar: por qué"
+      },
+      "actor": "Organización · atención de WhatsApp",
+      "titulo": "A08 · Sin confirmar: por qué",
+      "texto": "Chats de clientes · Organización / Chats de clientes",
+      "resultado": "Revisá la entrega incierta antes de registrar la revisión. No dupliques el envío. Compará «Sin confirmar: por qué» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Chats de clientes"
+    },
+    {
+      "tablero": "V6A-A08",
+      "tweaks": {
+        "estado": "Revisado"
+      },
+      "actor": "Organización · atención de WhatsApp",
+      "titulo": "A08 · Revisado",
+      "texto": "Chats de clientes · Organización / Chats de clientes",
+      "resultado": "Revisá la entrega incierta antes de registrar la revisión. No dupliques el envío. Compará «Revisado» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Chats de clientes"
+    },
+    {
+      "tablero": "V6A-A08",
+      "tweaks": {
+        "estado": "No permitido"
+      },
+      "actor": "Organización · atención de WhatsApp",
+      "titulo": "A08 · No permitido",
+      "texto": "Chats de clientes · Organización / Chats de clientes",
+      "resultado": "Revisá la entrega incierta antes de registrar la revisión. No dupliques el envío. Compará «No permitido» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Chats de clientes"
+    },
+    {
+      "tablero": "V6A-A08",
+      "tweaks": {
+        "estado": "Ventana vencida"
+      },
+      "actor": "Organización · atención de WhatsApp",
+      "titulo": "A08 · Ventana vencida",
+      "texto": "Chats de clientes · Organización / Chats de clientes",
+      "resultado": "Revisá la entrega incierta antes de registrar la revisión. No dupliques el envío. Compará «Ventana vencida» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Chats de clientes"
+    },
+    {
+      "tablero": "V6A-A08",
+      "tweaks": {
+        "estado": "Sin entrega"
+      },
+      "actor": "Organización · atención de WhatsApp",
+      "titulo": "A08 · Sin entrega",
+      "texto": "Chats de clientes · Organización / Chats de clientes",
+      "resultado": "Revisá la entrega incierta antes de registrar la revisión. No dupliques el envío. Compará «Sin entrega» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Chats de clientes"
+    },
+    {
+      "tablero": "V6A-A08",
+      "tweaks": {
+        "estado": "Demasiados envíos"
+      },
+      "actor": "Organización · atención de WhatsApp",
+      "titulo": "A08 · Demasiados envíos",
+      "texto": "Chats de clientes · Organización / Chats de clientes",
+      "resultado": "Revisá la entrega incierta antes de registrar la revisión. No dupliques el envío. Compará «Demasiados envíos» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Chats de clientes"
+    },
+    {
+      "tablero": "V6A-A08",
+      "tweaks": {
+        "estado": "Reconexión necesaria"
+      },
+      "actor": "Organización · atención de WhatsApp",
+      "titulo": "A08 · Reconexión necesaria",
+      "texto": "Chats de clientes · Organización / Chats de clientes",
+      "resultado": "Revisá la entrega incierta antes de registrar la revisión. No dupliques el envío. Compará «Reconexión necesaria» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Chats de clientes"
+    },
+    {
+      "tablero": "V6A-A08",
+      "tweaks": {
+        "estado": "Falta permiso"
+      },
+      "actor": "Organización · atención de WhatsApp",
+      "titulo": "A08 · Falta permiso",
+      "texto": "Chats de clientes · Organización / Chats de clientes",
+      "resultado": "Revisá la entrega incierta antes de registrar la revisión. No dupliques el envío. Compará «Falta permiso» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Chats de clientes"
+    },
+    {
+      "tablero": "V6A-A08",
+      "tweaks": {
+        "estado": "Proveedor sin respuesta"
+      },
+      "actor": "Organización · atención de WhatsApp",
+      "titulo": "A08 · Proveedor sin respuesta",
+      "texto": "Chats de clientes · Organización / Chats de clientes",
+      "resultado": "Revisá la entrega incierta antes de registrar la revisión. No dupliques el envío. Compará «Proveedor sin respuesta» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Chats de clientes"
+    },
+    {
+      "tablero": "V6A-A08",
+      "tweaks": {
+        "estado": "Mensaje rechazado"
+      },
+      "actor": "Organización · atención de WhatsApp",
+      "titulo": "A08 · Mensaje rechazado",
+      "texto": "Chats de clientes · Organización / Chats de clientes",
+      "resultado": "Revisá la entrega incierta antes de registrar la revisión. No dupliques el envío. Compará «Mensaje rechazado» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Chats de clientes"
+    },
+    {
+      "tablero": "V6A-A09",
+      "tweaks": {
+        "estado": "Sin confirmar"
+      },
+      "actor": "Plataforma · atención de consultas",
+      "titulo": "A09 · Sin confirmar",
+      "texto": "Consultas de Plataforma · Plataforma / Consultas de Plataforma",
+      "resultado": "Conservá el número de Plataforma y el contexto de la consulta. No abras chats privados de la organización. Compará «Sin confirmar» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Consultas de Plataforma"
+    },
+    {
+      "tablero": "V6A-A09",
+      "tweaks": {
+        "estado": "Sin confirmar: por qué"
+      },
+      "actor": "Plataforma · atención de consultas",
+      "titulo": "A09 · Sin confirmar: por qué",
+      "texto": "Consultas de Plataforma · Plataforma / Consultas de Plataforma",
+      "resultado": "Conservá el número de Plataforma y el contexto de la consulta. No abras chats privados de la organización. Compará «Sin confirmar: por qué» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Consultas de Plataforma"
+    },
+    {
+      "tablero": "V6A-A09",
+      "tweaks": {
+        "estado": "Revisado"
+      },
+      "actor": "Plataforma · atención de consultas",
+      "titulo": "A09 · Revisado",
+      "texto": "Consultas de Plataforma · Plataforma / Consultas de Plataforma",
+      "resultado": "Conservá el número de Plataforma y el contexto de la consulta. No abras chats privados de la organización. Compará «Revisado» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Consultas de Plataforma"
+    },
+    {
+      "tablero": "V6A-A09",
+      "tweaks": {
+        "estado": "No permitido"
+      },
+      "actor": "Plataforma · atención de consultas",
+      "titulo": "A09 · No permitido",
+      "texto": "Consultas de Plataforma · Plataforma / Consultas de Plataforma",
+      "resultado": "Conservá el número de Plataforma y el contexto de la consulta. No abras chats privados de la organización. Compará «No permitido» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Consultas de Plataforma"
+    },
+    {
+      "tablero": "V6A-A09",
+      "tweaks": {
+        "estado": "Ventana vencida"
+      },
+      "actor": "Plataforma · atención de consultas",
+      "titulo": "A09 · Ventana vencida",
+      "texto": "Consultas de Plataforma · Plataforma / Consultas de Plataforma",
+      "resultado": "Conservá el número de Plataforma y el contexto de la consulta. No abras chats privados de la organización. Compará «Ventana vencida» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Consultas de Plataforma"
+    },
+    {
+      "tablero": "V6A-A09",
+      "tweaks": {
+        "estado": "Sin entrega"
+      },
+      "actor": "Plataforma · atención de consultas",
+      "titulo": "A09 · Sin entrega",
+      "texto": "Consultas de Plataforma · Plataforma / Consultas de Plataforma",
+      "resultado": "Conservá el número de Plataforma y el contexto de la consulta. No abras chats privados de la organización. Compará «Sin entrega» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Consultas de Plataforma"
+    },
+    {
+      "tablero": "V6A-A09",
+      "tweaks": {
+        "estado": "Demasiados envíos"
+      },
+      "actor": "Plataforma · atención de consultas",
+      "titulo": "A09 · Demasiados envíos",
+      "texto": "Consultas de Plataforma · Plataforma / Consultas de Plataforma",
+      "resultado": "Conservá el número de Plataforma y el contexto de la consulta. No abras chats privados de la organización. Compará «Demasiados envíos» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Consultas de Plataforma"
+    },
+    {
+      "tablero": "V6A-A09",
+      "tweaks": {
+        "estado": "Reconexión necesaria"
+      },
+      "actor": "Plataforma · atención de consultas",
+      "titulo": "A09 · Reconexión necesaria",
+      "texto": "Consultas de Plataforma · Plataforma / Consultas de Plataforma",
+      "resultado": "Conservá el número de Plataforma y el contexto de la consulta. No abras chats privados de la organización. Compará «Reconexión necesaria» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Consultas de Plataforma"
+    },
+    {
+      "tablero": "V6A-A09",
+      "tweaks": {
+        "estado": "Falta permiso"
+      },
+      "actor": "Plataforma · atención de consultas",
+      "titulo": "A09 · Falta permiso",
+      "texto": "Consultas de Plataforma · Plataforma / Consultas de Plataforma",
+      "resultado": "Conservá el número de Plataforma y el contexto de la consulta. No abras chats privados de la organización. Compará «Falta permiso» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Consultas de Plataforma"
+    },
+    {
+      "tablero": "V6A-A09",
+      "tweaks": {
+        "estado": "Proveedor sin respuesta"
+      },
+      "actor": "Plataforma · atención de consultas",
+      "titulo": "A09 · Proveedor sin respuesta",
+      "texto": "Consultas de Plataforma · Plataforma / Consultas de Plataforma",
+      "resultado": "Conservá el número de Plataforma y el contexto de la consulta. No abras chats privados de la organización. Compará «Proveedor sin respuesta» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Consultas de Plataforma"
+    },
+    {
+      "tablero": "V6A-A09",
+      "tweaks": {
+        "estado": "Mensaje rechazado"
+      },
+      "actor": "Plataforma · atención de consultas",
+      "titulo": "A09 · Mensaje rechazado",
+      "texto": "Consultas de Plataforma · Plataforma / Consultas de Plataforma",
+      "resultado": "Conservá el número de Plataforma y el contexto de la consulta. No abras chats privados de la organización. Compará «Mensaje rechazado» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Consultas de Plataforma"
+    },
+    {
+      "tablero": "V6A-A10",
+      "tweaks": {
+        "estado": "Resultados"
+      },
+      "actor": "Organización · difusión autorizada",
+      "titulo": "A10 · Resultados",
+      "texto": "Resultados de difusión · Organización / Resultados de difusión",
+      "resultado": "Contrastá 124 destinatarios con las seis filas de ejemplo. Un envío incierto no se convierte en entregado. Compará «Resultados» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Resultados de difusión"
+    },
+    {
+      "tablero": "V6A-A10",
+      "tweaks": {
+        "estado": "Sin confirmar: por qué"
+      },
+      "actor": "Organización · difusión autorizada",
+      "titulo": "A10 · Sin confirmar: por qué",
+      "texto": "Resultados de difusión · Organización / Resultados de difusión",
+      "resultado": "Contrastá 124 destinatarios con las seis filas de ejemplo. Un envío incierto no se convierte en entregado. Compará «Sin confirmar: por qué» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Resultados de difusión"
+    },
+    {
+      "tablero": "V6A-A10",
+      "tweaks": {
+        "estado": "Revisión del destinatario"
+      },
+      "actor": "Organización · difusión autorizada",
+      "titulo": "A10 · Revisión del destinatario",
+      "texto": "Resultados de difusión · Organización / Resultados de difusión",
+      "resultado": "Contrastá 124 destinatarios con las seis filas de ejemplo. Un envío incierto no se convierte en entregado. Compará «Revisión del destinatario» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Resultados de difusión"
+    },
+    {
+      "tablero": "V6A-A11",
+      "tweaks": {
+        "estado": "Sin cambios"
+      },
+      "actor": "Plataforma · configuración",
+      "titulo": "A11 · Sin cambios",
+      "texto": "Configuración de Plataforma · Plataforma / Configuración de Plataforma",
+      "resultado": "Compará nombre, retención, país y costo. Revisá cambios ajenos antes de guardar. Compará «Sin cambios» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Configuración de Plataforma"
+    },
+    {
+      "tablero": "V6A-A11",
+      "tweaks": {
+        "estado": "Con el nombre nuevo"
+      },
+      "actor": "Plataforma · configuración",
+      "titulo": "A11 · Con el nombre nuevo",
+      "texto": "Configuración de Plataforma · Plataforma / Configuración de Plataforma",
+      "resultado": "Compará nombre, retención, país y costo. Revisá cambios ajenos antes de guardar. Compará «Con el nombre nuevo» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Configuración de Plataforma"
+    },
+    {
+      "tablero": "V6A-A11",
+      "tweaks": {
+        "estado": "La (i) de Privacidad y retención"
+      },
+      "actor": "Plataforma · configuración",
+      "titulo": "A11 · La (i) de Privacidad y retención",
+      "texto": "Configuración de Plataforma · Plataforma / Configuración de Plataforma",
+      "resultado": "Compará nombre, retención, país y costo. Revisá cambios ajenos antes de guardar. Compará «La (i) de Privacidad y retención» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Configuración de Plataforma"
+    },
+    {
+      "tablero": "V6A-A11",
+      "tweaks": {
+        "estado": "Un plazo fuera de rango"
+      },
+      "actor": "Plataforma · configuración",
+      "titulo": "A11 · Un plazo fuera de rango",
+      "texto": "Configuración de Plataforma · Plataforma / Configuración de Plataforma",
+      "resultado": "Compará nombre, retención, país y costo. Revisá cambios ajenos antes de guardar. Compará «Un plazo fuera de rango» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Configuración de Plataforma"
+    },
+    {
+      "tablero": "V6A-A11",
+      "tweaks": {
+        "estado": "Países: la lista"
+      },
+      "actor": "Plataforma · configuración",
+      "titulo": "A11 · Países: la lista",
+      "texto": "Configuración de Plataforma · Plataforma / Configuración de Plataforma",
+      "resultado": "Compará nombre, retención, país y costo. Revisá cambios ajenos antes de guardar. Compará «Países: la lista» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Configuración de Plataforma"
+    },
+    {
+      "tablero": "V6A-A11",
+      "tweaks": {
+        "estado": "Sumar un país: el aviso de costo"
+      },
+      "actor": "Plataforma · configuración",
+      "titulo": "A11 · Sumar un país: el aviso de costo",
+      "texto": "Configuración de Plataforma · Plataforma / Configuración de Plataforma",
+      "resultado": "Compará nombre, retención, país y costo. Revisá cambios ajenos antes de guardar. Compará «Sumar un país: el aviso de costo» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Configuración de Plataforma"
+    },
+    {
+      "tablero": "V6A-A11",
+      "tweaks": {
+        "estado": "Sin países"
+      },
+      "actor": "Plataforma · configuración",
+      "titulo": "A11 · Sin países",
+      "texto": "Configuración de Plataforma · Plataforma / Configuración de Plataforma",
+      "resultado": "Compará nombre, retención, país y costo. Revisá cambios ajenos antes de guardar. Compará «Sin países» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Configuración de Plataforma"
+    },
+    {
+      "tablero": "V6A-A11",
+      "tweaks": {
+        "estado": "La (i) del máximo para contestar un formulario"
+      },
+      "actor": "Plataforma · configuración",
+      "titulo": "A11 · La (i) del máximo para contestar un formulario",
+      "texto": "Configuración de Plataforma · Plataforma / Configuración de Plataforma",
+      "resultado": "Compará nombre, retención, país y costo. Revisá cambios ajenos antes de guardar. Compará «La (i) del máximo para contestar un formulario» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Configuración de Plataforma"
+    },
+    {
+      "tablero": "V6A-A11",
+      "tweaks": {
+        "estado": "Otra persona cambió la configuración"
+      },
+      "actor": "Plataforma · configuración",
+      "titulo": "A11 · Otra persona cambió la configuración",
+      "texto": "Configuración de Plataforma · Plataforma / Configuración de Plataforma",
+      "resultado": "Compará nombre, retención, país y costo. Revisá cambios ajenos antes de guardar. Compará «Otra persona cambió la configuración» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Configuración de Plataforma"
+    },
+    {
+      "tablero": "V6A-A11",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Plataforma · configuración",
+      "titulo": "A11 · Sin permiso",
+      "texto": "Configuración de Plataforma · Plataforma / Configuración de Plataforma",
+      "resultado": "Compará nombre, retención, país y costo. Revisá cambios ajenos antes de guardar. Compará «Sin permiso» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Configuración de Plataforma"
+    },
+    {
+      "tablero": "V6A-A11",
+      "tweaks": {
+        "estado": "Vista previa del correo"
+      },
+      "actor": "Plataforma · configuración",
+      "titulo": "A11 · Vista previa del correo",
+      "texto": "Configuración de Plataforma · Plataforma / Configuración de Plataforma",
+      "resultado": "Compará nombre, retención, país y costo. Revisá cambios ajenos antes de guardar. Compará «Vista previa del correo» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Configuración de Plataforma"
+    },
+    {
+      "tablero": "V6A-A11",
+      "tweaks": {
+        "estado": "Valores actuales"
+      },
+      "actor": "Plataforma · configuración",
+      "titulo": "A11 · Valores actuales",
+      "texto": "Configuración de Plataforma · Plataforma / Configuración de Plataforma",
+      "resultado": "Compará nombre, retención, país y costo. Revisá cambios ajenos antes de guardar. Compará «Valores actuales» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Configuración de Plataforma"
+    },
+    {
+      "tablero": "V6A-A12",
+      "tweaks": {
+        "estado": "Sin cambios"
+      },
+      "actor": "Organización · configuración",
+      "titulo": "A12 · Sin cambios",
+      "texto": "Configuración de WhatsApp · Organización / Configuración de WhatsApp",
+      "resultado": "Comprobá rango y máximo de Plataforma. No cambies el plazo de un formulario ya enviado. Compará «Sin cambios» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Configuración de WhatsApp"
+    },
+    {
+      "tablero": "V6A-A12",
+      "tweaks": {
+        "estado": "La (i) del plazo"
+      },
+      "actor": "Organización · configuración",
+      "titulo": "A12 · La (i) del plazo",
+      "texto": "Configuración de WhatsApp · Organización / Configuración de WhatsApp",
+      "resultado": "Comprobá rango y máximo de Plataforma. No cambies el plazo de un formulario ya enviado. Compará «La (i) del plazo» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Configuración de WhatsApp"
+    },
+    {
+      "tablero": "V6A-A12",
+      "tweaks": {
+        "estado": "Fuera de rango"
+      },
+      "actor": "Organización · configuración",
+      "titulo": "A12 · Fuera de rango",
+      "texto": "Configuración de WhatsApp · Organización / Configuración de WhatsApp",
+      "resultado": "Comprobá rango y máximo de Plataforma. No cambies el plazo de un formulario ya enviado. Compará «Fuera de rango» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Configuración de WhatsApp"
+    },
+    {
+      "tablero": "V6A-A12",
+      "tweaks": {
+        "estado": "Más que el máximo de la plataforma"
+      },
+      "actor": "Organización · configuración",
+      "titulo": "A12 · Más que el máximo de la plataforma",
+      "texto": "Configuración de WhatsApp · Organización / Configuración de WhatsApp",
+      "resultado": "Comprobá rango y máximo de Plataforma. No cambies el plazo de un formulario ya enviado. Compará «Más que el máximo de la plataforma» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Configuración de WhatsApp"
+    },
+    {
+      "tablero": "V6A-A12",
+      "tweaks": {
+        "estado": "La (i) del tiempo para contestar"
+      },
+      "actor": "Organización · configuración",
+      "titulo": "A12 · La (i) del tiempo para contestar",
+      "texto": "Configuración de WhatsApp · Organización / Configuración de WhatsApp",
+      "resultado": "Comprobá rango y máximo de Plataforma. No cambies el plazo de un formulario ya enviado. Compará «La (i) del tiempo para contestar» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Configuración de WhatsApp"
+    },
+    {
+      "tablero": "V6A-A12",
+      "tweaks": {
+        "estado": "Tiempo para contestar fuera de rango"
+      },
+      "actor": "Organización · configuración",
+      "titulo": "A12 · Tiempo para contestar fuera de rango",
+      "texto": "Configuración de WhatsApp · Organización / Configuración de WhatsApp",
+      "resultado": "Comprobá rango y máximo de Plataforma. No cambies el plazo de un formulario ya enviado. Compará «Tiempo para contestar fuera de rango» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Configuración de WhatsApp"
+    },
+    {
+      "tablero": "V6A-A12",
+      "tweaks": {
+        "estado": "Tiempo para contestar: más que el máximo de la plataforma"
+      },
+      "actor": "Organización · configuración",
+      "titulo": "A12 · Tiempo para contestar: más que el máximo de la plataforma",
+      "texto": "Configuración de WhatsApp · Organización / Configuración de WhatsApp",
+      "resultado": "Comprobá rango y máximo de Plataforma. No cambies el plazo de un formulario ya enviado. Compará «Tiempo para contestar: más que el máximo de la plataforma» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Configuración de WhatsApp"
+    },
+    {
+      "tablero": "V6A-A12",
+      "tweaks": {
+        "estado": "Otra persona cambió la configuración"
+      },
+      "actor": "Organización · configuración",
+      "titulo": "A12 · Otra persona cambió la configuración",
+      "texto": "Configuración de WhatsApp · Organización / Configuración de WhatsApp",
+      "resultado": "Comprobá rango y máximo de Plataforma. No cambies el plazo de un formulario ya enviado. Compará «Otra persona cambió la configuración» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Configuración de WhatsApp"
+    },
+    {
+      "tablero": "V6A-A12",
+      "tweaks": {
+        "estado": "Solo lectura"
+      },
+      "actor": "Organización · configuración",
+      "titulo": "A12 · Solo lectura",
+      "texto": "Configuración de WhatsApp · Organización / Configuración de WhatsApp",
+      "resultado": "Comprobá rango y máximo de Plataforma. No cambies el plazo de un formulario ya enviado. Compará «Solo lectura» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Configuración de WhatsApp"
+    },
+    {
+      "tablero": "V6A-A12",
+      "tweaks": {
+        "estado": "Configuración guardada"
+      },
+      "actor": "Organización · configuración",
+      "titulo": "A12 · Configuración guardada",
+      "texto": "Configuración de WhatsApp · Organización / Configuración de WhatsApp",
+      "resultado": "Comprobá rango y máximo de Plataforma. No cambies el plazo de un formulario ya enviado. Compará «Configuración guardada» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Configuración de WhatsApp"
+    },
+    {
+      "tablero": "V6A-A13",
+      "tweaks": {
+        "estado": "Tope del día"
+      },
+      "actor": "Organización · conversación propia",
+      "titulo": "A13 · Tope del día",
+      "texto": "Asistente de la organización · Organización / Asistente de la organización",
+      "resultado": "El cupo corresponde a esta organización. Cambiar de acceso no transfiere el contexto. Compará «Tope del día» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Asistente de la organización"
+    },
+    {
+      "tablero": "V6A-A13",
+      "tweaks": {
+        "estado": "Tope del día: cada organización tiene su cupo"
+      },
+      "actor": "Organización · conversación propia",
+      "titulo": "A13 · Tope del día: cada organización tiene su cupo",
+      "texto": "Asistente de la organización · Organización / Asistente de la organización",
+      "resultado": "El cupo corresponde a esta organización. Cambiar de acceso no transfiere el contexto. Compará «Tope del día: cada organización tiene su cupo» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Asistente de la organización"
+    },
+    {
+      "tablero": "V6A-A13",
+      "tweaks": {
+        "estado": "Guardada con una cuenta eliminada"
+      },
+      "actor": "Organización · conversación propia",
+      "titulo": "A13 · Guardada con una cuenta eliminada",
+      "texto": "Asistente de la organización · Organización / Asistente de la organización",
+      "resultado": "El cupo corresponde a esta organización. Cambiar de acceso no transfiere el contexto. Compará «Guardada con una cuenta eliminada» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Asistente de la organización"
+    },
+    {
+      "tablero": "V6A-A14",
+      "tweaks": {
+        "estado": "Tope del día"
+      },
+      "actor": "Persona · conversación propia",
+      "titulo": "A14 · Tope del día",
+      "texto": "Asistente personal · Persona / Asistente personal",
+      "resultado": "Diferenciá la renovación del cupo diario del tope mensual del servicio. Compará «Tope del día» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Persona / Asistente personal"
+    },
+    {
+      "tablero": "V6A-A14",
+      "tweaks": {
+        "estado": "Tope del mes"
+      },
+      "actor": "Persona · conversación propia",
+      "titulo": "A14 · Tope del mes",
+      "texto": "Asistente personal · Persona / Asistente personal",
+      "resultado": "Diferenciá la renovación del cupo diario del tope mensual del servicio. Compará «Tope del mes» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Persona / Asistente personal"
+    },
+    {
+      "tablero": "V6A-A14",
+      "tweaks": {
+        "estado": "Guardada con una cuenta eliminada"
+      },
+      "actor": "Persona · conversación propia",
+      "titulo": "A14 · Guardada con una cuenta eliminada",
+      "texto": "Asistente personal · Persona / Asistente personal",
+      "resultado": "Diferenciá la renovación del cupo diario del tope mensual del servicio. Compará «Guardada con una cuenta eliminada» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Persona / Asistente personal"
+    },
+    {
+      "tablero": "V6A-A15",
+      "tweaks": {
+        "estado": "Tope del día"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "A15 · Tope del día",
+      "texto": "Asistente de Plataforma · Plataforma / Asistente de Plataforma",
+      "resultado": "Separá el uso del operador de la organización consultada. La conversación preservada queda en lectura y exportación. Compará «Tope del día» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Asistente de Plataforma"
+    },
+    {
+      "tablero": "V6A-A15",
+      "tweaks": {
+        "estado": "Guardada con una cuenta eliminada"
+      },
+      "actor": "Plataforma · operador autorizado",
+      "titulo": "A15 · Guardada con una cuenta eliminada",
+      "texto": "Asistente de Plataforma · Plataforma / Asistente de Plataforma",
+      "resultado": "Separá el uso del operador de la organización consultada. La conversación preservada queda en lectura y exportación. Compará «Guardada con una cuenta eliminada» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma / Asistente de Plataforma"
+    },
+    {
+      "tablero": "V6A-A16",
+      "tweaks": {
+        "estado": "La zona horaria, cerrada"
+      },
+      "actor": "Persona · titular",
+      "titulo": "A16 · La zona horaria, cerrada",
+      "texto": "Idioma y zona personal · /cuenta",
+      "resultado": "Revisá la región, buscá la zona y comprobá que el cambio se aplique solo a tu perfil. Compará «La zona horaria, cerrada» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "V6A-A16",
+      "tweaks": {
+        "estado": "La zona horaria, abierta"
+      },
+      "actor": "Persona · titular",
+      "titulo": "A16 · La zona horaria, abierta",
+      "texto": "Idioma y zona personal · /cuenta",
+      "resultado": "Revisá la región, buscá la zona y comprobá que el cambio se aplique solo a tu perfil. Compará «La zona horaria, abierta» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "V6A-A16",
+      "tweaks": {
+        "estado": "Buscar una zona"
+      },
+      "actor": "Persona · titular",
+      "titulo": "A16 · Buscar una zona",
+      "texto": "Idioma y zona personal · /cuenta",
+      "resultado": "Revisá la región, buscá la zona y comprobá que el cambio se aplique solo a tu perfil. Compará «Buscar una zona» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "V6A-A16",
+      "tweaks": {
+        "estado": "El idioma, abierto"
+      },
+      "actor": "Persona · titular",
+      "titulo": "A16 · El idioma, abierto",
+      "texto": "Idioma y zona personal · /cuenta",
+      "resultado": "Revisá la región, buscá la zona y comprobá que el cambio se aplique solo a tu perfil. Compará «El idioma, abierto» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "V6A-A16",
+      "tweaks": {
+        "estado": "Preferencias guardadas"
+      },
+      "actor": "Persona · titular",
+      "titulo": "A16 · Preferencias guardadas",
+      "texto": "Idioma y zona personal · /cuenta",
+      "resultado": "Revisá la región, buscá la zona y comprobá que el cambio se aplique solo a tu perfil. Compará «Preferencias guardadas» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "V6A-A17",
+      "tweaks": {
+        "estado": "La zona horaria, cerrada"
+      },
+      "actor": "Organización · configuración",
+      "titulo": "A17 · La zona horaria, cerrada",
+      "texto": "Idioma y zona de la organización · /org/configuracion",
+      "resultado": "Diferenciá los valores de la organización de las preferencias de la cuenta. Compará «La zona horaria, cerrada» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion"
+    },
+    {
+      "tablero": "V6A-A17",
+      "tweaks": {
+        "estado": "La zona horaria, abierta"
+      },
+      "actor": "Organización · configuración",
+      "titulo": "A17 · La zona horaria, abierta",
+      "texto": "Idioma y zona de la organización · /org/configuracion",
+      "resultado": "Diferenciá los valores de la organización de las preferencias de la cuenta. Compará «La zona horaria, abierta» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion"
+    },
+    {
+      "tablero": "V6A-A17",
+      "tweaks": {
+        "estado": "Buscar una zona"
+      },
+      "actor": "Organización · configuración",
+      "titulo": "A17 · Buscar una zona",
+      "texto": "Idioma y zona de la organización · /org/configuracion",
+      "resultado": "Diferenciá los valores de la organización de las preferencias de la cuenta. Compará «Buscar una zona» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion"
+    },
+    {
+      "tablero": "V6A-A17",
+      "tweaks": {
+        "estado": "El idioma, abierto"
+      },
+      "actor": "Organización · configuración",
+      "titulo": "A17 · El idioma, abierto",
+      "texto": "Idioma y zona de la organización · /org/configuracion",
+      "resultado": "Diferenciá los valores de la organización de las preferencias de la cuenta. Compará «El idioma, abierto» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion"
+    },
+    {
+      "tablero": "V6A-A17",
+      "tweaks": {
+        "estado": "Configuración guardada"
+      },
+      "actor": "Organización · configuración",
+      "titulo": "A17 · Configuración guardada",
+      "texto": "Idioma y zona de la organización · /org/configuracion",
+      "resultado": "Diferenciá los valores de la organización de las preferencias de la cuenta. Compará «Configuración guardada» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion"
+    },
+    {
+      "tablero": "V6A-A18",
+      "tweaks": {
+        "estado": "Fuera de horario"
+      },
+      "actor": "Organización · bot de WhatsApp",
+      "titulo": "A18 · Fuera de horario",
+      "texto": "Fuera de horario · Organización / Fuera de horario",
+      "resultado": "Revisá la zona, modificá un día y distinguí un día cerrado de un intervalo de atención. Compará «Fuera de horario» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Fuera de horario"
+    },
+    {
+      "tablero": "V6A-A18",
+      "tweaks": {
+        "estado": "Zona horaria: la lista"
+      },
+      "actor": "Organización · bot de WhatsApp",
+      "titulo": "A18 · Zona horaria: la lista",
+      "texto": "Fuera de horario · Organización / Fuera de horario",
+      "resultado": "Revisá la zona, modificá un día y distinguí un día cerrado de un intervalo de atención. Compará «Zona horaria: la lista» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Fuera de horario"
+    },
+    {
+      "tablero": "V6A-A18",
+      "tweaks": {
+        "estado": "Editar un día"
+      },
+      "actor": "Organización · bot de WhatsApp",
+      "titulo": "A18 · Editar un día",
+      "texto": "Fuera de horario · Organización / Fuera de horario",
+      "resultado": "Revisá la zona, modificá un día y distinguí un día cerrado de un intervalo de atención. Compará «Editar un día» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Fuera de horario"
+    },
+    {
+      "tablero": "V6A-A18",
+      "tweaks": {
+        "estado": "Un día cerrado"
+      },
+      "actor": "Organización · bot de WhatsApp",
+      "titulo": "A18 · Un día cerrado",
+      "texto": "Fuera de horario · Organización / Fuera de horario",
+      "resultado": "Revisá la zona, modificá un día y distinguí un día cerrado de un intervalo de atención. Compará «Un día cerrado» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Fuera de horario"
+    },
+    {
+      "tablero": "V6A-A18",
+      "tweaks": {
+        "estado": "Horario actualizado"
+      },
+      "actor": "Organización · bot de WhatsApp",
+      "titulo": "A18 · Horario actualizado",
+      "texto": "Fuera de horario · Organización / Fuera de horario",
+      "resultado": "Revisá la zona, modificá un día y distinguí un día cerrado de un intervalo de atención. Compará «Horario actualizado» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Fuera de horario"
+    },
+    {
+      "tablero": "V6A-A19",
+      "tweaks": {
+        "estado": "Documentos legales"
+      },
+      "actor": "Plataforma · documentos",
+      "titulo": "A19 · Documentos legales",
+      "texto": "Documentos legales · /plataforma/legales",
+      "resultado": "Contrastá versión vigente, fecha y programación. La lectura del documento no implica aceptación. Compará «Documentos legales» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/plataforma/legales"
+    },
+    {
+      "tablero": "V6A-A19",
+      "tweaks": {
+        "estado": "Detalle de versión"
+      },
+      "actor": "Plataforma · documentos",
+      "titulo": "A19 · Detalle de versión",
+      "texto": "Documentos legales · /plataforma/legales",
+      "resultado": "Contrastá versión vigente, fecha y programación. La lectura del documento no implica aceptación. Compará «Detalle de versión» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/plataforma/legales"
+    },
+    {
+      "tablero": "V6A-A20",
+      "tweaks": {
+        "estado": "Difusiones"
+      },
+      "actor": "Organización · gestión de difusión",
+      "titulo": "A20 · Difusiones",
+      "texto": "Difusiones · Organización / Difusiones",
+      "resultado": "Revisá el motivo de pausa y el saldo. Solo reanudá tras resolverlo. Cancelar preserva lo ya enviado. Compará «Difusiones» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Difusiones"
+    },
+    {
+      "tablero": "V6A-A20",
+      "tweaks": {
+        "estado": "Pausada"
+      },
+      "actor": "Organización · gestión de difusión",
+      "titulo": "A20 · Pausada",
+      "texto": "Difusiones · Organización / Difusiones",
+      "resultado": "Revisá el motivo de pausa y el saldo. Solo reanudá tras resolverlo. Cancelar preserva lo ya enviado. Compará «Pausada» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Difusiones"
+    },
+    {
+      "tablero": "V6A-A20",
+      "tweaks": {
+        "estado": "Pausada · número para reconectar"
+      },
+      "actor": "Organización · gestión de difusión",
+      "titulo": "A20 · Pausada · número para reconectar",
+      "texto": "Difusiones · Organización / Difusiones",
+      "resultado": "Revisá el motivo de pausa y el saldo. Solo reanudá tras resolverlo. Cancelar preserva lo ya enviado. Compará «Pausada · número para reconectar» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Difusiones"
+    },
+    {
+      "tablero": "V6A-A20",
+      "tweaks": {
+        "estado": "Pausada · sin medio de pago"
+      },
+      "actor": "Organización · gestión de difusión",
+      "titulo": "A20 · Pausada · sin medio de pago",
+      "texto": "Difusiones · Organización / Difusiones",
+      "resultado": "Revisá el motivo de pausa y el saldo. Solo reanudá tras resolverlo. Cancelar preserva lo ya enviado. Compará «Pausada · sin medio de pago» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Difusiones"
+    },
+    {
+      "tablero": "V6A-A20",
+      "tweaks": {
+        "estado": "Pausada · restringida por Meta"
+      },
+      "actor": "Organización · gestión de difusión",
+      "titulo": "A20 · Pausada · restringida por Meta",
+      "texto": "Difusiones · Organización / Difusiones",
+      "resultado": "Revisá el motivo de pausa y el saldo. Solo reanudá tras resolverlo. Cancelar preserva lo ya enviado. Compará «Pausada · restringida por Meta» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Difusiones"
+    },
+    {
+      "tablero": "V6A-A20",
+      "tweaks": {
+        "estado": "Menú de la pausada"
+      },
+      "actor": "Organización · gestión de difusión",
+      "titulo": "A20 · Menú de la pausada",
+      "texto": "Difusiones · Organización / Difusiones",
+      "resultado": "Revisá el motivo de pausa y el saldo. Solo reanudá tras resolverlo. Cancelar preserva lo ya enviado. Compará «Menú de la pausada» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Difusiones"
+    },
+    {
+      "tablero": "V6A-A20",
+      "tweaks": {
+        "estado": "Menú · número resuelto"
+      },
+      "actor": "Organización · gestión de difusión",
+      "titulo": "A20 · Menú · número resuelto",
+      "texto": "Difusiones · Organización / Difusiones",
+      "resultado": "Revisá el motivo de pausa y el saldo. Solo reanudá tras resolverlo. Cancelar preserva lo ya enviado. Compará «Menú · número resuelto» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Difusiones"
+    },
+    {
+      "tablero": "V6A-A20",
+      "tweaks": {
+        "estado": "Cancelar la pausada"
+      },
+      "actor": "Organización · gestión de difusión",
+      "titulo": "A20 · Cancelar la pausada",
+      "texto": "Difusiones · Organización / Difusiones",
+      "resultado": "Revisá el motivo de pausa y el saldo. Solo reanudá tras resolverlo. Cancelar preserva lo ya enviado. Compará «Cancelar la pausada» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Difusiones"
+    },
+    {
+      "tablero": "V6A-A20",
+      "tweaks": {
+        "estado": "Reanudada"
+      },
+      "actor": "Organización · gestión de difusión",
+      "titulo": "A20 · Reanudada",
+      "texto": "Difusiones · Organización / Difusiones",
+      "resultado": "Revisá el motivo de pausa y el saldo. Solo reanudá tras resolverlo. Cancelar preserva lo ya enviado. Compará «Reanudada» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Difusiones"
+    },
+    {
+      "tablero": "V6A-A20",
+      "tweaks": {
+        "estado": "Difusión cancelada"
+      },
+      "actor": "Organización · gestión de difusión",
+      "titulo": "A20 · Difusión cancelada",
+      "texto": "Difusiones · Organización / Difusiones",
+      "resultado": "Revisá el motivo de pausa y el saldo. Solo reanudá tras resolverlo. Cancelar preserva lo ya enviado. Compará «Difusión cancelada» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organización / Difusiones"
+    },
+    {
+      "tablero": "V6A-A21",
+      "tweaks": {
+        "estado": "Roles"
+      },
+      "actor": "Según la lista · solo consulta",
+      "titulo": "A21 · Roles",
+      "texto": "Listas del núcleo · Según la lista / Listas del núcleo",
+      "resultado": "Compará el mismo objeto por columnas y tarjeta. Cada ejemplo conserva su acceso propio. Compará «Roles» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Según la lista / Listas del núcleo"
+    },
+    {
+      "tablero": "V6A-A21",
+      "tweaks": {
+        "estado": "Ordenar por"
+      },
+      "actor": "Según la lista · solo consulta",
+      "titulo": "A21 · Ordenar por",
+      "texto": "Listas del núcleo · Según la lista / Listas del núcleo",
+      "resultado": "Compará el mismo objeto por columnas y tarjeta. Cada ejemplo conserva su acceso propio. Compará «Ordenar por» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Según la lista / Listas del núcleo"
+    },
+    {
+      "tablero": "V6A-A21",
+      "tweaks": {
+        "estado": "Empresas"
+      },
+      "actor": "Según la lista · solo consulta",
+      "titulo": "A21 · Empresas",
+      "texto": "Listas del núcleo · Según la lista / Listas del núcleo",
+      "resultado": "Compará el mismo objeto por columnas y tarjeta. Cada ejemplo conserva su acceso propio. Compará «Empresas» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Según la lista / Listas del núcleo"
+    },
+    {
+      "tablero": "V6A-A21",
+      "tweaks": {
+        "estado": "Organizaciones"
+      },
+      "actor": "Según la lista · solo consulta",
+      "titulo": "A21 · Organizaciones",
+      "texto": "Listas del núcleo · Según la lista / Listas del núcleo",
+      "resultado": "Compará el mismo objeto por columnas y tarjeta. Cada ejemplo conserva su acceso propio. Compará «Organizaciones» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Según la lista / Listas del núcleo"
+    },
+    {
+      "tablero": "V6A-A21",
+      "tweaks": {
+        "estado": "Recuperaciones"
+      },
+      "actor": "Según la lista · solo consulta",
+      "titulo": "A21 · Recuperaciones",
+      "texto": "Listas del núcleo · Según la lista / Listas del núcleo",
+      "resultado": "Compará el mismo objeto por columnas y tarjeta. Cada ejemplo conserva su acceso propio. Compará «Recuperaciones» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Según la lista / Listas del núcleo"
+    },
+    {
+      "tablero": "V6A-A21",
+      "tweaks": {
+        "estado": "Auditoría de la organización"
+      },
+      "actor": "Según la lista · solo consulta",
+      "titulo": "A21 · Auditoría de la organización",
+      "texto": "Listas del núcleo · Según la lista / Listas del núcleo",
+      "resultado": "Compará el mismo objeto por columnas y tarjeta. Cada ejemplo conserva su acceso propio. Compará «Auditoría de la organización» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Según la lista / Listas del núcleo"
+    },
+    {
+      "tablero": "V6A-A21",
+      "tweaks": {
+        "estado": "Auditoría de Plataforma"
+      },
+      "actor": "Según la lista · solo consulta",
+      "titulo": "A21 · Auditoría de Plataforma",
+      "texto": "Listas del núcleo · Según la lista / Listas del núcleo",
+      "resultado": "Compará el mismo objeto por columnas y tarjeta. Cada ejemplo conserva su acceso propio. Compará «Auditoría de Plataforma» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Según la lista / Listas del núcleo"
+    },
+    {
+      "tablero": "V6A-A21",
+      "tweaks": {
+        "estado": "Contactos"
+      },
+      "actor": "Según la lista · solo consulta",
+      "titulo": "A21 · Contactos",
+      "texto": "Listas del núcleo · Según la lista / Listas del núcleo",
+      "resultado": "Compará el mismo objeto por columnas y tarjeta. Cada ejemplo conserva su acceso propio. Compará «Contactos» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Según la lista / Listas del núcleo"
+    },
+    {
+      "tablero": "V6A-A21",
+      "tweaks": {
+        "estado": "Difusiones"
+      },
+      "actor": "Según la lista · solo consulta",
+      "titulo": "A21 · Difusiones",
+      "texto": "Listas del núcleo · Según la lista / Listas del núcleo",
+      "resultado": "Compará el mismo objeto por columnas y tarjeta. Cada ejemplo conserva su acceso propio. Compará «Difusiones» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Según la lista / Listas del núcleo"
+    },
+    {
+      "tablero": "V6A-A21",
+      "tweaks": {
+        "estado": "Equipos"
+      },
+      "actor": "Según la lista · solo consulta",
+      "titulo": "A21 · Equipos",
+      "texto": "Listas del núcleo · Según la lista / Listas del núcleo",
+      "resultado": "Compará el mismo objeto por columnas y tarjeta. Cada ejemplo conserva su acceso propio. Compará «Equipos» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Según la lista / Listas del núcleo"
+    },
+    {
+      "tablero": "V6A-A21",
+      "tweaks": {
+        "estado": "Plantillas"
+      },
+      "actor": "Según la lista · solo consulta",
+      "titulo": "A21 · Plantillas",
+      "texto": "Listas del núcleo · Según la lista / Listas del núcleo",
+      "resultado": "Compará el mismo objeto por columnas y tarjeta. Cada ejemplo conserva su acceso propio. Compará «Plantillas» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Según la lista / Listas del núcleo"
+    },
+    {
+      "tablero": "V6A-A21",
+      "tweaks": {
+        "estado": "Documentos legales"
+      },
+      "actor": "Según la lista · solo consulta",
+      "titulo": "A21 · Documentos legales",
+      "texto": "Listas del núcleo · Según la lista / Listas del núcleo",
+      "resultado": "Compará el mismo objeto por columnas y tarjeta. Cada ejemplo conserva su acceso propio. Compará «Documentos legales» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Según la lista / Listas del núcleo"
+    },
+    {
+      "tablero": "V6A-A21",
+      "tweaks": {
+        "estado": "Números de WhatsApp"
+      },
+      "actor": "Según la lista · solo consulta",
+      "titulo": "A21 · Números de WhatsApp",
+      "texto": "Listas del núcleo · Según la lista / Listas del núcleo",
+      "resultado": "Compará el mismo objeto por columnas y tarjeta. Cada ejemplo conserva su acceso propio. Compará «Números de WhatsApp» con el mismo acceso en ambas vistas.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Según la lista / Listas del núcleo"
+    }
+  ]
+}

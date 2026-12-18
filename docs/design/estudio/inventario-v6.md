@@ -1,6 +1,6 @@
 # V6 · Inventario definitivo por tarea y acceso
 
-**18/12/2026 · Alcance de diseño.** V5 cerrada con H01–H09 incorporados. Las 442 parejas aprobadas no incluyen V6. A está en revisión visual. B, C y D conservan las referencias existentes. Ninguna de estas clasificaciones autoriza implementar, conectar proveedores, acreditar un permiso ni habilitar una herramienta.
+**18/12/2026 · Alcance de diseño.** V5 cerrada con H01–H09 incorporados. V6A aprobada e incorporada. El acumulado pasa de 442 a 463 parejas visuales, incluidas las comparaciones. V6B está en revisión. C y D conservan las referencias existentes. Ninguna de estas clasificaciones autoriza implementar, conectar proveedores, acreditar un permiso ni habilitar una herramienta.
 
 [Inventario de partida](modernizacion.md) · [Cierre de V5](revision-v5.md) · [Sistema visual](V1E-Sistema/guia.md) · [Cambios de T22R](T22R-Modalidad/README.md)
 
@@ -11,14 +11,18 @@ El corte de partida asigna 95 archivos a V6. Se conserva cada identificador una 
 | Tanda | Archivos | Escritorio | Celular | Estados de origen | Tareas | Criterio |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [V6A](#v6a) | 39 | 20 | 19 | 201 | 20 | Segunda parte de la base y contraste A21 |
-| [V6B](#v6b) | 24 | 12 | 12 | 234 | 12 | Conexiones externas y lectura condicionada por K0 |
-| [V6C](#v6c) | 28 | 14 | 14 | 162 | 14 | MCP propio, cliente externo y vigencias |
+| [V6B](#v6b) | 24 | 12 | 12 | 265 | 12 | Conexiones externas y lectura condicionada por K0 |
+| [V6C](#v6c) | 28 | 14 | 14 | 198 | 14 | MCP propio, cliente externo y vigencias |
 | [V6D](#v6d) | 4 | 2 | 2 | 68 | 2 | Proveedores y oferta de modelos |
-| **Total** | 95 | 48 | 47 | 665 | **48** | **Una comparación adicional** |
+| **Total** | 95 | 48 | 47 | 732 | **48** | **Una comparación adicional** |
+
+El conteo de origen distingue opciones de los selectores de trabajo. Las 665 de `estado` se completan con 14 de `modo` en Roles, 4 de `campana`, 28 de `cuenta` y 21 de `bx` y `mcp` en Organización. Se excluyen los controles auxiliares de idioma, pestaña, página, dominio y dueños. Se suman opciones, sin multiplicar combinaciones ni equiparar el total a pasos del recorrido.
 
 ## V6A
 
-La propuesta presenta 20 parejas de tarea y una pareja de comparación. Hay 147 situaciones en cada tamaño, incluidas las 13 de A21. El contador incluye situaciones de control nuevas. Las referencias de pantalla de esta tabla corresponden al diseño anterior. Se conservan las fichas y los contratos vigentes. La nueva presentación todavía no tiene aprobación.
+**[Aprobada e incorporada al Estudio el 18/12/2026](V6A-Base/README.md).** [Escritorio](../recorridos/v6a-escritorio.json) · [Celular](../recorridos/v6a-telefono.json).
+
+El Estudio presenta 20 parejas de tarea y una pareja de comparación. Hay 147 situaciones en cada tamaño, incluidas las 13 de A21. El contador incluye situaciones de control nuevas. Las referencias de pantalla de esta tabla corresponden al diseño anterior. Se conservan las fichas y los contratos vigentes.
 
 | ID | Objetivo y acceso | Origen de escritorio | Origen móvil | Referencia aprobada y capítulo V1E | Situaciones | Control |
 | --- | --- | --- | --- | --- | ---: | --- |
@@ -85,6 +89,35 @@ M-Filas-Base2 se cuenta una vez. Ordenar por es un segundo estado de Roles. La c
 | B10 | Empresa y verificación | [T22R-Conexion](T22R-Modalidad/T22R-Conexion.dc.html) | [M-T22R-Conexion](T22R-Modalidad/M-T22R-Conexion.dc.html) | Decisión 322. Verificar destino y certificado antes de probar y ante cambios. |
 | B11 | Constructor de lecturas | [T22R-Consulta](T22R-Modalidad/T22R-Consulta.dc.html) | [M-T22R-Consulta](T22R-Modalidad/M-T22R-Consulta.dc.html) | Decisión 322. Constructor de lecturas sujeto a K0. Sin SQL libre ni ejecución anticipada. |
 | B12 | Asistencia de Plataforma | [T22R-Asistencia](T22R-Modalidad/T22R-Asistencia.dc.html) | [M-T22R-Asistencia](T22R-Modalidad/M-T22R-Asistencia.dc.html) | Decisión 322. Asistencia acotada, revocable y con vencimiento. |
+
+**V6B · Propuesta para revisión visual del 18/12/2026.** 12 tareas y 240 situaciones por dispositivo. Son 24 vistas de trabajo, todavía fuera del catálogo aprobado. Se conservan las 24 fuentes de referencia. Los dos tamaños muestran las mismas decisiones en Genérico, Nexobyte, Tower Travel y Del Sud. Cada escena es autónoma y usa datos ficticios. Los estados de espera y rechazo se eligen en el selector. Las escenas de confirmación representan el resultado esperado una vez satisfechas las condiciones. No solicitan claves ni realizan operaciones.
+
+### Guía de revisión por resultado
+
+| Tarea | Pasos | Qué contrastar | Qué debe impedir la pantalla |
+| --- | --- | --- | --- |
+| B01 · Configuración | 1–17 | Buscar, revisar estados, pausar Ventas, retomar instalación y consultar el motivo de bloqueo. | Confundir borrar un borrador con dar de baja un vínculo. Levantar una suspensión de Plataforma desde Organización. |
+| B02 · Conexión | 18–40 | Cruzar propio y administrado con toda la organización y Norte. Probar falta de capacidad, alta fallida, salida antes de instalar, renovación y reemplazo. | Recuperar una contraseña o reutilizar la instrucción anterior. Deducir el alcance del titular del túnel. |
+| B03 · Diagnóstico | 41–51 | Comparar las dos verificaciones satisfactorias con red caída, Access abierto, llave vencida, ejecución o escritura, identidad distinta, visibilidad parcial y respuesta tardía. | Equiparar red disponible con solo lectura. Entregar filas durante una prueba. |
+| B04 · Organización | 52–85 | Alternar conexiones, consultas, historial, módulos y responsables. Revisar pedido, motivo, identidad y resultado al habilitar, agregar, suspender, reactivar o retirar. | Confundir la ficha con un mandato. Reactivar una lectura sin verificar. |
+| B05 · Lectura asistida | 86–98 | Abrir la revisión 7 de Norte, inspeccionar destino y tipo de parámetro, registrar la intervención o retirar con confirmación. | Editar texto SQL, inspeccionar valores o aprobar una revisión cambiada por herencia. |
+| B06 · Cloudflare | 99–112 | Revisar consumo de muestra 12, 45 y 50 sobre 50. Alta sin cuenta, rechazo, rotación y retiro con o sin vínculos. | Mostrar llaves, quitar una cuenta ocupada o afectar conexiones previas al agotar el cupo. |
+| B07 · Rol | 113–122 | Comparar Sistemas, Solo lectura, Recursos humanos, Dueño, alta, delegación limitada, conflicto y exceso de pedidos. | Usar la gestión para leer, ampliar el ámbito o delegar algo que la persona no tiene. |
+| B08 · Operador | 123–149 | Separar cuenta personal, invitación y operador. Contrastar permisos individuales, baja, autenticador, recuperación, error, cancelación y registro. | Usar roles de organización para operar Plataforma o aplicar un cambio con identidad pendiente. |
+| B09 · Alcance | 150–165 | Comparar todas, Norte y Sur. Revisar vacío, búsqueda, nombre largo, empresa retirada y módulo ausente. | Convertir una restricción retirada en acceso general. Descubrir al vecino por la lista o el detalle. |
+| B10 · Identidad | 166–199 | Contrastar el certificado público por otro canal, aprobar, probar y guardar. Repetir para cada modo y alcance. Cambiar destino, certificado o revisión. | Enviar credenciales antes de verificar, seguir una redirección no autorizada o reutilizar un resultado anterior. |
+| B11 · Constructor | 200–223 | Elegir objeto permitido, columnas, vigencia obligatoria, tope de ejemplo, revisión y destino. Alterar esquema, campo, filtro o autorización antes de entregar. | Ofrecer ejecución libre. Consumir una revisión sin sello vigente, con tipo incorrecto o desde un destino sin permiso. |
+| B12 · Asistencia | 224–240 | Revisar alcance, motivo, responsable, vencimiento, confirmación, consulta de metadatos, registro y cierre. Retirar permiso, mandato o empresa. | Seguir mostrando datos tras el retiro, exponer secretos o heredar lectura de negocio. |
+
+### Recorridos cruzados
+
+1. **Alta propia.** B01 → B02 → B10. Seleccioná Norte, revisá los datos y contrastá la huella. En B03 alterná los resultados de la sonda. Volvé a B10 para distinguir identidad aprobada, prueba superada y revisión guardada. Solo con las condiciones vigentes pasá a B11.
+2. **Alta administrada.** B06 → B04 → B02 → B10. Cambiá explícitamente de actor en el visor. Contrastá falta de cupo con servicio apagado, instalación pendiente y comando perdido. El ejemplo no entrega comandos. Compará el mismo alcance en ambos túneles.
+3. **Aislamiento.** B07 → B09 → B10 → B11. La lista visible es un ejemplo del acceso efectivo. Al retirar Norte bloqueá el vínculo y su copia, descartá lo pendiente y conservá el servicio de Sur. Una búsqueda vacía se distingue de un recurso inaccesible sin revelar su existencia.
+4. **Intervención.** B08 → B04 → B12 → B05. Compará el acceso sin pedido con el caso 284. La cuenta de operador es exclusiva de Plataforma. El motivo, la identidad reciente y la autorización acotada preceden a toda intervención. Retirar la asistencia termina el acceso. El registro se conserva.
+5. **Consumo.** B11 → B05 → B12. Configurar, revisar, publicar y consumir exigen autorizaciones distintas. Catálogos, Formularios, Inicio, Asistente, MCP y Notificaciones N10 vuelven a evaluar usuario o mandato, módulo, organización, empresa, finalidad y revisión al usar y entregar. Invalidar también caché y copias del ámbito anterior. Ninguna pantalla habilita por sí misma una integración.
+
+La decisión 322 prevalece sobre los antecedentes BX. El constructor sustituye la edición manual del texto de consulta. Las referencias T22R permiten comparar el modelo autorizado. Los cupos, horarios y límites son ejemplos. El estudio técnico K0 de KAN-477 sigue pendiente antes de la decisión técnica definitiva y K1. Los recorridos no demuestran aislamiento real, protección del túnel, permisos SQL, cierre de organización ni recuperación entre réplicas.
 
 ## V6C
 

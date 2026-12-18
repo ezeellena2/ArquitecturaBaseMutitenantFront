@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A12 · Configuración de WhatsApp · Escritorio</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head><body>
+<x-dc><helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet><div id="base6" data-view="{{vista}}" data-page="12"></div></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Sin cambios","La (i) del plazo","Fuera de rango","Más que el máximo de la plataforma","La (i) del tiempo para contestar","Tiempo para contestar fuera de rango","Tiempo para contestar: más que el máximo de la plataforma","Otra persona cambió la configuración","Solo lectura","Configuración guardada"],"default":"Sin cambios","section":"Escena"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic { renderVals(){return {vista:this.props.estado ?? "Sin cambios"}}}
+</script>
+<script src="./escenas.js"></script></body></html>
