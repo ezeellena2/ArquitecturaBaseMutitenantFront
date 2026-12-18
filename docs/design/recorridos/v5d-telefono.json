@@ -1,0 +1,776 @@
+{
+  "id": "v5d-telefono",
+  "titulo": "V5D · Portal y sitios públicos · Celular",
+  "orden": 927,
+  "resumen": "Diseño aprobado el 18/12/2026. 4 tareas y 64 situaciones. Datos de ejemplo, sin autenticación ni envíos.",
+  "pasos": [
+    {
+      "tablero": "M-V5D-D01",
+      "tweaks": {
+        "estado": "Con empresas"
+      },
+      "actor": "Visitante",
+      "titulo": "D01 · Con empresas",
+      "texto": "Portada · Con empresas · / · dominio principal",
+      "resultado": "Elegí entre crear tu cuenta y registrar una organización. La tarjeta de perfiles es un ejemplo sin datos de sesión.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · dominio principal"
+    },
+    {
+      "tablero": "M-V5D-D01",
+      "tweaks": {
+        "estado": "Sin empresas"
+      },
+      "actor": "Visitante",
+      "titulo": "D01 · Sin empresas",
+      "texto": "Portada · Sin empresas · / · dominio principal",
+      "resultado": "El vacío ocupa solo el espacio de empresas. Registro e ingreso siguen disponibles.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · dominio principal"
+    },
+    {
+      "tablero": "M-V5D-D01",
+      "tweaks": {
+        "estado": "Personas y organizaciones"
+      },
+      "actor": "Visitante",
+      "titulo": "D01 · Personas y organizaciones",
+      "texto": "Portada · Personas y organizaciones · / · dominio principal",
+      "resultado": "Revisá los dos accesos y el alcance de los roles. Cada alta mantiene su propia puerta de V5A.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · dominio principal"
+    },
+    {
+      "tablero": "M-V5D-D01",
+      "tweaks": {
+        "estado": "Empresas publicadas"
+      },
+      "actor": "Visitante",
+      "titulo": "D01 · Empresas publicadas",
+      "texto": "Portada · Empresas publicadas · / · dominio principal",
+      "resultado": "Se muestran como máximo tres empresas. Cada tarjeta abre su página pública.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · dominio principal"
+    },
+    {
+      "tablero": "M-V5D-D01",
+      "tweaks": {
+        "estado": "Búsqueda preparada"
+      },
+      "actor": "Visitante",
+      "titulo": "D01 · Búsqueda preparada",
+      "texto": "Portada · Búsqueda preparada · / · dominio principal",
+      "resultado": "La búsqueda lleva al directorio por nombre y conserva el texto sin espacios exteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · dominio principal"
+    },
+    {
+      "tablero": "M-V5D-D01",
+      "tweaks": {
+        "estado": "Cómo empezar"
+      },
+      "actor": "Visitante",
+      "titulo": "D01 · Cómo empezar",
+      "texto": "Portada · Cómo empezar · / · dominio principal",
+      "resultado": "Los tres pasos terminan en el alta de una organización o en la creación de una cuenta personal.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · dominio principal"
+    },
+    {
+      "tablero": "M-V5D-D01",
+      "tweaks": {
+        "estado": "Menú de secciones"
+      },
+      "actor": "Visitante",
+      "titulo": "D01 · Menú de secciones",
+      "texto": "Portada · Menú de secciones · / · dominio principal",
+      "resultado": "En celular y tableta el menú se despliega bajo el encabezado. En escritorio las opciones ya están visibles.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · dominio principal"
+    },
+    {
+      "tablero": "M-V5D-D01",
+      "tweaks": {
+        "estado": "Cargando empresas"
+      },
+      "actor": "Visitante",
+      "titulo": "D01 · Cargando empresas",
+      "texto": "Portada · Cargando empresas · / · dominio principal",
+      "resultado": "La carga del directorio no bloquea las otras secciones.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · dominio principal"
+    },
+    {
+      "tablero": "M-V5D-D01",
+      "tweaks": {
+        "estado": "Falló la consulta"
+      },
+      "actor": "Visitante",
+      "titulo": "D01 · Falló la consulta",
+      "texto": "Portada · Falló la consulta · / · dominio principal",
+      "resultado": "Reintentar recarga la sección de empresas. El resto de la portada permanece accesible.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · dominio principal"
+    },
+    {
+      "tablero": "M-V5D-D01",
+      "tweaks": {
+        "estado": "Una empresa publicada"
+      },
+      "actor": "Visitante",
+      "titulo": "D01 · Una empresa publicada",
+      "texto": "Portada · Una empresa publicada · / · dominio principal",
+      "resultado": "La única tarjeta conserva el ancho de lectura y permite entrar al sitio.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · dominio principal"
+    },
+    {
+      "tablero": "M-V5D-D01",
+      "tweaks": {
+        "estado": "Con sesión iniciada"
+      },
+      "actor": "Visitante",
+      "titulo": "D01 · Con sesión iniciada",
+      "texto": "Portada · Con sesión iniciada · / · dominio principal",
+      "resultado": "El encabezado público conserva ambas puertas sin mostrar datos privados de la sesión.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · dominio principal"
+    },
+    {
+      "tablero": "M-V5D-D01",
+      "tweaks": {
+        "estado": "Solo ingreso por correo"
+      },
+      "actor": "Visitante",
+      "titulo": "D01 · Solo ingreso por correo",
+      "texto": "Portada · Solo ingreso por correo · / · dominio principal",
+      "resultado": "Sin WhatsApp, la portada conserva el acceso con código por correo. Compará los pasos y las opciones personales.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · dominio principal"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Empresas publicadas"
+      },
+      "actor": "Visitante",
+      "titulo": "D02 · Empresas publicadas",
+      "texto": "Directorio de empresas · Empresas publicadas · /empresas",
+      "resultado": "Compará logo, iniciales, descripción y host. Se ofrecen diez empresas en la primera página.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Visitante",
+      "titulo": "D02 · Sin coincidencias",
+      "texto": "Directorio de empresas · Sin coincidencias · /empresas",
+      "resultado": "Limpiar búsqueda recupera la primera página y devuelve el foco al buscador.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Sin empresas publicadas"
+      },
+      "actor": "Visitante",
+      "titulo": "D02 · Sin empresas publicadas",
+      "texto": "Directorio de empresas · Sin empresas publicadas · /empresas",
+      "resultado": "Sin una consulta activa, el vacío global no ofrece limpiar filtros.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Buscar por nombre"
+      },
+      "actor": "Visitante",
+      "titulo": "D02 · Buscar por nombre",
+      "texto": "Directorio de empresas · Buscar por nombre · /empresas",
+      "resultado": "Usá el ejemplo de Jacarandá. La búsqueda se limita al nombre público.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Resultados de búsqueda"
+      },
+      "actor": "Visitante",
+      "titulo": "D02 · Resultados de búsqueda",
+      "texto": "Directorio de empresas · Resultados de búsqueda · /empresas",
+      "resultado": "Dos coincidencias muestran destinos diferentes. Abrí la primera y volvé a los resultados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Segunda página"
+      },
+      "actor": "Visitante",
+      "titulo": "D02 · Segunda página",
+      "texto": "Directorio de empresas · Segunda página · /empresas",
+      "resultado": "La última página conserva el total y permite regresar a la primera.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Pie de la primera página"
+      },
+      "actor": "Visitante",
+      "titulo": "D02 · Pie de la primera página",
+      "texto": "Directorio de empresas · Pie de la primera página · /empresas",
+      "resultado": "Revisá los registros 1 a 10, el total y el avance. No hay selector de tamaño.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Cargando el directorio"
+      },
+      "actor": "Visitante",
+      "titulo": "D02 · Cargando el directorio",
+      "texto": "Directorio de empresas · Cargando el directorio · /empresas",
+      "resultado": "No se confunde la primera lectura con una consulta sin resultados.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Actualizando búsqueda"
+      },
+      "actor": "Visitante",
+      "titulo": "D02 · Actualizando búsqueda",
+      "texto": "Directorio de empresas · Actualizando búsqueda · /empresas",
+      "resultado": "Se espera la respuesta de la consulta actual. No se ofrecen destinos de una búsqueda previa.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Error de carga inicial"
+      },
+      "actor": "Visitante",
+      "titulo": "D02 · Error de carga inicial",
+      "texto": "Directorio de empresas · Error de carga inicial · /empresas",
+      "resultado": "Reintentá desde el directorio vacío sin perder la navegación pública.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Error al buscar"
+      },
+      "actor": "Visitante",
+      "titulo": "D02 · Error al buscar",
+      "texto": "Directorio de empresas · Error al buscar · /empresas",
+      "resultado": "La recuperación conserva la búsqueda antes de volver a consultar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Logo ausente"
+      },
+      "actor": "Visitante",
+      "titulo": "D02 · Logo ausente",
+      "texto": "Directorio de empresas · Logo ausente · /empresas",
+      "resultado": "La inicial de la empresa ocupa el lugar del logo. El nombre completo queda a la vista.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Nombre y dirección largos"
+      },
+      "actor": "Visitante",
+      "titulo": "D02 · Nombre y dirección largos",
+      "texto": "Directorio de empresas · Nombre y dirección largos · /empresas",
+      "resultado": "Comprobá el salto de línea de nombre y subdominio en el teléfono más angosto.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Sin descripción"
+      },
+      "actor": "Visitante",
+      "titulo": "D02 · Sin descripción",
+      "texto": "Directorio de empresas · Sin descripción · /empresas",
+      "resultado": "Se mantiene el host directamente debajo del nombre, sin inventar datos faltantes.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Búsqueda sin acentos"
+      },
+      "actor": "Visitante",
+      "titulo": "D02 · Búsqueda sin acentos",
+      "texto": "Directorio de empresas · Búsqueda sin acentos · /empresas",
+      "resultado": "La consulta en mayúsculas y sin tilde coincide con el nombre acentuado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Caracteres literales"
+      },
+      "actor": "Visitante",
+      "titulo": "D02 · Caracteres literales",
+      "texto": "Directorio de empresas · Caracteres literales · /empresas",
+      "resultado": "Los caracteres de porcentaje y guion bajo no amplían la consulta a todo el directorio.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Página fuera de rango"
+      },
+      "actor": "Visitante",
+      "titulo": "D02 · Página fuera de rango",
+      "texto": "Directorio de empresas · Página fuera de rango · /empresas",
+      "resultado": "El conjunto cambió entre lecturas. El total disponible permite volver al comienzo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Menú y sección activa"
+      },
+      "actor": "Visitante",
+      "titulo": "D02 · Menú y sección activa",
+      "texto": "Directorio de empresas · Menú y sección activa · /empresas",
+      "resultado": "En celular, Empresas queda identificada en el menú. En escritorio conserva su selección en el encabezado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Publicada sin sesión"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "D03 · Publicada sin sesión",
+      "texto": "Página de la organización · Publicada sin sesión · / · subdominio publicado",
+      "resultado": "Revisá los cuatro datos de contacto y el ingreso como persona con regreso al mismo sitio.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Publicada con sesión"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "D03 · Publicada con sesión",
+      "texto": "Página de la organización · Publicada con sesión · / · subdominio publicado",
+      "resultado": "El acceso personal ya está identificado. El sitio mantiene la misma información pública sin repetir el ingreso.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Página no disponible"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "D03 · Página no disponible",
+      "texto": "Página de la organización · Página no disponible · / · subdominio publicado",
+      "resultado": "Compará con los demás estados de indisponibilidad. La única salida principal vuelve al portal.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Menú de cuenta"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "D03 · Menú de cuenta",
+      "texto": "Página de la organización · Menú de cuenta · / · subdominio publicado",
+      "resultado": "El menú toma los perfiles de la sesión. La página visitada no se incorpora a la lista.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Sesión de otra organización"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "D03 · Sesión de otra organización",
+      "texto": "Página de la organización · Sesión de otra organización · / · subdominio publicado",
+      "resultado": "El perfil activo pertenece a otra organización. No mostrar herramientas de edición ni conceder acceso al sitio visitado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Solo nombre público"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "D03 · Solo nombre público",
+      "texto": "Página de la organización · Solo nombre público · / · subdominio publicado",
+      "resultado": "El mínimo publicado admite iniciales y nombre, sin filas de contacto vacías.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Sin logotipo"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "D03 · Sin logotipo",
+      "texto": "Página de la organización · Sin logotipo · / · subdominio publicado",
+      "resultado": "Se muestran iniciales en un espacio estable. El nombre sigue identificando a la organización.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Sin datos de contacto"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "D03 · Sin datos de contacto",
+      "texto": "Página de la organización · Sin datos de contacto · / · subdominio publicado",
+      "resultado": "La descripción y el acceso permanecen visibles. No se muestran atajos sin destino.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Solo teléfono y correo"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "D03 · Solo teléfono y correo",
+      "texto": "Página de la organización · Solo teléfono y correo · / · subdominio publicado",
+      "resultado": "Revisá que solo haya dos contactos, con sus etiquetas y acciones correspondientes.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Dirección y sitio web"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "D03 · Dirección y sitio web",
+      "texto": "Página de la organización · Dirección y sitio web · / · subdominio publicado",
+      "resultado": "La dirección es texto. El vínculo externo solo se ofrece para una dirección web admitida.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Datos extensos"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "D03 · Datos extensos",
+      "texto": "Página de la organización · Datos extensos · / · subdominio publicado",
+      "resultado": "El nombre largo, la descripción y los contactos tienen que poder leerse completos al desplazarse.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Sitio web sin enlace"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "D03 · Sitio web sin enlace",
+      "texto": "Página de la organización · Sitio web sin enlace · / · subdominio publicado",
+      "resultado": "Un valor que no admite navegación se presenta como texto, sin acción de salida.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Cargando el sitio"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "D03 · Cargando el sitio",
+      "texto": "Página de la organización · Cargando el sitio · / · subdominio publicado",
+      "resultado": "La espera no muestra identidad de una página anterior ni propone ingreso antes de resolver el sitio.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Error temporal"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "D03 · Error temporal",
+      "texto": "Página de la organización · Error temporal · / · subdominio publicado",
+      "resultado": "Reintentar consulta el sitio actual. Un fallo transitorio no equivale a una página retirada.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Subdominio desconocido"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "D03 · Subdominio desconocido",
+      "texto": "Página de la organización · Subdominio desconocido · / · subdominio publicado",
+      "resultado": "El contenido visible es idéntico al de una página no disponible. No se ofrece entrar a un panel privado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Publicación retirada al abrir"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "D03 · Publicación retirada al abrir",
+      "texto": "Página de la organización · Publicación retirada al abrir · / · subdominio publicado",
+      "resultado": "El resultado ya no es público. Se omiten nombre, motivo, datos de contacto y logo anteriores.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Borrador visto por un miembro"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "D03 · Borrador visto por un miembro",
+      "texto": "Página de la organización · Borrador visto por un miembro · / · subdominio publicado",
+      "resultado": "La membresía no sustituye a la publicación. El mensaje es el mismo y no expone datos del borrador.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Regreso del ingreso personal"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "D03 · Regreso del ingreso personal",
+      "texto": "Página de la organización · Regreso del ingreso personal · / · subdominio publicado",
+      "resultado": "Se conserva la organización pública. La sesión se reconoce por su menú y desaparece el acceso para ingresar.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Segunda organización"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "D03 · Segunda organización",
+      "texto": "Página de la organización · Segunda organización · / · subdominio publicado",
+      "resultado": "Comprobá que cambian nombre, logo y contactos según el sitio publicado. El diseño del portal se mantiene.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Volver a los resultados"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "D03 · Volver a los resultados",
+      "texto": "Página de la organización · Volver a los resultados · / · subdominio publicado",
+      "resultado": "El origen del recorrido conserva la búsqueda. El vínculo de regreso es una ayuda de navegación propuesta.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Términos y condiciones"
+      },
+      "actor": "Lectura pública",
+      "titulo": "D04 · Términos y condiciones",
+      "texto": "Documentos públicos · Términos y condiciones · /terminos · /privacidad",
+      "resultado": "Verificá título, versión y fecha de vigencia. El texto de muestra no reemplaza al publicado por Plataforma.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Política de privacidad"
+      },
+      "actor": "Lectura pública",
+      "titulo": "D04 · Política de privacidad",
+      "texto": "Documentos públicos · Política de privacidad · /terminos · /privacidad",
+      "resultado": "La política conserva su versión y su propia fecha, independientemente de los términos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Términos desde el registro"
+      },
+      "actor": "Lectura pública",
+      "titulo": "D04 · Términos desde el registro",
+      "texto": "Documentos públicos · Términos desde el registro · /terminos · /privacidad",
+      "resultado": "El regreso retoma el alta sin aceptar por la persona. La sesión de registro se representa en V5A.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Privacidad desde el registro"
+      },
+      "actor": "Lectura pública",
+      "titulo": "D04 · Privacidad desde el registro",
+      "texto": "Documentos públicos · Privacidad desde el registro · /terminos · /privacidad",
+      "resultado": "Volvé al formulario sin alterar el consentimiento ni el contexto del alta.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Términos desde la renovación"
+      },
+      "actor": "Lectura pública",
+      "titulo": "D04 · Términos desde la renovación",
+      "texto": "Documentos públicos · Términos desde la renovación · /terminos · /privacidad",
+      "resultado": "El retorno lleva a B02 y exige volver a comprobar la versión pendiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Privacidad desde la renovación"
+      },
+      "actor": "Lectura pública",
+      "titulo": "D04 · Privacidad desde la renovación",
+      "texto": "Documentos públicos · Privacidad desde la renovación · /terminos · /privacidad",
+      "resultado": "La lectura no acepta el documento. Conservá el origen de la renovación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Desde el directorio"
+      },
+      "actor": "Lectura pública",
+      "titulo": "D04 · Desde el directorio",
+      "texto": "Documentos públicos · Desde el directorio · /terminos · /privacidad",
+      "resultado": "Volvé a los resultados de la consulta de ejemplo después de leer los términos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Desde una página de organización"
+      },
+      "actor": "Lectura pública",
+      "titulo": "D04 · Desde una página de organización",
+      "texto": "Documentos públicos · Desde una página de organización · /terminos · /privacidad",
+      "resultado": "La política se lee en el dominio principal. Solo un origen público conocido permite el regreso propuesto.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Fin del documento"
+      },
+      "actor": "Lectura pública",
+      "titulo": "D04 · Fin del documento",
+      "texto": "Documentos públicos · Fin del documento · /terminos · /privacidad",
+      "resultado": "Conservá la lectura del último párrafo y la posibilidad de volver al comienzo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Documento extenso"
+      },
+      "actor": "Lectura pública",
+      "titulo": "D04 · Documento extenso",
+      "texto": "Documentos públicos · Documento extenso · /terminos · /privacidad",
+      "resultado": "Probá el desplazamiento y los saltos de línea. La muestra respeta párrafos de texto plano.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Cargando la versión vigente"
+      },
+      "actor": "Lectura pública",
+      "titulo": "D04 · Cargando la versión vigente",
+      "texto": "Documentos públicos · Cargando la versión vigente · /terminos · /privacidad",
+      "resultado": "Mientras se resuelve el documento no se muestra una versión de otra consulta.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Error de consulta"
+      },
+      "actor": "Lectura pública",
+      "titulo": "D04 · Error de consulta",
+      "texto": "Documentos públicos · Error de consulta · /terminos · /privacidad",
+      "resultado": "El reintento conserva el tipo de documento. El fallo no registra aceptación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Nueva versión vigente"
+      },
+      "actor": "Lectura pública",
+      "titulo": "D04 · Nueva versión vigente",
+      "texto": "Documentos públicos · Nueva versión vigente · /terminos · /privacidad",
+      "resultado": "Una nueva lectura trae la versión actualizada. La decisión de aceptar corresponde a B02.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Origen desconocido"
+      },
+      "actor": "Lectura pública",
+      "titulo": "D04 · Origen desconocido",
+      "texto": "Documentos públicos · Origen desconocido · /terminos · /privacidad",
+      "resultado": "Sin un regreso interno conocido, la salida propuesta vuelve a la portada principal.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/terminos · /privacidad"
+    }
+  ]
+}

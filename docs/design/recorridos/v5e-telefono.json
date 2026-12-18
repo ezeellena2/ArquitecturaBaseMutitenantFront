@@ -1,0 +1,2792 @@
+{
+  "id": "v5e-telefono",
+  "titulo": "V5E · Cruces de acceso, cuenta y sitio · Celular",
+  "orden": 929,
+  "resumen": "24 circuitos de revisión. Las variantes se comparan como escenas independientes. Las observaciones H01 a H09 están en revision-v5.md.",
+  "pasos": [
+    {
+      "tablero": "M-V5D-D01",
+      "tweaks": {
+        "estado": "Empresas publicadas"
+      },
+      "actor": "Visitante",
+      "titulo": "E01 · 1/8 · D01 · Empresas publicadas",
+      "texto": "Buscar y volver · Buscá Jacarandá sin tilde. Abrí el estudio, regresá a la consulta y limpiá el filtro antes de ir a la segunda página.",
+      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. Revisar H08 · Se pierde la búsqueda al paginar.",
+      "avanzar": "Se muestran como máximo tres empresas. Cada tarjeta abre su página pública.",
+      "ruta": "/ · dominio principal"
+    },
+    {
+      "tablero": "M-V5D-D01",
+      "tweaks": {
+        "estado": "Búsqueda preparada"
+      },
+      "actor": "Visitante",
+      "titulo": "E01 · 2/8 · D01 · Búsqueda preparada",
+      "texto": "Buscar y volver · Buscá Jacarandá sin tilde. Abrí el estudio, regresá a la consulta y limpiá el filtro antes de ir a la segunda página.",
+      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. Revisar H08 · Se pierde la búsqueda al paginar.",
+      "avanzar": "La búsqueda lleva al directorio por nombre y conserva el texto sin espacios exteriores.",
+      "ruta": "/ · dominio principal"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Resultados de búsqueda"
+      },
+      "actor": "Visitante",
+      "titulo": "E01 · 3/8 · D02 · Resultados de búsqueda",
+      "texto": "Buscar y volver · Buscá Jacarandá sin tilde. Abrí el estudio, regresá a la consulta y limpiá el filtro antes de ir a la segunda página.",
+      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. Revisar H08 · Se pierde la búsqueda al paginar.",
+      "avanzar": "Dos coincidencias muestran destinos diferentes. Abrí la primera y volvé a los resultados.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Volver a los resultados"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "E01 · 4/8 · D03 · Volver a los resultados",
+      "texto": "Buscar y volver · Buscá Jacarandá sin tilde. Abrí el estudio, regresá a la consulta y limpiá el filtro antes de ir a la segunda página.",
+      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. Revisar H08 · Se pierde la búsqueda al paginar.",
+      "avanzar": "El origen del recorrido conserva la búsqueda. El vínculo de regreso es una ayuda de navegación propuesta.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Resultados de búsqueda"
+      },
+      "actor": "Visitante",
+      "titulo": "E01 · 5/8 · D02 · Resultados de búsqueda",
+      "texto": "Buscar y volver · Buscá Jacarandá sin tilde. Abrí el estudio, regresá a la consulta y limpiá el filtro antes de ir a la segunda página.",
+      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. Revisar H08 · Se pierde la búsqueda al paginar.",
+      "avanzar": "Dos coincidencias muestran destinos diferentes. Abrí la primera y volvé a los resultados.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Empresas publicadas"
+      },
+      "actor": "Visitante",
+      "titulo": "E01 · 6/8 · D02 · Empresas publicadas",
+      "texto": "Buscar y volver · Buscá Jacarandá sin tilde. Abrí el estudio, regresá a la consulta y limpiá el filtro antes de ir a la segunda página.",
+      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. Revisar H08 · Se pierde la búsqueda al paginar.",
+      "avanzar": "Compará logo, iniciales, descripción y host. Se ofrecen diez empresas en la primera página.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Pie de la primera página"
+      },
+      "actor": "Visitante",
+      "titulo": "E01 · 7/8 · D02 · Pie de la primera página",
+      "texto": "Buscar y volver · Buscá Jacarandá sin tilde. Abrí el estudio, regresá a la consulta y limpiá el filtro antes de ir a la segunda página.",
+      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. Revisar H08 · Se pierde la búsqueda al paginar.",
+      "avanzar": "Revisá los registros 1 a 10, el total y el avance. No hay selector de tamaño.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Segunda página"
+      },
+      "actor": "Visitante",
+      "titulo": "E01 · 8/8 · D02 · Segunda página",
+      "texto": "Buscar y volver · Buscá Jacarandá sin tilde. Abrí el estudio, regresá a la consulta y limpiá el filtro antes de ir a la segunda página.",
+      "resultado": "La primera consulta tiene dos destinos. La lista completa tiene diez entradas y tres en la segunda página. Volver mantiene el término. Revisar H08 · Se pierde la búsqueda al paginar.",
+      "avanzar": "Cierre del circuito. La última página conserva el total y permite regresar a la primera.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D01",
+      "tweaks": {
+        "estado": "Una empresa publicada"
+      },
+      "actor": "Visitante",
+      "titulo": "E02 · 1/8 · D01 · Una empresa publicada",
+      "texto": "Retiro durante la visita · Abrí una tarjeta antes del retiro. Compará sitio desconocido, borrador visto por un miembro y error temporal.",
+      "resultado": "Los cuatro casos de indisponibilidad comparten texto y salidas. El fallo temporal ofrece reintento. Comprobar invalidación efectiva del logo en producto.",
+      "avanzar": "La única tarjeta conserva el ancho de lectura y permite entrar al sitio.",
+      "ruta": "/ · dominio principal"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Publicada sin sesión"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "E02 · 2/8 · D03 · Publicada sin sesión",
+      "texto": "Retiro durante la visita · Abrí una tarjeta antes del retiro. Compará sitio desconocido, borrador visto por un miembro y error temporal.",
+      "resultado": "Los cuatro casos de indisponibilidad comparten texto y salidas. El fallo temporal ofrece reintento. Comprobar invalidación efectiva del logo en producto.",
+      "avanzar": "Revisá los cuatro datos de contacto y el ingreso como persona con regreso al mismo sitio.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Publicación retirada al abrir"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "E02 · 3/8 · D03 · Publicación retirada al abrir",
+      "texto": "Retiro durante la visita · Abrí una tarjeta antes del retiro. Compará sitio desconocido, borrador visto por un miembro y error temporal.",
+      "resultado": "Los cuatro casos de indisponibilidad comparten texto y salidas. El fallo temporal ofrece reintento. Comprobar invalidación efectiva del logo en producto.",
+      "avanzar": "El resultado ya no es público. Se omiten nombre, motivo, datos de contacto y logo anteriores.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Subdominio desconocido"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "E02 · 4/8 · D03 · Subdominio desconocido",
+      "texto": "Retiro durante la visita · Abrí una tarjeta antes del retiro. Compará sitio desconocido, borrador visto por un miembro y error temporal.",
+      "resultado": "Los cuatro casos de indisponibilidad comparten texto y salidas. El fallo temporal ofrece reintento. Comprobar invalidación efectiva del logo en producto.",
+      "avanzar": "El contenido visible es idéntico al de una página no disponible. No se ofrece entrar a un panel privado.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Borrador visto por un miembro"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "E02 · 5/8 · D03 · Borrador visto por un miembro",
+      "texto": "Retiro durante la visita · Abrí una tarjeta antes del retiro. Compará sitio desconocido, borrador visto por un miembro y error temporal.",
+      "resultado": "Los cuatro casos de indisponibilidad comparten texto y salidas. El fallo temporal ofrece reintento. Comprobar invalidación efectiva del logo en producto.",
+      "avanzar": "La membresía no sustituye a la publicación. El mensaje es el mismo y no expone datos del borrador.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Página no disponible"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "E02 · 6/8 · D03 · Página no disponible",
+      "texto": "Retiro durante la visita · Abrí una tarjeta antes del retiro. Compará sitio desconocido, borrador visto por un miembro y error temporal.",
+      "resultado": "Los cuatro casos de indisponibilidad comparten texto y salidas. El fallo temporal ofrece reintento. Comprobar invalidación efectiva del logo en producto.",
+      "avanzar": "Compará con los demás estados de indisponibilidad. La única salida principal vuelve al portal.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Error temporal"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "E02 · 7/8 · D03 · Error temporal",
+      "texto": "Retiro durante la visita · Abrí una tarjeta antes del retiro. Compará sitio desconocido, borrador visto por un miembro y error temporal.",
+      "resultado": "Los cuatro casos de indisponibilidad comparten texto y salidas. El fallo temporal ofrece reintento. Comprobar invalidación efectiva del logo en producto.",
+      "avanzar": "Reintentar consulta el sitio actual. Un fallo transitorio no equivale a una página retirada.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Cargando el sitio"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "E02 · 8/8 · D03 · Cargando el sitio",
+      "texto": "Retiro durante la visita · Abrí una tarjeta antes del retiro. Compará sitio desconocido, borrador visto por un miembro y error temporal.",
+      "resultado": "Los cuatro casos de indisponibilidad comparten texto y salidas. El fallo temporal ofrece reintento. Comprobar invalidación efectiva del logo en producto.",
+      "avanzar": "Cierre del circuito. La espera no muestra identidad de una página anterior ni propone ingreso antes de resolver el sitio.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Publicada sin sesión"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "E03 · 1/8 · D03 · Publicada sin sesión",
+      "texto": "Sitio y perfil activo · Volvé al mismo sitio después de ingresar como persona. Repetí desde una sesión de Grupo Delta y abrí el menú.",
+      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. Revisar H06 · El menú señala otro perfil activo.",
+      "avanzar": "Revisá los cuatro datos de contacto y el ingreso como persona con regreso al mismo sitio.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5A-A01",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Persona · método vinculado",
+      "titulo": "E03 · 2/8 · A01 · Correo",
+      "texto": "Sitio y perfil activo · Volvé al mismo sitio después de ingresar como persona. Repetí desde una sesión de Grupo Delta y abrí el menú.",
+      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. Revisar H06 · El menú señala otro perfil activo.",
+      "avanzar": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "M-V5A-A03",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Destino y finalidad del desafío",
+      "titulo": "E03 · 3/8 · A03 · Correo",
+      "texto": "Sitio y perfil activo · Volvé al mismo sitio después de ingresar como persona. Repetí desde una sesión de Grupo Delta y abrí el menú.",
+      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. Revisar H06 · El menú señala otro perfil activo.",
+      "avanzar": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "M-V5A-A09",
+      "tweaks": {
+        "estado": "Iniciar"
+      },
+      "actor": "Transición sin datos anteriores",
+      "titulo": "E03 · 4/8 · A09 · Iniciar",
+      "texto": "Sitio y perfil activo · Volvé al mismo sitio después de ingresar como persona. Repetí desde una sesión de Grupo Delta y abrí el menú.",
+      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. Revisar H06 · El menú señala otro perfil activo.",
+      "avanzar": "Durante el cambio no quedan datos del acceso anterior. La salida por borrado es distinta del cierre voluntario.",
+      "ruta": "Transición de acceso"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Regreso del ingreso personal"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "E03 · 5/8 · D03 · Regreso del ingreso personal",
+      "texto": "Sitio y perfil activo · Volvé al mismo sitio después de ingresar como persona. Repetí desde una sesión de Grupo Delta y abrí el menú.",
+      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. Revisar H06 · El menú señala otro perfil activo.",
+      "avanzar": "Se conserva la organización pública. La sesión se reconoce por su menú y desaparece el acceso para ingresar.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Sesión de otra organización"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "E03 · 6/8 · D03 · Sesión de otra organización",
+      "texto": "Sitio y perfil activo · Volvé al mismo sitio después de ingresar como persona. Repetí desde una sesión de Grupo Delta y abrí el menú.",
+      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. Revisar H06 · El menú señala otro perfil activo.",
+      "avanzar": "El perfil activo pertenece a otra organización. No mostrar herramientas de edición ni conceder acceso al sitio visitado.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Menú de cuenta"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "E03 · 7/8 · D03 · Menú de cuenta",
+      "texto": "Sitio y perfil activo · Volvé al mismo sitio después de ingresar como persona. Repetí desde una sesión de Grupo Delta y abrí el menú.",
+      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. Revisar H06 · El menú señala otro perfil activo.",
+      "avanzar": "El menú toma los perfiles de la sesión. La página visitada no se incorpora a la lista.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5C-C08",
+      "tweaks": {
+        "estado": "Cuenta y perfiles"
+      },
+      "actor": "Persona",
+      "titulo": "E03 · 8/8 · C08 · Cuenta y perfiles",
+      "texto": "Sitio y perfil activo · Volvé al mismo sitio después de ingresar como persona. Repetí desde una sesión de Grupo Delta y abrí el menú.",
+      "resultado": "La visita no crea membresía. El nombre del perfil activo debe ser el mismo antes y después de abrir el menú. Revisar H06 · El menú señala otro perfil activo.",
+      "avanzar": "Cierre del circuito. Identificá Personal, el perfil disponible y la organización suspendida.",
+      "ruta": "Menú de cuenta · /mas en celular"
+    },
+    {
+      "tablero": "M-V5A-A10",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Registro personal habilitado",
+      "titulo": "E04 · 1/9 · A10 · Correo",
+      "texto": "Leer sin aceptar · Entrá primero desde el registro y después desde la renovación. Simulá una versión publicada en otra sesión.",
+      "resultado": "Leer no otorga consentimiento. Una versión nueva requiere otra decisión y la casilla debe quedar vacía.",
+      "avanzar": "Aceptá los documentos vigentes antes de usar Google o solicitar un código. Si el contacto ya existe, volvé a ingresar.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Términos desde el registro"
+      },
+      "actor": "Lectura pública",
+      "titulo": "E04 · 2/9 · D04 · Términos desde el registro",
+      "texto": "Leer sin aceptar · Entrá primero desde el registro y después desde la renovación. Simulá una versión publicada en otra sesión.",
+      "resultado": "Leer no otorga consentimiento. Una versión nueva requiere otra decisión y la casilla debe quedar vacía.",
+      "avanzar": "El regreso retoma el alta sin aceptar por la persona. La sesión de registro se representa en V5A.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Privacidad desde el registro"
+      },
+      "actor": "Lectura pública",
+      "titulo": "E04 · 3/9 · D04 · Privacidad desde el registro",
+      "texto": "Leer sin aceptar · Entrá primero desde el registro y después desde la renovación. Simulá una versión publicada en otra sesión.",
+      "resultado": "Leer no otorga consentimiento. Una versión nueva requiere otra decisión y la casilla debe quedar vacía.",
+      "avanzar": "Volvé al formulario sin alterar el consentimiento ni el contexto del alta.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5A-A10",
+      "tweaks": {
+        "estado": "Falta aceptar"
+      },
+      "actor": "Registro personal habilitado",
+      "titulo": "E04 · 4/9 · A10 · Falta aceptar",
+      "texto": "Leer sin aceptar · Entrá primero desde el registro y después desde la renovación. Simulá una versión publicada en otra sesión.",
+      "resultado": "Leer no otorga consentimiento. Una versión nueva requiere otra decisión y la casilla debe quedar vacía.",
+      "avanzar": "Aceptá los documentos vigentes antes de usar Google o solicitar un código. Si el contacto ya existe, volvé a ingresar.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "M-V5B-B02",
+      "tweaks": {
+        "estado": "Cambiaron ambos documentos"
+      },
+      "actor": "Cuenta identificada",
+      "titulo": "E04 · 5/9 · B02 · Cambiaron ambos documentos",
+      "texto": "Leer sin aceptar · Entrá primero desde el registro y después desde la renovación. Simulá una versión publicada en otra sesión.",
+      "resultado": "Leer no otorga consentimiento. Una versión nueva requiere otra decisión y la casilla debe quedar vacía.",
+      "avanzar": "Se ven las dos versiones pendientes. Antes de continuar hace falta una decisión expresa.",
+      "ruta": "/aceptar-terminos"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Términos desde la renovación"
+      },
+      "actor": "Lectura pública",
+      "titulo": "E04 · 6/9 · D04 · Términos desde la renovación",
+      "texto": "Leer sin aceptar · Entrá primero desde el registro y después desde la renovación. Simulá una versión publicada en otra sesión.",
+      "resultado": "Leer no otorga consentimiento. Una versión nueva requiere otra decisión y la casilla debe quedar vacía.",
+      "avanzar": "El retorno lleva a B02 y exige volver a comprobar la versión pendiente.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Privacidad desde la renovación"
+      },
+      "actor": "Lectura pública",
+      "titulo": "E04 · 7/9 · D04 · Privacidad desde la renovación",
+      "texto": "Leer sin aceptar · Entrá primero desde el registro y después desde la renovación. Simulá una versión publicada en otra sesión.",
+      "resultado": "Leer no otorga consentimiento. Una versión nueva requiere otra decisión y la casilla debe quedar vacía.",
+      "avanzar": "La lectura no acepta el documento. Conservá el origen de la renovación.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5B-B02",
+      "tweaks": {
+        "estado": "Versión actualizada mientras leías"
+      },
+      "actor": "Cuenta identificada",
+      "titulo": "E04 · 8/9 · B02 · Versión actualizada mientras leías",
+      "texto": "Leer sin aceptar · Entrá primero desde el registro y después desde la renovación. Simulá una versión publicada en otra sesión.",
+      "resultado": "Leer no otorga consentimiento. Una versión nueva requiere otra decisión y la casilla debe quedar vacía.",
+      "avanzar": "Descartar la selección previa, mostrar la versión nueva y exigir una nueva lectura y decisión.",
+      "ruta": "/aceptar-terminos"
+    },
+    {
+      "tablero": "M-V5B-B02",
+      "tweaks": {
+        "estado": "Falta aceptar"
+      },
+      "actor": "Cuenta identificada",
+      "titulo": "E04 · 9/9 · B02 · Falta aceptar",
+      "texto": "Leer sin aceptar · Entrá primero desde el registro y después desde la renovación. Simulá una versión publicada en otra sesión.",
+      "resultado": "Leer no otorga consentimiento. Una versión nueva requiere otra decisión y la casilla debe quedar vacía.",
+      "avanzar": "Cierre del circuito. Al intentar continuar sin marcar el acuerdo, ubicar el error junto al control.",
+      "ruta": "/aceptar-terminos"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Resultados de búsqueda"
+      },
+      "actor": "Visitante",
+      "titulo": "E05 · 1/8 · D02 · Resultados de búsqueda",
+      "texto": "Conservar el origen de lectura · Desde la búsqueda leé los términos y pasá a privacidad. Desde Albor repetí en sentido inverso.",
+      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. Revisar H07 · El regreso desde legales pierde el origen.",
+      "avanzar": "Dos coincidencias muestran destinos diferentes. Abrí la primera y volvé a los resultados.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Desde el directorio"
+      },
+      "actor": "Lectura pública",
+      "titulo": "E05 · 2/8 · D04 · Desde el directorio",
+      "texto": "Conservar el origen de lectura · Desde la búsqueda leé los términos y pasá a privacidad. Desde Albor repetí en sentido inverso.",
+      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. Revisar H07 · El regreso desde legales pierde el origen.",
+      "avanzar": "Volvé a los resultados de la consulta de ejemplo después de leer los términos.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Política de privacidad"
+      },
+      "actor": "Lectura pública",
+      "titulo": "E05 · 3/8 · D04 · Política de privacidad",
+      "texto": "Conservar el origen de lectura · Desde la búsqueda leé los términos y pasá a privacidad. Desde Albor repetí en sentido inverso.",
+      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. Revisar H07 · El regreso desde legales pierde el origen.",
+      "avanzar": "La política conserva su versión y su propia fecha, independientemente de los términos.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Segunda organización"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "E05 · 4/8 · D03 · Segunda organización",
+      "texto": "Conservar el origen de lectura · Desde la búsqueda leé los términos y pasá a privacidad. Desde Albor repetí en sentido inverso.",
+      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. Revisar H07 · El regreso desde legales pierde el origen.",
+      "avanzar": "Comprobá que cambian nombre, logo y contactos según el sitio publicado. El diseño del portal se mantiene.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Desde una página de organización"
+      },
+      "actor": "Lectura pública",
+      "titulo": "E05 · 5/8 · D04 · Desde una página de organización",
+      "texto": "Conservar el origen de lectura · Desde la búsqueda leé los términos y pasá a privacidad. Desde Albor repetí en sentido inverso.",
+      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. Revisar H07 · El regreso desde legales pierde el origen.",
+      "avanzar": "La política se lee en el dominio principal. Solo un origen público conocido permite el regreso propuesto.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Términos y condiciones"
+      },
+      "actor": "Lectura pública",
+      "titulo": "E05 · 6/8 · D04 · Términos y condiciones",
+      "texto": "Conservar el origen de lectura · Desde la búsqueda leé los términos y pasá a privacidad. Desde Albor repetí en sentido inverso.",
+      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. Revisar H07 · El regreso desde legales pierde el origen.",
+      "avanzar": "Verificá título, versión y fecha de vigencia. El texto de muestra no reemplaza al publicado por Plataforma.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Origen desconocido"
+      },
+      "actor": "Lectura pública",
+      "titulo": "E05 · 7/8 · D04 · Origen desconocido",
+      "texto": "Conservar el origen de lectura · Desde la búsqueda leé los términos y pasá a privacidad. Desde Albor repetí en sentido inverso.",
+      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. Revisar H07 · El regreso desde legales pierde el origen.",
+      "avanzar": "Sin un regreso interno conocido, la salida propuesta vuelve a la portada principal.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5D-D01",
+      "tweaks": {
+        "estado": "Con empresas"
+      },
+      "actor": "Visitante",
+      "titulo": "E05 · 8/8 · D01 · Con empresas",
+      "texto": "Conservar el origen de lectura · Desde la búsqueda leé los términos y pasá a privacidad. Desde Albor repetí en sentido inverso.",
+      "resultado": "Ambos documentos deben regresar al mismo origen conocido, con consulta o sitio correcto. Solo sin origen corresponde la portada. Revisar H07 · El regreso desde legales pierde el origen.",
+      "avanzar": "Cierre del circuito. Elegí entre crear tu cuenta y registrar una organización. La tarjeta de perfiles es un ejemplo sin datos de sesión.",
+      "ruta": "/ · dominio principal"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Sin cuenta"
+      },
+      "actor": "Persona invitada",
+      "titulo": "E06 · 1/10 · B01 · Sin cuenta",
+      "texto": "Invitación por correo o teléfono · Compará un enlace de correo con el ingreso por código para el teléfono invitado. Controlá el destinatario y el perfil.",
+      "resultado": "La prueba identifica el método invitado. Resolver la invitación no acepta versiones pendientes. En producto comprobar una sola membresía.",
+      "avanzar": "Antes de aceptar se ven el correo, la organización, la empresa, los roles, la vigencia y el efecto legal de crear la cuenta. No se crea un perfil personal.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Cuenta sin sesión"
+      },
+      "actor": "Persona invitada",
+      "titulo": "E06 · 2/10 · B01 · Cuenta sin sesión",
+      "texto": "Invitación por correo o teléfono · Compará un enlace de correo con el ingreso por código para el teléfono invitado. Controlá el destinatario y el perfil.",
+      "resultado": "La prueba identifica el método invitado. Resolver la invitación no acepta versiones pendientes. En producto comprobar una sola membresía.",
+      "avanzar": "Ingresar con el método invitado y regresar a la invitación. Comprobar de nuevo si sigue pendiente.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5A-A02",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Empresa · pertenencia vigente",
+      "titulo": "E06 · 3/10 · A02 · Correo",
+      "texto": "Invitación por correo o teléfono · Compará un enlace de correo con el ingreso por código para el teléfono invitado. Controlá el destinatario y el perfil.",
+      "resultado": "La prueba identifica el método invitado. Resolver la invitación no acepta versiones pendientes. En producto comprobar una sola membresía.",
+      "avanzar": "Usá el contacto de la invitación. Una misma cuenta puede tener dos accesos separados.",
+      "ruta": "/login/empresa"
+    },
+    {
+      "tablero": "M-V5A-A03",
+      "tweaks": {
+        "estado": "Empresa por correo"
+      },
+      "actor": "Destino y finalidad del desafío",
+      "titulo": "E06 · 4/10 · A03 · Empresa por correo",
+      "texto": "Invitación por correo o teléfono · Compará un enlace de correo con el ingreso por código para el teléfono invitado. Controlá el destinatario y el perfil.",
+      "resultado": "La prueba identifica el método invitado. Resolver la invitación no acepta versiones pendientes. En producto comprobar una sola membresía.",
+      "avanzar": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Aceptada por código"
+      },
+      "actor": "Persona invitada",
+      "titulo": "E06 · 5/10 · B01 · Aceptada por código",
+      "texto": "Invitación por correo o teléfono · Compará un enlace de correo con el ingreso por código para el teléfono invitado. Controlá el destinatario y el perfil.",
+      "resultado": "La prueba identifica el método invitado. Resolver la invitación no acepta versiones pendientes. En producto comprobar una sola membresía.",
+      "avanzar": "Al regresar después del código, no volver a aceptar la misma invitación. Exigir términos pendientes si corresponde.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Invitación por WhatsApp"
+      },
+      "actor": "Persona invitada",
+      "titulo": "E06 · 6/10 · B01 · Invitación por WhatsApp",
+      "texto": "Invitación por correo o teléfono · Compará un enlace de correo con el ingreso por código para el teléfono invitado. Controlá el destinatario y el perfil.",
+      "resultado": "La prueba identifica el método invitado. Resolver la invitación no acepta versiones pendientes. En producto comprobar una sola membresía.",
+      "avanzar": "Ir al ingreso de empresa con el número invitado. El código se pide en esa pantalla.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5A-A02",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Empresa · pertenencia vigente",
+      "titulo": "E06 · 7/10 · A02 · WhatsApp",
+      "texto": "Invitación por correo o teléfono · Compará un enlace de correo con el ingreso por código para el teléfono invitado. Controlá el destinatario y el perfil.",
+      "resultado": "La prueba identifica el método invitado. Resolver la invitación no acepta versiones pendientes. En producto comprobar una sola membresía.",
+      "avanzar": "Usá el contacto de la invitación. Una misma cuenta puede tener dos accesos separados.",
+      "ruta": "/login/empresa"
+    },
+    {
+      "tablero": "M-V5A-A03",
+      "tweaks": {
+        "estado": "Empresa por WhatsApp"
+      },
+      "actor": "Destino y finalidad del desafío",
+      "titulo": "E06 · 8/10 · A03 · Empresa por WhatsApp",
+      "texto": "Invitación por correo o teléfono · Compará un enlace de correo con el ingreso por código para el teléfono invitado. Controlá el destinatario y el perfil.",
+      "resultado": "La prueba identifica el método invitado. Resolver la invitación no acepta versiones pendientes. En producto comprobar una sola membresía.",
+      "avanzar": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "M-V5B-B02",
+      "tweaks": {
+        "estado": "Cambiaron ambos documentos"
+      },
+      "actor": "Cuenta identificada",
+      "titulo": "E06 · 9/10 · B02 · Cambiaron ambos documentos",
+      "texto": "Invitación por correo o teléfono · Compará un enlace de correo con el ingreso por código para el teléfono invitado. Controlá el destinatario y el perfil.",
+      "resultado": "La prueba identifica el método invitado. Resolver la invitación no acepta versiones pendientes. En producto comprobar una sola membresía.",
+      "avanzar": "Se ven las dos versiones pendientes. Antes de continuar hace falta una decisión expresa.",
+      "ruta": "/aceptar-terminos"
+    },
+    {
+      "tablero": "M-V5A-A09",
+      "tweaks": {
+        "estado": "Ir a Grupo Delta"
+      },
+      "actor": "Transición sin datos anteriores",
+      "titulo": "E06 · 10/10 · A09 · Ir a Grupo Delta",
+      "texto": "Invitación por correo o teléfono · Compará un enlace de correo con el ingreso por código para el teléfono invitado. Controlá el destinatario y el perfil.",
+      "resultado": "La prueba identifica el método invitado. Resolver la invitación no acepta versiones pendientes. En producto comprobar una sola membresía.",
+      "avanzar": "Cierre del circuito. Durante el cambio no quedan datos del acceso anterior. La salida por borrado es distinta del cierre voluntario.",
+      "ruta": "Transición de acceso"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Sesión de otra persona"
+      },
+      "actor": "Persona invitada",
+      "titulo": "E07 · 1/8 · B01 · Sesión de otra persona",
+      "texto": "Destinatario y vigencia · Contrastá otra cuenta, invitación vencida o sin vigencia, organización suspendida y canal ausente.",
+      "resultado": "No se concede acceso con otro contacto. Una sesión equivocada debe salir o volver a su espacio. Un retorno vencido exige reiniciar.",
+      "avanzar": "Salir y continuar con el destino invitado o volver al acceso actual. La sesión equivocada nunca acepta.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Error al cerrar sesión"
+      },
+      "actor": "Persona invitada",
+      "titulo": "E07 · 2/8 · B01 · Error al cerrar sesión",
+      "texto": "Destinatario y vigencia · Contrastá otra cuenta, invitación vencida o sin vigencia, organización suspendida y canal ausente.",
+      "resultado": "No se concede acceso con otro contacto. Una sesión equivocada debe salir o volver a su espacio. Un retorno vencido exige reiniciar.",
+      "avanzar": "Conservar la sesión actual y no iniciar el ingreso de la otra cuenta.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Invitación vencida"
+      },
+      "actor": "Persona invitada",
+      "titulo": "E07 · 3/8 · B01 · Invitación vencida",
+      "texto": "Destinatario y vigencia · Contrastá otra cuenta, invitación vencida o sin vigencia, organización suspendida y canal ausente.",
+      "resultado": "No se concede acceso con otro contacto. Una sesión equivocada debe salir o volver a su espacio. Un retorno vencido exige reiniciar.",
+      "avanzar": "Pedir una invitación nueva a quien la envió. No reactivar desde el enlace vencido.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Enlace sin vigencia"
+      },
+      "actor": "Persona invitada",
+      "titulo": "E07 · 4/8 · B01 · Enlace sin vigencia",
+      "texto": "Destinatario y vigencia · Contrastá otra cuenta, invitación vencida o sin vigencia, organización suspendida y canal ausente.",
+      "resultado": "No se concede acceso con otro contacto. Una sesión equivocada debe salir o volver a su espacio. Un retorno vencido exige reiniciar.",
+      "avanzar": "Un enlace revocado o ya usado no permite repetir el alta. Ofrecer el ingreso sin revelar datos.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Organización suspendida"
+      },
+      "actor": "Persona invitada",
+      "titulo": "E07 · 5/8 · B01 · Organización suspendida",
+      "texto": "Destinatario y vigencia · Contrastá otra cuenta, invitación vencida o sin vigencia, organización suspendida y canal ausente.",
+      "resultado": "No se concede acceso con otro contacto. Una sesión equivocada debe salir o volver a su espacio. Un retorno vencido exige reiniciar.",
+      "avanzar": "Conservar el aviso sin permitir aceptar mientras la organización no esté disponible.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Falta método personal"
+      },
+      "actor": "Persona invitada",
+      "titulo": "E07 · 6/8 · B01 · Falta método personal",
+      "texto": "Destinatario y vigencia · Contrastá otra cuenta, invitación vencida o sin vigencia, organización suspendida y canal ausente.",
+      "resultado": "No se concede acceso con otro contacto. Una sesión equivocada debe salir o volver a su espacio. Un retorno vencido exige reiniciar.",
+      "avanzar": "Después de aceptar con el correo de trabajo ofrecer agregar un método propio desde Mi cuenta o entrar más tarde.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "WhatsApp no disponible"
+      },
+      "actor": "Persona invitada",
+      "titulo": "E07 · 7/8 · B01 · WhatsApp no disponible",
+      "texto": "Destinatario y vigencia · Contrastá otra cuenta, invitación vencida o sin vigencia, organización suspendida y canal ausente.",
+      "resultado": "No se concede acceso con otro contacto. Una sesión equivocada debe salir o volver a su espacio. Un retorno vencido exige reiniciar.",
+      "avanzar": "No ofrecer aceptar por correo una invitación al teléfono ni inventar otro canal de verificación.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5A-A04",
+      "tweaks": {
+        "estado": "Enlace vencido"
+      },
+      "actor": "Retorno de Google · sin alta implícita",
+      "titulo": "E07 · 8/8 · A04 · Enlace vencido",
+      "texto": "Destinatario y vigencia · Contrastá otra cuenta, invitación vencida o sin vigencia, organización suspendida y canal ausente.",
+      "resultado": "No se concede acceso con otro contacto. Una sesión equivocada debe salir o volver a su espacio. Un retorno vencido exige reiniciar.",
+      "avanzar": "Cierre del circuito. La vuelta del proveedor conserva el acceso de origen. Un correo sin vínculo no crea una cuenta por sí solo.",
+      "ruta": "/auth/callback"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Varias organizaciones"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "E08 · 1/8 · B03 · Varias organizaciones",
+      "texto": "Elegir otra organización · Elegí Norte, reabrí el selector y reintentá tras un fallo. Contrastá el cambio desde Grupo Delta.",
+      "resultado": "La organización elegida se conserva. La pantalla de cambio nombra el destino antes de mostrar el recurso.",
+      "avanzar": "Mostrar el nombre y el rol de la opción elegida. No cambiar hasta confirmar.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Selector abierto"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "E08 · 2/8 · B03 · Selector abierto",
+      "texto": "Elegir otra organización · Elegí Norte, reabrí el selector y reintentá tras un fallo. Contrastá el cambio desde Grupo Delta.",
+      "resultado": "La organización elegida se conserva. La pantalla de cambio nombra el destino antes de mostrar el recurso.",
+      "avanzar": "Mostrar solo organizaciones seleccionables. Marcar la elegida con tilde además del color.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Otra organización elegida"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "E08 · 3/8 · B03 · Otra organización elegida",
+      "texto": "Elegir otra organización · Elegí Norte, reabrí el selector y reintentá tras un fallo. Contrastá el cambio desde Grupo Delta.",
+      "resultado": "La organización elegida se conserva. La pantalla de cambio nombra el destino antes de mostrar el recurso.",
+      "avanzar": "El selector refleja la elección. El marco sigue siendo el de origen hasta confirmar.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Reabrir con Norte elegida"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "E08 · 4/8 · B03 · Reabrir con Norte elegida",
+      "texto": "Elegir otra organización · Elegí Norte, reabrí el selector y reintentá tras un fallo. Contrastá el cambio desde Grupo Delta.",
+      "resultado": "La organización elegida se conserva. La pantalla de cambio nombra el destino antes de mostrar el recurso.",
+      "avanzar": "La tilde y el destino conservan Norte S.A. al abrir nuevamente el selector. Escape cierra sin cambiar la elección.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Confirmar Norte desde Personal"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "E08 · 5/8 · B03 · Confirmar Norte desde Personal",
+      "texto": "Elegir otra organización · Elegí Norte, reabrí el selector y reintentá tras un fallo. Contrastá el cambio desde Grupo Delta.",
+      "resultado": "La organización elegida se conserva. La pantalla de cambio nombra el destino antes de mostrar el recurso.",
+      "avanzar": "Mientras cambia la sesión, el destino sigue siendo Norte S.A. y nunca vuelve a la primera fila.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Error al entrar a Norte"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "E08 · 6/8 · B03 · Error al entrar a Norte",
+      "texto": "Elegir otra organización · Elegí Norte, reabrí el selector y reintentá tras un fallo. Contrastá el cambio desde Grupo Delta.",
+      "resultado": "La organización elegida se conserva. La pantalla de cambio nombra el destino antes de mostrar el recurso.",
+      "avanzar": "Reintentar con la misma organización elegida. No volver a la primera opción después de un error.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Confirmar Norte desde Personal"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "E08 · 7/8 · B03 · Confirmar Norte desde Personal",
+      "texto": "Elegir otra organización · Elegí Norte, reabrí el selector y reintentá tras un fallo. Contrastá el cambio desde Grupo Delta.",
+      "resultado": "La organización elegida se conserva. La pantalla de cambio nombra el destino antes de mostrar el recurso.",
+      "avanzar": "Mientras cambia la sesión, el destino sigue siendo Norte S.A. y nunca vuelve a la primera fila.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Confirmar Norte desde Grupo Delta"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "E08 · 8/8 · B03 · Confirmar Norte desde Grupo Delta",
+      "texto": "Elegir otra organización · Elegí Norte, reabrí el selector y reintentá tras un fallo. Contrastá el cambio desde Grupo Delta.",
+      "resultado": "La organización elegida se conserva. La pantalla de cambio nombra el destino antes de mostrar el recurso.",
+      "avanzar": "Cierre del circuito. Mantener ambos nombres visibles al pasar entre organizaciones. El destino no hereda permisos de la anterior.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Destino ajeno o revocado"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "E09 · 1/8 · B03 · Destino ajeno o revocado",
+      "texto": "Revocación y regreso personal · Revocá la membresía o el permiso en el guion. Repetí con destino personal y sesión vencida.",
+      "resultado": "Revalidar el recurso tras cada transición. Un rechazo no revela el dato, el historial ni el nombre de una organización ajena.",
+      "avanzar": "Si no existe una opción elegible para el enlace, mostrar el estado de página no encontrada sin nombre de destino.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Sin permiso sobre el recurso"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "E09 · 2/8 · B03 · Sin permiso sobre el recurso",
+      "texto": "Revocación y regreso personal · Revocá la membresía o el permiso en el guion. Repetí con destino personal y sesión vencida.",
+      "resultado": "Revalidar el recurso tras cada transición. Un rechazo no revela el dato, el historial ni el nombre de una organización ajena.",
+      "avanzar": "Tras el cambio de acceso, volver a autorizar la página. Una membresía vigente por sí sola no concede permiso.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5B-B04",
+      "tweaks": {
+        "estado": "Desde la empresa"
+      },
+      "actor": "Miembro de organización",
+      "titulo": "E09 · 3/8 · B04 · Desde la empresa",
+      "texto": "Revocación y regreso personal · Revocá la membresía o el permiso en el guion. Repetí con destino personal y sesión vencida.",
+      "resultado": "Revalidar el recurso tras cada transición. Un rechazo no revela el dato, el historial ni el nombre de una organización ajena.",
+      "avanzar": "El marco muestra la organización de origen y la acción indica que se va a Personal.",
+      "ruta": "Empresa → Acceso personal"
+    },
+    {
+      "tablero": "M-V5B-B04",
+      "tweaks": {
+        "estado": "Cambiando a Personal"
+      },
+      "actor": "Miembro de organización",
+      "titulo": "E09 · 4/8 · B04 · Cambiando a Personal",
+      "texto": "Revocación y regreso personal · Revocá la membresía o el permiso en el guion. Repetí con destino personal y sesión vencida.",
+      "resultado": "Revalidar el recurso tras cada transición. Un rechazo no revela el dato, el historial ni el nombre de una organización ajena.",
+      "avanzar": "Mantener el recurso oculto durante el cambio y evitar acciones repetidas.",
+      "ruta": "Empresa → Acceso personal"
+    },
+    {
+      "tablero": "M-V5A-A09",
+      "tweaks": {
+        "estado": "Ir a Personal"
+      },
+      "actor": "Transición sin datos anteriores",
+      "titulo": "E09 · 5/8 · A09 · Ir a Personal",
+      "texto": "Revocación y regreso personal · Revocá la membresía o el permiso en el guion. Repetí con destino personal y sesión vencida.",
+      "resultado": "Revalidar el recurso tras cada transición. Un rechazo no revela el dato, el historial ni el nombre de una organización ajena.",
+      "avanzar": "Durante el cambio no quedan datos del acceso anterior. La salida por borrado es distinta del cierre voluntario.",
+      "ruta": "Transición de acceso"
+    },
+    {
+      "tablero": "M-V5B-B04",
+      "tweaks": {
+        "estado": "Sesión vencida"
+      },
+      "actor": "Miembro de organización",
+      "titulo": "E09 · 6/8 · B04 · Sesión vencida",
+      "texto": "Revocación y regreso personal · Revocá la membresía o el permiso en el guion. Repetí con destino personal y sesión vencida.",
+      "resultado": "Revalidar el recurso tras cada transición. Un rechazo no revela el dato, el historial ni el nombre de una organización ajena.",
+      "avanzar": "Pedir identificación antes de usar el enlace. No conservar contenido privado en el aviso.",
+      "ruta": "Empresa → Acceso personal"
+    },
+    {
+      "tablero": "M-V5B-B04",
+      "tweaks": {
+        "estado": "Recurso no disponible"
+      },
+      "actor": "Miembro de organización",
+      "titulo": "E09 · 7/8 · B04 · Recurso no disponible",
+      "texto": "Revocación y regreso personal · Revocá la membresía o el permiso en el guion. Repetí con destino personal y sesión vencida.",
+      "resultado": "Revalidar el recurso tras cada transición. Un rechazo no revela el dato, el historial ni el nombre de una organización ajena.",
+      "avanzar": "Si el recurso ya no existe o es ajeno, ofrecer volver al inicio del acceso personal.",
+      "ruta": "Empresa → Acceso personal"
+    },
+    {
+      "tablero": "M-V5B-B04",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Miembro de organización",
+      "titulo": "E09 · 8/8 · B04 · Sin permiso",
+      "texto": "Revocación y regreso personal · Revocá la membresía o el permiso en el guion. Repetí con destino personal y sesión vencida.",
+      "resultado": "Revalidar el recurso tras cada transición. Un rechazo no revela el dato, el historial ni el nombre de una organización ajena.",
+      "avanzar": "Cierre del circuito. Distinguir acceso válido de autorización efectiva sobre la página solicitada.",
+      "ruta": "Empresa → Acceso personal"
+    },
+    {
+      "tablero": "M-V5A-A05",
+      "tweaks": {
+        "estado": "Organización suspendida"
+      },
+      "actor": "Estado de cuenta o pertenencia",
+      "titulo": "E10 · 1/10 · A05 · Organización suspendida",
+      "texto": "Sin perfil alternativo · Contrastá la respuesta previa al ingreso con la pérdida de disponibilidad dentro de una organización.",
+      "resultado": "No ofrecer Personal cuando falta. Sin otros perfiles, Salir debe seguir accesible. Comprobar limpieza real de sesión en producto.",
+      "avanzar": "Revisá las salidas de cada situación. Entrar como persona nunca reactiva la pertenencia a una organización.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "M-V5B-B05",
+      "tweaks": {
+        "estado": "Suspendida"
+      },
+      "actor": "Cuenta con acceso afectado",
+      "titulo": "E10 · 2/10 · B05 · Suspendida",
+      "texto": "Sin perfil alternativo · Contrastá la respuesta previa al ingreso con la pérdida de disponibilidad dentro de una organización.",
+      "resultado": "No ofrecer Personal cuando falta. Sin otros perfiles, Salir debe seguir accesible. Comprobar limpieza real de sesión en producto.",
+      "avanzar": "Identificar la restricción temporal y ofrecer Personal y otra organización seleccionable.",
+      "ruta": "Estado de la organización"
+    },
+    {
+      "tablero": "M-V5A-A05",
+      "tweaks": {
+        "estado": "Organización pendiente"
+      },
+      "actor": "Estado de cuenta o pertenencia",
+      "titulo": "E10 · 3/10 · A05 · Organización pendiente",
+      "texto": "Sin perfil alternativo · Contrastá la respuesta previa al ingreso con la pérdida de disponibilidad dentro de una organización.",
+      "resultado": "No ofrecer Personal cuando falta. Sin otros perfiles, Salir debe seguir accesible. Comprobar limpieza real de sesión en producto.",
+      "avanzar": "Revisá las salidas de cada situación. Entrar como persona nunca reactiva la pertenencia a una organización.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "M-V5B-B05",
+      "tweaks": {
+        "estado": "Pendiente de aprobación"
+      },
+      "actor": "Cuenta con acceso afectado",
+      "titulo": "E10 · 4/10 · B05 · Pendiente de aprobación",
+      "texto": "Sin perfil alternativo · Contrastá la respuesta previa al ingreso con la pérdida de disponibilidad dentro de una organización.",
+      "resultado": "No ofrecer Personal cuando falta. Sin otros perfiles, Salir debe seguir accesible. Comprobar limpieza real de sesión en producto.",
+      "avanzar": "Explicar que se avisará por correo. No habilitar acceso a la organización en revisión.",
+      "ruta": "Estado de la organización"
+    },
+    {
+      "tablero": "M-V5A-A05",
+      "tweaks": {
+        "estado": "Organización cerrada"
+      },
+      "actor": "Estado de cuenta o pertenencia",
+      "titulo": "E10 · 5/10 · A05 · Organización cerrada",
+      "texto": "Sin perfil alternativo · Contrastá la respuesta previa al ingreso con la pérdida de disponibilidad dentro de una organización.",
+      "resultado": "No ofrecer Personal cuando falta. Sin otros perfiles, Salir debe seguir accesible. Comprobar limpieza real de sesión en producto.",
+      "avanzar": "Revisá las salidas de cada situación. Entrar como persona nunca reactiva la pertenencia a una organización.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "M-V5B-B05",
+      "tweaks": {
+        "estado": "Cerrada"
+      },
+      "actor": "Cuenta con acceso afectado",
+      "titulo": "E10 · 6/10 · B05 · Cerrada",
+      "texto": "Sin perfil alternativo · Contrastá la respuesta previa al ingreso con la pérdida de disponibilidad dentro de una organización.",
+      "resultado": "No ofrecer Personal cuando falta. Sin otros perfiles, Salir debe seguir accesible. Comprobar limpieza real de sesión en producto.",
+      "avanzar": "Explicar que dejó de estar disponible. No ofrecer reactivarla ni volver a entrar.",
+      "ruta": "Estado de la organización"
+    },
+    {
+      "tablero": "M-V5B-B05",
+      "tweaks": {
+        "estado": "Sin espacio personal"
+      },
+      "actor": "Cuenta con acceso afectado",
+      "titulo": "E10 · 7/10 · B05 · Sin espacio personal",
+      "texto": "Sin perfil alternativo · Contrastá la respuesta previa al ingreso con la pérdida de disponibilidad dentro de una organización.",
+      "resultado": "No ofrecer Personal cuando falta. Sin otros perfiles, Salir debe seguir accesible. Comprobar limpieza real de sesión en producto.",
+      "avanzar": "Mostrar únicamente las otras organizaciones seleccionables. Una invitación no crea un perfil personal.",
+      "ruta": "Estado de la organización"
+    },
+    {
+      "tablero": "M-V5B-B05",
+      "tweaks": {
+        "estado": "Sin otros perfiles"
+      },
+      "actor": "Cuenta con acceso afectado",
+      "titulo": "E10 · 8/10 · B05 · Sin otros perfiles",
+      "texto": "Sin perfil alternativo · Contrastá la respuesta previa al ingreso con la pérdida de disponibilidad dentro de una organización.",
+      "resultado": "No ofrecer Personal cuando falta. Sin otros perfiles, Salir debe seguir accesible. Comprobar limpieza real de sesión en producto.",
+      "avanzar": "Omitir el grupo vacío y conservar Salir como salida disponible.",
+      "ruta": "Estado de la organización"
+    },
+    {
+      "tablero": "M-V5B-B05",
+      "tweaks": {
+        "estado": "Cerrando sesión"
+      },
+      "actor": "Cuenta con acceso afectado",
+      "titulo": "E10 · 9/10 · B05 · Cerrando sesión",
+      "texto": "Sin perfil alternativo · Contrastá la respuesta previa al ingreso con la pérdida de disponibilidad dentro de una organización.",
+      "resultado": "No ofrecer Personal cuando falta. Sin otros perfiles, Salir debe seguir accesible. Comprobar limpieza real de sesión en producto.",
+      "avanzar": "Mostrar la espera de cierre sin exponer los datos de la organización.",
+      "ruta": "Estado de la organización"
+    },
+    {
+      "tablero": "M-V5A-A09",
+      "tweaks": {
+        "estado": "Cerrar"
+      },
+      "actor": "Transición sin datos anteriores",
+      "titulo": "E10 · 10/10 · A09 · Cerrar",
+      "texto": "Sin perfil alternativo · Contrastá la respuesta previa al ingreso con la pérdida de disponibilidad dentro de una organización.",
+      "resultado": "No ofrecer Personal cuando falta. Sin otros perfiles, Salir debe seguir accesible. Comprobar limpieza real de sesión en producto.",
+      "avanzar": "Cierre del circuito. Durante el cambio no quedan datos del acceso anterior. La salida por borrado es distinta del cierre voluntario.",
+      "ruta": "Transición de acceso"
+    },
+    {
+      "tablero": "M-V5D-D01",
+      "tweaks": {
+        "estado": "Solo ingreso por correo"
+      },
+      "actor": "Visitante",
+      "titulo": "E11 · 1/10 · D01 · Solo ingreso por correo",
+      "texto": "Ingreso y proveedor opcional · Compará acceso personal y de empresa, sin Google, sin WhatsApp y solo correo. Volvé del proveedor con y sin cuenta.",
+      "resultado": "El canal no decide el acceso. No mostrar la opción retirada en el estado correspondiente. El retorno fallido conserva una salida.",
+      "avanzar": "Sin WhatsApp, la portada conserva el acceso con código por correo. Compará los pasos y las opciones personales.",
+      "ruta": "/ · dominio principal"
+    },
+    {
+      "tablero": "M-V5A-A01",
+      "tweaks": {
+        "estado": "Sin WhatsApp"
+      },
+      "actor": "Persona · método vinculado",
+      "titulo": "E11 · 2/10 · A01 · Sin WhatsApp",
+      "texto": "Ingreso y proveedor opcional · Compará acceso personal y de empresa, sin Google, sin WhatsApp y solo correo. Volvé del proveedor con y sin cuenta.",
+      "resultado": "El canal no decide el acceso. No mostrar la opción retirada en el estado correspondiente. El retorno fallido conserva una salida.",
+      "avanzar": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "M-V5A-A01",
+      "tweaks": {
+        "estado": "Sin Google"
+      },
+      "actor": "Persona · método vinculado",
+      "titulo": "E11 · 3/10 · A01 · Sin Google",
+      "texto": "Ingreso y proveedor opcional · Compará acceso personal y de empresa, sin Google, sin WhatsApp y solo correo. Volvé del proveedor con y sin cuenta.",
+      "resultado": "El canal no decide el acceso. No mostrar la opción retirada en el estado correspondiente. El retorno fallido conserva una salida.",
+      "avanzar": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "M-V5A-A01",
+      "tweaks": {
+        "estado": "Solo correo"
+      },
+      "actor": "Persona · método vinculado",
+      "titulo": "E11 · 4/10 · A01 · Solo correo",
+      "texto": "Ingreso y proveedor opcional · Compará acceso personal y de empresa, sin Google, sin WhatsApp y solo correo. Volvé del proveedor con y sin cuenta.",
+      "resultado": "El canal no decide el acceso. No mostrar la opción retirada en el estado correspondiente. El retorno fallido conserva una salida.",
+      "avanzar": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "M-V5A-A02",
+      "tweaks": {
+        "estado": "Sin WhatsApp"
+      },
+      "actor": "Empresa · pertenencia vigente",
+      "titulo": "E11 · 5/10 · A02 · Sin WhatsApp",
+      "texto": "Ingreso y proveedor opcional · Compará acceso personal y de empresa, sin Google, sin WhatsApp y solo correo. Volvé del proveedor con y sin cuenta.",
+      "resultado": "El canal no decide el acceso. No mostrar la opción retirada en el estado correspondiente. El retorno fallido conserva una salida.",
+      "avanzar": "Usá el contacto de la invitación. Una misma cuenta puede tener dos accesos separados.",
+      "ruta": "/login/empresa"
+    },
+    {
+      "tablero": "M-V5A-A02",
+      "tweaks": {
+        "estado": "Sin Google"
+      },
+      "actor": "Empresa · pertenencia vigente",
+      "titulo": "E11 · 6/10 · A02 · Sin Google",
+      "texto": "Ingreso y proveedor opcional · Compará acceso personal y de empresa, sin Google, sin WhatsApp y solo correo. Volvé del proveedor con y sin cuenta.",
+      "resultado": "El canal no decide el acceso. No mostrar la opción retirada en el estado correspondiente. El retorno fallido conserva una salida.",
+      "avanzar": "Usá el contacto de la invitación. Una misma cuenta puede tener dos accesos separados.",
+      "ruta": "/login/empresa"
+    },
+    {
+      "tablero": "M-V5A-A04",
+      "tweaks": {
+        "estado": "Volviendo"
+      },
+      "actor": "Retorno de Google · sin alta implícita",
+      "titulo": "E11 · 7/10 · A04 · Volviendo",
+      "texto": "Ingreso y proveedor opcional · Compará acceso personal y de empresa, sin Google, sin WhatsApp y solo correo. Volvé del proveedor con y sin cuenta.",
+      "resultado": "El canal no decide el acceso. No mostrar la opción retirada en el estado correspondiente. El retorno fallido conserva una salida.",
+      "avanzar": "La vuelta del proveedor conserva el acceso de origen. Un correo sin vínculo no crea una cuenta por sí solo.",
+      "ruta": "/auth/callback"
+    },
+    {
+      "tablero": "M-V5A-A04",
+      "tweaks": {
+        "estado": "Error de Google"
+      },
+      "actor": "Retorno de Google · sin alta implícita",
+      "titulo": "E11 · 8/10 · A04 · Error de Google",
+      "texto": "Ingreso y proveedor opcional · Compará acceso personal y de empresa, sin Google, sin WhatsApp y solo correo. Volvé del proveedor con y sin cuenta.",
+      "resultado": "El canal no decide el acceso. No mostrar la opción retirada en el estado correspondiente. El retorno fallido conserva una salida.",
+      "avanzar": "La vuelta del proveedor conserva el acceso de origen. Un correo sin vínculo no crea una cuenta por sí solo.",
+      "ruta": "/auth/callback"
+    },
+    {
+      "tablero": "M-V5A-A04",
+      "tweaks": {
+        "estado": "Sin cuenta personal"
+      },
+      "actor": "Retorno de Google · sin alta implícita",
+      "titulo": "E11 · 9/10 · A04 · Sin cuenta personal",
+      "texto": "Ingreso y proveedor opcional · Compará acceso personal y de empresa, sin Google, sin WhatsApp y solo correo. Volvé del proveedor con y sin cuenta.",
+      "resultado": "El canal no decide el acceso. No mostrar la opción retirada en el estado correspondiente. El retorno fallido conserva una salida.",
+      "avanzar": "La vuelta del proveedor conserva el acceso de origen. Un correo sin vínculo no crea una cuenta por sí solo.",
+      "ruta": "/auth/callback"
+    },
+    {
+      "tablero": "M-V5A-A04",
+      "tweaks": {
+        "estado": "Sin cuenta de empresa"
+      },
+      "actor": "Retorno de Google · sin alta implícita",
+      "titulo": "E11 · 10/10 · A04 · Sin cuenta de empresa",
+      "texto": "Ingreso y proveedor opcional · Compará acceso personal y de empresa, sin Google, sin WhatsApp y solo correo. Volvé del proveedor con y sin cuenta.",
+      "resultado": "El canal no decide el acceso. No mostrar la opción retirada en el estado correspondiente. El retorno fallido conserva una salida.",
+      "avanzar": "Cierre del circuito. La vuelta del proveedor conserva el acceso de origen. Un correo sin vínculo no crea una cuenta por sí solo.",
+      "ruta": "/auth/callback"
+    },
+    {
+      "tablero": "M-V5A-A10",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Registro personal habilitado",
+      "titulo": "E12 · 1/6 · A10 · WhatsApp",
+      "texto": "Alta por WhatsApp y consentimiento · En cada alta elegí WhatsApp, seguí sin aceptar, marcá el acuerdo y volvé a continuar.",
+      "resultado": "El primer intento debe pedir consentimiento conservando canal y número. El segundo debe llevar al mismo destino por WhatsApp. Revisar H02 · El consentimiento cambia el canal de alta.",
+      "avanzar": "Aceptá los documentos vigentes antes de usar Google o solicitar un código. Si el contacto ya existe, volvé a ingresar.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "M-V5A-A10",
+      "tweaks": {
+        "estado": "Falta aceptar"
+      },
+      "actor": "Registro personal habilitado",
+      "titulo": "E12 · 2/6 · A10 · Falta aceptar",
+      "texto": "Alta por WhatsApp y consentimiento · En cada alta elegí WhatsApp, seguí sin aceptar, marcá el acuerdo y volvé a continuar.",
+      "resultado": "El primer intento debe pedir consentimiento conservando canal y número. El segundo debe llevar al mismo destino por WhatsApp. Revisar H02 · El consentimiento cambia el canal de alta.",
+      "avanzar": "Aceptá los documentos vigentes antes de usar Google o solicitar un código. Si el contacto ya existe, volvé a ingresar.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "M-V5A-A11",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Prueba de contacto personal",
+      "titulo": "E12 · 3/6 · A11 · WhatsApp",
+      "texto": "Alta por WhatsApp y consentimiento · En cada alta elegí WhatsApp, seguí sin aceptar, marcá el acuerdo y volvé a continuar.",
+      "resultado": "El primer intento debe pedir consentimiento conservando canal y número. El segundo debe llevar al mismo destino por WhatsApp. Revisar H02 · El consentimiento cambia el canal de alta.",
+      "avanzar": "Confirmar el canal crea el acceso personal. No se pide la primera empresa ni se conceden permisos de gestión.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "M-V5A-A12",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Registro empresarial habilitado",
+      "titulo": "E12 · 4/6 · A12 · WhatsApp",
+      "texto": "Alta por WhatsApp y consentimiento · En cada alta elegí WhatsApp, seguí sin aceptar, marcá el acuerdo y volvé a continuar.",
+      "resultado": "El primer intento debe pedir consentimiento conservando canal y número. El segundo debe llevar al mismo destino por WhatsApp. Revisar H02 · El consentimiento cambia el canal de alta.",
+      "avanzar": "Separá registro de empresa de ingreso por invitación. Confirmá los términos también con Google.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "M-V5A-A12",
+      "tweaks": {
+        "estado": "Falta aceptar"
+      },
+      "actor": "Registro empresarial habilitado",
+      "titulo": "E12 · 5/6 · A12 · Falta aceptar",
+      "texto": "Alta por WhatsApp y consentimiento · En cada alta elegí WhatsApp, seguí sin aceptar, marcá el acuerdo y volvé a continuar.",
+      "resultado": "El primer intento debe pedir consentimiento conservando canal y número. El segundo debe llevar al mismo destino por WhatsApp. Revisar H02 · El consentimiento cambia el canal de alta.",
+      "avanzar": "Separá registro de empresa de ingreso por invitación. Confirmá los términos también con Google.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "M-V5A-A13",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Prueba del solicitante",
+      "titulo": "E12 · 6/6 · A13 · WhatsApp",
+      "texto": "Alta por WhatsApp y consentimiento · En cada alta elegí WhatsApp, seguí sin aceptar, marcá el acuerdo y volvé a continuar.",
+      "resultado": "El primer intento debe pedir consentimiento conservando canal y número. El segundo debe llevar al mismo destino por WhatsApp. Revisar H02 · El consentimiento cambia el canal de alta.",
+      "avanzar": "Cierre del circuito. Probar el contacto permite continuar con la organización. Todavía no se creó una empresa.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "M-V5A-A03",
+      "tweaks": {
+        "estado": "Incompleto"
+      },
+      "actor": "Destino y finalidad del desafío",
+      "titulo": "E13 · 1/13 · A03 · Incompleto",
+      "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "M-V5A-A03",
+      "tweaks": {
+        "estado": "Vencido"
+      },
+      "actor": "Destino y finalidad del desafío",
+      "titulo": "E13 · 2/13 · A03 · Vencido",
+      "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "M-V5A-A03",
+      "tweaks": {
+        "estado": "Ya usado"
+      },
+      "actor": "Destino y finalidad del desafío",
+      "titulo": "E13 · 3/13 · A03 · Ya usado",
+      "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "M-V5A-A03",
+      "tweaks": {
+        "estado": "Reenvío habilitado"
+      },
+      "actor": "Destino y finalidad del desafío",
+      "titulo": "E13 · 4/13 · A03 · Reenvío habilitado",
+      "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "M-V5A-A03",
+      "tweaks": {
+        "estado": "Reenviado"
+      },
+      "actor": "Destino y finalidad del desafío",
+      "titulo": "E13 · 5/13 · A03 · Reenviado",
+      "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "M-V5A-A11",
+      "tweaks": {
+        "estado": "Incompleto"
+      },
+      "actor": "Prueba de contacto personal",
+      "titulo": "E13 · 6/13 · A11 · Incompleto",
+      "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "Confirmar el canal crea el acceso personal. No se pide la primera empresa ni se conceden permisos de gestión.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "M-V5A-A11",
+      "tweaks": {
+        "estado": "Ya usado"
+      },
+      "actor": "Prueba de contacto personal",
+      "titulo": "E13 · 7/13 · A11 · Ya usado",
+      "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "Confirmar el canal crea el acceso personal. No se pide la primera empresa ni se conceden permisos de gestión.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "M-V5A-A13",
+      "tweaks": {
+        "estado": "Incompleto"
+      },
+      "actor": "Prueba del solicitante",
+      "titulo": "E13 · 8/13 · A13 · Incompleto",
+      "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "Probar el contacto permite continuar con la organización. Todavía no se creó una empresa.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "M-V5A-A13",
+      "tweaks": {
+        "estado": "Sin intentos"
+      },
+      "actor": "Prueba del solicitante",
+      "titulo": "E13 · 9/13 · A13 · Sin intentos",
+      "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "Probar el contacto permite continuar con la organización. Todavía no se creó una empresa.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "M-V5A-A18",
+      "tweaks": {
+        "estado": "Incompleto"
+      },
+      "actor": "Prueba del nuevo contacto",
+      "titulo": "E13 · 10/13 · A18 · Incompleto",
+      "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Código incompleto"
+      },
+      "actor": "Titular",
+      "titulo": "E13 · 11/13 · C04 · Código incompleto",
+      "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "La acción de confirmar espera a que se completen los seis números.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Código usado"
+      },
+      "actor": "Titular",
+      "titulo": "E13 · 12/13 · C04 · Código usado",
+      "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "Un código consumido no permite repetir la verificación.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Sin intentos"
+      },
+      "actor": "Titular",
+      "titulo": "E13 · 13/13 · C04 · Sin intentos",
+      "texto": "Código incompleto, vencido o usado · Intentá seguir con menos de seis cifras. Compará el error con vencimiento, agotamiento y reenvío.",
+      "resultado": "Un código parcial no puede mostrar éxito. Al reenviar, separar el acuse y la nueva verificación. El rechazo del anterior requiere prueba con servicio. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "Cierre del circuito. Al agotar intentos se ofrece otra prueba cuando esté habilitada.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5A-A12",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Registro empresarial habilitado",
+      "titulo": "E14 · 1/11 · A12 · Correo",
+      "texto": "Alta de organización · Revisá dirección reservada, dirección ocupada, dato fiscal y aprobación pendiente. Contrastá alta inmediata y límite.",
+      "resultado": "El acuse de solicitud no habilita el espacio. La disponibilidad del subdominio no crea acceso por sí sola.",
+      "avanzar": "Separá registro de empresa de ingreso por invitación. Confirmá los términos también con Google.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "M-V5A-A13",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Prueba del solicitante",
+      "titulo": "E14 · 2/11 · A13 · Correo",
+      "texto": "Alta de organización · Revisá dirección reservada, dirección ocupada, dato fiscal y aprobación pendiente. Contrastá alta inmediata y límite.",
+      "resultado": "El acuse de solicitud no habilita el espacio. La disponibilidad del subdominio no crea acceso por sí sola.",
+      "avanzar": "Probar el contacto permite continuar con la organización. Todavía no se creó una empresa.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "M-V5A-A14",
+      "tweaks": {
+        "estado": "Comprobando dirección"
+      },
+      "actor": "Dirección disponible y cupo",
+      "titulo": "E14 · 3/11 · A14 · Comprobando dirección",
+      "texto": "Alta de organización · Revisá dirección reservada, dirección ocupada, dato fiscal y aprobación pendiente. Contrastá alta inmediata y límite.",
+      "resultado": "El acuse de solicitud no habilita el espacio. La disponibilidad del subdominio no crea acceso por sí sola.",
+      "avanzar": "Diferenciá nombre, dirección pública y primera empresa. Revisá el CUIT cuando el tipo esté disponible y el error de carrera al crear.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "M-V5A-A14",
+      "tweaks": {
+        "estado": "Dirección reservada"
+      },
+      "actor": "Dirección disponible y cupo",
+      "titulo": "E14 · 4/11 · A14 · Dirección reservada",
+      "texto": "Alta de organización · Revisá dirección reservada, dirección ocupada, dato fiscal y aprobación pendiente. Contrastá alta inmediata y límite.",
+      "resultado": "El acuse de solicitud no habilita el espacio. La disponibilidad del subdominio no crea acceso por sí sola.",
+      "avanzar": "Diferenciá nombre, dirección pública y primera empresa. Revisá el CUIT cuando el tipo esté disponible y el error de carrera al crear.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "M-V5A-A14",
+      "tweaks": {
+        "estado": "Dirección ocupada"
+      },
+      "actor": "Dirección disponible y cupo",
+      "titulo": "E14 · 5/11 · A14 · Dirección ocupada",
+      "texto": "Alta de organización · Revisá dirección reservada, dirección ocupada, dato fiscal y aprobación pendiente. Contrastá alta inmediata y límite.",
+      "resultado": "El acuse de solicitud no habilita el espacio. La disponibilidad del subdominio no crea acceso por sí sola.",
+      "avanzar": "Diferenciá nombre, dirección pública y primera empresa. Revisá el CUIT cuando el tipo esté disponible y el error de carrera al crear.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "M-V5A-A14",
+      "tweaks": {
+        "estado": "CUIT inválido"
+      },
+      "actor": "Dirección disponible y cupo",
+      "titulo": "E14 · 6/11 · A14 · CUIT inválido",
+      "texto": "Alta de organización · Revisá dirección reservada, dirección ocupada, dato fiscal y aprobación pendiente. Contrastá alta inmediata y límite.",
+      "resultado": "El acuse de solicitud no habilita el espacio. La disponibilidad del subdominio no crea acceso por sí sola.",
+      "avanzar": "Diferenciá nombre, dirección pública y primera empresa. Revisá el CUIT cuando el tipo esté disponible y el error de carrera al crear.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "M-V5A-A14",
+      "tweaks": {
+        "estado": "Disponible"
+      },
+      "actor": "Dirección disponible y cupo",
+      "titulo": "E14 · 7/11 · A14 · Disponible",
+      "texto": "Alta de organización · Revisá dirección reservada, dirección ocupada, dato fiscal y aprobación pendiente. Contrastá alta inmediata y límite.",
+      "resultado": "El acuse de solicitud no habilita el espacio. La disponibilidad del subdominio no crea acceso por sí sola.",
+      "avanzar": "Diferenciá nombre, dirección pública y primera empresa. Revisá el CUIT cuando el tipo esté disponible y el error de carrera al crear.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "M-V5A-A15",
+      "tweaks": {
+        "estado": "Lista"
+      },
+      "actor": "Aprobación según política",
+      "titulo": "E14 · 8/11 · A15 · Lista",
+      "texto": "Alta de organización · Revisá dirección reservada, dirección ocupada, dato fiscal y aprobación pendiente. Contrastá alta inmediata y límite.",
+      "resultado": "El acuse de solicitud no habilita el espacio. La disponibilidad del subdominio no crea acceso por sí sola.",
+      "avanzar": "La aprobación manual no habilita el espacio. Comprobá el resultado sin correo y el límite del titular.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "M-V5A-A15",
+      "tweaks": {
+        "estado": "Espera aprobación"
+      },
+      "actor": "Aprobación según política",
+      "titulo": "E14 · 9/11 · A15 · Espera aprobación",
+      "texto": "Alta de organización · Revisá dirección reservada, dirección ocupada, dato fiscal y aprobación pendiente. Contrastá alta inmediata y límite.",
+      "resultado": "El acuse de solicitud no habilita el espacio. La disponibilidad del subdominio no crea acceso por sí sola.",
+      "avanzar": "La aprobación manual no habilita el espacio. Comprobá el resultado sin correo y el límite del titular.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "M-V5A-A15",
+      "tweaks": {
+        "estado": "Aprobación sin correo"
+      },
+      "actor": "Aprobación según política",
+      "titulo": "E14 · 10/11 · A15 · Aprobación sin correo",
+      "texto": "Alta de organización · Revisá dirección reservada, dirección ocupada, dato fiscal y aprobación pendiente. Contrastá alta inmediata y límite.",
+      "resultado": "El acuse de solicitud no habilita el espacio. La disponibilidad del subdominio no crea acceso por sí sola.",
+      "avanzar": "La aprobación manual no habilita el espacio. Comprobá el resultado sin correo y el límite del titular.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "M-V5A-A15",
+      "tweaks": {
+        "estado": "Límite alcanzado"
+      },
+      "actor": "Aprobación según política",
+      "titulo": "E14 · 11/11 · A15 · Límite alcanzado",
+      "texto": "Alta de organización · Revisá dirección reservada, dirección ocupada, dato fiscal y aprobación pendiente. Contrastá alta inmediata y límite.",
+      "resultado": "El acuse de solicitud no habilita el espacio. La disponibilidad del subdominio no crea acceso por sí sola.",
+      "avanzar": "Cierre del circuito. La aprobación manual no habilita el espacio. Comprobá el resultado sin correo y el límite del titular.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "M-V5A-A01",
+      "tweaks": {
+        "estado": "Esperá para reenviar"
+      },
+      "actor": "Persona · método vinculado",
+      "titulo": "E15 · 1/12 · A01 · Esperá para reenviar",
+      "texto": "Límites y espera · Revisá la acción principal durante envío, espera y verificación. Compará límite de red con falta de cupo.",
+      "resultado": "Evitar un segundo envío mientras el primero está pendiente. Verificar con reloj real, recarga y doble toque al implementar.",
+      "avanzar": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "M-V5A-A01",
+      "tweaks": {
+        "estado": "Demasiados pedidos"
+      },
+      "actor": "Persona · método vinculado",
+      "titulo": "E15 · 2/12 · A01 · Demasiados pedidos",
+      "texto": "Límites y espera · Revisá la acción principal durante envío, espera y verificación. Compará límite de red con falta de cupo.",
+      "resultado": "Evitar un segundo envío mientras el primero está pendiente. Verificar con reloj real, recarga y doble toque al implementar.",
+      "avanzar": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "M-V5A-A01",
+      "tweaks": {
+        "estado": "Límite de red"
+      },
+      "actor": "Persona · método vinculado",
+      "titulo": "E15 · 3/12 · A01 · Límite de red",
+      "texto": "Límites y espera · Revisá la acción principal durante envío, espera y verificación. Compará límite de red con falta de cupo.",
+      "resultado": "Evitar un segundo envío mientras el primero está pendiente. Verificar con reloj real, recarga y doble toque al implementar.",
+      "avanzar": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "M-V5A-A01",
+      "tweaks": {
+        "estado": "Enviando"
+      },
+      "actor": "Persona · método vinculado",
+      "titulo": "E15 · 4/12 · A01 · Enviando",
+      "texto": "Límites y espera · Revisá la acción principal durante envío, espera y verificación. Compará límite de red con falta de cupo.",
+      "resultado": "Evitar un segundo envío mientras el primero está pendiente. Verificar con reloj real, recarga y doble toque al implementar.",
+      "avanzar": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "M-V5A-A03",
+      "tweaks": {
+        "estado": "Verificando"
+      },
+      "actor": "Destino y finalidad del desafío",
+      "titulo": "E15 · 5/12 · A03 · Verificando",
+      "texto": "Límites y espera · Revisá la acción principal durante envío, espera y verificación. Compará límite de red con falta de cupo.",
+      "resultado": "Evitar un segundo envío mientras el primero está pendiente. Verificar con reloj real, recarga y doble toque al implementar.",
+      "avanzar": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "M-V5A-A11",
+      "tweaks": {
+        "estado": "Verificando"
+      },
+      "actor": "Prueba de contacto personal",
+      "titulo": "E15 · 6/12 · A11 · Verificando",
+      "texto": "Límites y espera · Revisá la acción principal durante envío, espera y verificación. Compará límite de red con falta de cupo.",
+      "resultado": "Evitar un segundo envío mientras el primero está pendiente. Verificar con reloj real, recarga y doble toque al implementar.",
+      "avanzar": "Confirmar el canal crea el acceso personal. No se pide la primera empresa ni se conceden permisos de gestión.",
+      "ruta": "/registro"
+    },
+    {
+      "tablero": "M-V5A-A13",
+      "tweaks": {
+        "estado": "Verificando"
+      },
+      "actor": "Prueba del solicitante",
+      "titulo": "E15 · 7/12 · A13 · Verificando",
+      "texto": "Límites y espera · Revisá la acción principal durante envío, espera y verificación. Compará límite de red con falta de cupo.",
+      "resultado": "Evitar un segundo envío mientras el primero está pendiente. Verificar con reloj real, recarga y doble toque al implementar.",
+      "avanzar": "Probar el contacto permite continuar con la organización. Todavía no se creó una empresa.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "M-V5A-A18",
+      "tweaks": {
+        "estado": "Verificando"
+      },
+      "actor": "Prueba del nuevo contacto",
+      "titulo": "E15 · 8/12 · A18 · Verificando",
+      "texto": "Límites y espera · Revisá la acción principal durante envío, espera y verificación. Compará límite de red con falta de cupo.",
+      "resultado": "Evitar un segundo envío mientras el primero está pendiente. Verificar con reloj real, recarga y doble toque al implementar.",
+      "avanzar": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5C-C03",
+      "tweaks": {
+        "estado": "Enviando código"
+      },
+      "actor": "Titular",
+      "titulo": "E15 · 9/12 · C03 · Enviando código",
+      "texto": "Límites y espera · Revisá la acción principal durante envío, espera y verificación. Compará límite de red con falta de cupo.",
+      "resultado": "Evitar un segundo envío mientras el primero está pendiente. Verificar con reloj real, recarga y doble toque al implementar.",
+      "avanzar": "El envío en curso impide repetir el pedido.",
+      "ruta": "Mi cuenta · Agregar"
+    },
+    {
+      "tablero": "M-V5C-C03",
+      "tweaks": {
+        "estado": "Cupo de envíos agotado"
+      },
+      "actor": "Titular",
+      "titulo": "E15 · 10/12 · C03 · Cupo de envíos agotado",
+      "texto": "Límites y espera · Revisá la acción principal durante envío, espera y verificación. Compará límite de red con falta de cupo.",
+      "resultado": "Evitar un segundo envío mientras el primero está pendiente. Verificar con reloj real, recarga y doble toque al implementar.",
+      "avanzar": "La espera indica cuándo podrá volver a enviarse un código.",
+      "ruta": "Mi cuenta · Agregar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Verificando"
+      },
+      "actor": "Titular",
+      "titulo": "E15 · 11/12 · C04 · Verificando",
+      "texto": "Límites y espera · Revisá la acción principal durante envío, espera y verificación. Compará límite de red con falta de cupo.",
+      "resultado": "Evitar un segundo envío mientras el primero está pendiente. Verificar con reloj real, recarga y doble toque al implementar.",
+      "avanzar": "La confirmación en curso evita el doble toque.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Sin cupo de reenvío"
+      },
+      "actor": "Titular",
+      "titulo": "E15 · 12/12 · C04 · Sin cupo de reenvío",
+      "texto": "Límites y espera · Revisá la acción principal durante envío, espera y verificación. Compará límite de red con falta de cupo.",
+      "resultado": "Evitar un segundo envío mientras el primero está pendiente. Verificar con reloj real, recarga y doble toque al implementar.",
+      "avanzar": "Cierre del circuito. El límite bloquea reenvíos sin cambiar la cuenta seleccionada.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5A-A16",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Titular sin sesión",
+      "titulo": "E16 · 1/16 · A16 · Correo",
+      "texto": "Las cuatro combinaciones de contacto · En grupos de cuatro, recorré correo a correo, correo a número, número a correo y número a número.",
+      "resultado": "El contacto anterior identifica la cuenta. Solo se prueba el nuevo. El acuse confirma revisión humana pendiente, sin iniciar sesión.",
+      "avanzar": "Identificá el método anterior. Este paso no manda un código al contacto perdido.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5A-A17",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Contacto distinto y disponible",
+      "titulo": "E16 · 2/16 · A17 · Correo",
+      "texto": "Las cuatro combinaciones de contacto · En grupos de cuatro, recorré correo a correo, correo a número, número a correo y número a número.",
+      "resultado": "El contacto anterior identifica la cuenta. Solo se prueba el nuevo. El acuse confirma revisión humana pendiente, sin iniciar sesión.",
+      "avanzar": "Elegí un destino nuevo bajo tu control. Se puede cambiar de canal. Revisá repetido y ocupado por separado.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5A-A18",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Prueba del nuevo contacto",
+      "titulo": "E16 · 3/16 · A18 · Correo",
+      "texto": "Las cuatro combinaciones de contacto · En grupos de cuatro, recorré correo a correo, correo a número, número a correo y número a número.",
+      "resultado": "El contacto anterior identifica la cuenta. Solo se prueba el nuevo. El acuse confirma revisión humana pendiente, sin iniciar sesión.",
+      "avanzar": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5A-A19",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Revisión humana pendiente",
+      "titulo": "E16 · 4/16 · A19 · Correo",
+      "texto": "Las cuatro combinaciones de contacto · En grupos de cuatro, recorré correo a correo, correo a número, número a correo y número a número.",
+      "resultado": "El contacto anterior identifica la cuenta. Solo se prueba el nuevo. El acuse confirma revisión humana pendiente, sin iniciar sesión.",
+      "avanzar": "La recepción deja el caso en revisión por un operador. Todavía no cambió el método ni se inició sesión.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5A-A16",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Titular sin sesión",
+      "titulo": "E16 · 5/16 · A16 · Correo",
+      "texto": "Las cuatro combinaciones de contacto · En grupos de cuatro, recorré correo a correo, correo a número, número a correo y número a número.",
+      "resultado": "El contacto anterior identifica la cuenta. Solo se prueba el nuevo. El acuse confirma revisión humana pendiente, sin iniciar sesión.",
+      "avanzar": "Identificá el método anterior. Este paso no manda un código al contacto perdido.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5A-A17",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Contacto distinto y disponible",
+      "titulo": "E16 · 6/16 · A17 · WhatsApp",
+      "texto": "Las cuatro combinaciones de contacto · En grupos de cuatro, recorré correo a correo, correo a número, número a correo y número a número.",
+      "resultado": "El contacto anterior identifica la cuenta. Solo se prueba el nuevo. El acuse confirma revisión humana pendiente, sin iniciar sesión.",
+      "avanzar": "Elegí un destino nuevo bajo tu control. Se puede cambiar de canal. Revisá repetido y ocupado por separado.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5A-A18",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Prueba del nuevo contacto",
+      "titulo": "E16 · 7/16 · A18 · WhatsApp",
+      "texto": "Las cuatro combinaciones de contacto · En grupos de cuatro, recorré correo a correo, correo a número, número a correo y número a número.",
+      "resultado": "El contacto anterior identifica la cuenta. Solo se prueba el nuevo. El acuse confirma revisión humana pendiente, sin iniciar sesión.",
+      "avanzar": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5A-A19",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Revisión humana pendiente",
+      "titulo": "E16 · 8/16 · A19 · WhatsApp",
+      "texto": "Las cuatro combinaciones de contacto · En grupos de cuatro, recorré correo a correo, correo a número, número a correo y número a número.",
+      "resultado": "El contacto anterior identifica la cuenta. Solo se prueba el nuevo. El acuse confirma revisión humana pendiente, sin iniciar sesión.",
+      "avanzar": "La recepción deja el caso en revisión por un operador. Todavía no cambió el método ni se inició sesión.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5A-A16",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Titular sin sesión",
+      "titulo": "E16 · 9/16 · A16 · WhatsApp",
+      "texto": "Las cuatro combinaciones de contacto · En grupos de cuatro, recorré correo a correo, correo a número, número a correo y número a número.",
+      "resultado": "El contacto anterior identifica la cuenta. Solo se prueba el nuevo. El acuse confirma revisión humana pendiente, sin iniciar sesión.",
+      "avanzar": "Identificá el método anterior. Este paso no manda un código al contacto perdido.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5A-A17",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Contacto distinto y disponible",
+      "titulo": "E16 · 10/16 · A17 · Correo",
+      "texto": "Las cuatro combinaciones de contacto · En grupos de cuatro, recorré correo a correo, correo a número, número a correo y número a número.",
+      "resultado": "El contacto anterior identifica la cuenta. Solo se prueba el nuevo. El acuse confirma revisión humana pendiente, sin iniciar sesión.",
+      "avanzar": "Elegí un destino nuevo bajo tu control. Se puede cambiar de canal. Revisá repetido y ocupado por separado.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5A-A18",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Prueba del nuevo contacto",
+      "titulo": "E16 · 11/16 · A18 · Correo",
+      "texto": "Las cuatro combinaciones de contacto · En grupos de cuatro, recorré correo a correo, correo a número, número a correo y número a número.",
+      "resultado": "El contacto anterior identifica la cuenta. Solo se prueba el nuevo. El acuse confirma revisión humana pendiente, sin iniciar sesión.",
+      "avanzar": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5A-A19",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Revisión humana pendiente",
+      "titulo": "E16 · 12/16 · A19 · Correo",
+      "texto": "Las cuatro combinaciones de contacto · En grupos de cuatro, recorré correo a correo, correo a número, número a correo y número a número.",
+      "resultado": "El contacto anterior identifica la cuenta. Solo se prueba el nuevo. El acuse confirma revisión humana pendiente, sin iniciar sesión.",
+      "avanzar": "La recepción deja el caso en revisión por un operador. Todavía no cambió el método ni se inició sesión.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5A-A16",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Titular sin sesión",
+      "titulo": "E16 · 13/16 · A16 · WhatsApp",
+      "texto": "Las cuatro combinaciones de contacto · En grupos de cuatro, recorré correo a correo, correo a número, número a correo y número a número.",
+      "resultado": "El contacto anterior identifica la cuenta. Solo se prueba el nuevo. El acuse confirma revisión humana pendiente, sin iniciar sesión.",
+      "avanzar": "Identificá el método anterior. Este paso no manda un código al contacto perdido.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5A-A17",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Contacto distinto y disponible",
+      "titulo": "E16 · 14/16 · A17 · WhatsApp",
+      "texto": "Las cuatro combinaciones de contacto · En grupos de cuatro, recorré correo a correo, correo a número, número a correo y número a número.",
+      "resultado": "El contacto anterior identifica la cuenta. Solo se prueba el nuevo. El acuse confirma revisión humana pendiente, sin iniciar sesión.",
+      "avanzar": "Elegí un destino nuevo bajo tu control. Se puede cambiar de canal. Revisá repetido y ocupado por separado.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5A-A18",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Prueba del nuevo contacto",
+      "titulo": "E16 · 15/16 · A18 · WhatsApp",
+      "texto": "Las cuatro combinaciones de contacto · En grupos de cuatro, recorré correo a correo, correo a número, número a correo y número a número.",
+      "resultado": "El contacto anterior identifica la cuenta. Solo se prueba el nuevo. El acuse confirma revisión humana pendiente, sin iniciar sesión.",
+      "avanzar": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5A-A19",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Revisión humana pendiente",
+      "titulo": "E16 · 16/16 · A19 · WhatsApp",
+      "texto": "Las cuatro combinaciones de contacto · En grupos de cuatro, recorré correo a correo, correo a número, número a correo y número a número.",
+      "resultado": "El contacto anterior identifica la cuenta. Solo se prueba el nuevo. El acuse confirma revisión humana pendiente, sin iniciar sesión.",
+      "avanzar": "Cierre del circuito. La recepción deja el caso en revisión por un operador. Todavía no cambió el método ni se inició sesión.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5A-A17",
+      "tweaks": {
+        "estado": "Correo repetido"
+      },
+      "actor": "Contacto distinto y disponible",
+      "titulo": "E17 · 1/6 · A17 · Correo repetido",
+      "texto": "Reintentar sin repetir la prueba · Cambiá de destino. Después de verificar, simulá una falla de presentación y reintentá.",
+      "resultado": "Cambiar el contacto invalida la prueba previa. Reintentar el mismo pedido conserva la prueba vigente sin pedir otro código.",
+      "avanzar": "Elegí un destino nuevo bajo tu control. Se puede cambiar de canal. Revisá repetido y ocupado por separado.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5A-A17",
+      "tweaks": {
+        "estado": "Número ocupado"
+      },
+      "actor": "Contacto distinto y disponible",
+      "titulo": "E17 · 2/6 · A17 · Número ocupado",
+      "texto": "Reintentar sin repetir la prueba · Cambiá de destino. Después de verificar, simulá una falla de presentación y reintentá.",
+      "resultado": "Cambiar el contacto invalida la prueba previa. Reintentar el mismo pedido conserva la prueba vigente sin pedir otro código.",
+      "avanzar": "Elegí un destino nuevo bajo tu control. Se puede cambiar de canal. Revisá repetido y ocupado por separado.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5A-A18",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Prueba del nuevo contacto",
+      "titulo": "E17 · 3/6 · A18 · WhatsApp",
+      "texto": "Reintentar sin repetir la prueba · Cambiá de destino. Después de verificar, simulá una falla de presentación y reintentá.",
+      "resultado": "Cambiar el contacto invalida la prueba previa. Reintentar el mismo pedido conserva la prueba vigente sin pedir otro código.",
+      "avanzar": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5A-A17",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Contacto distinto y disponible",
+      "titulo": "E17 · 4/6 · A17 · Correo",
+      "texto": "Reintentar sin repetir la prueba · Cambiá de destino. Después de verificar, simulá una falla de presentación y reintentá.",
+      "resultado": "Cambiar el contacto invalida la prueba previa. Reintentar el mismo pedido conserva la prueba vigente sin pedir otro código.",
+      "avanzar": "Elegí un destino nuevo bajo tu control. Se puede cambiar de canal. Revisá repetido y ocupado por separado.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5A-A18",
+      "tweaks": {
+        "estado": "Error al presentar"
+      },
+      "actor": "Prueba del nuevo contacto",
+      "titulo": "E17 · 5/6 · A18 · Error al presentar",
+      "texto": "Reintentar sin repetir la prueba · Cambiá de destino. Después de verificar, simulá una falla de presentación y reintentá.",
+      "resultado": "Cambiar el contacto invalida la prueba previa. Reintentar el mismo pedido conserva la prueba vigente sin pedir otro código.",
+      "avanzar": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5A-A19",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Revisión humana pendiente",
+      "titulo": "E17 · 6/6 · A19 · Correo",
+      "texto": "Reintentar sin repetir la prueba · Cambiá de destino. Después de verificar, simulá una falla de presentación y reintentá.",
+      "resultado": "Cambiar el contacto invalida la prueba previa. Reintentar el mismo pedido conserva la prueba vigente sin pedir otro código.",
+      "avanzar": "Cierre del circuito. La recepción deja el caso en revisión por un operador. Todavía no cambió el método ni se inició sesión.",
+      "ruta": "/recuperar"
+    },
+    {
+      "tablero": "M-V5A-A05",
+      "tweaks": {
+        "estado": "Solo Plataforma"
+      },
+      "actor": "Estado de cuenta o pertenencia",
+      "titulo": "E18 · 1/12 · A05 · Solo Plataforma",
+      "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "Revisá las salidas de cada situación. Entrar como persona nunca reactiva la pertenencia a una organización.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "M-V5A-A06",
+      "tweaks": {
+        "estado": "Autenticador"
+      },
+      "actor": "Solo operador identificado",
+      "titulo": "E18 · 2/12 · A06 · Autenticador",
+      "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "Solo el operador identificado llega a este paso. Puede alternar entre autenticador y respaldo de un solo uso.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "M-V5A-A06",
+      "tweaks": {
+        "estado": "Respaldo"
+      },
+      "actor": "Solo operador identificado",
+      "titulo": "E18 · 3/12 · A06 · Respaldo",
+      "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "Solo el operador identificado llega a este paso. Puede alternar entre autenticador y respaldo de un solo uso.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "M-V5A-A06",
+      "tweaks": {
+        "estado": "Respaldo incompleto"
+      },
+      "actor": "Solo operador identificado",
+      "titulo": "E18 · 4/12 · A06 · Respaldo incompleto",
+      "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "Solo el operador identificado llega a este paso. Puede alternar entre autenticador y respaldo de un solo uso.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "M-V5A-A06",
+      "tweaks": {
+        "estado": "Respaldo usado"
+      },
+      "actor": "Solo operador identificado",
+      "titulo": "E18 · 5/12 · A06 · Respaldo usado",
+      "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "Solo el operador identificado llega a este paso. Puede alternar entre autenticador y respaldo de un solo uso.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "M-V5A-A07",
+      "tweaks": {
+        "estado": "Configuración"
+      },
+      "actor": "Primer acceso de operador",
+      "titulo": "E18 · 6/12 · A07 · Configuración",
+      "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "Primer ingreso del operador. Revisá la alternativa manual en un único celular y la validación antes de activar.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "M-V5A-A07",
+      "tweaks": {
+        "estado": "Incompleto"
+      },
+      "actor": "Primer acceso de operador",
+      "titulo": "E18 · 7/12 · A07 · Incompleto",
+      "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "Primer ingreso del operador. Revisá la alternativa manual en un único celular y la validación antes de activar.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "M-V5A-A07",
+      "tweaks": {
+        "estado": "Activando"
+      },
+      "actor": "Primer acceso de operador",
+      "titulo": "E18 · 8/12 · A07 · Activando",
+      "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "Primer ingreso del operador. Revisá la alternativa manual en un único celular y la validación antes de activar.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "M-V5A-A08",
+      "tweaks": {
+        "estado": "Guardar"
+      },
+      "actor": "Confirmación de guardado",
+      "titulo": "E18 · 9/12 · A08 · Guardar",
+      "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "La confirmación explícita habilita continuar. En esta muestra los códigos están ocultos y no se descargan ni copian.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "M-V5A-A08",
+      "tweaks": {
+        "estado": "Error al copiar"
+      },
+      "actor": "Confirmación de guardado",
+      "titulo": "E18 · 10/12 · A08 · Error al copiar",
+      "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "La confirmación explícita habilita continuar. En esta muestra los códigos están ocultos y no se descargan ni copian.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "M-V5A-A08",
+      "tweaks": {
+        "estado": "Guardados"
+      },
+      "actor": "Confirmación de guardado",
+      "titulo": "E18 · 11/12 · A08 · Guardados",
+      "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "La confirmación explícita habilita continuar. En esta muestra los códigos están ocultos y no se descargan ni copian.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "M-V5A-A08",
+      "tweaks": {
+        "estado": "Entrando"
+      },
+      "actor": "Confirmación de guardado",
+      "titulo": "E18 · 12/12 · A08 · Entrando",
+      "texto": "Operador exclusivo de Plataforma · Separá autenticador, respaldo de un uso y configuración inicial. Intentá avanzar con datos incompletos y sin confirmar guardado.",
+      "resultado": "No mezclar este respaldo con recuperación de la cuenta. Bloquear avances incompletos y exigir confirmación de guardado. Revisar H01 · Código incompleto que permite avanzar.",
+      "avanzar": "Cierre del circuito. La confirmación explícita habilita continuar. En esta muestra los códigos están ocultos y no se descargan ni copian.",
+      "ruta": "/login"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Única persona con rol Dueño"
+      },
+      "actor": "Titular",
+      "titulo": "E19 · 1/11 · C02 · Única persona con rol Dueño",
+      "texto": "Titularidad, cierre y cancelación · Simulá bloqueo por único Dueño, incluso en una suspendida. Contrastá el plazo al solicitar y al ingresar otra vez.",
+      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. Revisar H05 · Dos fechas para un mismo ejemplo de baja.",
+      "avanzar": "Ver motivo abre la explicación del bloqueo en lugar de confirmar un borrado.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C06",
+      "tweaks": {
+        "estado": "Única persona con rol Dueño"
+      },
+      "actor": "Titular",
+      "titulo": "E19 · 2/11 · C06 · Única persona con rol Dueño",
+      "texto": "Titularidad, cierre y cancelación · Simulá bloqueo por único Dueño, incluso en una suspendida. Contrastá el plazo al solicitar y al ingresar otra vez.",
+      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. Revisar H05 · Dos fechas para un mismo ejemplo de baja.",
+      "avanzar": "El único Dueño necesita resolver la titularidad antes de pedir la baja.",
+      "ruta": "Mi cuenta · Privacidad"
+    },
+    {
+      "tablero": "M-V5C-C06",
+      "tweaks": {
+        "estado": "Varias organizaciones a cargo"
+      },
+      "actor": "Titular",
+      "titulo": "E19 · 3/11 · C06 · Varias organizaciones a cargo",
+      "texto": "Titularidad, cierre y cancelación · Simulá bloqueo por único Dueño, incluso en una suspendida. Contrastá el plazo al solicitar y al ingresar otra vez.",
+      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. Revisar H05 · Dos fechas para un mismo ejemplo de baja.",
+      "avanzar": "La revisión incluye cada organización, también las suspendidas.",
+      "ruta": "Mi cuenta · Privacidad"
+    },
+    {
+      "tablero": "M-V5C-C06",
+      "tweaks": {
+        "estado": "Bloqueo de un módulo"
+      },
+      "actor": "Titular",
+      "titulo": "E19 · 4/11 · C06 · Bloqueo de un módulo",
+      "texto": "Titularidad, cierre y cancelación · Simulá bloqueo por único Dueño, incluso en una suspendida. Contrastá el plazo al solicitar y al ingresar otra vez.",
+      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. Revisar H05 · Dos fechas para un mismo ejemplo de baja.",
+      "avanzar": "Resolvé la condición del módulo sin ofrecer otra confirmación de borrado.",
+      "ruta": "Mi cuenta · Privacidad"
+    },
+    {
+      "tablero": "M-V5C-C06",
+      "tweaks": {
+        "estado": "Confirmar con motivo"
+      },
+      "actor": "Titular",
+      "titulo": "E19 · 5/11 · C06 · Confirmar con motivo",
+      "texto": "Titularidad, cierre y cancelación · Simulá bloqueo por único Dueño, incluso en una suspendida. Contrastá el plazo al solicitar y al ingresar otra vez.",
+      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. Revisar H05 · Dos fechas para un mismo ejemplo de baja.",
+      "avanzar": "Revisá motivo, fecha, cierre de sesiones y pérdida de membresías antes de confirmar.",
+      "ruta": "Mi cuenta · Privacidad"
+    },
+    {
+      "tablero": "M-V5C-C06",
+      "tweaks": {
+        "estado": "Sesiones cerradas"
+      },
+      "actor": "Titular",
+      "titulo": "E19 · 6/11 · C06 · Sesiones cerradas",
+      "texto": "Titularidad, cierre y cancelación · Simulá bloqueo por único Dueño, incluso en una suspendida. Contrastá el plazo al solicitar y al ingresar otra vez.",
+      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. Revisar H05 · Dos fechas para un mismo ejemplo de baja.",
+      "avanzar": "Tras el cierre de sesiones, A05 permite cancelar de forma explícita durante el plazo.",
+      "ruta": "Mi cuenta · Privacidad"
+    },
+    {
+      "tablero": "M-V5A-A09",
+      "tweaks": {
+        "estado": "Cierre por borrado"
+      },
+      "actor": "Transición sin datos anteriores",
+      "titulo": "E19 · 7/11 · A09 · Cierre por borrado",
+      "texto": "Titularidad, cierre y cancelación · Simulá bloqueo por único Dueño, incluso en una suspendida. Contrastá el plazo al solicitar y al ingresar otra vez.",
+      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. Revisar H05 · Dos fechas para un mismo ejemplo de baja.",
+      "avanzar": "Durante el cambio no quedan datos del acceso anterior. La salida por borrado es distinta del cierre voluntario.",
+      "ruta": "Transición de acceso"
+    },
+    {
+      "tablero": "M-V5A-A05",
+      "tweaks": {
+        "estado": "Cuenta por borrar"
+      },
+      "actor": "Estado de cuenta o pertenencia",
+      "titulo": "E19 · 8/11 · A05 · Cuenta por borrar",
+      "texto": "Titularidad, cierre y cancelación · Simulá bloqueo por único Dueño, incluso en una suspendida. Contrastá el plazo al solicitar y al ingresar otra vez.",
+      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. Revisar H05 · Dos fechas para un mismo ejemplo de baja.",
+      "avanzar": "Revisá las salidas de cada situación. Entrar como persona nunca reactiva la pertenencia a una organización.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "M-V5A-A05",
+      "tweaks": {
+        "estado": "Error al cancelar"
+      },
+      "actor": "Estado de cuenta o pertenencia",
+      "titulo": "E19 · 9/11 · A05 · Error al cancelar",
+      "texto": "Titularidad, cierre y cancelación · Simulá bloqueo por único Dueño, incluso en una suspendida. Contrastá el plazo al solicitar y al ingresar otra vez.",
+      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. Revisar H05 · Dos fechas para un mismo ejemplo de baja.",
+      "avanzar": "Revisá las salidas de cada situación. Entrar como persona nunca reactiva la pertenencia a una organización.",
+      "ruta": "/login · /login/empresa"
+    },
+    {
+      "tablero": "M-V5C-C06",
+      "tweaks": {
+        "estado": "Plazo de cancelación vencido"
+      },
+      "actor": "Titular",
+      "titulo": "E19 · 10/11 · C06 · Plazo de cancelación vencido",
+      "texto": "Titularidad, cierre y cancelación · Simulá bloqueo por único Dueño, incluso en una suspendida. Contrastá el plazo al solicitar y al ingresar otra vez.",
+      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. Revisar H05 · Dos fechas para un mismo ejemplo de baja.",
+      "avanzar": "El aviso evita ofrecer una cancelación fuera de plazo.",
+      "ruta": "Mi cuenta · Privacidad"
+    },
+    {
+      "tablero": "M-V5C-C06",
+      "tweaks": {
+        "estado": "Cuenta suspendida"
+      },
+      "actor": "Titular",
+      "titulo": "E19 · 11/11 · C06 · Cuenta suspendida",
+      "texto": "Titularidad, cierre y cancelación · Simulá bloqueo por único Dueño, incluso en una suspendida. Contrastá el plazo al solicitar y al ingresar otra vez.",
+      "resultado": "Un único vencimiento debe acompañar la misma solicitud. La cancelación requiere una acción explícita antes de vencer. Revisar H05 · Dos fechas para un mismo ejemplo de baja.",
+      "avanzar": "Cierre del circuito. La suspensión impide presentar una cancelación como realizada.",
+      "ruta": "Mi cuenta · Privacidad"
+    },
+    {
+      "tablero": "M-V5C-C01",
+      "tweaks": {
+        "estado": "Con aviso de respaldo"
+      },
+      "actor": "Persona",
+      "titulo": "E20 · 1/7 · C01 · Con aviso de respaldo",
+      "texto": "Aviso de respaldo sin WhatsApp · Abrí el aviso que solo propone correo y continuá hasta la cuenta y el alta del método.",
+      "resultado": "La indisponibilidad del canal debe mantenerse durante todo el recorrido. Leer el aviso no lo resuelve. Revisar H03 · Reaparece WhatsApp después del aviso de solo correo.",
+      "avanzar": "El contador de la campana lleva al aviso de respaldo de la cuenta.",
+      "ruta": "/ · Personal"
+    },
+    {
+      "tablero": "M-V5C-C09",
+      "tweaks": {
+        "estado": "Sin WhatsApp"
+      },
+      "actor": "Persona",
+      "titulo": "E20 · 2/7 · C09 · Sin WhatsApp",
+      "texto": "Aviso de respaldo sin WhatsApp · Abrí el aviso que solo propone correo y continuá hasta la cuenta y el alta del método.",
+      "resultado": "La indisponibilidad del canal debe mantenerse durante todo el recorrido. Leer el aviso no lo resuelve. Revisar H03 · Reaparece WhatsApp después del aviso de solo correo.",
+      "avanzar": "Cuando falta WhatsApp el aviso propone únicamente un correo personal.",
+      "ruta": "Campana · /avisos en celular"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Sin método propio"
+      },
+      "actor": "Titular",
+      "titulo": "E20 · 3/7 · C02 · Sin método propio",
+      "texto": "Aviso de respaldo sin WhatsApp · Abrí el aviso que solo propone correo y continuá hasta la cuenta y el alta del método.",
+      "resultado": "La indisponibilidad del canal debe mantenerse durante todo el recorrido. Leer el aviso no lo resuelve. Revisar H03 · Reaparece WhatsApp después del aviso de solo correo.",
+      "avanzar": "La marca Principal corresponde al correo administrado. Agregá un método personal para mantener el acceso.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C03",
+      "tweaks": {
+        "estado": "Solo correo"
+      },
+      "actor": "Titular",
+      "titulo": "E20 · 4/7 · C03 · Solo correo",
+      "texto": "Aviso de respaldo sin WhatsApp · Abrí el aviso que solo propone correo y continuá hasta la cuenta y el alta del método.",
+      "resultado": "La indisponibilidad del canal debe mantenerse durante todo el recorrido. Leer el aviso no lo resuelve. Revisar H03 · Reaparece WhatsApp después del aviso de solo correo.",
+      "avanzar": "La variante sin WhatsApp usa un título y un solo campo de correo.",
+      "ruta": "Mi cuenta · Agregar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Titular",
+      "titulo": "E20 · 5/7 · C04 · Correo",
+      "texto": "Aviso de respaldo sin WhatsApp · Abrí el aviso que solo propone correo y continuá hasta la cuenta y el alta del método.",
+      "resultado": "La indisponibilidad del canal debe mantenerse durante todo el recorrido. Leer el aviso no lo resuelve. Revisar H03 · Reaparece WhatsApp después del aviso de solo correo.",
+      "avanzar": "Confirmá el destino de correo y el código del ejemplo. El éxito regresa a Mi cuenta.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Se agregó el correo"
+      },
+      "actor": "Titular",
+      "titulo": "E20 · 6/7 · C02 · Se agregó el correo",
+      "texto": "Aviso de respaldo sin WhatsApp · Abrí el aviso que solo propone correo y continuá hasta la cuenta y el alta del método.",
+      "resultado": "La indisponibilidad del canal debe mantenerse durante todo el recorrido. Leer el aviso no lo resuelve. Revisar H03 · Reaparece WhatsApp después del aviso de solo correo.",
+      "avanzar": "El correo nuevo aparece verificado junto al principal. Abrí sus acciones.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C09",
+      "tweaks": {
+        "estado": "Método propio verificado"
+      },
+      "actor": "Persona",
+      "titulo": "E20 · 7/7 · C09 · Método propio verificado",
+      "texto": "Aviso de respaldo sin WhatsApp · Abrí el aviso que solo propone correo y continuá hasta la cuenta y el alta del método.",
+      "resultado": "La indisponibilidad del canal debe mantenerse durante todo el recorrido. Leer el aviso no lo resuelve. Revisar H03 · Reaparece WhatsApp después del aviso de solo correo.",
+      "avanzar": "Cierre del circuito. Al verificar un método propio desaparece el pendiente.",
+      "ruta": "Campana · /avisos en celular"
+    },
+    {
+      "tablero": "M-V5C-C09",
+      "tweaks": {
+        "estado": "Aviso sin leer"
+      },
+      "actor": "Persona",
+      "titulo": "E21 · 1/12 · C09 · Aviso sin leer",
+      "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "avanzar": "Abrí el aviso y revisá en Mi cuenta qué método administra la organización.",
+      "ruta": "Campana · /avisos en celular"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Sin método propio"
+      },
+      "actor": "Titular",
+      "titulo": "E21 · 2/12 · C02 · Sin método propio",
+      "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "avanzar": "La marca Principal corresponde al correo administrado. Agregá un método personal para mantener el acceso.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C09",
+      "tweaks": {
+        "estado": "Leído y todavía pendiente"
+      },
+      "actor": "Persona",
+      "titulo": "E21 · 3/12 · C09 · Leído y todavía pendiente",
+      "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "avanzar": "El contador se limpia al leer. El aviso sigue disponible mientras falte el respaldo.",
+      "ruta": "Campana · /avisos en celular"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Sin método propio"
+      },
+      "actor": "Titular",
+      "titulo": "E21 · 4/12 · C02 · Sin método propio",
+      "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "avanzar": "La marca Principal corresponde al correo administrado. Agregá un método personal para mantener el acceso.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C03",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Titular",
+      "titulo": "E21 · 5/12 · C03 · Correo",
+      "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "avanzar": "Seleccioná correo. Enviar código abre C04 con el destino enmascarado.",
+      "ruta": "Mi cuenta · Agregar"
+    },
+    {
+      "tablero": "M-V5C-C04",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Titular",
+      "titulo": "E21 · 6/12 · C04 · Correo",
+      "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "avanzar": "Confirmá el destino de correo y el código del ejemplo. El éxito regresa a Mi cuenta.",
+      "ruta": "Mi cuenta · Verificar"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Se agregó el correo"
+      },
+      "actor": "Titular",
+      "titulo": "E21 · 7/12 · C02 · Se agregó el correo",
+      "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "avanzar": "El correo nuevo aparece verificado junto al principal. Abrí sus acciones.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Pendiente sin verificar"
+      },
+      "actor": "Titular",
+      "titulo": "E21 · 8/12 · C05 · Pendiente sin verificar",
+      "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "avanzar": "Un pendiente permite retomar la verificación o quitarlo. No se ofrece como principal.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Quitar WhatsApp"
+      },
+      "actor": "Titular",
+      "titulo": "E21 · 9/12 · C05 · Quitar WhatsApp",
+      "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "avanzar": "Revisá qué número dejaría de servir para ingresar.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Último método disponible"
+      },
+      "actor": "Titular",
+      "titulo": "E21 · 10/12 · C05 · Último método disponible",
+      "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "avanzar": "El último método disponible se conserva. Agregá y verificá otro.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Último método propio"
+      },
+      "actor": "Titular",
+      "titulo": "E21 · 11/12 · C05 · Último método propio",
+      "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "avanzar": "Evitá depender exclusivamente de accesos administrados por una organización.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Correo administrado"
+      },
+      "actor": "Titular",
+      "titulo": "E21 · 12/12 · C05 · Correo administrado",
+      "texto": "Método pendiente y acceso propio · Compará el estado leído y el resuelto. Revisá los métodos antes y después de agregar un correo. Intentá quitar un teléfono pendiente.",
+      "resultado": "Conservar el inventario real de métodos y su verificación. Nunca presentar una verificación como consecuencia de quitar un pendiente. Revisar H04 · La lista de métodos cambia sin una acción que lo explique.",
+      "avanzar": "Cierre del circuito. Identificá quién administra el correo y qué pasa si se pierde la membresía.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Con adjuntos"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "E22 · 1/9 · C07 · Con adjuntos",
+      "texto": "Asistente y cambio de acceso · Revisá adjunto, consulta de cuenta, mensajes y vínculo a una empresa. Cambiá de perfil y regresá sin permiso.",
+      "resultado": "El destino revalida el acceso. No trasladar historial, archivos ni propuestas. La maqueta no autoriza automatizaciones ni MCP.",
+      "avanzar": "Revisá el nombre, peso y opción de quitar el archivo antes de enviarlo.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Respuesta"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "E22 · 2/9 · C07 · Respuesta",
+      "texto": "Asistente y cambio de acceso · Revisá adjunto, consulta de cuenta, mensajes y vínculo a una empresa. Cambiá de perfil y regresá sin permiso.",
+      "resultado": "El destino revalida el acceso. No trasladar historial, archivos ni propuestas. La maqueta no autoriza automatizaciones ni MCP.",
+      "avanzar": "El acceso a Mi cuenta permite completar la verificación pendiente.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Con mensajes de empresas"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "E22 · 3/9 · C07 · Con mensajes de empresas",
+      "texto": "Asistente y cambio de acceso · Revisá adjunto, consulta de cuenta, mensajes y vínculo a una empresa. Cambiá de perfil y regresá sin permiso.",
+      "resultado": "El destino revalida el acceso. No trasladar historial, archivos ni propuestas. La maqueta no autoriza automatizaciones ni MCP.",
+      "avanzar": "La respuesta remite a los mensajes personales con la empresa.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Mis organizaciones"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "E22 · 4/9 · C07 · Mis organizaciones",
+      "texto": "Asistente y cambio de acceso · Revisá adjunto, consulta de cuenta, mensajes y vínculo a una empresa. Cambiá de perfil y regresá sin permiso.",
+      "resultado": "El destino revalida el acceso. No trasladar historial, archivos ni propuestas. La maqueta no autoriza automatizaciones ni MCP.",
+      "avanzar": "Ver Grupo Delta se detiene antes de cambiar al perfil de empresa.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C08",
+      "tweaks": {
+        "estado": "Varias organizaciones"
+      },
+      "actor": "Persona",
+      "titulo": "E22 · 5/9 · C08 · Varias organizaciones",
+      "texto": "Asistente y cambio de acceso · Revisá adjunto, consulta de cuenta, mensajes y vínculo a una empresa. Cambiá de perfil y regresá sin permiso.",
+      "resultado": "El destino revalida el acceso. No trasladar historial, archivos ni propuestas. La maqueta no autoriza automatizaciones ni MCP.",
+      "avanzar": "Revisá el final de la lista, las organizaciones y la acción Salir.",
+      "ruta": "Menú de cuenta · /mas en celular"
+    },
+    {
+      "tablero": "M-V5B-B03",
+      "tweaks": {
+        "estado": "Organización indicada en el enlace"
+      },
+      "actor": "Persona con membresía",
+      "titulo": "E22 · 6/9 · B03 · Organización indicada en el enlace",
+      "texto": "Asistente y cambio de acceso · Revisá adjunto, consulta de cuenta, mensajes y vínculo a una empresa. Cambiá de perfil y regresá sin permiso.",
+      "resultado": "El destino revalida el acceso. No trasladar historial, archivos ni propuestas. La maqueta no autoriza automatizaciones ni MCP.",
+      "avanzar": "Aunque haya varias membresías, solo se ofrece la organización válida solicitada.",
+      "ruta": "Acceso personal → Empresa"
+    },
+    {
+      "tablero": "M-V5A-A09",
+      "tweaks": {
+        "estado": "Ir a Grupo Delta"
+      },
+      "actor": "Transición sin datos anteriores",
+      "titulo": "E22 · 7/9 · A09 · Ir a Grupo Delta",
+      "texto": "Asistente y cambio de acceso · Revisá adjunto, consulta de cuenta, mensajes y vínculo a una empresa. Cambiá de perfil y regresá sin permiso.",
+      "resultado": "El destino revalida el acceso. No trasladar historial, archivos ni propuestas. La maqueta no autoriza automatizaciones ni MCP.",
+      "avanzar": "Durante el cambio no quedan datos del acceso anterior. La salida por borrado es distinta del cierre voluntario.",
+      "ruta": "Transición de acceso"
+    },
+    {
+      "tablero": "M-V5B-B04",
+      "tweaks": {
+        "estado": "Desde la empresa"
+      },
+      "actor": "Miembro de organización",
+      "titulo": "E22 · 8/9 · B04 · Desde la empresa",
+      "texto": "Asistente y cambio de acceso · Revisá adjunto, consulta de cuenta, mensajes y vínculo a una empresa. Cambiá de perfil y regresá sin permiso.",
+      "resultado": "El destino revalida el acceso. No trasladar historial, archivos ni propuestas. La maqueta no autoriza automatizaciones ni MCP.",
+      "avanzar": "El marco muestra la organización de origen y la acción indica que se va a Personal.",
+      "ruta": "Empresa → Acceso personal"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Sin permiso o módulo retirado"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "E22 · 9/9 · C07 · Sin permiso o módulo retirado",
+      "texto": "Asistente y cambio de acceso · Revisá adjunto, consulta de cuenta, mensajes y vínculo a una empresa. Cambiá de perfil y regresá sin permiso.",
+      "resultado": "El destino revalida el acceso. No trasladar historial, archivos ni propuestas. La maqueta no autoriza automatizaciones ni MCP.",
+      "avanzar": "Cierre del circuito. La sesión sin acceso sale al inicio sin mostrar historial privado.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Cambios sin guardar"
+      },
+      "actor": "Titular",
+      "titulo": "E23 · 1/11 · C02 · Cambios sin guardar",
+      "texto": "Datos y concurrencia · Simulá cambios en otra sesión y separá el vínculo de chat del número de ingreso. Revisá la exportación prevista.",
+      "resultado": "Releer antes de repetir una modificación. No presentar el diseño de exportación como ruta disponible. El vínculo de chat no verifica el teléfono.",
+      "avanzar": "Se ofrecen Guardar y Descartar. Volver en celular abre la confirmación.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Conflicto de versión"
+      },
+      "actor": "Titular",
+      "titulo": "E23 · 2/11 · C02 · Conflicto de versión",
+      "texto": "Datos y concurrencia · Simulá cambios en otra sesión y separá el vínculo de chat del número de ingreso. Revisá la exportación prevista.",
+      "resultado": "Releer antes de repetir una modificación. No presentar el diseño de exportación como ruta disponible. El vínculo de chat no verifica el teléfono.",
+      "avanzar": "Revisá la versión actual antes de repetir los cambios. No sobrescribir automáticamente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Descartar al salir"
+      },
+      "actor": "Titular",
+      "titulo": "E23 · 3/11 · C02 · Descartar al salir",
+      "texto": "Datos y concurrencia · Simulá cambios en otra sesión y separá el vínculo de chat del número de ingreso. Revisá la exportación prevista.",
+      "resultado": "Releer antes de repetir una modificación. No presentar el diseño de exportación como ruta disponible. El vínculo de chat no verifica el teléfono.",
+      "avanzar": "Descartar sale. Cancelar permite revisar los datos pendientes.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Chats con empresas"
+      },
+      "actor": "Titular",
+      "titulo": "E23 · 4/11 · C02 · Chats con empresas",
+      "texto": "Datos y concurrencia · Simulá cambios en otra sesión y separá el vínculo de chat del número de ingreso. Revisá la exportación prevista.",
+      "resultado": "Releer antes de repetir una modificación. No presentar el diseño de exportación como ruta disponible. El vínculo de chat no verifica el teléfono.",
+      "avanzar": "Diferenciá abrir WhatsApp de vincular un chat ya existente.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Chat vinculado"
+      },
+      "actor": "Titular",
+      "titulo": "E23 · 5/11 · C02 · Chat vinculado",
+      "texto": "Datos y concurrencia · Simulá cambios en otra sesión y separá el vínculo de chat del número de ingreso. Revisá la exportación prevista.",
+      "resultado": "Releer antes de repetir una modificación. No presentar el diseño de exportación como ruta disponible. El vínculo de chat no verifica el teléfono.",
+      "avanzar": "Los avisos por plantilla dependen del vínculo con la empresa. El chat no verifica el teléfono de ingreso.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Exportar mis datos"
+      },
+      "actor": "Titular",
+      "titulo": "E23 · 6/11 · C02 · Exportar mis datos",
+      "texto": "Datos y concurrencia · Simulá cambios en otra sesión y separá el vínculo de chat del número de ingreso. Revisá la exportación prevista.",
+      "resultado": "Releer antes de repetir una modificación. No presentar el diseño de exportación como ruta disponible. El vínculo de chat no verifica el teléfono.",
+      "avanzar": "Diseño previsto · Exportación sin ruta. Pedí la copia solo si reconocés el correo de entrega.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Sin correo verificado"
+      },
+      "actor": "Titular",
+      "titulo": "E23 · 7/11 · C02 · Sin correo verificado",
+      "texto": "Datos y concurrencia · Simulá cambios en otra sesión y separá el vínculo de chat del número de ingreso. Revisá la exportación prevista.",
+      "resultado": "Releer antes de repetir una modificación. No presentar el diseño de exportación como ruta disponible. El vínculo de chat no verifica el teléfono.",
+      "avanzar": "Diseño previsto · Exportación sin ruta. La falta de correo ofrece una explicación antes de pedir la copia.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Enlace vencido"
+      },
+      "actor": "Titular",
+      "titulo": "E23 · 8/11 · C02 · Enlace vencido",
+      "texto": "Datos y concurrencia · Simulá cambios en otra sesión y separá el vínculo de chat del número de ingreso. Revisá la exportación prevista.",
+      "resultado": "Releer antes de repetir una modificación. No presentar el diseño de exportación como ruta disponible. El vínculo de chat no verifica el teléfono.",
+      "avanzar": "Diseño previsto · Exportación sin ruta. Volvé a solicitar la copia sin reutilizar un enlace vencido.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Otra cuenta"
+      },
+      "actor": "Titular",
+      "titulo": "E23 · 9/11 · C02 · Otra cuenta",
+      "texto": "Datos y concurrencia · Simulá cambios en otra sesión y separá el vínculo de chat del número de ingreso. Revisá la exportación prevista.",
+      "resultado": "Releer antes de repetir una modificación. No presentar el diseño de exportación como ruta disponible. El vínculo de chat no verifica el teléfono.",
+      "avanzar": "Diseño previsto · Exportación sin ruta. La sesión equivocada no recibe datos ni la dirección de otra persona.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C05",
+      "tweaks": {
+        "estado": "Cambio simultáneo"
+      },
+      "actor": "Titular",
+      "titulo": "E23 · 10/11 · C05 · Cambio simultáneo",
+      "texto": "Datos y concurrencia · Simulá cambios en otra sesión y separá el vínculo de chat del número de ingreso. Revisá la exportación prevista.",
+      "resultado": "Releer antes de repetir una modificación. No presentar el diseño de exportación como ruta disponible. El vínculo de chat no verifica el teléfono.",
+      "avanzar": "Actualizá la lista antes de operar sobre una versión anterior.",
+      "ruta": "Mi cuenta · Cómo entrás"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Cambio simultáneo"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "E23 · 11/11 · C07 · Cambio simultáneo",
+      "texto": "Datos y concurrencia · Simulá cambios en otra sesión y separá el vínculo de chat del número de ingreso. Revisá la exportación prevista.",
+      "resultado": "Releer antes de repetir una modificación. No presentar el diseño de exportación como ruta disponible. El vínculo de chat no verifica el teléfono.",
+      "avanzar": "Cierre del circuito. Abrí el historial actualizado tras cambios desde otra sesión.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5D-D01",
+      "tweaks": {
+        "estado": "Menú de secciones"
+      },
+      "actor": "Visitante",
+      "titulo": "E24 · 1/11 · D01 · Menú de secciones",
+      "texto": "Navegación, lectura y foco · Compará los cuatro anchos, el menú, los textos extensos, el último control y la salida con Escape. Repetí a escala real.",
+      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. Revisar H09 · Foco de teclado al abrir y cerrar el alta de método.",
+      "avanzar": "En celular y tableta el menú se despliega bajo el encabezado. En escritorio las opciones ya están visibles.",
+      "ruta": "/ · dominio principal"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Menú y sección activa"
+      },
+      "actor": "Visitante",
+      "titulo": "E24 · 2/11 · D02 · Menú y sección activa",
+      "texto": "Navegación, lectura y foco · Compará los cuatro anchos, el menú, los textos extensos, el último control y la salida con Escape. Repetí a escala real.",
+      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. Revisar H09 · Foco de teclado al abrir y cerrar el alta de método.",
+      "avanzar": "En celular, Empresas queda identificada en el menú. En escritorio conserva su selección en el encabezado.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D02",
+      "tweaks": {
+        "estado": "Nombre y dirección largos"
+      },
+      "actor": "Visitante",
+      "titulo": "E24 · 3/11 · D02 · Nombre y dirección largos",
+      "texto": "Navegación, lectura y foco · Compará los cuatro anchos, el menú, los textos extensos, el último control y la salida con Escape. Repetí a escala real.",
+      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. Revisar H09 · Foco de teclado al abrir y cerrar el alta de método.",
+      "avanzar": "Comprobá el salto de línea de nombre y subdominio en el teléfono más angosto.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "M-V5D-D03",
+      "tweaks": {
+        "estado": "Datos extensos"
+      },
+      "actor": "Visitante o cuenta identificada",
+      "titulo": "E24 · 4/11 · D03 · Datos extensos",
+      "texto": "Navegación, lectura y foco · Compará los cuatro anchos, el menú, los textos extensos, el último control y la salida con Escape. Repetí a escala real.",
+      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. Revisar H09 · Foco de teclado al abrir y cerrar el alta de método.",
+      "avanzar": "El nombre largo, la descripción y los contactos tienen que poder leerse completos al desplazarse.",
+      "ruta": "/ · subdominio publicado"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Documento extenso"
+      },
+      "actor": "Lectura pública",
+      "titulo": "E24 · 5/11 · D04 · Documento extenso",
+      "texto": "Navegación, lectura y foco · Compará los cuatro anchos, el menú, los textos extensos, el último control y la salida con Escape. Repetí a escala real.",
+      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. Revisar H09 · Foco de teclado al abrir y cerrar el alta de método.",
+      "avanzar": "Probá el desplazamiento y los saltos de línea. La muestra respeta párrafos de texto plano.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5D-D04",
+      "tweaks": {
+        "estado": "Fin del documento"
+      },
+      "actor": "Lectura pública",
+      "titulo": "E24 · 6/11 · D04 · Fin del documento",
+      "texto": "Navegación, lectura y foco · Compará los cuatro anchos, el menú, los textos extensos, el último control y la salida con Escape. Repetí a escala real.",
+      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. Revisar H09 · Foco de teclado al abrir y cerrar el alta de método.",
+      "avanzar": "Conservá la lectura del último párrafo y la posibilidad de volver al comienzo.",
+      "ruta": "/terminos · /privacidad"
+    },
+    {
+      "tablero": "M-V5A-A14",
+      "tweaks": {
+        "estado": "Falta primera empresa"
+      },
+      "actor": "Dirección disponible y cupo",
+      "titulo": "E24 · 7/11 · A14 · Falta primera empresa",
+      "texto": "Navegación, lectura y foco · Compará los cuatro anchos, el menú, los textos extensos, el último control y la salida con Escape. Repetí a escala real.",
+      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. Revisar H09 · Foco de teclado al abrir y cerrar el alta de método.",
+      "avanzar": "Diferenciá nombre, dirección pública y primera empresa. Revisá el CUIT cuando el tipo esté disponible y el error de carrera al crear.",
+      "ruta": "/registro/empresa"
+    },
+    {
+      "tablero": "M-V5B-B01",
+      "tweaks": {
+        "estado": "Correo largo"
+      },
+      "actor": "Persona invitada",
+      "titulo": "E24 · 8/11 · B01 · Correo largo",
+      "texto": "Navegación, lectura y foco · Compará los cuatro anchos, el menú, los textos extensos, el último control y la salida con Escape. Repetí a escala real.",
+      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. Revisar H09 · Foco de teclado al abrir y cerrar el alta de método.",
+      "avanzar": "Comprobar lectura del destinatario y alcance de los dos botones sin cortar el correo.",
+      "ruta": "/invitacion"
+    },
+    {
+      "tablero": "M-V5C-C02",
+      "tweaks": {
+        "estado": "Cambios sin guardar"
+      },
+      "actor": "Titular",
+      "titulo": "E24 · 9/11 · C02 · Cambios sin guardar",
+      "texto": "Navegación, lectura y foco · Compará los cuatro anchos, el menú, los textos extensos, el último control y la salida con Escape. Repetí a escala real.",
+      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. Revisar H09 · Foco de teclado al abrir y cerrar el alta de método.",
+      "avanzar": "Se ofrecen Guardar y Descartar. Volver en celular abre la confirmación.",
+      "ruta": "/cuenta"
+    },
+    {
+      "tablero": "M-V5C-C07",
+      "tweaks": {
+        "estado": "Historial abierto"
+      },
+      "actor": "Persona habilitada",
+      "titulo": "E24 · 10/11 · C07 · Historial abierto",
+      "texto": "Navegación, lectura y foco · Compará los cuatro anchos, el menú, los textos extensos, el último control y la salida con Escape. Repetí a escala real.",
+      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. Revisar H09 · Foco de teclado al abrir y cerrar el alta de método.",
+      "avanzar": "En escritorio revisá la columna lateral. En celular cerrá la hoja para volver al hilo.",
+      "ruta": "Inicio · /asistente en celular"
+    },
+    {
+      "tablero": "M-V5C-C08",
+      "tweaks": {
+        "estado": "Varias organizaciones"
+      },
+      "actor": "Persona",
+      "titulo": "E24 · 11/11 · C08 · Varias organizaciones",
+      "texto": "Navegación, lectura y foco · Compará los cuatro anchos, el menú, los textos extensos, el último control y la salida con Escape. Repetí a escala real.",
+      "resultado": "El foco debe permanecer en el contexto correcto y regresar al disparador al cerrar. Revisar teclado virtual y lector en producto. Revisar H09 · Foco de teclado al abrir y cerrar el alta de método.",
+      "avanzar": "Cierre del circuito. Revisá el final de la lista, las organizaciones y la acción Salir.",
+      "ruta": "Menú de cuenta · /mas en celular"
+    }
+  ]
+}

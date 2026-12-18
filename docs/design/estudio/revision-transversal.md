@@ -2,7 +2,7 @@
 
 [Inventario](modernizacion.md) · [Biblioteca V1E](V1E-Sistema/guia.md) · [Pruebas por patrón](V1E-Sistema/pruebas.md) · [Notificaciones](notificaciones.md) · [Soporte](V3F-Soporte/README.md)
 
-**Actualización del 18/12/2026.** [V5A](V5A-Ingreso/README.md) suma 19 parejas aprobadas y 172 estados por tamaño. [V5B](V5B-Accesos/README.md) suma cinco parejas aprobadas y 60 estados por tamaño. [V5C](V5C-Personal/README.md) suma nueve parejas aprobadas y 168 estados por tamaño. Total acumulado de 438 parejas, 876 lienzos y 9918 estados por dispositivo. El control de V4F y las tablas de esta revisión conservan su corte original de 405 parejas. [V5D](inventario-v5.md#v5d) queda en revisión fuera de ese total.
+**Actualización del 18/12/2026.** [V5A](V5A-Ingreso/README.md) suma 19 parejas aprobadas y 172 estados por tamaño. [V5B](V5B-Accesos/README.md) suma cinco parejas aprobadas y 60 estados por tamaño. [V5C](V5C-Personal/README.md) suma nueve parejas aprobadas y 168 estados por tamaño. [V5D](V5D-Publico/README.md) suma cuatro parejas aprobadas y 64 estados por tamaño. Total acumulado de 442 parejas, 884 lienzos y 9982 estados por dispositivo. El control de V4F y las tablas de esta revisión conservan su corte original de 405 parejas. [V5E](revision-v5.md) revisa las 37 parejas de V5 sin aumentar el acumulado. Hay nueve correcciones pendientes de decisión.
 
 **Cierre visual del 18/12/2026.** 405 tareas aprobadas en escritorio y teléfono, desde V0 hasta V4E. Genérico, Nexobyte, Tower Travel y Del Sud conservan la tarea y el acceso. [V4E](V4E-Plataforma/README.md) incluye la gestión móvil completa de la biblioteca oficial. [V4](inventario-v4.md) agrupa 272 antecedentes en 97 parejas. No sumar los antecedentes al universo de producto.
 
@@ -163,7 +163,7 @@ Seguir la navegación del acceso, las rutas de cada módulo y los diálogos de c
 
 | Tanda | Tableros | Pares literales | Sin par por nombre | Revisión necesaria |
 | --- | ---: | ---: | ---: | --- |
-| V5 | 44 | 20 | 4 | [Inventario definitivo](inventario-v5.md). Landing y Landing-Movil son pareja funcional. Más y Campana personales se comparan con el menú y la campana de escritorio. V5A, V5B y V5C aprobadas. V5D en revisión. |
+| V5 | 44 | 20 | 4 | [Inventario definitivo](inventario-v5.md). Landing y Landing-Movil son pareja funcional. Más y Campana personales se comparan con el menú y la campana de escritorio. V5A–D aprobadas. Revisión V5E realizada. |
 | V6 | 95 | 44 | 7 | Cotejar las dos conversaciones de Base2 con sus bandejas. Determinar el anfitrión de Legales, Difusiones y Filas. Mantener sujeto a K0 el alcance SQL. |
 
 Para esta cuenta se busca el prefijo M- en la misma tanda. Un ID sin par literal puede ser una variante, una integración o un paso dentro de otra tarea. Las 92 parejas de [IA](IA-Empresas/README.md) siguen en evaluación aparte. No reemplazan V2G ni anticipan aprobación de V6.

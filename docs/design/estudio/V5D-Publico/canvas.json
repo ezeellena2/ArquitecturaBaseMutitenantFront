@@ -1,0 +1,142 @@
+{
+  "v": 3,
+  "title": "V5D · Portal y sitios públicos · Aprobada",
+  "launch": {
+    "view": "canvas",
+    "page": "a1"
+  },
+  "pages": [
+    {
+      "id": "a1",
+      "name": "Portada"
+    },
+    {
+      "id": "a2",
+      "name": "Directorio de empresas"
+    },
+    {
+      "id": "a3",
+      "name": "Página de la organización"
+    },
+    {
+      "id": "a4",
+      "name": "Documentos públicos"
+    }
+  ],
+  "boards": {
+    "V5D-D01.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D01 · Portada · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V5D-D02.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D02 · Directorio de empresas · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V5D-D03.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D03 · Página de la organización · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V5D-D04.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "D04 · Documentos públicos · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "M-V5D-D01.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D01 · Portada · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V5D-D02.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D02 · Directorio de empresas · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V5D-D03.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D03 · Página de la organización · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V5D-D04.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "D04 · Documentos públicos · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    }
+  },
+  "controles": {
+    "V5D-D01": {
+      "spec": "Sitio público y legales · V5D · D01",
+      "ruta": "/ · dominio principal",
+      "control": "Compará los dos ingresos, el ejemplo de perfiles y la búsqueda de empresas. Los accesos públicos se conservan aunque haya sesión.",
+      "limite": "Visitante",
+      "revisiones": {
+        "V5D-D01": "c2a172c893f710753657122f0f6e84ce579f321ee5aaba262049765b2ba8bdd4",
+        "M-V5D-D01": "af33c74b9f272ae44c6af9a9d6f8d5ddbd3e16f4a16a3134f57cbc8523c03508"
+      }
+    },
+    "V5D-D02": {
+      "spec": "Sitio público y legales · V5D · D02",
+      "ruta": "/empresas",
+      "control": "Revisá búsqueda por nombre, paginación de diez en diez, coincidencias y apertura de la página pública.",
+      "limite": "Visitante",
+      "revisiones": {
+        "V5D-D02": "55b353bc3f74a6e7319a7bbd325493b26865f0db39e77b43cdc28b071e2b1764",
+        "M-V5D-D02": "3a41c17c207eef1e633578c5cc3a6cc469c5d5146cc55520e5f8de20ce07741c"
+      }
+    },
+    "V5D-D03": {
+      "spec": "Sitio público y legales · V5D · D03",
+      "ruta": "/ · subdominio publicado",
+      "control": "La organización conserva su identidad. El marco usa la marca del portal. Solo se muestran los campos publicados.",
+      "limite": "Visitante o cuenta identificada",
+      "revisiones": {
+        "V5D-D03": "923e5693dd682f69d292dc9bfa8fde9a3b10e8f24d166a3372cc72ff36feb312",
+        "M-V5D-D03": "31e05e49c7e6fd8b5e260f50011b68a837806cf401a1565eabe6c49812cb01aa"
+      }
+    },
+    "V5D-D04": {
+      "spec": "Sitio público y legales · V5D · D04",
+      "ruta": "/terminos · /privacidad",
+      "control": "Contrastá documento, versión, vigencia y origen. El texto es ilustrativo. La lectura no registra una aceptación.",
+      "limite": "Lectura pública",
+      "revisiones": {
+        "V5D-D04": "19ed97849134cd8896adfca609e1db22ebb7ba2fc4a623171845c05328fc9eb5",
+        "M-V5D-D04": "23810a2a2b3ff0b35f4d3241bd38ad7069102a95a4086b54537b0b46f8149da5"
+      }
+    }
+  }
+}

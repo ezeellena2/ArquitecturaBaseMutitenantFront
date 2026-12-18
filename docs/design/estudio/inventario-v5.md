@@ -1,6 +1,6 @@
 # V5 · Inventario definitivo de acceso, cuenta y sitio público
 
-**18/12/2026 · Diseño.** V4F aprobada en Genérico, Nexobyte, Tower Travel y Del Sud para escritorio y celular. Se mantienen las [405 tareas](revision-transversal.md) hasta V4E, las 77 revisiones de superficies, los 14 recorridos adicionales y los controles de [V1E](V1E-Sistema/pruebas.md#consolidación-v4f). V5 tiene inventario cerrado. [V5A aprobada](V5A-Ingreso/README.md) el 18/12/2026 en ambas vistas y cuatro marcas. [V5B aprobada](V5B-Accesos/README.md) en la misma fecha, tamaños y marcas. [V5C aprobada](V5C-Personal/README.md) el 18/12/2026 en ambas vistas y las cuatro marcas. A, B y C suman 33 parejas y llevan el total a 438. V5D se presenta a revisión. El cruce de V5E queda pendiente.
+**18/12/2026 · Diseño.** V4F aprobada en Genérico, Nexobyte, Tower Travel y Del Sud para escritorio y celular. Se mantienen las [405 tareas](revision-transversal.md) hasta V4E, las 77 revisiones de superficies, los 14 recorridos adicionales y los controles de [V1E](V1E-Sistema/pruebas.md#consolidación-v4f). V5 tiene inventario cerrado. [V5A aprobada](V5A-Ingreso/README.md) el 18/12/2026 en ambas vistas y cuatro marcas. [V5B aprobada](V5B-Accesos/README.md) en la misma fecha, tamaños y marcas. [V5C aprobada](V5C-Personal/README.md) el 18/12/2026 en ambas vistas y las cuatro marcas. [V5D aprobada](V5D-Publico/README.md) el 18/12/2026 en las dos vistas y cuatro marcas. Las 37 tareas de V5 llevan el acumulado a 442. La [revisión de V5E](revision-v5.md) deja nueve ajustes por decidir.
 
 ## Cómo contar
 
@@ -11,8 +11,8 @@ Los [44 originales](modernizacion.md) se reparten una sola vez. Hay 20 pares lit
 | A · Ingreso, registro, recuperación | 5 | 5 | 19 | 19 parejas aprobadas, 172 situaciones por tamaño |
 | B · Invitación, consentimiento y enlaces | 5 | 5 | 5 | 5 parejas aprobadas, 60 situaciones por tamaño |
 | C · Perfil y cuenta | 7 | 9 | 9 | 9 tareas aprobadas, 168 situaciones por tamaño. Dos usan el menú y la campana del inicio en escritorio |
-| D · Público | 4 | 4 | 4 | 4 parejas en revisión, 64 situaciones por tamaño |
-| E · Revisión transversal | 0 | 0 | 0 | Reutilizar A–D sin sumar superficies |
+| D · Público | 4 | 4 | 4 | 4 parejas aprobadas, 64 situaciones por tamaño |
+| E · Revisión transversal | 0 | 0 | 0 | 24 circuitos, 232 pasos por dispositivo sobre A–D |
 | **Total** | **21** | **23** | **37** | **35 parejas y 2 cotejos** |
 
 ## V5A
@@ -123,9 +123,9 @@ Nueve parejas [V5C-C01 a V5C-C09 y sus equivalentes M-](V5C-Personal/README.md) 
 | D03 | Sitio de organización · Visitante | [Pagina-Publica](../lienzo/Pagina-Publica.dc.html) | [M-Pagina-Publica](../lienzo/M-Pagina-Publica.dc.html) | Rediseñar | Subdominio publicado con y sin sesión, ausente o no disponible. Mantener identidad pública separada de la marca del panel. Host desconocido sin ingreso privado. |
 | D04 | Consultar documentos · Público | [Legal](../lienzo/Legal.dc.html) | [M-Legal](../lienzo/M-Legal.dc.html) | Ajustar | /terminos y /privacidad. Volver al origen, conservar el documento y su versión. Leer no acepta. |
 
-### Recorrido propuesto de V5D
+### Recorrido aprobado de V5D
 
-Cuatro tareas en revisión fuera del catálogo aprobado. Cada recorrido tiene 64 situaciones en Genérico, Nexobyte, Tower Travel y Del Sud. Los ocho originales siguen disponibles. Se conservan los diez estados de referencia. Las variantes adicionales sirven para evaluar recorridos y fallos, sin ampliar los campos públicos ni los permisos.
+Cuatro parejas [V5D-D01 a V5D-D04 y sus equivalentes M-](V5D-Publico/README.md) en el Estudio, con recorridos de [escritorio](../recorridos/v5d-escritorio.json) y [celular](../recorridos/v5d-telefono.json). Cada recorrido tiene 64 situaciones en Genérico, Nexobyte, Tower Travel y Del Sud. Los ocho originales siguen disponibles. Se conservan los diez estados de referencia. Las variantes adicionales sirven para evaluar recorridos y fallos, sin ampliar los campos públicos ni los permisos.
 
 | Pasos | Tarea | Situaciones | Piezas del front y criterio |
 | --- | --- | ---: | --- |
@@ -138,11 +138,13 @@ Cuatro tareas en revisión fuera del catálogo aprobado. Cada recorrido tiene 64
 
 **Página de organización.** Separar colores del portal, identidad publicada y perfil activo. El nombre del sitio no aporta acceso privado. Verificar que un cambio de sitio quite los datos anteriores y que el logo no sobreviva al retiro. La visita anónima ofrece ingreso personal con regreso al sitio. Con sesión se muestra el menú de la cuenta. Un dominio desconocido, una publicación retirada y un borrador visto por un miembro comparten la misma salida. El fallo temporal conserva Reintentar. Solo son interactivos el teléfono, el correo y un vínculo web admitido. El rediseño de la ficha deberá cotejarse con la vista previa de Organización en V2C.
 
-**Lectura y retorno.** Se propone facilitar el paso entre Términos y Privacidad y el regreso al origen. Conservar el texto completo y sus saltos de línea. El ejemplo de lectura no constituye una versión legal. En producto usar el documento vigente en la cultura efectiva. Desde V5A o V5B-B02, volver sin cambiar casillas ni aceptar por la persona. Si cambió la versión, volver a validar antes de confirmar. Para D03 y D04 los regresos contextuales son propuestas visuales. Ante un origen desconocido ofrecer la portada, sin redirigir a un destino arbitrario.
+**Lectura y retorno.** Se aprobó facilitar el paso entre Términos y Privacidad y el regreso al origen. Conservar el texto completo y sus saltos de línea. El ejemplo de lectura no constituye una versión legal. En producto usar el documento vigente en la cultura efectiva. Desde V5A o V5B-B02, volver sin cambiar casillas ni aceptar por la persona. Si cambió la versión, volver a validar antes de confirmar. Para D03 y D04 los regresos contextuales tienen aprobación visual y quedan pendientes de implementación. Ante un origen desconocido ofrecer la portada, sin redirigir a un destino arbitrario.
 
-**Pendiente de V5E y producto.** Cruzar sección, consulta, sitio, documento y vuelta. Validar públicamente la disponibilidad al abrir y tras el ingreso. Verificar foco y teclado real, lector, idioma, historial, consultas desordenadas, enlaces, caché de logos y aislamiento con dos sesiones. Los servicios, las comunicaciones y la aceptación real están fuera de la muestra.
+**Controles de cruce y producto.** Cruzar sección, consulta, sitio, documento y vuelta. Validar públicamente la disponibilidad al abrir y tras el ingreso. Verificar foco y teclado real, lector, idioma, historial, consultas desordenadas, enlaces, caché de logos y aislamiento con dos sesiones. Los servicios, las comunicaciones y la aceptación real están fuera de la muestra.
 
 ## V5E · Pruebas de cruce
+
+[Revisión del 18/12/2026](revision-v5.md) sobre las 37 parejas. Los recorridos de [escritorio](../recorridos/v5e-escritorio.json) y [celular](../recorridos/v5e-telefono.json) reutilizan los ejemplos aprobados. H01–H09 documentan las diferencias al relacionar estados. Las pruebas con servicios y dispositivos reales quedan para producto.
 
 1. **Dominio y regreso.** D01 → D02 → D03 → regreso. Abrir también un host desconocido y un vínculo vencido. No trasladar el subdominio ni la identidad del sitio a la autorización privada. D04 desde alta y renovación vuelve al mismo contexto sin marcar aceptación.
 2. **Invitación y acceso.** B01 → A02 → A03 o A04 → B02 si corresponde → A09. Repetir con destinatario diferente, operador exclusivo, membresía revocada y organización suspendida. B03 y B04 exigen el cambio antes de mostrar datos protegidos. El fallo debe dejar una salida segura.
@@ -153,4 +155,4 @@ Cuatro tareas en revisión fuera del catálogo aprobado. Cada recorrido tiene 64
 
 ### Límites de la propuesta
 
-V5A, V5B y V5C tienen aprobación visual. V5D requiere decisión de producto. Los contactos, valores fiscales, tiempos y límites son ilustrativos. Diseño valida jerarquía, textos y continuidad. Implementación debe cotejar las rutas en src/app/routes.tsx, el acceso en src/tenancy/access.ts, el marco AuthLayout y las páginas de src/areas/public/auth/pages con la ficha de Identidad del back. No se cambian API, métodos de ingreso, permisos, política de aceptación ni mensajes de proveedores. A09 ilustra el cambio de sesión. B resuelve quién puede iniciarlo. A05 ilustra la respuesta al ingresar. B05 cubre la pérdida de disponibilidad ya dentro del perfil.
+V5A, V5B, V5C y V5D tienen aprobación visual. Las correcciones de V5E esperan decisión de producto. Los contactos, valores fiscales, tiempos y límites son ilustrativos. Diseño valida jerarquía, textos y continuidad. Implementación debe cotejar las rutas en src/app/routes.tsx, el acceso en src/tenancy/access.ts, el marco AuthLayout y las páginas de src/areas/public/auth/pages con la ficha de Identidad del back. No se cambian API, métodos de ingreso, permisos, política de aceptación ni mensajes de proveedores. A09 ilustra el cambio de sesión. B resuelve quién puede iniciarlo. A05 ilustra la respuesta al ingresar. B05 cubre la pérdida de disponibilidad ya dentro del perfil.

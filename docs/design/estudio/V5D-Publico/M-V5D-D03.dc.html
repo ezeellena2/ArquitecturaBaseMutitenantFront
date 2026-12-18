@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D03 · Página de la organización · Celular</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head><body>
+<x-dc><helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet><div id="auth5" data-view="{{vista}}" data-page="3"></div></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Publicada sin sesión","Publicada con sesión","Página no disponible","Menú de cuenta","Sesión de otra organización","Solo nombre público","Sin logotipo","Sin datos de contacto","Solo teléfono y correo","Dirección y sitio web","Datos extensos","Sitio web sin enlace","Cargando el sitio","Error temporal","Subdominio desconocido","Publicación retirada al abrir","Borrador visto por un miembro","Regreso del ingreso personal","Segunda organización","Volver a los resultados"],"default":"Publicada sin sesión","section":"Escena"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals(){return {vista:this.props.estado ?? "Publicada sin sesión"}}}
+</script>
+<script src="./escenas.js"></script></body></html>
