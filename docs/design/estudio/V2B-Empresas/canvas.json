@@ -434,5 +434,167 @@
       "h": 105,
       "text": "Aprobado el 16/12/2026 · Integraciones · Fuente Organizacion y M-Organizacion. La pestaña depende del módulo y de los permisos de Plataforma. Una credencial se administra a pedido. En celular se tomó como referencia la ficha general."
     }
+  },
+  "controles": {
+    "V2B-Empresas": {
+      "spec": "V2B · Empresas · 01 · Empresas",
+      "ruta": "Organización / Empresas",
+      "control": "Filtrá por estado o CUIT y abrí Delta S.A. La organización puede agrupar varias empresas.",
+      "limite": "Lucía Fernández · Grupo Delta · Revisar el alcance por empresa y organización antes de mostrar miembros o aceptar cambios.",
+      "revisiones": {
+        "V2B-Empresas": "72c6a6e44844f217b6767ed8fc5cefcb942659fe95aea9892fdb1019183780a7",
+        "M-V2B-Empresas": "12045f90f856aca6e8854ce5ceeae4c1a5d7a6afe213740e330f6f1fb9789222"
+      }
+    },
+    "V2B-CrearEmpresa": {
+      "spec": "V2B · Empresas · 02 · Crear empresa",
+      "ruta": "Organización / Empresas",
+      "control": "El nombre es obligatorio. La zona vacía hereda la de Grupo Delta. Quien crea queda como administrador.",
+      "limite": "Lucía Fernández · Grupo Delta · Revisar el alcance por empresa y organización antes de mostrar miembros o aceptar cambios.",
+      "revisiones": {
+        "V2B-CrearEmpresa": "0c186858ee22421bab480f732d6e697d2e098325b55b3394b990e19c01bf2a91",
+        "M-V2B-CrearEmpresa": "4ff8cec6989c38f14c9524bea62c04ca9e63c81bbd62209fcb0ebdf5ff260a70"
+      }
+    },
+    "V2B-EditarEmpresa": {
+      "spec": "V2B · Empresas · 03 · Editar empresa",
+      "ruta": "Organización / Empresas",
+      "control": "Revisá los datos fiscales y la zona de negocio sin tocar las asignaciones de miembros.",
+      "limite": "Lucía Fernández · Grupo Delta · Revisar el alcance por empresa y organización antes de mostrar miembros o aceptar cambios.",
+      "revisiones": {
+        "V2B-EditarEmpresa": "4347e93f43eb2eacf833b9940e99b459f28138427e55919072ef7a8a8e521f3b",
+        "M-V2B-EditarEmpresa": "4ba9c1bbc0116656373a9340fad23cd40485b4e1ce38b5d64877268cf9a5bf64"
+      }
+    },
+    "V2B-Miembros": {
+      "spec": "V2B · Empresas · 04 · Miembros",
+      "ruta": "Organización / Empresas",
+      "control": "Buscá a Tomás y abrí sus acciones. Identificá el estado de la membresía y las invitaciones.",
+      "limite": "Lucía Fernández · Grupo Delta · Revisar el alcance por empresa y organización antes de mostrar miembros o aceptar cambios.",
+      "revisiones": {
+        "V2B-Miembros": "b864c82e35a43dc90f154fc2aa0153ca41f72c9ae342972ec0dd974d2502c394",
+        "M-V2B-Miembros": "25c41d6b32046f91acf1f6b57f6f5635087e2b0119199b0bc3160c6b3d754d3b"
+      }
+    },
+    "V2B-AgregarMiembro": {
+      "spec": "V2B · Empresas · 05 · Agregar miembro",
+      "ruta": "Organización / Empresas",
+      "control": "Elegí una persona activa de la organización que todavía no pertenezca a esta empresa.",
+      "limite": "Lucía Fernández · Grupo Delta · Revisar el alcance por empresa y organización antes de mostrar miembros o aceptar cambios.",
+      "revisiones": {
+        "V2B-AgregarMiembro": "580023c1e99b05d62cd859dc70f8423d4ce82ef0aa81ffcd828f71c97ffa3e53",
+        "M-V2B-AgregarMiembro": "2b84db53e20099863ca423397a1eb83184f23214a7171f3be776b0cbfeb6d5d7"
+      }
+    },
+    "V2B-CambiarRoles": {
+      "spec": "V2B · Empresas · 06 · Cambiar roles",
+      "ruta": "Organización / Empresas",
+      "control": "Revisá el alcance de cada rol de Tomás Acosta. Solo se cambia su acceso a Delta S.A.",
+      "limite": "Lucía Fernández · Grupo Delta · Revisar el alcance por empresa y organización antes de mostrar miembros o aceptar cambios.",
+      "revisiones": {
+        "V2B-CambiarRoles": "cb4ff2343488ebe4c3dfb0ccd30a5fca97636d5a1ae7a9e68974f467ecb074d4",
+        "M-V2B-CambiarRoles": "49ece0526cfe1b8173916b7988458e75ef3181be0088daa9012cf23410f9a1d5"
+      }
+    },
+    "V2B-Roles": {
+      "spec": "V2B · Empresas · 07 · Roles de la empresa",
+      "ruta": "Organización / Empresas",
+      "control": "Revisá los roles propios de Delta S.A. y compará el número de usuarios y permisos.",
+      "limite": "Lucía Fernández · Grupo Delta · Revisar el alcance por empresa y organización antes de mostrar miembros o aceptar cambios.",
+      "revisiones": {
+        "V2B-Roles": "1a38ae46af930d04253de1c396705685c5bd6be3f0ef696b3762c49b43d6d530",
+        "M-V2B-Roles": "f3489954c389d0dd8f94e6774e55ad51619b228463f4d6784d0a4131675bc274"
+      }
+    },
+    "V2B-Rol": {
+      "spec": "V2B · Empresas · 08 · Editar rol de empresa",
+      "ruta": "Organización / Empresas",
+      "control": "Reutilizá el editor de V2A con la empresa fija. Administrar miembros incluye Ver miembros.",
+      "limite": "Lucía Fernández · Grupo Delta · Revisar el alcance por empresa y organización antes de mostrar miembros o aceptar cambios.",
+      "revisiones": {
+        "V2B-Rol": "db7c57b86135d307549f3a9c53c131062acab9c6d32e829c1d61b84df62b18b5",
+        "M-V2B-Rol": "b7303395b589b1c28925d2ad29ccde75101901476e118f68d5c687c3f835a168"
+      }
+    },
+    "V2B-Organizaciones": {
+      "spec": "V2B · Empresas · 09 · Organizaciones",
+      "ruta": "Plataforma / Organizaciones",
+      "control": "Buscá por nombre, subdominio o contacto del dueño. Compará estados y origen de la solicitud.",
+      "limite": "Martín Sosa · Plataforma · Revisar el alcance por empresa y organización antes de mostrar miembros o aceptar cambios.",
+      "revisiones": {
+        "V2B-Organizaciones": "1d352a422d065eeb8a8cf8a0cd1da1a62f8e125251dd5e84003dd9c0bb92ba91",
+        "M-V2B-Organizaciones": "fec7e81c289692fb875e4465ecbe019126df54fb3767667c461d303af1852a4a"
+      }
+    },
+    "V2B-CrearOrganizacion": {
+      "spec": "V2B · Empresas · 10 · Crear organización",
+      "ruta": "Plataforma / Organizaciones",
+      "control": "Revisá la primera empresa, el correo de la persona invitada como dueña, la cultura y la zona.",
+      "limite": "Martín Sosa · Plataforma · Revisar el alcance por empresa y organización antes de mostrar miembros o aceptar cambios.",
+      "revisiones": {
+        "V2B-CrearOrganizacion": "b1e20cba5ea0439d3902a08c7ba87af06da655b6d6377fdddec0616c7ed48811",
+        "M-V2B-CrearOrganizacion": "52edcba430b64daec068e6eebf758e09b505b3d4fe67ef77118e7c2a5fbe09fa"
+      }
+    },
+    "V2B-Historial": {
+      "spec": "V2B · Empresas · 11 · Historial",
+      "ruta": "Plataforma / Organizaciones",
+      "control": "Seguí los cambios de estado del más reciente al primero. El motivo se conserva dentro de Plataforma.",
+      "limite": "Martín Sosa · Plataforma · Revisar el alcance por empresa y organización antes de mostrar miembros o aceptar cambios.",
+      "revisiones": {
+        "V2B-Historial": "b10eceb6c4d1cb9039bb7dd6d282b221d54a5882f9be5f1762858090cfe4e9c2",
+        "M-V2B-Historial": "e63d416db61355bad79b3cab719aa02c2196eebfb3bdcc744b629e66c56bc993"
+      }
+    },
+    "V2B-Duenos": {
+      "spec": "V2B · Empresas · 12 · Dueños",
+      "ruta": "Plataforma / Organizaciones",
+      "control": "Contrastá el acceso activo con el de una organización cuyo primer dueño todavía no aceptó.",
+      "limite": "Martín Sosa · Plataforma · Revisar el alcance por empresa y organización antes de mostrar miembros o aceptar cambios.",
+      "revisiones": {
+        "V2B-Duenos": "35a20ab0fa3b243d052d5aa9a6780a1e05b855853f9b30c17c7055ca4429e6eb",
+        "M-V2B-Duenos": "961277596140fa637dc3d8663ab564fc6fb8cdd19b4c41f8e4d7c6603594a4f9"
+      }
+    },
+    "V2B-Modulos": {
+      "spec": "V2B · Empresas · 13 · Módulos",
+      "ruta": "Plataforma / Organizaciones",
+      "control": "Revisá el origen y la vigencia. La acción de Plataforma no cambia contratos comerciales.",
+      "limite": "Martín Sosa · Plataforma · Revisar el alcance por empresa y organización antes de mostrar miembros o aceptar cambios.",
+      "revisiones": {
+        "V2B-Modulos": "f82389f1867dd2e2656584b59a0a5ae328bd935b281e439e951b6187bf3d9981",
+        "M-V2B-Modulos": "ca668a7aa011cc50c2dbe93b9a7ee4563982f43086481ee39325b3ad5f069016"
+      }
+    },
+    "V2B-Dominio": {
+      "spec": "V2B · Empresas · 14 · Dominio verificado",
+      "ruta": "Plataforma / Organizaciones",
+      "control": "Diferenciá el dominio verificado del pendiente. Un registro TXT de ejemplo nunca se consulta en DNS.",
+      "limite": "Martín Sosa · Plataforma · Revisar el alcance por empresa y organización antes de mostrar miembros o aceptar cambios.",
+      "revisiones": {
+        "V2B-Dominio": "198c67a12e703c4de3bc7e3e63a5c90510040d2463d05d27fd018726ebfd3b98",
+        "M-V2B-Dominio": "1ca29d00d0d85ed1b643fe726921476bc874d3beace1c35b37c43fec2f268402"
+      }
+    },
+    "V2B-Pagina": {
+      "spec": "V2B · Empresas · 15 · Página pública",
+      "ruta": "Plataforma / Organizaciones",
+      "control": "Revisá cuándo corresponde despublicar, permitir otra publicación o mantener el borrador.",
+      "limite": "Martín Sosa · Plataforma · Revisar el alcance por empresa y organización antes de mostrar miembros o aceptar cambios.",
+      "revisiones": {
+        "V2B-Pagina": "d363243746bb52cc01987ddff53cf340732457f44bc90f8e2c23d9f6a180389f",
+        "M-V2B-Pagina": "5e98d3cac227055181f5967dac44d1f81c22142781dcc8aa496ff2844bfe04ad"
+      }
+    },
+    "V2B-Integraciones": {
+      "spec": "V2B · Empresas · 16 · Integraciones",
+      "ruta": "Plataforma / Organizaciones",
+      "control": "La pestaña depende del módulo y de los permisos de Plataforma. Una credencial se administra a pedido.",
+      "limite": "Martín Sosa · Plataforma · Revisar el alcance por empresa y organización antes de mostrar miembros o aceptar cambios.",
+      "revisiones": {
+        "V2B-Integraciones": "fd3c2966ee5546b26ccc58854b3d27deb63cb6580a75af521226f49c75ece82a",
+        "M-V2B-Integraciones": "d4032347573888e712c69c4ade721c1d40f6f3a992b193cf100842213d8a4085"
+      }
+    }
   }
 }

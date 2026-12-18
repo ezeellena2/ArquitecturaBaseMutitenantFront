@@ -12,6 +12,10 @@ La guía sirve para preparar, comparar y revisar pantallas. Tiene dos fuentes ad
 4. Al proponer otra pantalla, buscar todas las apariciones del patrón. Comparar al menos dos tareas distintas antes de cambiar la pieza compartida, identificar consumidoras y resolver su migración. No ajustar otras pantallas con una sustitución global.
 5. La aprobación de una vista de una organización no aprueba una operación de Plataforma. La marca elegida para una pestaña, el dominio público, la identidad del emisor y la apariencia de documentos son decisiones distintas.
 
+## Consolidación V4F
+
+Consultá los [14 recorridos V4F](pruebas.md#consolidación-v4f) al adaptar los capítulos 02, 11 y 12. Usá la ficha de la pareja, la situación y el acceso del caso. Los 102 pasos de acciones compactas por tamaño incluyen 77 tareas. En Registro de Plataforma, a 320 px, la tercera opción se sitúa 8 px por debajo de las dos primeras. En los controles compactos se distingue el tamaño visible de la zona que debe responder al toque. Probá esquinas y controles vecinos, incluidos diálogo y pie fijo. El capítulo de salida remite a las marcas y al control de la revisión de cada fuente.
+
 ## Consolidación V3G
 
 Los [dos recorridos de 15 pasos](pruebas.md#consolidación-v3g) complementan los 36 de V1E por dispositivo. El índice de capítulos se mantiene. Para adaptar Formularios elegí una tarea del [inventario V4](../inventario-v4.md) y localizá el capítulo consignado en su fila.

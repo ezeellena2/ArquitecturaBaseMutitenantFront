@@ -1482,5 +1482,567 @@
       "h": 105,
       "text": "Aprobado el 17/12/2026 · Reporte del Asistente · Fuente Asistente-Org-Reporte / M-Asistente-Org-Reporte. Vista previa y exportación autorizada en Excel o CSV. Incluye una comparación específica a 320 px. · Organización · V1E, V2F y V2G. Guía en V3A-WhatsApp."
     }
+  },
+  "controles": {
+    "V3A-Clientes": {
+      "spec": "V3A · WhatsApp · 01 · Clientes y bandejas",
+      "ruta": "Organización / WhatsApp / Chats",
+      "control": "Verificá los totales de cada bandeja y buscá una conversación por nombre o número.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Clientes": "e7934487f89190e368b2955064b418b96fb3638b0f16c249fa96c5a7d270aee9",
+        "M-V3A-Clientes": "d2e13002e15ad60b9777da07cae203cc1343329679690266be2f193c3d8a5e7c"
+      }
+    },
+    "V3A-Internos": {
+      "spec": "V3A · WhatsApp · 02 · Internos",
+      "ruta": "Organización / WhatsApp / Chats",
+      "control": "Un teléfono verificado de un miembro activo va a Internos. Separá las dos bandejas por permiso.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Internos": "7760ed0fac3ae76fcdc7331704398e622f9e76fb0ba3361c357e0d0572f5a8db",
+        "M-V3A-Internos": "fb78e18ca55c62ef71b1ed8209fc9e6453f5a67060333dcec310a4fee10825ba"
+      }
+    },
+    "V3A-Filtros": {
+      "spec": "V3A · WhatsApp · 03 · Filtros y sin tomar",
+      "ruta": "Organización / WhatsApp / Chats",
+      "control": "Filtrá por equipo y responsable. Los indicadores de bandeja conservan el total.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Filtros": "b60b5728e6b9a8e81027a066e9ab18697c2eac57b8c3b12d063026c3810e8eb0",
+        "M-V3A-Filtros": "9ca117619aea8515fcf299a81d3c14c676d9086dbd2d179f964c75ebc539452e"
+      }
+    },
+    "V3A-Chat": {
+      "spec": "V3A · WhatsApp · 04 · Conversación de cliente",
+      "ruta": "Organización / WhatsApp / Chats",
+      "control": "Tomar y responder cambian la atención a manual. Comprobá el número y quién atiende.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Chat": "58ef29fb7395de0c3a5ddc46ff85e18dd85a166d664b9a720a3770461bf83466",
+        "M-V3A-Chat": "87ac5a89ef2687e5c0c88c7a944914a7291da15dd1d249caed3ea6f675bf3f88"
+      }
+    },
+    "V3A-Respuesta": {
+      "spec": "V3A · WhatsApp · 05 · Responder y adjuntar",
+      "ruta": "Organización / WhatsApp / Chats",
+      "control": "Probá el envío con foto, audio o documento y comprobá el estado de entrega.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Respuesta": "783a3e8e21311c707aeb86f1fccccb6a6e2125bc5029129f6061a37888c8308f",
+        "M-V3A-Respuesta": "e9d8b6974e32ea03cd233473cf377f6d52551b2d5e8ca51141c48b29bc0dbdf3"
+      }
+    },
+    "V3A-Nota": {
+      "spec": "V3A · WhatsApp · 06 · Nota interna",
+      "ruta": "Organización / WhatsApp / Chats",
+      "control": "El color, el rótulo y la acción distinguen una nota privada de una respuesta al contacto.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Nota": "772b1acec24e8127761f2d3fd9b8a49a9a998b8d5f4eaeb2808f31cab39990a1",
+        "M-V3A-Nota": "606b9d391405c7a14c69640c559e2ff3196ee4c2e3de2b54aa11adace5932459"
+      }
+    },
+    "V3A-Pasar": {
+      "spec": "V3A · WhatsApp · 07 · Pasar la conversación",
+      "ruta": "Organización / WhatsApp / Chats",
+      "control": "Pasar al equipo deja el chat sin tomar. Pasar a una persona lo asigna directamente.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Pasar": "c4cdb7ddc79ac7f4669dfcb5cd0baf1923fdf9eab60e4aaddc98d98ce44c9a27",
+        "M-V3A-Pasar": "074c52f11b14b1af23702e291e1149add11c34056284654f91cec3fbf57d7fe0"
+      }
+    },
+    "V3A-Asistente": {
+      "spec": "V3A · WhatsApp · 08 · Atención con Asistente",
+      "ruta": "Organización / WhatsApp / Chats",
+      "control": "Cambiar al Asistente exige permiso adicional y disponibilidad. Revisá el borrador si interviene una persona.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Asistente": "65fbba8c4e20607cdc2ba7758a41f8b4c4ae57f2c70464a62658f33c9f43eb09",
+        "M-V3A-Asistente": "d80270bb9c022d5043c47e70439d8e20874b6258cb8094f70d7040939522b572"
+      }
+    },
+    "V3A-Ventana": {
+      "spec": "V3A · WhatsApp · 09 · Ventana de 24 horas",
+      "ruta": "Organización / WhatsApp / Chats",
+      "control": "Al vencer se conserva el historial y se limita la respuesta libre. No se transforma el borrador en un envío pago.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Ventana": "c4347b42b537da9f9a0a56296a94cc4e8c13cfcb217eb7e7e248c5f964a75010",
+        "M-V3A-Ventana": "73ef94cb65f095ae7400c6e55e432f9647c2c27c5538e140591484a57b9b3886"
+      }
+    },
+    "V3A-PlantillaChat": {
+      "spec": "V3A · WhatsApp · 10 · Plantilla para el chat",
+      "ruta": "Organización / WhatsApp / Chats",
+      "control": "Revisá la cuenta, el idioma, las variables, la vista previa y el cargo posible antes de confirmar.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-PlantillaChat": "fd7515b25215c24729be9838152ba8c4a0ce3ba92e0bb5e25f8f27950373be88",
+        "M-V3A-PlantillaChat": "54ea994def1ff2a1190a5e6dec71aad1e013e642a2b73067a1e1a5bdd319ce50"
+      }
+    },
+    "V3A-Formulario": {
+      "spec": "V3A · WhatsApp · 11 · Enviar un formulario",
+      "ruta": "Organización / WhatsApp / Chats",
+      "control": "Con ventana vigente, verificar versión, destinatario y permisos antes de enviar directamente.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Formulario": "79bec02bfdc3410312ead73944ad0d583e6ace3e1fc013ac3e88363758b125e2",
+        "M-V3A-Formulario": "abf49fd3aed61729deda855de4072a88c266bb0a74b2e2fb67bb837a2bcc9f68"
+      }
+    },
+    "V3A-Retomar": {
+      "spec": "V3A · WhatsApp · 12 · Retomar o enviar Flow",
+      "ruta": "Organización / WhatsApp / Chats",
+      "control": "Decisión 321. Compará las dos plantillas y su costo. Retomar requiere respuesta del contacto para reabrir la ventana.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Retomar": "22f74a871a80cffe5a57991a897ca21faf33d2e5860a37249310a3c3c311f595",
+        "M-V3A-Retomar": "cb145213f09107ee3856515f6f132eb4a92930ac55f01528032d6c04dd6ccd54"
+      }
+    },
+    "V3A-Contactos": {
+      "spec": "V3A · WhatsApp · 13 · Contactos",
+      "ruta": "Organización / WhatsApp / Contactos",
+      "control": "Buscá por nombre o número y compará etiquetas y consentimiento.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Contactos": "9cdf0515c74cea1cd3bb825341c7e2fb9f9201457fb5bbc832aa0e0c4eb2d197",
+        "M-V3A-Contactos": "8b0dfb6fa6312f633562e9cb0e0a9fb18b5bb4cff593cf9e40fd294769b7dc29"
+      }
+    },
+    "V3A-Contacto": {
+      "spec": "V3A · WhatsApp · 14 · Ficha del contacto",
+      "ruta": "Organización / WhatsApp / Contactos",
+      "control": "Revisá el vínculo, los chats y las difusiones de esta organización.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Contacto": "edf58f765ecd38affcbf408eab25c137acd81530ab39f192b9235a530fcd841e",
+        "M-V3A-Contacto": "5899accf66a2e5b45d95e6e19eedf7bbf60a9b3eb9f622cd02324dc98092530b"
+      }
+    },
+    "V3A-EditarContacto": {
+      "spec": "V3A · WhatsApp · 15 · Editar contacto",
+      "ruta": "Organización / WhatsApp / Contactos",
+      "control": "Una baja explícita solo puede revertirla la persona. Revisá origen, fecha y etiquetas.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-EditarContacto": "bc45ecfb0e48570142514be2b3daf437163688e03d712524aa6275ec87d1efe8",
+        "M-V3A-EditarContacto": "f3b65cbb99996dd4c7db2b5887c636d58446b3524220167ffe9086f71810867d"
+      }
+    },
+    "V3A-Importar": {
+      "spec": "V3A · WhatsApp · 16 · Importar contactos",
+      "ruta": "Organización / WhatsApp / Contactos",
+      "control": "Excel o CSV. Antes de guardar, revisar filas, teléfonos, etiquetas y confirmación de consentimiento.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Importar": "9e645381de8c1f2281e0d4176e39d706719f88cc0b4bc98cac29e636d09cd64e",
+        "M-V3A-Importar": "753361c89f836d84d2f47b0f61d460d54bb17a9fa27e2c2741d03f3fab812d72"
+      }
+    },
+    "V3A-Difusiones": {
+      "spec": "V3A · WhatsApp · 17 · Difusiones",
+      "ruta": "Organización / WhatsApp / Difusiones",
+      "control": "Compará estado, fechas y destinatarios. Comprobá pausa, duplicación y cancelación.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Difusiones": "e2f833ebebfb89d39a5ec43a5221405ce11828edd15c66cf587af7d6066b9ad1",
+        "M-V3A-Difusiones": "c44ff6e24ead76a89fe471bff99c4ead65947564e771ba98271166eefbc4dfb1"
+      }
+    },
+    "V3A-NuevaDifusion": {
+      "spec": "V3A · WhatsApp · 18 · Nueva difusión",
+      "ruta": "Organización / WhatsApp / Difusiones",
+      "control": "Elegí una plantilla de Marketing aprobada con baja y únicamente contactos con autorización.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-NuevaDifusion": "384c7ae6eebf84938439b46a8b58ebb0c67e1af5346472bf0bbe000f8a8e3690",
+        "M-V3A-NuevaDifusion": "35add33d98d55530bc0124a10febaac7f414ae7f2c614a2aa51b93ab6d2ebbf9"
+      }
+    },
+    "V3A-Programar": {
+      "spec": "V3A · WhatsApp · 19 · Programar y confirmar",
+      "ruta": "Organización / WhatsApp / Difusiones",
+      "control": "Revisá la zona, el plazo, la cantidad elegible y el importe estimado. Confirmar fija los destinatarios.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Programar": "2138c19b025b151533fcce6c18be10aafc1f1540bdff4f110eef37a7878dcdcb",
+        "M-V3A-Programar": "e126f0490c6547da2c96e3bc8889a8076a57785a62c5f9218f01f678b5fd32d7"
+      }
+    },
+    "V3A-Resultados": {
+      "spec": "V3A · WhatsApp · 20 · Resultados y recuperación",
+      "ruta": "Organización / WhatsApp / Difusiones",
+      "control": "Separá la reserva del envío y la entrega. Reprogramar solo alcanza pendientes elegibles.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Resultados": "a184e57edd792fa1f0973df742c1ea307d8322900d6d72159b0a43c164fcaa28",
+        "M-V3A-Resultados": "02d27f1dd7a1f75cd9d297b2a412d443a903125ff5e710dff023d7a6ef75f91c"
+      }
+    },
+    "V3A-Numeros": {
+      "spec": "V3A · WhatsApp · 21 · Números de la organización",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "Identificá empresa, estado, calidad y medio de pago de cada número.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Numeros": "bca2c12814b4c7767dfe13c7ad8c755be6f0bfd7dbaa211ac2ff2d69a03ae641",
+        "M-V3A-Numeros": "2a2e57cd112a8703e4c18d5a9d9eee5ee8a1351f98b3c581a49eeae1bfa2f441"
+      }
+    },
+    "V3A-PrimerNumero": {
+      "spec": "V3A · WhatsApp · 22 · Primer número",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "Compará la primera alta disponible con la configuración de Meta pendiente.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-PrimerNumero": "712e85031c52fd10cf1d49e49cf736ef429062272c5dd9dd8abe4fa07249287f",
+        "M-V3A-PrimerNumero": "3c2b5773dec6283216bd351cbdbbeecfb2fd03fd865c0e8da27c0c270b563b2e"
+      }
+    },
+    "V3A-Conectar": {
+      "spec": "V3A · WhatsApp · 23 · Conectar un número",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "Elegí el alcance antes de autorizar. Nunca se muestran credenciales ni un QR real.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Conectar": "be1b3852bab9274d69664dca4215ad59808058d038ed5d4eecbacfbb26c3c194",
+        "M-V3A-Conectar": "badb91c234bd4e8a554a29a210b154412fab60722611a793552f853b205c62c3"
+      }
+    },
+    "V3A-Meta": {
+      "spec": "V3A · WhatsApp · 24 · Autorización en Meta",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "Recorrido ilustrativo del alta normal, con selección y comprobación del número.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Meta": "9c48852ead0206c092e2ad8bdce24913e61c0d91a3bed4c3f3823e1b2fc19694",
+        "M-V3A-Meta": "75c16ea65fc8eb68426bb03c75ed84cfbe6cb62f433c3ba7e5d6795195a0faed"
+      }
+    },
+    "V3A-Coexistencia": {
+      "spec": "V3A · WhatsApp · 25 · Coexistencia",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "Repasá la autorización manteniendo el uso de la aplicación móvil. Pasos externos simulados.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Coexistencia": "af303fabd908b73294303043815682be2322bf34fd86f00b7199ae66f8cdf0e1",
+        "M-V3A-Coexistencia": "295c5e595c7b6ae08522c055bebdcef18e6688b6b294d1842b4844099c9f017f"
+      }
+    },
+    "V3A-Asignacion": {
+      "spec": "V3A · WhatsApp · 26 · Asignación y desconexión",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "Cambiar empresa y desconectar son operaciones distintas. Confirmá el impacto sobre los chats.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Asignacion": "6fae348fc79dd3c61b891048bc3154349936c5d5b985630ab31a55b93b860b0b",
+        "M-V3A-Asignacion": "e7a0656a2facffb886ef3c9d0f4afbb1bc9028f4336e67e84192fed01d18c8ae"
+      }
+    },
+    "V3A-Pago": {
+      "spec": "V3A · WhatsApp · 27 · Medio de pago y calidad",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "Comprobar relee lo informado por Meta. Diferenciá un límite de pago de una restricción.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Pago": "44a3fceaba7a4874b7159956cd9270c3a5fa1d4e6fb11295b09bb609dc59a498",
+        "M-V3A-Pago": "b4bc2d999385d9231c9fc8e0cca678b8a503a98f1152e41042381dd9e3e7ee5c"
+      }
+    },
+    "V3A-Reconectar": {
+      "spec": "V3A · WhatsApp · 28 · Reconectar",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "Renovar el acceso conserva el número, el bot y los chats. Rechazá un número diferente.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Reconectar": "a04ab95a0a805f8e5d1b519549176af55e6fc193da02d37fa287bdf51c5bbeda",
+        "M-V3A-Reconectar": "d7f2ae21d5b3af0ef2fc552ed4840545caed5bbcef27c7074a0a24de3662202b"
+      }
+    },
+    "V3A-Bot": {
+      "spec": "V3A · WhatsApp · 29 · Bot por número",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "Bienvenida y fuera de horario se conservan siempre. El menú corresponde a Clientes.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Bot": "1c0463fd6220e1ccef9d92c22f887f8bb5a1aa056738fd71d3aea750207c4712",
+        "M-V3A-Bot": "dbf91a0dd4f4b223fd8ecef58322d224040a02e17ceda7fc2b5cde7edca9a3f0"
+      }
+    },
+    "V3A-Horarios": {
+      "spec": "V3A · WhatsApp · 30 · Horario y mensajes",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "Revisá zona horaria, intervalos válidos y el mensaje fuera de horario.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Horarios": "91d5e749a93de73bb97ffcd23b1969f84e689c736a79228fa469df760af44890",
+        "M-V3A-Horarios": "7648d630a0bcf5dde265ec22294ef7ce746d9f4606a974bf9fba6f958206f8f5"
+      }
+    },
+    "V3A-Opcion": {
+      "spec": "V3A · WhatsApp · 31 · Opción del menú",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "Una opción contesta un texto o deriva a un equipo de Clientes.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Opcion": "189e5514b38d247b5d106e38bffebd943c43fe470a13ed6661fad04858ada00f",
+        "M-V3A-Opcion": "aeafaf8c70fac4688704d69efa4aa2cb97c77f229500e0c7aa84d807546bf65f"
+      }
+    },
+    "V3A-Recorrido": {
+      "spec": "V3A · WhatsApp · 32 · Recorrido del bot",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "Compará el recorrido del cliente y el de un miembro activo. No repetir la pregunta de promociones.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Recorrido": "3f6b7b8e3816f32e3ce0471c0d4d4b2c5368c6d0d15e60724abac0db6d4c586e",
+        "M-V3A-Recorrido": "c2636c60fd251e3ca45518c5cd8046f82bb3bc32bd72e4e9f684810f56b36225"
+      }
+    },
+    "V3A-Equipos": {
+      "spec": "V3A · WhatsApp · 33 · Equipos",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "Cada equipo pertenece a una bandeja. El filtro de equipo no concede acceso.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Equipos": "2c2dd3364f64d7dabff1cded8f0c3be353699694e24baafbe71dc4249b7b1ddb",
+        "M-V3A-Equipos": "129e1c79b926e0f29380b64cce58addcf356638374e49a4f8d5aa5a202a69455"
+      }
+    },
+    "V3A-Equipo": {
+      "spec": "V3A · WhatsApp · 34 · Crear o editar equipo",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "Seleccioná integrantes activos y revisá quién recibe el aviso.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Equipo": "6a9a09c0a7cc3983069c0f966022f34d5a297d5899de8e25b64f328f11a4556c",
+        "M-V3A-Equipo": "a05420c626dc7bed6a4202b1a0261ff28716e58be1e6f026524897005206303e"
+      }
+    },
+    "V3A-EliminarEquipo": {
+      "spec": "V3A · WhatsApp · 35 · Eliminar equipo",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "Comprobá las derivaciones que se quitan y las conversaciones sin equipo antes de confirmar.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-EliminarEquipo": "87ce73a6c6670805b1e20a62582f44145fd1bdd160cc591e94fcada83bc10522",
+        "M-V3A-EliminarEquipo": "4327c1392da6092968dab451dde0561eb0eabeaa7e3effaf928d3a9a64874ec9"
+      }
+    },
+    "V3A-Conservacion": {
+      "spec": "V3A · WhatsApp · 36 · Conservación y sesiones",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "Vista vigente adicional. Separá conservación de chats y vigencia de sesiones de Flow.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Conservacion": "85af01f03d19d7bb67c47a0784de866e31e700730dd2ed08ca933f9f3d00a954",
+        "M-V3A-Conservacion": "f61e902cdaab310243e5fc64457fdf3792acd3dc8085fced7874c4f07f6d6af7"
+      }
+    },
+    "V3A-Plantillas": {
+      "spec": "V3A · WhatsApp · 37 · Plantillas de organización",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "El estado de aprobación corresponde a la cuenta de Meta del número elegido.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Plantillas": "7a29ac63c69714ea5c38f79b1cb957ce0818a9524062f78ed7c5e8f65a78c713",
+        "M-V3A-Plantillas": "386cf49ec7c3e1cb7b619f1fb7bb3c4f112d7b941cbe16ccbdb16b205e93cf2a"
+      }
+    },
+    "V3A-CrearPlantilla": {
+      "spec": "V3A · WhatsApp · 38 · Crear plantilla",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "Elegí categoría e idioma. Revisá texto, ejemplos y encabezado cuando esté habilitado.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-CrearPlantilla": "0395c7195b7d68ee91e5b71364bea63eb79be1594447a9ded756f7bc94ab636d",
+        "M-V3A-CrearPlantilla": "f07bbe2dbd619c46a44e0e95a8c223215e56cee434ceff1a86124a5ace350f45"
+      }
+    },
+    "V3A-VistaPrevia": {
+      "spec": "V3A · WhatsApp · 39 · Vista previa y baja",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "Marketing debe conservar el botón de baja. Compará variables y datos de ejemplo.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-VistaPrevia": "0e24a60853e19e944eae2c65649ae300ccc8b40547ff0de4e173e9af6844f85b",
+        "M-V3A-VistaPrevia": "33ba3f84cec24c5537396d5b841eadd5cf6ed157b839a9659a00ba284552e4dd"
+      }
+    },
+    "V3A-Revision": {
+      "spec": "V3A · WhatsApp · 40 · Revisión de la plantilla",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "Diferenciá rechazo, pausa y eliminación pendiente. Corregí una copia sin perder el original.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Revision": "cf3b104d1c70928d66733ed62fd2259ee8658e1d5811eec53d1ac89e65fb897d",
+        "M-V3A-Revision": "8d63b5e7da97b97074d9b3ddfdb68bb7f9993372ccba6e79933c83e5ab732b86"
+      }
+    },
+    "V3A-Telefonos": {
+      "spec": "V3A · WhatsApp · 41 · Invitar por teléfono",
+      "ruta": "Organización / Usuarios / Cargar teléfonos",
+      "control": "Elegí empresa y roles cuando corresponda. Pegar o subir teléfonos no envía invitaciones.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Telefonos": "8005be4b0e91e1467d696f62def02a9f55e920d002396715ed98cc73a57d3a29",
+        "M-V3A-Telefonos": "5ce817853ffdc2f29cd73d2a297924c6c409e5bd4bdb5df96d5f6bd036b3a088"
+      }
+    },
+    "V3A-Invitaciones": {
+      "spec": "V3A · WhatsApp · 42 · Revisión de invitaciones",
+      "ruta": "Organización / Usuarios / Cargar teléfonos",
+      "control": "Revisá quién puede recibir la invitación y acreditá consentimiento antes de confirmar.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Invitaciones": "fafd9bc70f08f55b1071a23c9781509eb0544898db661294d9898c832ec5b859",
+        "M-V3A-Invitaciones": "197e1fb53cc36352d493df528d0bd7611f8b3dadbb9a698160ea0dccc04cc3a7"
+      }
+    },
+    "V3A-Mensajes": {
+      "spec": "V3A · WhatsApp · 43 · Mensajes personales",
+      "ruta": "Personal / Mensajes",
+      "control": "Solo conversaciones vinculadas a la cuenta personal. No se muestran notas internas.",
+      "limite": "Lucía Fernández · Personal · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Mensajes": "5b9901df05f4a242dad72fb0928ad386c73418c1c6add171c4f13aef3712cc26",
+        "M-V3A-Mensajes": "8fee8f4f31e546dd27ac7fca4f5079d62ede77d58aca9c47ec92087014cd0b34"
+      }
+    },
+    "V3A-Mensaje": {
+      "spec": "V3A · WhatsApp · 44 · Conversación personal",
+      "ruta": "Personal / Mensajes",
+      "control": "Historial personal de lectura. Al desvincular se eliminan las copias del espacio personal.",
+      "limite": "Lucía Fernández · Personal · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Mensaje": "e3d3e8d295e22a39540211805c2de0ad64e1830fad58b5e2d740dca723cc552b",
+        "M-V3A-Mensaje": "2c2bbf441c926087d4f918a3b52939efbdf9340c01ebd8e009a646e19fc33c3d"
+      }
+    },
+    "V3A-Reactivar": {
+      "spec": "V3A · WhatsApp · 45 · Reactivar WhatsApp",
+      "ruta": "Organización / Módulos",
+      "control": "Decisión 323. Distinguir el derecho del módulo del permiso de atender. No se generan respuestas automáticas.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Reactivar": "c6bc87f525928dd5ec92c17eb7b9f64006b019cd389c7776132eef41ff5895cf",
+        "M-V3A-Reactivar": "7c948d7bf18da7dd56ce7eedb8f8423c62620646ca9196906820460c7920bdbd"
+      }
+    },
+    "V3A-Pendientes": {
+      "spec": "V3A · WhatsApp · 46 · Entradas pendientes",
+      "ruta": "Organización / WhatsApp / Entradas pendientes",
+      "control": "Solo se presentan mensajes vigentes en la bandeja autorizada. El Flow y el eco siguen otro tratamiento.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Pendientes": "dfb85e1de7f62182fdbe5dd7336d91fdbb699fca1326bd50cd5f952e19097534",
+        "M-V3A-Pendientes": "5ae287786fea3c7aa482ba8d11aed059b40ccd3c9b47c18456db9df361355f6a"
+      }
+    },
+    "V3A-ResponderPendiente": {
+      "spec": "V3A · WhatsApp · 47 · Responder un pendiente",
+      "ruta": "Organización / WhatsApp / Entradas pendientes",
+      "control": "Verificá equipo, versión, vigencia, baja y ventana al decidir. Recuperá el resultado incierto.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-ResponderPendiente": "c474bb2cea889dc6e0492312ca6c2f7e21aa12763fa52046d42dd38a8a46e4c0",
+        "M-V3A-ResponderPendiente": "c6a0c258c2390df287aac9510e26fb0e4b38241b70c65c92cccf0d25ea9b1c95"
+      }
+    },
+    "V3A-Descartar": {
+      "spec": "V3A · WhatsApp · 48 · Descartar un pendiente",
+      "ruta": "Organización / WhatsApp / Entradas pendientes",
+      "control": "Registrar motivo y responsable. Dos operadores no pueden resolver dos veces la misma entrada.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Descartar": "811f627fbf47af5ca07e40e250ef6639b69af0e85e886d958a8cddfbd8a360eb",
+        "M-V3A-Descartar": "6790c46552046e742e1a0e9a9afe1f8d09755b99277ef2726d33341e97691936"
+      }
+    },
+    "V3A-Propuesta": {
+      "spec": "V3A · WhatsApp · 49 · Propuesta del Asistente",
+      "ruta": "Organización / Asistente / Usuarios",
+      "control": "Ejemplo condicionado a calificación. El chat prepara una propuesta y el usuario revisa en el área de origen.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Propuesta": "e60a680a1f0b125b0445573ea601cc678a21505476742cc72fe1370c50a5a13b",
+        "M-V3A-Propuesta": "115ab279ebcd984781d5b00acc00f267de500f7ab4578f49af8d19036b1e6da9"
+      }
+    },
+    "V3A-Invitar": {
+      "spec": "V3A · WhatsApp · 50 · Invitación propuesta",
+      "ruta": "Organización / Asistente / Usuarios",
+      "control": "Comprobá el destinatario, los roles delegables de Organización y los de Empresa antes de invitar.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Invitar": "d251a1fa373b45b3dfe8e9c0f3b98cf4a159bc565232e3b1ff263aa1ee656b02",
+        "M-V3A-Invitar": "9fd589d5c683e95b6b6409bf457ab76ff572c63650f04a802b11a6206e958f1a"
+      }
+    },
+    "V3A-Miembro": {
+      "spec": "V3A · WhatsApp · 51 · Cambio de roles",
+      "ruta": "Organización / Asistente / Usuarios",
+      "control": "Contrastá las asignaciones actuales con el cambio solicitado. Revalidá versión y permisos.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Miembro": "d9a9a6b85929c012511665af38cdfffaaf3f379438f1f16dbebd73b9d13bd21a",
+        "M-V3A-Miembro": "fe42d81d3ecf1607c2cf60b67180dd46082521125057cceefd4a13fe29a5f877"
+      }
+    },
+    "V3A-Quitar": {
+      "spec": "V3A · WhatsApp · 52 · Quitar de la organización",
+      "ruta": "Organización / Asistente / Usuarios",
+      "control": "Explicitar el alcance. Quitar de la organización conserva la cuenta personal.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Quitar": "f709dff58befe9d0d0c38bad682d80dec766d018d3c6900f09bd1a9cdc6cdf11",
+        "M-V3A-Quitar": "774699f9b314126ab26658fe77911473c665ea89bff6fc8595ee04c2ce7132ca"
+      }
+    },
+    "V3A-CrearRol": {
+      "spec": "V3A · WhatsApp · 53 · Nuevo rol propuesto",
+      "ruta": "Organización / Asistente / Roles",
+      "control": "Verificá permisos incluidos, implicaciones y límites de delegación.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-CrearRol": "959f03b6ce60b8fc55accf1a4c88d3de7accfc8125dd7cf5f870c60dbd8524b2",
+        "M-V3A-CrearRol": "9713a9b569b2d6b7a90ec83d11ace07f928c3b8a3a4f597b8f004726c62ef189"
+      }
+    },
+    "V3A-Rol": {
+      "spec": "V3A · WhatsApp · 54 · Cambio de permisos",
+      "ruta": "Organización / Asistente / Roles",
+      "control": "Revisá las diferencias y el impacto antes de guardar el rol.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Rol": "02b4c2f9b5f1841461e0998f7850af68c821c3fc2539d08a007b63517916329d",
+        "M-V3A-Rol": "ab20858156cd97b54d7efef5d0c3d4129f14060449b6d56dde24e4e46e99f059"
+      }
+    },
+    "V3A-BajaRol": {
+      "spec": "V3A · WhatsApp · 55 · Dar de baja un rol",
+      "ruta": "Organización / Asistente / Roles",
+      "control": "Una asignación posterior a la propuesta puede impedir la baja. Verificá otra vez.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-BajaRol": "a302371f4cb582c0ef01ce6d431dfa643c2203070be7b8e979d32c36b9fee588",
+        "M-V3A-BajaRol": "3499adbea0951660cbc0c8a34ed1c9bae91056b0366ae42dfc9634d9dbaee5ac"
+      }
+    },
+    "V3A-Reporte": {
+      "spec": "V3A · WhatsApp · 56 · Reporte del Asistente",
+      "ruta": "Organización / Asistente / Reporte",
+      "control": "Vista previa y exportación autorizada en Excel o CSV. Incluye una comparación específica a 320 px.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
+      "revisiones": {
+        "V3A-Reporte": "aef52b94aa408dc09a79de078f981620a4384ea047ebee91ce0b7235fc498679",
+        "M-V3A-Reporte": "ca6435ce6fc27c738b26b2a3784f56441fe7db8568cbdff2198aea22c0f3f975"
+      }
+    }
   }
 }

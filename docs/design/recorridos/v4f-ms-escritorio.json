@@ -1,0 +1,1976 @@
+{
+  "id": "v4f-ms-escritorio",
+  "titulo": "V4F · Estados de MS · Escritorio",
+  "orden": 902,
+  "resumen": "164 situaciones independientes. Revisá el actor antes de pasar a la siguiente. Las muestras no ejecutan operaciones reales.",
+  "pasos": [
+    {
+      "tablero": "MS-Modulos",
+      "tweaks": {
+        "estado": "Apagado: ya lo probó"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Apagado: ya lo probó",
+      "texto": "Compará «Apagado: ya lo probó» con «Apagado». Revisá el acceso, la acción disponible y la salida en Módulos.",
+      "resultado": "Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-Modulos",
+      "tweaks": {
+        "estado": "En prueba"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · En prueba",
+      "texto": "Compará «En prueba» con «Apagado». Revisá el acceso, la acción disponible y la salida en Módulos.",
+      "resultado": "Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-Modulos",
+      "tweaks": {
+        "estado": "Pedido enviado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Pedido enviado",
+      "texto": "Compará «Pedido enviado» con «Apagado». Revisá el acceso, la acción disponible y la salida en Módulos.",
+      "resultado": "Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-Modulos",
+      "tweaks": {
+        "estado": "Pedido rechazado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Pedido rechazado",
+      "texto": "Compará «Pedido rechazado» con «Apagado». Revisá el acceso, la acción disponible y la salida en Módulos.",
+      "resultado": "Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-Modulos",
+      "tweaks": {
+        "estado": "Prendido por Plataforma"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Prendido por Plataforma",
+      "texto": "Compará «Prendido por Plataforma» con «Apagado». Revisá el acceso, la acción disponible y la salida en Módulos.",
+      "resultado": "Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-Modulos",
+      "tweaks": {
+        "estado": "Suscripto"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Suscripto",
+      "texto": "Compará «Suscripto» con «Apagado». Revisá el acceso, la acción disponible y la salida en Módulos.",
+      "resultado": "Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-Modulos",
+      "tweaks": {
+        "estado": "Cobro rechazado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Cobro rechazado",
+      "texto": "Compará «Cobro rechazado» con «Apagado». Revisá el acceso, la acción disponible y la salida en Módulos.",
+      "resultado": "Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-Modulos",
+      "tweaks": {
+        "estado": "Baja pedida"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Baja pedida",
+      "texto": "Compará «Baja pedida» con «Apagado». Revisá el acceso, la acción disponible y la salida en Módulos.",
+      "resultado": "Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-Modulos",
+      "tweaks": {
+        "estado": "Suspendido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Suspendido",
+      "texto": "Compará «Suspendido» con «Apagado». Revisá el acceso, la acción disponible y la salida en Módulos.",
+      "resultado": "Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-Modulos",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Cargando",
+      "texto": "Compará «Cargando» con «Apagado». Revisá el acceso, la acción disponible y la salida en Módulos.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-Modulos",
+      "tweaks": {
+        "estado": "Vacía"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Vacía",
+      "texto": "Compará «Vacía» con «Apagado». Revisá el acceso, la acción disponible y la salida en Módulos.",
+      "resultado": "Distinguir la falta de registros del filtro que no encuentra resultados.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-Modulos",
+      "tweaks": {
+        "estado": "Error"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Error",
+      "texto": "Compará «Error» con «Apagado». Revisá el acceso, la acción disponible y la salida en Módulos.",
+      "resultado": "Una falla no confirma la operación. Diferenciar consultar el estado de volver a pedir el cambio.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-Modulos",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Apagado». Revisá el acceso, la acción disponible y la salida en Módulos.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-Modulos",
+      "tweaks": {
+        "estado": "Acciones de Formularios"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Acciones de Formularios",
+      "texto": "Compará «Acciones de Formularios» con «Apagado». Revisá el acceso, la acción disponible y la salida en Módulos.",
+      "resultado": "Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir disponibilidad, origen del acceso, vigencia y opciones habilitadas para esa organización.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-Suscribir",
+      "tweaks": {
+        "estado": "Sin aceptar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Suscribirme · Sin aceptar",
+      "texto": "Compará «Sin aceptar» con «En prueba: el primer cobro al terminarla». Revisá el acceso, la acción disponible y la salida en Suscribirme.",
+      "resultado": "Comparar el precio vigente con la aceptación. Solo una confirmación efectiva permite mostrar la suscripción activa.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comparar el precio vigente con la aceptación. Solo una confirmación efectiva permite mostrar la suscripción activa.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "MS-Suscribir",
+      "tweaks": {
+        "estado": "Listo para suscribirse"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Suscribirme · Listo para suscribirse",
+      "texto": "Compará «Listo para suscribirse» con «En prueba: el primer cobro al terminarla». Revisá el acceso, la acción disponible y la salida en Suscribirme.",
+      "resultado": "Comparar el precio vigente con la aceptación. Solo una confirmación efectiva permite mostrar la suscripción activa.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comparar el precio vigente con la aceptación. Solo una confirmación efectiva permite mostrar la suscripción activa.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "MS-Suscribir",
+      "tweaks": {
+        "estado": "Suscribiendo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Suscribirme · Suscribiendo",
+      "texto": "Compará «Suscribiendo» con «En prueba: el primer cobro al terminarla». Revisá el acceso, la acción disponible y la salida en Suscribirme.",
+      "resultado": "Mantener la espera identificada. No volver a enviar la solicitud ni anticipar el resultado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comparar el precio vigente con la aceptación. Solo una confirmación efectiva permite mostrar la suscripción activa.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "MS-Suscribir",
+      "tweaks": {
+        "estado": "Estamos confirmando el pago"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Suscribirme · Estamos confirmando el pago",
+      "texto": "Compará «Estamos confirmando el pago» con «En prueba: el primer cobro al terminarla». Revisá el acceso, la acción disponible y la salida en Suscribirme.",
+      "resultado": "Mantener la espera identificada. No volver a enviar la solicitud ni anticipar el resultado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comparar el precio vigente con la aceptación. Solo una confirmación efectiva permite mostrar la suscripción activa.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "MS-Suscribir",
+      "tweaks": {
+        "estado": "Tarjeta rechazada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Suscribirme · Tarjeta rechazada",
+      "texto": "Compará «Tarjeta rechazada» con «En prueba: el primer cobro al terminarla». Revisá el acceso, la acción disponible y la salida en Suscribirme.",
+      "resultado": "Comparar el precio vigente con la aceptación. Solo una confirmación efectiva permite mostrar la suscripción activa.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comparar el precio vigente con la aceptación. Solo una confirmación efectiva permite mostrar la suscripción activa.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "MS-Suscribir",
+      "tweaks": {
+        "estado": "El precio cambió"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Suscribirme · El precio cambió",
+      "texto": "Compará «El precio cambió» con «En prueba: el primer cobro al terminarla». Revisá el acceso, la acción disponible y la salida en Suscribirme.",
+      "resultado": "Revisar la versión actual y volver a confirmar. Descartar la aceptación anterior.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comparar el precio vigente con la aceptación. Solo una confirmación efectiva permite mostrar la suscripción activa.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "MS-Suscribir",
+      "tweaks": {
+        "estado": "Mercado Pago no disponible"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Suscribirme · Mercado Pago no disponible",
+      "texto": "Compará «Mercado Pago no disponible» con «En prueba: el primer cobro al terminarla». Revisá el acceso, la acción disponible y la salida en Suscribirme.",
+      "resultado": "Comparar el precio vigente con la aceptación. Solo una confirmación efectiva permite mostrar la suscripción activa.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comparar el precio vigente con la aceptación. Solo una confirmación efectiva permite mostrar la suscripción activa.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "MS-Suscribir",
+      "tweaks": {
+        "estado": "Sin topes en el plan"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Suscribirme · Sin topes en el plan",
+      "texto": "Compará «Sin topes en el plan» con «En prueba: el primer cobro al terminarla». Revisá el acceso, la acción disponible y la salida en Suscribirme.",
+      "resultado": "Comparar el precio vigente con la aceptación. Solo una confirmación efectiva permite mostrar la suscripción activa.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comparar el precio vigente con la aceptación. Solo una confirmación efectiva permite mostrar la suscripción activa.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "MS-Suscribir",
+      "tweaks": {
+        "estado": "Módulo suspendido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Suscribirme · Módulo suspendido",
+      "texto": "Compará «Módulo suspendido» con «En prueba: el primer cobro al terminarla». Revisá el acceso, la acción disponible y la salida en Suscribirme.",
+      "resultado": "Separar los bloqueos del módulo y de la organización. Conservar las consultas autorizadas sobre compromisos anteriores.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comparar el precio vigente con la aceptación. Solo una confirmación efectiva permite mostrar la suscripción activa.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "MS-Suscribir",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Suscribirme · Cargando",
+      "texto": "Compará «Cargando» con «En prueba: el primer cobro al terminarla». Revisá el acceso, la acción disponible y la salida en Suscribirme.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comparar el precio vigente con la aceptación. Solo una confirmación efectiva permite mostrar la suscripción activa.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "MS-Suscribir",
+      "tweaks": {
+        "estado": "Error"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Suscribirme · Error",
+      "texto": "Compará «Error» con «En prueba: el primer cobro al terminarla». Revisá el acceso, la acción disponible y la salida en Suscribirme.",
+      "resultado": "Una falla no confirma la operación. Diferenciar consultar el estado de volver a pedir el cambio.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comparar el precio vigente con la aceptación. Solo una confirmación efectiva permite mostrar la suscripción activa.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "MS-Suscribir",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Suscribirme · Sin permiso",
+      "texto": "Compará «Sin permiso» con «En prueba: el primer cobro al terminarla». Revisá el acceso, la acción disponible y la salida en Suscribirme.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comparar el precio vigente con la aceptación. Solo una confirmación efectiva permite mostrar la suscripción activa.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "MS-Pedir",
+      "tweaks": {
+        "estado": "Pedir"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedir un módulo · Pedir",
+      "texto": "Compará «Pedir» con «Propuesta del asistente». Revisá el acceso, la acción disponible y la salida en Pedir un módulo.",
+      "resultado": "Conservar la organización solicitante y el estado del pedido. Una propuesta del Asistente no reemplaza la confirmación humana.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Conservar la organización solicitante y el estado del pedido. Una propuesta del Asistente no reemplaza la confirmación humana.",
+      "ruta": "/org/modulos · Pedir"
+    },
+    {
+      "tablero": "MS-Pedir",
+      "tweaks": {
+        "estado": "Pidiendo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedir un módulo · Pidiendo",
+      "texto": "Compará «Pidiendo» con «Propuesta del asistente». Revisá el acceso, la acción disponible y la salida en Pedir un módulo.",
+      "resultado": "Mantener la espera identificada. No volver a enviar la solicitud ni anticipar el resultado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Conservar la organización solicitante y el estado del pedido. Una propuesta del Asistente no reemplaza la confirmación humana.",
+      "ruta": "/org/modulos · Pedir"
+    },
+    {
+      "tablero": "MS-Pedir",
+      "tweaks": {
+        "estado": "Otra persona ya lo pidió"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedir un módulo · Otra persona ya lo pidió",
+      "texto": "Compará «Otra persona ya lo pidió» con «Propuesta del asistente». Revisá el acceso, la acción disponible y la salida en Pedir un módulo.",
+      "resultado": "Conservar la organización solicitante y el estado del pedido. Una propuesta del Asistente no reemplaza la confirmación humana.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Conservar la organización solicitante y el estado del pedido. Una propuesta del Asistente no reemplaza la confirmación humana.",
+      "ruta": "/org/modulos · Pedir"
+    },
+    {
+      "tablero": "MS-Pedir",
+      "tweaks": {
+        "estado": "No se pudo pedir"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedir un módulo · No se pudo pedir",
+      "texto": "Compará «No se pudo pedir» con «Propuesta del asistente». Revisá el acceso, la acción disponible y la salida en Pedir un módulo.",
+      "resultado": "Una falla no confirma la operación. Diferenciar consultar el estado de volver a pedir el cambio.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Conservar la organización solicitante y el estado del pedido. Una propuesta del Asistente no reemplaza la confirmación humana.",
+      "ruta": "/org/modulos · Pedir"
+    },
+    {
+      "tablero": "MS-Pedir",
+      "tweaks": {
+        "estado": "Pedir un módulo suspendido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedir un módulo · Pedir un módulo suspendido",
+      "texto": "Compará «Pedir un módulo suspendido» con «Propuesta del asistente». Revisá el acceso, la acción disponible y la salida en Pedir un módulo.",
+      "resultado": "Separar los bloqueos del módulo y de la organización. Conservar las consultas autorizadas sobre compromisos anteriores.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Conservar la organización solicitante y el estado del pedido. Una propuesta del Asistente no reemplaza la confirmación humana.",
+      "ruta": "/org/modulos · Pedir"
+    },
+    {
+      "tablero": "MS-Pedir",
+      "tweaks": {
+        "estado": "Cancelar el pedido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedir un módulo · Cancelar el pedido",
+      "texto": "Compará «Cancelar el pedido» con «Propuesta del asistente». Revisá el acceso, la acción disponible y la salida en Pedir un módulo.",
+      "resultado": "Conservar la organización solicitante y el estado del pedido. Una propuesta del Asistente no reemplaza la confirmación humana.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Conservar la organización solicitante y el estado del pedido. Una propuesta del Asistente no reemplaza la confirmación humana.",
+      "ruta": "/org/modulos · Pedir"
+    },
+    {
+      "tablero": "MS-Pedir",
+      "tweaks": {
+        "estado": "Propuesta: el módulo, abierto"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedir un módulo · Propuesta: el módulo, abierto",
+      "texto": "Compará «Propuesta: el módulo, abierto» con «Propuesta del asistente». Revisá el acceso, la acción disponible y la salida en Pedir un módulo.",
+      "resultado": "Conservar la organización solicitante y el estado del pedido. Una propuesta del Asistente no reemplaza la confirmación humana.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Conservar la organización solicitante y el estado del pedido. Una propuesta del Asistente no reemplaza la confirmación humana.",
+      "ruta": "/org/modulos · Pedir"
+    },
+    {
+      "tablero": "MS-Pedir",
+      "tweaks": {
+        "estado": "Propuesta: cargando los módulos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedir un módulo · Propuesta: cargando los módulos",
+      "texto": "Compará «Propuesta: cargando los módulos» con «Propuesta del asistente». Revisá el acceso, la acción disponible y la salida en Pedir un módulo.",
+      "resultado": "Mantener la espera identificada. No volver a enviar la solicitud ni anticipar el resultado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Conservar la organización solicitante y el estado del pedido. Una propuesta del Asistente no reemplaza la confirmación humana.",
+      "ruta": "/org/modulos · Pedir"
+    },
+    {
+      "tablero": "MS-Pedir",
+      "tweaks": {
+        "estado": "Propuesta: ningún módulo para pedir"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedir un módulo · Propuesta: ningún módulo para pedir",
+      "texto": "Compará «Propuesta: ningún módulo para pedir» con «Propuesta del asistente». Revisá el acceso, la acción disponible y la salida en Pedir un módulo.",
+      "resultado": "Distinguir la falta de registros del filtro que no encuentra resultados.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Conservar la organización solicitante y el estado del pedido. Una propuesta del Asistente no reemplaza la confirmación humana.",
+      "ruta": "/org/modulos · Pedir"
+    },
+    {
+      "tablero": "MS-Pedir",
+      "tweaks": {
+        "estado": "Propuesta: pidiendo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedir un módulo · Propuesta: pidiendo",
+      "texto": "Compará «Propuesta: pidiendo» con «Propuesta del asistente». Revisá el acceso, la acción disponible y la salida en Pedir un módulo.",
+      "resultado": "Mantener la espera identificada. No volver a enviar la solicitud ni anticipar el resultado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Conservar la organización solicitante y el estado del pedido. Una propuesta del Asistente no reemplaza la confirmación humana.",
+      "ruta": "/org/modulos · Pedir"
+    },
+    {
+      "tablero": "MS-Pedir",
+      "tweaks": {
+        "estado": "Propuesta: ya se guardó"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedir un módulo · Propuesta: ya se guardó",
+      "texto": "Compará «Propuesta: ya se guardó» con «Propuesta del asistente». Revisá el acceso, la acción disponible y la salida en Pedir un módulo.",
+      "resultado": "Conservar la organización solicitante y el estado del pedido. Una propuesta del Asistente no reemplaza la confirmación humana.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Conservar la organización solicitante y el estado del pedido. Una propuesta del Asistente no reemplaza la confirmación humana.",
+      "ruta": "/org/modulos · Pedir"
+    },
+    {
+      "tablero": "MS-Pedir",
+      "tweaks": {
+        "estado": "Propuesta: sin el permiso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedir un módulo · Propuesta: sin el permiso",
+      "texto": "Compará «Propuesta: sin el permiso» con «Propuesta del asistente». Revisá el acceso, la acción disponible y la salida en Pedir un módulo.",
+      "resultado": "No ofrecer escrituras sin la autorización efectiva.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Conservar la organización solicitante y el estado del pedido. Una propuesta del Asistente no reemplaza la confirmación humana.",
+      "ruta": "/org/modulos · Pedir"
+    },
+    {
+      "tablero": "MS-Pedir",
+      "tweaks": {
+        "estado": "Pedido enviado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedir un módulo · Pedido enviado",
+      "texto": "Compará «Pedido enviado» con «Propuesta del asistente». Revisá el acceso, la acción disponible y la salida en Pedir un módulo.",
+      "resultado": "Conservar la organización solicitante y el estado del pedido. Una propuesta del Asistente no reemplaza la confirmación humana.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Conservar la organización solicitante y el estado del pedido. Una propuesta del Asistente no reemplaza la confirmación humana.",
+      "ruta": "/org/modulos · Pedir"
+    },
+    {
+      "tablero": "MS-Pedir",
+      "tweaks": {
+        "estado": "Pedido rechazado: el motivo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedir un módulo · Pedido rechazado: el motivo",
+      "texto": "Compará «Pedido rechazado: el motivo» con «Propuesta del asistente». Revisá el acceso, la acción disponible y la salida en Pedir un módulo.",
+      "resultado": "Conservar la organización solicitante y el estado del pedido. Una propuesta del Asistente no reemplaza la confirmación humana.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Conservar la organización solicitante y el estado del pedido. Una propuesta del Asistente no reemplaza la confirmación humana.",
+      "ruta": "/org/modulos · Pedir"
+    },
+    {
+      "tablero": "MS-Confirmar",
+      "tweaks": {
+        "estado": "Probando"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Prueba y baja · Probando",
+      "texto": "Compará «Probando» con «Probar gratis». Revisá el acceso, la acción disponible y la salida en Prueba y baja.",
+      "resultado": "Mantener la espera identificada. No volver a enviar la solicitud ni anticipar el resultado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Verificar qué se modifica, cuándo se hace efectivo y qué se conserva. Evitar una segunda solicitud mientras se procesa la primera.",
+      "ruta": "/org/modulos · Confirmar"
+    },
+    {
+      "tablero": "MS-Confirmar",
+      "tweaks": {
+        "estado": "Prueba empezada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Prueba y baja · Prueba empezada",
+      "texto": "Compará «Prueba empezada» con «Probar gratis». Revisá el acceso, la acción disponible y la salida en Prueba y baja.",
+      "resultado": "Verificar qué se modifica, cuándo se hace efectivo y qué se conserva. Evitar una segunda solicitud mientras se procesa la primera.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Verificar qué se modifica, cuándo se hace efectivo y qué se conserva. Evitar una segunda solicitud mientras se procesa la primera.",
+      "ruta": "/org/modulos · Confirmar"
+    },
+    {
+      "tablero": "MS-Confirmar",
+      "tweaks": {
+        "estado": "Probar: ya la usó"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Prueba y baja · Probar: ya la usó",
+      "texto": "Compará «Probar: ya la usó» con «Probar gratis». Revisá el acceso, la acción disponible y la salida en Prueba y baja.",
+      "resultado": "Verificar qué se modifica, cuándo se hace efectivo y qué se conserva. Evitar una segunda solicitud mientras se procesa la primera.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Verificar qué se modifica, cuándo se hace efectivo y qué se conserva. Evitar una segunda solicitud mientras se procesa la primera.",
+      "ruta": "/org/modulos · Confirmar"
+    },
+    {
+      "tablero": "MS-Confirmar",
+      "tweaks": {
+        "estado": "Dar de baja"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Prueba y baja · Dar de baja",
+      "texto": "Compará «Dar de baja» con «Probar gratis». Revisá el acceso, la acción disponible y la salida en Prueba y baja.",
+      "resultado": "Verificar qué se modifica, cuándo se hace efectivo y qué se conserva. Evitar una segunda solicitud mientras se procesa la primera.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Verificar qué se modifica, cuándo se hace efectivo y qué se conserva. Evitar una segunda solicitud mientras se procesa la primera.",
+      "ruta": "/org/modulos · Confirmar"
+    },
+    {
+      "tablero": "MS-Confirmar",
+      "tweaks": {
+        "estado": "Dar de baja: cargando"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Prueba y baja · Dar de baja: cargando",
+      "texto": "Compará «Dar de baja: cargando» con «Probar gratis». Revisá el acceso, la acción disponible y la salida en Prueba y baja.",
+      "resultado": "Mantener la espera identificada. No volver a enviar la solicitud ni anticipar el resultado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Verificar qué se modifica, cuándo se hace efectivo y qué se conserva. Evitar una segunda solicitud mientras se procesa la primera.",
+      "ruta": "/org/modulos · Confirmar"
+    },
+    {
+      "tablero": "MS-Confirmar",
+      "tweaks": {
+        "estado": "Dar de baja: error al cargar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Prueba y baja · Dar de baja: error al cargar",
+      "texto": "Compará «Dar de baja: error al cargar» con «Probar gratis». Revisá el acceso, la acción disponible y la salida en Prueba y baja.",
+      "resultado": "Una falla no confirma la operación. Diferenciar consultar el estado de volver a pedir el cambio.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Verificar qué se modifica, cuándo se hace efectivo y qué se conserva. Evitar una segunda solicitud mientras se procesa la primera.",
+      "ruta": "/org/modulos · Confirmar"
+    },
+    {
+      "tablero": "MS-Confirmar",
+      "tweaks": {
+        "estado": "Dando de baja"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Prueba y baja · Dando de baja",
+      "texto": "Compará «Dando de baja» con «Probar gratis». Revisá el acceso, la acción disponible y la salida en Prueba y baja.",
+      "resultado": "Mantener la espera identificada. No volver a enviar la solicitud ni anticipar el resultado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Verificar qué se modifica, cuándo se hace efectivo y qué se conserva. Evitar una segunda solicitud mientras se procesa la primera.",
+      "ruta": "/org/modulos · Confirmar"
+    },
+    {
+      "tablero": "MS-Confirmar",
+      "tweaks": {
+        "estado": "Dar de baja: no se pudo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Prueba y baja · Dar de baja: no se pudo",
+      "texto": "Compará «Dar de baja: no se pudo» con «Probar gratis». Revisá el acceso, la acción disponible y la salida en Prueba y baja.",
+      "resultado": "Una falla no confirma la operación. Diferenciar consultar el estado de volver a pedir el cambio.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Verificar qué se modifica, cuándo se hace efectivo y qué se conserva. Evitar una segunda solicitud mientras se procesa la primera.",
+      "ruta": "/org/modulos · Confirmar"
+    },
+    {
+      "tablero": "MS-Confirmar",
+      "tweaks": {
+        "estado": "Baja pedida"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Prueba y baja · Baja pedida",
+      "texto": "Compará «Baja pedida» con «Probar gratis». Revisá el acceso, la acción disponible y la salida en Prueba y baja.",
+      "resultado": "Verificar qué se modifica, cuándo se hace efectivo y qué se conserva. Evitar una segunda solicitud mientras se procesa la primera.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Verificar qué se modifica, cuándo se hace efectivo y qué se conserva. Evitar una segunda solicitud mientras se procesa la primera.",
+      "ruta": "/org/modulos · Confirmar"
+    },
+    {
+      "tablero": "MS-Confirmar",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Prueba y baja · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Probar gratis». Revisá el acceso, la acción disponible y la salida en Prueba y baja.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Verificar qué se modifica, cuándo se hace efectivo y qué se conserva. Evitar una segunda solicitud mientras se procesa la primera.",
+      "ruta": "/org/modulos · Confirmar"
+    },
+    {
+      "tablero": "MS-Exportar",
+      "tweaks": {
+        "estado": "Exportar datos, en el ⋮"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Exportar datos · Exportar datos, en el ⋮",
+      "texto": "Compará «Exportar datos, en el ⋮» con «Lista para descargar». Revisá el acceso, la acción disponible y la salida en Exportar datos.",
+      "resultado": "Solo el solicitante autorizado puede descargar el resultado. No ofrecer archivos vencidos ni convertir un error en una descarga.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Solo el solicitante autorizado puede descargar el resultado. No ofrecer archivos vencidos ni convertir un error en una descarga.",
+      "ruta": "/org/modulos · Exportar"
+    },
+    {
+      "tablero": "MS-Exportar",
+      "tweaks": {
+        "estado": "Sin exportaciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Exportar datos · Sin exportaciones",
+      "texto": "Compará «Sin exportaciones» con «Lista para descargar». Revisá el acceso, la acción disponible y la salida en Exportar datos.",
+      "resultado": "Solo el solicitante autorizado puede descargar el resultado. No ofrecer archivos vencidos ni convertir un error en una descarga.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Solo el solicitante autorizado puede descargar el resultado. No ofrecer archivos vencidos ni convertir un error en una descarga.",
+      "ruta": "/org/modulos · Exportar"
+    },
+    {
+      "tablero": "MS-Exportar",
+      "tweaks": {
+        "estado": "Con una exportación anterior"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Exportar datos · Con una exportación anterior",
+      "texto": "Compará «Con una exportación anterior» con «Lista para descargar». Revisá el acceso, la acción disponible y la salida en Exportar datos.",
+      "resultado": "Solo el solicitante autorizado puede descargar el resultado. No ofrecer archivos vencidos ni convertir un error en una descarga.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Solo el solicitante autorizado puede descargar el resultado. No ofrecer archivos vencidos ni convertir un error en una descarga.",
+      "ruta": "/org/modulos · Exportar"
+    },
+    {
+      "tablero": "MS-Exportar",
+      "tweaks": {
+        "estado": "Pidiendo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Exportar datos · Pidiendo",
+      "texto": "Compará «Pidiendo» con «Lista para descargar». Revisá el acceso, la acción disponible y la salida en Exportar datos.",
+      "resultado": "Mantener la espera identificada. No volver a enviar la solicitud ni anticipar el resultado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Solo el solicitante autorizado puede descargar el resultado. No ofrecer archivos vencidos ni convertir un error en una descarga.",
+      "ruta": "/org/modulos · Exportar"
+    },
+    {
+      "tablero": "MS-Exportar",
+      "tweaks": {
+        "estado": "Preparando"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Exportar datos · Preparando",
+      "texto": "Compará «Preparando» con «Lista para descargar». Revisá el acceso, la acción disponible y la salida en Exportar datos.",
+      "resultado": "Mantener la espera identificada. No volver a enviar la solicitud ni anticipar el resultado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Solo el solicitante autorizado puede descargar el resultado. No ofrecer archivos vencidos ni convertir un error en una descarga.",
+      "ruta": "/org/modulos · Exportar"
+    },
+    {
+      "tablero": "MS-Exportar",
+      "tweaks": {
+        "estado": "Falló"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Exportar datos · Falló",
+      "texto": "Compará «Falló» con «Lista para descargar». Revisá el acceso, la acción disponible y la salida en Exportar datos.",
+      "resultado": "Una falla no confirma la operación. Diferenciar consultar el estado de volver a pedir el cambio.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Solo el solicitante autorizado puede descargar el resultado. No ofrecer archivos vencidos ni convertir un error en una descarga.",
+      "ruta": "/org/modulos · Exportar"
+    },
+    {
+      "tablero": "MS-Exportar",
+      "tweaks": {
+        "estado": "Los datos ya se borraron"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Exportar datos · Los datos ya se borraron",
+      "texto": "Compará «Los datos ya se borraron» con «Lista para descargar». Revisá el acceso, la acción disponible y la salida en Exportar datos.",
+      "resultado": "Solo el solicitante autorizado puede descargar el resultado. No ofrecer archivos vencidos ni convertir un error en una descarga.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Solo el solicitante autorizado puede descargar el resultado. No ofrecer archivos vencidos ni convertir un error en una descarga.",
+      "ruta": "/org/modulos · Exportar"
+    },
+    {
+      "tablero": "MS-Exportar",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Exportar datos · Cargando",
+      "texto": "Compará «Cargando» con «Lista para descargar». Revisá el acceso, la acción disponible y la salida en Exportar datos.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Solo el solicitante autorizado puede descargar el resultado. No ofrecer archivos vencidos ni convertir un error en una descarga.",
+      "ruta": "/org/modulos · Exportar"
+    },
+    {
+      "tablero": "MS-Exportar",
+      "tweaks": {
+        "estado": "Error al cargar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Exportar datos · Error al cargar",
+      "texto": "Compará «Error al cargar» con «Lista para descargar». Revisá el acceso, la acción disponible y la salida en Exportar datos.",
+      "resultado": "Una falla no confirma la operación. Diferenciar consultar el estado de volver a pedir el cambio.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Solo el solicitante autorizado puede descargar el resultado. No ofrecer archivos vencidos ni convertir un error en una descarga.",
+      "ruta": "/org/modulos · Exportar"
+    },
+    {
+      "tablero": "MS-Exportar",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Exportar datos · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Lista para descargar». Revisá el acceso, la acción disponible y la salida en Exportar datos.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Solo el solicitante autorizado puede descargar el resultado. No ofrecer archivos vencidos ni convertir un error en una descarga.",
+      "ruta": "/org/modulos · Exportar"
+    },
+    {
+      "tablero": "MS-Catalogo",
+      "tweaks": {
+        "estado": "Acciones de un módulo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Catálogo · Acciones de un módulo",
+      "texto": "Compará «Acciones de un módulo» con «Catálogo». Revisá el acceso, la acción disponible y la salida en Catálogo.",
+      "resultado": "Distinguir oferta comercial y disponibilidad técnica. Retirar la oferta mantiene los compromisos previos.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir oferta comercial y disponibilidad técnica. Retirar la oferta mantiene los compromisos previos.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "MS-Catalogo",
+      "tweaks": {
+        "estado": "Cambiar lo que se ofrece"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Catálogo · Cambiar lo que se ofrece",
+      "texto": "Compará «Cambiar lo que se ofrece» con «Catálogo». Revisá el acceso, la acción disponible y la salida en Catálogo.",
+      "resultado": "Distinguir oferta comercial y disponibilidad técnica. Retirar la oferta mantiene los compromisos previos.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir oferta comercial y disponibilidad técnica. Retirar la oferta mantiene los compromisos previos.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "MS-Catalogo",
+      "tweaks": {
+        "estado": "Cambiar lo que se ofrece: sin motivo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Catálogo · Cambiar lo que se ofrece: sin motivo",
+      "texto": "Compará «Cambiar lo que se ofrece: sin motivo» con «Catálogo». Revisá el acceso, la acción disponible y la salida en Catálogo.",
+      "resultado": "Requiere un motivo antes de guardar. El error debe corresponder a la decisión actual.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir oferta comercial y disponibilidad técnica. Retirar la oferta mantiene los compromisos previos.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "MS-Catalogo",
+      "tweaks": {
+        "estado": "Cambiar lo que se ofrece: confirmá que sos vos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Catálogo · Cambiar lo que se ofrece: confirmá que sos vos",
+      "texto": "Compará «Cambiar lo que se ofrece: confirmá que sos vos» con «Catálogo». Revisá el acceso, la acción disponible y la salida en Catálogo.",
+      "resultado": "La confirmación de identidad pertenece al operador actual. Cancelar no ejecuta el cambio.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir oferta comercial y disponibilidad técnica. Retirar la oferta mantiene los compromisos previos.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "MS-Catalogo",
+      "tweaks": {
+        "estado": "Cambiado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Catálogo · Cambiado",
+      "texto": "Compará «Cambiado» con «Catálogo». Revisá el acceso, la acción disponible y la salida en Catálogo.",
+      "resultado": "Distinguir oferta comercial y disponibilidad técnica. Retirar la oferta mantiene los compromisos previos.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir oferta comercial y disponibilidad técnica. Retirar la oferta mantiene los compromisos previos.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "MS-Catalogo",
+      "tweaks": {
+        "estado": "Un módulo que no se ofrece"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Catálogo · Un módulo que no se ofrece",
+      "texto": "Compará «Un módulo que no se ofrece» con «Catálogo». Revisá el acceso, la acción disponible y la salida en Catálogo.",
+      "resultado": "Distinguir oferta comercial y disponibilidad técnica. Retirar la oferta mantiene los compromisos previos.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir oferta comercial y disponibilidad técnica. Retirar la oferta mantiene los compromisos previos.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "MS-Catalogo",
+      "tweaks": {
+        "estado": "Mercado Pago sin conectar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Catálogo · Mercado Pago sin conectar",
+      "texto": "Compará «Mercado Pago sin conectar» con «Catálogo». Revisá el acceso, la acción disponible y la salida en Catálogo.",
+      "resultado": "Distinguir oferta comercial y disponibilidad técnica. Retirar la oferta mantiene los compromisos previos.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir oferta comercial y disponibilidad técnica. Retirar la oferta mantiene los compromisos previos.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "MS-Catalogo",
+      "tweaks": {
+        "estado": "Solo lectura"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Catálogo · Solo lectura",
+      "texto": "Compará «Solo lectura» con «Catálogo». Revisá el acceso, la acción disponible y la salida en Catálogo.",
+      "resultado": "No ofrecer escrituras sin la autorización efectiva.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir oferta comercial y disponibilidad técnica. Retirar la oferta mantiene los compromisos previos.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "MS-Catalogo",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Catálogo · Cargando",
+      "texto": "Compará «Cargando» con «Catálogo». Revisá el acceso, la acción disponible y la salida en Catálogo.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir oferta comercial y disponibilidad técnica. Retirar la oferta mantiene los compromisos previos.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "MS-Catalogo",
+      "tweaks": {
+        "estado": "Vacío"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Catálogo · Vacío",
+      "texto": "Compará «Vacío» con «Catálogo». Revisá el acceso, la acción disponible y la salida en Catálogo.",
+      "resultado": "Distinguir la falta de registros del filtro que no encuentra resultados.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir oferta comercial y disponibilidad técnica. Retirar la oferta mantiene los compromisos previos.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "MS-Catalogo",
+      "tweaks": {
+        "estado": "Error"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Catálogo · Error",
+      "texto": "Compará «Error» con «Catálogo». Revisá el acceso, la acción disponible y la salida en Catálogo.",
+      "resultado": "Una falla no confirma la operación. Diferenciar consultar el estado de volver a pedir el cambio.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir oferta comercial y disponibilidad técnica. Retirar la oferta mantiene los compromisos previos.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "MS-Catalogo",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Catálogo · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Catálogo». Revisá el acceso, la acción disponible y la salida en Catálogo.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir oferta comercial y disponibilidad técnica. Retirar la oferta mantiene los compromisos previos.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "MS-Catalogo",
+      "tweaks": {
+        "estado": "Otra versión de la oferta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Catálogo · Otra versión de la oferta",
+      "texto": "Compará «Otra versión de la oferta» con «Catálogo». Revisá el acceso, la acción disponible y la salida en Catálogo.",
+      "resultado": "Revisar la versión actual y volver a confirmar. Descartar la aceptación anterior.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir oferta comercial y disponibilidad técnica. Retirar la oferta mantiene los compromisos previos.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "MS-Catalogo",
+      "tweaks": {
+        "estado": "Espera por cuota"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Catálogo · Espera por cuota",
+      "texto": "Compará «Espera por cuota» con «Catálogo». Revisá el acceso, la acción disponible y la salida en Catálogo.",
+      "resultado": "No adelantar el reintento ni perder el contexto permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Distinguir oferta comercial y disponibilidad técnica. Retirar la oferta mantiene los compromisos previos.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "MS-Ficha",
+      "tweaks": {
+        "estado": "Acciones de un precio"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ficha del módulo · Acciones de un precio",
+      "texto": "Compará «Acciones de un precio» con «Ficha». Revisá el acceso, la acción disponible y la salida en Ficha del módulo.",
+      "resultado": "Mantener separados el valor actual y los cambios programados. Verificar la moneda y la fecha efectiva antes de editar.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Mantener separados el valor actual y los cambios programados. Verificar la moneda y la fecha efectiva antes de editar.",
+      "ruta": "/plataforma/modulos · Ficha"
+    },
+    {
+      "tablero": "MS-Ficha",
+      "tweaks": {
+        "estado": "Detalle de un precio"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ficha del módulo · Detalle de un precio",
+      "texto": "Compará «Detalle de un precio» con «Ficha». Revisá el acceso, la acción disponible y la salida en Ficha del módulo.",
+      "resultado": "Mantener separados el valor actual y los cambios programados. Verificar la moneda y la fecha efectiva antes de editar.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Mantener separados el valor actual y los cambios programados. Verificar la moneda y la fecha efectiva antes de editar.",
+      "ruta": "/plataforma/modulos · Ficha"
+    },
+    {
+      "tablero": "MS-Ficha",
+      "tweaks": {
+        "estado": "Cambiar lo que se ofrece"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ficha del módulo · Cambiar lo que se ofrece",
+      "texto": "Compará «Cambiar lo que se ofrece» con «Ficha». Revisá el acceso, la acción disponible y la salida en Ficha del módulo.",
+      "resultado": "Mantener separados el valor actual y los cambios programados. Verificar la moneda y la fecha efectiva antes de editar.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Mantener separados el valor actual y los cambios programados. Verificar la moneda y la fecha efectiva antes de editar.",
+      "ruta": "/plataforma/modulos · Ficha"
+    },
+    {
+      "tablero": "MS-Ficha",
+      "tweaks": {
+        "estado": "Cambiar lo que se ofrece: guardando"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ficha del módulo · Cambiar lo que se ofrece: guardando",
+      "texto": "Compará «Cambiar lo que se ofrece: guardando» con «Ficha». Revisá el acceso, la acción disponible y la salida en Ficha del módulo.",
+      "resultado": "Mantener la espera identificada. No volver a enviar la solicitud ni anticipar el resultado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Mantener separados el valor actual y los cambios programados. Verificar la moneda y la fecha efectiva antes de editar.",
+      "ruta": "/plataforma/modulos · Ficha"
+    },
+    {
+      "tablero": "MS-Ficha",
+      "tweaks": {
+        "estado": "No se ofrece"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ficha del módulo · No se ofrece",
+      "texto": "Compará «No se ofrece» con «Ficha». Revisá el acceso, la acción disponible y la salida en Ficha del módulo.",
+      "resultado": "Mantener separados el valor actual y los cambios programados. Verificar la moneda y la fecha efectiva antes de editar.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Mantener separados el valor actual y los cambios programados. Verificar la moneda y la fecha efectiva antes de editar.",
+      "ruta": "/plataforma/modulos · Ficha"
+    },
+    {
+      "tablero": "MS-Ficha",
+      "tweaks": {
+        "estado": "Sin precios"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ficha del módulo · Sin precios",
+      "texto": "Compará «Sin precios» con «Ficha». Revisá el acceso, la acción disponible y la salida en Ficha del módulo.",
+      "resultado": "Mantener separados el valor actual y los cambios programados. Verificar la moneda y la fecha efectiva antes de editar.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Mantener separados el valor actual y los cambios programados. Verificar la moneda y la fecha efectiva antes de editar.",
+      "ruta": "/plataforma/modulos · Ficha"
+    },
+    {
+      "tablero": "MS-Ficha",
+      "tweaks": {
+        "estado": "Solo lectura"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ficha del módulo · Solo lectura",
+      "texto": "Compará «Solo lectura» con «Ficha». Revisá el acceso, la acción disponible y la salida en Ficha del módulo.",
+      "resultado": "No ofrecer escrituras sin la autorización efectiva.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Mantener separados el valor actual y los cambios programados. Verificar la moneda y la fecha efectiva antes de editar.",
+      "ruta": "/plataforma/modulos · Ficha"
+    },
+    {
+      "tablero": "MS-Ficha",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ficha del módulo · Cargando",
+      "texto": "Compará «Cargando» con «Ficha». Revisá el acceso, la acción disponible y la salida en Ficha del módulo.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Mantener separados el valor actual y los cambios programados. Verificar la moneda y la fecha efectiva antes de editar.",
+      "ruta": "/plataforma/modulos · Ficha"
+    },
+    {
+      "tablero": "MS-Ficha",
+      "tweaks": {
+        "estado": "Error"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ficha del módulo · Error",
+      "texto": "Compará «Error» con «Ficha». Revisá el acceso, la acción disponible y la salida en Ficha del módulo.",
+      "resultado": "Una falla no confirma la operación. Diferenciar consultar el estado de volver a pedir el cambio.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Mantener separados el valor actual y los cambios programados. Verificar la moneda y la fecha efectiva antes de editar.",
+      "ruta": "/plataforma/modulos · Ficha"
+    },
+    {
+      "tablero": "MS-Ficha",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ficha del módulo · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Ficha». Revisá el acceso, la acción disponible y la salida en Ficha del módulo.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Mantener separados el valor actual y los cambios programados. Verificar la moneda y la fecha efectiva antes de editar.",
+      "ruta": "/plataforma/modulos · Ficha"
+    },
+    {
+      "tablero": "MS-Ficha",
+      "tweaks": {
+        "estado": "Acciones del módulo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ficha del módulo · Acciones del módulo",
+      "texto": "Compará «Acciones del módulo» con «Ficha». Revisá el acceso, la acción disponible y la salida en Ficha del módulo.",
+      "resultado": "Mantener separados el valor actual y los cambios programados. Verificar la moneda y la fecha efectiva antes de editar.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Mantener separados el valor actual y los cambios programados. Verificar la moneda y la fecha efectiva antes de editar.",
+      "ruta": "/plataforma/modulos · Ficha"
+    },
+    {
+      "tablero": "MS-Ficha",
+      "tweaks": {
+        "estado": "Próximo precio"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ficha del módulo · Próximo precio",
+      "texto": "Compará «Próximo precio» con «Ficha». Revisá el acceso, la acción disponible y la salida en Ficha del módulo.",
+      "resultado": "Mantener separados el valor actual y los cambios programados. Verificar la moneda y la fecha efectiva antes de editar.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Mantener separados el valor actual y los cambios programados. Verificar la moneda y la fecha efectiva antes de editar.",
+      "ruta": "/plataforma/modulos · Ficha"
+    },
+    {
+      "tablero": "MS-Ficha",
+      "tweaks": {
+        "estado": "Precio anterior"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ficha del módulo · Precio anterior",
+      "texto": "Compará «Precio anterior» con «Ficha». Revisá el acceso, la acción disponible y la salida en Ficha del módulo.",
+      "resultado": "Mantener separados el valor actual y los cambios programados. Verificar la moneda y la fecha efectiva antes de editar.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Mantener separados el valor actual y los cambios programados. Verificar la moneda y la fecha efectiva antes de editar.",
+      "ruta": "/plataforma/modulos · Ficha"
+    },
+    {
+      "tablero": "MS-Ficha",
+      "tweaks": {
+        "estado": "Espera por cuota"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ficha del módulo · Espera por cuota",
+      "texto": "Compará «Espera por cuota» con «Ficha». Revisá el acceso, la acción disponible y la salida en Ficha del módulo.",
+      "resultado": "No adelantar el reintento ni perder el contexto permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Mantener separados el valor actual y los cambios programados. Verificar la moneda y la fecha efectiva antes de editar.",
+      "ruta": "/plataforma/modulos · Ficha"
+    },
+    {
+      "tablero": "MS-Precio",
+      "tweaks": {
+        "estado": "Completo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nuevo precio · Completo",
+      "texto": "Compará «Completo» con «Nuevo precio». Revisá el acceso, la acción disponible y la salida en Nuevo precio.",
+      "resultado": "Comprobar moneda, límites, vigencia, motivo y aviso previo. Los cambios futuros no sustituyen el valor actual antes de tiempo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comprobar moneda, límites, vigencia, motivo y aviso previo. Los cambios futuros no sustituyen el valor actual antes de tiempo.",
+      "ruta": "/plataforma/modulos · Precios"
+    },
+    {
+      "tablero": "MS-Precio",
+      "tweaks": {
+        "estado": "Desde muy pronto"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nuevo precio · Desde muy pronto",
+      "texto": "Compará «Desde muy pronto» con «Nuevo precio». Revisá el acceso, la acción disponible y la salida en Nuevo precio.",
+      "resultado": "Identificar el campo incompatible, preservar lo válido e impedir el guardado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comprobar moneda, límites, vigencia, motivo y aviso previo. Los cambios futuros no sustituyen el valor actual antes de tiempo.",
+      "ruta": "/plataforma/modulos · Precios"
+    },
+    {
+      "tablero": "MS-Precio",
+      "tweaks": {
+        "estado": "Un tope fuera de rango"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nuevo precio · Un tope fuera de rango",
+      "texto": "Compará «Un tope fuera de rango» con «Nuevo precio». Revisá el acceso, la acción disponible y la salida en Nuevo precio.",
+      "resultado": "Identificar el campo incompatible, preservar lo válido e impedir el guardado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comprobar moneda, límites, vigencia, motivo y aviso previo. Los cambios futuros no sustituyen el valor actual antes de tiempo.",
+      "ruta": "/plataforma/modulos · Precios"
+    },
+    {
+      "tablero": "MS-Precio",
+      "tweaks": {
+        "estado": "Sin motivo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nuevo precio · Sin motivo",
+      "texto": "Compará «Sin motivo» con «Nuevo precio». Revisá el acceso, la acción disponible y la salida en Nuevo precio.",
+      "resultado": "Requiere un motivo antes de guardar. El error debe corresponder a la decisión actual.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comprobar moneda, límites, vigencia, motivo y aviso previo. Los cambios futuros no sustituyen el valor actual antes de tiempo.",
+      "ruta": "/plataforma/modulos · Precios"
+    },
+    {
+      "tablero": "MS-Precio",
+      "tweaks": {
+        "estado": "Guardar: confirmá que sos vos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nuevo precio · Guardar: confirmá que sos vos",
+      "texto": "Compará «Guardar: confirmá que sos vos» con «Nuevo precio». Revisá el acceso, la acción disponible y la salida en Nuevo precio.",
+      "resultado": "La confirmación de identidad pertenece al operador actual. Cancelar no ejecuta el cambio.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comprobar moneda, límites, vigencia, motivo y aviso previo. Los cambios futuros no sustituyen el valor actual antes de tiempo.",
+      "ruta": "/plataforma/modulos · Precios"
+    },
+    {
+      "tablero": "MS-Precio",
+      "tweaks": {
+        "estado": "Guardando"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nuevo precio · Guardando",
+      "texto": "Compará «Guardando» con «Nuevo precio». Revisá el acceso, la acción disponible y la salida en Nuevo precio.",
+      "resultado": "Mantener la espera identificada. No volver a enviar la solicitud ni anticipar el resultado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comprobar moneda, límites, vigencia, motivo y aviso previo. Los cambios futuros no sustituyen el valor actual antes de tiempo.",
+      "ruta": "/plataforma/modulos · Precios"
+    },
+    {
+      "tablero": "MS-Precio",
+      "tweaks": {
+        "estado": "No se pudo guardar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nuevo precio · No se pudo guardar",
+      "texto": "Compará «No se pudo guardar» con «Nuevo precio». Revisá el acceso, la acción disponible y la salida en Nuevo precio.",
+      "resultado": "Una falla no confirma la operación. Diferenciar consultar el estado de volver a pedir el cambio.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comprobar moneda, límites, vigencia, motivo y aviso previo. Los cambios futuros no sustituyen el valor actual antes de tiempo.",
+      "ruta": "/plataforma/modulos · Precios"
+    },
+    {
+      "tablero": "MS-Precio",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nuevo precio · Cargando",
+      "texto": "Compará «Cargando» con «Nuevo precio». Revisá el acceso, la acción disponible y la salida en Nuevo precio.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comprobar moneda, límites, vigencia, motivo y aviso previo. Los cambios futuros no sustituyen el valor actual antes de tiempo.",
+      "ruta": "/plataforma/modulos · Precios"
+    },
+    {
+      "tablero": "MS-Precio",
+      "tweaks": {
+        "estado": "Error al cargar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nuevo precio · Error al cargar",
+      "texto": "Compará «Error al cargar» con «Nuevo precio». Revisá el acceso, la acción disponible y la salida en Nuevo precio.",
+      "resultado": "Una falla no confirma la operación. Diferenciar consultar el estado de volver a pedir el cambio.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comprobar moneda, límites, vigencia, motivo y aviso previo. Los cambios futuros no sustituyen el valor actual antes de tiempo.",
+      "ruta": "/plataforma/modulos · Precios"
+    },
+    {
+      "tablero": "MS-Precio",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nuevo precio · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Nuevo precio». Revisá el acceso, la acción disponible y la salida en Nuevo precio.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comprobar moneda, límites, vigencia, motivo y aviso previo. Los cambios futuros no sustituyen el valor actual antes de tiempo.",
+      "ruta": "/plataforma/modulos · Precios"
+    },
+    {
+      "tablero": "MS-Precio",
+      "tweaks": {
+        "estado": "Guardado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nuevo precio · Guardado",
+      "texto": "Compará «Guardado» con «Nuevo precio». Revisá el acceso, la acción disponible y la salida en Nuevo precio.",
+      "resultado": "Comprobar moneda, límites, vigencia, motivo y aviso previo. Los cambios futuros no sustituyen el valor actual antes de tiempo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comprobar moneda, límites, vigencia, motivo y aviso previo. Los cambios futuros no sustituyen el valor actual antes de tiempo.",
+      "ruta": "/plataforma/modulos · Precios"
+    },
+    {
+      "tablero": "MS-Precio",
+      "tweaks": {
+        "estado": "Fecha en conflicto"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nuevo precio · Fecha en conflicto",
+      "texto": "Compará «Fecha en conflicto» con «Nuevo precio». Revisá el acceso, la acción disponible y la salida en Nuevo precio.",
+      "resultado": "Revisar la versión actual y volver a confirmar. Descartar la aceptación anterior.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comprobar moneda, límites, vigencia, motivo y aviso previo. Los cambios futuros no sustituyen el valor actual antes de tiempo.",
+      "ruta": "/plataforma/modulos · Precios"
+    },
+    {
+      "tablero": "MS-Precio",
+      "tweaks": {
+        "estado": "Espera por cuota"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Nuevo precio · Espera por cuota",
+      "texto": "Compará «Espera por cuota» con «Nuevo precio». Revisá el acceso, la acción disponible y la salida en Nuevo precio.",
+      "resultado": "No adelantar el reintento ni perder el contexto permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Comprobar moneda, límites, vigencia, motivo y aviso previo. Los cambios futuros no sustituyen el valor actual antes de tiempo.",
+      "ruta": "/plataforma/modulos · Precios"
+    },
+    {
+      "tablero": "MS-Pedidos",
+      "tweaks": {
+        "estado": "Estado: menú"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Estado: menú",
+      "texto": "Compará «Estado: menú» con «Pedidos». Revisá el acceso, la acción disponible y la salida en Pedidos.",
+      "resultado": "Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "MS-Pedidos",
+      "tweaks": {
+        "estado": "Solo los pendientes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Solo los pendientes",
+      "texto": "Compará «Solo los pendientes» con «Pedidos». Revisá el acceso, la acción disponible y la salida en Pedidos.",
+      "resultado": "Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "MS-Pedidos",
+      "tweaks": {
+        "estado": "Acciones de un pedido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Acciones de un pedido",
+      "texto": "Compará «Acciones de un pedido» con «Pedidos». Revisá el acceso, la acción disponible y la salida en Pedidos.",
+      "resultado": "Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "MS-Pedidos",
+      "tweaks": {
+        "estado": "Aprobar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Aprobar",
+      "texto": "Compará «Aprobar» con «Pedidos». Revisá el acceso, la acción disponible y la salida en Pedidos.",
+      "resultado": "Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "MS-Pedidos",
+      "tweaks": {
+        "estado": "Aprobar: sin motivo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Aprobar: sin motivo",
+      "texto": "Compará «Aprobar: sin motivo» con «Pedidos». Revisá el acceso, la acción disponible y la salida en Pedidos.",
+      "resultado": "Requiere un motivo antes de guardar. El error debe corresponder a la decisión actual.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "MS-Pedidos",
+      "tweaks": {
+        "estado": "Aprobar: confirmá que sos vos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Aprobar: confirmá que sos vos",
+      "texto": "Compará «Aprobar: confirmá que sos vos» con «Pedidos». Revisá el acceso, la acción disponible y la salida en Pedidos.",
+      "resultado": "La confirmación de identidad pertenece al operador actual. Cancelar no ejecuta el cambio.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "MS-Pedidos",
+      "tweaks": {
+        "estado": "Aprobando"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Aprobando",
+      "texto": "Compará «Aprobando» con «Pedidos». Revisá el acceso, la acción disponible y la salida en Pedidos.",
+      "resultado": "Mantener la espera identificada. No volver a enviar la solicitud ni anticipar el resultado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "MS-Pedidos",
+      "tweaks": {
+        "estado": "Aprobado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Aprobado",
+      "texto": "Compará «Aprobado» con «Pedidos». Revisá el acceso, la acción disponible y la salida en Pedidos.",
+      "resultado": "Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "MS-Pedidos",
+      "tweaks": {
+        "estado": "Rechazar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Rechazar",
+      "texto": "Compará «Rechazar» con «Pedidos». Revisá el acceso, la acción disponible y la salida en Pedidos.",
+      "resultado": "Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "MS-Pedidos",
+      "tweaks": {
+        "estado": "Módulo suspendido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Módulo suspendido",
+      "texto": "Compará «Módulo suspendido» con «Pedidos». Revisá el acceso, la acción disponible y la salida en Pedidos.",
+      "resultado": "Separar los bloqueos del módulo y de la organización. Conservar las consultas autorizadas sobre compromisos anteriores.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "MS-Pedidos",
+      "tweaks": {
+        "estado": "Organización suspendida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Organización suspendida",
+      "texto": "Compará «Organización suspendida» con «Pedidos». Revisá el acceso, la acción disponible y la salida en Pedidos.",
+      "resultado": "Separar los bloqueos del módulo y de la organización. Conservar las consultas autorizadas sobre compromisos anteriores.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "MS-Pedidos",
+      "tweaks": {
+        "estado": "Organización cerrada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Organización cerrada",
+      "texto": "Compará «Organización cerrada» con «Pedidos». Revisá el acceso, la acción disponible y la salida en Pedidos.",
+      "resultado": "Separar los bloqueos del módulo y de la organización. Conservar las consultas autorizadas sobre compromisos anteriores.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "MS-Pedidos",
+      "tweaks": {
+        "estado": "Solo lectura"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Solo lectura",
+      "texto": "Compará «Solo lectura» con «Pedidos». Revisá el acceso, la acción disponible y la salida en Pedidos.",
+      "resultado": "No ofrecer escrituras sin la autorización efectiva.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "MS-Pedidos",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Cargando",
+      "texto": "Compará «Cargando» con «Pedidos». Revisá el acceso, la acción disponible y la salida en Pedidos.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "MS-Pedidos",
+      "tweaks": {
+        "estado": "Vacía"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Vacía",
+      "texto": "Compará «Vacía» con «Pedidos». Revisá el acceso, la acción disponible y la salida en Pedidos.",
+      "resultado": "Distinguir la falta de registros del filtro que no encuentra resultados.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "MS-Pedidos",
+      "tweaks": {
+        "estado": "Error"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Error",
+      "texto": "Compará «Error» con «Pedidos». Revisá el acceso, la acción disponible y la salida en Pedidos.",
+      "resultado": "Una falla no confirma la operación. Diferenciar consultar el estado de volver a pedir el cambio.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "MS-Pedidos",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Pedidos». Revisá el acceso, la acción disponible y la salida en Pedidos.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "MS-Pedidos",
+      "tweaks": {
+        "estado": "Organización con nombre largo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Organización con nombre largo",
+      "texto": "Compará «Organización con nombre largo» con «Pedidos». Revisá el acceso, la acción disponible y la salida en Pedidos.",
+      "resultado": "Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "MS-Pedidos",
+      "tweaks": {
+        "estado": "Espera por cuota"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Espera por cuota",
+      "texto": "Compará «Espera por cuota» con «Pedidos». Revisá el acceso, la acción disponible y la salida en Pedidos.",
+      "resultado": "No adelantar el reintento ni perder el contexto permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar organización, módulo y estado. Distinguir la consulta de la decisión de un operador autorizado.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "MS-Suscripciones",
+      "tweaks": {
+        "estado": "Estado: menú"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Suscripciones · Estado: menú",
+      "texto": "Compará «Estado: menú» con «Suscripciones». Revisá el acceso, la acción disponible y la salida en Suscripciones.",
+      "resultado": "Contrastar contrato, cobro y devolución por separado. Un cobro repetido no equivale a otra suscripción.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Contrastar contrato, cobro y devolución por separado. Un cobro repetido no equivale a otra suscripción.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "MS-Suscripciones",
+      "tweaks": {
+        "estado": "Ficha, con un cobro repetido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Suscripciones · Ficha, con un cobro repetido",
+      "texto": "Compará «Ficha, con un cobro repetido» con «Suscripciones». Revisá el acceso, la acción disponible y la salida en Suscripciones.",
+      "resultado": "Contrastar contrato, cobro y devolución por separado. Un cobro repetido no equivale a otra suscripción.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Contrastar contrato, cobro y devolución por separado. Un cobro repetido no equivale a otra suscripción.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "MS-Suscripciones",
+      "tweaks": {
+        "estado": "Ficha: módulo suspendido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Suscripciones · Ficha: módulo suspendido",
+      "texto": "Compará «Ficha: módulo suspendido» con «Suscripciones». Revisá el acceso, la acción disponible y la salida en Suscripciones.",
+      "resultado": "Separar los bloqueos del módulo y de la organización. Conservar las consultas autorizadas sobre compromisos anteriores.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Contrastar contrato, cobro y devolución por separado. Un cobro repetido no equivale a otra suscripción.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "MS-Suscripciones",
+      "tweaks": {
+        "estado": "Ficha: organización suspendida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Suscripciones · Ficha: organización suspendida",
+      "texto": "Compará «Ficha: organización suspendida» con «Suscripciones». Revisá el acceso, la acción disponible y la salida en Suscripciones.",
+      "resultado": "Separar los bloqueos del módulo y de la organización. Conservar las consultas autorizadas sobre compromisos anteriores.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Contrastar contrato, cobro y devolución por separado. Un cobro repetido no equivale a otra suscripción.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "MS-Suscripciones",
+      "tweaks": {
+        "estado": "Ficha: organización cerrada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Suscripciones · Ficha: organización cerrada",
+      "texto": "Compará «Ficha: organización cerrada» con «Suscripciones». Revisá el acceso, la acción disponible y la salida en Suscripciones.",
+      "resultado": "Separar los bloqueos del módulo y de la organización. Conservar las consultas autorizadas sobre compromisos anteriores.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Contrastar contrato, cobro y devolución por separado. Un cobro repetido no equivale a otra suscripción.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "MS-Suscripciones",
+      "tweaks": {
+        "estado": "Ficha: sin cobros"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Suscripciones · Ficha: sin cobros",
+      "texto": "Compará «Ficha: sin cobros» con «Suscripciones». Revisá el acceso, la acción disponible y la salida en Suscripciones.",
+      "resultado": "Contrastar contrato, cobro y devolución por separado. Un cobro repetido no equivale a otra suscripción.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Contrastar contrato, cobro y devolución por separado. Un cobro repetido no equivale a otra suscripción.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "MS-Suscripciones",
+      "tweaks": {
+        "estado": "Ficha: cargando"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Suscripciones · Ficha: cargando",
+      "texto": "Compará «Ficha: cargando» con «Suscripciones». Revisá el acceso, la acción disponible y la salida en Suscripciones.",
+      "resultado": "Mantener la espera identificada. No volver a enviar la solicitud ni anticipar el resultado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Contrastar contrato, cobro y devolución por separado. Un cobro repetido no equivale a otra suscripción.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "MS-Suscripciones",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Suscripciones · Cargando",
+      "texto": "Compará «Cargando» con «Suscripciones». Revisá el acceso, la acción disponible y la salida en Suscripciones.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Contrastar contrato, cobro y devolución por separado. Un cobro repetido no equivale a otra suscripción.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "MS-Suscripciones",
+      "tweaks": {
+        "estado": "Vacía"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Suscripciones · Vacía",
+      "texto": "Compará «Vacía» con «Suscripciones». Revisá el acceso, la acción disponible y la salida en Suscripciones.",
+      "resultado": "Distinguir la falta de registros del filtro que no encuentra resultados.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Contrastar contrato, cobro y devolución por separado. Un cobro repetido no equivale a otra suscripción.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "MS-Suscripciones",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Suscripciones · Sin coincidencias",
+      "texto": "Compará «Sin coincidencias» con «Suscripciones». Revisá el acceso, la acción disponible y la salida en Suscripciones.",
+      "resultado": "Distinguir la falta de registros del filtro que no encuentra resultados.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Contrastar contrato, cobro y devolución por separado. Un cobro repetido no equivale a otra suscripción.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "MS-Suscripciones",
+      "tweaks": {
+        "estado": "Error"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Suscripciones · Error",
+      "texto": "Compará «Error» con «Suscripciones». Revisá el acceso, la acción disponible y la salida en Suscripciones.",
+      "resultado": "Una falla no confirma la operación. Diferenciar consultar el estado de volver a pedir el cambio.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Contrastar contrato, cobro y devolución por separado. Un cobro repetido no equivale a otra suscripción.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "MS-Suscripciones",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Suscripciones · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Suscripciones». Revisá el acceso, la acción disponible y la salida en Suscripciones.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Contrastar contrato, cobro y devolución por separado. Un cobro repetido no equivale a otra suscripción.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "MS-Organizacion",
+      "tweaks": {
+        "estado": "Acciones de un módulo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulos y topes · Acciones de un módulo",
+      "texto": "Compará «Acciones de un módulo» con «Módulos y topes». Revisá el acceso, la acción disponible y la salida en Módulos y topes.",
+      "resultado": "Identificar la organización y la fuente del límite. Distinguir la excepción propia del valor general.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar la organización y la fuente del límite. Distinguir la excepción propia del valor general.",
+      "ruta": "Plataforma · Organización · Módulos"
+    },
+    {
+      "tablero": "MS-Organizacion",
+      "tweaks": {
+        "estado": "Acciones de un tope"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulos y topes · Acciones de un tope",
+      "texto": "Compará «Acciones de un tope» con «Módulos y topes». Revisá el acceso, la acción disponible y la salida en Módulos y topes.",
+      "resultado": "Identificar la organización y la fuente del límite. Distinguir la excepción propia del valor general.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar la organización y la fuente del límite. Distinguir la excepción propia del valor general.",
+      "ruta": "Plataforma · Organización · Módulos"
+    },
+    {
+      "tablero": "MS-Organizacion",
+      "tweaks": {
+        "estado": "Cambiar el tope de esta organización"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulos y topes · Cambiar el tope de esta organización",
+      "texto": "Compará «Cambiar el tope de esta organización» con «Módulos y topes». Revisá el acceso, la acción disponible y la salida en Módulos y topes.",
+      "resultado": "Identificar la organización y la fuente del límite. Distinguir la excepción propia del valor general.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar la organización y la fuente del límite. Distinguir la excepción propia del valor general.",
+      "ruta": "Plataforma · Organización · Módulos"
+    },
+    {
+      "tablero": "MS-Organizacion",
+      "tweaks": {
+        "estado": "El tope fuera de rango"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulos y topes · El tope fuera de rango",
+      "texto": "Compará «El tope fuera de rango» con «Módulos y topes». Revisá el acceso, la acción disponible y la salida en Módulos y topes.",
+      "resultado": "Identificar el campo incompatible, preservar lo válido e impedir el guardado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar la organización y la fuente del límite. Distinguir la excepción propia del valor general.",
+      "ruta": "Plataforma · Organización · Módulos"
+    },
+    {
+      "tablero": "MS-Organizacion",
+      "tweaks": {
+        "estado": "Módulo suspendido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulos y topes · Módulo suspendido",
+      "texto": "Compará «Módulo suspendido» con «Módulos y topes». Revisá el acceso, la acción disponible y la salida en Módulos y topes.",
+      "resultado": "Separar los bloqueos del módulo y de la organización. Conservar las consultas autorizadas sobre compromisos anteriores.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar la organización y la fuente del límite. Distinguir la excepción propia del valor general.",
+      "ruta": "Plataforma · Organización · Módulos"
+    },
+    {
+      "tablero": "MS-Organizacion",
+      "tweaks": {
+        "estado": "Organización suspendida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulos y topes · Organización suspendida",
+      "texto": "Compará «Organización suspendida» con «Módulos y topes». Revisá el acceso, la acción disponible y la salida en Módulos y topes.",
+      "resultado": "Separar los bloqueos del módulo y de la organización. Conservar las consultas autorizadas sobre compromisos anteriores.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar la organización y la fuente del límite. Distinguir la excepción propia del valor general.",
+      "ruta": "Plataforma · Organización · Módulos"
+    },
+    {
+      "tablero": "MS-Organizacion",
+      "tweaks": {
+        "estado": "Organización cerrada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulos y topes · Organización cerrada",
+      "texto": "Compará «Organización cerrada» con «Módulos y topes». Revisá el acceso, la acción disponible y la salida en Módulos y topes.",
+      "resultado": "Separar los bloqueos del módulo y de la organización. Conservar las consultas autorizadas sobre compromisos anteriores.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar la organización y la fuente del límite. Distinguir la excepción propia del valor general.",
+      "ruta": "Plataforma · Organización · Módulos"
+    },
+    {
+      "tablero": "MS-Organizacion",
+      "tweaks": {
+        "estado": "Solo lectura"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulos y topes · Solo lectura",
+      "texto": "Compará «Solo lectura» con «Módulos y topes». Revisá el acceso, la acción disponible y la salida en Módulos y topes.",
+      "resultado": "No ofrecer escrituras sin la autorización efectiva.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar la organización y la fuente del límite. Distinguir la excepción propia del valor general.",
+      "ruta": "Plataforma · Organización · Módulos"
+    },
+    {
+      "tablero": "MS-Organizacion",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulos y topes · Cargando",
+      "texto": "Compará «Cargando» con «Módulos y topes». Revisá el acceso, la acción disponible y la salida en Módulos y topes.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar la organización y la fuente del límite. Distinguir la excepción propia del valor general.",
+      "ruta": "Plataforma · Organización · Módulos"
+    },
+    {
+      "tablero": "MS-Organizacion",
+      "tweaks": {
+        "estado": "Vacío"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulos y topes · Vacío",
+      "texto": "Compará «Vacío» con «Módulos y topes». Revisá el acceso, la acción disponible y la salida en Módulos y topes.",
+      "resultado": "Distinguir la falta de registros del filtro que no encuentra resultados.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar la organización y la fuente del límite. Distinguir la excepción propia del valor general.",
+      "ruta": "Plataforma · Organización · Módulos"
+    },
+    {
+      "tablero": "MS-Organizacion",
+      "tweaks": {
+        "estado": "Error"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulos y topes · Error",
+      "texto": "Compará «Error» con «Módulos y topes». Revisá el acceso, la acción disponible y la salida en Módulos y topes.",
+      "resultado": "Una falla no confirma la operación. Diferenciar consultar el estado de volver a pedir el cambio.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar la organización y la fuente del límite. Distinguir la excepción propia del valor general.",
+      "ruta": "Plataforma · Organización · Módulos"
+    },
+    {
+      "tablero": "MS-Organizacion",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulos y topes · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Módulos y topes». Revisá el acceso, la acción disponible y la salida en Módulos y topes.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar la organización y la fuente del límite. Distinguir la excepción propia del valor general.",
+      "ruta": "Plataforma · Organización · Módulos"
+    },
+    {
+      "tablero": "MS-Organizacion",
+      "tweaks": {
+        "estado": "Topes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulos y topes · Topes",
+      "texto": "Compará «Topes» con «Módulos y topes». Revisá el acceso, la acción disponible y la salida en Módulos y topes.",
+      "resultado": "Identificar la organización y la fuente del límite. Distinguir la excepción propia del valor general.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar la organización y la fuente del límite. Distinguir la excepción propia del valor general.",
+      "ruta": "Plataforma · Organización · Módulos"
+    },
+    {
+      "tablero": "MS-Configuracion",
+      "tweaks": {
+        "estado": "Con cambios"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración de cobros · Con cambios",
+      "texto": "Compará «Con cambios» con «Sin cambios». Revisá el acceso, la acción disponible y la salida en Configuración de cobros.",
+      "resultado": "Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "MS-Configuracion",
+      "tweaks": {
+        "estado": "Un plazo fuera de rango"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración de cobros · Un plazo fuera de rango",
+      "texto": "Compará «Un plazo fuera de rango» con «Sin cambios». Revisá el acceso, la acción disponible y la salida en Configuración de cobros.",
+      "resultado": "Identificar el campo incompatible, preservar lo válido e impedir el guardado.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "MS-Configuracion",
+      "tweaks": {
+        "estado": "Guardar: motivo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración de cobros · Guardar: motivo",
+      "texto": "Compará «Guardar: motivo» con «Sin cambios». Revisá el acceso, la acción disponible y la salida en Configuración de cobros.",
+      "resultado": "Requiere un motivo antes de guardar. El error debe corresponder a la decisión actual.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "MS-Configuracion",
+      "tweaks": {
+        "estado": "Guardar: confirmá que sos vos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración de cobros · Guardar: confirmá que sos vos",
+      "texto": "Compará «Guardar: confirmá que sos vos» con «Sin cambios». Revisá el acceso, la acción disponible y la salida en Configuración de cobros.",
+      "resultado": "La confirmación de identidad pertenece al operador actual. Cancelar no ejecuta el cambio.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "MS-Configuracion",
+      "tweaks": {
+        "estado": "Otra persona cambió la configuración"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración de cobros · Otra persona cambió la configuración",
+      "texto": "Compará «Otra persona cambió la configuración» con «Sin cambios». Revisá el acceso, la acción disponible y la salida en Configuración de cobros.",
+      "resultado": "Revisar la versión actual y volver a confirmar. Descartar la aceptación anterior.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "MS-Configuracion",
+      "tweaks": {
+        "estado": "Modo: «Real» apagado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración de cobros · Modo: «Real» apagado",
+      "texto": "Compará «Modo: «Real» apagado» con «Sin cambios». Revisá el acceso, la acción disponible y la salida en Configuración de cobros.",
+      "resultado": "Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "MS-Configuracion",
+      "tweaks": {
+        "estado": "Reemplazar una clave"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración de cobros · Reemplazar una clave",
+      "texto": "Compará «Reemplazar una clave» con «Sin cambios». Revisá el acceso, la acción disponible y la salida en Configuración de cobros.",
+      "resultado": "Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "MS-Configuracion",
+      "tweaks": {
+        "estado": "Quitar una clave"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración de cobros · Quitar una clave",
+      "texto": "Compará «Quitar una clave» con «Sin cambios». Revisá el acceso, la acción disponible y la salida en Configuración de cobros.",
+      "resultado": "Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "MS-Configuracion",
+      "tweaks": {
+        "estado": "Mercado Pago sin conectar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración de cobros · Mercado Pago sin conectar",
+      "texto": "Compará «Mercado Pago sin conectar» con «Sin cambios». Revisá el acceso, la acción disponible y la salida en Configuración de cobros.",
+      "resultado": "Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "MS-Configuracion",
+      "tweaks": {
+        "estado": "Solo lectura"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración de cobros · Solo lectura",
+      "texto": "Compará «Solo lectura» con «Sin cambios». Revisá el acceso, la acción disponible y la salida en Configuración de cobros.",
+      "resultado": "No ofrecer escrituras sin la autorización efectiva.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "MS-Configuracion",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración de cobros · Cargando",
+      "texto": "Compará «Cargando» con «Sin cambios». Revisá el acceso, la acción disponible y la salida en Configuración de cobros.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "MS-Configuracion",
+      "tweaks": {
+        "estado": "Error"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración de cobros · Error",
+      "texto": "Compará «Error» con «Sin cambios». Revisá el acceso, la acción disponible y la salida en Configuración de cobros.",
+      "resultado": "Una falla no confirma la operación. Diferenciar consultar el estado de volver a pedir el cambio.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "MS-Configuracion",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración de cobros · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Sin cambios». Revisá el acceso, la acción disponible y la salida en Configuración de cobros.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "MS-Configuracion",
+      "tweaks": {
+        "estado": "Una clave"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración de cobros · Una clave",
+      "texto": "Compará «Una clave» con «Sin cambios». Revisá el acceso, la acción disponible y la salida en Configuración de cobros.",
+      "resultado": "Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "MS-Configuracion",
+      "tweaks": {
+        "estado": "Mercado Pago"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración de cobros · Mercado Pago",
+      "texto": "Compará «Mercado Pago» con «Sin cambios». Revisá el acceso, la acción disponible y la salida en Configuración de cobros.",
+      "resultado": "Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "MS-Configuracion",
+      "tweaks": {
+        "estado": "Clave pública"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración de cobros · Clave pública",
+      "texto": "Compará «Clave pública» con «Sin cambios». Revisá el acceso, la acción disponible y la salida en Configuración de cobros.",
+      "resultado": "Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "MS-Configuracion",
+      "tweaks": {
+        "estado": "Token de acceso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración de cobros · Token de acceso",
+      "texto": "Compará «Token de acceso» con «Sin cambios». Revisá el acceso, la acción disponible y la salida en Configuración de cobros.",
+      "resultado": "Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "MS-Configuracion",
+      "tweaks": {
+        "estado": "Secreto del webhook"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración de cobros · Secreto del webhook",
+      "texto": "Compará «Secreto del webhook» con «Sin cambios». Revisá el acceso, la acción disponible y la salida en Configuración de cobros.",
+      "resultado": "Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "MS-Configuracion",
+      "tweaks": {
+        "estado": "Espera por cuota"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración de cobros · Espera por cuota",
+      "texto": "Compará «Espera por cuota» con «Sin cambios». Revisá el acceso, la acción disponible y la salida en Configuración de cobros.",
+      "resultado": "No adelantar el reintento ni perder el contexto permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identificar el ambiente y el efecto del cambio. No mostrar credenciales guardadas ni generar un cobro de prueba real.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    }
+  ]
+}

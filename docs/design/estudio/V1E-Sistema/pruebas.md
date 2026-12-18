@@ -93,3 +93,34 @@ Abrí Recorridos → V3G en [escritorio](../../recorridos/v3g-escritorio.json) y
 En celular, con ancho real de 320 y 390, sobre cada control de 09 a 14 verificar nueve puntos en un cuadrado de 44 px centrado en el botón. Usar coordenadas interiores próximas a cada borde, además del centro. Comprobar que cada punto pertenece al botón o a uno de sus hijos, que no invade otra acción y que el destino al activar coincide. El tamaño declarado del pseudoelemento por sí solo no demuestra la respuesta. Revisar el mismo destino con teclado a 768 y 1440 y en Genérico, Nexobyte, Tower Travel y Del Sud.
 
 En MS comprobar las 20 opciones de cada selector en el mismo orden y con el mismo valor inicial. En V1E recorrer los doce capítulos, probar los extremos y cerrar el menú móvil con Escape. En la aplicación repetir con proveedor de prueba, cambios de acceso, lector de pantalla, zoom y teclado virtual. Estos ejemplos no efectúan pagos.
+
+## Consolidación V4F
+
+**18/12/2026 · Estudio.** Abarca Genérico, Nexobyte, Tower Travel y Del Sud. Se conserva la aprobación de las 405 tareas de V0–V4E. El seguimiento por revisión se extiende a ambas vistas de las 405 parejas. Las pruebas de una maqueta no confirman la accesibilidad ni el funcionamiento del producto.
+
+En Recorridos elegí V4F y el dispositivo. Las siete guías de cada tamaño agregan 848 pasos por dispositivo. Los 102 de acciones compactas reutilizan tareas y estados. Los otros 746 cubren las opciones que se abrían solo desde Estados.
+
+| Recorrido | Escritorio | Celular | Qué revisar |
+| --- | --- | --- | --- |
+| Acciones compactas | [102 pasos](../../recorridos/v4f-tacto-escritorio.json) | [102 pasos](../../recorridos/v4f-tacto-telefono.json) | 77 tareas. Comparar dispositivo, objetivo y control vecino. Incluye dos ejemplos en inglés de Soporte. |
+| Módulos y suscripciones | [164 pasos](../../recorridos/v4f-ms-escritorio.json) | [164 pasos](../../recorridos/v4f-ms-telefono.json) | Oferta, pedido, devolución, precio, pago pendiente, ambiente y credenciales protegidas. |
+| Exploración y catálogos | [138 pasos](../../recorridos/v4f-v4a-escritorio.json) | [138 pasos](../../recorridos/v4f-v4a-telefono.json) | Carpeta, fuente, permisos y recuperación del destino de copia. |
+| Edición y publicación | [126 pasos](../../recorridos/v4f-v4b-escritorio.json) | [126 pasos](../../recorridos/v4f-v4b-telefono.json) | Editor, versión y tratamiento de la baja con y sin permiso de acceso. |
+| Carga y conversación | [144 pasos](../../recorridos/v4f-v4c-escritorio.json) | [144 pasos](../../recorridos/v4f-v4c-telefono.json) | Identidad, canal y recuperación de la entrega. Distinguir los dos casos sin permiso de Audio. |
+| Resultados y archivos | [114 pasos](../../recorridos/v4f-v4d-escritorio.json) | [114 pasos](../../recorridos/v4f-v4d-telefono.json) | Autor, filtro, revisión, acceso al archivo y destino del aviso. |
+| Administración de Plataforma | [60 pasos](../../recorridos/v4f-v4e-escritorio.json) | [60 pasos](../../recorridos/v4f-v4e-telefono.json) | Operador, sesión vencida y revisión antes de cualquier cambio global. |
+
+### Repetir la comprobación táctil
+
+1. Elegí una tarea de la [lista transversal](../revision-transversal.md#control-transversal-de-presentación). Abrí la misma situación de escritorio y teléfono. En el teléfono usá 390 y 320 px de ancho real. La escala del mapa no sustituye el ancho del marco.
+2. En Probar, ubicá la acción **dentro de su sección**. Abrir pedido y Volver existen también como iconos en otras partes de la página. Confirmá nombre, clase de control y destino. Desplazá la fila hasta descubrirla por completo.
+3. Revisá el centro, los cuatro lados y las cuatro esquinas interiores de un cuadrado de 44 × 44 px. La combinación de desplazamientos horizontal y vertical de −21,5, 0 y 21,5 px debe alcanzar el control o un descendiente suyo. Probar el centro del vecino y el límite entre dos opciones. El borde de un botón cuenta dentro de su medida visible. Si el texto se parte, conservar también la superficie visible completa.
+4. En M-V2D-Registro, a 320 px, alterná Abierta, Cerrada y Con aprobación. El segundo grupo de opciones se distribuye en dos filas con 8 px de separación. La decisión sobre el ingreso de personas no cambia al elegir el alta de organizaciones. Revisá el orden a 390 y el teclado en V2D-Registro a 768 y 1440. Cancelá sin guardar.
+5. En M-V4B-Calculo comprobá cada operador de 44 px de ancho, incluidas las esquinas. En M-V3F-Grabacion probá Cámara y Galería dentro del diálogo. En M-V3A-Chat distinguí Respuesta de Nota interna. En M-V3F-Preferencias contrastá Cancelar y Guardar cambios con el pie fijo.
+6. Antes de implementar, repetir con pantalla táctil física, zoom de texto, teclado virtual, lector, encabezados largos y controles deshabilitados. Comprobar la acción real, retorno de foco, ausencia de efectos dobles, errores, idiomas y permisos en la aplicación.
+
+### Control de fuente y estado de revisión
+
+El panel usa la referencia, el contexto, el control esperado, el límite y la revisión de cada tamaño. Los manifiestos aportan esos datos para 810 lienzos. Una revisión que coincide deja la fuente disponible para presentar. El estado local de aprobación pertenece a la combinación de tablero, revisión, marca, valores y cambios que vio la persona. Al actualizar los estilos compartidos se renueva la revisión de sus consumidores. No copiar decisiones locales, borrar comentarios ni presentar como aprobada una revisión nueva por coincidencia de nombre. Original conserva el comportamiento histórico del visor.
+
+Para revisar una entrega abrir el control de Seguimiento desde la familia correspondiente, filtrar por marca y comprobar una tarea de ambos tamaños. Si el catálogo está abierto desde antes de actualizarlo, volver a iniciar el servidor propio. Las notas y los estados de otro navegador no se sincronizan por este procedimiento.

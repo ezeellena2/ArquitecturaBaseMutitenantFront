@@ -4489,3 +4489,18 @@ input[type="checkbox"] {
     transform: translateY(-50%);
   }
 }
+
+/* V4F · Centrar el área de toque sin sumar el borde al alto visible. */
+@container (max-width: 767px) {
+  .app .hero .btn {
+    position: relative;
+  }
+  .app .hero .btn::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 44px;
+    transform: translateY(-50%);
+    pointer-events: auto;
+  }
+}

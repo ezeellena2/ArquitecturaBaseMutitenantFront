@@ -1,0 +1,1376 @@
+{
+  "id": "v4f-v4d-escritorio",
+  "titulo": "V4F · Estados de V4D · Escritorio",
+  "orden": 910,
+  "resumen": "114 situaciones independientes. Revisá el actor antes de pasar a la siguiente. Las muestras no ejecutan operaciones reales.",
+  "pasos": [
+    {
+      "tablero": "V4D-Resultados",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D01 · Pedido de materiales · Cargando",
+      "texto": "Compará «Cargando» con «Respuestas vigentes». Revisá el acceso, la acción disponible y la salida en D01 · Pedido de materiales.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read para el conjunto. Acotar lo propio y las aprobaciones",
+      "ruta": "Organización · Planilla de resultados · Pedido de materiales"
+    },
+    {
+      "tablero": "V4D-Resultados",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D01 · Pedido de materiales · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Respuestas vigentes». Revisá el acceso, la acción disponible y la salida en D01 · Pedido de materiales.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read para el conjunto. Acotar lo propio y las aprobaciones",
+      "ruta": "Organización · Planilla de resultados · Pedido de materiales"
+    },
+    {
+      "tablero": "V4D-Resultados",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D01 · Pedido de materiales · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Respuestas vigentes». Revisá el acceso, la acción disponible y la salida en D01 · Pedido de materiales.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read para el conjunto. Acotar lo propio y las aprobaciones",
+      "ruta": "Organización · Planilla de resultados · Pedido de materiales"
+    },
+    {
+      "tablero": "V4D-Resultados",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D01 · Pedido de materiales · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Respuestas vigentes». Revisá el acceso, la acción disponible y la salida en D01 · Pedido de materiales.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read para el conjunto. Acotar lo propio y las aprobaciones",
+      "ruta": "Organización · Planilla de resultados · Pedido de materiales"
+    },
+    {
+      "tablero": "V4D-Resultados",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D01 · Pedido de materiales · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Respuestas vigentes». Revisá el acceso, la acción disponible y la salida en D01 · Pedido de materiales.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read para el conjunto. Acotar lo propio y las aprobaciones",
+      "ruta": "Organización · Planilla de resultados · Pedido de materiales"
+    },
+    {
+      "tablero": "V4D-Resultados",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D01 · Pedido de materiales · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Respuestas vigentes». Revisá el acceso, la acción disponible y la salida en D01 · Pedido de materiales.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read para el conjunto. Acotar lo propio y las aprobaciones",
+      "ruta": "Organización · Planilla de resultados · Pedido de materiales"
+    },
+    {
+      "tablero": "V4D-Filtros",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D02 · Filtrar respuestas · Cargando",
+      "texto": "Compará «Cargando» con «Por pregunta». Revisá el acceso, la acción disponible y la salida en D02 · Filtrar respuestas.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read para el conjunto. Acotar lo propio y las aprobaciones",
+      "ruta": "Organización · Planilla de resultados · Filtrar respuestas"
+    },
+    {
+      "tablero": "V4D-Filtros",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D02 · Filtrar respuestas · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Por pregunta». Revisá el acceso, la acción disponible y la salida en D02 · Filtrar respuestas.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read para el conjunto. Acotar lo propio y las aprobaciones",
+      "ruta": "Organización · Planilla de resultados · Filtrar respuestas"
+    },
+    {
+      "tablero": "V4D-Filtros",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D02 · Filtrar respuestas · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Por pregunta». Revisá el acceso, la acción disponible y la salida en D02 · Filtrar respuestas.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read para el conjunto. Acotar lo propio y las aprobaciones",
+      "ruta": "Organización · Planilla de resultados · Filtrar respuestas"
+    },
+    {
+      "tablero": "V4D-Filtros",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D02 · Filtrar respuestas · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Por pregunta». Revisá el acceso, la acción disponible y la salida en D02 · Filtrar respuestas.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read para el conjunto. Acotar lo propio y las aprobaciones",
+      "ruta": "Organización · Planilla de resultados · Filtrar respuestas"
+    },
+    {
+      "tablero": "V4D-Filtros",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D02 · Filtrar respuestas · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Por pregunta». Revisá el acceso, la acción disponible y la salida en D02 · Filtrar respuestas.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read para el conjunto. Acotar lo propio y las aprobaciones",
+      "ruta": "Organización · Planilla de resultados · Filtrar respuestas"
+    },
+    {
+      "tablero": "V4D-Filtros",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "D02 · Filtrar respuestas · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Por pregunta». Revisá el acceso, la acción disponible y la salida en D02 · Filtrar respuestas.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read para el conjunto. Acotar lo propio y las aprobaciones",
+      "ruta": "Organización · Planilla de resultados · Filtrar respuestas"
+    },
+    {
+      "tablero": "V4D-Detalle",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D03 · Respuesta del pedido · Cargando",
+      "texto": "Compará «Cargando» con «Resumen». Revisá el acceso, la acción disponible y la salida en D03 · Respuesta del pedido.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read y alcance del recurso",
+      "ruta": "Organización · Resultado y datos de origen · Respuesta del pedido"
+    },
+    {
+      "tablero": "V4D-Detalle",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D03 · Respuesta del pedido · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Resumen». Revisá el acceso, la acción disponible y la salida en D03 · Respuesta del pedido.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read y alcance del recurso",
+      "ruta": "Organización · Resultado y datos de origen · Respuesta del pedido"
+    },
+    {
+      "tablero": "V4D-Detalle",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D03 · Respuesta del pedido · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Resumen». Revisá el acceso, la acción disponible y la salida en D03 · Respuesta del pedido.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read y alcance del recurso",
+      "ruta": "Organización · Resultado y datos de origen · Respuesta del pedido"
+    },
+    {
+      "tablero": "V4D-Detalle",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D03 · Respuesta del pedido · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Resumen». Revisá el acceso, la acción disponible y la salida en D03 · Respuesta del pedido.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read y alcance del recurso",
+      "ruta": "Organización · Resultado y datos de origen · Respuesta del pedido"
+    },
+    {
+      "tablero": "V4D-Detalle",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D03 · Respuesta del pedido · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Resumen». Revisá el acceso, la acción disponible y la salida en D03 · Respuesta del pedido.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read y alcance del recurso",
+      "ruta": "Organización · Resultado y datos de origen · Respuesta del pedido"
+    },
+    {
+      "tablero": "V4D-Detalle",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D03 · Respuesta del pedido · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Resumen». Revisá el acceso, la acción disponible y la salida en D03 · Respuesta del pedido.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read y alcance del recurso",
+      "ruta": "Organización · Resultado y datos de origen · Respuesta del pedido"
+    },
+    {
+      "tablero": "V4D-Completa",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Respuesta completa",
+      "titulo": "D04 · Respuesta completa · Cargando",
+      "texto": "Compará «Cargando» con «Vista completa». Revisá el acceso, la acción disponible y la salida en D04 · Respuesta completa.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read o formrecords.create sobre respuesta propia",
+      "ruta": "Organización · Respuesta completa · Respuesta completa"
+    },
+    {
+      "tablero": "V4D-Completa",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Respuesta completa",
+      "titulo": "D04 · Respuesta completa · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Vista completa». Revisá el acceso, la acción disponible y la salida en D04 · Respuesta completa.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read o formrecords.create sobre respuesta propia",
+      "ruta": "Organización · Respuesta completa · Respuesta completa"
+    },
+    {
+      "tablero": "V4D-Completa",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Respuesta completa",
+      "titulo": "D04 · Respuesta completa · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Vista completa». Revisá el acceso, la acción disponible y la salida en D04 · Respuesta completa.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read o formrecords.create sobre respuesta propia",
+      "ruta": "Organización · Respuesta completa · Respuesta completa"
+    },
+    {
+      "tablero": "V4D-Completa",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Respuesta completa",
+      "titulo": "D04 · Respuesta completa · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Vista completa». Revisá el acceso, la acción disponible y la salida en D04 · Respuesta completa.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read o formrecords.create sobre respuesta propia",
+      "ruta": "Organización · Respuesta completa · Respuesta completa"
+    },
+    {
+      "tablero": "V4D-Completa",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Respuesta completa",
+      "titulo": "D04 · Respuesta completa · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Vista completa». Revisá el acceso, la acción disponible y la salida en D04 · Respuesta completa.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read o formrecords.create sobre respuesta propia",
+      "ruta": "Organización · Respuesta completa · Respuesta completa"
+    },
+    {
+      "tablero": "V4D-Completa",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Respuesta completa",
+      "titulo": "D04 · Respuesta completa · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Vista completa». Revisá el acceso, la acción disponible y la salida en D04 · Respuesta completa.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read o formrecords.create sobre respuesta propia",
+      "ruta": "Organización · Respuesta completa · Respuesta completa"
+    },
+    {
+      "tablero": "V4D-Cadena",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D05 · Cómo empezó el pedido · Cargando",
+      "texto": "Compará «Cargando» con «Origen y entrega». Revisá el acceso, la acción disponible y la salida en D05 · Cómo empezó el pedido.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read y alcance del recurso",
+      "ruta": "Organización · Resultado y datos de origen · Cómo empezó el pedido"
+    },
+    {
+      "tablero": "V4D-Cadena",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D05 · Cómo empezó el pedido · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Origen y entrega». Revisá el acceso, la acción disponible y la salida en D05 · Cómo empezó el pedido.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read y alcance del recurso",
+      "ruta": "Organización · Resultado y datos de origen · Cómo empezó el pedido"
+    },
+    {
+      "tablero": "V4D-Cadena",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D05 · Cómo empezó el pedido · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Origen y entrega». Revisá el acceso, la acción disponible y la salida en D05 · Cómo empezó el pedido.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read y alcance del recurso",
+      "ruta": "Organización · Resultado y datos de origen · Cómo empezó el pedido"
+    },
+    {
+      "tablero": "V4D-Cadena",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D05 · Cómo empezó el pedido · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Origen y entrega». Revisá el acceso, la acción disponible y la salida en D05 · Cómo empezó el pedido.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read y alcance del recurso",
+      "ruta": "Organización · Resultado y datos de origen · Cómo empezó el pedido"
+    },
+    {
+      "tablero": "V4D-Cadena",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D05 · Cómo empezó el pedido · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Origen y entrega». Revisá el acceso, la acción disponible y la salida en D05 · Cómo empezó el pedido.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read y alcance del recurso",
+      "ruta": "Organización · Resultado y datos de origen · Cómo empezó el pedido"
+    },
+    {
+      "tablero": "V4D-Cadena",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D05 · Cómo empezó el pedido · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Origen y entrega». Revisá el acceso, la acción disponible y la salida en D05 · Cómo empezó el pedido.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read y alcance del recurso",
+      "ruta": "Organización · Resultado y datos de origen · Cómo empezó el pedido"
+    },
+    {
+      "tablero": "V4D-Propias",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "D06 · Mis respuestas · Cargando",
+      "texto": "Compará «Cargando» con «Cargas propias». Revisá el acceso, la acción disponible y la salida en D06 · Mis respuestas.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Mis respuestas"
+    },
+    {
+      "tablero": "V4D-Propias",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "D06 · Mis respuestas · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Cargas propias». Revisá el acceso, la acción disponible y la salida en D06 · Mis respuestas.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Mis respuestas"
+    },
+    {
+      "tablero": "V4D-Propias",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "D06 · Mis respuestas · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Cargas propias». Revisá el acceso, la acción disponible y la salida en D06 · Mis respuestas.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Mis respuestas"
+    },
+    {
+      "tablero": "V4D-Propias",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "D06 · Mis respuestas · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Cargas propias». Revisá el acceso, la acción disponible y la salida en D06 · Mis respuestas.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Mis respuestas"
+    },
+    {
+      "tablero": "V4D-Propias",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "D06 · Mis respuestas · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Cargas propias». Revisá el acceso, la acción disponible y la salida en D06 · Mis respuestas.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Mis respuestas"
+    },
+    {
+      "tablero": "V4D-Propias",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "D06 · Mis respuestas · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Cargas propias». Revisá el acceso, la acción disponible y la salida en D06 · Mis respuestas.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Mis respuestas"
+    },
+    {
+      "tablero": "V4D-Aprobacion",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Decisión sobre respuesta",
+      "titulo": "D07 · Por aprobar · Cargando",
+      "texto": "Compará «Cargando» con «Decidir sobre el pedido». Revisá el acceso, la acción disponible y la salida en D07 · Por aprobar.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formapprovals.decide",
+      "ruta": "Organización · Decisión sobre respuesta · Por aprobar"
+    },
+    {
+      "tablero": "V4D-Aprobacion",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Decisión sobre respuesta",
+      "titulo": "D07 · Por aprobar · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Decidir sobre el pedido». Revisá el acceso, la acción disponible y la salida en D07 · Por aprobar.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formapprovals.decide",
+      "ruta": "Organización · Decisión sobre respuesta · Por aprobar"
+    },
+    {
+      "tablero": "V4D-Aprobacion",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Decisión sobre respuesta",
+      "titulo": "D07 · Por aprobar · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Decidir sobre el pedido». Revisá el acceso, la acción disponible y la salida en D07 · Por aprobar.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formapprovals.decide",
+      "ruta": "Organización · Decisión sobre respuesta · Por aprobar"
+    },
+    {
+      "tablero": "V4D-Aprobacion",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Decisión sobre respuesta",
+      "titulo": "D07 · Por aprobar · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Decidir sobre el pedido». Revisá el acceso, la acción disponible y la salida en D07 · Por aprobar.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formapprovals.decide",
+      "ruta": "Organización · Decisión sobre respuesta · Por aprobar"
+    },
+    {
+      "tablero": "V4D-Aprobacion",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Decisión sobre respuesta",
+      "titulo": "D07 · Por aprobar · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Decidir sobre el pedido». Revisá el acceso, la acción disponible y la salida en D07 · Por aprobar.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formapprovals.decide",
+      "ruta": "Organización · Decisión sobre respuesta · Por aprobar"
+    },
+    {
+      "tablero": "V4D-Aprobacion",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Decisión sobre respuesta",
+      "titulo": "D07 · Por aprobar · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Decidir sobre el pedido». Revisá el acceso, la acción disponible y la salida en D07 · Por aprobar.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formapprovals.decide",
+      "ruta": "Organización · Decisión sobre respuesta · Por aprobar"
+    },
+    {
+      "tablero": "V4D-Corregir",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D08 · Corregir respuesta · Cargando",
+      "texto": "Compará «Cargando» con «Editar revisión». Revisá el acceso, la acción disponible y la salida en D08 · Corregir respuesta.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.correct",
+      "ruta": "Organización · Historial y revisión · Corregir respuesta"
+    },
+    {
+      "tablero": "V4D-Corregir",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D08 · Corregir respuesta · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Editar revisión». Revisá el acceso, la acción disponible y la salida en D08 · Corregir respuesta.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.correct",
+      "ruta": "Organización · Historial y revisión · Corregir respuesta"
+    },
+    {
+      "tablero": "V4D-Corregir",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D08 · Corregir respuesta · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Editar revisión». Revisá el acceso, la acción disponible y la salida en D08 · Corregir respuesta.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.correct",
+      "ruta": "Organización · Historial y revisión · Corregir respuesta"
+    },
+    {
+      "tablero": "V4D-Corregir",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D08 · Corregir respuesta · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Editar revisión». Revisá el acceso, la acción disponible y la salida en D08 · Corregir respuesta.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.correct",
+      "ruta": "Organización · Historial y revisión · Corregir respuesta"
+    },
+    {
+      "tablero": "V4D-Corregir",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D08 · Corregir respuesta · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Editar revisión». Revisá el acceso, la acción disponible y la salida en D08 · Corregir respuesta.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.correct",
+      "ruta": "Organización · Historial y revisión · Corregir respuesta"
+    },
+    {
+      "tablero": "V4D-Corregir",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D08 · Corregir respuesta · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Editar revisión». Revisá el acceso, la acción disponible y la salida en D08 · Corregir respuesta.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.correct",
+      "ruta": "Organización · Historial y revisión · Corregir respuesta"
+    },
+    {
+      "tablero": "V4D-Anular",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D09 · Anular respuesta · Cargando",
+      "texto": "Compará «Cargando» con «Revisar consecuencias». Revisá el acceso, la acción disponible y la salida en D09 · Anular respuesta.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.correct",
+      "ruta": "Organización · Historial y revisión · Anular respuesta"
+    },
+    {
+      "tablero": "V4D-Anular",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D09 · Anular respuesta · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Revisar consecuencias». Revisá el acceso, la acción disponible y la salida en D09 · Anular respuesta.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.correct",
+      "ruta": "Organización · Historial y revisión · Anular respuesta"
+    },
+    {
+      "tablero": "V4D-Anular",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D09 · Anular respuesta · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Revisar consecuencias». Revisá el acceso, la acción disponible y la salida en D09 · Anular respuesta.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.correct",
+      "ruta": "Organización · Historial y revisión · Anular respuesta"
+    },
+    {
+      "tablero": "V4D-Anular",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D09 · Anular respuesta · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Revisar consecuencias». Revisá el acceso, la acción disponible y la salida en D09 · Anular respuesta.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.correct",
+      "ruta": "Organización · Historial y revisión · Anular respuesta"
+    },
+    {
+      "tablero": "V4D-Anular",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D09 · Anular respuesta · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Revisar consecuencias». Revisá el acceso, la acción disponible y la salida en D09 · Anular respuesta.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.correct",
+      "ruta": "Organización · Historial y revisión · Anular respuesta"
+    },
+    {
+      "tablero": "V4D-Anular",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "D09 · Anular respuesta · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Revisar consecuencias». Revisá el acceso, la acción disponible y la salida en D09 · Anular respuesta.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.correct",
+      "ruta": "Organización · Historial y revisión · Anular respuesta"
+    },
+    {
+      "tablero": "V4D-Exportar",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Exportación de resultados",
+      "titulo": "D10 · Exportar a Excel · Cargando",
+      "texto": "Compará «Cargando» con «Preparar archivo». Revisá el acceso, la acción disponible y la salida en D10 · Exportar a Excel.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.export",
+      "ruta": "Organización · Exportación de resultados · Exportar a Excel"
+    },
+    {
+      "tablero": "V4D-Exportar",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Exportación de resultados",
+      "titulo": "D10 · Exportar a Excel · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Preparar archivo». Revisá el acceso, la acción disponible y la salida en D10 · Exportar a Excel.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.export",
+      "ruta": "Organización · Exportación de resultados · Exportar a Excel"
+    },
+    {
+      "tablero": "V4D-Exportar",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Exportación de resultados",
+      "titulo": "D10 · Exportar a Excel · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Preparar archivo». Revisá el acceso, la acción disponible y la salida en D10 · Exportar a Excel.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.export",
+      "ruta": "Organización · Exportación de resultados · Exportar a Excel"
+    },
+    {
+      "tablero": "V4D-Exportar",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Exportación de resultados",
+      "titulo": "D10 · Exportar a Excel · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Preparar archivo». Revisá el acceso, la acción disponible y la salida en D10 · Exportar a Excel.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.export",
+      "ruta": "Organización · Exportación de resultados · Exportar a Excel"
+    },
+    {
+      "tablero": "V4D-Exportar",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Exportación de resultados",
+      "titulo": "D10 · Exportar a Excel · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Preparar archivo». Revisá el acceso, la acción disponible y la salida en D10 · Exportar a Excel.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.export",
+      "ruta": "Organización · Exportación de resultados · Exportar a Excel"
+    },
+    {
+      "tablero": "V4D-Exportar",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Exportación de resultados",
+      "titulo": "D10 · Exportar a Excel · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Preparar archivo». Revisá el acceso, la acción disponible y la salida en D10 · Exportar a Excel.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.export",
+      "ruta": "Organización · Exportación de resultados · Exportar a Excel"
+    },
+    {
+      "tablero": "V4D-Tablero",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D11 · Resultados del pedido · Cargando",
+      "texto": "Compará «Cargando» con «Resumen semanal». Revisá el acceso, la acción disponible y la salida en D11 · Resultados del pedido.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read y alcance del recurso",
+      "ruta": "Organización · Resultado y datos de origen · Resultados del pedido"
+    },
+    {
+      "tablero": "V4D-Tablero",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D11 · Resultados del pedido · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Resumen semanal». Revisá el acceso, la acción disponible y la salida en D11 · Resultados del pedido.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read y alcance del recurso",
+      "ruta": "Organización · Resultado y datos de origen · Resultados del pedido"
+    },
+    {
+      "tablero": "V4D-Tablero",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D11 · Resultados del pedido · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Resumen semanal». Revisá el acceso, la acción disponible y la salida en D11 · Resultados del pedido.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read y alcance del recurso",
+      "ruta": "Organización · Resultado y datos de origen · Resultados del pedido"
+    },
+    {
+      "tablero": "V4D-Tablero",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D11 · Resultados del pedido · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Resumen semanal». Revisá el acceso, la acción disponible y la salida en D11 · Resultados del pedido.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read y alcance del recurso",
+      "ruta": "Organización · Resultado y datos de origen · Resultados del pedido"
+    },
+    {
+      "tablero": "V4D-Tablero",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D11 · Resultados del pedido · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Resumen semanal». Revisá el acceso, la acción disponible y la salida en D11 · Resultados del pedido.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read y alcance del recurso",
+      "ruta": "Organización · Resultado y datos de origen · Resultados del pedido"
+    },
+    {
+      "tablero": "V4D-Tablero",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "D11 · Resultados del pedido · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Resumen semanal». Revisá el acceso, la acción disponible y la salida en D11 · Resultados del pedido.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read y alcance del recurso",
+      "ruta": "Organización · Resultado y datos de origen · Resultados del pedido"
+    },
+    {
+      "tablero": "V4D-Comprobante",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "D12 · Diseño del comprobante · Cargando",
+      "texto": "Compará «Cargando» con «Editor». Revisá el acceso, la acción disponible y la salida en D12 · Diseño del comprobante.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Organización · Reglas y comprobante · Diseño del comprobante"
+    },
+    {
+      "tablero": "V4D-Comprobante",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "D12 · Diseño del comprobante · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Editor». Revisá el acceso, la acción disponible y la salida en D12 · Diseño del comprobante.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Organización · Reglas y comprobante · Diseño del comprobante"
+    },
+    {
+      "tablero": "V4D-Comprobante",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "D12 · Diseño del comprobante · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Editor». Revisá el acceso, la acción disponible y la salida en D12 · Diseño del comprobante.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Organización · Reglas y comprobante · Diseño del comprobante"
+    },
+    {
+      "tablero": "V4D-Comprobante",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "D12 · Diseño del comprobante · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Editor». Revisá el acceso, la acción disponible y la salida en D12 · Diseño del comprobante.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Organización · Reglas y comprobante · Diseño del comprobante"
+    },
+    {
+      "tablero": "V4D-Comprobante",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "D12 · Diseño del comprobante · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Editor». Revisá el acceso, la acción disponible y la salida en D12 · Diseño del comprobante.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Organización · Reglas y comprobante · Diseño del comprobante"
+    },
+    {
+      "tablero": "V4D-Comprobante",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "D12 · Diseño del comprobante · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Editor». Revisá el acceso, la acción disponible y la salida en D12 · Diseño del comprobante.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Organización · Reglas y comprobante · Diseño del comprobante"
+    },
+    {
+      "tablero": "V4D-Documentos",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Documentos recibidos",
+      "titulo": "D13 · Documentos recibidos · Cargando",
+      "texto": "Compará «Cargando» con «Bandeja». Revisá el acceso, la acción disponible y la salida en D13 · Documentos recibidos.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read. Para crear borrador, sumar forms.manage y Asistente",
+      "ruta": "Organización · Documentos recibidos · Documentos recibidos"
+    },
+    {
+      "tablero": "V4D-Documentos",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Documentos recibidos",
+      "titulo": "D13 · Documentos recibidos · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Bandeja». Revisá el acceso, la acción disponible y la salida en D13 · Documentos recibidos.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read. Para crear borrador, sumar forms.manage y Asistente",
+      "ruta": "Organización · Documentos recibidos · Documentos recibidos"
+    },
+    {
+      "tablero": "V4D-Documentos",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Documentos recibidos",
+      "titulo": "D13 · Documentos recibidos · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Bandeja». Revisá el acceso, la acción disponible y la salida en D13 · Documentos recibidos.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read. Para crear borrador, sumar forms.manage y Asistente",
+      "ruta": "Organización · Documentos recibidos · Documentos recibidos"
+    },
+    {
+      "tablero": "V4D-Documentos",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Documentos recibidos",
+      "titulo": "D13 · Documentos recibidos · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Bandeja». Revisá el acceso, la acción disponible y la salida en D13 · Documentos recibidos.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read. Para crear borrador, sumar forms.manage y Asistente",
+      "ruta": "Organización · Documentos recibidos · Documentos recibidos"
+    },
+    {
+      "tablero": "V4D-Documentos",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Documentos recibidos",
+      "titulo": "D13 · Documentos recibidos · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Bandeja». Revisá el acceso, la acción disponible y la salida en D13 · Documentos recibidos.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read. Para crear borrador, sumar forms.manage y Asistente",
+      "ruta": "Organización · Documentos recibidos · Documentos recibidos"
+    },
+    {
+      "tablero": "V4D-Documentos",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Documentos recibidos",
+      "titulo": "D13 · Documentos recibidos · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Bandeja». Revisá el acceso, la acción disponible y la salida en D13 · Documentos recibidos.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.read. Para crear borrador, sumar forms.manage y Asistente",
+      "ruta": "Organización · Documentos recibidos · Documentos recibidos"
+    },
+    {
+      "tablero": "V4D-Hilo",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D14 · Respuesta en el chat · Cargando",
+      "texto": "Compará «Cargando» con «Tarjeta de respuesta». Revisá el acceso, la acción disponible y la salida en D14 · Respuesta en el chat.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Respuesta en el chat"
+    },
+    {
+      "tablero": "V4D-Hilo",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D14 · Respuesta en el chat · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Tarjeta de respuesta». Revisá el acceso, la acción disponible y la salida en D14 · Respuesta en el chat.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Respuesta en el chat"
+    },
+    {
+      "tablero": "V4D-Hilo",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D14 · Respuesta en el chat · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Tarjeta de respuesta». Revisá el acceso, la acción disponible y la salida en D14 · Respuesta en el chat.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Respuesta en el chat"
+    },
+    {
+      "tablero": "V4D-Hilo",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D14 · Respuesta en el chat · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Tarjeta de respuesta». Revisá el acceso, la acción disponible y la salida en D14 · Respuesta en el chat.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Respuesta en el chat"
+    },
+    {
+      "tablero": "V4D-Hilo",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D14 · Respuesta en el chat · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Tarjeta de respuesta». Revisá el acceso, la acción disponible y la salida en D14 · Respuesta en el chat.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Respuesta en el chat"
+    },
+    {
+      "tablero": "V4D-Hilo",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D14 · Respuesta en el chat · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Tarjeta de respuesta». Revisá el acceso, la acción disponible y la salida en D14 · Respuesta en el chat.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Respuesta en el chat"
+    },
+    {
+      "tablero": "V4D-Fotos",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Fotos en respuestas y chat",
+      "titulo": "D15 · Fotos del remito · Cargando",
+      "texto": "Compará «Cargando» con «Foto 1 de 2». Revisá el acceso, la acción disponible y la salida en D15 · Fotos del remito.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Permiso del origen, autoría cuando corresponda y acceso al archivo",
+      "ruta": "Organización · Fotos en respuestas y chat · Fotos del remito"
+    },
+    {
+      "tablero": "V4D-Fotos",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Fotos en respuestas y chat",
+      "titulo": "D15 · Fotos del remito · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Foto 1 de 2». Revisá el acceso, la acción disponible y la salida en D15 · Fotos del remito.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Permiso del origen, autoría cuando corresponda y acceso al archivo",
+      "ruta": "Organización · Fotos en respuestas y chat · Fotos del remito"
+    },
+    {
+      "tablero": "V4D-Fotos",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Fotos en respuestas y chat",
+      "titulo": "D15 · Fotos del remito · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Foto 1 de 2». Revisá el acceso, la acción disponible y la salida en D15 · Fotos del remito.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Permiso del origen, autoría cuando corresponda y acceso al archivo",
+      "ruta": "Organización · Fotos en respuestas y chat · Fotos del remito"
+    },
+    {
+      "tablero": "V4D-Fotos",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Fotos en respuestas y chat",
+      "titulo": "D15 · Fotos del remito · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Foto 1 de 2». Revisá el acceso, la acción disponible y la salida en D15 · Fotos del remito.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Permiso del origen, autoría cuando corresponda y acceso al archivo",
+      "ruta": "Organización · Fotos en respuestas y chat · Fotos del remito"
+    },
+    {
+      "tablero": "V4D-Fotos",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Fotos en respuestas y chat",
+      "titulo": "D15 · Fotos del remito · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Foto 1 de 2». Revisá el acceso, la acción disponible y la salida en D15 · Fotos del remito.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Permiso del origen, autoría cuando corresponda y acceso al archivo",
+      "ruta": "Organización · Fotos en respuestas y chat · Fotos del remito"
+    },
+    {
+      "tablero": "V4D-Fotos",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Fotos en respuestas y chat",
+      "titulo": "D15 · Fotos del remito · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Foto 1 de 2». Revisá el acceso, la acción disponible y la salida en D15 · Fotos del remito.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Permiso del origen, autoría cuando corresponda y acceso al archivo",
+      "ruta": "Organización · Fotos en respuestas y chat · Fotos del remito"
+    },
+    {
+      "tablero": "V4D-Adjuntos",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D16 · Archivos de Internos · Cargando",
+      "texto": "Compará «Cargando» con «Archivos del hilo». Revisá el acceso, la acción disponible y la salida en D16 · Archivos de Internos.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Archivos de Internos"
+    },
+    {
+      "tablero": "V4D-Adjuntos",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D16 · Archivos de Internos · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Archivos del hilo». Revisá el acceso, la acción disponible y la salida en D16 · Archivos de Internos.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Archivos de Internos"
+    },
+    {
+      "tablero": "V4D-Adjuntos",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D16 · Archivos de Internos · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Archivos del hilo». Revisá el acceso, la acción disponible y la salida en D16 · Archivos de Internos.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Archivos de Internos"
+    },
+    {
+      "tablero": "V4D-Adjuntos",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D16 · Archivos de Internos · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Archivos del hilo». Revisá el acceso, la acción disponible y la salida en D16 · Archivos de Internos.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Archivos de Internos"
+    },
+    {
+      "tablero": "V4D-Adjuntos",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D16 · Archivos de Internos · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Archivos del hilo». Revisá el acceso, la acción disponible y la salida en D16 · Archivos de Internos.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Archivos de Internos"
+    },
+    {
+      "tablero": "V4D-Adjuntos",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "D16 · Archivos de Internos · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Archivos del hilo». Revisá el acceso, la acción disponible y la salida en D16 · Archivos de Internos.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Archivos de Internos"
+    },
+    {
+      "tablero": "V4D-Avisos",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "D17 · Novedades del pedido · Cargando",
+      "texto": "Compará «Cargando» con «Aviso automático». Revisá el acceso, la acción disponible y la salida en D17 · Novedades del pedido.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal o whatsapp.customers según bandeja. Verificar participación y operación",
+      "ruta": "Organización · WhatsApp · Chats · Novedades del pedido"
+    },
+    {
+      "tablero": "V4D-Avisos",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "D17 · Novedades del pedido · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Aviso automático». Revisá el acceso, la acción disponible y la salida en D17 · Novedades del pedido.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal o whatsapp.customers según bandeja. Verificar participación y operación",
+      "ruta": "Organización · WhatsApp · Chats · Novedades del pedido"
+    },
+    {
+      "tablero": "V4D-Avisos",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "D17 · Novedades del pedido · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Aviso automático». Revisá el acceso, la acción disponible y la salida en D17 · Novedades del pedido.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal o whatsapp.customers según bandeja. Verificar participación y operación",
+      "ruta": "Organización · WhatsApp · Chats · Novedades del pedido"
+    },
+    {
+      "tablero": "V4D-Avisos",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "D17 · Novedades del pedido · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Aviso automático». Revisá el acceso, la acción disponible y la salida en D17 · Novedades del pedido.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal o whatsapp.customers según bandeja. Verificar participación y operación",
+      "ruta": "Organización · WhatsApp · Chats · Novedades del pedido"
+    },
+    {
+      "tablero": "V4D-Avisos",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "D17 · Novedades del pedido · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Aviso automático». Revisá el acceso, la acción disponible y la salida en D17 · Novedades del pedido.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal o whatsapp.customers según bandeja. Verificar participación y operación",
+      "ruta": "Organización · WhatsApp · Chats · Novedades del pedido"
+    },
+    {
+      "tablero": "V4D-Avisos",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "D17 · Novedades del pedido · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Aviso automático». Revisá el acceso, la acción disponible y la salida en D17 · Novedades del pedido.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal o whatsapp.customers según bandeja. Verificar participación y operación",
+      "ruta": "Organización · WhatsApp · Chats · Novedades del pedido"
+    },
+    {
+      "tablero": "V4D-Campana",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Campana y regreso",
+      "titulo": "D18 · Notificaciones · Cargando",
+      "texto": "Compará «Cargando» con «Sin leer». Revisá el acceso, la acción disponible y la salida en D18 · Notificaciones.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Destinatario vigente. Revalidar el permiso del origen en cada apertura",
+      "ruta": "Organización · Campana y regreso · Notificaciones"
+    },
+    {
+      "tablero": "V4D-Campana",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Campana y regreso",
+      "titulo": "D18 · Notificaciones · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Sin leer». Revisá el acceso, la acción disponible y la salida en D18 · Notificaciones.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Destinatario vigente. Revalidar el permiso del origen en cada apertura",
+      "ruta": "Organización · Campana y regreso · Notificaciones"
+    },
+    {
+      "tablero": "V4D-Campana",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Campana y regreso",
+      "titulo": "D18 · Notificaciones · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Sin leer». Revisá el acceso, la acción disponible y la salida en D18 · Notificaciones.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Destinatario vigente. Revalidar el permiso del origen en cada apertura",
+      "ruta": "Organización · Campana y regreso · Notificaciones"
+    },
+    {
+      "tablero": "V4D-Campana",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Campana y regreso",
+      "titulo": "D18 · Notificaciones · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Sin leer». Revisá el acceso, la acción disponible y la salida en D18 · Notificaciones.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Destinatario vigente. Revalidar el permiso del origen en cada apertura",
+      "ruta": "Organización · Campana y regreso · Notificaciones"
+    },
+    {
+      "tablero": "V4D-Campana",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Campana y regreso",
+      "titulo": "D18 · Notificaciones · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Sin leer». Revisá el acceso, la acción disponible y la salida en D18 · Notificaciones.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Destinatario vigente. Revalidar el permiso del origen en cada apertura",
+      "ruta": "Organización · Campana y regreso · Notificaciones"
+    },
+    {
+      "tablero": "V4D-Campana",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Campana y regreso",
+      "titulo": "D18 · Notificaciones · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Sin leer». Revisá el acceso, la acción disponible y la salida en D18 · Notificaciones.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Destinatario vigente. Revalidar el permiso del origen en cada apertura",
+      "ruta": "Organización · Campana y regreso · Notificaciones"
+    },
+    {
+      "tablero": "V4D-Plantilla",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Plantillas de WhatsApp",
+      "titulo": "D19 · Plantilla de comprobante · Cargando",
+      "texto": "Compará «Cargando» con «Documento en el encabezado». Revisá el acceso, la acción disponible y la salida en D19 · Plantilla de comprobante.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage",
+      "ruta": "Organización · Plantillas de WhatsApp · Plantilla de comprobante"
+    },
+    {
+      "tablero": "V4D-Plantilla",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Plantillas de WhatsApp",
+      "titulo": "D19 · Plantilla de comprobante · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Documento en el encabezado». Revisá el acceso, la acción disponible y la salida en D19 · Plantilla de comprobante.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage",
+      "ruta": "Organización · Plantillas de WhatsApp · Plantilla de comprobante"
+    },
+    {
+      "tablero": "V4D-Plantilla",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Plantillas de WhatsApp",
+      "titulo": "D19 · Plantilla de comprobante · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Documento en el encabezado». Revisá el acceso, la acción disponible y la salida en D19 · Plantilla de comprobante.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage",
+      "ruta": "Organización · Plantillas de WhatsApp · Plantilla de comprobante"
+    },
+    {
+      "tablero": "V4D-Plantilla",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Plantillas de WhatsApp",
+      "titulo": "D19 · Plantilla de comprobante · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Documento en el encabezado». Revisá el acceso, la acción disponible y la salida en D19 · Plantilla de comprobante.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage",
+      "ruta": "Organización · Plantillas de WhatsApp · Plantilla de comprobante"
+    },
+    {
+      "tablero": "V4D-Plantilla",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Plantillas de WhatsApp",
+      "titulo": "D19 · Plantilla de comprobante · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Documento en el encabezado». Revisá el acceso, la acción disponible y la salida en D19 · Plantilla de comprobante.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage",
+      "ruta": "Organización · Plantillas de WhatsApp · Plantilla de comprobante"
+    },
+    {
+      "tablero": "V4D-Plantilla",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Plantillas de WhatsApp",
+      "titulo": "D19 · Plantilla de comprobante · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Documento en el encabezado». Revisá el acceso, la acción disponible y la salida en D19 · Plantilla de comprobante.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage",
+      "ruta": "Organización · Plantillas de WhatsApp · Plantilla de comprobante"
+    }
+  ]
+}

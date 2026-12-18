@@ -1,0 +1,1520 @@
+{
+  "id": "v4f-v4b-escritorio",
+  "titulo": "V4F · Estados de V4B · Escritorio",
+  "orden": 906,
+  "resumen": "126 situaciones independientes. Revisá el actor antes de pasar a la siguiente. Las muestras no ejecutan operaciones reales.",
+  "pasos": [
+    {
+      "tablero": "V4B-Editor",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B01 · Visita a cliente · Cargando",
+      "texto": "Compará «Cargando» con «Diseño». Revisá el acceso, la acción disponible y la salida en B01 · Visita a cliente.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "V4B-Editor",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B01 · Visita a cliente · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Diseño». Revisá el acceso, la acción disponible y la salida en B01 · Visita a cliente.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "V4B-Editor",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B01 · Visita a cliente · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Diseño». Revisá el acceso, la acción disponible y la salida en B01 · Visita a cliente.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "V4B-Editor",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B01 · Visita a cliente · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Diseño». Revisá el acceso, la acción disponible y la salida en B01 · Visita a cliente.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "V4B-Editor",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B01 · Visita a cliente · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Diseño». Revisá el acceso, la acción disponible y la salida en B01 · Visita a cliente.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "V4B-Editor",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B01 · Visita a cliente · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Diseño». Revisá el acceso, la acción disponible y la salida en B01 · Visita a cliente.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "V4B-Oficial",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B02 · Vista oficial · Cargando",
+      "texto": "Compará «Cargando» con «Versión publicada». Revisá el acceso, la acción disponible y la salida en B02 · Vista oficial.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read",
+      "ruta": "Formularios · Vista oficial"
+    },
+    {
+      "tablero": "V4B-Oficial",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B02 · Vista oficial · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Versión publicada». Revisá el acceso, la acción disponible y la salida en B02 · Vista oficial.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read",
+      "ruta": "Formularios · Vista oficial"
+    },
+    {
+      "tablero": "V4B-Oficial",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B02 · Vista oficial · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Versión publicada». Revisá el acceso, la acción disponible y la salida en B02 · Vista oficial.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read",
+      "ruta": "Formularios · Vista oficial"
+    },
+    {
+      "tablero": "V4B-Oficial",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B02 · Vista oficial · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Versión publicada». Revisá el acceso, la acción disponible y la salida en B02 · Vista oficial.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read",
+      "ruta": "Formularios · Vista oficial"
+    },
+    {
+      "tablero": "V4B-Oficial",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B02 · Vista oficial · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Versión publicada». Revisá el acceso, la acción disponible y la salida en B02 · Vista oficial.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read",
+      "ruta": "Formularios · Vista oficial"
+    },
+    {
+      "tablero": "V4B-Oficial",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B02 · Vista oficial · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Versión publicada». Revisá el acceso, la acción disponible y la salida en B02 · Vista oficial.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read",
+      "ruta": "Formularios · Vista oficial"
+    },
+    {
+      "tablero": "V4B-Copiar",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B03 · Copiar formulario · Cargando",
+      "texto": "Compará «Cargando» con «Datos de la copia». Revisá el acceso, la acción disponible y la salida en B03 · Copiar formulario.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Copiar formulario"
+    },
+    {
+      "tablero": "V4B-Copiar",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B03 · Copiar formulario · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Datos de la copia». Revisá el acceso, la acción disponible y la salida en B03 · Copiar formulario.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Copiar formulario"
+    },
+    {
+      "tablero": "V4B-Copiar",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B03 · Copiar formulario · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Datos de la copia». Revisá el acceso, la acción disponible y la salida en B03 · Copiar formulario.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Copiar formulario"
+    },
+    {
+      "tablero": "V4B-Copiar",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B03 · Copiar formulario · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Datos de la copia». Revisá el acceso, la acción disponible y la salida en B03 · Copiar formulario.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Copiar formulario"
+    },
+    {
+      "tablero": "V4B-Copiar",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B03 · Copiar formulario · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Datos de la copia». Revisá el acceso, la acción disponible y la salida en B03 · Copiar formulario.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Copiar formulario"
+    },
+    {
+      "tablero": "V4B-Copiar",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B03 · Copiar formulario · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Datos de la copia». Revisá el acceso, la acción disponible y la salida en B03 · Copiar formulario.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Copiar formulario"
+    },
+    {
+      "tablero": "V4B-Condiciones",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B04 · Mostrar si · Cargando",
+      "texto": "Compará «Cargando» con «Condiciones». Revisá el acceso, la acción disponible y la salida en B04 · Mostrar si.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Mostrar si"
+    },
+    {
+      "tablero": "V4B-Condiciones",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B04 · Mostrar si · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Condiciones». Revisá el acceso, la acción disponible y la salida en B04 · Mostrar si.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Mostrar si"
+    },
+    {
+      "tablero": "V4B-Condiciones",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B04 · Mostrar si · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Condiciones». Revisá el acceso, la acción disponible y la salida en B04 · Mostrar si.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Mostrar si"
+    },
+    {
+      "tablero": "V4B-Condiciones",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B04 · Mostrar si · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Condiciones». Revisá el acceso, la acción disponible y la salida en B04 · Mostrar si.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Mostrar si"
+    },
+    {
+      "tablero": "V4B-Condiciones",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B04 · Mostrar si · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Condiciones». Revisá el acceso, la acción disponible y la salida en B04 · Mostrar si.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Mostrar si"
+    },
+    {
+      "tablero": "V4B-Condiciones",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B04 · Mostrar si · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Condiciones». Revisá el acceso, la acción disponible y la salida en B04 · Mostrar si.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Mostrar si"
+    },
+    {
+      "tablero": "V4B-Calculo",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B05 · Cálculo del total · Cargando",
+      "texto": "Compará «Cargando» con «Fórmula». Revisá el acceso, la acción disponible y la salida en B05 · Cálculo del total.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Cálculo del total"
+    },
+    {
+      "tablero": "V4B-Calculo",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B05 · Cálculo del total · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Fórmula». Revisá el acceso, la acción disponible y la salida en B05 · Cálculo del total.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Cálculo del total"
+    },
+    {
+      "tablero": "V4B-Calculo",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B05 · Cálculo del total · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Fórmula». Revisá el acceso, la acción disponible y la salida en B05 · Cálculo del total.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Cálculo del total"
+    },
+    {
+      "tablero": "V4B-Calculo",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B05 · Cálculo del total · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Fórmula». Revisá el acceso, la acción disponible y la salida en B05 · Cálculo del total.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Cálculo del total"
+    },
+    {
+      "tablero": "V4B-Calculo",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B05 · Cálculo del total · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Fórmula». Revisá el acceso, la acción disponible y la salida en B05 · Cálculo del total.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Cálculo del total"
+    },
+    {
+      "tablero": "V4B-Calculo",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B05 · Cálculo del total · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Fórmula». Revisá el acceso, la acción disponible y la salida en B05 · Cálculo del total.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Cálculo del total"
+    },
+    {
+      "tablero": "V4B-Bloque",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B06 · Bloque de productos · Cargando",
+      "texto": "Compará «Cargando» con «Definición». Revisá el acceso, la acción disponible y la salida en B06 · Bloque de productos.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Bloque de productos"
+    },
+    {
+      "tablero": "V4B-Bloque",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B06 · Bloque de productos · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Definición». Revisá el acceso, la acción disponible y la salida en B06 · Bloque de productos.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Bloque de productos"
+    },
+    {
+      "tablero": "V4B-Bloque",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B06 · Bloque de productos · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Definición». Revisá el acceso, la acción disponible y la salida en B06 · Bloque de productos.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Bloque de productos"
+    },
+    {
+      "tablero": "V4B-Bloque",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B06 · Bloque de productos · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Definición». Revisá el acceso, la acción disponible y la salida en B06 · Bloque de productos.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Bloque de productos"
+    },
+    {
+      "tablero": "V4B-Bloque",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B06 · Bloque de productos · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Definición». Revisá el acceso, la acción disponible y la salida en B06 · Bloque de productos.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Bloque de productos"
+    },
+    {
+      "tablero": "V4B-Bloque",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B06 · Bloque de productos · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Definición». Revisá el acceso, la acción disponible y la salida en B06 · Bloque de productos.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Bloque de productos"
+    },
+    {
+      "tablero": "V4B-Listas",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B07 · Listas dependientes · Cargando",
+      "texto": "Compará «Cargando» con «Vínculo». Revisá el acceso, la acción disponible y la salida en B07 · Listas dependientes.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Listas dependientes"
+    },
+    {
+      "tablero": "V4B-Listas",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B07 · Listas dependientes · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Vínculo». Revisá el acceso, la acción disponible y la salida en B07 · Listas dependientes.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Listas dependientes"
+    },
+    {
+      "tablero": "V4B-Listas",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B07 · Listas dependientes · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Vínculo». Revisá el acceso, la acción disponible y la salida en B07 · Listas dependientes.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Listas dependientes"
+    },
+    {
+      "tablero": "V4B-Listas",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B07 · Listas dependientes · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Vínculo». Revisá el acceso, la acción disponible y la salida en B07 · Listas dependientes.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Listas dependientes"
+    },
+    {
+      "tablero": "V4B-Listas",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B07 · Listas dependientes · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Vínculo». Revisá el acceso, la acción disponible y la salida en B07 · Listas dependientes.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Listas dependientes"
+    },
+    {
+      "tablero": "V4B-Listas",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B07 · Listas dependientes · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Vínculo». Revisá el acceso, la acción disponible y la salida en B07 · Listas dependientes.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Listas dependientes"
+    },
+    {
+      "tablero": "V4B-Ubicacion",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B08 · Ubicación de la visita · Cargando",
+      "texto": "Compará «Cargando» con «Pregunta». Revisá el acceso, la acción disponible y la salida en B08 · Ubicación de la visita.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Ubicación de la visita"
+    },
+    {
+      "tablero": "V4B-Ubicacion",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B08 · Ubicación de la visita · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Pregunta». Revisá el acceso, la acción disponible y la salida en B08 · Ubicación de la visita.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Ubicación de la visita"
+    },
+    {
+      "tablero": "V4B-Ubicacion",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B08 · Ubicación de la visita · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Pregunta». Revisá el acceso, la acción disponible y la salida en B08 · Ubicación de la visita.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Ubicación de la visita"
+    },
+    {
+      "tablero": "V4B-Ubicacion",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B08 · Ubicación de la visita · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Pregunta». Revisá el acceso, la acción disponible y la salida en B08 · Ubicación de la visita.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Ubicación de la visita"
+    },
+    {
+      "tablero": "V4B-Ubicacion",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B08 · Ubicación de la visita · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Pregunta». Revisá el acceso, la acción disponible y la salida en B08 · Ubicación de la visita.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Ubicación de la visita"
+    },
+    {
+      "tablero": "V4B-Ubicacion",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B08 · Ubicación de la visita · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Pregunta». Revisá el acceso, la acción disponible y la salida en B08 · Ubicación de la visita.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Ubicación de la visita"
+    },
+    {
+      "tablero": "V4B-Oferta",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B09 · Oferta y sugerencias · Cargando",
+      "texto": "Compará «Cargando» con «Cuándo ofrecer». Revisá el acceso, la acción disponible y la salida en B09 · Oferta y sugerencias.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage para la oferta y formsuggestions.manage para las sugerencias posteriores",
+      "ruta": "Formularios · Oferta y sugerencias"
+    },
+    {
+      "tablero": "V4B-Oferta",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B09 · Oferta y sugerencias · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Cuándo ofrecer». Revisá el acceso, la acción disponible y la salida en B09 · Oferta y sugerencias.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage para la oferta y formsuggestions.manage para las sugerencias posteriores",
+      "ruta": "Formularios · Oferta y sugerencias"
+    },
+    {
+      "tablero": "V4B-Oferta",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B09 · Oferta y sugerencias · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Cuándo ofrecer». Revisá el acceso, la acción disponible y la salida en B09 · Oferta y sugerencias.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage para la oferta y formsuggestions.manage para las sugerencias posteriores",
+      "ruta": "Formularios · Oferta y sugerencias"
+    },
+    {
+      "tablero": "V4B-Oferta",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B09 · Oferta y sugerencias · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Cuándo ofrecer». Revisá el acceso, la acción disponible y la salida en B09 · Oferta y sugerencias.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage para la oferta y formsuggestions.manage para las sugerencias posteriores",
+      "ruta": "Formularios · Oferta y sugerencias"
+    },
+    {
+      "tablero": "V4B-Oferta",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B09 · Oferta y sugerencias · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Cuándo ofrecer». Revisá el acceso, la acción disponible y la salida en B09 · Oferta y sugerencias.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage para la oferta y formsuggestions.manage para las sugerencias posteriores",
+      "ruta": "Formularios · Oferta y sugerencias"
+    },
+    {
+      "tablero": "V4B-Oferta",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B09 · Oferta y sugerencias · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Cuándo ofrecer». Revisá el acceso, la acción disponible y la salida en B09 · Oferta y sugerencias.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage para la oferta y formsuggestions.manage para las sugerencias posteriores",
+      "ruta": "Formularios · Oferta y sugerencias"
+    },
+    {
+      "tablero": "V4B-Lectura",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Editor y muestras",
+      "titulo": "B10 · Lectura de documentos · Cargando",
+      "texto": "Compará «Cargando» con «Mapeo». Revisá el acceso, la acción disponible y la salida en B10 · Lectura de documentos.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente. Ejemplos sobre respuestas requieren además formrecords.read",
+      "ruta": "Formularios · Lectura de documentos"
+    },
+    {
+      "tablero": "V4B-Lectura",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Editor y muestras",
+      "titulo": "B10 · Lectura de documentos · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Mapeo». Revisá el acceso, la acción disponible y la salida en B10 · Lectura de documentos.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente. Ejemplos sobre respuestas requieren además formrecords.read",
+      "ruta": "Formularios · Lectura de documentos"
+    },
+    {
+      "tablero": "V4B-Lectura",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Editor y muestras",
+      "titulo": "B10 · Lectura de documentos · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Mapeo». Revisá el acceso, la acción disponible y la salida en B10 · Lectura de documentos.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente. Ejemplos sobre respuestas requieren además formrecords.read",
+      "ruta": "Formularios · Lectura de documentos"
+    },
+    {
+      "tablero": "V4B-Lectura",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Editor y muestras",
+      "titulo": "B10 · Lectura de documentos · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Mapeo». Revisá el acceso, la acción disponible y la salida en B10 · Lectura de documentos.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente. Ejemplos sobre respuestas requieren además formrecords.read",
+      "ruta": "Formularios · Lectura de documentos"
+    },
+    {
+      "tablero": "V4B-Lectura",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Editor y muestras",
+      "titulo": "B10 · Lectura de documentos · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Mapeo». Revisá el acceso, la acción disponible y la salida en B10 · Lectura de documentos.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente. Ejemplos sobre respuestas requieren además formrecords.read",
+      "ruta": "Formularios · Lectura de documentos"
+    },
+    {
+      "tablero": "V4B-Lectura",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Editor y muestras",
+      "titulo": "B10 · Lectura de documentos · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Mapeo». Revisá el acceso, la acción disponible y la salida en B10 · Lectura de documentos.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente. Ejemplos sobre respuestas requieren además formrecords.read",
+      "ruta": "Formularios · Lectura de documentos"
+    },
+    {
+      "tablero": "V4B-Propuesta",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Asistente y editor",
+      "titulo": "B11 · Armar con IA · Cargando",
+      "texto": "Compará «Cargando» con «Propuesta». Revisá el acceso, la acción disponible y la salida en B11 · Armar con IA.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente. El canal no da permiso de diseño",
+      "ruta": "Formularios · Armar con IA"
+    },
+    {
+      "tablero": "V4B-Propuesta",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Asistente y editor",
+      "titulo": "B11 · Armar con IA · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Propuesta». Revisá el acceso, la acción disponible y la salida en B11 · Armar con IA.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente. El canal no da permiso de diseño",
+      "ruta": "Formularios · Armar con IA"
+    },
+    {
+      "tablero": "V4B-Propuesta",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Asistente y editor",
+      "titulo": "B11 · Armar con IA · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Propuesta». Revisá el acceso, la acción disponible y la salida en B11 · Armar con IA.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente. El canal no da permiso de diseño",
+      "ruta": "Formularios · Armar con IA"
+    },
+    {
+      "tablero": "V4B-Propuesta",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Asistente y editor",
+      "titulo": "B11 · Armar con IA · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Propuesta». Revisá el acceso, la acción disponible y la salida en B11 · Armar con IA.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente. El canal no da permiso de diseño",
+      "ruta": "Formularios · Armar con IA"
+    },
+    {
+      "tablero": "V4B-Propuesta",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Asistente y editor",
+      "titulo": "B11 · Armar con IA · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Propuesta». Revisá el acceso, la acción disponible y la salida en B11 · Armar con IA.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente. El canal no da permiso de diseño",
+      "ruta": "Formularios · Armar con IA"
+    },
+    {
+      "tablero": "V4B-Propuesta",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Asistente y editor",
+      "titulo": "B11 · Armar con IA · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Propuesta». Revisá el acceso, la acción disponible y la salida en B11 · Armar con IA.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente. El canal no da permiso de diseño",
+      "ruta": "Formularios · Armar con IA"
+    },
+    {
+      "tablero": "V4B-WhatsApp",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Revisión interna del pedido",
+      "titulo": "B12 · Solicitud desde WhatsApp · Cargando",
+      "texto": "Compará «Cargando» con «Revisar propuesta». Revisá el acceso, la acción disponible y la salida en B12 · Solicitud desde WhatsApp.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente. El canal no da permiso de diseño",
+      "ruta": "Formularios · Solicitud desde WhatsApp"
+    },
+    {
+      "tablero": "V4B-WhatsApp",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Revisión interna del pedido",
+      "titulo": "B12 · Solicitud desde WhatsApp · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Revisar propuesta». Revisá el acceso, la acción disponible y la salida en B12 · Solicitud desde WhatsApp.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente. El canal no da permiso de diseño",
+      "ruta": "Formularios · Solicitud desde WhatsApp"
+    },
+    {
+      "tablero": "V4B-WhatsApp",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Revisión interna del pedido",
+      "titulo": "B12 · Solicitud desde WhatsApp · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Revisar propuesta». Revisá el acceso, la acción disponible y la salida en B12 · Solicitud desde WhatsApp.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente. El canal no da permiso de diseño",
+      "ruta": "Formularios · Solicitud desde WhatsApp"
+    },
+    {
+      "tablero": "V4B-WhatsApp",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Revisión interna del pedido",
+      "titulo": "B12 · Solicitud desde WhatsApp · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Revisar propuesta». Revisá el acceso, la acción disponible y la salida en B12 · Solicitud desde WhatsApp.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente. El canal no da permiso de diseño",
+      "ruta": "Formularios · Solicitud desde WhatsApp"
+    },
+    {
+      "tablero": "V4B-WhatsApp",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Revisión interna del pedido",
+      "titulo": "B12 · Solicitud desde WhatsApp · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Revisar propuesta». Revisá el acceso, la acción disponible y la salida en B12 · Solicitud desde WhatsApp.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente. El canal no da permiso de diseño",
+      "ruta": "Formularios · Solicitud desde WhatsApp"
+    },
+    {
+      "tablero": "V4B-WhatsApp",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Revisión interna del pedido",
+      "titulo": "B12 · Solicitud desde WhatsApp · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Revisar propuesta». Revisá el acceso, la acción disponible y la salida en B12 · Solicitud desde WhatsApp.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente. El canal no da permiso de diseño",
+      "ruta": "Formularios · Solicitud desde WhatsApp"
+    },
+    {
+      "tablero": "V4B-Reglas",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B13 · Reglas de Visita a cliente · Cargando",
+      "texto": "Compará «Cargando» con «Reglas activas». Revisá el acceso, la acción disponible y la salida en B13 · Reglas de Visita a cliente.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Formularios · Reglas de Visita a cliente"
+    },
+    {
+      "tablero": "V4B-Reglas",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B13 · Reglas de Visita a cliente · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Reglas activas». Revisá el acceso, la acción disponible y la salida en B13 · Reglas de Visita a cliente.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Formularios · Reglas de Visita a cliente"
+    },
+    {
+      "tablero": "V4B-Reglas",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B13 · Reglas de Visita a cliente · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Reglas activas». Revisá el acceso, la acción disponible y la salida en B13 · Reglas de Visita a cliente.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Formularios · Reglas de Visita a cliente"
+    },
+    {
+      "tablero": "V4B-Reglas",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B13 · Reglas de Visita a cliente · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Reglas activas». Revisá el acceso, la acción disponible y la salida en B13 · Reglas de Visita a cliente.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Formularios · Reglas de Visita a cliente"
+    },
+    {
+      "tablero": "V4B-Reglas",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B13 · Reglas de Visita a cliente · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Reglas activas». Revisá el acceso, la acción disponible y la salida en B13 · Reglas de Visita a cliente.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Formularios · Reglas de Visita a cliente"
+    },
+    {
+      "tablero": "V4B-Reglas",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B13 · Reglas de Visita a cliente · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Reglas activas». Revisá el acceso, la acción disponible y la salida en B13 · Reglas de Visita a cliente.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Formularios · Reglas de Visita a cliente"
+    },
+    {
+      "tablero": "V4B-Item",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B14 · Condiciones del bloque · Cargando",
+      "texto": "Compará «Cargando» con «Mismo ítem». Revisá el acceso, la acción disponible y la salida en B14 · Condiciones del bloque.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Formularios · Condiciones del bloque"
+    },
+    {
+      "tablero": "V4B-Item",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B14 · Condiciones del bloque · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Mismo ítem». Revisá el acceso, la acción disponible y la salida en B14 · Condiciones del bloque.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Formularios · Condiciones del bloque"
+    },
+    {
+      "tablero": "V4B-Item",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B14 · Condiciones del bloque · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Mismo ítem». Revisá el acceso, la acción disponible y la salida en B14 · Condiciones del bloque.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Formularios · Condiciones del bloque"
+    },
+    {
+      "tablero": "V4B-Item",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B14 · Condiciones del bloque · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Mismo ítem». Revisá el acceso, la acción disponible y la salida en B14 · Condiciones del bloque.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Formularios · Condiciones del bloque"
+    },
+    {
+      "tablero": "V4B-Item",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B14 · Condiciones del bloque · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Mismo ítem». Revisá el acceso, la acción disponible y la salida en B14 · Condiciones del bloque.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Formularios · Condiciones del bloque"
+    },
+    {
+      "tablero": "V4B-Item",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B14 · Condiciones del bloque · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Mismo ítem». Revisá el acceso, la acción disponible y la salida en B14 · Condiciones del bloque.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Formularios · Condiciones del bloque"
+    },
+    {
+      "tablero": "V4B-Plantilla",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B15 · Reglas de la plantilla · Cargando",
+      "texto": "Compará «Cargando» con «Adaptar». Revisá el acceso, la acción disponible y la salida en B15 · Reglas de la plantilla.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Formularios · Reglas de la plantilla"
+    },
+    {
+      "tablero": "V4B-Plantilla",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B15 · Reglas de la plantilla · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Adaptar». Revisá el acceso, la acción disponible y la salida en B15 · Reglas de la plantilla.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Formularios · Reglas de la plantilla"
+    },
+    {
+      "tablero": "V4B-Plantilla",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B15 · Reglas de la plantilla · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Adaptar». Revisá el acceso, la acción disponible y la salida en B15 · Reglas de la plantilla.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Formularios · Reglas de la plantilla"
+    },
+    {
+      "tablero": "V4B-Plantilla",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B15 · Reglas de la plantilla · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Adaptar». Revisá el acceso, la acción disponible y la salida en B15 · Reglas de la plantilla.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Formularios · Reglas de la plantilla"
+    },
+    {
+      "tablero": "V4B-Plantilla",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B15 · Reglas de la plantilla · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Adaptar». Revisá el acceso, la acción disponible y la salida en B15 · Reglas de la plantilla.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Formularios · Reglas de la plantilla"
+    },
+    {
+      "tablero": "V4B-Plantilla",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B15 · Reglas de la plantilla · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Adaptar». Revisá el acceso, la acción disponible y la salida en B15 · Reglas de la plantilla.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage",
+      "ruta": "Formularios · Reglas de la plantilla"
+    },
+    {
+      "tablero": "V4B-Texto",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Reglas y Asistente",
+      "titulo": "B16 · Reglas desde texto · Cargando",
+      "texto": "Compará «Cargando» con «Comparación». Revisá el acceso, la acción disponible y la salida en B16 · Reglas desde texto.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage y Asistente",
+      "ruta": "Formularios · Reglas desde texto"
+    },
+    {
+      "tablero": "V4B-Texto",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Reglas y Asistente",
+      "titulo": "B16 · Reglas desde texto · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Comparación». Revisá el acceso, la acción disponible y la salida en B16 · Reglas desde texto.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage y Asistente",
+      "ruta": "Formularios · Reglas desde texto"
+    },
+    {
+      "tablero": "V4B-Texto",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Reglas y Asistente",
+      "titulo": "B16 · Reglas desde texto · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Comparación». Revisá el acceso, la acción disponible y la salida en B16 · Reglas desde texto.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage y Asistente",
+      "ruta": "Formularios · Reglas desde texto"
+    },
+    {
+      "tablero": "V4B-Texto",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Reglas y Asistente",
+      "titulo": "B16 · Reglas desde texto · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Comparación». Revisá el acceso, la acción disponible y la salida en B16 · Reglas desde texto.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage y Asistente",
+      "ruta": "Formularios · Reglas desde texto"
+    },
+    {
+      "tablero": "V4B-Texto",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Reglas y Asistente",
+      "titulo": "B16 · Reglas desde texto · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Comparación». Revisá el acceso, la acción disponible y la salida en B16 · Reglas desde texto.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage y Asistente",
+      "ruta": "Formularios · Reglas desde texto"
+    },
+    {
+      "tablero": "V4B-Texto",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Reglas y Asistente",
+      "titulo": "B16 · Reglas desde texto · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Comparación». Revisá el acceso, la acción disponible y la salida en B16 · Reglas desde texto.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrules.manage y Asistente",
+      "ruta": "Formularios · Reglas desde texto"
+    },
+    {
+      "tablero": "V4B-Publicar",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Publicar versión 5 · Cargando",
+      "texto": "Compará «Cargando» con «Revisión». Revisá el acceso, la acción disponible y la salida en B17 · Publicar versión 5.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "V4B-Publicar",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Publicar versión 5 · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Revisión». Revisá el acceso, la acción disponible y la salida en B17 · Publicar versión 5.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "V4B-Publicar",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Publicar versión 5 · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Revisión». Revisá el acceso, la acción disponible y la salida en B17 · Publicar versión 5.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "V4B-Publicar",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Publicar versión 5 · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Revisión». Revisá el acceso, la acción disponible y la salida en B17 · Publicar versión 5.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "V4B-Publicar",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Publicar versión 5 · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Revisión». Revisá el acceso, la acción disponible y la salida en B17 · Publicar versión 5.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "V4B-Publicar",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Publicar versión 5 · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Revisión». Revisá el acceso, la acción disponible y la salida en B17 · Publicar versión 5.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "V4B-Modalidad",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B18 · Modalidad de la versión · Cargando",
+      "texto": "Compará «Cargando» con «Conversación». Revisá el acceso, la acción disponible y la salida en B18 · Modalidad de la versión.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish",
+      "ruta": "Formularios · Modalidad de la versión"
+    },
+    {
+      "tablero": "V4B-Modalidad",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B18 · Modalidad de la versión · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Conversación». Revisá el acceso, la acción disponible y la salida en B18 · Modalidad de la versión.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish",
+      "ruta": "Formularios · Modalidad de la versión"
+    },
+    {
+      "tablero": "V4B-Modalidad",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B18 · Modalidad de la versión · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Conversación». Revisá el acceso, la acción disponible y la salida en B18 · Modalidad de la versión.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish",
+      "ruta": "Formularios · Modalidad de la versión"
+    },
+    {
+      "tablero": "V4B-Modalidad",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B18 · Modalidad de la versión · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Conversación». Revisá el acceso, la acción disponible y la salida en B18 · Modalidad de la versión.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish",
+      "ruta": "Formularios · Modalidad de la versión"
+    },
+    {
+      "tablero": "V4B-Modalidad",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B18 · Modalidad de la versión · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Conversación». Revisá el acceso, la acción disponible y la salida en B18 · Modalidad de la versión.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish",
+      "ruta": "Formularios · Modalidad de la versión"
+    },
+    {
+      "tablero": "V4B-Modalidad",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B18 · Modalidad de la versión · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Conversación». Revisá el acceso, la acción disponible y la salida en B18 · Modalidad de la versión.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish",
+      "ruta": "Formularios · Modalidad de la versión"
+    },
+    {
+      "tablero": "V4B-Baja",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B19 · Dar de baja · Cargando",
+      "texto": "Compará «Cargando» con «Impacto». Revisá el acceso, la acción disponible y la salida en B19 · Dar de baja.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish para baja o reactivación. forms.manage para eliminar",
+      "ruta": "Formularios · Dar de baja"
+    },
+    {
+      "tablero": "V4B-Baja",
+      "tweaks": {
+        "estado": "Sin permiso para entrar"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B19 · Dar de baja · Sin permiso para entrar",
+      "texto": "Compará «Sin permiso para entrar» con «Impacto». Revisá el acceso, la acción disponible y la salida en B19 · Dar de baja.",
+      "resultado": "No se abre el recurso. Compará con «Sin permiso» dentro de la tarea. La pérdida de acceso exige comprobar el contexto al volver.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish para baja o reactivación. forms.manage para eliminar",
+      "ruta": "Formularios · Dar de baja"
+    },
+    {
+      "tablero": "V4B-Baja",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B19 · Dar de baja · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Impacto». Revisá el acceso, la acción disponible y la salida en B19 · Dar de baja.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish para baja o reactivación. forms.manage para eliminar",
+      "ruta": "Formularios · Dar de baja"
+    },
+    {
+      "tablero": "V4B-Baja",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B19 · Dar de baja · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Impacto». Revisá el acceso, la acción disponible y la salida en B19 · Dar de baja.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish para baja o reactivación. forms.manage para eliminar",
+      "ruta": "Formularios · Dar de baja"
+    },
+    {
+      "tablero": "V4B-Baja",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B19 · Dar de baja · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Impacto». Revisá el acceso, la acción disponible y la salida en B19 · Dar de baja.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish para baja o reactivación. forms.manage para eliminar",
+      "ruta": "Formularios · Dar de baja"
+    },
+    {
+      "tablero": "V4B-Baja",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B19 · Dar de baja · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Impacto». Revisá el acceso, la acción disponible y la salida en B19 · Dar de baja.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish para baja o reactivación. forms.manage para eliminar",
+      "ruta": "Formularios · Dar de baja"
+    },
+    {
+      "tablero": "V4B-Historico",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B20 · Relevamiento de obra · Cargando",
+      "texto": "Compará «Cargando» con «Ficha histórica». Revisá el acceso, la acción disponible y la salida en B20 · Relevamiento de obra.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read",
+      "ruta": "Formularios · Relevamiento de obra"
+    },
+    {
+      "tablero": "V4B-Historico",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B20 · Relevamiento de obra · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Ficha histórica». Revisá el acceso, la acción disponible y la salida en B20 · Relevamiento de obra.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read",
+      "ruta": "Formularios · Relevamiento de obra"
+    },
+    {
+      "tablero": "V4B-Historico",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B20 · Relevamiento de obra · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Ficha histórica». Revisá el acceso, la acción disponible y la salida en B20 · Relevamiento de obra.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read",
+      "ruta": "Formularios · Relevamiento de obra"
+    },
+    {
+      "tablero": "V4B-Historico",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B20 · Relevamiento de obra · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Ficha histórica». Revisá el acceso, la acción disponible y la salida en B20 · Relevamiento de obra.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read",
+      "ruta": "Formularios · Relevamiento de obra"
+    },
+    {
+      "tablero": "V4B-Historico",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B20 · Relevamiento de obra · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Ficha histórica». Revisá el acceso, la acción disponible y la salida en B20 · Relevamiento de obra.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read",
+      "ruta": "Formularios · Relevamiento de obra"
+    },
+    {
+      "tablero": "V4B-Historico",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B20 · Relevamiento de obra · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Ficha histórica». Revisá el acceso, la acción disponible y la salida en B20 · Relevamiento de obra.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read",
+      "ruta": "Formularios · Relevamiento de obra"
+    },
+    {
+      "tablero": "V4B-Reactivar",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B21 · Reactivar o eliminar · Cargando",
+      "texto": "Compará «Cargando» con «Reactivar». Revisá el acceso, la acción disponible y la salida en B21 · Reactivar o eliminar.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish para baja o reactivación. forms.manage para eliminar",
+      "ruta": "Formularios · Reactivar o eliminar"
+    },
+    {
+      "tablero": "V4B-Reactivar",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B21 · Reactivar o eliminar · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Reactivar». Revisá el acceso, la acción disponible y la salida en B21 · Reactivar o eliminar.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish para baja o reactivación. forms.manage para eliminar",
+      "ruta": "Formularios · Reactivar o eliminar"
+    },
+    {
+      "tablero": "V4B-Reactivar",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B21 · Reactivar o eliminar · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Reactivar». Revisá el acceso, la acción disponible y la salida en B21 · Reactivar o eliminar.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish para baja o reactivación. forms.manage para eliminar",
+      "ruta": "Formularios · Reactivar o eliminar"
+    },
+    {
+      "tablero": "V4B-Reactivar",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B21 · Reactivar o eliminar · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Reactivar». Revisá el acceso, la acción disponible y la salida en B21 · Reactivar o eliminar.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish para baja o reactivación. forms.manage para eliminar",
+      "ruta": "Formularios · Reactivar o eliminar"
+    },
+    {
+      "tablero": "V4B-Reactivar",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B21 · Reactivar o eliminar · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Reactivar». Revisá el acceso, la acción disponible y la salida en B21 · Reactivar o eliminar.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish para baja o reactivación. forms.manage para eliminar",
+      "ruta": "Formularios · Reactivar o eliminar"
+    },
+    {
+      "tablero": "V4B-Reactivar",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B21 · Reactivar o eliminar · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Reactivar». Revisá el acceso, la acción disponible y la salida en B21 · Reactivar o eliminar.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.publish para baja o reactivación. forms.manage para eliminar",
+      "ruta": "Formularios · Reactivar o eliminar"
+    }
+  ]
+}

@@ -568,5 +568,217 @@
       "h": 105,
       "text": "Aprobado el 17/12/2026 · Remitente comercial · Fuente NT-Dominio / M-NT-Dominio. El remitente sin dominio autorizado no permite probar ni publicar con la identidad de acceso. · Noelia Ruiz · Grupo Delta · V1E, V2G y NT. Guía en V3C-Notificaciones."
     }
+  },
+  "controles": {
+    "V3C-Politicas": {
+      "spec": "Notificaciones · N4 · 15 · Políticas de aprobación",
+      "ruta": "/plataforma/comunicaciones/politicas",
+      "control": "El valor efectivo precede a la edición. Un tramo superpuesto o sin cobertura bloquea publicar.",
+      "limite": "Alicia Pérez · Plataforma · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana.",
+      "revisiones": {
+        "V3C-Politicas": "3f2775f35006c5e539d17c33b24cad65d592d906c3369ef16f0b19bf4378397b",
+        "M-V3C-Politicas": "b1ff983d7f8c08f4a2aaccc62e06ae54aea587ecc077ed7f73344fa003048b02"
+      }
+    },
+    "V3C-Controles": {
+      "spec": "Notificaciones · N4 · 16 · Controles de la organización",
+      "ruta": "/automatizaciones/politicas",
+      "control": "El límite solicitado no puede superar el de Plataforma. La reducción mantiene en pausa las reglas afectadas.",
+      "limite": "Noelia Ruiz · Grupo Delta · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana.",
+      "revisiones": {
+        "V3C-Controles": "2c2b6c5554c98817796f6c9e2fb266e98fa4d6f87b8f86f144c68bcb37623bd7",
+        "M-V3C-Controles": "b326dc721065256f6706af50c5709de36e11fa76c47d64afcb40382a7f1c008f"
+      }
+    },
+    "V3C-Plantillas": {
+      "spec": "Notificaciones · N4 · 17 · Plantillas",
+      "ruta": "/automatizaciones/plantillas",
+      "control": "Las revisiones en uso permiten consultar dependencias. Solo lectura conserva consulta sin ofrecer cambios.",
+      "limite": "Noelia Ruiz · Grupo Delta · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana.",
+      "revisiones": {
+        "V3C-Plantillas": "427fba7bc4661439d204c26651385079c3e8a87cbd3b546a3bce267f73b17890",
+        "M-V3C-Plantillas": "43b1ed7a85b2c13638e302df76c1a8e2195abb7ca88c393e09a8edff7d5915de"
+      }
+    },
+    "V3C-Plantilla": {
+      "spec": "Notificaciones · N4 · 18 · Recordatorio de turno",
+      "ruta": "/automatizaciones/plantillas/{id}",
+      "control": "La vista previa usa el borrador editado. Una variable retirada o variante requerida ausente frena la publicación.",
+      "limite": "Noelia Ruiz · Grupo Delta · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana.",
+      "revisiones": {
+        "V3C-Plantilla": "d5d28e82e19016d3f76c6b63efd666f2ad9344b274cfe6df0218cf0986fab954",
+        "M-V3C-Plantilla": "921e8cc2e27c16768d07e7e815bc7561f6000194fae3e8d9a4e84900759fdab3"
+      }
+    },
+    "V3C-Servicio": {
+      "spec": "Notificaciones · N4 · 19 · Plantillas de servicio",
+      "ruta": "/plataforma/comunicaciones/plantillas",
+      "control": "Las variables de las dos variantes deben coincidir antes de solicitar revisión de servicio.",
+      "limite": "Alicia Pérez · Plataforma · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana.",
+      "revisiones": {
+        "V3C-Servicio": "5fd3f1d6ea7989650a90213eee3cf55d62c35ad407411b489427d46e244c902a",
+        "M-V3C-Servicio": "ef638a8723a2f3358310ec595efe45e7fb16e8bcc8f223b4c169ec70be11d149"
+      }
+    },
+    "V3C-Aprobaciones": {
+      "spec": "Notificaciones · N4 · 20 · Aprobaciones",
+      "ruta": "/automatizaciones/aprobaciones",
+      "control": "Se ve quién preparó el alcance y qué cambió. El autor queda excluido de la aprobación independiente.",
+      "limite": "Daniel Soto · Grupo Delta · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana.",
+      "revisiones": {
+        "V3C-Aprobaciones": "863d52c0f0f9c10c47a470696a1c9890d7e4066411ba73e9cb3075508ca0f79a",
+        "M-V3C-Aprobaciones": "17c34980dadd1eac2eb82f9e375c72e0791c4887ea8916e939d16a78de83c6e5"
+      }
+    },
+    "V3C-Operadores": {
+      "spec": "Notificaciones · N4 · 21 · Aprobaciones de Plataforma",
+      "ruta": "/plataforma/comunicaciones/aprobaciones",
+      "control": "El operador sin prueba no puede decidir y la revocación retira la cola antes de confirmar.",
+      "limite": "Alicia Pérez · Plataforma · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana.",
+      "revisiones": {
+        "V3C-Operadores": "2225283cb3cdb698cb75dc7c43623045b8d8af1d3c81598fb1909958065e44e5",
+        "M-V3C-Operadores": "b9aa68dd9162682a92794cf1448d5a218df7ad3ffa8347eee8eeae73aef87ce4"
+      }
+    },
+    "V3C-Ensayo": {
+      "spec": "Notificaciones · N4 · 22 · Ensayo de campaña",
+      "ruta": "/automatizaciones/ensayos/{id}",
+      "control": "El ensayo compara el resultado anterior. Si falta simulador no se muestra un resultado exitoso.",
+      "limite": "Noelia Ruiz · Grupo Delta · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana.",
+      "revisiones": {
+        "V3C-Ensayo": "dbfaa2887d17660b4285174ead560cd5215be80199473d6748e3fcc969ca2eae",
+        "M-V3C-Ensayo": "5d1c4fdbe65637fdf8e7a7f3709e71c6aa98ab919b7ef5fd6da14bfba429e00c"
+      }
+    },
+    "V3C-Comunicados": {
+      "spec": "Notificaciones · N5 · 23 · Comunicados",
+      "ruta": "/plataforma/comunicaciones",
+      "control": "El operador de consulta conserva la cobertura sin acciones de alta, edición ni resolución.",
+      "limite": "Alicia Pérez · Plataforma · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana.",
+      "revisiones": {
+        "V3C-Comunicados": "77464b4a9c2116a97149b7077d0fa4973cc704fa8100aeb9dbacea604846b022",
+        "M-V3C-Comunicados": "a4b8286872f22a48de6522f7a0fa4b32fcdd05baab48e00b3f8dece40a8527a6"
+      }
+    },
+    "V3C-Editor": {
+      "spec": "Notificaciones · N5 · 24 · Editor de comunicado",
+      "ruta": "/plataforma/comunicaciones/{id}",
+      "control": "El corte que cambia exige preparación nueva. Sin destino autorizado no se incorpora a otros miembros.",
+      "limite": "Alicia Pérez · Plataforma · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana.",
+      "revisiones": {
+        "V3C-Editor": "332aeb0bc5acb53531910c1f7acd8a6c9bdcbb042e5bf1eeb1b095c1970c9246",
+        "M-V3C-Editor": "7ec7a181fa1da9be03221c0a5843bb557cff1cd235aaf2ef762a77650a48f80f"
+      }
+    },
+    "V3C-Cobertura": {
+      "spec": "Notificaciones · N5 · 25 · Cobertura del comunicado",
+      "ruta": "/plataforma/comunicaciones/{id}/cobertura",
+      "control": "El detalle institucional conserva el motivo agregado y la cobertura pendiente sin datos personales.",
+      "limite": "Alicia Pérez · Plataforma · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana.",
+      "revisiones": {
+        "V3C-Cobertura": "d60ef6d6a92107dc91cdf3bc868b377013691d61b7e3f61cfc62e6c75cc032be",
+        "M-V3C-Cobertura": "bec4655499a20aed582454f40761db5593b5674d1a1b7c3ef8ad1869f4af501c"
+      }
+    },
+    "V3C-Responsables": {
+      "spec": "Notificaciones · N5 · 26 · Responsables de servicio",
+      "ruta": "/comunicados/responsables",
+      "control": "Reemplazar la dirección invalida el canal anterior. El desafío exige verificación antes de guardar.",
+      "limite": "Noelia Ruiz · Grupo Delta · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana.",
+      "revisiones": {
+        "V3C-Responsables": "674815f719818f4b712d82d07ca67e64c9c720c66957b079a4c85766c9b0b4ac",
+        "M-V3C-Responsables": "a810f8a1ca319c45ebf0442f60f0627704b4ba358d492deec70831ffd61a4af5"
+      }
+    },
+    "V3C-Acuse": {
+      "spec": "Notificaciones · N5 · 27 · Lectura y acuse",
+      "ruta": "/comunicados/{id}",
+      "control": "El acuse confirmado reemplaza el pedido pendiente y conserva el historial de actualizaciones.",
+      "limite": "Lucía Fernández · Grupo Delta · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana.",
+      "revisiones": {
+        "V3C-Acuse": "0ad9633397ddc3413c0400dfe55c1e85263a30674d6404f405abeefd37a1a146",
+        "M-V3C-Acuse": "9e0a94460994c87ce664eddf34797da9684805397543535cbbf6162ed46744fb"
+      }
+    },
+    "V3C-Publicos": {
+      "spec": "Notificaciones · N6 · 28 · Públicos",
+      "ruta": "/automatizaciones/publicos",
+      "control": "El segmento requiere estimación nueva si cambia la fuente. No se puede continuar al editor con el corte inválido.",
+      "limite": "Noelia Ruiz · Grupo Delta · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana.",
+      "revisiones": {
+        "V3C-Publicos": "7c41c53078b76ba5b9e44bdc5b37feb03f8d297fa13ec7d4b62f5203d98902dd",
+        "M-V3C-Publicos": "bf540dc9bfbc8e0fee8296633933261211f320eb6ecfcac4f94550354aa5ffa9"
+      }
+    },
+    "V3C-Campana": {
+      "spec": "Notificaciones · N6 · 29 · Turnos de diciembre",
+      "ruta": "/automatizaciones/campanas/{id}",
+      "control": "La prueba tiene un destino de control explícito. Presupuesto, remitente y corte bloquean la revisión cuando corresponde.",
+      "limite": "Noelia Ruiz · Grupo Delta · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana.",
+      "revisiones": {
+        "V3C-Campana": "e2d5f296f9cd0211c45e7b155527a2a5b3f199fd8cdf0e2fc65900a862399514",
+        "M-V3C-Campana": "82d0c668c0940a8c0bdc6027e5284bf6429b457975c3d7594e606c33edec2565"
+      }
+    },
+    "V3C-Revision": {
+      "spec": "Notificaciones · N6 · 30 · Revisión de campaña",
+      "ruta": "/automatizaciones/campanas/{id}/revision",
+      "control": "La revisión ampliada exige aprobación nueva. Pausa, reanudación y detención corresponden al estado vigente.",
+      "limite": "Noelia Ruiz · Grupo Delta · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana.",
+      "revisiones": {
+        "V3C-Revision": "66b592127e078eb2bf4ebe7ec3eca4cd612c34fef6d651164934b0dac09ae4cb",
+        "M-V3C-Revision": "dfb810db6394a618b29222b7c23de32f486d8613d56f32cab27e3799714426e2"
+      }
+    },
+    "V3C-Consentimientos": {
+      "spec": "Notificaciones · N6 · 31 · Preferencias de contacto",
+      "ruta": "/comunicados/consentimientos",
+      "control": "El último retiro prevalece. El detalle usa datos enmascarados y no ofrece conceder consentimiento.",
+      "limite": "Noelia Ruiz · Grupo Delta · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana.",
+      "revisiones": {
+        "V3C-Consentimientos": "0e0ba88be8a3be47a2321616895b383042d9e362471f5f1b91c386fea34d33f9",
+        "M-V3C-Consentimientos": "d84b3b86f393a5bb16961522f35115fef60c9b453a336a659ee123a69ba7e910"
+      }
+    },
+    "V3C-Importacion": {
+      "spec": "Notificaciones · N6 · 32 · Importar contactos",
+      "ruta": "/automatizaciones/importaciones/{id}",
+      "control": "La interrupción permite reanudar desde la fila confirmada. El lote confirmado no vuelve a ofrecer el alta.",
+      "limite": "Noelia Ruiz · Grupo Delta · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana.",
+      "revisiones": {
+        "V3C-Importacion": "a9ef4eb482fe1943862016deec619a661061ed6798030f78fa7d940f5a9a50b3",
+        "M-V3C-Importacion": "ca890d422f01dc06183f22320d62600cb227930c2659fcd0b11aea7e47a56a8c"
+      }
+    },
+    "V3C-Suscripciones": {
+      "spec": "Notificaciones · N6 · 33 · Mis suscripciones",
+      "ruta": "/cuenta/suscripciones",
+      "control": "Al cambiar de organización se eliminan datos, autorizaciones y acciones de la organización anterior.",
+      "limite": "Inés García · Personal · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana.",
+      "revisiones": {
+        "V3C-Suscripciones": "212850ba9738caa5eb11f553e979412336a155f3593636847a2a796c1cecc1e1",
+        "M-V3C-Suscripciones": "201110400cef1b53425e4732df9e1ebec628409b1fd3b7c670e5b3dc07992d1b"
+      }
+    },
+    "V3C-Baja": {
+      "spec": "Notificaciones · N6 · 34 · Dejar de recibir correos",
+      "ruta": "/avisos/gestionar",
+      "control": "La visita no produce una baja. La confirmación es neutra y no muestra direcciones ni cambia la sesión.",
+      "limite": "Contacto externo · Grupo Delta · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana.",
+      "revisiones": {
+        "V3C-Baja": "59c4c9522a31a47156044ac08097eda980986c82eb1849ec1c5bc117c95b3c31",
+        "M-V3C-Baja": "cef0100b68029a813d0b89655a5afe85a6eec9fbde5bebbceae705bb4a4e987d"
+      }
+    },
+    "V3C-Remitente": {
+      "spec": "Notificaciones · N6 · 35 · Remitente comercial",
+      "ruta": "/automatizaciones/remitentes",
+      "control": "El remitente sin dominio autorizado no permite probar ni publicar con la identidad de acceso.",
+      "limite": "Noelia Ruiz · Grupo Delta · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana.",
+      "revisiones": {
+        "V3C-Remitente": "2e20501266c1aa73489cb7b862c073fcfee24652545cf235838b701a1f3e5848",
+        "M-V3C-Remitente": "3beae09a1d44b96231523a4fa8598d78a1d15fcc7341d8d04f7388a946ad4f88"
+      }
+    }
   }
 }

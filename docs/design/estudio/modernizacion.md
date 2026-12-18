@@ -4,6 +4,10 @@
 
 [V3G](V1E-Sistema/pruebas.md#consolidación-v3g) ajusta la pareja de Suscribirme, seis acciones móviles y cuatro capítulos de V1E. Dos recorridos de 15 pasos reutilizan las fuentes. El [inventario de V4](inventario-v4.md) distribuye los 272 tableros de partida por acceso y tarea. Las etiquetas históricas de página agrupan fuentes y no determinan permisos.
 
+## Consolidación V4F
+
+[Acciones compactas, estados y seguimiento](V1E-Sistema/pruebas.md#consolidación-v4f) mantiene 405 parejas y agrega 14 recorridos. Ver [cobertura actual](revision-transversal.md#cobertura-del-inventario) antes de usar las cifras históricas de partida.
+
 ## Cierre de V4
 
 **V4E · Aprobada el 18/12/2026.** [Administración de Plataforma](V4E-Plataforma/README.md) reúne diez parejas y dos recorridos de 156 pasos. Abrí V4E-Maximos o M-V4E-Maximos. E01 y E03–E09 incorporan vistas móviles. La gestión de la biblioteca requiere motivo e identidad al guardar desde ambos dispositivos. V4 reúne 97 parejas. Las 272 fuentes de partida se conservan como antecedentes. El [balance de las 405 parejas](revision-transversal.md) distingue el catálogo vigente de los cortes históricos siguientes.

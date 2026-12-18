@@ -1,0 +1,1234 @@
+{
+  "id": "v4f-tacto-telefono",
+  "titulo": "V4F · Acciones compactas · Celular",
+  "orden": 901,
+  "resumen": "102 situaciones independientes. Revisá el actor antes de pasar a la siguiente. Las muestras no ejecutan operaciones reales.",
+  "pasos": [
+    {
+      "tablero": "M-V2C-Pagina",
+      "tweaks": {
+        "estado": "Página en borrador"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "001 · M-V2C-Pagina · Página en borrador",
+      "texto": "En Probar, ubicá «Vista previa». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "M-V2C-Publicada",
+      "tweaks": {
+        "estado": "Página publicada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "002 · M-V2C-Publicada · Página publicada",
+      "texto": "En Probar, ubicá «Ver página». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización / Página pública"
+    },
+    {
+      "tablero": "M-V2C-Auditoria",
+      "tweaks": {
+        "estado": "Auditoría de Organización"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "003 · M-V2C-Auditoria · Auditoría de Organización",
+      "texto": "En Probar, ubicá «Filtros». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "M-V2C-Seguridad",
+      "tweaks": {
+        "estado": "Auditoría de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "004 · M-V2C-Seguridad · Auditoría de Plataforma",
+      "texto": "En Probar, ubicá «Ingresos · Filtros». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "M-V2D-Registro",
+      "tweaks": {
+        "estado": "Registro y altas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "005 · M-V2D-Registro · Registro y altas",
+      "texto": "En Probar, ubicá «Abierta · Con aprobación». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2D-Recuperaciones",
+      "tweaks": {
+        "estado": "Recuperaciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "006 · M-V2D-Recuperaciones · Recuperaciones",
+      "texto": "En Probar, ubicá «Filtros». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-V2E-Inicio",
+      "tweaks": {
+        "estado": "Inicio de Organización"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "007 · M-V2E-Inicio · Inicio de Organización",
+      "texto": "En Probar, ubicá «Ver menú». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Asistente",
+      "tweaks": {
+        "estado": "Inicio con Asistente"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "008 · M-V2E-Asistente · Inicio con Asistente",
+      "texto": "En Probar, ubicá «Ver menú». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Plataforma",
+      "tweaks": {
+        "estado": "Inicio de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "009 · M-V2E-Plataforma · Inicio de Plataforma",
+      "texto": "En Probar, ubicá «Ver menú». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Organizaciones",
+      "tweaks": {
+        "estado": "Organizaciones pendientes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "010 · M-V2E-Organizaciones · Organizaciones pendientes",
+      "texto": "En Probar, ubicá «Ver menú». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Recuperaciones",
+      "tweaks": {
+        "estado": "Recuperaciones pendientes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "011 · M-V2E-Recuperaciones · Recuperaciones pendientes",
+      "texto": "En Probar, ubicá «Ver menú». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Horario",
+      "tweaks": {
+        "estado": "Programación automática"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "012 · M-V2E-Horario · Programación automática",
+      "texto": "En Probar, ubicá «Ver tareas». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Manual",
+      "tweaks": {
+        "estado": "Ejecución manual"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "013 · M-V2E-Manual · Ejecución manual",
+      "texto": "En Probar, ubicá «Ver tareas». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Desactivada",
+      "tweaks": {
+        "estado": "Tarea desactivada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "014 · M-V2E-Desactivada · Tarea desactivada",
+      "texto": "En Probar, ubicá «Ver tareas». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Aceptada",
+      "tweaks": {
+        "estado": "Solicitud aceptada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "015 · M-V2E-Aceptada · Solicitud aceptada",
+      "texto": "En Probar, ubicá «Ver tareas». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Historial",
+      "tweaks": {
+        "estado": "Historial de ejecuciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "016 · M-V2E-Historial · Historial de ejecuciones",
+      "texto": "En Probar, ubicá «Ver tareas». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Incierta",
+      "tweaks": {
+        "estado": "Resultado incierto"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "017 · M-V2E-Incierta · Resultado incierto",
+      "texto": "En Probar, ubicá «Ver tareas». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V3A-Clientes",
+      "tweaks": {
+        "estado": "Clientes y bandejas"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "018 · M-V3A-Clientes · Clientes y bandejas",
+      "texto": "En Probar, ubicá «Clientes · Internos». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización / WhatsApp / Chats"
+    },
+    {
+      "tablero": "M-V3A-Internos",
+      "tweaks": {
+        "estado": "Internos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "019 · M-V3A-Internos · Internos",
+      "texto": "En Probar, ubicá «Clientes · Internos». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización / WhatsApp / Chats"
+    },
+    {
+      "tablero": "M-V3A-Chat",
+      "tweaks": {
+        "estado": "Conversación de cliente"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "020 · M-V3A-Chat · Conversación de cliente",
+      "texto": "En Probar, ubicá «Respuesta · Nota interna». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización / WhatsApp / Chats"
+    },
+    {
+      "tablero": "M-V3A-Respuesta",
+      "tweaks": {
+        "estado": "Responder y adjuntar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "021 · M-V3A-Respuesta · Responder y adjuntar",
+      "texto": "En Probar, ubicá «Respuesta · Nota interna». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización / WhatsApp / Chats"
+    },
+    {
+      "tablero": "M-V3A-Nota",
+      "tweaks": {
+        "estado": "Nota interna"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "022 · M-V3A-Nota · Nota interna",
+      "texto": "En Probar, ubicá «Respuesta · Nota interna». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización / WhatsApp / Chats"
+    },
+    {
+      "tablero": "M-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Míos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "023 · M-V3F-Pedidos · Míos",
+      "texto": "En Probar, ubicá «Nuevo pedido · Míos · De todos». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-V3F-Nuevo",
+      "tweaks": {
+        "estado": "Compartido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "024 · M-V3F-Nuevo · Compartido",
+      "texto": "En Probar, ubicá «Problema · Mejora». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "M-V3F-Inicio",
+      "tweaks": {
+        "estado": "Propuesta"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "025 · M-V3F-Inicio · Propuesta",
+      "texto": "En Probar, ubicá «Revisar pedido». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Inicio · Asistente"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Conversación"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "026 · M-V3F-Detalle · Conversación",
+      "texto": "En Probar, ubicá «Avisos del pedido». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Episodio agrupado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "027 · M-V3F-Avisos · Episodio agrupado",
+      "texto": "En Probar, ubicá «Abrir pedido · Preferencias». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Canal activo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "028 · M-V3F-Preferencias · Canal activo",
+      "texto": "En Probar, ubicá «Cancelar · Guardar cambios». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Grabacion",
+      "tweaks": {
+        "estado": "Cámara o galería"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "029 · M-V3F-Grabacion · Cámara o galería",
+      "texto": "En Probar, ubicá «Cámara · Galería». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Grabación"
+    },
+    {
+      "tablero": "M-V3F-Video",
+      "tweaks": {
+        "estado": "Vista previa"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "030 · M-V3F-Video · Vista previa",
+      "texto": "En Probar, ubicá «Problema · Mejora». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "/soporte/nuevo · Archivos"
+    },
+    {
+      "tablero": "M-V3F-Limites",
+      "tweaks": {
+        "estado": "Topes"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "031 · M-V3F-Limites · Topes",
+      "texto": "En Probar, ubicá «Descartar cambios · Guardar cambios». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Plataforma · Configuración"
+    },
+    {
+      "tablero": "M-V3F-Similares",
+      "tweaks": {
+        "estado": "Coincidencias"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "032 · M-V3F-Similares · Coincidencias",
+      "texto": "En Probar, ubicá «Adjuntar · Adjuntar video». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "/soporte/nuevo · Sugerencias"
+    },
+    {
+      "tablero": "M-V3F-Clasificacion",
+      "tweaks": {
+        "estado": "Con IA"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "033 · M-V3F-Clasificacion · Con IA",
+      "texto": "En Probar, ubicá «Adjuntar · Adjuntar video». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "/soporte/nuevo · Orden"
+    },
+    {
+      "tablero": "M-V3F-Falla",
+      "tweaks": {
+        "estado": "Aviso con código"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "034 · M-V3F-Falla · Aviso con código",
+      "texto": "En Probar, ubicá «Cerrar · Reportar el problema». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Error"
+    },
+    {
+      "tablero": "M-V3F-Resolucion",
+      "tweaks": {
+        "estado": "Pregunta"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "035 · M-V3F-Resolucion · Pregunta",
+      "texto": "En Probar, ubicá «Avisos del pedido». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Elegir organización"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "036 · M-V3F-WhatsApp · Elegir organización",
+      "texto": "En Probar, ubicá «Grupo Delta · Bosque». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-Agente",
+      "tweaks": {
+        "estado": "Caso fijo"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "037 · M-V3F-Agente · Caso fijo",
+      "texto": "En Probar, ubicá «Probar · Guardar cambios». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Plataforma · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "M-V4A-Formularios",
+      "tweaks": {
+        "estado": "Solo carga"
+      },
+      "actor": "Organización · Formularios",
+      "titulo": "038 · M-V4A-Formularios · Solo carga",
+      "texto": "En Probar, ubicá «Carpeta». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Formularios"
+    },
+    {
+      "tablero": "M-V4A-Crear",
+      "tweaks": {
+        "estado": "Datos y selección"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "039 · M-V4A-Crear · Datos y selección",
+      "texto": "En Probar, ubicá «Página siguiente». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Nueva carpeta"
+    },
+    {
+      "tablero": "M-V4A-Asignar",
+      "tweaks": {
+        "estado": "Asignar formulario"
+      },
+      "actor": "Organización · Carpetas en las dos listas",
+      "titulo": "040 · M-V4A-Asignar · Asignar formulario",
+      "texto": "En Probar, ubicá «Nueva carpeta». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Carpetas"
+    },
+    {
+      "tablero": "M-V4A-Mover",
+      "tweaks": {
+        "estado": "Mover subcarpeta"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "041 · M-V4A-Mover · Mover subcarpeta",
+      "texto": "En Probar, ubicá «Editar · Nueva subcarpeta · Borrar». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Administrar carpetas"
+    },
+    {
+      "tablero": "M-V4A-Entrada",
+      "tweaks": {
+        "estado": "Ver respuestas"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "042 · M-V4A-Entrada · Ver respuestas",
+      "texto": "En Probar, ubicá «Filtros». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Abrir desde Ventas"
+    },
+    {
+      "tablero": "M-V4A-Catalogos",
+      "tweaks": {
+        "estado": "Todos"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "043 · M-V4A-Catalogos · Todos",
+      "texto": "En Probar, ubicá «Armar con IA · Nuevo catálogo · Carpeta». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Catálogos"
+    },
+    {
+      "tablero": "M-V4A-Manual",
+      "tweaks": {
+        "estado": "Resumen"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "044 · M-V4A-Manual · Resumen",
+      "texto": "En Probar, ubicá «Carpetas · Ver opciones». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Proveedores"
+    },
+    {
+      "tablero": "M-V4A-Origen",
+      "tweaks": {
+        "estado": "Miembros"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "045 · M-V4A-Origen · Miembros",
+      "texto": "En Probar, ubicá «Agregar condición». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Origen de opciones"
+    },
+    {
+      "tablero": "M-V4A-Campos",
+      "tweaks": {
+        "estado": "Campo de filtro"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "046 · M-V4A-Campos · Campo de filtro",
+      "texto": "En Probar, ubicá «Agregar campo». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Campos de Proveedores"
+    },
+    {
+      "tablero": "M-V4A-Importar",
+      "tweaks": {
+        "estado": "Vista previa"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "047 · M-V4A-Importar · Vista previa",
+      "texto": "En Probar, ubicá «Ver errores». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Importar opciones"
+    },
+    {
+      "tablero": "M-V4A-Biblioteca",
+      "tweaks": {
+        "estado": "Publicadas"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "048 · M-V4A-Biblioteca · Publicadas",
+      "texto": "En Probar, ubicá «Categoría». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Biblioteca de formularios"
+    },
+    {
+      "tablero": "M-V4A-Datos",
+      "tweaks": {
+        "estado": "Definiciones"
+      },
+      "actor": "Organización · Datos de personas",
+      "titulo": "049 · M-V4A-Datos · Definiciones",
+      "texto": "En Probar, ubicá «Agregar dato». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Datos de las personas"
+    },
+    {
+      "tablero": "M-V4B-Editor",
+      "tweaks": {
+        "estado": "Diseño"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "050 · M-V4B-Editor · Diseño",
+      "texto": "En Probar, ubicá «Vista oficial · Publicar». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Condiciones",
+      "tweaks": {
+        "estado": "Condiciones"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "051 · M-V4B-Condiciones · Condiciones",
+      "texto": "En Probar, ubicá «Probar condición». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Mostrar si"
+    },
+    {
+      "tablero": "M-V4B-Calculo",
+      "tweaks": {
+        "estado": "Fórmula"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "052 · M-V4B-Calculo · Fórmula",
+      "texto": "En Probar, ubicá «+ · − · × · ÷ · ( · )». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Cálculo del total"
+    },
+    {
+      "tablero": "M-V4B-Bloque",
+      "tweaks": {
+        "estado": "Definición"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "053 · M-V4B-Bloque · Definición",
+      "texto": "En Probar, ubicá «Probar carga». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Bloque de productos"
+    },
+    {
+      "tablero": "M-V4B-Ubicacion",
+      "tweaks": {
+        "estado": "Pregunta"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "054 · M-V4B-Ubicacion · Pregunta",
+      "texto": "En Probar, ubicá «Usar mi ubicación». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Ubicación de la visita"
+    },
+    {
+      "tablero": "M-V4B-Reglas",
+      "tweaks": {
+        "estado": "Reglas activas"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "055 · M-V4B-Reglas · Reglas activas",
+      "texto": "En Probar, ubicá «Armar desde texto». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Reglas de Visita a cliente"
+    },
+    {
+      "tablero": "M-V4C-Carga",
+      "tweaks": {
+        "estado": "Nueva respuesta"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "056 · M-V4C-Carga · Nueva respuesta",
+      "texto": "En Probar, ubicá «Ver panel». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización · Carga y respuestas propias · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Opciones",
+      "tweaks": {
+        "estado": "Proveedores"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "057 · M-V4C-Opciones · Proveedores",
+      "texto": "En Probar, ubicá «Cambiar zona». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización · Carga y respuestas propias · Elegir proveedor"
+    },
+    {
+      "tablero": "M-V4C-Archivos",
+      "tweaks": {
+        "estado": "Adjuntos"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "058 · M-V4C-Archivos · Adjuntos",
+      "texto": "En Probar, ubicá «Cámara · Galería · Elegir archivo». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización · Carga y respuestas propias · Fotos y documentos"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Revisar resumen"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "059 · M-V4C-Participante · Revisar resumen",
+      "texto": "En Probar, ubicá «Corregir cantidad · Pausar». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Cuenta",
+      "tweaks": {
+        "estado": "Organizaciones"
+      },
+      "actor": "Persona · Mi cuenta",
+      "titulo": "060 · M-V4C-Cuenta · Organizaciones",
+      "texto": "En Probar, ubicá «Revisar número». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Persona · Mi cuenta · Chat de WhatsApp"
+    },
+    {
+      "tablero": "M-V4C-Asistentes",
+      "tweaks": {
+        "estado": "Lista"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "061 · M-V4C-Asistentes · Lista",
+      "texto": "En Probar, ubicá «Nuevo asistente · Perfil · Casos · Probar · Límites». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización · WhatsApp · Asistente · Asistentes"
+    },
+    {
+      "tablero": "M-V4C-Casos",
+      "tweaks": {
+        "estado": "Prioridad"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "062 · M-V4C-Casos · Prioridad",
+      "texto": "En Probar, ubicá «Agregar caso · Perfil · Casos · Probar · Límites». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "M-V4C-Ensayo",
+      "tweaks": {
+        "estado": "Prueba de horario"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "063 · M-V4C-Ensayo · Prueba de horario",
+      "texto": "En Probar, ubicá «Sin información · Pase a Soporte». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización · WhatsApp · Asistente · Probar conversación"
+    },
+    {
+      "tablero": "M-V4C-Conocimiento",
+      "tweaks": {
+        "estado": "Topes efectivos"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "064 · M-V4C-Conocimiento · Topes efectivos",
+      "texto": "En Probar, ubicá «Perfil · Casos · Probar · Límites». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización · WhatsApp · Asistente · Límites y conocimiento"
+    },
+    {
+      "tablero": "M-V4D-Resultados",
+      "tweaks": {
+        "estado": "Respuestas vigentes"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "065 · M-V4D-Resultados · Respuestas vigentes",
+      "texto": "En Probar, ubicá «Exportar a Excel · Tablero · Filtros · Columnas». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización · Planilla de resultados · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4D-Filtros",
+      "tweaks": {
+        "estado": "Por pregunta"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "066 · M-V4D-Filtros · Por pregunta",
+      "texto": "En Probar, ubicá «Quitar filtros». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización · Planilla de resultados · Filtrar respuestas"
+    },
+    {
+      "tablero": "M-V4D-Detalle",
+      "tweaks": {
+        "estado": "Resumen"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "067 · M-V4D-Detalle · Resumen",
+      "texto": "En Probar, ubicá «Vista completa». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización · Resultado y datos de origen · Respuesta del pedido"
+    },
+    {
+      "tablero": "M-V4D-Propias",
+      "tweaks": {
+        "estado": "Cargas propias"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "068 · M-V4D-Propias · Cargas propias",
+      "texto": "En Probar, ubicá «WhatsApp». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización · Carga y respuestas propias · Mis respuestas"
+    },
+    {
+      "tablero": "M-V4D-Tablero",
+      "tweaks": {
+        "estado": "Resumen semanal"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "069 · M-V4D-Tablero · Resumen semanal",
+      "texto": "En Probar, ubicá «Mis ajustes · Filtrar». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización · Resultado y datos de origen · Resultados del pedido"
+    },
+    {
+      "tablero": "M-V4D-Fotos",
+      "tweaks": {
+        "estado": "Foto 1 de 2"
+      },
+      "actor": "Organización · Fotos en respuestas y chat",
+      "titulo": "070 · M-V4D-Fotos · Foto 1 de 2",
+      "texto": "En Probar, ubicá «Ampliar». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización · Fotos en respuestas y chat · Fotos del remito"
+    },
+    {
+      "tablero": "M-V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Todas las plantillas"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "071 · M-V4E-Biblioteca · Todas las plantillas",
+      "texto": "En Probar, ubicá «Categorías · Nueva plantilla». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Plataforma · Biblioteca · Biblioteca de formularios"
+    },
+    {
+      "tablero": "M-V4E-Categorias",
+      "tweaks": {
+        "estado": "Orden de la biblioteca"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "072 · M-V4E-Categorias · Orden de la biblioteca",
+      "texto": "En Probar, ubicá «Nueva categoría · Cambiar orden · Editar Calidad». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "M-V4E-Reglas",
+      "tweaks": {
+        "estado": "Cuatro reglas de ejemplo"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "073 · M-V4E-Reglas · Cuatro reglas de ejemplo",
+      "texto": "En Probar, ubicá «Agregar regla». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "M-V4A-Origen",
+      "tweaks": {
+        "estado": "Restringido"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "074 · M-V4A-Origen · Restringido",
+      "texto": "En Probar, ubicá «Agregar condición». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Origen de opciones"
+    },
+    {
+      "tablero": "M-V4A-Eliminar",
+      "tweaks": {
+        "estado": "Uso reservado"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "075 · M-V4A-Eliminar · Uso reservado",
+      "texto": "En Probar, ubicá «Volver a catálogos». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Eliminar catálogo"
+    },
+    {
+      "tablero": "M-V4A-Datos",
+      "tweaks": {
+        "estado": "Sin lectura de personas"
+      },
+      "actor": "Organización · Datos de personas",
+      "titulo": "076 · M-V4A-Datos · Sin lectura de personas",
+      "texto": "En Probar, ubicá «Agregar dato». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Datos de las personas"
+    },
+    {
+      "tablero": "M-V4A-Borrador",
+      "tweaks": {
+        "estado": "Sin permiso de catálogo"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "077 · M-V4A-Borrador · Sin permiso de catálogo",
+      "texto": "En Probar, ubicá «Volver a la ficha». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Crear borrador"
+    },
+    {
+      "tablero": "M-V4B-Condiciones",
+      "tweaks": {
+        "estado": "Pregunta oculta"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "078 · M-V4B-Condiciones · Pregunta oculta",
+      "texto": "En Probar, ubicá «Probar condición». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Mostrar si"
+    },
+    {
+      "tablero": "M-V4B-Calculo",
+      "tweaks": {
+        "estado": "Redondeo al par"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "079 · M-V4B-Calculo · Redondeo al par",
+      "texto": "En Probar, ubicá «+ · − · × · ÷ · ( · )». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Cálculo del total"
+    },
+    {
+      "tablero": "M-V4B-Bloque",
+      "tweaks": {
+        "estado": "Segundo ítem"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "080 · M-V4B-Bloque · Segundo ítem",
+      "texto": "En Probar, ubicá «Ver último ítem». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Bloque de productos"
+    },
+    {
+      "tablero": "M-V4B-Ubicacion",
+      "tweaks": {
+        "estado": "Permiso denegado"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "081 · M-V4B-Ubicacion · Permiso denegado",
+      "texto": "En Probar, ubicá «Volver a pedirla». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Ubicación de la visita"
+    },
+    {
+      "tablero": "M-V4C-Archivos",
+      "tweaks": {
+        "estado": "Sin permiso de cámara"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "082 · M-V4C-Archivos · Sin permiso de cámara",
+      "texto": "En Probar, ubicá «Cámara · Galería · Elegir archivo». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización · Carga y respuestas propias · Fotos y documentos"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Nuevo resumen"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "083 · M-V4C-Participante · Nuevo resumen",
+      "texto": "En Probar, ubicá «Corregir cantidad · Pausar». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4D-Fotos",
+      "tweaks": {
+        "estado": "Fecha del mensaje"
+      },
+      "actor": "Organización · Fotos en respuestas y chat",
+      "titulo": "084 · M-V4D-Fotos · Fecha del mensaje",
+      "texto": "En Probar, ubicá «Ampliar». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización · Fotos en respuestas y chat · Fotos del remito"
+    },
+    {
+      "tablero": "M-V4D-Resultados",
+      "tweaks": {
+        "estado": "Filtros aplicados"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "085 · M-V4D-Resultados · Filtros aplicados",
+      "texto": "En Probar, ubicá «Exportar a Excel · Tablero · Filtros · 2 · Columnas · Limpiar». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización · Planilla de resultados · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4D-Tablero",
+      "tweaks": {
+        "estado": "Filtrado"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "086 · M-V4D-Tablero · Filtrado",
+      "texto": "En Probar, ubicá «Mis ajustes · Quitar filtros». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización · Resultado y datos de origen · Resultados del pedido"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Aviso agrupado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "087 · M-V3F-WhatsApp · Aviso agrupado",
+      "texto": "En Probar, ubicá «Abrir en la app». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Lectura incompleta"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "088 · M-V3F-Avisos · Lectura incompleta",
+      "texto": "En Probar, ubicá «Abrir pedido · Preferencias». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Silencio de WhatsApp"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "089 · M-V3F-Detalle · Silencio de WhatsApp",
+      "texto": "En Probar, ubicá «WhatsApp silenciado». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Otra organización activa"
+      },
+      "actor": "Lucía Fernández · Bosque",
+      "titulo": "090 · M-V3F-Preferencias · Otra organización activa",
+      "texto": "En Probar, ubicá «Cancelar · Guardar cambios». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Entrega incierta"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "091 · M-V3F-Avisos · Entrega incierta",
+      "texto": "En Probar, ubicá «Abrir pedido · Preferencias». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Entrega confirmada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "092 · M-V3F-Avisos · Entrega confirmada",
+      "texto": "En Probar, ubicá «Abrir pedido · Preferencias». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Nuevo",
+      "tweaks": {
+        "estado": "Privado",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "093 · M-V3F-Nuevo · Privado",
+      "texto": "En Probar, ubicá «Problem · Improvement · Attach». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "M-V3F-Video",
+      "tweaks": {
+        "estado": "Acceso revocado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "094 · M-V3F-Video · Acceso revocado",
+      "texto": "En Probar, ubicá «Volver al inicio». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "/soporte/nuevo · Archivos"
+    },
+    {
+      "tablero": "M-V3F-Resolucion",
+      "tweaks": {
+        "estado": "Solo seguidor"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "095 · M-V3F-Resolucion · Solo seguidor",
+      "texto": "En Probar, ubicá «Avisos del pedido». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "M-V3F-Resolucion",
+      "tweaks": {
+        "estado": "Reapertura avisada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "096 · M-V3F-Resolucion · Reapertura avisada",
+      "texto": "En Probar, ubicá «Avisos del pedido». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Nuevo episodio"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "097 · M-V3F-Avisos · Nuevo episodio",
+      "texto": "En Probar, ubicá «Abrir pedido · Preferencias». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Reingreso",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "098 · M-V3F-Pedidos · Reingreso",
+      "texto": "En Probar, ubicá «New request». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-V4B-Baja",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "099 · M-V4B-Baja · Sin permiso",
+      "texto": "En Probar, ubicá «Volver». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Dar de baja"
+    },
+    {
+      "tablero": "M-V4B-Baja",
+      "tweaks": {
+        "estado": "Sin permiso para entrar"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "100 · M-V4B-Baja · Sin permiso para entrar",
+      "texto": "En Probar, ubicá «Volver». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Formularios · Dar de baja"
+    },
+    {
+      "tablero": "M-V4C-Audio",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "101 · M-V4C-Audio · Sin permiso",
+      "texto": "En Probar, ubicá «Volver al inicio». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización · WhatsApp · Internos · Nota de voz"
+    },
+    {
+      "tablero": "M-V4C-Audio",
+      "tweaks": {
+        "estado": "Sin permiso para entrar"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "102 · M-V4C-Audio · Sin permiso para entrar",
+      "texto": "En Probar, ubicá «Volver». Probá el centro, los lados y las esquinas. Si abre otra vista, volvé al estado indicado antes de repetir.",
+      "resultado": "Un área de 44 × 44 px debe alcanzar únicamente la acción indicada. Comprobar que no se activa el control vecino ni se pierde el foco al volver.",
+      "avanzar": "Contrastá 390 y 320 px. Revisá el espacio entre acciones, el último elemento y los botones después de desplazar.",
+      "ruta": "Organización · WhatsApp · Internos · Nota de voz"
+    }
+  ]
+}

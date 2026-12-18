@@ -1,0 +1,1736 @@
+{
+  "id": "v4f-v4c-telefono",
+  "titulo": "V4F · Estados de V4C · Celular",
+  "orden": 909,
+  "resumen": "144 situaciones independientes. Revisá el actor antes de pasar a la siguiente. Las muestras no ejecutan operaciones reales.",
+  "pasos": [
+    {
+      "tablero": "M-V4C-Carga",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C01 · Pedido de materiales · Cargando",
+      "texto": "Compará «Cargando» con «Nueva respuesta». Revisá el acceso, la acción disponible y la salida en C01 · Pedido de materiales.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Carga",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C01 · Pedido de materiales · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Nueva respuesta». Revisá el acceso, la acción disponible y la salida en C01 · Pedido de materiales.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Carga",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C01 · Pedido de materiales · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Nueva respuesta». Revisá el acceso, la acción disponible y la salida en C01 · Pedido de materiales.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Carga",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C01 · Pedido de materiales · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Nueva respuesta». Revisá el acceso, la acción disponible y la salida en C01 · Pedido de materiales.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Carga",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C01 · Pedido de materiales · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Nueva respuesta». Revisá el acceso, la acción disponible y la salida en C01 · Pedido de materiales.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Carga",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C01 · Pedido de materiales · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Nueva respuesta». Revisá el acceso, la acción disponible y la salida en C01 · Pedido de materiales.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Opciones",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C02 · Elegir proveedor · Cargando",
+      "texto": "Compará «Cargando» con «Proveedores». Revisá el acceso, la acción disponible y la salida en C02 · Elegir proveedor.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Elegir proveedor"
+    },
+    {
+      "tablero": "M-V4C-Opciones",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C02 · Elegir proveedor · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Proveedores». Revisá el acceso, la acción disponible y la salida en C02 · Elegir proveedor.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Elegir proveedor"
+    },
+    {
+      "tablero": "M-V4C-Opciones",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C02 · Elegir proveedor · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Proveedores». Revisá el acceso, la acción disponible y la salida en C02 · Elegir proveedor.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Elegir proveedor"
+    },
+    {
+      "tablero": "M-V4C-Opciones",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C02 · Elegir proveedor · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Proveedores». Revisá el acceso, la acción disponible y la salida en C02 · Elegir proveedor.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Elegir proveedor"
+    },
+    {
+      "tablero": "M-V4C-Opciones",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C02 · Elegir proveedor · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Proveedores». Revisá el acceso, la acción disponible y la salida en C02 · Elegir proveedor.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Elegir proveedor"
+    },
+    {
+      "tablero": "M-V4C-Opciones",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C02 · Elegir proveedor · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Proveedores». Revisá el acceso, la acción disponible y la salida en C02 · Elegir proveedor.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Elegir proveedor"
+    },
+    {
+      "tablero": "M-V4C-Archivos",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C03 · Fotos y documentos · Cargando",
+      "texto": "Compará «Cargando» con «Adjuntos». Revisá el acceso, la acción disponible y la salida en C03 · Fotos y documentos.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Fotos y documentos"
+    },
+    {
+      "tablero": "M-V4C-Archivos",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C03 · Fotos y documentos · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Adjuntos». Revisá el acceso, la acción disponible y la salida en C03 · Fotos y documentos.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Fotos y documentos"
+    },
+    {
+      "tablero": "M-V4C-Archivos",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C03 · Fotos y documentos · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Adjuntos». Revisá el acceso, la acción disponible y la salida en C03 · Fotos y documentos.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Fotos y documentos"
+    },
+    {
+      "tablero": "M-V4C-Archivos",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C03 · Fotos y documentos · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Adjuntos». Revisá el acceso, la acción disponible y la salida en C03 · Fotos y documentos.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Fotos y documentos"
+    },
+    {
+      "tablero": "M-V4C-Archivos",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C03 · Fotos y documentos · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Adjuntos». Revisá el acceso, la acción disponible y la salida en C03 · Fotos y documentos.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Fotos y documentos"
+    },
+    {
+      "tablero": "M-V4C-Archivos",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C03 · Fotos y documentos · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Adjuntos». Revisá el acceso, la acción disponible y la salida en C03 · Fotos y documentos.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Fotos y documentos"
+    },
+    {
+      "tablero": "M-V4C-Entrega",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C04 · Entrega del pedido · Cargando",
+      "texto": "Compará «Cargando» con «Comprobante». Revisá el acceso, la acción disponible y la salida en C04 · Entrega del pedido.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Entrega del pedido"
+    },
+    {
+      "tablero": "M-V4C-Entrega",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C04 · Entrega del pedido · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Comprobante». Revisá el acceso, la acción disponible y la salida en C04 · Entrega del pedido.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Entrega del pedido"
+    },
+    {
+      "tablero": "M-V4C-Entrega",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C04 · Entrega del pedido · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Comprobante». Revisá el acceso, la acción disponible y la salida en C04 · Entrega del pedido.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Entrega del pedido"
+    },
+    {
+      "tablero": "M-V4C-Entrega",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C04 · Entrega del pedido · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Comprobante». Revisá el acceso, la acción disponible y la salida en C04 · Entrega del pedido.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Entrega del pedido"
+    },
+    {
+      "tablero": "M-V4C-Entrega",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C04 · Entrega del pedido · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Comprobante». Revisá el acceso, la acción disponible y la salida en C04 · Entrega del pedido.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Entrega del pedido"
+    },
+    {
+      "tablero": "M-V4C-Entrega",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "C04 · Entrega del pedido · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Comprobante». Revisá el acceso, la acción disponible y la salida en C04 · Entrega del pedido.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formrecords.create y autoría para lo propio",
+      "ruta": "Organización · Carga y respuestas propias · Entrega del pedido"
+    },
+    {
+      "tablero": "M-V4C-Internos",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C05 · Enviar formulario · Cargando",
+      "texto": "Compará «Cargando» con «Elegir formulario». Revisá el acceso, la acción disponible y la salida en C05 · Enviar formulario.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Enviar formulario"
+    },
+    {
+      "tablero": "M-V4C-Internos",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C05 · Enviar formulario · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Elegir formulario». Revisá el acceso, la acción disponible y la salida en C05 · Enviar formulario.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Enviar formulario"
+    },
+    {
+      "tablero": "M-V4C-Internos",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C05 · Enviar formulario · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Elegir formulario». Revisá el acceso, la acción disponible y la salida en C05 · Enviar formulario.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Enviar formulario"
+    },
+    {
+      "tablero": "M-V4C-Internos",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C05 · Enviar formulario · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Elegir formulario». Revisá el acceso, la acción disponible y la salida en C05 · Enviar formulario.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Enviar formulario"
+    },
+    {
+      "tablero": "M-V4C-Internos",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C05 · Enviar formulario · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Elegir formulario». Revisá el acceso, la acción disponible y la salida en C05 · Enviar formulario.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Enviar formulario"
+    },
+    {
+      "tablero": "M-V4C-Internos",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C05 · Enviar formulario · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Elegir formulario». Revisá el acceso, la acción disponible y la salida en C05 · Enviar formulario.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Enviar formulario"
+    },
+    {
+      "tablero": "M-V4C-Clientes",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C06 · Confirmar entrega · Cargando",
+      "texto": "Compará «Cargando» con «Revisar destinataria». Revisá el acceso, la acción disponible y la salida en C06 · Confirmar entrega.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.customers para el hilo. Revalidar destinatario y recurso",
+      "ruta": "Organización · WhatsApp · Clientes · Confirmar entrega"
+    },
+    {
+      "tablero": "M-V4C-Clientes",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C06 · Confirmar entrega · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Revisar destinataria». Revisá el acceso, la acción disponible y la salida en C06 · Confirmar entrega.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.customers para el hilo. Revalidar destinatario y recurso",
+      "ruta": "Organización · WhatsApp · Clientes · Confirmar entrega"
+    },
+    {
+      "tablero": "M-V4C-Clientes",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C06 · Confirmar entrega · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Revisar destinataria». Revisá el acceso, la acción disponible y la salida en C06 · Confirmar entrega.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.customers para el hilo. Revalidar destinatario y recurso",
+      "ruta": "Organización · WhatsApp · Clientes · Confirmar entrega"
+    },
+    {
+      "tablero": "M-V4C-Clientes",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C06 · Confirmar entrega · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Revisar destinataria». Revisá el acceso, la acción disponible y la salida en C06 · Confirmar entrega.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.customers para el hilo. Revalidar destinatario y recurso",
+      "ruta": "Organización · WhatsApp · Clientes · Confirmar entrega"
+    },
+    {
+      "tablero": "M-V4C-Clientes",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C06 · Confirmar entrega · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Revisar destinataria». Revisá el acceso, la acción disponible y la salida en C06 · Confirmar entrega.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.customers para el hilo. Revalidar destinatario y recurso",
+      "ruta": "Organización · WhatsApp · Clientes · Confirmar entrega"
+    },
+    {
+      "tablero": "M-V4C-Clientes",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C06 · Confirmar entrega · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Revisar destinataria». Revisá el acceso, la acción disponible y la salida en C06 · Confirmar entrega.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.customers para el hilo. Revalidar destinatario y recurso",
+      "ruta": "Organización · WhatsApp · Clientes · Confirmar entrega"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Pedido de materiales · Cargando",
+      "texto": "Compará «Cargando» con «Revisar resumen». Revisá el acceso, la acción disponible y la salida en C07 · Pedido de materiales.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identidad vinculada o participante autorizado. Sin permisos administrativos",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Pedido de materiales · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Revisar resumen». Revisá el acceso, la acción disponible y la salida en C07 · Pedido de materiales.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identidad vinculada o participante autorizado. Sin permisos administrativos",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Pedido de materiales · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Revisar resumen». Revisá el acceso, la acción disponible y la salida en C07 · Pedido de materiales.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identidad vinculada o participante autorizado. Sin permisos administrativos",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Pedido de materiales · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Revisar resumen». Revisá el acceso, la acción disponible y la salida en C07 · Pedido de materiales.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identidad vinculada o participante autorizado. Sin permisos administrativos",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Pedido de materiales · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Revisar resumen». Revisá el acceso, la acción disponible y la salida en C07 · Pedido de materiales.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identidad vinculada o participante autorizado. Sin permisos administrativos",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Participante",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "C07 · Pedido de materiales · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Revisar resumen». Revisá el acceso, la acción disponible y la salida en C07 · Pedido de materiales.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identidad vinculada o participante autorizado. Sin permisos administrativos",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "M-V4C-Seguimiento",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "C08 · Carga en conversación · Cargando",
+      "texto": "Compará «Cargando» con «En curso». Revisá el acceso, la acción disponible y la salida en C08 · Carga en conversación.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal o whatsapp.customers según bandeja. Verificar participación y operación",
+      "ruta": "Organización · WhatsApp · Chats · Carga en conversación"
+    },
+    {
+      "tablero": "M-V4C-Seguimiento",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "C08 · Carga en conversación · Sin permiso",
+      "texto": "Compará «Sin permiso» con «En curso». Revisá el acceso, la acción disponible y la salida en C08 · Carga en conversación.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal o whatsapp.customers según bandeja. Verificar participación y operación",
+      "ruta": "Organización · WhatsApp · Chats · Carga en conversación"
+    },
+    {
+      "tablero": "M-V4C-Seguimiento",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "C08 · Carga en conversación · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «En curso». Revisá el acceso, la acción disponible y la salida en C08 · Carga en conversación.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal o whatsapp.customers según bandeja. Verificar participación y operación",
+      "ruta": "Organización · WhatsApp · Chats · Carga en conversación"
+    },
+    {
+      "tablero": "M-V4C-Seguimiento",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "C08 · Carga en conversación · Error de conexión",
+      "texto": "Compará «Error de conexión» con «En curso». Revisá el acceso, la acción disponible y la salida en C08 · Carga en conversación.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal o whatsapp.customers según bandeja. Verificar participación y operación",
+      "ruta": "Organización · WhatsApp · Chats · Carga en conversación"
+    },
+    {
+      "tablero": "M-V4C-Seguimiento",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "C08 · Carga en conversación · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «En curso». Revisá el acceso, la acción disponible y la salida en C08 · Carga en conversación.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal o whatsapp.customers según bandeja. Verificar participación y operación",
+      "ruta": "Organización · WhatsApp · Chats · Carga en conversación"
+    },
+    {
+      "tablero": "M-V4C-Seguimiento",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "C08 · Carga en conversación · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «En curso». Revisá el acceso, la acción disponible y la salida en C08 · Carga en conversación.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal o whatsapp.customers según bandeja. Verificar participación y operación",
+      "ruta": "Organización · WhatsApp · Chats · Carga en conversación"
+    },
+    {
+      "tablero": "M-V4C-TopeCarga",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C09 · Mensajes por carga · Cargando",
+      "texto": "Compará «Cargando» con «Límite de la carga». Revisá el acceso, la acción disponible y la salida en C09 · Mensajes por carga.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Mensajes por carga"
+    },
+    {
+      "tablero": "M-V4C-TopeCarga",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C09 · Mensajes por carga · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Límite de la carga». Revisá el acceso, la acción disponible y la salida en C09 · Mensajes por carga.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Mensajes por carga"
+    },
+    {
+      "tablero": "M-V4C-TopeCarga",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C09 · Mensajes por carga · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Límite de la carga». Revisá el acceso, la acción disponible y la salida en C09 · Mensajes por carga.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Mensajes por carga"
+    },
+    {
+      "tablero": "M-V4C-TopeCarga",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C09 · Mensajes por carga · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Límite de la carga». Revisá el acceso, la acción disponible y la salida en C09 · Mensajes por carga.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Mensajes por carga"
+    },
+    {
+      "tablero": "M-V4C-TopeCarga",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C09 · Mensajes por carga · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Límite de la carga». Revisá el acceso, la acción disponible y la salida en C09 · Mensajes por carga.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Mensajes por carga"
+    },
+    {
+      "tablero": "M-V4C-TopeCarga",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C09 · Mensajes por carga · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Límite de la carga». Revisá el acceso, la acción disponible y la salida en C09 · Mensajes por carga.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Mensajes por carga"
+    },
+    {
+      "tablero": "M-V4C-Mensajes",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Persona · Mensajes",
+      "titulo": "C10 · La Clementina · Cargando",
+      "texto": "Compará «Cargando» con «Conversación». Revisá el acceso, la acción disponible y la salida en C10 · La Clementina.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Acceso personal y módulo. Conversación propia",
+      "ruta": "Persona · Mensajes · La Clementina"
+    },
+    {
+      "tablero": "M-V4C-Mensajes",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Persona · Mensajes",
+      "titulo": "C10 · La Clementina · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Conversación». Revisá el acceso, la acción disponible y la salida en C10 · La Clementina.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Acceso personal y módulo. Conversación propia",
+      "ruta": "Persona · Mensajes · La Clementina"
+    },
+    {
+      "tablero": "M-V4C-Mensajes",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Persona · Mensajes",
+      "titulo": "C10 · La Clementina · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Conversación». Revisá el acceso, la acción disponible y la salida en C10 · La Clementina.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Acceso personal y módulo. Conversación propia",
+      "ruta": "Persona · Mensajes · La Clementina"
+    },
+    {
+      "tablero": "M-V4C-Mensajes",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Persona · Mensajes",
+      "titulo": "C10 · La Clementina · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Conversación». Revisá el acceso, la acción disponible y la salida en C10 · La Clementina.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Acceso personal y módulo. Conversación propia",
+      "ruta": "Persona · Mensajes · La Clementina"
+    },
+    {
+      "tablero": "M-V4C-Mensajes",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Persona · Mensajes",
+      "titulo": "C10 · La Clementina · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Conversación». Revisá el acceso, la acción disponible y la salida en C10 · La Clementina.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Acceso personal y módulo. Conversación propia",
+      "ruta": "Persona · Mensajes · La Clementina"
+    },
+    {
+      "tablero": "M-V4C-Mensajes",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Persona · Mensajes",
+      "titulo": "C10 · La Clementina · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Conversación». Revisá el acceso, la acción disponible y la salida en C10 · La Clementina.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Acceso personal y módulo. Conversación propia",
+      "ruta": "Persona · Mensajes · La Clementina"
+    },
+    {
+      "tablero": "M-V4C-Cuenta",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Persona · Mi cuenta",
+      "titulo": "C11 · Chat de WhatsApp · Cargando",
+      "texto": "Compará «Cargando» con «Organizaciones». Revisá el acceso, la acción disponible y la salida en C11 · Chat de WhatsApp.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Titular de la cuenta, con vínculo de canal verificado",
+      "ruta": "Persona · Mi cuenta · Chat de WhatsApp"
+    },
+    {
+      "tablero": "M-V4C-Cuenta",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Persona · Mi cuenta",
+      "titulo": "C11 · Chat de WhatsApp · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Organizaciones». Revisá el acceso, la acción disponible y la salida en C11 · Chat de WhatsApp.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Titular de la cuenta, con vínculo de canal verificado",
+      "ruta": "Persona · Mi cuenta · Chat de WhatsApp"
+    },
+    {
+      "tablero": "M-V4C-Cuenta",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Persona · Mi cuenta",
+      "titulo": "C11 · Chat de WhatsApp · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Organizaciones». Revisá el acceso, la acción disponible y la salida en C11 · Chat de WhatsApp.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Titular de la cuenta, con vínculo de canal verificado",
+      "ruta": "Persona · Mi cuenta · Chat de WhatsApp"
+    },
+    {
+      "tablero": "M-V4C-Cuenta",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Persona · Mi cuenta",
+      "titulo": "C11 · Chat de WhatsApp · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Organizaciones». Revisá el acceso, la acción disponible y la salida en C11 · Chat de WhatsApp.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Titular de la cuenta, con vínculo de canal verificado",
+      "ruta": "Persona · Mi cuenta · Chat de WhatsApp"
+    },
+    {
+      "tablero": "M-V4C-Cuenta",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Persona · Mi cuenta",
+      "titulo": "C11 · Chat de WhatsApp · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Organizaciones». Revisá el acceso, la acción disponible y la salida en C11 · Chat de WhatsApp.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Titular de la cuenta, con vínculo de canal verificado",
+      "ruta": "Persona · Mi cuenta · Chat de WhatsApp"
+    },
+    {
+      "tablero": "M-V4C-Cuenta",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Persona · Mi cuenta",
+      "titulo": "C11 · Chat de WhatsApp · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Organizaciones». Revisá el acceso, la acción disponible y la salida en C11 · Chat de WhatsApp.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Titular de la cuenta, con vínculo de canal verificado",
+      "ruta": "Persona · Mi cuenta · Chat de WhatsApp"
+    },
+    {
+      "tablero": "M-V4C-Prellenado",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "WhatsApp externo · Datos prellenados",
+      "titulo": "C12 · Cobro a cliente · Cargando",
+      "texto": "Compará «Cargando» con «Datos del comprobante». Revisá el acceso, la acción disponible y la salida en C12 · Cobro a cliente.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identidad del participante y formulario vigente. Sin navegación interna",
+      "ruta": "WhatsApp externo · Datos prellenados · Cobro a cliente"
+    },
+    {
+      "tablero": "M-V4C-Prellenado",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "WhatsApp externo · Datos prellenados",
+      "titulo": "C12 · Cobro a cliente · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Datos del comprobante». Revisá el acceso, la acción disponible y la salida en C12 · Cobro a cliente.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identidad del participante y formulario vigente. Sin navegación interna",
+      "ruta": "WhatsApp externo · Datos prellenados · Cobro a cliente"
+    },
+    {
+      "tablero": "M-V4C-Prellenado",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "WhatsApp externo · Datos prellenados",
+      "titulo": "C12 · Cobro a cliente · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Datos del comprobante». Revisá el acceso, la acción disponible y la salida en C12 · Cobro a cliente.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identidad del participante y formulario vigente. Sin navegación interna",
+      "ruta": "WhatsApp externo · Datos prellenados · Cobro a cliente"
+    },
+    {
+      "tablero": "M-V4C-Prellenado",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "WhatsApp externo · Datos prellenados",
+      "titulo": "C12 · Cobro a cliente · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Datos del comprobante». Revisá el acceso, la acción disponible y la salida en C12 · Cobro a cliente.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identidad del participante y formulario vigente. Sin navegación interna",
+      "ruta": "WhatsApp externo · Datos prellenados · Cobro a cliente"
+    },
+    {
+      "tablero": "M-V4C-Prellenado",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "WhatsApp externo · Datos prellenados",
+      "titulo": "C12 · Cobro a cliente · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Datos del comprobante». Revisá el acceso, la acción disponible y la salida en C12 · Cobro a cliente.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identidad del participante y formulario vigente. Sin navegación interna",
+      "ruta": "WhatsApp externo · Datos prellenados · Cobro a cliente"
+    },
+    {
+      "tablero": "M-V4C-Prellenado",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "WhatsApp externo · Datos prellenados",
+      "titulo": "C12 · Cobro a cliente · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Datos del comprobante». Revisá el acceso, la acción disponible y la salida en C12 · Cobro a cliente.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. Identidad del participante y formulario vigente. Sin navegación interna",
+      "ruta": "WhatsApp externo · Datos prellenados · Cobro a cliente"
+    },
+    {
+      "tablero": "M-V4C-Atencion",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C13 · Atención en Internos · Cargando",
+      "texto": "Compará «Cargando» con «Asistente activo». Revisá el acceso, la acción disponible y la salida en C13 · Atención en Internos.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Atención en Internos"
+    },
+    {
+      "tablero": "M-V4C-Atencion",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C13 · Atención en Internos · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Asistente activo». Revisá el acceso, la acción disponible y la salida en C13 · Atención en Internos.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Atención en Internos"
+    },
+    {
+      "tablero": "M-V4C-Atencion",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C13 · Atención en Internos · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Asistente activo». Revisá el acceso, la acción disponible y la salida en C13 · Atención en Internos.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Atención en Internos"
+    },
+    {
+      "tablero": "M-V4C-Atencion",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C13 · Atención en Internos · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Asistente activo». Revisá el acceso, la acción disponible y la salida en C13 · Atención en Internos.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Atención en Internos"
+    },
+    {
+      "tablero": "M-V4C-Atencion",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C13 · Atención en Internos · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Asistente activo». Revisá el acceso, la acción disponible y la salida en C13 · Atención en Internos.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Atención en Internos"
+    },
+    {
+      "tablero": "M-V4C-Atencion",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C13 · Atención en Internos · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Asistente activo». Revisá el acceso, la acción disponible y la salida en C13 · Atención en Internos.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Atención en Internos"
+    },
+    {
+      "tablero": "M-V4C-Sugerencia",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C14 · Visita a cliente · Cargando",
+      "texto": "Compará «Cargando» con «Revisar sugerencia». Revisá el acceso, la acción disponible y la salida en C14 · Visita a cliente.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4C-Sugerencia",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C14 · Visita a cliente · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Revisar sugerencia». Revisá el acceso, la acción disponible y la salida en C14 · Visita a cliente.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4C-Sugerencia",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C14 · Visita a cliente · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Revisar sugerencia». Revisá el acceso, la acción disponible y la salida en C14 · Visita a cliente.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4C-Sugerencia",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C14 · Visita a cliente · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Revisar sugerencia». Revisá el acceso, la acción disponible y la salida en C14 · Visita a cliente.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4C-Sugerencia",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C14 · Visita a cliente · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Revisar sugerencia». Revisá el acceso, la acción disponible y la salida en C14 · Visita a cliente.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4C-Sugerencia",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C14 · Visita a cliente · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Revisar sugerencia». Revisá el acceso, la acción disponible y la salida en C14 · Visita a cliente.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4C-Audio",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C15 · Nota de voz · Cargando",
+      "texto": "Compará «Cargando» con «Audio recibido». Revisá el acceso, la acción disponible y la salida en C15 · Nota de voz.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Nota de voz"
+    },
+    {
+      "tablero": "M-V4C-Audio",
+      "tweaks": {
+        "estado": "Sin permiso para entrar"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C15 · Nota de voz · Sin permiso para entrar",
+      "texto": "Compará «Sin permiso para entrar» con «Audio recibido». Revisá el acceso, la acción disponible y la salida en C15 · Nota de voz.",
+      "resultado": "No se abre el recurso. Compará con «Sin permiso» dentro de la tarea. La pérdida de acceso exige comprobar el contexto al volver.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Nota de voz"
+    },
+    {
+      "tablero": "M-V4C-Audio",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C15 · Nota de voz · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Audio recibido». Revisá el acceso, la acción disponible y la salida en C15 · Nota de voz.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Nota de voz"
+    },
+    {
+      "tablero": "M-V4C-Audio",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C15 · Nota de voz · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Audio recibido». Revisá el acceso, la acción disponible y la salida en C15 · Nota de voz.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Nota de voz"
+    },
+    {
+      "tablero": "M-V4C-Audio",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C15 · Nota de voz · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Audio recibido». Revisá el acceso, la acción disponible y la salida en C15 · Nota de voz.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Nota de voz"
+    },
+    {
+      "tablero": "M-V4C-Audio",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C15 · Nota de voz · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Audio recibido». Revisá el acceso, la acción disponible y la salida en C15 · Nota de voz.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Nota de voz"
+    },
+    {
+      "tablero": "M-V4C-Asistentes",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C16 · Asistentes · Cargando",
+      "texto": "Compará «Cargando» con «Lista». Revisá el acceso, la acción disponible y la salida en C16 · Asistentes.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Asistentes"
+    },
+    {
+      "tablero": "M-V4C-Asistentes",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C16 · Asistentes · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Lista». Revisá el acceso, la acción disponible y la salida en C16 · Asistentes.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Asistentes"
+    },
+    {
+      "tablero": "M-V4C-Asistentes",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C16 · Asistentes · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Lista». Revisá el acceso, la acción disponible y la salida en C16 · Asistentes.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Asistentes"
+    },
+    {
+      "tablero": "M-V4C-Asistentes",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C16 · Asistentes · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Lista». Revisá el acceso, la acción disponible y la salida en C16 · Asistentes.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Asistentes"
+    },
+    {
+      "tablero": "M-V4C-Asistentes",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C16 · Asistentes · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Lista». Revisá el acceso, la acción disponible y la salida en C16 · Asistentes.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Asistentes"
+    },
+    {
+      "tablero": "M-V4C-Asistentes",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C16 · Asistentes · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Lista». Revisá el acceso, la acción disponible y la salida en C16 · Asistentes.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Asistentes"
+    },
+    {
+      "tablero": "M-V4C-Casos",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C17 · Casos de atención · Cargando",
+      "texto": "Compará «Cargando» con «Prioridad». Revisá el acceso, la acción disponible y la salida en C17 · Casos de atención.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "M-V4C-Casos",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C17 · Casos de atención · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Prioridad». Revisá el acceso, la acción disponible y la salida en C17 · Casos de atención.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "M-V4C-Casos",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C17 · Casos de atención · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Prioridad». Revisá el acceso, la acción disponible y la salida en C17 · Casos de atención.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "M-V4C-Casos",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C17 · Casos de atención · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Prioridad». Revisá el acceso, la acción disponible y la salida en C17 · Casos de atención.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "M-V4C-Casos",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C17 · Casos de atención · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Prioridad». Revisá el acceso, la acción disponible y la salida en C17 · Casos de atención.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "M-V4C-Casos",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C17 · Casos de atención · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Prioridad». Revisá el acceso, la acción disponible y la salida en C17 · Casos de atención.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "M-V4C-Ensayo",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C18 · Probar conversación · Cargando",
+      "texto": "Compará «Cargando» con «Prueba de horario». Revisá el acceso, la acción disponible y la salida en C18 · Probar conversación.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Probar conversación"
+    },
+    {
+      "tablero": "M-V4C-Ensayo",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C18 · Probar conversación · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Prueba de horario». Revisá el acceso, la acción disponible y la salida en C18 · Probar conversación.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Probar conversación"
+    },
+    {
+      "tablero": "M-V4C-Ensayo",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C18 · Probar conversación · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Prueba de horario». Revisá el acceso, la acción disponible y la salida en C18 · Probar conversación.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Probar conversación"
+    },
+    {
+      "tablero": "M-V4C-Ensayo",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C18 · Probar conversación · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Prueba de horario». Revisá el acceso, la acción disponible y la salida en C18 · Probar conversación.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Probar conversación"
+    },
+    {
+      "tablero": "M-V4C-Ensayo",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C18 · Probar conversación · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Prueba de horario». Revisá el acceso, la acción disponible y la salida en C18 · Probar conversación.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Probar conversación"
+    },
+    {
+      "tablero": "M-V4C-Ensayo",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C18 · Probar conversación · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Prueba de horario». Revisá el acceso, la acción disponible y la salida en C18 · Probar conversación.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Probar conversación"
+    },
+    {
+      "tablero": "M-V4C-Conocimiento",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C19 · Límites y conocimiento · Cargando",
+      "texto": "Compará «Cargando» con «Topes efectivos». Revisá el acceso, la acción disponible y la salida en C19 · Límites y conocimiento.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Límites y conocimiento"
+    },
+    {
+      "tablero": "M-V4C-Conocimiento",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C19 · Límites y conocimiento · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Topes efectivos». Revisá el acceso, la acción disponible y la salida en C19 · Límites y conocimiento.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Límites y conocimiento"
+    },
+    {
+      "tablero": "M-V4C-Conocimiento",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C19 · Límites y conocimiento · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Topes efectivos». Revisá el acceso, la acción disponible y la salida en C19 · Límites y conocimiento.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Límites y conocimiento"
+    },
+    {
+      "tablero": "M-V4C-Conocimiento",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C19 · Límites y conocimiento · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Topes efectivos». Revisá el acceso, la acción disponible y la salida en C19 · Límites y conocimiento.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Límites y conocimiento"
+    },
+    {
+      "tablero": "M-V4C-Conocimiento",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C19 · Límites y conocimiento · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Topes efectivos». Revisá el acceso, la acción disponible y la salida en C19 · Límites y conocimiento.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Límites y conocimiento"
+    },
+    {
+      "tablero": "M-V4C-Conocimiento",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C19 · Límites y conocimiento · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Topes efectivos». Revisá el acceso, la acción disponible y la salida en C19 · Límites y conocimiento.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Límites y conocimiento"
+    },
+    {
+      "tablero": "M-V4C-Modo",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C20 · Modo de atención · Cargando",
+      "texto": "Compará «Cargando» con «Atención automática». Revisá el acceso, la acción disponible y la salida en C20 · Modo de atención.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Modo de atención"
+    },
+    {
+      "tablero": "M-V4C-Modo",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C20 · Modo de atención · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Atención automática». Revisá el acceso, la acción disponible y la salida en C20 · Modo de atención.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Modo de atención"
+    },
+    {
+      "tablero": "M-V4C-Modo",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C20 · Modo de atención · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Atención automática». Revisá el acceso, la acción disponible y la salida en C20 · Modo de atención.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Modo de atención"
+    },
+    {
+      "tablero": "M-V4C-Modo",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C20 · Modo de atención · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Atención automática». Revisá el acceso, la acción disponible y la salida en C20 · Modo de atención.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Modo de atención"
+    },
+    {
+      "tablero": "M-V4C-Modo",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C20 · Modo de atención · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Atención automática». Revisá el acceso, la acción disponible y la salida en C20 · Modo de atención.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Modo de atención"
+    },
+    {
+      "tablero": "M-V4C-Modo",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C20 · Modo de atención · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Atención automática». Revisá el acceso, la acción disponible y la salida en C20 · Modo de atención.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Modo de atención"
+    },
+    {
+      "tablero": "M-V4C-Preguntas",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C21 · Preguntas sin respuesta · Cargando",
+      "texto": "Compará «Cargando» con «Por tema». Revisá el acceso, la acción disponible y la salida en C21 · Preguntas sin respuesta.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Preguntas sin respuesta"
+    },
+    {
+      "tablero": "M-V4C-Preguntas",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C21 · Preguntas sin respuesta · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Por tema». Revisá el acceso, la acción disponible y la salida en C21 · Preguntas sin respuesta.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Preguntas sin respuesta"
+    },
+    {
+      "tablero": "M-V4C-Preguntas",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C21 · Preguntas sin respuesta · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Por tema». Revisá el acceso, la acción disponible y la salida en C21 · Preguntas sin respuesta.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Preguntas sin respuesta"
+    },
+    {
+      "tablero": "M-V4C-Preguntas",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C21 · Preguntas sin respuesta · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Por tema». Revisá el acceso, la acción disponible y la salida en C21 · Preguntas sin respuesta.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Preguntas sin respuesta"
+    },
+    {
+      "tablero": "M-V4C-Preguntas",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C21 · Preguntas sin respuesta · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Por tema». Revisá el acceso, la acción disponible y la salida en C21 · Preguntas sin respuesta.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Preguntas sin respuesta"
+    },
+    {
+      "tablero": "M-V4C-Preguntas",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C21 · Preguntas sin respuesta · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Por tema». Revisá el acceso, la acción disponible y la salida en C21 · Preguntas sin respuesta.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Preguntas sin respuesta"
+    },
+    {
+      "tablero": "M-V4C-Autor",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C22 · Atención en Clientes · Cargando",
+      "texto": "Compará «Cargando» con «Conversación». Revisá el acceso, la acción disponible y la salida en C22 · Atención en Clientes.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.customers para el hilo. Revalidar destinatario y recurso",
+      "ruta": "Organización · WhatsApp · Clientes · Atención en Clientes"
+    },
+    {
+      "tablero": "M-V4C-Autor",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C22 · Atención en Clientes · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Conversación». Revisá el acceso, la acción disponible y la salida en C22 · Atención en Clientes.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.customers para el hilo. Revalidar destinatario y recurso",
+      "ruta": "Organización · WhatsApp · Clientes · Atención en Clientes"
+    },
+    {
+      "tablero": "M-V4C-Autor",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C22 · Atención en Clientes · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Conversación». Revisá el acceso, la acción disponible y la salida en C22 · Atención en Clientes.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.customers para el hilo. Revalidar destinatario y recurso",
+      "ruta": "Organización · WhatsApp · Clientes · Atención en Clientes"
+    },
+    {
+      "tablero": "M-V4C-Autor",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C22 · Atención en Clientes · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Conversación». Revisá el acceso, la acción disponible y la salida en C22 · Atención en Clientes.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.customers para el hilo. Revalidar destinatario y recurso",
+      "ruta": "Organización · WhatsApp · Clientes · Atención en Clientes"
+    },
+    {
+      "tablero": "M-V4C-Autor",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C22 · Atención en Clientes · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Conversación». Revisá el acceso, la acción disponible y la salida en C22 · Atención en Clientes.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.customers para el hilo. Revalidar destinatario y recurso",
+      "ruta": "Organización · WhatsApp · Clientes · Atención en Clientes"
+    },
+    {
+      "tablero": "M-V4C-Autor",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "C22 · Atención en Clientes · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Conversación». Revisá el acceso, la acción disponible y la salida en C22 · Atención en Clientes.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.customers para el hilo. Revalidar destinatario y recurso",
+      "ruta": "Organización · WhatsApp · Clientes · Atención en Clientes"
+    },
+    {
+      "tablero": "M-V4C-Equipo",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C23 · Equipo de Ventas · Cargando",
+      "texto": "Compará «Cargando» con «Editar equipo». Revisá el acceso, la acción disponible y la salida en C23 · Equipo de Ventas.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Equipo de Ventas"
+    },
+    {
+      "tablero": "M-V4C-Equipo",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C23 · Equipo de Ventas · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Editar equipo». Revisá el acceso, la acción disponible y la salida en C23 · Equipo de Ventas.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Equipo de Ventas"
+    },
+    {
+      "tablero": "M-V4C-Equipo",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C23 · Equipo de Ventas · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Editar equipo». Revisá el acceso, la acción disponible y la salida en C23 · Equipo de Ventas.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Equipo de Ventas"
+    },
+    {
+      "tablero": "M-V4C-Equipo",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C23 · Equipo de Ventas · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Editar equipo». Revisá el acceso, la acción disponible y la salida en C23 · Equipo de Ventas.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Equipo de Ventas"
+    },
+    {
+      "tablero": "M-V4C-Equipo",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C23 · Equipo de Ventas · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Editar equipo». Revisá el acceso, la acción disponible y la salida en C23 · Equipo de Ventas.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Equipo de Ventas"
+    },
+    {
+      "tablero": "M-V4C-Equipo",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "C23 · Equipo de Ventas · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Editar equipo». Revisá el acceso, la acción disponible y la salida en C23 · Equipo de Ventas.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.manage y disponibilidad de Asistente",
+      "ruta": "Organización · WhatsApp · Asistente · Equipo de Ventas"
+    },
+    {
+      "tablero": "M-V4C-Documento",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C24 · Documento recibido · Cargando",
+      "texto": "Compará «Cargando» con «Comprobante entrante». Revisá el acceso, la acción disponible y la salida en C24 · Documento recibido.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Documento recibido"
+    },
+    {
+      "tablero": "M-V4C-Documento",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C24 · Documento recibido · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Comprobante entrante». Revisá el acceso, la acción disponible y la salida en C24 · Documento recibido.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Documento recibido"
+    },
+    {
+      "tablero": "M-V4C-Documento",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C24 · Documento recibido · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Comprobante entrante». Revisá el acceso, la acción disponible y la salida en C24 · Documento recibido.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Documento recibido"
+    },
+    {
+      "tablero": "M-V4C-Documento",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C24 · Documento recibido · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Comprobante entrante». Revisá el acceso, la acción disponible y la salida en C24 · Documento recibido.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Documento recibido"
+    },
+    {
+      "tablero": "M-V4C-Documento",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C24 · Documento recibido · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Comprobante entrante». Revisá el acceso, la acción disponible y la salida en C24 · Documento recibido.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Documento recibido"
+    },
+    {
+      "tablero": "M-V4C-Documento",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "C24 · Documento recibido · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Comprobante entrante». Revisá el acceso, la acción disponible y la salida en C24 · Documento recibido.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
+      "ruta": "Organización · WhatsApp · Internos · Documento recibido"
+    }
+  ]
+}

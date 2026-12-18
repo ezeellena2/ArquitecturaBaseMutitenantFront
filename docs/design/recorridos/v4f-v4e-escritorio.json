@@ -1,0 +1,728 @@
+{
+  "id": "v4f-v4e-escritorio",
+  "titulo": "V4F · Estados de V4E · Escritorio",
+  "orden": 912,
+  "resumen": "60 situaciones independientes. Revisá el actor antes de pasar a la siguiente. Las muestras no ejecutan operaciones reales.",
+  "pasos": [
+    {
+      "tablero": "V4E-Maximos",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Plataforma · Formularios",
+      "titulo": "E01 · Máximos de Formularios · Cargando",
+      "texto": "Compará «Cargando» con «Archivos y alcance». Revisá el acceso, la acción disponible y la salida en E01 · Máximos de Formularios.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.settings.manage",
+      "ruta": "Plataforma · Formularios · Máximos de Formularios"
+    },
+    {
+      "tablero": "V4E-Maximos",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Plataforma · Formularios",
+      "titulo": "E01 · Máximos de Formularios · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Archivos y alcance». Revisá el acceso, la acción disponible y la salida en E01 · Máximos de Formularios.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.settings.manage",
+      "ruta": "Plataforma · Formularios · Máximos de Formularios"
+    },
+    {
+      "tablero": "V4E-Maximos",
+      "tweaks": {
+        "estado": "Sesión de Plataforma vencida"
+      },
+      "actor": "Plataforma · Formularios",
+      "titulo": "E01 · Máximos de Formularios · Sesión de Plataforma vencida",
+      "texto": "Compará «Sesión de Plataforma vencida» con «Archivos y alcance». Revisá el acceso, la acción disponible y la salida en E01 · Máximos de Formularios.",
+      "resultado": "La sesión vencida interrumpe la gestión. Volver exige autenticar y revisar los permisos actuales del operador.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.settings.manage",
+      "ruta": "Plataforma · Formularios · Máximos de Formularios"
+    },
+    {
+      "tablero": "V4E-Maximos",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Plataforma · Formularios",
+      "titulo": "E01 · Máximos de Formularios · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Archivos y alcance». Revisá el acceso, la acción disponible y la salida en E01 · Máximos de Formularios.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.settings.manage",
+      "ruta": "Plataforma · Formularios · Máximos de Formularios"
+    },
+    {
+      "tablero": "V4E-Maximos",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Plataforma · Formularios",
+      "titulo": "E01 · Máximos de Formularios · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Archivos y alcance». Revisá el acceso, la acción disponible y la salida en E01 · Máximos de Formularios.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.settings.manage",
+      "ruta": "Plataforma · Formularios · Máximos de Formularios"
+    },
+    {
+      "tablero": "V4E-Maximos",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Plataforma · Formularios",
+      "titulo": "E01 · Máximos de Formularios · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Archivos y alcance». Revisá el acceso, la acción disponible y la salida en E01 · Máximos de Formularios.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.settings.manage",
+      "ruta": "Plataforma · Formularios · Máximos de Formularios"
+    },
+    {
+      "tablero": "V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E02 · Biblioteca de formularios · Cargando",
+      "texto": "Compará «Cargando» con «Todas las plantillas». Revisá el acceso, la acción disponible y la salida en E02 · Biblioteca de formularios.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Biblioteca de formularios"
+    },
+    {
+      "tablero": "V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E02 · Biblioteca de formularios · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Todas las plantillas». Revisá el acceso, la acción disponible y la salida en E02 · Biblioteca de formularios.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Biblioteca de formularios"
+    },
+    {
+      "tablero": "V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Sesión de Plataforma vencida"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E02 · Biblioteca de formularios · Sesión de Plataforma vencida",
+      "texto": "Compará «Sesión de Plataforma vencida» con «Todas las plantillas». Revisá el acceso, la acción disponible y la salida en E02 · Biblioteca de formularios.",
+      "resultado": "La sesión vencida interrumpe la gestión. Volver exige autenticar y revisar los permisos actuales del operador.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Biblioteca de formularios"
+    },
+    {
+      "tablero": "V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E02 · Biblioteca de formularios · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Todas las plantillas». Revisá el acceso, la acción disponible y la salida en E02 · Biblioteca de formularios.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Biblioteca de formularios"
+    },
+    {
+      "tablero": "V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E02 · Biblioteca de formularios · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Todas las plantillas». Revisá el acceso, la acción disponible y la salida en E02 · Biblioteca de formularios.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Biblioteca de formularios"
+    },
+    {
+      "tablero": "V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E02 · Biblioteca de formularios · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Todas las plantillas». Revisá el acceso, la acción disponible y la salida en E02 · Biblioteca de formularios.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Biblioteca de formularios"
+    },
+    {
+      "tablero": "V4E-Plantilla",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Visita a cliente · Cargando",
+      "texto": "Compará «Cargando» con «Editar borrador». Revisá el acceso, la acción disponible y la salida en E03 · Visita a cliente.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "V4E-Plantilla",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Visita a cliente · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Editar borrador». Revisá el acceso, la acción disponible y la salida en E03 · Visita a cliente.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "V4E-Plantilla",
+      "tweaks": {
+        "estado": "Sesión de Plataforma vencida"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Visita a cliente · Sesión de Plataforma vencida",
+      "texto": "Compará «Sesión de Plataforma vencida» con «Editar borrador». Revisá el acceso, la acción disponible y la salida en E03 · Visita a cliente.",
+      "resultado": "La sesión vencida interrumpe la gestión. Volver exige autenticar y revisar los permisos actuales del operador.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "V4E-Plantilla",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Visita a cliente · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Editar borrador». Revisá el acceso, la acción disponible y la salida en E03 · Visita a cliente.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "V4E-Plantilla",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Visita a cliente · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Editar borrador». Revisá el acceso, la acción disponible y la salida en E03 · Visita a cliente.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "V4E-Plantilla",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Visita a cliente · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Editar borrador». Revisá el acceso, la acción disponible y la salida en E03 · Visita a cliente.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "V4E-Publicar",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E04 · Publicar plantilla · Cargando",
+      "texto": "Compará «Cargando» con «Revisar versión 3». Revisá el acceso, la acción disponible y la salida en E04 · Publicar plantilla.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "V4E-Publicar",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E04 · Publicar plantilla · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Revisar versión 3». Revisá el acceso, la acción disponible y la salida en E04 · Publicar plantilla.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "V4E-Publicar",
+      "tweaks": {
+        "estado": "Sesión de Plataforma vencida"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E04 · Publicar plantilla · Sesión de Plataforma vencida",
+      "texto": "Compará «Sesión de Plataforma vencida» con «Revisar versión 3». Revisá el acceso, la acción disponible y la salida en E04 · Publicar plantilla.",
+      "resultado": "La sesión vencida interrumpe la gestión. Volver exige autenticar y revisar los permisos actuales del operador.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "V4E-Publicar",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E04 · Publicar plantilla · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Revisar versión 3». Revisá el acceso, la acción disponible y la salida en E04 · Publicar plantilla.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "V4E-Publicar",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E04 · Publicar plantilla · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Revisar versión 3». Revisá el acceso, la acción disponible y la salida en E04 · Publicar plantilla.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "V4E-Publicar",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E04 · Publicar plantilla · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Revisar versión 3». Revisá el acceso, la acción disponible y la salida en E04 · Publicar plantilla.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "V4E-Retirar",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E05 · Retirar plantilla · Cargando",
+      "texto": "Compará «Cargando» con «Revisar impacto». Revisá el acceso, la acción disponible y la salida en E05 · Retirar plantilla.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Retirar plantilla"
+    },
+    {
+      "tablero": "V4E-Retirar",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E05 · Retirar plantilla · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Revisar impacto». Revisá el acceso, la acción disponible y la salida en E05 · Retirar plantilla.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Retirar plantilla"
+    },
+    {
+      "tablero": "V4E-Retirar",
+      "tweaks": {
+        "estado": "Sesión de Plataforma vencida"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E05 · Retirar plantilla · Sesión de Plataforma vencida",
+      "texto": "Compará «Sesión de Plataforma vencida» con «Revisar impacto». Revisá el acceso, la acción disponible y la salida en E05 · Retirar plantilla.",
+      "resultado": "La sesión vencida interrumpe la gestión. Volver exige autenticar y revisar los permisos actuales del operador.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Retirar plantilla"
+    },
+    {
+      "tablero": "V4E-Retirar",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E05 · Retirar plantilla · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Revisar impacto». Revisá el acceso, la acción disponible y la salida en E05 · Retirar plantilla.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Retirar plantilla"
+    },
+    {
+      "tablero": "V4E-Retirar",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E05 · Retirar plantilla · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Revisar impacto». Revisá el acceso, la acción disponible y la salida en E05 · Retirar plantilla.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Retirar plantilla"
+    },
+    {
+      "tablero": "V4E-Retirar",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E05 · Retirar plantilla · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Revisar impacto». Revisá el acceso, la acción disponible y la salida en E05 · Retirar plantilla.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Retirar plantilla"
+    },
+    {
+      "tablero": "V4E-Categorias",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Categorías · Cargando",
+      "texto": "Compará «Cargando» con «Orden de la biblioteca». Revisá el acceso, la acción disponible y la salida en E06 · Categorías.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "V4E-Categorias",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Categorías · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Orden de la biblioteca». Revisá el acceso, la acción disponible y la salida en E06 · Categorías.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "V4E-Categorias",
+      "tweaks": {
+        "estado": "Sesión de Plataforma vencida"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Categorías · Sesión de Plataforma vencida",
+      "texto": "Compará «Sesión de Plataforma vencida» con «Orden de la biblioteca». Revisá el acceso, la acción disponible y la salida en E06 · Categorías.",
+      "resultado": "La sesión vencida interrumpe la gestión. Volver exige autenticar y revisar los permisos actuales del operador.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "V4E-Categorias",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Categorías · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Orden de la biblioteca». Revisá el acceso, la acción disponible y la salida en E06 · Categorías.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "V4E-Categorias",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Categorías · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Orden de la biblioteca». Revisá el acceso, la acción disponible y la salida en E06 · Categorías.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "V4E-Categorias",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Categorías · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Orden de la biblioteca». Revisá el acceso, la acción disponible y la salida en E06 · Categorías.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "V4E-Reglas",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E07 · Reglas sugeridas · Cargando",
+      "texto": "Compará «Cargando» con «Cuatro reglas de ejemplo». Revisá el acceso, la acción disponible y la salida en E07 · Reglas sugeridas.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "V4E-Reglas",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E07 · Reglas sugeridas · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Cuatro reglas de ejemplo». Revisá el acceso, la acción disponible y la salida en E07 · Reglas sugeridas.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "V4E-Reglas",
+      "tweaks": {
+        "estado": "Sesión de Plataforma vencida"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E07 · Reglas sugeridas · Sesión de Plataforma vencida",
+      "texto": "Compará «Sesión de Plataforma vencida» con «Cuatro reglas de ejemplo». Revisá el acceso, la acción disponible y la salida en E07 · Reglas sugeridas.",
+      "resultado": "La sesión vencida interrumpe la gestión. Volver exige autenticar y revisar los permisos actuales del operador.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "V4E-Reglas",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E07 · Reglas sugeridas · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Cuatro reglas de ejemplo». Revisá el acceso, la acción disponible y la salida en E07 · Reglas sugeridas.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "V4E-Reglas",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E07 · Reglas sugeridas · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Cuatro reglas de ejemplo». Revisá el acceso, la acción disponible y la salida en E07 · Reglas sugeridas.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "V4E-Reglas",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E07 · Reglas sugeridas · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Cuatro reglas de ejemplo». Revisá el acceso, la acción disponible y la salida en E07 · Reglas sugeridas.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "V4E-Lectura",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E08 · Lectura de documentos · Cargando",
+      "texto": "Compará «Cargando» con «Comprobante de transferencia». Revisá el acceso, la acción disponible y la salida en E08 · Lectura de documentos.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Lectura de documentos"
+    },
+    {
+      "tablero": "V4E-Lectura",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E08 · Lectura de documentos · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Comprobante de transferencia». Revisá el acceso, la acción disponible y la salida en E08 · Lectura de documentos.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Lectura de documentos"
+    },
+    {
+      "tablero": "V4E-Lectura",
+      "tweaks": {
+        "estado": "Sesión de Plataforma vencida"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E08 · Lectura de documentos · Sesión de Plataforma vencida",
+      "texto": "Compará «Sesión de Plataforma vencida» con «Comprobante de transferencia». Revisá el acceso, la acción disponible y la salida en E08 · Lectura de documentos.",
+      "resultado": "La sesión vencida interrumpe la gestión. Volver exige autenticar y revisar los permisos actuales del operador.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Lectura de documentos"
+    },
+    {
+      "tablero": "V4E-Lectura",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E08 · Lectura de documentos · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Comprobante de transferencia». Revisá el acceso, la acción disponible y la salida en E08 · Lectura de documentos.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Lectura de documentos"
+    },
+    {
+      "tablero": "V4E-Lectura",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E08 · Lectura de documentos · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Comprobante de transferencia». Revisá el acceso, la acción disponible y la salida en E08 · Lectura de documentos.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Lectura de documentos"
+    },
+    {
+      "tablero": "V4E-Lectura",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E08 · Lectura de documentos · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Comprobante de transferencia». Revisá el acceso, la acción disponible y la salida en E08 · Lectura de documentos.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · Lectura de documentos"
+    },
+    {
+      "tablero": "V4E-Pdf",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E09 · PDF de la plantilla · Cargando",
+      "texto": "Compará «Cargando» con «Editor del comprobante». Revisá el acceso, la acción disponible y la salida en E09 · PDF de la plantilla.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · PDF de la plantilla"
+    },
+    {
+      "tablero": "V4E-Pdf",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E09 · PDF de la plantilla · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Editor del comprobante». Revisá el acceso, la acción disponible y la salida en E09 · PDF de la plantilla.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · PDF de la plantilla"
+    },
+    {
+      "tablero": "V4E-Pdf",
+      "tweaks": {
+        "estado": "Sesión de Plataforma vencida"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E09 · PDF de la plantilla · Sesión de Plataforma vencida",
+      "texto": "Compará «Sesión de Plataforma vencida» con «Editor del comprobante». Revisá el acceso, la acción disponible y la salida en E09 · PDF de la plantilla.",
+      "resultado": "La sesión vencida interrumpe la gestión. Volver exige autenticar y revisar los permisos actuales del operador.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · PDF de la plantilla"
+    },
+    {
+      "tablero": "V4E-Pdf",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E09 · PDF de la plantilla · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Editor del comprobante». Revisá el acceso, la acción disponible y la salida en E09 · PDF de la plantilla.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · PDF de la plantilla"
+    },
+    {
+      "tablero": "V4E-Pdf",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E09 · PDF de la plantilla · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Editor del comprobante». Revisá el acceso, la acción disponible y la salida en E09 · PDF de la plantilla.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · PDF de la plantilla"
+    },
+    {
+      "tablero": "V4E-Pdf",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E09 · PDF de la plantilla · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Editor del comprobante». Revisá el acceso, la acción disponible y la salida en E09 · PDF de la plantilla.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.formtemplates.manage",
+      "ruta": "Plataforma · Biblioteca · PDF de la plantilla"
+    },
+    {
+      "tablero": "V4E-Asistente",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Máximos del Asistente · Cargando",
+      "texto": "Compará «Cargando» con «Presupuesto y uso». Revisá el acceso, la acción disponible y la salida en E10 · Máximos del Asistente.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.assistant.configure para cambiar",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "V4E-Asistente",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Máximos del Asistente · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Presupuesto y uso». Revisá el acceso, la acción disponible y la salida en E10 · Máximos del Asistente.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.assistant.configure para cambiar",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "V4E-Asistente",
+      "tweaks": {
+        "estado": "Sesión de Plataforma vencida"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Máximos del Asistente · Sesión de Plataforma vencida",
+      "texto": "Compará «Sesión de Plataforma vencida» con «Presupuesto y uso». Revisá el acceso, la acción disponible y la salida en E10 · Máximos del Asistente.",
+      "resultado": "La sesión vencida interrumpe la gestión. Volver exige autenticar y revisar los permisos actuales del operador.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.assistant.configure para cambiar",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "V4E-Asistente",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Máximos del Asistente · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Presupuesto y uso». Revisá el acceso, la acción disponible y la salida en E10 · Máximos del Asistente.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.assistant.configure para cambiar",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "V4E-Asistente",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Máximos del Asistente · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Presupuesto y uso». Revisá el acceso, la acción disponible y la salida en E10 · Máximos del Asistente.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.assistant.configure para cambiar",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "V4E-Asistente",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Máximos del Asistente · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Presupuesto y uso». Revisá el acceso, la acción disponible y la salida en E10 · Máximos del Asistente.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. platform.assistant.configure para cambiar",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    }
+  ]
+}

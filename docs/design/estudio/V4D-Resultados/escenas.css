@@ -569,3 +569,18 @@ input[aria-invalid]{border-color:var(--peligro)}#so .empty{min-height:240px}#so 
 @media(max-width:365px){.statD{padding:9px 6px}.statD strong{font-size:14px}.statD small{font-size:11px}#so .barA .btn{padding-inline:7px;font-size:13px}}
 
 .graphD{display:flex;align-items:flex-end;justify-content:space-around;gap:5px;background:repeating-linear-gradient(to top,var(--borde),transparent 1px,transparent 40px);padding:12px 0 0}.graphD div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;flex:1}.graphD i{display:block;background:linear-gradient(135deg,var(--marca),var(--marca-tx));border-radius:7px 7px 0 0;width:66%;max-width:54px}.graphD small{color:var(--t2);font-size:12px}.graphD b{font-weight:600}@media(max-width:440px){.graphD div{font-size:11px}.graphD small{font-size:11px}}
+
+/* V4F · Centrar el área de toque sin sumar el borde al alto visible. */
+@media (max-width: 767px) {
+  #so .btn {
+    position: relative;
+  }
+  #so .btn::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 44px;
+    transform: translateY(-50%);
+    pointer-events: auto;
+  }
+}

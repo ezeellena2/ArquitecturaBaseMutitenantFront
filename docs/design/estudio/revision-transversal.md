@@ -66,13 +66,13 @@ En **Recorridos**, elegí **Modernización · Cruces V0 a V3** para [escritorio]
 
 ## Cobertura del inventario
 
-El catálogo completo reúne 1894 tableros, 210 recorridos y 10 695 pasos. Se contaron solo los 810 tableros vigentes de producto indicados abajo. Los otros 1084 incluyen originales, controles, propuestas independientes y familias pendientes. Los 97 archivos terminados en `Page.tsx` incluyen contenedores y componentes. No hay correspondencia uno a uno con las tareas.
+El catálogo completo reúne 1894 tableros, 224 recorridos y 12 391 pasos. Se contaron solo los 810 tableros vigentes de producto indicados abajo. Los otros 1084 incluyen originales, controles, propuestas independientes y familias pendientes. Los 97 archivos terminados en `Page.tsx` incluyen contenedores y componentes. No hay correspondencia uno a uno con las tareas.
 
-**Cómo leer la tabla.** Un estado se cuenta una vez por ID y opción de Estado, sin multiplicar por idioma, marca ni cantidad de recorridos. Hay 8982 referencias a estos tableros. Una misma situación puede reaparecer. Las opciones que solo se eligen en el selector son accesibles para inspección. La referencia acredita que el paso existe y su estado es válido. Para comprobar la operación hace falta ejecutar el flujo.
+**Cómo leer la tabla.** Un estado se cuenta una vez por ID y opción de Estado, sin multiplicar por idioma, marca ni cantidad de recorridos. Hay 10 678 referencias a estos tableros. Una misma situación puede reaparecer. Los 14 [recorridos V4F](V1E-Sistema/pruebas.md#consolidación-v4f) incluyen ahora las opciones que faltaban. La referencia acredita que el paso existe y su estado es válido. Para comprobar la operación hace falta ejecutar el flujo.
 
 | Familia | Parejas | Estados en los dos dispositivos | Con paso dirigido | Solo selector |
 | --- | ---: | ---: | ---: | ---: |
-| MS | 13 | 448 | 120 | 328 |
+| MS | 13 | 448 | 448 | 0 |
 | V2A | 8 | 84 | 84 | 0 |
 | V2B | 16 | 164 | 164 | 0 |
 | V2C | 16 | 184 | 184 | 0 |
@@ -86,14 +86,14 @@ El catálogo completo reúne 1894 tableros, 210 recorridos y 10 695 pasos. Se co
 | V3D | 12 | 564 | 564 | 0 |
 | V3E | 14 | 682 | 682 | 0 |
 | V3F | 18 | 558 | 558 | 0 |
-| V4A | 23 | 636 | 360 | 276 |
-| V4B | 21 | 688 | 436 | 252 |
-| V4C | 24 | 802 | 514 | 288 |
-| V4D | 19 | 694 | 466 | 228 |
-| V4E | 10 | 432 | 312 | 120 |
-| **Total** | **405** | **9518** | **8026** | **1492** |
+| V4A | 23 | 636 | 636 | 0 |
+| V4B | 21 | 688 | 688 | 0 |
+| V4C | 24 | 802 | 802 | 0 |
+| V4D | 19 | 694 | 694 | 0 |
+| V4E | 10 | 432 | 432 | 0 |
+| **Total** | **405** | **9518** | **9518** | 0 |
 
-En MS hay 328 opciones sin paso propio. En V4 hay 1164, seis por tablero, para carga, falta de permiso, acceso no disponible o sesión vencida, conexión, cuota y conflicto según la tarea. V3F-Grabacion usa Grabando en escritorio y Cámara o galería en teléfono según [Soporte 07](V3F-Soporte/README.md). En las otras 404 parejas coincide el selector de estados.
+Se agregaron 328 pasos de MS y 1164 de V4 entre los dos dispositivos, además de los casos táctiles. V3F-Grabacion usa Grabando en escritorio y Cámara o galería en teléfono según [Soporte 07](V3F-Soporte/README.md). En las otras 404 parejas coincide el selector de estados.
 
 ## Control transversal de presentación
 
@@ -103,21 +103,17 @@ En MS hay 328 opciones sin paso propio. En V4 hay 1164, seis por tablero, para c
 - **Estados corregidos en el Estudio.** V4B-Baja y V4C-Audio tenían dos entradas llamadas «Sin permiso». La búsqueda por nombre siempre tomaba la primera. Se conserva esa opción para la acción concreta y «Sin permiso para entrar» abre el caso general. Se actualizó la revisión de las fuentes dependientes de los dos archivos compartidos. El historial local queda asociado a la versión en la que se registró.
 - **Escala documental corregida.** La [ficha responsive](../../rules/responsive.md) vuelve a coincidir con el [tema](../../architecture/tema.md) y la prueba de tokens. La raíz de escritorio con puntero fino desde 64 rem usa 87,5 %. Los 44 px del teléfono se miden sin transportar esa reducción.
 - **Permisos de Plataforma.** En [V4E](V4E-Plataforma/README.md) está aprobada la edición en celular. La aplicación todavía mantiene restricciones de escritorio y faltan los motivos en el alta de plantilla y el guardado de borrador. Conservar la confirmación de identidad y diferenciar error de autorización, cancelación, conflicto y resultado incierto. Los cambios en el contrato y en las pruebas del front corresponden a la implementación.
-- **Seguimiento.** El manifiesto fija controles por revisión en 115 parejas de V3F y V4. En las otras 290 usar las aprobaciones por familia y sus recorridos. El estado de seguimiento guardado por cada navegador no es la fuente de aprobación visual.
+- **Seguimiento.** Se completaron 290 parejas y se mantuvieron las 115 ya documentadas. Las 405 cuentan con contexto, control, referencia, límite y revisión de los dos dispositivos. El panel conserva por separado las decisiones locales de la persona.
 
-### Pendiente prioritario de diseño · Área táctil en celular
+### Área táctil en celular · V4F
 
-En 73 tareas hay al menos un botón que no alcanza el objetivo vertical de 44 px en la muestra inicial. Se repite en las cuatro marcas. Son 17 tareas de V2, 20 de V3 y 36 de V4. Las 996 observaciones incluyen repeticiones por ancho y marca, no son 996 defectos distintos.
+La revisión inicial detectó 73 tareas con controles compactos que perdían parte del área de toque. Se agregaron A16, Uso reservado, A19, Sin permiso de catálogo, y los estados sin permiso de B19 y C15. El ajuste abarca 77 tareas de diez familias. Las filas parcialmente visibles de V2A se comprobaron después de desplazar y quedan fuera del ajuste.
 
-1. Abrir el ID con prefijo M- y la acción indicada a 390 y 320 px. Desplazar al centro si corresponde. Probar el centro horizontal y ambos extremos a 21,5 px por arriba y por abajo. Comparar con el blanco de 44 px de V3G. Las filas de Usuarios y Cuentas de V2A pasaron al desplazarlas, por eso no integran la lista.
-2. Se muestrearon 60 puntos verticales separados por un píxel alrededor del centro. Los candidatos respondieron en 39, 41 o 43 puntos. La cuenta es una sonda de interacción, no una lectura de altura CSS. Por ejemplo, un botón de 38 px con borde de 1 y un área absoluta que se extiende 3 px por lado desde el interior del borde deja 42 px. En otros casos el recorte se debe al contenedor o a un control compacto.
-3. **Salida propuesta para Diseño.** Mantener el tamaño visible aprobado, centrar el blanco de toque y revisar separaciones antes de modificar los lienzos. Probar tanto el ancho como el alto, las esquinas y el vecino en cada fila. Repetir después de desplazar y con teclado virtual. Volver a presentar cualquier cambio visible de distribución. No corresponde agrandar todos los botones del sistema.
+En el Estudio se centró el área de toque de 44 px teniendo en cuenta el borde. En Registro de Plataforma, hasta 365 px de ancho del contenedor, la separación entre filas pasa de 3 a 8 px. A 390 px se conserva una sola fila para las tres opciones. La biblioteca incluye [método, casos y recorridos](V1E-Sistema/pruebas.md#consolidación-v4f).
 
-**Estados adicionales.** Además de las 73 tareas anteriores, en 390 px se encontraron cuatro más al cambiar de estado. En A16, Uso reservado, revisar Volver a catálogos. En A19, Sin permiso de catálogo, revisar Volver a la ficha. En B19 y C15, comprobar los dos estados sin permiso y la acción de volver. En total se identificaron 77 tareas distintas con observaciones. La tabla siguiente se limita a las 73 del estado inicial.
+Se verificó el destino geométrico de nueve puntos por control en las cuatro marcas a 320 y 390 px. Las 1408 observaciones, con repeticiones por estado, ancho y marca, suman 12 672 puntos. En Registro se comprobó además el cambio de selección con puntero y teclado. Los 1492 pasos nuevos de estados se montaron repartidos entre marcas. La prueba de la biblioteca cubrió sus doce capítulos en cuatro marcas y cuatro anchos. Quedan para producto las pruebas físicas, de accesibilidad e integración.
 
-**Ensayo local, pendiente de adopción.** En Genérico se probó temporalmente un área centrada de 44 px. Alcanzó ambos extremos en 247 de 249 observaciones iniciales por control y ancho y en 50 de 50 observaciones de estados alternativos. En Registro de Plataforma a 320 px, Abierta y Con aprobación comparten espacio con Cerrada al saltar de línea. Al separar las filas 8 px y centrar el área de las cinco opciones, los cinco centros y extremos pasaron en las cuatro marcas. No se aplicó el ensayo a los estilos compartidos. Primero comprobar bordes laterales y que al tocar entre filas no cambie la opción vecina.
-
-**Cobertura adicional.** Los 24 circuitos reutilizan los estados iniciales e incluyen 632 combinaciones de pasos con estados adicionales y marca. Se comprobaron también 32 variantes de los dos selectores corregidos. Ninguna de esas vistas produjo un error de script o desbordamiento horizontal de página. Son controles de montaje sobre ejemplos independientes.
+La tabla identifica las 73 tareas del estado inicial. A las 12 de V4A se suman dos en estados alternativos, a las seis de V4B una y a las nueve de V4C otra.
 
 | Grupo | Tareas móviles | Superficies a controlar en la maqueta |
 | --- | ---: | --- |

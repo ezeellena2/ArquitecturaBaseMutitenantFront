@@ -551,3 +551,18 @@ input[aria-invalid]{border-color:var(--peligro)}#so .empty{min-height:240px}#so 
 #so .stack:empty{display:none}
 #so .alert{align-items:flex-start}#so .alert svg{flex-shrink:0}#so .entry .grow{overflow-wrap:anywhere}
 @media(max-width:900px){#so .split,#so .duo,#so .bcols{grid-template-columns:1fr}.threadC{gap:10px;padding:12px;min-height:0}.bubbleC{max-width:95%;font-size:14px;padding:10px 13px}#so .actions{flex-wrap:wrap}#so .cap{padding:10px 13px;flex-wrap:wrap}#so .cap+.pad{padding:14px}.waBody .btn{white-space:normal}#so .barA .btn{min-width:0;white-space:normal}#so .switch button{min-height:44px}#so .entry{padding:12px;gap:9px}#so .tag{white-space:normal;text-align:center}}
+
+/* V4F · Centrar el área de toque sin sumar el borde al alto visible. */
+@media (max-width: 767px) {
+  #so .btn {
+    position: relative;
+  }
+  #so .btn::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 44px;
+    transform: translateY(-50%);
+    pointer-events: auto;
+  }
+}

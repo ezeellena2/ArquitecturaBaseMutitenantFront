@@ -360,5 +360,137 @@
       "h": 95,
       "text": "V1D aprobada · 16/12/2026 · 39–56 · Ocho familias, seis plantillas y 18 ejemplos · Genérico, Nexobyte, Tower Travel y Del Sud · Escritorio y celular"
     }
+  },
+  "controles": {
+    "MS-Modulos": {
+      "spec": "Módulos y suscripciones · Módulos",
+      "ruta": "/org/modulos",
+      "control": "En el menú de Formularios aparecen Suscribirme, Probar gratis 14 días y Pedir.",
+      "limite": "Lucía Fernández · Grupo Delta · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
+      "revisiones": {
+        "MS-Modulos": "5e5964794d6f15f05841867240965611648e22bab4f9f36c5aef4d7a52b9139e",
+        "M-MS-Modulos": "e481927c429ec8b53e1091f7123d4ff4143b1990b7f52d2dbd45585fa66c1cc6"
+      }
+    },
+    "MS-Suscribir": {
+      "spec": "Módulos y suscripciones · Suscribirme",
+      "ruta": "/org/modulos · Suscribirme",
+      "control": "Hoy no se cobra la cuota. El primer cobro es de $ 25.000 el 26/12/2026. La casilla está vacía y el botón deshabilitado.",
+      "limite": "Lucía Fernández · Grupo Delta · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
+      "revisiones": {
+        "MS-Suscribir": "d21341c4fed0217694baca087bf4ef35d0e1b7be271617131301c36d10603113",
+        "M-MS-Suscribir": "7388087fd96a5603e8d24be19608a69091cd20512bf00697b72800b0b2dff329"
+      }
+    },
+    "MS-Pedir": {
+      "spec": "Módulos y suscripciones · Pedir un módulo",
+      "ruta": "/org/modulos · Pedir",
+      "control": "La persona confirma el pedido sin cargo para Grupo Delta. Plataforma resuelve y avisa por correo.",
+      "limite": "Lucía Fernández · Grupo Delta · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
+      "revisiones": {
+        "MS-Pedir": "be0eadc85a2255b957558f91d9e883178080918ad90fc310e885f1e965edaa99",
+        "M-MS-Pedir": "acf0923ed79e32e53ce84c7af1049ee602aabd5b90798dbc996c9f96d6ca10cd"
+      }
+    },
+    "MS-Confirmar": {
+      "spec": "Módulos y suscripciones · Prueba y baja",
+      "ruta": "/org/modulos · Confirmar",
+      "control": "Son 14 días sin tarjeta ni cargo automático, del 16/12/2026 al 30/12/2026.",
+      "limite": "Lucía Fernández · Grupo Delta · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
+      "revisiones": {
+        "MS-Confirmar": "fcbba7e2a1d076f1340e9388cb40e3f53817af9336500fd7d99a133c71d1e16b",
+        "M-MS-Confirmar": "4424c234e5a31c490f4485a9c799f7f08c3f57b84d1724c8611f77b9a8fab674"
+      }
+    },
+    "MS-Exportar": {
+      "spec": "Módulos y suscripciones · Exportar datos",
+      "ruta": "/org/modulos · Exportar",
+      "control": "Solo Lucía, con permiso vigente, puede descargar este archivo hasta el 16/03/2027.",
+      "limite": "Lucía Fernández · Grupo Delta · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
+      "revisiones": {
+        "MS-Exportar": "beb8651a52f36b4b5632ca43c6e1f29b8fc92980b49a9644abe4c28c60e34eed",
+        "M-MS-Exportar": "2cc300e6f924da08fee18c5298f3951a2be1262e2b17bd64bbe90920108f0dae"
+      }
+    },
+    "MS-Catalogo": {
+      "spec": "Módulos y suscripciones · Catálogo",
+      "ruta": "/plataforma/modulos",
+      "control": "Formularios permite prueba y suscripción. El pedido está cerrado para nuevas solicitudes.",
+      "limite": "Martín Sosa · Plataforma · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
+      "revisiones": {
+        "MS-Catalogo": "382f52d2f13fcdf2bf31af6ecebbaa401130156205139a7de1a770d23554675a",
+        "M-MS-Catalogo": "9d686a507cc4a8845dfed48991083421a75ed35021a8559019973a6ebd6aaec8"
+      }
+    },
+    "MS-Ficha": {
+      "spec": "Módulos y suscripciones · Ficha del módulo",
+      "ruta": "/plataforma/modulos · Ficha",
+      "control": "El precio pasa de $ 25.000 a $ 28.000 en el catálogo el 01/01/2027.",
+      "limite": "Martín Sosa · Plataforma · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
+      "revisiones": {
+        "MS-Ficha": "6d7b0db166d804448d13626da81cc9f92112bb18b5b3eb2b77df82933c9bde1f",
+        "M-MS-Ficha": "4eeb484c59f36a8bf0826dad7c9ae8f019dad4ae4c53403c094eebbc76254624"
+      }
+    },
+    "MS-Precio": {
+      "spec": "Módulos y suscripciones · Nuevo precio",
+      "ruta": "/plataforma/modulos · Precios",
+      "control": "La ayuda no tapa la advertencia sobre las cinco organizaciones ni el carácter definitivo del precio.",
+      "limite": "Martín Sosa · Plataforma · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
+      "revisiones": {
+        "MS-Precio": "3c6edd285609881fcfafc4c903cc1afbfc2340986448d9c4c46fd4faf29a2ed7",
+        "M-MS-Precio": "132d655f0152be8cba72c42d480443c1fa4023864ee7e6ae719619561aeeac34"
+      }
+    },
+    "MS-Pedidos": {
+      "spec": "Módulos y suscripciones · Pedidos",
+      "ruta": "/plataforma/modulos/pedidos",
+      "control": "Se conserva el filtro. El vencimiento es opcional. La aprobación no inicia un cobro.",
+      "limite": "Martín Sosa · Plataforma · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
+      "revisiones": {
+        "MS-Pedidos": "ffcbe9b1843bc95453447434c7fa88f229d17880173a895d819a916d77d5127d",
+        "M-MS-Pedidos": "f72f3fc231970afc94bfaac6dbed4cd6eceed6531f8baccf69397bf061e0a3c0"
+      }
+    },
+    "MS-Suscripciones": {
+      "spec": "Módulos y suscripciones · Suscripciones",
+      "ruta": "/plataforma/modulos/suscripciones",
+      "control": "Se marca el cobro repetido y se conserva el filtro. No hay devolución automática.",
+      "limite": "Martín Sosa · Plataforma · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
+      "revisiones": {
+        "MS-Suscripciones": "d3783dab870af2479d79f4684999c5e62bf49bf8ffb1bce7e72a35048eb36662",
+        "M-MS-Suscripciones": "71f5c44e2c4618a180d9818e07e5d02020fba989817db96eca03d4ead2b74407"
+      }
+    },
+    "MS-Organizacion": {
+      "spec": "Módulos y suscripciones · Módulos y topes",
+      "ruta": "Plataforma · Organización · Módulos",
+      "control": "Rigen US$ 80 hasta el 31/12/2026 frente a US$ 50 de plan y US$ 200 de máximo.",
+      "limite": "Martín Sosa · Plataforma · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
+      "revisiones": {
+        "MS-Organizacion": "22df1040c2680143a633bd5e38d48e333727ef9b50cd8f121a06af2dfd0a1f2d",
+        "M-MS-Organizacion": "8763087923d0a316a28a9af5282b261554d52fe90ad207f2221e98688686828f"
+      }
+    },
+    "MS-Configuracion": {
+      "spec": "Módulos y suscripciones · Configuración de cobros",
+      "ruta": "Plataforma · Configuración · Cobros",
+      "control": "La ayuda desplaza la fila siguiente. El cambio exige motivo y mantiene las fechas ya otorgadas.",
+      "limite": "Martín Sosa · Plataforma · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
+      "revisiones": {
+        "MS-Configuracion": "4b4ba8f0534fc6d40b1b166995b06572369271ad6cc50d0658c45c9c5c3c27f2",
+        "M-MS-Configuracion": "c23dd436abeac07761fecf3d9dbe8014cbba16d83d5aa02912b53e7ff4d48abd"
+      }
+    },
+    "MS-Mensajes": {
+      "spec": "Módulos y suscripciones · Avisos de módulos",
+      "ruta": "Avisos operativos · Vista previa",
+      "control": "El cambio del 01/01 no asegura su aplicación a la cuota sin confirmación a tiempo.",
+      "limite": "Lucía Fernández · destinataria · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
+      "revisiones": {
+        "MS-Mensajes": "f3ece5ed202db24c7db88292f0a4c66468a5835d8b1a512edbf69603f789163a",
+        "M-MS-Mensajes": "9bc635351c064db9ad45d628f851fb5578e7a7b9d7d3bdf27bd0887fa1c8f19b"
+      }
+    }
   }
 }

@@ -483,3 +483,28 @@ tbody tr{cursor:pointer}
   #so .subjectM .link{position:relative}
   #so .subjectM .link::after{content:"";position:absolute;inset:-4px 0}
 }
+
+/* V4F · Centrar el área de toque sin sumar el borde al alto visible. */
+@media (max-width: 767px) {
+  #so .btn,
+  #so .seg button,
+  #so .followM .link,
+  #so .subjectM .ib,
+  dialog .btn {
+    position: relative;
+  }
+  #so .btn::after,
+  #so .seg button::after,
+  #so .followM .link::after,
+  #so .subjectM .ib::after,
+  dialog .btn::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 100%;
+    min-width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+  }
+}

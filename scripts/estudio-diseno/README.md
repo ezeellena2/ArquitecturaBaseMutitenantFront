@@ -100,6 +100,8 @@ Adaptá ambos archivos, las notas y el manifiesto antes de presentarlos. Las rut
 
 **V3F · Aprobada el 17/12/2026.** [Soporte S1–S7](../../docs/design/estudio/V3F-Soporte/README.md) reúne 18 parejas y 279 situaciones por dispositivo. Abrí V3F-Pedidos o M-V3F-Pedidos. En Recorridos elegí V3F · Soporte y Notificaciones para los 39 cruces, o [Modernización · Cruces V0 a V3](../../docs/design/estudio/revision-transversal.md) para comparar doce circuitos en 66 pasos por tamaño. Los tableros SO permiten comparar el corte anterior.
 
+**V4F · Consolidación del 18/12/2026.** [Acciones compactas, estados y seguimiento](../../docs/design/estudio/V1E-Sistema/pruebas.md#consolidación-v4f) completa las referencias por revisión de las 405 parejas. Abrí M-V2D-Registro a 320 px y compará con 390 px. En Recorridos elegí V4F para consultar los controles o los estados complementarios.
+
 **V4E · Aprobada el 18/12/2026.** [Administración de Plataforma](../../docs/design/estudio/V4E-Plataforma/README.md) reúne diez parejas y dos recorridos de 156 pasos. Abrí V4E-Maximos o M-V4E-Maximos. E01 y E03–E09 incorporan vistas móviles. La gestión de la biblioteca requiere motivo e identidad al guardar desde ambos dispositivos.
 
 **V4D · Aprobada el 17/12/2026.** [Resultados, archivos y avisos](../../docs/design/estudio/V4D-Resultados/README.md) reúne 19 parejas y dos recorridos de 233 pasos. Abrí V4D-Resultados o M-V4D-Resultados. D02, D04, D05, D10 y D12 suman las vistas móviles. En D15 distinguí la fecha de respuesta de la fecha del mensaje.

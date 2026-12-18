@@ -434,5 +434,167 @@
       "h": 105,
       "text": "Aprobado el 16/12/2026 · Detalle de ingreso · Fuente Auditoria-Plat y M-Auditoria-Plat. Revisá el método y el resultado sin exponer IP, credenciales ni códigos. Detalle móvil en M-Auditoria-Plat-Detalle."
     }
+  },
+  "controles": {
+    "V2C-Configuracion": {
+      "spec": "V2C · Configuracion · 01 · Configuración",
+      "ruta": "Organización / Configuración",
+      "control": "Revisá el nombre, la región, la zona y la moneda. Un dominio de correo no cambia la dirección de la página.",
+      "limite": "Lucía Fernández · Grupo Delta · Separar información pública de configuración y auditoría. Reservar motivos y datos internos de Plataforma.",
+      "revisiones": {
+        "V2C-Configuracion": "0055a739f1ed0c6aa4844f87bfb68c0c39109675f95a60d8082fe1cc7f8da3a9",
+        "M-V2C-Configuracion": "16bee59944518620cb0568c416c13cf05ffabe9baa0b0569db20a825e55447a9"
+      }
+    },
+    "V2C-AgregarDominio": {
+      "spec": "V2C · Configuracion · 02 · Agregar dominio",
+      "ruta": "Organización / Configuración",
+      "control": "Escribí el dominio sin arroba. Agregarlo inicia la verificación y todavía no administra correos.",
+      "limite": "Lucía Fernández · Grupo Delta · Separar información pública de configuración y auditoría. Reservar motivos y datos internos de Plataforma.",
+      "revisiones": {
+        "V2C-AgregarDominio": "1dfb492f47486e3253ff379e4c46e60fb2c6458a00bf5bd04b0d858614211af9",
+        "M-V2C-AgregarDominio": "ecaf6e10b4f60adf83c35225c275c36f8112baaaf7cd6ccf8e0cc4d5c78cb279"
+      }
+    },
+    "V2C-VerificarDominio": {
+      "spec": "V2C · Configuracion · 03 · Verificar dominio",
+      "ruta": "Organización / Configuración",
+      "control": "Compará el TXT de ejemplo y comprobá qué métodos de ingreso pasan a estar administrados.",
+      "limite": "Lucía Fernández · Grupo Delta · Separar información pública de configuración y auditoría. Reservar motivos y datos internos de Plataforma.",
+      "revisiones": {
+        "V2C-VerificarDominio": "7957997f105ff7f0426196455e75eeab40218e170f6d6bccdfaf8f2b4fbab4f6",
+        "M-V2C-VerificarDominio": "3bf61fe588e2b991acbed25ba59c4f3ec2d565540760e6ca0a60c57ecb4e6f16"
+      }
+    },
+    "V2C-QuitarDominio": {
+      "spec": "V2C · Configuracion · 04 · Quitar dominio",
+      "ruta": "Organización / Configuración",
+      "control": "Revisá el dominio exacto y los 10 correos que siguen administrados. Solo se detienen las asociaciones nuevas.",
+      "limite": "Lucía Fernández · Grupo Delta · Separar información pública de configuración y auditoría. Reservar motivos y datos internos de Plataforma.",
+      "revisiones": {
+        "V2C-QuitarDominio": "07e6f1d068e0c54cd3925f65ab82df7719db029c3a3a0d25eca2f853c7a6f558",
+        "M-V2C-QuitarDominio": "27532465bb434df4208f725777d617f30d4e4ef868e222f7408f9e3a3345b5c7"
+      }
+    },
+    "V2C-Pagina": {
+      "spec": "V2C · Configuracion · 05 · Página en borrador",
+      "ruta": "Organización / Página pública",
+      "control": "Distinguí los datos guardados de las ediciones locales. La publicación se decide aparte.",
+      "limite": "Lucía Fernández · Grupo Delta · Separar información pública de configuración y auditoría. Reservar motivos y datos internos de Plataforma.",
+      "revisiones": {
+        "V2C-Pagina": "83eac0da7e53446abeb2e2579fb04f0e3fff03a83d47d0c0b9a7520537de88c1",
+        "M-V2C-Pagina": "4467a49a3ace02567b46acba497ae86e0751cec00072dac77df32aec88ea2ea2"
+      }
+    },
+    "V2C-VistaPrevia": {
+      "spec": "V2C · Configuracion · 06 · Vista previa",
+      "ruta": "Organización / Página pública",
+      "control": "Revisá la identidad de Grupo Delta y sus datos de contacto. El visitante no ve controles privados.",
+      "limite": "Lucía Fernández · Grupo Delta · Separar información pública de configuración y auditoría. Reservar motivos y datos internos de Plataforma.",
+      "revisiones": {
+        "V2C-VistaPrevia": "0a09d0c2e7f3b01bedc02caf61bf31cfce13238f571dcff54587a67284efda6d",
+        "M-V2C-VistaPrevia": "8bb825c97a95854d44162ae8abcf4ea9bdc89edd2f3fcc9ee80ad5b4be5a11a3"
+      }
+    },
+    "V2C-Publicada": {
+      "spec": "V2C · Configuracion · 07 · Página publicada",
+      "ruta": "Organización / Página pública",
+      "control": "La dirección visible corresponde a la versión guardada. Ver página abre una muestra local.",
+      "limite": "Lucía Fernández · Grupo Delta · Separar información pública de configuración y auditoría. Reservar motivos y datos internos de Plataforma.",
+      "revisiones": {
+        "V2C-Publicada": "1aba2cc37530f433fc01ad5bf4304d2b13d8df1889d5a14d3b1bb0376dc4aa2e",
+        "M-V2C-Publicada": "d1fd3dbd91e004f00ecbb017cdf5fc0f0ffd8f89b802423698147c3db50cfae6"
+      }
+    },
+    "V2C-Despublicar": {
+      "spec": "V2C · Configuracion · 08 · Despublicar página",
+      "ruta": "Organización / Página pública",
+      "control": "Confirmá qué dirección deja de verse. El contenido sigue disponible para editarlo.",
+      "limite": "Lucía Fernández · Grupo Delta · Separar información pública de configuración y auditoría. Reservar motivos y datos internos de Plataforma.",
+      "revisiones": {
+        "V2C-Despublicar": "1038e4c5a6841b8c28e76062ab8abcd0dbf465e44e37a92300200ed99efada58",
+        "M-V2C-Despublicar": "91b60e4187daae56baa4e7ea37cfeb221f18bfe92ad5989209072242f7c14bb0"
+      }
+    },
+    "V2C-Auditoria": {
+      "spec": "V2C · Configuracion · 09 · Auditoría de Organización",
+      "ruta": "Organización / Auditoría",
+      "control": "Leé los movimientos en la zona de Grupo Delta y abrí un cambio. La lista avanza sin calcular el total.",
+      "limite": "Lucía Fernández · Grupo Delta · Separar información pública de configuración y auditoría. Reservar motivos y datos internos de Plataforma.",
+      "revisiones": {
+        "V2C-Auditoria": "02df8f61bba6532ee7479633b44bc0fe878046e1fd212ebdd94723c4a0fca934",
+        "M-V2C-Auditoria": "831e1b69bae53ebef0e46e066a8e01659e8b415472669d6f0250895ef49f4f18"
+      }
+    },
+    "V2C-Filtros": {
+      "spec": "V2C · Configuracion · 10 · Filtrar movimientos",
+      "ruta": "Organización / Auditoría",
+      "control": "Combiná período, tema y autor. La búsqueda se conserva al volver de un detalle.",
+      "limite": "Lucía Fernández · Grupo Delta · Separar información pública de configuración y auditoría. Reservar motivos y datos internos de Plataforma.",
+      "revisiones": {
+        "V2C-Filtros": "e70318afaf9f4e2e2a514dbe426ff33b14ec620f0003915a59c7db8b0800fb95",
+        "M-V2C-Filtros": "b1129d0bab6e3d1293ca7d3e286a5c38e7989f8f0051b51953abb7bff28ff77e"
+      }
+    },
+    "V2C-Cambio": {
+      "spec": "V2C · Configuracion · 11 · Detalle de un cambio",
+      "ruta": "Organización / Auditoría",
+      "control": "Compará los valores anterior y nuevo. Una modificación de roles deja una sola entrada por ámbito.",
+      "limite": "Lucía Fernández · Grupo Delta · Separar información pública de configuración y auditoría. Reservar motivos y datos internos de Plataforma.",
+      "revisiones": {
+        "V2C-Cambio": "8ce6719c23c3fbede3bce0377544398b44eb24946bbef04ba9ef9e89008cb8ca",
+        "M-V2C-Cambio": "666af42289d56d009c033a838d3ec6143e390bc1d141f4472ab1599fff2171b5"
+      }
+    },
+    "V2C-Accion": {
+      "spec": "V2C · Configuracion · 12 · Acción de Plataforma",
+      "ruta": "Organización / Auditoría",
+      "control": "La organización ve quién actuó como Plataforma y el cambio de estado. Identidad interna, motivo e IP quedan reservados.",
+      "limite": "Lucía Fernández · Grupo Delta · Separar información pública de configuración y auditoría. Reservar motivos y datos internos de Plataforma.",
+      "revisiones": {
+        "V2C-Accion": "6c7d93d688ed8cb448adcb8c15f7df09bb3103c4c2c3a432cb195e06d7821ea2",
+        "M-V2C-Accion": "57be7e6eb3b84c6d8b9334ade67d8457ff11c0bc959bdad1e9776d6bc3d6a01c"
+      }
+    },
+    "V2C-Seguridad": {
+      "spec": "V2C · Configuracion · 13 · Auditoría de Plataforma",
+      "ruta": "Plataforma / Auditoría",
+      "control": "Revisá eventos e ingresos como operador con permiso individual. El día se calcula en tu zona.",
+      "limite": "Martín Sosa · Plataforma · Separar información pública de configuración y auditoría. Reservar motivos y datos internos de Plataforma.",
+      "revisiones": {
+        "V2C-Seguridad": "61f7bf58a23164af452aa5bb6c6e92063506a3a9a3d179ed4feb18b19f9c9bdd",
+        "M-V2C-Seguridad": "16c7ead187c1b073de1f3c0d68f7e0896fb945e79d8751bb5742c1ddb5b6c599"
+      }
+    },
+    "V2C-FiltrosSeguridad": {
+      "spec": "V2C · Configuracion · 14 · Filtrar eventos",
+      "ruta": "Plataforma / Auditoría",
+      "control": "Buscá organizaciones con actividad sin entrar en sus datos privados. Combiná tipo y período.",
+      "limite": "Martín Sosa · Plataforma · Separar información pública de configuración y auditoría. Reservar motivos y datos internos de Plataforma.",
+      "revisiones": {
+        "V2C-FiltrosSeguridad": "1faa31dffebe4501d473170140502d29e7415c0a08468b7db8941c4229012128",
+        "M-V2C-FiltrosSeguridad": "21dab815e2f023e8d1815c10bb76b61d9440375f7cdacb39dfff4c3ff39ff83b"
+      }
+    },
+    "V2C-Evento": {
+      "spec": "V2C · Configuracion · 15 · Detalle de seguridad",
+      "ruta": "Plataforma / Auditoría",
+      "control": "Compará la misma aprobación del paso 12. Este acceso permite conocer el operador, el motivo y la IP parcial.",
+      "limite": "Martín Sosa · Plataforma · Separar información pública de configuración y auditoría. Reservar motivos y datos internos de Plataforma.",
+      "revisiones": {
+        "V2C-Evento": "6f79d5df375e40832b1cede3f3e2803f921fdd30cb7ec8b707157e8a557f3930",
+        "M-V2C-Evento": "2bf9cb481c403b42771a27dce0927c1518235d99331c4f86261917d38111c7a7"
+      }
+    },
+    "V2C-Ingreso": {
+      "spec": "V2C · Configuracion · 16 · Detalle de ingreso",
+      "ruta": "Plataforma / Auditoría",
+      "control": "Revisá el método y el resultado sin exponer IP, credenciales ni códigos.",
+      "limite": "Martín Sosa · Plataforma · Separar información pública de configuración y auditoría. Reservar motivos y datos internos de Plataforma.",
+      "revisiones": {
+        "V2C-Ingreso": "5481847ccc421f18263e9e39c28f82f66e526862ca77137ba749b035ce0a998e",
+        "M-V2C-Ingreso": "b22ce38cff84d42ec1f9f0d810c664dd5aa78eebb3926fa0a6436f255a649bcf"
+      }
+    }
   }
 }

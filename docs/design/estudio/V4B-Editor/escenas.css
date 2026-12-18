@@ -535,3 +535,20 @@ input[aria-invalid]{border-color:var(--peligro)}#so .empty{min-height:240px}#so 
 .waTop,.waBottom{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff}.waTop>b{border-radius:50%;width:40px;height:40px;background:#e2f3ef;color:#13574b;display:grid;place-items:center}.waTop small{display:block;color:#546968}.waBody{padding:18px 13px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:8px}.waBubble{background:white;border-radius:3px 14px 14px 14px;align-self:flex-start;padding:11px 13px;max-width:90%;line-height:1.55;box-shadow:0 1px 1px #0001;font-size:15px}.waBubble.sent{align-self:flex-end;background:#d8fdd2;border-radius:14px 3px 14px 14px}.waBubble time{display:block;font-size:11px;color:#586867;text-align:right}.waBubble p{margin:9px 0}.waBottom{margin:10px;border-radius:26px;color:#60746c}.waveB{width:110px;height:22px;background:repeating-linear-gradient(90deg,#468478 0 2px,transparent 2px 5px);clip-path:polygon(0 40%,10% 22%,20% 44%,30% 4%,40% 42%,50% 20%,60% 35%,70% 0,85% 39%,100% 25%,100% 70%,85% 59%,70% 100%,60% 62%,50% 75%,40% 60%,30% 99%,20% 60%,10% 73%,0 59%)}
 #so .waB .btn{background:white;border:0;border-top:1px solid #e1ece9;border-radius:0;color:#00674b;display:flex;width:100%;min-height:44px;padding-inline:24px}
 @media(max-width:767px){#so .bcols{grid-template-columns:1fr;gap:12px}#so .qB{padding:11px 10px;gap:7px;font-size:13px}.qB small{max-width:30%;text-align:right;font-size:12px}.pairB{font-size:13px}.receiptB{padding:15px}#so .barA{flex-wrap:wrap;gap:9px;padding:11px 10px}#so .barA .btn{padding-inline:9px}#so .heroM .grow{min-width:90px}.heroM h1{line-height:1.2}#so .heroM .actions{gap:8px}.waBubble .btn:after{display:none}.bcols .readB{padding:12px}}
+
+/* V4F · Centrar el área de toque sin sumar el borde al alto visible. */
+@media (max-width: 767px) {
+  #so .btn {
+    position: relative;
+  }
+  #so .btn::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 100%;
+    min-width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+  }
+}

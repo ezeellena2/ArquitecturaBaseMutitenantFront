@@ -658,8 +658,8 @@
       "control": "Unificar página, panel y correo. Conservar el progreso al validar. Contrastar carga propia y respuesta iniciada desde documento.",
       "limite": "formrecords.create y autoría para lo propio",
       "revisiones": {
-        "V4C-Carga": "733f4b4f9f5bcb1e52a2b6f26e6c02e74a1fc8434fbe271ff9033fdbc590083b",
-        "M-V4C-Carga": "ee9b0ce16fce4c5d127397bfd94f20709bc1615f1511581e55645ff31b755eb0"
+        "V4C-Carga": "47da7821c64ac28c999c2cf57a41819e5a301be3420a5e88b140ed85b7d791c5",
+        "M-V4C-Carga": "62107bfea5bd7f0ef6b22a71fde5acdde5940db5e768835aaad688cb2ae25f21"
       }
     },
     "V4C-Opciones": {
@@ -668,8 +668,8 @@
       "control": "Probar lista extensa, búsqueda, cambio de respuesta previa y opción retirada durante la edición.",
       "limite": "formrecords.create y autoría para lo propio",
       "revisiones": {
-        "V4C-Opciones": "b004fa64f8aa8a1e41942c75b8e66f6e941fd905335c6fab8fcf39fb9c6590cb",
-        "M-V4C-Opciones": "c0c0770c49504f5fa8c48dc77480334dfb72eea3a2c744ff95bfbbf6224c1f74"
+        "V4C-Opciones": "061b36e05f058a0f7cfa8b543075aabc08b42d48ebd3ddb53c1152b32608c706",
+        "M-V4C-Opciones": "d703b3e332b8f9fe06ee7919e72c880454454a2449077570ba36f5fc8cbdeca3"
       }
     },
     "V4C-Archivos": {
@@ -678,8 +678,8 @@
       "control": "Mostrar cuota, permisos de cámara y galería, adjunto inválido, interrupción y reintento sin duplicar.",
       "limite": "formrecords.create y autoría para lo propio",
       "revisiones": {
-        "V4C-Archivos": "515199dcc64618d1bb6f6e83f19aa5af02e7ee08d2c641c479ec7b10508dc68e",
-        "M-V4C-Archivos": "0334f537c40e578f085b6c0c576f0bf67185f5c1926b03f19548c279035f2472"
+        "V4C-Archivos": "7c87f10e64ce9902f30dbc274411a9186034cb45f9f49887ff17affc3cbfc23b",
+        "M-V4C-Archivos": "45b4b806af8b11d3fbcef1074825c4bc476d353ce254b2dce1a80d6a86b97f45"
       }
     },
     "V4C-Entrega": {
@@ -688,8 +688,8 @@
       "control": "Distinguir espera de número asignado. Al recuperar una entrega incierta no repetir la carga.",
       "limite": "formrecords.create y autoría para lo propio",
       "revisiones": {
-        "V4C-Entrega": "0fba7e56990c7179b53d3777a9170d21e355cc96db7b481b2ff84abd6df01aa8",
-        "M-V4C-Entrega": "beb047001191d0050921a137648b978bf2d98b69f150f6121d9db90bf3b49052"
+        "V4C-Entrega": "f7fc99826ae361de5f162623c5780eeabc04c72fa8bcec666b0d70b95f5a689a",
+        "M-V4C-Entrega": "fb233844787d64fa24b68fb3c3e42d3172f332121a8d47fdd0c25e0d35c4079d"
       }
     },
     "V4C-Internos": {
@@ -698,8 +698,8 @@
       "control": "Distinguir formulario disponible, incompatible y solo app. Comprobar participante autorizado y ventana vigente.",
       "limite": "whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
       "revisiones": {
-        "V4C-Internos": "55aedcd7725ee6c8aad682ec8a93c7d02272d180bff6d8d42f550e5164a63f74",
-        "M-V4C-Internos": "3a4bb99035373c9c86111b182f2a29fed6890d55b710d2f1720608faeb57aa94"
+        "V4C-Internos": "898e95e6a38b1ab3e71bef549f3d6eb4498c3c09dde2c127c6beb2b82ea691f6",
+        "M-V4C-Internos": "0a877974419a7dbbefa0195f09275d8efb664dce352d3c6ecdf280e0f9462481"
       }
     },
     "V4C-Clientes": {
@@ -708,8 +708,8 @@
       "control": "Separar destinatario externo de miembro interno. Revisar identidad y formulario antes de enviar.",
       "limite": "whatsapp.customers para el hilo. Revalidar destinatario y recurso",
       "revisiones": {
-        "V4C-Clientes": "53d0d851a0619d5070653aedc4ffabb7c4c6b77e6ce44e26a396cfd524b06e86",
-        "M-V4C-Clientes": "98f18dddc848b26f85888e3f209e571adad1ce5b6440a0f9f8910a17d65cd39e"
+        "V4C-Clientes": "8dab74b568d1a2c469ab94023cf386a3a9babf7f2d8aa1969770dcd17a01fb46",
+        "M-V4C-Clientes": "60db56c569038c12ea636e58cd4356d18bd11c46f205b3ad90feb9e541ddbee7"
       }
     },
     "V4C-Participante": {
@@ -718,8 +718,8 @@
       "control": "Decisión 317. Resumen, dato ambiguo, corrección, adjuntos y confirmación única. No ofrecer navegación administrativa.",
       "limite": "Identidad vinculada o participante autorizado. Sin permisos administrativos",
       "revisiones": {
-        "V4C-Participante": "8a4fadfa17b98e16c73969e5397219b000489083953d3407c470b94b43f6c2e0",
-        "M-V4C-Participante": "4779362ef5e707021957efcb07c1071a96e98391d91f7d62f620e06eb5930497"
+        "V4C-Participante": "341288d9288ac6c8dab16177221bd2b681137e5f2fabd629b836438eb60073c9",
+        "M-V4C-Participante": "5b78e03d2ea2f672d9eb9a441444faa21b77e5df045b4db63798ca73393a6436"
       }
     },
     "V4C-Seguimiento": {
@@ -728,8 +728,8 @@
       "control": "Mostrar franja, pausa, descarte y adjuntos vencidos. Conservar la lectura restringida mientras se gestiona la atención.",
       "limite": "whatsapp.internal o whatsapp.customers según bandeja. Verificar participación y operación",
       "revisiones": {
-        "V4C-Seguimiento": "e216dd373ca80aca930382182783d201b077c542a58e59c97a72445aaf6a081b",
-        "M-V4C-Seguimiento": "19b1c19eb512b0323e77c7c5b581ea23e3d84b2d4e0ce6f1cb08be1748cff1b8"
+        "V4C-Seguimiento": "7e3d6dead992411b2e7484ed721052a7ea47eaffcf105481cf6b5e87b49edc44",
+        "M-V4C-Seguimiento": "d57db549a8b517addaf3dcb07232f9630a3cac883f489aeb12585bf347a22c9d"
       }
     },
     "V4C-TopeCarga": {
@@ -738,8 +738,8 @@
       "control": "Separar el máximo de conversación de la cuota general. Probar exceso y derivación a una persona.",
       "limite": "whatsapp.manage y disponibilidad de Asistente",
       "revisiones": {
-        "V4C-TopeCarga": "e7142ef34afa0305591f12e50c419d8dee53f37d815e13e0a6e9d357e2ec8c62",
-        "M-V4C-TopeCarga": "54b5fcc66554bd923894207bd8da8c65b1ed6fc9c1be1f574012e47898671995"
+        "V4C-TopeCarga": "55c53f542c443943bddbb3c4cbeef6519a5b6962299feb6f0b38cc90b8d7fc33",
+        "M-V4C-TopeCarga": "98973477238a98e1e40178a49b1b31acbfb1691bf526ede5e124d28de3dca141"
       }
     },
     "V4C-Mensajes": {
@@ -748,8 +748,8 @@
       "control": "Relacionar Mensajes y conversación móvil. Ver comprobante propio y desvincular sin conceder acceso empresarial.",
       "limite": "Acceso personal y módulo. Conversación propia",
       "revisiones": {
-        "V4C-Mensajes": "ce2adedf7b9b7f5795aefe4b297336919046d08a920be7c012b8748973d2e63a",
-        "M-V4C-Mensajes": "95c82c440531a9fed932868356bfffd0cd63ae9d2e0d8c27016b60f32c5f7170"
+        "V4C-Mensajes": "dc40c4fbd09d5953e767ce9e70343a0c46ea6d2d69a50f95d15cefb40852800a",
+        "M-V4C-Mensajes": "7862bc918506ea57c046c89439d69518650698a5c6eda8dd7f898d5677a12cd4"
       }
     },
     "V4C-Cuenta": {
@@ -758,8 +758,8 @@
       "control": "Comparar Cuenta y Mensajes. Revocar acceso al canal sin mostrar conversaciones de otra persona.",
       "limite": "Titular de la cuenta, con vínculo de canal verificado",
       "revisiones": {
-        "V4C-Cuenta": "020b65a90751fb22a52ab1991c1b0eb7a7c085a008dfb4a00cffb5fc6192eacb",
-        "M-V4C-Cuenta": "2dfc169543112e0fddbdbbf7197a4826cf625fa6e74cfcd0feae9b59c6aafbee"
+        "V4C-Cuenta": "9af81cfa85497687a0e6fedfa4dbefe0b8dc32d0a481c73c08b7a282615c639f",
+        "M-V4C-Cuenta": "a07933382aa6f2acf91b4df49e2498e7b3621b347e4271720439c5f5006e2d69"
       }
     },
     "V4C-Prellenado": {
@@ -768,8 +768,8 @@
       "control": "Superficie del proveedor en teléfono. Ver origen, destino y comprobante. Confirmar lo autorizado sin copiar el portal dentro de WhatsApp.",
       "limite": "Identidad del participante y formulario vigente. Sin navegación interna",
       "revisiones": {
-        "V4C-Prellenado": "538791b35b5d80c9ffd8126b77466065372f6d1bba4bd5ba78cf6351897bceec",
-        "M-V4C-Prellenado": "79b61a8efc85f3eced538f07005c1f308ca8f5838f6c6074ff8f013e58756363"
+        "V4C-Prellenado": "d08187773523f7009f1619b49892b581b337ee90e8938a7f6f2816172e64ccd7",
+        "M-V4C-Prellenado": "cbbf9a8d35df74deede980636d96f6fec29faf5b2d96988750e8db12a6002d86"
       }
     },
     "V4C-Atencion": {
@@ -778,8 +778,8 @@
       "control": "Alternar atención humana y asistida en Internos. El operador tiene prioridad. Probar revocación durante el turno.",
       "limite": "whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
       "revisiones": {
-        "V4C-Atencion": "d5b6c66c43a536d248ecd954d8576bb679c19b9611f6f5bec270bd427c5a6e7e",
-        "M-V4C-Atencion": "0e8a09bcfb6f0f67cb8ed6f4d147d2e862142c66247efc85e8a448db780c062f"
+        "V4C-Atencion": "b3bfb1b5368910b44cbb90a6e54ece192276fa07e524314d2c47afd1cbb60e0e",
+        "M-V4C-Atencion": "8f1f3ac949e7a021a008566c308824290c845bc08c743fadd9bcad1876820980"
       }
     },
     "V4C-Sugerencia": {
@@ -788,8 +788,8 @@
       "control": "En celular integrar en la conversación asistida. Elegir datos prellenados y revalidar el destino.",
       "limite": "whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
       "revisiones": {
-        "V4C-Sugerencia": "02eb6135b0af9c7b8d40de8c426447777d22be8f63de4308b3231428e5347732",
-        "M-V4C-Sugerencia": "1ee9e51dc43005d3d67d2bd96395f9f601fcc072f74067b67ce77e0ec864eaa2"
+        "V4C-Sugerencia": "5919572af36df32824d9b53efd55287b61b7c0075755516fdef73a31697dcd66",
+        "M-V4C-Sugerencia": "364883a5dd479656dd1bdddcc7a53c92a8e2191e2dd768935b1fb404e8374b13"
       }
     },
     "V4C-Audio": {
@@ -798,8 +798,8 @@
       "control": "Incluir en el hilo móvil reproducción, espera y error de transcripción. No enviar el texto automáticamente.",
       "limite": "whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
       "revisiones": {
-        "V4C-Audio": "9f1b4e0ebf7700c8b3b1f5b284df03290dad44e7553924ec77cb189f0cef39ba",
-        "M-V4C-Audio": "ead47268b1c0f3c19322b344f58e789914213a14772698018e6ce21633b7c10a"
+        "V4C-Audio": "a95b439549a2a73e5c159355f0c2a7df19dd606b871a10338b3cff41be31d665",
+        "M-V4C-Audio": "77c76f7bfd88de0e4be658fb1e21e1e2a9701b40373da92fb1e488121b98cc51"
       }
     },
     "V4C-Asistentes": {
@@ -808,8 +808,8 @@
       "control": "Comparar principal y secundarios, altas, edición, baja y reactivación. Mantener ámbito de la bandeja.",
       "limite": "whatsapp.manage y disponibilidad de Asistente",
       "revisiones": {
-        "V4C-Asistentes": "46f79f5462fc961722d3963ccc3d50d21b507ae7c6f2c5567c5e6babb2a07cb3",
-        "M-V4C-Asistentes": "e6ee42d1bf3a2f2c29a92be859fff1016c9a7cd7690265c599c8a3df2a27f6fb"
+        "V4C-Asistentes": "24553eb84969e921321aab6dff0d2e3bc18774adf9070acf7d5fa7d9398de918",
+        "M-V4C-Asistentes": "2cfe828f7d8075ed2768278cd7f8a0e89d3805fd792a7b508206e66d7b6063f5"
       }
     },
     "V4C-Casos": {
@@ -818,8 +818,8 @@
       "control": "Integrar en la ficha móvil del asistente. Diferenciar texto, documento y derivación a Soporte.",
       "limite": "whatsapp.manage y disponibilidad de Asistente",
       "revisiones": {
-        "V4C-Casos": "2772fc84015893594ddef8f4edf66f3ffd1598728cf529195f76e768dc3b1372",
-        "M-V4C-Casos": "ebed5a6416ddf6cdf66f6f9b9d82cff1219be45ee36c105143178ba196e1859e"
+        "V4C-Casos": "2182778ed2aed615ea76c5cbdfe1eb846fcb9be62168984443006cb09736adc0",
+        "M-V4C-Casos": "0e1f8c026e03d5b1b480635aa69e6c664e3ee453daca97d3828c123b47512d84"
       }
     },
     "V4C-Ensayo": {
@@ -828,8 +828,8 @@
       "control": "Ensayo en la ficha de asistente sin enviar a contactos. Mostrar origen del caso, resultado y salida.",
       "limite": "whatsapp.manage y disponibilidad de Asistente",
       "revisiones": {
-        "V4C-Ensayo": "60ad49a4df473e595378af52b13b5e807bf14ca96c5b025c88fcd1a1e914e7b4",
-        "M-V4C-Ensayo": "9201119dd8c6750635e45380cde4f3c7d776d3107a1650b1e47c38e9f9722ae8"
+        "V4C-Ensayo": "80d27f769197f486a52f31358b5d020b01122f34b994e2e8c36ef4b137685648",
+        "M-V4C-Ensayo": "44767dd785bfd8b3b6d77138d6ffd494d8486b69e249deb3dca27517fb0dd76b"
       }
     },
     "V4C-Conocimiento": {
@@ -838,8 +838,8 @@
       "control": "Contrastar topes efectivos y conocimiento confirmado en la ficha móvil. No confundirlos con los límites globales.",
       "limite": "whatsapp.manage y disponibilidad de Asistente",
       "revisiones": {
-        "V4C-Conocimiento": "63297516219c44b3c8410c0625cdc4cc8393cdda53fe2af260611ba56199296e",
-        "M-V4C-Conocimiento": "d9c26311e8c691550c3ecde164cba9869d85190a5746b3d46630c5e418546904"
+        "V4C-Conocimiento": "60603daace1e160b31ccc799025eefc4a1569516a9ef482c64c530ef82f41e56",
+        "M-V4C-Conocimiento": "8adb2b57e964a7ee057e24ed9d982711e9cc89ac764b103186668f8e4e007efd"
       }
     },
     "V4C-Modo": {
@@ -848,8 +848,8 @@
       "control": "Distinguir intervención manual, sugerencia y atención automática. Verificar disponibilidad del módulo.",
       "limite": "whatsapp.manage y disponibilidad de Asistente",
       "revisiones": {
-        "V4C-Modo": "2bb5ee0e6148f30ea1254a53329c38eb7929033c5fe1fdc0463f020631cf3d97",
-        "M-V4C-Modo": "788153c927a60e4650ab3c7dc4c0e2eb69b000c57ce0ff70bad9f54d4820b034"
+        "V4C-Modo": "a19c37e4e77d9a46f5d1ea38c0c9251a0d3aed28e6da8d4c8078d554ea539297",
+        "M-V4C-Modo": "d558aba07f9b907f491915a00756b0db1489dbd1032fae0b8d864776eaf55e66"
       }
     },
     "V4C-Preguntas": {
@@ -858,8 +858,8 @@
       "control": "Filtrar pendientes, abrir origen autorizado y volver. La revisión no amplía conocimiento automáticamente.",
       "limite": "whatsapp.manage y disponibilidad de Asistente",
       "revisiones": {
-        "V4C-Preguntas": "a8a9304b61d88fe4aaa0ff0da4b5af1b5a5a34bcc83755d8c7d8b88b6773c40c",
-        "M-V4C-Preguntas": "63bd39c45fa65756301fc0f6a43b0630fcbebcc08326671395d07b9ae7b15248"
+        "V4C-Preguntas": "942676a773a7d98b0f0cf661e0499abe0079753b16a8149d367b3fc1bef0def3",
+        "M-V4C-Preguntas": "7439a09e5d6d728aafab8a8be959a20bdba7599af327cfd07a2c1a203f33e06e"
       }
     },
     "V4C-Autor": {
@@ -868,8 +868,8 @@
       "control": "En Clientes distinguir operador, caso y asistente del equipo. Comprobar continuidad al reasignar.",
       "limite": "whatsapp.customers para el hilo. Revalidar destinatario y recurso",
       "revisiones": {
-        "V4C-Autor": "3bc82285e5fd24819d4e2bb553e3374c219fb1fdd3fc76bc57607c4f8774c796",
-        "M-V4C-Autor": "b5abc6c0d0e2ffa48f4f4d3f472e1bdfd3831ae80ba2be94ff794972bd106a43"
+        "V4C-Autor": "c88f1177fd245bba9ed37a1141edca5319b64137cb5632e24fb3d22f00bad09b",
+        "M-V4C-Autor": "94df3fa10cc60e4ab82c062ccaa47ff5bf4b0bf57c46591ff193aeff6df4a254"
       }
     },
     "V4C-Equipo": {
@@ -878,8 +878,8 @@
       "control": "Ver alternativa y vigencia. Impedir una asignación incompatible o revocada.",
       "limite": "whatsapp.manage y disponibilidad de Asistente",
       "revisiones": {
-        "V4C-Equipo": "033cecc6684c24d7934588943bd7138cb458b22522c9231a04f60d21d66aec77",
-        "M-V4C-Equipo": "89489d646e06d80598e809600769234dd3b22ed5bf0b12fbcb99b82d2a8a0365"
+        "V4C-Equipo": "1a597679ca3e082a372f24131d64fdd01f8c5ffbc4d5b51da9d6daf2922b5152",
+        "M-V4C-Equipo": "b6518b7430d8c22479948a395885cd1f026cb2052740b02e192cc73c3be57ade"
       }
     },
     "V4C-Documento": {
@@ -888,8 +888,8 @@
       "control": "Relacionar el chat con la bandeja de documentos. Revalidar el archivo antes de mostrarlo.",
       "limite": "whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
       "revisiones": {
-        "V4C-Documento": "bdeb957ed7acd54eca990541f58e85aa5acf2a993948f08fec0c79ccbdd37806",
-        "M-V4C-Documento": "023be3a0c57ef0c65c01d22486fa904c8fd350ca1a9ff1fc239ca884b2713bb2"
+        "V4C-Documento": "27747a58289c93c545a0cd5980ab40b849e9cfb8651ba8ecf8f9016b80391222",
+        "M-V4C-Documento": "2fc1624802e49ab38a35375c6b03118f197168e5c6326ded27e1a262266eb076"
       }
     }
   }

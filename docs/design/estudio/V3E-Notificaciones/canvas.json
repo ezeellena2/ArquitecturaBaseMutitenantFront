@@ -386,5 +386,147 @@
       "h": 105,
       "text": "Aprobado el 17/12/2026 · Recuperación por fases · Fuente Plat-NT-Recuperacion / M-Plat-NT-Recuperacion. Si falta evidencia, las verificaciones permanecen pendientes y no se ofrece abrir el lote siguiente. · Alicia Pérez · Plataforma · V1E, V3C, V3D y NT. Guía en V3E-Notificaciones."
     }
+  },
+  "controles": {
+    "V3E-Conexion": {
+      "spec": "Notificaciones · N10 · 48 · Conexión externa",
+      "ruta": "/automatizaciones/fuentes",
+      "control": "Solo el conector certificado admite automatización. El ensayo de lectura queda separado.",
+      "limite": "Noelia Ruiz · Grupo Delta · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
+      "revisiones": {
+        "V3E-Conexion": "56f803bf4d83b5ad7bd56a0d9592a2b753488653573ef9af56b846d8c4d624f0",
+        "M-V3E-Conexion": "ef18e2cc11100bff6cd8ae5b3d2333b138080a23d31b625e879e02fb9f55be92"
+      }
+    },
+    "V3E-Mapeo": {
+      "spec": "Notificaciones · N10 · 49 · Asignación de campos",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo",
+      "control": "La coincidencia ambigua queda en revisión. La primera lectura conserva la línea base sin emitir.",
+      "limite": "Noelia Ruiz · Grupo Delta · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
+      "revisiones": {
+        "V3E-Mapeo": "bcddbe38f5917c4428c46f0b4ef5213a644cd97981c1bdffa4b9f8eb2c4e094b",
+        "M-V3E-Mapeo": "6d0b63f97173c1bd5a10d2bf18628fed868d99052e375e64153688f17711725a"
+      }
+    },
+    "V3E-Sincronizacion": {
+      "spec": "Notificaciones · N10 · 50 · Sincronización",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas",
+      "control": "Un cambio de esquema suspende la reanudación. Una lectura vacía válida conserva el cursor.",
+      "limite": "Noelia Ruiz · Grupo Delta · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
+      "revisiones": {
+        "V3E-Sincronizacion": "f666c02f1de5079b488955bd952014446f2e2a232a0c3e68e3f2d2955d8f03a0",
+        "M-V3E-Sincronizacion": "f980bb8bed66aaed0c186828dffc71dbb248917754848f83c0d20ef9d4d9a08a"
+      }
+    },
+    "V3E-Entrada": {
+      "spec": "Notificaciones · N10 · 51 · Entrada de eventos",
+      "ruta": "/automatizaciones/entradas/{id}",
+      "control": "La recepción repetida conserva un único recibo. La rotación requiere confirmar su alcance.",
+      "limite": "Noelia Ruiz · Grupo Delta · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
+      "revisiones": {
+        "V3E-Entrada": "021c507d1dd2f62bb0234f306733c2cd9aea57b0f8d4e24632b94c4b7193b88b",
+        "M-V3E-Entrada": "085fdbe9e1511ddf5d6b90527cce04da21a9141bbdc6b9cfccc57c8711f1c47c"
+      }
+    },
+    "V3E-Catalogo": {
+      "spec": "Notificaciones · N11 · 52 · Catálogo de canales",
+      "ruta": "/plataforma/comunicaciones/canales",
+      "control": "La certificación se verifica para la familia elegida. La respuesta pendiente no habilita el canal.",
+      "limite": "Alicia Pérez · Plataforma · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
+      "revisiones": {
+        "V3E-Catalogo": "a4ec303964194e1df00d7f65683eddd4fcfd1753507f1a21e82ff635c06a8526",
+        "M-V3E-Catalogo": "9b0b4cc47bac3814ecf9ccf816a7b68e4848ad52aef79b65ca92e4fa81bea4b2"
+      }
+    },
+    "V3E-Canales": {
+      "spec": "Notificaciones · N11 · 53 · Canales de la organización",
+      "ruta": "/automatizaciones/canales",
+      "control": "La suspensión bloquea al proveedor sin activar su reemplazo y conserva las bajas.",
+      "limite": "Noelia Ruiz · Grupo Delta · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
+      "revisiones": {
+        "V3E-Canales": "948fbcdd8a4dfc938ecced4990c6d961b4e8fa0cac287ee951f1d9eb54ea82af",
+        "M-V3E-Canales": "b6db908a6e85b7e5076c4e5c439d15ff682def8f0f6111bd3167c79d2cc38125"
+      }
+    },
+    "V3E-SMS": {
+      "spec": "Notificaciones · N11 · 54 · Configurar SMS",
+      "ruta": "/automatizaciones/canales/{id}",
+      "control": "Un resultado incierto impide usar tanto otro proveedor como otro canal. Se conserva el orden y el costo.",
+      "limite": "Noelia Ruiz · Grupo Delta · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
+      "revisiones": {
+        "V3E-SMS": "23a3ecf6d88618bd6ba6b6b37088c7589af7762fbadc72c0cecd31e338862881",
+        "M-V3E-SMS": "770d3766511ff2903a852da3442cd711db90f791f0a973da5ed19690b0efb7cd"
+      }
+    },
+    "V3E-Dispositivos": {
+      "spec": "Notificaciones · N11 · 55 · Mis dispositivos",
+      "ruta": "/avisos/dispositivos",
+      "control": "La denegación ofrece ayuda sin insistir con el permiso. Al cerrar sesión no quedan equipos visibles.",
+      "limite": "Lucía Fernández · Personal · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
+      "revisiones": {
+        "V3E-Dispositivos": "d0e4682fa834d92bc7b84c9fa046f116033503dc1e6653ba9eba30d9bcef92c7",
+        "M-V3E-Dispositivos": "b43cd92d22851269118080bfbf642040dbb651058271edd5d6285aa5f4e358a0"
+      }
+    },
+    "V3E-Preferencias": {
+      "spec": "Notificaciones · N11 · 56 · Orden de canales",
+      "ruta": "/avisos/canales",
+      "control": "Al retirar un canal se actualiza el orden. El cambio de emisor descarta las alternativas previas.",
+      "limite": "Inés García · Personal · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
+      "revisiones": {
+        "V3E-Preferencias": "b683e0d149aaf0d35dc2e85b9d058959de7eba7e5b51552960a6f29065768b4d",
+        "M-V3E-Preferencias": "d2a89a511b0d15a6f856c0982b45be971d6a9d0868bfc9875054c79aac637e0b"
+      }
+    },
+    "V3E-Aviso": {
+      "spec": "Notificaciones · N11 · 57 · Solicitud S-082",
+      "ruta": "Banda en el acceso activo",
+      "control": "Descartar conserva el formulario y el comunicado en bandeja. Un acuse obligatorio sigue pendiente.",
+      "limite": "Lucía Fernández · Grupo Delta · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
+      "revisiones": {
+        "V3E-Aviso": "0d94c8a8eb0b792219637846c6568bba35c130948b374743dce8008bfaff4df3",
+        "M-V3E-Aviso": "da40f542b451c8aaebb28a98de13e54b4d00632fd6e2e05eb2a285e1fd54279b"
+      }
+    },
+    "V3E-Resultados": {
+      "spec": "Notificaciones · N12 · 58 · Resultados",
+      "ruta": "/automatizaciones/resultados",
+      "control": "Un grupo pequeño oculta cifras y accesos a detalle o exportación. El atraso conserva la fecha de corte.",
+      "limite": "Noelia Ruiz · Grupo Delta · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
+      "revisiones": {
+        "V3E-Resultados": "4edb79422fc7a5839fdc33bb2586cc7607b4c10eaf7aea236203d8f8cfa193c2",
+        "M-V3E-Resultados": "4635e81d2cafc5accd5268440edbe6478f27bf89f4c15ee8270ae7c6e3c51804"
+      }
+    },
+    "V3E-Operacion": {
+      "spec": "Notificaciones · N12 · 59 · Operación de entregas",
+      "ruta": "/plataforma/comunicaciones/operacion",
+      "control": "El operador debe justificar y verificar cambios. Con presión de conexiones la reapertura queda bloqueada.",
+      "limite": "Alicia Pérez · Plataforma · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
+      "revisiones": {
+        "V3E-Operacion": "7bcc99b53631b4b7d36ccc2c35dd3eefa2a2a8014d6c6d5e2215b8372eb50949",
+        "M-V3E-Operacion": "a75fb553ca22164171e0844f1482cd60ab4b102b85e547a6a2d39a229f2e24c8"
+      }
+    },
+    "V3E-Detalle": {
+      "spec": "Notificaciones · N12 · 60 · Detalle de ejecución",
+      "ruta": "/automatizaciones/resultados/{id}",
+      "control": "El recibo se agrega a la cronología sin borrar la incertidumbre ni dar por leído el mensaje.",
+      "limite": "Noelia Ruiz · Grupo Delta · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
+      "revisiones": {
+        "V3E-Detalle": "536caab5d9ef23a5ed5f89631c667ddff2554576835f9a4f6b0a0cba1e815e53",
+        "M-V3E-Detalle": "9085b6f98e925f656d4267ed8c15b702f0ced7b4d9f0b5a1eab8e710646dd886"
+      }
+    },
+    "V3E-Recuperacion": {
+      "spec": "Notificaciones · N12 · 61 · Recuperación por fases",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}",
+      "control": "Si falta evidencia, las verificaciones permanecen pendientes y no se ofrece abrir el lote siguiente.",
+      "limite": "Alicia Pérez · Plataforma · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
+      "revisiones": {
+        "V3E-Recuperacion": "73124c7a74d2c81ff3605533f677caee675d85e2205c73d924c5749ee27ba7b0",
+        "M-V3E-Recuperacion": "60aa66e2b5abe4f68ccf34ffd7642a2a954e7109adc1e08f7492afd7ca889b41"
+      }
+    }
   }
 }

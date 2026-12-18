@@ -1,0 +1,1664 @@
+{
+  "id": "v4f-v4a-telefono",
+  "titulo": "V4F · Estados de V4A · Celular",
+  "orden": 905,
+  "resumen": "138 situaciones independientes. Revisá el actor antes de pasar a la siguiente. Las muestras no ejecutan operaciones reales.",
+  "pasos": [
+    {
+      "tablero": "M-V4A-Formularios",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Formularios",
+      "titulo": "A01 · Formularios · Cargando",
+      "texto": "Compará «Cargando» con «Solo carga». Revisá el acceso, la acción disponible y la salida en A01 · Formularios.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read, formrecords.read, formrecords.create o formapprovals.decide según acción",
+      "ruta": "Formularios · Formularios"
+    },
+    {
+      "tablero": "M-V4A-Formularios",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Formularios",
+      "titulo": "A01 · Formularios · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Solo carga». Revisá el acceso, la acción disponible y la salida en A01 · Formularios.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read, formrecords.read, formrecords.create o formapprovals.decide según acción",
+      "ruta": "Formularios · Formularios"
+    },
+    {
+      "tablero": "M-V4A-Formularios",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Formularios",
+      "titulo": "A01 · Formularios · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Solo carga». Revisá el acceso, la acción disponible y la salida en A01 · Formularios.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read, formrecords.read, formrecords.create o formapprovals.decide según acción",
+      "ruta": "Formularios · Formularios"
+    },
+    {
+      "tablero": "M-V4A-Formularios",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Formularios",
+      "titulo": "A01 · Formularios · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Solo carga». Revisá el acceso, la acción disponible y la salida en A01 · Formularios.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read, formrecords.read, formrecords.create o formapprovals.decide según acción",
+      "ruta": "Formularios · Formularios"
+    },
+    {
+      "tablero": "M-V4A-Formularios",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Formularios",
+      "titulo": "A01 · Formularios · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Solo carga». Revisá el acceso, la acción disponible y la salida en A01 · Formularios.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read, formrecords.read, formrecords.create o formapprovals.decide según acción",
+      "ruta": "Formularios · Formularios"
+    },
+    {
+      "tablero": "M-V4A-Formularios",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Formularios",
+      "titulo": "A01 · Formularios · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Solo carga». Revisá el acceso, la acción disponible y la salida en A01 · Formularios.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read, formrecords.read, formrecords.create o formapprovals.decide según acción",
+      "ruta": "Formularios · Formularios"
+    },
+    {
+      "tablero": "M-V4A-Menu",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A02 · Menú de carpetas · Cargando",
+      "texto": "Compará «Cargando» con «Ventas». Revisá el acceso, la acción disponible y la salida en A02 · Menú de carpetas.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. E26 conserva el permiso del elemento. La carpeta no concede acceso",
+      "ruta": "Formularios · Menú de carpetas"
+    },
+    {
+      "tablero": "M-V4A-Menu",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A02 · Menú de carpetas · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Ventas». Revisá el acceso, la acción disponible y la salida en A02 · Menú de carpetas.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. E26 conserva el permiso del elemento. La carpeta no concede acceso",
+      "ruta": "Formularios · Menú de carpetas"
+    },
+    {
+      "tablero": "M-V4A-Menu",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A02 · Menú de carpetas · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Ventas». Revisá el acceso, la acción disponible y la salida en A02 · Menú de carpetas.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. E26 conserva el permiso del elemento. La carpeta no concede acceso",
+      "ruta": "Formularios · Menú de carpetas"
+    },
+    {
+      "tablero": "M-V4A-Menu",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A02 · Menú de carpetas · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Ventas». Revisá el acceso, la acción disponible y la salida en A02 · Menú de carpetas.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. E26 conserva el permiso del elemento. La carpeta no concede acceso",
+      "ruta": "Formularios · Menú de carpetas"
+    },
+    {
+      "tablero": "M-V4A-Menu",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A02 · Menú de carpetas · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Ventas». Revisá el acceso, la acción disponible y la salida en A02 · Menú de carpetas.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. E26 conserva el permiso del elemento. La carpeta no concede acceso",
+      "ruta": "Formularios · Menú de carpetas"
+    },
+    {
+      "tablero": "M-V4A-Menu",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A02 · Menú de carpetas · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Ventas». Revisá el acceso, la acción disponible y la salida en A02 · Menú de carpetas.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. E26 conserva el permiso del elemento. La carpeta no concede acceso",
+      "ruta": "Formularios · Menú de carpetas"
+    },
+    {
+      "tablero": "M-V4A-Crear",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A03 · Nueva carpeta · Cargando",
+      "texto": "Compará «Cargando» con «Datos y selección». Revisá el acceso, la acción disponible y la salida en A03 · Nueva carpeta.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage según E26",
+      "ruta": "Formularios · Nueva carpeta"
+    },
+    {
+      "tablero": "M-V4A-Crear",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A03 · Nueva carpeta · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Datos y selección». Revisá el acceso, la acción disponible y la salida en A03 · Nueva carpeta.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage según E26",
+      "ruta": "Formularios · Nueva carpeta"
+    },
+    {
+      "tablero": "M-V4A-Crear",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A03 · Nueva carpeta · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Datos y selección». Revisá el acceso, la acción disponible y la salida en A03 · Nueva carpeta.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage según E26",
+      "ruta": "Formularios · Nueva carpeta"
+    },
+    {
+      "tablero": "M-V4A-Crear",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A03 · Nueva carpeta · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Datos y selección». Revisá el acceso, la acción disponible y la salida en A03 · Nueva carpeta.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage según E26",
+      "ruta": "Formularios · Nueva carpeta"
+    },
+    {
+      "tablero": "M-V4A-Crear",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A03 · Nueva carpeta · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Datos y selección». Revisá el acceso, la acción disponible y la salida en A03 · Nueva carpeta.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage según E26",
+      "ruta": "Formularios · Nueva carpeta"
+    },
+    {
+      "tablero": "M-V4A-Crear",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A03 · Nueva carpeta · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Datos y selección». Revisá el acceso, la acción disponible y la salida en A03 · Nueva carpeta.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage según E26",
+      "ruta": "Formularios · Nueva carpeta"
+    },
+    {
+      "tablero": "M-V4A-Asignar",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Carpetas en las dos listas",
+      "titulo": "A04 · Carpetas · Cargando",
+      "texto": "Compará «Cargando» con «Asignar formulario». Revisá el acceso, la acción disponible y la salida en A04 · Carpetas.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage para formularios, formcatalogs.manage para catálogos",
+      "ruta": "Formularios · Carpetas"
+    },
+    {
+      "tablero": "M-V4A-Asignar",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Carpetas en las dos listas",
+      "titulo": "A04 · Carpetas · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Asignar formulario». Revisá el acceso, la acción disponible y la salida en A04 · Carpetas.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage para formularios, formcatalogs.manage para catálogos",
+      "ruta": "Formularios · Carpetas"
+    },
+    {
+      "tablero": "M-V4A-Asignar",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Carpetas en las dos listas",
+      "titulo": "A04 · Carpetas · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Asignar formulario». Revisá el acceso, la acción disponible y la salida en A04 · Carpetas.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage para formularios, formcatalogs.manage para catálogos",
+      "ruta": "Formularios · Carpetas"
+    },
+    {
+      "tablero": "M-V4A-Asignar",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Carpetas en las dos listas",
+      "titulo": "A04 · Carpetas · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Asignar formulario». Revisá el acceso, la acción disponible y la salida en A04 · Carpetas.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage para formularios, formcatalogs.manage para catálogos",
+      "ruta": "Formularios · Carpetas"
+    },
+    {
+      "tablero": "M-V4A-Asignar",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Carpetas en las dos listas",
+      "titulo": "A04 · Carpetas · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Asignar formulario». Revisá el acceso, la acción disponible y la salida en A04 · Carpetas.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage para formularios, formcatalogs.manage para catálogos",
+      "ruta": "Formularios · Carpetas"
+    },
+    {
+      "tablero": "M-V4A-Asignar",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Carpetas en las dos listas",
+      "titulo": "A04 · Carpetas · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Asignar formulario». Revisá el acceso, la acción disponible y la salida en A04 · Carpetas.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage para formularios, formcatalogs.manage para catálogos",
+      "ruta": "Formularios · Carpetas"
+    },
+    {
+      "tablero": "M-V4A-Mover",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A05 · Administrar carpetas · Cargando",
+      "texto": "Compará «Cargando» con «Mover subcarpeta». Revisá el acceso, la acción disponible y la salida en A05 · Administrar carpetas.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage según E26",
+      "ruta": "Formularios · Administrar carpetas"
+    },
+    {
+      "tablero": "M-V4A-Mover",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A05 · Administrar carpetas · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Mover subcarpeta». Revisá el acceso, la acción disponible y la salida en A05 · Administrar carpetas.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage según E26",
+      "ruta": "Formularios · Administrar carpetas"
+    },
+    {
+      "tablero": "M-V4A-Mover",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A05 · Administrar carpetas · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Mover subcarpeta». Revisá el acceso, la acción disponible y la salida en A05 · Administrar carpetas.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage según E26",
+      "ruta": "Formularios · Administrar carpetas"
+    },
+    {
+      "tablero": "M-V4A-Mover",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A05 · Administrar carpetas · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Mover subcarpeta». Revisá el acceso, la acción disponible y la salida en A05 · Administrar carpetas.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage según E26",
+      "ruta": "Formularios · Administrar carpetas"
+    },
+    {
+      "tablero": "M-V4A-Mover",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A05 · Administrar carpetas · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Mover subcarpeta». Revisá el acceso, la acción disponible y la salida en A05 · Administrar carpetas.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage según E26",
+      "ruta": "Formularios · Administrar carpetas"
+    },
+    {
+      "tablero": "M-V4A-Mover",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A05 · Administrar carpetas · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Mover subcarpeta». Revisá el acceso, la acción disponible y la salida en A05 · Administrar carpetas.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage según E26",
+      "ruta": "Formularios · Administrar carpetas"
+    },
+    {
+      "tablero": "M-V4A-Entrada",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A06 · Abrir desde Ventas · Cargando",
+      "texto": "Compará «Cargando» con «Ver respuestas». Revisá el acceso, la acción disponible y la salida en A06 · Abrir desde Ventas.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. E26 conserva el permiso del elemento. La carpeta no concede acceso",
+      "ruta": "Formularios · Abrir desde Ventas"
+    },
+    {
+      "tablero": "M-V4A-Entrada",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A06 · Abrir desde Ventas · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Ver respuestas». Revisá el acceso, la acción disponible y la salida en A06 · Abrir desde Ventas.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. E26 conserva el permiso del elemento. La carpeta no concede acceso",
+      "ruta": "Formularios · Abrir desde Ventas"
+    },
+    {
+      "tablero": "M-V4A-Entrada",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A06 · Abrir desde Ventas · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Ver respuestas». Revisá el acceso, la acción disponible y la salida en A06 · Abrir desde Ventas.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. E26 conserva el permiso del elemento. La carpeta no concede acceso",
+      "ruta": "Formularios · Abrir desde Ventas"
+    },
+    {
+      "tablero": "M-V4A-Entrada",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A06 · Abrir desde Ventas · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Ver respuestas». Revisá el acceso, la acción disponible y la salida en A06 · Abrir desde Ventas.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. E26 conserva el permiso del elemento. La carpeta no concede acceso",
+      "ruta": "Formularios · Abrir desde Ventas"
+    },
+    {
+      "tablero": "M-V4A-Entrada",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A06 · Abrir desde Ventas · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Ver respuestas». Revisá el acceso, la acción disponible y la salida en A06 · Abrir desde Ventas.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. E26 conserva el permiso del elemento. La carpeta no concede acceso",
+      "ruta": "Formularios · Abrir desde Ventas"
+    },
+    {
+      "tablero": "M-V4A-Entrada",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A06 · Abrir desde Ventas · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Ver respuestas». Revisá el acceso, la acción disponible y la salida en A06 · Abrir desde Ventas.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. E26 conserva el permiso del elemento. La carpeta no concede acceso",
+      "ruta": "Formularios · Abrir desde Ventas"
+    },
+    {
+      "tablero": "M-V4A-Recuperar",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A07 · Carpetas de la organización · Cargando",
+      "texto": "Compará «Cargando» con «Solo catálogos». Revisá el acceso, la acción disponible y la salida en A07 · Carpetas de la organización.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. E26 conserva el permiso del elemento. La carpeta no concede acceso",
+      "ruta": "Formularios · Carpetas de la organización"
+    },
+    {
+      "tablero": "M-V4A-Recuperar",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A07 · Carpetas de la organización · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Solo catálogos». Revisá el acceso, la acción disponible y la salida en A07 · Carpetas de la organización.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. E26 conserva el permiso del elemento. La carpeta no concede acceso",
+      "ruta": "Formularios · Carpetas de la organización"
+    },
+    {
+      "tablero": "M-V4A-Recuperar",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A07 · Carpetas de la organización · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Solo catálogos». Revisá el acceso, la acción disponible y la salida en A07 · Carpetas de la organización.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. E26 conserva el permiso del elemento. La carpeta no concede acceso",
+      "ruta": "Formularios · Carpetas de la organización"
+    },
+    {
+      "tablero": "M-V4A-Recuperar",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A07 · Carpetas de la organización · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Solo catálogos». Revisá el acceso, la acción disponible y la salida en A07 · Carpetas de la organización.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. E26 conserva el permiso del elemento. La carpeta no concede acceso",
+      "ruta": "Formularios · Carpetas de la organización"
+    },
+    {
+      "tablero": "M-V4A-Recuperar",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A07 · Carpetas de la organización · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Solo catálogos». Revisá el acceso, la acción disponible y la salida en A07 · Carpetas de la organización.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. E26 conserva el permiso del elemento. La carpeta no concede acceso",
+      "ruta": "Formularios · Carpetas de la organización"
+    },
+    {
+      "tablero": "M-V4A-Recuperar",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A07 · Carpetas de la organización · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Solo catálogos». Revisá el acceso, la acción disponible y la salida en A07 · Carpetas de la organización.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. E26 conserva el permiso del elemento. La carpeta no concede acceso",
+      "ruta": "Formularios · Carpetas de la organización"
+    },
+    {
+      "tablero": "M-V4A-Catalogos",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A08 · Catálogos · Cargando",
+      "texto": "Compará «Cargando» con «Todos». Revisá el acceso, la acción disponible y la salida en A08 · Catálogos.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.read para abrir. Ver usos requiere forms.read",
+      "ruta": "Formularios · Catálogos"
+    },
+    {
+      "tablero": "M-V4A-Catalogos",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A08 · Catálogos · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Todos». Revisá el acceso, la acción disponible y la salida en A08 · Catálogos.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.read para abrir. Ver usos requiere forms.read",
+      "ruta": "Formularios · Catálogos"
+    },
+    {
+      "tablero": "M-V4A-Catalogos",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A08 · Catálogos · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Todos». Revisá el acceso, la acción disponible y la salida en A08 · Catálogos.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.read para abrir. Ver usos requiere forms.read",
+      "ruta": "Formularios · Catálogos"
+    },
+    {
+      "tablero": "M-V4A-Catalogos",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A08 · Catálogos · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Todos». Revisá el acceso, la acción disponible y la salida en A08 · Catálogos.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.read para abrir. Ver usos requiere forms.read",
+      "ruta": "Formularios · Catálogos"
+    },
+    {
+      "tablero": "M-V4A-Catalogos",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A08 · Catálogos · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Todos». Revisá el acceso, la acción disponible y la salida en A08 · Catálogos.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.read para abrir. Ver usos requiere forms.read",
+      "ruta": "Formularios · Catálogos"
+    },
+    {
+      "tablero": "M-V4A-Catalogos",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A08 · Catálogos · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Todos». Revisá el acceso, la acción disponible y la salida en A08 · Catálogos.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.read para abrir. Ver usos requiere forms.read",
+      "ruta": "Formularios · Catálogos"
+    },
+    {
+      "tablero": "M-V4A-Manual",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A09 · Proveedores · Cargando",
+      "texto": "Compará «Cargando» con «Resumen». Revisá el acceso, la acción disponible y la salida en A09 · Proveedores.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.read para abrir. Ver usos requiere forms.read",
+      "ruta": "Formularios · Proveedores"
+    },
+    {
+      "tablero": "M-V4A-Manual",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A09 · Proveedores · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Resumen». Revisá el acceso, la acción disponible y la salida en A09 · Proveedores.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.read para abrir. Ver usos requiere forms.read",
+      "ruta": "Formularios · Proveedores"
+    },
+    {
+      "tablero": "M-V4A-Manual",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A09 · Proveedores · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Resumen». Revisá el acceso, la acción disponible y la salida en A09 · Proveedores.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.read para abrir. Ver usos requiere forms.read",
+      "ruta": "Formularios · Proveedores"
+    },
+    {
+      "tablero": "M-V4A-Manual",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A09 · Proveedores · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Resumen». Revisá el acceso, la acción disponible y la salida en A09 · Proveedores.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.read para abrir. Ver usos requiere forms.read",
+      "ruta": "Formularios · Proveedores"
+    },
+    {
+      "tablero": "M-V4A-Manual",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A09 · Proveedores · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Resumen». Revisá el acceso, la acción disponible y la salida en A09 · Proveedores.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.read para abrir. Ver usos requiere forms.read",
+      "ruta": "Formularios · Proveedores"
+    },
+    {
+      "tablero": "M-V4A-Manual",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A09 · Proveedores · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Resumen». Revisá el acceso, la acción disponible y la salida en A09 · Proveedores.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.read para abrir. Ver usos requiere forms.read",
+      "ruta": "Formularios · Proveedores"
+    },
+    {
+      "tablero": "M-V4A-Origen",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A10 · Origen de opciones · Cargando",
+      "texto": "Compará «Cargando» con «Miembros». Revisá el acceso, la acción disponible y la salida en A10 · Origen de opciones.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Origen de opciones"
+    },
+    {
+      "tablero": "M-V4A-Origen",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A10 · Origen de opciones · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Miembros». Revisá el acceso, la acción disponible y la salida en A10 · Origen de opciones.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Origen de opciones"
+    },
+    {
+      "tablero": "M-V4A-Origen",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A10 · Origen de opciones · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Miembros». Revisá el acceso, la acción disponible y la salida en A10 · Origen de opciones.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Origen de opciones"
+    },
+    {
+      "tablero": "M-V4A-Origen",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A10 · Origen de opciones · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Miembros». Revisá el acceso, la acción disponible y la salida en A10 · Origen de opciones.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Origen de opciones"
+    },
+    {
+      "tablero": "M-V4A-Origen",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A10 · Origen de opciones · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Miembros». Revisá el acceso, la acción disponible y la salida en A10 · Origen de opciones.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Origen de opciones"
+    },
+    {
+      "tablero": "M-V4A-Origen",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A10 · Origen de opciones · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Miembros». Revisá el acceso, la acción disponible y la salida en A10 · Origen de opciones.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Origen de opciones"
+    },
+    {
+      "tablero": "M-V4A-Campos",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A11 · Campos de Proveedores · Cargando",
+      "texto": "Compará «Cargando» con «Campo de filtro». Revisá el acceso, la acción disponible y la salida en A11 · Campos de Proveedores.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Campos de Proveedores"
+    },
+    {
+      "tablero": "M-V4A-Campos",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A11 · Campos de Proveedores · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Campo de filtro». Revisá el acceso, la acción disponible y la salida en A11 · Campos de Proveedores.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Campos de Proveedores"
+    },
+    {
+      "tablero": "M-V4A-Campos",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A11 · Campos de Proveedores · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Campo de filtro». Revisá el acceso, la acción disponible y la salida en A11 · Campos de Proveedores.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Campos de Proveedores"
+    },
+    {
+      "tablero": "M-V4A-Campos",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A11 · Campos de Proveedores · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Campo de filtro». Revisá el acceso, la acción disponible y la salida en A11 · Campos de Proveedores.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Campos de Proveedores"
+    },
+    {
+      "tablero": "M-V4A-Campos",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A11 · Campos de Proveedores · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Campo de filtro». Revisá el acceso, la acción disponible y la salida en A11 · Campos de Proveedores.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Campos de Proveedores"
+    },
+    {
+      "tablero": "M-V4A-Campos",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A11 · Campos de Proveedores · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Campo de filtro». Revisá el acceso, la acción disponible y la salida en A11 · Campos de Proveedores.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Campos de Proveedores"
+    },
+    {
+      "tablero": "M-V4A-Opciones",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A12 · Opciones de Proveedores · Cargando",
+      "texto": "Compará «Cargando» con «Editar opción». Revisá el acceso, la acción disponible y la salida en A12 · Opciones de Proveedores.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Opciones de Proveedores"
+    },
+    {
+      "tablero": "M-V4A-Opciones",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A12 · Opciones de Proveedores · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Editar opción». Revisá el acceso, la acción disponible y la salida en A12 · Opciones de Proveedores.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Opciones de Proveedores"
+    },
+    {
+      "tablero": "M-V4A-Opciones",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A12 · Opciones de Proveedores · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Editar opción». Revisá el acceso, la acción disponible y la salida en A12 · Opciones de Proveedores.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Opciones de Proveedores"
+    },
+    {
+      "tablero": "M-V4A-Opciones",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A12 · Opciones de Proveedores · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Editar opción». Revisá el acceso, la acción disponible y la salida en A12 · Opciones de Proveedores.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Opciones de Proveedores"
+    },
+    {
+      "tablero": "M-V4A-Opciones",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A12 · Opciones de Proveedores · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Editar opción». Revisá el acceso, la acción disponible y la salida en A12 · Opciones de Proveedores.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Opciones de Proveedores"
+    },
+    {
+      "tablero": "M-V4A-Opciones",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A12 · Opciones de Proveedores · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Editar opción». Revisá el acceso, la acción disponible y la salida en A12 · Opciones de Proveedores.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Opciones de Proveedores"
+    },
+    {
+      "tablero": "M-V4A-Importar",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A13 · Importar opciones · Cargando",
+      "texto": "Compará «Cargando» con «Vista previa». Revisá el acceso, la acción disponible y la salida en A13 · Importar opciones.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Importar opciones"
+    },
+    {
+      "tablero": "M-V4A-Importar",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A13 · Importar opciones · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Vista previa». Revisá el acceso, la acción disponible y la salida en A13 · Importar opciones.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Importar opciones"
+    },
+    {
+      "tablero": "M-V4A-Importar",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A13 · Importar opciones · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Vista previa». Revisá el acceso, la acción disponible y la salida en A13 · Importar opciones.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Importar opciones"
+    },
+    {
+      "tablero": "M-V4A-Importar",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A13 · Importar opciones · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Vista previa». Revisá el acceso, la acción disponible y la salida en A13 · Importar opciones.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Importar opciones"
+    },
+    {
+      "tablero": "M-V4A-Importar",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A13 · Importar opciones · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Vista previa». Revisá el acceso, la acción disponible y la salida en A13 · Importar opciones.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Importar opciones"
+    },
+    {
+      "tablero": "M-V4A-Importar",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A13 · Importar opciones · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Vista previa». Revisá el acceso, la acción disponible y la salida en A13 · Importar opciones.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Importar opciones"
+    },
+    {
+      "tablero": "M-V4A-Ordenar",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A14 · Ordenar opciones · Cargando",
+      "texto": "Compará «Cargando» con «Por campo». Revisá el acceso, la acción disponible y la salida en A14 · Ordenar opciones.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Ordenar opciones"
+    },
+    {
+      "tablero": "M-V4A-Ordenar",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A14 · Ordenar opciones · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Por campo». Revisá el acceso, la acción disponible y la salida en A14 · Ordenar opciones.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Ordenar opciones"
+    },
+    {
+      "tablero": "M-V4A-Ordenar",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A14 · Ordenar opciones · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Por campo». Revisá el acceso, la acción disponible y la salida en A14 · Ordenar opciones.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Ordenar opciones"
+    },
+    {
+      "tablero": "M-V4A-Ordenar",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A14 · Ordenar opciones · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Por campo». Revisá el acceso, la acción disponible y la salida en A14 · Ordenar opciones.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Ordenar opciones"
+    },
+    {
+      "tablero": "M-V4A-Ordenar",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A14 · Ordenar opciones · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Por campo». Revisá el acceso, la acción disponible y la salida en A14 · Ordenar opciones.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Ordenar opciones"
+    },
+    {
+      "tablero": "M-V4A-Ordenar",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A14 · Ordenar opciones · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Por campo». Revisá el acceso, la acción disponible y la salida en A14 · Ordenar opciones.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Ordenar opciones"
+    },
+    {
+      "tablero": "M-V4A-Asistente",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Asistente y editor de catálogo",
+      "titulo": "A15 · Sugerencias de catálogo · Cargando",
+      "texto": "Compará «Cargando» con «Comparación». Revisá el acceso, la acción disponible y la salida en A15 · Sugerencias de catálogo.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage y Asistente para proponer",
+      "ruta": "Formularios · Sugerencias de catálogo"
+    },
+    {
+      "tablero": "M-V4A-Asistente",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Asistente y editor de catálogo",
+      "titulo": "A15 · Sugerencias de catálogo · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Comparación». Revisá el acceso, la acción disponible y la salida en A15 · Sugerencias de catálogo.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage y Asistente para proponer",
+      "ruta": "Formularios · Sugerencias de catálogo"
+    },
+    {
+      "tablero": "M-V4A-Asistente",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Asistente y editor de catálogo",
+      "titulo": "A15 · Sugerencias de catálogo · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Comparación». Revisá el acceso, la acción disponible y la salida en A15 · Sugerencias de catálogo.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage y Asistente para proponer",
+      "ruta": "Formularios · Sugerencias de catálogo"
+    },
+    {
+      "tablero": "M-V4A-Asistente",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Asistente y editor de catálogo",
+      "titulo": "A15 · Sugerencias de catálogo · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Comparación». Revisá el acceso, la acción disponible y la salida en A15 · Sugerencias de catálogo.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage y Asistente para proponer",
+      "ruta": "Formularios · Sugerencias de catálogo"
+    },
+    {
+      "tablero": "M-V4A-Asistente",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Asistente y editor de catálogo",
+      "titulo": "A15 · Sugerencias de catálogo · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Comparación». Revisá el acceso, la acción disponible y la salida en A15 · Sugerencias de catálogo.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage y Asistente para proponer",
+      "ruta": "Formularios · Sugerencias de catálogo"
+    },
+    {
+      "tablero": "M-V4A-Asistente",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Asistente y editor de catálogo",
+      "titulo": "A15 · Sugerencias de catálogo · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Comparación». Revisá el acceso, la acción disponible y la salida en A15 · Sugerencias de catálogo.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage y Asistente para proponer",
+      "ruta": "Formularios · Sugerencias de catálogo"
+    },
+    {
+      "tablero": "M-V4A-Eliminar",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A16 · Eliminar catálogo · Cargando",
+      "texto": "Compará «Cargando» con «Confirmación». Revisá el acceso, la acción disponible y la salida en A16 · Eliminar catálogo.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Eliminar catálogo"
+    },
+    {
+      "tablero": "M-V4A-Eliminar",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A16 · Eliminar catálogo · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Confirmación». Revisá el acceso, la acción disponible y la salida en A16 · Eliminar catálogo.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Eliminar catálogo"
+    },
+    {
+      "tablero": "M-V4A-Eliminar",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A16 · Eliminar catálogo · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Confirmación». Revisá el acceso, la acción disponible y la salida en A16 · Eliminar catálogo.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Eliminar catálogo"
+    },
+    {
+      "tablero": "M-V4A-Eliminar",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A16 · Eliminar catálogo · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Confirmación». Revisá el acceso, la acción disponible y la salida en A16 · Eliminar catálogo.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Eliminar catálogo"
+    },
+    {
+      "tablero": "M-V4A-Eliminar",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A16 · Eliminar catálogo · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Confirmación». Revisá el acceso, la acción disponible y la salida en A16 · Eliminar catálogo.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Eliminar catálogo"
+    },
+    {
+      "tablero": "M-V4A-Eliminar",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A16 · Eliminar catálogo · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Confirmación». Revisá el acceso, la acción disponible y la salida en A16 · Eliminar catálogo.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formcatalogs.manage para cambiar",
+      "ruta": "Formularios · Eliminar catálogo"
+    },
+    {
+      "tablero": "M-V4A-Biblioteca",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A17 · Biblioteca de formularios · Cargando",
+      "texto": "Compará «Cargando» con «Publicadas». Revisá el acceso, la acción disponible y la salida en A17 · Biblioteca de formularios.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Biblioteca de formularios"
+    },
+    {
+      "tablero": "M-V4A-Biblioteca",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A17 · Biblioteca de formularios · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Publicadas». Revisá el acceso, la acción disponible y la salida en A17 · Biblioteca de formularios.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Biblioteca de formularios"
+    },
+    {
+      "tablero": "M-V4A-Biblioteca",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A17 · Biblioteca de formularios · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Publicadas». Revisá el acceso, la acción disponible y la salida en A17 · Biblioteca de formularios.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Biblioteca de formularios"
+    },
+    {
+      "tablero": "M-V4A-Biblioteca",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A17 · Biblioteca de formularios · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Publicadas». Revisá el acceso, la acción disponible y la salida en A17 · Biblioteca de formularios.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Biblioteca de formularios"
+    },
+    {
+      "tablero": "M-V4A-Biblioteca",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A17 · Biblioteca de formularios · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Publicadas». Revisá el acceso, la acción disponible y la salida en A17 · Biblioteca de formularios.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Biblioteca de formularios"
+    },
+    {
+      "tablero": "M-V4A-Biblioteca",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A17 · Biblioteca de formularios · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Publicadas». Revisá el acceso, la acción disponible y la salida en A17 · Biblioteca de formularios.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Biblioteca de formularios"
+    },
+    {
+      "tablero": "M-V4A-Plantilla",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A18 · Visita a cliente · Cargando",
+      "texto": "Compará «Cargando» con «Ficha». Revisá el acceso, la acción disponible y la salida en A18 · Visita a cliente.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4A-Plantilla",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A18 · Visita a cliente · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Ficha». Revisá el acceso, la acción disponible y la salida en A18 · Visita a cliente.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4A-Plantilla",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A18 · Visita a cliente · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Ficha». Revisá el acceso, la acción disponible y la salida en A18 · Visita a cliente.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4A-Plantilla",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A18 · Visita a cliente · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Ficha». Revisá el acceso, la acción disponible y la salida en A18 · Visita a cliente.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4A-Plantilla",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A18 · Visita a cliente · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Ficha». Revisá el acceso, la acción disponible y la salida en A18 · Visita a cliente.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4A-Plantilla",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A18 · Visita a cliente · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Ficha». Revisá el acceso, la acción disponible y la salida en A18 · Visita a cliente.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4A-Borrador",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A19 · Crear borrador · Cargando",
+      "texto": "Compará «Cargando» con «Destino elegido». Revisá el acceso, la acción disponible y la salida en A19 · Crear borrador.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Crear borrador"
+    },
+    {
+      "tablero": "M-V4A-Borrador",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A19 · Crear borrador · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Destino elegido». Revisá el acceso, la acción disponible y la salida en A19 · Crear borrador.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Crear borrador"
+    },
+    {
+      "tablero": "M-V4A-Borrador",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A19 · Crear borrador · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Destino elegido». Revisá el acceso, la acción disponible y la salida en A19 · Crear borrador.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Crear borrador"
+    },
+    {
+      "tablero": "M-V4A-Borrador",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A19 · Crear borrador · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Destino elegido». Revisá el acceso, la acción disponible y la salida en A19 · Crear borrador.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Crear borrador"
+    },
+    {
+      "tablero": "M-V4A-Borrador",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A19 · Crear borrador · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Destino elegido». Revisá el acceso, la acción disponible y la salida en A19 · Crear borrador.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Crear borrador"
+    },
+    {
+      "tablero": "M-V4A-Borrador",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A19 · Crear borrador · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Destino elegido». Revisá el acceso, la acción disponible y la salida en A19 · Crear borrador.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage",
+      "ruta": "Formularios · Crear borrador"
+    },
+    {
+      "tablero": "M-V4A-Faltan",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Temas sin formulario",
+      "titulo": "A20 · Formularios que faltan · Cargando",
+      "texto": "Compará «Cargando» con «Sin revisar». Revisá el acceso, la acción disponible y la salida en A20 · Formularios que faltan.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente",
+      "ruta": "Formularios · Formularios que faltan"
+    },
+    {
+      "tablero": "M-V4A-Faltan",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Temas sin formulario",
+      "titulo": "A20 · Formularios que faltan · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Sin revisar». Revisá el acceso, la acción disponible y la salida en A20 · Formularios que faltan.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente",
+      "ruta": "Formularios · Formularios que faltan"
+    },
+    {
+      "tablero": "M-V4A-Faltan",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Temas sin formulario",
+      "titulo": "A20 · Formularios que faltan · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Sin revisar». Revisá el acceso, la acción disponible y la salida en A20 · Formularios que faltan.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente",
+      "ruta": "Formularios · Formularios que faltan"
+    },
+    {
+      "tablero": "M-V4A-Faltan",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Temas sin formulario",
+      "titulo": "A20 · Formularios que faltan · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Sin revisar». Revisá el acceso, la acción disponible y la salida en A20 · Formularios que faltan.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente",
+      "ruta": "Formularios · Formularios que faltan"
+    },
+    {
+      "tablero": "M-V4A-Faltan",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Temas sin formulario",
+      "titulo": "A20 · Formularios que faltan · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Sin revisar». Revisá el acceso, la acción disponible y la salida en A20 · Formularios que faltan.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente",
+      "ruta": "Formularios · Formularios que faltan"
+    },
+    {
+      "tablero": "M-V4A-Faltan",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Temas sin formulario",
+      "titulo": "A20 · Formularios que faltan · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Sin revisar». Revisá el acceso, la acción disponible y la salida en A20 · Formularios que faltan.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.manage y Asistente",
+      "ruta": "Formularios · Formularios que faltan"
+    },
+    {
+      "tablero": "M-V4A-Datos",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Datos de personas",
+      "titulo": "A21 · Datos de las personas · Cargando",
+      "texto": "Compará «Cargando» con «Definiciones». Revisá el acceso, la acción disponible y la salida en A21 · Datos de las personas.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formpersondata.manage. Para valores, también users.read",
+      "ruta": "Formularios · Datos de las personas"
+    },
+    {
+      "tablero": "M-V4A-Datos",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Datos de personas",
+      "titulo": "A21 · Datos de las personas · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Definiciones». Revisá el acceso, la acción disponible y la salida en A21 · Datos de las personas.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formpersondata.manage. Para valores, también users.read",
+      "ruta": "Formularios · Datos de las personas"
+    },
+    {
+      "tablero": "M-V4A-Datos",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Datos de personas",
+      "titulo": "A21 · Datos de las personas · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Definiciones». Revisá el acceso, la acción disponible y la salida en A21 · Datos de las personas.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formpersondata.manage. Para valores, también users.read",
+      "ruta": "Formularios · Datos de las personas"
+    },
+    {
+      "tablero": "M-V4A-Datos",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Datos de personas",
+      "titulo": "A21 · Datos de las personas · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Definiciones». Revisá el acceso, la acción disponible y la salida en A21 · Datos de las personas.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formpersondata.manage. Para valores, también users.read",
+      "ruta": "Formularios · Datos de las personas"
+    },
+    {
+      "tablero": "M-V4A-Datos",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Datos de personas",
+      "titulo": "A21 · Datos de las personas · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Definiciones». Revisá el acceso, la acción disponible y la salida en A21 · Datos de las personas.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formpersondata.manage. Para valores, también users.read",
+      "ruta": "Formularios · Datos de las personas"
+    },
+    {
+      "tablero": "M-V4A-Datos",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Datos de personas",
+      "titulo": "A21 · Datos de las personas · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Definiciones». Revisá el acceso, la acción disponible y la salida en A21 · Datos de las personas.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. formpersondata.manage. Para valores, también users.read",
+      "ruta": "Formularios · Datos de las personas"
+    },
+    {
+      "tablero": "M-V4A-Usuario",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Usuario y datos",
+      "titulo": "A22 · Tomás Acosta · Cargando",
+      "texto": "Compará «Cargando» con «Datos del miembro». Revisá el acceso, la acción disponible y la salida en A22 · Tomás Acosta.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. users.manage para editar el miembro. Verificar datos de persona según operación",
+      "ruta": "Formularios · Tomás Acosta"
+    },
+    {
+      "tablero": "M-V4A-Usuario",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Usuario y datos",
+      "titulo": "A22 · Tomás Acosta · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Datos del miembro». Revisá el acceso, la acción disponible y la salida en A22 · Tomás Acosta.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. users.manage para editar el miembro. Verificar datos de persona según operación",
+      "ruta": "Formularios · Tomás Acosta"
+    },
+    {
+      "tablero": "M-V4A-Usuario",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Usuario y datos",
+      "titulo": "A22 · Tomás Acosta · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Datos del miembro». Revisá el acceso, la acción disponible y la salida en A22 · Tomás Acosta.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. users.manage para editar el miembro. Verificar datos de persona según operación",
+      "ruta": "Formularios · Tomás Acosta"
+    },
+    {
+      "tablero": "M-V4A-Usuario",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Usuario y datos",
+      "titulo": "A22 · Tomás Acosta · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Datos del miembro». Revisá el acceso, la acción disponible y la salida en A22 · Tomás Acosta.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. users.manage para editar el miembro. Verificar datos de persona según operación",
+      "ruta": "Formularios · Tomás Acosta"
+    },
+    {
+      "tablero": "M-V4A-Usuario",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Usuario y datos",
+      "titulo": "A22 · Tomás Acosta · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Datos del miembro». Revisá el acceso, la acción disponible y la salida en A22 · Tomás Acosta.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. users.manage para editar el miembro. Verificar datos de persona según operación",
+      "ruta": "Formularios · Tomás Acosta"
+    },
+    {
+      "tablero": "M-V4A-Usuario",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Usuario y datos",
+      "titulo": "A22 · Tomás Acosta · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Datos del miembro». Revisá el acceso, la acción disponible y la salida en A22 · Tomás Acosta.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. users.manage para editar el miembro. Verificar datos de persona según operación",
+      "ruta": "Formularios · Tomás Acosta"
+    },
+    {
+      "tablero": "M-V4A-Configuracion",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Configuración de Organización",
+      "titulo": "A23 · Configuración de Formularios · Cargando",
+      "texto": "Compará «Cargando» con «Límites efectivos». Revisá el acceso, la acción disponible y la salida en A23 · Configuración de Formularios.",
+      "resultado": "El acceso y la tarea quedan identificados durante la espera. No se ofrece guardar ni se presenta una carga como lista vacía.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read y forms.manage para cambiar",
+      "ruta": "Formularios · Configuración de Formularios"
+    },
+    {
+      "tablero": "M-V4A-Configuracion",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Configuración de Organización",
+      "titulo": "A23 · Configuración de Formularios · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Límites efectivos». Revisá el acceso, la acción disponible y la salida en A23 · Configuración de Formularios.",
+      "resultado": "La acción queda bloqueada sin revelar contenido privado. Comprobá que la salida pertenezca al acceso activo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read y forms.manage para cambiar",
+      "ruta": "Formularios · Configuración de Formularios"
+    },
+    {
+      "tablero": "M-V4A-Configuracion",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Organización · Configuración de Organización",
+      "titulo": "A23 · Configuración de Formularios · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Límites efectivos». Revisá el acceso, la acción disponible y la salida en A23 · Configuración de Formularios.",
+      "resultado": "No se conserva la ficha de la organización anterior. Para continuar hay que volver a elegir un acceso permitido.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read y forms.manage para cambiar",
+      "ruta": "Formularios · Configuración de Formularios"
+    },
+    {
+      "tablero": "M-V4A-Configuracion",
+      "tweaks": {
+        "estado": "Error de conexión"
+      },
+      "actor": "Organización · Configuración de Organización",
+      "titulo": "A23 · Configuración de Formularios · Error de conexión",
+      "texto": "Compará «Error de conexión» con «Límites efectivos». Revisá el acceso, la acción disponible y la salida en A23 · Configuración de Formularios.",
+      "resultado": "Comprobar el estado antes de repetir una escritura. Reintentar la consulta no duplica la operación.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read y forms.manage para cambiar",
+      "ruta": "Formularios · Configuración de Formularios"
+    },
+    {
+      "tablero": "M-V4A-Configuracion",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Configuración de Organización",
+      "titulo": "A23 · Configuración de Formularios · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Límites efectivos». Revisá el acceso, la acción disponible y la salida en A23 · Configuración de Formularios.",
+      "resultado": "Respetar la espera del servicio. Mantener el contexto autorizado sin repetir solicitudes durante el bloqueo.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read y forms.manage para cambiar",
+      "ruta": "Formularios · Configuración de Formularios"
+    },
+    {
+      "tablero": "M-V4A-Configuracion",
+      "tweaks": {
+        "estado": "Cambios simultáneos"
+      },
+      "actor": "Organización · Configuración de Organización",
+      "titulo": "A23 · Configuración de Formularios · Cambios simultáneos",
+      "texto": "Compará «Cambios simultáneos» con «Límites efectivos». Revisá el acceso, la acción disponible y la salida en A23 · Configuración de Formularios.",
+      "resultado": "Recuperar la versión vigente antes de continuar. Una confirmación previa no autoriza a sobrescribir el cambio ajeno.",
+      "avanzar": "Antes de seguir, volvé al caso inicial y contrastá la tarea. forms.read y forms.manage para cambiar",
+      "ruta": "Formularios · Configuración de Formularios"
+    }
+  ]
+}

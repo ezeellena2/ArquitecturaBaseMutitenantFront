@@ -334,5 +334,127 @@
       "h": 105,
       "text": "Aprobado el 17/12/2026 · Ejecución EX-240 · Fuente NT-Ejecucion / M-NT-Ejecucion. Una solicitud repetida conserva EX-240. El mandato vencido no ofrece otro destinatario. · Noelia Ruiz · Grupo Delta · V1E, V3A y NT. Guía en V3D-Notificaciones."
     }
+  },
+  "controles": {
+    "V3D-WhatsApp": {
+      "spec": "Notificaciones · N7 · 36 · WhatsApp de la campaña",
+      "ruta": "Panel en regla o campaña",
+      "control": "La cuenta seleccionada limita sus números. No se ofrecen números ajenos ni plantillas retiradas.",
+      "limite": "Noelia Ruiz · Grupo Delta · Revalidar el alcance por empresa, regla y objeto. El seguimiento no concede lectura ni habilita nuevos canales.",
+      "revisiones": {
+        "V3D-WhatsApp": "3dc33bebb3e4ad324ee18e550cf32dc906e9c11b1cd7abca150b13d1143a1beb",
+        "M-V3D-WhatsApp": "4f9ce99caf1e22a32ed511e9ff21f9bc48a96e7b02fecb7602751927896b7bac"
+      }
+    },
+    "V3D-Estado": {
+      "spec": "Notificaciones · N7 · 37 · Estado de WhatsApp",
+      "ruta": "/automatizaciones/canales/whatsapp",
+      "control": "La desconexión conserva la comprobación más reciente y la historia de la difusión.",
+      "limite": "Noelia Ruiz · Grupo Delta · Revalidar el alcance por empresa, regla y objeto. El seguimiento no concede lectura ni habilita nuevos canales.",
+      "revisiones": {
+        "V3D-Estado": "20219f6bf953cff43e8a212f108f4f0a5ea07232766114adaa57ec30d87f029e",
+        "M-V3D-Estado": "8d52119eca6ae6377043b6ff44855475771e8d6285250abdc2536b41cff4eef8"
+      }
+    },
+    "V3D-Conversacion": {
+      "spec": "Notificaciones · N7 · 38 · Conversación de WhatsApp",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp",
+      "control": "La conversación simple conserva la atención aun sin automatizaciones y oculta la referencia de campaña.",
+      "limite": "Noelia Ruiz · Grupo Delta · Revalidar el alcance por empresa, regla y objeto. El seguimiento no concede lectura ni habilita nuevos canales.",
+      "revisiones": {
+        "V3D-Conversacion": "79200bd3cd0e5fcca1f460ccd702bb772c99cd9e86a817cae2fa055ab9365b0d",
+        "M-V3D-Conversacion": "df456e7681e1dec18d68b0c2af342a4c7feaf8e415eb7a9214af7c15e0697b99"
+      }
+    },
+    "V3D-Origenes": {
+      "spec": "Notificaciones · N8 · 39 · Orígenes de eventos",
+      "ruta": "/automatizaciones/origenes",
+      "control": "Los orígenes retirados desaparecen del listado. La regla dependiente continúa en pausa.",
+      "limite": "Noelia Ruiz · Grupo Delta · Revalidar el alcance por empresa, regla y objeto. El seguimiento no concede lectura ni habilita nuevos canales.",
+      "revisiones": {
+        "V3D-Origenes": "31f9727fc1a87771ab140038009fac23750c38b049d372164603694a61d2a938",
+        "M-V3D-Origenes": "e43eca0c58175a983185b1ce30f1e7f65dfc37c962d0d3723fad5f3477b00330"
+      }
+    },
+    "V3D-Secuencia": {
+      "spec": "Notificaciones · N8 · 40 · Secuencia de avisos",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia",
+      "control": "La secuencia admite reordenamiento por teclado. Ciclos y ramas incompletas impiden revisar.",
+      "limite": "Noelia Ruiz · Grupo Delta · Revalidar el alcance por empresa, regla y objeto. El seguimiento no concede lectura ni habilita nuevos canales.",
+      "revisiones": {
+        "V3D-Secuencia": "051cb1c9cc901dfc3c319c5921547dde4e67b910ff9a761741abf2f75dbd8c8e",
+        "M-V3D-Secuencia": "30750bc580168d480631dc87de63825d517099af5430acf132153aa8db1bce5c"
+      }
+    },
+    "V3D-Calendario": {
+      "spec": "Notificaciones · N8 · 41 · Calendario de atención",
+      "ruta": "/automatizaciones/calendarios/{id}",
+      "control": "Una hora repetida usa la primera aparición válida y genera una sola ejecución. Un día cerrado desplaza la próxima apertura.",
+      "limite": "Noelia Ruiz · Grupo Delta · Revalidar el alcance por empresa, regla y objeto. El seguimiento no concede lectura ni habilita nuevos canales.",
+      "revisiones": {
+        "V3D-Calendario": "91cfe19e5da6cbfd4b49d85e813fe59f0e05196a32d757856706922bad94cb47",
+        "M-V3D-Calendario": "e20146f00d52a752fc23772c668a04685decc7f3d538c743790331813fd63c9d"
+      }
+    },
+    "V3D-Simulacion": {
+      "spec": "Notificaciones · N8 · 42 · Simular horario",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia",
+      "control": "La simulación por revisión distingue el freno por frecuencia y retira el ejemplo ante pérdida de permiso.",
+      "limite": "Noelia Ruiz · Grupo Delta · Revalidar el alcance por empresa, regla y objeto. El seguimiento no concede lectura ni habilita nuevos canales.",
+      "revisiones": {
+        "V3D-Simulacion": "d073e8d1a8950a1640f629cc7095138986f3c0d1d411c6e83ff0cf1a121017c7",
+        "M-V3D-Simulacion": "dc545785144fe8bf316884e5a4a8f7d9ee7091e0a3081deb265294471d627149"
+      }
+    },
+    "V3D-Empresa": {
+      "spec": "Notificaciones · N8 · 43 · Reglas de Delta S.A.",
+      "ruta": "/empresas/{companyId}/automatizaciones",
+      "control": "El ámbito incluye empresa y revisión. Al perder la asignación se descartan las reglas y sus acciones.",
+      "limite": "Noelia Ruiz · Grupo Delta · Revalidar el alcance por empresa, regla y objeto. El seguimiento no concede lectura ni habilita nuevos canales.",
+      "revisiones": {
+        "V3D-Empresa": "a2f8c2e131e5dced4327e2f12494efe7953fd81719dc4fb26d612a7b23616681",
+        "M-V3D-Empresa": "bed5bbceeb37bbf020a7adc770f6763267f2602615441858ba88fa7ac2fe9625"
+      }
+    },
+    "V3D-Seguimiento": {
+      "spec": "Notificaciones · N8 · 44 · Seguimiento de S-082",
+      "ruta": "Acción del recurso de origen",
+      "control": "El silencio afecta solo a S-082. La pérdida de acceso elimina el editor y los datos de fondo.",
+      "limite": "Lucía Fernández · Grupo Delta · Revalidar el alcance por empresa, regla y objeto. El seguimiento no concede lectura ni habilita nuevos canales.",
+      "revisiones": {
+        "V3D-Seguimiento": "7b9fee5c99e7bd182455704db453e582316eba1ef4a18944a1c65a7c397ca5d7",
+        "M-V3D-Seguimiento": "61a6887ed9d01e26cf6c6a02c72128c6216f884c93c644bf221784e6340a4c0a"
+      }
+    },
+    "V3D-Asistente": {
+      "spec": "Notificaciones · N9 · 45 · Asistente",
+      "ruta": "Tarjeta del Asistente",
+      "control": "El chat solicita desambiguación antes de abrir el borrador. El cambio de alcance vuelve a una persona.",
+      "limite": "Noelia Ruiz · Grupo Delta · Revalidar el alcance por empresa, regla y objeto. El seguimiento no concede lectura ni habilita nuevos canales.",
+      "revisiones": {
+        "V3D-Asistente": "24470cb7b84b4337ec65c1461d574e4410e1f93f84f64c66283578219a291e5f",
+        "M-V3D-Asistente": "b2526a25c5bef47ecc32a17fd05c6df4d0783a0642f48af46ed76804344e5499"
+      }
+    },
+    "V3D-Mandato": {
+      "spec": "Notificaciones · N9 · 46 · Mandato de integración",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos",
+      "control": "Revocar la credencial deja el mandato inactivo sin acciones de disparo ni material secreto.",
+      "limite": "Noelia Ruiz · Grupo Delta · Revalidar el alcance por empresa, regla y objeto. El seguimiento no concede lectura ni habilita nuevos canales.",
+      "revisiones": {
+        "V3D-Mandato": "7a825e4a8a33cf17d539830705c246abb260fe40f6c9d9220370d5bd9373ee99",
+        "M-V3D-Mandato": "c0e399591fc7379eaa44477b514bf6506b81b59bec60e21e608c74b9ada5f216"
+      }
+    },
+    "V3D-Ejecucion": {
+      "spec": "Notificaciones · N9 · 47 · Ejecución EX-240",
+      "ruta": "/automatizaciones/ejecuciones/{id}",
+      "control": "Una solicitud repetida conserva EX-240. El mandato vencido no ofrece otro destinatario.",
+      "limite": "Noelia Ruiz · Grupo Delta · Revalidar el alcance por empresa, regla y objeto. El seguimiento no concede lectura ni habilita nuevos canales.",
+      "revisiones": {
+        "V3D-Ejecucion": "c99802d75e432ce2d0d8bc70b80f00ec43b9e4b2ef50a0e7f82467a133edc4ae",
+        "M-V3D-Ejecucion": "317e670217a0e4f22875e43c0b2cc02ed7f2e46767dcb75029da9f1766d2577d"
+      }
+    }
   }
 }

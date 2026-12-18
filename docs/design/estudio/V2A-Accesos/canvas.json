@@ -226,5 +226,87 @@
       "h": 105,
       "text": "Aprobado el 16/12/2026 · Cambiar permisos · Fuente Cuenta-Plat y M-Cuenta-Plat. Marcá un permiso, revisá los incluidos y completá el motivo. La demostración termina antes de confirmar identidad. Permisos individuales, sin roles de Plataforma."
     }
+  },
+  "controles": {
+    "V2A-Usuarios": {
+      "spec": "V2A · Accesos · 01 · Usuarios",
+      "ruta": "Organización / Usuarios",
+      "control": "Distingue estado, entrega y vigencia.",
+      "limite": "Lucía Fernández · Grupo Delta · Validar facultad por acción y ámbito. La cuenta de Plataforma tiene permisos individuales.",
+      "revisiones": {
+        "V2A-Usuarios": "100f5f4973c59cec139072ccc061f3ac09e8184c0ab353b075c764b1c126fdf4",
+        "M-V2A-Usuarios": "678ccd178d5ea2325f85907022b3a4e6436abe73180173ff1b220caa1eda859c"
+      }
+    },
+    "V2A-Usuario": {
+      "spec": "V2A · Accesos · 02 · Acceso del usuario",
+      "ruta": "Organización / Usuarios",
+      "control": "La edición separa organización y empresa.",
+      "limite": "Lucía Fernández · Grupo Delta · Validar facultad por acción y ámbito. La cuenta de Plataforma tiene permisos individuales.",
+      "revisiones": {
+        "V2A-Usuario": "0488f94c266d9d307a5efdc7ef47f8d94c0081e2700b23e5d1d0777aa4b653bc",
+        "M-V2A-Usuario": "fd2f4e80113164fe526be431efe8de6aa8bd746c7f231a20f0e10d10514cdf6a"
+      }
+    },
+    "V2A-Roles": {
+      "spec": "V2A · Accesos · 03 · Roles y permisos",
+      "ruta": "Organización / Roles y permisos",
+      "control": "El alcance identifica cada rol.",
+      "limite": "Lucía Fernández · Grupo Delta · Validar facultad por acción y ámbito. La cuenta de Plataforma tiene permisos individuales.",
+      "revisiones": {
+        "V2A-Roles": "c0b644c9410826d6320b4827a6d67deef737383e1d35d0df4083c498e6b2ecc0",
+        "M-V2A-Roles": "94a64d395363318d3d437100928fa6818ac2ea393f0ad2f2b20e7f65760a831f"
+      }
+    },
+    "V2A-Rol": {
+      "spec": "V2A · Accesos · 04 · Editar rol",
+      "ruta": "Organización / Roles y permisos",
+      "control": "La lectura incluida queda protegida.",
+      "limite": "Lucía Fernández · Grupo Delta · Validar facultad por acción y ámbito. La cuenta de Plataforma tiene permisos individuales.",
+      "revisiones": {
+        "V2A-Rol": "49df6f103ee39d9f9ed6edbdee6906858d58d9d9d10a39fc49e9d75742df2c26",
+        "M-V2A-Rol": "7d1b869804ae5f2a97cafb2977cabe0ae0df9fa469fb30dcad3966debfeb2049"
+      }
+    },
+    "V2A-Cuentas": {
+      "spec": "V2A · Accesos · 05 · Cuentas",
+      "ruta": "Plataforma / Cuentas",
+      "control": "No mezcla la cuenta personal y la de operador.",
+      "limite": "Martín Sosa · Plataforma · Validar facultad por acción y ámbito. La cuenta de Plataforma tiene permisos individuales.",
+      "revisiones": {
+        "V2A-Cuentas": "a674931a9fd29b918deb5642f6cb5039b0a020728dc1f70ba18977eb2e998ce9",
+        "M-V2A-Cuentas": "50658678400e2135bc7cc4447b2af1f820173f3debde7abe40fcd527fef729d6"
+      }
+    },
+    "V2A-Operadores": {
+      "spec": "V2A · Accesos · 06 · Operadores",
+      "ruta": "Plataforma / Cuentas",
+      "control": "Cuentas muestra solo operadores.",
+      "limite": "Martín Sosa · Plataforma · Validar facultad por acción y ámbito. La cuenta de Plataforma tiene permisos individuales.",
+      "revisiones": {
+        "V2A-Operadores": "9342e692ad106c5dd66a5d92d3e8f964865013cf6ad095b3fe677eb6b1b63d53",
+        "M-V2A-Operadores": "e4ed80fd11c42435ee894bc13a38c55809633f0bb697a19e8693e3a640b33457"
+      }
+    },
+    "V2A-Operador": {
+      "spec": "V2A · Accesos · 07 · Ficha del operador",
+      "ruta": "Plataforma / Cuentas",
+      "control": "Los permisos pertenecen a una sola cuenta.",
+      "limite": "Martín Sosa · Plataforma · Validar facultad por acción y ámbito. La cuenta de Plataforma tiene permisos individuales.",
+      "revisiones": {
+        "V2A-Operador": "c7709e49df49d1a8931e36d5616fc0cb3cf92728e4c0b5e01cb5719553be7aec",
+        "M-V2A-Operador": "9854c3652ffdaef821e2c42a43c4d8b10602bcd75eb51852fd1b6f149cd44a22"
+      }
+    },
+    "V2A-Permisos": {
+      "spec": "V2A · Accesos · 08 · Cambiar permisos",
+      "ruta": "Plataforma / Cuentas",
+      "control": "Se revisan el cambio y el motivo.",
+      "limite": "Martín Sosa · Plataforma · Validar facultad por acción y ámbito. La cuenta de Plataforma tiene permisos individuales.",
+      "revisiones": {
+        "V2A-Permisos": "9ea201d2a7952e65db528f355befc0313ef5022f10fbf884a24e2b674fc06daf",
+        "M-V2A-Permisos": "fc26ef68c5802c5c2e9e64fb47bec5a4a76b87b2d9e9cfe33b346751ed2a6fd4"
+      }
+    }
   }
 }

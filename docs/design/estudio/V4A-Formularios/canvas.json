@@ -632,8 +632,8 @@
       "control": "Unificar la lista y sus acciones por permiso. Volver desde una carga con filtros y selección. Verificar borrador, versión visible, baja y sin coincidencias.",
       "limite": "forms.read, formrecords.read, formrecords.create o formapprovals.decide según acción",
       "revisiones": {
-        "V4A-Formularios": "ef8f0fad4531411c47f0a5189d4a41c5e5cc893012e1cf542b0bb37378d20a86",
-        "M-V4A-Formularios": "0bdfa86cab8f0eedc00c2eee5d6c4308a3ecf4caf2db8adcb1bf9fa35221dd92"
+        "V4A-Formularios": "907d9ca63ec3dd474f644207da4a3239a4b21665b763accf62bbe433fa07b904",
+        "M-V4A-Formularios": "2292db4dbff4b7b16cb02073d1665a58f50f702a1df62115ad96d05a5c62035f"
       }
     },
     "V4A-Menu": {
@@ -642,8 +642,8 @@
       "control": "Conservar los dos niveles, el grupo plegado y el orden alfabético sin revelar carpetas ajenas.",
       "limite": "E26 conserva el permiso del elemento. La carpeta no concede acceso",
       "revisiones": {
-        "V4A-Menu": "959e331acfb332a5e7feaff48deb7e8aca7b63dad60264ea402c5d01b7832304",
-        "M-V4A-Menu": "dd1f769fa9838470c6444808a87653971a34abad18d16173b2395b008d85c7ba"
+        "V4A-Menu": "e510dd92abb30555d0a8410530136780d02b056687e8687601d0673ccf9ca5a0",
+        "M-V4A-Menu": "6e75e916eacf4dc395cd2393bbd59af32b7063e150422cf4fa718163dcbdf09a"
       }
     },
     "V4A-Crear": {
@@ -652,8 +652,8 @@
       "control": "Nombre duplicado, icono disponible y selección paginada. Doble toque crea una sola carpeta.",
       "limite": "forms.manage según E26",
       "revisiones": {
-        "V4A-Crear": "a2b605575a499a6c7abf1dff34d271887996a25234f38715cad9a29f53a33e98",
-        "M-V4A-Crear": "e445e341a04b0cc45287d4e7d3a618bb2f925ac5cd04dc25c054c2d136de3932"
+        "V4A-Crear": "c47033b566071ef2dabe0aea46f1ba1dc61bb45939c4fdc88b7a82ea124fc284",
+        "M-V4A-Crear": "2facfda3b38f55e350591726522c41ebeaab94ce947dcd9b922e8ddc4d4a2acd"
       }
     },
     "V4A-Asignar": {
@@ -662,8 +662,8 @@
       "control": "Comparar sin carpeta y varias carpetas. Verificar separación de las facultades sobre formularios y catálogos.",
       "limite": "forms.manage para formularios, formcatalogs.manage para catálogos",
       "revisiones": {
-        "V4A-Asignar": "ea1aeb63bb906b86a2410cf45d459c1de792557c7505efddc97cab988f430649",
-        "M-V4A-Asignar": "5cfd62986e3b09abcaaeb19d648d4cb3614f26ba13cf32351574a3c66cd595c5"
+        "V4A-Asignar": "a087001f6df8504ec439b38030dcc5948ef3d3c98d6f8d369e2f8000e13ae3de",
+        "M-V4A-Asignar": "3a25c4408490144f2a7d2376677fc06f5754632a9264689b3cc1e0d27148a4d3"
       }
     },
     "V4A-Mover": {
@@ -672,8 +672,8 @@
       "control": "Mostrar recuento y efectos antes de aceptar. Bloquear ciclo, tercer nivel y conflicto. Conservar los elementos.",
       "limite": "forms.manage según E26",
       "revisiones": {
-        "V4A-Mover": "477f711351f52a5d4958ac24ab2bef58382fd81cc3a8684df071141d73ecd032",
-        "M-V4A-Mover": "b81f37502c9e7655cff79ea8b0d87b9d21a77d140db49c3fe6fb540f459f910e"
+        "V4A-Mover": "cef97705ca897e750184940e6c9ca30f73f0b3944ae121a13f9c27dac177e7d2",
+        "M-V4A-Mover": "bf4ef3fd954c554674bb246386d4e27ac4d5271008ff10c7604053c9c04a882d"
       }
     },
     "V4A-Entrada": {
@@ -682,8 +682,8 @@
       "control": "Ver o aprobar abre planilla, solo carga abre carga y solo gestión abre diseño. Verificar combinaciones de permisos.",
       "limite": "E26 conserva el permiso del elemento. La carpeta no concede acceso",
       "revisiones": {
-        "V4A-Entrada": "8b01a7e0f66aec64e903e2dfc749c96e47353c6ac372129a0091f84380650f0d",
-        "M-V4A-Entrada": "cad6b6a621995504134374d040a99d520a202ec894d6f7788109b083ccb43b54"
+        "V4A-Entrada": "9ef81bee038082583c3dda7df0f6c11b84c776cc52238815d7574c6977b6797e",
+        "M-V4A-Entrada": "0f6e1ab852c598e8c2822b8cb6bb8502f7016af83429df87bbc706f6842ca52f"
       }
     },
     "V4A-Recuperar": {
@@ -692,8 +692,8 @@
       "control": "Distinguir solo catálogos, vacío, error, cuota y conflicto. Conservar selección al reintentar.",
       "limite": "E26 conserva el permiso del elemento. La carpeta no concede acceso",
       "revisiones": {
-        "V4A-Recuperar": "5ed9c067d4b6c8958ff5d692e8c745b8387ef574827deba863754f1bec59fbd5",
-        "M-V4A-Recuperar": "6aeda92f1973a39f55732c0a702fe5d4438ed5e430803abcec3f01831952fa02"
+        "V4A-Recuperar": "cc02536b2a67458cd0e21d5386b085c8a119f84173f8aa496052e0fd8a90d3f4",
+        "M-V4A-Recuperar": "6a8e35441e5d4de7e6a28db70fd33ea36da40fd29b094df4329044dc68adab35"
       }
     },
     "V4A-Catalogos": {
@@ -702,8 +702,8 @@
       "control": "Mantener búsqueda y carpeta. Distinguir catálogo sin uso, retirado y propuesta sin guardar.",
       "limite": "formcatalogs.read para abrir. Ver usos requiere forms.read",
       "revisiones": {
-        "V4A-Catalogos": "118f5d6e19cafbfc4d2a70774f46e17f41fd5f5a0357f696128558b03f3b84e0",
-        "M-V4A-Catalogos": "55cd3c61a5cbb7491cc851091284da3e78e48d2a6d764cb88a1f0b786acae0c6"
+        "V4A-Catalogos": "9c1fe438822d7e9753644f260510cba64f5dcf502441683cb2c4bb97eedacbf1",
+        "M-V4A-Catalogos": "8bf7ec470b10d522ec290fdf9298f66da6e0ccb980fdc2cceebc9d54ff890292"
       }
     },
     "V4A-Manual": {
@@ -712,8 +712,8 @@
       "control": "Comparar campos, opciones, filtro y dependencias. Ocultar edición sin administración.",
       "limite": "formcatalogs.read para abrir. Ver usos requiere forms.read",
       "revisiones": {
-        "V4A-Manual": "087e350e50548cafcfcc171345c8cebfbf2c62dc6498064d77236a25a715a490",
-        "M-V4A-Manual": "1227f5b7ad91cad17048c009967d9c683a156fb0d9943607a75212b780035edf"
+        "V4A-Manual": "892bd76f3dc4db410e53da3f12795f83decfd5412bd6a2225eef401742d601de",
+        "M-V4A-Manual": "7d29091bc49b117b583084a91f8b3126a395f2d3beedb78d6238e70f1dca969b"
       }
     },
     "V4A-Origen": {
@@ -722,8 +722,8 @@
       "control": "Respetar el origen autorizado y sus filtros. Distinguir contacto no visible de colección vacía.",
       "limite": "formcatalogs.manage para cambiar",
       "revisiones": {
-        "V4A-Origen": "db2f3bc39c676ba788d3f693ab9f19fd0726eb76cfa659639505fae44f887e80",
-        "M-V4A-Origen": "02a12d22ea319fb58ed557e30e1e8f8a03bef1b9188b90fd9b7844d6268c8e82"
+        "V4A-Origen": "93b4a78e3ec3f16adb3a329ded58e431038ad26f6c2aa6ddfe5215850e5649cb",
+        "M-V4A-Origen": "6d37e6ecd2f3af9e8e97710b99c42b5c5c0ad5bb03a52d3c1b86c307b4553ecb"
       }
     },
     "V4A-Campos": {
@@ -732,8 +732,8 @@
       "control": "Tipo, obligatoriedad, validación y uso por opciones existentes. Releer al cambiar la revisión.",
       "limite": "formcatalogs.manage para cambiar",
       "revisiones": {
-        "V4A-Campos": "a4e1424078600deca7afe59e10f84ef54d8847fe077bb97a58e7fbe846c09d54",
-        "M-V4A-Campos": "d68f8140711877abac7963c65ab25ea5d18b8fa5b7d4cae0a8583ca14d7095ac"
+        "V4A-Campos": "17b8ffe4990c6f58b30de8952ac732e9c92388eb0220a9d38936ee16b1d6157d",
+        "M-V4A-Campos": "6da4842b0b10a029188359d1fc307d1386416ac52df70bb926257b19df9e8859"
       }
     },
     "V4A-Opciones": {
@@ -742,8 +742,8 @@
       "control": "Buscar, editar y volver al conjunto paginado sin descartar cambios. Comprobar etiquetas largas en celular.",
       "limite": "formcatalogs.manage para cambiar",
       "revisiones": {
-        "V4A-Opciones": "c2649ec7a62dfa8f7de81bc6f3db5c92377cdcd9f78be958831b24ac41a11b20",
-        "M-V4A-Opciones": "e3a4c6d4011869b32bafbc185956e61753248d1a2b3365f527b422c7d9b94779"
+        "V4A-Opciones": "c5b42f6a10ca24ac55e7ec4d2fe5be5eb2750da4e7605a68f40015cb776f6537",
+        "M-V4A-Opciones": "e0ec1a7d7a9d16fa0620513e1d50cb179892ace1acf75d17b8884f33201f7d12"
       }
     },
     "V4A-Importar": {
@@ -752,8 +752,8 @@
       "control": "Incluir en Opciones la selección, vista previa, filas rechazadas y reintento sin duplicados.",
       "limite": "formcatalogs.manage para cambiar",
       "revisiones": {
-        "V4A-Importar": "c2d2a560385ba88f2c030da2d5e03f836b501b48014ea362dcb8e82312ac9766",
-        "M-V4A-Importar": "e007088dcdc40dac300e56b624731959cfe49f42be43d20ac4c213df81d06678"
+        "V4A-Importar": "c078bad77368c56bc9584281cf0af12be5082d14f98b0d6273c97f095ca702e5",
+        "M-V4A-Importar": "f2b14784aeec9840ef2739480ee657a6e576e86dd44c2a6682660d9255f27c65"
       }
     },
     "V4A-Ordenar": {
@@ -762,8 +762,8 @@
       "control": "Alternativa al arrastre, orden por campo y conservación del orden al paginar.",
       "limite": "formcatalogs.manage para cambiar",
       "revisiones": {
-        "V4A-Ordenar": "3da274fc4bcfa8b090982bde34113ac1a15859e4c5c9dc28b2336f3b88ca057d",
-        "M-V4A-Ordenar": "512b9f285d7fe28b21d537a36613aa235c9e0078b67602fd3197e9f4741e9792"
+        "V4A-Ordenar": "0865d7262f857df35c19daa0e80111ed07e96605b9da47541055691a54583a68",
+        "M-V4A-Ordenar": "0754e001f814be4cb1ccdea7aef404da77797b574655734abc32989f4d055ba4"
       }
     },
     "V4A-Asistente": {
@@ -772,8 +772,8 @@
       "control": "Comparar propuesta con valores actuales, distinguir importación y guardado y bloquear aplicación sobre otra versión.",
       "limite": "formcatalogs.manage y Asistente para proponer",
       "revisiones": {
-        "V4A-Asistente": "b295074e96106cbbe7c906d83da420ad430c74e82f1dedaeaa445e903529bc74",
-        "M-V4A-Asistente": "ecaf667a6dc7d3cb89b45020e04ef899d93a396ef903d69ff0f3e89e9a06434c"
+        "V4A-Asistente": "456a6b3f9de9428a58887e1929efbacd088a85179e93eed246edebcb3008e921",
+        "M-V4A-Asistente": "e0bc9f778215cf7ed8672872dd8cb87c9e16b8804103b843f623b9c87430e641"
       }
     },
     "V4A-Eliminar": {
@@ -782,8 +782,8 @@
       "control": "Decisión 320. Abrir desde lista o editor. Cantidad de opciones propias, dependencias reservadas y uso concurrente.",
       "limite": "formcatalogs.manage para cambiar",
       "revisiones": {
-        "V4A-Eliminar": "571cae3e032da9a43b00002a27b99a35740f516198ab3437002d7dd4b09a8e36",
-        "M-V4A-Eliminar": "09ecd39bb608729ec015d90cee4076d65b1eb5b7dee4dfcaad8ffa44709b7d69"
+        "V4A-Eliminar": "3bcd185a365664c3663280143330e16a09d4baf1287411b4a753370c441df6a0",
+        "M-V4A-Eliminar": "7a3f44b86b6a89452f8cadab83eeaadd4f12da9f0f0db12724958326d43a82bc"
       }
     },
     "V4A-Biblioteca": {
@@ -792,8 +792,8 @@
       "control": "Categoría, búsqueda paginada y distinción entre biblioteca vacía y filtro sin resultados.",
       "limite": "forms.manage",
       "revisiones": {
-        "V4A-Biblioteca": "371d6c26382e1b86cc11e56ec0bbb499eefc9faa1dc45f7c28921bc6ffb1b658",
-        "M-V4A-Biblioteca": "77c81d906f54ace2050d75d4d7240d41f3aebb9b9491f868b5e73da97a1bf635"
+        "V4A-Biblioteca": "08a4ec7aabc697059945e53f0ebd848c9494a2b850f5c67eb6f30307e1782357",
+        "M-V4A-Biblioteca": "c89926718f62e930e8e9f848d8f7bc2354a4b23cce3227a407b7373b18445fff"
       }
     },
     "V4A-Plantilla": {
@@ -802,8 +802,8 @@
       "control": "Comparar versión, reglas de ejemplo y lectura prevista antes de copiar. Mantener separado el original de Plataforma.",
       "limite": "forms.manage",
       "revisiones": {
-        "V4A-Plantilla": "69822e19e97e8b2f3703bcdbc10f05da2df8c5c83c1e96965a531de4bf022d76",
-        "M-V4A-Plantilla": "3e0eb0f0a7598bb1423772b0f87dabf2bfa38744ffdf6a8271979883c91d3890"
+        "V4A-Plantilla": "c69471c4608240be1736e2b72a64d5e43de4997173f266005753e3d1b07c34cf",
+        "M-V4A-Plantilla": "ca0d3e87ae9640c24b5c2304a392169097dfb57c54471757ab80dbf11c6b626b"
       }
     },
     "V4A-Borrador": {
@@ -812,8 +812,8 @@
       "control": "Integrar la elección de carpeta en la ficha. Repetir con la misma clave y tratar el cambio de destino como conflicto.",
       "limite": "forms.manage",
       "revisiones": {
-        "V4A-Borrador": "c4cfc90f0eb4c86a098cb6c77e511121c9a56323e1858303050646768df9f38c",
-        "M-V4A-Borrador": "239d215a3151156ab647e4efefa65f4d404b62dc03c6126adb908d5a3a45e12d"
+        "V4A-Borrador": "ab0801a226876de4399a6c71baa5ecad743ab42b09c7b81d3d62d3dbc0fced86",
+        "M-V4A-Borrador": "3a1149186214b1598b7b91673c5f00818cd306b14bbd693a5afff11c955df82d"
       }
     },
     "V4A-Faltan": {
@@ -822,8 +822,8 @@
       "control": "Separar pendientes de revisados y de propuesta. Preservar el tema al volver desde el Asistente.",
       "limite": "forms.manage y Asistente",
       "revisiones": {
-        "V4A-Faltan": "fb9d7d6c02352cd605a393533323430f98295104a27c8b75909cb822042b3639",
-        "M-V4A-Faltan": "e0226647fa7d686b5c0a9bcb72ad3111259790fe5a3e369905d487165ecb8341"
+        "V4A-Faltan": "fca1d61e0f54d5c3d763889a2fdfde6b50d9d72cb1f4c286bcf4658533f0a633",
+        "M-V4A-Faltan": "07aa415c8acdcef5dd8c5e0f4866bc9f5d2b2c8644c98b57660577a36d02d4be"
       }
     },
     "V4A-Datos": {
@@ -832,8 +832,8 @@
       "control": "Separar definiciones y valores. Comprobar que el permiso de diseño no concede lectura de personas.",
       "limite": "formpersondata.manage. Para valores, también users.read",
       "revisiones": {
-        "V4A-Datos": "b909fdbfc81278dac1291d5a391b646bbed47e94118b44c12bd747ce83ff61b4",
-        "M-V4A-Datos": "8e8f38261818fab0d991a172853ab3cc64394a8e34eff0c056b3d8b6a6e1f5dd"
+        "V4A-Datos": "ee0cd3d0412c02fde74ae707e6ee62b881a944d25c2665c4de10decf192cf69c",
+        "M-V4A-Datos": "ef85d6aadabd2a50037af3e97334694bdcd38f2e6572b4e472fa5ada5a93b7be"
       }
     },
     "V4A-Usuario": {
@@ -842,8 +842,8 @@
       "control": "Coordinar con V2A. Mostrar solo datos administrables del miembro vigente. Probar revocación al guardar.",
       "limite": "users.manage para editar el miembro. Verificar datos de persona según operación",
       "revisiones": {
-        "V4A-Usuario": "2e4230a6d3912a8bf045af3a69ca6dc4ccd3108d2e6161ff15771253c7087081",
-        "M-V4A-Usuario": "d541c78f4c958c03b0926df23f9008b05a05571a512e840d389e6f5233db583c"
+        "V4A-Usuario": "890d4d08e6a38041c8554b4f6cacc16e2e4aaf273f14350be79a270a4f9bd04f",
+        "M-V4A-Usuario": "2627f26ae6f4077d729d84373794bf29cc3de574a322fd33ccc76a640e09ffda"
       }
     },
     "V4A-Configuracion": {
@@ -852,8 +852,8 @@
       "control": "Mostrar origen de límites, valor efectivo y errores. Comparar con máximos de Plataforma sin exponer su administración.",
       "limite": "forms.read y forms.manage para cambiar",
       "revisiones": {
-        "V4A-Configuracion": "05f0cdd97760c33d21c165ade57e2bac8996fcd091fb475a3efbaff46fd2a5e9",
-        "M-V4A-Configuracion": "d869e897ec519c1d94ad882f93863ed83e6d89db5d6430103c54f049c1311d16"
+        "V4A-Configuracion": "e9c766aaa37e67376ba4b20de84b3edcac6d34d605fce987aaae547da5669134",
+        "M-V4A-Configuracion": "c3a9b4a27dae39cfa55ca2efabbffab085e99dfbebd6a695af2b55b879d4a587"
       }
     }
   }
