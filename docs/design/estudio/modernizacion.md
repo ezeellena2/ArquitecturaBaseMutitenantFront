@@ -4,7 +4,13 @@
 
 [V3G](V1E-Sistema/pruebas.md#consolidación-v3g) ajusta la pareja de Suscribirme, seis acciones móviles y cuatro capítulos de V1E. Dos recorridos de 15 pasos reutilizan las fuentes. El [inventario de V4](inventario-v4.md) distribuye los 272 tableros de partida por acceso y tarea. Las etiquetas históricas de página agrupan fuentes y no determinan permisos.
 
+## V5 · Inventario definitivo
+
+[Acceso, cuenta y sitio público](inventario-v5.md) distribuye 44 originales en 37 unidades de revisión. V5A se presenta con 19 parejas y 172 situaciones por tamaño. La aprobación de V4F no incluye estas propuestas.
+
 ## Consolidación V4F
+
+**Aprobada el 18/12/2026** en escritorio y teléfono para Genérico, Nexobyte, Tower Travel y Del Sud.
 
 [Acciones compactas, estados y seguimiento](V1E-Sistema/pruebas.md#consolidación-v4f) mantiene 405 parejas y agrega 14 recorridos. Ver [cobertura actual](revision-transversal.md#cobertura-del-inventario) antes de usar las cifras históricas de partida.
 

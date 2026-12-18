@@ -96,7 +96,7 @@ En MS comprobar las 20 opciones de cada selector en el mismo orden y con el mism
 
 ## Consolidación V4F
 
-**18/12/2026 · Estudio.** Abarca Genérico, Nexobyte, Tower Travel y Del Sud. Se conserva la aprobación de las 405 tareas de V0–V4E. El seguimiento por revisión se extiende a ambas vistas de las 405 parejas. Las pruebas de una maqueta no confirman la accesibilidad ni el funcionamiento del producto.
+**18/12/2026 · V4F aprobada en el Estudio.** Abarca Genérico, Nexobyte, Tower Travel y Del Sud. Se conserva la aprobación de las 405 tareas de V0–V4E. El seguimiento por revisión se extiende a ambas vistas de las 405 parejas. Las pruebas de una maqueta no confirman la accesibilidad ni el funcionamiento del producto.
 
 En Recorridos elegí V4F y el dispositivo. Las siete guías de cada tamaño agregan 848 pasos por dispositivo. Los 102 de acciones compactas reutilizan tareas y estados. Los otros 746 cubren las opciones que se abrían solo desde Estados.
 

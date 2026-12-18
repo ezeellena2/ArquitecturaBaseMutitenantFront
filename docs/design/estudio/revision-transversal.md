@@ -107,6 +107,8 @@ Se agregaron 328 pasos de MS y 1164 de V4 entre los dos dispositivos, además de
 
 ### Área táctil en celular · V4F
 
+**Aprobada el 18/12/2026** en ambas vistas y los cuatro diseños. La decisión incluye controles, separación a 320 px, recorridos y seguimiento. Se mantiene el alcance de 405 parejas.
+
 La revisión inicial detectó 73 tareas con controles compactos que perdían parte del área de toque. Se agregaron A16, Uso reservado, A19, Sin permiso de catálogo, y los estados sin permiso de B19 y C15. El ajuste abarca 77 tareas de diez familias. Las filas parcialmente visibles de V2A se comprobaron después de desplazar y quedan fuera del ajuste.
 
 En el Estudio se centró el área de toque de 44 px teniendo en cuenta el borde. En Registro de Plataforma, hasta 365 px de ancho del contenedor, la separación entre filas pasa de 3 a 8 px. A 390 px se conserva una sola fila para las tres opciones. La biblioteca incluye [método, casos y recorridos](V1E-Sistema/pruebas.md#consolidación-v4f).
@@ -159,7 +161,7 @@ Seguir la navegación del acceso, las rutas de cada módulo y los diálogos de c
 
 | Tanda | Tableros | Pares literales | Sin par por nombre | Revisión necesaria |
 | --- | ---: | ---: | ---: | --- |
-| V5 | 44 | 20 | 4 | Revisar Landing y Landing-Movil como posibles equivalentes, y Más y Campana personales como superficies propias del teléfono. |
+| V5 | 44 | 20 | 4 | [Inventario definitivo](inventario-v5.md). Landing y Landing-Movil son pareja funcional. Más y Campana personales se comparan con el menú y la campana de escritorio. V5A en revisión. |
 | V6 | 95 | 44 | 7 | Cotejar las dos conversaciones de Base2 con sus bandejas. Determinar el anfitrión de Legales, Difusiones y Filas. Mantener sujeto a K0 el alcance SQL. |
 
 Para esta cuenta se busca el prefijo M- en la misma tanda. Un ID sin par literal puede ser una variante, una integración o un paso dentro de otra tarea. Las 92 parejas de [IA](IA-Empresas/README.md) siguen en evaluación aparte. No reemplazan V2G ni anticipan aprobación de V6.

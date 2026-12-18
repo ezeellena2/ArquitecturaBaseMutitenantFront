@@ -1,0 +1,98 @@
+# V5 · Inventario definitivo de acceso, cuenta y sitio público
+
+**18/12/2026 · Diseño.** V4F aprobada en Genérico, Nexobyte, Tower Travel y Del Sud para escritorio y celular. Se mantienen las [405 tareas](revision-transversal.md) hasta V4E, las 77 revisiones de superficies, los 14 recorridos adicionales y los controles de [V1E](V1E-Sistema/pruebas.md#consolidación-v4f). V5 tiene inventario cerrado. V5A queda a revisión de producto, fuera del catálogo aprobado. B, C, D y el cruce final esperan diseño o revisión.
+
+## Cómo contar
+
+Los [44 originales](modernizacion.md) se reparten una sola vez. Hay 20 pares literales y uno funcional entre Landing y Landing-Movil. Ambos ofrecen portada, registro e ingreso con o sin empresas. Los dos originales móviles restantes se revisan con su anfitrión en escritorio. No requieren una página de escritorio independiente. En A se separan pasos que antes compartían selector. Cada fila de B a D es una unidad de revisión y conserva todos los estados del original.
+
+| Tanda | Escritorio de origen | Celular de origen | Unidades de revisión | Salida |
+| --- | ---: | ---: | ---: | --- |
+| A · Ingreso, registro, recuperación | 5 | 5 | 19 | 19 parejas propuestas, 172 situaciones por tamaño |
+| B · Invitación, consentimiento y enlaces | 5 | 5 | 5 | 5 parejas |
+| C · Perfil y cuenta | 7 | 9 | 9 | 7 parejas y 2 cotejos con menú y campana de escritorio |
+| D · Público | 4 | 4 | 4 | 4 parejas, incluida la portada |
+| E · Revisión transversal | 0 | 0 | 0 | Reutilizar A–D sin sumar superficies |
+| **Total** | **21** | **23** | **37** | **35 parejas y 2 cotejos** |
+
+## V5A
+
+| ID | Tarea y contexto | Escritorio | Celular | Tratamiento | Control de aceptación |
+| --- | --- | --- | --- | --- | --- |
+| A01–A08 | Ingreso y operador · Anónimo o desafío de Plataforma | [Ingreso](../lienzo/Ingreso.dc.html) | [M-Ingreso](../lienzo/M-Ingreso.dc.html) | Rediseñar | El operador usa la puerta común. Separar autenticador, respaldo, bloqueo, baja de membresía y borrado. |
+| A09 | Transición y salida · Acceso en transición | [Sesion](../lienzo/Sesion.dc.html) | [M-Sesion](../lienzo/M-Sesion.dc.html) | Ajustar | Inicio, error, cambio en ambos sentidos, cierre y cierre por borrado sin dejar información anterior. |
+| A10–A11 | Alta de persona · Visitante | [Registro](../lienzo/Registro.dc.html) | [M-Registro](../lienzo/M-Registro.dc.html) | Rediseñar | Términos, contacto ocupado, alta cerrada y verificación personal. |
+| A12–A15 | Alta de organización · Solicitante de empresa | [Registro-Empresa](../lienzo/Registro-Empresa.dc.html) | [M-Registro-Empresa](../lienzo/M-Registro-Empresa.dc.html) | Rediseñar | Alta separada. Comprobar dirección, empresa, cupo, aprobación pendiente e ingreso como Dueño. |
+| A16–A19 | Recuperación · Titular sin sesión | [Recuperar](../lienzo/Recuperar.dc.html) | [M-Recuperar](../lienzo/M-Recuperar.dc.html) | Rediseñar | Anterior, nuevo, verificación del nuevo y pedido recibido. Sin cambio automático. |
+
+### Recorrido de la propuesta
+
+Fuentes de trabajo V5A-A01 a V5A-A19 y sus equivalentes M-. Los recorridos v5a-escritorio y v5a-telefono se mantienen con la propuesta hasta su aprobación. Una situación agrupa una instantánea demostrativa, no una ruta adicional. Hay 56 opciones históricas principales en Ingreso, Sesion, Registro, Registro-Empresa y Recuperar. Los selectores de puerta, cuenta y canal aportan contexto. Las 172 escenas no representan el producto cartesiano de los selectores.
+
+| Paso | Entrada | Escenas | Objetivo y salida |
+| --- | --- | ---: | --- |
+| A01 · Ingreso personal | /login | 14 | Entrar con el método vinculado. Cambiá de acceso antes de pedir el código. |
+| A02 · Ingreso de empresa | /login/empresa | 10 | Usá el contacto de la invitación. Una misma cuenta puede tener dos accesos separados. |
+| A03 · Confirmar el ingreso | /login · /login/empresa | 13 | Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo. |
+| A04 · Volver de Google | /auth/callback | 5 | La vuelta del proveedor conserva el acceso de origen. Un correo sin vínculo no crea una cuenta por sí solo. |
+| A05 · Acceso restringido | /login · /login/empresa | 10 | Revisá las salidas de cada situación. Entrar como persona nunca reactiva la pertenencia a una organización. |
+| A06 · Segundo factor | /login | 8 | Solo el operador identificado llega a este paso. Puede alternar entre autenticador y respaldo de un solo uso. |
+| A07 · Vincular autenticador | /login | 5 | Primer ingreso del operador. Revisá la alternativa manual en un único celular y la validación antes de activar. |
+| A08 · Guardar códigos | /login | 6 | La confirmación explícita habilita continuar. En esta muestra los códigos están ocultos y no se descargan ni copian. |
+| A09 · Transiciones de sesión | Transición de acceso | 6 | Durante el cambio no quedan datos del acceso anterior. La salida por borrado es distinta del cierre voluntario. |
+| A10 · Crear cuenta personal | /registro | 12 | Aceptá los documentos vigentes antes de usar Google o solicitar un código. Si el contacto ya existe, volvé a ingresar. |
+| A11 · Verificar la cuenta | /registro | 11 | Confirmar el canal crea el acceso personal. No se pide la primera empresa ni se conceden permisos de gestión. |
+| A12 · Registrar empresa | /registro/empresa | 10 | Separá registro de empresa de ingreso por invitación. Confirmá los términos también con Google. |
+| A13 · Verificar el contacto | /registro/empresa | 11 | Probar el contacto permite continuar con la organización. Todavía no se creó una empresa. |
+| A14 · Organización y empresa | /registro/empresa | 11 | Diferenciá nombre, dirección pública y primera empresa. Revisá el CUIT cuando el tipo esté disponible y el error de carrera al crear. |
+| A15 · Resultado del alta | /registro/empresa | 6 | La aprobación manual no habilita el espacio. Comprobá el resultado sin correo y el límite del titular. |
+| A16 · Contacto anterior | /recuperar | 9 | Identificá el método anterior. Este paso no manda un código al contacto perdido. |
+| A17 · Contacto nuevo | /recuperar | 11 | Elegí un destino nuevo bajo tu control. Se puede cambiar de canal. Revisá repetido y ocupado por separado. |
+| A18 · Verificar el nuevo contacto | /recuperar | 12 | El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente. |
+| A19 · Pedido recibido | /recuperar | 2 | La recepción deja el caso en revisión por un operador. Todavía no cambió el método ni se inició sesión. |
+
+## V5B
+
+| ID | Tarea y contexto | Escritorio | Celular | Tratamiento | Control de aceptación |
+| --- | --- | --- | --- | --- | --- |
+| B01 | Aceptar invitación · Invitado | [Invitacion](../lienzo/Invitacion.dc.html) | [M-Invitacion](../lienzo/M-Invitacion.dc.html) | Rediseñar | /invitacion. Mostrar organización, empresa, destino y alcance. Probar cuenta equivocada, vencida, revocada, usada y retorno válido. |
+| B02 | Actualizar consentimiento · Acceso identificado | [Aceptar-Terminos](../lienzo/Aceptar-Terminos.dc.html) | [M-Aceptar-Terminos](../lienzo/M-Aceptar-Terminos.dc.html) | Ajustar | /aceptar-terminos. Distinguir cambio de uno o ambos textos, leer versión, aceptar y volver o salir. |
+| B03 | Abrir enlace de empresa · Persona | [Otro-Acceso](../lienzo/Otro-Acceso.dc.html) | [M-Otro-Acceso](../lienzo/M-Otro-Acceso.dc.html) | Ajustar | Probar una y varias organizaciones. Elegir solo entre las vigentes y revalidar el destino. |
+| B04 | Abrir enlace personal · Empresa | [Otro-Acceso-Persona](../lienzo/Otro-Acceso-Persona.dc.html) | [M-Otro-Acceso-Persona](../lienzo/M-Otro-Acceso-Persona.dc.html) | Ajustar | Ofrecer cambio explícito. No trasladar ficha, permisos ni conversación al otro perfil. |
+| B05 | Organización indisponible · Miembro | [Perfil-Suspendido](../lienzo/Perfil-Suspendido.dc.html) | [M-Perfil-Suspendido](../lienzo/M-Perfil-Suspendido.dc.html) | Ajustar | Distinguir suspendida, en espera y cerrada. Comparar A05 antes de entrar. Ofrecer solo salidas habilitadas. |
+
+## V5C
+
+| ID | Tarea y contexto | Escritorio | Celular | Tratamiento | Control de aceptación |
+| --- | --- | --- | --- | --- | --- |
+| C01 | Inicio · Persona | [Inicio-Personal](../lienzo/Inicio-Personal.dc.html) | [M-Inicio-Personal](../lienzo/M-Inicio-Personal.dc.html) | Ajustar | / en contexto personal. Saludo, accesos, avisos y retorno sin datos de empresa. |
+| C02 | Mi cuenta · Titular | [Cuenta](../lienzo/Cuenta.dc.html) | [M-Cuenta](../lienzo/M-Cuenta.dc.html) | Rediseñar | /cuenta. Datos, región, idioma, cambios sin guardar, avisos, exportación, descarga vencida y baja. Distinguir método personal del laboral. |
+| C03 | Agregar método · Titular | [Cuenta-Agregar](../lienzo/Cuenta-Agregar.dc.html) | [M-Cuenta-Agregar](../lienzo/M-Cuenta-Agregar.dc.html) | Ajustar | Alta desde la cuenta. Canal habilitado, país admitido, validación y método ya en uso. Volver sin incorporar. |
+| C04 | Verificar método · Titular | [Cuenta-Verificar](../lienzo/Cuenta-Verificar.dc.html) | [M-Cuenta-Verificar](../lienzo/M-Cuenta-Verificar.dc.html) | Ajustar | Reenvío, intentos, vencido y regreso al método. Compartir presentación del código con A03 sin reutilizar su comprobación. |
+| C05 | Gestionar vínculo · Titular | [Cuenta-Metodo](../lienzo/Cuenta-Metodo.dc.html) | [M-Cuenta-Metodo](../lienzo/M-Cuenta-Metodo.dc.html) | Rediseñar | Cambiar principal, vincular Google y verificar efecto de desvincular, último método, método de trabajo y conflicto entre sesiones. |
+| C06 | Pedir borrado · Titular | [Cuenta-Baja](../lienzo/Cuenta-Baja.dc.html) | [M-Cuenta-Baja](../lienzo/M-Cuenta-Baja.dc.html) | Rediseñar | Comprobar único Dueño, exigir motivo y explicar impacto y fecha antes de confirmar. Cierre A09 y cancelación explícita en A05. |
+| C07 | Asistente · Persona habilitada | [Asistente-Personal](../lienzo/Asistente-Personal.dc.html) | [M-Asistente-Personal](../lienzo/M-Asistente-Personal.dc.html) | Ajustar | Sesión, mensajes y adjuntos solo personales. Incluir historial, renombre, eliminación y mensajes con empresas. Probar ausencia de módulo, falta de acceso, límite, interrupción y salida al cambiar de perfil. |
+| C08 | Más · Persona | Anfitrión C01 | [M-Mas-Personal](../lienzo/M-Mas-Personal.dc.html) | Ajustar | /mas en celular. En escritorio revisar el menú de cuenta de Inicio personal. Cambiar perfil, consultar cuenta y salir sin duplicar navegación. |
+| C09 | Avisos · Persona | Anfitrión C01 | [M-Campana-Personal](../lienzo/M-Campana-Personal.dc.html) | Ajustar | En escritorio revisar la campana del inicio. Estado vacío y aviso del método personal. Conectar con N1 sin mezclar buzones. |
+
+## V5D
+
+| ID | Tarea y contexto | Escritorio | Celular | Tratamiento | Control de aceptación |
+| --- | --- | --- | --- | --- | --- |
+| D01 | Portada · Visitante | [Landing](../lienzo/Landing.dc.html) | [Landing-Movil](../lienzo/Landing-Movil.dc.html) | Rediseñar | / en dominio principal. Comparar con y sin empresas. Navegar a directorio, ingreso, registro o legales. |
+| D02 | Buscar empresas · Visitante | [Directorio](../lienzo/Directorio.dc.html) | [M-Directorio](../lienzo/M-Directorio.dc.html) | Ajustar | /empresas. Con empresas, sin coincidencias, sin empresas y error de consulta. Abrir únicamente sitios publicados. |
+| D03 | Sitio de organización · Visitante | [Pagina-Publica](../lienzo/Pagina-Publica.dc.html) | [M-Pagina-Publica](../lienzo/M-Pagina-Publica.dc.html) | Rediseñar | Subdominio publicado con y sin sesión, ausente o no disponible. Mantener identidad pública separada de la marca del panel. Host desconocido sin ingreso privado. |
+| D04 | Consultar documentos · Público | [Legal](../lienzo/Legal.dc.html) | [M-Legal](../lienzo/M-Legal.dc.html) | Ajustar | /terminos y /privacidad. Volver al origen, conservar el documento y su versión. Leer no acepta. |
+
+## V5E · Pruebas de cruce
+
+1. **Dominio y regreso.** D01 → D02 → D03 → regreso. Abrir también un host desconocido y un vínculo vencido. No trasladar el subdominio ni la identidad del sitio a la autorización privada. D04 desde alta y renovación vuelve al mismo contexto sin marcar aceptación.
+2. **Invitación y acceso.** B01 → A02 → A03 o A04 → B02 si corresponde → A09. Repetir con destinatario diferente, operador exclusivo, membresía revocada y organización suspendida. B03 y B04 exigen el cambio antes de mostrar datos protegidos. El fallo debe dejar una salida segura.
+3. **Canales.** Probar Google habilitado y ausente, correo solo y WhatsApp disponible, retirado o limitado. Correo y número son métodos de una cuenta. La puerta elegida no se deduce del método. Probar código anterior tras reenvío, vencimiento, límite de red, recarga, doble toque y vuelta atrás en A03, A11, A13, A18 y C04. El destino y la finalidad de la prueba no son intercambiables.
+4. **Recuperación y borrado.** A16 → A17 → A18 → A19 en correo a correo, correo a WhatsApp, WhatsApp a correo y número a número. Cambiar el destino descarta la verificación anterior. Ante error de presentación, reintentar el mismo pedido con la prueba vigente. El operador revisa por el circuito existente. Separar este pedido de A06–A08 y de C06 → A09 → A05.
+5. **Aislamiento y extensiones.** C09 → C02 → C03 → C04. Abrir otra sesión, desvincular y volver. Probar C07 → C08 → B03 sin transferir conversación, búsqueda, propuesta, aviso o archivo entre accesos. Sin permisos implícitos para Asistente, automatizaciones ni MCP. Un aviso no autoriza el recurso.
+6. **Marca y accesibilidad.** Para cada decisión registrar fuente, estado, acceso, marca, tamaño, diferencia, salida y responsable. Comparar 1440 × 900 y 390 × 844. Redistribuir a 768 y 320. Comprobar foco, último control y errores con teclado, zoom, lector y textos largos. En producto verificar ES/EN, teclado virtual, autocompletado, pegado de códigos, reloj, cancelación y regreso real del proveedor.
+
+### Límites de la propuesta
+
+Aprobación pendiente de quien define producto. Los contactos, valores fiscales, tiempos y límites son ilustrativos. Diseño valida jerarquía, textos y continuidad. Implementación debe cotejar las rutas en src/app/routes.tsx, el acceso en src/tenancy/access.ts, el marco AuthLayout y las páginas de src/areas/public/auth/pages con la ficha de Identidad del back. No se cambian API, métodos de ingreso, permisos, política de aceptación ni mensajes de proveedores. A09 ilustra el cambio de sesión. B resuelve quién puede iniciarlo. A05 ilustra la respuesta al ingresar. B05 cubre la pérdida de disponibilidad ya dentro del perfil.

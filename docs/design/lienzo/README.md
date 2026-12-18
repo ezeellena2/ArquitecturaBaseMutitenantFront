@@ -809,7 +809,9 @@ Se publica desde Claude Code, con la herramienta Artifact y la `url` de arriba:
 
 **V3F · Aprobada el 17/12/2026.** [Soporte S1–S7](../estudio/V3F-Soporte/README.md) reúne 18 parejas y 279 situaciones por dispositivo. Abrí V3F-Pedidos o M-V3F-Pedidos. En Recorridos elegí V3F · Soporte y Notificaciones para los 39 cruces, o [Modernización · Cruces V0 a V3](../estudio/revision-transversal.md) para comparar doce circuitos en 66 pasos por tamaño. Los tableros SO permiten comparar el corte anterior.
 
-**V4F · Consolidación del 18/12/2026.** [Acciones compactas, estados y seguimiento](../estudio/V1E-Sistema/pruebas.md#consolidación-v4f) completa las referencias por revisión de las 405 parejas. Abrí M-V2D-Registro a 320 px y compará con 390 px. En Recorridos elegí V4F para consultar los controles o los estados complementarios.
+**V5 · Inventario definitivo.** [44 originales y sus tareas](../estudio/inventario-v5.md). V5A es una propuesta separada del catálogo aprobado.
+
+**V4F · Aprobada el 18/12/2026.** [Acciones compactas, estados y seguimiento](../estudio/V1E-Sistema/pruebas.md#consolidación-v4f) completa las referencias por revisión de las 405 parejas. Abrí M-V2D-Registro a 320 px y compará con 390 px. En Recorridos elegí V4F para consultar los controles o los estados complementarios.
 
 **V4E · Aprobada el 18/12/2026.** [Administración de Plataforma](../estudio/V4E-Plataforma/README.md) reúne diez parejas y dos recorridos de 156 pasos. Abrí V4E-Maximos o M-V4E-Maximos. E01 y E03–E09 incorporan vistas móviles. La gestión de la biblioteca requiere motivo e identidad al guardar desde ambos dispositivos.
 
