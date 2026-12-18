@@ -811,7 +811,9 @@ Se publica desde Claude Code, con la herramienta Artifact y la `url` de arriba:
 
 **[V6A aprobada el 18/12/2026](../estudio/V6A-Base/README.md).** En Recorridos elegí V6A y el dispositivo. Pasos 1–134 para las 20 tareas y 135–147 para la comparación de listas.
 
-**[V6B aprobada el 18/12/2026](../estudio/V6B-Bases/README.md).** Recorridos → V6B, 240 pasos por dispositivo. B01–B03 conexiones, B04–B08 administración y B09–B12 alcance, identidad, lectura y asistencia. [V6C en revisión](../estudio/inventario-v6.md#v6c) mantiene las referencias de MCP separadas de la propuesta.
+**[V6B aprobada el 18/12/2026](../estudio/V6B-Bases/README.md).** Recorridos → V6B, 240 pasos por dispositivo. B01–B03 conexiones, B04–B08 administración y B09–B12 alcance, identidad, lectura y asistencia.
+
+**[V6C aprobada el 18/12/2026](../estudio/V6C-MCP/README.md).** Recorridos → V6C, 280 pasos por dispositivo. C01 vigencias, C02–C07 Integraciones, C08–C10 conexiones externas y C11–C14 asistencia, avisos y permisos. [V6D en revisión](../estudio/inventario-v6.md#v6d) conserva las fuentes T22R. [Revisión transversal de V6](../estudio/revision-v6.md).
 
 **V5 · Inventario definitivo.** [44 originales y sus tareas](../estudio/inventario-v5.md). [V5A aprobada el 18/12/2026](../estudio/V5A-Ingreso/README.md). Abrí V5A-A01 o M-V5A-A01 para revisar las 19 parejas y los 172 pasos de cada recorrido. [V5B aprobada el 18/12/2026](../estudio/V5B-Accesos/README.md). Abrí V5B-B01 o M-V5B-B01 para revisar las cinco parejas de invitaciones, términos y cambio de perfil. Cada recorrido tiene 60 pasos. [V5C aprobada el 18/12/2026](../estudio/V5C-Personal/README.md). Abrí V5C-C01 o M-V5C-C01 para revisar las nueve tareas de perfil y cuenta personal. Los 168 pasos por dispositivo incluyen Más y Avisos sobre Inicio en escritorio. [V5D aprobada el 18/12/2026](../estudio/V5D-Publico/README.md). Abrí V5D-D01 o M-V5D-D01 para los 64 pasos por dispositivo de portada, directorio, sitio y legales.
 

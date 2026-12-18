@@ -1,0 +1,462 @@
+{
+  "v": 3,
+  "title": "V6C · Vigencias e integraciones MCP · Aprobada",
+  "launch": {
+    "view": "canvas",
+    "page": "a1"
+  },
+  "pages": [
+    {
+      "id": "a1",
+      "name": "Vigencias y conservación"
+    },
+    {
+      "id": "a2",
+      "name": "Integraciones"
+    },
+    {
+      "id": "a3",
+      "name": "Nueva integración"
+    },
+    {
+      "id": "a4",
+      "name": "Entrega del secreto"
+    },
+    {
+      "id": "a5",
+      "name": "Rotar el secreto"
+    },
+    {
+      "id": "a6",
+      "name": "Dar de baja"
+    },
+    {
+      "id": "a7",
+      "name": "Detalle y comentarios"
+    },
+    {
+      "id": "a8",
+      "name": "Conexiones MCP"
+    },
+    {
+      "id": "a9",
+      "name": "Destino y alcance"
+    },
+    {
+      "id": "a10",
+      "name": "Prueba y herramientas"
+    },
+    {
+      "id": "a11",
+      "name": "Asistencia a organizaciones"
+    },
+    {
+      "id": "a12",
+      "name": "Avisos de vencimiento"
+    },
+    {
+      "id": "a13",
+      "name": "Permisos del rol"
+    },
+    {
+      "id": "a14",
+      "name": "Cuenta de Plataforma"
+    }
+  ],
+  "boards": {
+    "V6C-C01.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C01 · Vigencias y conservación · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6C-C02.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C02 · Integraciones · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6C-C03.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C03 · Nueva integración · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6C-C04.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C04 · Entrega del secreto · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6C-C05.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C05 · Rotar el secreto · Escritorio",
+      "page": "a5",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6C-C06.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C06 · Dar de baja · Escritorio",
+      "page": "a6",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6C-C07.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C07 · Detalle y comentarios · Escritorio",
+      "page": "a7",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6C-C08.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C08 · Conexiones MCP · Escritorio",
+      "page": "a8",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6C-C09.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C09 · Destino y alcance · Escritorio",
+      "page": "a9",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6C-C10.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C10 · Prueba y herramientas · Escritorio",
+      "page": "a10",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6C-C11.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C11 · Asistencia a organizaciones · Escritorio",
+      "page": "a11",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6C-C12.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C12 · Avisos de vencimiento · Escritorio",
+      "page": "a12",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6C-C13.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C13 · Permisos del rol · Escritorio",
+      "page": "a13",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "V6C-C14.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "C14 · Cuenta de Plataforma · Escritorio",
+      "page": "a14",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "M-V6C-C01.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C01 · Vigencias y conservación · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6C-C02.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C02 · Integraciones · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6C-C03.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C03 · Nueva integración · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6C-C04.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C04 · Entrega del secreto · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6C-C05.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C05 · Rotar el secreto · Celular",
+      "page": "a5",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6C-C06.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C06 · Dar de baja · Celular",
+      "page": "a6",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6C-C07.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C07 · Detalle y comentarios · Celular",
+      "page": "a7",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6C-C08.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C08 · Conexiones MCP · Celular",
+      "page": "a8",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6C-C09.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C09 · Destino y alcance · Celular",
+      "page": "a9",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6C-C10.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C10 · Prueba y herramientas · Celular",
+      "page": "a10",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6C-C11.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C11 · Asistencia a organizaciones · Celular",
+      "page": "a11",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6C-C12.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C12 · Avisos de vencimiento · Celular",
+      "page": "a12",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6C-C13.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C13 · Permisos del rol · Celular",
+      "page": "a13",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    },
+    "M-V6C-C14.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "C14 · Cuenta de Plataforma · Celular",
+      "page": "a14",
+      "is_interactive": true,
+      "x": 1520,
+      "y": 0
+    }
+  },
+  "controles": {
+    "V6C-C01": {
+      "spec": "Vigencias e integraciones MCP · V6C · C01",
+      "ruta": "Plataforma › Configuración",
+      "control": "Separá vigencia de mensajes, retención de comentarios y caducidad del acceso. Revisá motivo, identidad y conflicto.",
+      "limite": "Plataforma · Permisos individuales",
+      "revisiones": {
+        "V6C-C01": "4541bde6467df4bba88e956584b3aaa685e91cb02aa114cefe5c0ba5b28d9a77",
+        "M-V6C-C01": "579c8b8b249fec5d58a3a41b8c8595bc4ee401d58bcc0a98197b8456498f4c66"
+      }
+    },
+    "V6C-C02": {
+      "spec": "Vigencias e integraciones MCP · V6C · C02",
+      "ruta": "/org/configuracion/integraciones",
+      "control": "Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
+      "limite": "Organización · Integraciones",
+      "revisiones": {
+        "V6C-C02": "1d97e4f21af6b48a9c3cb5ed1b1c0aa2966e502a93d4bab6a715524b80d271d7",
+        "M-V6C-C02": "34638de8dcc1c81726f555919a4330a2e98181796282431de9702c6cfa8a9397"
+      }
+    },
+    "V6C-C03": {
+      "spec": "Vigencias e integraciones MCP · V6C · C03",
+      "ruta": "/org/configuracion/integraciones/nueva",
+      "control": "Revisá para qué se usa, plazo, roles delegables y empresa. La credencial nunca recibe Dueño ni gestión de integraciones.",
+      "limite": "Organización · Integraciones",
+      "revisiones": {
+        "V6C-C03": "5e55376c41bcba3256c6b9c69400851e5baa9059f93efc18463d7ada98628595",
+        "M-V6C-C03": "51aac661045faca001dcab76229572b5ab1e6e210fc5321392c0ddb74eb6b380"
+      }
+    },
+    "V6C-C04": {
+      "spec": "Vigencias e integraciones MCP · V6C · C04",
+      "ruta": "/org/configuracion/integraciones",
+      "control": "Comprobá la entrega única y el destino /mcp. No copies ni ingreses una clave real en el ejemplo.",
+      "limite": "Organización · Integraciones",
+      "revisiones": {
+        "V6C-C04": "8eaf6c0120e64270f6d6753bf6bbf6065c5a72c52ab71f9cd6800099259d7500",
+        "M-V6C-C04": "a88c62cab6247660202fec2bafb9e541c17feba74a4a907f508b59780f5e6da6"
+      }
+    },
+    "V6C-C05": {
+      "spec": "Vigencias e integraciones MCP · V6C · C05",
+      "ruta": "/org/configuracion/integraciones",
+      "control": "Controlá el vencimiento elegido y el corte inmediato del secreto previo. Si hay conflicto, volvé a leer el estado.",
+      "limite": "Organización · Integraciones",
+      "revisiones": {
+        "V6C-C05": "77acca2778d413110c9322675ba7ee36f98a3a7f9f35a97d206c9c00e111341f",
+        "M-V6C-C05": "d046235d9eb813285bb2b204c4f138bc0ae989b32428c95f3badc914427677e8"
+      }
+    },
+    "V6C-C06": {
+      "spec": "Vigencias e integraciones MCP · V6C · C06",
+      "ruta": "/org/configuracion/integraciones",
+      "control": "Verificá el nombre y las consecuencias antes de confirmar. El cierre conserva los comentarios según la retención.",
+      "limite": "Organización · Integraciones",
+      "revisiones": {
+        "V6C-C06": "5ea84f0721d3841a83fad50cd0fb49966e100628460fc96049297bef9219d6a2",
+        "M-V6C-C06": "d7c738b94c1c3b3ecdfc815568f6a1404037d2af126df955103bbd3759e3e394"
+      }
+    },
+    "V6C-C07": {
+      "spec": "Vigencias e integraciones MCP · V6C · C07",
+      "ruta": "/org/configuracion/integraciones/:id",
+      "control": "Separá contenido de terceros, roles y cambios humanos. Compará edición concurrente con acceso retirado y baja.",
+      "limite": "Organización · Integraciones",
+      "revisiones": {
+        "V6C-C07": "baf3bc0c5ab56e2d422ed08b53f043026513fe7023e751f81d0ab8432b9bb3a2",
+        "M-V6C-C07": "6e7a75e548cd43fd5ed1df2d72b75ab6524fb542c89307533eb7d1779b8227db"
+      }
+    },
+    "V6C-C08": {
+      "spec": "Vigencias e integraciones MCP · V6C · C08",
+      "ruta": "Configuración › Conexiones MCP",
+      "control": "El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "limite": "Organización · MCP externo",
+      "revisiones": {
+        "V6C-C08": "7505e4af1a17e211baf1f8bcb4aa069ae5fb36fc4ef1c82b0c77282bbb3879d3",
+        "M-V6C-C08": "72e8b777bef16a7f69822b12492135f8b2904de24710c232be883a2b0fda6b4e"
+      }
+    },
+    "V6C-C09": {
+      "spec": "Vigencias e integraciones MCP · V6C · C09",
+      "ruta": "Configuración › Conexiones MCP › Destino",
+      "control": "Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "limite": "Organización · MCP externo",
+      "revisiones": {
+        "V6C-C09": "ba10e989e2430f781930edc6b23a7a3734c356bdd20248a488efc71b50e696aa",
+        "M-V6C-C09": "97fa02c26e300c90f3d9683badca7e25c2cf18c021990054a63b68b261a4517f"
+      }
+    },
+    "V6C-C10": {
+      "spec": "Vigencias e integraciones MCP · V6C · C10",
+      "ruta": "Configuración › Conexiones MCP › Prueba",
+      "control": "Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "limite": "Organización · MCP externo",
+      "revisiones": {
+        "V6C-C10": "efa603d5831db7881e4c799a34706039f8038acb4eaeaafc6b4a0322ef60163b",
+        "M-V6C-C10": "ce4529d0596d9210ab2c19a04494dc01d966160c20e082ed80a73a7a21565216"
+      }
+    },
+    "V6C-C11": {
+      "spec": "Vigencias e integraciones MCP · V6C · C11",
+      "ruta": "Organizaciones › Grupo Delta",
+      "control": "Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "limite": "Plataforma · Permisos individuales",
+      "revisiones": {
+        "V6C-C11": "b788fbebd255df3753d4c12bfd80952999ec14a36094557e2cec44fa037396ef",
+        "M-V6C-C11": "c17eb90693db071c41850c464113b46e3c069ff6137e640b96fccd33fefd8862"
+      }
+    },
+    "V6C-C12": {
+      "spec": "Vigencias e integraciones MCP · V6C · C12",
+      "ruta": "Inicio › Campana",
+      "control": "Leer el aviso y resolver la rotación son acciones independientes. Revalidá el acceso al abrir el destino.",
+      "limite": "Organización · Avisos",
+      "revisiones": {
+        "V6C-C12": "42109399a754a0809c988f61f14a9a28af4715f7f129dc4a6432dc79c0961dc1",
+        "M-V6C-C12": "504df19f89e9a7f3dd09f7fe213d87c91f4e4a4c84acf54f64a8ee8f570b4a07"
+      }
+    },
+    "V6C-C13": {
+      "spec": "Vigencias e integraciones MCP · V6C · C13",
+      "ruta": "/org/roles/:id",
+      "control": "Separá gestión entrante, conexión de servicios externos y uso efectivo por empresa. No delegues la gestión a una credencial.",
+      "limite": "Organización · Roles",
+      "revisiones": {
+        "V6C-C13": "fd5886c553df406a6b1206dbbc585066d82f05ab8f340a8a328ea94938242ea3",
+        "M-V6C-C13": "ff980d25f35d49abb83614185b4291cc69c591d4a30e0a8746f7d8a92e53e33a"
+      }
+    },
+    "V6C-C14": {
+      "spec": "Vigencias e integraciones MCP · V6C · C14",
+      "ruta": "Plataforma › Cuentas",
+      "control": "Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "limite": "Plataforma · Permisos individuales",
+      "revisiones": {
+        "V6C-C14": "e5a6c61ac99170b842a96c676a40983ac5b695cb221d6eadf12a0c5e873523db",
+        "M-V6C-C14": "4f6dd90f7dc7b8692be90a0f61af62713a6b6b44c49297f1dbabe581d75cd7b8"
+      }
+    }
+  }
+}

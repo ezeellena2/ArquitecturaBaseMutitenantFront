@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C02 · Integraciones · Celular</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head><body>
+<x-dc><helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet><div id="base6" data-view="{{vista}}" data-page="2"></div></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Con integraciones","Sin integraciones","Acciones de una activa","Acciones de una vencida","Vence pronto","Vencida","De baja","Configuración","Sin resultados","Cargando","Error recuperable","Sin permiso","Módulo apagado","Última página","Solo activas","Solo vencidas","Solo de baja","Acceso revocado","Límite de solicitudes"],"default":"Con integraciones","section":"Escena"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals(){return {vista:this.props.estado ?? "Con integraciones"}}}
+</script>
+<script src="./escenas.js"></script></body></html>

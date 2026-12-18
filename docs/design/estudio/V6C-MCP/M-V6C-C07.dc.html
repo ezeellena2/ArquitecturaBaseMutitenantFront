@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C07 · Detalle y comentarios · Celular</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head><body>
+<x-dc><helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet><div id="base6" data-view="{{vista}}" data-page="7"></div></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Con comentarios","Sin comentarios","Acciones","Conflicto","Dada de baja","Editar datos","Cambios guardados","Comentario recibido","Comentarios anteriores","Cargando","Error recuperable","Acceso revocado","Contenido no confiable","Campos obligatorios","Roles de empresa","Vencida","Vencida con acciones","Vencida sin comentarios"],"default":"Con comentarios","section":"Escena"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals(){return {vista:this.props.estado ?? "Con comentarios"}}}
+</script>
+<script src="./escenas.js"></script></body></html>

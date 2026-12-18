@@ -1,6 +1,6 @@
 # V6 · Inventario definitivo por tarea y acceso
 
-**18/12/2026 · Alcance de diseño.** V5 cerrada con H01–H09 incorporados. V6A y V6B aprobadas e incorporadas. El acumulado llega a 475 parejas visuales, incluidas las comparaciones. V6C en revisión y V6D pendiente. Ninguna de estas clasificaciones autoriza implementar, conectar proveedores, acreditar un permiso ni habilitar una herramienta.
+**18/12/2026 · Alcance de diseño.** V5 cerrada con H01–H09 incorporados. V6A, V6B y V6C aprobadas e incorporadas. El acumulado llega a 489 parejas visuales, incluida A21. V6D en revisión. [Dictamen y 30 circuitos transversales](revision-v6.md). Ninguna de estas clasificaciones autoriza implementar, conectar proveedores, acreditar un permiso ni habilitar una herramienta.
 
 [Inventario de partida](modernizacion.md) · [Cierre de V5](revision-v5.md) · [Sistema visual](V1E-Sistema/guia.md) · [Cambios de T22R](T22R-Modalidad/README.md)
 
@@ -138,7 +138,7 @@ La decisión 322 prevalece sobre los antecedentes BX. El constructor sustituye l
 | C13 | Editar un rol | [Rol-MCP](../lienzo/Rol-MCP.dc.html) | [M-Rol-MCP](../lienzo/M-Rol-MCP.dc.html) | Revalidar lo delegable y el acceso efectivo por organización. |
 | C14 | Cuenta en la plataforma · Vigencias e integraciones MCP | [Cuenta-Plat-MCP](../lienzo/Cuenta-Plat-MCP.dc.html) | [M-Cuenta-Plat-MCP](../lienzo/M-Cuenta-Plat-MCP.dc.html) | Permisos individuales del operador, separados de los roles de la organización. |
 
-**V6C · Revisión visual del 18/12/2026.** 14 tareas, 28 lienzos propuestos y 280 situaciones por dispositivo en Genérico, Nexobyte, Tower Travel y Del Sud. Se conservan los originales de canvas-mcp.json. Esta tanda se revisa fuera del catálogo aprobado. La cobertura de estados abarca 1440 × 900, 390 × 844, 768 × 1024 y 320 × 640. Las capturas de referencia representan la variante histórica más cercana. Los ejemplos ocultan incluso los secretos ficticios.
+**[V6C aprobada e incorporada el 18/12/2026](V6C-MCP/README.md).** 14 tareas, 28 lienzos y 280 situaciones por dispositivo en Genérico, Nexobyte, Tower Travel y Del Sud. Se conservan los originales de canvas-mcp.json. [Escritorio](../recorridos/v6c-escritorio.json) · [Celular](../recorridos/v6c-telefono.json). La cobertura de estados abarca 1440 × 900, 390 × 844, 768 × 1024 y 320 × 640. Las capturas de referencia representan la variante histórica más cercana. Los ejemplos ocultan incluso los secretos ficticios.
 
 ### Qué representa cada dirección
 
@@ -186,6 +186,40 @@ Los ejemplos son navegables y reiniciables. El selector permite comparar respues
 | D01 | Clave y modelo | [T22R-Proveedor](T22R-Modalidad/T22R-Proveedor.dc.html) | [M-T22R-Proveedor](T22R-Modalidad/M-T22R-Proveedor.dc.html) | Decisión 318. Diferenciar clave de Plataforma y propia, costo y modelo permitido. Sin claves reales. |
 | D02 | Oferta de modelos | [T22R-Modelos](T22R-Modalidad/T22R-Modelos.dc.html) | [M-T22R-Modelos](T22R-Modalidad/M-T22R-Modelos.dc.html) | Decisión 318. Capacidades, oferta disponible, modelo retirado y alternativas. Comparar con el catálogo de V2G. |
 
+**V6D en revisión visual · 18/12/2026.** Dos tareas de escritorio y celular, con 114 situaciones por tamaño en Genérico, Nexobyte, Tower Travel y Del Sud. La decisión 318 y las referencias T22R orientan la propuesta. El diseño anticipa partes de P2. Los pilotos, nombres comerciales, capacidades, regiones, plazos de ejemplo y valores en USD no constituyen una oferta real ni un resultado de pruebas de proveedores.
+
+### D01 · Proveedor y consumo · 59 situaciones
+
+| Pasos | Persona y tarea | Comprobación |
+| --- | --- | --- |
+| 1–11 | Organización, cuenta propia, oferta administrada y acceso personal | Identificá quién paga y qué proveedor recibe el texto. Contrastar el cambio de proveedor con pérdida de clave, cambio de región o resultado incierto. Personal solo usa Plataforma. |
+| 12–21 | Disponibilidad por función | Diferenciar espera, error, pérdida de acceso, conflicto y módulo ausente. La falta de documentos o WhatsApp no bloquea un chat compatible. Sin voz, conservar texto. |
+| 22–31 | Cambio y privacidad | Elegir proveedor, simular clave protegida, probar y revisar antes de guardar. Exigir política de clave propia y Dueño activo con correo verificado. Comparar modo estricto y conversacional con consentimiento y campos habilitados por destino. |
+| 32–40 | Uso de diciembre | Revisar canal, motivo, moneda, fuente y actualización. Solo consumo excluye edición, credenciales y actualización externa. Un saldo desconocido no equivale a cero. Al alcanzar el tope o quedar un intento incierto, mantener el trabajo manual. |
+| 41–50 | Retiro, esfuerzo y recuperación | No sustituir automáticamente destinos, credenciales o modelos. Descartar una respuesta si se retiró el acceso. Conciliar el intento anterior por referencia antes de reservar otro. |
+| 51–59 | Controles de salida | Comparar piloto, agregado de operadores, restricciones de contexto, transcripción y fuente. En prepago no mostrar saldo común como individual. |
+
+Ejemplo de diciembre en Grupo Delta. US$ 28 en Inicio, US$ 8 en WhatsApp y US$ 2 en documentos suman US$ 38 liquidados. Con US$ 4 reservados se ocupan US$ 42 de US$ 100. Un intento pendiente dentro de la reserva no se vuelve a sumar. Cuando se liquida, su costo sustituye la estimación. El crédito del proveedor se consulta por separado. El ejemplo de Personal o de operadores no cambia el titular del gasto de Grupo Delta.
+
+### D02 · Catálogo de modelos · 55 situaciones
+
+| Pasos | Decisión de Plataforma | Comprobación |
+| --- | --- | --- |
+| 60–72 | Catálogo, edición, prueba y oferta por finalidad | Buscar por nombre o proveedor. Comparar modelos disponibles y en evaluación. Distinguir la prueba técnica de la publicación. |
+| 73–83 | Alta, capacidades, esfuerzo, precios, límites y retiro | Validar identificador, finalidad y tarifa positiva. Revisar valores por millón de tokens, caché y tramos de contexto. Comparar retiro sin usos con modelo todavía requerido. |
+| 84–90 | Prueba y calificación por uso | Probar pregunta, repregunta, herramientas y errores. WhatsApp, documentos, autoría y carga conversacional se evalúan de forma independiente del chat. |
+| 91–100 | Oferta, predeterminado y privacidad | Verificar elegibilidad, dependencias y alternativas. El destino intermediado se restringe a rutas permitidas. La voz se evalúa aparte. |
+| 101–114 | Confirmación y vigencia | Confirmar identidad y motivo. Resolver intento incierto por la misma referencia. Retirar sin recalcular consumos históricos. Revisar permisos, cambio de región y tarifa anterior. |
+
+### Referencias y límites
+
+- **Organización.** V2G 13–20 y T22R-Proveedor. Contrastar OrganizationAssistantSettingsPage, AssistantSettingsEditor y ModelSelect. Configuración vigente bajo assistant.configure. La separación propuesta de Solo consumo requiere concretar la autorización en P2.
+- **Plataforma.** V2G 25–36 y T22R-Modelos. Contrastar PlatformAssistantSettingsPage, ModelCatalog, ModelEditorDialog y ModelTechnicalFields. Distinguir platform.assistant.configure de platform.assistant.read. La consulta restringida del catálogo es un ejemplo visual, sin asignación nueva de permisos.
+- **Proveedor.** Mantener Anthropic y voz de OpenAI a cargo de Plataforma. El orden previsto de ampliación empieza por chat OpenAI y luego Gemini. OpenRouter y otros adaptadores requieren destinos y combinaciones validados. No elegir rutas arbitrarias.
+- **Producto pendiente.** Verificar con autorización las credenciales, región y proveedor efectivos. Probar privacidad antes de formar mensajes, títulos y resúmenes, impedir sustituciones automáticas, reservar una vez por intento entre réplicas y conciliar fallos cobrados sin repetir llamadas. La maqueta no transfiere datos ni ejerce estos permisos.
+
 ## Revisión transversal de salida
+
+[Resultados, cruces y pruebas pendientes](revision-v6.md).
 
 Para cada tanda comprobar Genérico, Nexobyte, Tower Travel y Del Sud, escritorio y teléfono. Repetir a 768 y 320, con foco, texto largo, cierre y regreso al origen. Contrastar el módulo ausente, la revocación entre lista y detalle, la edición simultánea y el rechazo sin efectos repetidos. En B–D añadir cambio de empresa, credencial vencida y destino modificado. El Asistente y MCP conservan los permisos efectivos de quien actúa. No enviar claves, llamadas, datos de clientes ni pruebas reales desde los lienzos. Mantener separadas la decisión visual, la implementación y su prueba de producto.

@@ -1,0 +1,3368 @@
+{
+  "id": "v6c-escritorio",
+  "titulo": "V6C · Vigencias e integraciones MCP · Escritorio",
+  "orden": 934,
+  "resumen": "Diseño aprobado el 18/12/2026. 14 tareas y 280 situaciones. Datos de ejemplo, sin autenticación ni envíos.",
+  "pasos": [
+    {
+      "tablero": "V6C-C01",
+      "tweaks": {
+        "estado": "Sin cambios"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C01 · Sin cambios",
+      "texto": "Vigencias y conservación · Plataforma › Configuración",
+      "resultado": "Sin cambios · Separá vigencia de mensajes, retención de comentarios y caducidad del acceso. Revisá motivo, identidad y conflicto.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Configuración"
+    },
+    {
+      "tablero": "V6C-C01",
+      "tweaks": {
+        "estado": "Zona horaria"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C01 · Zona horaria",
+      "texto": "Vigencias y conservación · Plataforma › Configuración",
+      "resultado": "Zona horaria · Separá vigencia de mensajes, retención de comentarios y caducidad del acceso. Revisá motivo, identidad y conflicto.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Configuración"
+    },
+    {
+      "tablero": "V6C-C01",
+      "tweaks": {
+        "estado": "Mensajes y plantillas"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C01 · Mensajes y plantillas",
+      "texto": "Vigencias y conservación · Plataforma › Configuración",
+      "resultado": "Mensajes y plantillas · Separá vigencia de mensajes, retención de comentarios y caducidad del acceso. Revisá motivo, identidad y conflicto.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Configuración"
+    },
+    {
+      "tablero": "V6C-C01",
+      "tweaks": {
+        "estado": "Conservación de comentarios"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C01 · Conservación de comentarios",
+      "texto": "Vigencias y conservación · Plataforma › Configuración",
+      "resultado": "Conservación de comentarios · Separá vigencia de mensajes, retención de comentarios y caducidad del acceso. Revisá motivo, identidad y conflicto.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Configuración"
+    },
+    {
+      "tablero": "V6C-C01",
+      "tweaks": {
+        "estado": "Cambios pendientes"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C01 · Cambios pendientes",
+      "texto": "Vigencias y conservación · Plataforma › Configuración",
+      "resultado": "Cambios pendientes · Separá vigencia de mensajes, retención de comentarios y caducidad del acceso. Revisá motivo, identidad y conflicto.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Configuración"
+    },
+    {
+      "tablero": "V6C-C01",
+      "tweaks": {
+        "estado": "Plazo fuera de rango"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C01 · Plazo fuera de rango",
+      "texto": "Vigencias y conservación · Plataforma › Configuración",
+      "resultado": "Plazo fuera de rango · Separá vigencia de mensajes, retención de comentarios y caducidad del acceso. Revisá motivo, identidad y conflicto.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Configuración"
+    },
+    {
+      "tablero": "V6C-C01",
+      "tweaks": {
+        "estado": "Motivo"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C01 · Motivo",
+      "texto": "Vigencias y conservación · Plataforma › Configuración",
+      "resultado": "Motivo · Separá vigencia de mensajes, retención de comentarios y caducidad del acceso. Revisá motivo, identidad y conflicto.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Configuración"
+    },
+    {
+      "tablero": "V6C-C01",
+      "tweaks": {
+        "estado": "Confirmar identidad"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C01 · Confirmar identidad",
+      "texto": "Vigencias y conservación · Plataforma › Configuración",
+      "resultado": "Confirmar identidad · Separá vigencia de mensajes, retención de comentarios y caducidad del acceso. Revisá motivo, identidad y conflicto.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Configuración"
+    },
+    {
+      "tablero": "V6C-C01",
+      "tweaks": {
+        "estado": "Guardado"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C01 · Guardado",
+      "texto": "Vigencias y conservación · Plataforma › Configuración",
+      "resultado": "Guardado · Separá vigencia de mensajes, retención de comentarios y caducidad del acceso. Revisá motivo, identidad y conflicto.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Configuración"
+    },
+    {
+      "tablero": "V6C-C01",
+      "tweaks": {
+        "estado": "Conflicto"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C01 · Conflicto",
+      "texto": "Vigencias y conservación · Plataforma › Configuración",
+      "resultado": "Conflicto · Separá vigencia de mensajes, retención de comentarios y caducidad del acceso. Revisá motivo, identidad y conflicto.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Configuración"
+    },
+    {
+      "tablero": "V6C-C01",
+      "tweaks": {
+        "estado": "Solo lectura"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C01 · Solo lectura",
+      "texto": "Vigencias y conservación · Plataforma › Configuración",
+      "resultado": "Solo lectura · Separá vigencia de mensajes, retención de comentarios y caducidad del acceso. Revisá motivo, identidad y conflicto.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Configuración"
+    },
+    {
+      "tablero": "V6C-C01",
+      "tweaks": {
+        "estado": "Vencimientos independientes"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C01 · Vencimientos independientes",
+      "texto": "Vigencias y conservación · Plataforma › Configuración",
+      "resultado": "Vencimientos independientes · Separá vigencia de mensajes, retención de comentarios y caducidad del acceso. Revisá motivo, identidad y conflicto.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Configuración"
+    },
+    {
+      "tablero": "V6C-C01",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C01 · Error recuperable",
+      "texto": "Vigencias y conservación · Plataforma › Configuración",
+      "resultado": "Error recuperable · Separá vigencia de mensajes, retención de comentarios y caducidad del acceso. Revisá motivo, identidad y conflicto.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Configuración"
+    },
+    {
+      "tablero": "V6C-C01",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C01 · Sin permiso",
+      "texto": "Vigencias y conservación · Plataforma › Configuración",
+      "resultado": "Sin permiso · Separá vigencia de mensajes, retención de comentarios y caducidad del acceso. Revisá motivo, identidad y conflicto.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Configuración"
+    },
+    {
+      "tablero": "V6C-C02",
+      "tweaks": {
+        "estado": "Con integraciones"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C02 · Con integraciones",
+      "texto": "Integraciones · /org/configuracion/integraciones",
+      "resultado": "Con integraciones · Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C02",
+      "tweaks": {
+        "estado": "Sin integraciones"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C02 · Sin integraciones",
+      "texto": "Integraciones · /org/configuracion/integraciones",
+      "resultado": "Sin integraciones · Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C02",
+      "tweaks": {
+        "estado": "Acciones de una activa"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C02 · Acciones de una activa",
+      "texto": "Integraciones · /org/configuracion/integraciones",
+      "resultado": "Acciones de una activa · Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C02",
+      "tweaks": {
+        "estado": "Acciones de una vencida"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C02 · Acciones de una vencida",
+      "texto": "Integraciones · /org/configuracion/integraciones",
+      "resultado": "Acciones de una vencida · Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C02",
+      "tweaks": {
+        "estado": "Vence pronto"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C02 · Vence pronto",
+      "texto": "Integraciones · /org/configuracion/integraciones",
+      "resultado": "Vence pronto · Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C02",
+      "tweaks": {
+        "estado": "Vencida"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C02 · Vencida",
+      "texto": "Integraciones · /org/configuracion/integraciones",
+      "resultado": "Vencida · Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C02",
+      "tweaks": {
+        "estado": "De baja"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C02 · De baja",
+      "texto": "Integraciones · /org/configuracion/integraciones",
+      "resultado": "De baja · Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C02",
+      "tweaks": {
+        "estado": "Configuración"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C02 · Configuración",
+      "texto": "Integraciones · /org/configuracion/integraciones",
+      "resultado": "Configuración · Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C02",
+      "tweaks": {
+        "estado": "Sin resultados"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C02 · Sin resultados",
+      "texto": "Integraciones · /org/configuracion/integraciones",
+      "resultado": "Sin resultados · Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C02",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C02 · Cargando",
+      "texto": "Integraciones · /org/configuracion/integraciones",
+      "resultado": "Cargando · Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C02",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C02 · Error recuperable",
+      "texto": "Integraciones · /org/configuracion/integraciones",
+      "resultado": "Error recuperable · Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C02",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C02 · Sin permiso",
+      "texto": "Integraciones · /org/configuracion/integraciones",
+      "resultado": "Sin permiso · Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C02",
+      "tweaks": {
+        "estado": "Módulo apagado"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C02 · Módulo apagado",
+      "texto": "Integraciones · /org/configuracion/integraciones",
+      "resultado": "Módulo apagado · Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C02",
+      "tweaks": {
+        "estado": "Última página"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C02 · Última página",
+      "texto": "Integraciones · /org/configuracion/integraciones",
+      "resultado": "Última página · Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C02",
+      "tweaks": {
+        "estado": "Solo activas"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C02 · Solo activas",
+      "texto": "Integraciones · /org/configuracion/integraciones",
+      "resultado": "Solo activas · Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C02",
+      "tweaks": {
+        "estado": "Solo vencidas"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C02 · Solo vencidas",
+      "texto": "Integraciones · /org/configuracion/integraciones",
+      "resultado": "Solo vencidas · Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C02",
+      "tweaks": {
+        "estado": "Solo de baja"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C02 · Solo de baja",
+      "texto": "Integraciones · /org/configuracion/integraciones",
+      "resultado": "Solo de baja · Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C02",
+      "tweaks": {
+        "estado": "Acceso revocado"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C02 · Acceso revocado",
+      "texto": "Integraciones · /org/configuracion/integraciones",
+      "resultado": "Acceso revocado · Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C02",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C02 · Límite de solicitudes",
+      "texto": "Integraciones · /org/configuracion/integraciones",
+      "resultado": "Límite de solicitudes · Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C03",
+      "tweaks": {
+        "estado": "Nueva · vacía"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C03 · Nueva · vacía",
+      "texto": "Nueva integración · /org/configuracion/integraciones/nueva",
+      "resultado": "Nueva · vacía · Revisá para qué se usa, plazo, roles delegables y empresa. La credencial nunca recibe Dueño ni gestión de integraciones.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/nueva"
+    },
+    {
+      "tablero": "V6C-C03",
+      "tweaks": {
+        "estado": "Datos completos"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C03 · Datos completos",
+      "texto": "Nueva integración · /org/configuracion/integraciones/nueva",
+      "resultado": "Datos completos · Revisá para qué se usa, plazo, roles delegables y empresa. La credencial nunca recibe Dueño ni gestión de integraciones.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/nueva"
+    },
+    {
+      "tablero": "V6C-C03",
+      "tweaks": {
+        "estado": "Elegir plazo"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C03 · Elegir plazo",
+      "texto": "Nueva integración · /org/configuracion/integraciones/nueva",
+      "resultado": "Elegir plazo · Revisá para qué se usa, plazo, roles delegables y empresa. La credencial nunca recibe Dueño ni gestión de integraciones.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/nueva"
+    },
+    {
+      "tablero": "V6C-C03",
+      "tweaks": {
+        "estado": "Roles de organización"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C03 · Roles de organización",
+      "texto": "Nueva integración · /org/configuracion/integraciones/nueva",
+      "resultado": "Roles de organización · Revisá para qué se usa, plazo, roles delegables y empresa. La credencial nunca recibe Dueño ni gestión de integraciones.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/nueva"
+    },
+    {
+      "tablero": "V6C-C03",
+      "tweaks": {
+        "estado": "Roles por empresa"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C03 · Roles por empresa",
+      "texto": "Nueva integración · /org/configuracion/integraciones/nueva",
+      "resultado": "Roles por empresa · Revisá para qué se usa, plazo, roles delegables y empresa. La credencial nunca recibe Dueño ni gestión de integraciones.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/nueva"
+    },
+    {
+      "tablero": "V6C-C03",
+      "tweaks": {
+        "estado": "Faltan datos"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C03 · Faltan datos",
+      "texto": "Nueva integración · /org/configuracion/integraciones/nueva",
+      "resultado": "Faltan datos · Revisá para qué se usa, plazo, roles delegables y empresa. La credencial nunca recibe Dueño ni gestión de integraciones.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/nueva"
+    },
+    {
+      "tablero": "V6C-C03",
+      "tweaks": {
+        "estado": "Nombre ocupado"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C03 · Nombre ocupado",
+      "texto": "Nueva integración · /org/configuracion/integraciones/nueva",
+      "resultado": "Nombre ocupado · Revisá para qué se usa, plazo, roles delegables y empresa. La credencial nunca recibe Dueño ni gestión de integraciones.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/nueva"
+    },
+    {
+      "tablero": "V6C-C03",
+      "tweaks": {
+        "estado": "Creando"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C03 · Creando",
+      "texto": "Nueva integración · /org/configuracion/integraciones/nueva",
+      "resultado": "Creando · Revisá para qué se usa, plazo, roles delegables y empresa. La credencial nunca recibe Dueño ni gestión de integraciones.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/nueva"
+    },
+    {
+      "tablero": "V6C-C03",
+      "tweaks": {
+        "estado": "Revisión"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C03 · Revisión",
+      "texto": "Nueva integración · /org/configuracion/integraciones/nueva",
+      "resultado": "Revisión · Revisá para qué se usa, plazo, roles delegables y empresa. La credencial nunca recibe Dueño ni gestión de integraciones.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/nueva"
+    },
+    {
+      "tablero": "V6C-C03",
+      "tweaks": {
+        "estado": "Sin roles delegables"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C03 · Sin roles delegables",
+      "texto": "Nueva integración · /org/configuracion/integraciones/nueva",
+      "resultado": "Sin roles delegables · Revisá para qué se usa, plazo, roles delegables y empresa. La credencial nunca recibe Dueño ni gestión de integraciones.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/nueva"
+    },
+    {
+      "tablero": "V6C-C03",
+      "tweaks": {
+        "estado": "Empresa retirada"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C03 · Empresa retirada",
+      "texto": "Nueva integración · /org/configuracion/integraciones/nueva",
+      "resultado": "Empresa retirada · Revisá para qué se usa, plazo, roles delegables y empresa. La credencial nunca recibe Dueño ni gestión de integraciones.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/nueva"
+    },
+    {
+      "tablero": "V6C-C03",
+      "tweaks": {
+        "estado": "Permiso perdido"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C03 · Permiso perdido",
+      "texto": "Nueva integración · /org/configuracion/integraciones/nueva",
+      "resultado": "Permiso perdido · Revisá para qué se usa, plazo, roles delegables y empresa. La credencial nunca recibe Dueño ni gestión de integraciones.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/nueva"
+    },
+    {
+      "tablero": "V6C-C03",
+      "tweaks": {
+        "estado": "Secreto ya entregado"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C03 · Secreto ya entregado",
+      "texto": "Nueva integración · /org/configuracion/integraciones/nueva",
+      "resultado": "Secreto ya entregado · Revisá para qué se usa, plazo, roles delegables y empresa. La credencial nunca recibe Dueño ni gestión de integraciones.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/nueva"
+    },
+    {
+      "tablero": "V6C-C03",
+      "tweaks": {
+        "estado": "Solo organización"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C03 · Solo organización",
+      "texto": "Nueva integración · /org/configuracion/integraciones/nueva",
+      "resultado": "Solo organización · Revisá para qué se usa, plazo, roles delegables y empresa. La credencial nunca recibe Dueño ni gestión de integraciones.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/nueva"
+    },
+    {
+      "tablero": "V6C-C03",
+      "tweaks": {
+        "estado": "Solo Norte"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C03 · Solo Norte",
+      "texto": "Nueva integración · /org/configuracion/integraciones/nueva",
+      "resultado": "Solo Norte · Revisá para qué se usa, plazo, roles delegables y empresa. La credencial nunca recibe Dueño ni gestión de integraciones.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/nueva"
+    },
+    {
+      "tablero": "V6C-C03",
+      "tweaks": {
+        "estado": "Rol sin delegación"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C03 · Rol sin delegación",
+      "texto": "Nueva integración · /org/configuracion/integraciones/nueva",
+      "resultado": "Rol sin delegación · Revisá para qué se usa, plazo, roles delegables y empresa. La credencial nunca recibe Dueño ni gestión de integraciones.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/nueva"
+    },
+    {
+      "tablero": "V6C-C03",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C03 · Límite de solicitudes",
+      "texto": "Nueva integración · /org/configuracion/integraciones/nueva",
+      "resultado": "Límite de solicitudes · Revisá para qué se usa, plazo, roles delegables y empresa. La credencial nunca recibe Dueño ni gestión de integraciones.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/nueva"
+    },
+    {
+      "tablero": "V6C-C04",
+      "tweaks": {
+        "estado": "Recién creada"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C04 · Recién creada",
+      "texto": "Entrega del secreto · /org/configuracion/integraciones",
+      "resultado": "Recién creada · Comprobá la entrega única y el destino /mcp. No copies ni ingreses una clave real en el ejemplo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C04",
+      "tweaks": {
+        "estado": "Copia simulada"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C04 · Copia simulada",
+      "texto": "Entrega del secreto · /org/configuracion/integraciones",
+      "resultado": "Copia simulada · Comprobá la entrega única y el destino /mcp. No copies ni ingreses una clave real en el ejemplo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C04",
+      "tweaks": {
+        "estado": "Después de rotar"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C04 · Después de rotar",
+      "texto": "Entrega del secreto · /org/configuracion/integraciones",
+      "resultado": "Después de rotar · Comprobá la entrega única y el destino /mcp. No copies ni ingreses una clave real en el ejemplo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C04",
+      "tweaks": {
+        "estado": "Entrega cerrada"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C04 · Entrega cerrada",
+      "texto": "Entrega del secreto · /org/configuracion/integraciones",
+      "resultado": "Entrega cerrada · Comprobá la entrega única y el destino /mcp. No copies ni ingreses una clave real en el ejemplo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C04",
+      "tweaks": {
+        "estado": "Respuesta perdida"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C04 · Respuesta perdida",
+      "texto": "Entrega del secreto · /org/configuracion/integraciones",
+      "resultado": "Respuesta perdida · Comprobá la entrega única y el destino /mcp. No copies ni ingreses una clave real en el ejemplo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C04",
+      "tweaks": {
+        "estado": "Dirección del servidor"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C04 · Dirección del servidor",
+      "texto": "Entrega del secreto · /org/configuracion/integraciones",
+      "resultado": "Dirección del servidor · Comprobá la entrega única y el destino /mcp. No copies ni ingreses una clave real en el ejemplo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C04",
+      "tweaks": {
+        "estado": "Identidad del cliente"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C04 · Identidad del cliente",
+      "texto": "Entrega del secreto · /org/configuracion/integraciones",
+      "resultado": "Identidad del cliente · Comprobá la entrega única y el destino /mcp. No copies ni ingreses una clave real en el ejemplo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C04",
+      "tweaks": {
+        "estado": "Error al copiar"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C04 · Error al copiar",
+      "texto": "Entrega del secreto · /org/configuracion/integraciones",
+      "resultado": "Error al copiar · Comprobá la entrega única y el destino /mcp. No copies ni ingreses una clave real en el ejemplo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C04",
+      "tweaks": {
+        "estado": "Copia tras rotación"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C04 · Copia tras rotación",
+      "texto": "Entrega del secreto · /org/configuracion/integraciones",
+      "resultado": "Copia tras rotación · Comprobá la entrega única y el destino /mcp. No copies ni ingreses una clave real en el ejemplo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C05",
+      "tweaks": {
+        "estado": "Confirmación"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C05 · Confirmación",
+      "texto": "Rotar el secreto · /org/configuracion/integraciones",
+      "resultado": "Confirmación · Controlá el vencimiento elegido y el corte inmediato del secreto previo. Si hay conflicto, volvé a leer el estado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C05",
+      "tweaks": {
+        "estado": "Elegir vencimiento"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C05 · Elegir vencimiento",
+      "texto": "Rotar el secreto · /org/configuracion/integraciones",
+      "resultado": "Elegir vencimiento · Controlá el vencimiento elegido y el corte inmediato del secreto previo. Si hay conflicto, volvé a leer el estado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C05",
+      "tweaks": {
+        "estado": "Rotando"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C05 · Rotando",
+      "texto": "Rotar el secreto · /org/configuracion/integraciones",
+      "resultado": "Rotando · Controlá el vencimiento elegido y el corte inmediato del secreto previo. Si hay conflicto, volvé a leer el estado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C05",
+      "tweaks": {
+        "estado": "Conflicto"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C05 · Conflicto",
+      "texto": "Rotar el secreto · /org/configuracion/integraciones",
+      "resultado": "Conflicto · Controlá el vencimiento elegido y el corte inmediato del secreto previo. Si hay conflicto, volvé a leer el estado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C05",
+      "tweaks": {
+        "estado": "Credencial vencida"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C05 · Credencial vencida",
+      "texto": "Rotar el secreto · /org/configuracion/integraciones",
+      "resultado": "Credencial vencida · Controlá el vencimiento elegido y el corte inmediato del secreto previo. Si hay conflicto, volvé a leer el estado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C05",
+      "tweaks": {
+        "estado": "Revisión final"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C05 · Revisión final",
+      "texto": "Rotar el secreto · /org/configuracion/integraciones",
+      "resultado": "Revisión final · Controlá el vencimiento elegido y el corte inmediato del secreto previo. Si hay conflicto, volvé a leer el estado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C05",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C05 · Sin permiso",
+      "texto": "Rotar el secreto · /org/configuracion/integraciones",
+      "resultado": "Sin permiso · Controlá el vencimiento elegido y el corte inmediato del secreto previo. Si hay conflicto, volvé a leer el estado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C05",
+      "tweaks": {
+        "estado": "Baja simultánea"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C05 · Baja simultánea",
+      "texto": "Rotar el secreto · /org/configuracion/integraciones",
+      "resultado": "Baja simultánea · Controlá el vencimiento elegido y el corte inmediato del secreto previo. Si hay conflicto, volvé a leer el estado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C05",
+      "tweaks": {
+        "estado": "Respuesta incierta"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C05 · Respuesta incierta",
+      "texto": "Rotar el secreto · /org/configuracion/integraciones",
+      "resultado": "Respuesta incierta · Controlá el vencimiento elegido y el corte inmediato del secreto previo. Si hay conflicto, volvé a leer el estado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C05",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C05 · Límite de solicitudes",
+      "texto": "Rotar el secreto · /org/configuracion/integraciones",
+      "resultado": "Límite de solicitudes · Controlá el vencimiento elegido y el corte inmediato del secreto previo. Si hay conflicto, volvé a leer el estado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C05",
+      "tweaks": {
+        "estado": "Revisión de vencida"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C05 · Revisión de vencida",
+      "texto": "Rotar el secreto · /org/configuracion/integraciones",
+      "resultado": "Revisión de vencida · Controlá el vencimiento elegido y el corte inmediato del secreto previo. Si hay conflicto, volvé a leer el estado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C05",
+      "tweaks": {
+        "estado": "Plazo de vencida"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C05 · Plazo de vencida",
+      "texto": "Rotar el secreto · /org/configuracion/integraciones",
+      "resultado": "Plazo de vencida · Controlá el vencimiento elegido y el corte inmediato del secreto previo. Si hay conflicto, volvé a leer el estado.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C06",
+      "tweaks": {
+        "estado": "Confirmación"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C06 · Confirmación",
+      "texto": "Dar de baja · /org/configuracion/integraciones",
+      "resultado": "Confirmación · Verificá el nombre y las consecuencias antes de confirmar. El cierre conserva los comentarios según la retención.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C06",
+      "tweaks": {
+        "estado": "Baja registrada"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C06 · Baja registrada",
+      "texto": "Dar de baja · /org/configuracion/integraciones",
+      "resultado": "Baja registrada · Verificá el nombre y las consecuencias antes de confirmar. El cierre conserva los comentarios según la retención.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C06",
+      "tweaks": {
+        "estado": "Ya estaba de baja"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C06 · Ya estaba de baja",
+      "texto": "Dar de baja · /org/configuracion/integraciones",
+      "resultado": "Ya estaba de baja · Verificá el nombre y las consecuencias antes de confirmar. El cierre conserva los comentarios según la retención.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C06",
+      "tweaks": {
+        "estado": "Conflicto"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C06 · Conflicto",
+      "texto": "Dar de baja · /org/configuracion/integraciones",
+      "resultado": "Conflicto · Verificá el nombre y las consecuencias antes de confirmar. El cierre conserva los comentarios según la retención.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C06",
+      "tweaks": {
+        "estado": "Procesando"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C06 · Procesando",
+      "texto": "Dar de baja · /org/configuracion/integraciones",
+      "resultado": "Procesando · Verificá el nombre y las consecuencias antes de confirmar. El cierre conserva los comentarios según la retención.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C06",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C06 · Sin permiso",
+      "texto": "Dar de baja · /org/configuracion/integraciones",
+      "resultado": "Sin permiso · Verificá el nombre y las consecuencias antes de confirmar. El cierre conserva los comentarios según la retención.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C06",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C06 · Error recuperable",
+      "texto": "Dar de baja · /org/configuracion/integraciones",
+      "resultado": "Error recuperable · Verificá el nombre y las consecuencias antes de confirmar. El cierre conserva los comentarios según la retención.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C06",
+      "tweaks": {
+        "estado": "Baja de vencida"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C06 · Baja de vencida",
+      "texto": "Dar de baja · /org/configuracion/integraciones",
+      "resultado": "Baja de vencida · Verificá el nombre y las consecuencias antes de confirmar. El cierre conserva los comentarios según la retención.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C06",
+      "tweaks": {
+        "estado": "Baja de vencida registrada"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C06 · Baja de vencida registrada",
+      "texto": "Dar de baja · /org/configuracion/integraciones",
+      "resultado": "Baja de vencida registrada · Verificá el nombre y las consecuencias antes de confirmar. El cierre conserva los comentarios según la retención.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "V6C-C07",
+      "tweaks": {
+        "estado": "Con comentarios"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C07 · Con comentarios",
+      "texto": "Detalle y comentarios · /org/configuracion/integraciones/:id",
+      "resultado": "Con comentarios · Separá contenido de terceros, roles y cambios humanos. Compará edición concurrente con acceso retirado y baja.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/:id"
+    },
+    {
+      "tablero": "V6C-C07",
+      "tweaks": {
+        "estado": "Sin comentarios"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C07 · Sin comentarios",
+      "texto": "Detalle y comentarios · /org/configuracion/integraciones/:id",
+      "resultado": "Sin comentarios · Separá contenido de terceros, roles y cambios humanos. Compará edición concurrente con acceso retirado y baja.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/:id"
+    },
+    {
+      "tablero": "V6C-C07",
+      "tweaks": {
+        "estado": "Acciones"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C07 · Acciones",
+      "texto": "Detalle y comentarios · /org/configuracion/integraciones/:id",
+      "resultado": "Acciones · Separá contenido de terceros, roles y cambios humanos. Compará edición concurrente con acceso retirado y baja.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/:id"
+    },
+    {
+      "tablero": "V6C-C07",
+      "tweaks": {
+        "estado": "Conflicto"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C07 · Conflicto",
+      "texto": "Detalle y comentarios · /org/configuracion/integraciones/:id",
+      "resultado": "Conflicto · Separá contenido de terceros, roles y cambios humanos. Compará edición concurrente con acceso retirado y baja.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/:id"
+    },
+    {
+      "tablero": "V6C-C07",
+      "tweaks": {
+        "estado": "Dada de baja"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C07 · Dada de baja",
+      "texto": "Detalle y comentarios · /org/configuracion/integraciones/:id",
+      "resultado": "Dada de baja · Separá contenido de terceros, roles y cambios humanos. Compará edición concurrente con acceso retirado y baja.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/:id"
+    },
+    {
+      "tablero": "V6C-C07",
+      "tweaks": {
+        "estado": "Editar datos"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C07 · Editar datos",
+      "texto": "Detalle y comentarios · /org/configuracion/integraciones/:id",
+      "resultado": "Editar datos · Separá contenido de terceros, roles y cambios humanos. Compará edición concurrente con acceso retirado y baja.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/:id"
+    },
+    {
+      "tablero": "V6C-C07",
+      "tweaks": {
+        "estado": "Cambios guardados"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C07 · Cambios guardados",
+      "texto": "Detalle y comentarios · /org/configuracion/integraciones/:id",
+      "resultado": "Cambios guardados · Separá contenido de terceros, roles y cambios humanos. Compará edición concurrente con acceso retirado y baja.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/:id"
+    },
+    {
+      "tablero": "V6C-C07",
+      "tweaks": {
+        "estado": "Comentario recibido"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C07 · Comentario recibido",
+      "texto": "Detalle y comentarios · /org/configuracion/integraciones/:id",
+      "resultado": "Comentario recibido · Separá contenido de terceros, roles y cambios humanos. Compará edición concurrente con acceso retirado y baja.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/:id"
+    },
+    {
+      "tablero": "V6C-C07",
+      "tweaks": {
+        "estado": "Comentarios anteriores"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C07 · Comentarios anteriores",
+      "texto": "Detalle y comentarios · /org/configuracion/integraciones/:id",
+      "resultado": "Comentarios anteriores · Separá contenido de terceros, roles y cambios humanos. Compará edición concurrente con acceso retirado y baja.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/:id"
+    },
+    {
+      "tablero": "V6C-C07",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C07 · Cargando",
+      "texto": "Detalle y comentarios · /org/configuracion/integraciones/:id",
+      "resultado": "Cargando · Separá contenido de terceros, roles y cambios humanos. Compará edición concurrente con acceso retirado y baja.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/:id"
+    },
+    {
+      "tablero": "V6C-C07",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C07 · Error recuperable",
+      "texto": "Detalle y comentarios · /org/configuracion/integraciones/:id",
+      "resultado": "Error recuperable · Separá contenido de terceros, roles y cambios humanos. Compará edición concurrente con acceso retirado y baja.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/:id"
+    },
+    {
+      "tablero": "V6C-C07",
+      "tweaks": {
+        "estado": "Acceso revocado"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C07 · Acceso revocado",
+      "texto": "Detalle y comentarios · /org/configuracion/integraciones/:id",
+      "resultado": "Acceso revocado · Separá contenido de terceros, roles y cambios humanos. Compará edición concurrente con acceso retirado y baja.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/:id"
+    },
+    {
+      "tablero": "V6C-C07",
+      "tweaks": {
+        "estado": "Contenido no confiable"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C07 · Contenido no confiable",
+      "texto": "Detalle y comentarios · /org/configuracion/integraciones/:id",
+      "resultado": "Contenido no confiable · Separá contenido de terceros, roles y cambios humanos. Compará edición concurrente con acceso retirado y baja.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/:id"
+    },
+    {
+      "tablero": "V6C-C07",
+      "tweaks": {
+        "estado": "Campos obligatorios"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C07 · Campos obligatorios",
+      "texto": "Detalle y comentarios · /org/configuracion/integraciones/:id",
+      "resultado": "Campos obligatorios · Separá contenido de terceros, roles y cambios humanos. Compará edición concurrente con acceso retirado y baja.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/:id"
+    },
+    {
+      "tablero": "V6C-C07",
+      "tweaks": {
+        "estado": "Roles de empresa"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C07 · Roles de empresa",
+      "texto": "Detalle y comentarios · /org/configuracion/integraciones/:id",
+      "resultado": "Roles de empresa · Separá contenido de terceros, roles y cambios humanos. Compará edición concurrente con acceso retirado y baja.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/:id"
+    },
+    {
+      "tablero": "V6C-C07",
+      "tweaks": {
+        "estado": "Vencida"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C07 · Vencida",
+      "texto": "Detalle y comentarios · /org/configuracion/integraciones/:id",
+      "resultado": "Vencida · Separá contenido de terceros, roles y cambios humanos. Compará edición concurrente con acceso retirado y baja.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/:id"
+    },
+    {
+      "tablero": "V6C-C07",
+      "tweaks": {
+        "estado": "Vencida con acciones"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C07 · Vencida con acciones",
+      "texto": "Detalle y comentarios · /org/configuracion/integraciones/:id",
+      "resultado": "Vencida con acciones · Separá contenido de terceros, roles y cambios humanos. Compará edición concurrente con acceso retirado y baja.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/:id"
+    },
+    {
+      "tablero": "V6C-C07",
+      "tweaks": {
+        "estado": "Vencida sin comentarios"
+      },
+      "actor": "Organización · Integraciones",
+      "titulo": "C07 · Vencida sin comentarios",
+      "texto": "Detalle y comentarios · /org/configuracion/integraciones/:id",
+      "resultado": "Vencida sin comentarios · Separá contenido de terceros, roles y cambios humanos. Compará edición concurrente con acceso retirado y baja.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/configuracion/integraciones/:id"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Con conexiones"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Con conexiones",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Con conexiones · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Sin conexiones"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Sin conexiones",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Sin conexiones · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Acciones de una activa"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Acciones de una activa",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Acciones de una activa · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Acciones de una pausada"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Acciones de una pausada",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Acciones de una pausada · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Esquema cambiado · acciones"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Esquema cambiado · acciones",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Esquema cambiado · acciones · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Confirmar pausa"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Confirmar pausa",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Confirmar pausa · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Pausada"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Pausada",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Pausada · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Activa"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Activa",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Activa · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Confirmar baja"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Confirmar baja",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Confirmar baja · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Cambio de esquema"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Cambio de esquema",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Cambio de esquema · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Sin respuesta"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Sin respuesta",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Sin respuesta · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Pausa manual"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Pausa manual",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Pausa manual · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Configuración"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Configuración",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Configuración · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Sin resultados"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Sin resultados",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Sin resultados · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Módulo apagado"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Módulo apagado",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Módulo apagado · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Sin permiso",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Sin permiso · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Cargando",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Cargando · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Error recuperable",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Error recuperable · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Empresa retirada"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Empresa retirada",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Empresa retirada · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Baja registrada"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Baja registrada",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Baja registrada · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Confirmar reactivación"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Confirmar reactivación",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Confirmar reactivación · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Solo Norte"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Solo Norte",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Solo Norte · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Revisión pendiente"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Revisión pendiente",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Revisión pendiente · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Destino revocado"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Destino revocado",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Destino revocado · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Revocación externa pendiente"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Revocación externa pendiente",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Revocación externa pendiente · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C08",
+      "tweaks": {
+        "estado": "Conflicto"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C08 · Conflicto",
+      "texto": "Conexiones MCP · Configuración › Conexiones MCP",
+      "resultado": "Conflicto · El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Nueva · vacía"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Nueva · vacía",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Nueva · vacía · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Elegir alcance"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Elegir alcance",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Elegir alcance · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Con credencial"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Con credencial",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Con credencial · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Dirección sin HTTPS"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Dirección sin HTTPS",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Dirección sin HTTPS · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Destino bloqueado"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Destino bloqueado",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Destino bloqueado · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Guardando borrador"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Guardando borrador",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Guardando borrador · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Editar destino"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Editar destino",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Editar destino · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Reemplazar credencial"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Reemplazar credencial",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Reemplazar credencial · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Quitar credencial"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Quitar credencial",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Quitar credencial · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Conflicto"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Conflicto",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Conflicto · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Alcance general"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Alcance general",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Alcance general · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Borrador guardado"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Borrador guardado",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Borrador guardado · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Cambio de destino"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Cambio de destino",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Cambio de destino · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Empresa retirada"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Empresa retirada",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Empresa retirada · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Sin credencial"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Sin credencial",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Sin credencial · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Sin permiso",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Sin permiso · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Faltan datos"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Faltan datos",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Faltan datos · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Borrador general"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Borrador general",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Borrador general · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Credencial eliminada"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Credencial eliminada",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Credencial eliminada · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Cambio guardado"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Cambio guardado",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Cambio guardado · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Credencial sustituida"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Credencial sustituida",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Credencial sustituida · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Confirmar ampliación"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Confirmar ampliación",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Confirmar ampliación · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C09",
+      "tweaks": {
+        "estado": "Borrador sin autenticación"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C09 · Borrador sin autenticación",
+      "texto": "Destino y alcance · Configuración › Conexiones MCP › Destino",
+      "resultado": "Borrador sin autenticación · Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Destino"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Probando"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Probando",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Probando · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Herramientas disponibles"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Herramientas disponibles",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Herramientas disponibles · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Herramienta de escritura"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Herramienta de escritura",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Herramienta de escritura · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Aprobadas y selladas"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Aprobadas y selladas",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Aprobadas y selladas · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Esquema cambiado"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Esquema cambiado",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Esquema cambiado · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Sin conexión",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Sin conexión · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Destino bloqueado"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Destino bloqueado",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Destino bloqueado · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Detalle de lectura"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Detalle de lectura",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Detalle de lectura · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Confirmar aprobación"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Confirmar aprobación",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Confirmar aprobación · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Asignación a Inicio"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Asignación a Inicio",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Asignación a Inicio · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Lista para activar"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Lista para activar",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Lista para activar · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Activa"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Activa",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Activa · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Sin herramientas"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Sin herramientas",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Sin herramientas · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Permiso retirado"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Permiso retirado",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Permiso retirado · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Origen ambiguo"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Origen ambiguo",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Origen ambiguo · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Turno externo"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Turno externo",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Turno externo · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Revisión anterior"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Revisión anterior",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Revisión anterior · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Sin selección"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Sin selección",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Sin selección · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Identidad rechazada"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Identidad rechazada",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Identidad rechazada · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Solo escritura"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Solo escritura",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Solo escritura · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Empresa retirada"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Empresa retirada",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Empresa retirada · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Revisar nueva versión"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Revisar nueva versión",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Revisar nueva versión · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Prueba general"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Prueba general",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Prueba general · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Prueba sin autenticación"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Prueba sin autenticación",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Prueba sin autenticación · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Alcance general revisado"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Alcance general revisado",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Alcance general revisado · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Error recuperable",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Error recuperable · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Límite de solicitudes",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Límite de solicitudes · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Revisión de toda la organización"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Revisión de toda la organización",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Revisión de toda la organización · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Aprobación general"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Aprobación general",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Aprobación general · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Asignación general"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Asignación general",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Asignación general · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Conexión general activa"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Conexión general activa",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Conexión general activa · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C10",
+      "tweaks": {
+        "estado": "Turno de organización"
+      },
+      "actor": "Organización · MCP externo",
+      "titulo": "C10 · Turno de organización",
+      "texto": "Prueba y herramientas · Configuración › Conexiones MCP › Prueba",
+      "resultado": "Turno de organización · Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Configuración › Conexiones MCP › Prueba"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Integraciones"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Integraciones",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Integraciones · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Acciones de integración"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Acciones de integración",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Acciones de integración · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Crear a pedido"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Crear a pedido",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Crear a pedido · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Entrega única"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Entrega única",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Entrega única · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Rotar a pedido"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Rotar a pedido",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Rotar a pedido · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Baja a pedido"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Baja a pedido",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Baja a pedido · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Integraciones desactivadas"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Integraciones desactivadas",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Integraciones desactivadas · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Acciones de conexión"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Acciones de conexión",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Acciones de conexión · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Pausar a pedido"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Pausar a pedido",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Pausar a pedido · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Borrar a pedido"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Borrar a pedido",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Borrar a pedido · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "MCP externo desactivado"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · MCP externo desactivado",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "MCP externo desactivado · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Conexiones MCP"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Conexiones MCP",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Conexiones MCP · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Historial"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Historial",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Historial · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Módulos"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Módulos",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Módulos · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Asistente"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Asistente",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Asistente · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Dueños"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Dueños",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Dueños · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Sin dueño"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Sin dueño",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Sin dueño · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Dueño suspendido"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Dueño suspendido",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Dueño suspendido · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Alta fallida"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Alta fallida",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Alta fallida · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Solo lectura"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Solo lectura",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Solo lectura · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Sin permiso",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Sin permiso · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Revisar creación"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Revisar creación",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Revisar creación · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Métricas"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Métricas",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Métricas · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Pedido vencido"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Pedido vencido",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Pedido vencido · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Confirmar rotación"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Confirmar rotación",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Confirmar rotación · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Confirmar baja"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Confirmar baja",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Confirmar baja · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Confirmar pausa"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Confirmar pausa",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Confirmar pausa · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Confirmar retiro"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Confirmar retiro",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Confirmar retiro · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Rotación registrada"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Rotación registrada",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Rotación registrada · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Baja registrada"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Baja registrada",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Baja registrada · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Pausa registrada"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Pausa registrada",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Pausa registrada · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Retiro registrado"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Retiro registrado",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Retiro registrado · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Motivo obligatorio"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Motivo obligatorio",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Motivo obligatorio · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Acceso revocado"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Acceso revocado",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Acceso revocado · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Organización suspendida"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Organización suspendida",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Organización suspendida · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Organización cerrada"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Organización cerrada",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Organización cerrada · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Pendiente de aprobación"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Pendiente de aprobación",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Pendiente de aprobación · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Dominio"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Dominio",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Dominio · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Página pública"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Página pública",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Página pública · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Sin intervención vigente"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Sin intervención vigente",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Sin intervención vigente · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C11",
+      "tweaks": {
+        "estado": "Entrega cerrada"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C11 · Entrega cerrada",
+      "texto": "Asistencia a organizaciones · Organizaciones › Grupo Delta",
+      "resultado": "Entrega cerrada · Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "V6C-C12",
+      "tweaks": {
+        "estado": "Vence pronto"
+      },
+      "actor": "Organización · Avisos",
+      "titulo": "C12 · Vence pronto",
+      "texto": "Avisos de vencimiento · Inicio › Campana",
+      "resultado": "Vence pronto · Leer el aviso y resolver la rotación son acciones independientes. Revalidá el acceso al abrir el destino.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio › Campana"
+    },
+    {
+      "tablero": "V6C-C12",
+      "tweaks": {
+        "estado": "Con avisos"
+      },
+      "actor": "Organización · Avisos",
+      "titulo": "C12 · Con avisos",
+      "texto": "Avisos de vencimiento · Inicio › Campana",
+      "resultado": "Con avisos · Leer el aviso y resolver la rotación son acciones independientes. Revalidá el acceso al abrir el destino.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio › Campana"
+    },
+    {
+      "tablero": "V6C-C12",
+      "tweaks": {
+        "estado": "Versión nueva"
+      },
+      "actor": "Organización · Avisos",
+      "titulo": "C12 · Versión nueva",
+      "texto": "Avisos de vencimiento · Inicio › Campana",
+      "resultado": "Versión nueva · Leer el aviso y resolver la rotación son acciones independientes. Revalidá el acceso al abrir el destino.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio › Campana"
+    },
+    {
+      "tablero": "V6C-C12",
+      "tweaks": {
+        "estado": "Sin avisos"
+      },
+      "actor": "Organización · Avisos",
+      "titulo": "C12 · Sin avisos",
+      "texto": "Avisos de vencimiento · Inicio › Campana",
+      "resultado": "Sin avisos · Leer el aviso y resolver la rotación son acciones independientes. Revalidá el acceso al abrir el destino.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio › Campana"
+    },
+    {
+      "tablero": "V6C-C12",
+      "tweaks": {
+        "estado": "Leído"
+      },
+      "actor": "Organización · Avisos",
+      "titulo": "C12 · Leído",
+      "texto": "Avisos de vencimiento · Inicio › Campana",
+      "resultado": "Leído · Leer el aviso y resolver la rotación son acciones independientes. Revalidá el acceso al abrir el destino.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio › Campana"
+    },
+    {
+      "tablero": "V6C-C12",
+      "tweaks": {
+        "estado": "Acceso revocado"
+      },
+      "actor": "Organización · Avisos",
+      "titulo": "C12 · Acceso revocado",
+      "texto": "Avisos de vencimiento · Inicio › Campana",
+      "resultado": "Acceso revocado · Leer el aviso y resolver la rotación son acciones independientes. Revalidá el acceso al abrir el destino.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio › Campana"
+    },
+    {
+      "tablero": "V6C-C12",
+      "tweaks": {
+        "estado": "Ya se rotó"
+      },
+      "actor": "Organización · Avisos",
+      "titulo": "C12 · Ya se rotó",
+      "texto": "Avisos de vencimiento · Inicio › Campana",
+      "resultado": "Ya se rotó · Leer el aviso y resolver la rotación son acciones independientes. Revalidá el acceso al abrir el destino.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio › Campana"
+    },
+    {
+      "tablero": "V6C-C12",
+      "tweaks": {
+        "estado": "Dada de baja"
+      },
+      "actor": "Organización · Avisos",
+      "titulo": "C12 · Dada de baja",
+      "texto": "Avisos de vencimiento · Inicio › Campana",
+      "resultado": "Dada de baja · Leer el aviso y resolver la rotación son acciones independientes. Revalidá el acceso al abrir el destino.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio › Campana"
+    },
+    {
+      "tablero": "V6C-C12",
+      "tweaks": {
+        "estado": "Módulo apagado"
+      },
+      "actor": "Organización · Avisos",
+      "titulo": "C12 · Módulo apagado",
+      "texto": "Avisos de vencimiento · Inicio › Campana",
+      "resultado": "Módulo apagado · Leer el aviso y resolver la rotación son acciones independientes. Revalidá el acceso al abrir el destino.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio › Campana"
+    },
+    {
+      "tablero": "V6C-C12",
+      "tweaks": {
+        "estado": "Aviso único"
+      },
+      "actor": "Organización · Avisos",
+      "titulo": "C12 · Aviso único",
+      "texto": "Avisos de vencimiento · Inicio › Campana",
+      "resultado": "Aviso único · Leer el aviso y resolver la rotación son acciones independientes. Revalidá el acceso al abrir el destino.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio › Campana"
+    },
+    {
+      "tablero": "V6C-C12",
+      "tweaks": {
+        "estado": "Vencida"
+      },
+      "actor": "Organización · Avisos",
+      "titulo": "C12 · Vencida",
+      "texto": "Avisos de vencimiento · Inicio › Campana",
+      "resultado": "Vencida · Leer el aviso y resolver la rotación son acciones independientes. Revalidá el acceso al abrir el destino.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio › Campana"
+    },
+    {
+      "tablero": "V6C-C12",
+      "tweaks": {
+        "estado": "Revisar destino"
+      },
+      "actor": "Organización · Avisos",
+      "titulo": "C12 · Revisar destino",
+      "texto": "Avisos de vencimiento · Inicio › Campana",
+      "resultado": "Revisar destino · Leer el aviso y resolver la rotación son acciones independientes. Revalidá el acceso al abrir el destino.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio › Campana"
+    },
+    {
+      "tablero": "V6C-C12",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Avisos",
+      "titulo": "C12 · Sin permiso",
+      "texto": "Avisos de vencimiento · Inicio › Campana",
+      "resultado": "Sin permiso · Leer el aviso y resolver la rotación son acciones independientes. Revalidá el acceso al abrir el destino.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio › Campana"
+    },
+    {
+      "tablero": "V6C-C12",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Organización · Avisos",
+      "titulo": "C12 · Cargando",
+      "texto": "Avisos de vencimiento · Inicio › Campana",
+      "resultado": "Cargando · Leer el aviso y resolver la rotación son acciones independientes. Revalidá el acceso al abrir el destino.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Inicio › Campana"
+    },
+    {
+      "tablero": "V6C-C13",
+      "tweaks": {
+        "estado": "Sistemas"
+      },
+      "actor": "Organización · Roles",
+      "titulo": "C13 · Sistemas",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Sistemas · Separá gestión entrante, conexión de servicios externos y uso efectivo por empresa. No delegues la gestión a una credencial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6C-C13",
+      "tweaks": {
+        "estado": "Solo lectura"
+      },
+      "actor": "Organización · Roles",
+      "titulo": "C13 · Solo lectura",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Solo lectura · Separá gestión entrante, conexión de servicios externos y uso efectivo por empresa. No delegues la gestión a una credencial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6C-C13",
+      "tweaks": {
+        "estado": "Recursos humanos"
+      },
+      "actor": "Organización · Roles",
+      "titulo": "C13 · Recursos humanos",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Recursos humanos · Separá gestión entrante, conexión de servicios externos y uso efectivo por empresa. No delegues la gestión a una credencial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6C-C13",
+      "tweaks": {
+        "estado": "Crear rol"
+      },
+      "actor": "Organización · Roles",
+      "titulo": "C13 · Crear rol",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Crear rol · Separá gestión entrante, conexión de servicios externos y uso efectivo por empresa. No delegues la gestión a una credencial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6C-C13",
+      "tweaks": {
+        "estado": "Dueño"
+      },
+      "actor": "Organización · Roles",
+      "titulo": "C13 · Dueño",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Dueño · Separá gestión entrante, conexión de servicios externos y uso efectivo por empresa. No delegues la gestión a una credencial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6C-C13",
+      "tweaks": {
+        "estado": "Demasiados pedidos"
+      },
+      "actor": "Organización · Roles",
+      "titulo": "C13 · Demasiados pedidos",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Demasiados pedidos · Separá gestión entrante, conexión de servicios externos y uso efectivo por empresa. No delegues la gestión a una credencial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6C-C13",
+      "tweaks": {
+        "estado": "Alcance de Usuarios"
+      },
+      "actor": "Organización · Roles",
+      "titulo": "C13 · Alcance de Usuarios",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Alcance de Usuarios · Separá gestión entrante, conexión de servicios externos y uso efectivo por empresa. No delegues la gestión a una credencial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6C-C13",
+      "tweaks": {
+        "estado": "Cambios guardados"
+      },
+      "actor": "Organización · Roles",
+      "titulo": "C13 · Cambios guardados",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Cambios guardados · Separá gestión entrante, conexión de servicios externos y uso efectivo por empresa. No delegues la gestión a una credencial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6C-C13",
+      "tweaks": {
+        "estado": "Sin capacidad de otorgar"
+      },
+      "actor": "Organización · Roles",
+      "titulo": "C13 · Sin capacidad de otorgar",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Sin capacidad de otorgar · Separá gestión entrante, conexión de servicios externos y uso efectivo por empresa. No delegues la gestión a una credencial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6C-C13",
+      "tweaks": {
+        "estado": "Conflicto de versión"
+      },
+      "actor": "Organización · Roles",
+      "titulo": "C13 · Conflicto de versión",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Conflicto de versión · Separá gestión entrante, conexión de servicios externos y uso efectivo por empresa. No delegues la gestión a una credencial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6C-C13",
+      "tweaks": {
+        "estado": "Rol en uso"
+      },
+      "actor": "Organización · Roles",
+      "titulo": "C13 · Rol en uso",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Rol en uso · Separá gestión entrante, conexión de servicios externos y uso efectivo por empresa. No delegues la gestión a una credencial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6C-C13",
+      "tweaks": {
+        "estado": "Solo Integraciones"
+      },
+      "actor": "Organización · Roles",
+      "titulo": "C13 · Solo Integraciones",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Solo Integraciones · Separá gestión entrante, conexión de servicios externos y uso efectivo por empresa. No delegues la gestión a una credencial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6C-C13",
+      "tweaks": {
+        "estado": "Solo MCP externo"
+      },
+      "actor": "Organización · Roles",
+      "titulo": "C13 · Solo MCP externo",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Solo MCP externo · Separá gestión entrante, conexión de servicios externos y uso efectivo por empresa. No delegues la gestión a una credencial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6C-C13",
+      "tweaks": {
+        "estado": "Gestión excluida"
+      },
+      "actor": "Organización · Roles",
+      "titulo": "C13 · Gestión excluida",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Gestión excluida · Separá gestión entrante, conexión de servicios externos y uso efectivo por empresa. No delegues la gestión a una credencial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6C-C13",
+      "tweaks": {
+        "estado": "Acceso por empresa"
+      },
+      "actor": "Organización · Roles",
+      "titulo": "C13 · Acceso por empresa",
+      "texto": "Permisos del rol · /org/roles/:id",
+      "resultado": "Acceso por empresa · Separá gestión entrante, conexión de servicios externos y uso efectivo por empresa. No delegues la gestión a una credencial.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "/org/roles/:id"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Persona"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Persona",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Persona · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Operador"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Operador",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Operador · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Acciones"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Acciones",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Acciones · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Cambiar permisos"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Cambiar permisos",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Cambiar permisos · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Quitar operador"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Quitar operador",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Quitar operador · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Restablecer autenticador"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Restablecer autenticador",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Restablecer autenticador · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Confirmar identidad"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Confirmar identidad",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Confirmar identidad · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Código incorrecto"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Código incorrecto",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Código incorrecto · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Usar recuperación"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Usar recuperación",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Usar recuperación · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Recuperación incorrecta"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Recuperación incorrecta",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Recuperación incorrecta · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Demasiados intentos"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Demasiados intentos",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Demasiados intentos · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Cancelar confirmación"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Cancelar confirmación",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Cancelar confirmación · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Invitación pendiente"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Invitación pendiente",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Invitación pendiente · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Invitación vencida"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Invitación vencida",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Invitación vencida · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Suspendida"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Suspendida",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Suspendida · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Requiere recuperación"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Requiere recuperación",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Requiere recuperación · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Por borrar"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Por borrar",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Por borrar · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Baja iniciada"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Baja iniciada",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Baja iniciada · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Borrada"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Borrada",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Borrada · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Historial"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Historial",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Historial · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Métodos de ingreso"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Métodos de ingreso",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Métodos de ingreso · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Organizaciones"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Organizaciones",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Organizaciones · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Cambio registrado"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Cambio registrado",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Cambio registrado · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Confirmar retiro"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Confirmar retiro",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Confirmar retiro · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Confirmar restablecimiento"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Confirmar restablecimiento",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Confirmar restablecimiento · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Operador retirado"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Operador retirado",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Operador retirado · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Restablecimiento registrado"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Restablecimiento registrado",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Restablecimiento registrado · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Solo consulta"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Solo consulta",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Solo consulta · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Intervención a pedido"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Intervención a pedido",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Intervención a pedido · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Módulo ausente"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Módulo ausente",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Módulo ausente · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    },
+    {
+      "tablero": "V6C-C14",
+      "tweaks": {
+        "estado": "Acceso retirado"
+      },
+      "actor": "Plataforma · Permisos individuales",
+      "titulo": "C14 · Acceso retirado",
+      "texto": "Cuenta de Plataforma · Plataforma › Cuentas",
+      "resultado": "Acceso retirado · Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
+      "avanzar": "Compará el estado en las cuatro marcas. Continuá al ejemplo siguiente.",
+      "ruta": "Plataforma › Cuentas"
+    }
+  ]
+}

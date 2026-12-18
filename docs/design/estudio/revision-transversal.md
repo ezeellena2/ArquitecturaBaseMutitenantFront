@@ -6,7 +6,9 @@
 
 **[V6A aprobada](V6A-Base/README.md) · 18/12/2026.** Suma 20 parejas de tarea y una de comparación, 147 estados por dispositivo. Acumulado de diseño de 463 parejas, 926 vistas y 10.129 estados por tamaño.
 
-**[V6B aprobada](V6B-Bases/README.md) · 18/12/2026.** Incorpora 12 parejas y 240 situaciones por tamaño. Acumulado de 475 parejas, 950 lienzos y 10.369 estados por tamaño. [V6C](inventario-v6.md#v6c) queda aparte con 14 tareas y 280 situaciones por tamaño. Los circuitos de V5E y los pasos de revisión no se vuelven a sumar.
+**[V6B aprobada](V6B-Bases/README.md) · 18/12/2026.** Incorpora 12 parejas y 240 situaciones por tamaño. Acumulado de 475 parejas, 950 lienzos y 10.369 estados por tamaño.
+
+**[V6C aprobada](V6C-MCP/README.md) · 18/12/2026.** Incorpora 14 parejas y 280 situaciones por tamaño. Acumulado de 489 parejas, 978 lienzos y 10.649 estados por tamaño. [V6D](inventario-v6.md#v6d) en revisión con 2 parejas y 114 situaciones por tamaño. La [revisión de V6](revision-v6.md) reúne 30 circuitos y 209 pasos. Los circuitos de V5E y los pasos de revisión no se vuelven a sumar.
 
 **Cierre visual del 18/12/2026.** 405 tareas aprobadas en escritorio y teléfono, desde V0 hasta V4E. Genérico, Nexobyte, Tower Travel y Del Sud conservan la tarea y el acceso. [V4E](V4E-Plataforma/README.md) incluye la gestión móvil completa de la biblioteca oficial. [V4](inventario-v4.md) agrupa 272 antecedentes en 97 parejas. No sumar los antecedentes al universo de producto.
 
@@ -168,7 +170,7 @@ Seguir la navegación del acceso, las rutas de cada módulo y los diálogos de c
 | Tanda | Tableros | Pares literales | Sin par por nombre | Revisión necesaria |
 | --- | ---: | ---: | ---: | --- |
 | V5 | 44 | 20 | 4 | [Inventario definitivo](inventario-v5.md). Landing y Landing-Movil son pareja funcional. Más y Campana personales se comparan con el menú y la campana de escritorio. V5A–D aprobadas. V5E aprobada y V5 cerrada. |
-| V6 | 95 | 44 | 7 | [Inventario definitivo](inventario-v6.md). Dos parejas funcionales de chat, adaptaciones móviles de Legales y Difusiones y comparación de Filas con 12 anfitriones. V6A y V6B aprobadas. V6C en revisión. Mantener sujeto a K0 el alcance SQL. |
+| V6 | 95 | 44 | 7 | [Inventario definitivo](inventario-v6.md). Dos parejas funcionales de chat, adaptaciones móviles de Legales y Difusiones y comparación de Filas con 12 anfitriones. V6A, V6B y V6C aprobadas. V6D en revisión. Mantener sujeto a K0 el alcance SQL. |
 
 Para esta cuenta se busca el prefijo M- en la misma tanda. Un ID sin par literal puede ser una variante, una integración o un paso dentro de otra tarea. Las 92 parejas de [IA](IA-Empresas/README.md) siguen en evaluación aparte. No reemplazan V2G ni anticipan aprobación de V6.
 
