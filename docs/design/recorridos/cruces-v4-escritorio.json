@@ -1,0 +1,1664 @@
+{
+  "id": "cruces-v4-escritorio",
+  "titulo": "Modernización · Cruces con V4 · Escritorio",
+  "orden": 890,
+  "resumen": "Circuitos 13 a 24. Las 97 tareas de V4 con los accesos y las funciones relacionadas de V0 a V3. Ejemplos independientes.",
+  "pasos": [
+    {
+      "tablero": "V2E-Acceso",
+      "tweaks": {
+        "estado": "Cambiar de acceso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "13 · Accesos y carpetas · Cambiar de acceso",
+      "texto": "Elegí un contexto. No se combinan los datos de Organización con los personales.",
+      "resultado": "Elegí un contexto. No se combinan los datos de Organización con los personales.",
+      "avanzar": "Al pasar de gestión a solo carga, abrir el destino permitido y vaciar la selección inaccesible. Mover una carpeta no concede acceso a su contenido.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "V2A-Usuario",
+      "tweaks": {
+        "estado": "Acceso del usuario"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "13 · Accesos y carpetas · Acceso del usuario",
+      "texto": "Revisá el estado, el rol general y las empresas. Probá cambiar el rol de Delta S.A.",
+      "resultado": "La edición separa organización y empresa.",
+      "avanzar": "Al pasar de gestión a solo carga, abrir el destino permitido y vaciar la selección inaccesible. Mover una carpeta no concede acceso a su contenido.",
+      "ruta": "Organización / Usuarios"
+    },
+    {
+      "tablero": "V2B-CambiarRoles",
+      "tweaks": {
+        "estado": "Cambiar roles"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "13 · Accesos y carpetas · Cambiar roles",
+      "texto": "Revisá el alcance de cada rol de Tomás Acosta. Solo se cambia su acceso a Delta S.A.",
+      "resultado": "Revisá el alcance de cada rol de Tomás Acosta. Solo se cambia su acceso a Delta S.A.",
+      "avanzar": "Al pasar de gestión a solo carga, abrir el destino permitido y vaciar la selección inaccesible. Mover una carpeta no concede acceso a su contenido.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "V4A-Formularios",
+      "tweaks": {
+        "estado": "Solo carga"
+      },
+      "actor": "Organización · Formularios",
+      "titulo": "13 · Accesos y carpetas · Solo carga",
+      "texto": "Abrí Visita a cliente desde Solo carga. Con Gestión verificá también el estado De baja y usá Carpetas desde la fila.",
+      "resultado": "Unificar la lista y sus acciones por permiso. Volver desde una carga con filtros y selección. Verificar borrador, versión visible, baja y sin coincidencias.",
+      "avanzar": "Al pasar de gestión a solo carga, abrir el destino permitido y vaciar la selección inaccesible. Mover una carpeta no concede acceso a su contenido.",
+      "ruta": "Formularios · Formularios"
+    },
+    {
+      "tablero": "V4A-Menu",
+      "tweaks": {
+        "estado": "Ventas"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "13 · Accesos y carpetas · Ventas",
+      "texto": "Elegí Ventas, plegá Visitas y volvé a abrir el grupo. Compará Sin administración.",
+      "resultado": "Conservar los dos niveles, el grupo plegado y el orden alfabético sin revelar carpetas ajenas.",
+      "avanzar": "Al pasar de gestión a solo carga, abrir el destino permitido y vaciar la selección inaccesible. Mover una carpeta no concede acceso a su contenido.",
+      "ruta": "Formularios · Menú de carpetas"
+    },
+    {
+      "tablero": "V4A-Crear",
+      "tweaks": {
+        "estado": "Datos y selección"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "13 · Accesos y carpetas · Datos y selección",
+      "texto": "Buscá un formulario, cambiá de página y comprobá la selección. Para el error de nombre elegí Nombre repetido.",
+      "resultado": "Nombre duplicado, icono disponible y selección paginada. Doble toque crea una sola carpeta.",
+      "avanzar": "Al pasar de gestión a solo carga, abrir el destino permitido y vaciar la selección inaccesible. Mover una carpeta no concede acceso a su contenido.",
+      "ruta": "Formularios · Nueva carpeta"
+    },
+    {
+      "tablero": "V4A-Asignar",
+      "tweaks": {
+        "estado": "Asignar formulario"
+      },
+      "actor": "Organización · Carpetas en las dos listas",
+      "titulo": "13 · Accesos y carpetas · Asignar formulario",
+      "texto": "Alterná Asignar formulario y Asignar catálogo. Compará los destinos con Sin carpeta.",
+      "resultado": "Comparar sin carpeta y varias carpetas. Verificar separación de las facultades sobre formularios y catálogos.",
+      "avanzar": "Al pasar de gestión a solo carga, abrir el destino permitido y vaciar la selección inaccesible. Mover una carpeta no concede acceso a su contenido.",
+      "ruta": "Formularios · Carpetas"
+    },
+    {
+      "tablero": "V4A-Mover",
+      "tweaks": {
+        "estado": "Mover subcarpeta"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "13 · Accesos y carpetas · Mover subcarpeta",
+      "texto": "Abrí Borrar carpeta. Contrastá Ciclo, Tercer nivel y Conflicto antes de dar por terminado el recorrido.",
+      "resultado": "Mostrar recuento y efectos antes de aceptar. Bloquear ciclo, tercer nivel y conflicto. Conservar los elementos.",
+      "avanzar": "Al pasar de gestión a solo carga, abrir el destino permitido y vaciar la selección inaccesible. Mover una carpeta no concede acceso a su contenido.",
+      "ruta": "Formularios · Administrar carpetas"
+    },
+    {
+      "tablero": "V4A-Entrada",
+      "tweaks": {
+        "estado": "Solo cargar"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "13 · Accesos y carpetas · Solo cargar",
+      "texto": "Compará «Solo cargar» con «Ver respuestas». Es la misma Visita a cliente. Primero se comprueba lectura o aprobación, después carga y por último gestión. No se obtiene acceso por la carpeta.",
+      "resultado": "Ver o aprobar abre planilla, solo carga abre carga y solo gestión abre diseño. Verificar combinaciones de permisos.",
+      "avanzar": "Al pasar de gestión a solo carga, abrir el destino permitido y vaciar la selección inaccesible. Mover una carpeta no concede acceso a su contenido.",
+      "ruta": "Formularios · Abrir desde Ventas"
+    },
+    {
+      "tablero": "V4A-Recuperar",
+      "tweaks": {
+        "estado": "Selección pendiente"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "13 · Accesos y carpetas · Selección pendiente",
+      "texto": "Compará «Selección pendiente» con «Solo catálogos». La vista de administración puede mostrar carpetas que no aparecen en el menú. Al reintentar se mantiene la elección salvo que se haya retirado el acceso.",
+      "resultado": "Distinguir solo catálogos, vacío, error, cuota y conflicto. Conservar selección al reintentar.",
+      "avanzar": "Al pasar de gestión a solo carga, abrir el destino permitido y vaciar la selección inaccesible. Mover una carpeta no concede acceso a su contenido.",
+      "ruta": "Formularios · Carpetas de la organización"
+    },
+    {
+      "tablero": "V4A-Entrada",
+      "tweaks": {
+        "estado": "Solo administrar"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "13 · Accesos y carpetas · Solo administrar",
+      "texto": "Compará «Solo administrar» con «Ver respuestas». Es la misma Visita a cliente. Primero se comprueba lectura o aprobación, después carga y por último gestión. No se obtiene acceso por la carpeta.",
+      "resultado": "Ver o aprobar abre planilla, solo carga abre carga y solo gestión abre diseño. Verificar combinaciones de permisos.",
+      "avanzar": "Al pasar de gestión a solo carga, abrir el destino permitido y vaciar la selección inaccesible. Mover una carpeta no concede acceso a su contenido.",
+      "ruta": "Formularios · Abrir desde Ventas"
+    },
+    {
+      "tablero": "V4A-Catalogos",
+      "tweaks": {
+        "estado": "Todos"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "14 · Datos y catálogos · Todos",
+      "texto": "Buscá «prove», entrá a Proveedores y volvé por la flecha. Compará sin usos y sin permiso para consultarlos.",
+      "resultado": "Mantener búsqueda y carpeta. Distinguir catálogo sin uso, retirado y propuesta sin guardar.",
+      "avanzar": "Comparar referencia restringida con texto libre y distinguir valor ausente de opción retirada. Reemplazar exige revisar la importación. Una propuesta no autoriza a borrar un catálogo reservado.",
+      "ruta": "Formularios · Catálogos"
+    },
+    {
+      "tablero": "V4A-Manual",
+      "tweaks": {
+        "estado": "Resumen"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "14 · Datos y catálogos · Resumen",
+      "texto": "Abrí los campos y Lo usan. Volvé al resumen y compará el acceso de lectura.",
+      "resultado": "Comparar campos, opciones, filtro y dependencias. Ocultar edición sin administración.",
+      "avanzar": "Comparar referencia restringida con texto libre y distinguir valor ausente de opción retirada. Reemplazar exige revisar la importación. Una propuesta no autoriza a borrar un catálogo reservado.",
+      "ruta": "Formularios · Proveedores"
+    },
+    {
+      "tablero": "V4A-Origen",
+      "tweaks": {
+        "estado": "Restringido"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "14 · Datos y catálogos · Restringido",
+      "texto": "Compará «Restringido» con «Miembros». Compará el filtro de miembros con el de contactos. Todas las condiciones se aplican juntas. Un origen restringido no devuelve nombres ni explicaciones sobre clientes.",
+      "resultado": "Respetar el origen autorizado y sus filtros. Distinguir contacto no visible de colección vacía.",
+      "avanzar": "Comparar referencia restringida con texto libre y distinguir valor ausente de opción retirada. Reemplazar exige revisar la importación. Una propuesta no autoriza a borrar un catálogo reservado.",
+      "ruta": "Formularios · Origen de opciones"
+    },
+    {
+      "tablero": "V4A-Campos",
+      "tweaks": {
+        "estado": "Campo de filtro"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "14 · Datos y catálogos · Campo de filtro",
+      "texto": "Seleccioná Zona. Revisá las opciones sin valor y los duplicados antes de volver al editor.",
+      "resultado": "Tipo, obligatoriedad, validación y uso por opciones existentes. Releer al cambiar la revisión.",
+      "avanzar": "Comparar referencia restringida con texto libre y distinguir valor ausente de opción retirada. Reemplazar exige revisar la importación. Una propuesta no autoriza a borrar un catálogo reservado.",
+      "ruta": "Formularios · Campos de Proveedores"
+    },
+    {
+      "tablero": "V4A-Opciones",
+      "tweaks": {
+        "estado": "Editar opción"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "14 · Datos y catálogos · Editar opción",
+      "texto": "En Listado, abrí Aceros Rosario y presioná Listo. Verificá el aviso de cambios locales.",
+      "resultado": "Buscar, editar y volver al conjunto paginado sin descartar cambios. Comprobar etiquetas largas en celular.",
+      "avanzar": "Comparar referencia restringida con texto libre y distinguir valor ausente de opción retirada. Reemplazar exige revisar la importación. Una propuesta no autoriza a borrar un catálogo reservado.",
+      "ruta": "Formularios · Opciones de Proveedores"
+    },
+    {
+      "tablero": "V4A-Importar",
+      "tweaks": {
+        "estado": "Vista previa"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "14 · Datos y catálogos · Vista previa",
+      "texto": "En Elegir origen, elegí el archivo de muestra y seguí hasta Ver errores. Continuá y probá aplicar sin marcar la confirmación. Luego confirmá. Repetí con Pegar datos.",
+      "resultado": "Incluir en Opciones la selección, vista previa, filas rechazadas y reintento sin duplicados.",
+      "avanzar": "Comparar referencia restringida con texto libre y distinguir valor ausente de opción retirada. Reemplazar exige revisar la importación. Una propuesta no autoriza a borrar un catálogo reservado.",
+      "ruta": "Formularios · Importar opciones"
+    },
+    {
+      "tablero": "V4A-Ordenar",
+      "tweaks": {
+        "estado": "Por campo"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "14 · Datos y catálogos · Por campo",
+      "texto": "En Orden manual usá Subir y Bajar. Cruzá el límite del cuarto renglón y verificá el segundo tramo.",
+      "resultado": "Alternativa al arrastre, orden por campo y conservación del orden al paginar.",
+      "avanzar": "Comparar referencia restringida con texto libre y distinguir valor ausente de opción retirada. Reemplazar exige revisar la importación. Una propuesta no autoriza a borrar un catálogo reservado.",
+      "ruta": "Formularios · Ordenar opciones"
+    },
+    {
+      "tablero": "V4A-Asistente",
+      "tweaks": {
+        "estado": "Comparación"
+      },
+      "actor": "Organización · Asistente y editor de catálogo",
+      "titulo": "14 · Datos y catálogos · Comparación",
+      "texto": "Llevá la comparación al editor. Contrastá Pendiente, Confirmar aprobación, Descartar y Otra versión.",
+      "resultado": "Comparar propuesta con valores actuales, distinguir importación y guardado y bloquear aplicación sobre otra versión.",
+      "avanzar": "Comparar referencia restringida con texto libre y distinguir valor ausente de opción retirada. Reemplazar exige revisar la importación. Una propuesta no autoriza a borrar un catálogo reservado.",
+      "ruta": "Formularios · Sugerencias de catálogo"
+    },
+    {
+      "tablero": "V4A-Eliminar",
+      "tweaks": {
+        "estado": "Uso reservado"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "14 · Datos y catálogos · Uso reservado",
+      "texto": "Compará «Uso reservado» con «Confirmación». Solo un catálogo local con historial completo y sin uso admite eliminación. Compará bloqueo por reserva, evidencia insuficiente y referencia creada al confirmar.",
+      "resultado": "Decisión 320. Abrir desde lista o editor. Cantidad de opciones propias, dependencias reservadas y uso concurrente.",
+      "avanzar": "Comparar referencia restringida con texto libre y distinguir valor ausente de opción retirada. Reemplazar exige revisar la importación. Una propuesta no autoriza a borrar un catálogo reservado.",
+      "ruta": "Formularios · Eliminar catálogo"
+    },
+    {
+      "tablero": "V4A-Faltan",
+      "tweaks": {
+        "estado": "Sin revisar"
+      },
+      "actor": "Organización · Temas sin formulario",
+      "titulo": "14 · Datos y catálogos · Sin revisar",
+      "texto": "Abrí Remitos de proveedores, seleccioná Armar con IA y volvé. Revisá el tema que queda seleccionado.",
+      "resultado": "Separar pendientes de revisados y de propuesta. Preservar el tema al volver desde el Asistente.",
+      "avanzar": "Comparar referencia restringida con texto libre y distinguir valor ausente de opción retirada. Reemplazar exige revisar la importación. Una propuesta no autoriza a borrar un catálogo reservado.",
+      "ruta": "Formularios · Formularios que faltan"
+    },
+    {
+      "tablero": "V4A-Datos",
+      "tweaks": {
+        "estado": "Sin lectura de personas"
+      },
+      "actor": "Organización · Datos de personas",
+      "titulo": "14 · Datos y catálogos · Sin lectura de personas",
+      "texto": "Compará «Sin lectura de personas» con «Definiciones». Separá definición y valores. Ver nombres y valores exige lectura de usuarios. Antes de cambiar la fuente se informa cuántas personas perderán el dato.",
+      "resultado": "Separar definiciones y valores. Comprobar que el permiso de diseño no concede lectura de personas.",
+      "avanzar": "Comparar referencia restringida con texto libre y distinguir valor ausente de opción retirada. Reemplazar exige revisar la importación. Una propuesta no autoriza a borrar un catálogo reservado.",
+      "ruta": "Formularios · Datos de las personas"
+    },
+    {
+      "tablero": "V4A-Usuario",
+      "tweaks": {
+        "estado": "Datos del miembro"
+      },
+      "actor": "Organización · Usuario y datos",
+      "titulo": "14 · Datos y catálogos · Datos del miembro",
+      "texto": "Alterná Acceso y Datos. Revisá la opción retirada y los estados de revocación, sin exponer el valor anterior.",
+      "resultado": "Coordinar con V2A. Mostrar solo datos administrables del miembro vigente. Probar revocación al guardar.",
+      "avanzar": "Comparar referencia restringida con texto libre y distinguir valor ausente de opción retirada. Reemplazar exige revisar la importación. Una propuesta no autoriza a borrar un catálogo reservado.",
+      "ruta": "Formularios · Tomás Acosta"
+    },
+    {
+      "tablero": "V2G-Propuesta",
+      "tweaks": {
+        "estado": "Propuesta para revisar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "14 · Datos y catálogos · Propuesta para revisar",
+      "texto": "Referencia futura de V3. Hoy la lista de acciones calificadas está vacía. La revisión humana ocurre en la pantalla de origen.",
+      "resultado": "Referencia futura de V3. Hoy la lista de acciones calificadas está vacía. La revisión humana ocurre en la pantalla de origen.",
+      "avanzar": "Comparar referencia restringida con texto libre y distinguir valor ausente de opción retirada. Reemplazar exige revisar la importación. Una propuesta no autoriza a borrar un catálogo reservado.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Todas las plantillas"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "15 · Biblioteca y copia · Todas las plantillas",
+      "texto": "Buscá Visita, elegí Ventas y abrí la plantilla. Volvé al listado y quitá los filtros. Compará las 12 organizaciones que la usaron con la vigencia actual. Revisá la separación entre retirada, borrador y versión publicada.",
+      "resultado": "Filtrar por categoría y vigencia. Separar borrador, publicación y retiro de la copia de Organización.",
+      "avanzar": "Verificar permiso por operación, identidad y motivo en la biblioteca. Bloquear copia sin permisos necesarios. Retirar impide nuevas copias y conserva las realizadas. Ninguna plantilla abre respuestas privadas.",
+      "ruta": "Plataforma · Biblioteca · Biblioteca de formularios"
+    },
+    {
+      "tablero": "V4E-Categorias",
+      "tweaks": {
+        "estado": "Categoría en uso"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "15 · Biblioteca y copia · Categoría en uso",
+      "texto": "Compará «Categoría en uso» con «Orden de la biblioteca». Buscá una categoría y revisá los recuentos. Compará el bloqueo de Ventas con la eliminación de Calidad sin referencias. Reordená sin perder los cambios de otra sesión.",
+      "resultado": "Diseñar búsqueda y edición móvil. Validar duplicado, categoría en uso y cambios simultáneos.",
+      "avanzar": "Verificar permiso por operación, identidad y motivo en la biblioteca. Bloquear copia sin permisos necesarios. Retirar impide nuevas copias y conserva las realizadas. Ninguna plantilla abre respuestas privadas.",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "V4E-Plantilla",
+      "tweaks": {
+        "estado": "Editar borrador"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "15 · Biblioteca y copia · Editar borrador",
+      "texto": "Desde E02 elegí Nueva plantilla, completá la ficha y revisá el motivo. En Visita a cliente abrí Preguntas, Catálogos, Vista previa y Publicación. Cancelá la confirmación, conservá el borrador y compará con una salida sin guardar.",
+      "resultado": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
+      "avanzar": "Verificar permiso por operación, identidad y motivo en la biblioteca. Bloquear copia sin permisos necesarios. Retirar impide nuevas copias y conserva las realizadas. Ninguna plantilla abre respuestas privadas.",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "V4E-Publicar",
+      "tweaks": {
+        "estado": "Validación del paquete"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "15 · Biblioteca y copia · Validación del paquete",
+      "texto": "Compará «Validación del paquete» con «Revisar versión 3». Contrastá las versiones 2 y 3, el perfil de WhatsApp y las referencias antes de publicar. Verificá motivo e identidad. Las organizaciones conservan las copias que ya hicieron.",
+      "resultado": "En la ficha móvil revisar versión y disponibilidad antes de publicar. Las copias existentes conservan sus datos.",
+      "avanzar": "Verificar permiso por operación, identidad y motivo en la biblioteca. Bloquear copia sin permisos necesarios. Retirar impide nuevas copias y conserva las realizadas. Ninguna plantilla abre respuestas privadas.",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "V4E-Publicar",
+      "tweaks": {
+        "estado": "Motivo de publicación"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "15 · Biblioteca y copia · Motivo de publicación",
+      "texto": "Compará «Motivo de publicación» con «Revisar versión 3». Contrastá las versiones 2 y 3, el perfil de WhatsApp y las referencias antes de publicar. Verificá motivo e identidad. Las organizaciones conservan las copias que ya hicieron.",
+      "resultado": "En la ficha móvil revisar versión y disponibilidad antes de publicar. Las copias existentes conservan sus datos.",
+      "avanzar": "Verificar permiso por operación, identidad y motivo en la biblioteca. Bloquear copia sin permisos necesarios. Retirar impide nuevas copias y conserva las realizadas. Ninguna plantilla abre respuestas privadas.",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "V4E-Publicar",
+      "tweaks": {
+        "estado": "Confirmar identidad"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "15 · Biblioteca y copia · Confirmar identidad",
+      "texto": "Compará «Confirmar identidad» con «Revisar versión 3». Contrastá las versiones 2 y 3, el perfil de WhatsApp y las referencias antes de publicar. Verificá motivo e identidad. Las organizaciones conservan las copias que ya hicieron.",
+      "resultado": "En la ficha móvil revisar versión y disponibilidad antes de publicar. Las copias existentes conservan sus datos.",
+      "avanzar": "Verificar permiso por operación, identidad y motivo en la biblioteca. Bloquear copia sin permisos necesarios. Retirar impide nuevas copias y conserva las realizadas. Ninguna plantilla abre respuestas privadas.",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "V4E-Publicar",
+      "tweaks": {
+        "estado": "Versión publicada"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "15 · Biblioteca y copia · Versión publicada",
+      "texto": "Compará «Versión publicada» con «Revisar versión 3». Contrastá las versiones 2 y 3, el perfil de WhatsApp y las referencias antes de publicar. Verificá motivo e identidad. Las organizaciones conservan las copias que ya hicieron.",
+      "resultado": "En la ficha móvil revisar versión y disponibilidad antes de publicar. Las copias existentes conservan sus datos.",
+      "avanzar": "Verificar permiso por operación, identidad y motivo en la biblioteca. Bloquear copia sin permisos necesarios. Retirar impide nuevas copias y conserva las realizadas. Ninguna plantilla abre respuestas privadas.",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "V4A-Biblioteca",
+      "tweaks": {
+        "estado": "Publicadas"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "15 · Biblioteca y copia · Publicadas",
+      "texto": "Buscá Visita, abrí su ficha y volvé. Compará Sin resultados y Biblioteca vacía.",
+      "resultado": "Categoría, búsqueda paginada y distinción entre biblioteca vacía y filtro sin resultados.",
+      "avanzar": "Verificar permiso por operación, identidad y motivo en la biblioteca. Bloquear copia sin permisos necesarios. Retirar impide nuevas copias y conserva las realizadas. Ninguna plantilla abre respuestas privadas.",
+      "ruta": "Formularios · Biblioteca de formularios"
+    },
+    {
+      "tablero": "V4A-Plantilla",
+      "tweaks": {
+        "estado": "Ficha"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "15 · Biblioteca y copia · Ficha",
+      "texto": "Alterná Ficha, Preguntas, Reglas y Vista de carga. Lectura prevista corresponde a una segunda plantilla.",
+      "resultado": "Comparar versión, reglas de ejemplo y lectura prevista antes de copiar. Mantener separado el original de Plataforma.",
+      "avanzar": "Verificar permiso por operación, identidad y motivo en la biblioteca. Bloquear copia sin permisos necesarios. Retirar impide nuevas copias y conserva las realizadas. Ninguna plantilla abre respuestas privadas.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "V4A-Borrador",
+      "tweaks": {
+        "estado": "Sin permiso de catálogo"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "15 · Biblioteca y copia · Sin permiso de catálogo",
+      "texto": "Compará «Sin permiso de catálogo» con «Destino elegido». Elegí la carpeta desde la ficha y revisá el prefijo. Los catálogos se copian como nuevos. Reintentar recupera el mismo borrador. Cambiar el destino obliga a revisar.",
+      "resultado": "Integrar la elección de carpeta en la ficha. Repetir con la misma clave y tratar el cambio de destino como conflicto.",
+      "avanzar": "Verificar permiso por operación, identidad y motivo en la biblioteca. Bloquear copia sin permisos necesarios. Retirar impide nuevas copias y conserva las realizadas. Ninguna plantilla abre respuestas privadas.",
+      "ruta": "Formularios · Crear borrador"
+    },
+    {
+      "tablero": "V4A-Borrador",
+      "tweaks": {
+        "estado": "Destino elegido"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "15 · Biblioteca y copia · Destino elegido",
+      "texto": "Partí de Usar plantilla. Intentá crear sin elegir destino, elegí Ventas y revisá la espera. En Destino distinto, consultá el intento original y recuperá el borrador.",
+      "resultado": "Integrar la elección de carpeta en la ficha. Repetir con la misma clave y tratar el cambio de destino como conflicto.",
+      "avanzar": "Verificar permiso por operación, identidad y motivo en la biblioteca. Bloquear copia sin permisos necesarios. Retirar impide nuevas copias y conserva las realizadas. Ninguna plantilla abre respuestas privadas.",
+      "ruta": "Formularios · Crear borrador"
+    },
+    {
+      "tablero": "V4E-Retirar",
+      "tweaks": {
+        "estado": "Revisar impacto"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "15 · Biblioteca y copia · Revisar impacto",
+      "texto": "Contrastá las 12 organizaciones que usaron la plantilla con la disponibilidad futura. Llegá a la confirmación y cancelá. Después simulá el retiro y la revisión para volver a publicar. Revisá el caso de una versión posterior a la que abriste.",
+      "resultado": "Separar la acción destructiva y revisar consecuencias. Impedir nuevas copias sin borrar las anteriores.",
+      "avanzar": "Verificar permiso por operación, identidad y motivo en la biblioteca. Bloquear copia sin permisos necesarios. Retirar impide nuevas copias y conserva las realizadas. Ninguna plantilla abre respuestas privadas.",
+      "ruta": "Plataforma · Biblioteca · Retirar plantilla"
+    },
+    {
+      "tablero": "V4E-Retirar",
+      "tweaks": {
+        "estado": "Plantilla retirada"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "15 · Biblioteca y copia · Plantilla retirada",
+      "texto": "Compará «Plantilla retirada» con «Revisar impacto». Revisá la plantilla y el uso antes de retirarla. Probá la decisión concurrente. No habrá nuevas copias mientras esté retirada y las existentes siguen disponibles.",
+      "resultado": "Separar la acción destructiva y revisar consecuencias. Impedir nuevas copias sin borrar las anteriores.",
+      "avanzar": "Verificar permiso por operación, identidad y motivo en la biblioteca. Bloquear copia sin permisos necesarios. Retirar impide nuevas copias y conserva las realizadas. Ninguna plantilla abre respuestas privadas.",
+      "ruta": "Plataforma · Biblioteca · Retirar plantilla"
+    },
+    {
+      "tablero": "V4B-Copiar",
+      "tweaks": {
+        "estado": "Datos de la copia"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "15 · Biblioteca y copia · Datos de la copia",
+      "texto": "Entrá desde la lista. Intentá usar VIS, corregí a VIS2 y creá una copia. Probá Recuperar intento sin repetir el alta.",
+      "resultado": "Integrar en la lista. Confirmar origen y destino. Evitar duplicación y apertura accidental de la versión publicada.",
+      "avanzar": "Verificar permiso por operación, identidad y motivo en la biblioteca. Bloquear copia sin permisos necesarios. Retirar impide nuevas copias y conserva las realizadas. Ninguna plantilla abre respuestas privadas.",
+      "ruta": "Formularios · Copiar formulario"
+    },
+    {
+      "tablero": "MS-Modulos",
+      "tweaks": {
+        "estado": "Apagado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "16 · Máximos, publicación y vigencia · Apagado",
+      "texto": "Compará estado, precio mensual y próximo precio de Formularios en Grupo Delta.",
+      "resultado": "En el menú de Formularios aparecen Suscribirme, Probar gratis 14 días y Pedir.",
+      "avanzar": "Contrastar habilitación comercial, ajuste global, valor local y versión publicada. Volver a habilitar no publica el borrador. La modalidad elegida no habilita por sí sola un canal.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "V2D-LimitesModulos",
+      "tweaks": {
+        "estado": "Límites de módulos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "16 · Máximos, publicación y vigencia · Límites de módulos",
+      "texto": "Revisá los perfiles de Asistente, WhatsApp e integraciones MCP. No confundir la cuota con un permiso.",
+      "resultado": "Revisá los perfiles de Asistente, WhatsApp e integraciones MCP. No confundir la cuota con un permiso.",
+      "avanzar": "Contrastar habilitación comercial, ajuste global, valor local y versión publicada. Volver a habilitar no publica el borrador. La modalidad elegida no habilita por sí sola un canal.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "V4E-Maximos",
+      "tweaks": {
+        "estado": "Comparar con Organización"
+      },
+      "actor": "Plataforma · Formularios",
+      "titulo": "16 · Máximos, publicación y vigencia · Comparar con Organización",
+      "texto": "Compará «Comparar con Organización» con «Archivos y alcance». Compará el máximo de Plataforma con el valor guardado por una organización de ejemplo. Bajá el máximo, revisá la versión ya publicada y comprobá qué ocurre al volver a subirlo.",
+      "resultado": "Comparar con Organización sin permitir que se superen los máximos. Cubrir edición concurrente y validaciones en teléfono.",
+      "avanzar": "Contrastar habilitación comercial, ajuste global, valor local y versión publicada. Volver a habilitar no publica el borrador. La modalidad elegida no habilita por sí sola un canal.",
+      "ruta": "Plataforma · Formularios · Máximos de Formularios"
+    },
+    {
+      "tablero": "V4E-Maximos",
+      "tweaks": {
+        "estado": "Bajar el máximo"
+      },
+      "actor": "Plataforma · Formularios",
+      "titulo": "16 · Máximos, publicación y vigencia · Bajar el máximo",
+      "texto": "Compará «Bajar el máximo» con «Archivos y alcance». Compará el máximo de Plataforma con el valor guardado por una organización de ejemplo. Bajá el máximo, revisá la versión ya publicada y comprobá qué ocurre al volver a subirlo.",
+      "resultado": "Comparar con Organización sin permitir que se superen los máximos. Cubrir edición concurrente y validaciones en teléfono.",
+      "avanzar": "Contrastar habilitación comercial, ajuste global, valor local y versión publicada. Volver a habilitar no publica el borrador. La modalidad elegida no habilita por sí sola un canal.",
+      "ruta": "Plataforma · Formularios · Máximos de Formularios"
+    },
+    {
+      "tablero": "V4A-Configuracion",
+      "tweaks": {
+        "estado": "Límites efectivos"
+      },
+      "actor": "Organización · Configuración de Organización",
+      "titulo": "16 · Máximos, publicación y vigencia · Límites efectivos",
+      "texto": "Compará Archivos y Documentos. En Fuera de rango intentá guardar. En Máximo reducido cotejá el límite efectivo.",
+      "resultado": "Mostrar origen de límites, valor efectivo y errores. Comparar con máximos de Plataforma sin exponer su administración.",
+      "avanzar": "Contrastar habilitación comercial, ajuste global, valor local y versión publicada. Volver a habilitar no publica el borrador. La modalidad elegida no habilita por sí sola un canal.",
+      "ruta": "Formularios · Configuración de Formularios"
+    },
+    {
+      "tablero": "V4B-Editor",
+      "tweaks": {
+        "estado": "Diseño"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "16 · Máximos, publicación y vigencia · Diseño",
+      "texto": "Alterná Diseño, General, Preguntas y Canales. Reordená una pregunta con las flechas. Probá Salir y contrastá el conflicto de revisión.",
+      "resultado": "Comparar diseño con publicación vigente. Conservar filtros, archivos, canal y correo. Probar reordenamiento, versión desactualizada y salida sin guardar.",
+      "avanzar": "Contrastar habilitación comercial, ajuste global, valor local y versión publicada. Volver a habilitar no publica el borrador. La modalidad elegida no habilita por sí sola un canal.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "V4B-Oficial",
+      "tweaks": {
+        "estado": "Versión publicada"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "16 · Máximos, publicación y vigencia · Versión publicada",
+      "texto": "Compará la vista de la versión 4 con el borrador 5. En Fallo del canal probá Reintentar. Revisá Solo lectura.",
+      "resultado": "Previsualizar sin publicar. Mostrar progreso, fallo y retorno al editor con el mismo borrador.",
+      "avanzar": "Contrastar habilitación comercial, ajuste global, valor local y versión publicada. Volver a habilitar no publica el borrador. La modalidad elegida no habilita por sí sola un canal.",
+      "ruta": "Formularios · Vista oficial"
+    },
+    {
+      "tablero": "V4B-Publicar",
+      "tweaks": {
+        "estado": "Audiencia y canal"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "16 · Máximos, publicación y vigencia · Audiencia y canal",
+      "texto": "Compará «Audiencia y canal» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Contrastar habilitación comercial, ajuste global, valor local y versión publicada. Volver a habilitar no publica el borrador. La modalidad elegida no habilita por sí sola un canal.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "V4B-Modalidad",
+      "tweaks": {
+        "estado": "Conversación"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "16 · Máximos, publicación y vigencia · Conversación",
+      "texto": "Alterná los cuatro modos. Probá Ambos con el comprobante incompatible. Después compará Perfiles compatibles y Una captura. El modo anterior sigue ligado a su versión.",
+      "resultado": "Decisión 317. Validar compatibilidad con WhatsApp y conservación de la modalidad de la versión anterior.",
+      "avanzar": "Contrastar habilitación comercial, ajuste global, valor local y versión publicada. Volver a habilitar no publica el borrador. La modalidad elegida no habilita por sí sola un canal.",
+      "ruta": "Formularios · Modalidad de la versión"
+    },
+    {
+      "tablero": "V4B-Baja",
+      "tweaks": {
+        "estado": "Envíos abiertos"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "16 · Máximos, publicación y vigencia · Envíos abiertos",
+      "texto": "Compará «Envíos abiertos» con «Impacto». Antes de aceptar, revisá respuestas, aprobaciones, sugerencias y envíos pendientes. Se interrumpen nuevas cargas, los envíos abiertos se pueden responder hasta vencer.",
+      "resultado": "Integrar en lista y editor. Mostrar dependencias, avisos afectados y efecto sobre acceso a anteriores. Exigir revisión actual.",
+      "avanzar": "Contrastar habilitación comercial, ajuste global, valor local y versión publicada. Volver a habilitar no publica el borrador. La modalidad elegida no habilita por sí sola un canal.",
+      "ruta": "Formularios · Dar de baja"
+    },
+    {
+      "tablero": "V4B-Historico",
+      "tweaks": {
+        "estado": "Ficha histórica"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "16 · Máximos, publicación y vigencia · Ficha histórica",
+      "texto": "Abrí el histórico de preguntas y archivos. Contrastá Sin lectura de respuestas y Solo lectura. Revisá el retiro diferido del Flow.",
+      "resultado": "Conservar el modo de lectura y distinguir datos históricos, archivos y reglas que ya no se ejecutan.",
+      "avanzar": "Contrastar habilitación comercial, ajuste global, valor local y versión publicada. Volver a habilitar no publica el borrador. La modalidad elegida no habilita por sí sola un canal.",
+      "ruta": "Formularios · Relevamiento de obra"
+    },
+    {
+      "tablero": "V4B-Reactivar",
+      "tweaks": {
+        "estado": "Reactivar"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "16 · Máximos, publicación y vigencia · Reactivar",
+      "texto": "Recorré la reactivación. En el visor elegí Ver eliminación para comparar un borrador distinto. Probá confirmar sin marcar la revisión y con respuestas o envíos abiertos.",
+      "resultado": "Separar las consecuencias. Verificar dependencias vigentes y relectura ante operación concurrente.",
+      "avanzar": "Contrastar habilitación comercial, ajuste global, valor local y versión publicada. Volver a habilitar no publica el borrador. La modalidad elegida no habilita por sí sola un canal.",
+      "ruta": "Formularios · Reactivar o eliminar"
+    },
+    {
+      "tablero": "V4B-Condiciones",
+      "tweaks": {
+        "estado": "Pregunta oculta"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "17 · Editor y carga · Pregunta oculta",
+      "texto": "Compará «Pregunta oculta» con «Condiciones». Cada condición toma una pregunta anterior. Todas deben cumplirse. Si se oculta la pregunta, se descarta su dato y deja de ser obligatoria.",
+      "resultado": "Simular la condición con datos ficticios y comprobar dependencias al mover o eliminar preguntas.",
+      "avanzar": "Al cambiar una condición preservar solo datos compatibles y recalcular totales con el criterio del formulario. La falta de cámara tiene salida. Conciliar una entrega incierta antes de repetirla. Comparar con la vista del autor.",
+      "ruta": "Formularios · Mostrar si"
+    },
+    {
+      "tablero": "V4B-Calculo",
+      "tweaks": {
+        "estado": "Redondeo al par"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "17 · Editor y carga · Redondeo al par",
+      "texto": "Compará «Redondeo al par» con «Fórmula». Probá los decimales y los empates al par. La carga continúa con el cálculo sin respuesta si falta un valor, hay desborde o se divide por cero.",
+      "resultado": "Previsualizar decimales, redondeo y entradas incompletas. Error junto a la expresión y retorno sin perder cambios.",
+      "avanzar": "Al cambiar una condición preservar solo datos compatibles y recalcular totales con el criterio del formulario. La falta de cámara tiene salida. Conciliar una entrega incierta antes de repetirla. Comparar con la vista del autor.",
+      "ruta": "Formularios · Cálculo del total"
+    },
+    {
+      "tablero": "V4B-Bloque",
+      "tweaks": {
+        "estado": "Segundo ítem"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "17 · Editor y carga · Segundo ítem",
+      "texto": "Compará «Segundo ítem» con «Definición». Un único bloque sin anidar. Recorré los ítems en orden y probá el máximo. Foto, Documento y selección múltiple se mantienen fuera del bloque.",
+      "resultado": "Probar repetición, límite, encabezados largos y navegación entre ítems en ancho reducido.",
+      "avanzar": "Al cambiar una condición preservar solo datos compatibles y recalcular totales con el criterio del formulario. La falta de cámara tiene salida. Conciliar una entrega incierta antes de repetirla. Comparar con la vista del autor.",
+      "ruta": "Formularios · Bloque de productos"
+    },
+    {
+      "tablero": "V4B-Listas",
+      "tweaks": {
+        "estado": "Cambio de origen"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "17 · Editor y carga · Cambio de origen",
+      "texto": "Compará «Cambio de origen» con «Vínculo». Cambiá Zona y verificá que solo se limpie Proveedor. El motivo queda intacto. Si falta el dato requerido, la muestra no expone el catálogo completo.",
+      "resultado": "Al cambiar el origen, invalidar solo las elecciones dependientes. Probar lista vacía y dependencia inválida.",
+      "avanzar": "Al cambiar una condición preservar solo datos compatibles y recalcular totales con el criterio del formulario. La falta de cámara tiene salida. Conciliar una entrega incierta antes de repetirla. Comparar con la vista del autor.",
+      "ruta": "Formularios · Listas dependientes"
+    },
+    {
+      "tablero": "V4B-Ubicacion",
+      "tweaks": {
+        "estado": "Permiso denegado"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "17 · Editor y carga · Permiso denegado",
+      "texto": "Compará «Permiso denegado» con «Pregunta». La app pide permiso al tocar. En WhatsApp se solicita antes del Flow. La precisión acompaña al punto y no demuestra presencia. Esta maqueta no consulta la ubicación real.",
+      "resultado": "Mostrar alcance y compatibilidad con el canal. Contrastar la configuración con la denegación al cargar.",
+      "avanzar": "Al cambiar una condición preservar solo datos compatibles y recalcular totales con el criterio del formulario. La falta de cámara tiene salida. Conciliar una entrega incierta antes de repetirla. Comparar con la vista del autor.",
+      "ruta": "Formularios · Ubicación de la visita"
+    },
+    {
+      "tablero": "V4C-Carga",
+      "tweaks": {
+        "estado": "Nueva respuesta"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "17 · Editor y carga · Nueva respuesta",
+      "texto": "Pasá de página a panel. En la carga iniciada desde documento revisá la fecha, el correo y la ubicación. Probá error de fila y cambio de versión.",
+      "resultado": "Unificar página, panel y correo. Conservar el progreso al validar. Contrastar carga propia y respuesta iniciada desde documento.",
+      "avanzar": "Al cambiar una condición preservar solo datos compatibles y recalcular totales con el criterio del formulario. La falta de cámara tiene salida. Conciliar una entrega incierta antes de repetirla. Comparar con la vista del autor.",
+      "ruta": "Organización · Carga y respuestas propias · Pedido de materiales"
+    },
+    {
+      "tablero": "V4C-Opciones",
+      "tweaks": {
+        "estado": "Proveedores"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "17 · Editor y carga · Proveedores",
+      "texto": "Filtrá por Sur, seleccioná y volvé al pedido. Abrí Cambió la zona y Opción retirada desde el selector de escenas.",
+      "resultado": "Probar lista extensa, búsqueda, cambio de respuesta previa y opción retirada durante la edición.",
+      "avanzar": "Al cambiar una condición preservar solo datos compatibles y recalcular totales con el criterio del formulario. La falta de cámara tiene salida. Conciliar una entrega incierta antes de repetirla. Comparar con la vista del autor.",
+      "ruta": "Organización · Carga y respuestas propias · Elegir proveedor"
+    },
+    {
+      "tablero": "V4C-Archivos",
+      "tweaks": {
+        "estado": "Sin permiso de cámara"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "17 · Editor y carga · Sin permiso de cámara",
+      "texto": "Compará «Sin permiso de cámara» con «Adjuntos». Compará el máximo de la versión y lo adjuntado por pregunta. Ante una interrupción retomá el mismo archivo.",
+      "resultado": "Mostrar cuota, permisos de cámara y galería, adjunto inválido, interrupción y reintento sin duplicar.",
+      "avanzar": "Al cambiar una condición preservar solo datos compatibles y recalcular totales con el criterio del formulario. La falta de cámara tiene salida. Conciliar una entrega incierta antes de repetirla. Comparar con la vista del autor.",
+      "ruta": "Organización · Carga y respuestas propias · Fotos y documentos"
+    },
+    {
+      "tablero": "V4C-Entrega",
+      "tweaks": {
+        "estado": "Resultado incierto"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "17 · Editor y carga · Resultado incierto",
+      "texto": "Compará «Resultado incierto» con «Comprobante». Contrastá el número asignado con una entrega sin confirmar. Consultá el resultado antes de repetir. Revisá el alcance propio.",
+      "resultado": "Distinguir espera de número asignado. Al recuperar una entrega incierta no repetir la carga.",
+      "avanzar": "Al cambiar una condición preservar solo datos compatibles y recalcular totales con el criterio del formulario. La falta de cámara tiene salida. Conciliar una entrega incierta antes de repetirla. Comparar con la vista del autor.",
+      "ruta": "Organización · Carga y respuestas propias · Entrega del pedido"
+    },
+    {
+      "tablero": "V4C-Entrega",
+      "tweaks": {
+        "estado": "Comprobante"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "17 · Editor y carga · Comprobante",
+      "texto": "Desde Resultado incierto consultá la entrega. Verificá el mismo número en el comprobante y Mis respuestas. Contrastá Sin autoría.",
+      "resultado": "Distinguir espera de número asignado. Al recuperar una entrega incierta no repetir la carga.",
+      "avanzar": "Al cambiar una condición preservar solo datos compatibles y recalcular totales con el criterio del formulario. La falta de cámara tiene salida. Conciliar una entrega incierta antes de repetirla. Comparar con la vista del autor.",
+      "ruta": "Organización · Carga y respuestas propias · Entrega del pedido"
+    },
+    {
+      "tablero": "V4D-Propias",
+      "tweaks": {
+        "estado": "Cargas propias"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "17 · Editor y carga · Cargas propias",
+      "texto": "Filtrá por WhatsApp y abrí PED-000182. Buscá la decisión en la actividad. Contrastá PED-000178 con la propia aprobada y con el formulario de baja.",
+      "resultado": "Filtrar por autoría antes del recuento. Separar historial propio de lectura global y decisiones ajenas.",
+      "avanzar": "Al cambiar una condición preservar solo datos compatibles y recalcular totales con el criterio del formulario. La falta de cámara tiene salida. Conciliar una entrega incierta antes de repetirla. Comparar con la vista del autor.",
+      "ruta": "Organización · Carga y respuestas propias · Mis respuestas"
+    },
+    {
+      "tablero": "V4E-Reglas",
+      "tweaks": {
+        "estado": "Cuatro reglas de ejemplo"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "18 · Reglas y comunicación · Cuatro reglas de ejemplo",
+      "texto": "Compará las cuatro sugerencias. Abrí la acción de aprobación y el PDF. Identificá el rol y el correo que deben resolverse al usarla. Contrastá una referencia inválida y una organización que ya definió sus reglas.",
+      "resultado": "Distinguir ejemplo de ejecución en una organización. Revalidar configuración de destino al copiar.",
+      "avanzar": "Unir condiciones sobre el mismo ítem, resolver roles y destinatarios en la organización y separar oferta, regla, entrega y preferencia. Revalidar permiso al abrir. Seguir un objeto no amplía el acceso.",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "V4A-Plantilla",
+      "tweaks": {
+        "estado": "Reglas de ejemplo"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "18 · Reglas y comunicación · Reglas de ejemplo",
+      "texto": "Compará «Reglas de ejemplo» con «Ficha». Compará preguntas y reglas sugeridas con la revisión publicada de Plataforma. La lectura prevista se ilustra con un comprobante. El original no cambia.",
+      "resultado": "Comparar versión, reglas de ejemplo y lectura prevista antes de copiar. Mantener separado el original de Plataforma.",
+      "avanzar": "Unir condiciones sobre el mismo ítem, resolver roles y destinatarios en la organización y separar oferta, regla, entrega y preferencia. Revalidar permiso al abrir. Seguir un objeto no amplía el acceso.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "V4B-Reglas",
+      "tweaks": {
+        "estado": "Reglas activas"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "18 · Reglas y comunicación · Reglas activas",
+      "texto": "Compará recepción, aprobación y rechazo. Revisá el correo con PDF y el permiso adicional. Ante una acción incierta evitá duplicar el envío.",
+      "resultado": "Editor en escritorio y vista dedicada en teléfono. Comparar condición, destino y ejecución con permisos revocados.",
+      "avanzar": "Unir condiciones sobre el mismo ítem, resolver roles y destinatarios en la organización y separar oferta, regla, entrega y preferencia. Revalidar permiso al abrir. Seguir un objeto no amplía el acceso.",
+      "ruta": "Formularios · Reglas de Visita a cliente"
+    },
+    {
+      "tablero": "V4B-Item",
+      "tweaks": {
+        "estado": "Ítems diferentes"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "18 · Reglas y comunicación · Ítems diferentes",
+      "texto": "Compará «Ítems diferentes» con «Mismo ítem». Los criterios deben coincidir en el mismo ítem. Separá el alcance de la condición del contenido que se permite incluir en el aviso.",
+      "resultado": "Elegir ítem, alcance y valores del bloque. Mantenerlos tras validar o cancelar.",
+      "avanzar": "Unir condiciones sobre el mismo ítem, resolver roles y destinatarios en la organización y separar oferta, regla, entrega y preferencia. Revalidar permiso al abrir. Seguir un objeto no amplía el acceso.",
+      "ruta": "Formularios · Condiciones del bloque"
+    },
+    {
+      "tablero": "V4B-Plantilla",
+      "tweaks": {
+        "estado": "Revisar destinos"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "18 · Reglas y comunicación · Revisar destinos",
+      "texto": "Compará «Revisar destinos» con «Adaptar». Los ejemplos de Plataforma quedan como sugerencias hasta que una persona revisa roles, canal y autorización local. Verificá también la plantilla fuera de ventana.",
+      "resultado": "Revisar destinos, datos de muestra y autorización efectiva antes de activar.",
+      "avanzar": "Unir condiciones sobre el mismo ítem, resolver roles y destinatarios en la organización y separar oferta, regla, entrega y preferencia. Revalidar permiso al abrir. Seguir un objeto no amplía el acceso.",
+      "ruta": "Formularios · Reglas de la plantilla"
+    },
+    {
+      "tablero": "V4B-Texto",
+      "tweaks": {
+        "estado": "Comparación"
+      },
+      "actor": "Organización · Reglas y Asistente",
+      "titulo": "18 · Reglas y comunicación · Comparación",
+      "texto": "Llevá la propuesta al editor y confirmá. Contrastá un destino modificado y la pérdida de vigencia antes de guardar.",
+      "resultado": "Presentar borrador revisable. Confirmación humana sobre la misma versión y destino. Comparar con V3B.",
+      "avanzar": "Unir condiciones sobre el mismo ítem, resolver roles y destinatarios en la organización y separar oferta, regla, entrega y preferencia. Revalidar permiso al abrir. Seguir un objeto no amplía el acceso.",
+      "ruta": "Formularios · Reglas desde texto"
+    },
+    {
+      "tablero": "V4B-Oferta",
+      "tweaks": {
+        "estado": "Cuándo ofrecer"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "18 · Reglas y comunicación · Cuándo ofrecer",
+      "texto": "Compará Solo oferta y Solo sugerencias. Elegí La IA decide, revisá los campos transferidos y verificá el historial separado.",
+      "resultado": "Incluir reglas de oferta y sugerencias en el editor móvil. Diferenciar configuración de una recomendación efectiva.",
+      "avanzar": "Unir condiciones sobre el mismo ítem, resolver roles y destinatarios en la organización y separar oferta, regla, entrega y preferencia. Revalidar permiso al abrir. Seguir un objeto no amplía el acceso.",
+      "ruta": "Formularios · Oferta y sugerencias"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Reglas de Delta S.A."
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "18 · Reglas y comunicación · Reglas de Delta S.A.",
+      "texto": "Revisá el alcance de una sola empresa.",
+      "resultado": "El ámbito incluye empresa y revisión. Al perder la asignación se descartan las reglas y sus acciones.",
+      "avanzar": "Unir condiciones sobre el mismo ítem, resolver roles y destinatarios en la organización y separar oferta, regla, entrega y preferencia. Revalidar permiso al abrir. Seguir un objeto no amplía el acceso.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V3B-Preferencias",
+      "tweaks": {
+        "estado": "Preferencias de avisos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "18 · Reglas y comunicación · Preferencias de avisos",
+      "texto": "Pasá a Personal y contrastá la configuración propia.",
+      "resultado": "Al pasar a Personal desaparece el ejemplo de Delta y se conserva la selección propia de cada acceso.",
+      "avanzar": "Unir condiciones sobre el mismo ítem, resolver roles y destinatarios en la organización y separar oferta, regla, entrega y preferencia. Revalidar permiso al abrir. Seguir un objeto no amplía el acceso.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "V4D-Avisos",
+      "tweaks": {
+        "estado": "Aviso automático"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "18 · Reglas y comunicación · Aviso automático",
+      "texto": "Entrá a Por qué llegó y revisá el origen de la regla. Compará entrega al remitente y entrega al equipo sin exponer los demás destinos.",
+      "resultado": "Distinguir origen de la novedad y destinatario. Al perder el permiso, interrumpir apertura y conservar el hilo autorizado.",
+      "avanzar": "Unir condiciones sobre el mismo ítem, resolver roles y destinatarios en la organización y separar oferta, regla, entrega y preferencia. Revalidar permiso al abrir. Seguir un objeto no amplía el acceso.",
+      "ruta": "Organización · WhatsApp · Chats · Novedades del pedido"
+    },
+    {
+      "tablero": "V4D-Campana",
+      "tweaks": {
+        "estado": "Aprobación pendiente"
+      },
+      "actor": "Organización · Campana y regreso",
+      "titulo": "18 · Reglas y comunicación · Aprobación pendiente",
+      "texto": "Compará «Aprobación pendiente» con «Sin leer». Probá cada origen sin reconocer los demás avisos. Al volver conservá el filtro. La cuenta, el recurso y sus permisos se comprueban antes de mostrar datos privados.",
+      "resultado": "Contrastar publicación, aprobación, sugerencia y documento. Reusar V2G y V3B. Abrir con la cuenta correcta y reconocer solo lo visto.",
+      "avanzar": "Unir condiciones sobre el mismo ítem, resolver roles y destinatarios en la organización y separar oferta, regla, entrega y preferencia. Revalidar permiso al abrir. Seguir un objeto no amplía el acceso.",
+      "ruta": "Organización · Campana y regreso · Notificaciones"
+    },
+    {
+      "tablero": "V3B-Abrir",
+      "tweaks": {
+        "estado": "Cambiar de acceso"
+      },
+      "actor": "Lucía Fernández · Bosque",
+      "titulo": "18 · Reglas y comunicación · Cambiar de acceso",
+      "texto": "Exigí la elección del acceso de destino antes de mostrar el recurso.",
+      "resultado": "La cancelación conserva Bosque. Las referencias ajenas, inexistentes o vencidas tienen la misma salida sin asunto.",
+      "avanzar": "Unir condiciones sobre el mismo ítem, resolver roles y destinatarios en la organización y separar oferta, regla, entrega y preferencia. Revalidar permiso al abrir. Seguir un objeto no amplía el acceso.",
+      "ruta": "/avisos/abrir/{ref}"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Seguimiento de S-082"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "18 · Reglas y comunicación · Seguimiento de S-082",
+      "texto": "Silenciá esta solicitud hasta la fecha elegida y comprobá qué preferencia general conservarás",
+      "resultado": "El silencio afecta solo a S-082. La pérdida de acceso elimina el editor y los datos de fondo.",
+      "avanzar": "Unir condiciones sobre el mismo ítem, resolver roles y destinatarios en la organización y separar oferta, regla, entrega y preferencia. Revalidar permiso al abrir. Seguir un objeto no amplía el acceso.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V2G-Propuesta",
+      "tweaks": {
+        "estado": "Propuesta para revisar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "19 · Propuestas y conversación · Propuesta para revisar",
+      "texto": "Referencia futura de V3. Hoy la lista de acciones calificadas está vacía. La revisión humana ocurre en la pantalla de origen.",
+      "resultado": "Referencia futura de V3. Hoy la lista de acciones calificadas está vacía. La revisión humana ocurre en la pantalla de origen.",
+      "avanzar": "Separar la propuesta de edición del envío. Corregir invalida el resumen anterior. Distinguir la confirmación del participante del control humano de la conversación. El operador sin lectura no recibe los valores.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V4B-Propuesta",
+      "tweaks": {
+        "estado": "Propuesta"
+      },
+      "actor": "Organización · Asistente y editor",
+      "titulo": "19 · Propuestas y conversación · Propuesta",
+      "texto": "Pasá del pedido en Inicio a la propuesta. Revisá los campos, pedí un ajuste y confirmá solo la revisión vigente. Probá falta de módulo y permiso.",
+      "resultado": "Conectar Inicio y editor. Inspeccionar la propuesta y confirmar el borrador sin publicar. Repetir sin el módulo opcional.",
+      "avanzar": "Separar la propuesta de edición del envío. Corregir invalida el resumen anterior. Distinguir la confirmación del participante del control humano de la conversación. El operador sin lectura no recibe los valores.",
+      "ruta": "Formularios · Armar con IA"
+    },
+    {
+      "tablero": "V4B-WhatsApp",
+      "tweaks": {
+        "estado": "Revisar propuesta"
+      },
+      "actor": "Organización · Revisión interna del pedido",
+      "titulo": "19 · Propuestas y conversación · Revisar propuesta",
+      "texto": "Compará los dos lados del pedido. En el chat elegí Cambiar algo, revisá la nueva propuesta y confirmá. Comprobá el bloqueo de la versión anterior.",
+      "resultado": "Teléfono del interlocutor. Audio, nueva propuesta y confirmación. La inspección interna ocurre en el editor autorizado.",
+      "avanzar": "Separar la propuesta de edición del envío. Corregir invalida el resumen anterior. Distinguir la confirmación del participante del control humano de la conversación. El operador sin lectura no recibe los valores.",
+      "ruta": "Formularios · Solicitud desde WhatsApp"
+    },
+    {
+      "tablero": "V3A-Internos",
+      "tweaks": {
+        "estado": "Internos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "19 · Propuestas y conversación · Internos",
+      "texto": "Un teléfono verificado de un miembro activo va a Internos. Separá las dos bandejas por permiso.",
+      "resultado": "Un teléfono verificado de un miembro activo va a Internos. Separá las dos bandejas por permiso.",
+      "avanzar": "Separar la propuesta de edición del envío. Corregir invalida el resumen anterior. Distinguir la confirmación del participante del control humano de la conversación. El operador sin lectura no recibe los valores.",
+      "ruta": "Organización / WhatsApp / Chats"
+    },
+    {
+      "tablero": "V4C-Internos",
+      "tweaks": {
+        "estado": "Elegir formulario"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "19 · Propuestas y conversación · Elegir formulario",
+      "texto": "Enviá Visita a cliente a Tomás. Contrastá Solo en la app, Zona faltante, vínculo perdido y ventana vencida.",
+      "resultado": "Distinguir formulario disponible, incompatible y solo app. Comprobar participante autorizado y ventana vigente.",
+      "avanzar": "Separar la propuesta de edición del envío. Corregir invalida el resumen anterior. Distinguir la confirmación del participante del control humano de la conversación. El operador sin lectura no recibe los valores.",
+      "ruta": "Organización · WhatsApp · Internos · Enviar formulario"
+    },
+    {
+      "tablero": "V3A-Clientes",
+      "tweaks": {
+        "estado": "Clientes y bandejas"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "19 · Propuestas y conversación · Clientes y bandejas",
+      "texto": "Verificá los totales de cada bandeja y buscá una conversación por nombre o número.",
+      "resultado": "Verificá los totales de cada bandeja y buscá una conversación por nombre o número.",
+      "avanzar": "Separar la propuesta de edición del envío. Corregir invalida el resumen anterior. Distinguir la confirmación del participante del control humano de la conversación. El operador sin lectura no recibe los valores.",
+      "ruta": "Organización / WhatsApp / Chats"
+    },
+    {
+      "tablero": "V4C-Clientes",
+      "tweaks": {
+        "estado": "Revisar destinataria"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "19 · Propuestas y conversación · Revisar destinataria",
+      "texto": "Revisá el destino de Martina. Repetí desde Contacto sin cuenta, Número distinto y Entrega incierta.",
+      "resultado": "Separar destinatario externo de miembro interno. Revisar identidad y formulario antes de enviar.",
+      "avanzar": "Separar la propuesta de edición del envío. Corregir invalida el resumen anterior. Distinguir la confirmación del participante del control humano de la conversación. El operador sin lectura no recibe los valores.",
+      "ruta": "Organización · WhatsApp · Clientes · Confirmar entrega"
+    },
+    {
+      "tablero": "V3A-Formulario",
+      "tweaks": {
+        "estado": "Enviar un formulario"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "19 · Propuestas y conversación · Enviar un formulario",
+      "texto": "Con ventana vigente, verificar versión, destinatario y permisos antes de enviar directamente.",
+      "resultado": "Con ventana vigente, verificar versión, destinatario y permisos antes de enviar directamente.",
+      "avanzar": "Separar la propuesta de edición del envío. Corregir invalida el resumen anterior. Distinguir la confirmación del participante del control humano de la conversación. El operador sin lectura no recibe los valores.",
+      "ruta": "Organización / WhatsApp / Chats"
+    },
+    {
+      "tablero": "V4C-Participante",
+      "tweaks": {
+        "estado": "Corregir cantidad"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "19 · Propuestas y conversación · Corregir cantidad",
+      "texto": "Compará «Corregir cantidad» con «Revisar resumen». Recorré la corrección de cuatro a seis bolsas. El resumen anterior vence. Una confirmación pendiente bloquea otro intento y el descarte.",
+      "resultado": "Decisión 317. Resumen, dato ambiguo, corrección, adjuntos y confirmación única. No ofrecer navegación administrativa.",
+      "avanzar": "Separar la propuesta de edición del envío. Corregir invalida el resumen anterior. Distinguir la confirmación del participante del control humano de la conversación. El operador sin lectura no recibe los valores.",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "V4C-Participante",
+      "tweaks": {
+        "estado": "Nuevo resumen"
+      },
+      "actor": "Persona o contacto · Persona o contacto · Mensajes",
+      "titulo": "19 · Propuestas y conversación · Nuevo resumen",
+      "texto": "Compará «Nuevo resumen» con «Revisar resumen». Recorré la corrección de cuatro a seis bolsas. El resumen anterior vence. Una confirmación pendiente bloquea otro intento y el descarte.",
+      "resultado": "Decisión 317. Resumen, dato ambiguo, corrección, adjuntos y confirmación única. No ofrecer navegación administrativa.",
+      "avanzar": "Separar la propuesta de edición del envío. Corregir invalida el resumen anterior. Distinguir la confirmación del participante del control humano de la conversación. El operador sin lectura no recibe los valores.",
+      "ruta": "Persona o contacto · Persona o contacto · Mensajes · Pedido de materiales"
+    },
+    {
+      "tablero": "V4C-Seguimiento",
+      "tweaks": {
+        "estado": "Sin lectura de valores"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "19 · Propuestas y conversación · Sin lectura de valores",
+      "texto": "Compará «Sin lectura de valores» con «En curso». Tomá el hilo antes de descartar. Exigí pausa y revisión actual. La lectura de respuestas se verifica aparte.",
+      "resultado": "Mostrar franja, pausa, descarte y adjuntos vencidos. Conservar la lectura restringida mientras se gestiona la atención.",
+      "avanzar": "Separar la propuesta de edición del envío. Corregir invalida el resumen anterior. Distinguir la confirmación del participante del control humano de la conversación. El operador sin lectura no recibe los valores.",
+      "ruta": "Organización · WhatsApp · Chats · Carga en conversación"
+    },
+    {
+      "tablero": "V4C-Seguimiento",
+      "tweaks": {
+        "estado": "Tomar el control"
+      },
+      "actor": "Organización · WhatsApp · Chats",
+      "titulo": "19 · Propuestas y conversación · Tomar el control",
+      "texto": "Compará «Tomar el control» con «En curso». Tomá el hilo antes de descartar. Exigí pausa y revisión actual. La lectura de respuestas se verifica aparte.",
+      "resultado": "Mostrar franja, pausa, descarte y adjuntos vencidos. Conservar la lectura restringida mientras se gestiona la atención.",
+      "avanzar": "Separar la propuesta de edición del envío. Corregir invalida el resumen anterior. Distinguir la confirmación del participante del control humano de la conversación. El operador sin lectura no recibe los valores.",
+      "ruta": "Organización · WhatsApp · Chats · Carga en conversación"
+    },
+    {
+      "tablero": "V3A-Mensaje",
+      "tweaks": {
+        "estado": "Conversación personal"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "20 · Cuenta, canal y avisos · Conversación personal",
+      "texto": "Historial personal de lectura. Al desvincular se eliminan las copias del espacio personal.",
+      "resultado": "Historial personal de lectura. Al desvincular se eliminan las copias del espacio personal.",
+      "avanzar": "Verificar organización y cuenta vinculada, finalidad del canal, emisor e idioma. Un vínculo revocado impide continuar con los datos anteriores. C12 compara el formulario externo y el contexto interno de envío.",
+      "ruta": "Personal / Mensajes"
+    },
+    {
+      "tablero": "V4C-Mensajes",
+      "tweaks": {
+        "estado": "Conversación"
+      },
+      "actor": "Persona · Mensajes",
+      "titulo": "20 · Cuenta, canal y avisos · Conversación",
+      "texto": "Entrá a Tu respuesta y abrí el comprobante. Volvé y revisá el acceso a WhatsApp con vínculo suspendido.",
+      "resultado": "Relacionar Mensajes y conversación móvil. Ver comprobante propio y desvincular sin conceder acceso empresarial.",
+      "avanzar": "Verificar organización y cuenta vinculada, finalidad del canal, emisor e idioma. Un vínculo revocado impide continuar con los datos anteriores. C12 compara el formulario externo y el contexto interno de envío.",
+      "ruta": "Persona · Mensajes · La Clementina"
+    },
+    {
+      "tablero": "V4C-Cuenta",
+      "tweaks": {
+        "estado": "Revocar vínculo"
+      },
+      "actor": "Persona · Mi cuenta",
+      "titulo": "20 · Cuenta, canal y avisos · Revocar vínculo",
+      "texto": "Compará «Revocar vínculo» con «Organizaciones». Distinguí el vínculo de cada organización de la vigencia de sus avisos. Revocar uno conserva el resto.",
+      "resultado": "Comparar Cuenta y Mensajes. Revocar acceso al canal sin mostrar conversaciones de otra persona.",
+      "avanzar": "Verificar organización y cuenta vinculada, finalidad del canal, emisor e idioma. Un vínculo revocado impide continuar con los datos anteriores. C12 compara el formulario externo y el contexto interno de envío.",
+      "ruta": "Persona · Mi cuenta · Chat de WhatsApp"
+    },
+    {
+      "tablero": "V4C-Prellenado",
+      "tweaks": {
+        "estado": "Datos del comprobante"
+      },
+      "actor": "Organización · Seguimiento del envío en Internos",
+      "titulo": "20 · Cuenta, canal y avisos · Datos del comprobante",
+      "texto": "En el teléfono revisá operación, concepto y confirmación. En el escritorio compará el origen con la entrega confirmada usando el selector.",
+      "resultado": "Superficie del proveedor en teléfono. Ver origen, destino y comprobante. Confirmar lo autorizado sin copiar el portal dentro de WhatsApp.",
+      "avanzar": "Verificar organización y cuenta vinculada, finalidad del canal, emisor e idioma. Un vínculo revocado impide continuar con los datos anteriores. C12 compara el formulario externo y el contexto interno de envío.",
+      "ruta": "WhatsApp externo · Datos prellenados · Cobro a cliente"
+    },
+    {
+      "tablero": "V3C-Consentimientos",
+      "tweaks": {
+        "estado": "Preferencias de contacto"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "20 · Cuenta, canal y avisos · Preferencias de contacto",
+      "texto": "Revisá el canal y la finalidad de la autorización.",
+      "resultado": "El último retiro prevalece. El detalle usa datos enmascarados y no ofrece conceder consentimiento.",
+      "avanzar": "Verificar organización y cuenta vinculada, finalidad del canal, emisor e idioma. Un vínculo revocado impide continuar con los datos anteriores. C12 compara el formulario externo y el contexto interno de envío.",
+      "ruta": "/comunicados/consentimientos"
+    },
+    {
+      "tablero": "V2F-Detalle",
+      "tweaks": {
+        "estado": "Detalle del sistema"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "20 · Cuenta, canal y avisos · Detalle del sistema",
+      "texto": "Vista de consulta con ejemplo enmascarado. Sin acciones de edición, duplicación, envío ni borrado.",
+      "resultado": "Vista de consulta con ejemplo enmascarado. Sin acciones de edición, duplicación, envío ni borrado.",
+      "avanzar": "Verificar organización y cuenta vinculada, finalidad del canal, emisor e idioma. Un vínculo revocado impide continuar con los datos anteriores. C12 compara el formulario externo y el contexto interno de envío.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "V4D-Plantilla",
+      "tweaks": {
+        "estado": "Idioma"
+      },
+      "actor": "Organización · Plantillas de WhatsApp",
+      "titulo": "20 · Cuenta, canal y avisos · Idioma",
+      "texto": "Compará «Idioma» con «Documento en el encabezado». Compará con y sin PDF. Revisá el ejemplo de cada variable, el idioma y la aprobación de Meta. El documento no habilita permisos, destinatarios ni canales.",
+      "resultado": "Ver el encabezado con y sin PDF y controlar uso de la plantilla por idioma. Un documento no habilita el canal.",
+      "avanzar": "Verificar organización y cuenta vinculada, finalidad del canal, emisor e idioma. Un vínculo revocado impide continuar con los datos anteriores. C12 compara el formulario externo y el contexto interno de envío.",
+      "ruta": "Organización · Plantillas de WhatsApp · Plantilla de comprobante"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "WhatsApp de la campaña"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "20 · Cuenta, canal y avisos · WhatsApp de la campaña",
+      "texto": "Contraponé cuenta, número y plantilla a la campaña de correo.",
+      "resultado": "La cuenta seleccionada limita sus números. No se ofrecen números ajenos ni plantillas retiradas.",
+      "avanzar": "Verificar organización y cuenta vinculada, finalidad del canal, emisor e idioma. Un vínculo revocado impide continuar con los datos anteriores. C12 compara el formulario externo y el contexto interno de envío.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Elegir organización"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "20 · Cuenta, canal y avisos · Elegir organización",
+      "texto": "Entrá a Soporte, elegí organización y privacidad y revisá antes de confirmar.",
+      "resultado": "El acuse puede llegar sin clave. El enlace exige acceso actual.",
+      "avanzar": "Verificar organización y cuenta vinculada, finalidad del canal, emisor e idioma. Un vínculo revocado impide continuar con los datos anteriores. C12 compara el formulario externo y el contexto interno de envío.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "V4E-Asistente",
+      "tweaks": {
+        "estado": "Máximos de WhatsApp"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "21 · Atención y consumo · Máximos de WhatsApp",
+      "texto": "Compará «Máximos de WhatsApp» con «Presupuesto y uso». Compará la configuración global, los modelos permitidos, las consultas simultáneas y los topes de WhatsApp. Distinguí el cupo por día, el presupuesto mensual y el tope de una carga conversacional previsto en 317.",
+      "resultado": "Comparar modelos permitidos y límites de Plataforma con asistentes de Organización. Contrastar V2G antes de adaptar.",
+      "avanzar": "Separar configuración, consumo y atención por equipo. Al tomar el control humano no debe salir una respuesta automática tardía. Ensayar no cambia el perfil activo. Derivar no crea un pedido por duplicado.",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "V2G-Limites",
+      "tweaks": {
+        "estado": "Presupuestos y concurrencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "21 · Atención y consumo · Presupuestos y concurrencia",
+      "texto": "Separá el tope mensual de cada organización del compartido por Personas. Compará los dos límites simultáneos.",
+      "resultado": "Separá el tope mensual de cada organización del compartido por Personas. Compará los dos límites simultáneos.",
+      "avanzar": "Separar configuración, consumo y atención por equipo. Al tomar el control humano no debe salir una respuesta automática tardía. Ensayar no cambia el perfil activo. Derivar no crea un pedido por duplicado.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Consumo",
+      "tweaks": {
+        "estado": "Consumo de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "21 · Atención y consumo · Consumo de Plataforma",
+      "texto": "Compará organizaciones, clave que paga, consultas, costo y tope. Personas y Operadores se muestran agregados.",
+      "resultado": "Compará organizaciones, clave que paga, consultas, costo y tope. Personas y Operadores se muestran agregados.",
+      "avanzar": "Separar configuración, consumo y atención por equipo. Al tomar el control humano no debe salir una respuesta automática tardía. Ensayar no cambia el perfil activo. Derivar no crea un pedido por duplicado.",
+      "ruta": "Plataforma / Asistente / Uso"
+    },
+    {
+      "tablero": "V4C-TopeCarga",
+      "tweaks": {
+        "estado": "Derivar"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "21 · Atención y consumo · Derivar",
+      "texto": "Compará «Derivar» con «Límite de la carga». Separá mensajes por carga, ofrecimientos por chat y consumo del mes. Elegí el equipo que recibe la derivación.",
+      "resultado": "Separar el máximo de conversación de la cuota general. Probar exceso y derivación a una persona.",
+      "avanzar": "Separar configuración, consumo y atención por equipo. Al tomar el control humano no debe salir una respuesta automática tardía. Ensayar no cambia el perfil activo. Derivar no crea un pedido por duplicado.",
+      "ruta": "Organización · WhatsApp · Asistente · Mensajes por carga"
+    },
+    {
+      "tablero": "V4C-Asistentes",
+      "tweaks": {
+        "estado": "Lista"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "21 · Atención y consumo · Lista",
+      "texto": "Abrí Delta Ventas, revisá el impacto, dá de baja y reactivá. La elección del equipo se revisa por separado. Contrastá con el principal.",
+      "resultado": "Comparar principal y secundarios, altas, edición, baja y reactivación. Mantener ámbito de la bandeja.",
+      "avanzar": "Separar configuración, consumo y atención por equipo. Al tomar el control humano no debe salir una respuesta automática tardía. Ensayar no cambia el perfil activo. Derivar no crea un pedido por duplicado.",
+      "ruta": "Organización · WhatsApp · Asistente · Asistentes"
+    },
+    {
+      "tablero": "V4C-Casos",
+      "tweaks": {
+        "estado": "Prioridad"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "21 · Atención y consumo · Prioridad",
+      "texto": "Intercambiá los primeros casos. Revisá el caso de documento y la derivación. Compará texto, botones, propuesta autorizada y regla general.",
+      "resultado": "Integrar en la ficha móvil del asistente. Diferenciar texto, documento y derivación a Soporte.",
+      "avanzar": "Separar configuración, consumo y atención por equipo. Al tomar el control humano no debe salir una respuesta automática tardía. Ensayar no cambia el perfil activo. Derivar no crea un pedido por duplicado.",
+      "ruta": "Organización · WhatsApp · Asistente · Casos de atención"
+    },
+    {
+      "tablero": "V4C-Ensayo",
+      "tweaks": {
+        "estado": "Prueba de horario"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "21 · Atención y consumo · Prueba de horario",
+      "texto": "Probá horario, falta de información y pase a Soporte. Revisá la versión sin lectura de respuestas y el presupuesto agotado.",
+      "resultado": "Ensayo en la ficha de asistente sin enviar a contactos. Mostrar origen del caso, resultado y salida.",
+      "avanzar": "Separar configuración, consumo y atención por equipo. Al tomar el control humano no debe salir una respuesta automática tardía. Ensayar no cambia el perfil activo. Derivar no crea un pedido por duplicado.",
+      "ruta": "Organización · WhatsApp · Asistente · Probar conversación"
+    },
+    {
+      "tablero": "V4C-Conocimiento",
+      "tweaks": {
+        "estado": "Topes efectivos"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "21 · Atención y consumo · Topes efectivos",
+      "texto": "Desde Conocimiento revisá la fuente. Probá confirmar sin marcar y después de marcar. Contrastá una edición simultánea y una oferta rechazada.",
+      "resultado": "Contrastar topes efectivos y conocimiento confirmado en la ficha móvil. No confundirlos con los límites globales.",
+      "avanzar": "Separar configuración, consumo y atención por equipo. Al tomar el control humano no debe salir una respuesta automática tardía. Ensayar no cambia el perfil activo. Derivar no crea un pedido por duplicado.",
+      "ruta": "Organización · WhatsApp · Asistente · Límites y conocimiento"
+    },
+    {
+      "tablero": "V4C-Modo",
+      "tweaks": {
+        "estado": "Atención automática"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "21 · Atención y consumo · Atención automática",
+      "texto": "Entrá a Manual y a sus sugerencias. Compará el retorno al resolver, por inactividad y nunca. Revisá chats fijados y módulo ausente.",
+      "resultado": "Distinguir intervención manual, sugerencia y atención automática. Verificar disponibilidad del módulo.",
+      "avanzar": "Separar configuración, consumo y atención por equipo. Al tomar el control humano no debe salir una respuesta automática tardía. Ensayar no cambia el perfil activo. Derivar no crea un pedido por duplicado.",
+      "ruta": "Organización · WhatsApp · Asistente · Modo de atención"
+    },
+    {
+      "tablero": "V4C-Preguntas",
+      "tweaks": {
+        "estado": "Por tema"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "21 · Atención y consumo · Por tema",
+      "texto": "Filtrá por pendientes. Abrí Envíos al interior, revisá el origen agregado y volvé al tema. Descartá y compará Reabierta.",
+      "resultado": "Filtrar pendientes, abrir origen autorizado y volver. La revisión no amplía conocimiento automáticamente.",
+      "avanzar": "Separar configuración, consumo y atención por equipo. Al tomar el control humano no debe salir una respuesta automática tardía. Ensayar no cambia el perfil activo. Derivar no crea un pedido por duplicado.",
+      "ruta": "Organización · WhatsApp · Asistente · Preguntas sin respuesta"
+    },
+    {
+      "tablero": "V4C-Autor",
+      "tweaks": {
+        "estado": "Conversación"
+      },
+      "actor": "Organización · WhatsApp · Clientes",
+      "titulo": "21 · Atención y consumo · Conversación",
+      "texto": "Compará bot, caso exacto y operador. Pasá a Soporte y revisá el próximo responsable. Contrastá el acceso desde Soporte con una revocación.",
+      "resultado": "En Clientes distinguir operador, caso y asistente del equipo. Comprobar continuidad al reasignar.",
+      "avanzar": "Separar configuración, consumo y atención por equipo. Al tomar el control humano no debe salir una respuesta automática tardía. Ensayar no cambia el perfil activo. Derivar no crea un pedido por duplicado.",
+      "ruta": "Organización · WhatsApp · Clientes · Atención en Clientes"
+    },
+    {
+      "tablero": "V4C-Equipo",
+      "tweaks": {
+        "estado": "Editar equipo"
+      },
+      "actor": "Organización · WhatsApp · Asistente",
+      "titulo": "21 · Atención y consumo · Editar equipo",
+      "texto": "Cambiá al principal, revisá la asignación y confirmá. Contrastá baja del secundario, otra bandeja y aviso por demora.",
+      "resultado": "Ver alternativa y vigencia. Impedir una asignación incompatible o revocada.",
+      "avanzar": "Separar configuración, consumo y atención por equipo. Al tomar el control humano no debe salir una respuesta automática tardía. Ensayar no cambia el perfil activo. Derivar no crea un pedido por duplicado.",
+      "ruta": "Organización · WhatsApp · Asistente · Equipo de Ventas"
+    },
+    {
+      "tablero": "V4C-Atencion",
+      "tweaks": {
+        "estado": "Tomar atención"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "21 · Atención y consumo · Tomar atención",
+      "texto": "Compará «Tomar atención» con «Asistente activo». Tomá la conversación durante un turno. La respuesta queda en borrador. Volver al asistente requiere gestionar y atender la bandeja.",
+      "resultado": "Alternar atención humana y asistida en Internos. El operador tiene prioridad. Probar revocación durante el turno.",
+      "avanzar": "Separar configuración, consumo y atención por equipo. Al tomar el control humano no debe salir una respuesta automática tardía. Ensayar no cambia el perfil activo. Derivar no crea un pedido por duplicado.",
+      "ruta": "Organización · WhatsApp · Internos · Atención en Internos"
+    },
+    {
+      "tablero": "V4C-Sugerencia",
+      "tweaks": {
+        "estado": "Revisar sugerencia"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "21 · Atención y consumo · Revisar sugerencia",
+      "texto": "Desmarcá Monto. La vista previa debe conservar los otros dos datos. Contrastá destino cambiado y versión nueva antes de enviar.",
+      "resultado": "En celular integrar en la conversación asistida. Elegir datos prellenados y revalidar el destino.",
+      "avanzar": "Separar configuración, consumo y atención por equipo. Al tomar el control humano no debe salir una respuesta automática tardía. Ensayar no cambia el perfil activo. Derivar no crea un pedido por duplicado.",
+      "ruta": "Organización · WhatsApp · Internos · Visita a cliente"
+    },
+    {
+      "tablero": "V4C-Audio",
+      "tweaks": {
+        "estado": "Audio recibido"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "21 · Atención y consumo · Audio recibido",
+      "texto": "Reproducí, pausá y pedí transcripción. Compará espera, texto, error, vencimiento y función deshabilitada.",
+      "resultado": "Incluir en el hilo móvil reproducción, espera y error de transcripción. No enviar el texto automáticamente.",
+      "avanzar": "Separar configuración, consumo y atención por equipo. Al tomar el control humano no debe salir una respuesta automática tardía. Ensayar no cambia el perfil activo. Derivar no crea un pedido por duplicado.",
+      "ruta": "Organización · WhatsApp · Internos · Nota de voz"
+    },
+    {
+      "tablero": "V3F-Avisos",
+      "tweaks": {
+        "estado": "Episodio agrupado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "21 · Atención y consumo · Episodio agrupado",
+      "texto": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "resultado": "D4 · Respuesta publicada y resolución se agrupan para este destinatario y canal.",
+      "avanzar": "Separar configuración, consumo y atención por equipo. Al tomar el control humano no debe salir una respuesta automática tardía. Ensayar no cambia el perfil activo. Derivar no crea un pedido por duplicado.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "V4E-Lectura",
+      "tweaks": {
+        "estado": "Ejemplo de lectura"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "22 · Lectura y archivos · Ejemplo de lectura",
+      "texto": "Compará «Ejemplo de lectura» con «Comprobante de transferencia». Usá el comprobante ficticio. Contrastá una coincidencia, un campo vacío y una posible repetición. La plantilla no requiere archivos, claves ni catálogos privados de organizaciones.",
+      "resultado": "Muestras ficticias y campos sin interpretar. La plantilla no recibe archivos ni secretos de clientes.",
+      "avanzar": "Una lectura parcial o repetida requiere revisión. Contrastar fecha de la respuesta y del mensaje. Conocer el número no permite ver el contenido. Volver a autorizar cada archivo y ofrecer salida ante vencimiento.",
+      "ruta": "Plataforma · Biblioteca · Lectura de documentos"
+    },
+    {
+      "tablero": "V4B-Lectura",
+      "tweaks": {
+        "estado": "Revisión humana"
+      },
+      "actor": "Organización · Editor y muestras",
+      "titulo": "22 · Lectura y archivos · Revisión humana",
+      "texto": "Compará «Revisión humana» con «Mapeo». Separá archivo de muestra, extracción y aplicación. Un campo dudoso exige revisión. El acceso al diseño no habilita ejemplos de respuestas.",
+      "resultado": "Separar ejemplo, lectura y aplicación. Ocultar muestras sin permiso. Mostrar campos sin interpretar y revisión humana.",
+      "avanzar": "Una lectura parcial o repetida requiere revisión. Contrastar fecha de la respuesta y del mensaje. Conocer el número no permite ver el contenido. Volver a autorizar cada archivo y ofrecer salida ante vencimiento.",
+      "ruta": "Formularios · Lectura de documentos"
+    },
+    {
+      "tablero": "V4C-Documento",
+      "tweaks": {
+        "estado": "Comprobante entrante"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "22 · Lectura y archivos · Comprobante entrante",
+      "texto": "Desde el chat abrí Documentos y revisá el dato dudoso. Contrastá duplicado, archivo vencido, lectura deshabilitada y falta de acceso.",
+      "resultado": "Relacionar el chat con la bandeja de documentos. Revalidar el archivo antes de mostrarlo.",
+      "avanzar": "Una lectura parcial o repetida requiere revisión. Contrastar fecha de la respuesta y del mensaje. Conocer el número no permite ver el contenido. Volver a autorizar cada archivo y ofrecer salida ante vencimiento.",
+      "ruta": "Organización · WhatsApp · Internos · Documento recibido"
+    },
+    {
+      "tablero": "V4D-Documentos",
+      "tweaks": {
+        "estado": "Posible repetido"
+      },
+      "actor": "Organización · Documentos recibidos",
+      "titulo": "22 · Lectura y archivos · Posible repetido",
+      "texto": "Compará «Posible repetido» con «Bandeja». Comprobá quién envió el archivo y quién lo revisa. Separá lectura, propuesta de diseño y respuesta. Revisá el posible repetido antes de decidir.",
+      "resultado": "Distinguir documento, lectura y borrador. Verificar origen, alcance, errores y acceso al archivo al volver.",
+      "avanzar": "Una lectura parcial o repetida requiere revisión. Contrastar fecha de la respuesta y del mensaje. Conocer el número no permite ver el contenido. Volver a autorizar cada archivo y ofrecer salida ante vencimiento.",
+      "ruta": "Organización · Documentos recibidos · Documentos recibidos"
+    },
+    {
+      "tablero": "V4D-Hilo",
+      "tweaks": {
+        "estado": "Solo número"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "22 · Lectura y archivos · Solo número",
+      "texto": "Compará «Solo número» con «Tarjeta de respuesta». Revisá el envío original de Internos y la respuesta posterior. Sin lectura de respuestas la tarjeta solo conserva el número. Una corrección no reescribe el mensaje original.",
+      "resultado": "Contrastar texto, archivos, líneas, corrección y anulación. No confundir fecha de envío con fecha de respuesta.",
+      "avanzar": "Una lectura parcial o repetida requiere revisión. Contrastar fecha de la respuesta y del mensaje. Conocer el número no permite ver el contenido. Volver a autorizar cada archivo y ofrecer salida ante vencimiento.",
+      "ruta": "Organización · WhatsApp · Internos · Respuesta en el chat"
+    },
+    {
+      "tablero": "V4D-Fotos",
+      "tweaks": {
+        "estado": "Fecha del mensaje"
+      },
+      "actor": "Organización · Fotos en respuestas y chat",
+      "titulo": "22 · Lectura y archivos · Fecha del mensaje",
+      "texto": "Compará «Fecha del mensaje» con «Foto 1 de 2». Alterná las fotos en cada origen. Según 324, la fecha de respuesta permanece estable. Si el chat solo aporta fecha del mensaje, el rótulo lo dice. No deduzcas fechas faltantes.",
+      "resultado": "Decisión 324. Mantener fecha de respuesta entre fotos, zona y ausencia de datos. Comprobar también Mis respuestas y tarjeta del chat.",
+      "avanzar": "Una lectura parcial o repetida requiere revisión. Contrastar fecha de la respuesta y del mensaje. Conocer el número no permite ver el contenido. Volver a autorizar cada archivo y ofrecer salida ante vencimiento.",
+      "ruta": "Organización · Fotos en respuestas y chat · Fotos del remito"
+    },
+    {
+      "tablero": "V4D-Adjuntos",
+      "tweaks": {
+        "estado": "Archivos del hilo"
+      },
+      "actor": "Organización · WhatsApp · Internos",
+      "titulo": "22 · Lectura y archivos · Archivos del hilo",
+      "texto": "Revisá el archivo del mensaje. Interrumpí el acceso al adjunto y volvé al hilo autorizado. Compará cada tipo y una descarga todavía en espera.",
+      "resultado": "Revocar acceso y volver al hilo. El archivo no se habilita por haber recibido una notificación.",
+      "avanzar": "Una lectura parcial o repetida requiere revisión. Contrastar fecha de la respuesta y del mensaje. Conocer el número no permite ver el contenido. Volver a autorizar cada archivo y ofrecer salida ante vencimiento.",
+      "ruta": "Organización · WhatsApp · Internos · Archivos de Internos"
+    },
+    {
+      "tablero": "V4D-Completa",
+      "tweaks": {
+        "estado": "Archivo vencido"
+      },
+      "actor": "Organización · Respuesta completa",
+      "titulo": "22 · Lectura y archivos · Archivo vencido",
+      "texto": "Compará «Archivo vencido» con «Vista completa». Seguí un enlace con acceso global y después con autoría. En la vista propia se oculta quién decidió. Un archivo vencido conserva el resto del detalle.",
+      "resultado": "En móvil aprovechar el detalle a pantalla completa. Verificar enlaces directos, acceso propio y archivos vencidos.",
+      "avanzar": "Una lectura parcial o repetida requiere revisión. Contrastar fecha de la respuesta y del mensaje. Conocer el número no permite ver el contenido. Volver a autorizar cada archivo y ofrecer salida ante vencimiento.",
+      "ruta": "Organización · Respuesta completa · Respuesta completa"
+    },
+    {
+      "tablero": "V3F-Video",
+      "tweaks": {
+        "estado": "Vista previa"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "22 · Lectura y archivos · Vista previa",
+      "texto": "Abrí la vista previa. Probá una carga interrumpida.",
+      "resultado": "Se puede quitar el único video, reanudar la carga o renovar el permiso.",
+      "avanzar": "Una lectura parcial o repetida requiere revisión. Contrastar fecha de la respuesta y del mensaje. Conocer el número no permite ver el contenido. Volver a autorizar cada archivo y ofrecer salida ante vencimiento.",
+      "ruta": "/soporte/nuevo · Archivos"
+    },
+    {
+      "tablero": "V4D-Detalle",
+      "tweaks": {
+        "estado": "Resumen"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "23 · Revisión y trazabilidad · Resumen",
+      "texto": "Alterná Productos, Archivos, Origen y Actividad. Pasá de la revisión reemplazada a la vigente. Contrastá con un origen sin acceso a Internos.",
+      "resultado": "Respetar la estructura publicada. Separar adjuntos, líneas, origen app o documento y actividad.",
+      "avanzar": "Separar autor, revisor y operador. Conservar historial y motivo de cada cambio sin exponer notas de Plataforma. Comparar una ejecución con la decisión humana. Verificar la versión antes de confirmar.",
+      "ruta": "Organización · Resultado y datos de origen · Respuesta del pedido"
+    },
+    {
+      "tablero": "V4D-Cadena",
+      "tweaks": {
+        "estado": "Revisión humana"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "23 · Revisión y trazabilidad · Revisión humana",
+      "texto": "Compará «Revisión humana» con «Origen y entrega». Recorré propuesta, revisión de la oferta, envío y decisión. Distinguí la confirmación del operador de la aprobación de una respuesta.",
+      "resultado": "Integrar en la actividad móvil. Identificar sugerencia, aprobación humana y envío original sin revelar datos internos reservados.",
+      "avanzar": "Separar autor, revisor y operador. Conservar historial y motivo de cada cambio sin exponer notas de Plataforma. Comparar una ejecución con la decisión humana. Verificar la versión antes de confirmar.",
+      "ruta": "Organización · Resultado y datos de origen · Cómo empezó el pedido"
+    },
+    {
+      "tablero": "V4D-Aprobacion",
+      "tweaks": {
+        "estado": "Motivo faltante"
+      },
+      "actor": "Organización · Decisión sobre respuesta",
+      "titulo": "23 · Revisión y trazabilidad · Motivo faltante",
+      "texto": "Compará «Motivo faltante» con «Decidir sobre el pedido». Llegá desde la campana y revisá la tarea vigente. Confirmá o rechazá con motivo según la política sellada. Si alguien decidió antes, actualizá sin repetir.",
+      "resultado": "Confirmar sobre la revisión actual. Probar decisión concurrente y regreso al pendiente autorizado desde el aviso.",
+      "avanzar": "Separar autor, revisor y operador. Conservar historial y motivo de cada cambio sin exponer notas de Plataforma. Comparar una ejecución con la decisión humana. Verificar la versión antes de confirmar.",
+      "ruta": "Organización · Decisión sobre respuesta · Por aprobar"
+    },
+    {
+      "tablero": "V4D-Aprobacion",
+      "tweaks": {
+        "estado": "Revisar aprobación"
+      },
+      "actor": "Organización · Decisión sobre respuesta",
+      "titulo": "23 · Revisión y trazabilidad · Revisar aprobación",
+      "texto": "Compará «Revisar aprobación» con «Decidir sobre el pedido». Llegá desde la campana y revisá la tarea vigente. Confirmá o rechazá con motivo según la política sellada. Si alguien decidió antes, actualizá sin repetir.",
+      "resultado": "Confirmar sobre la revisión actual. Probar decisión concurrente y regreso al pendiente autorizado desde el aviso.",
+      "avanzar": "Separar autor, revisor y operador. Conservar historial y motivo de cada cambio sin exponer notas de Plataforma. Comparar una ejecución con la decisión humana. Verificar la versión antes de confirmar.",
+      "ruta": "Organización · Decisión sobre respuesta · Por aprobar"
+    },
+    {
+      "tablero": "V4D-Corregir",
+      "tweaks": {
+        "estado": "Comparar cambios"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "23 · Revisión y trazabilidad · Comparar cambios",
+      "texto": "Compará «Comparar cambios» con «Editar revisión». Cambiá el pedido de cuatro a cinco bolsas y compará totales. La nueva revisión conserva el número y el historial. Una respuesta propia aprobada no admite corrección por autoría.",
+      "resultado": "Exigir motivo cuando corresponda, distinguir el original, mostrar la corrección y su actividad.",
+      "avanzar": "Separar autor, revisor y operador. Conservar historial y motivo de cada cambio sin exponer notas de Plataforma. Comparar una ejecución con la decisión humana. Verificar la versión antes de confirmar.",
+      "ruta": "Organización · Historial y revisión · Corregir respuesta"
+    },
+    {
+      "tablero": "V4D-Anular",
+      "tweaks": {
+        "estado": "Revisar consecuencias"
+      },
+      "actor": "Organización · Historial y revisión",
+      "titulo": "23 · Revisión y trazabilidad · Revisar consecuencias",
+      "texto": "Compará el pedido vigente con su anulación. Abrí actividad. Ante resultado incierto consultá primero y ante retiro del permiso interrumpí la acción.",
+      "resultado": "Revisar efecto y autorización. Repetir con otra sesión, sin duplicar avisos ni perder historial.",
+      "avanzar": "Separar autor, revisor y operador. Conservar historial y motivo de cada cambio sin exponer notas de Plataforma. Comparar una ejecución con la decisión humana. Verificar la versión antes de confirmar.",
+      "ruta": "Organización · Historial y revisión · Anular respuesta"
+    },
+    {
+      "tablero": "V4D-Propias",
+      "tweaks": {
+        "estado": "Ver decisión"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "23 · Revisión y trazabilidad · Ver decisión",
+      "texto": "Compará «Ver decisión» con «Cargas propias». Verificá el recuento de Lucía en su acceso de Organización. El historial y los comprobantes quedan limitados a sus respuestas y no identifican a quien decidió.",
+      "resultado": "Filtrar por autoría antes del recuento. Separar historial propio de lectura global y decisiones ajenas.",
+      "avanzar": "Separar autor, revisor y operador. Conservar historial y motivo de cada cambio sin exponer notas de Plataforma. Comparar una ejecución con la decisión humana. Verificar la versión antes de confirmar.",
+      "ruta": "Organización · Carga y respuestas propias · Mis respuestas"
+    },
+    {
+      "tablero": "V2C-Seguridad",
+      "tweaks": {
+        "estado": "Auditoría de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "23 · Revisión y trazabilidad · Auditoría de Plataforma",
+      "texto": "Revisá eventos e ingresos como operador con permiso individual. El día se calcula en tu zona.",
+      "resultado": "Revisá eventos e ingresos como operador con permiso individual. El día se calcula en tu zona.",
+      "avanzar": "Separar autor, revisor y operador. Conservar historial y motivo de cada cambio sin exponer notas de Plataforma. Comparar una ejecución con la decisión humana. Verificar la versión antes de confirmar.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "V3E-Detalle",
+      "tweaks": {
+        "estado": "Detalle de ejecución"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "23 · Revisión y trazabilidad · Detalle de ejecución",
+      "texto": "Contrastá la demora prevista con la real y seguí la evidencia hasta el intento de entrega",
+      "resultado": "El recibo se agrega a la cronología sin borrar la incertidumbre ni dar por leído el mensaje.",
+      "avanzar": "Separar autor, revisor y operador. Conservar historial y motivo de cada cambio sin exponer notas de Plataforma. Comparar una ejecución con la decisión humana. Verificar la versión antes de confirmar.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "V4D-Resultados",
+      "tweaks": {
+        "estado": "Filtros aplicados"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "24 · Resultados y documentos · Filtros aplicados",
+      "texto": "Compará «Filtros aplicados» con «Respuestas vigentes». Compará PED-000184 con los demás pedidos. Abrí la fila y volvé a los filtros. Cada respuesta ocupa una sola fila aunque tenga varios productos.",
+      "resultado": "Una fila por respuesta. Filtros, adjuntos, bloques, origen y estado. Probar valores largos y mantener la selección al volver.",
+      "avanzar": "Conservar filtros, alcance y granularidad entre planilla, tablero y archivo. La descarga requiere autorización vigente. El comprobante usa su propia revisión y marca, sin heredar la del panel.",
+      "ruta": "Organización · Planilla de resultados · Pedido de materiales"
+    },
+    {
+      "tablero": "V4D-Filtros",
+      "tweaks": {
+        "estado": "Por pregunta"
+      },
+      "actor": "Organización · Planilla de resultados",
+      "titulo": "24 · Resultados y documentos · Por pregunta",
+      "texto": "Buscá Cemento y cantidad desde cuatro en el bloque Productos. Aplicá la selección y limpiá los filtros. Revisá el tratamiento de campos sin valor.",
+      "resultado": "Integrar en la planilla móvil la hoja de filtros. Buscar opciones remotas y recuperar el conjunto al quitar el filtro.",
+      "avanzar": "Conservar filtros, alcance y granularidad entre planilla, tablero y archivo. La descarga requiere autorización vigente. El comprobante usa su propia revisión y marca, sin heredar la del panel.",
+      "ruta": "Organización · Planilla de resultados · Filtrar respuestas"
+    },
+    {
+      "tablero": "V4D-Exportar",
+      "tweaks": {
+        "estado": "Una fila por ítem"
+      },
+      "actor": "Organización · Exportación de resultados",
+      "titulo": "24 · Resultados y documentos · Una fila por ítem",
+      "texto": "Compará «Una fila por ítem» con «Preparar archivo». Compará cantidad de respuestas con filas de producto. Mantené filtros y orden. Revalidá el acceso al archivo antes de descargar.",
+      "resultado": "Integrar en la planilla móvil. Revisar filtros, filas de bloque y cantidad antes de exportar. Revalidar la descarga.",
+      "avanzar": "Conservar filtros, alcance y granularidad entre planilla, tablero y archivo. La descarga requiere autorización vigente. El comprobante usa su propia revisión y marca, sin heredar la del panel.",
+      "ruta": "Organización · Exportación de resultados · Exportar a Excel"
+    },
+    {
+      "tablero": "V4D-Tablero",
+      "tweaks": {
+        "estado": "Filtrado"
+      },
+      "actor": "Organización · Resultado y datos de origen",
+      "titulo": "24 · Resultados y documentos · Filtrado",
+      "texto": "Compará «Filtrado» con «Resumen semanal». Compará los importes con la planilla. Cambiá el período, la zona y los filtros. Separá los importes por moneda y los vacíos de los ceros.",
+      "resultado": "Contrastar totales, moneda y estado. Probar conjunto vacío, filtros y acceso retirado.",
+      "avanzar": "Conservar filtros, alcance y granularidad entre planilla, tablero y archivo. La descarga requiere autorización vigente. El comprobante usa su propia revisión y marca, sin heredar la del panel.",
+      "ruta": "Organización · Resultado y datos de origen · Resultados del pedido"
+    },
+    {
+      "tablero": "V3E-Resultados",
+      "tweaks": {
+        "estado": "Resultados"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "24 · Resultados y documentos · Resultados",
+      "texto": "Compará población, autorizaciones, entregas y lecturas con el período y la cobertura seleccionados",
+      "resultado": "Un grupo pequeño oculta cifras y accesos a detalle o exportación. El atraso conserva la fecha de corte.",
+      "avanzar": "Conservar filtros, alcance y granularidad entre planilla, tablero y archivo. La descarga requiere autorización vigente. El comprobante usa su propia revisión y marca, sin heredar la del panel.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "MS-Exportar",
+      "tweaks": {
+        "estado": "Lista para descargar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "24 · Resultados y documentos · Lista para descargar",
+      "texto": "Revisá el ZIP de Formularios, el tamaño, los dos hitos y el vencimiento.",
+      "resultado": "Solo Lucía, con permiso vigente, puede descargar este archivo hasta el 16/03/2027.",
+      "avanzar": "Conservar filtros, alcance y granularidad entre planilla, tablero y archivo. La descarga requiere autorización vigente. El comprobante usa su propia revisión y marca, sin heredar la del panel.",
+      "ruta": "/org/modulos · Exportar"
+    },
+    {
+      "tablero": "V4E-Pdf",
+      "tweaks": {
+        "estado": "Vista previa"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "24 · Resultados y documentos · Vista previa",
+      "texto": "Compará «Vista previa» con «Editor del comprobante». Pasá del editor a la hoja de ejemplo. Revisá las secciones, las firmas y la marca del documento en los cuatro paneles. Al copiar se inicia una revisión propia del PDF.",
+      "resultado": "Adaptar editor y vista previa al teléfono. Separar el documento del diseño de la biblioteca y del PDF de la organización.",
+      "avanzar": "Conservar filtros, alcance y granularidad entre planilla, tablero y archivo. La descarga requiere autorización vigente. El comprobante usa su propia revisión y marca, sin heredar la del panel.",
+      "ruta": "Plataforma · Biblioteca · PDF de la plantilla"
+    },
+    {
+      "tablero": "V4D-Comprobante",
+      "tweaks": {
+        "estado": "Vista previa"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "24 · Resultados y documentos · Vista previa",
+      "texto": "Compará «Vista previa» con «Editor». Alterná edición y vista previa en celular. El PDF conserva la identidad del documento aunque cambies el diseño del panel. Las copias emitidas conservan su revisión e idioma.",
+      "resultado": "Separar plantilla exportada de la marca del panel. En celular definir el editor y la previsualización a tamaño legible.",
+      "avanzar": "Conservar filtros, alcance y granularidad entre planilla, tablero y archivo. La descarga requiere autorización vigente. El comprobante usa su propia revisión y marca, sin heredar la del panel.",
+      "ruta": "Organización · Reglas y comprobante · Diseño del comprobante"
+    },
+    {
+      "tablero": "V4C-Entrega",
+      "tweaks": {
+        "estado": "Comprobante"
+      },
+      "actor": "Organización · Carga y respuestas propias",
+      "titulo": "24 · Resultados y documentos · Comprobante",
+      "texto": "Desde Resultado incierto consultá la entrega. Verificá el mismo número en el comprobante y Mis respuestas. Contrastá Sin autoría.",
+      "resultado": "Distinguir espera de número asignado. Al recuperar una entrega incierta no repetir la carga.",
+      "avanzar": "Conservar filtros, alcance y granularidad entre planilla, tablero y archivo. La descarga requiere autorización vigente. El comprobante usa su propia revisión y marca, sin heredar la del panel.",
+      "ruta": "Organización · Carga y respuestas propias · Entrega del pedido"
+    }
+  ]
+}

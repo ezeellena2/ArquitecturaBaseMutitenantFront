@@ -1,0 +1,392 @@
+{
+  "v": 3,
+  "title": "V4E · Administración de Plataforma · Aprobada",
+  "launch": {
+    "view": "canvas",
+    "page": "a1"
+  },
+  "pages": [
+    {
+      "id": "a1",
+      "name": "Configuración y biblioteca"
+    },
+    {
+      "id": "a2",
+      "name": "Ciclo de la plantilla"
+    },
+    {
+      "id": "a3",
+      "name": "Contenido del paquete"
+    },
+    {
+      "id": "a4",
+      "name": "Asistente"
+    }
+  ],
+  "boards": {
+    "V4E-Maximos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "E01 · Máximos de Formularios · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "M-V4E-Maximos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "E01 · Máximos de Formularios · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 0
+    },
+    "V4E-Biblioteca.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "E02 · Biblioteca de formularios · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 0
+    },
+    "M-V4E-Biblioteca.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "E02 · Biblioteca de formularios · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 0
+    },
+    "V4E-Plantilla.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "E03 · Visita a cliente · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 0
+    },
+    "M-V4E-Plantilla.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "E03 · Visita a cliente · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 0
+    },
+    "V4E-Publicar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "E04 · Publicar plantilla · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1220
+    },
+    "M-V4E-Publicar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "E04 · Publicar plantilla · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 1220
+    },
+    "V4E-Retirar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "E05 · Retirar plantilla · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 1220
+    },
+    "M-V4E-Retirar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "E05 · Retirar plantilla · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 1220
+    },
+    "V4E-Categorias.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "E06 · Categorías · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 1220
+    },
+    "M-V4E-Categorias.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "E06 · Categorías · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 1220
+    },
+    "V4E-Reglas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "E07 · Reglas sugeridas · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2440
+    },
+    "M-V4E-Reglas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "E07 · Reglas sugeridas · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 2440
+    },
+    "V4E-Lectura.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "E08 · Lectura de documentos · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 2440
+    },
+    "M-V4E-Lectura.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "E08 · Lectura de documentos · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 2440
+    },
+    "V4E-Pdf.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "E09 · PDF de la plantilla · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 2440
+    },
+    "M-V4E-Pdf.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "E09 · PDF de la plantilla · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 2440
+    },
+    "V4E-Asistente.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "E10 · Máximos del Asistente · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 0,
+      "y": 3660
+    },
+    "M-V4E-Asistente.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "E10 · Máximos del Asistente · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 3660
+    }
+  },
+  "notes": {
+    "V4E-Maximos": {
+      "page": "a1",
+      "x": 0,
+      "y": 920,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 18/12/2026 · E01 · Definir máximos de Formularios · Plataforma · Formularios · platform.settings.manage · V1E 05 · Adaptar · Compará el máximo de Plataforma con el valor guardado por una organización de ejemplo. Bajá el máximo, revisá la versión ya publicada y comprobá qué ocurre al volver a subirlo. · src/modules/forms/settings/FormSettingsPage.tsx · FRM-Config-Plat / Nueva adaptación móvil"
+    },
+    "V4E-Biblioteca": {
+      "page": "a1",
+      "x": 2140,
+      "y": 920,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 18/12/2026 · E02 · Administrar biblioteca oficial · Plataforma · Biblioteca · platform.formtemplates.manage · V1E 03 · Pareja · Buscá por nombre, filtrá Ventas y compará una plantilla vigente con un borrador y una retirada. La cantidad de organizaciones no equivale al número de copias. · src/modules/forms/pages/PlatformTemplatesPage.tsx · Plat-FRM-Biblioteca / M-Plat-FRM-Biblioteca"
+    },
+    "V4E-Plantilla": {
+      "page": "a2",
+      "x": 4280,
+      "y": 920,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 18/12/2026 · E03 · Crear y editar plantilla oficial · Plataforma · Biblioteca · platform.formtemplates.manage · V1E 05 · Adaptar · Seguí la creación desde Biblioteca. En la edición existente revisá datos, preguntas, catálogos, vista de carga e historial. El borrador queda separado de la versión publicada. · src/modules/forms/pages/PlatformTemplatePage.tsx · Plat-FRM-Plantilla-Nueva, Plat-FRM-Plantilla / Nueva adaptación móvil"
+    },
+    "V4E-Publicar": {
+      "page": "a2",
+      "x": 0,
+      "y": 2140,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 18/12/2026 · E04 · Publicar plantilla · Plataforma · Biblioteca · platform.formtemplates.manage · V1E 06 · Adaptar · Contrastá las versiones 2 y 3, el perfil de WhatsApp y las referencias antes de publicar. Verificá motivo e identidad. Las organizaciones conservan las copias que ya hicieron. · src/modules/forms/components/templates/TemplatePublication.tsx · Plat-FRM-Publicar / Nueva adaptación móvil"
+    },
+    "V4E-Retirar": {
+      "page": "a2",
+      "x": 2140,
+      "y": 2140,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 18/12/2026 · E05 · Retirar plantilla · Plataforma · Biblioteca · platform.formtemplates.manage · V1E 06 · Adaptar · Revisá la plantilla y el uso antes de retirarla. Probá la decisión concurrente. No habrá nuevas copias mientras esté retirada y las existentes siguen disponibles. · src/modules/forms/pages/PlatformTemplatePage.tsx · Plat-FRM-Retirar / Nueva adaptación móvil"
+    },
+    "V4E-Categorias": {
+      "page": "a2",
+      "x": 4280,
+      "y": 2140,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 18/12/2026 · E06 · Gestionar categorías · Plataforma · Biblioteca · platform.formtemplates.manage · V1E 03 · Adaptar · Buscá una categoría y revisá los recuentos. Compará el bloqueo de Ventas con la eliminación de Calidad sin referencias. Reordená sin perder los cambios de otra sesión. · src/modules/forms/pages/PlatformTemplateCategoriesPage.tsx · Plat-FRM-Categorias / Nueva adaptación móvil"
+    },
+    "V4E-Reglas": {
+      "page": "a3",
+      "x": 0,
+      "y": 3360,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 18/12/2026 · E07 · Preparar reglas de ejemplo · Plataforma · Biblioteca · platform.formtemplates.manage · V1E 05 · Adaptar · Abrí los ejemplos de visita, aprobación, importe y rechazo. La copia conserva la referencia de la versión. Cada organización revisa roles, canal y destinatarios antes de guardar sus propias reglas. · src/modules/forms/components/templates/TemplateRulesEditor.tsx · Plat-FRM-Plantilla-Reglas / Nueva adaptación móvil"
+    },
+    "V4E-Lectura": {
+      "page": "a3",
+      "x": 2140,
+      "y": 3360,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 18/12/2026 · E08 · Definir lectura de documentos · Plataforma · Biblioteca · platform.formtemplates.manage · V1E 08 · Adaptar · Usá el comprobante ficticio. Contrastá una coincidencia, un campo vacío y una posible repetición. La plantilla no requiere archivos, claves ni catálogos privados de organizaciones. · src/modules/forms/documents/components/DocumentReadingSection.tsx · Plat-FRM-Plantilla-Lectura / Nueva adaptación móvil"
+    },
+    "V4E-Pdf": {
+      "page": "a3",
+      "x": 4280,
+      "y": 3360,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 18/12/2026 · E09 · Diseñar el PDF de la plantilla · Plataforma · Biblioteca · platform.formtemplates.manage · V1E 04 · Adaptar · Pasá del editor a la hoja de ejemplo. Revisá las secciones, las firmas y la marca del documento en los cuatro paneles. Al copiar se inicia una revisión propia del PDF. · src/modules/forms/components/templates/TemplatePdfEditor.tsx · Plat-FRM-Pdf / Nueva adaptación móvil"
+    },
+    "V4E-Asistente": {
+      "page": "a4",
+      "x": 0,
+      "y": 4580,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 18/12/2026 · E10 · Revisar máximos de IA · Plataforma · Asistente · platform.assistant.configure para cambiar · V1E 10 · Pareja · Compará la configuración global, los modelos permitidos, las consultas simultáneas y los topes de WhatsApp. Distinguí el cupo por día, el presupuesto mensual y el tope de una carga conversacional previsto en 317. · src/modules/assistant/settings/AssistantSettingsEditor.tsx · Plat-Asistente-Config-23 / M-Plat-Asistente-Config-23"
+    }
+  },
+  "controles": {
+    "V4E-Maximos": {
+      "spec": "Formularios · E01",
+      "ruta": "Plataforma · Formularios",
+      "control": "Comparar con Organización sin permitir que se superen los máximos. Cubrir edición concurrente y validaciones en teléfono.",
+      "limite": "platform.settings.manage",
+      "revisiones": {
+        "V4E-Maximos": "2c852eda9ce8e68c55adc643a59cf06e085c786b4940fd673a86f98808e76136",
+        "M-V4E-Maximos": "cd0235384fc11bdde66543926c469f52fa33eb86e9160b488675f94a77ef9ebb"
+      }
+    },
+    "V4E-Biblioteca": {
+      "spec": "Formularios · E02",
+      "ruta": "Plataforma · Biblioteca",
+      "control": "Filtrar por categoría y vigencia. Separar borrador, publicación y retiro de la copia de Organización.",
+      "limite": "platform.formtemplates.manage",
+      "revisiones": {
+        "V4E-Biblioteca": "73abef087d3bf3bfe013aa12b8b8143077784c6a8e87e25a2c6206611d2717a8",
+        "M-V4E-Biblioteca": "e0d58fa382dec929786bb09b4cd4374518e1e01819abd8d9f272ae0552e9bfc6"
+      }
+    },
+    "V4E-Plantilla": {
+      "spec": "Formularios · E03",
+      "ruta": "Plataforma · Biblioteca",
+      "control": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
+      "limite": "platform.formtemplates.manage",
+      "revisiones": {
+        "V4E-Plantilla": "7a52831509c2122be0db3d9ba6e97482eee6da02bfa9b07ec213ea53d93a4e2a",
+        "M-V4E-Plantilla": "7bde4a8803468f99450d6c1f0160e199d80fb67521744a86d0cf43fd7c585ca0"
+      }
+    },
+    "V4E-Publicar": {
+      "spec": "Formularios · E04",
+      "ruta": "Plataforma · Biblioteca",
+      "control": "En la ficha móvil revisar versión y disponibilidad antes de publicar. Las copias existentes conservan sus datos.",
+      "limite": "platform.formtemplates.manage",
+      "revisiones": {
+        "V4E-Publicar": "7275e32ba4c6deb8908f635b7887a5a19fd2fd3ba2d8764aa23075358647616e",
+        "M-V4E-Publicar": "d1d6c95f18542615789c64a429f6cb0dc77ba379d9d5e97dcc9b689aeb58bafe"
+      }
+    },
+    "V4E-Retirar": {
+      "spec": "Formularios · E05",
+      "ruta": "Plataforma · Biblioteca",
+      "control": "Separar la acción destructiva y revisar consecuencias. Impedir nuevas copias sin borrar las anteriores.",
+      "limite": "platform.formtemplates.manage",
+      "revisiones": {
+        "V4E-Retirar": "349e2f786ce1e85cc07a4c31f88bf97a1c03f22a264eb568665a37da46ac4f8f",
+        "M-V4E-Retirar": "e636140a16e5cbf309ddd45b7c013472024bd9831ce6191a8cdaf1c9f3d0bd6a"
+      }
+    },
+    "V4E-Categorias": {
+      "spec": "Formularios · E06",
+      "ruta": "Plataforma · Biblioteca",
+      "control": "Diseñar búsqueda y edición móvil. Validar duplicado, categoría en uso y cambios simultáneos.",
+      "limite": "platform.formtemplates.manage",
+      "revisiones": {
+        "V4E-Categorias": "85d165f36dee4fda4e6861efea6b2c60a08b8f25c49722051b077c2ff96e3feb",
+        "M-V4E-Categorias": "2eece645a0b06f4cdb47e17215636a76c272eb9fd7b55c23488007827ee7b0e7"
+      }
+    },
+    "V4E-Reglas": {
+      "spec": "Formularios · E07",
+      "ruta": "Plataforma · Biblioteca",
+      "control": "Distinguir ejemplo de ejecución en una organización. Revalidar configuración de destino al copiar.",
+      "limite": "platform.formtemplates.manage",
+      "revisiones": {
+        "V4E-Reglas": "85e0da05fa10d5ac6d5d0d9f8a5697c00f79910144c7380943f83acf7d8f2258",
+        "M-V4E-Reglas": "1ac8f027093810e61e5dac6616024decb5bc6bdf51556d03b8a37fa4ba608e8e"
+      }
+    },
+    "V4E-Lectura": {
+      "spec": "Formularios · E08",
+      "ruta": "Plataforma · Biblioteca",
+      "control": "Muestras ficticias y campos sin interpretar. La plantilla no recibe archivos ni secretos de clientes.",
+      "limite": "platform.formtemplates.manage",
+      "revisiones": {
+        "V4E-Lectura": "a79330d8acfeaebd503478f610d7f628313e002e90750282605c6152e25bfc32",
+        "M-V4E-Lectura": "8048731fa83547be17a335564df51759d4b1dbd94371a6c07f896b7e4e3362a5"
+      }
+    },
+    "V4E-Pdf": {
+      "spec": "Formularios · E09",
+      "ruta": "Plataforma · Biblioteca",
+      "control": "Adaptar editor y vista previa al teléfono. Separar el documento del diseño de la biblioteca y del PDF de la organización.",
+      "limite": "platform.formtemplates.manage",
+      "revisiones": {
+        "V4E-Pdf": "7faf3ae97ac51d7ea9bdde2fcca64c1b047f73796b7926a6c0f6f86626ef78eb",
+        "M-V4E-Pdf": "726dfae5abdfaab5694f8092d1e2aabc3094bbbad7a732a5f0e555a794b74675"
+      }
+    },
+    "V4E-Asistente": {
+      "spec": "Asistente · E10",
+      "ruta": "Plataforma · Asistente",
+      "control": "Comparar modelos permitidos y límites de Plataforma con asistentes de Organización. Contrastar V2G antes de adaptar.",
+      "limite": "platform.assistant.configure para cambiar",
+      "revisiones": {
+        "V4E-Asistente": "c418a5e07c910e7d17f6f839b80c81bfd7b6663b1726561396ea24c46f22a191",
+        "M-V4E-Asistente": "c41b39837c6604bbe1223890d0e9bf8c2812ceab3aef127b89ea30fa785dbcd2"
+      }
+    }
+  }
+}

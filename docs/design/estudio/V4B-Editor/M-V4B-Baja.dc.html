@@ -17,7 +17,7 @@
 <div id="so" data-view="{{vista}}" data-language="{{idioma}}" data-page="19"></div>
 </x-dc>
 <dialog id="popup"></dialog><div id="snack" hidden role="status"></div>
-<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Impacto","Desde la lista","Desde el editor","Envíos abiertos","Reglas y sugerencias","Publicación abierta","Cambió la situación","Confirmar baja","Procesando","De baja","Sin permiso","Cargando","Sin permiso","Organización no disponible","Error de conexión","Límite de solicitudes","Cambios simultáneos"],"default":"Impacto","section":"Escena"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Impacto","Desde la lista","Desde el editor","Envíos abiertos","Reglas y sugerencias","Publicación abierta","Cambió la situación","Confirmar baja","Procesando","De baja","Sin permiso","Cargando","Sin permiso para entrar","Organización no disponible","Error de conexión","Límite de solicitudes","Cambios simultáneos"],"default":"Impacto","section":"Escena"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic { renderVals(){ return {idioma:this.props.idioma ?? "Español",vista:this.props.estado ?? "Impacto"} } }
 </script>
 <script src="./escenas.js"></script>

@@ -2,7 +2,7 @@
 
 [Catálogo completo](modernizacion.md) · [V1E](V1E-Sistema/guia.md) · [V3G](V1E-Sistema/pruebas.md#consolidación-v3g) · [Cruces V0–V3](revision-transversal.md)
 
-**Corte del 17/12/2026.** 272 fuentes registradas una sola vez, agrupadas por objetivo y acceso en 97 tareas de Diseño. Son 157 fuentes de escritorio y 115 de teléfono. La unidad de revisión puede ser una página, un panel, una confirmación o una parte de una conversación. La cantidad de tareas no fija el número de futuros lienzos. V4A se aprobó el 17/12/2026. Se mantienen los recuentos originales para trazabilidad. V4B se aprobó el mismo día. V4C se aprobó el 17/12/2026. V4D se aprobó el 17/12/2026. V4E sigue en revisión.
+**Corte del 17/12/2026.** 272 fuentes registradas una sola vez, agrupadas por objetivo y acceso en 97 tareas de Diseño. Son 157 fuentes de escritorio y 115 de teléfono. La unidad de revisión puede ser una página, un panel, una confirmación o una parte de una conversación. La cantidad de tareas no fija el número de futuros lienzos. V4A se aprobó el 17/12/2026. Se mantienen los recuentos originales para trazabilidad. V4B se aprobó el mismo día. V4C se aprobó el 17/12/2026. V4D se aprobó el 17/12/2026. V4E se aprobó el 18/12/2026 y cierra V4 con 97 parejas vigentes, 194 lienzos y las cuatro marcas. [Revisión transversal](revision-transversal.md).
 
 | Tanda | Tareas | Escritorio | Teléfono | Ambas vistas | Adaptar a celular | Solo canal |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -151,6 +151,8 @@ En el back consultar `docs/features/formularios.md` y sus fichas de catálogo, d
 | D19 · Preparar una plantilla de comprobante | Organización · Plantillas de WhatsApp | whatsapp.manage | [WA-Plantilla-Nueva-21](../lienzo/WA-Plantilla-Nueva-21.dc.html) | [M-WA-Plantilla-Nueva-21](../lienzo/M-WA-Plantilla-Nueva-21.dc.html) | 08 · Pareja | Ver el encabezado con y sin PDF y controlar uso de la plantilla por idioma. Un documento no habilita el canal. |
 
 ## V4E
+
+**V4E · Aprobada el 18/12/2026.** [Administración de Plataforma](V4E-Plataforma/README.md) reúne diez parejas y dos recorridos de 156 pasos. Abrí V4E-Maximos o M-V4E-Maximos. E01 y E03–E09 incorporan vistas móviles. La gestión de la biblioteca requiere motivo e identidad al guardar desde ambos dispositivos.
 
 **Administración de Plataforma.** Separar máximos globales de configuración de Organización. Una publicación del operador no modifica las copias existentes. Usar V2D y V2G como referencias de Plataforma. Comparar con la copia desde A19 y el PDF de D12.
 

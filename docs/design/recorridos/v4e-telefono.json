@@ -1,0 +1,1880 @@
+{
+  "id": "v4e-telefono",
+  "titulo": "V4E · Administración de Plataforma · Celular",
+  "orden": 881,
+  "resumen": "Diseño aprobado el 18/12/2026. 10 tareas y 156 situaciones específicas por dispositivo.",
+  "pasos": [
+    {
+      "tablero": "M-V4E-Maximos",
+      "tweaks": {
+        "estado": "Archivos y alcance"
+      },
+      "actor": "Plataforma · Formularios",
+      "titulo": "E01 · Archivos y alcance",
+      "texto": "Revisá Archivos, Lectura y Plazos. Compará el máximo de 20 MB con 15 MB guardados localmente. Simulá bajarlo a 10 y después restablecerlo. Probá un valor de 26 MB, una versión ya publicada y un guardado concurrente.",
+      "resultado": "Comparar con Organización sin permitir que se superen los máximos. Cubrir edición concurrente y validaciones en teléfono.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Formularios · Máximos de Formularios"
+    },
+    {
+      "tablero": "M-V4E-Maximos",
+      "tweaks": {
+        "estado": "Lectura de documentos"
+      },
+      "actor": "Plataforma · Formularios",
+      "titulo": "E01 · Lectura de documentos",
+      "texto": "Compará «Lectura de documentos» con «Archivos y alcance». Compará el máximo de Plataforma con el valor guardado por una organización de ejemplo. Bajá el máximo, revisá la versión ya publicada y comprobá qué ocurre al volver a subirlo.",
+      "resultado": "Comparar con Organización sin permitir que se superen los máximos. Cubrir edición concurrente y validaciones en teléfono.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Formularios · Máximos de Formularios"
+    },
+    {
+      "tablero": "M-V4E-Maximos",
+      "tweaks": {
+        "estado": "Vencimiento y borrado"
+      },
+      "actor": "Plataforma · Formularios",
+      "titulo": "E01 · Vencimiento y borrado",
+      "texto": "Compará «Vencimiento y borrado» con «Archivos y alcance». Compará el máximo de Plataforma con el valor guardado por una organización de ejemplo. Bajá el máximo, revisá la versión ya publicada y comprobá qué ocurre al volver a subirlo.",
+      "resultado": "Comparar con Organización sin permitir que se superen los máximos. Cubrir edición concurrente y validaciones en teléfono.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Formularios · Máximos de Formularios"
+    },
+    {
+      "tablero": "M-V4E-Maximos",
+      "tweaks": {
+        "estado": "Comparar con Organización"
+      },
+      "actor": "Plataforma · Formularios",
+      "titulo": "E01 · Comparar con Organización",
+      "texto": "Compará «Comparar con Organización» con «Archivos y alcance». Compará el máximo de Plataforma con el valor guardado por una organización de ejemplo. Bajá el máximo, revisá la versión ya publicada y comprobá qué ocurre al volver a subirlo.",
+      "resultado": "Comparar con Organización sin permitir que se superen los máximos. Cubrir edición concurrente y validaciones en teléfono.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Formularios · Máximos de Formularios"
+    },
+    {
+      "tablero": "M-V4E-Maximos",
+      "tweaks": {
+        "estado": "Bajar el máximo"
+      },
+      "actor": "Plataforma · Formularios",
+      "titulo": "E01 · Bajar el máximo",
+      "texto": "Compará «Bajar el máximo» con «Archivos y alcance». Compará el máximo de Plataforma con el valor guardado por una organización de ejemplo. Bajá el máximo, revisá la versión ya publicada y comprobá qué ocurre al volver a subirlo.",
+      "resultado": "Comparar con Organización sin permitir que se superen los máximos. Cubrir edición concurrente y validaciones en teléfono.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Formularios · Máximos de Formularios"
+    },
+    {
+      "tablero": "M-V4E-Maximos",
+      "tweaks": {
+        "estado": "Valor inválido"
+      },
+      "actor": "Plataforma · Formularios",
+      "titulo": "E01 · Valor inválido",
+      "texto": "Compará «Valor inválido» con «Archivos y alcance». Compará el máximo de Plataforma con el valor guardado por una organización de ejemplo. Bajá el máximo, revisá la versión ya publicada y comprobá qué ocurre al volver a subirlo.",
+      "resultado": "Comparar con Organización sin permitir que se superen los máximos. Cubrir edición concurrente y validaciones en teléfono.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Formularios · Máximos de Formularios"
+    },
+    {
+      "tablero": "M-V4E-Maximos",
+      "tweaks": {
+        "estado": "Revisar cambios"
+      },
+      "actor": "Plataforma · Formularios",
+      "titulo": "E01 · Revisar cambios",
+      "texto": "Compará «Revisar cambios» con «Archivos y alcance». Compará el máximo de Plataforma con el valor guardado por una organización de ejemplo. Bajá el máximo, revisá la versión ya publicada y comprobá qué ocurre al volver a subirlo.",
+      "resultado": "Comparar con Organización sin permitir que se superen los máximos. Cubrir edición concurrente y validaciones en teléfono.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Formularios · Máximos de Formularios"
+    },
+    {
+      "tablero": "M-V4E-Maximos",
+      "tweaks": {
+        "estado": "Cambios guardados"
+      },
+      "actor": "Plataforma · Formularios",
+      "titulo": "E01 · Cambios guardados",
+      "texto": "Compará «Cambios guardados» con «Archivos y alcance». Compará el máximo de Plataforma con el valor guardado por una organización de ejemplo. Bajá el máximo, revisá la versión ya publicada y comprobá qué ocurre al volver a subirlo.",
+      "resultado": "Comparar con Organización sin permitir que se superen los máximos. Cubrir edición concurrente y validaciones en teléfono.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Formularios · Máximos de Formularios"
+    },
+    {
+      "tablero": "M-V4E-Maximos",
+      "tweaks": {
+        "estado": "Otra edición"
+      },
+      "actor": "Plataforma · Formularios",
+      "titulo": "E01 · Otra edición",
+      "texto": "Compará «Otra edición» con «Archivos y alcance». Compará el máximo de Plataforma con el valor guardado por una organización de ejemplo. Bajá el máximo, revisá la versión ya publicada y comprobá qué ocurre al volver a subirlo.",
+      "resultado": "Comparar con Organización sin permitir que se superen los máximos. Cubrir edición concurrente y validaciones en teléfono.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Formularios · Máximos de Formularios"
+    },
+    {
+      "tablero": "M-V4E-Maximos",
+      "tweaks": {
+        "estado": "Descartar cambios"
+      },
+      "actor": "Plataforma · Formularios",
+      "titulo": "E01 · Descartar cambios",
+      "texto": "Compará «Descartar cambios» con «Archivos y alcance». Compará el máximo de Plataforma con el valor guardado por una organización de ejemplo. Bajá el máximo, revisá la versión ya publicada y comprobá qué ocurre al volver a subirlo.",
+      "resultado": "Comparar con Organización sin permitir que se superen los máximos. Cubrir edición concurrente y validaciones en teléfono.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Formularios · Máximos de Formularios"
+    },
+    {
+      "tablero": "M-V4E-Maximos",
+      "tweaks": {
+        "estado": "Versión ya publicada"
+      },
+      "actor": "Plataforma · Formularios",
+      "titulo": "E01 · Versión ya publicada",
+      "texto": "Compará «Versión ya publicada» con «Archivos y alcance». Compará el máximo de Plataforma con el valor guardado por una organización de ejemplo. Bajá el máximo, revisá la versión ya publicada y comprobá qué ocurre al volver a subirlo.",
+      "resultado": "Comparar con Organización sin permitir que se superen los máximos. Cubrir edición concurrente y validaciones en teléfono.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Formularios · Máximos de Formularios"
+    },
+    {
+      "tablero": "M-V4E-Maximos",
+      "tweaks": {
+        "estado": "Máximo restablecido"
+      },
+      "actor": "Plataforma · Formularios",
+      "titulo": "E01 · Máximo restablecido",
+      "texto": "Compará «Máximo restablecido» con «Archivos y alcance». Compará el máximo de Plataforma con el valor guardado por una organización de ejemplo. Bajá el máximo, revisá la versión ya publicada y comprobá qué ocurre al volver a subirlo.",
+      "resultado": "Comparar con Organización sin permitir que se superen los máximos. Cubrir edición concurrente y validaciones en teléfono.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Formularios · Máximos de Formularios"
+    },
+    {
+      "tablero": "M-V4E-Maximos",
+      "tweaks": {
+        "estado": "Fuera de rango"
+      },
+      "actor": "Plataforma · Formularios",
+      "titulo": "E01 · Fuera de rango",
+      "texto": "Compará «Fuera de rango» con «Archivos y alcance». Compará el máximo de Plataforma con el valor guardado por una organización de ejemplo. Bajá el máximo, revisá la versión ya publicada y comprobá qué ocurre al volver a subirlo.",
+      "resultado": "Comparar con Organización sin permitir que se superen los máximos. Cubrir edición concurrente y validaciones en teléfono.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Formularios · Máximos de Formularios"
+    },
+    {
+      "tablero": "M-V4E-Maximos",
+      "tweaks": {
+        "estado": "Acceso retirado"
+      },
+      "actor": "Plataforma · Formularios",
+      "titulo": "E01 · Acceso retirado",
+      "texto": "Compará «Acceso retirado» con «Archivos y alcance». Compará el máximo de Plataforma con el valor guardado por una organización de ejemplo. Bajá el máximo, revisá la versión ya publicada y comprobá qué ocurre al volver a subirlo.",
+      "resultado": "Comparar con Organización sin permitir que se superen los máximos. Cubrir edición concurrente y validaciones en teléfono.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Formularios · Máximos de Formularios"
+    },
+    {
+      "tablero": "M-V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Todas las plantillas"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E02 · Todas las plantillas",
+      "texto": "Buscá Visita, elegí Ventas y abrí la plantilla. Volvé al listado y quitá los filtros. Compará las 12 organizaciones que la usaron con la vigencia actual. Revisá la separación entre retirada, borrador y versión publicada.",
+      "resultado": "Filtrar por categoría y vigencia. Separar borrador, publicación y retiro de la copia de Organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Biblioteca de formularios"
+    },
+    {
+      "tablero": "M-V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Publicadas"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E02 · Publicadas",
+      "texto": "Compará «Publicadas» con «Todas las plantillas». Buscá por nombre, filtrá Ventas y compará una plantilla vigente con un borrador y una retirada. La cantidad de organizaciones no equivale al número de copias.",
+      "resultado": "Filtrar por categoría y vigencia. Separar borrador, publicación y retiro de la copia de Organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Biblioteca de formularios"
+    },
+    {
+      "tablero": "M-V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Por categoría"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E02 · Por categoría",
+      "texto": "Compará «Por categoría» con «Todas las plantillas». Buscá por nombre, filtrá Ventas y compará una plantilla vigente con un borrador y una retirada. La cantidad de organizaciones no equivale al número de copias.",
+      "resultado": "Filtrar por categoría y vigencia. Separar borrador, publicación y retiro de la copia de Organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Biblioteca de formularios"
+    },
+    {
+      "tablero": "M-V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Con cambios sin publicar"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E02 · Con cambios sin publicar",
+      "texto": "Compará «Con cambios sin publicar» con «Todas las plantillas». Buscá por nombre, filtrá Ventas y compará una plantilla vigente con un borrador y una retirada. La cantidad de organizaciones no equivale al número de copias.",
+      "resultado": "Filtrar por categoría y vigencia. Separar borrador, publicación y retiro de la copia de Organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Biblioteca de formularios"
+    },
+    {
+      "tablero": "M-V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Retiradas"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E02 · Retiradas",
+      "texto": "Compará «Retiradas» con «Todas las plantillas». Buscá por nombre, filtrá Ventas y compará una plantilla vigente con un borrador y una retirada. La cantidad de organizaciones no equivale al número de copias.",
+      "resultado": "Filtrar por categoría y vigencia. Separar borrador, publicación y retiro de la copia de Organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Biblioteca de formularios"
+    },
+    {
+      "tablero": "M-V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Sin plantillas"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E02 · Sin plantillas",
+      "texto": "Compará «Sin plantillas» con «Todas las plantillas». Buscá por nombre, filtrá Ventas y compará una plantilla vigente con un borrador y una retirada. La cantidad de organizaciones no equivale al número de copias.",
+      "resultado": "Filtrar por categoría y vigencia. Separar borrador, publicación y retiro de la copia de Organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Biblioteca de formularios"
+    },
+    {
+      "tablero": "M-V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E02 · Sin coincidencias",
+      "texto": "Compará «Sin coincidencias» con «Todas las plantillas». Buscá por nombre, filtrá Ventas y compará una plantilla vigente con un borrador y una retirada. La cantidad de organizaciones no equivale al número de copias.",
+      "resultado": "Filtrar por categoría y vigencia. Separar borrador, publicación y retiro de la copia de Organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Biblioteca de formularios"
+    },
+    {
+      "tablero": "M-V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Uso de una plantilla"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E02 · Uso de una plantilla",
+      "texto": "Compará «Uso de una plantilla» con «Todas las plantillas». Buscá por nombre, filtrá Ventas y compará una plantilla vigente con un borrador y una retirada. La cantidad de organizaciones no equivale al número de copias.",
+      "resultado": "Filtrar por categoría y vigencia. Separar borrador, publicación y retiro de la copia de Organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Biblioteca de formularios"
+    },
+    {
+      "tablero": "M-V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Versión publicada"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E02 · Versión publicada",
+      "texto": "Compará «Versión publicada» con «Todas las plantillas». Buscá por nombre, filtrá Ventas y compará una plantilla vigente con un borrador y una retirada. La cantidad de organizaciones no equivale al número de copias.",
+      "resultado": "Filtrar por categoría y vigencia. Separar borrador, publicación y retiro de la copia de Organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Biblioteca de formularios"
+    },
+    {
+      "tablero": "M-V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Acceso retirado"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E02 · Acceso retirado",
+      "texto": "Compará «Acceso retirado» con «Todas las plantillas». Buscá por nombre, filtrá Ventas y compará una plantilla vigente con un borrador y una retirada. La cantidad de organizaciones no equivale al número de copias.",
+      "resultado": "Filtrar por categoría y vigencia. Separar borrador, publicación y retiro de la copia de Organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Biblioteca de formularios"
+    },
+    {
+      "tablero": "M-V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Borradores"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E02 · Borradores",
+      "texto": "Compará «Borradores» con «Todas las plantillas». Buscá por nombre, filtrá Ventas y compará una plantilla vigente con un borrador y una retirada. La cantidad de organizaciones no equivale al número de copias.",
+      "resultado": "Filtrar por categoría y vigencia. Separar borrador, publicación y retiro de la copia de Organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Biblioteca de formularios"
+    },
+    {
+      "tablero": "M-V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Ficha de consulta"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E02 · Ficha de consulta",
+      "texto": "Compará «Ficha de consulta» con «Todas las plantillas». Buscá por nombre, filtrá Ventas y compará una plantilla vigente con un borrador y una retirada. La cantidad de organizaciones no equivale al número de copias.",
+      "resultado": "Filtrar por categoría y vigencia. Separar borrador, publicación y retiro de la copia de Organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Biblioteca de formularios"
+    },
+    {
+      "tablero": "M-V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Control de vehículo"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E02 · Control de vehículo",
+      "texto": "Compará «Control de vehículo» con «Todas las plantillas». Buscá por nombre, filtrá Ventas y compará una plantilla vigente con un borrador y una retirada. La cantidad de organizaciones no equivale al número de copias.",
+      "resultado": "Filtrar por categoría y vigencia. Separar borrador, publicación y retiro de la copia de Organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Biblioteca de formularios"
+    },
+    {
+      "tablero": "M-V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Orden de trabajo"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E02 · Orden de trabajo",
+      "texto": "Compará «Orden de trabajo» con «Todas las plantillas». Buscá por nombre, filtrá Ventas y compará una plantilla vigente con un borrador y una retirada. La cantidad de organizaciones no equivale al número de copias.",
+      "resultado": "Filtrar por categoría y vigencia. Separar borrador, publicación y retiro de la copia de Organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Biblioteca de formularios"
+    },
+    {
+      "tablero": "M-V4E-Plantilla",
+      "tweaks": {
+        "estado": "Editar borrador"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Editar borrador",
+      "texto": "Desde E02 elegí Nueva plantilla, completá la ficha y revisá el motivo. En Visita a cliente abrí Preguntas, Catálogos, Vista previa y Publicación. Cancelá la confirmación, conservá el borrador y compará con una salida sin guardar.",
+      "resultado": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4E-Plantilla",
+      "tweaks": {
+        "estado": "Nueva plantilla"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Nueva plantilla",
+      "texto": "Compará «Nueva plantilla» con «Editar borrador». Seguí la creación desde Biblioteca. En la edición existente revisá datos, preguntas, catálogos, vista de carga e historial. El borrador queda separado de la versión publicada.",
+      "resultado": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4E-Plantilla",
+      "tweaks": {
+        "estado": "Datos obligatorios"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Datos obligatorios",
+      "texto": "Compará «Datos obligatorios» con «Editar borrador». Seguí la creación desde Biblioteca. En la edición existente revisá datos, preguntas, catálogos, vista de carga e historial. El borrador queda separado de la versión publicada.",
+      "resultado": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4E-Plantilla",
+      "tweaks": {
+        "estado": "Preguntas"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Preguntas",
+      "texto": "Compará «Preguntas» con «Editar borrador». Seguí la creación desde Biblioteca. En la edición existente revisá datos, preguntas, catálogos, vista de carga e historial. El borrador queda separado de la versión publicada.",
+      "resultado": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4E-Plantilla",
+      "tweaks": {
+        "estado": "Editar pregunta"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Editar pregunta",
+      "texto": "Compará «Editar pregunta» con «Editar borrador». Seguí la creación desde Biblioteca. En la edición existente revisá datos, preguntas, catálogos, vista de carga e historial. El borrador queda separado de la versión publicada.",
+      "resultado": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4E-Plantilla",
+      "tweaks": {
+        "estado": "Catálogos"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Catálogos",
+      "texto": "Compará «Catálogos» con «Editar borrador». Seguí la creación desde Biblioteca. En la edición existente revisá datos, preguntas, catálogos, vista de carga e historial. El borrador queda separado de la versión publicada.",
+      "resultado": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4E-Plantilla",
+      "tweaks": {
+        "estado": "Opciones de ejemplo"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Opciones de ejemplo",
+      "texto": "Compará «Opciones de ejemplo» con «Editar borrador». Seguí la creación desde Biblioteca. En la edición existente revisá datos, preguntas, catálogos, vista de carga e historial. El borrador queda separado de la versión publicada.",
+      "resultado": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4E-Plantilla",
+      "tweaks": {
+        "estado": "Vista de carga"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Vista de carga",
+      "texto": "Compará «Vista de carga» con «Editar borrador». Seguí la creación desde Biblioteca. En la edición existente revisá datos, preguntas, catálogos, vista de carga e historial. El borrador queda separado de la versión publicada.",
+      "resultado": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4E-Plantilla",
+      "tweaks": {
+        "estado": "Guardar borrador"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Guardar borrador",
+      "texto": "Compará «Guardar borrador» con «Editar borrador». Seguí la creación desde Biblioteca. En la edición existente revisá datos, preguntas, catálogos, vista de carga e historial. El borrador queda separado de la versión publicada.",
+      "resultado": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4E-Plantilla",
+      "tweaks": {
+        "estado": "Borrador guardado"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Borrador guardado",
+      "texto": "Compará «Borrador guardado» con «Editar borrador». Seguí la creación desde Biblioteca. En la edición existente revisá datos, preguntas, catálogos, vista de carga e historial. El borrador queda separado de la versión publicada.",
+      "resultado": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4E-Plantilla",
+      "tweaks": {
+        "estado": "Cambios sin guardar"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Cambios sin guardar",
+      "texto": "Compará «Cambios sin guardar» con «Editar borrador». Seguí la creación desde Biblioteca. En la edición existente revisá datos, preguntas, catálogos, vista de carga e historial. El borrador queda separado de la versión publicada.",
+      "resultado": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4E-Plantilla",
+      "tweaks": {
+        "estado": "Otra edición"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Otra edición",
+      "texto": "Compará «Otra edición» con «Editar borrador». Seguí la creación desde Biblioteca. En la edición existente revisá datos, preguntas, catálogos, vista de carga e historial. El borrador queda separado de la versión publicada.",
+      "resultado": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4E-Plantilla",
+      "tweaks": {
+        "estado": "Historial de versiones"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Historial de versiones",
+      "texto": "Compará «Historial de versiones» con «Editar borrador». Seguí la creación desde Biblioteca. En la edición existente revisá datos, preguntas, catálogos, vista de carga e historial. El borrador queda separado de la versión publicada.",
+      "resultado": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4E-Plantilla",
+      "tweaks": {
+        "estado": "Plantilla creada"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Plantilla creada",
+      "texto": "Compará «Plantilla creada» con «Editar borrador». Seguí la creación desde Biblioteca. En la edición existente revisá datos, preguntas, catálogos, vista de carga e historial. El borrador queda separado de la versión publicada.",
+      "resultado": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4E-Plantilla",
+      "tweaks": {
+        "estado": "Prefijo inválido"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Prefijo inválido",
+      "texto": "Compará «Prefijo inválido» con «Editar borrador». Seguí la creación desde Biblioteca. En la edición existente revisá datos, preguntas, catálogos, vista de carga e historial. El borrador queda separado de la versión publicada.",
+      "resultado": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4E-Plantilla",
+      "tweaks": {
+        "estado": "Agregar pregunta"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Agregar pregunta",
+      "texto": "Compará «Agregar pregunta» con «Editar borrador». Seguí la creación desde Biblioteca. En la edición existente revisá datos, preguntas, catálogos, vista de carga e historial. El borrador queda separado de la versión publicada.",
+      "resultado": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4E-Plantilla",
+      "tweaks": {
+        "estado": "Nuevo bloque"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Nuevo bloque",
+      "texto": "Compará «Nuevo bloque» con «Editar borrador». Seguí la creación desde Biblioteca. En la edición existente revisá datos, preguntas, catálogos, vista de carga e historial. El borrador queda separado de la versión publicada.",
+      "resultado": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4E-Plantilla",
+      "tweaks": {
+        "estado": "Crear con motivo"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Crear con motivo",
+      "texto": "Compará «Crear con motivo» con «Editar borrador». Seguí la creación desde Biblioteca. En la edición existente revisá datos, preguntas, catálogos, vista de carga e historial. El borrador queda separado de la versión publicada.",
+      "resultado": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4E-Plantilla",
+      "tweaks": {
+        "estado": "Consulta de la ficha"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Consulta de la ficha",
+      "texto": "Compará «Consulta de la ficha» con «Editar borrador». Seguí la creación desde Biblioteca. En la edición existente revisá datos, preguntas, catálogos, vista de carga e historial. El borrador queda separado de la versión publicada.",
+      "resultado": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4E-Plantilla",
+      "tweaks": {
+        "estado": "Referencia de catálogo"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E03 · Referencia de catálogo",
+      "texto": "Compará «Referencia de catálogo» con «Editar borrador». Seguí la creación desde Biblioteca. En la edición existente revisá datos, preguntas, catálogos, vista de carga e historial. El borrador queda separado de la versión publicada.",
+      "resultado": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4E-Publicar",
+      "tweaks": {
+        "estado": "Revisar versión 3"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E04 · Revisar versión 3",
+      "texto": "Revisá el remito, las observaciones, el catálogo y la regla modificada. Abrí Validación del paquete. Confirmá la identidad y revisá la decisión final. Probá motivo vacío, incompatibilidad de WhatsApp, versión concurrente y resultado incierto.",
+      "resultado": "En la ficha móvil revisar versión y disponibilidad antes de publicar. Las copias existentes conservan sus datos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Publicar",
+      "tweaks": {
+        "estado": "Cambios de contenido"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E04 · Cambios de contenido",
+      "texto": "Compará «Cambios de contenido» con «Revisar versión 3». Contrastá las versiones 2 y 3, el perfil de WhatsApp y las referencias antes de publicar. Verificá motivo e identidad. Las organizaciones conservan las copias que ya hicieron.",
+      "resultado": "En la ficha móvil revisar versión y disponibilidad antes de publicar. Las copias existentes conservan sus datos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Publicar",
+      "tweaks": {
+        "estado": "Validación del paquete"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E04 · Validación del paquete",
+      "texto": "Compará «Validación del paquete» con «Revisar versión 3». Contrastá las versiones 2 y 3, el perfil de WhatsApp y las referencias antes de publicar. Verificá motivo e identidad. Las organizaciones conservan las copias que ya hicieron.",
+      "resultado": "En la ficha móvil revisar versión y disponibilidad antes de publicar. Las copias existentes conservan sus datos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Publicar",
+      "tweaks": {
+        "estado": "Incompatibilidad con WhatsApp"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E04 · Incompatibilidad con WhatsApp",
+      "texto": "Compará «Incompatibilidad con WhatsApp» con «Revisar versión 3». Contrastá las versiones 2 y 3, el perfil de WhatsApp y las referencias antes de publicar. Verificá motivo e identidad. Las organizaciones conservan las copias que ya hicieron.",
+      "resultado": "En la ficha móvil revisar versión y disponibilidad antes de publicar. Las copias existentes conservan sus datos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Publicar",
+      "tweaks": {
+        "estado": "Motivo de publicación"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E04 · Motivo de publicación",
+      "texto": "Compará «Motivo de publicación» con «Revisar versión 3». Contrastá las versiones 2 y 3, el perfil de WhatsApp y las referencias antes de publicar. Verificá motivo e identidad. Las organizaciones conservan las copias que ya hicieron.",
+      "resultado": "En la ficha móvil revisar versión y disponibilidad antes de publicar. Las copias existentes conservan sus datos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Publicar",
+      "tweaks": {
+        "estado": "Falta motivo"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E04 · Falta motivo",
+      "texto": "Compará «Falta motivo» con «Revisar versión 3». Contrastá las versiones 2 y 3, el perfil de WhatsApp y las referencias antes de publicar. Verificá motivo e identidad. Las organizaciones conservan las copias que ya hicieron.",
+      "resultado": "En la ficha móvil revisar versión y disponibilidad antes de publicar. Las copias existentes conservan sus datos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Publicar",
+      "tweaks": {
+        "estado": "Confirmar identidad"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E04 · Confirmar identidad",
+      "texto": "Compará «Confirmar identidad» con «Revisar versión 3». Contrastá las versiones 2 y 3, el perfil de WhatsApp y las referencias antes de publicar. Verificá motivo e identidad. Las organizaciones conservan las copias que ya hicieron.",
+      "resultado": "En la ficha móvil revisar versión y disponibilidad antes de publicar. Las copias existentes conservan sus datos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Publicar",
+      "tweaks": {
+        "estado": "Versión publicada"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E04 · Versión publicada",
+      "texto": "Compará «Versión publicada» con «Revisar versión 3». Contrastá las versiones 2 y 3, el perfil de WhatsApp y las referencias antes de publicar. Verificá motivo e identidad. Las organizaciones conservan las copias que ya hicieron.",
+      "resultado": "En la ficha móvil revisar versión y disponibilidad antes de publicar. Las copias existentes conservan sus datos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Publicar",
+      "tweaks": {
+        "estado": "Sin cambios"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E04 · Sin cambios",
+      "texto": "Compará «Sin cambios» con «Revisar versión 3». Contrastá las versiones 2 y 3, el perfil de WhatsApp y las referencias antes de publicar. Verificá motivo e identidad. Las organizaciones conservan las copias que ya hicieron.",
+      "resultado": "En la ficha móvil revisar versión y disponibilidad antes de publicar. Las copias existentes conservan sus datos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Publicar",
+      "tweaks": {
+        "estado": "Borrador sin guardar"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E04 · Borrador sin guardar",
+      "texto": "Compará «Borrador sin guardar» con «Revisar versión 3». Contrastá las versiones 2 y 3, el perfil de WhatsApp y las referencias antes de publicar. Verificá motivo e identidad. Las organizaciones conservan las copias que ya hicieron.",
+      "resultado": "En la ficha móvil revisar versión y disponibilidad antes de publicar. Las copias existentes conservan sus datos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Publicar",
+      "tweaks": {
+        "estado": "Versión en conflicto"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E04 · Versión en conflicto",
+      "texto": "Compará «Versión en conflicto» con «Revisar versión 3». Contrastá las versiones 2 y 3, el perfil de WhatsApp y las referencias antes de publicar. Verificá motivo e identidad. Las organizaciones conservan las copias que ya hicieron.",
+      "resultado": "En la ficha móvil revisar versión y disponibilidad antes de publicar. Las copias existentes conservan sus datos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Publicar",
+      "tweaks": {
+        "estado": "Identidad vencida"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E04 · Identidad vencida",
+      "texto": "Compará «Identidad vencida» con «Revisar versión 3». Contrastá las versiones 2 y 3, el perfil de WhatsApp y las referencias antes de publicar. Verificá motivo e identidad. Las organizaciones conservan las copias que ya hicieron.",
+      "resultado": "En la ficha móvil revisar versión y disponibilidad antes de publicar. Las copias existentes conservan sus datos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Publicar",
+      "tweaks": {
+        "estado": "Resultado incierto"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E04 · Resultado incierto",
+      "texto": "Compará «Resultado incierto» con «Revisar versión 3». Contrastá las versiones 2 y 3, el perfil de WhatsApp y las referencias antes de publicar. Verificá motivo e identidad. Las organizaciones conservan las copias que ya hicieron.",
+      "resultado": "En la ficha móvil revisar versión y disponibilidad antes de publicar. Las copias existentes conservan sus datos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Publicar",
+      "tweaks": {
+        "estado": "Historial"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E04 · Historial",
+      "texto": "Compará «Historial» con «Revisar versión 3». Contrastá las versiones 2 y 3, el perfil de WhatsApp y las referencias antes de publicar. Verificá motivo e identidad. Las organizaciones conservan las copias que ya hicieron.",
+      "resultado": "En la ficha móvil revisar versión y disponibilidad antes de publicar. Las copias existentes conservan sus datos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Publicar",
+      "tweaks": {
+        "estado": "Referencia inválida"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E04 · Referencia inválida",
+      "texto": "Compará «Referencia inválida» con «Revisar versión 3». Contrastá las versiones 2 y 3, el perfil de WhatsApp y las referencias antes de publicar. Verificá motivo e identidad. Las organizaciones conservan las copias que ya hicieron.",
+      "resultado": "En la ficha móvil revisar versión y disponibilidad antes de publicar. Las copias existentes conservan sus datos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Publicar",
+      "tweaks": {
+        "estado": "Consulta de publicación"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E04 · Consulta de publicación",
+      "texto": "Compará «Consulta de publicación» con «Revisar versión 3». Contrastá las versiones 2 y 3, el perfil de WhatsApp y las referencias antes de publicar. Verificá motivo e identidad. Las organizaciones conservan las copias que ya hicieron.",
+      "resultado": "En la ficha móvil revisar versión y disponibilidad antes de publicar. Las copias existentes conservan sus datos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Publicar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Retirar",
+      "tweaks": {
+        "estado": "Revisar impacto"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E05 · Revisar impacto",
+      "texto": "Contrastá las 12 organizaciones que usaron la plantilla con la disponibilidad futura. Llegá a la confirmación y cancelá. Después simulá el retiro y la revisión para volver a publicar. Revisá el caso de una versión posterior a la que abriste.",
+      "resultado": "Separar la acción destructiva y revisar consecuencias. Impedir nuevas copias sin borrar las anteriores.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Retirar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Retirar",
+      "tweaks": {
+        "estado": "Explicar motivo"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E05 · Explicar motivo",
+      "texto": "Compará «Explicar motivo» con «Revisar impacto». Revisá la plantilla y el uso antes de retirarla. Probá la decisión concurrente. No habrá nuevas copias mientras esté retirada y las existentes siguen disponibles.",
+      "resultado": "Separar la acción destructiva y revisar consecuencias. Impedir nuevas copias sin borrar las anteriores.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Retirar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Retirar",
+      "tweaks": {
+        "estado": "Confirmar identidad"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E05 · Confirmar identidad",
+      "texto": "Compará «Confirmar identidad» con «Revisar impacto». Revisá la plantilla y el uso antes de retirarla. Probá la decisión concurrente. No habrá nuevas copias mientras esté retirada y las existentes siguen disponibles.",
+      "resultado": "Separar la acción destructiva y revisar consecuencias. Impedir nuevas copias sin borrar las anteriores.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Retirar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Retirar",
+      "tweaks": {
+        "estado": "Plantilla retirada"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E05 · Plantilla retirada",
+      "texto": "Compará «Plantilla retirada» con «Revisar impacto». Revisá la plantilla y el uso antes de retirarla. Probá la decisión concurrente. No habrá nuevas copias mientras esté retirada y las existentes siguen disponibles.",
+      "resultado": "Separar la acción destructiva y revisar consecuencias. Impedir nuevas copias sin borrar las anteriores.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Retirar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Retirar",
+      "tweaks": {
+        "estado": "Motivo faltante"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E05 · Motivo faltante",
+      "texto": "Compará «Motivo faltante» con «Revisar impacto». Revisá la plantilla y el uso antes de retirarla. Probá la decisión concurrente. No habrá nuevas copias mientras esté retirada y las existentes siguen disponibles.",
+      "resultado": "Separar la acción destructiva y revisar consecuencias. Impedir nuevas copias sin borrar las anteriores.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Retirar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Retirar",
+      "tweaks": {
+        "estado": "Ya retirada"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E05 · Ya retirada",
+      "texto": "Compará «Ya retirada» con «Revisar impacto». Revisá la plantilla y el uso antes de retirarla. Probá la decisión concurrente. No habrá nuevas copias mientras esté retirada y las existentes siguen disponibles.",
+      "resultado": "Separar la acción destructiva y revisar consecuencias. Impedir nuevas copias sin borrar las anteriores.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Retirar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Retirar",
+      "tweaks": {
+        "estado": "Cambios sin guardar"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E05 · Cambios sin guardar",
+      "texto": "Compará «Cambios sin guardar» con «Revisar impacto». Revisá la plantilla y el uso antes de retirarla. Probá la decisión concurrente. No habrá nuevas copias mientras esté retirada y las existentes siguen disponibles.",
+      "resultado": "Separar la acción destructiva y revisar consecuencias. Impedir nuevas copias sin borrar las anteriores.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Retirar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Retirar",
+      "tweaks": {
+        "estado": "Publicación posterior"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E05 · Publicación posterior",
+      "texto": "Compará «Publicación posterior» con «Revisar impacto». Revisá la plantilla y el uso antes de retirarla. Probá la decisión concurrente. No habrá nuevas copias mientras esté retirada y las existentes siguen disponibles.",
+      "resultado": "Separar la acción destructiva y revisar consecuencias. Impedir nuevas copias sin borrar las anteriores.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Retirar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Retirar",
+      "tweaks": {
+        "estado": "Acceso retirado"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E05 · Acceso retirado",
+      "texto": "Compará «Acceso retirado» con «Revisar impacto». Revisá la plantilla y el uso antes de retirarla. Probá la decisión concurrente. No habrá nuevas copias mientras esté retirada y las existentes siguen disponibles.",
+      "resultado": "Separar la acción destructiva y revisar consecuencias. Impedir nuevas copias sin borrar las anteriores.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Retirar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Retirar",
+      "tweaks": {
+        "estado": "Operación incierta"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E05 · Operación incierta",
+      "texto": "Compará «Operación incierta» con «Revisar impacto». Revisá la plantilla y el uso antes de retirarla. Probá la decisión concurrente. No habrá nuevas copias mientras esté retirada y las existentes siguen disponibles.",
+      "resultado": "Separar la acción destructiva y revisar consecuencias. Impedir nuevas copias sin borrar las anteriores.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Retirar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Retirar",
+      "tweaks": {
+        "estado": "Volver a publicar"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E05 · Volver a publicar",
+      "texto": "Compará «Volver a publicar» con «Revisar impacto». Revisá la plantilla y el uso antes de retirarla. Probá la decisión concurrente. No habrá nuevas copias mientras esté retirada y las existentes siguen disponibles.",
+      "resultado": "Separar la acción destructiva y revisar consecuencias. Impedir nuevas copias sin borrar las anteriores.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Retirar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Retirar",
+      "tweaks": {
+        "estado": "Copias previas"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E05 · Copias previas",
+      "texto": "Compará «Copias previas» con «Revisar impacto». Revisá la plantilla y el uso antes de retirarla. Probá la decisión concurrente. No habrá nuevas copias mientras esté retirada y las existentes siguen disponibles.",
+      "resultado": "Separar la acción destructiva y revisar consecuencias. Impedir nuevas copias sin borrar las anteriores.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Retirar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Retirar",
+      "tweaks": {
+        "estado": "Consulta de disponibilidad"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E05 · Consulta de disponibilidad",
+      "texto": "Compará «Consulta de disponibilidad» con «Revisar impacto». Revisá la plantilla y el uso antes de retirarla. Probá la decisión concurrente. No habrá nuevas copias mientras esté retirada y las existentes siguen disponibles.",
+      "resultado": "Separar la acción destructiva y revisar consecuencias. Impedir nuevas copias sin borrar las anteriores.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Retirar plantilla"
+    },
+    {
+      "tablero": "M-V4E-Categorias",
+      "tweaks": {
+        "estado": "Orden de la biblioteca"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Orden de la biblioteca",
+      "texto": "Buscá Ventas y comprobá que no se puede eliminar con dos plantillas vinculadas. Abrí Calidad sin referencias y revisá la eliminación. Contrastá nombre duplicado, reordenamiento, motivo vacío y categoría modificada desde otra sesión.",
+      "resultado": "Diseñar búsqueda y edición móvil. Validar duplicado, categoría en uso y cambios simultáneos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "M-V4E-Categorias",
+      "tweaks": {
+        "estado": "Nueva categoría"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Nueva categoría",
+      "texto": "Compará «Nueva categoría» con «Orden de la biblioteca». Buscá una categoría y revisá los recuentos. Compará el bloqueo de Ventas con la eliminación de Calidad sin referencias. Reordená sin perder los cambios de otra sesión.",
+      "resultado": "Diseñar búsqueda y edición móvil. Validar duplicado, categoría en uso y cambios simultáneos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "M-V4E-Categorias",
+      "tweaks": {
+        "estado": "Editar nombre"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Editar nombre",
+      "texto": "Compará «Editar nombre» con «Orden de la biblioteca». Buscá una categoría y revisá los recuentos. Compará el bloqueo de Ventas con la eliminación de Calidad sin referencias. Reordená sin perder los cambios de otra sesión.",
+      "resultado": "Diseñar búsqueda y edición móvil. Validar duplicado, categoría en uso y cambios simultáneos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "M-V4E-Categorias",
+      "tweaks": {
+        "estado": "Nombre repetido"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Nombre repetido",
+      "texto": "Compará «Nombre repetido» con «Orden de la biblioteca». Buscá una categoría y revisá los recuentos. Compará el bloqueo de Ventas con la eliminación de Calidad sin referencias. Reordená sin perder los cambios de otra sesión.",
+      "resultado": "Diseñar búsqueda y edición móvil. Validar duplicado, categoría en uso y cambios simultáneos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "M-V4E-Categorias",
+      "tweaks": {
+        "estado": "Categoría en uso"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Categoría en uso",
+      "texto": "Compará «Categoría en uso» con «Orden de la biblioteca». Buscá una categoría y revisá los recuentos. Compará el bloqueo de Ventas con la eliminación de Calidad sin referencias. Reordená sin perder los cambios de otra sesión.",
+      "resultado": "Diseñar búsqueda y edición móvil. Validar duplicado, categoría en uso y cambios simultáneos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "M-V4E-Categorias",
+      "tweaks": {
+        "estado": "Revisar eliminación"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Revisar eliminación",
+      "texto": "Compará «Revisar eliminación» con «Orden de la biblioteca». Buscá una categoría y revisá los recuentos. Compará el bloqueo de Ventas con la eliminación de Calidad sin referencias. Reordená sin perder los cambios de otra sesión.",
+      "resultado": "Diseñar búsqueda y edición móvil. Validar duplicado, categoría en uso y cambios simultáneos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "M-V4E-Categorias",
+      "tweaks": {
+        "estado": "Categoría eliminada"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Categoría eliminada",
+      "texto": "Compará «Categoría eliminada» con «Orden de la biblioteca». Buscá una categoría y revisá los recuentos. Compará el bloqueo de Ventas con la eliminación de Calidad sin referencias. Reordená sin perder los cambios de otra sesión.",
+      "resultado": "Diseñar búsqueda y edición móvil. Validar duplicado, categoría en uso y cambios simultáneos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "M-V4E-Categorias",
+      "tweaks": {
+        "estado": "Cambiar orden"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Cambiar orden",
+      "texto": "Compará «Cambiar orden» con «Orden de la biblioteca». Buscá una categoría y revisá los recuentos. Compará el bloqueo de Ventas con la eliminación de Calidad sin referencias. Reordená sin perder los cambios de otra sesión.",
+      "resultado": "Diseñar búsqueda y edición móvil. Validar duplicado, categoría en uso y cambios simultáneos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "M-V4E-Categorias",
+      "tweaks": {
+        "estado": "Orden actualizado"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Orden actualizado",
+      "texto": "Compará «Orden actualizado» con «Orden de la biblioteca». Buscá una categoría y revisá los recuentos. Compará el bloqueo de Ventas con la eliminación de Calidad sin referencias. Reordená sin perder los cambios de otra sesión.",
+      "resultado": "Diseñar búsqueda y edición móvil. Validar duplicado, categoría en uso y cambios simultáneos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "M-V4E-Categorias",
+      "tweaks": {
+        "estado": "Guardar nombre"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Guardar nombre",
+      "texto": "Compará «Guardar nombre» con «Orden de la biblioteca». Buscá una categoría y revisá los recuentos. Compará el bloqueo de Ventas con la eliminación de Calidad sin referencias. Reordená sin perder los cambios de otra sesión.",
+      "resultado": "Diseñar búsqueda y edición móvil. Validar duplicado, categoría en uso y cambios simultáneos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "M-V4E-Categorias",
+      "tweaks": {
+        "estado": "Cambio guardado"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Cambio guardado",
+      "texto": "Compará «Cambio guardado» con «Orden de la biblioteca». Buscá una categoría y revisá los recuentos. Compará el bloqueo de Ventas con la eliminación de Calidad sin referencias. Reordená sin perder los cambios de otra sesión.",
+      "resultado": "Diseñar búsqueda y edición móvil. Validar duplicado, categoría en uso y cambios simultáneos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "M-V4E-Categorias",
+      "tweaks": {
+        "estado": "Versión en conflicto"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Versión en conflicto",
+      "texto": "Compará «Versión en conflicto» con «Orden de la biblioteca». Buscá una categoría y revisá los recuentos. Compará el bloqueo de Ventas con la eliminación de Calidad sin referencias. Reordená sin perder los cambios de otra sesión.",
+      "resultado": "Diseñar búsqueda y edición móvil. Validar duplicado, categoría en uso y cambios simultáneos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "M-V4E-Categorias",
+      "tweaks": {
+        "estado": "Sin resultados"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Sin resultados",
+      "texto": "Compará «Sin resultados» con «Orden de la biblioteca». Buscá una categoría y revisá los recuentos. Compará el bloqueo de Ventas con la eliminación de Calidad sin referencias. Reordená sin perder los cambios de otra sesión.",
+      "resultado": "Diseñar búsqueda y edición móvil. Validar duplicado, categoría en uso y cambios simultáneos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "M-V4E-Categorias",
+      "tweaks": {
+        "estado": "Sin categorías"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Sin categorías",
+      "texto": "Compará «Sin categorías» con «Orden de la biblioteca». Buscá una categoría y revisá los recuentos. Compará el bloqueo de Ventas con la eliminación de Calidad sin referencias. Reordená sin perder los cambios de otra sesión.",
+      "resultado": "Diseñar búsqueda y edición móvil. Validar duplicado, categoría en uso y cambios simultáneos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "M-V4E-Categorias",
+      "tweaks": {
+        "estado": "Motivo requerido"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Motivo requerido",
+      "texto": "Compará «Motivo requerido» con «Orden de la biblioteca». Buscá una categoría y revisá los recuentos. Compará el bloqueo de Ventas con la eliminación de Calidad sin referencias. Reordená sin perder los cambios de otra sesión.",
+      "resultado": "Diseñar búsqueda y edición móvil. Validar duplicado, categoría en uso y cambios simultáneos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "M-V4E-Categorias",
+      "tweaks": {
+        "estado": "Consulta del orden"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Consulta del orden",
+      "texto": "Compará «Consulta del orden» con «Orden de la biblioteca». Buscá una categoría y revisá los recuentos. Compará el bloqueo de Ventas con la eliminación de Calidad sin referencias. Reordená sin perder los cambios de otra sesión.",
+      "resultado": "Diseñar búsqueda y edición móvil. Validar duplicado, categoría en uso y cambios simultáneos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "M-V4E-Categorias",
+      "tweaks": {
+        "estado": "Confirmar cambio de orden"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E06 · Confirmar cambio de orden",
+      "texto": "Compará «Confirmar cambio de orden» con «Orden de la biblioteca». Buscá una categoría y revisá los recuentos. Compará el bloqueo de Ventas con la eliminación de Calidad sin referencias. Reordená sin perder los cambios de otra sesión.",
+      "resultado": "Diseñar búsqueda y edición móvil. Validar duplicado, categoría en uso y cambios simultáneos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Categorías"
+    },
+    {
+      "tablero": "M-V4E-Reglas",
+      "tweaks": {
+        "estado": "Cuatro reglas de ejemplo"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E07 · Cuatro reglas de ejemplo",
+      "texto": "Compará las cuatro sugerencias. Abrí la acción de aprobación y el PDF. Identificá el rol y el correo que deben resolverse al usarla. Contrastá una referencia inválida y una organización que ya definió sus reglas.",
+      "resultado": "Distinguir ejemplo de ejecución en una organización. Revalidar configuración de destino al copiar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "M-V4E-Reglas",
+      "tweaks": {
+        "estado": "Al recibir"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E07 · Al recibir",
+      "texto": "Compará «Al recibir» con «Cuatro reglas de ejemplo». Abrí los ejemplos de visita, aprobación, importe y rechazo. La copia conserva la referencia de la versión. Cada organización revisa roles, canal y destinatarios antes de guardar sus propias reglas.",
+      "resultado": "Distinguir ejemplo de ejecución en una organización. Revalidar configuración de destino al copiar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "M-V4E-Reglas",
+      "tweaks": {
+        "estado": "Al aprobar"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E07 · Al aprobar",
+      "texto": "Compará «Al aprobar» con «Cuatro reglas de ejemplo». Abrí los ejemplos de visita, aprobación, importe y rechazo. La copia conserva la referencia de la versión. Cada organización revisa roles, canal y destinatarios antes de guardar sus propias reglas.",
+      "resultado": "Distinguir ejemplo de ejecución en una organización. Revalidar configuración de destino al copiar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "M-V4E-Reglas",
+      "tweaks": {
+        "estado": "Condición por importe"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E07 · Condición por importe",
+      "texto": "Compará «Condición por importe» con «Cuatro reglas de ejemplo». Abrí los ejemplos de visita, aprobación, importe y rechazo. La copia conserva la referencia de la versión. Cada organización revisa roles, canal y destinatarios antes de guardar sus propias reglas.",
+      "resultado": "Distinguir ejemplo de ejecución en una organización. Revalidar configuración de destino al copiar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "M-V4E-Reglas",
+      "tweaks": {
+        "estado": "Al rechazar"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E07 · Al rechazar",
+      "texto": "Compará «Al rechazar» con «Cuatro reglas de ejemplo». Abrí los ejemplos de visita, aprobación, importe y rechazo. La copia conserva la referencia de la versión. Cada organización revisa roles, canal y destinatarios antes de guardar sus propias reglas.",
+      "resultado": "Distinguir ejemplo de ejecución en una organización. Revalidar configuración de destino al copiar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "M-V4E-Reglas",
+      "tweaks": {
+        "estado": "Rol a resolver"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E07 · Rol a resolver",
+      "texto": "Compará «Rol a resolver» con «Cuatro reglas de ejemplo». Abrí los ejemplos de visita, aprobación, importe y rechazo. La copia conserva la referencia de la versión. Cada organización revisa roles, canal y destinatarios antes de guardar sus propias reglas.",
+      "resultado": "Distinguir ejemplo de ejecución en una organización. Revalidar configuración de destino al copiar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "M-V4E-Reglas",
+      "tweaks": {
+        "estado": "Destino a configurar"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E07 · Destino a configurar",
+      "texto": "Compará «Destino a configurar» con «Cuatro reglas de ejemplo». Abrí los ejemplos de visita, aprobación, importe y rechazo. La copia conserva la referencia de la versión. Cada organización revisa roles, canal y destinatarios antes de guardar sus propias reglas.",
+      "resultado": "Distinguir ejemplo de ejecución en una organización. Revalidar configuración de destino al copiar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "M-V4E-Reglas",
+      "tweaks": {
+        "estado": "Nueva regla"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E07 · Nueva regla",
+      "texto": "Compará «Nueva regla» con «Cuatro reglas de ejemplo». Abrí los ejemplos de visita, aprobación, importe y rechazo. La copia conserva la referencia de la versión. Cada organización revisa roles, canal y destinatarios antes de guardar sus propias reglas.",
+      "resultado": "Distinguir ejemplo de ejecución en una organización. Revalidar configuración de destino al copiar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "M-V4E-Reglas",
+      "tweaks": {
+        "estado": "Variable no disponible"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E07 · Variable no disponible",
+      "texto": "Compará «Variable no disponible» con «Cuatro reglas de ejemplo». Abrí los ejemplos de visita, aprobación, importe y rechazo. La copia conserva la referencia de la versión. Cada organización revisa roles, canal y destinatarios antes de guardar sus propias reglas.",
+      "resultado": "Distinguir ejemplo de ejecución en una organización. Revalidar configuración de destino al copiar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "M-V4E-Reglas",
+      "tweaks": {
+        "estado": "Revisión en la copia"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E07 · Revisión en la copia",
+      "texto": "Compará «Revisión en la copia» con «Cuatro reglas de ejemplo». Abrí los ejemplos de visita, aprobación, importe y rechazo. La copia conserva la referencia de la versión. Cada organización revisa roles, canal y destinatarios antes de guardar sus propias reglas.",
+      "resultado": "Distinguir ejemplo de ejecución en una organización. Revalidar configuración de destino al copiar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "M-V4E-Reglas",
+      "tweaks": {
+        "estado": "Sin reglas"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E07 · Sin reglas",
+      "texto": "Compará «Sin reglas» con «Cuatro reglas de ejemplo». Abrí los ejemplos de visita, aprobación, importe y rechazo. La copia conserva la referencia de la versión. Cada organización revisa roles, canal y destinatarios antes de guardar sus propias reglas.",
+      "resultado": "Distinguir ejemplo de ejecución en una organización. Revalidar configuración de destino al copiar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "M-V4E-Reglas",
+      "tweaks": {
+        "estado": "Guardar borrador"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E07 · Guardar borrador",
+      "texto": "Compará «Guardar borrador» con «Cuatro reglas de ejemplo». Abrí los ejemplos de visita, aprobación, importe y rechazo. La copia conserva la referencia de la versión. Cada organización revisa roles, canal y destinatarios antes de guardar sus propias reglas.",
+      "resultado": "Distinguir ejemplo de ejecución en una organización. Revalidar configuración de destino al copiar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "M-V4E-Reglas",
+      "tweaks": {
+        "estado": "Reglas guardadas"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E07 · Reglas guardadas",
+      "texto": "Compará «Reglas guardadas» con «Cuatro reglas de ejemplo». Abrí los ejemplos de visita, aprobación, importe y rechazo. La copia conserva la referencia de la versión. Cada organización revisa roles, canal y destinatarios antes de guardar sus propias reglas.",
+      "resultado": "Distinguir ejemplo de ejecución en una organización. Revalidar configuración de destino al copiar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "M-V4E-Reglas",
+      "tweaks": {
+        "estado": "Configuración ya existente"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E07 · Configuración ya existente",
+      "texto": "Compará «Configuración ya existente» con «Cuatro reglas de ejemplo». Abrí los ejemplos de visita, aprobación, importe y rechazo. La copia conserva la referencia de la versión. Cada organización revisa roles, canal y destinatarios antes de guardar sus propias reglas.",
+      "resultado": "Distinguir ejemplo de ejecución en una organización. Revalidar configuración de destino al copiar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "M-V4E-Reglas",
+      "tweaks": {
+        "estado": "Consulta de reglas"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E07 · Consulta de reglas",
+      "texto": "Compará «Consulta de reglas» con «Cuatro reglas de ejemplo». Abrí los ejemplos de visita, aprobación, importe y rechazo. La copia conserva la referencia de la versión. Cada organización revisa roles, canal y destinatarios antes de guardar sus propias reglas.",
+      "resultado": "Distinguir ejemplo de ejecución en una organización. Revalidar configuración de destino al copiar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Reglas sugeridas"
+    },
+    {
+      "tablero": "M-V4E-Lectura",
+      "tweaks": {
+        "estado": "Comprobante de transferencia"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E08 · Comprobante de transferencia",
+      "texto": "Revisá los 15 datos del comprobante. Abrí Monto, la lectura simulada y Concepto sin interpretar. Contrastá el criterio de repetidos, la carga segura local y una referencia eliminada.",
+      "resultado": "Muestras ficticias y campos sin interpretar. La plantilla no recibe archivos ni secretos de clientes.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4E-Lectura",
+      "tweaks": {
+        "estado": "Correspondencia de campos"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E08 · Correspondencia de campos",
+      "texto": "Compará «Correspondencia de campos» con «Comprobante de transferencia». Usá el comprobante ficticio. Contrastá una coincidencia, un campo vacío y una posible repetición. La plantilla no requiere archivos, claves ni catálogos privados de organizaciones.",
+      "resultado": "Muestras ficticias y campos sin interpretar. La plantilla no recibe archivos ni secretos de clientes.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4E-Lectura",
+      "tweaks": {
+        "estado": "Editar asignación"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E08 · Editar asignación",
+      "texto": "Compará «Editar asignación» con «Comprobante de transferencia». Usá el comprobante ficticio. Contrastá una coincidencia, un campo vacío y una posible repetición. La plantilla no requiere archivos, claves ni catálogos privados de organizaciones.",
+      "resultado": "Muestras ficticias y campos sin interpretar. La plantilla no recibe archivos ni secretos de clientes.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4E-Lectura",
+      "tweaks": {
+        "estado": "Ejemplo de lectura"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E08 · Ejemplo de lectura",
+      "texto": "Compará «Ejemplo de lectura» con «Comprobante de transferencia». Usá el comprobante ficticio. Contrastá una coincidencia, un campo vacío y una posible repetición. La plantilla no requiere archivos, claves ni catálogos privados de organizaciones.",
+      "resultado": "Muestras ficticias y campos sin interpretar. La plantilla no recibe archivos ni secretos de clientes.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4E-Lectura",
+      "tweaks": {
+        "estado": "Campo sin interpretar"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E08 · Campo sin interpretar",
+      "texto": "Compará «Campo sin interpretar» con «Comprobante de transferencia». Usá el comprobante ficticio. Contrastá una coincidencia, un campo vacío y una posible repetición. La plantilla no requiere archivos, claves ni catálogos privados de organizaciones.",
+      "resultado": "Muestras ficticias y campos sin interpretar. La plantilla no recibe archivos ni secretos de clientes.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4E-Lectura",
+      "tweaks": {
+        "estado": "Criterio de repetidos"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E08 · Criterio de repetidos",
+      "texto": "Compará «Criterio de repetidos» con «Comprobante de transferencia». Usá el comprobante ficticio. Contrastá una coincidencia, un campo vacío y una posible repetición. La plantilla no requiere archivos, claves ni catálogos privados de organizaciones.",
+      "resultado": "Muestras ficticias y campos sin interpretar. La plantilla no recibe archivos ni secretos de clientes.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4E-Lectura",
+      "tweaks": {
+        "estado": "Catálogos de destino"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E08 · Catálogos de destino",
+      "texto": "Compará «Catálogos de destino» con «Comprobante de transferencia». Usá el comprobante ficticio. Contrastá una coincidencia, un campo vacío y una posible repetición. La plantilla no requiere archivos, claves ni catálogos privados de organizaciones.",
+      "resultado": "Muestras ficticias y campos sin interpretar. La plantilla no recibe archivos ni secretos de clientes.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4E-Lectura",
+      "tweaks": {
+        "estado": "Activación en la copia"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E08 · Activación en la copia",
+      "texto": "Compará «Activación en la copia» con «Comprobante de transferencia». Usá el comprobante ficticio. Contrastá una coincidencia, un campo vacío y una posible repetición. La plantilla no requiere archivos, claves ni catálogos privados de organizaciones.",
+      "resultado": "Muestras ficticias y campos sin interpretar. La plantilla no recibe archivos ni secretos de clientes.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4E-Lectura",
+      "tweaks": {
+        "estado": "Sin lectura"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E08 · Sin lectura",
+      "texto": "Compará «Sin lectura» con «Comprobante de transferencia». Usá el comprobante ficticio. Contrastá una coincidencia, un campo vacío y una posible repetición. La plantilla no requiere archivos, claves ni catálogos privados de organizaciones.",
+      "resultado": "Muestras ficticias y campos sin interpretar. La plantilla no recibe archivos ni secretos de clientes.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4E-Lectura",
+      "tweaks": {
+        "estado": "Referencia eliminada"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E08 · Referencia eliminada",
+      "texto": "Compará «Referencia eliminada» con «Comprobante de transferencia». Usá el comprobante ficticio. Contrastá una coincidencia, un campo vacío y una posible repetición. La plantilla no requiere archivos, claves ni catálogos privados de organizaciones.",
+      "resultado": "Muestras ficticias y campos sin interpretar. La plantilla no recibe archivos ni secretos de clientes.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4E-Lectura",
+      "tweaks": {
+        "estado": "Guardar borrador"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E08 · Guardar borrador",
+      "texto": "Compará «Guardar borrador» con «Comprobante de transferencia». Usá el comprobante ficticio. Contrastá una coincidencia, un campo vacío y una posible repetición. La plantilla no requiere archivos, claves ni catálogos privados de organizaciones.",
+      "resultado": "Muestras ficticias y campos sin interpretar. La plantilla no recibe archivos ni secretos de clientes.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4E-Lectura",
+      "tweaks": {
+        "estado": "Borrador guardado"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E08 · Borrador guardado",
+      "texto": "Compará «Borrador guardado» con «Comprobante de transferencia». Usá el comprobante ficticio. Contrastá una coincidencia, un campo vacío y una posible repetición. La plantilla no requiere archivos, claves ni catálogos privados de organizaciones.",
+      "resultado": "Muestras ficticias y campos sin interpretar. La plantilla no recibe archivos ni secretos de clientes.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4E-Lectura",
+      "tweaks": {
+        "estado": "Consulta de lectura"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E08 · Consulta de lectura",
+      "texto": "Compará «Consulta de lectura» con «Comprobante de transferencia». Usá el comprobante ficticio. Contrastá una coincidencia, un campo vacío y una posible repetición. La plantilla no requiere archivos, claves ni catálogos privados de organizaciones.",
+      "resultado": "Muestras ficticias y campos sin interpretar. La plantilla no recibe archivos ni secretos de clientes.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4E-Lectura",
+      "tweaks": {
+        "estado": "Datos insuficientes"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E08 · Datos insuficientes",
+      "texto": "Compará «Datos insuficientes» con «Comprobante de transferencia». Usá el comprobante ficticio. Contrastá una coincidencia, un campo vacío y una posible repetición. La plantilla no requiere archivos, claves ni catálogos privados de organizaciones.",
+      "resultado": "Muestras ficticias y campos sin interpretar. La plantilla no recibe archivos ni secretos de clientes.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4E-Pdf",
+      "tweaks": {
+        "estado": "Editor del comprobante"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E09 · Editor del comprobante",
+      "texto": "Alterná editor y vista previa en celular. Revisá secciones, estilo, encabezado, firmas y datos de ejemplo. Compará el resultado con D12. La copia empieza en su propia revisión 1 y el color lo define cada organización.",
+      "resultado": "Adaptar editor y vista previa al teléfono. Separar el documento del diseño de la biblioteca y del PDF de la organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · PDF de la plantilla"
+    },
+    {
+      "tablero": "M-V4E-Pdf",
+      "tweaks": {
+        "estado": "Vista previa"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E09 · Vista previa",
+      "texto": "Compará «Vista previa» con «Editor del comprobante». Pasá del editor a la hoja de ejemplo. Revisá las secciones, las firmas y la marca del documento en los cuatro paneles. Al copiar se inicia una revisión propia del PDF.",
+      "resultado": "Adaptar editor y vista previa al teléfono. Separar el documento del diseño de la biblioteca y del PDF de la organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · PDF de la plantilla"
+    },
+    {
+      "tablero": "M-V4E-Pdf",
+      "tweaks": {
+        "estado": "Secciones"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E09 · Secciones",
+      "texto": "Compará «Secciones» con «Editor del comprobante». Pasá del editor a la hoja de ejemplo. Revisá las secciones, las firmas y la marca del documento en los cuatro paneles. Al copiar se inicia una revisión propia del PDF.",
+      "resultado": "Adaptar editor y vista previa al teléfono. Separar el documento del diseño de la biblioteca y del PDF de la organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · PDF de la plantilla"
+    },
+    {
+      "tablero": "M-V4E-Pdf",
+      "tweaks": {
+        "estado": "Editar sección"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E09 · Editar sección",
+      "texto": "Compará «Editar sección» con «Editor del comprobante». Pasá del editor a la hoja de ejemplo. Revisá las secciones, las firmas y la marca del documento en los cuatro paneles. Al copiar se inicia una revisión propia del PDF.",
+      "resultado": "Adaptar editor y vista previa al teléfono. Separar el documento del diseño de la biblioteca y del PDF de la organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · PDF de la plantilla"
+    },
+    {
+      "tablero": "M-V4E-Pdf",
+      "tweaks": {
+        "estado": "Estilo y color"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E09 · Estilo y color",
+      "texto": "Compará «Estilo y color» con «Editor del comprobante». Pasá del editor a la hoja de ejemplo. Revisá las secciones, las firmas y la marca del documento en los cuatro paneles. Al copiar se inicia una revisión propia del PDF.",
+      "resultado": "Adaptar editor y vista previa al teléfono. Separar el documento del diseño de la biblioteca y del PDF de la organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · PDF de la plantilla"
+    },
+    {
+      "tablero": "M-V4E-Pdf",
+      "tweaks": {
+        "estado": "Firmas"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E09 · Firmas",
+      "texto": "Compará «Firmas» con «Editor del comprobante». Pasá del editor a la hoja de ejemplo. Revisá las secciones, las firmas y la marca del documento en los cuatro paneles. Al copiar se inicia una revisión propia del PDF.",
+      "resultado": "Adaptar editor y vista previa al teléfono. Separar el documento del diseño de la biblioteca y del PDF de la organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · PDF de la plantilla"
+    },
+    {
+      "tablero": "M-V4E-Pdf",
+      "tweaks": {
+        "estado": "Datos de ejemplo"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E09 · Datos de ejemplo",
+      "texto": "Compará «Datos de ejemplo» con «Editor del comprobante». Pasá del editor a la hoja de ejemplo. Revisá las secciones, las firmas y la marca del documento en los cuatro paneles. Al copiar se inicia una revisión propia del PDF.",
+      "resultado": "Adaptar editor y vista previa al teléfono. Separar el documento del diseño de la biblioteca y del PDF de la organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · PDF de la plantilla"
+    },
+    {
+      "tablero": "M-V4E-Pdf",
+      "tweaks": {
+        "estado": "Referencia faltante"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E09 · Referencia faltante",
+      "texto": "Compará «Referencia faltante» con «Editor del comprobante». Pasá del editor a la hoja de ejemplo. Revisá las secciones, las firmas y la marca del documento en los cuatro paneles. Al copiar se inicia una revisión propia del PDF.",
+      "resultado": "Adaptar editor y vista previa al teléfono. Separar el documento del diseño de la biblioteca y del PDF de la organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · PDF de la plantilla"
+    },
+    {
+      "tablero": "M-V4E-Pdf",
+      "tweaks": {
+        "estado": "Guardar borrador"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E09 · Guardar borrador",
+      "texto": "Compará «Guardar borrador» con «Editor del comprobante». Pasá del editor a la hoja de ejemplo. Revisá las secciones, las firmas y la marca del documento en los cuatro paneles. Al copiar se inicia una revisión propia del PDF.",
+      "resultado": "Adaptar editor y vista previa al teléfono. Separar el documento del diseño de la biblioteca y del PDF de la organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · PDF de la plantilla"
+    },
+    {
+      "tablero": "M-V4E-Pdf",
+      "tweaks": {
+        "estado": "Borrador guardado"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E09 · Borrador guardado",
+      "texto": "Compará «Borrador guardado» con «Editor del comprobante». Pasá del editor a la hoja de ejemplo. Revisá las secciones, las firmas y la marca del documento en los cuatro paneles. Al copiar se inicia una revisión propia del PDF.",
+      "resultado": "Adaptar editor y vista previa al teléfono. Separar el documento del diseño de la biblioteca y del PDF de la organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · PDF de la plantilla"
+    },
+    {
+      "tablero": "M-V4E-Pdf",
+      "tweaks": {
+        "estado": "Copia en Organización"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E09 · Copia en Organización",
+      "texto": "Compará «Copia en Organización» con «Editor del comprobante». Pasá del editor a la hoja de ejemplo. Revisá las secciones, las firmas y la marca del documento en los cuatro paneles. Al copiar se inicia una revisión propia del PDF.",
+      "resultado": "Adaptar editor y vista previa al teléfono. Separar el documento del diseño de la biblioteca y del PDF de la organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · PDF de la plantilla"
+    },
+    {
+      "tablero": "M-V4E-Pdf",
+      "tweaks": {
+        "estado": "Sin secciones"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E09 · Sin secciones",
+      "texto": "Compará «Sin secciones» con «Editor del comprobante». Pasá del editor a la hoja de ejemplo. Revisá las secciones, las firmas y la marca del documento en los cuatro paneles. Al copiar se inicia una revisión propia del PDF.",
+      "resultado": "Adaptar editor y vista previa al teléfono. Separar el documento del diseño de la biblioteca y del PDF de la organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · PDF de la plantilla"
+    },
+    {
+      "tablero": "M-V4E-Pdf",
+      "tweaks": {
+        "estado": "Consulta del diseño"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E09 · Consulta del diseño",
+      "texto": "Compará «Consulta del diseño» con «Editor del comprobante». Pasá del editor a la hoja de ejemplo. Revisá las secciones, las firmas y la marca del documento en los cuatro paneles. Al copiar se inicia una revisión propia del PDF.",
+      "resultado": "Adaptar editor y vista previa al teléfono. Separar el documento del diseño de la biblioteca y del PDF de la organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · PDF de la plantilla"
+    },
+    {
+      "tablero": "M-V4E-Pdf",
+      "tweaks": {
+        "estado": "Idioma de ejemplo"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E09 · Idioma de ejemplo",
+      "texto": "Compará «Idioma de ejemplo» con «Editor del comprobante». Pasá del editor a la hoja de ejemplo. Revisá las secciones, las firmas y la marca del documento en los cuatro paneles. Al copiar se inicia una revisión propia del PDF.",
+      "resultado": "Adaptar editor y vista previa al teléfono. Separar el documento del diseño de la biblioteca y del PDF de la organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · PDF de la plantilla"
+    },
+    {
+      "tablero": "M-V4E-Pdf",
+      "tweaks": {
+        "estado": "Encabezado y pie"
+      },
+      "actor": "Plataforma · Biblioteca",
+      "titulo": "E09 · Encabezado y pie",
+      "texto": "Compará «Encabezado y pie» con «Editor del comprobante». Pasá del editor a la hoja de ejemplo. Revisá las secciones, las firmas y la marca del documento en los cuatro paneles. Al copiar se inicia una revisión propia del PDF.",
+      "resultado": "Adaptar editor y vista previa al teléfono. Separar el documento del diseño de la biblioteca y del PDF de la organización.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Biblioteca · PDF de la plantilla"
+    },
+    {
+      "tablero": "M-V4E-Asistente",
+      "tweaks": {
+        "estado": "Presupuesto y uso"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Presupuesto y uso",
+      "texto": "Alterná Topes, Modelos, WhatsApp y Simultáneas. Revisá la espera al alcanzar el máximo, el permiso retirado y la diferencia entre una carga conversacional y el día completo. La muestra no pide credenciales.",
+      "resultado": "Comparar modelos permitidos y límites de Plataforma con asistentes de Organización. Contrastar V2G antes de adaptar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "M-V4E-Asistente",
+      "tweaks": {
+        "estado": "Modelos permitidos"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Modelos permitidos",
+      "texto": "Compará «Modelos permitidos» con «Presupuesto y uso». Compará la configuración global, los modelos permitidos, las consultas simultáneas y los topes de WhatsApp. Distinguí el cupo por día, el presupuesto mensual y el tope de una carga conversacional previsto en 317.",
+      "resultado": "Comparar modelos permitidos y límites de Plataforma con asistentes de Organización. Contrastar V2G antes de adaptar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "M-V4E-Asistente",
+      "tweaks": {
+        "estado": "Modelo predeterminado"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Modelo predeterminado",
+      "texto": "Compará «Modelo predeterminado» con «Presupuesto y uso». Compará la configuración global, los modelos permitidos, las consultas simultáneas y los topes de WhatsApp. Distinguí el cupo por día, el presupuesto mensual y el tope de una carga conversacional previsto en 317.",
+      "resultado": "Comparar modelos permitidos y límites de Plataforma con asistentes de Organización. Contrastar V2G antes de adaptar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "M-V4E-Asistente",
+      "tweaks": {
+        "estado": "Máximos de WhatsApp"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Máximos de WhatsApp",
+      "texto": "Compará «Máximos de WhatsApp» con «Presupuesto y uso». Compará la configuración global, los modelos permitidos, las consultas simultáneas y los topes de WhatsApp. Distinguí el cupo por día, el presupuesto mensual y el tope de una carga conversacional previsto en 317.",
+      "resultado": "Comparar modelos permitidos y límites de Plataforma con asistentes de Organización. Contrastar V2G antes de adaptar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "M-V4E-Asistente",
+      "tweaks": {
+        "estado": "Consultas simultáneas"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Consultas simultáneas",
+      "texto": "Compará «Consultas simultáneas» con «Presupuesto y uso». Compará la configuración global, los modelos permitidos, las consultas simultáneas y los topes de WhatsApp. Distinguí el cupo por día, el presupuesto mensual y el tope de una carga conversacional previsto en 317.",
+      "resultado": "Comparar modelos permitidos y límites de Plataforma con asistentes de Organización. Contrastar V2G antes de adaptar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "M-V4E-Asistente",
+      "tweaks": {
+        "estado": "Personas y retención"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Personas y retención",
+      "texto": "Compará «Personas y retención» con «Presupuesto y uso». Compará la configuración global, los modelos permitidos, las consultas simultáneas y los topes de WhatsApp. Distinguí el cupo por día, el presupuesto mensual y el tope de una carga conversacional previsto en 317.",
+      "resultado": "Comparar modelos permitidos y límites de Plataforma con asistentes de Organización. Contrastar V2G antes de adaptar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "M-V4E-Asistente",
+      "tweaks": {
+        "estado": "Comparar con Organización"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Comparar con Organización",
+      "texto": "Compará «Comparar con Organización» con «Presupuesto y uso». Compará la configuración global, los modelos permitidos, las consultas simultáneas y los topes de WhatsApp. Distinguí el cupo por día, el presupuesto mensual y el tope de una carga conversacional previsto en 317.",
+      "resultado": "Comparar modelos permitidos y límites de Plataforma con asistentes de Organización. Contrastar V2G antes de adaptar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "M-V4E-Asistente",
+      "tweaks": {
+        "estado": "Valor inválido"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Valor inválido",
+      "texto": "Compará «Valor inválido» con «Presupuesto y uso». Compará la configuración global, los modelos permitidos, las consultas simultáneas y los topes de WhatsApp. Distinguí el cupo por día, el presupuesto mensual y el tope de una carga conversacional previsto en 317.",
+      "resultado": "Comparar modelos permitidos y límites de Plataforma con asistentes de Organización. Contrastar V2G antes de adaptar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "M-V4E-Asistente",
+      "tweaks": {
+        "estado": "Modelo no permitido"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Modelo no permitido",
+      "texto": "Compará «Modelo no permitido» con «Presupuesto y uso». Compará la configuración global, los modelos permitidos, las consultas simultáneas y los topes de WhatsApp. Distinguí el cupo por día, el presupuesto mensual y el tope de una carga conversacional previsto en 317.",
+      "resultado": "Comparar modelos permitidos y límites de Plataforma con asistentes de Organización. Contrastar V2G antes de adaptar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "M-V4E-Asistente",
+      "tweaks": {
+        "estado": "Revisar cambios"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Revisar cambios",
+      "texto": "Compará «Revisar cambios» con «Presupuesto y uso». Compará la configuración global, los modelos permitidos, las consultas simultáneas y los topes de WhatsApp. Distinguí el cupo por día, el presupuesto mensual y el tope de una carga conversacional previsto en 317.",
+      "resultado": "Comparar modelos permitidos y límites de Plataforma con asistentes de Organización. Contrastar V2G antes de adaptar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "M-V4E-Asistente",
+      "tweaks": {
+        "estado": "Cambios guardados"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Cambios guardados",
+      "texto": "Compará «Cambios guardados» con «Presupuesto y uso». Compará la configuración global, los modelos permitidos, las consultas simultáneas y los topes de WhatsApp. Distinguí el cupo por día, el presupuesto mensual y el tope de una carga conversacional previsto en 317.",
+      "resultado": "Comparar modelos permitidos y límites de Plataforma con asistentes de Organización. Contrastar V2G antes de adaptar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "M-V4E-Asistente",
+      "tweaks": {
+        "estado": "Configuración concurrente"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Configuración concurrente",
+      "texto": "Compará «Configuración concurrente» con «Presupuesto y uso». Compará la configuración global, los modelos permitidos, las consultas simultáneas y los topes de WhatsApp. Distinguí el cupo por día, el presupuesto mensual y el tope de una carga conversacional previsto en 317.",
+      "resultado": "Comparar modelos permitidos y límites de Plataforma con asistentes de Organización. Contrastar V2G antes de adaptar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "M-V4E-Asistente",
+      "tweaks": {
+        "estado": "Módulo no disponible"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Módulo no disponible",
+      "texto": "Compará «Módulo no disponible» con «Presupuesto y uso». Compará la configuración global, los modelos permitidos, las consultas simultáneas y los topes de WhatsApp. Distinguí el cupo por día, el presupuesto mensual y el tope de una carga conversacional previsto en 317.",
+      "resultado": "Comparar modelos permitidos y límites de Plataforma con asistentes de Organización. Contrastar V2G antes de adaptar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "M-V4E-Asistente",
+      "tweaks": {
+        "estado": "Sin permiso de configuración"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Sin permiso de configuración",
+      "texto": "Compará «Sin permiso de configuración» con «Presupuesto y uso». Compará la configuración global, los modelos permitidos, las consultas simultáneas y los topes de WhatsApp. Distinguí el cupo por día, el presupuesto mensual y el tope de una carga conversacional previsto en 317.",
+      "resultado": "Comparar modelos permitidos y límites de Plataforma con asistentes de Organización. Contrastar V2G antes de adaptar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "M-V4E-Asistente",
+      "tweaks": {
+        "estado": "Clave protegida"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Clave protegida",
+      "texto": "Compará «Clave protegida» con «Presupuesto y uso». Compará la configuración global, los modelos permitidos, las consultas simultáneas y los topes de WhatsApp. Distinguí el cupo por día, el presupuesto mensual y el tope de una carga conversacional previsto en 317.",
+      "resultado": "Comparar modelos permitidos y límites de Plataforma con asistentes de Organización. Contrastar V2G antes de adaptar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "M-V4E-Asistente",
+      "tweaks": {
+        "estado": "Exceso de consultas"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Exceso de consultas",
+      "texto": "Compará «Exceso de consultas» con «Presupuesto y uso». Compará la configuración global, los modelos permitidos, las consultas simultáneas y los topes de WhatsApp. Distinguí el cupo por día, el presupuesto mensual y el tope de una carga conversacional previsto en 317.",
+      "resultado": "Comparar modelos permitidos y límites de Plataforma con asistentes de Organización. Contrastar V2G antes de adaptar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "M-V4E-Asistente",
+      "tweaks": {
+        "estado": "Límite de la carga conversacional"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Límite de la carga conversacional",
+      "texto": "Compará «Límite de la carga conversacional» con «Presupuesto y uso». Compará la configuración global, los modelos permitidos, las consultas simultáneas y los topes de WhatsApp. Distinguí el cupo por día, el presupuesto mensual y el tope de una carga conversacional previsto en 317.",
+      "resultado": "Comparar modelos permitidos y límites de Plataforma con asistentes de Organización. Contrastar V2G antes de adaptar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    },
+    {
+      "tablero": "M-V4E-Asistente",
+      "tweaks": {
+        "estado": "Catálogo de modelos"
+      },
+      "actor": "Plataforma · Asistente",
+      "titulo": "E10 · Catálogo de modelos",
+      "texto": "Compará «Catálogo de modelos» con «Presupuesto y uso». Compará la configuración global, los modelos permitidos, las consultas simultáneas y los topes de WhatsApp. Distinguí el cupo por día, el presupuesto mensual y el tope de una carga conversacional previsto en 317.",
+      "resultado": "Comparar modelos permitidos y límites de Plataforma con asistentes de Organización. Contrastar V2G antes de adaptar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Plataforma · Asistente · Máximos del Asistente"
+    }
+  ]
+}
