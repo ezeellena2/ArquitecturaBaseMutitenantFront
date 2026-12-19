@@ -18067,6 +18067,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/organization/forms/catalogs/{id}/deletion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Catálogos de Formularios (E12). La organización sale del token; un catálogo ajeno o con forms apagada es 404. Comprueba el bloqueo del borrado sin exponer las dependencias. Devuelve la versión y el total de opciones propias, incluidas las inactivas. Sin historial completo, canDelete siempre es false. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormCatalogDeletionResponse"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Catalog.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/organization/forms/catalogs/{id}/approval": {
         parameters: {
             query?: never;
@@ -54258,6 +54343,16 @@ export interface components {
         FormCatalogCreatedResponse: {
             catalog: components["schemas"]["FormCatalogResponse"];
             itemIdentityMap: components["schemas"]["FormCatalogItemIdentity"][];
+        };
+        /** @enum {null|string} */
+        FormCatalogDeletionReason: "PendingProposal" | "ExternalSource" | "Used" | "HistoryIncomplete" | null;
+        FormCatalogDeletionResponse: {
+            canDelete: boolean;
+            /** Format: uint32 */
+            version: number;
+            /** Format: int32 */
+            ownOptionCount: number;
+            reason?: null | components["schemas"]["FormCatalogDeletionReason"];
         };
         /**
          * @description Un campo de las opciones (E13): su identidad, su clave fija, su nombre, su tipo y sus reglas. Guid? FormCatalogFieldDetail.SourceCatalogId y

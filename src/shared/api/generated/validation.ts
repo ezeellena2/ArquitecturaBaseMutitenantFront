@@ -752,6 +752,12 @@ export const validationConstraints = {
       "maxItems": 10000
     }
   },
+  "FormCatalogDeletionResponse": {
+    "ownOptionCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "FormCatalogFieldDetail": {
     "maxLength": {
       "minimum": -2147483648,
@@ -5845,6 +5851,13 @@ export const schemaEnums = {
     "Text",
     "List",
     "Boolean"
+  ],
+  "FormCatalogDeletionReason": [
+    "PendingProposal",
+    "ExternalSource",
+    "Used",
+    "HistoryIncomplete",
+    null
   ],
   "FormCatalogFieldRole": [
     "Data",
