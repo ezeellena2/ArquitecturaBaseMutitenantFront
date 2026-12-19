@@ -16,7 +16,8 @@ test("la transformación sólo agrega la exposición de los dos símbolos privad
 });
 
 test("el loader rechaza estructura inesperada o una exposición ya aplicada", () => {
-  assert.throws(() => exposeJourneyExports(original.replace("async function runWidth({ width, context, env, record, output, signal })", "async function runWidth({ page })")));
+  assert.throws(() => exposeJourneyExports(original.replace("async function runWidth({ width, context, env, record, output, signal, journey = null, isolatedSession = false })", "async function runWidth({ page })")));
+  assert.throws(() => exposeJourneyExports(original.replace("widths: selectedWidths = widths, stage = null", "widths: selectedWidths = widths")));
   assert.throws(() => exposeJourneyExports(original.replace("const definitions = [", "const cases = [")));
   assert.throws(() => exposeJourneyExports(original.replace("await runE11Journey(", "await otraFuncion(")));
   assert.throws(() => exposeJourneyExports(original + continuationExportSuffix));

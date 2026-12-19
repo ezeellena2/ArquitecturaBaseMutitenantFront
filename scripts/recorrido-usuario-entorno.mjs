@@ -59,7 +59,7 @@ export async function waitForFront({ timeout = 180_000, request = frontStatus, n
 }
 
 /** IPC publicado por Back: una orden local, respuesta atómica y pruebas sólo en memoria. */
-export function createPrivateCommand(readyFile, { wait = (file) => waitFile(file, 30_000) } = {}) {
+export function createPrivateCommand(readyFile, { wait = waitFile, remove = (file) => rm(file, { force: true }) } = {}) {
   assert.ok(path.isAbsolute(readyFile), "La ruta de readiness debe ser absoluta.");
   assert.match(path.basename(readyFile), /^mt-e2e-[A-Za-z0-9-]+\.ready$/);
   let pending = false;
@@ -71,12 +71,25 @@ export function createPrivateCommand(readyFile, { wait = (file) => waitFile(file
     pending = true;
     const file = readyFile.replace(/\.ready$/, `.${suffix}.json`);
     const temporary = `${file}.tmp`;
+    const deadline = Date.now() + 30_000;
+    // El puente conserva abierto el JSON un instante después de publicar .done.
+    // Retirar primero el recibo permitiría ejecutar dos veces la misma orden.
+    const clear = async () => {
+      for (;;) {
+        try { await remove(file); break; }
+        catch (error) {
+          if (error.code !== "EBUSY" || Date.now() + 10 >= deadline) throw error;
+          await delay(10);
+        }
+      }
+      await remove(`${file}.done`);
+    };
     try {
-      await rm(file, { force: true }); await rm(`${file}.done`, { force: true });
+      await clear();
       await writeFile(temporary, payload, { flag: "wx" });
       await rename(temporary, file);
       let result;
-      try { result = await wait(`${file}.done`); }
+      try { result = await wait(`${file}.done`, deadline - Date.now()); }
       catch { throw new Error("El preparador no completó la orden privada."); }
       let reply;
       try { reply = result ? JSON.parse(result) : null; }
@@ -87,7 +100,7 @@ export function createPrivateCommand(readyFile, { wait = (file) => waitFile(file
         throw new Error(`El preparador rechazó la orden «${suffix}» (${reply.rejected})${typeof reply.detail === "string" ? `: ${reply.detail}` : "."}`);
       return reply;
     } finally {
-      try { await Promise.all([file, `${file}.done`, temporary].map((item) => rm(item, { force: true }))); }
+      try { await clear(); await remove(temporary); }
       finally { pending = false; }
     }
   };

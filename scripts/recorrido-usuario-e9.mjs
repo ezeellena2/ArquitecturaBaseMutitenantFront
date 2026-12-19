@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import settingsTexts from "../src/locales/es/platformSettings.json" with { type: "json" };
+import { assistantApi } from "./assistant-real-ui.mjs";
 import { fillOtp } from "./test-e2e-real-ui.mjs";
 import { checkByLabel, confirmRecentAuthentication, confirmRecentAuthenticationWhenAsked, factorKeeper, stopConfirmingRecentAuthentication } from "./platform-factor-real.mjs";
 import { authenticatorAuditEvents, isOperatorWrite, openAccountActions, preparePermissions, watchResponses } from "./test-e2e-real-e9.mjs";
@@ -16,7 +18,7 @@ export const e9Definitions = [
   definition("03", "Confirmá que sos vos", "Con la prueba reciente vencida, guardar los permisos de otro operador abre «Confirmá que sos vos» en lugar del diálogo, que queda oculto con lo cargado."),
   definition("04", "Confirmar con la app guarda una vez", "El código de la app confirma y el mismo guardado sale una sola vez más, con la misma clave: «Cambiamos los permisos de …»."),
   definition("05", "Restablecer el autenticador de otro operador", "Desde la ficha del otro operador, «Restablecer el autenticador» pide un motivo y avisa «Restablecimos el autenticador de …»."),
-  definition("06", "Configuración › Límites de uso", "Configuración muestra los doce límites de uso en sus cuatro grupos (todo el servicio, Ingreso, Asistente y WhatsApp), cada uno con pedidos y «cada»."),
+  definition("06", "Configuración › Límites de uso", "Configuración muestra los trece límites de uso en sus cinco grupos (todo el servicio, Ingreso, Asistente, WhatsApp e Integraciones), cada uno con pedidos y «cada»."),
   definition("07", "Auditoría con los eventos del autenticador", "Auditoría muestra el alta del autenticador, el restablecimiento, la confirmación y el ingreso con el autenticador, sin códigos ni claves."),
 ];
 
@@ -153,11 +155,24 @@ export async function runE9Journey({ platformPage: page, width, env, base, recor
       await page.goto(url("/plataforma/configuracion"));
       const group = page.getByRole("group", { name: "Límites de uso", exact: true });
       await group.waitFor();
-      assert.equal(await group.getByRole("textbox", { name: /^Pedidos · /u }).count(), 12, "Configuración muestra los doce límites.");
-      assert.equal(await group.getByRole("textbox", { name: /^Cada · /u }).count(), 12);
-      for (const title of ["Para todo el servicio", "Ingreso", "Asistente", "WhatsApp"]) await group.getByRole("heading", { name: title, exact: true }).waitFor();
+      assert.equal(await group.getByRole("textbox", { name: /^Pedidos · /u }).count(), 13, "Configuración muestra los trece límites.");
+      assert.equal(await group.getByRole("textbox", { name: /^Cada · /u }).count(), 13);
+      for (const title of ["Para todo el servicio", "Ingreso", "Asistente", "WhatsApp", "Integraciones"]) await group.getByRole("heading", { name: title, exact: true }).waitFor();
+      const settings = await assistantApi(page, { route: "/api/platform/settings" });
+      assert.equal(settings.status, 200, "El operador puede leer la configuración efectiva.");
+      const keys = Object.keys(settings.body.rateLimits).sort();
+      assert.equal(keys.length, 13);
+      assert.deepEqual(keys, Object.keys(settingsTexts.rateLimits.profiles).sort());
+      const names = await group.getByRole("textbox").evaluateAll((boxes) => boxes.map((box) => box.name));
+      for (const field of ["permitLimit", "amount"]) {
+        assert.deepEqual(names.filter((name) => name.endsWith(`.${field}`)).sort(),
+          keys.map((key) => `rateLimits.${key}.${field}`));
+        const input = group.locator(`input[name="rateLimits.integrationCall.${field}"]`);
+        assert.equal(await input.count(), 1);
+        assert.ok(await input.isEditable(), "El operador puede configurar la cuota MCP.");
+      }
       await group.scrollIntoViewIfNeeded();
-      return "Configuración muestra «Límites de uso» con los doce perfiles en sus cuatro grupos, con pedidos y «cada».";
+      return "Configuración muestra «Límites de uso» con los trece perfiles en sus cinco grupos, con pedidos y «cada».";
     });
     await step("07", async () => {
       await page.goto(url("/plataforma/auditoria"));

@@ -73,7 +73,10 @@ function auditPage({ missing = [], paged = false, status = 200 } = {}) {
   page.goto = async () => { calls.push("navegar"); rendered = false; return "navegación original"; };
   page.waitForResponse = async () => new Promise((resolve) => { waited = resolve; });
   page.locator = () => ({ first: () => ({ waitFor: async () => { calls.push("renderizar lista"); rendered = true; } }) });
-  page.getByText = (text) => ({ filter: () => ({ count: async () => Number(rendered && !missing.includes(text) && (!paged || next || text === summaries[0])) }) });
+  // El recorrido espera cualquiera de los eventos o «Cargar más» antes de contar.
+  const anyEvent = { or: () => anyEvent, filter: () => anyEvent, first: () => anyEvent,
+    waitFor: async () => { assert.deepEqual(rendered ? [] : summaries, [], "La lista todavía no se renderizó."); } };
+  page.getByText = (text) => ({ or: () => anyEvent, filter: () => ({ count: async () => Number(rendered && !missing.includes(text) && (!paged || next || text === summaries[0])) }) });
   page.getByRole = (role) => role === "heading" ? { waitFor: async () => {} } : {
     isVisible: async () => paged && rendered && !next,
     click: async () => {
@@ -92,7 +95,7 @@ async function originalAuditAction(page, decorate = (action) => action()) {
 
 test("E9 original falla mientras sólo hay título; el adaptador espera filas antes de su misma aserción", async () => {
   const current = auditPage();
-  await assert.rejects(() => originalAuditAction(current.page), (error) => error.code === "ERR_ASSERTION" && error.actual.length === 4);
+  await assert.rejects(() => originalAuditAction(current.page), (error) => error.code === "ERR_ASSERTION" && error.actual.length === 4 && error.message.includes("La lista todavía no se renderizó"));
   const fixed = auditPage(); const goto = fixed.page.goto; const response = fixed.page.waitForResponse;
   const { h } = harness(); h.width = 390;
   await originalAuditAction(fixed.page, (action) => runOriginalBaselinePhase(h, [{ id: "BASE-E9-07" }],

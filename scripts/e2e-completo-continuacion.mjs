@@ -26,8 +26,8 @@ export function exposeJourneyExports(source) {
   const unique = (text) => normalized.split(text).length - 1 === 1;
   for (const marker of [
     "const definitions = [\n",
-    "async function runWidth({ width, context, env, record, output, signal }) {\n",
-    "export async function main({ build = true, widths: selectedWidths = widths } = {}) {\n",
+    "async function runWidth({ width, context, env, record, output, signal, journey = null, isolatedSession = false }) {\n",
+    "export async function main({ build = true, widths: selectedWidths = widths, stage = null } = {}) {\n",
     "await runE8Journey({ page, platformPage, width, env, base: baseUrl, site, record, signOut, awaitApp, awaitPlatformHome: waitForPlatformHome, signal });",
     "await runAssistantJourney({ page, platformPage, width, env, base: baseUrl, businessEmail, operatorEmail: operator,",
     "await runE11Journey({ page, platformPage, width, env, base: baseUrl, record, signOut, awaitApp,",

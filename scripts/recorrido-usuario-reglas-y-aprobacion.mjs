@@ -96,7 +96,8 @@ export async function runReglasYAprobacionJourney(ctx) {
     async () => {
       const clientFieldId = randomUUID();
       const blockForm = await read(formsApi, { method: "POST", key: randomUUID(), body: { name: "Pedido de materiales para supervisión",
-        prefix: "PED", audience: "Employees", appOnly: true, submitLabel: "Enviar pedido", questions: [
+        // El pedido de E19 ya reservó PED en esta misma organización.
+        prefix: "PMS", audience: "Employees", submitLabel: "Enviar pedido", questions: [
           { type: "Rows", label: "Productos", required: false, clientFieldId, rows: { minRows: 1, maxRows: 3 } },
           { type: "YesNo", label: "¿Urgente?", required: true, rowsOf: clientFieldId },
         ] } }, 201);

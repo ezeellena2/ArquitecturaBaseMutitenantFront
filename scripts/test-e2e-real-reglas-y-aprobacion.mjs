@@ -37,11 +37,18 @@ export async function makeForm(owner, roleId, {
   const questions = [{ type: "ShortText", label: "Observación", required: true, maxLength: 100 }];
   if (emailNotices) questions.push({ type: "Email", label: "Correo de la visita", required: false });
   const form = await cargarWebApi(owner, formsApi, { method: "POST", key: randomUUID(), body: {
-    name: "Visita con aprobación", prefix, audience: "Employees", appOnly: true, submitLabel: "Enviar visita",
+    name: "Visita con aprobación", prefix, audience: "Employees", submitLabel: "Enviar visita",
     questions,
   } }, 201);
   const path = `${formsApi}/${form.id}`;
-  const { contentHash } = await cargarWebApi(owner, `${path}/publication-checks`, { method: "POST" });
+  // El alta no recibe appOnly. Si la organización ya conectó WhatsApp hay que guardarlo en el borrador.
+  const draft = await owner.evaluate(async (detail) => {
+    const { draftFromFormDetail, toUpdateDraftRequest } = await import("/src/modules/forms/lib/formDraft.ts");
+    return toUpdateDraftRequest({ ...draftFromFormDetail(detail), appOnly: true }, detail.version);
+  }, form);
+  await cargarWebApi(owner, `${path}/draft`, { method: "PUT", body: draft });
+  const { contentHash, appOnly } = await cargarWebApi(owner, `${path}/publication-checks`, { method: "POST" });
+  assert.equal(appOnly, true, "La visita se publica solo para la app aunque haya un número conectado.");
   const published = await cargarWebApi(owner, `${path}/publications`, { method: "POST", key: randomUUID(), body: { contentHash } });
   assert.equal(published.state, "Published");
   const detail = await cargarWebApi(owner, path);

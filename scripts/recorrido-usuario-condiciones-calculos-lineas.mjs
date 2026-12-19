@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
+import formsTexts from "../src/modules/forms/locales/es/forms.json" with { type: "json" };
 import { assistantApi } from "./assistant-real-ui.mjs";
 import { catalogsApi, enableModule, formsModuleName, pick, sessionOf } from "./recorrido-usuario-forms.mjs";
 import {
@@ -227,8 +228,8 @@ export function condicionesCalculosLineasSteps(ctx, {
       await edit(page, order.total);
       const editor = phone ? page.getByRole("dialog", { name: "Editar pregunta", exact: true }) : page;
       await editor.getByRole("button", { name: "Quitar pieza 1", exact: true }).click();
-      await pick(page, editor, "Agregar dato", "Suma del bloque");
-      await pick(page, editor, "Suma del bloque", "Suma de Productos · Importe");
+      await pick(page, editor, "Agregar dato", formsTexts.formEditor.calculation.rowSum);
+      await pick(page, editor, formsTexts.formEditor.calculation.rowSum, "Suma de Productos · Importe");
       await editor.getByRole("checkbox", { name: "Es un monto", exact: true }).check();
       await pick(page, editor, "Moneda", /peso argentino|\bARS\b/iu);
       await finishQuestion(page, state.form, phone);

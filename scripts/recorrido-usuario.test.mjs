@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { EventEmitter } from "node:events";
 import { chromium } from "playwright";
+import { assertFullOperator, operatorAreaCount, operatorChoices } from "./test-e2e-real-e9.mjs";
 import { journeyDate, journeyFailure, parseJourneyArguments, platformAssistantLimitation, renderIndex, recordedStep, safeDiagnostic, signOutMobile, stageJourneyOf, waitCodeMessage, waitForPlatformHome, waitForTransientNotices, withCleanup } from "./recorrido-usuario.mjs";
 import { baseUrl } from "./recorrido-usuario-entorno.mjs";
 import { execFileSync } from "node:child_process";
@@ -579,7 +580,13 @@ test("E11 toca la fila del menú por su título y cuenta lo que salió sin acept
   assert.throws(() => nationalPhone("+541155554521"), /sintético/);
 });
 
-test("E11-15: en la compu la persona nueva acepta el aviso del asistente de su Inicio, aunque abra después del menú", async () => {
+test("E11 aislada conserva la secuencia completa y la ayuda manual", () => {
+  assert.equal(stageJourneyOf("11-whatsapp").definitions, e11Definitions);
+  assert.equal(stageJourneyOf("11-whatsapp").manual, e11ManualChecks);
+  assert.equal(stageJourneyOf("9-plataforma").definitions, e9Definitions);
+});
+
+test("E11-05 y E11-15: en la compu la persona nueva acepta el aviso del asistente de su Inicio, aunque abra después del menú", async () => {
   const browser = await chromium.launch({ headless: true });
   try {
     const page = await browser.newPage();
@@ -604,6 +611,9 @@ test("E11-15: en la compu la persona nueva acepta el aviso del asistente de su I
     const order = [];
     await enterPersonalHome(page, 390, { awaitApp: async () => { order.push("app"); }, acceptNotice: async () => { order.push("aviso"); } });
     assert.deepEqual(order, ["app"]);
+    await enterPersonalHome(page, 1440, { assistant: false, awaitApp: async () => { order.push("inicio alternativo"); },
+      acceptNotice: async () => assert.fail("El operador anterior no determina las funciones de Personal.") });
+    assert.deepEqual(order, ["app", "inicio alternativo"]);
   } finally { await browser.close(); }
 });
 
@@ -963,4 +973,51 @@ test("sin las órdenes del entorno o sin las sesiones del recorrido, la segunda 
   await assert.rejects(runBase12bJourney({ ...journey, operator: undefined }), /el operador/u);
   await assert.rejects(runBase12bJourney({ ...journey, login: undefined }), /sesiones/u);
   assert.deepEqual(touched, []);
+});
+
+test("Plataforma exige acceso de operador y las claves delegables, no sólo la cantidad", () => {
+  const platform = Object.keys(operatorChoices);
+  assert.equal(platform.length, 18);
+  assert.equal(operatorAreaCount, 11);
+  assert.ok(platform.includes("platform.formtemplates.manage"));
+  const me = { access: "platform", effectivePermissions: { platform } };
+  const catalog = platform.map(code => ({ code, grantable: true })).reverse();
+  assertFullOperator(me, catalog);
+  assert.throws(() => assertFullOperator({ ...me, access: "business" }, catalog));
+  assert.throws(() => assertFullOperator(me, [...catalog.slice(1), catalog[1]]));
+  assert.throws(() => assertFullOperator(me, [{ ...catalog[0], grantable: false }, ...catalog.slice(1)]));
+});
+
+test("Plataforma acepta el aviso que oculta Inicio y vuelve a exigir título y perfil", async () => {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    page.setDefaultTimeout(1500);
+    await page.route(`${baseUrl.origin}/**`, route => route.fulfill({ contentType: "text/html", body: `
+      <main aria-hidden="true"><h1>Inicio</h1><button aria-label="Operador, Plataforma">Cuenta</button></main>
+      <div role="dialog" aria-label="Antes de tu primera consulta"><button
+        onclick="document.querySelector('main').removeAttribute('aria-hidden'); this.parentNode.remove()">Entendido</button></div>` }));
+    await page.goto(new URL("/plataforma", baseUrl).href);
+    await waitForPlatformHome(page);
+    assert.equal(await page.getByRole("dialog").count(), 0);
+  } finally { await browser.close(); }
+});
+
+test("Plataforma atiende el aviso tardío entre el título y el perfil", async () => {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    page.setDefaultTimeout(1500);
+    await page.route(`${baseUrl.origin}/**`, route => route.fulfill({ contentType: "text/html", body: `
+      <main><h1>Inicio</h1><button hidden aria-label="Operador, Plataforma">Cuenta</button></main>
+      <div hidden role="dialog" aria-label="Antes de tu primera consulta"><button
+        onclick="document.querySelector('main').removeAttribute('aria-hidden'); this.parentNode.remove()">Entendido</button></div>
+      <script>setTimeout(() => {
+        document.querySelector('main').setAttribute('aria-hidden', 'true');
+        document.querySelectorAll('[hidden]').forEach(node => node.hidden = false);
+      }, 150)</script>` }));
+    await page.goto(new URL("/plataforma", baseUrl).href);
+    await waitForPlatformHome(page);
+    assert.equal(await page.getByRole("dialog").count(), 0);
+  } finally { await browser.close(); }
 });

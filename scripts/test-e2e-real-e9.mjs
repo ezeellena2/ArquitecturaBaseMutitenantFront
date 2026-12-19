@@ -4,6 +4,7 @@ import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { caseDelay as delay, newCaseContext } from "./test-e2e-real-case.mjs";
+import { assistantApi } from "./assistant-real-ui.mjs";
 import { fillOtp } from "./test-e2e-real-ui.mjs";
 import { completeOperatorFactor, confirmRecentAuthentication, factorKeeper } from "./platform-factor-real.mjs";
 import { pickerButton } from "./e2e-pieza.mjs";
@@ -74,6 +75,29 @@ export async function openAccountActions(page, name) {
  * plataforma», con un área plegable por banda. La casilla de un área se llama «Todos los permisos de …»; la de un permiso,
  * como el permiso.
  */
+// Claves de PlatformPermissions.All y rótulos accesibles de las áreas instaladas.
+export const operatorChoices = {
+  "platform.tenants.read": "Ver organizaciones", "platform.tenants.manage": "Administrar organizaciones",
+  "platform.accounts.read": "Ver cuentas", "platform.accounts.manage": "Administrar cuentas",
+  "platform.recoveries.manage": "Recuperaciones", "platform.legal.manage": "Documentos legales",
+  "platform.operators.manage": "Administrar operadores", "platform.audit.read": "Ver la auditoría",
+  "platform.settings.read": "Ver la configuración", "platform.settings.manage": "Cambiar la configuración",
+  "platform.assistant.use": "Usar el asistente de Plataforma", "platform.assistant.configure": "Configurar el asistente de Plataforma",
+  "platform.assistant.read": "Ver el uso del asistente", "platform.whatsapp.manage": "Administrar el WhatsApp de Plataforma",
+  "platform.whatsapp.attend": "Atender consultas", "platform.integrations.read": "Ver integraciones",
+  "platform.integrations.manage": "Administrar integraciones", "platform.formtemplates.manage": "Administrar la biblioteca de formularios",
+};
+
+export const operatorAreaCount = new Set(Object.keys(operatorChoices).map((key) => key.slice(0, key.lastIndexOf(".")))).size;
+
+export function assertFullOperator(me, catalog) {
+  const keys = Object.keys(operatorChoices).sort();
+  assert.equal(me.access, "platform");
+  assert.deepEqual([...me.effectivePermissions.platform].sort(), keys);
+  assert.deepEqual(catalog.map(({ code }) => code).sort(), keys);
+  assert.ok(catalog.every(({ grantable }) => grantable === true), "El operador completo puede delegar cada permiso.");
+}
+
 export const platformPermissionTable = (scope) => scope.getByRole("table", { name: "Permisos de plataforma", exact: true });
 const permissionChoice = /^(?!Todos los permisos de )/u;
 
@@ -430,9 +454,15 @@ export function etapa9Cases(env) {
       const dialog = page.getByRole("dialog", { name: "Invitar operador", exact: true });
       // Cuentas-Base2 (260): los permisos en áreas plegables; con todas abiertas, una casilla por permiso.
       const permissions = platformPermissionTable(dialog);
-      assert.equal(await (await permissionChoices(permissions)).count(), 17, "El catálogo de Plataforma tiene 17 permisos.");
-      for (const name of ["Ver organizaciones", "Administrar operadores", "Usar el asistente de Plataforma", "Administrar el WhatsApp de Plataforma",
-        "Cambiar la configuración", "Ver la configuración", "Ver integraciones", "Administrar integraciones"]) {
+      setStage("contrasta el acceso, las claves efectivas, el catálogo delegable y las casillas");
+      const me = await assistantApi(page, { route: "/api/me" });
+      const catalog = await assistantApi(page, { route: "/api/platform/permissions" });
+      assert.equal(me.status, 200);
+      assert.equal(catalog.status, 200);
+      assertFullOperator(me.body, catalog.body);
+      const choices = await permissionChoices(permissions);
+      assert.equal(await choices.count(), Object.keys(operatorChoices).length, "Una casilla por permiso de Plataforma.");
+      for (const name of Object.values(operatorChoices)) {
         assert.equal(await permissions.getByRole("checkbox", { name, exact: true }).count(), 1, `Falta el permiso «${name}».`);
       }
       await dialog.getByRole("button", { name: "Cancelar", exact: true }).click();

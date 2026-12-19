@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { assistantApi } from "./assistant-real-ui.mjs";
 import { act, apiResponse, enableModule, formsModuleName, pick, sessionOf } from "./recorrido-usuario-forms.mjs";
@@ -19,6 +20,9 @@ const optionalLabel = "Fotos adicionales";
 const referenceLabel = "Referencia";
 const originalPdfName = "comprobante.pdf";
 const outgoingPdfName = "informe-de-visita.pdf";
+
+// El visor de una respuesta nombra la fecha según su origen (KAN-664): se toma el texto vigente de la app.
+export const responseDateLabel = JSON.parse(readFileSync(new URL("../src/locales/es/common.json", import.meta.url), "utf8")).files.responseDate;
 
 export const e18Phones = Object.freeze({ e2e: "+5491134567823", 1440: "+5491134567824", 390: "+5491134567825" });
 
@@ -74,9 +78,18 @@ async function ensureOwner(ctx) {
   await ctx.login(ctx.owner, "business", ctx.page);
 }
 
-async function openSettings(page, base) {
-  const response = await act(page, apiResponse("GET", organizationSettings),
-    () => page.goto(new URL("/org/formularios/configuracion", base).href), { status: 200 });
+export async function openPhotoFromTable(page) {
+  const button = page.getByRole("button", { name: "Ver las fotos", exact: true });
+  // Al tomar foco, la tabla desplaza la celda entera. Evitamos que se mueva entre la pulsación y el clic.
+  await page.getByRole("cell").filter({ has: button }).scrollIntoViewIfNeeded();
+  await button.click();
+}
+
+export async function openSettings(page, base) {
+  // El PUT invalida Configuración y puede dejar un GET del documento anterior en vuelo.
+  await page.goto(new URL("/org/formularios/configuracion", base).href, { waitUntil: "commit" });
+  const response = await page.waitForResponse(apiResponse("GET", organizationSettings));
+  assert.equal(response.status(), 200, "El documento nuevo volvió a leer Configuración.");
   const settings = await response.json();
   await page.getByRole("textbox", { name: fieldName(maximumFile) }).waitFor();
   return settings;
@@ -231,8 +244,8 @@ export function fotosYDocumentosSteps(ctx, { scenario = `walkthrough-e18-${ctx.w
     visor: async () => {
       assert.ok(state.photos, "El visor requiere la respuesta con fotos.");
       if (phone) await openRecord(page, state.recordNumber, { phone });
-      const first = phone ? `Ver «${state.photos[0].name}»` : "Ver las fotos";
-      await page.getByRole("button", { name: first, exact: true }).click();
+      if (phone) await page.getByRole("button", { name: `Ver «${state.photos[0].name}»`, exact: true }).click();
+      else await openPhotoFromTable(page);
       const viewer = page.getByRole("dialog", { name: "Fotos", exact: true });
       await viewer.getByText("1 de 2", { exact: true }).waitFor();
       await imageLoaded(viewer.getByRole("img", { name: state.photos[0].name, exact: true }));
@@ -241,7 +254,7 @@ export function fotosYDocumentosSteps(ctx, { scenario = `walkthrough-e18-${ctx.w
       await imageLoaded(viewer.getByRole("img", { name: state.photos[1].name, exact: true }));
       await viewer.getByText(state.photos[1].name, { exact: true }).waitFor();
       const size = viewer.locator("dt").filter({ hasText: /^Tamaño$/u }).locator("..").locator("dd");
-      const date = viewer.locator("dt").filter({ hasText: /^Fecha$/u }).locator("..").locator("dd");
+      const date = viewer.locator("dt").filter({ hasText: new RegExp(`^${responseDateLabel}$`, "u") }).locator("..").locator("dd");
       await size.waitFor();
       await date.waitFor();
       assert.match(await size.innerText(), /\d.*(?:B|bytes?)/iu, "El visor muestra el tamaño del archivo.");

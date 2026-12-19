@@ -112,7 +112,7 @@ export const coverageLimitations = {
   },
   "BACK-PL-026": {
     partialExecutionIds: ["POL-02", "POL-05", "POL-09"],
-    missing: ["Validar los extremos permitidos 1–50 y los valores fuera de rango.", "Rechazar correos inválidos y comprobar los doce perfiles de límites completos."],
+    missing: ["Validar los extremos permitidos 1–50 y los valores fuera de rango.", "Rechazar correos inválidos y comprobar los trece perfiles de límites completos."],
     reason: "Estos registros guardan políticas de registro y el máximo de una organización con motivo; no ejercen todas las validaciones y los límites incluidos en la fila de Configuración.",
     source: "scripts/e2e-completo-politicas.mjs#POL-02,05,09",
   },

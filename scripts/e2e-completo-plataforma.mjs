@@ -1,3 +1,4 @@
+import { operatorAreaCount } from "./test-e2e-real-e9.mjs";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { fillOtp } from "./test-e2e-real-ui.mjs";
@@ -277,7 +278,7 @@ async function addAccountReadByUi(h, page, target, base) {
   const form = page.getByRole("dialog", { name: `Cambiar permisos de ${target.displayName}`, exact: true });
   // Cuenta-Plat-Base2 (260): los permisos en áreas plegables, abiertas las que tienen algo.
   const permissions = form.getByRole("table", { name: "Permisos de plataforma", exact: true });
-  assert.equal(await permissions.getByRole("button", { name: /^Abrir o cerrar / }).count(), 9, "Catálogo individual completo, con los módulos instalados.");
+  assert.equal(await permissions.getByRole("button", { name: /^Abrir o cerrar / }).count(), operatorAreaCount, "Catálogo individual completo, con los módulos instalados.");
   assert.equal(await permissions.getByRole("checkbox", { name: "Ver organizaciones", exact: true }).getAttribute("aria-checked"), "true");
   await permissions.getByRole("button", { name: "Abrir o cerrar Cuentas", exact: true }).click();
   await permissions.getByRole("checkbox", { name: "Ver cuentas", exact: true }).click();
@@ -615,9 +616,10 @@ export async function runPlatformCases(h) {
       await page.getByText("Usá un número de 1 a 50.", { exact: true }).waitFor();
       assert.equal(await page.getByRole("dialog").count(), 0);
       const group = page.getByRole("group", { name: "Límites de uso", exact: true });
-      assert.equal(await group.getByRole("textbox", { name: /^Pedidos · / }).count(), 12);
+      assert.equal(await group.getByRole("textbox", { name: /^Pedidos · / }).count(), 13);
+      assert.equal(await group.getByRole("textbox", { name: /^Cada · / }).count(), 13);
       await page.getByRole("button", { name: "Descartar cambios", exact: true }).click();
-      return "Configuración rechazó cero organizaciones propias y muestra los doce perfiles de límites.";
+      return "Configuración rechazó cero organizaciones propias y muestra los trece perfiles de límites.";
     }, [10]);
     let conflictPage;
     await record(34, () => conflictPage ?? page, async () => {

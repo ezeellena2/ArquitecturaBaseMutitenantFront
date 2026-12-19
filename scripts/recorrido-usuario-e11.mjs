@@ -77,8 +77,8 @@ export function nationalPhone(e164) {
  * tu primera consulta», que tapa el menú del perfil y puede abrir cuando el menú ya se ve. Lo acepta antes de seguir, como
  * en B12-07; en el teléfono el asistente vive en /asistente y el Inicio no lo monta.
  */
-export async function enterPersonalHome(page, width, { awaitApp, acceptNotice = acceptAssistantNoticeFromHome }) {
-  if (width !== 390) await acceptNotice(page);
+export async function enterPersonalHome(page, width, { awaitApp, assistant = true, acceptNotice = acceptAssistantNoticeFromHome }) {
+  if (width !== 390 && assistant) await acceptNotice(page);
   await awaitApp(page);
 }
 
@@ -126,6 +126,21 @@ export async function runE11Journey({ page, platformPage, width, env, base, reco
   };
   const sendCode = (button, endpoint) => sendWithCooldown(async () => (await responsesForAction(page, [responseFor(endpoint, "POST")], () => button.click()))[0],
     { observe: (value) => { lastHttp = value; } });
+
+  const verifyPersonal = async (button, endpoint, expectedStatus) => {
+    const [identity, verified] = await Promise.all([
+      page.waitForResponse(responseFor("/api/me")),
+      act(page, () => page.getByRole("button", { name: button, exact: true }).click(), endpoint),
+    ]);
+    if (expectedStatus) assert.equal(verified.status(), expectedStatus);
+    assert.equal(identity.status(), 200);
+    const me = await identity.json();
+    assert.equal(me.access, "consumer");
+    phase = "inicio";
+    const assistant = me.features.includes("assistant");
+    await enterPersonalHome(page, width, { awaitApp, assistant });
+    return assistant;
+  };
 
   let tenantId; let org; let numberId; let conversation; let sent; const teams = {};
   await step("01", async () => {
@@ -197,9 +212,8 @@ export async function runE11Journey({ page, platformPage, width, env, base, reco
     await page.getByRole("checkbox", { name: /Acepto los Términos/ }).check();
     await sendCode(page.getByRole("button", { name: "Crear cuenta", exact: true }), "/api/auth/signup");
     await fillOtp(page, (await signup("code")).proof);
-    const verified = await act(page, () => page.getByRole("button", { name: "Verificar y crear la cuenta", exact: true }).click(), "/api/auth/signup/verify");
-    assert.equal(verified.status(), 204);
-    await awaitApp(page); await signOut();
+    await verifyPersonal("Verificar y crear la cuenta", "/api/auth/signup/verify", 204);
+    await signOut();
     return "Cuenta Phone creada por UI con el OTP controlado; sin envío Meta.";
   });
   let turn; let chosen;
@@ -329,9 +343,7 @@ export async function runE11Journey({ page, platformPage, width, env, base, reco
     await sendCode(page.getByRole("button", { name: "Enviar código", exact: true }), "/api/auth/login-code");
     await page.getByRole("heading", { name: "Revisá tu WhatsApp", exact: true }).waitFor();
     await fillOtp(page, (await login("code")).proof);
-    await act(page, () => page.getByRole("button", { name: "Verificar", exact: true }).click(), "/api/auth/login-code/verify");
-    phase = "inicio";
-    await enterPersonalHome(page, width, { awaitApp });
+    const assistant = await verifyPersonal("Verificar", "/api/auth/login-code/verify");
     await page.getByRole("link", { name: "Mensajes", exact: true }).first().waitFor();
     phase = "messages";
     const [list] = await visit("/mensajes", ["/api/me/whatsapp/conversations"]);
@@ -344,6 +356,6 @@ export async function runE11Journey({ page, platformPage, width, env, base, reco
     await page.getByRole("log", { name: /^Mensajes con / }).getByText(answer, { exact: true }).waitFor();
     assert.equal(await page.getByText(note, { exact: true }).count(), 0);
     await leave("Personal", "/");
-    return `Entró por WhatsApp con OTP controlado${width === 390 ? "" : ", aceptó el aviso del asistente de su Inicio"} y vio en «Mensajes» la respuesta de la organización, sin la nota.`;
+    return `Entró por WhatsApp con OTP controlado${width === 390 || !assistant ? "" : ", comprobó el Inicio del asistente"} y vio en «Mensajes» la respuesta de la organización, sin la nota.`;
   });
 }

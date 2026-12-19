@@ -64,6 +64,25 @@ async function workspace(t) {
   return { directory, readyFile: path.join(directory, "mt-e2e-ipc.ready") };
 }
 
+test("una orden ocupada conserva el recibo hasta retirar el JSON y no vuelve a ejecutarse", async (t) => {
+  const { directory, readyFile } = await workspace(t);
+  let reads = 0; let busy = true;
+  const command = environment.createPrivateCommand(readyFile, {
+    wait: async (done) => { reads++; await writeFile(done, "{}"); return "{}"; },
+    remove: async (file) => {
+      if (reads && file.endsWith(".json")) {
+        assert.equal(await readFile(file + ".done", "utf8"), "{}");
+        if (busy) { busy = false; throw Object.assign(new Error("ocupado"), { code: "EBUSY" }); }
+      }
+      await rm(file, { force: true });
+    },
+  });
+  await command("whatsapp", { kind: "code" });
+  assert.equal(busy, false);
+  assert.equal(reads, 1);
+  assert.deepEqual(await readdir(directory), []);
+});
+
 test("el comando publica JSON atómico y consume el done lower camelcase sin dejar pruebas", async (t) => {
   const { directory, readyFile } = await workspace(t);
   const command = environment.createPrivateCommand(readyFile, { wait: async (done) => {
