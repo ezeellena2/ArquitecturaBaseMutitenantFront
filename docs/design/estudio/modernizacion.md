@@ -1,5 +1,7 @@
 # Modernización visual · Inventario de partida
 
+**Accesos · Decisión 326.** [Siete listas compactas](Accesos-Compactos/README.md) aprobadas para las cuatro marcas. Complementan los estados originales de V2A y V2B sin ampliar el inventario.
+
 **Revisión de densidad · 18/12/2026.** [Diagnóstico y criterio de las 491 parejas](revision-compacta.md). [Usuarios · Lista compacta](Usuarios-Compacta/README.md) actualiza el aspecto de dos referencias a un mismo listado. La biblioteca, los recorridos y este ejemplo quedan fuera del total de tareas.
 
 V7A · [Mapa de componentes, variantes, marcas y pruebas](V7A/README.md). La adopción progresiva conserva las parejas aprobadas y comienza con el [piloto de Usuarios](V7A/piloto.md).

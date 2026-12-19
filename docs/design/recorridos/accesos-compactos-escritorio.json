@@ -1,0 +1,344 @@
+{
+  "id": "accesos-compactos-escritorio",
+  "titulo": "Accesos · Listas compactas · Escritorio",
+  "orden": 1303,
+  "resumen": "Siete listas aprobadas. Identificación, acciones, permisos y consulta.",
+  "pasos": [
+    {
+      "tablero": "LC1-Roles",
+      "tweaks": {
+        "estado": "Gestión completa"
+      },
+      "actor": "María Ponce · Grupo Delta",
+      "titulo": "Roles y permisos · Identificar",
+      "texto": "Tocá Recursos humanos y cerrá la ficha.",
+      "resultado": "El alcance distingue a los tres roles Solo lectura. La ficha muestra descripción, usuarios y permisos. Probá Auditor para ver por qué la baja está bloqueada.",
+      "avanzar": "Tocá Recursos humanos y cerrá la ficha.",
+      "ruta": "Grupo Delta / Roles y permisos"
+    },
+    {
+      "tablero": "LC1-Roles",
+      "tweaks": {
+        "estado": "Gestión completa"
+      },
+      "actor": "María Ponce · Grupo Delta",
+      "titulo": "Roles y permisos · Acciones",
+      "texto": "Abrí ⋮ en Recursos humanos y elegí Ver detalle.",
+      "resultado": "Menú con Editar rol, Dar de baja. El detalle sustituye al menú.",
+      "avanzar": "Abrí ⋮ en Recursos humanos y elegí Ver detalle.",
+      "ruta": "Grupo Delta / Roles y permisos"
+    },
+    {
+      "tablero": "LC1-Roles",
+      "tweaks": {
+        "estado": "Acceso parcial"
+      },
+      "actor": "María Ponce · Grupo Delta",
+      "titulo": "Roles y permisos · Acceso parcial",
+      "texto": "Compará las acciones con gestión completa.",
+      "resultado": "Solo puede consultar permisos. Los roles del sistema siguen protegidos.",
+      "avanzar": "Compará las acciones con gestión completa.",
+      "ruta": "Grupo Delta / Roles y permisos"
+    },
+    {
+      "tablero": "LC1-Roles",
+      "tweaks": {
+        "estado": "Solo consulta"
+      },
+      "actor": "María Ponce · Grupo Delta",
+      "titulo": "Roles y permisos · Solo consulta",
+      "texto": "Abrí el nombre Recursos humanos.",
+      "resultado": "Detalle de consulta, sin menú ni alta. Cerrá con Escape o Cerrar.",
+      "avanzar": "Abrí el nombre Recursos humanos.",
+      "ruta": "Grupo Delta / Roles y permisos"
+    },
+    {
+      "tablero": "LC1-Cuentas",
+      "tweaks": {
+        "estado": "Gestión completa"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cuentas · Identificar",
+      "texto": "Tocá Lucía Fernández y cerrá la ficha.",
+      "resultado": "Las cuentas de operador se distinguen de las personales. El estado de excepción se escribe. Abrí a Lucía, Ana o Diego para contrastar gestión, suspensión y baja pendiente.",
+      "avanzar": "Tocá Lucía Fernández y cerrá la ficha.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "LC1-Cuentas",
+      "tweaks": {
+        "estado": "Gestión completa"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cuentas · Acciones",
+      "texto": "Abrí ⋮ en Lucía Fernández y elegí Ver detalle.",
+      "resultado": "Menú con Cerrar sus sesiones, Suspender, Borrar la cuenta. El detalle sustituye al menú.",
+      "avanzar": "Abrí ⋮ en Lucía Fernández y elegí Ver detalle.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "LC1-Cuentas",
+      "tweaks": {
+        "estado": "Acceso parcial"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cuentas · Acceso parcial",
+      "texto": "Compará las acciones con gestión completa.",
+      "resultado": "Solo administra operadores y sus invitaciones. Sin gestión de cuentas personales.",
+      "avanzar": "Compará las acciones con gestión completa.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "LC1-Cuentas",
+      "tweaks": {
+        "estado": "Solo consulta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cuentas · Solo consulta",
+      "texto": "Abrí el nombre Lucía Fernández.",
+      "resultado": "Detalle de consulta, sin menú ni alta. Cerrá con Escape o Cerrar.",
+      "avanzar": "Abrí el nombre Lucía Fernández.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "LC1-Operadores",
+      "tweaks": {
+        "estado": "Gestión completa"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Operadores · Identificar",
+      "texto": "Tocá Laura Díaz y cerrá la ficha.",
+      "resultado": "Compará a Laura con Martín, que es la cuenta en uso, y con la invitación de Julieta. Los permisos se asignan de manera individual. Quitar el operador y borrar la cuenta son acciones diferentes.",
+      "avanzar": "Tocá Laura Díaz y cerrá la ficha.",
+      "ruta": "Plataforma / Operadores"
+    },
+    {
+      "tablero": "LC1-Operadores",
+      "tweaks": {
+        "estado": "Gestión completa"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Operadores · Acciones",
+      "texto": "Abrí ⋮ en Laura Díaz y elegí Ver detalle.",
+      "resultado": "Menú con Cambiar permisos, Restablecer el autenticador, Cerrar sus sesiones, Suspender, Quitar operador, Borrar la cuenta. El detalle sustituye al menú.",
+      "avanzar": "Abrí ⋮ en Laura Díaz y elegí Ver detalle.",
+      "ruta": "Plataforma / Operadores"
+    },
+    {
+      "tablero": "LC1-Operadores",
+      "tweaks": {
+        "estado": "Acceso parcial"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Operadores · Acceso parcial",
+      "texto": "Compará las acciones con gestión completa.",
+      "resultado": "Solo administra operadores. Se ocultan la suspensión, la baja de la cuenta y el cierre de sesiones.",
+      "avanzar": "Compará las acciones con gestión completa.",
+      "ruta": "Plataforma / Operadores"
+    },
+    {
+      "tablero": "LC1-Operadores",
+      "tweaks": {
+        "estado": "Solo consulta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Operadores · Solo consulta",
+      "texto": "Abrí el nombre Laura Díaz.",
+      "resultado": "Detalle de consulta, sin menú ni alta. Cerrá con Escape o Cerrar.",
+      "avanzar": "Abrí el nombre Laura Díaz.",
+      "ruta": "Plataforma / Operadores"
+    },
+    {
+      "tablero": "LC1-Empresas",
+      "tweaks": {
+        "estado": "Gestión completa"
+      },
+      "actor": "María Ponce · Grupo Delta",
+      "titulo": "Empresas · Identificar",
+      "texto": "Tocá Delta S.A. y cerrá la ficha.",
+      "resultado": "El CUIT queda en una columna en escritorio y en el detalle móvil. Desde Delta S.A. se puede pasar a Miembros o a Roles. Delta Centro muestra la reactivación.",
+      "avanzar": "Tocá Delta S.A. y cerrá la ficha.",
+      "ruta": "Grupo Delta / Empresas"
+    },
+    {
+      "tablero": "LC1-Empresas",
+      "tweaks": {
+        "estado": "Gestión completa"
+      },
+      "actor": "María Ponce · Grupo Delta",
+      "titulo": "Empresas · Acciones",
+      "texto": "Abrí ⋮ en Delta S.A. y elegí Ver detalle.",
+      "resultado": "Menú con Ver miembros, Ver roles de la empresa, Editar empresa, Dar de baja. El detalle sustituye al menú.",
+      "avanzar": "Abrí ⋮ en Delta S.A. y elegí Ver detalle.",
+      "ruta": "Grupo Delta / Empresas"
+    },
+    {
+      "tablero": "LC1-Empresas",
+      "tweaks": {
+        "estado": "Acceso parcial"
+      },
+      "actor": "María Ponce · Grupo Delta",
+      "titulo": "Empresas · Acceso parcial",
+      "texto": "Compará las acciones con gestión completa.",
+      "resultado": "Puede consultar miembros de Delta S.A. sin editar empresas ni administrar roles.",
+      "avanzar": "Compará las acciones con gestión completa.",
+      "ruta": "Grupo Delta / Empresas"
+    },
+    {
+      "tablero": "LC1-Empresas",
+      "tweaks": {
+        "estado": "Solo consulta"
+      },
+      "actor": "María Ponce · Grupo Delta",
+      "titulo": "Empresas · Solo consulta",
+      "texto": "Abrí el nombre Delta S.A..",
+      "resultado": "Detalle de consulta, sin menú ni alta. Cerrá con Escape o Cerrar.",
+      "avanzar": "Abrí el nombre Delta S.A..",
+      "ruta": "Grupo Delta / Empresas"
+    },
+    {
+      "tablero": "LC1-Miembros",
+      "tweaks": {
+        "estado": "Gestión completa"
+      },
+      "actor": "María Ponce · Delta S.A.",
+      "titulo": "Miembros · Identificar",
+      "texto": "Tocá Tomás Acosta y cerrá la ficha.",
+      "resultado": "El rol se ve en la ficha móvil. La última administradora queda identificada. La baja afecta a la empresa. La invitación de Sofía permite reenvío o revocación.",
+      "avanzar": "Tocá Tomás Acosta y cerrá la ficha.",
+      "ruta": "Delta S.A. / Miembros"
+    },
+    {
+      "tablero": "LC1-Miembros",
+      "tweaks": {
+        "estado": "Gestión completa"
+      },
+      "actor": "María Ponce · Delta S.A.",
+      "titulo": "Miembros · Acciones",
+      "texto": "Abrí ⋮ en Tomás Acosta y elegí Ver detalle.",
+      "resultado": "Menú con Cambiar roles, Ver usuario, Dar de baja en la empresa. El detalle sustituye al menú.",
+      "avanzar": "Abrí ⋮ en Tomás Acosta y elegí Ver detalle.",
+      "ruta": "Delta S.A. / Miembros"
+    },
+    {
+      "tablero": "LC1-Miembros",
+      "tweaks": {
+        "estado": "Acceso parcial"
+      },
+      "actor": "María Ponce · Delta S.A.",
+      "titulo": "Miembros · Acceso parcial",
+      "texto": "Compará las acciones con gestión completa.",
+      "resultado": "Administra solo los vínculos de esta empresa. Sin acceso a la ficha de Usuarios de Organización.",
+      "avanzar": "Compará las acciones con gestión completa.",
+      "ruta": "Delta S.A. / Miembros"
+    },
+    {
+      "tablero": "LC1-Miembros",
+      "tweaks": {
+        "estado": "Solo consulta"
+      },
+      "actor": "María Ponce · Delta S.A.",
+      "titulo": "Miembros · Solo consulta",
+      "texto": "Abrí el nombre Tomás Acosta.",
+      "resultado": "Detalle de consulta, sin menú ni alta. Cerrá con Escape o Cerrar.",
+      "avanzar": "Abrí el nombre Tomás Acosta.",
+      "ruta": "Delta S.A. / Miembros"
+    },
+    {
+      "tablero": "LC1-RolesEmpresa",
+      "tweaks": {
+        "estado": "Gestión completa"
+      },
+      "actor": "María Ponce · Delta S.A.",
+      "titulo": "Roles de empresa · Identificar",
+      "texto": "Tocá Solo lectura y cerrá la ficha.",
+      "resultado": "La empresa se identifica antes de la lista. No se mezclan los roles globales ni se simulan filas para llenar espacio. El acceso de edición conserva el alcance de Delta S.A.",
+      "avanzar": "Tocá Solo lectura y cerrá la ficha.",
+      "ruta": "Delta S.A. / Roles de empresa"
+    },
+    {
+      "tablero": "LC1-RolesEmpresa",
+      "tweaks": {
+        "estado": "Gestión completa"
+      },
+      "actor": "María Ponce · Delta S.A.",
+      "titulo": "Roles de empresa · Acciones",
+      "texto": "Abrí ⋮ en Solo lectura y elegí Ver detalle.",
+      "resultado": "Menú con Editar rol. El detalle sustituye al menú.",
+      "avanzar": "Abrí ⋮ en Solo lectura y elegí Ver detalle.",
+      "ruta": "Delta S.A. / Roles de empresa"
+    },
+    {
+      "tablero": "LC1-RolesEmpresa",
+      "tweaks": {
+        "estado": "Acceso parcial"
+      },
+      "actor": "María Ponce · Delta S.A.",
+      "titulo": "Roles de empresa · Acceso parcial",
+      "texto": "Compará las acciones con gestión completa.",
+      "resultado": "Puede consultar el rol, sin edición ni alta.",
+      "avanzar": "Compará las acciones con gestión completa.",
+      "ruta": "Delta S.A. / Roles de empresa"
+    },
+    {
+      "tablero": "LC1-RolesEmpresa",
+      "tweaks": {
+        "estado": "Solo consulta"
+      },
+      "actor": "María Ponce · Delta S.A.",
+      "titulo": "Roles de empresa · Solo consulta",
+      "texto": "Abrí el nombre Solo lectura.",
+      "resultado": "Detalle de consulta, sin menú ni alta. Cerrá con Escape o Cerrar.",
+      "avanzar": "Abrí el nombre Solo lectura.",
+      "ruta": "Delta S.A. / Roles de empresa"
+    },
+    {
+      "tablero": "LC1-Organizaciones",
+      "tweaks": {
+        "estado": "Gestión completa"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Organizaciones · Identificar",
+      "texto": "Tocá Gamma S.A. y cerrá la ficha.",
+      "resultado": "Gamma y Epsilon esperan decisión. Grupo Delta permite suspensión. En Beta están la reactivación y el cierre. Sigma muestra el reintento del alta. La ficha de Plataforma no abre una sesión en la organización.",
+      "avanzar": "Tocá Gamma S.A. y cerrá la ficha.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "LC1-Organizaciones",
+      "tweaks": {
+        "estado": "Gestión completa"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Organizaciones · Acciones",
+      "texto": "Abrí ⋮ en Gamma S.A. y elegí Ver detalle.",
+      "resultado": "Menú con Ver ficha completa, Aprobar, Rechazar. El detalle sustituye al menú.",
+      "avanzar": "Abrí ⋮ en Gamma S.A. y elegí Ver detalle.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "LC1-Organizaciones",
+      "tweaks": {
+        "estado": "Acceso parcial"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Organizaciones · Acceso parcial",
+      "texto": "Compará las acciones con gestión completa.",
+      "resultado": "Solo puede abrir la ficha de Plataforma. Las decisiones sobre el estado requieren permiso de gestión.",
+      "avanzar": "Compará las acciones con gestión completa.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "LC1-Organizaciones",
+      "tweaks": {
+        "estado": "Solo consulta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Organizaciones · Solo consulta",
+      "texto": "Abrí el nombre Gamma S.A..",
+      "resultado": "Detalle de consulta, sin menú ni alta. Cerrá con Escape o Cerrar.",
+      "avanzar": "Abrí el nombre Gamma S.A..",
+      "ruta": "Plataforma / Organizaciones"
+    }
+  ]
+}

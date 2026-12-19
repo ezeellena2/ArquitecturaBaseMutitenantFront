@@ -1,5 +1,7 @@
 # V2B · Empresas y organizaciones
 
+**Decisión 326 · 18/12/2026.** Para Empresas, Miembros, Roles de empresa y Organizaciones prevalecen las [listas compactas de Accesos](../Accesos-Compactos/README.md) en la fila, ⋮ y consulta rápida de escritorio y celular. Se conservan los estados de este recorrido y las fichas de gestión.
+
 **Aprobada el 16/12/2026.** La aprobación abarca las 16 parejas y 66 situaciones adicionales en Genérico, Nexobyte, Tower Travel y Del Sud. Cada pareja incluye 1440 × 900 y 390 × 844. Son vistas de cuatro familias de pantallas ya existentes, incluidos diálogos y pestañas. Su adopción en la aplicación sigue pendiente.
 
 En el front ejecutá `node scripts/estudio-diseno/servidor.mjs 4202` si hace falta. Elegí [escritorio](../../recorridos/v2b-escritorio.json) o [celular](../../recorridos/v2b-telefono.json) en Recorridos. En Estados elegí el caso independiente. En Probar podés abrir menús y editar ejemplos simulados. Las primeras 16 paradas presentan el recorrido. Las siguientes 66 aíslan decisiones y restricciones. En Comparar buscá el antecedente y en celular agregá `M-`. Dominio, página e integraciones toman como antecedente móvil la ficha general.

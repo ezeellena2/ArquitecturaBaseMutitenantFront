@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accesos · Roles y permisos · Celular</title>
+<script src="../../lienzo/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-index="0" data-prefix="M-" data-mode="{{modo}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Gestión completa","Acceso parcial","Solo consulta"],"default":"Gestión completa","section":"Permisos simulados"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { modo: String(Math.max(0, ["Gestión completa","Acceso parcial","Solo consulta"].indexOf(this.props.estado))) }
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 # V2A · Usuarios, roles y operadores
 
+**Decisión 326 · 18/12/2026.** Para Roles, Cuentas y Operadores prevalecen las [listas compactas de Accesos](../Accesos-Compactos/README.md) en la fila, ⋮ y consulta rápida de escritorio y celular. Se conservan los estados de este recorrido y las fichas de gestión.
+
 **Decisión 325 · 18/12/2026.** Para lista, menú y consulta breve de Usuarios prevalece [Usuarios · Lista compacta](../Usuarios-Compacta/README.md), en las cuatro marcas. V2A-Usuarios y V6A-A02 conservan situaciones complementarias. V2A-Usuario y V6A-A03 conservan la edición. [Aplicación por familia](../revision-compacta.md).
 
 **Aprobada el 16/12/2026.** Las ocho parejas del Estudio rigen para el diseño administrativo en Genérico, Nexobyte, Tower Travel y Del Sud. Es una decisión visual. No instala funcionalidades, publica permisos ni sustituye la galería de la aplicación. Las cuentas de los operadores conservan sus permisos individuales. El filtro de operadores y su diálogo son estados de Cuentas y su ficha.

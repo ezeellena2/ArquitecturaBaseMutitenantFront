@@ -2,6 +2,8 @@
 
 **18/12/2026 · Diseño.** La decisión 325 aprueba [Usuarios de Organización](Usuarios-Compacta/README.md) en Genérico, Nexobyte, Tower Travel y Del Sud. La clasificación de las demás parejas orienta su próxima revisión. Conservan sus versiones aprobadas hasta comparar el cambio. La implementación del nuevo aspecto está pendiente.
 
+**Avance posterior al diagnóstico · Decisión 326.** [Siete parejas incorporadas](Accesos-Compactos/README.md) de V2A y V2B en las cuatro marcas. Con Usuarios suman nueve referencias de origen con presentación aprobada. De las 98 clasificadas para compactar o ajustar quedan 91 por decidir. La tabla conserva el diagnóstico inicial. Los 14 tableros nuevos son variantes y no se suman a las 491 parejas. Actividad y vencimientos sigue en propuesta. Para próximas revisiones se presenta solo Genérico en ambos tamaños. Se conserva la compatibilidad de marca y se revisan aparte las diferencias que afecten lectura, identidad o distribución.
+
 ## Qué conviene cambiar
 
 En un listado de identificación, mostrar qué registro es y el dato que permite elegirlo. Nombre e iniciales abren la consulta. El menú reúne las operaciones autorizadas, incluyendo el acceso alternativo al detalle. Para solo consulta alcanza el nombre. El punto de activo se anuncia y se explica. Avisar con palabras cuando una situación cambia lo que se puede hacer. Mantener filtros, orden, página y regreso.

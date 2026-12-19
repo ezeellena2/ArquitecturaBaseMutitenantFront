@@ -1,0 +1,272 @@
+{
+  "v": 3,
+  "title": "Accesos · Listas compactas",
+  "launch": {
+    "view": "canvas",
+    "page": "accesos"
+  },
+  "pages": [
+    {
+      "id": "accesos",
+      "name": "Accesos y empresas"
+    }
+  ],
+  "boards": {
+    "LC1-Roles.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Accesos · Roles y permisos · Escritorio",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 0,
+      "y": 0
+    },
+    "LC1-Cuentas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Accesos · Cuentas · Escritorio",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 0,
+      "y": 1100
+    },
+    "LC1-Operadores.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Accesos · Operadores · Escritorio",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 0,
+      "y": 2200
+    },
+    "LC1-Empresas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Accesos · Empresas · Escritorio",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 0,
+      "y": 3300
+    },
+    "LC1-Miembros.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Accesos · Miembros · Escritorio",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 0,
+      "y": 4400
+    },
+    "LC1-RolesEmpresa.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Accesos · Roles de empresa · Escritorio",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 0,
+      "y": 5500
+    },
+    "LC1-Organizaciones.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Accesos · Organizaciones · Escritorio",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 0,
+      "y": 6600
+    },
+    "M-LC1-Roles.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Accesos · Roles y permisos · Celular",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 1510,
+      "y": 0
+    },
+    "M-LC1-Cuentas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Accesos · Cuentas · Celular",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 1510,
+      "y": 1100
+    },
+    "M-LC1-Operadores.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Accesos · Operadores · Celular",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 1510,
+      "y": 2200
+    },
+    "M-LC1-Empresas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Accesos · Empresas · Celular",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 1510,
+      "y": 3300
+    },
+    "M-LC1-Miembros.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Accesos · Miembros · Celular",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 1510,
+      "y": 4400
+    },
+    "M-LC1-RolesEmpresa.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Accesos · Roles de empresa · Celular",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 1510,
+      "y": 5500
+    },
+    "M-LC1-Organizaciones.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Accesos · Organizaciones · Celular",
+      "is_interactive": true,
+      "page": "accesos",
+      "x": 1510,
+      "y": 6600
+    }
+  },
+  "notes": {
+    "LC1-Roles": {
+      "page": "accesos",
+      "x": 0,
+      "y": 915,
+      "w": 1900,
+      "h": 124,
+      "text": "V2A-Roles · El alcance distingue a los tres roles Solo lectura. La ficha muestra descripción, usuarios y permisos. Probá Auditor para ver por qué la baja está bloqueada. Solo puede consultar permisos. Los roles del sistema siguen protegidos."
+    },
+    "LC1-Cuentas": {
+      "page": "accesos",
+      "x": 0,
+      "y": 2015,
+      "w": 1900,
+      "h": 124,
+      "text": "V2A-Cuentas · Las cuentas de operador se distinguen de las personales. El estado de excepción se escribe. Abrí a Lucía, Ana o Diego para contrastar gestión, suspensión y baja pendiente. Solo administra operadores y sus invitaciones. Sin gestión de cuentas personales."
+    },
+    "LC1-Operadores": {
+      "page": "accesos",
+      "x": 0,
+      "y": 3115,
+      "w": 1900,
+      "h": 124,
+      "text": "V2A-Operadores · Compará a Laura con Martín, que es la cuenta en uso, y con la invitación de Julieta. Los permisos se asignan de manera individual. Quitar el operador y borrar la cuenta son acciones diferentes. Solo administra operadores. Se ocultan la suspensión, la baja de la cuenta y el cierre de sesiones."
+    },
+    "LC1-Empresas": {
+      "page": "accesos",
+      "x": 0,
+      "y": 4215,
+      "w": 1900,
+      "h": 124,
+      "text": "V2B-Empresas · El CUIT queda en una columna en escritorio y en el detalle móvil. Desde Delta S.A. se puede pasar a Miembros o a Roles. Delta Centro muestra la reactivación. Puede consultar miembros de Delta S.A. sin editar empresas ni administrar roles."
+    },
+    "LC1-Miembros": {
+      "page": "accesos",
+      "x": 0,
+      "y": 5315,
+      "w": 1900,
+      "h": 124,
+      "text": "V2B-Miembros · El rol se ve en la ficha móvil. La última administradora queda identificada. La baja afecta a la empresa. La invitación de Sofía permite reenvío o revocación. Administra solo los vínculos de esta empresa. Sin acceso a la ficha de Usuarios de Organización."
+    },
+    "LC1-RolesEmpresa": {
+      "page": "accesos",
+      "x": 0,
+      "y": 6415,
+      "w": 1900,
+      "h": 124,
+      "text": "V2B-Roles · La empresa se identifica antes de la lista. No se mezclan los roles globales ni se simulan filas para llenar espacio. El acceso de edición conserva el alcance de Delta S.A. Puede consultar el rol, sin edición ni alta."
+    },
+    "LC1-Organizaciones": {
+      "page": "accesos",
+      "x": 0,
+      "y": 7515,
+      "w": 1900,
+      "h": 124,
+      "text": "V2B-Organizaciones · Gamma y Epsilon esperan decisión. Grupo Delta permite suspensión. En Beta están la reactivación y el cierre. Sigma muestra el reintento del alta. La ficha de Plataforma no abre una sesión en la organización. Solo puede abrir la ficha de Plataforma. Las decisiones sobre el estado requieren permiso de gestión."
+    }
+  },
+  "controles": {
+    "LC1-Roles": {
+      "spec": "Decisión 326 · V2A-Roles",
+      "ruta": "Grupo Delta / Roles y permisos",
+      "control": "Rol y alcance. El alcance distingue a los tres roles Solo lectura. La ficha muestra descripción, usuarios y permisos. Probá Auditor para ver por qué la baja está bloqueada.",
+      "limite": "Solo puede consultar permisos. Los roles del sistema siguen protegidos. Datos ficticios.",
+      "revisiones": {
+        "LC1-Roles": "d028c8ac3ec875e228f5ce920705f97bf9f78cc4dc34b1225cafb18e116b9781",
+        "M-LC1-Roles": "c11338b3d02df113873c591b05edd4d10d6111236716fee016911dda31715d2a"
+      }
+    },
+    "LC1-Cuentas": {
+      "spec": "Decisión 326 · V2A-Cuentas",
+      "ruta": "Plataforma / Cuentas",
+      "control": "Persona y perfil. Las cuentas de operador se distinguen de las personales. El estado de excepción se escribe. Abrí a Lucía, Ana o Diego para contrastar gestión, suspensión y baja pendiente.",
+      "limite": "Solo administra operadores y sus invitaciones. Sin gestión de cuentas personales. Datos ficticios.",
+      "revisiones": {
+        "LC1-Cuentas": "aaaac5448ccf87e8b47dba46fe3b86f5f77403a8d77449f305835f2a4d135e12",
+        "M-LC1-Cuentas": "610ae4cc742641aa04cb0e1ca0477ec805218197238e0e078e7f76f80cd48443"
+      }
+    },
+    "LC1-Operadores": {
+      "spec": "Decisión 326 · V2A-Operadores",
+      "ruta": "Plataforma / Operadores",
+      "control": "Filtro de Cuentas. Compará a Laura con Martín, que es la cuenta en uso, y con la invitación de Julieta. Los permisos se asignan de manera individual. Quitar el operador y borrar la cuenta son acciones diferentes.",
+      "limite": "Solo administra operadores. Se ocultan la suspensión, la baja de la cuenta y el cierre de sesiones. Datos ficticios.",
+      "revisiones": {
+        "LC1-Operadores": "a3e99eb65f3a967d95257a357fe457c266edfeaa1cf818192eea405cd0db0c5f",
+        "M-LC1-Operadores": "96257d032be7330b3c3e9433233c03fc8cd5d61b79425f85e64c1caaba302f0a"
+      }
+    },
+    "LC1-Empresas": {
+      "spec": "Decisión 326 · V2B-Empresas",
+      "ruta": "Grupo Delta / Empresas",
+      "control": "Empresa y estado. El CUIT queda en una columna en escritorio y en el detalle móvil. Desde Delta S.A. se puede pasar a Miembros o a Roles. Delta Centro muestra la reactivación.",
+      "limite": "Puede consultar miembros de Delta S.A. sin editar empresas ni administrar roles. Datos ficticios.",
+      "revisiones": {
+        "LC1-Empresas": "aad49ff6998ceedc5bfcf3a916329c2fc446e84ffda0ff21fa9917ba3b41d581",
+        "M-LC1-Empresas": "3ab551d432724a37f26fab131bdbf9235a50ce7b79cf7ffcea5ef1f2c330676a"
+      }
+    },
+    "LC1-Miembros": {
+      "spec": "Decisión 326 · V2B-Miembros",
+      "ruta": "Delta S.A. / Miembros",
+      "control": "Vínculo en Delta S.A.. El rol se ve en la ficha móvil. La última administradora queda identificada. La baja afecta a la empresa. La invitación de Sofía permite reenvío o revocación.",
+      "limite": "Administra solo los vínculos de esta empresa. Sin acceso a la ficha de Usuarios de Organización. Datos ficticios.",
+      "revisiones": {
+        "LC1-Miembros": "d6177fab540b5200b0e3ace37ce51709e4329913a750f243427d53f19cbc9652",
+        "M-LC1-Miembros": "27db4963f90080e703dc8ffff21f262524c7c4c673ec319817a8b684a77546e8"
+      }
+    },
+    "LC1-RolesEmpresa": {
+      "spec": "Decisión 326 · V2B-Roles",
+      "ruta": "Delta S.A. / Roles de empresa",
+      "control": "Solo roles propios. La empresa se identifica antes de la lista. No se mezclan los roles globales ni se simulan filas para llenar espacio. El acceso de edición conserva el alcance de Delta S.A.",
+      "limite": "Puede consultar el rol, sin edición ni alta. Datos ficticios.",
+      "revisiones": {
+        "LC1-RolesEmpresa": "d3df623150a914373a6f83d46ecd1d6c1aeae871436dc2ff9db8b28b2b4b9119",
+        "M-LC1-RolesEmpresa": "5bdbd8464ff7935e546df31410f4ddfede2fcf63f176a892d7b8d1616b954950"
+      }
+    },
+    "LC1-Organizaciones": {
+      "spec": "Decisión 326 · V2B-Organizaciones",
+      "ruta": "Plataforma / Organizaciones",
+      "control": "Organización y situación. Gamma y Epsilon esperan decisión. Grupo Delta permite suspensión. En Beta están la reactivación y el cierre. Sigma muestra el reintento del alta. La ficha de Plataforma no abre una sesión en la organización.",
+      "limite": "Solo puede abrir la ficha de Plataforma. Las decisiones sobre el estado requieren permiso de gestión. Datos ficticios.",
+      "revisiones": {
+        "LC1-Organizaciones": "175eee0b92bdf667030489e957ace04b23ac881b3083e429916caf07f8f635ef",
+        "M-LC1-Organizaciones": "432dbde186af439a33109f3c0c0eea1d22ce690f82d974146c7594c02b64f72a"
+      }
+    }
+  }
+}
