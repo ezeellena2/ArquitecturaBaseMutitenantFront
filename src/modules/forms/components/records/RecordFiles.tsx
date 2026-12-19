@@ -46,7 +46,7 @@ export function RecordPhotos({ location, files, compact = false }: {
     id: file.id,
     name: file.name,
     size: file.size,
-    takenAtUtc: location.submittedAtUtc,
+    submittedAtUtc: location.submittedAtUtc,
     content: recordFileSource(location, file.id, "content", scope),
     thumbnail: file.hasThumbnail ? recordFileSource(location, file.id, "thumbnail", scope) : undefined,
   }));

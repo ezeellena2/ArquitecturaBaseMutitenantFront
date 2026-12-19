@@ -5,17 +5,18 @@ import { useState } from "react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { ApiError } from "@/shared/api/ApiError";
+import type { FilePreviewSource } from "@/shared/hooks/usePrivateFile";
 import { changeCulture, configureI18n } from "@/shared/i18n";
 import { renderWithProviders } from "@/test/utils/renderWithProviders";
 import { FileDownloadLink } from "./FileDownloadLink";
 import { FileThumbnail } from "./FileThumbnail";
 import { PhotoViewer, type ViewerPhoto } from "./PhotoViewer";
 
-const photo = (id: string): ViewerPhoto => ({
+const image = (id: string) => ({
   id, name: `foto-${id}.jpg`, size: 1024,
-  takenAtUtc: "2026-12-08T12:30:00Z",
   content: { queryKey: ["private", id, "content"], load: async () => new Response(id) },
 });
+const photo = (id: string): ViewerPhoto => ({ ...image(id), takenAtUtc: "2026-12-08T12:30:00Z" });
 
 beforeAll(async () => {
   await configureI18n([
@@ -32,7 +33,7 @@ beforeEach(() => {
 });
 afterEach(() => { focusManager.setFocused(undefined); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
-function Album({ photos }: { photos: ViewerPhoto[] }) {
+function Album({ photos }: { photos: ViewerPhoto<FilePreviewSource>[] }) {
   const [selectedId, select] = useState<string | null>(null);
   return <>
     <button onClick={() => select(photos[0].id)}>{"Abrir fotos"}</button>
@@ -75,6 +76,28 @@ describe("Archivos privados", () => {
     await user.keyboard("{Escape}");
     await waitFor(() => expect(opener).toHaveFocus());
     expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:private-2");
+  });
+
+  it("traduce los dos orígenes en inglés y omite la fecha sin dato o en un borrador", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Album photos={[
+      { ...image("1"), submittedAtUtc: "2026-12-08T12:30:00Z" },
+      { ...image("2"), messageCreatedAtUtc: "2026-12-08T17:15:00Z" },
+      { ...image("3"), submittedAtUtc: null },
+      { ...image("4"), messageCreatedAtUtc: null },
+      { ...photo("5"), content: new File(["foto"], "borrador.jpg") },
+    ]} />, { as: "business-e6-admin-english" });
+    await user.click(screen.getByRole("button", { name: "Abrir fotos" }));
+    const dialog = await screen.findByRole("dialog", { name: "Photos" });
+    expect(within(dialog).getAllByRole("term").map((term) => term.textContent)).toContain("Response date");
+    await user.keyboard("{ArrowRight}");
+    expect(within(dialog).getByText("Message date")).toBeVisible();
+    for (const id of ["3", "4", "5"]) {
+      await user.keyboard("{ArrowRight}");
+      await within(dialog).findByRole("img", { name: `foto-${id}.jpg` });
+      expect(within(dialog).getAllByRole("term").map((term) => term.textContent)).toEqual(["Size"]);
+      expect(dialog.querySelector("time")).toBeNull();
+    }
   });
 
   it.each([

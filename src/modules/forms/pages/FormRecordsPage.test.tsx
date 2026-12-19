@@ -241,7 +241,8 @@ describe("FormRecordsPage (E15 · F3)", () => {
     }
   });
 
-  it("muestra una sola miniatura y la cantidad, oculta los nombres de documentos y cierra el visor ante un 403", async () => {
+  async function checkRecordPhotos(scope: "records" | "own-records") {
+    const api = `/api/organization/forms/${formId}/${scope}`;
     const photoField = "photo-field";
     const docField = "document-field";
     const files: FormRecordFile[] = [
@@ -249,6 +250,8 @@ describe("FormRecordsPage (E15 · F3)", () => {
       { id: "second-photo", fieldId: photoField, name: "local.jpg", kind: "Image", mediaType: "image/jpeg", size: 30, hasThumbnail: true },
     ];
     const page = makeRows(true);
+    const submittedAtUtc = "2026-10-15T01:20:00Z";
+    page.items[0]!.submittedAtUtc = submittedAtUtc;
     Object.assign(page.items[0]!.values, {
       [photoField]: { kind: "files", files },
       [docField]: { kind: "files", files: [
@@ -258,23 +261,26 @@ describe("FormRecordsPage (E15 · F3)", () => {
     const thumbnails: string[] = [];
     const originals: string[] = [];
     server.use(
-      http.get(`/api/organization/forms/${formId}/records/columns`, () => HttpResponse.json({
+      http.post(`${api}/facets`, () => HttpResponse.json({ total: 2, dimensions: [] })),
+      http.get(`${api}/columns`, () => HttpResponse.json({
         ...columnsResponse,
         columns: [...columnsResponse.columns,
           { key: `field:${photoField}`, fieldId: photoField, label: "Fotos de la visita", type: "Photo", retired: false, sortable: true },
           { key: `field:${docField}`, fieldId: docField, label: "Remito firmado", type: "Document", retired: false, sortable: true }],
       })),
-      http.post(`/api/organization/forms/${formId}/records/search`, () => HttpResponse.json(page)),
-      http.get(`/api/organization/forms/${formId}/records/${rec1}/files/:fileId/thumbnail`, ({ params }) => {
+      http.post(`${api}/search`, () => HttpResponse.json(page)),
+      http.get(`${api}/${rec1}/files/:fileId/thumbnail`, ({ params }) => {
         thumbnails.push(String(params.fileId));
         return new HttpResponse(null, { status: 404 });
       }),
-      http.get(`/api/organization/forms/${formId}/records/${rec1}/files/:fileId/content`, ({ params }) => {
+      http.get(`${api}/${rec1}/files/:fileId/content`, ({ params }) => {
         originals.push(String(params.fileId));
+        if (originals.length <= 2) return new HttpResponse("foto");
         return HttpResponse.json({ status: 403, code: "Auth.Forbidden" }, { status: 403 });
       }),
     );
-    const { user } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
+    const member = scope === "own-records" ? formsMember(["formrecords.create"]) : readerAndExporter;
+    const { user, unmount } = mountForms(member, `/org/formularios/${formId}/respuestas`);
     expect(await screen.findByText("2 fotos")).toBeVisible();
     expect(screen.getByText("1 documento")).toBeVisible();
     expect(screen.queryByText("remito-privado.pdf")).not.toBeInTheDocument();
@@ -285,8 +291,22 @@ describe("FormRecordsPage (E15 · F3)", () => {
     expect(originals).toEqual([]);
     await waitFor(() => expect(thumbnails).toEqual(["first-photo"]));
     await user.click(screen.getByRole("button", { name: "Ver las fotos" }));
-    await waitFor(() => expect(originals).toEqual(["first-photo"]));
+    const viewer = within(await screen.findByRole("dialog", { name: "Fotos" }));
+    for (const [index, file] of files.entries()) {
+      if (index > 0) await user.keyboard("{ArrowRight}");
+      expect(await viewer.findByRole("img", { name: file.name })).toBeVisible();
+      expect(viewer.getAllByRole("term").map((term) => term.textContent)).toContain("Fecha de respuesta");
+      expect(viewer.getByText("14/10/2026, 22:20")).toHaveAttribute("datetime", submittedAtUtc);
+    }
+    await user.keyboard("{ArrowLeft}");
+    await waitFor(() => expect(originals).toEqual(["first-photo", "second-photo", "first-photo"]));
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "Fotos" })).not.toBeInTheDocument());
+    unmount();
+  }
+
+  it("mantiene la fecha de respuesta en ambas fotos de Respuestas y Mis respuestas y cierra ante un 403", async () => {
+    await checkRecordPhotos("records");
+    await checkRecordPhotos("own-records");
   });
 
   it("renderiza columnas fijas con N° pinned, «Es cliente» condicional (206), valores «—» / «Sin respuesta» / 0 / false / varias / subcolumnas y columnas retiradas ocultas por defecto", async () => {
