@@ -6,7 +6,7 @@
 
 ## Marco aprobado y cierre de Usuarios
 
-Decisión 328 del 19/12/2026. En Genérico se aprueba el [marco](../../../architecture/tema.md#menú-lateral-y-panel-de-administración). Usá [MN01 a MN08](../V1E-Sistema/pruebas.md#marco-de-navegación) y LC01 a LC09. En escritorio mostrar Administración, Gestión de usuarios y Usuarios. En teléfono abrir desde Más. Comparar nombre, menú y ficha del mismo registro, vuelta de la edición y filtros en ambos tamaños. Repetir la consulta de invitación y de miembro con cada combinación U30. El montaje conjunto de los estados de abajo queda para revisión visual. La aplicación se verifica por separado.
+Decisión 328 del 19/12/2026. En Genérico se aprueba el [marco](../../../architecture/tema.md#menú-lateral-y-panel-de-administración). Usá [MN01 a MN08](../V1E-Sistema/pruebas.md#marco-de-navegación) y LC01 a LC09. En escritorio mostrar Administración, Gestión de usuarios y Usuarios. En teléfono abrir desde Más. Comparar nombre, menú y ficha del mismo registro, vuelta de la edición y filtros en ambos tamaños. Repetir la consulta de invitación y de miembro con cada combinación U30. El montaje conjunto quedó aprobado por la decisión 329. La aplicación se verifica por separado.
 
 ## Usuario, tarea y límites
 
@@ -73,6 +73,39 @@ El paso es la posición en el selector de la pareja contando desde uno. Para el 
 | U27 | V6A-A03 · 6 | Invitación por teléfono: sin confirmar | Entrar sin correo con invitación por teléfono | Solo contacto autorizado del canal y alternativa conforme al módulo disponible | T18 T48 |
 | U28 | V6A-A03 · 7 | Roles: lo que no podés dar | Intentar delegar un rol no otorgable | Rechazo según el servidor, roles anteriores conservados | T35 T50 |
 | U29 | V6A-A03 · 8 | Invitación reenviada | Terminar el reenvío y volver a la lista | Ficha y lista se reconcilian con el dato leído y el foco vuelve al origen | T19 T42 |
+
+## Cierre visual aprobado
+
+Decisión 329 del 19/12/2026. Genérico en escritorio y celular. Los 29 casos de la tabla anterior, las cuatro variantes U30 y los veinte complementos forman 53 situaciones por tamaño. Las referencias de la lista compacta y del marco se aplican juntas. Los ejemplos de la galería anterior sirven de contraste. Las pruebas de la aplicación en Genérico, Nexobyte, Tower Travel y Del Sud quedan pendientes.
+
+**U15 y M18.** Hoy `UserDetailPage` guarda al seleccionar la quita de empresa. El diseño aprobado requiere una confirmación previa con persona y empresa. Cancelar o cerrar restaura el foco sin escribir. Confirmar una sola vez tras comprobar el vínculo, la versión y los permisos. Conservar la pertenencia a la organización, las demás empresas y las asignaciones inactivas. Mostrar el resultado por encima de las acciones sin taparlas. Si el servidor rechaza, mantener el acceso vigente y permitir revisar. La quita de la organización sigue U14.
+
+| Caso | Situación aprobada | Control del diseño |
+| --- | --- | --- |
+| U30A | Solo lectura | El nombre abre la consulta. La cuenta del ejemplo no puede filtrar por empresa, invitar ni gestionar. |
+| U30B | Solo invitaciones | Sofía permite reenvío y revocación. Tomás conserva únicamente la consulta. |
+| U30C | Solo gestión | Se pueden asignar roles y empresas. Reenviar y revocar requieren permiso de invitación. |
+| U30D | Gestión e invitaciones | Sofía reúne las operaciones autorizadas. El permiso de gestión de miembros se evalúa aparte. |
+| M1 | Menú del miembro activo | Tomás reúne consulta, acceso, roles, empresas, baja y quita. Las acciones delicadas quedan al final. |
+| M2 | Detalle rápido | Nombre y avatar abren una misma ficha. En celular se presenta desde abajo. |
+| M3 | Más de una empresa | La fila compacta resume la cantidad y la ficha enumera las dos empresas de Paula. |
+| M4 | Borrado pendiente | Diego admite consulta y quita según la autorización. Se retiran las operaciones de edición. |
+| M5 | Miembro de baja | Reactivar reemplaza a Dar de baja. Quitar conserva una decisión independiente. |
+| M6 | Filtros y orden | Combiná estado, empresa y orden. Sin empresa se distingue de Todas las empresas. |
+| M7 | Lateral contraído | La opción Usuarios permanece seleccionada. En celular se ve la entrada desde Más. |
+| M8 | Submenú cerrado | Volvé a abrir Administración. La consulta de Tomás sigue presente. |
+| M9 | Cambios sin guardar | Seguir editando mantiene el borrador. Descartar devuelve a la lista. |
+| M10 | Conflicto de versión | El cambio de otra persona obliga a revisar la ficha vigente. La quita no se repite. |
+| M11 | Revocar invitación | La confirmación explica la pérdida de validez del enlace y el destinatario. |
+| M12 | Permiso retirado | Se cierra la consulta privada y se retiran las acciones del área. |
+| M13 | Error de consulta | La recuperación es manual y conserva los filtros de la consulta original. |
+| M14 | Invitación sin identificador | La ficha conserva los datos de lectura. Se omiten reenvío y revocación sin un identificador utilizable. |
+| M15 | Regreso a Usuarios | Se recuperan la empresa, la búsqueda, el orden y el foco después de la ficha. |
+| M16 | Propuesta del Asistente | La persona revisa el origen, el alcance y los cambios antes de continuar a la edición autorizada. |
+| M17 | Selector de roles | Buscá por nombre. Se pueden elegir varios roles. Los que exceden el alcance quedan deshabilitados. |
+| M18 | Después de quitar una empresa | Propuesta para U15. Paula conserva Grupo Delta y Delta Sur. El resultado aparece por encima de las acciones. |
+| M19 | Acciones de WhatsApp | Cargar teléfonos requiere el módulo y permiso de invitación. En celular el menú de la sección es independiente del de cada fila. |
+| M20 | Pestaña de Formularios | La ficha ofrece Datos al contar con Formularios y permiso de gestión. Las acciones del módulo permanecen en su pestaña. |
 
 ## Comprobaciones del piloto
 

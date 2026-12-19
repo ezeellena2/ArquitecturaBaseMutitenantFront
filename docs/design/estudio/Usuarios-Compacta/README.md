@@ -4,6 +4,8 @@
 
 En el Estudio abrí [escritorio](http://127.0.0.1:4179/?tablero=Usuarios-Compacta&marca=generico) o [celular](http://127.0.0.1:4179/?tablero=M-Usuarios-Compacta&marca=generico). En **Probar** tocá el nombre, cerrá y probá ⋮. En **Estados** cambiá de permiso. [Recorrido de escritorio](../../recorridos/usuarios-compacta-escritorio.json) y [recorrido de celular](../../recorridos/usuarios-compacta-telefono.json). Los tres perfiles son ejemplos con datos ficticios. Menú y lectura se pueden probar. La búsqueda y las operaciones de gestión son ilustrativas.
 
+**Decisión 329 del 19/12/2026.** El [cierre visual de Usuarios](../V7A/piloto.md#cierre-visual-aprobado) integra esta lista con el marco de Administración, la ficha y las confirmaciones en Genérico. La pareja conserva su aprobación previa en las cuatro marcas. U15 y M18 separan la decisión de quitar de una empresa y el resultado. La implementación queda pendiente.
+
 ## Composición
 
 Nombre e iniciales abren la consulta. La fila muestra el estado activo mediante un punto junto al nombre. Excepciones escritas. En escritorio se conserva la empresa. El correo, los roles y las relaciones se leen en el detalle. La cuenta con varias empresas muestra la lista completa en la consulta de ejemplo. La fecha expresa antigüedad o vigencia según el caso.

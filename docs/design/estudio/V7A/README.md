@@ -43,6 +43,8 @@ La asignación es única por pareja y sirve para coordinar cambios. Una familia 
 | V7H | 1 | A21 con trece ejemplos de listas y control transversal de todo lo adoptado |
 | K, N, Soporte, KAN-477 y P5 | 108 | 14 de K contando Reactivar, 61 de N, 18 de Soporte, 12 de bases externas y 3 de salida MCP |
 
+**Cierre visual V7B · 19/12/2026.** Se aprobaron [53 situaciones por dispositivo en Genérico](piloto.md#cierre-visual-aprobado). El recorrido de V7C reutiliza marco y densidad sin extender la aprobación de una acción a otra familia. La adopción de producto conserva las condiciones de salida del piloto.
+
 ## Qué queda por demostrar
 
 La lectura del inventario confirma 73 pruebas homónimas entre los 118 archivos. El resto exige buscar cobertura de grupo o de ruta antes de decidir un test nuevo. Se señalaron 24 piezas para estudiar en el piloto. El alcance de edición real se decide por necesidad comprobada en la tarea. Que una prueba actual pase no acredita la variante futura.
