@@ -108,8 +108,14 @@ export async function waitCodeMessage(page, text) {
 
 export async function signOutMobile(page) {
   const more = page.getByRole("navigation", { name: "Secciones" }).getByRole("link", { name: "Más", exact: true });
+  const backToMore = page.getByRole("link", { name: "Volver a Más", exact: true });
+  const backToCatalogs = page.getByRole("link", { name: "Volver a Catálogos", exact: true });
+  await more.or(backToMore).or(backToCatalogs).first().waitFor();
   if (await more.isVisible()) await more.click();
-  else await page.getByRole("link", { name: "Volver a Más", exact: true }).click();
+  else if (await backToCatalogs.isVisible()) {
+    await backToCatalogs.click();
+    await more.click();
+  } else await backToMore.click();
   await page.getByRole("button", { name: "Salir", exact: true }).click();
 }
 
