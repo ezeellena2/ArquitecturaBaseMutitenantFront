@@ -252,6 +252,9 @@ describe("FormMessageCard en MessageThread (E14 · F8)", () => {
     await user.click(within(sheet).getByRole("button", { name: "Ver la foto 1 de 5" }));
     const viewer = await screen.findByRole("dialog", { name: "Fotos de la visita" });
     expect(sheet).not.toBeInTheDocument();
+    expect(within(viewer).getAllByRole("term").map((term) => term.textContent)).toContain("Fecha del mensaje");
+    expect(within(viewer).getByText("27/09/2026, 10:31")).toHaveAttribute("datetime", "2026-09-27T13:31:00Z");
+    expect(within(viewer).queryByText("Fecha de respuesta")).not.toBeInTheDocument();
     await user.click(within(viewer).getByRole("button", { name: "Cerrar" }));
     const restored = await screen.findByRole("dialog", { name: "Visita a cliente" });
     await waitFor(() => expect(within(restored).getByRole("button", { name: "Ver la foto 1 de 5" })).toHaveFocus());

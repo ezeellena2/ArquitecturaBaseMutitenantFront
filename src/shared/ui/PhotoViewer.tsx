@@ -14,14 +14,18 @@ import { IconButton } from "./IconButton";
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from "./icons";
 import { Spinner } from "./Spinner";
 
-export interface ViewerPhoto<TSource extends FilePreviewSource = PrivateFileSource> {
+type PhotoDate =
+  | { readonly submittedAtUtc: string | null }
+  | { readonly messageCreatedAtUtc: string | null }
+  | { readonly takenAtUtc: string | null };
+
+export type ViewerPhoto<TSource extends FilePreviewSource = PrivateFileSource> = PhotoDate & {
   readonly id: string;
   readonly name: string;
   readonly size: number | null;
-  readonly takenAtUtc: string | null;
   readonly content: TSource;
   readonly thumbnail?: TSource;
-}
+};
 
 interface PhotoViewerProps {
   readonly photos: readonly ViewerPhoto<FilePreviewSource>[];
@@ -70,6 +74,12 @@ export function PhotoViewer({ photos, selectedId, onSelect, onClose, returnFocus
     if (isOriginalUnavailable(error)) onClose();
   }, [onClose]);
   if (!photo) return null;
+
+  const date = "submittedAtUtc" in photo
+    ? { label: t("files.responseDate"), value: photo.submittedAtUtc }
+    : "messageCreatedAtUtc" in photo
+      ? { label: t("files.messageDate"), value: photo.messageCreatedAtUtc }
+      : { label: t("files.date"), value: photo.takenAtUtc };
 
   const step = (offset: number) => {
     const next = photos[index + offset];
@@ -130,8 +140,12 @@ export function PhotoViewer({ photos, selectedId, onSelect, onClose, returnFocus
             <p className="font-semibold">{photo.name}</p>
             <dl className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-sm max-md:opacity-85 md:text-[var(--t2)]">
               <div className="inline-flex gap-1"><dt>{t("files.size")}</dt><dd><FileSizeText value={photo.size} /></dd></div>
-              {"load" in photo.content &&
-                <div className="inline-flex gap-1"><dt>{t("files.date")}</dt><dd><DateText value={photo.takenAtUtc} kind="dateTime" /></dd></div>}
+              {"load" in photo.content && date.value && (
+                <div className="inline-flex flex-wrap gap-x-1">
+                  <dt>{date.label}</dt>
+                  <dd><DateText value={date.value} kind="dateTime" /></dd>
+                </div>
+              )}
             </dl>
           </div>
           {"load" in photo.content && <FileDownloadLink key={photo.id} source={photo.content} fileName={photo.name}

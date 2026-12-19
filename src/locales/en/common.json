@@ -107,7 +107,9 @@
     "download": "Download",
     "downloadNamed": "Download {{name}}",
     "size": "Size",
-    "date": "Date"
+    "date": "Date",
+    "responseDate": "Response date",
+    "messageDate": "Message date"
   },
   "fields": {
     "month": "Month",

@@ -34,7 +34,7 @@ export function FormResponseFiles({ files, formId, recordId, createdAtUtc, showP
     id: file.id,
     name: file.name,
     size: file.size,
-    takenAtUtc: createdAtUtc,
+    messageCreatedAtUtc: createdAtUtc,
     content: sourceOf(file.id, "content"),
     thumbnail: file.hasThumbnail ? sourceOf(file.id, "thumbnail") : undefined,
   }));
