@@ -398,4 +398,120 @@ La [decisión de V7F](#cierre-visual-de-v7f) cubre 146 parejas.
 - F090–F124. Separar las conversaciones personales de las entradas pendientes de Organización. F114–F116 conservan la resolución humana prevista por la decisión 323. La reactivación pertenece a Módulos y suscripciones.
 - F125–F146. F141 requiere asistencia vigente y preserva los comentarios privados. En F143–F144 distinguir rol de Organización y permisos individuales de Plataforma. P5 y MCP saliente conservan su alcance pendiente. F145–F146 no adelantan cambios de proveedor ni de modelos de P2.
 
-V7G sigue en revisión visual con 97 parejas de Formularios. La implementación y las verificaciones de producto quedan pendientes.
+La [decisión de V7G](#cierre-visual-de-v7g) cubre las 97 parejas de Formularios.
+
+## Cierre visual de V7G
+
+**Decisión 334 · 19/12/2026.** Se aprueban las 97 parejas de Formularios en Genérico, escritorio y celular. Componer el marco 328 con cada pareja enlazada. M identifica el teléfono. Si hay dos fuentes, la segunda rige en la lista compacta y la primera mantiene los estados complementarios. Quedan pendientes la implementación, la verificación en producto y el contraste de la composición en las otras tres marcas.
+
+**Recorrido G001–G097.** Por tamaño hay 1.626 situaciones de V4A–E y V4F, 19 listas compactas, 18 variantes sin acciones, 18 menús y 19 consultas. En G069 se agregan menú y detalle de una misma respuesta. Son 1.702 situaciones por dispositivo. G086 abre el aviso directamente.
+
+| Caso | Acceso | Fuentes | Situaciones por tamaño |
+| --- | --- | --- | ---: |
+| G001 · A01 · Formularios | Organización | [V4A-Formularios](../V4A-Formularios/V4A-Formularios.dc.html) · [M](../V4A-Formularios/M-V4A-Formularios.dc.html) · [LC4-V4A-Formularios](../Formularios-Compactos/LC4-V4A-Formularios.dc.html) · [M](../Formularios-Compactos/M-LC4-V4A-Formularios.dc.html) | 20 |
+| G002 · A02 · Menú de carpetas | Organización | [V4A-Menu](../V4A-Formularios/V4A-Menu.dc.html) · [M](../V4A-Formularios/M-V4A-Menu.dc.html) | 11 |
+| G003 · A03 · Nueva carpeta | Organización | [V4A-Crear](../V4A-Formularios/V4A-Crear.dc.html) · [M](../V4A-Formularios/M-V4A-Crear.dc.html) | 13 |
+| G004 · A04 · Carpetas | Organización | [V4A-Asignar](../V4A-Formularios/V4A-Asignar.dc.html) · [M](../V4A-Formularios/M-V4A-Asignar.dc.html) | 13 |
+| G005 · A05 · Administrar carpetas | Organización | [V4A-Mover](../V4A-Formularios/V4A-Mover.dc.html) · [M](../V4A-Formularios/M-V4A-Mover.dc.html) | 15 |
+| G006 · A06 · Abrir desde Ventas | Organización | [V4A-Entrada](../V4A-Formularios/V4A-Entrada.dc.html) · [M](../V4A-Formularios/M-V4A-Entrada.dc.html) | 12 |
+| G007 · A07 · Carpetas de la organización | Organización | [V4A-Recuperar](../V4A-Formularios/V4A-Recuperar.dc.html) · [M](../V4A-Formularios/M-V4A-Recuperar.dc.html) · [LC4-V4A-Recuperar](../Formularios-Compactos/LC4-V4A-Recuperar.dc.html) · [M](../Formularios-Compactos/M-LC4-V4A-Recuperar.dc.html) | 21 |
+| G008 · A08 · Catálogos | Organización | [V4A-Catalogos](../V4A-Formularios/V4A-Catalogos.dc.html) · [M](../V4A-Formularios/M-V4A-Catalogos.dc.html) · [LC4-V4A-Catalogos](../Formularios-Compactos/LC4-V4A-Catalogos.dc.html) · [M](../Formularios-Compactos/M-LC4-V4A-Catalogos.dc.html) | 19 |
+| G009 · A09 · Proveedores | Organización | [V4A-Manual](../V4A-Formularios/V4A-Manual.dc.html) · [M](../V4A-Formularios/M-V4A-Manual.dc.html) | 14 |
+| G010 · A10 · Origen de opciones | Organización | [V4A-Origen](../V4A-Formularios/V4A-Origen.dc.html) · [M](../V4A-Formularios/M-V4A-Origen.dc.html) | 13 |
+| G011 · A11 · Campos de Proveedores | Organización | [V4A-Campos](../V4A-Formularios/V4A-Campos.dc.html) · [M](../V4A-Formularios/M-V4A-Campos.dc.html) | 13 |
+| G012 · A12 · Opciones de Proveedores | Organización | [V4A-Opciones](../V4A-Formularios/V4A-Opciones.dc.html) · [M](../V4A-Formularios/M-V4A-Opciones.dc.html) | 14 |
+| G013 · A13 · Importar opciones | Organización | [V4A-Importar](../V4A-Formularios/V4A-Importar.dc.html) · [M](../V4A-Formularios/M-V4A-Importar.dc.html) | 18 |
+| G014 · A14 · Ordenar opciones | Organización | [V4A-Ordenar](../V4A-Formularios/V4A-Ordenar.dc.html) · [M](../V4A-Formularios/M-V4A-Ordenar.dc.html) | 11 |
+| G015 · A15 · Sugerencias de catálogo | Organización | [V4A-Asistente](../V4A-Formularios/V4A-Asistente.dc.html) · [M](../V4A-Formularios/M-V4A-Asistente.dc.html) | 15 |
+| G016 · A16 · Eliminar catálogo | Organización | [V4A-Eliminar](../V4A-Formularios/V4A-Eliminar.dc.html) · [M](../V4A-Formularios/M-V4A-Eliminar.dc.html) | 15 |
+| G017 · A17 · Biblioteca de formularios | Organización | [V4A-Biblioteca](../V4A-Formularios/V4A-Biblioteca.dc.html) · [M](../V4A-Formularios/M-V4A-Biblioteca.dc.html) · [LC4-V4A-Biblioteca](../Formularios-Compactos/LC4-V4A-Biblioteca.dc.html) · [M](../Formularios-Compactos/M-LC4-V4A-Biblioteca.dc.html) | 16 |
+| G018 · A18 · Visita a cliente | Organización | [V4A-Plantilla](../V4A-Formularios/V4A-Plantilla.dc.html) · [M](../V4A-Formularios/M-V4A-Plantilla.dc.html) | 12 |
+| G019 · A19 · Crear borrador | Organización | [V4A-Borrador](../V4A-Formularios/V4A-Borrador.dc.html) · [M](../V4A-Formularios/M-V4A-Borrador.dc.html) | 16 |
+| G020 · A20 · Formularios que faltan | Organización | [V4A-Faltan](../V4A-Formularios/V4A-Faltan.dc.html) · [M](../V4A-Formularios/M-V4A-Faltan.dc.html) · [LC4-V4A-Faltan](../Formularios-Compactos/LC4-V4A-Faltan.dc.html) · [M](../Formularios-Compactos/M-LC4-V4A-Faltan.dc.html) | 17 |
+| G021 · A21 · Datos de las personas | Organización | [V4A-Datos](../V4A-Formularios/V4A-Datos.dc.html) · [M](../V4A-Formularios/M-V4A-Datos.dc.html) · [LC4-V4A-Datos](../Formularios-Compactos/LC4-V4A-Datos.dc.html) · [M](../Formularios-Compactos/M-LC4-V4A-Datos.dc.html) | 17 |
+| G022 · A22 · Tomás Acosta | Organización | [V4A-Usuario](../V4A-Formularios/V4A-Usuario.dc.html) · [M](../V4A-Formularios/M-V4A-Usuario.dc.html) | 13 |
+| G023 · A23 · Configuración de Formularios | Organización | [V4A-Configuracion](../V4A-Formularios/V4A-Configuracion.dc.html) · [M](../V4A-Formularios/M-V4A-Configuracion.dc.html) | 14 |
+| G024 · B01 · Visita a cliente | Organización | [V4B-Editor](../V4B-Editor/V4B-Editor.dc.html) · [M](../V4B-Editor/M-V4B-Editor.dc.html) | 20 |
+| G025 · B02 · Vista oficial | Organización | [V4B-Oficial](../V4B-Editor/V4B-Oficial.dc.html) · [M](../V4B-Editor/M-V4B-Oficial.dc.html) | 13 |
+| G026 · B03 · Copiar formulario | Organización | [V4B-Copiar](../V4B-Editor/V4B-Copiar.dc.html) · [M](../V4B-Editor/M-V4B-Copiar.dc.html) | 14 |
+| G027 · B04 · Mostrar si | Organización | [V4B-Condiciones](../V4B-Editor/V4B-Condiciones.dc.html) · [M](../V4B-Editor/M-V4B-Condiciones.dc.html) | 13 |
+| G028 · B05 · Cálculo del total | Organización | [V4B-Calculo](../V4B-Editor/V4B-Calculo.dc.html) · [M](../V4B-Editor/M-V4B-Calculo.dc.html) | 15 |
+| G029 · B06 · Bloque de productos | Organización | [V4B-Bloque](../V4B-Editor/V4B-Bloque.dc.html) · [M](../V4B-Editor/M-V4B-Bloque.dc.html) | 15 |
+| G030 · B07 · Listas dependientes | Organización | [V4B-Listas](../V4B-Editor/V4B-Listas.dc.html) · [M](../V4B-Editor/M-V4B-Listas.dc.html) | 14 |
+| G031 · B08 · Ubicación de la visita | Organización | [V4B-Ubicacion](../V4B-Editor/V4B-Ubicacion.dc.html) · [M](../V4B-Editor/M-V4B-Ubicacion.dc.html) | 15 |
+| G032 · B09 · Oferta y sugerencias | Organización | [V4B-Oferta](../V4B-Editor/V4B-Oferta.dc.html) · [M](../V4B-Editor/M-V4B-Oferta.dc.html) | 17 |
+| G033 · B10 · Lectura de documentos | Organización | [V4B-Lectura](../V4B-Editor/V4B-Lectura.dc.html) · [M](../V4B-Editor/M-V4B-Lectura.dc.html) | 17 |
+| G034 · B11 · Armar con IA | Organización | [V4B-Propuesta](../V4B-Editor/V4B-Propuesta.dc.html) · [M](../V4B-Editor/M-V4B-Propuesta.dc.html) | 17 |
+| G035 · B12 · Solicitud desde WhatsApp | Organización / WhatsApp externo | [V4B-WhatsApp](../V4B-Editor/V4B-WhatsApp.dc.html) · [M](../V4B-Editor/M-V4B-WhatsApp.dc.html) | 15 |
+| G036 · B13 · Reglas de Visita a cliente | Organización | [V4B-Reglas](../V4B-Editor/V4B-Reglas.dc.html) · [M](../V4B-Editor/M-V4B-Reglas.dc.html) · [LC4-V4B-Reglas](../Formularios-Compactos/LC4-V4B-Reglas.dc.html) · [M](../Formularios-Compactos/M-LC4-V4B-Reglas.dc.html) | 22 |
+| G037 · B14 · Condiciones del bloque | Organización | [V4B-Item](../V4B-Editor/V4B-Item.dc.html) · [M](../V4B-Editor/M-V4B-Item.dc.html) | 14 |
+| G038 · B15 · Reglas de la plantilla | Organización | [V4B-Plantilla](../V4B-Editor/V4B-Plantilla.dc.html) · [M](../V4B-Editor/M-V4B-Plantilla.dc.html) | 14 |
+| G039 · B16 · Reglas desde texto | Organización | [V4B-Texto](../V4B-Editor/V4B-Texto.dc.html) · [M](../V4B-Editor/M-V4B-Texto.dc.html) | 17 |
+| G040 · B17 · Publicar versión 5 | Organización | [V4B-Publicar](../V4B-Editor/V4B-Publicar.dc.html) · [M](../V4B-Editor/M-V4B-Publicar.dc.html) | 29 |
+| G041 · B18 · Modalidad de la versión | Organización | [V4B-Modalidad](../V4B-Editor/V4B-Modalidad.dc.html) · [M](../V4B-Editor/M-V4B-Modalidad.dc.html) | 15 |
+| G042 · B19 · Dar de baja | Organización | [V4B-Baja](../V4B-Editor/V4B-Baja.dc.html) · [M](../V4B-Editor/M-V4B-Baja.dc.html) | 17 |
+| G043 · B20 · Relevamiento de obra | Organización | [V4B-Historico](../V4B-Editor/V4B-Historico.dc.html) · [M](../V4B-Editor/M-V4B-Historico.dc.html) | 15 |
+| G044 · B21 · Reactivar o eliminar | Organización | [V4B-Reactivar](../V4B-Editor/V4B-Reactivar.dc.html) · [M](../V4B-Editor/M-V4B-Reactivar.dc.html) | 20 |
+| G045 · C01 · Pedido de materiales | Organización | [V4C-Carga](../V4C-Carga/V4C-Carga.dc.html) · [M](../V4C-Carga/M-V4C-Carga.dc.html) | 18 |
+| G046 · C02 · Elegir proveedor | Organización | [V4C-Opciones](../V4C-Carga/V4C-Opciones.dc.html) · [M](../V4C-Carga/M-V4C-Opciones.dc.html) · [LC4-V4C-Opciones](../Formularios-Compactos/LC4-V4C-Opciones.dc.html) · [M](../Formularios-Compactos/M-LC4-V4C-Opciones.dc.html) | 18 |
+| G047 · C03 · Fotos y documentos | Organización | [V4C-Archivos](../V4C-Carga/V4C-Archivos.dc.html) · [M](../V4C-Carga/M-V4C-Archivos.dc.html) · [LC4-V4C-Archivos](../Formularios-Compactos/LC4-V4C-Archivos.dc.html) · [M](../Formularios-Compactos/M-LC4-V4C-Archivos.dc.html) | 21 |
+| G048 · C04 · Entrega del pedido | Organización | [V4C-Entrega](../V4C-Carga/V4C-Entrega.dc.html) · [M](../V4C-Carga/M-V4C-Entrega.dc.html) | 16 |
+| G049 · C05 · Enviar formulario | Organización | [V4C-Internos](../V4C-Carga/V4C-Internos.dc.html) · [M](../V4C-Carga/M-V4C-Internos.dc.html) | 16 |
+| G050 · C06 · Confirmar entrega | Organización | [V4C-Clientes](../V4C-Carga/V4C-Clientes.dc.html) · [M](../V4C-Carga/M-V4C-Clientes.dc.html) | 15 |
+| G051 · C07 · Pedido de materiales | Participante autorizado | [V4C-Participante](../V4C-Carga/V4C-Participante.dc.html) · [M](../V4C-Carga/M-V4C-Participante.dc.html) | 24 |
+| G052 · C08 · Carga en conversación | Organización | [V4C-Seguimiento](../V4C-Carga/V4C-Seguimiento.dc.html) · [M](../V4C-Carga/M-V4C-Seguimiento.dc.html) | 18 |
+| G053 · C09 · Mensajes por carga | Organización | [V4C-TopeCarga](../V4C-Carga/V4C-TopeCarga.dc.html) · [M](../V4C-Carga/M-V4C-TopeCarga.dc.html) | 14 |
+| G054 · C10 · La Clementina | Personal | [V4C-Mensajes](../V4C-Carga/V4C-Mensajes.dc.html) · [M](../V4C-Carga/M-V4C-Mensajes.dc.html) | 14 |
+| G055 · C11 · Chat de WhatsApp | Personal | [V4C-Cuenta](../V4C-Carga/V4C-Cuenta.dc.html) · [M](../V4C-Carga/M-V4C-Cuenta.dc.html) | 14 |
+| G056 · C12 · Cobro a cliente | Organización / WhatsApp externo | [V4C-Prellenado](../V4C-Carga/V4C-Prellenado.dc.html) · [M](../V4C-Carga/M-V4C-Prellenado.dc.html) | 16 |
+| G057 · C13 · Atención en Internos | Organización | [V4C-Atencion](../V4C-Carga/V4C-Atencion.dc.html) · [M](../V4C-Carga/M-V4C-Atencion.dc.html) | 16 |
+| G058 · C14 · Visita a cliente | Organización | [V4C-Sugerencia](../V4C-Carga/V4C-Sugerencia.dc.html) · [M](../V4C-Carga/M-V4C-Sugerencia.dc.html) | 15 |
+| G059 · C15 · Nota de voz | Organización | [V4C-Audio](../V4C-Carga/V4C-Audio.dc.html) · [M](../V4C-Carga/M-V4C-Audio.dc.html) | 15 |
+| G060 · C16 · Asistentes | Organización | [V4C-Asistentes](../V4C-Carga/V4C-Asistentes.dc.html) · [M](../V4C-Carga/M-V4C-Asistentes.dc.html) · [LC4-V4C-Asistentes](../Formularios-Compactos/LC4-V4C-Asistentes.dc.html) · [M](../Formularios-Compactos/M-LC4-V4C-Asistentes.dc.html) | 21 |
+| G061 · C17 · Casos de atención | Organización | [V4C-Casos](../V4C-Carga/V4C-Casos.dc.html) · [M](../V4C-Carga/M-V4C-Casos.dc.html) · [LC4-V4C-Casos](../Formularios-Compactos/LC4-V4C-Casos.dc.html) · [M](../Formularios-Compactos/M-LC4-V4C-Casos.dc.html) | 25 |
+| G062 · C18 · Probar conversación | Organización | [V4C-Ensayo](../V4C-Carga/V4C-Ensayo.dc.html) · [M](../V4C-Carga/M-V4C-Ensayo.dc.html) | 18 |
+| G063 · C19 · Límites y conocimiento | Organización | [V4C-Conocimiento](../V4C-Carga/V4C-Conocimiento.dc.html) · [M](../V4C-Carga/M-V4C-Conocimiento.dc.html) | 18 |
+| G064 · C20 · Modo de atención | Organización | [V4C-Modo](../V4C-Carga/V4C-Modo.dc.html) · [M](../V4C-Carga/M-V4C-Modo.dc.html) | 17 |
+| G065 · C21 · Preguntas sin respuesta | Organización | [V4C-Preguntas](../V4C-Carga/V4C-Preguntas.dc.html) · [M](../V4C-Carga/M-V4C-Preguntas.dc.html) · [LC4-V4C-Preguntas](../Formularios-Compactos/LC4-V4C-Preguntas.dc.html) · [M](../Formularios-Compactos/M-LC4-V4C-Preguntas.dc.html) | 21 |
+| G066 · C22 · Atención en Clientes | Organización | [V4C-Autor](../V4C-Carga/V4C-Autor.dc.html) · [M](../V4C-Carga/M-V4C-Autor.dc.html) | 17 |
+| G067 · C23 · Equipo de Ventas | Organización | [V4C-Equipo](../V4C-Carga/V4C-Equipo.dc.html) · [M](../V4C-Carga/M-V4C-Equipo.dc.html) | 16 |
+| G068 · C24 · Documento recibido | Organización | [V4C-Documento](../V4C-Carga/V4C-Documento.dc.html) · [M](../V4C-Carga/M-V4C-Documento.dc.html) | 18 |
+| G069 · D01 · Pedido de materiales | Organización | [V4D-Resultados](../V4D-Resultados/V4D-Resultados.dc.html) · [M](../V4D-Resultados/M-V4D-Resultados.dc.html) | 20 |
+| G070 · D02 · Filtrar respuestas | Organización | [V4D-Filtros](../V4D-Resultados/V4D-Filtros.dc.html) · [M](../V4D-Resultados/M-V4D-Filtros.dc.html) | 18 |
+| G071 · D03 · Respuesta del pedido | Organización | [V4D-Detalle](../V4D-Resultados/V4D-Detalle.dc.html) · [M](../V4D-Resultados/M-V4D-Detalle.dc.html) | 19 |
+| G072 · D04 · Respuesta completa | Organización | [V4D-Completa](../V4D-Resultados/V4D-Completa.dc.html) · [M](../V4D-Resultados/M-V4D-Completa.dc.html) | 16 |
+| G073 · D05 · Cómo empezó el pedido | Organización | [V4D-Cadena](../V4D-Resultados/V4D-Cadena.dc.html) · [M](../V4D-Resultados/M-V4D-Cadena.dc.html) | 16 |
+| G074 · D06 · Mis respuestas | Organización | [V4D-Propias](../V4D-Resultados/V4D-Propias.dc.html) · [M](../V4D-Resultados/M-V4D-Propias.dc.html) · [LC4-V4D-Propias](../Formularios-Compactos/LC4-V4D-Propias.dc.html) · [M](../Formularios-Compactos/M-LC4-V4D-Propias.dc.html) | 21 |
+| G075 · D07 · Por aprobar | Organización | [V4D-Aprobacion](../V4D-Resultados/V4D-Aprobacion.dc.html) · [M](../V4D-Resultados/M-V4D-Aprobacion.dc.html) | 19 |
+| G076 · D08 · Corregir respuesta | Organización | [V4D-Corregir](../V4D-Resultados/V4D-Corregir.dc.html) · [M](../V4D-Resultados/M-V4D-Corregir.dc.html) | 18 |
+| G077 · D09 · Anular respuesta | Organización | [V4D-Anular](../V4D-Resultados/V4D-Anular.dc.html) · [M](../V4D-Resultados/M-V4D-Anular.dc.html) | 16 |
+| G078 · D10 · Exportar a Excel | Organización | [V4D-Exportar](../V4D-Resultados/V4D-Exportar.dc.html) · [M](../V4D-Resultados/M-V4D-Exportar.dc.html) | 21 |
+| G079 · D11 · Resultados del pedido | Organización | [V4D-Tablero](../V4D-Resultados/V4D-Tablero.dc.html) · [M](../V4D-Resultados/M-V4D-Tablero.dc.html) | 18 |
+| G080 · D12 · Diseño del comprobante | Organización | [V4D-Comprobante](../V4D-Resultados/V4D-Comprobante.dc.html) · [M](../V4D-Resultados/M-V4D-Comprobante.dc.html) | 20 |
+| G081 · D13 · Documentos recibidos | Organización | [V4D-Documentos](../V4D-Resultados/V4D-Documentos.dc.html) · [M](../V4D-Resultados/M-V4D-Documentos.dc.html) · [LC4-V4D-Documentos](../Formularios-Compactos/LC4-V4D-Documentos.dc.html) · [M](../Formularios-Compactos/M-LC4-V4D-Documentos.dc.html) | 25 |
+| G082 · D14 · Respuesta en el chat | Organización | [V4D-Hilo](../V4D-Resultados/V4D-Hilo.dc.html) · [M](../V4D-Resultados/M-V4D-Hilo.dc.html) | 17 |
+| G083 · D15 · Fotos del remito | Organización | [V4D-Fotos](../V4D-Resultados/V4D-Fotos.dc.html) · [M](../V4D-Resultados/M-V4D-Fotos.dc.html) | 19 |
+| G084 · D16 · Archivos de Internos | Organización | [V4D-Adjuntos](../V4D-Resultados/V4D-Adjuntos.dc.html) · [M](../V4D-Resultados/M-V4D-Adjuntos.dc.html) · [LC4-V4D-Adjuntos](../Formularios-Compactos/LC4-V4D-Adjuntos.dc.html) · [M](../Formularios-Compactos/M-LC4-V4D-Adjuntos.dc.html) | 21 |
+| G085 · D17 · Novedades del pedido | Organización | [V4D-Avisos](../V4D-Resultados/V4D-Avisos.dc.html) · [M](../V4D-Resultados/M-V4D-Avisos.dc.html) | 17 |
+| G086 · D18 · Notificaciones | Organización | [V4D-Campana](../V4D-Resultados/V4D-Campana.dc.html) · [M](../V4D-Resultados/M-V4D-Campana.dc.html) · [LC3-V4D-Campana](../Comunicacion-Compacta/LC3-V4D-Campana.dc.html) · [M](../Comunicacion-Compacta/M-LC3-V4D-Campana.dc.html) | 22 |
+| G087 · D19 · Plantilla de comprobante | Organización | [V4D-Plantilla](../V4D-Resultados/V4D-Plantilla.dc.html) · [M](../V4D-Resultados/M-V4D-Plantilla.dc.html) | 20 |
+| G088 · E01 · Máximos de Formularios | Plataforma | [V4E-Maximos](../V4E-Plataforma/V4E-Maximos.dc.html) · [M](../V4E-Plataforma/M-V4E-Maximos.dc.html) | 20 |
+| G089 · E02 · Biblioteca de formularios | Plataforma | [V4E-Biblioteca](../V4E-Plataforma/V4E-Biblioteca.dc.html) · [M](../V4E-Plataforma/M-V4E-Biblioteca.dc.html) · [LC4-V4E-Biblioteca](../Formularios-Compactos/LC4-V4E-Biblioteca.dc.html) · [M](../Formularios-Compactos/M-LC4-V4E-Biblioteca.dc.html) | 24 |
+| G090 · E03 · Visita a cliente | Plataforma | [V4E-Plantilla](../V4E-Plataforma/V4E-Plantilla.dc.html) · [M](../V4E-Plataforma/M-V4E-Plantilla.dc.html) | 26 |
+| G091 · E04 · Publicar plantilla | Plataforma | [V4E-Publicar](../V4E-Plataforma/V4E-Publicar.dc.html) · [M](../V4E-Plataforma/M-V4E-Publicar.dc.html) | 22 |
+| G092 · E05 · Retirar plantilla | Plataforma | [V4E-Retirar](../V4E-Plataforma/V4E-Retirar.dc.html) · [M](../V4E-Plataforma/M-V4E-Retirar.dc.html) | 19 |
+| G093 · E06 · Categorías | Plataforma | [V4E-Categorias](../V4E-Plataforma/V4E-Categorias.dc.html) · [M](../V4E-Plataforma/M-V4E-Categorias.dc.html) · [LC4-V4E-Categorias](../Formularios-Compactos/LC4-V4E-Categorias.dc.html) · [M](../Formularios-Compactos/M-LC4-V4E-Categorias.dc.html) | 27 |
+| G094 · E07 · Reglas sugeridas | Plataforma | [V4E-Reglas](../V4E-Plataforma/V4E-Reglas.dc.html) · [M](../V4E-Plataforma/M-V4E-Reglas.dc.html) · [LC4-V4E-Reglas](../Formularios-Compactos/LC4-V4E-Reglas.dc.html) · [M](../Formularios-Compactos/M-LC4-V4E-Reglas.dc.html) | 25 |
+| G095 · E08 · Lectura de documentos | Plataforma | [V4E-Lectura](../V4E-Plataforma/V4E-Lectura.dc.html) · [M](../V4E-Plataforma/M-V4E-Lectura.dc.html) | 20 |
+| G096 · E09 · PDF de la plantilla | Plataforma | [V4E-Pdf](../V4E-Plataforma/V4E-Pdf.dc.html) · [M](../V4E-Plataforma/M-V4E-Pdf.dc.html) | 21 |
+| G097 · E10 · Máximos del Asistente | Plataforma | [V4E-Asistente](../V4E-Plataforma/V4E-Asistente.dc.html) · [M](../V4E-Plataforma/M-V4E-Asistente.dc.html) | 24 |
+
+**Al adoptar en el producto**
+
+- G001–G023. Mantener el acceso de carga y el destino según permiso. G002–G007 dependen de E26. Conservar el submenú de la carpeta activa en escritorio y el grupo abierto en celular. G016 requiere contrastar dependencias de catálogo con T22R.
+- G024–G044. Separar borrador, versión en uso y publicación. G035 compara la solicitud por WhatsApp y la revisión interna. La modalidad de G041 depende de T22R.
+- G045–G068. En G046 tocar el nombre selecciona proveedor. Consultar desde ⋮ conserva la selección. Al cambiar de zona se vuelve a validar. G051–G053 requieren T22R. Distinguir la confirmación del participante de la intervención del operador. G056 contrapone la vista interna y el canal externo.
+- G069–G087. En el teléfono, número y estado en la primera línea, cliente e importe en la segunda. Abrir el número muestra recepción, ítems y adjuntos. Desde ⋮ se consulta o abre la respuesta según acceso. En escritorio se comparan columnas. Conservar selección y filtros en G078 y G079. G083 distingue origen de fecha según T22R.
+- G088–G097. Distinguir máximos de Formularios, permisos de biblioteca y configuración de IA. La gestión móvil de G090–G096, incluida su entrada desde G089, requiere implementar los controles de permiso individual, identidad y motivo. La publicación conserva las copias existentes.
+
+V7H queda en revisión visual. A21 es un comparador de listas y carece de ruta propia.
