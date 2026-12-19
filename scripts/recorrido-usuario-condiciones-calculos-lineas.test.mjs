@@ -62,6 +62,52 @@ test("el comprobador de Excel detecta una fila omitida, un total incorrecto o un
   assert.throws(() => checkItemExport({ rows: rows.with(1, [1, 1, "No se mostró", 20]) }, [1, 2]));
 });
 
+test("E19 enlaza la definición, la planilla y el chat con los ejemplos vigentes en ambos anchos", () => {
+  const { examples } = JSON.parse(readFileSync(new URL("../../ArquitecturaBaseMutitenant/docs/contracts/examples/forms.json", import.meta.url), "utf8"));
+  const form = examples.find(({ name }) => name === "Leer la definición con condiciones, cálculos y bloque").body;
+  const record = examples.find(({ name }) => name === "Respuesta con monto, bloque e ítem sin valores").body;
+  const root = "/api/organization/forms/" + form.id;
+  const { cases } = JSON.parse(readFileSync(galleryFile, "utf8"));
+  for (const width of [1440, 390]) {
+    const responses = cases.filter((item) => item.viewport.width === width).flatMap(({ app }) => app.responses);
+    const definitions = responses.filter(({ path }) => path === root);
+    assert.ok(definitions.length > 0 && definitions.every(({ body }) => body.id === form.id), `Definición de E19 a ${width}`);
+    assert.ok(responses.some(({ path, body }) => path === root + "/records/search" && body.items.some(({ id }) => id === record.id)));
+    assert.ok(responses.some(({ path, body }) => path === root + "/records/" + record.id && body.id === record.id));
+    const cards = responses.flatMap(({ body }) => body?.messages?.items ?? []).map(({ form }) => form).filter(Boolean);
+    assert.ok(cards.length > 0, `Hay tarjetas de respuesta a ${width}`);
+    for (const card of cards) {
+      assert.equal(card.formId, form.id);
+      assert.equal(card.recordId, record.id);
+    }
+  }
+});
+
+test("E19 cubre el contador de documentos del menú en cada caso", () => {
+  const { examples } = JSON.parse(readFileSync(new URL("../../ArquitecturaBaseMutitenant/docs/contracts/examples/forms-document-browse.json", import.meta.url), "utf8"));
+  const facets = examples.find(({ name }) => name === "Conteos de la bandeja");
+  for (const { id, app } of buildGallery().cases) {
+    const matches = app.responses.filter(({ method, path }) => method === facets.method && path === facets.path);
+    assert.equal(matches.length, 1, id);
+    assert.equal(matches[0].status, facets.status, id);
+    assert.deepEqual(matches[0].body, { total: 0, states: [], forms: [], companies: [] }, id);
+  }
+});
+
+test("E19 sigue los textos y las consultas vigentes del editor y del detalle", () => {
+  const { formEditor } = JSON.parse(readFileSync(new URL("../src/modules/forms/locales/es/forms.json", import.meta.url), "utf8"));
+  const text = galleryText();
+  assert.ok(text.includes(JSON.stringify(formEditor.calculation.rowSum)), "rowSum vigente");
+  assert.ok(!text.includes('"Suma del bloque"'), "sin el texto viejo de rowSum");
+  for (const { id, app } of buildGallery().cases) {
+    const has = (method, path) => app.responses.some((item) => item.method === method && item.path === path);
+    for (const { method, path } of app.responses) {
+      if (method === "GET" && /^\/api\/organization\/forms\/[0-9a-f-]{36}$/.test(path)) assert.ok(has("POST", path + "/publication-checks"), id + ": cuenta de componentes");
+      if (method === "GET" && /\/records\/[0-9a-f-]{36}$/.test(path)) assert.ok(has("GET", path + "/workflow"), id + ": actividad del flujo");
+    }
+  }
+});
+
 test("la galería genera casos válidos para los 16 tableros propios y recuadros de ítems a 320", () => {
   const gallery = buildGallery();
   assert.deepEqual(new Set(gallery.cases.map(({ board }) => board)), new Set(Object.keys(boardStates)));

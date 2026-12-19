@@ -7,7 +7,7 @@ import {
 } from "./recorrido-usuario-forms.mjs";
 import {
   answerForm, chatLog, conversationOf, createForm, customerChatsApi, customerWrites, deliverForm, draftForm, editQuestion, fieldName, formDetail,
-  formsApi, formsRoute, openChat, openForm, publishForm, questionsByLabel, recordNumber, saveForm, savedForm, sendFormFromChat, signOutOwnerFromHome,
+  formsApi, formsRoute, newFormControls, openChat, openForm, publishForm, questionsByLabel, recordNumber, saveForm, savedForm, sendFormFromChat, signOutOwnerFromHome,
   takeChat,
 } from "./recorrido-usuario-formularios.mjs";
 
@@ -98,7 +98,7 @@ export async function openFormsList(page, base, status) {
   const [list] = await Promise.all([page.waitForResponse(listed), page.goto(new URL(status ? `${formsRoute}?status=${status}` : formsRoute, base).href)]);
   assert.equal(list.status(), 200, `El listado de formularios respondió ${list.status()}.`);
   // Como openForms (E14): en la compu, el botón de la banda; en el teléfono, el «+».
-  await visibleFirst(page.getByRole("link", { name: "Nuevo formulario", exact: true })).waitFor();
+  await visibleFirst(newFormControls(page)).waitFor();
   return list.json();
 }
 

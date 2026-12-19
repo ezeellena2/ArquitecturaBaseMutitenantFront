@@ -9,7 +9,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { chromium } from "playwright";
 import { baseUrl, createEnvironment } from "./recorrido-usuario-entorno.mjs";
 import { safeDiagnostic } from "./recorrido-diagnostico.mjs";
-import { expectRecoveryEmailInUse, fillOtp } from "./test-e2e-real-ui.mjs";
+import { acceptOpenAssistantNotice, assistantNotice, expectRecoveryEmailInUse, fillOtp } from "./test-e2e-real-ui.mjs";
 import { pickupCode } from "./test-e2e-real-mail.mjs";
 import { casosAsistenteDefinitions, casosAsistenteManualChecks, e8Definitions, e8ManualChecks, e8SourceRevision, runCasosAsistenteJourney, runE8Journey, runVariosAsistentesJourney, variosAsistentesDefinitions, variosAsistentesManualChecks } from "./recorrido-usuario-whatsapp.mjs";
 import { loadAssistantJourneyDefinitions } from "./recorrido-usuario-asistente.mjs";
@@ -129,8 +129,17 @@ export async function waitForPlatformHome(page) {
   const phone = page.viewportSize().width === 390;
   const route = phone ? "/plataforma/organizaciones" : "/plataforma";
   await page.waitForURL((url) => url.origin === baseUrl.origin && url.pathname === route);
-  await page.getByRole("heading", { name: phone ? "Organizaciones" : "Inicio", exact: true }).waitFor();
-  await (phone ? page.getByRole("navigation", { name: "Secciones", exact: true }) : page.getByRole("button", { name: /, Plataforma$/ })).waitFor();
+  const heading = page.getByRole("heading", { name: phone ? "Organizaciones" : "Inicio", exact: true });
+  const profile = phone ? page.getByRole("navigation", { name: "Secciones", exact: true }) : page.getByRole("button", { name: /, Plataforma$/ });
+  if (!phone) {
+    // El aviso modal deja fuera del árbol accesible tanto el título como la cuenta.
+    const notice = assistantNotice(page);
+    await heading.or(notice).first().waitFor();
+    await profile.or(notice).first().waitFor();
+    await acceptOpenAssistantNotice(page);
+  }
+  await heading.waitFor();
+  await profile.waitFor();
 }
 
 export async function platformAssistantLimitation(response) {
@@ -178,6 +187,12 @@ const definitions = [
 // suma acá su clave, y lo que sus pasos necesiten antes, si es más que la Dueña y el operador.
 export const stageJourneys = Object.freeze([
   usersJourney,
+  Object.freeze({ claves: Object.freeze(["11-whatsapp"]), title: "11 · Atención por WhatsApp",
+    definitions: e11Definitions, manual: e11ManualChecks,
+    run: (ctx) => runE11Journey({ ...ctx, loginBusiness: () => ctx.login(ctx.owner, "business") }) }),
+  Object.freeze({ claves: Object.freeze(["9-plataforma"]), title: "9 · Segundo factor y configuración de Plataforma",
+    definitions: e9Definitions, manual: e9ManualChecks,
+    run: (ctx) => runE9Journey({ ...ctx, awaitPlatformHome: waitForPlatformHome }) }),
   Object.freeze({ claves: Object.freeze(["12-catalogos", "13-campos"]), title: "12 · Catálogos y 13 · Campos de los catálogos",
     definitions: formsDefinitions, manual: formsManualChecks, run: runFormsJourney }),
   // La E14 necesita, además, el control de WhatsApp del entorno (`env`) para el número y el cliente de prueba.
@@ -270,7 +285,9 @@ async function runWidth({ width, context, env, record, output, signal, journey =
     });
   };
   observe(page);
-  const step = (id, action) => record(id, width, () => id === "11" && platformPage ? platformPage : page, action, (error) => `Ruta ${new URL(page.url()).pathname}; ${lastAction}; ${lastHttp}; ${browserErrors.join("; ")}; ${connection.join(", ")}; ${safeDiagnostic(error.message)}`);
+  let checkingPlatform = false;
+  const stepPage = (id) => (id === "11" || checkingPlatform) && platformPage ? platformPage : page;
+  const step = (id, action) => record(id, width, () => stepPage(id), action, (error) => `Ruta ${new URL(stepPage(id).url()).pathname}; ${lastAction}; ${lastHttp}; ${browserErrors.join("; ")}; ${connection.join(", ")}; ${safeDiagnostic(error.message)}`);
   const visibleText = (text) => page.getByText(text, { exact: true }).filter({ visible: true }).first().waitFor();
   const heading = (text, target = page) => target.getByRole("heading", { name: text, exact: true }).waitFor();
   const responseFor = (target, route, method) => target.waitForResponse((response) => new URL(response.url()).pathname === route && response.request().method() === method);
@@ -332,8 +349,11 @@ async function runWidth({ width, context, env, record, output, signal, journey =
     await target.goto(new URL(access === "business" ? "/login/empresa" : access === "platform" ? "/plataforma" : "/login", baseUrl).href);
     const response = await verify(target, await requestCode(target, destination));
     assert.equal(response.status(), 200);
-    if (access === "platform") await completeOperatorFactor(target, destination);
-    await awaitApp(target, access === "business" ? organization : access === "platform" ? "Plataforma" : "Personal", access === "business" ? "/org" : access === "platform" ? "/plataforma" : "/");
+    if (access === "platform") {
+      await completeOperatorFactor(target, destination);
+      return waitForPlatformHome(target);
+    }
+    await awaitApp(target, access === "business" ? organization : "Personal", access === "business" ? "/org" : "/");
   };
   const openAccount = async () => {
     if (width === 390) {
@@ -451,6 +471,12 @@ async function runWidth({ width, context, env, record, output, signal, journey =
     await step(id, async () => {
       await page.goto(new URL(route, baseUrl).href);
       await page.getByRole("checkbox", { name: /Acepto los Términos/ }).check();
+      // Se comprueba el 302 de la API y la navegación sin enviar la solicitud al proveedor.
+      if (process.env.MT_LOCAL_ONLY === "1") {
+        await page.route("https://accounts.google.com/**", (route) => route.fulfill({
+          contentType: "text/html", body: "<p>Destino de Google interceptado localmente.</p>",
+        }), { times: 1 });
+      }
       const challenge = responseFor(page, "/api/auth/external/google", "POST");
       const navigation = page.waitForURL((url) => url.hostname === "accounts.google.com", { waitUntil: "commit" });
       await page.getByRole("button", { name: label, exact: true }).click();
@@ -493,8 +519,10 @@ async function runWidth({ width, context, env, record, output, signal, journey =
     assert.equal(await page.getByRole("heading", { name: /Esta cuenta es de un operador/ }).count(), 0);
     assert.equal((await verify(page, await requestCode(page, email))).status(), 200);
     await awaitApp(page);
+    checkingPlatform = true;
     await platformPage.reload(); await waitForPlatformHome(platformPage);
     await platformPage.screenshot({ path: path.join(output, `12-plataforma-${width}.png`), fullPage: true, animations: "disabled" });
+    checkingPlatform = false;
     return "La segunda pestaña ingresó a Personal; Plataforma siguió abierta tras F5, sin nuevo código.";
   });
   await step("13", async () => {
@@ -798,7 +826,7 @@ export async function main({ build = true, widths: selectedWidths = widths, stag
             animations: "disabled",
             // E9: tampoco salen el QR del alta, la clave del autenticador ni los códigos de recuperación.
             maskColor: "#d9d4ca", mask: [page.locator('input[autocomplete="one-time-code"], [role="group"][aria-label="Código"] input'), ...factorSecretMasks(page), page.locator('[role="dialog"] code').filter({ hasText: /abmi_/u })] });
-          if (id === "12") result.extraImage = `${id}-plataforma-${width}.png`;
+          if (id === "12" && result.status === "passed") result.extraImage = `${id}-plataforma-${width}.png`;
           return image;
         } });
         console.info(`PASÓ ${activeStep}`);

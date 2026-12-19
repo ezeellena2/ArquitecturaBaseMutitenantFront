@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
-import { acceptAssistantNoticeFromHome } from "./assistant-real-ui.mjs";
+import { acceptAssistantNoticeFromHome, assistantApi } from "./assistant-real-ui.mjs";
 import { sideScroll, viewports } from "./capturar-etapa.mjs";
 import { checkByLabel } from "./platform-factor-real.mjs";
 import { nationalPhone } from "./recorrido-usuario-e11.mjs";
@@ -230,8 +230,10 @@ export async function runBase12Journey({ page, platformPage, width, env, base, r
     .filter({ visible: true }).first();
   const noticesPath = (target) => target === platformPage ? "/plataforma/avisos" : "/avisos";
   const noticeLink = (scope, text) => scope.getByRole("link", { name: new RegExp(`^${escapeRegExp(text)}`, "u") });
-  const readNotifications = async (target, navigate) => {
-    const [reply] = await navigationResponses(target, [responseFor("/api/notifications")], navigate);
+  const readNotifications = async (target, home) => {
+    // Al marcar leído, la pantalla anterior también vuelve a pedir avisos. Su cuerpo se pierde al navegar.
+    await target.goto(url(home), { waitUntil: "commit" });
+    const reply = await target.waitForResponse(responseFor("/api/notifications"));
     assert.equal(reply.status(), 200, "La campana lee sus avisos.");
     return reply.json();
   };
@@ -249,7 +251,7 @@ export async function runBase12Journey({ page, platformPage, width, env, base, r
   /** Lee la campana, la abre, ve sus avisos, abre el pedido y comprueba en la API y en la campana que el número bajó. */
   const bellRoundTrip = async (target, { home, waitHome, kind, name, text, also = [] }) => {
     phase = "campana: leer";
-    const before = await readNotifications(target, () => target.goto(url(home)));
+    const before = await readNotifications(target, home);
     await waitHome();
     const item = before.items.find((entry) => entry.kind === kind && !entry.read && (name === undefined || entry.params?.name === name));
     assert.ok(item, "La campana trae el aviso sin leer.");
@@ -267,7 +269,7 @@ export async function runBase12Journey({ page, platformPage, width, env, base, r
     assert.equal(read.status(), 204, "Abrir el aviso lo marca leído.");
     await target.waitForURL((current) => `${current.pathname}${current.search}` === item.link);
     phase = "campana: el número";
-    const after = await readNotifications(target, () => target.goto(url(home)));
+    const after = await readNotifications(target, home);
     await waitHome();
     assert.equal(after.unread, before.unread - 1, "El número de la campana baja.");
     assert.equal(after.items.find((entry) => entry.id === item.id)?.read, true, "El aviso queda leído.");
@@ -475,7 +477,14 @@ export async function runBase12Journey({ page, platformPage, width, env, base, r
       await active.row.getByText("Activa", { exact: true }).waitFor();
       // En la compu, Inicio es el asistente: en su primera vez ahí abre «Antes de tu primera consulta», que tapa el menú
       // del perfil. Se acepta al final, cuando ya abrió; en el teléfono el asistente vive en /asistente.
-      if (!isPhone(page)) { phase = "aviso del asistente"; await acceptAssistantNoticeFromHome(page); }
+      if (!isPhone(page)) {
+        phase = "aviso del asistente";
+        const me = await assistantApi(page, { route: "/api/me" });
+        assert.equal(me.status, 200);
+        assert.equal(me.body.access, "consumer");
+        if (me.body.features.includes("assistant")) await acceptAssistantNoticeFromHome(page);
+        else await heading(page, "Inicio");
+      }
       return "Pidió el borrado con su motivo y se cerró la sesión; Plataforma la vio «Por borrar». Al volver a entrar, «Cancelar el borrado y entrar» la dejó activa.";
     });
     await signOut(page);

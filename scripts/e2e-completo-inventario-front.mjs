@@ -4734,7 +4734,7 @@ export const existingScriptCases = [
     "id": "E9-06",
     "script": "scripts/recorrido-usuario-e9.mjs",
     "title": "Configuración › Límites de uso",
-    "expected": "Configuración muestra los doce límites de uso en sus cuatro grupos (todo el servicio, Ingreso, Asistente y WhatsApp), cada uno con pedidos y «cada».",
+    "expected": "Configuración muestra los trece límites de uso en sus cinco grupos (todo el servicio, Ingreso, Asistente, WhatsApp e Integraciones), cada uno con pedidos y «cada».",
     "source": "scripts/recorrido-usuario-e9.mjs:19"
   },
   {

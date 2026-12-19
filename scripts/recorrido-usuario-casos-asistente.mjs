@@ -72,7 +72,7 @@ export async function readWhen(page, route, match, { signal, label }) {
     if (match(data)) return data;
     await wait(450, null, { signal });
   }
-  assert.fail(label);
+  assert.fail(typeof label === "function" ? label() : label);
 }
 
 export async function runCasosAsistenteJourney(ctx) {
@@ -230,8 +230,17 @@ export async function runCasosAsistenteJourney(ctx) {
       assert.equal((await contact.send("orgInboundAudio")).status, 200, "El Opus llegó al webhook aislado.");
       await contact.send("orgProcess");
       const id = await findChat(contact);
-      await waitConversation(id, ({ messages }) => messages.items.some((message) => message.transcript === transcript)
-        && messages.items.some(({ text }) => text === answer), "El chat no registró la transcripción y su respuesta.");
+      await show(id);
+      let state;
+      await waitConversation(id, ({ messages }) => {
+        const audio = messages.items.find((item) => item.mediaKind === "Audio" && item.direction === "Inbound");
+        state = {
+          audio: !!audio, failed: audio?.transcriptionFailed === true, transcribed: !!audio?.transcript,
+          exact: audio?.transcript === transcript, outbound: messages.items.some((item) => item.direction === "Outbound"),
+          answer: messages.items.some((item) => item.direction === "Outbound" && item.text === answer),
+        };
+        return state.exact && state.answer;
+      }, () => `Audio E23 sin completar. ${JSON.stringify(state)}`);
       await contact.send("orgDeliver");
       const elapsed = Math.round(performance.now() - started);
       await show(id, answer);

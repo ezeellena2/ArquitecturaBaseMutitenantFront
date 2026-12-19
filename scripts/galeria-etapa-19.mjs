@@ -156,7 +156,11 @@ dashboard.choices = dashboard.choices.map((choice) => ({ ...choice, label: name(
   ...row, label: "false", sums: { [total]: "110" },
 })) }));
 const emptyDashboard = { ...dashboard, total: 0, buckets: [], numbers: [], choices: [], respondents: [], respondentsOthers: null };
-const shell = [get("/api/me", meOwner), get(wa + "/untaken", { customers: 0, internal: 0 })];
+// El menú consulta los conteos de Documentos (E25). Se toma la ruta del contrato y se responde sin pendientes.
+const documentFacets = contract("forms-document-browse").find(({ name }) => name === "Conteos de la bandeja");
+if (!documentFacets) throw new Error("Falta el ejemplo de contrato «Conteos de la bandeja».");
+const shell = [get("/api/me", meOwner), get(wa + "/untaken", { customers: 0, internal: 0 }),
+  api(documentFacets.method, documentFacets.path, { total: 0, states: [], forms: [], companies: [] }, documentFacets.status)];
 function editorResponses(form = baseForm, extra = []) {
   return [
     get(formApi, form), get(root + "/settings", { maxFileMiB: 10, platformMaxFileMiB: 25, version: 1 }),
@@ -166,11 +170,13 @@ function editorResponses(form = baseForm, extra = []) {
         position: index + 1, text, code: null, detail: null, value: null, isActive: true, textRepeated: false,
         fields: { [priceId]: String([10, 20, 30][index]) },
       })))),
-    post(records + "/facets", emptyFacets), ...extra,
+    post(records + "/facets", emptyFacets), ...extra, post(formApi + "/publication-checks", check),
   ];
 }
+const workflow = { ...sample("Actividad con PDF en duda y aviso pendiente (organización)"), activity: [] };
 function recordResponses(selected = details, rows = [firstRow, beforeRow], extra = []) {
   return [
+    get(recordPath + "/workflow", workflow), get(records + "/" + beforeId + "/workflow", workflow),
     post(records + "/facets", productFacets), ...editorResponses(baseForm, extra),
     get(records + "/columns", columns),
     get(recordPath, selected),
@@ -306,7 +312,7 @@ const draftWithoutBlock = { ...baseForm, questions: blockAtEnd.questions.filter(
 const openDashboardMenu = { actions: [click("Acciones de " + name(gate))], readyTexts: ["Contar: total de Total"] };
 const blankTotal = { ...baseForm, questions: withQuestion(total, { calculation: { tokens: [], decimals: 0 } }) };
 const goToClosing = [click("Continuar"), click("No"), click("Continuar")];
-const openTotalSum = [picker("Agregar dato"), click("Suma del bloque", "option"), click("Suma del bloque")];
+const openTotalSum = [picker("Agregar dato"), click("La suma de una pregunta del bloque", "option"), click("La suma de una pregunta del bloque")];
 const chooseCurrency = { actions: [click("Moneda Peso argentino (ARS)")], responses: [currencyReference], readySelector: listbox,
   readyTexts: ["Peso argentino", "Dólar estadounidense"] };
 
@@ -368,7 +374,7 @@ export const boardStates = {
   "FRM-Editor-Calculo": ["calculo", [
     editFormula("La fórmula"),
     editFormula("Agregar un dato", { form: blankTotal,
-      actions: [picker("Agregar dato")], readyTexts: ["Un número", "Suma del bloque"] }),
+      actions: [picker("Agregar dato")], readyTexts: ["Un número", "La suma de una pregunta del bloque"] }),
     editFormula("La suma de una pregunta del bloque", { readyTexts: ["Suma de Productos · Importe"] }),
     editFormula("Elegir la moneda", chooseCurrency),
     editFormula("Un cálculo en el bloque", { fieldId: subtotal, readyTexts: ["Fórmula", "Producto · Precio"] }),

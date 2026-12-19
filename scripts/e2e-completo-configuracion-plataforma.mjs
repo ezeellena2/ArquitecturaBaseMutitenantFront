@@ -8,11 +8,11 @@ import { pickerButton } from "./e2e-pieza.mjs";
 
 export const platformConfigurationDefinitions = [{
   id: "CFG-01", area: "Configuración de Plataforma", actor: "Operador con todos los permisos", route: "/plataforma/configuracion",
-  action: "Validar rangos y contactos, guardar registros y los doce límites, y restaurar todo por UI",
-  expected: "Máximos1/50, contactos válidos y los doce perfiles completos persisten tras F5 con versión, motivo y confirmación reciente.0/51 y contactos inválidos no envían PUT. Los cinco campos y doce perfiles iniciales se restauran por UI.",
+  action: "Validar rangos y contactos, guardar registros y los trece límites, y restaurar todo por UI",
+  expected: "Máximos1/50, contactos válidos y los trece perfiles completos persisten tras F5 con versión, motivo y confirmación reciente.0/51 y contactos inválidos no envían PUT. Los cinco campos y trece perfiles iniciales se restauran por UI.",
   covers: ["BACK-PL-026"], source: "src/areas/platform/settings/pages/PlatformSettingsPage.tsx; src/areas/platform/settings/components/RateLimitsSection.tsx; src/areas/platform/settings/lib/rateLimits.ts", critical: true,
 }];
-export const configurationProfileKeys = ["ip", "publicIp", "identity", "tenant", "loginCode", "loginVerify", "invitationPreview", "invitationAccept", "assistantQuickQuery", "assistantConversation", "assistantNewKey", "whatsAppWebhook"];
+export const configurationProfileKeys = ["ip", "publicIp", "identity", "tenant", "loginCode", "loginVerify", "invitationPreview", "invitationAccept", "assistantQuickQuery", "assistantConversation", "assistantNewKey", "whatsAppWebhook", "integrationCall"];
 const fields = ["consumerSignup", "businessSignup", "maxOwnedOrganizations", "salesEmail", "supportEmail"];
 const endpoint = "/api/platform/settings";
 const units = { s: 1, m: 60, h: 3600 };
@@ -22,7 +22,7 @@ const businessLabels = { Open: "Abierta", Closed: "Cerrada", RequiresApproval: "
 
 /** Copia completa y raw: ni las versiones viejas ni los borradores de UI pertenecen a la restauración. */
 export function completePlatformSettings(settings) {
-  assert.deepEqual(Object.keys(settings.rateLimits).sort(), [...configurationProfileKeys].sort(), "Deben estar exactamente los doce perfiles del contrato.");
+  assert.deepEqual(Object.keys(settings.rateLimits).sort(), [...configurationProfileKeys].sort(), "Deben estar exactamente los trece perfiles del contrato.");
   return { ...Object.fromEntries(fields.map((key) => [key, settings[key]])), rateLimits: structuredClone(settings.rateLimits) };
 }
 /** La unidad segundo representa cualquier ventana original exactamente, también86400. */
@@ -42,9 +42,9 @@ export function configurationProbeSettings(original, maximum) {
     maxOwnedOrganizations: maximum, salesEmail: "ventas-configuracion@example.test", supportEmail: "soporte-configuracion@example.test", rateLimits, drafts };
 }
 export function assertCompleteSettingsWrite(request, target, version, reason) {
-  assert.deepEqual(request, { ...completePlatformSettings(target), version, reason }, "Cada PUT conserva todos los campos, los doce perfiles, la versión leída y su motivo.");
+  assert.deepEqual(request, { ...completePlatformSettings(target), version, reason }, "Cada PUT conserva todos los campos, los trece perfiles, la versión leída y su motivo.");
 }
-/** withRestoredSettings conserva cinco campos; este cierre guarda además los doce perfiles originales. */
+/** withRestoredSettings conserva cinco campos; este cierre guarda además los trece perfiles originales. */
 export async function withRestoredCompleteSettings({ read, prepare, body, restore, close }) {
   let complete;
   return withRestoredSettings({
@@ -61,8 +61,8 @@ async function fillCompleteSettings(page, target, drafts) {
   await selectSetting(page, settingsTexts.fields.businessSignup, businessLabels[target.businessSignup]);
   for (const key of ["maxOwnedOrganizations", "salesEmail", "supportEmail"]) await page.getByRole("textbox", { name: settingsTexts.fields[key], exact: true }).fill(String(target[key]));
   const group = page.getByRole("group", { name: settingsTexts.rateLimits.title, exact: true }); await group.waitFor();
-  assert.equal(await group.locator('input[name^="rateLimits."]').count(), 24);
-  assert.equal(await group.locator('button[aria-haspopup="listbox"], button[aria-haspopup="dialog"]').count(), 12);
+  assert.equal(await group.locator('input[name^="rateLimits."]').count(), configurationProfileKeys.length * 2);
+  assert.equal(await group.locator('button[aria-haspopup="listbox"], button[aria-haspopup="dialog"]').count(), configurationProfileKeys.length);
   for (const key of configurationProfileKeys) {
     const draft = drafts[key]; assert.ok(Number.isInteger(draft.permitLimit) && Number.isInteger(draft.amount));
     await inputFor(page, key, "permitLimit").fill(String(draft.permitLimit));
@@ -74,7 +74,7 @@ async function fillCompleteSettings(page, target, drafts) {
 }
 async function reloadAndRequire(page, target) {
   const actual = await reloadPlatformSettings(page);
-  assert.deepEqual(completePlatformSettings(actual), completePlatformSettings(target), "F5 debe conservar los doce límites y los cinco campos raw.");
+  assert.deepEqual(completePlatformSettings(actual), completePlatformSettings(target), "F5 debe conservar los trece límites y los cinco campos raw.");
   const group = page.getByRole("group", { name: "Límites de uso", exact: true }); await group.waitFor();
   for (const key of configurationProfileKeys) {
     assert.equal(await inputFor(page, key, "permitLimit").count(), 1); assert.equal(await inputFor(page, key, "amount").count(), 1);
@@ -145,15 +145,15 @@ export async function runPlatformConfigurationCases(h) {
           const first = configurationProbeSettings(original, 1);
           const expired = await h.env.command("recent-proof", { kind: "expire", email }); assert.ok(expired.expired >= 1);
           let current = await reloadPlatformSettings(page);
-          current = await saveCompleteSettings(page, current, first, "Probar máximo uno, registros cerrados, contactos y doce límites completos.", email, { requireProof: true, drafts: first.drafts });
+          current = await saveCompleteSettings(page, current, first, "Probar máximo uno, registros cerrados, contactos y trece límites completos.", email, { requireProof: true, drafts: first.drafts });
           const second = configurationProbeSettings(original, 50);
-          current = await saveCompleteSettings(page, current, second, "Probar máximo cincuenta y ambos registros abiertos conservando los doce perfiles.", email, { drafts: second.drafts });
+          current = await saveCompleteSettings(page, current, second, "Probar máximo cincuenta y ambos registros abiertos conservando los trece perfiles.", email, { drafts: second.drafts });
           await saveCompleteSettings(page, current, { ...second, businessSignup: "RequiresApproval" }, "Probar aprobación empresarial con todos los perfiles completos.", email, { drafts: second.drafts });
-          return "0/51 y ambos correos inválidos mostraron error sin PUT. Máximos1/50, tres políticas empresariales y dos personales, contactos y doce perfiles enteros con unidades s/m/h persistieron tras F5. PUT completo con versión/motivo y F2 tras403 real; restauración completa verificada por UI y F5.";
+          return "0/51 y ambos correos inválidos mostraron error sin PUT. Máximos1/50, tres políticas empresariales y dos personales, contactos y trece perfiles enteros con unidades s/m/h persistieron tras F5. PUT completo con versión/motivo y F2 tras403 real; restauración completa verificada por UI y F5.";
         },
         restore: async (original) => {
           await discardOwnDraft(page); const current = await reloadPlatformSettings(page);
-          await saveCompleteSettings(page, current, original, "Restaurar los cinco campos y los doce perfiles iniciales del recorrido.", email);
+          await saveCompleteSettings(page, current, original, "Restaurar los cinco campos y los trece perfiles iniciales del recorrido.", email);
         },
       });
     });

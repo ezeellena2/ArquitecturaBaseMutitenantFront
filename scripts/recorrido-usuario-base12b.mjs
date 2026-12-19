@@ -4,7 +4,7 @@ import { createAssistantControl } from "./assistant-real-control.mjs";
 import { checkByLabel } from "./platform-factor-real.mjs";
 import { acceptAssistantNoticeFromHome } from "./assistant-real-ui.mjs";
 import { pickupCode, plainTextBody } from "./test-e2e-real-mail.mjs";
-import { fillOtp } from "./test-e2e-real-ui.mjs";
+import { acceptOpenAssistantNotice, assistantNotice, fillOtp } from "./test-e2e-real-ui.mjs";
 import { readJourneyIdentity } from "./recorrido-usuario-whatsapp.mjs";
 
 // Segunda parte de la base de la 12 en el recorrido de usuario (I3 del plan 2026-11-19-etapa-base-de-la-12-segunda-parte):
@@ -236,8 +236,10 @@ export function base12bSteps(ctx) {
     await platformPage.goto(url("/plataforma"));
     const loginBox = platformPage.getByRole("textbox", { name: "Correo electrónico", exact: true });
     const inside = platformPage.getByRole("button", { name: /, Plataforma$/u }).or(platformPage.getByRole("navigation", { name: "Secciones", exact: true }));
-    await loginBox.or(inside).filter({ visible: true }).first().waitFor({ timeout: 30_000 });
+    await loginBox.or(inside).or(assistantNotice(platformPage)).filter({ visible: true }).first().waitFor({ timeout: 30_000 });
     if (await loginBox.filter({ visible: true }).count()) await ctx.login(ctx.operator, "platform", platformPage);
+    await acceptOpenAssistantNotice(platformPage);
+    await inside.filter({ visible: true }).first().waitFor();
   };
   const url = (route) => new URL(route, base).href;
   const heading = (target, name) => target.getByRole("heading", { name, exact: true }).filter({ visible: true }).first().waitFor();
@@ -581,14 +583,13 @@ export function base12bSteps(ctx) {
       assert.ok(picked.every((name) => chosen.includes(name)) || /y 1 más/u.test(chosen), `La pieza dice las dos elegidas por su nombre o con «y N más», y dice «${chosen}».`);
       await dialog.getByRole("button", { name: /^Invitar$|^Enviar invitación$/u }).click();
       await dialog.waitFor({ state: "hidden" });
-      // Una opción: el filtro «Estado», que era un segmentado, sin cantidades. En el teléfono va en «Filtros».
-      if (phone) await page.getByRole("button", { name: "Filtrar usuarios", exact: true }).click();
+      // Usuarios muestra Estado en la propia lista en ambos anchos (phoneTools="inline").
       const state = page.getByRole("button", { name: /^Estado/u }).filter({ visible: true }).first();
       await state.click();
       const options = await page.getByRole("option").filter({ visible: true }).allInnerTexts();
       assert.ok(options.length > 1 && options.every((text) => !/\(\d+\)|\b\d+\s*$/u.test(text.trim())), "El filtro que era segmentado no muestra cantidades.");
       await page.getByRole("option", { name: /^Invitación pendiente/u }).click();
-      if (phone) await page.getByRole("dialog", { name: "Filtros", exact: true }).getByRole("button", { name: "Listo", exact: true }).click();
+      if (phone) await state.waitFor();
       await page.waitForURL((current) => [...current.searchParams.values()].some((value) => /invit/iu.test(value)));
       await page.getByText(invitee, { exact: true }).filter({ visible: true }).first().waitFor();
       // La zona horaria: se busca por su ciudad y dice la hora de su país.

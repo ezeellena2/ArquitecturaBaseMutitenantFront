@@ -3,9 +3,51 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { parseJourneyArguments, stageJourneyOf } from "./recorrido-usuario.mjs";
 import {
-  e18FileForm, e18Phones, formFileReply, fotosYDocumentosDefinitions, fotosYDocumentosManualChecks, fotosYDocumentosSteps,
+  openPhotoFromTable, openSettings, responseDateLabel, e18FileForm, e18Phones, formFileReply, fotosYDocumentosDefinitions, fotosYDocumentosManualChecks, fotosYDocumentosSteps,
   runFotosYDocumentosJourney,
 } from "./recorrido-usuario-fotos-y-documentos.mjs";
+
+test("E18 desplaza la celda completa antes del clic del visor de escritorio", async () => {
+  const events = [];
+  const button = { click: async () => events.push("clic") };
+  const page = {
+    getByRole: (role, opts) => {
+      if (role === "button") {
+        assert.deepEqual(opts, { name: "Ver las fotos", exact: true });
+        return button;
+      }
+      assert.equal(role, "cell");
+      return { filter: ({ has }) => {
+        assert.equal(has, button);
+        return { scrollIntoViewIfNeeded: async () => events.push("celda") };
+      } };
+    },
+  };
+  await openPhotoFromTable(page);
+  assert.deepEqual(events, ["celda", "clic"]);
+});
+
+test("E18 busca en el visor la fecha de respuesta que muestra la app (KAN-664)", () => {
+  const { files } = JSON.parse(readFileSync(new URL("../src/locales/es/common.json", import.meta.url), "utf8"));
+  const viewer = readFileSync(new URL("../src/shared/ui/PhotoViewer.tsx", import.meta.url), "utf8");
+  assert.equal(responseDateLabel, files.responseDate);
+  assert.notEqual(responseDateLabel, files.date);
+  assert.ok(viewer.includes('"submittedAtUtc" in photo') && viewer.includes('t("files.responseDate")'));
+});
+
+test("E18 descarta la lectura anterior al cambio de documento", async () => {
+  let committed = false;
+  const page = {
+    goto: async (_, options) => { committed = options?.waitUntil === "commit"; },
+    waitForResponse: async (matches) => {
+      assert.ok(committed);
+      assert.ok(matches({ request: () => ({ method: () => "GET" }), url: () => "https://localtest.me/api/organization/forms/settings" }));
+      return { status: () => 200, json: async () => ({ maxFileMiB: 10 }) };
+    },
+    getByRole: () => ({ waitFor: async () => {} }),
+  };
+  assert.equal((await openSettings(page, "https://localtest.me")).maxFileMiB, 10);
+});
 
 test("el registro de E18 corre los dos recorridos aprobados, para escritorio y teléfono", () => {
   const clave = "18-fotos-y-documentos";

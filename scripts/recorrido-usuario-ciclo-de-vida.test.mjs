@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import {
   channelCatalogName, channelClients, channelField, cicloDeVidaDefinitions, cicloDeVidaManualChecks, cicloDeVidaPhones, cicloDeVidaSteps, commercialForm,
   deactivatedBy, draftToRemove, fixedChannel, hasRecordsReason, openSendsText, publishedToRemove, questionShape, removeDescription, removeWhatsApp,
-  runCicloDeVidaJourney, surveyAnswers, surveyForm, whatsAppLater,
+  openFormsList, runCicloDeVidaJourney, surveyAnswers, surveyForm, whatsAppLater,
 } from "./recorrido-usuario-ciclo-de-vida.mjs";
 import { clientsCatalogName, datosPersonasPhones, deliveryForm, zonesCatalogName } from "./recorrido-usuario-datos-personas.mjs";
 import { fieldRoleLabels } from "./recorrido-usuario-forms.mjs";
@@ -138,4 +138,20 @@ test("el ciclo de vida sigue al recorrido: sin el control de WhatsApp, un ancho 
   await assert.rejects(runCicloDeVidaJourney({ ...ctx, width: 1024 }), /1440 o a 390/u);
   await assert.rejects(runCicloDeVidaJourney({ ...ctx, operator: "" }), /sus sesiones/u);
   await assert.rejects(runCicloDeVidaJourney({ ...ctx, platformPage: undefined }), /pestaña de la organización/u);
+});
+
+test("la lista publicada admite el menú Nuevo formulario y exige que esté visible", async () => {
+  const events = [];
+  const add = { filter: () => add, first: () => add, waitFor: async () => events.push("visible"),
+    or: () => add };
+  const page = {
+    goto: async () => {},
+    waitForResponse: async () => ({ status: () => 200, json: async () => ({ items: [] }) }),
+    getByRole: (role, options) => {
+      assert.equal(options.name, "Nuevo formulario");
+      return role === "button" ? add : { filter: () => { throw new Error("Solo se buscó el enlace viejo."); } };
+    },
+  };
+  assert.deepEqual(await openFormsList(page, "https://localtest.me:5174", "Published"), { items: [] });
+  assert.deepEqual(events, ["visible"]);
 });

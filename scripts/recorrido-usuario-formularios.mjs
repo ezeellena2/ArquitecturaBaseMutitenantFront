@@ -110,7 +110,7 @@ async function waitValue(locator, expected, timeout = 10_000) {
 
 // ── El editor ───────────────────────────────────────────────────────────────────────────────────────────────────────────
 /** «Formularios» por su dirección; devuelve el listado. */
-function newFormControls(page) {
+export function newFormControls(page) {
   return page.getByRole("button", { name: "Nuevo formulario", exact: true })
     .or(page.getByRole("link", { name: "Nuevo formulario", exact: true }));
 }

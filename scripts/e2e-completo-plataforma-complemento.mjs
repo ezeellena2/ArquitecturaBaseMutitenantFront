@@ -7,6 +7,7 @@ import { plainTextBody } from "./test-e2e-real-mail.mjs";
 import { responsesForAction } from "./test-e2e-real-whatsapp-action.mjs";
 import { recoveryRow, selectRecovery } from "./test-e2e-real-whatsapp-recovery.mjs";
 import { requireE8Control, sendWithCooldown } from "./recorrido-usuario-whatsapp.mjs";
+import { operatorAreaCount } from "./test-e2e-real-e9.mjs";
 import { assertPlatformProblem, createPlatformRecorder, openAction, openPlatformListItem } from "./e2e-completo-plataforma.mjs";
 import { syntheticEmail, requireSyntheticEmail, localApiUrl } from "./e2e-completo-soporte.mjs";
 import { confirmRecentAuthentication, confirmRecentAuthenticationWhenAsked, stopConfirmingRecentAuthentication } from "./platform-factor-real.mjs";
@@ -211,7 +212,7 @@ async function inviteOperator(h, page, email, status = 201) {
   await dialog.getByRole("textbox", { name: "Correo", exact: true }).fill(email);
   // Cuentas-Base2 (260): los permisos en áreas plegables, nueve áreas cerradas al empezar.
   const permissions = dialog.getByRole("table", { name: "Permisos de plataforma", exact: true });
-  assert.equal(await permissions.getByRole("button", { name: /^Abrir o cerrar / }).count(), 9);
+  assert.equal(await permissions.getByRole("button", { name: /^Abrir o cerrar / }).count(), operatorAreaCount);
   await permissions.getByRole("button", { name: "Abrir o cerrar Auditoría", exact: true }).click();
   await permissions.getByRole("checkbox", { name: "Ver la auditoría", exact: true }).click();
   const before = new Set(await h.env.files());
