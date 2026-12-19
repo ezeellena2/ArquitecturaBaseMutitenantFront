@@ -233,4 +233,169 @@ Los códigos E01–E38 siguen el [inventario](tareas.md). Los 469 estados de ori
 - E34–E37. La portada mantiene ambas acciones visibles en el primer encuadre móvil. El directorio conserva la búsqueda. Mostrar solo datos publicados en el subdominio y conservar el origen al consultar Privacidad. La lectura no registra aceptación.
 - E38. La preferencia de idioma y zona del titular es independiente de la configuración de Organización.
 
-V7F continúa en revisión visual con 146 parejas. La implementación y las verificaciones de producto quedan pendientes.
+La [decisión de V7F](#cierre-visual-de-v7f) cubre 146 parejas.
+
+## Cierre visual de V7F
+
+**Decisión 333 · 19/12/2026.** Se aprueban en Genérico 146 parejas de WhatsApp, Asistente e integraciones. Componer el marco de la decisión 328 con los lienzos enlazados. M abre la fuente de celular. En las 19 tareas con dos fuentes, la compacta define la vista principal y la otra aporta los estados funcionales. Las otras tres marcas mantienen sus referencias y quedan para contraste en producto.
+
+**Recorrido F001–F146.** Cada tamaño reúne 1.083 situaciones originales, 19 listas compactas, 18 variantes con menos acciones, 18 menús y 19 detalles. Abrir el nombre y el menú del mismo registro. F032 solo permite consultar. El regreso conserva búsqueda, pestaña y posición de la lista. Mantener separados los accesos al cambiar de perfil.
+
+| Caso | Acceso | Fuentes | Situaciones por tamaño |
+| --- | --- | --- | ---: |
+| F001 · Integraciones | Plataforma | [V2B-Integraciones](../V2B-Empresas/V2B-Integraciones.dc.html) · [M](../V2B-Empresas/M-V2B-Integraciones.dc.html) · [LC4-V2B-Integraciones](../Formularios-Compactos/LC4-V2B-Integraciones.dc.html) · [M](../Formularios-Compactos/M-LC4-V2B-Integraciones.dc.html) | 11 |
+| F002 · Consultas | Plataforma | [V2F-Consultas](../V2F-WhatsApp/V2F-Consultas.dc.html) · [M](../V2F-WhatsApp/M-V2F-Consultas.dc.html) · [LC3-V2F-Consultas](../Comunicacion-Compacta/LC3-V2F-Consultas.dc.html) · [M](../Comunicacion-Compacta/M-LC3-V2F-Consultas.dc.html) | 11 |
+| F003 · Filtros de consultas | Plataforma | [V2F-Filtros](../V2F-WhatsApp/V2F-Filtros.dc.html) · [M](../V2F-WhatsApp/M-V2F-Filtros.dc.html) | 5 |
+| F004 · Tomar una consulta | Plataforma | [V2F-Tomar](../V2F-WhatsApp/V2F-Tomar.dc.html) · [M](../V2F-WhatsApp/M-V2F-Tomar.dc.html) | 5 |
+| F005 · Responder y dejar notas | Plataforma | [V2F-Responder](../V2F-WhatsApp/V2F-Responder.dc.html) · [M](../V2F-WhatsApp/M-V2F-Responder.dc.html) | 8 |
+| F006 · Acciones del chat | Plataforma | [V2F-Acciones](../V2F-WhatsApp/V2F-Acciones.dc.html) · [M](../V2F-WhatsApp/M-V2F-Acciones.dc.html) | 5 |
+| F007 · Pasar una consulta | Plataforma | [V2F-Pasar](../V2F-WhatsApp/V2F-Pasar.dc.html) · [M](../V2F-WhatsApp/M-V2F-Pasar.dc.html) | 6 |
+| F008 · Ventana cerrada | Plataforma | [V2F-Ventana](../V2F-WhatsApp/V2F-Ventana.dc.html) · [M](../V2F-WhatsApp/M-V2F-Ventana.dc.html) | 8 |
+| F009 · Envío sin confirmar | Plataforma | [V2F-Entrega](../V2F-WhatsApp/V2F-Entrega.dc.html) · [M](../V2F-WhatsApp/M-V2F-Entrega.dc.html) | 11 |
+| F010 · Número de Plataforma | Plataforma | [V2F-Numero](../V2F-WhatsApp/V2F-Numero.dc.html) · [M](../V2F-WhatsApp/M-V2F-Numero.dc.html) | 6 |
+| F011 · Atención de consultas | Plataforma | [V2F-Atencion](../V2F-WhatsApp/V2F-Atencion.dc.html) · [M](../V2F-WhatsApp/M-V2F-Atencion.dc.html) | 5 |
+| F012 · Medio de pago y consumo | Plataforma | [V2F-Pago](../V2F-WhatsApp/V2F-Pago.dc.html) · [M](../V2F-WhatsApp/M-V2F-Pago.dc.html) | 5 |
+| F013 · Reconectar el número | Plataforma | [V2F-Reconectar](../V2F-WhatsApp/V2F-Reconectar.dc.html) · [M](../V2F-WhatsApp/M-V2F-Reconectar.dc.html) | 6 |
+| F014 · Primer número | Plataforma | [V2F-PrimerNumero](../V2F-WhatsApp/V2F-PrimerNumero.dc.html) · [M](../V2F-WhatsApp/M-V2F-PrimerNumero.dc.html) | 3 |
+| F015 · Conectar con Meta | Plataforma | [V2F-Meta](../V2F-WhatsApp/V2F-Meta.dc.html) · [M](../V2F-WhatsApp/M-V2F-Meta.dc.html) | 5 |
+| F016 · Reemplazar el número | Plataforma | [V2F-Reemplazar](../V2F-WhatsApp/V2F-Reemplazar.dc.html) · [M](../V2F-WhatsApp/M-V2F-Reemplazar.dc.html) | 3 |
+| F017 · Resultado de conexión | Plataforma | [V2F-Conexion](../V2F-WhatsApp/V2F-Conexion.dc.html) · [M](../V2F-WhatsApp/M-V2F-Conexion.dc.html) | 5 |
+| F018 · Bot de Plataforma | Plataforma | [V2F-Bot](../V2F-WhatsApp/V2F-Bot.dc.html) · [M](../V2F-WhatsApp/M-V2F-Bot.dc.html) | 6 |
+| F019 · Bienvenida y horarios | Plataforma | [V2F-Horarios](../V2F-WhatsApp/V2F-Horarios.dc.html) · [M](../V2F-WhatsApp/M-V2F-Horarios.dc.html) | 6 |
+| F020 · Opciones del menú | Plataforma | [V2F-Opcion](../V2F-WhatsApp/V2F-Opcion.dc.html) · [M](../V2F-WhatsApp/M-V2F-Opcion.dc.html) | 8 |
+| F021 · Recorrido del bot | Plataforma | [V2F-Recorrido](../V2F-WhatsApp/V2F-Recorrido.dc.html) · [M](../V2F-WhatsApp/M-V2F-Recorrido.dc.html) | 7 |
+| F022 · Equipos | Plataforma | [V2F-Equipos](../V2F-WhatsApp/V2F-Equipos.dc.html) · [M](../V2F-WhatsApp/M-V2F-Equipos.dc.html) · [LC3-V2F-Equipos](../Comunicacion-Compacta/LC3-V2F-Equipos.dc.html) · [M](../Comunicacion-Compacta/M-LC3-V2F-Equipos.dc.html) | 10 |
+| F023 · Crear equipo | Plataforma | [V2F-CrearEquipo](../V2F-WhatsApp/V2F-CrearEquipo.dc.html) · [M](../V2F-WhatsApp/M-V2F-CrearEquipo.dc.html) | 5 |
+| F024 · Editar equipo | Plataforma | [V2F-EditarEquipo](../V2F-WhatsApp/V2F-EditarEquipo.dc.html) · [M](../V2F-WhatsApp/M-V2F-EditarEquipo.dc.html) | 6 |
+| F025 · Borrar equipo | Plataforma | [V2F-BorrarEquipo](../V2F-WhatsApp/V2F-BorrarEquipo.dc.html) · [M](../V2F-WhatsApp/M-V2F-BorrarEquipo.dc.html) | 4 |
+| F026 · Plantillas para consultas | Plataforma | [V2F-Plantillas](../V2F-WhatsApp/V2F-Plantillas.dc.html) · [M](../V2F-WhatsApp/M-V2F-Plantillas.dc.html) · [LC3-V2F-Plantillas](../Comunicacion-Compacta/LC3-V2F-Plantillas.dc.html) · [M](../Comunicacion-Compacta/M-LC3-V2F-Plantillas.dc.html) | 11 |
+| F027 · Nueva plantilla | Plataforma | [V2F-CrearPlantilla](../V2F-WhatsApp/V2F-CrearPlantilla.dc.html) · [M](../V2F-WhatsApp/M-V2F-CrearPlantilla.dc.html) | 5 |
+| F028 · Variables y vista previa | Plataforma | [V2F-Variables](../V2F-WhatsApp/V2F-Variables.dc.html) · [M](../V2F-WhatsApp/M-V2F-Variables.dc.html) | 4 |
+| F029 · Revisión de Meta | Plataforma | [V2F-EnRevision](../V2F-WhatsApp/V2F-EnRevision.dc.html) · [M](../V2F-WhatsApp/M-V2F-EnRevision.dc.html) | 6 |
+| F030 · Plantilla rechazada | Plataforma | [V2F-Rechazo](../V2F-WhatsApp/V2F-Rechazo.dc.html) · [M](../V2F-WhatsApp/M-V2F-Rechazo.dc.html) | 3 |
+| F031 · Eliminar plantilla | Plataforma | [V2F-BorrarPlantilla](../V2F-WhatsApp/V2F-BorrarPlantilla.dc.html) · [M](../V2F-WhatsApp/M-V2F-BorrarPlantilla.dc.html) | 4 |
+| F032 · Plantillas del sistema | Plataforma | [V2F-Sistema](../V2F-WhatsApp/V2F-Sistema.dc.html) · [M](../V2F-WhatsApp/M-V2F-Sistema.dc.html) · [LC3-V2F-Sistema](../Comunicacion-Compacta/LC3-V2F-Sistema.dc.html) · [M](../Comunicacion-Compacta/M-LC3-V2F-Sistema.dc.html) | 6 |
+| F033 · Detalle del sistema | Plataforma | [V2F-Detalle](../V2F-WhatsApp/V2F-Detalle.dc.html) · [M](../V2F-WhatsApp/M-V2F-Detalle.dc.html) | 4 |
+| F034 · Inicio con Asistente | Organización | [V2G-Inicio](../V2G-Asistente/V2G-Inicio.dc.html) · [M](../V2G-Asistente/M-V2G-Inicio.dc.html) | 7 |
+| F035 · Primera consulta | Organización | [V2G-Consentimiento](../V2G-Asistente/V2G-Consentimiento.dc.html) · [M](../V2G-Asistente/M-V2G-Consentimiento.dc.html) | 4 |
+| F036 · Consultas rápidas | Organización | [V2G-Rapidas](../V2G-Asistente/V2G-Rapidas.dc.html) · [M](../V2G-Asistente/M-V2G-Rapidas.dc.html) | 6 |
+| F037 · Conversación y respuesta | Organización | [V2G-Respuesta](../V2G-Asistente/V2G-Respuesta.dc.html) · [M](../V2G-Asistente/M-V2G-Respuesta.dc.html) | 9 |
+| F038 · Historial de conversaciones | Organización | [V2G-Historial](../V2G-Asistente/V2G-Historial.dc.html) · [M](../V2G-Asistente/M-V2G-Historial.dc.html) · [LC3-V2G-Historial](../Comunicacion-Compacta/LC3-V2G-Historial.dc.html) · [M](../Comunicacion-Compacta/M-LC3-V2G-Historial.dc.html) | 11 |
+| F039 · Acciones y nombre | Organización | [V2G-Nombre](../V2G-Asistente/V2G-Nombre.dc.html) · [M](../V2G-Asistente/M-V2G-Nombre.dc.html) | 4 |
+| F040 · Guardar y exportar | Organización | [V2G-Exportar](../V2G-Asistente/V2G-Exportar.dc.html) · [M](../V2G-Asistente/M-V2G-Exportar.dc.html) | 5 |
+| F041 · Borrar conversación | Organización | [V2G-Borrar](../V2G-Asistente/V2G-Borrar.dc.html) · [M](../V2G-Asistente/M-V2G-Borrar.dc.html) | 4 |
+| F042 · Adjuntar archivos | Organización | [V2G-Adjuntos](../V2G-Asistente/V2G-Adjuntos.dc.html) · [M](../V2G-Asistente/M-V2G-Adjuntos.dc.html) | 10 |
+| F043 · Audio y transcripción | Organización | [V2G-Audio](../V2G-Asistente/V2G-Audio.dc.html) · [M](../V2G-Asistente/M-V2G-Audio.dc.html) | 6 |
+| F044 · Reporte de Organización | Organización | [V2G-Reporte](../V2G-Asistente/V2G-Reporte.dc.html) · [M](../V2G-Asistente/M-V2G-Reporte.dc.html) | 8 |
+| F045 · Propuesta para revisar | Organización | [V2G-Propuesta](../V2G-Asistente/V2G-Propuesta.dc.html) · [M](../V2G-Asistente/M-V2G-Propuesta.dc.html) | 5 |
+| F046 · Configuración de Organización | Organización | [V2G-Configuracion](../V2G-Asistente/V2G-Configuracion.dc.html) · [M](../V2G-Asistente/M-V2G-Configuracion.dc.html) | 5 |
+| F047 · Elección de clave | Organización | [V2G-Clave](../V2G-Asistente/V2G-Clave.dc.html) · [M](../V2G-Asistente/M-V2G-Clave.dc.html) | 4 |
+| F048 · Clave propia y proveedor | Organización | [V2G-Propia](../V2G-Asistente/V2G-Propia.dc.html) · [M](../V2G-Asistente/M-V2G-Propia.dc.html) | 8 |
+| F049 · Modelo y esfuerzo | Organización | [V2G-Modelo](../V2G-Asistente/V2G-Modelo.dc.html) · [M](../V2G-Asistente/M-V2G-Modelo.dc.html) | 6 |
+| F050 · Uso por día | Organización | [V2G-Dia](../V2G-Asistente/V2G-Dia.dc.html) · [M](../V2G-Asistente/M-V2G-Dia.dc.html) | 5 |
+| F051 · Uso por persona | Organización | [V2G-Persona](../V2G-Asistente/V2G-Persona.dc.html) · [M](../V2G-Asistente/M-V2G-Persona.dc.html) | 4 |
+| F052 · Tope mensual | Organización | [V2G-Presupuesto](../V2G-Asistente/V2G-Presupuesto.dc.html) · [M](../V2G-Asistente/M-V2G-Presupuesto.dc.html) | 4 |
+| F053 · Cupo diario y espera | Organización | [V2G-Cupo](../V2G-Asistente/V2G-Cupo.dc.html) · [M](../V2G-Asistente/M-V2G-Cupo.dc.html) | 6 |
+| F054 · Inicio del operador | Plataforma | [V2G-Operador](../V2G-Asistente/V2G-Operador.dc.html) · [M](../V2G-Asistente/M-V2G-Operador.dc.html) | 6 |
+| F055 · Lecturas de Plataforma | Plataforma | [V2G-Lecturas](../V2G-Asistente/V2G-Lecturas.dc.html) · [M](../V2G-Asistente/M-V2G-Lecturas.dc.html) | 6 |
+| F056 · Historial del operador | Plataforma | [V2G-HistorialOperador](../V2G-Asistente/V2G-HistorialOperador.dc.html) · [M](../V2G-Asistente/M-V2G-HistorialOperador.dc.html) · [LC3-V2G-HistorialOperador](../Comunicacion-Compacta/LC3-V2G-HistorialOperador.dc.html) · [M](../Comunicacion-Compacta/M-LC3-V2G-HistorialOperador.dc.html) | 10 |
+| F057 · Límites del operador | Plataforma | [V2G-CupoOperador](../V2G-Asistente/V2G-CupoOperador.dc.html) · [M](../V2G-Asistente/M-V2G-CupoOperador.dc.html) | 7 |
+| F058 · Configuración global | Plataforma | [V2G-Global](../V2G-Asistente/V2G-Global.dc.html) · [M](../V2G-Asistente/M-V2G-Global.dc.html) | 10 |
+| F059 · Modelos permitidos | Plataforma | [V2G-Permitidos](../V2G-Asistente/V2G-Permitidos.dc.html) · [M](../V2G-Asistente/M-V2G-Permitidos.dc.html) | 5 |
+| F060 · Presupuestos y concurrencia | Plataforma | [V2G-Limites](../V2G-Asistente/V2G-Limites.dc.html) · [M](../V2G-Asistente/M-V2G-Limites.dc.html) | 5 |
+| F061 · WhatsApp y retención | Plataforma | [V2G-Retencion](../V2G-Asistente/V2G-Retencion.dc.html) · [M](../V2G-Asistente/M-V2G-Retencion.dc.html) | 4 |
+| F062 · Catálogo de modelos | Plataforma | [V2G-Catalogo](../V2G-Asistente/V2G-Catalogo.dc.html) · [M](../V2G-Asistente/M-V2G-Catalogo.dc.html) | 5 |
+| F063 · Agregar o editar modelo | Plataforma | [V2G-Editor](../V2G-Asistente/V2G-Editor.dc.html) · [M](../V2G-Asistente/M-V2G-Editor.dc.html) | 5 |
+| F064 · Capacidades y esfuerzos | Plataforma | [V2G-Capacidades](../V2G-Asistente/V2G-Capacidades.dc.html) · [M](../V2G-Asistente/M-V2G-Capacidades.dc.html) | 4 |
+| F065 · Tokens, caché y contexto largo | Plataforma | [V2G-Tokens](../V2G-Asistente/V2G-Tokens.dc.html) · [M](../V2G-Asistente/M-V2G-Tokens.dc.html) | 7 |
+| F066 · Consumo de Plataforma | Plataforma | [V2G-Consumo](../V2G-Asistente/V2G-Consumo.dc.html) · [M](../V2G-Asistente/M-V2G-Consumo.dc.html) | 4 |
+| F067 · Lectura de costos por clave | Plataforma | [V2G-Costos](../V2G-Asistente/V2G-Costos.dc.html) · [M](../V2G-Asistente/M-V2G-Costos.dc.html) | 4 |
+| F068 · Uso sin configuración | Plataforma | [V2G-Consulta](../V2G-Asistente/V2G-Consulta.dc.html) · [M](../V2G-Asistente/M-V2G-Consulta.dc.html) | 4 |
+| F069 · Política de clave propia | Plataforma | [V2G-Politica](../V2G-Asistente/V2G-Politica.dc.html) · [M](../V2G-Asistente/M-V2G-Politica.dc.html) | 7 |
+| F070 · Clientes y bandejas | Organización | [V3A-Clientes](../V3A-WhatsApp/V3A-Clientes.dc.html) · [M](../V3A-WhatsApp/M-V3A-Clientes.dc.html) · [LC3-V3A-Clientes](../Comunicacion-Compacta/LC3-V3A-Clientes.dc.html) · [M](../Comunicacion-Compacta/M-LC3-V3A-Clientes.dc.html) | 11 |
+| F071 · Internos | Organización | [V3A-Internos](../V3A-WhatsApp/V3A-Internos.dc.html) · [M](../V3A-WhatsApp/M-V3A-Internos.dc.html) · [LC3-V3A-Internos](../Comunicacion-Compacta/LC3-V3A-Internos.dc.html) · [M](../Comunicacion-Compacta/M-LC3-V3A-Internos.dc.html) | 9 |
+| F072 · Filtros y sin tomar | Organización | [V3A-Filtros](../V3A-WhatsApp/V3A-Filtros.dc.html) · [M](../V3A-WhatsApp/M-V3A-Filtros.dc.html) | 5 |
+| F073 · Conversación de cliente | Organización | [V3A-Chat](../V3A-WhatsApp/V3A-Chat.dc.html) · [M](../V3A-WhatsApp/M-V3A-Chat.dc.html) | 7 |
+| F074 · Responder y adjuntar | Organización | [V3A-Respuesta](../V3A-WhatsApp/V3A-Respuesta.dc.html) · [M](../V3A-WhatsApp/M-V3A-Respuesta.dc.html) | 9 |
+| F075 · Nota interna | Organización | [V3A-Nota](../V3A-WhatsApp/V3A-Nota.dc.html) · [M](../V3A-WhatsApp/M-V3A-Nota.dc.html) | 3 |
+| F076 · Pasar la conversación | Organización | [V3A-Pasar](../V3A-WhatsApp/V3A-Pasar.dc.html) · [M](../V3A-WhatsApp/M-V3A-Pasar.dc.html) | 7 |
+| F077 · Atención con Asistente | Organización | [V3A-Asistente](../V3A-WhatsApp/V3A-Asistente.dc.html) · [M](../V3A-WhatsApp/M-V3A-Asistente.dc.html) | 5 |
+| F078 · Ventana de 24 horas | Organización | [V3A-Ventana](../V3A-WhatsApp/V3A-Ventana.dc.html) · [M](../V3A-WhatsApp/M-V3A-Ventana.dc.html) | 3 |
+| F079 · Plantilla para el chat | Organización | [V3A-PlantillaChat](../V3A-WhatsApp/V3A-PlantillaChat.dc.html) · [M](../V3A-WhatsApp/M-V3A-PlantillaChat.dc.html) | 5 |
+| F080 · Enviar un formulario | Organización | [V3A-Formulario](../V3A-WhatsApp/V3A-Formulario.dc.html) · [M](../V3A-WhatsApp/M-V3A-Formulario.dc.html) | 4 |
+| F081 · Retomar o enviar Flow | Organización | [V3A-Retomar](../V3A-WhatsApp/V3A-Retomar.dc.html) · [M](../V3A-WhatsApp/M-V3A-Retomar.dc.html) | 21 |
+| F082 · Contactos | Organización | [V3A-Contactos](../V3A-WhatsApp/V3A-Contactos.dc.html) · [M](../V3A-WhatsApp/M-V3A-Contactos.dc.html) · [LC3-V3A-Contactos](../Comunicacion-Compacta/LC3-V3A-Contactos.dc.html) · [M](../Comunicacion-Compacta/M-LC3-V3A-Contactos.dc.html) | 10 |
+| F083 · Ficha del contacto | Organización | [V3A-Contacto](../V3A-WhatsApp/V3A-Contacto.dc.html) · [M](../V3A-WhatsApp/M-V3A-Contacto.dc.html) | 4 |
+| F084 · Editar contacto | Organización | [V3A-EditarContacto](../V3A-WhatsApp/V3A-EditarContacto.dc.html) · [M](../V3A-WhatsApp/M-V3A-EditarContacto.dc.html) | 6 |
+| F085 · Importar contactos | Organización | [V3A-Importar](../V3A-WhatsApp/V3A-Importar.dc.html) · [M](../V3A-WhatsApp/M-V3A-Importar.dc.html) | 6 |
+| F086 · Difusiones | Organización | [V3A-Difusiones](../V3A-WhatsApp/V3A-Difusiones.dc.html) · [M](../V3A-WhatsApp/M-V3A-Difusiones.dc.html) · [LC3-V3A-Difusiones](../Comunicacion-Compacta/LC3-V3A-Difusiones.dc.html) · [M](../Comunicacion-Compacta/M-LC3-V3A-Difusiones.dc.html) | 11 |
+| F087 · Nueva difusión | Organización | [V3A-NuevaDifusion](../V3A-WhatsApp/V3A-NuevaDifusion.dc.html) · [M](../V3A-WhatsApp/M-V3A-NuevaDifusion.dc.html) | 6 |
+| F088 · Programar y confirmar | Organización | [V3A-Programar](../V3A-WhatsApp/V3A-Programar.dc.html) · [M](../V3A-WhatsApp/M-V3A-Programar.dc.html) | 6 |
+| F089 · Resultados y recuperación | Organización | [V3A-Resultados](../V3A-WhatsApp/V3A-Resultados.dc.html) · [M](../V3A-WhatsApp/M-V3A-Resultados.dc.html) | 7 |
+| F090 · Números de la organización | Organización | [V3A-Numeros](../V3A-WhatsApp/V3A-Numeros.dc.html) · [M](../V3A-WhatsApp/M-V3A-Numeros.dc.html) · [LC3-V3A-Numeros](../Comunicacion-Compacta/LC3-V3A-Numeros.dc.html) · [M](../Comunicacion-Compacta/M-LC3-V3A-Numeros.dc.html) | 9 |
+| F091 · Primer número | Organización | [V3A-PrimerNumero](../V3A-WhatsApp/V3A-PrimerNumero.dc.html) · [M](../V3A-WhatsApp/M-V3A-PrimerNumero.dc.html) | 2 |
+| F092 · Conectar un número | Organización | [V3A-Conectar](../V3A-WhatsApp/V3A-Conectar.dc.html) · [M](../V3A-WhatsApp/M-V3A-Conectar.dc.html) | 12 |
+| F093 · Autorización en Meta | Organización | [V3A-Meta](../V3A-WhatsApp/V3A-Meta.dc.html) · [M](../V3A-WhatsApp/M-V3A-Meta.dc.html) | 8 |
+| F094 · Coexistencia | Organización | [V3A-Coexistencia](../V3A-WhatsApp/V3A-Coexistencia.dc.html) · [M](../V3A-WhatsApp/M-V3A-Coexistencia.dc.html) | 8 |
+| F095 · Asignación y desconexión | Organización | [V3A-Asignacion](../V3A-WhatsApp/V3A-Asignacion.dc.html) · [M](../V3A-WhatsApp/M-V3A-Asignacion.dc.html) | 5 |
+| F096 · Medio de pago y calidad | Organización | [V3A-Pago](../V3A-WhatsApp/V3A-Pago.dc.html) · [M](../V3A-WhatsApp/M-V3A-Pago.dc.html) | 6 |
+| F097 · Reconectar | Organización | [V3A-Reconectar](../V3A-WhatsApp/V3A-Reconectar.dc.html) · [M](../V3A-WhatsApp/M-V3A-Reconectar.dc.html) | 4 |
+| F098 · Bot por número | Organización | [V3A-Bot](../V3A-WhatsApp/V3A-Bot.dc.html) · [M](../V3A-WhatsApp/M-V3A-Bot.dc.html) | 7 |
+| F099 · Horario y mensajes | Organización | [V3A-Horarios](../V3A-WhatsApp/V3A-Horarios.dc.html) · [M](../V3A-WhatsApp/M-V3A-Horarios.dc.html) | 4 |
+| F100 · Opción del menú | Organización | [V3A-Opcion](../V3A-WhatsApp/V3A-Opcion.dc.html) · [M](../V3A-WhatsApp/M-V3A-Opcion.dc.html) | 5 |
+| F101 · Recorrido del bot | Organización | [V3A-Recorrido](../V3A-WhatsApp/V3A-Recorrido.dc.html) · [M](../V3A-WhatsApp/M-V3A-Recorrido.dc.html) | 4 |
+| F102 · Equipos | Organización | [V3A-Equipos](../V3A-WhatsApp/V3A-Equipos.dc.html) · [M](../V3A-WhatsApp/M-V3A-Equipos.dc.html) · [LC3-V3A-Equipos](../Comunicacion-Compacta/LC3-V3A-Equipos.dc.html) · [M](../Comunicacion-Compacta/M-LC3-V3A-Equipos.dc.html) | 9 |
+| F103 · Crear o editar equipo | Organización | [V3A-Equipo](../V3A-WhatsApp/V3A-Equipo.dc.html) · [M](../V3A-WhatsApp/M-V3A-Equipo.dc.html) | 6 |
+| F104 · Eliminar equipo | Organización | [V3A-EliminarEquipo](../V3A-WhatsApp/V3A-EliminarEquipo.dc.html) · [M](../V3A-WhatsApp/M-V3A-EliminarEquipo.dc.html) | 3 |
+| F105 · Conservación y sesiones | Organización | [V3A-Conservacion](../V3A-WhatsApp/V3A-Conservacion.dc.html) · [M](../V3A-WhatsApp/M-V3A-Conservacion.dc.html) | 5 |
+| F106 · Plantillas de organización | Organización | [V3A-Plantillas](../V3A-WhatsApp/V3A-Plantillas.dc.html) · [M](../V3A-WhatsApp/M-V3A-Plantillas.dc.html) · [LC3-V3A-Plantillas](../Comunicacion-Compacta/LC3-V3A-Plantillas.dc.html) · [M](../Comunicacion-Compacta/M-LC3-V3A-Plantillas.dc.html) | 9 |
+| F107 · Crear plantilla | Organización | [V3A-CrearPlantilla](../V3A-WhatsApp/V3A-CrearPlantilla.dc.html) · [M](../V3A-WhatsApp/M-V3A-CrearPlantilla.dc.html) | 6 |
+| F108 · Vista previa y baja | Organización | [V3A-VistaPrevia](../V3A-WhatsApp/V3A-VistaPrevia.dc.html) · [M](../V3A-WhatsApp/M-V3A-VistaPrevia.dc.html) | 3 |
+| F109 · Revisión de la plantilla | Organización | [V3A-Revision](../V3A-WhatsApp/V3A-Revision.dc.html) · [M](../V3A-WhatsApp/M-V3A-Revision.dc.html) | 4 |
+| F110 · Invitar por teléfono | Organización | [V3A-Telefonos](../V3A-WhatsApp/V3A-Telefonos.dc.html) · [M](../V3A-WhatsApp/M-V3A-Telefonos.dc.html) | 5 |
+| F111 · Revisión de invitaciones | Organización | [V3A-Invitaciones](../V3A-WhatsApp/V3A-Invitaciones.dc.html) · [M](../V3A-WhatsApp/M-V3A-Invitaciones.dc.html) | 6 |
+| F112 · Mensajes personales | Personal | [V3A-Mensajes](../V3A-WhatsApp/V3A-Mensajes.dc.html) · [M](../V3A-WhatsApp/M-V3A-Mensajes.dc.html) · [LC3-V3A-Mensajes](../Comunicacion-Compacta/LC3-V3A-Mensajes.dc.html) · [M](../Comunicacion-Compacta/M-LC3-V3A-Mensajes.dc.html) | 8 |
+| F113 · Conversación personal | Personal | [V3A-Mensaje](../V3A-WhatsApp/V3A-Mensaje.dc.html) · [M](../V3A-WhatsApp/M-V3A-Mensaje.dc.html) | 4 |
+| F114 · Entradas pendientes | Organización | [V3A-Pendientes](../V3A-WhatsApp/V3A-Pendientes.dc.html) · [M](../V3A-WhatsApp/M-V3A-Pendientes.dc.html) | 21 |
+| F115 · Responder un pendiente | Organización | [V3A-ResponderPendiente](../V3A-WhatsApp/V3A-ResponderPendiente.dc.html) · [M](../V3A-WhatsApp/M-V3A-ResponderPendiente.dc.html) | 3 |
+| F116 · Descartar un pendiente | Organización | [V3A-Descartar](../V3A-WhatsApp/V3A-Descartar.dc.html) · [M](../V3A-WhatsApp/M-V3A-Descartar.dc.html) | 3 |
+| F117 · Propuesta del Asistente | Organización | [V3A-Propuesta](../V3A-WhatsApp/V3A-Propuesta.dc.html) · [M](../V3A-WhatsApp/M-V3A-Propuesta.dc.html) | 9 |
+| F118 · Invitación propuesta | Organización | [V3A-Invitar](../V3A-WhatsApp/V3A-Invitar.dc.html) · [M](../V3A-WhatsApp/M-V3A-Invitar.dc.html) | 6 |
+| F119 · Cambio de roles | Organización | [V3A-Miembro](../V3A-WhatsApp/V3A-Miembro.dc.html) · [M](../V3A-WhatsApp/M-V3A-Miembro.dc.html) | 3 |
+| F120 · Quitar de la organización | Organización | [V3A-Quitar](../V3A-WhatsApp/V3A-Quitar.dc.html) · [M](../V3A-WhatsApp/M-V3A-Quitar.dc.html) | 2 |
+| F121 · Nuevo rol propuesto | Organización | [V3A-CrearRol](../V3A-WhatsApp/V3A-CrearRol.dc.html) · [M](../V3A-WhatsApp/M-V3A-CrearRol.dc.html) | 4 |
+| F122 · Cambio de permisos | Organización | [V3A-Rol](../V3A-WhatsApp/V3A-Rol.dc.html) · [M](../V3A-WhatsApp/M-V3A-Rol.dc.html) | 3 |
+| F123 · Dar de baja un rol | Organización | [V3A-BajaRol](../V3A-WhatsApp/V3A-BajaRol.dc.html) · [M](../V3A-WhatsApp/M-V3A-BajaRol.dc.html) | 3 |
+| F124 · Reporte del Asistente | Organización | [V3A-Reporte](../V3A-WhatsApp/V3A-Reporte.dc.html) · [M](../V3A-WhatsApp/M-V3A-Reporte.dc.html) | 9 |
+| F125 · Chats de clientes | Organización | [V6A-A08](../V6A-Base/V6A-A08.dc.html) · [M](../V6A-Base/M-V6A-A08.dc.html) | 11 |
+| F126 · Consultas de Plataforma | Plataforma | [V6A-A09](../V6A-Base/V6A-A09.dc.html) · [M](../V6A-Base/M-V6A-A09.dc.html) | 11 |
+| F127 · Resultados de difusión | Organización | [V6A-A10](../V6A-Base/V6A-A10.dc.html) · [M](../V6A-Base/M-V6A-A10.dc.html) | 3 |
+| F128 · Configuración de WhatsApp | Organización | [V6A-A12](../V6A-Base/V6A-A12.dc.html) · [M](../V6A-Base/M-V6A-A12.dc.html) | 10 |
+| F129 · Asistente de la organización | Organización | [V6A-A13](../V6A-Base/V6A-A13.dc.html) · [M](../V6A-Base/M-V6A-A13.dc.html) | 3 |
+| F130 · Asistente personal | Personal | [V6A-A14](../V6A-Base/V6A-A14.dc.html) · [M](../V6A-Base/M-V6A-A14.dc.html) | 3 |
+| F131 · Asistente de Plataforma | Plataforma | [V6A-A15](../V6A-Base/V6A-A15.dc.html) · [M](../V6A-Base/M-V6A-A15.dc.html) | 2 |
+| F132 · Fuera de horario | Organización | [V6A-A18](../V6A-Base/V6A-A18.dc.html) · [M](../V6A-Base/M-V6A-A18.dc.html) | 5 |
+| F133 · Difusiones | Organización | [V6A-A20](../V6A-Base/V6A-A20.dc.html) · [M](../V6A-Base/M-V6A-A20.dc.html) · [LC3-V6A-A20](../Comunicacion-Compacta/LC3-V6A-A20.dc.html) · [M](../Comunicacion-Compacta/M-LC3-V6A-A20.dc.html) | 14 |
+| F134 · Vigencias y conservación | Plataforma | [V6C-C01](../V6C-MCP/V6C-C01.dc.html) · [M](../V6C-MCP/M-V6C-C01.dc.html) | 14 |
+| F135 · Integraciones | Organización | [V6C-C02](../V6C-MCP/V6C-C02.dc.html) · [M](../V6C-MCP/M-V6C-C02.dc.html) · [LC4-V6C-C02](../Formularios-Compactos/LC4-V6C-C02.dc.html) · [M](../Formularios-Compactos/M-LC4-V6C-C02.dc.html) | 23 |
+| F136 · Nueva integración | Organización | [V6C-C03](../V6C-MCP/V6C-C03.dc.html) · [M](../V6C-MCP/M-V6C-C03.dc.html) | 17 |
+| F137 · Entrega del secreto | Organización | [V6C-C04](../V6C-MCP/V6C-C04.dc.html) · [M](../V6C-MCP/M-V6C-C04.dc.html) | 9 |
+| F138 · Rotar el secreto | Organización | [V6C-C05](../V6C-MCP/V6C-C05.dc.html) · [M](../V6C-MCP/M-V6C-C05.dc.html) | 12 |
+| F139 · Dar de baja | Organización | [V6C-C06](../V6C-MCP/V6C-C06.dc.html) · [M](../V6C-MCP/M-V6C-C06.dc.html) | 9 |
+| F140 · Detalle y comentarios | Organización | [V6C-C07](../V6C-MCP/V6C-C07.dc.html) · [M](../V6C-MCP/M-V6C-C07.dc.html) | 18 |
+| F141 · Asistencia a organizaciones | Plataforma | [V6C-C11](../V6C-MCP/V6C-C11.dc.html) · [M](../V6C-MCP/M-V6C-C11.dc.html) · [LC4-V6C-C11](../Formularios-Compactos/LC4-V6C-C11.dc.html) · [M](../Formularios-Compactos/M-LC4-V6C-C11.dc.html) | 45 |
+| F142 · Avisos de vencimiento | Organización | [V6C-C12](../V6C-MCP/V6C-C12.dc.html) · [M](../V6C-MCP/M-V6C-C12.dc.html) · [LC2-V6C-C12](../Actividad-Compacta/LC2-V6C-C12.dc.html) · [M](../Actividad-Compacta/M-LC2-V6C-C12.dc.html) | 18 |
+| F143 · Permisos del rol | Organización | [V6C-C13](../V6C-MCP/V6C-C13.dc.html) · [M](../V6C-MCP/M-V6C-C13.dc.html) | 15 |
+| F144 · Cuenta de Plataforma | Plataforma | [V6C-C14](../V6C-MCP/V6C-C14.dc.html) · [M](../V6C-MCP/M-V6C-C14.dc.html) | 31 |
+| F145 · Proveedor y consumo | Organización | [V6D-D01](../V6D-IA/V6D-D01.dc.html) · [M](../V6D-IA/M-V6D-D01.dc.html) | 59 |
+| F146 · Catálogo de modelos | Plataforma | [V6D-D02](../V6D-IA/V6D-D02.dc.html) · [M](../V6D-IA/M-V6D-D02.dc.html) | 55 |
+
+**Comprobaciones al adoptar en el producto**
+
+- F001–F033. Las credenciales de la organización se administran a pedido. Separar atención de administración del canal. En Consultas, conservar la selección al tomar, derivar y regresar.
+- F034–F069. El cupo diario se consulta en la conversación. La política de clave propia pertenece a la ficha de la organización. Respetar ausencia del módulo, pagador, límites y permisos vigentes.
+- F070–F089. Distinguir Clientes de Internos. Confirmar destinatario, ventana y consentimiento antes de retomar o enviar un Flow, según la decisión 321.
+- F090–F124. Separar las conversaciones personales de las entradas pendientes de Organización. F114–F116 conservan la resolución humana prevista por la decisión 323. La reactivación pertenece a Módulos y suscripciones.
+- F125–F146. F141 requiere asistencia vigente y preserva los comentarios privados. En F143–F144 distinguir rol de Organización y permisos individuales de Plataforma. P5 y MCP saliente conservan su alcance pendiente. F145–F146 no adelantan cambios de proveedor ni de modelos de P2.
+
+V7G sigue en revisión visual con 97 parejas de Formularios. La implementación y las verificaciones de producto quedan pendientes.
