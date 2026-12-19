@@ -439,23 +439,36 @@ test("la comprobación lee el mensaje compuesto del código junto con los intent
   } finally { await browser.close(); }
 });
 
-test("la salida móvil usa Volver a Más desde Mi cuenta, que no tiene barra de secciones", async () => {
+test("la salida móvil usa la barra si está, vuelve a Más desde Mi cuenta y al listado desde el editor de Catálogos", async () => {
   const browser = await chromium.launch({ headless: true });
   try {
     const page = await browser.newPage();
     page.setDefaultTimeout(500);
-    for (const door of ['<a href="#" aria-label="Volver a Más">‹</a>', '<nav aria-label="Secciones"><a href="#">Más</a></nav>']) {
+    const bar = '<nav aria-label="Secciones"><a href="#">Más</a></nav>';
+    const editor = '<a href="#" aria-label="Volver a Catálogos">‹</a>';
+    for (const [door, expected] of [
+      ['<a href="#" aria-label="Volver a Más">‹</a>', ["Volver a Más", "Salir"]],
+      [bar, ["Más", "Salir"]],
+      [editor + bar, ["Más", "Salir"]],
+      [editor, ["Volver a Catálogos", "Más", "Salir"]],
+    ]) {
       await page.setContent(`<main>${door}</main>`);
-      await page.evaluate(() => {
-        delete document.body.dataset.signedOut;
-        document.querySelector("a").addEventListener("click", (event) => {
+      await page.evaluate((sections) => {
+        const main = document.querySelector("main");
+        const clicks = [];
+        main.addEventListener("click", (event) => {
           event.preventDefault();
-          document.querySelector("main").innerHTML = '<button>Salir</button>';
-          document.querySelector("button").addEventListener("click", () => { document.body.dataset.signedOut = "true"; });
+          const name = event.target.getAttribute("aria-label") ?? event.target.textContent;
+          clicks.push(name);
+          main.dataset.clicks = JSON.stringify(clicks);
+          if (name === "Volver a Catálogos") {
+            main.innerHTML = "<h1>Catálogos</h1>";
+            requestAnimationFrame(() => main.insertAdjacentHTML("beforeend", sections));
+          } else if (name !== "Salir") main.innerHTML = "<button>Salir</button>";
         });
-      });
-      await signOutMobile(page);
-      assert.equal(await page.locator("body").getAttribute("data-signed-out"), "true");
+      }, bar);
+      await assert.doesNotReject(() => signOutMobile(page), expected.join(" → "));
+      assert.deepEqual(JSON.parse(await page.locator("main").getAttribute("data-clicks")), expected);
     }
   } finally { await browser.close(); }
 });
