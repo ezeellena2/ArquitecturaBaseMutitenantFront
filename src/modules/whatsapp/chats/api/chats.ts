@@ -1,3 +1,4 @@
+import { ApiError } from "@/shared/api/ApiError";
 import type { components, paths } from "@/shared/api/generated/schema";
 import { api, type UploadProgress } from "@/shared/api/httpClient";
 import type { PageSize } from "@/shared/api/pageSizes";
@@ -177,8 +178,17 @@ export function fetchSendableForms(scope: OrganizationChatsScope, id: string, qu
 }
 
 /** Envía un formulario publicado desde una conversación de la organización; 202 con `sessionId` y `messageId` (E14). */
-export function sendForm(scope: OrganizationChatsScope, id: string, request: SendWhatsAppFormRequest, key: string) {
-  return api.post<SendWhatsAppFormResponse>(`${conversationPath(scope, id)}/forms`, request, idempotent(key));
+export async function sendForm(scope: OrganizationChatsScope, id: string, request: SendWhatsAppFormRequest, key: string) {
+  // Si el cuerpo se cortó, el mismo POST puede recuperar el recibo con la clave original.
+  try {
+    const receipt = await api.post<SendWhatsAppFormResponse>(`${conversationPath(scope, id)}/forms`, request, idempotent(key));
+    if (typeof receipt?.sessionId !== "string" || !receipt.sessionId.trim()
+      || typeof receipt.messageId !== "string" || !receipt.messageId.trim()) throw ApiError.network();
+    return receipt;
+  } catch (error) {
+    if (error instanceof SyntaxError) throw ApiError.network();
+    throw error;
+  }
 }
 
 // Las opciones se piden de a páginas con búsqueda en el servidor (`useResourceOptions`); estas rutas no ordenan.
