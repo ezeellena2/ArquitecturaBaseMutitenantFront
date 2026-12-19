@@ -1,5 +1,7 @@
 # Modernización visual · Inventario de partida
 
+**Revisión de densidad · 18/12/2026.** [Diagnóstico y criterio de las 491 parejas](revision-compacta.md). [Usuarios · Lista compacta](Usuarios-Compacta/README.md) actualiza el aspecto de dos referencias a un mismo listado. La biblioteca, los recorridos y este ejemplo quedan fuera del total de tareas.
+
 V7A · [Mapa de componentes, variantes, marcas y pruebas](V7A/README.md). La adopción progresiva conserva las parejas aprobadas y comienza con el [piloto de Usuarios](V7A/piloto.md).
 
 **Corte del 17/12/2026 · V3G.** El plan de Diseño vive en el back, en `docs/plans/2026-12-16-modernizacion-visual.md`. Esta lista permite localizar cada fuente incluso cuando se renueva la navegación. Para abrir una, buscá el ID en el Estudio. El prefijo `M-` identifica su vista de teléfono por convención. No deducir la aprobación, el acceso ni la existencia de una ruta por el nombre.

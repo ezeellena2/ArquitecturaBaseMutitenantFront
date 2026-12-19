@@ -294,8 +294,8 @@
       "control": "Comparar con Organización sin permitir que se superen los máximos. Cubrir edición concurrente y validaciones en teléfono.",
       "limite": "platform.settings.manage",
       "revisiones": {
-        "V4E-Maximos": "444fa6f8f39bfd162e3d0a535cecc8790f75db9c34443449eb0633539a7d192f",
-        "M-V4E-Maximos": "b5fd3653f386f9562367218cc8950f5b9f24875cb446fa6f3f78aa3e20ecdf59"
+        "V4E-Maximos": "fb2d4ec65fb2a4e9d98cff71256dcdf89c14fa35f64794b27254dbbea7ad4a85",
+        "M-V4E-Maximos": "1254f402aeb428180b29646d8d0ed236f590a597796f918b881efd2cdce49363"
       }
     },
     "V4E-Biblioteca": {
@@ -304,8 +304,8 @@
       "control": "Filtrar por categoría y vigencia. Separar borrador, publicación y retiro de la copia de Organización.",
       "limite": "platform.formtemplates.manage",
       "revisiones": {
-        "V4E-Biblioteca": "2082fec1d4fb65a1089e5678e09ad528c3cd03af59ba02c87fb2878786e69331",
-        "M-V4E-Biblioteca": "3cd544f4a837cb5514c90296285d0b58d08be95630ed59ade3c5becfba0d27c2"
+        "V4E-Biblioteca": "f1d74195cecabf69f307f5319e0e814a94a25872c2b47e80aae3eb0282fb6dd5",
+        "M-V4E-Biblioteca": "17260398732237fe5748482ecac5a396d613d7c3976aed46daea59e0fb8f7dcc"
       }
     },
     "V4E-Plantilla": {
@@ -314,8 +314,8 @@
       "control": "En celular diseñar el recorrido de alta y edición desde la biblioteca. Probar borrador, versiones y salida sin guardar.",
       "limite": "platform.formtemplates.manage",
       "revisiones": {
-        "V4E-Plantilla": "ea872e7e77cb6be7d9fb22655d2adbe8f1b2e3854a2b6380d349f62d80aea156",
-        "M-V4E-Plantilla": "2cd6daa635c8b47207498fba03f415be507d49204fbc532d7a0591c77239fa92"
+        "V4E-Plantilla": "4111df2a2e14bc866910e6fd1c05865ad730e631cbcbcc47cf84b485a22ee4aa",
+        "M-V4E-Plantilla": "6656034d214614918e6d65e5567937703409101724df93261ac8800b6e4fe5b4"
       }
     },
     "V4E-Publicar": {
@@ -324,8 +324,8 @@
       "control": "En la ficha móvil revisar versión y disponibilidad antes de publicar. Las copias existentes conservan sus datos.",
       "limite": "platform.formtemplates.manage",
       "revisiones": {
-        "V4E-Publicar": "ea9c9747bb03d9b9104c4ea8855eae1f658b907f976d01ea7744ee486c914e96",
-        "M-V4E-Publicar": "d701ed02083cfe7303d9bda9e6a5da514261d7c60cd2f7550a326bb3a014055f"
+        "V4E-Publicar": "4bb7e4b9287ed9766e69bac0ed43a26ecd46426e37e2ff3ad6fa4ab053099f66",
+        "M-V4E-Publicar": "c4e8335c26e16f303d8f78b80dc8fa8330a69a8032ccdb696080c8a3d32780a4"
       }
     },
     "V4E-Retirar": {
@@ -334,8 +334,8 @@
       "control": "Separar la acción destructiva y revisar consecuencias. Impedir nuevas copias sin borrar las anteriores.",
       "limite": "platform.formtemplates.manage",
       "revisiones": {
-        "V4E-Retirar": "e285ba0a0fb8961dec8367433068c61d4abca0ee2966a22b9fb7f0ab445628dc",
-        "M-V4E-Retirar": "542ff52738e413720d0b45cd4d284b441c39c9cec2d1e4d847dda983dcdebdb3"
+        "V4E-Retirar": "769ec9eb2e386376aef763d5d8671c96d74ee74da8caa5d45b0e51ac58050c47",
+        "M-V4E-Retirar": "23e61ec9bb07ffb7d56a9e57cec5977a48444db3ec218dd932b9fc9d360f54a2"
       }
     },
     "V4E-Categorias": {
@@ -344,8 +344,8 @@
       "control": "Diseñar búsqueda y edición móvil. Validar duplicado, categoría en uso y cambios simultáneos.",
       "limite": "platform.formtemplates.manage",
       "revisiones": {
-        "V4E-Categorias": "37f68717de7a235797a3c1f1e77f474a64fe2b40403a0ba94959438e0316591e",
-        "M-V4E-Categorias": "7d2243320ef33966d8a2591bd7cb8597c6050f00f66b1cc2a5bfc24553be8955"
+        "V4E-Categorias": "1b724ca498d099b8b08c7aa919c98a3db8481aa81e5f6cb774337e37d4d8df3a",
+        "M-V4E-Categorias": "6601eced01220581b4de579c1922e98d09a78fb5230b0834f2af0d84bd746429"
       }
     },
     "V4E-Reglas": {
@@ -354,8 +354,8 @@
       "control": "Distinguir ejemplo de ejecución en una organización. Revalidar configuración de destino al copiar.",
       "limite": "platform.formtemplates.manage",
       "revisiones": {
-        "V4E-Reglas": "3dbf255c717ca7bbce1e058e890cd4efe1962bcfdc68fd59e9568b47257783be",
-        "M-V4E-Reglas": "9ee96f76b371bd11ddb4ff183203cb15f66f482b0cd28ba3a27f73e406b3ff7e"
+        "V4E-Reglas": "d4621c3c75878a9a61f8a458c480dd868ae069c1eb4c5a66cfe9eb00848e8435",
+        "M-V4E-Reglas": "f487f4a658306ad32c0573598c133d7859cdebf7d0bbe239f186db3b509eaed3"
       }
     },
     "V4E-Lectura": {
@@ -364,8 +364,8 @@
       "control": "Muestras ficticias y campos sin interpretar. La plantilla no recibe archivos ni secretos de clientes.",
       "limite": "platform.formtemplates.manage",
       "revisiones": {
-        "V4E-Lectura": "0c281f534212730c2bbe0cf98551d12f0316549e84e89d0639853af8b7660b44",
-        "M-V4E-Lectura": "160649a21da11621fa2880d19f4d83ebd600c13fc32ff5a87fe05d91825e9412"
+        "V4E-Lectura": "c44b959b409b4ce4a8d667e311bc939aa405dc543f90c5cf3f27f22d7533d8fa",
+        "M-V4E-Lectura": "d2a1b73e61776b05b538ef4f896360acca01a780a8a501be8818f0656ff3caf7"
       }
     },
     "V4E-Pdf": {
@@ -374,8 +374,8 @@
       "control": "Adaptar editor y vista previa al teléfono. Separar el documento del diseño de la biblioteca y del PDF de la organización.",
       "limite": "platform.formtemplates.manage",
       "revisiones": {
-        "V4E-Pdf": "ffaaaac494a4c462da46e6808276d73435a00492f506689e69ff688879255542",
-        "M-V4E-Pdf": "71d6a02757a92cb5ee2f94fb958c31f6b1f8b5dc380077aecf5b72f3fd849248"
+        "V4E-Pdf": "1c620e6ac5033f76028afe4fd96dbbdf884abfc88b2578b24fb1afd8abeb5b77",
+        "M-V4E-Pdf": "ce06f26f4063898d38c60b68f3fa1adfb086367808e41ecbd5645c2b7db7a110"
       }
     },
     "V4E-Asistente": {
@@ -384,8 +384,8 @@
       "control": "Comparar modelos permitidos y límites de Plataforma con asistentes de Organización. Contrastar V2G antes de adaptar.",
       "limite": "platform.assistant.configure para cambiar",
       "revisiones": {
-        "V4E-Asistente": "41071e44475bf157a3757691e856d4cbc0ec78154deeb943e38e33c7a241b9d5",
-        "M-V4E-Asistente": "6128e2c9cc8c33c1d5f2597ab4ca7805dddb36af1589909bc46da36b098bfec9"
+        "V4E-Asistente": "89d868b9771d88564ddf08d6a0a8e554faea494fecbe2afe8e445ad8c9d60751",
+        "M-V4E-Asistente": "b6fcba67445662c031b966dee72f495426a3220bdade992e86d861a1beaebb6a"
       }
     }
   }

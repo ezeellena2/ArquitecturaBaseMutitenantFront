@@ -324,8 +324,8 @@
       "control": "Separá vigencia de mensajes, retención de comentarios y caducidad del acceso. Revisá motivo, identidad y conflicto.",
       "limite": "Plataforma · Permisos individuales",
       "revisiones": {
-        "V6C-C01": "4541bde6467df4bba88e956584b3aaa685e91cb02aa114cefe5c0ba5b28d9a77",
-        "M-V6C-C01": "579c8b8b249fec5d58a3a41b8c8595bc4ee401d58bcc0a98197b8456498f4c66"
+        "V6C-C01": "e81c596eeede0f056125afc73db1168339df1617b4a2b22d35d850b200af91c4",
+        "M-V6C-C01": "7c866d208d2cf0005376c41e75a2fb2cadf0d80b0ef8bdf7b4eebfd7451bc40b"
       }
     },
     "V6C-C02": {
@@ -334,8 +334,8 @@
       "control": "Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
       "limite": "Organización · Integraciones",
       "revisiones": {
-        "V6C-C02": "1d97e4f21af6b48a9c3cb5ed1b1c0aa2966e502a93d4bab6a715524b80d271d7",
-        "M-V6C-C02": "34638de8dcc1c81726f555919a4330a2e98181796282431de9702c6cfa8a9397"
+        "V6C-C02": "110b82cbbaa77812d032d87eb4a9783f4f16535d624058e96a3a12130f0b7711",
+        "M-V6C-C02": "0000300e56c7dec0e749782b9fe2812dc6733d031091fea42bf1a8963595a182"
       }
     },
     "V6C-C03": {
@@ -344,8 +344,8 @@
       "control": "Revisá para qué se usa, plazo, roles delegables y empresa. La credencial nunca recibe Dueño ni gestión de integraciones.",
       "limite": "Organización · Integraciones",
       "revisiones": {
-        "V6C-C03": "5e55376c41bcba3256c6b9c69400851e5baa9059f93efc18463d7ada98628595",
-        "M-V6C-C03": "51aac661045faca001dcab76229572b5ab1e6e210fc5321392c0ddb74eb6b380"
+        "V6C-C03": "c3452daa06cd268fbcc071562fe4568487e943f7ce2cc48fcf877b801521291a",
+        "M-V6C-C03": "ae25c9c12082b7202691165b88dae8b2d38a29d9cd634c960c56b19006417846"
       }
     },
     "V6C-C04": {
@@ -354,8 +354,8 @@
       "control": "Comprobá la entrega única y el destino /mcp. No copies ni ingreses una clave real en el ejemplo.",
       "limite": "Organización · Integraciones",
       "revisiones": {
-        "V6C-C04": "8eaf6c0120e64270f6d6753bf6bbf6065c5a72c52ab71f9cd6800099259d7500",
-        "M-V6C-C04": "a88c62cab6247660202fec2bafb9e541c17feba74a4a907f508b59780f5e6da6"
+        "V6C-C04": "b1dc527e8e81da74300d65ceab60331e5344909936b43d64db6e103d6a46e8ba",
+        "M-V6C-C04": "a86b216816311941c140c9e1fcc2602e0904f58748243b657cc43b3fdcc0bdfd"
       }
     },
     "V6C-C05": {
@@ -364,8 +364,8 @@
       "control": "Controlá el vencimiento elegido y el corte inmediato del secreto previo. Si hay conflicto, volvé a leer el estado.",
       "limite": "Organización · Integraciones",
       "revisiones": {
-        "V6C-C05": "77acca2778d413110c9322675ba7ee36f98a3a7f9f35a97d206c9c00e111341f",
-        "M-V6C-C05": "d046235d9eb813285bb2b204c4f138bc0ae989b32428c95f3badc914427677e8"
+        "V6C-C05": "49aabd76fdbc1ff10bdb99f9bfef63a52c8a1db155e748db474668ef7eafb3fe",
+        "M-V6C-C05": "634408345b6e92ee328b74b6ea39b77c63ca34a7bd7876b4b30789f9c7aa74fe"
       }
     },
     "V6C-C06": {
@@ -374,8 +374,8 @@
       "control": "Verificá el nombre y las consecuencias antes de confirmar. El cierre conserva los comentarios según la retención.",
       "limite": "Organización · Integraciones",
       "revisiones": {
-        "V6C-C06": "5ea84f0721d3841a83fad50cd0fb49966e100628460fc96049297bef9219d6a2",
-        "M-V6C-C06": "d7c738b94c1c3b3ecdfc815568f6a1404037d2af126df955103bbd3759e3e394"
+        "V6C-C06": "054ed28527ac61d6e6a2ca5c1300c07bddd5ad95668314f6d3ad1658e43704ac",
+        "M-V6C-C06": "220f5994e82217f992e0a671cf0829be35bfbe703a4ce1e44f656df7904bb3dd"
       }
     },
     "V6C-C07": {
@@ -384,8 +384,8 @@
       "control": "Separá contenido de terceros, roles y cambios humanos. Compará edición concurrente con acceso retirado y baja.",
       "limite": "Organización · Integraciones",
       "revisiones": {
-        "V6C-C07": "baf3bc0c5ab56e2d422ed08b53f043026513fe7023e751f81d0ab8432b9bb3a2",
-        "M-V6C-C07": "6e7a75e548cd43fd5ed1df2d72b75ab6524fb542c89307533eb7d1779b8227db"
+        "V6C-C07": "482d83c8d0df9f51d809910f930c5ad699e1da5e029d87752a22f11ea3800b3b",
+        "M-V6C-C07": "89a1f46ab2767346f10cf3870e6198e50656eb85ca3b4d29323370c7b535edd1"
       }
     },
     "V6C-C08": {
@@ -394,8 +394,8 @@
       "control": "El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
       "limite": "Organización · MCP externo",
       "revisiones": {
-        "V6C-C08": "7505e4af1a17e211baf1f8bcb4aa069ae5fb36fc4ef1c82b0c77282bbb3879d3",
-        "M-V6C-C08": "72e8b777bef16a7f69822b12492135f8b2904de24710c232be883a2b0fda6b4e"
+        "V6C-C08": "704b99cbabc0e97303a371464c2abd5d196e9568c89cfdde014555e0b9a2c569",
+        "M-V6C-C08": "78367343dbc3fb2345e518c3b158ae6dc48bf96f636f10fb4d74b8fb6dbd46bc"
       }
     },
     "V6C-C09": {
@@ -404,8 +404,8 @@
       "control": "Separá el guardado local de la prueba. Contrastá organización, empresa y reemplazo del secreto sin recuperarlo.",
       "limite": "Organización · MCP externo",
       "revisiones": {
-        "V6C-C09": "ba10e989e2430f781930edc6b23a7a3734c356bdd20248a488efc71b50e696aa",
-        "M-V6C-C09": "97fa02c26e300c90f3d9683badca7e25c2cf18c021990054a63b68b261a4517f"
+        "V6C-C09": "8dc6f9f9aaa9c1be1d948082a878c5a0c56ea83cb0848baee760edd818f4c61c",
+        "M-V6C-C09": "d9cf012def10ef30342fdbb2ea963a7b52be582bfdcf3eb0b547b482604b706c"
       }
     },
     "V6C-C10": {
@@ -414,8 +414,8 @@
       "control": "Revisá el origen, el esquema y las lecturas antes de aprobar. Asignación, activación y uso son pasos distintos.",
       "limite": "Organización · MCP externo",
       "revisiones": {
-        "V6C-C10": "efa603d5831db7881e4c799a34706039f8038acb4eaeaafc6b4a0322ef60163b",
-        "M-V6C-C10": "ce4529d0596d9210ab2c19a04494dc01d966160c20e082ed80a73a7a21565216"
+        "V6C-C10": "1faf365332b450bdf9fda34023cecb345254d031653172ef9693a887f431b47a",
+        "M-V6C-C10": "9b84771a5000f4bf8f64e92b45667e58334baeccc107b2413f991207c10cdf50"
       }
     },
     "V6C-C11": {
@@ -424,8 +424,8 @@
       "control": "Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
       "limite": "Plataforma · Permisos individuales",
       "revisiones": {
-        "V6C-C11": "b788fbebd255df3753d4c12bfd80952999ec14a36094557e2cec44fa037396ef",
-        "M-V6C-C11": "c17eb90693db071c41850c464113b46e3c069ff6137e640b96fccd33fefd8862"
+        "V6C-C11": "d58a3789c3b13f2e21b25068aed705b184da6bedfd708b7816787a89ab9fa18a",
+        "M-V6C-C11": "5de1254972e1dcb3d62451b9e0de46aaa01dd4ab9226aab82828f2a00313c9b0"
       }
     },
     "V6C-C12": {
@@ -434,8 +434,8 @@
       "control": "Leer el aviso y resolver la rotación son acciones independientes. Revalidá el acceso al abrir el destino.",
       "limite": "Organización · Avisos",
       "revisiones": {
-        "V6C-C12": "42109399a754a0809c988f61f14a9a28af4715f7f129dc4a6432dc79c0961dc1",
-        "M-V6C-C12": "504df19f89e9a7f3dd09f7fe213d87c91f4e4a4c84acf54f64a8ee8f570b4a07"
+        "V6C-C12": "c4f47736f3888dbeb4d12c623a97ef50e7c28b99048d75a362c45ca259cac02d",
+        "M-V6C-C12": "e8a305fe944fa1523681a62a14b8d654c268aaf98d661f147ee3c3df910868fc"
       }
     },
     "V6C-C13": {
@@ -444,8 +444,8 @@
       "control": "Separá gestión entrante, conexión de servicios externos y uso efectivo por empresa. No delegues la gestión a una credencial.",
       "limite": "Organización · Roles",
       "revisiones": {
-        "V6C-C13": "fd5886c553df406a6b1206dbbc585066d82f05ab8f340a8a328ea94938242ea3",
-        "M-V6C-C13": "ff980d25f35d49abb83614185b4291cc69c591d4a30e0a8746f7d8a92e53e33a"
+        "V6C-C13": "aa141b29e30bcf8e3ffd3ab015490f590fc7ee60f968d8ca1f73de4fe18af711",
+        "M-V6C-C13": "c73e5ebcf1f0bb3509d6afb571a9cf61c3ff596f3605e50987d924cd0ede5de2"
       }
     },
     "V6C-C14": {
@@ -454,8 +454,8 @@
       "control": "Comprobá permisos individuales y segundo factor. La identidad de operador no se hereda en una integración.",
       "limite": "Plataforma · Permisos individuales",
       "revisiones": {
-        "V6C-C14": "e5a6c61ac99170b842a96c676a40983ac5b695cb221d6eadf12a0c5e873523db",
-        "M-V6C-C14": "4f6dd90f7dc7b8692be90a0f61af62713a6b6b44c49297f1dbabe581d75cd7b8"
+        "V6C-C14": "21c679112e5ea6c0a9cac7a4b41e569635d8bfb04e2850067d1c082110d1314d",
+        "M-V6C-C14": "14e8948c8dccb9b611adc59d2323f78daea9709cc2d595798f66fffb04a2564b"
       }
     }
   }

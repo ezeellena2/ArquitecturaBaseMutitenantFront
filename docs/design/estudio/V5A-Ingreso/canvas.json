@@ -382,8 +382,8 @@
       "control": "Entrar con el método vinculado. Cambiá de acceso antes de pedir el código.",
       "limite": "Persona · método vinculado",
       "revisiones": {
-        "V5A-A01": "0c3c3bcdcd2c42468fbda8175af3841008ca919994e7530feb213aff9e00af79",
-        "M-V5A-A01": "c6631d6f7165caa2ad4c154a25003d6ccc73ef05bcf0c4acc3ce8a1b1182107b"
+        "V5A-A01": "47a0865cfd30ca6a1c9d4f05716485af022d49dc8fa0d6a33a2fcfe9e79e5088",
+        "M-V5A-A01": "507844bc8a5be8a1bb1bd3f55feb4918c3dcd3f062b488ae887fddf0a715db69"
       }
     },
     "V5A-A02": {
@@ -392,8 +392,8 @@
       "control": "Usá el contacto de la invitación. Una misma cuenta puede tener dos accesos separados.",
       "limite": "Empresa · pertenencia vigente",
       "revisiones": {
-        "V5A-A02": "1790b37e74a8d975ec3d8c7b995a4760b684889b2e95f6c62387b8acbb7d02a4",
-        "M-V5A-A02": "521f73abe6f864e365b494417347fca2dcaafcfdeaa237561d3a507e1be0e00f"
+        "V5A-A02": "75f043a3e7782d0301071a6e993fbbdf504fdf519004727367049ad6b68f276c",
+        "M-V5A-A02": "d2cc55541513ba1e5f57fabf90efcede7979a2a8bfc4ce70df6a6b9787b8c220"
       }
     },
     "V5A-A03": {
@@ -402,8 +402,8 @@
       "control": "Comprobá el canal, el acceso y la espera. Un código vencido o usado exige uno nuevo.",
       "limite": "Destino y finalidad del desafío",
       "revisiones": {
-        "V5A-A03": "73f5965ecfa76c106b59af7e3e3ab485ca36d3d4cd58f7b842e700b4ca141327",
-        "M-V5A-A03": "6f692154d0b9ee1640f691facbfc5eef235e8d16d13c6ab91f84cb46544806c3"
+        "V5A-A03": "ad594cd3644b71a5e2bc947f3bd30aaf1f76b6317a590400b65b5c0e17db5498",
+        "M-V5A-A03": "be6a5cce6bf67a7e47e10bf86fc733791398f407981f7afd0b332f64eb3571d4"
       }
     },
     "V5A-A04": {
@@ -412,8 +412,8 @@
       "control": "La vuelta del proveedor conserva el acceso de origen. Un correo sin vínculo no crea una cuenta por sí solo.",
       "limite": "Retorno de Google · sin alta implícita",
       "revisiones": {
-        "V5A-A04": "3bd658a4c8efefdfa7f8d4c6b3f87332ea26d5185def1923c98803bcc0b1600f",
-        "M-V5A-A04": "0c8d8fc916af1abc999ab7b272f93844b7ea66e4261089bd88b21e93abcf48da"
+        "V5A-A04": "0135b4273250ec58ac4c2e7ff3a9da995b9edd0eb43e9ab5ddfa2eb3a4868d84",
+        "M-V5A-A04": "838936c1307efba30c5ee3ffbf4795a33aceabc049e13e3a3acc9255be5e31ce"
       }
     },
     "V5A-A05": {
@@ -422,8 +422,8 @@
       "control": "Revisá las salidas de cada situación. Entrar como persona nunca reactiva la pertenencia a una organización.",
       "limite": "Estado de cuenta o pertenencia",
       "revisiones": {
-        "V5A-A05": "505ba7d8f77d8cd477e7cc57b3700154757401a07e243643cccde45df3fd110b",
-        "M-V5A-A05": "4a1a6c639f74979045d77c7a2553177bb05bf57172e83464d5d3322a4470060e"
+        "V5A-A05": "2f340a4e5c1eeada278277b21c050974cce4518317cfd4b23e35dfdb8c4f8ab2",
+        "M-V5A-A05": "975b246efac52a44b6be09489a5df6bfc77335012bb7c7ed89b72bde0f2fb32c"
       }
     },
     "V5A-A06": {
@@ -432,8 +432,8 @@
       "control": "Solo el operador identificado llega a este paso. Puede alternar entre autenticador y respaldo de un solo uso.",
       "limite": "Solo operador identificado",
       "revisiones": {
-        "V5A-A06": "e33637ef1f48bfe9092f6bc08804f40116684b6a5e99e3df0380b5dab41a3e3f",
-        "M-V5A-A06": "fd51c79b0590dc2dc9fe72a47a3a11e0542f86f37895f1decec5a63b5b907502"
+        "V5A-A06": "b7420e733d8f9b4c4104898e70ed7c774544de3397eed5328c978215a34ddf00",
+        "M-V5A-A06": "ae679526d4c81cbee6de44c9ab4537fe93a60b051fb895b42b4aa683a906e55e"
       }
     },
     "V5A-A07": {
@@ -442,8 +442,8 @@
       "control": "Primer ingreso del operador. Revisá la alternativa manual en un único celular y la validación antes de activar.",
       "limite": "Primer acceso de operador",
       "revisiones": {
-        "V5A-A07": "2e52b37556d2f587f9af1118481a5118165ad0cb659d76c6d1f5aa6e8a6b1acd",
-        "M-V5A-A07": "59dec5e10ae3d5701bb54ffc811dc9238a08726deca1752acb61e01fdb2dde22"
+        "V5A-A07": "b49432308edc45f07b837f8dd9ad3d2f3650381c434b3ab009005958cb52ac41",
+        "M-V5A-A07": "1abaa51f57d5c60c2d9a745a1e32699f783860c154c06a10fe4490332d9015ea"
       }
     },
     "V5A-A08": {
@@ -452,8 +452,8 @@
       "control": "La confirmación explícita habilita continuar. En esta muestra los códigos están ocultos y no se descargan ni copian.",
       "limite": "Confirmación de guardado",
       "revisiones": {
-        "V5A-A08": "690a4fe2f2aaf0db3d5d6bab07f6a2a52ef32e4ca030449e62bd77a09d557742",
-        "M-V5A-A08": "593f5a6f06d5ca649bf4b90a0e74173c7195a5510316a19009bdab6a6123b22b"
+        "V5A-A08": "26f349608980072b4d8ce34ed348a18682fd8070eb547728d58288c5a27ca3fd",
+        "M-V5A-A08": "669901eb53a0558cb7cd621331f889ba7f3172cc959872f12696e12116ce172e"
       }
     },
     "V5A-A09": {
@@ -462,8 +462,8 @@
       "control": "Durante el cambio no quedan datos del acceso anterior. La salida por borrado es distinta del cierre voluntario.",
       "limite": "Transición sin datos anteriores",
       "revisiones": {
-        "V5A-A09": "7643c7dda63b0491304f170fbc95610eb89dfbc487e9cce9de95814f81531400",
-        "M-V5A-A09": "2e620b55e59b65ce27f4b3bca997e24ee0794e4d93d708ca3b67fd180b387c3f"
+        "V5A-A09": "97cb031706fa064bb2185f569ea34e99a64bb3e63064136947d6d4f0f7a97164",
+        "M-V5A-A09": "0aa52dddf79d30aa8e173ef8938d66a1d3fa1427e1385d5d8649ebc2b6fadd28"
       }
     },
     "V5A-A10": {
@@ -472,8 +472,8 @@
       "control": "Aceptá los documentos vigentes antes de usar Google o solicitar un código. Si el contacto ya existe, volvé a ingresar.",
       "limite": "Registro personal habilitado",
       "revisiones": {
-        "V5A-A10": "8475150c13ff9c59eb0f86c46d46c27086db615c125e0b5ca110668c070ddc81",
-        "M-V5A-A10": "e0976c93a08553f1807a6ab4e11a45b67c20a0f9e3340bba1b1448200664d6e4"
+        "V5A-A10": "610fca3a65b9ada0e9e0a5f5d25e3fb3e21e51ada280f4eb19a0543490b684cf",
+        "M-V5A-A10": "33be88363f7d611918165e3462350b7382b9487d4a750a3117fb463876f969cf"
       }
     },
     "V5A-A11": {
@@ -482,8 +482,8 @@
       "control": "Confirmar el canal crea el acceso personal. No se pide la primera empresa ni se conceden permisos de gestión.",
       "limite": "Prueba de contacto personal",
       "revisiones": {
-        "V5A-A11": "ab9740feffa8ebd700defdedf1ca94f107477118320b8c17b69dc62d0655984a",
-        "M-V5A-A11": "6bc1ed4a79900e0f6ca05d8dee84f8ec492109188ec51b0b6dc51b272bf70003"
+        "V5A-A11": "61f8eaf46e0c2678294903afb5f6e6d60e53ce1d34b13804c4d12f2232c35104",
+        "M-V5A-A11": "2531758b7ebeb661d17d291ebe7f4fb2f22e62f8e5106757f526d751361b0129"
       }
     },
     "V5A-A12": {
@@ -492,8 +492,8 @@
       "control": "Separá registro de empresa de ingreso por invitación. Confirmá los términos también con Google.",
       "limite": "Registro empresarial habilitado",
       "revisiones": {
-        "V5A-A12": "b0f6927e683649e3abeb7871b932df356b7b9cc1841c8e928093d2685f8bd66f",
-        "M-V5A-A12": "8463a97b37af357561e14e7b929ffe6b6cca8460249c77833add2d5b4f3cc6cb"
+        "V5A-A12": "6d42d4f0bf3d52128591f5447ae07e37911497e3bf8353602dee5e11c2fe1c34",
+        "M-V5A-A12": "5a04e03b8605292cf6eceef6f07a2313ddde7271489a8b7afd5d5ee84d4130cf"
       }
     },
     "V5A-A13": {
@@ -502,8 +502,8 @@
       "control": "Probar el contacto permite continuar con la organización. Todavía no se creó una empresa.",
       "limite": "Prueba del solicitante",
       "revisiones": {
-        "V5A-A13": "51061526d77552f67bb01b18f65eaabc0cfc9ff409fd79027fdf217df5907a85",
-        "M-V5A-A13": "9bd433b0fe7e0716f195782c1f5a332114549f322a84fa19c9778bec92628dfd"
+        "V5A-A13": "0134ff1866dbd22bb2bbd7e2aee64c6511b9296cf818e2b6bf45220ee94f009a",
+        "M-V5A-A13": "75b6ed39ef2ad6bf2e4e373983ae87be2fd6268068bd847f756c6f1838a5ff25"
       }
     },
     "V5A-A14": {
@@ -512,8 +512,8 @@
       "control": "Diferenciá nombre, dirección pública y primera empresa. Revisá el CUIT cuando el tipo esté disponible y el error de carrera al crear.",
       "limite": "Dirección disponible y cupo",
       "revisiones": {
-        "V5A-A14": "d40aa10b544c6e8ce87737c7c93319f99bca4ad0caf7caee14979a36f96edba6",
-        "M-V5A-A14": "737d93f5287c9dd0fb314d3c105b71dd93c15dc1cb7915f58893e2cd1c54c546"
+        "V5A-A14": "3975c5e22f8c47065712bc12aa2b98e1363072396a9d63343cfbe0fde406bf3a",
+        "M-V5A-A14": "6eacce5de121f42fa03db6964e899dd600dd6badcf170a19100572ad9d741978"
       }
     },
     "V5A-A15": {
@@ -522,8 +522,8 @@
       "control": "La aprobación manual no habilita el espacio. Comprobá el resultado sin correo y el límite del titular.",
       "limite": "Aprobación según política",
       "revisiones": {
-        "V5A-A15": "a3aebd6971dd2bd6775311954ba3fd47409ba15fed6803a0bc268805f7f6a9ef",
-        "M-V5A-A15": "e60e9d201d78626a3f61defc323f6bb9ab3df92f67e8c4e3d841dc3c9d30c642"
+        "V5A-A15": "e0ec4642d5194fbc03d0cdab71bb9a9551354bc90810b19ec8eec9f32f9b146a",
+        "M-V5A-A15": "f7095d5af8b88fa41c2a09cebf54fb2fce1317ad9a386f0e825904bd02aa092a"
       }
     },
     "V5A-A16": {
@@ -532,8 +532,8 @@
       "control": "Identificá el método anterior. Este paso no manda un código al contacto perdido.",
       "limite": "Titular sin sesión",
       "revisiones": {
-        "V5A-A16": "6457b025617c84027bc0c101f4a2444625ba3a254b206a3f7737cd0cc26fa1d0",
-        "M-V5A-A16": "a9d17d31ced3abf03fafb90616f6a5d88e0a4da531dd923e90afc0397168f97b"
+        "V5A-A16": "a78d47d467ca789ffe78c7ce601340c58be088db5d08bcf2cf2cb5ba4d02ce89",
+        "M-V5A-A16": "79b81451e09094bca63cd1531359604d41e9918230b56b46cf1dab152d1de77f"
       }
     },
     "V5A-A17": {
@@ -542,8 +542,8 @@
       "control": "Elegí un destino nuevo bajo tu control. Se puede cambiar de canal. Revisá repetido y ocupado por separado.",
       "limite": "Contacto distinto y disponible",
       "revisiones": {
-        "V5A-A17": "e08c2437b1f5dfd6cc99944dad9b0e7a493a351921bcaede55e85fd8353d5415",
-        "M-V5A-A17": "edcab552f3f76ba75dbf829f9632a9d1f03f6429fd9e800452c15b19fa0ecf54"
+        "V5A-A17": "8d0e02ad67e6aff8469fc0d4f59a3c8fe185272a94428d0e9fefd992b9668520",
+        "M-V5A-A17": "382cc9a385aebf59936a20f4f7bb010dde09f6b3c444d18c9dd2ccfed27b09ed"
       }
     },
     "V5A-A18": {
@@ -552,8 +552,8 @@
       "control": "El código va solo al método nuevo. Si falla el envío del pedido después de verificar, se reintenta con esa prueba vigente.",
       "limite": "Prueba del nuevo contacto",
       "revisiones": {
-        "V5A-A18": "3883fba74c7144ee98afc52702b21c1d1aa606f4b5b39fbe7fae01642d04aa17",
-        "M-V5A-A18": "0bd9ea0179204570ea93da74f6413399229e2895d4c1031c714d7d93cfb2968f"
+        "V5A-A18": "bdae3b460bd164daa5ac08d53ccf545d2ecadc59f19e04733561f807a56fe7df",
+        "M-V5A-A18": "2fb28e5dfc54f0ac77c8fd1ac8dfe14b23d290c3f111e3584034f41175235bee"
       }
     },
     "V5A-A19": {
@@ -562,8 +562,8 @@
       "control": "La recepción deja el caso en revisión por un operador. Todavía no cambió el método ni se inició sesión.",
       "limite": "Revisión humana pendiente",
       "revisiones": {
-        "V5A-A19": "683d8c74a5cfc1cee805db8219c85b4fdc8295293925d130584a034bcf975e28",
-        "M-V5A-A19": "d7c476c06b80322464a5e15235a31053c119dc726d94c2b392455a48a9f249b1"
+        "V5A-A19": "01d069ce30c28f795077611f9f498dd9a95dd0e96bd9fb86f4e6c9f2f6283ed8",
+        "M-V5A-A19": "40749f24afd10bdcf854d549cdea5a80a8539a9c712f17052e42cd58acb909e8"
       }
     }
   }

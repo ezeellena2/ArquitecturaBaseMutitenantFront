@@ -118,8 +118,8 @@
       "control": "Revisá a quién invitaron, quién lo hizo y qué alcance ofrece. Compará el enlace por correo con el código de WhatsApp y la sesión de otra persona.",
       "limite": "Persona invitada",
       "revisiones": {
-        "V5B-B01": "59e8b67a0d9182fe4942b70cf8c54a2d29cad9dc83638a48b819158f1bd5cc4f",
-        "M-V5B-B01": "e5b29503837b1d5859bf144c2269b71a95c5e435be5a43b0fca1a6a903843443"
+        "V5B-B01": "4bf3614023e76827681eb374eea22a7a7a777e9718bcc18763a689f849e1fe8a",
+        "M-V5B-B01": "9b191c38a753643dac3ff5b42ca03d79afacac29543ad367cec70f56173f94b7"
       }
     },
     "V5B-B02": {
@@ -128,8 +128,8 @@
       "control": "Abrí los documentos y revisá las versiones. Leerlos no marca la aceptación. Si cambian durante la confirmación, la selección se limpia.",
       "limite": "Cuenta identificada",
       "revisiones": {
-        "V5B-B02": "d3ced830030185fc6c16b81bc1d4463028efa0ba8302401e9c23a12fc2ae03f6",
-        "M-V5B-B02": "fa952627052baf6a0e099d7c68d7cfa2bf762914b408c8a67d5f2a0751dca352"
+        "V5B-B02": "757bfed5e8e4a37607962ba2adf8e1f9d0b083de0b3e259fb704332e9081419f",
+        "M-V5B-B02": "b2d237f423e7b61dd8f32cfad76e5b3f9dae495a9722173fddc5d65894bcba37"
       }
     },
     "V5B-B03": {
@@ -138,8 +138,8 @@
       "control": "Revisá el perfil actual y el destino. Una organización indicada por el enlace debe pertenecer a la cuenta y continuar habilitada.",
       "limite": "Persona con membresía",
       "revisiones": {
-        "V5B-B03": "59e4ec08b92b7b972e15f34d6dd0803b8535d09ec894faff9d2e9c4a40e5d188",
-        "M-V5B-B03": "4ea7b109b003f9f981b377e072c8524e8477bc32a614fd668cd83a6117e260a4"
+        "V5B-B03": "38665057dc4b5d5fab3e239c7a75be48631268e7a70d504ed39d28eb836a9b5e",
+        "M-V5B-B03": "b2a66766efb8edcc83d73345cd88ed3e88ae077aed8270283b430ed93c3db20f"
       }
     },
     "V5B-B04": {
@@ -148,8 +148,8 @@
       "control": "Confirmá el cambio antes de abrir el enlace personal. No arrastrar historial, permisos ni filtros de la organización.",
       "limite": "Miembro de organización",
       "revisiones": {
-        "V5B-B04": "d3a70ff8add22260e1160820eedb9647104af98a500e3f816c5db57d1eabb2b6",
-        "M-V5B-B04": "67cbc5ebc8b8ab41397679f8948db74be53df7b0abdc4b369877d23b12323ae5"
+        "V5B-B04": "391e6e8116396365d254334cce733d5e476bc4fe3a8fc348b568415ae086bebd",
+        "M-V5B-B04": "6f7c141860de76d29c57482d208c63fccc9917ed8f62084e17ae8adbc535e123"
       }
     },
     "V5B-B05": {
@@ -158,8 +158,8 @@
       "control": "Diferenciá suspensión, aprobación pendiente y cierre. Solo se ofrecen otros perfiles habilitados de la cuenta y la salida.",
       "limite": "Cuenta con acceso afectado",
       "revisiones": {
-        "V5B-B05": "47eb802e24e66bb6bd410210abfc4c9b04eb42bf6cb8d377ae586f9c2bf64e9c",
-        "M-V5B-B05": "06a5624dd137935990c755266802a5554325ba5786a64ce2f14c892422ee8128"
+        "V5B-B05": "97d4c6abc287d531ca1efeeac903e462b9eb7ed2f7d4fe532f779721be631c3c",
+        "M-V5B-B05": "e286030b9da7aa25b68be26fc7d3b7266fca4c8c56c2702bdd9256aea0cef4b6"
       }
     }
   }

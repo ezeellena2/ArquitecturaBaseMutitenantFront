@@ -1,5 +1,7 @@
 # V7B · Recorrido especificado desde V7A
 
+**Decisión 325 · 18/12/2026.** Para lista, menú y consulta breve de Usuarios prevalece [Usuarios · Lista compacta](../Usuarios-Compacta/README.md), en las cuatro marcas. V2A-Usuarios y V6A-A02 conservan situaciones complementarias. V2A-Usuario y V6A-A03 conservan la edición. [Aplicación por familia](../revision-compacta.md).
+
 [Índice](README.md) · [Pruebas](pruebas.md) · [Matriz de marcas](marcas.md) · [V2A](../V2A-Accesos/README.md) · [V6A](../V6A-Base/README.md)
 
 ## Usuario, tarea y límites

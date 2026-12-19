@@ -580,8 +580,8 @@
       "control": "Comparar diseño con publicación vigente. Conservar filtros, archivos, canal y correo. Probar reordenamiento, versión desactualizada y salida sin guardar.",
       "limite": "forms.manage",
       "revisiones": {
-        "V4B-Editor": "d75b4433621017c0de4cf8b4edd80000f023771f59cc26fd01cdb8ecacb47ac1",
-        "M-V4B-Editor": "337ef7df85e19ca4a92c59fc03e2de892affe45042fbd48e417bb257cb3bc4a4"
+        "V4B-Editor": "cb267c9c2afa9a4c0dfc40bb3dcbe377d3632490063cf3c5bc947da3ed49adae",
+        "M-V4B-Editor": "e733ab168138bd1c67b229f333cd1e2d62f938626e6060a700ff010694474f8e"
       }
     },
     "V4B-Oficial": {
@@ -590,8 +590,8 @@
       "control": "Previsualizar sin publicar. Mostrar progreso, fallo y retorno al editor con el mismo borrador.",
       "limite": "forms.read",
       "revisiones": {
-        "V4B-Oficial": "37aa8728530870ba0b4eac7c74dfb06e4dda67f926afdce6c67d75adbc78d172",
-        "M-V4B-Oficial": "ce4adae146f36cec633b3039783bd94b106932ecd64ea843802c4e27f3d5f820"
+        "V4B-Oficial": "83f3f0b88feb78a633cb0e1c7ffb1d10c09e3293e5de0e975563f9058a13dda7",
+        "M-V4B-Oficial": "86263c3d0f04a72c220ca2f7536fceb7c0af0709de82fd258b7542a0d837bfbd"
       }
     },
     "V4B-Copiar": {
@@ -600,8 +600,8 @@
       "control": "Integrar en la lista. Confirmar origen y destino. Evitar duplicación y apertura accidental de la versión publicada.",
       "limite": "forms.manage",
       "revisiones": {
-        "V4B-Copiar": "3371981790e3d19519e4191e4f9a451d2f22ce4bbede30d9cac1f57237591fef",
-        "M-V4B-Copiar": "82bccf987606d41049f1f8b35df3647c50a55bab3623365cda03eff8128f6a33"
+        "V4B-Copiar": "fc46ba1e39a9c324c82d9ceb23ad5851796bfc8135ff6a227c8fe255f5730759",
+        "M-V4B-Copiar": "ecc56ff4b0e96f2946e37aa179247d815727ec9856586ca0a8319ec6a14346f2"
       }
     },
     "V4B-Condiciones": {
@@ -610,8 +610,8 @@
       "control": "Simular la condición con datos ficticios y comprobar dependencias al mover o eliminar preguntas.",
       "limite": "forms.manage",
       "revisiones": {
-        "V4B-Condiciones": "0876a523008eb3dc03457aa24f1cb8b315c9bb4aa2c563912b63a2f7e4bfabf5",
-        "M-V4B-Condiciones": "17f5e5f437a03dcc7e7022e6ec17a189521d92a3671d0121f7f44ff729890390"
+        "V4B-Condiciones": "390958d71f019659a733f6047a51950752fbc1b3ad2724ba0e3f0b14b2e3138a",
+        "M-V4B-Condiciones": "56591d829127abc815e74f2d300b98a02710105e18a965fe50f0cdd2dc703eb2"
       }
     },
     "V4B-Calculo": {
@@ -620,8 +620,8 @@
       "control": "Previsualizar decimales, redondeo y entradas incompletas. Error junto a la expresión y retorno sin perder cambios.",
       "limite": "forms.manage",
       "revisiones": {
-        "V4B-Calculo": "8dbae7a3cdd35f462f0db291373062b1bd9a96078f7b939b14772a2e8ca3aab7",
-        "M-V4B-Calculo": "32943635d70bc6c1b2c1318bb4479aa98638d52e44f8a74d119c81f0d3132970"
+        "V4B-Calculo": "90680838c00ec0a2ce17b5643388426726123f9ca06e9030b144e89dbfa41639",
+        "M-V4B-Calculo": "001172bbbc3cd8e8ef44dc24df8fb7e66d38acfe0e70ff64b652d0c13f6c03db"
       }
     },
     "V4B-Bloque": {
@@ -630,8 +630,8 @@
       "control": "Probar repetición, límite, encabezados largos y navegación entre ítems en ancho reducido.",
       "limite": "forms.manage",
       "revisiones": {
-        "V4B-Bloque": "35953fe8f51e432b28999372192fa269bf2892977967f33ccaf9df7ac3a61118",
-        "M-V4B-Bloque": "f5aff54eb78cbea9a7a17a1969b26a68db8847ca25172a9a5e7806f20abc8ce3"
+        "V4B-Bloque": "6a6ba95aa2e6db9628ea0313d98a8c432ecfb028d145dbe9cddf7b1d2bfbf374",
+        "M-V4B-Bloque": "c765cfe43e230fa901541f76ad6461e0a264f64953781b71a718e6d1939d8374"
       }
     },
     "V4B-Listas": {
@@ -640,8 +640,8 @@
       "control": "Al cambiar el origen, invalidar solo las elecciones dependientes. Probar lista vacía y dependencia inválida.",
       "limite": "forms.manage",
       "revisiones": {
-        "V4B-Listas": "c754fa94de0762d8438710ed09f56f8ba1ae2ef4393b6ab0c01ea026ab1e4f46",
-        "M-V4B-Listas": "3bde681a3af8a47200d673d8fdd443896d0eecd04eaac3ce3e39a5807c31f987"
+        "V4B-Listas": "af7e3decaa9bea2ac37290a4a7082b1913f636bb978e9dbff0e2f8bd21b6e840",
+        "M-V4B-Listas": "9c2bd2c8f948833a881e1f5858bc8a8cce9b810c7e1449fa8b7ee2d6af9d9262"
       }
     },
     "V4B-Ubicacion": {
@@ -650,8 +650,8 @@
       "control": "Mostrar alcance y compatibilidad con el canal. Contrastar la configuración con la denegación al cargar.",
       "limite": "forms.manage",
       "revisiones": {
-        "V4B-Ubicacion": "e3091e1c9fd67a5b8d3c559454197813b9ffcc3e9641d45b04c79386299f1250",
-        "M-V4B-Ubicacion": "c30570e381792bdb449480fe866572dc4e32cfbccd989850c4b795681d29a02d"
+        "V4B-Ubicacion": "9c0b18a7a8fe74a55ff6b4d641a0b6d4b28166e3d183a59334954393618b3d9d",
+        "M-V4B-Ubicacion": "126468c16c16d622fad406add61f5ba18f6a7b5d25aa2207fa087dcfae5cf6eb"
       }
     },
     "V4B-Oferta": {
@@ -660,8 +660,8 @@
       "control": "Incluir reglas de oferta y sugerencias en el editor móvil. Diferenciar configuración de una recomendación efectiva.",
       "limite": "forms.manage para la oferta y formsuggestions.manage para las sugerencias posteriores",
       "revisiones": {
-        "V4B-Oferta": "1ad9a76fb50db74c17aeaf52bdf850ecd886c30864278c44c4bf5841e640f88b",
-        "M-V4B-Oferta": "fda9e8c48909f49039733aae41e9e071cfe84cd87fec9375478c28fa819d7aa5"
+        "V4B-Oferta": "2fa5ab3f186bf26fb8c60758e66125867020632f6de8ee526c6972ed4f8b8bc5",
+        "M-V4B-Oferta": "1e67addaeb3189e90721bca1685c0f4e5e162e3f3fba95bdeebfbab485d3e08e"
       }
     },
     "V4B-Lectura": {
@@ -670,8 +670,8 @@
       "control": "Separar ejemplo, lectura y aplicación. Ocultar muestras sin permiso. Mostrar campos sin interpretar y revisión humana.",
       "limite": "forms.manage y Asistente. Ejemplos sobre respuestas requieren además formrecords.read",
       "revisiones": {
-        "V4B-Lectura": "b2002f5491e0793a31f2babcf413d769c5140b33982f0d2172b79175b7359e30",
-        "M-V4B-Lectura": "aad31035affd574861b164f691639f0e2f9a254d6dc699a749e739cf7c7f8c6e"
+        "V4B-Lectura": "0cf4d99209eb44823c9659bbbc08ac8951c410745aa2b6cab9f578504792158e",
+        "M-V4B-Lectura": "6d1e9b0a795d063c46a0cc15a82927b56addc19920e9adfced1300a90e77dfec"
       }
     },
     "V4B-Propuesta": {
@@ -680,8 +680,8 @@
       "control": "Conectar Inicio y editor. Inspeccionar la propuesta y confirmar el borrador sin publicar. Repetir sin el módulo opcional.",
       "limite": "forms.manage y Asistente. El canal no da permiso de diseño",
       "revisiones": {
-        "V4B-Propuesta": "16923300b17ddd05d0647ff65ae974ad9341b46afd45520ef09a59fbd46cee11",
-        "M-V4B-Propuesta": "bf5fa1392a6375b2a1fd020de8db58435e1156f76d394a145df3c5db174b636d"
+        "V4B-Propuesta": "01572f0348a8e060c72f5b9b58588a691873beb9b0e888c2f8b1ab22e8200016",
+        "M-V4B-Propuesta": "7ed20c88618a003e477c4fd1836d43ef391c20d7eab472f334dbfd4ba42d004e"
       }
     },
     "V4B-WhatsApp": {
@@ -690,8 +690,8 @@
       "control": "Teléfono del interlocutor. Audio, nueva propuesta y confirmación. La inspección interna ocurre en el editor autorizado.",
       "limite": "forms.manage y Asistente. El canal no da permiso de diseño",
       "revisiones": {
-        "V4B-WhatsApp": "b63aea21cadcd8722f82f7fc3a50af3754b093dac5a0d173aecd0263e068530b",
-        "M-V4B-WhatsApp": "6a11f5c76f08279e5c146b6210b6243d7d39189e10e5301300b1cadd5d9b2a51"
+        "V4B-WhatsApp": "29ed2f04742e46122ee6c025c70984d80ca19ef3d6352f3680f9d0aa9d4af214",
+        "M-V4B-WhatsApp": "89131b3b599052942c95370d48ba2fcb0287aaa2e03cc28fec3caff8f7fc21fb"
       }
     },
     "V4B-Reglas": {
@@ -700,8 +700,8 @@
       "control": "Editor en escritorio y vista dedicada en teléfono. Comparar condición, destino y ejecución con permisos revocados.",
       "limite": "formrules.manage",
       "revisiones": {
-        "V4B-Reglas": "beaf0e6f1f66472360afe51b8006d6d9c797a92c72321b57b4f5c8db21429c3d",
-        "M-V4B-Reglas": "aca0d6b165320a97ec12741713263c3be52fb8a85891a5e0b85bd6695fb1a856"
+        "V4B-Reglas": "f26e440ec5dcdd92b631cdb8924b5c973ad9252041f95fb2c95a8cd7f58f1771",
+        "M-V4B-Reglas": "cf5e911f119161a1130fcba875e76057ce9d1c008cb1b25829bcdc7af6fb91c7"
       }
     },
     "V4B-Item": {
@@ -710,8 +710,8 @@
       "control": "Elegir ítem, alcance y valores del bloque. Mantenerlos tras validar o cancelar.",
       "limite": "formrules.manage",
       "revisiones": {
-        "V4B-Item": "db7bc2f0bfb3109218e8a9154adfe75773cf4a9fb8800248b503df2277ce3e47",
-        "M-V4B-Item": "8753dbc72cdca55020ea5d9cf42559e652a04cabbc52af372163243fb6b284d6"
+        "V4B-Item": "63593ae0727c665a2ba0c2fbedf157464794314e7cb969a88045e554a7fd36fe",
+        "M-V4B-Item": "57ac82d99ce100257d4e75b8fc7faaee70bf3d079972b1d126b05ad338c27e4d"
       }
     },
     "V4B-Plantilla": {
@@ -720,8 +720,8 @@
       "control": "Revisar destinos, datos de muestra y autorización efectiva antes de activar.",
       "limite": "formrules.manage",
       "revisiones": {
-        "V4B-Plantilla": "7c7d06ab259aa0e0813a7ed2353f7b78035beb4fe1de4d05c9b0cf2c292d1a92",
-        "M-V4B-Plantilla": "2f0519b3d5d43308cac87986843892a5c0ccd8050037b69b9579f44e9a188322"
+        "V4B-Plantilla": "d4c50621349f08257c64d23aae255b3b309e43469882b8f1547f1e06a629eb8e",
+        "M-V4B-Plantilla": "a9b6439569ecd18c37d56f8c55bf11191fc822d069f7bdae53a77b787059b12d"
       }
     },
     "V4B-Texto": {
@@ -730,8 +730,8 @@
       "control": "Presentar borrador revisable. Confirmación humana sobre la misma versión y destino. Comparar con V3B.",
       "limite": "formrules.manage y Asistente",
       "revisiones": {
-        "V4B-Texto": "43a690f3350ea7ebd770885ddab1111830baf43be58409bd5c1cc6b711576721",
-        "M-V4B-Texto": "d5171bdb2e1f0dc5bfe95f1546c8e8544e121ae56c44a581f1a17782a627fd69"
+        "V4B-Texto": "e7d92a87ac29f0dde0b3788d357eb1c91180fb1738c9977ef6230098ca0ba329",
+        "M-V4B-Texto": "854af219c9f6e42178ea1e0034bee403383d1562451179ed9feeca208ae637e0"
       }
     },
     "V4B-Publicar": {
@@ -740,8 +740,8 @@
       "control": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
       "limite": "forms.publish",
       "revisiones": {
-        "V4B-Publicar": "9259bb3be6bc029ea99da6ce2bf899f83c0b7dd4ffa319423e56f364b7d5768d",
-        "M-V4B-Publicar": "8375936a7580b600762cd8a2e7ade548b5a902a262469f108518b4fb27b32b36"
+        "V4B-Publicar": "cb3da941ef344dc7ba8ea0f4a57feff69e8933ea6ae2d424c9fd8e84bc257597",
+        "M-V4B-Publicar": "735df974dda493cfd3918474b8aa2d8e2b165c2c0c18af62f914375d01ea4d20"
       }
     },
     "V4B-Modalidad": {
@@ -750,8 +750,8 @@
       "control": "Decisión 317. Validar compatibilidad con WhatsApp y conservación de la modalidad de la versión anterior.",
       "limite": "forms.publish",
       "revisiones": {
-        "V4B-Modalidad": "3d011a2b2190155b62cef8721011ea53f79b389ab2ef4a819401187f48d97d3d",
-        "M-V4B-Modalidad": "13309d0d9d15dc513ecef77f0dd13354fd5c970b023ca7eae1865acdaf359642"
+        "V4B-Modalidad": "02eb0663ee72c9ca5991ddf1bbdf10210953af754b17b3f61a437e5009b4b894",
+        "M-V4B-Modalidad": "795ae89bb453979f37ec8e725b976cc5e670ca3349478365bca9e19644bd385c"
       }
     },
     "V4B-Baja": {
@@ -760,8 +760,8 @@
       "control": "Integrar en lista y editor. Mostrar dependencias, avisos afectados y efecto sobre acceso a anteriores. Exigir revisión actual.",
       "limite": "forms.publish para baja o reactivación. forms.manage para eliminar",
       "revisiones": {
-        "V4B-Baja": "1fe1a285d9bab214baa2d89f1675138604a1031425ef6633aa38a1caf5cf3544",
-        "M-V4B-Baja": "15e3b3a4afc6c12626159b996cdc9c46b8fe3f31934a358f242043c92fd761bf"
+        "V4B-Baja": "1cb7c28791d4144b50993de30ac939f25f74a4daa1eef9c50901aa65503de33e",
+        "M-V4B-Baja": "700fc0dd045e034db5cf369aef1ef518061b7dedf1851ec4321355f2f411aae9"
       }
     },
     "V4B-Historico": {
@@ -770,8 +770,8 @@
       "control": "Conservar el modo de lectura y distinguir datos históricos, archivos y reglas que ya no se ejecutan.",
       "limite": "forms.read",
       "revisiones": {
-        "V4B-Historico": "bdd22e158a83a69578bf3b5500bb28da2b78c9facef15467c1a32eeba6a8b54c",
-        "M-V4B-Historico": "60a215818bd01de0e60de061405330d59508e32ebeb313d774a8441e41adf6b1"
+        "V4B-Historico": "c896f24b1e8ac010e529409a56c1bb2f72cb40c46f6c2b4709812772295bd30b",
+        "M-V4B-Historico": "2933c8f5ff7e495617d18a30789acd05247b2b89234d004065122eeeb4f2e8a4"
       }
     },
     "V4B-Reactivar": {
@@ -780,8 +780,8 @@
       "control": "Separar las consecuencias. Verificar dependencias vigentes y relectura ante operación concurrente.",
       "limite": "forms.publish para baja o reactivación. forms.manage para eliminar",
       "revisiones": {
-        "V4B-Reactivar": "6fc2e25856efeb97221cd3625adb28332856897d45ada09d29d3f878ef320853",
-        "M-V4B-Reactivar": "056790130d737c9beca79c3d59ce27455f36e80a33b4b7cd71627cea2b9b2907"
+        "V4B-Reactivar": "5d2459e09a43ab34582c65aa8f2efcff2b5528843c0e327465daaf78ce8d9843",
+        "M-V4B-Reactivar": "e7280e70909363c51ab0573b71b2542e54ec02b20cf61338b16b53a07dfd3be2"
       }
     }
   }

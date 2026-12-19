@@ -280,8 +280,8 @@
       "control": "Diferenciá conexión pausada, suspensión y baja. Verificá que al salir no se borre el historial.",
       "limite": "Organización · gestión",
       "revisiones": {
-        "V6B-B01": "aa8a066e9f4f796774b0b10bb479eac20386b26f742da8c5199d5161fa68c2d1",
-        "M-V6B-B01": "77008f94027152b7e28de9c02a3d6e12a706a3b8ad76e266b4946443de0d0cb7"
+        "V6B-B01": "b878fd7e10628a637ccac767a458c903fe3a395fb91eb2132e626de46d17493a",
+        "M-V6B-B01": "75c8816d3f3aac30088f53b77ceefa8d5264739bd7d0f0435b5609da1d226cf5"
       }
     },
     "V6B-B02": {
@@ -290,8 +290,8 @@
       "control": "Elegí túnel y alcance en forma independiente. Las claves se reemplazan sin recuperar las anteriores.",
       "limite": "Organización · gestión",
       "revisiones": {
-        "V6B-B02": "53c67f3cf28f5b4c3b635c97ac4c5323548d1da2bfa7702a2a080739d2c0c9f6",
-        "M-V6B-B02": "5f7fb4d45c9b8563fe802d6abbea8b939f712feb37efe2d89ca77fccc1ed1b08"
+        "V6B-B02": "5126a650c4e2f1605b4944b33fb3173aed2af9b03362f703702759b5ceece743",
+        "M-V6B-B02": "e44d33f7580420a20992c0bc3bd178809b61bf8ea1277b6e704366b9e073eb17"
       }
     },
     "V6B-B03": {
@@ -300,8 +300,8 @@
       "control": "Revisá identidad, protección de red y privilegios efectivos. La sonda no trae registros comerciales.",
       "limite": "Organización · gestión",
       "revisiones": {
-        "V6B-B03": "c50f3cbbaecb0fba463bbd0e296e3e726ca16ddd18dedb747bca955dcb985bd1",
-        "M-V6B-B03": "4688cf28faf0336dddb809cf7060d86740cc795928b92f3fdd1d8ae2c60385b3"
+        "V6B-B03": "9a2208bf3031d6efab5abe6625ae4e34ce6f29010efd54a22fed8866518b7ae3",
+        "M-V6B-B03": "a73f41d0558aa61e5765a80b69c68a98f5e598d314ba8e7b09df630fde996c49"
       }
     },
     "V6B-B04": {
@@ -310,8 +310,8 @@
       "control": "Pedí motivo e identidad antes de actuar. Distinguí un pedido vigente de la consulta de la ficha.",
       "limite": "Plataforma · operador autorizado",
       "revisiones": {
-        "V6B-B04": "c742d38c1ca8db25d49b3321321b24f8c5c638e77171257094acd2e5e97ef47f",
-        "M-V6B-B04": "f1b6a98b3bf9b7b2e8a21bd2f92f3bdbbb61aea9815f721046155493b9df18e9"
+        "V6B-B04": "b760034ae547c9b822ae8e543f3d7359e0640abe8760df7b37028ae80dc0c6ca",
+        "M-V6B-B04": "364cba82054b7b3623491015ecd1911a494490aa5bfcd77b3331310ad3ed5f6e"
       }
     },
     "V6B-B05": {
@@ -320,8 +320,8 @@
       "control": "Revisá la definición y los destinos autorizados. El constructor reemplaza al editor histórico. No se muestran filas.",
       "limite": "Plataforma · operador autorizado",
       "revisiones": {
-        "V6B-B05": "a35e6f9d7d3eda0899614c6d303f81bf37239501c760373c45229403b65e3266",
-        "M-V6B-B05": "f2438eea5cef4832712cca5e4be3d551a2b925aa9c6c0aa550eb99557d071c18"
+        "V6B-B05": "c865d475cd2c55b4864fdef94994d8a98e64252aed4dfcf2315b7f7e6cef8abb",
+        "M-V6B-B05": "0dc5490e290704351616d9ffc867aae8599ce7b10fe746dcc7a7152d0c288ffd"
       }
     },
     "V6B-B06": {
@@ -330,8 +330,8 @@
       "control": "Contrastá capacidad disponible, advertencia y cupo agotado. Rotá sin mostrar secretos y protegé las conexiones activas.",
       "limite": "Plataforma · operador autorizado",
       "revisiones": {
-        "V6B-B06": "acb3584779f6cf20775d0cea4a9be43531fdf820d1a07027c39e741f8592cd41",
-        "M-V6B-B06": "9548199f00da0bd964474a3f08a8822a929effab79073977df0326972daac6d3"
+        "V6B-B06": "3bfdef6e5192f26388f699bf829421278980572026b5fc1ccc62cf527fd79822",
+        "M-V6B-B06": "600b333587b6e6202ca58eca3e0f15f573d1637824c97e0ed2c3885219278eed"
       }
     },
     "V6B-B07": {
@@ -340,8 +340,8 @@
       "control": "Administrar una conexión requiere acceso efectivo a su empresa. El permiso de gestión no habilita la lectura de negocio.",
       "limite": "Organización · roles",
       "revisiones": {
-        "V6B-B07": "acab68e080c8af14f371bb85cc6c9f8019f77b54c9dacaa149fb93f3de052a1d",
-        "M-V6B-B07": "b53b00988d8a18ea5b531ddc5fec124e08de3c09509b4fc6c5f17d6cc08bfee1"
+        "V6B-B07": "4d5a6cf1a1a14717fb6436cf662e1b218e27f7de33b8cdfcebd4fff47d7cabdd",
+        "M-V6B-B07": "d8eeb537b3764bce1b34bcebf7c7eecff5589273e8149d6d40403d74fec9064d"
       }
     },
     "V6B-B08": {
@@ -350,8 +350,8 @@
       "control": "Separá persona, operador e invitaciones. Verificá la identidad antes de cada cambio sensible.",
       "limite": "Plataforma · operador autorizado",
       "revisiones": {
-        "V6B-B08": "c1c3fe7ba89642cfb03fc23052f2185a79921f9187ee312b5583460aacbdc487",
-        "M-V6B-B08": "29867c4265fbfd5bb127e9d192b839beb7fd8c95d9ce57ba3955dc971835e915"
+        "V6B-B08": "8652657b897679003d181d9773e41fd0a7560077d215a6097f50f6d778d891dc",
+        "M-V6B-B08": "186dfb58b6ec10ff37fa574e8df5eab34f1914b1cd0d49ca7320b3244c358374"
       }
     },
     "V6B-B09": {
@@ -360,8 +360,8 @@
       "control": "Contrastá acceso general y restringido. Retirar una empresa suspende la conexión y su copia. Nunca la vuelve general.",
       "limite": "Organización · gestión",
       "revisiones": {
-        "V6B-B09": "d67fb10dfcf0d8da666c0e174be961601d0c2a1fb9118802a0f795ae2fd83615",
-        "M-V6B-B09": "2bb340c82b5ffaa018e61f996c7781d4f3e4a3113f9ecd258d6044dda04bb7fa"
+        "V6B-B09": "267e66f7f65f1654731f7983ca7b645e8fa204f58236b9fe2a208dce3985c5b4",
+        "M-V6B-B09": "ebce4134cbb8aa5387c2b6549239d77e0d30bea2b9b8d771a4c6367a8bda9bcf"
       }
     },
     "V6B-B10": {
@@ -370,8 +370,8 @@
       "control": "Compará la huella por un canal independiente antes de usar credenciales. Un cambio de destino obliga a repetir la verificación.",
       "limite": "Organización · gestión",
       "revisiones": {
-        "V6B-B10": "e5335ba320e5319d12e6d2549636cc2964074ae9b468106a7ad7edbcb383af02",
-        "M-V6B-B10": "ffc653ba298d710941ed09a8f247ac3f115a72ded04cdc20353902525f49dd59"
+        "V6B-B10": "cda896ab394a1692c4772af750f2a5a7b0593a074b8ef1b58b0f0c238f0a239a",
+        "M-V6B-B10": "4887b2db1b1302ddc31837a54bc6b67d06d7753856d3ad900fcf36f168c5a8fc"
       }
     },
     "V6B-B11": {
@@ -380,8 +380,8 @@
       "control": "Seleccioná un objeto permitido, columnas y filtros tipados. Una revisión distinta invalida el sello y obliga a revisar los destinos.",
       "limite": "Organización · definición autorizada",
       "revisiones": {
-        "V6B-B11": "e946dbcb117984f68b36bf19be464e6b4435892ee6765d10c7c3f7b6a99d59fd",
-        "M-V6B-B11": "22905beb8c24e09f3cbba381f8500d7a05f303134efe2fd4a1e97e25bcad07bf"
+        "V6B-B11": "b3c5a8a9b78fdd93e05d2529c4d22205e880b1e0e5c38df941e2558eb17d649a",
+        "M-V6B-B11": "a73bccc39cdd1dd79983fecd1c04e67b79343fb7c57f37e5fd98bde4a2b65afd"
       }
     },
     "V6B-B12": {
@@ -390,8 +390,8 @@
       "control": "Contrastá mandato vigente, vencido y revocado. Mostrá responsable, motivo y vencimiento sin filas ni credenciales.",
       "limite": "Plataforma · operador autorizado",
       "revisiones": {
-        "V6B-B12": "2d4fa5f1d1ff6e88567f1353b64c58c420f6c089cc47a57ad57022e9efd6b173",
-        "M-V6B-B12": "b111dbce09b0d18a6a8eae5d272c51ea22c94efb98741de991cb3da278cc0a50"
+        "V6B-B12": "c2a18cac73980e8d7f13f27d4e5160e2146618c6849ea5aef7bbdf5ee678d1b9",
+        "M-V6B-B12": "2506919c3ca2387b4128475d2c5c1fa32441a36559add16d5dc5e5e6562af014"
       }
     }
   }

@@ -1,0 +1,56 @@
+{
+  "v": 3,
+  "title": "Usuarios · Lista compacta",
+  "launch": {
+    "view": "canvas",
+    "page": "org"
+  },
+  "pages": [
+    {
+      "id": "org",
+      "name": "Organización"
+    }
+  ],
+  "boards": {
+    "Usuarios-Compacta.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Usuarios · Lista compacta · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 0
+    },
+    "M-Usuarios-Compacta.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Usuarios · Lista compacta · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1510,
+      "y": 0
+    }
+  },
+  "notes": {
+    "Usuarios-Compacta": {
+      "page": "org",
+      "x": 0,
+      "y": 925,
+      "w": 1900,
+      "h": 110,
+      "text": "18/12/2026 · Aprobada la presentación del listado de V2A-Usuarios y V6A-A02. Probá nombre, cierre y ⋮ con Tomás, Bruno, Sofía, Nicolás y Diego. Acciones de gestión ilustrativas. Las fichas V2A-Usuario y V6A-A03 conservan la edición."
+    }
+  },
+  "controles": {
+    "Usuarios-Compacta": {
+      "spec": "V7B · Usuarios · Decisión 325",
+      "ruta": "Organización / Usuarios",
+      "control": "El nombre abre la ficha. El menú depende del acceso y del estado.",
+      "limite": "María Ponce · Grupo Delta · Lectura ficticia, sin cambios de acceso.",
+      "revisiones": {
+        "Usuarios-Compacta": "95cf99477aeb44430cb77c40d782255ed7360cacb99b5d9ba06211de5b2e8052",
+        "M-Usuarios-Compacta": "d0d6941d038b97a6f374b9f4e9a9a4456bd6a2baffa44235f1d3d4ec6745e4cd"
+      }
+    }
+  }
+}

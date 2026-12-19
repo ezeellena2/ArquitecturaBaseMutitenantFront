@@ -1490,8 +1490,8 @@
       "control": "Verificá los totales de cada bandeja y buscá una conversación por nombre o número.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Clientes": "e7934487f89190e368b2955064b418b96fb3638b0f16c249fa96c5a7d270aee9",
-        "M-V3A-Clientes": "d2e13002e15ad60b9777da07cae203cc1343329679690266be2f193c3d8a5e7c"
+        "V3A-Clientes": "60d21b13a7b40632b401c0aed2b2b2c3994b5b847291aea87b13bc21338928f7",
+        "M-V3A-Clientes": "3951ce7a96331c8868f014c888f19438cd4e30006d2ce00b8da8026d833c583e"
       }
     },
     "V3A-Internos": {
@@ -1500,8 +1500,8 @@
       "control": "Un teléfono verificado de un miembro activo va a Internos. Separá las dos bandejas por permiso.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Internos": "7760ed0fac3ae76fcdc7331704398e622f9e76fb0ba3361c357e0d0572f5a8db",
-        "M-V3A-Internos": "fb78e18ca55c62ef71b1ed8209fc9e6453f5a67060333dcec310a4fee10825ba"
+        "V3A-Internos": "6f574f0a8c3531f73511acf2e04ecfff7c261967b219e2902d56570cd1f3c614",
+        "M-V3A-Internos": "9f0e144c8af8e056eb7b8588cd0d6e4602aa61c003b3df2e9a41e1de343baead"
       }
     },
     "V3A-Filtros": {
@@ -1510,8 +1510,8 @@
       "control": "Filtrá por equipo y responsable. Los indicadores de bandeja conservan el total.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Filtros": "b60b5728e6b9a8e81027a066e9ab18697c2eac57b8c3b12d063026c3810e8eb0",
-        "M-V3A-Filtros": "9ca117619aea8515fcf299a81d3c14c676d9086dbd2d179f964c75ebc539452e"
+        "V3A-Filtros": "9e6c0caed23eb846e11a4d7b174b47a9875978777704ae6f6d96de0e1735993a",
+        "M-V3A-Filtros": "4c72a01d6c608480c922025754ec6da96a2350eb91f355dce9fee00a80cf2028"
       }
     },
     "V3A-Chat": {
@@ -1520,8 +1520,8 @@
       "control": "Tomar y responder cambian la atención a manual. Comprobá el número y quién atiende.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Chat": "58ef29fb7395de0c3a5ddc46ff85e18dd85a166d664b9a720a3770461bf83466",
-        "M-V3A-Chat": "87ac5a89ef2687e5c0c88c7a944914a7291da15dd1d249caed3ea6f675bf3f88"
+        "V3A-Chat": "aaf199562e6f20ce33b497315d2ad1ee75b7ebef34db7fe76a54de91d46a666c",
+        "M-V3A-Chat": "e6fe63b1842da5c42526645e56a42d48f29b709cce99ffade777f1e32dee3866"
       }
     },
     "V3A-Respuesta": {
@@ -1530,8 +1530,8 @@
       "control": "Probá el envío con foto, audio o documento y comprobá el estado de entrega.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Respuesta": "783a3e8e21311c707aeb86f1fccccb6a6e2125bc5029129f6061a37888c8308f",
-        "M-V3A-Respuesta": "e9d8b6974e32ea03cd233473cf377f6d52551b2d5e8ca51141c48b29bc0dbdf3"
+        "V3A-Respuesta": "9d05e79e0aeed9939b5ecae3a48866f669fa6946bc8690b0976c89a3325f7274",
+        "M-V3A-Respuesta": "6ffa17d3e4b598c71f28f85e64b1cb78cb9a4d57407f2b3b6aad62de639f8e51"
       }
     },
     "V3A-Nota": {
@@ -1540,8 +1540,8 @@
       "control": "El color, el rótulo y la acción distinguen una nota privada de una respuesta al contacto.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Nota": "772b1acec24e8127761f2d3fd9b8a49a9a998b8d5f4eaeb2808f31cab39990a1",
-        "M-V3A-Nota": "606b9d391405c7a14c69640c559e2ff3196ee4c2e3de2b54aa11adace5932459"
+        "V3A-Nota": "549c974dd66ec3debbbee7848a338c85b0e2cd31cc052e2e036b9597304fb2fa",
+        "M-V3A-Nota": "54b67573ff085f191a99432fe5e0ab180201739814ba8bee988dd42b36c78a15"
       }
     },
     "V3A-Pasar": {
@@ -1550,8 +1550,8 @@
       "control": "Pasar al equipo deja el chat sin tomar. Pasar a una persona lo asigna directamente.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Pasar": "c4cdb7ddc79ac7f4669dfcb5cd0baf1923fdf9eab60e4aaddc98d98ce44c9a27",
-        "M-V3A-Pasar": "074c52f11b14b1af23702e291e1149add11c34056284654f91cec3fbf57d7fe0"
+        "V3A-Pasar": "2fe087404b05036a8a7402e6fe6615848c2cce2025ea9346aaf81c0f763dba33",
+        "M-V3A-Pasar": "97e2fe2cc0c78d14eb619412f761c8f52f0a25b256e82ced83540d792896cd71"
       }
     },
     "V3A-Asistente": {
@@ -1560,8 +1560,8 @@
       "control": "Cambiar al Asistente exige permiso adicional y disponibilidad. Revisá el borrador si interviene una persona.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Asistente": "65fbba8c4e20607cdc2ba7758a41f8b4c4ae57f2c70464a62658f33c9f43eb09",
-        "M-V3A-Asistente": "d80270bb9c022d5043c47e70439d8e20874b6258cb8094f70d7040939522b572"
+        "V3A-Asistente": "124c9cc15a224675f8c7c4db703569cf689d1909295b1b0eaaff1e0d63b94cc4",
+        "M-V3A-Asistente": "5fa8c77b11376cd892a61fdfa83c7f83bd50616c6ea035b1da2c11efe3e9ad6d"
       }
     },
     "V3A-Ventana": {
@@ -1570,8 +1570,8 @@
       "control": "Al vencer se conserva el historial y se limita la respuesta libre. No se transforma el borrador en un envío pago.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Ventana": "c4347b42b537da9f9a0a56296a94cc4e8c13cfcb217eb7e7e248c5f964a75010",
-        "M-V3A-Ventana": "73ef94cb65f095ae7400c6e55e432f9647c2c27c5538e140591484a57b9b3886"
+        "V3A-Ventana": "ab6fdbab92bfa267aebf79f3dd1944f12210d46a49d8af0b65fa636b10bc1657",
+        "M-V3A-Ventana": "40649dc5367de459b5233761ae66beb9d85150388278b1720b9374e7b62b6b42"
       }
     },
     "V3A-PlantillaChat": {
@@ -1580,8 +1580,8 @@
       "control": "Revisá la cuenta, el idioma, las variables, la vista previa y el cargo posible antes de confirmar.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-PlantillaChat": "fd7515b25215c24729be9838152ba8c4a0ce3ba92e0bb5e25f8f27950373be88",
-        "M-V3A-PlantillaChat": "54ea994def1ff2a1190a5e6dec71aad1e013e642a2b73067a1e1a5bdd319ce50"
+        "V3A-PlantillaChat": "e570c99165953e2e558fb74e7bf63eaa7ac6426965b6b304206d67f817af6bd8",
+        "M-V3A-PlantillaChat": "8b7d8c913b348fe9621e2e030160ce9bd9e1ee945c72a5daf812a727bc77788e"
       }
     },
     "V3A-Formulario": {
@@ -1590,8 +1590,8 @@
       "control": "Con ventana vigente, verificar versión, destinatario y permisos antes de enviar directamente.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Formulario": "79bec02bfdc3410312ead73944ad0d583e6ace3e1fc013ac3e88363758b125e2",
-        "M-V3A-Formulario": "abf49fd3aed61729deda855de4072a88c266bb0a74b2e2fb67bb837a2bcc9f68"
+        "V3A-Formulario": "6a1604bb2e238329b860fec5602802b6f0461366211a205842f2cbe14c795fb0",
+        "M-V3A-Formulario": "044d9073768d2a5faecce7f11ef7e8ecdf4a5119df5be0efef5321ec538f661d"
       }
     },
     "V3A-Retomar": {
@@ -1600,8 +1600,8 @@
       "control": "Decisión 321. Compará las dos plantillas y su costo. Retomar requiere respuesta del contacto para reabrir la ventana.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Retomar": "22f74a871a80cffe5a57991a897ca21faf33d2e5860a37249310a3c3c311f595",
-        "M-V3A-Retomar": "cb145213f09107ee3856515f6f132eb4a92930ac55f01528032d6c04dd6ccd54"
+        "V3A-Retomar": "9e7e4027f6d0f4f773704cdad6d3e638b6a4ccbb4f05a1bea86e37134b55d76e",
+        "M-V3A-Retomar": "041b9645030438c9361f2ec83476cc51366d3c9a824c18877d2fc3c7c49e08a3"
       }
     },
     "V3A-Contactos": {
@@ -1610,8 +1610,8 @@
       "control": "Buscá por nombre o número y compará etiquetas y consentimiento.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Contactos": "9cdf0515c74cea1cd3bb825341c7e2fb9f9201457fb5bbc832aa0e0c4eb2d197",
-        "M-V3A-Contactos": "8b0dfb6fa6312f633562e9cb0e0a9fb18b5bb4cff593cf9e40fd294769b7dc29"
+        "V3A-Contactos": "99848c67ad9fba39feee4ec57cde6fdb891b1356138c701b43401c0b06cc4704",
+        "M-V3A-Contactos": "7f1f2ec6f4029cc177a4a9812186084e7ffed7af9417e114e6127e2059b3fd54"
       }
     },
     "V3A-Contacto": {
@@ -1620,8 +1620,8 @@
       "control": "Revisá el vínculo, los chats y las difusiones de esta organización.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Contacto": "edf58f765ecd38affcbf408eab25c137acd81530ab39f192b9235a530fcd841e",
-        "M-V3A-Contacto": "5899accf66a2e5b45d95e6e19eedf7bbf60a9b3eb9f622cd02324dc98092530b"
+        "V3A-Contacto": "22c2ca0decd43e868b186f2fbea561095b38924ef932b720a159ba8f26300e11",
+        "M-V3A-Contacto": "bcf7c9158a908b856c7762633b66c5df8b1b7931dbde14c05fd1db8ef049b49d"
       }
     },
     "V3A-EditarContacto": {
@@ -1630,8 +1630,8 @@
       "control": "Una baja explícita solo puede revertirla la persona. Revisá origen, fecha y etiquetas.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-EditarContacto": "bc45ecfb0e48570142514be2b3daf437163688e03d712524aa6275ec87d1efe8",
-        "M-V3A-EditarContacto": "f3b65cbb99996dd4c7db2b5887c636d58446b3524220167ffe9086f71810867d"
+        "V3A-EditarContacto": "45fcd23ed2de3b1577eee5196c29dcd5c956842ddf985373f92a25adb2313b59",
+        "M-V3A-EditarContacto": "054d1d06236764e302cec530bfa858b5722aa9071ac9b50eadd230032813a703"
       }
     },
     "V3A-Importar": {
@@ -1640,8 +1640,8 @@
       "control": "Excel o CSV. Antes de guardar, revisar filas, teléfonos, etiquetas y confirmación de consentimiento.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Importar": "9e645381de8c1f2281e0d4176e39d706719f88cc0b4bc98cac29e636d09cd64e",
-        "M-V3A-Importar": "753361c89f836d84d2f47b0f61d460d54bb17a9fa27e2c2741d03f3fab812d72"
+        "V3A-Importar": "1426f79b5c73278d8930f9f68f7fa08642d9d65b91cc7de96631466ce24538d6",
+        "M-V3A-Importar": "81f1939adadee745d842fd4a133a2add182168831125e3b40c45ef47e6689967"
       }
     },
     "V3A-Difusiones": {
@@ -1650,8 +1650,8 @@
       "control": "Compará estado, fechas y destinatarios. Comprobá pausa, duplicación y cancelación.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Difusiones": "e2f833ebebfb89d39a5ec43a5221405ce11828edd15c66cf587af7d6066b9ad1",
-        "M-V3A-Difusiones": "c44ff6e24ead76a89fe471bff99c4ead65947564e771ba98271166eefbc4dfb1"
+        "V3A-Difusiones": "2f0b6800aa99bd2a5bf6d0a27d82388220de23a94c07f9e2716b3e6c372bb0f2",
+        "M-V3A-Difusiones": "3d0a786e116f57f1374258d604f058bc02e6c6d7fc107ad469b11089ae99fff6"
       }
     },
     "V3A-NuevaDifusion": {
@@ -1660,8 +1660,8 @@
       "control": "Elegí una plantilla de Marketing aprobada con baja y únicamente contactos con autorización.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-NuevaDifusion": "384c7ae6eebf84938439b46a8b58ebb0c67e1af5346472bf0bbe000f8a8e3690",
-        "M-V3A-NuevaDifusion": "35add33d98d55530bc0124a10febaac7f414ae7f2c614a2aa51b93ab6d2ebbf9"
+        "V3A-NuevaDifusion": "38fcf7cd695003d240378fe65ee64ebeb7f707e75ef9ecb3bb17f2da8dfa136a",
+        "M-V3A-NuevaDifusion": "0456a09ccb22c2bee9b21d80efbc5d13f83608d08a1efac109683616266f29a0"
       }
     },
     "V3A-Programar": {
@@ -1670,8 +1670,8 @@
       "control": "Revisá la zona, el plazo, la cantidad elegible y el importe estimado. Confirmar fija los destinatarios.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Programar": "2138c19b025b151533fcce6c18be10aafc1f1540bdff4f110eef37a7878dcdcb",
-        "M-V3A-Programar": "e126f0490c6547da2c96e3bc8889a8076a57785a62c5f9218f01f678b5fd32d7"
+        "V3A-Programar": "dfe0da067cc3aa2329a2f1e4a26c80dc551f909db9776fd7719f6234f1480e2a",
+        "M-V3A-Programar": "a27ad2ed48b8a708a73db491e364ae6c87735fcbe908db11c05c314fc3596993"
       }
     },
     "V3A-Resultados": {
@@ -1680,8 +1680,8 @@
       "control": "Separá la reserva del envío y la entrega. Reprogramar solo alcanza pendientes elegibles.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Resultados": "a184e57edd792fa1f0973df742c1ea307d8322900d6d72159b0a43c164fcaa28",
-        "M-V3A-Resultados": "02d27f1dd7a1f75cd9d297b2a412d443a903125ff5e710dff023d7a6ef75f91c"
+        "V3A-Resultados": "66d7be6f101286370684ef7671452be795ecc96896009bc7d9a70a4ef6d4134b",
+        "M-V3A-Resultados": "ce4ffd97aab39897356582b508ba6de1f573f89f34ae3c3455863364c4521bb9"
       }
     },
     "V3A-Numeros": {
@@ -1690,8 +1690,8 @@
       "control": "Identificá empresa, estado, calidad y medio de pago de cada número.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Numeros": "bca2c12814b4c7767dfe13c7ad8c755be6f0bfd7dbaa211ac2ff2d69a03ae641",
-        "M-V3A-Numeros": "2a2e57cd112a8703e4c18d5a9d9eee5ee8a1351f98b3c581a49eeae1bfa2f441"
+        "V3A-Numeros": "debb91f5684543983827f796edadbffb22cd9a027f0fb7a13b6bcd0eefd580fd",
+        "M-V3A-Numeros": "e954b26d291fa70dfbcba41e53e5bc1ad444e0ee3760f91f3dcf4796c5ec9909"
       }
     },
     "V3A-PrimerNumero": {
@@ -1700,8 +1700,8 @@
       "control": "Compará la primera alta disponible con la configuración de Meta pendiente.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-PrimerNumero": "712e85031c52fd10cf1d49e49cf736ef429062272c5dd9dd8abe4fa07249287f",
-        "M-V3A-PrimerNumero": "3c2b5773dec6283216bd351cbdbbeecfb2fd03fd865c0e8da27c0c270b563b2e"
+        "V3A-PrimerNumero": "aed9d96cb23760de5fed6169d0b9e8d40974fe5702616c60e2accea2dd5b5220",
+        "M-V3A-PrimerNumero": "1cab70b794ce379ca71865c7ffc08cddc74287716d680ec02656843d6fd167fa"
       }
     },
     "V3A-Conectar": {
@@ -1710,8 +1710,8 @@
       "control": "Elegí el alcance antes de autorizar. Nunca se muestran credenciales ni un QR real.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Conectar": "be1b3852bab9274d69664dca4215ad59808058d038ed5d4eecbacfbb26c3c194",
-        "M-V3A-Conectar": "badb91c234bd4e8a554a29a210b154412fab60722611a793552f853b205c62c3"
+        "V3A-Conectar": "1a5e037d7c1420e6658800527e69194a6c6da5f37ad5e34029d851e176445b00",
+        "M-V3A-Conectar": "4dcbd8ca2a213fe33429b42d200f7e98b60496e69cb28a053cd76179c107af9b"
       }
     },
     "V3A-Meta": {
@@ -1720,8 +1720,8 @@
       "control": "Recorrido ilustrativo del alta normal, con selección y comprobación del número.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Meta": "9c48852ead0206c092e2ad8bdce24913e61c0d91a3bed4c3f3823e1b2fc19694",
-        "M-V3A-Meta": "75c16ea65fc8eb68426bb03c75ed84cfbe6cb62f433c3ba7e5d6795195a0faed"
+        "V3A-Meta": "4fda87a22960a4f4fb3d792a8a8f361c4f39a128440244c36aebbb90c78acf9a",
+        "M-V3A-Meta": "d7aa7d6ca095efcf1558a806769527de339e5833909a785f90e8e02e349b8c42"
       }
     },
     "V3A-Coexistencia": {
@@ -1730,8 +1730,8 @@
       "control": "Repasá la autorización manteniendo el uso de la aplicación móvil. Pasos externos simulados.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Coexistencia": "af303fabd908b73294303043815682be2322bf34fd86f00b7199ae66f8cdf0e1",
-        "M-V3A-Coexistencia": "295c5e595c7b6ae08522c055bebdcef18e6688b6b294d1842b4844099c9f017f"
+        "V3A-Coexistencia": "08f47e1f0fc6e4387a4fc3ddaa1677150205c1657647071a152b18637b29b782",
+        "M-V3A-Coexistencia": "db421ee8d7bf88bf8575bc4cdfa83e10ac24d522333475466c8c1d2daa7f3508"
       }
     },
     "V3A-Asignacion": {
@@ -1740,8 +1740,8 @@
       "control": "Cambiar empresa y desconectar son operaciones distintas. Confirmá el impacto sobre los chats.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Asignacion": "6fae348fc79dd3c61b891048bc3154349936c5d5b985630ab31a55b93b860b0b",
-        "M-V3A-Asignacion": "e7a0656a2facffb886ef3c9d0f4afbb1bc9028f4336e67e84192fed01d18c8ae"
+        "V3A-Asignacion": "9f91731ba74c8b607cafe47a9f5408df1cbd65f611ac86a5ea96ab18d53ea34a",
+        "M-V3A-Asignacion": "a3ce90b72311205fd417180f203169d07fa2f86bf1aa38e392dfd92b0e70887e"
       }
     },
     "V3A-Pago": {
@@ -1750,8 +1750,8 @@
       "control": "Comprobar relee lo informado por Meta. Diferenciá un límite de pago de una restricción.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Pago": "44a3fceaba7a4874b7159956cd9270c3a5fa1d4e6fb11295b09bb609dc59a498",
-        "M-V3A-Pago": "b4bc2d999385d9231c9fc8e0cca678b8a503a98f1152e41042381dd9e3e7ee5c"
+        "V3A-Pago": "a61f266e618667d87b37f4081100f117a15621062c3eb6a4701e630ff34b769c",
+        "M-V3A-Pago": "211a126cd1512c0bd8d7cd397c91589a80031b81f8a26e417b41e28ea83a0f0e"
       }
     },
     "V3A-Reconectar": {
@@ -1760,8 +1760,8 @@
       "control": "Renovar el acceso conserva el número, el bot y los chats. Rechazá un número diferente.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Reconectar": "a04ab95a0a805f8e5d1b519549176af55e6fc193da02d37fa287bdf51c5bbeda",
-        "M-V3A-Reconectar": "d7f2ae21d5b3af0ef2fc552ed4840545caed5bbcef27c7074a0a24de3662202b"
+        "V3A-Reconectar": "64c4e73619727de6371786860a24bc24067d6c630f38730a983fe4a63c8c9df2",
+        "M-V3A-Reconectar": "2ab5289a6f3c6ae9c50047251f477845ffbaa2a1cf43b34be2466fe518ee030c"
       }
     },
     "V3A-Bot": {
@@ -1770,8 +1770,8 @@
       "control": "Bienvenida y fuera de horario se conservan siempre. El menú corresponde a Clientes.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Bot": "1c0463fd6220e1ccef9d92c22f887f8bb5a1aa056738fd71d3aea750207c4712",
-        "M-V3A-Bot": "dbf91a0dd4f4b223fd8ecef58322d224040a02e17ceda7fc2b5cde7edca9a3f0"
+        "V3A-Bot": "e02c4ec00120f9bd7ed3a2a51e446d7ca4ff39f5e87a31ab782f5321bbd92576",
+        "M-V3A-Bot": "fa2ba65343607da92c2fd2a929bcc17a7f09661baf2c7c4a23b132a9266aab29"
       }
     },
     "V3A-Horarios": {
@@ -1780,8 +1780,8 @@
       "control": "Revisá zona horaria, intervalos válidos y el mensaje fuera de horario.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Horarios": "91d5e749a93de73bb97ffcd23b1969f84e689c736a79228fa469df760af44890",
-        "M-V3A-Horarios": "7648d630a0bcf5dde265ec22294ef7ce746d9f4606a974bf9fba6f958206f8f5"
+        "V3A-Horarios": "4b55eb1d9d8becfb0ddb9637c11c10988cefdc2a4d1961adb035d94bcdf25c16",
+        "M-V3A-Horarios": "ad5b900f86f3686a6328b533508ba251e782616a23eb08152f5dc9aeeac648ad"
       }
     },
     "V3A-Opcion": {
@@ -1790,8 +1790,8 @@
       "control": "Una opción contesta un texto o deriva a un equipo de Clientes.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Opcion": "189e5514b38d247b5d106e38bffebd943c43fe470a13ed6661fad04858ada00f",
-        "M-V3A-Opcion": "aeafaf8c70fac4688704d69efa4aa2cb97c77f229500e0c7aa84d807546bf65f"
+        "V3A-Opcion": "332c9a8860c5a691b3ee8cdba79122695cb519c808ef400cbd25e36f5899562c",
+        "M-V3A-Opcion": "9aefa1839e76f0aaf1b0f863640d700bf768ce285e37b55773ef71f44d9a6cf8"
       }
     },
     "V3A-Recorrido": {
@@ -1800,8 +1800,8 @@
       "control": "Compará el recorrido del cliente y el de un miembro activo. No repetir la pregunta de promociones.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Recorrido": "3f6b7b8e3816f32e3ce0471c0d4d4b2c5368c6d0d15e60724abac0db6d4c586e",
-        "M-V3A-Recorrido": "c2636c60fd251e3ca45518c5cd8046f82bb3bc32bd72e4e9f684810f56b36225"
+        "V3A-Recorrido": "3eb237ee6c1b72921e01c84244c703cd1a0bdf4808b458a9678875ea9fd72b3d",
+        "M-V3A-Recorrido": "243672b3e95b421ee68aad41016268bf2839304a33702f5affde77089232b885"
       }
     },
     "V3A-Equipos": {
@@ -1810,8 +1810,8 @@
       "control": "Cada equipo pertenece a una bandeja. El filtro de equipo no concede acceso.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Equipos": "2c2dd3364f64d7dabff1cded8f0c3be353699694e24baafbe71dc4249b7b1ddb",
-        "M-V3A-Equipos": "129e1c79b926e0f29380b64cce58addcf356638374e49a4f8d5aa5a202a69455"
+        "V3A-Equipos": "119f28d277a1d863fa32be7a9f93debd14758baeaf2a2415faa4cebf6f0e1189",
+        "M-V3A-Equipos": "5b5a92c997bb098394b54401ac27c5ed469a2c20caeec2254b7d8d353314cc21"
       }
     },
     "V3A-Equipo": {
@@ -1820,8 +1820,8 @@
       "control": "Seleccioná integrantes activos y revisá quién recibe el aviso.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Equipo": "6a9a09c0a7cc3983069c0f966022f34d5a297d5899de8e25b64f328f11a4556c",
-        "M-V3A-Equipo": "a05420c626dc7bed6a4202b1a0261ff28716e58be1e6f026524897005206303e"
+        "V3A-Equipo": "9889d38ae121ff12a6f6615f0c5c5632fcfdd3c0ce6307749ea7e064044f3e1b",
+        "M-V3A-Equipo": "3f5273c5d8c1eeff7bd2df46dd8bb931f686d9c7655919cf42e2a75fd9a02b9e"
       }
     },
     "V3A-EliminarEquipo": {
@@ -1830,8 +1830,8 @@
       "control": "Comprobá las derivaciones que se quitan y las conversaciones sin equipo antes de confirmar.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-EliminarEquipo": "87ce73a6c6670805b1e20a62582f44145fd1bdd160cc591e94fcada83bc10522",
-        "M-V3A-EliminarEquipo": "4327c1392da6092968dab451dde0561eb0eabeaa7e3effaf928d3a9a64874ec9"
+        "V3A-EliminarEquipo": "229a9d1ece5c840e3cd42c111154d179f2597d114cf32b2a6f001456643420fa",
+        "M-V3A-EliminarEquipo": "72ea0974806d3a9adfae0402fb40a169a8c2d725d75f45f2f43b461cb4864ff6"
       }
     },
     "V3A-Conservacion": {
@@ -1840,8 +1840,8 @@
       "control": "Vista vigente adicional. Separá conservación de chats y vigencia de sesiones de Flow.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Conservacion": "85af01f03d19d7bb67c47a0784de866e31e700730dd2ed08ca933f9f3d00a954",
-        "M-V3A-Conservacion": "f61e902cdaab310243e5fc64457fdf3792acd3dc8085fced7874c4f07f6d6af7"
+        "V3A-Conservacion": "48b032c1bcf03741f98c7142e8843b65248ecbb104b40e20ecad362d91d24040",
+        "M-V3A-Conservacion": "68c157b1b50da7a88bade8a5ab2f499ae71ceb36de1e3e60aab305fc8184e437"
       }
     },
     "V3A-Plantillas": {
@@ -1850,8 +1850,8 @@
       "control": "El estado de aprobación corresponde a la cuenta de Meta del número elegido.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Plantillas": "7a29ac63c69714ea5c38f79b1cb957ce0818a9524062f78ed7c5e8f65a78c713",
-        "M-V3A-Plantillas": "386cf49ec7c3e1cb7b619f1fb7bb3c4f112d7b941cbe16ccbdb16b205e93cf2a"
+        "V3A-Plantillas": "b76e75263e4975fbcd46cf3658be123c6ca89f5e90f4ab8778e3504bd2eaabef",
+        "M-V3A-Plantillas": "25903e0fb3465673a9b3566e754a14fda65734aceeca1c1a7b220b8ae23970d0"
       }
     },
     "V3A-CrearPlantilla": {
@@ -1860,8 +1860,8 @@
       "control": "Elegí categoría e idioma. Revisá texto, ejemplos y encabezado cuando esté habilitado.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-CrearPlantilla": "0395c7195b7d68ee91e5b71364bea63eb79be1594447a9ded756f7bc94ab636d",
-        "M-V3A-CrearPlantilla": "f07bbe2dbd619c46a44e0e95a8c223215e56cee434ceff1a86124a5ace350f45"
+        "V3A-CrearPlantilla": "1a387a1650e784bb1740af971bd8da09ee6fc509921effb6022ed1d8f6502207",
+        "M-V3A-CrearPlantilla": "994ef879e52251edea896582c7bb69c648ec8ec22a1b9e5ece29b6184b81ff6f"
       }
     },
     "V3A-VistaPrevia": {
@@ -1870,8 +1870,8 @@
       "control": "Marketing debe conservar el botón de baja. Compará variables y datos de ejemplo.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-VistaPrevia": "0e24a60853e19e944eae2c65649ae300ccc8b40547ff0de4e173e9af6844f85b",
-        "M-V3A-VistaPrevia": "33ba3f84cec24c5537396d5b841eadd5cf6ed157b839a9659a00ba284552e4dd"
+        "V3A-VistaPrevia": "03963a2ad0afa1e761b1685a22fecbb778b7d39fab3dc100cdf8cf8ad1bdb421",
+        "M-V3A-VistaPrevia": "6422ae1c7b843a854cfabc427d663ffa90a21b88bc54b02efc3fb5ed2fd39c6d"
       }
     },
     "V3A-Revision": {
@@ -1880,8 +1880,8 @@
       "control": "Diferenciá rechazo, pausa y eliminación pendiente. Corregí una copia sin perder el original.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Revision": "cf3b104d1c70928d66733ed62fd2259ee8658e1d5811eec53d1ac89e65fb897d",
-        "M-V3A-Revision": "8d63b5e7da97b97074d9b3ddfdb68bb7f9993372ccba6e79933c83e5ab732b86"
+        "V3A-Revision": "41f8e2f62a571184d7d3af45023524dae585714a515c45c676cab5e07d41f3f8",
+        "M-V3A-Revision": "273f5cbdffb6269456775d83da48bc19e0dc0c2fb1f0843e1d9f9bd1ee9ca90f"
       }
     },
     "V3A-Telefonos": {
@@ -1890,8 +1890,8 @@
       "control": "Elegí empresa y roles cuando corresponda. Pegar o subir teléfonos no envía invitaciones.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Telefonos": "8005be4b0e91e1467d696f62def02a9f55e920d002396715ed98cc73a57d3a29",
-        "M-V3A-Telefonos": "5ce817853ffdc2f29cd73d2a297924c6c409e5bd4bdb5df96d5f6bd036b3a088"
+        "V3A-Telefonos": "0e2834e4638f7919df005208495e778482101da980459d44316938c008d29ec8",
+        "M-V3A-Telefonos": "5821f9cc2a97a769a493c1638736c012e78c4e6fa8777d939ff44796d92a004c"
       }
     },
     "V3A-Invitaciones": {
@@ -1900,8 +1900,8 @@
       "control": "Revisá quién puede recibir la invitación y acreditá consentimiento antes de confirmar.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Invitaciones": "fafd9bc70f08f55b1071a23c9781509eb0544898db661294d9898c832ec5b859",
-        "M-V3A-Invitaciones": "197e1fb53cc36352d493df528d0bd7611f8b3dadbb9a698160ea0dccc04cc3a7"
+        "V3A-Invitaciones": "995f427755f9f0aaa65ba5961d49661774bcc8b469c21e0472205023ba24eb7e",
+        "M-V3A-Invitaciones": "749a50fb273886975a65611f545a2746bcbf575a5ab6538453aaa19070a77546"
       }
     },
     "V3A-Mensajes": {
@@ -1910,8 +1910,8 @@
       "control": "Solo conversaciones vinculadas a la cuenta personal. No se muestran notas internas.",
       "limite": "Lucía Fernández · Personal · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Mensajes": "5b9901df05f4a242dad72fb0928ad386c73418c1c6add171c4f13aef3712cc26",
-        "M-V3A-Mensajes": "8fee8f4f31e546dd27ac7fca4f5079d62ede77d58aca9c47ec92087014cd0b34"
+        "V3A-Mensajes": "9dfdf4e9a7b85363bae6e1496103a94f9086460bef2fe53fbeddafbbeb7beed7",
+        "M-V3A-Mensajes": "f4961815c34090ca41656187933789d6ddb1a4621bc59b8651455ddfd19cdc4d"
       }
     },
     "V3A-Mensaje": {
@@ -1920,8 +1920,8 @@
       "control": "Historial personal de lectura. Al desvincular se eliminan las copias del espacio personal.",
       "limite": "Lucía Fernández · Personal · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Mensaje": "e3d3e8d295e22a39540211805c2de0ad64e1830fad58b5e2d740dca723cc552b",
-        "M-V3A-Mensaje": "2c2bbf441c926087d4f918a3b52939efbdf9340c01ebd8e009a646e19fc33c3d"
+        "V3A-Mensaje": "e6a48afbc4125d197ac7c13bbcd7f9c3b97e6fb6f91daad77bc602e865ce02e5",
+        "M-V3A-Mensaje": "8d3269a8d5eb2214d15235f11dc6182a0689c221faed515d28598449b66cc799"
       }
     },
     "V3A-Reactivar": {
@@ -1930,8 +1930,8 @@
       "control": "Decisión 323. Distinguir el derecho del módulo del permiso de atender. No se generan respuestas automáticas.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Reactivar": "c6bc87f525928dd5ec92c17eb7b9f64006b019cd389c7776132eef41ff5895cf",
-        "M-V3A-Reactivar": "7c948d7bf18da7dd56ce7eedb8f8423c62620646ca9196906820460c7920bdbd"
+        "V3A-Reactivar": "61ec3bfc617b17001ce73bf50c4cd7aefa3fdaaa49b9e762edf96c27eb7bdb06",
+        "M-V3A-Reactivar": "855566bfe13f6d10c5a748053742b6e2a5d6a015d4bfc2450a3f87f195f9e8dc"
       }
     },
     "V3A-Pendientes": {
@@ -1940,8 +1940,8 @@
       "control": "Solo se presentan mensajes vigentes en la bandeja autorizada. El Flow y el eco siguen otro tratamiento.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Pendientes": "dfb85e1de7f62182fdbe5dd7336d91fdbb699fca1326bd50cd5f952e19097534",
-        "M-V3A-Pendientes": "5ae287786fea3c7aa482ba8d11aed059b40ccd3c9b47c18456db9df361355f6a"
+        "V3A-Pendientes": "6f458b95fe205f7f9b0eb6552e870b837e6f7f0c62878eab84d3f7a7c9cafa96",
+        "M-V3A-Pendientes": "acea1612c3f8292514af854bfe8aad1c8e1dd21664baf0a46d56c947ef1006ef"
       }
     },
     "V3A-ResponderPendiente": {
@@ -1950,8 +1950,8 @@
       "control": "Verificá equipo, versión, vigencia, baja y ventana al decidir. Recuperá el resultado incierto.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-ResponderPendiente": "c474bb2cea889dc6e0492312ca6c2f7e21aa12763fa52046d42dd38a8a46e4c0",
-        "M-V3A-ResponderPendiente": "c6a0c258c2390df287aac9510e26fb0e4b38241b70c65c92cccf0d25ea9b1c95"
+        "V3A-ResponderPendiente": "925d487c8aa6610af43dd608121f635463c8fc71743858e7a116db45b171092d",
+        "M-V3A-ResponderPendiente": "ac90c0841914d913b08567b119e4fab59b94d6031cd3095e3ab56fe130e462e4"
       }
     },
     "V3A-Descartar": {
@@ -1960,8 +1960,8 @@
       "control": "Registrar motivo y responsable. Dos operadores no pueden resolver dos veces la misma entrada.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Descartar": "811f627fbf47af5ca07e40e250ef6639b69af0e85e886d958a8cddfbd8a360eb",
-        "M-V3A-Descartar": "6790c46552046e742e1a0e9a9afe1f8d09755b99277ef2726d33341e97691936"
+        "V3A-Descartar": "61f4a4ab07a8f3f8fb30bc9ae72dbfb9c076c7ad09482fdd67a4958baaa9aedd",
+        "M-V3A-Descartar": "ebbd4ca9b2379e92795c5b406b5282cf6bc30aa2b51e233f7ed2bb162af8dcdb"
       }
     },
     "V3A-Propuesta": {
@@ -1970,8 +1970,8 @@
       "control": "Ejemplo condicionado a calificación. El chat prepara una propuesta y el usuario revisa en el área de origen.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Propuesta": "e60a680a1f0b125b0445573ea601cc678a21505476742cc72fe1370c50a5a13b",
-        "M-V3A-Propuesta": "115ab279ebcd984781d5b00acc00f267de500f7ab4578f49af8d19036b1e6da9"
+        "V3A-Propuesta": "ef504d3ad6807abda8815ed57b3ce95d4dc81db8bf808ffbf459587c77651fe5",
+        "M-V3A-Propuesta": "3a4335c3e08967ab44138d2e52adfe00d9dc9b5c144ffb645876af31025497e2"
       }
     },
     "V3A-Invitar": {
@@ -1980,8 +1980,8 @@
       "control": "Comprobá el destinatario, los roles delegables de Organización y los de Empresa antes de invitar.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Invitar": "d251a1fa373b45b3dfe8e9c0f3b98cf4a159bc565232e3b1ff263aa1ee656b02",
-        "M-V3A-Invitar": "9fd589d5c683e95b6b6409bf457ab76ff572c63650f04a802b11a6206e958f1a"
+        "V3A-Invitar": "1c501afe8ed47073ebc19ce0d4aa25c7f2c05ddddbd276d210c91501a103c82d",
+        "M-V3A-Invitar": "a3769b2559e559e010474b6dc163337a390747e0018180e4d20f45b43dd88ba8"
       }
     },
     "V3A-Miembro": {
@@ -1990,8 +1990,8 @@
       "control": "Contrastá las asignaciones actuales con el cambio solicitado. Revalidá versión y permisos.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Miembro": "d9a9a6b85929c012511665af38cdfffaaf3f379438f1f16dbebd73b9d13bd21a",
-        "M-V3A-Miembro": "fe42d81d3ecf1607c2cf60b67180dd46082521125057cceefd4a13fe29a5f877"
+        "V3A-Miembro": "4ab99a9682113e4c20d8aa74fa5cf63485a321624a61a6d6586a3ebd265e8e6f",
+        "M-V3A-Miembro": "4b941752af958a15bb150f161c8049cb9b4e51daf0a361903ce0837b66ac4308"
       }
     },
     "V3A-Quitar": {
@@ -2000,8 +2000,8 @@
       "control": "Explicitar el alcance. Quitar de la organización conserva la cuenta personal.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Quitar": "f709dff58befe9d0d0c38bad682d80dec766d018d3c6900f09bd1a9cdc6cdf11",
-        "M-V3A-Quitar": "774699f9b314126ab26658fe77911473c665ea89bff6fc8595ee04c2ce7132ca"
+        "V3A-Quitar": "688caa8b0bd65ccc7cd89ec967f0f598055e1cfbd133cc13a6bbd361233d1095",
+        "M-V3A-Quitar": "4f9c06830e32fec49bddec0e1b7862376c58a9a1337d15b299da40f0b79eb6e0"
       }
     },
     "V3A-CrearRol": {
@@ -2010,8 +2010,8 @@
       "control": "Verificá permisos incluidos, implicaciones y límites de delegación.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-CrearRol": "959f03b6ce60b8fc55accf1a4c88d3de7accfc8125dd7cf5f870c60dbd8524b2",
-        "M-V3A-CrearRol": "9713a9b569b2d6b7a90ec83d11ace07f928c3b8a3a4f597b8f004726c62ef189"
+        "V3A-CrearRol": "0be1c0f0492f3179882e2843ffa5c50cff4ff620436f98fe2e8d1f410fee5af3",
+        "M-V3A-CrearRol": "26360827ec45c456d61feceff76c57ef2d4f2332c0e93248fc8021051da7496d"
       }
     },
     "V3A-Rol": {
@@ -2020,8 +2020,8 @@
       "control": "Revisá las diferencias y el impacto antes de guardar el rol.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Rol": "02b4c2f9b5f1841461e0998f7850af68c821c3fc2539d08a007b63517916329d",
-        "M-V3A-Rol": "ab20858156cd97b54d7efef5d0c3d4129f14060449b6d56dde24e4e46e99f059"
+        "V3A-Rol": "a0ce658039bebfd4956248509106c893ecb64c5c6f70d60525ee3c2c8e329011",
+        "M-V3A-Rol": "4fd39fff52c0ea4a4361738b9a553707830bcf501f119d9ce1564d9ba66a8da9"
       }
     },
     "V3A-BajaRol": {
@@ -2030,8 +2030,8 @@
       "control": "Una asignación posterior a la propuesta puede impedir la baja. Verificá otra vez.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-BajaRol": "a302371f4cb582c0ef01ce6d431dfa643c2203070be7b8e979d32c36b9fee588",
-        "M-V3A-BajaRol": "3499adbea0951660cbc0c8a34ed1c9bae91056b0366ae42dfc9634d9dbaee5ac"
+        "V3A-BajaRol": "d3e25f54ffd588bb0ba80dbc16e94504840977af942a0642ce4d47bd1240b723",
+        "M-V3A-BajaRol": "fdc1918dd4de25947469e22dcff0ab39098e1bd62084835a42015fa1fb07cf58"
       }
     },
     "V3A-Reporte": {
@@ -2040,8 +2040,8 @@
       "control": "Vista previa y exportación autorizada en Excel o CSV. Incluye una comparación específica a 320 px.",
       "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales.",
       "revisiones": {
-        "V3A-Reporte": "aef52b94aa408dc09a79de078f981620a4384ea047ebee91ce0b7235fc498679",
-        "M-V3A-Reporte": "ca6435ce6fc27c738b26b2a3784f56441fe7db8568cbdff2198aea22c0f3f975"
+        "V3A-Reporte": "dee52fdc5455cf4b76cf34515b7b351dbce4d1c9c53967027331b0ae6542956f",
+        "M-V3A-Reporte": "a7a13e36bcf6dd3067a3890e1fe25558ee449caee4a256009ec4a1938e60f81c"
       }
     }
   }

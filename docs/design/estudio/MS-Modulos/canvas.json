@@ -368,8 +368,8 @@
       "control": "En el menú de Formularios aparecen Suscribirme, Probar gratis 14 días y Pedir.",
       "limite": "Lucía Fernández · Grupo Delta · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
       "revisiones": {
-        "MS-Modulos": "5e5964794d6f15f05841867240965611648e22bab4f9f36c5aef4d7a52b9139e",
-        "M-MS-Modulos": "e481927c429ec8b53e1091f7123d4ff4143b1990b7f52d2dbd45585fa66c1cc6"
+        "MS-Modulos": "8a98db8da0c3bb74300e959f27aa6ad67a4b04c2d2be390765b4a90e258bfd51",
+        "M-MS-Modulos": "37bda5642d7c12ccd84b80a3656a4e9fb73a68dc215a6e03259d7f599e58d23a"
       }
     },
     "MS-Suscribir": {
@@ -378,8 +378,8 @@
       "control": "Hoy no se cobra la cuota. El primer cobro es de $ 25.000 el 26/12/2026. La casilla está vacía y el botón deshabilitado.",
       "limite": "Lucía Fernández · Grupo Delta · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
       "revisiones": {
-        "MS-Suscribir": "d21341c4fed0217694baca087bf4ef35d0e1b7be271617131301c36d10603113",
-        "M-MS-Suscribir": "7388087fd96a5603e8d24be19608a69091cd20512bf00697b72800b0b2dff329"
+        "MS-Suscribir": "b9d9c46433f47e4eba9ebd66d7cc24c0f446b03cf59d99c31a6ac652176646e3",
+        "M-MS-Suscribir": "b019f625ea6680a09a83cbc3587f569f71d263bffff089487d3a86674812cb19"
       }
     },
     "MS-Pedir": {
@@ -388,8 +388,8 @@
       "control": "La persona confirma el pedido sin cargo para Grupo Delta. Plataforma resuelve y avisa por correo.",
       "limite": "Lucía Fernández · Grupo Delta · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
       "revisiones": {
-        "MS-Pedir": "be0eadc85a2255b957558f91d9e883178080918ad90fc310e885f1e965edaa99",
-        "M-MS-Pedir": "acf0923ed79e32e53ce84c7af1049ee602aabd5b90798dbc996c9f96d6ca10cd"
+        "MS-Pedir": "d82ef63a65efff69be944e7fb8b5c1a70b91ba6ad61dc472a5ec21f4abc20b54",
+        "M-MS-Pedir": "96c9ee30582a25d2ec27272903714fa2bd879f0aeda831e68b16fc93af9228a8"
       }
     },
     "MS-Confirmar": {
@@ -398,8 +398,8 @@
       "control": "Son 14 días sin tarjeta ni cargo automático, del 16/12/2026 al 30/12/2026.",
       "limite": "Lucía Fernández · Grupo Delta · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
       "revisiones": {
-        "MS-Confirmar": "fcbba7e2a1d076f1340e9388cb40e3f53817af9336500fd7d99a133c71d1e16b",
-        "M-MS-Confirmar": "4424c234e5a31c490f4485a9c799f7f08c3f57b84d1724c8611f77b9a8fab674"
+        "MS-Confirmar": "105a09b57f2b62b4cef07945a69a3056777514f2f1adad64f6479b055aa9f055",
+        "M-MS-Confirmar": "c4d76c333a4c54c816dd6286194f9385f4e8264867115e38266d3fbe36e7a914"
       }
     },
     "MS-Exportar": {
@@ -408,8 +408,8 @@
       "control": "Solo Lucía, con permiso vigente, puede descargar este archivo hasta el 16/03/2027.",
       "limite": "Lucía Fernández · Grupo Delta · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
       "revisiones": {
-        "MS-Exportar": "beb8651a52f36b4b5632ca43c6e1f29b8fc92980b49a9644abe4c28c60e34eed",
-        "M-MS-Exportar": "2cc300e6f924da08fee18c5298f3951a2be1262e2b17bd64bbe90920108f0dae"
+        "MS-Exportar": "b14b0f7678cc4208223efe8f753cdfe6b043a0a9ae734466e733093288cc194a",
+        "M-MS-Exportar": "2f0320a3bc6feef1c2fa42e4fab52666e288f6ff64bc5eb786bc8aee220403fd"
       }
     },
     "MS-Catalogo": {
@@ -418,8 +418,8 @@
       "control": "Formularios permite prueba y suscripción. El pedido está cerrado para nuevas solicitudes.",
       "limite": "Martín Sosa · Plataforma · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
       "revisiones": {
-        "MS-Catalogo": "382f52d2f13fcdf2bf31af6ecebbaa401130156205139a7de1a770d23554675a",
-        "M-MS-Catalogo": "9d686a507cc4a8845dfed48991083421a75ed35021a8559019973a6ebd6aaec8"
+        "MS-Catalogo": "8b90565b72294237a044ad901d884596a68ebc7477182f2ea6dee43bceab477f",
+        "M-MS-Catalogo": "fac99396fd3915f8f5e0daf70d9a8ca57eaaa24681b5a463d216051764ef4ad1"
       }
     },
     "MS-Ficha": {
@@ -428,8 +428,8 @@
       "control": "El precio pasa de $ 25.000 a $ 28.000 en el catálogo el 01/01/2027.",
       "limite": "Martín Sosa · Plataforma · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
       "revisiones": {
-        "MS-Ficha": "6d7b0db166d804448d13626da81cc9f92112bb18b5b3eb2b77df82933c9bde1f",
-        "M-MS-Ficha": "4eeb484c59f36a8bf0826dad7c9ae8f019dad4ae4c53403c094eebbc76254624"
+        "MS-Ficha": "57f62b4cb4166d4e76de21f41fbf7d44531c22a39ec9de2b0cf21760a15be651",
+        "M-MS-Ficha": "016aa38dd33a319a5c42c1b4e9da435b6396501782fdedf106b72e5e60f6fe03"
       }
     },
     "MS-Precio": {
@@ -438,8 +438,8 @@
       "control": "La ayuda no tapa la advertencia sobre las cinco organizaciones ni el carácter definitivo del precio.",
       "limite": "Martín Sosa · Plataforma · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
       "revisiones": {
-        "MS-Precio": "3c6edd285609881fcfafc4c903cc1afbfc2340986448d9c4c46fd4faf29a2ed7",
-        "M-MS-Precio": "132d655f0152be8cba72c42d480443c1fa4023864ee7e6ae719619561aeeac34"
+        "MS-Precio": "930c10985566e3dc766838f60fee35b48c572b620efd427c4e69f0ffbbdf0f11",
+        "M-MS-Precio": "00aa1f1e74dcac40fea322085e6fbd3f091d5604c49c71eaec1cfa38f2b27dec"
       }
     },
     "MS-Pedidos": {
@@ -448,8 +448,8 @@
       "control": "Se conserva el filtro. El vencimiento es opcional. La aprobación no inicia un cobro.",
       "limite": "Martín Sosa · Plataforma · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
       "revisiones": {
-        "MS-Pedidos": "ffcbe9b1843bc95453447434c7fa88f229d17880173a895d819a916d77d5127d",
-        "M-MS-Pedidos": "f72f3fc231970afc94bfaac6dbed4cd6eceed6531f8baccf69397bf061e0a3c0"
+        "MS-Pedidos": "a8e05d42310c72817b943686c44575a381fbd1deef4434342b51f7ad3f4816bb",
+        "M-MS-Pedidos": "2a15bfe8816bd8cd7a320b9fcf5b061ee78fb0826f88463299187a261d58eceb"
       }
     },
     "MS-Suscripciones": {
@@ -458,8 +458,8 @@
       "control": "Se marca el cobro repetido y se conserva el filtro. No hay devolución automática.",
       "limite": "Martín Sosa · Plataforma · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
       "revisiones": {
-        "MS-Suscripciones": "d3783dab870af2479d79f4684999c5e62bf49bf8ffb1bce7e72a35048eb36662",
-        "M-MS-Suscripciones": "71f5c44e2c4618a180d9818e07e5d02020fba989817db96eca03d4ead2b74407"
+        "MS-Suscripciones": "ea9584bbca09a677c2dd4e75e94c362dd040f8970e7664f9aff32a7ce3c6e5b2",
+        "M-MS-Suscripciones": "c4d1e57ca17bb81a659b6967d87fc303c71b0653cba09a846b912657663d04de"
       }
     },
     "MS-Organizacion": {
@@ -468,8 +468,8 @@
       "control": "Rigen US$ 80 hasta el 31/12/2026 frente a US$ 50 de plan y US$ 200 de máximo.",
       "limite": "Martín Sosa · Plataforma · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
       "revisiones": {
-        "MS-Organizacion": "22df1040c2680143a633bd5e38d48e333727ef9b50cd8f121a06af2dfd0a1f2d",
-        "M-MS-Organizacion": "8763087923d0a316a28a9af5282b261554d52fe90ad207f2221e98688686828f"
+        "MS-Organizacion": "e0f4db180f0e147d9e8b23a02161bf35362eb6c89e046b74534a38da78ffd5de",
+        "M-MS-Organizacion": "d2632110cb08b5b9ec6a521cbf60f22d1615f34ca9a14cec574c101ad62675fc"
       }
     },
     "MS-Configuracion": {
@@ -478,8 +478,8 @@
       "control": "La ayuda desplaza la fila siguiente. El cambio exige motivo y mantiene las fechas ya otorgadas.",
       "limite": "Martín Sosa · Plataforma · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
       "revisiones": {
-        "MS-Configuracion": "4b4ba8f0534fc6d40b1b166995b06572369271ad6cc50d0658c45c9c5c3c27f2",
-        "M-MS-Configuracion": "c23dd436abeac07761fecf3d9dbe8014cbba16d83d5aa02912b53e7ff4d48abd"
+        "MS-Configuracion": "84a5727a5cba582959a23dfd893ce4f377f686aa1c92506d91feeede842f9e29",
+        "M-MS-Configuracion": "9639622250a6f082bff464412c418df110766c6ac59ffbc1027fee3d829bf9c0"
       }
     },
     "MS-Mensajes": {
@@ -488,8 +488,8 @@
       "control": "El cambio del 01/01 no asegura su aplicación a la cuota sin confirmación a tiempo.",
       "limite": "Lucía Fernández · destinataria · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro.",
       "revisiones": {
-        "MS-Mensajes": "f3ece5ed202db24c7db88292f0a4c66468a5835d8b1a512edbf69603f789163a",
-        "M-MS-Mensajes": "9bc635351c064db9ad45d628f851fb5578e7a7b9d7d3bdf27bd0887fa1c8f19b"
+        "MS-Mensajes": "f3e0d0ff88df3589304dbe0c050226d677446e105c96304994af7cf375125eb5",
+        "M-MS-Mensajes": "ea6e2dd43ce64cf2723d672b044a2544885f6c93bdbda0c91569548672e10b21"
       }
     }
   }

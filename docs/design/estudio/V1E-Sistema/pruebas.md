@@ -124,3 +124,21 @@ En Recorridos elegí V4F y el dispositivo. Las siete guías de cada tamaño agre
 El panel usa la referencia, el contexto, el control esperado, el límite y la revisión de cada tamaño. Los manifiestos aportan esos datos para 810 lienzos. Una revisión que coincide deja la fuente disponible para presentar. El estado local de aprobación pertenece a la combinación de tablero, revisión, marca, valores y cambios que vio la persona. Al actualizar los estilos compartidos se renueva la revisión de sus consumidores. No copiar decisiones locales, borrar comentarios ni presentar como aprobada una revisión nueva por coincidencia de nombre. Original conserva el comportamiento histórico del visor.
 
 Para revisar una entrega abrir el control de Seguimiento desde la familia correspondiente, filtrar por marca y comprobar una tarea de ambos tamaños. Si el catálogo está abierto desde antes de actualizarlo, volver a iniciar el servidor propio. Las notas y los estados de otro navegador no se sincronizan por este procedimiento.
+
+## Listas compactas
+
+Decisión 325. Ejecutar con el [par aprobado](../Usuarios-Compacta/README.md) y con cada familia que se proponga reemplazar. Recorridos «Usuarios · Lista compacta» en escritorio y celular. Alternar Genérico, Nexobyte, Tower Travel y Del Sud. Elegir el mismo registro y estado al comparar. La columna «Alcance» distingue la prueba posible hoy de la obligación al implementar.
+
+| Caso | Preparación y acción | Resultado que exige revisión si falta | Alcance |
+| --- | --- | --- | --- |
+| LC01 | Paso 1, Tomás. Comparar 1440, 768, 390 y 320 | Un acceso con nombre e iniciales, punto de activo, sin ojo. Empresa en escritorio. Ningún rol, correo o empresa apilado en móvil | Lienzo |
+| LC02 | Abrir por nombre y por menú en el paso 2 | Mismo objeto, cierre y estado escrito. Detalle centrado o desde abajo. Una sola superficie a la vez | Lienzo |
+| LC03 | Pasos 2 y 3, activo e inactivo | Seis opciones, Reactivar sustituye a Dar de baja, quita separada al final. Última fila sin recorte | Lienzo |
+| LC04 | Pasos 4 y 5, invitación vigente, vencida y borrado | Entrega separada de vigencia. Reenvío y revocación solo para invitaciones válidas para esa acción. Borrado solo detalle y eventual quita | Lienzo y permisos reales en producto |
+| LC05 | Pasos 6 y 7, solo invitar y solo consulta | El primero conserva gestión de invitaciones sin edición de miembros. Consulta sin ⋮ ni alta. El nombre abre los datos permitidos | Simulación y matriz de permisos en producto |
+| LC06 | Repetir nombres, texto largo, zoom, teclado y lector | Diferenciador autorizado. Orden de foco, estado anunciado, blancos de 44 y opciones de 48 en móvil. Cierre sin perder foco ni ubicación | Revisión accesible en producto |
+| LC07 | Cambiar filtros y página, abrir, cerrar, retirar fila y volver | Misma consulta y posición o foco vecino. Sin datos residuales si cambia el acceso. Salida de error y recarga | Producto |
+| LC08 | Quitar permiso, cambiar versión, retirar invitación y cambiar organización durante la consulta | Sin exposición, ejecución o confirmación residual. Verificar último dueño, propia cuenta y alcance por empresa | Producto |
+| LC09 | Comparar lista, tabla analítica, chat, aprobación y pago | Se conservan las columnas necesarias, destino del hilo, alcance, moneda, plazo, riesgo y consecuencia de decidir. Nada se ejecuta desde una lectura | Cada revisión y su recorrido funcional |
+
+Para reproducir el control de fuentes desde el front usá `node scripts/estudio-diseno/inventario.mjs Usuarios-Compacta M-Usuarios-Compacta` y `node --test scripts/estudio-diseno/sistema-visual.test.mjs scripts/estudio-diseno/catalogo.test.mjs`. El montaje y la integridad del recorrido son controles estructurales. La inspección del resultado se hace por caso.

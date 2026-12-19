@@ -858,8 +858,8 @@
       "control": "Buscá por nombre o número. En escritorio se ven lista y conversación. En celular se abre primero la lista.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Consultas": "c2093f94b014e6e4f820428e9abd36c3a26ef0bfe909b4b2d2ef4323e66bc24b",
-        "M-V2F-Consultas": "497018ee50214f44a92f197c549312984303c3ea0bf0eea0d6638ad055555455"
+        "V2F-Consultas": "023ae2eba9e16e200acd47bdd6e6f9e184d40941925f5765ca4a2589dd4bc281",
+        "M-V2F-Consultas": "7889db1eaf69d0477770ccc2e8a77c602b89d5354ac876a4fa7bcb8115ec7262"
       }
     },
     "V2F-Filtros": {
@@ -868,8 +868,8 @@
       "control": "Combiná equipo y estado. Al volver del chat se mantienen los filtros y el total de la bandeja.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Filtros": "ce58805093e8da4e3b6ba9af51553d0d68c2406affc892689e009a5cbb27f564",
-        "M-V2F-Filtros": "75c8dea69930a170596b96724599cf078d27aebc4bd3e91f0df0ea4c544214ff"
+        "V2F-Filtros": "c6515e737d502b2bef3f9370ed631d410b72f419230672acd6b02e14928a76f2",
+        "M-V2F-Filtros": "bf0bbc10401f8c10ab3687220dc95751513c2538d898c516beaf847b8b826cfd"
       }
     },
     "V2F-Tomar": {
@@ -878,8 +878,8 @@
       "control": "Una consulta sin tomar se puede tomar o responder. Si otra persona se adelanta, el mensaje propio no sale.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Tomar": "80dc9c1b5273694f208cff957ee52511ca15305ccbebb9e2bbc91fec09b49f0e",
-        "M-V2F-Tomar": "50b27e3805b1ddb1c3cc6e89b8f83ec8feb544b6981588d81547236a8867cc0f"
+        "V2F-Tomar": "b8d3cabdf3b52188dee350de42909d74b79f7adf77532af04ac8f3abf075b89e",
+        "M-V2F-Tomar": "82e24fad8db3bfe214e4ccedc43dd7f44d1295c2ec144c0b579ab2e5678c4393"
       }
     },
     "V2F-Responder": {
@@ -888,8 +888,8 @@
       "control": "Compará la respuesta a Lucía con la nota interna. La nota solo queda en el equipo.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Responder": "fea140ba202dc4fe6207a4b4a91f05753dc5cb306f51165c871362dbcc087453",
-        "M-V2F-Responder": "531f2a1ae9103e6f57ba1da3a7b6f783bbf8963b2b1ed63c8fd13c33f6bf03e1"
+        "V2F-Responder": "f7715fad2b1b778605df026df50895204d7b9b595cb30888083de47d4e99be98",
+        "M-V2F-Responder": "5546ad682eb9b18a5bc28832451dd626a838a0835b88def610f06d304e5aad94"
       }
     },
     "V2F-Acciones": {
@@ -898,8 +898,8 @@
       "control": "Ver la cuenta exige una cuenta vinculada y permiso de lectura. No hay bandejas de Organización ni acciones del Asistente.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Acciones": "1a4d330e63f9efdd391a3a2db8d1fc2d92cefe7871dbe5e2d634b2aa454302e0",
-        "M-V2F-Acciones": "61b72cee1dcd9704320cdde5f5172583b7d6f322895c53e1f07f5f4c0fa7e3cc"
+        "V2F-Acciones": "fce0fddaddbbfc10cf966d99a2458925c41ff040b723ea7988199fc4b8afd3df",
+        "M-V2F-Acciones": "3472a4a20f908205bb8333ecd9222d8c4f0bdc251051a9196633239363cfdd35"
       }
     },
     "V2F-Pasar": {
@@ -908,8 +908,8 @@
       "control": "Enviar a un equipo la deja sin tomar. Pasarla a un operador activo y autorizado se la asigna.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Pasar": "6a31cc15748912de808945719fa8d1d4ce2bfa81046d942d9de7d0c41c0207f7",
-        "M-V2F-Pasar": "103e9cbfc291d87e8eb2e47313dfeb1973a6ed560e32a6613ab19c07d03082b4"
+        "V2F-Pasar": "97255dea5a9823199556220048c2a11ffe28ba4488199b5a6d617496c738176b",
+        "M-V2F-Pasar": "8f3ad04c03ddc17b0d5e2f0482f81c878968414d935c7974137f48e166df1363"
       }
     },
     "V2F-Ventana": {
@@ -918,8 +918,8 @@
       "control": "Al pasar 24 horas se bloquea el texto libre. Continuá con una plantilla aprobada y revisá los datos.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Ventana": "60985d86fbc85a3c25b30937a77cb699afe8993fb7c96b6b9bc1a6797f146ab1",
-        "M-V2F-Ventana": "02e446b1a1880afd9aa10084b23be3523af0c3072ddf28f456d25261756f5083"
+        "V2F-Ventana": "f89e6ab27895b37900494d6b8b47b7fe0f7566921018f8df9c98aff328e2aa49",
+        "M-V2F-Ventana": "b5236e7bfd13317e267489b0c3a760bf3e8514ff6de61f6b2f567b2e92e1a6f2"
       }
     },
     "V2F-Entrega": {
@@ -928,8 +928,8 @@
       "control": "Revisá la entrega de un mensaje pendiente. Marcarlo como revisado no lo vuelve a enviar ni acredita entrega.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Entrega": "f148403999eacd8edb143b763d4e58d90f6ef4da3db097fd7c944d5d56dbf1ef",
-        "M-V2F-Entrega": "1a45dbf9678c2b22dbca32b443cdbcb93fb9f2c15960ecbc4f94535002a49992"
+        "V2F-Entrega": "76a2124ec105989ad293beb93758f653c0ed59c2d440ea5cb09e5b986d0d0083",
+        "M-V2F-Entrega": "0bd15cfdd05787dfbafd4a0b2271ada75086204efc6880ba50f39b3ec1dff171"
       }
     },
     "V2F-Numero": {
@@ -938,8 +938,8 @@
       "control": "Un único número para códigos, invitaciones y avisos. Conectar otro lo reemplaza. No hay acción de desconexión.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Numero": "e461f420014211e3caf3c9fc0fb1bc65a0aa453ef7448d8dee00ab99124f2b54",
-        "M-V2F-Numero": "42feab80b9f88c15a591879e2d4ac3f83704a8bd9e42e041de552caee7dcc654"
+        "V2F-Numero": "4207c7a734269d3c35e17364ccf00006a5d58f12d52b7d2233d8d0fac1d64232",
+        "M-V2F-Numero": "89fb5db36ecf90cb4b954457b44d4adb17c68508467738def60aa287a4e3bd66"
       }
     },
     "V2F-Atencion": {
@@ -948,8 +948,8 @@
       "control": "Compará la atención habilitada y deshabilitada. El ingreso y los avisos del sistema se mantienen.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Atencion": "e405d8dcc4a4db869ae13004664772ae671c2756eb6c7336825006ed9874188e",
-        "M-V2F-Atencion": "efb8544ef6a2bfc3903a296d1c72cccf208c0b31f7d6b8e8336e1ff594c99487"
+        "V2F-Atencion": "3e9db372e0299654aa08e9ea5fa7183fd70f4f9e96560d31b891a0ec82727e8e",
+        "M-V2F-Atencion": "83fc1ca9f03fdc4b8cdd65432f3168e57193438f627f0e0ed549126e276e706f"
       }
     },
     "V2F-Pago": {
@@ -958,8 +958,8 @@
       "control": "Diferenciá los mensajes de servicio dentro del cupo de los códigos y avisos que requieren medio de pago.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Pago": "9963eecc726db4a97f85836fb3553ecf6ef8762cd34e6e4d713824d18cb3c3ba",
-        "M-V2F-Pago": "b85a6e94dd27fdcd125903738f9ccde6271e564b759163c2ec14210babb75bde"
+        "V2F-Pago": "4f79909b03f342cd530550e3c5c12a37e31e2557a18521b1bb1bc9f81b018144",
+        "M-V2F-Pago": "710316f9bb347680bd689556865a389c612a01bf15b42584cbd23f4475a1961d"
       }
     },
     "V2F-Reconectar": {
@@ -968,8 +968,8 @@
       "control": "La reconexión del mismo número mantiene su identidad. Una restricción de Meta requiere otro tratamiento.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Reconectar": "78616e231cd51582fc61cb41674a374d0523bb408563c675405d9dbaa2d46a4a",
-        "M-V2F-Reconectar": "11e4d3a3978804c7546d573e1a86a1441cac1c8c1b0ad1e81e7b2a4e0c8b39b1"
+        "V2F-Reconectar": "84b494c988e8c9a2d20a34dd6da4d4f83c2208491fa6500d34bd28152886f453",
+        "M-V2F-Reconectar": "2d3ce8fe5ef26a40cddc42564eed64a22686daaf57e76148b152a7af636074fb"
       }
     },
     "V2F-PrimerNumero": {
@@ -978,8 +978,8 @@
       "control": "Verificá disponibilidad del alta integrada y la salida si la conexión no está configurada.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-PrimerNumero": "4a9814a9d9dfdd35c53b97a9b4586967f9be44f39dea6f3f86e0e82ffb235197",
-        "M-V2F-PrimerNumero": "6f0e1516b2cae1410ac08c43bc6ae6215582f2b50500ce684c49fb145e28dd40"
+        "V2F-PrimerNumero": "114fa5ba02b3d4c8c27c5b992d0f8b0ee9f95d1a74bfda0a6a3d1909d3e2542c",
+        "M-V2F-PrimerNumero": "04a7d41df3e19e59cd5de74467f5f0e87a5c8315dac171633fa3e9f88d909833"
       }
     },
     "V2F-Meta": {
@@ -988,8 +988,8 @@
       "control": "Ventana externa representada localmente. No ingreses credenciales. Compará cancelación, vencimiento y conectando.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Meta": "9f90b1c02591bb7d8e88a2afb0cb4e3baf1cc5cf089d8e04d79039d2bdb7273f",
-        "M-V2F-Meta": "a0d8d832883a568fff3ef47b578bcc91d6b1d1e6d8dba618620b1560022b3046"
+        "V2F-Meta": "eb8167e0460864431db717b979e2511220581d85d21bc51ee42ade7210050741",
+        "M-V2F-Meta": "4dff72ea3d5aac4a3b2237ff642f4044c26ae51f8b34a5a243041e611d03ccce"
       }
     },
     "V2F-Reemplazar": {
@@ -998,8 +998,8 @@
       "control": "Revisá qué número se reemplaza antes de continuar. La conexión anterior se conserva si se cancela.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Reemplazar": "0fed7db4f60fe3b860663b929eadff253a1a4fe14090c5eccee8361000394f79",
-        "M-V2F-Reemplazar": "3ecd81498ea9494d20578a270b78ffc721951cdf72e1dabd92a67d0f259a675f"
+        "V2F-Reemplazar": "d87b07e2619922313d128091cbfc727af56ba2229207789ac479729a43c94d86",
+        "M-V2F-Reemplazar": "835995f87ea9050a1b6098e2f42bb36bc04e78b714de307e92c5c4ff8e980cbd"
       }
     },
     "V2F-Conexion": {
@@ -1008,8 +1008,8 @@
       "control": "Solo se cambia la ficha cuando hay resultado confirmado. Revisá errores y número o cuenta de Meta ya vinculados.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Conexion": "8559dfdda46f2da40d59d6f8dcd1a78dcf84d59f5bcb49ad4ab106d7cd524f8c",
-        "M-V2F-Conexion": "5ee9ad9649fa66747be57b43a9259adbd908540969d60fc94747c5bcc1679582"
+        "V2F-Conexion": "788543fce75df0b31b73d9168178b4c7ed4601ddea22c1095c288d0447647c0d",
+        "M-V2F-Conexion": "4beec75e52fee6af75acfdef0b743533aaa87f157ce8817fe5ad686d0aedce2d"
       }
     },
     "V2F-Bot": {
@@ -1018,8 +1018,8 @@
       "control": "La bienvenida y el mensaje fuera de horario siempre existen. El primer lugar del menú pertenece al ingreso.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Bot": "6d4b601f0b37956be461868a9689b9c7c98137650e113f9ebf525bfcf59453d0",
-        "M-V2F-Bot": "96b4d24648550128ea51bd868f6f861f51f115b8f7c01848828d7cd3352af14d"
+        "V2F-Bot": "4c846ebf9fa8e7dfd2d3ea3ecbf9c7ba3585461ad41f58f3ee971b38a5bf8801",
+        "M-V2F-Bot": "d2015d12aec47581b82fe1246afad2452c76b03c8d7ada5cc3e3906f68a6847c"
       }
     },
     "V2F-Horarios": {
@@ -1028,8 +1028,8 @@
       "control": "Revisá zona, días, horarios de atención y mensaje alternativo. Abrí un día para editar su tramo.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Horarios": "605da9441bceddc9c73af8c7679a9629f4919832b2a905e193351e43fe90c672",
-        "M-V2F-Horarios": "060b7f0a4374b82ff21e593618d6a0a9945358a993d02c606c5390f0664f95f0"
+        "V2F-Horarios": "7458623f736b72ab48f72052b7a90706a196f32fbb73bacd5114f566cea1bef5",
+        "M-V2F-Horarios": "c54f27e239afd78fc4813629e2a9efb734399c258e78ce346838cc0452569609"
       }
     },
     "V2F-Opcion": {
@@ -1038,8 +1038,8 @@
       "control": "Cada opción puede pasar a un equipo o responder un texto. La opción de ingreso es fija y ocupa un lugar.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Opcion": "cc6ac073c80214d215709aedea6b3dd286ef9fd653fbfebc993efc388d30d5c9",
-        "M-V2F-Opcion": "6ab240fd9aed92febaa06518fa9d56bfc959d940c713786410bfe31ee5c9a340"
+        "V2F-Opcion": "cfffba92c449b761627e8f48c5538048a1d476baddfe02fd56eaa298b1b72a79",
+        "M-V2F-Opcion": "6e063f2b83d5c3f752d24afb0859cd8a9754acb425ac994f61043eb54feed37a"
       }
     },
     "V2F-Recorrido": {
@@ -1048,8 +1048,8 @@
       "control": "Contrastá una cuenta activa, un operador y una persona sin registrar según el país y la política de registro.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Recorrido": "eee9aec6997469e42c48d5e39001f0fa65dc45da8d19a7a8edd05b59832fae04",
-        "M-V2F-Recorrido": "f356d9c8c205a2990179f63615bce72ad7410f3d739f86e8404628f86b907537"
+        "V2F-Recorrido": "acf3d41ef39eef44e4669824923a6c1f5e42636e62a5d508e90b7f64a138f98b",
+        "M-V2F-Recorrido": "00e3298637e109deeb5e65844e355475df72e15b6d8bb17a42b22d123250b931"
       }
     },
     "V2F-Equipos": {
@@ -1058,8 +1058,8 @@
       "control": "Los equipos agrupan operadores y distribuyen consultas. No conceden permisos para leer la bandeja.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Equipos": "001106afc02c538cdf703fb152433cbdc5eaad46f6bd6bda815ff45e913a1aca",
-        "M-V2F-Equipos": "cc2b9d1121dfbac132860720daf653f2cc6473626641b07ae02aed90ae309572"
+        "V2F-Equipos": "5a56d98c14bafdadea1d9614e0ee7ed192d936e2c25f60c5f690f8bbf6d84971",
+        "M-V2F-Equipos": "c051e53ce7e86226938cf24c17cd82b9a212c05749cd08a6e829ea9cda758a76"
       }
     },
     "V2F-CrearEquipo": {
@@ -1068,8 +1068,8 @@
       "control": "Elegí operadores activos y configurá el aviso por correo cuando nadie toma la consulta.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-CrearEquipo": "f7a67966b24d12d171008df302f0fff0d00dd0160b15c7040f00b72704801e39",
-        "M-V2F-CrearEquipo": "83ff2d5008dd35dd1f9e68fe36b746027417929de9961183558254dad97a5a68"
+        "V2F-CrearEquipo": "bf707f1cf13b255df370a99847ff8963fc4547b58282ea765302cfa8aea5fe03",
+        "M-V2F-CrearEquipo": "bdae5d18fd32c2b94a02cd7b249ea84783b8117b11a46386cad0621fd8dba263"
       }
     },
     "V2F-EditarEquipo": {
@@ -1078,8 +1078,8 @@
       "control": "Validá nombre único, integrantes, aviso y concurrencia. Un equipo de Plataforma no usa roles de empresa.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-EditarEquipo": "7baeb133dc74adecc79fb9d45a855e9a6f171b4774c728d872a3710a285eb9f8",
-        "M-V2F-EditarEquipo": "805ae298c34585413be6b70fd56527cf1e756bce252cace6e0d4841d784f7c82"
+        "V2F-EditarEquipo": "8f1db8a9713df22c9099787399ebee814b662033124153a7ad1284d471fda308",
+        "M-V2F-EditarEquipo": "e5b057eabcbcee5305cdcca451a75c29679a31ff8e346455bb0a48bc6daf9238"
       }
     },
     "V2F-BorrarEquipo": {
@@ -1088,8 +1088,8 @@
       "control": "Confirmá el efecto sobre el bot y las conversaciones. Los chats quedan sin equipo y mantienen su historia.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-BorrarEquipo": "c17d4e0868d56135436dce942b03c177f25cec8941883b56e421cb848bc7e9d3",
-        "M-V2F-BorrarEquipo": "81424eb6621de03b0bc33491da88c198aabb906da4e72ecee14dff0a381e5f1a"
+        "V2F-BorrarEquipo": "f4b215f8c95f2b5622ec18fd7520f8ea0381dcb6c44c44dc2387754a04ca0be0",
+        "M-V2F-BorrarEquipo": "6f4ab25d865e6b91f4744ec4fb9dea9139bc3d21608f6df7ab92ce2f91277039"
       }
     },
     "V2F-Plantillas": {
@@ -1098,8 +1098,8 @@
       "control": "Separá las plantillas de Utilidad de las plantillas del sistema. Buscá por nombre y compará el estado en Meta.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Plantillas": "3cad0fea356be2e085721bd2828a5154d12788e5ae4072da09fa2fa7ef5ae58e",
-        "M-V2F-Plantillas": "c3bdc2910db58a807d707031558340e004cf30187eb1e96be317c67d1af31d7f"
+        "V2F-Plantillas": "dbf11f8f5bce4dc23e6ab78f9d334d29dbad3d13528364b9313b4821067007e5",
+        "M-V2F-Plantillas": "353d6d7de37e9400c94856f1cda0679f75782961900f9600f0b5322ac3899e41"
       }
     },
     "V2F-CrearPlantilla": {
@@ -1108,8 +1108,8 @@
       "control": "Escribí el nombre y el cuerpo en el idioma elegido. En Plataforma solo se crea una plantilla de Utilidad.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-CrearPlantilla": "aa705383c6f2d8797c8a0f430be54a935009a675b1d17040d6069c7c4fb6831c",
-        "M-V2F-CrearPlantilla": "3d4b0cfcc695a8d162e5410a22ffa3e281fa38cf0330def5185339a00f0b1dee"
+        "V2F-CrearPlantilla": "82823a92a50ac9c6fe51ff32670d6335b7da6ab968e1f99037919d4362b168c4",
+        "M-V2F-CrearPlantilla": "a4cb525bbc04142c4785605f057b62efb9416dc38a1c6dcba1156ba60e3f26c5"
       }
     },
     "V2F-Variables": {
@@ -1118,8 +1118,8 @@
       "control": "Cada variable requiere nombre y ejemplo. Compará el texto de origen con la vista previa antes de mandarlo.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Variables": "816b85f3d6664fe57d97e67f3b9b58d589c8b6b1c2095352d7a95532e3c3edab",
-        "M-V2F-Variables": "bdd3e0d9488e3a0d47ed4babdacf26f880f57ab2b0fde1cd5326f221fc6bcfe2"
+        "V2F-Variables": "89ae714a8594e971bf019f98f4005daeadf68f5533b98e52548cb94f8908b839",
+        "M-V2F-Variables": "9ab9ceb3863ebbb81d7f14859a9efaa55c5c23bb62e4dab246b04d97d63545ab"
       }
     },
     "V2F-EnRevision": {
@@ -1128,8 +1128,8 @@
       "control": "La recepción de una plantilla para revisión no implica aprobación. El listado muestra el último estado conocido.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-EnRevision": "cc5623cd3f4dd4c0dd693b6dc9b12b6accd605052e5e31762d6af84b08935893",
-        "M-V2F-EnRevision": "a28e649f5ac6170e6d984160a025edce198f5f66c4214bf1656e988e51c5e0f0"
+        "V2F-EnRevision": "0a909eb48cab1e951e859a2427b38831ab2d8bdebffcfb4475fea903e3fe3bae",
+        "M-V2F-EnRevision": "c911883d856dcb4ef17777db4b6aac04989ca355ff8b2156374c6f5563933303"
       }
     },
     "V2F-Rechazo": {
@@ -1138,8 +1138,8 @@
       "control": "Consultá el motivo, duplicá y corregí. Conservá la plantilla original hasta obtener una nueva decisión.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Rechazo": "594b4bde9e828e589dfa9a18da29ba136b304593269cf95d2fdccb41656bc1c2",
-        "M-V2F-Rechazo": "d0df3a910337c07e79eeeb7b5ef4d0d53c2f8b44ea529370b936960555379c85"
+        "V2F-Rechazo": "733af3be6b7eddbad49b3b861f6969dba3df80770ab7f7ad20f5656d7c943d6c",
+        "M-V2F-Rechazo": "c95b86532a5be4604d74f1ab74f42d76d0e6a2be11fd0904f7781c21d83ef521"
       }
     },
     "V2F-BorrarPlantilla": {
@@ -1148,8 +1148,8 @@
       "control": "Revisá la plantilla elegida. Si el borrado no se confirma, conservar el estado pendiente sin repetirlo.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-BorrarPlantilla": "46bc7e620fd90adc7a94496c169c045eae9d469f954e8dcbd133683c24ba0d14",
-        "M-V2F-BorrarPlantilla": "a8ecbb2fa4540c756a153c7a4732f4f18bc608cc8c59612b0da757a9dd218564"
+        "V2F-BorrarPlantilla": "6cfdd7e43b567c88e6136e55b9f2e1187c2449c283ef0c059a3c80ed01d1d49e",
+        "M-V2F-BorrarPlantilla": "1261393463103bbfdc430615ee8ac4381bc6658599a933182525231cfd6436e5"
       }
     },
     "V2F-Sistema": {
@@ -1158,8 +1158,8 @@
       "control": "Inventario protegido de mensajes del núcleo. Navegación por páginas, idioma y estado. Sin altas ni borrado.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Sistema": "89a0d349b18bc42f310e53599b441066dcf7584921ccf0ee9511c98ce4782a3d",
-        "M-V2F-Sistema": "f340428f3ba96069b9ce1db1698e095268f75d8a2866e467f2bd5f580f9e7f9e"
+        "V2F-Sistema": "33e3140264a39450ffcbd655c22a12b939b766a3cf9814dd7d82a6f03d777c49",
+        "M-V2F-Sistema": "cc76fa8ec8b3720006dbc86a0bed5a83cff4667fe9dfce9650a0296323006a5f"
       }
     },
     "V2F-Detalle": {
@@ -1168,8 +1168,8 @@
       "control": "Vista de consulta con ejemplo enmascarado. Sin acciones de edición, duplicación, envío ni borrado.",
       "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas.",
       "revisiones": {
-        "V2F-Detalle": "0cb4f5db4324cc6367b79d264be8e328285864451bb07b6568798482caa210a9",
-        "M-V2F-Detalle": "b54013cdc19d9ee0720defb7caadc442a423adcd4133702d863ede22d9dac8e3"
+        "V2F-Detalle": "34701c4d26aeae5dda1a93f02f787db3c3b18dea4505b34cc666a158188ab066",
+        "M-V2F-Detalle": "02986db19799f564d0df8bc67874f016db0a8acb7e869663ce33e7c894fabd57"
       }
     }
   }

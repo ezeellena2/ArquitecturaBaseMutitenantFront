@@ -650,8 +650,8 @@
       "control": "Compará el ingreso de personas con el alta de organizaciones. La política elegida no modifica las cuentas existentes.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-Registro": "0a319c29a1c66660c551c6c600be0498d213def1050443c5aaa49ae5de5cc8ee",
-        "M-V2D-Registro": "3ced4916895af86e1c540dcaf8d71162cac757cf26b2d601a5b5c16c8719ecff"
+        "V2D-Registro": "02c189bde2974052f0b9baa0b8998341f977f3d99aa5cab6898b8a35423b6c49",
+        "M-V2D-Registro": "5b13fbf92cb2be3373307008987d2d2565c6e35c382792f32cfae7d73c858ef9"
       }
     },
     "V2D-Contacto": {
@@ -660,8 +660,8 @@
       "control": "Revisá qué correos se muestran en Ingreso y Registro. Ventas y soporte son obligatorios al guardar.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-Contacto": "b36b1c2c87db87f48b63a8147fcf20fe9d3b54252d27f6c396a4468c2566d2af",
-        "M-V2D-Contacto": "1d63836e213d685fb8e65c9f43e08e4f1853a4b1676e15a71521f9da082a1876"
+        "V2D-Contacto": "98d3dde19313e831006a4be8ad635d16633487df333db95f998f1d20c2dc9fe7",
+        "M-V2D-Contacto": "c8e2029a20715278e71559331a4582d59ddd3be588fa8cea82377b2f74fd86e7"
       }
     },
     "V2D-Correos": {
@@ -670,8 +670,8 @@
       "control": "Separá el nombre de la aplicación, el remitente visible y la dirección de envío de solo lectura.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-Correos": "81d6caad501a6dcdc0e22a4804648c23849d70c878b05f8c90423909c962e6bb",
-        "M-V2D-Correos": "cc925ac46552112e6d94e2461a3c23e1b9712ed520923028a7e29b1481af9ffc"
+        "V2D-Correos": "9d29b6d2e5a3037138d588daaced7e7e2b5137bbda5bae49d47e069dd3e76dd0",
+        "M-V2D-Correos": "a49b286066a335060a05e662b2a087a15ff9a8023018153b5c0f3a6a610a10e4"
       }
     },
     "V2D-Correo": {
@@ -680,8 +680,8 @@
       "control": "Verificá cómo queda el nombre y el remitente en un mensaje de ejemplo, sin enviar un correo ni usar un código real.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-Correo": "5afe23923d407a8423667ef6217cb714c33df33e8e9b1d76ab7d8bad91cd48bb",
-        "M-V2D-Correo": "5ef64cc4536f17d1ade287ed5f77991a9f24700d559d83d50e0d0bf036e48331"
+        "V2D-Correo": "ea1c180771f2cf2e7b0e21d6e874ca2a8596c8477879b4160f8de9ab751178dc",
+        "M-V2D-Correo": "30570dc521e80c1d80807c1e08166da9e1c9c8035b42c45a7bce9cbe5af05ec7"
       }
     },
     "V2D-Retencion": {
@@ -690,8 +690,8 @@
       "control": "Distinguí días y meses, el plazo de comentarios MCP y la retención del Asistente si está disponible.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-Retencion": "8ee9af8960d892f7b1fe6d8a8be99a1daf5f1258729589b70de4f736fc1aa3e9",
-        "M-V2D-Retencion": "c03975aa365376195e0984df4bafc19979968d09ba75ffd49be24beb52c34f06"
+        "V2D-Retencion": "646b9c8a5ebd5f1b70fb8b690dc407a4a30dcc9eb845aa8c96539e2a836b2e88",
+        "M-V2D-Retencion": "6cab348ecf77fe63fa6daa59514e022e67a41e318f3fe75c4261450c8587186b"
       }
     },
     "V2D-Cola": {
@@ -700,8 +700,8 @@
       "control": "Revisá cinco plazos y sus unidades. Los cambios aplican a nuevos envíos y respetan los vencimientos especiales.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-Cola": "c87703b0a09d69eb9ca95e2b4e53dd260e85fedef930435b4c046af31c8739c6",
-        "M-V2D-Cola": "0aa9c56898f3c37a08b83ffba1453bdb1d613374ed26e8a9145cf087b54c3efe"
+        "V2D-Cola": "db31ab2c4766c13aa1aed77f00c5a1a0373e6e0ff17b724bb650449a0d14fc21",
+        "M-V2D-Cola": "be6b73476e5483cd663ef7973ec4964915561ed8d3c5c98098ea5e7f2180e448"
       }
     },
     "V2D-WhatsApp": {
@@ -710,8 +710,8 @@
       "control": "Revisá países, mensajes de Plataforma, máximo por organización y plazo máximo para responder formularios.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-WhatsApp": "f944541ff905e1524ef6bd46821045fe0f61ac5a88f805ee323f983f0fc095d4",
-        "M-V2D-WhatsApp": "4287af4823caed8b714a453022e29391d82013e79bdc9ff83180b17b5656997f"
+        "V2D-WhatsApp": "4a1f7ec878b3c5bc813661cbcfb867d558debee3dde6af275c90882661ca8b30",
+        "M-V2D-WhatsApp": "4ebc6982b322946c0ef154f53f8e75c5f00d9aa949ed82f864677733f1d0250f"
       }
     },
     "V2D-Paises": {
@@ -720,8 +720,8 @@
       "control": "Elegí un país y revisá el aviso de costo antes de guardar. El ejemplo no contacta a Meta.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-Paises": "fb0eb564dbe2b5f49506c4be148e5507be371976b02cf1213bd746c45063aa9f",
-        "M-V2D-Paises": "7e94e6348b9b1f19a4a578aabac292b57949ba2645abdff352aa96202ef671f0"
+        "V2D-Paises": "078c7dfb87beed49c14920e13917113e19264c2e7a11b64fcf2cc2ea647599fe",
+        "M-V2D-Paises": "52beb24d15ea30b767880a79a6c4b56bb7ccc5d82c13f5d9b6cb7932141c739d"
       }
     },
     "V2D-Limites": {
@@ -730,8 +730,8 @@
       "control": "Compará pedidos y ventana por IP, páginas públicas, cuenta y organización. Abrí también los cuatro límites de ingreso.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-Limites": "fba642c93eeb08b4aae701d31132095f81fc244b90ce58af9634dc333f99e113",
-        "M-V2D-Limites": "72b4d4f6587e5e6811c7c84131b6b521a1d2e68e668b918e5938fa14da8c29dc"
+        "V2D-Limites": "904d21f93a6cd6ac41468e6b4aa5bd2ff0bd6ff8b04021f7b8abea2f8923582c",
+        "M-V2D-Limites": "cc6fbcee9442d24418d7dddbb1807a6e9a40dd04758e7bcd932389d69baea08f"
       }
     },
     "V2D-LimitesModulos": {
@@ -740,8 +740,8 @@
       "control": "Revisá los perfiles de Asistente, WhatsApp e integraciones MCP. No confundir la cuota con un permiso.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-LimitesModulos": "01f7458a4783170e9a3c6b8087a6d5366d902b50cb8e99c5b303becbeda33cfa",
-        "M-V2D-LimitesModulos": "8ad7bb1dc534132aae7e4cc80cd9df0d6604d94c6c4083012a951696b6fabd41"
+        "V2D-LimitesModulos": "9d390a2e72c71a4c6c44320d74b6cf3bcdaa997cfec62b13372a3d9449fa4415",
+        "M-V2D-LimitesModulos": "0d8886be9ff021c8cb49289c4fd21a5314aa69078c5ed7f67cd2743c698f2cf6"
       }
     },
     "V2D-Guardar": {
@@ -750,8 +750,8 @@
       "control": "Identificá los cambios globales antes de escribir el motivo. Las partes de módulos guardan su propia versión.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-Guardar": "fbbe7d3f93223f7d9f86b1ab385b31b3b19b2051e97e2e82ae1a1e41803e4751",
-        "M-V2D-Guardar": "faa85aadda35c3f39f8a80b6fb9331caf5f33b8d73de97590bfb5fdf43b9cad6"
+        "V2D-Guardar": "7177c095d26a9d8ce998f6010b1866fd4863e85a88b1e2c75e48095dc14f04c0",
+        "M-V2D-Guardar": "8fb22b316f2b1d9e1a0a46c16774ef422754131b1603b8e02019463a9bc34300"
       }
     },
     "V2D-Identidad": {
@@ -760,8 +760,8 @@
       "control": "Si la sesión necesita una prueba reciente, comprobá para qué acción se pide. Este ejemplo no recibe secretos.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-Identidad": "0403e859728aa43fbf0966c1fcfdc354ae29b29aa94deddaabc88b4204da9015",
-        "M-V2D-Identidad": "ad58f9f98c84b6f247a56eb3a17ffa05e04fc585ef9cc5d64709394a6bcf38e5"
+        "V2D-Identidad": "d82f4ec7c5f4a682698c2344033b4104f4556f64ad5ccdf9d992d59cfa9b4323",
+        "M-V2D-Identidad": "f6830e017679b3fd0b5e295e9aea32e7132d18cc4c3ef1b0e84b0dd2e82024c7"
       }
     },
     "V2D-Recuperaciones": {
@@ -770,8 +770,8 @@
       "control": "Contrastá el total y los pendientes. Buscá por cuenta, correo o teléfono y abrí un pedido.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-Recuperaciones": "e1fe61bc4040ef4845b2cbadaa52eac42bd9421f9549b4b3eaa65185f20416a8",
-        "M-V2D-Recuperaciones": "ba9a6c847fc7e554ffeace7f83987ca64eb3fb934c783f2411dda066750abc12"
+        "V2D-Recuperaciones": "4c01cc7820794fd005710c8d20704576de399471e849cebccda62edf3f294f8a",
+        "M-V2D-Recuperaciones": "19b33e959845f73205e88d02f80bcc8183bbec89bd176ce9154fb075a60c1219"
       }
     },
     "V2D-Filtros": {
@@ -780,8 +780,8 @@
       "control": "Elegí un estado y comprobá que el filtro se mantiene al volver del detalle.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-Filtros": "9ad1cd5ec1e4d29a7b828bbb5cc78a8bb965a6e4327915c635f73b1aab955fe5",
-        "M-V2D-Filtros": "f0ffd17e1859c24d31ac0cbd488bd51cd6e1e731bbaa9c06b4c03e1931d7c8d2"
+        "V2D-Filtros": "95c2dab419e6e575e4b7ced785f60a19daf8c9987928f0c6103eff39e2251e26",
+        "M-V2D-Filtros": "a1084f628f2290627aa12008e087055ff2f0c0ac6df599f17154084ebb84fad2"
       }
     },
     "V2D-Revision": {
@@ -790,8 +790,8 @@
       "control": "Compará el método anterior y el nuevo verificado. La decisión requiere motivo y conserva los otros métodos.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-Revision": "2819fe44a60be0d4d499bdeec7b8a0ffef1770cd4ff729c5be9ca83c4c65c624",
-        "M-V2D-Revision": "cddae74fe064b5e0e274f4fe89fe9833b26c2904eaf2756dd4d7cc3077c8658f"
+        "V2D-Revision": "2b5651b6b07823bd14a5505c4b8332e39b28315741d04107ba4ed8fa6f5e1709",
+        "M-V2D-Revision": "bbe1e500f4394f8f995d1fe0dc37a581f75cfae3677b7696a8fad3d0d3ad2842"
       }
     },
     "V2D-SinCuenta": {
@@ -800,8 +800,8 @@
       "control": "La falta de cuenta inhabilita la aprobación. Solo se puede rechazar con motivo.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-SinCuenta": "833cd31457785b016896eb92c64c0af6fff01f105bd1b16207e6832c5f7c8044",
-        "M-V2D-SinCuenta": "9c8a60ba34afe53eb760afa470c1b7d12b6e0445243faf2ffdeb0946eb0549a3"
+        "V2D-SinCuenta": "1a13c7979c21e8bf380e79350c495c50e39ba675c530eeefce8c8c29312a16b3",
+        "M-V2D-SinCuenta": "8c2c329d78573ad9b09971e24843bc94a54df2670daf305e2b1d848109402beb"
       }
     },
     "V2D-Aprobar": {
@@ -810,8 +810,8 @@
       "control": "Comprobá el pedido y el destino. Si la prueba está vigente no hace falta renovarla.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-Aprobar": "d3a35d6066137e83259b4028ad451dff9fa6e5c8a317612351cd1473a9d2aeac",
-        "M-V2D-Aprobar": "23a473f4b5c00759c5110dcae11e85d3f1ad0bed7599a7d088e7f8f6ca4e6c6e"
+        "V2D-Aprobar": "a8b11f2d8975233d5cef4f86f0c5d908940149aaef90ccd9070378e47c1aaaaf",
+        "M-V2D-Aprobar": "aea2a83c2947d6d5a1de28467b46044bd0f414eec28c73b54f4a3d4daeb3b277"
       }
     },
     "V2D-Rechazar": {
@@ -820,8 +820,8 @@
       "control": "Verificá qué decisión se va a confirmar. Un rechazo mantiene los métodos de ingreso.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-Rechazar": "4941a6081561269b5b2b6562cf25384db22da925f71779e8a1029c990a239e12",
-        "M-V2D-Rechazar": "32242463a9d5c8b13c3c24d6ffd66635f7e8778264784592b7bb72fd9bdbc0b9"
+        "V2D-Rechazar": "6344fd4f9e8f093158dff9ea4d845c0ce13f37c212e14ee2526a10ec866fcb90",
+        "M-V2D-Rechazar": "7cb35ccdcb47f709ec7ddf6957a98ccff86d00b6468729137425e96990066308"
       }
     },
     "V2D-Aprobada": {
@@ -830,8 +830,8 @@
       "control": "Revisá responsable, momento y motivo interno. El nuevo método pasa a principal, sin crear sesión.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-Aprobada": "30408ed8af57739fdd3f2a35a2e215d141d9bb20307e34e2cf255246cb38f414",
-        "M-V2D-Aprobada": "727f991a8c7ed1b04fee18b801b7e41c6aeaa9669d90c3ce8dc02039b7d6cb44"
+        "V2D-Aprobada": "98969957a11e16f58dcfc65c13bc96a155ff3ce2c708095d9488f92b5f62e2b3",
+        "M-V2D-Aprobada": "14613222076c2f76ca92c2e6e4eaa62436145dfc89122cfcabfce98d0d051508"
       }
     },
     "V2D-Rechazada": {
@@ -840,8 +840,8 @@
       "control": "El pedido se consulta sin acciones de decisión. El aviso al destino no incluye el motivo interno.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-Rechazada": "21d745aa055f0e1e9fd158acd572e8c7ec63d8cd7d978143ee43d53e020d681e",
-        "M-V2D-Rechazada": "defc4934d607ec612c75452eeb9b78e95f16ebfc289bf544f5e9507516a617f7"
+        "V2D-Rechazada": "1ced815405767c51d2a487ea89db95af43f401408211162fbb892d47978b2032",
+        "M-V2D-Rechazada": "347270a37a70d56d0b42641b422369ff7ad9b3c9b0c9769ab68165f60830f85e"
       }
     },
     "V2D-Legales": {
@@ -850,8 +850,8 @@
       "control": "Compará la versión vigente y la próxima por tipo. La fecha futura no obliga hoy.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-Legales": "966632acdaaf5d46b5a6275eecb962a854f5db8d80c2d46e116c14aaf3f52be3",
-        "M-V2D-Legales": "2f3aae18396568f9f3e9171bd24e3950ab114556a06f23f2a1c3129cf0a005a7"
+        "V2D-Legales": "90b1287099bb402b040ce5a10ecffc5296cee6d3463b31702890b0b52c4ef161",
+        "M-V2D-Legales": "b7b7733ebbabfda0c020caf4115f430f1e40dc5a97538f30a9ef704dac31cb3d"
       }
     },
     "V2D-Version": {
@@ -860,8 +860,8 @@
       "control": "Elegí documento, fecha civil y contenido por idioma habilitado. Los textos son ficticios y no tienen validez legal.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-Version": "b532ec20323ac0ed438af3f39c9a761308f7864900cc09958900aea45c2c93a4",
-        "M-V2D-Version": "5f0b9394c82275af7430dfe7e4747cedc9ddd33746cff7823a5ba7d44094fe7e"
+        "V2D-Version": "aafc082d7b839507104cdcef318cffc9a1696f7ef9ad1fd39dc1b3998a813c0f",
+        "M-V2D-Version": "d0ebe7ceec3e329302238f0704f4f97b99bdea73bf3e7c02aa6e72a188a28738"
       }
     },
     "V2D-Confirmar": {
@@ -870,8 +870,8 @@
       "control": "Contrastá tipo, número y vigencia antes de publicar. La versión será inmutable y no requiere motivo.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-Confirmar": "fb55e7e3a9a430a7979ceed5e8c875cf218c972327365cf5961cda9be619ba1f",
-        "M-V2D-Confirmar": "5034da66cf265caae14c388c3ba2f32fcce0458b6347ad4b0c971c5f45657652"
+        "V2D-Confirmar": "f30d7ce3c0bdfc75024ca66562601493ada134dbb6cba6a11b6725d51bdfd647",
+        "M-V2D-Confirmar": "bab08727b0eba582ac0d7e2bbefd9eca36daca0342343ef6ce23ee354831a405"
       }
     },
     "V2D-Publicar": {
@@ -880,8 +880,8 @@
       "control": "Cuando se necesita prueba reciente, la acción debe identificar el documento y la versión. No ingreses códigos reales.",
       "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión.",
       "revisiones": {
-        "V2D-Publicar": "52bf1426c392457a30b5aa191760d6269811aa5efa4b50fe7ee6716255eb9ef1",
-        "M-V2D-Publicar": "1b2225f61c4ca0064a12a1e9e466489507286291fc2913a1e130ceec6249421f"
+        "V2D-Publicar": "5eb6f6fd0b6dfd3c262985c5104ffa70e153c4e2e350e87ccc2f1afe2ee747a1",
+        "M-V2D-Publicar": "47df67834e4e5900c14bc2ae6c734ec3c06fe6ba301158222069092a1bb84cd2"
       }
     }
   }

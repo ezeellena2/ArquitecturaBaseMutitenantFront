@@ -514,8 +514,8 @@
       "control": "Se conservan la selección y los filtros. «Míos» reúne autoría y seguimiento del período actual.",
       "limite": "Una nueva membresía empieza vacía. Compará con Reactivación y De todos.",
       "revisiones": {
-        "V3F-Pedidos": "568e1fb7650a20a8b9762cddae41892ee1965da43d4975e76e23416bb767191e",
-        "M-V3F-Pedidos": "27ee027153bccb797dfdd20b926fc1d0652894b08da54254f514cdc89d5a832c"
+        "V3F-Pedidos": "deefddf4ccdd7a5c33ec0b797677b8a6efac4e6febe858b3352c62d71131bce2",
+        "M-V3F-Pedidos": "16b6c265463197cd3d7116c1aacc04dc21a327f95b41b56253bb48ce7af39c37"
       }
     },
     "V3F-Nuevo": {
@@ -524,8 +524,8 @@
       "control": "El aviso cambia con la audiencia. La aceptación local puede no tener número.",
       "limite": "Solo autor y lectura total en la organización. Sin coincidencias ni adhesión.",
       "revisiones": {
-        "V3F-Nuevo": "4cc982911f53004f3d9c08adb8d62aaecd8bbecc288db55482f485c16daeac40",
-        "M-V3F-Nuevo": "5afcd55caa75885ad1ed4f34ed1e3631af5a0fbbe2f66c060d621a18e05efeb7"
+        "V3F-Nuevo": "b3ae33672c3db7260f9d4f7a4325e1197c2d6384f9da9d71f6e4c8512cb4378b",
+        "M-V3F-Nuevo": "750710a1f36680ed6ba81bfb649b88519972a995a535d32575d6e2672cd761fd"
       }
     },
     "V3F-Inicio": {
@@ -534,8 +534,8 @@
       "control": "Se abre el alta manual con datos editables. Solo la persona envía.",
       "limite": "Un botón anterior no permite enviar.",
       "revisiones": {
-        "V3F-Inicio": "1e25111ec00dae85bb44e3ba3532281bf50ed260d0565fc20b4677d43d009744",
-        "M-V3F-Inicio": "1588e9fe98a6eba3c1025b8a4bf458f7c2259db7af0ec5de75422b4746bce93a"
+        "V3F-Inicio": "b0ce14d9cc5b40bbff3cfb9af7c696851d84ae7f3e8887426ac7d841b56f132d",
+        "M-V3F-Inicio": "1b62d843eeb7de6b10ed2d9be6324811380bfff4a14c8e3d7298b04e02e39d41"
       }
     },
     "V3F-Detalle": {
@@ -544,8 +544,8 @@
       "control": "El detalle diferencia al autor, los seguidores y Soporte. Solo se acusa lo mostrado.",
       "limite": "Conservar pendientes sin borrar ni repetir. Compará con Eliminación confirmada.",
       "revisiones": {
-        "V3F-Detalle": "bdba8578785bfb5c6495195abb8379fd854a188933321001ee5939f3acaff42f",
-        "M-V3F-Detalle": "1c3926fcc2b0cc56a0a4e2bca025fe8e0498e411cc0ebf43d2d7ff9676d5d353"
+        "V3F-Detalle": "23f84c75559c4da5730f057755b0d9b960f1e2a411eed4e091aac51c14e0a177",
+        "M-V3F-Detalle": "f4e096e2ab93b2e698497aa61ffa4b63ce0774023cee7b26fa4061bb2534a1ed"
       }
     },
     "V3F-Avisos": {
@@ -554,8 +554,8 @@
       "control": "Respuesta y resolución comparten entrega. Una novedad posterior conserva su propia entrada.",
       "limite": "Antes de autorizar el cambio no se revela el contenido. Cancelar mantiene el acceso.",
       "revisiones": {
-        "V3F-Avisos": "e616e000b76e81638144f6b52c2101b700cfc03c0e6a02f58985cd3a8ee4f213",
-        "M-V3F-Avisos": "f01f807e2a621051fb9b81fc42d9a845719d7723ea51bd475589371cd868dcbc"
+        "V3F-Avisos": "c4bd1c016a1a6d0e4b62cd928b011e83a603c960cf6660504174326447056015",
+        "M-V3F-Avisos": "93a640c8364d8f749e5a2f46b6a5ab07a99147f98ca89492f08c6d79d0cc7dff"
       }
     },
     "V3F-Preferencias": {
@@ -564,8 +564,8 @@
       "control": "La bandeja sigue disponible y el número pertenece a Plataforma.",
       "limite": "Las opciones de una membresía anterior no vuelven.",
       "revisiones": {
-        "V3F-Preferencias": "7ee0c60a0e3e0b9d101a26157029d85989873506017856d58f2751967afc305f",
-        "M-V3F-Preferencias": "8e48b0f129536004c711b6ee480fd3abdf230d3190926d2049f7fb902424ee84"
+        "V3F-Preferencias": "820d4b78f54e95fc9c2470ec13f14fdde94b17129fcd73968ad279cbe4424859",
+        "M-V3F-Preferencias": "a2b168a59ae90073f10e00b80aa4e92d3c2ce11a8acb7bfb03a840fbd7ab6749"
       }
     },
     "V3F-Grabacion": {
@@ -574,8 +574,8 @@
       "control": "La barra visible vuelve al borrador con la vista previa. En teléfono se ofrece cámara o galería.",
       "limite": "Cambiar de acceso descarta el contexto. Cancelar lo conserva.",
       "revisiones": {
-        "V3F-Grabacion": "e8864cc1d6a970425b7d3aa9cb1d34921f4fcb25aa6bfc1d18d5a98fcfdcdc56",
-        "M-V3F-Grabacion": "977d74b8c8dacaec8afc6676d1a2f90ee039e55ceb14f6f1eb24736a1afe091f"
+        "V3F-Grabacion": "dc408a9867f67f06c4edbc6b9e908730e624600c34090f40d681f2f61799a884",
+        "M-V3F-Grabacion": "a08b10acf7ecd2294f49088c86ded03e3bc59d28f2ac1a258d27789490f3833d"
       }
     },
     "V3F-Video": {
@@ -584,8 +584,8 @@
       "control": "Se puede quitar el único video, reanudar la carga o renovar el permiso.",
       "limite": "Renovar conserva el avance válido. Ante pérdida de acceso se cierra el visor.",
       "revisiones": {
-        "V3F-Video": "f2fd61a180c78c5dbd9fb35feb50d937dd8ff689eab31f7f325f2380e5af5b62",
-        "M-V3F-Video": "36c54bd8d3caf2429c561edfe42eb851a38a606d1af2ca46cb55bd3abddf5e56"
+        "V3F-Video": "b6958002d35147053df96224275401bf03b0c8519ee2e4e879c03694d779af4d",
+        "M-V3F-Video": "31fc4524aa8f318b8d7ac5555df4631c37cebe6d80566842a0535ccef6889f64"
       }
     },
     "V3F-Limites": {
@@ -594,8 +594,8 @@
       "control": "El operador revisa captura, video, cuotas, confirmación y retención.",
       "limite": "Compará la versión más reciente antes de guardar.",
       "revisiones": {
-        "V3F-Limites": "db3767877d05dc78314c1cb7266b88053cc1e74e4e04c8400221c41a01f9a059",
-        "M-V3F-Limites": "b8adf025540f0d340d16664066e371854424966c43fef99a692a684061ca0713"
+        "V3F-Limites": "2911338396f8763fa62ae45721825bd77c43d09f35795e403344e88783817511",
+        "M-V3F-Limites": "b6bf79829e715faed189e5d17965eeef6b414b2cf3c4a5ddad9578fa51e175da"
       }
     },
     "V3F-Borrar": {
@@ -604,8 +604,8 @@
       "control": "El borrado local de un pedido cerrado incluye archivos y no afecta Jira.",
       "limite": "La operación queda bloqueada mientras se concilia el envío.",
       "revisiones": {
-        "V3F-Borrar": "c991baf4530a598ed405083719ab5a69ca9a85ea985e752e344c558c0a33b3fc",
-        "M-V3F-Borrar": "0cd90dacf5a2bd5e8740d7d78a69b3500c889632dea48796638ebf8a57243121"
+        "V3F-Borrar": "a142eb3a5ab4d25f1b02cdd047294b985bc6bdd8df89a9100b41a8eb9290eb6f",
+        "M-V3F-Borrar": "6f8385f8f8bf67595c31a9f5ae1a728550a43e4339702601c092868ee7d6dbb2"
       }
     },
     "V3F-Similares": {
@@ -614,8 +614,8 @@
       "control": "Solo aparecen abiertos humanos compartidos y recibidos de la organización.",
       "limite": "Los casos privados no se proponen a terceros.",
       "revisiones": {
-        "V3F-Similares": "f94d6a1e3658262f2babce0e9a6224538bb497707525bdb8e9c80db96e21f868",
-        "M-V3F-Similares": "ef88c6793bbffbb09f93fc0526ff93775fd09dc1510d104c4aca4595dda77e13"
+        "V3F-Similares": "f25502ebf078eaa826fcf04a1be6c32684672a9d30c852d6c32ba8a8c0eed655",
+        "M-V3F-Similares": "0bd4974eec9f84dc7b7183c498928e54c2737d37ef57a907eeec83900ffaf73f"
       }
     },
     "V3F-Adhesion": {
@@ -624,8 +624,8 @@
       "control": "El pedido aparece en Míos y admite respuestas sin poder confirmar por el autor.",
       "limite": "La adhesión no se duplica. Se conserva el borrador.",
       "revisiones": {
-        "V3F-Adhesion": "c19cb455817360bbabf79f72d7a2f73d461727f9bca1e5ef81f715f04100838f",
-        "M-V3F-Adhesion": "0c2dcb112920b1c0a2b69a58a867f57d1ba2af75e3dd1eef2fdece41f981d21a"
+        "V3F-Adhesion": "dbde8fe8e13b8f6b00019f5e19fbc4d1e12031c6e50405af456d282a58d33fd3",
+        "M-V3F-Adhesion": "cf93ab87cd37d0d2ff65b5e35a3dfa5ddfa0d4c41a7597a607bca10e0767dcba"
       }
     },
     "V3F-Clasificacion": {
@@ -634,8 +634,8 @@
       "control": "Se identifica quién ordena el pedido cuando corresponde.",
       "limite": "No se muestran clasificación interna, componentes, prioridad ni motivo.",
       "revisiones": {
-        "V3F-Clasificacion": "f9d18bc3521f8973ca178ce0ecfdb8768eec9d6728679ae4d0c0920cea416eea",
-        "M-V3F-Clasificacion": "7e061664b0a6bd28f285335d828662ad5c342b3bba956c28d66b90fdcd808d35"
+        "V3F-Clasificacion": "a6d3929744e5f123967b65d8195f15dd68b0f21f31673115ffcf83ac0881da91",
+        "M-V3F-Clasificacion": "b4859cd761bf5fb01f80e526cc8b7aeeec8cb698cd2564be472db6cdb94a95d3"
       }
     },
     "V3F-Falla": {
@@ -644,8 +644,8 @@
       "control": "El código se conserva para el proveedor y cancelar vuelve al origen.",
       "limite": "El borrador previo queda protegido.",
       "revisiones": {
-        "V3F-Falla": "dd3b37c842047443fc29d7b5e29a7c7eefdb2f2d4fd29a4fbc98cf217f686f82",
-        "M-V3F-Falla": "05d1bdc6e19488340baa7d3ebbde82560901a456c2a4080ce0f4b2abb390afd8"
+        "V3F-Falla": "f418f55fd65fce58380087b723900043f9f22246adc04f39b6a314f20db2b535",
+        "M-V3F-Falla": "89b3e896a8eacdfdce59e40545098476e299e4d379b496ff7f14fff5e8e42278"
       }
     },
     "V3F-Sistema": {
@@ -654,8 +654,8 @@
       "control": "La lectura total solo permite ver referencia, fecha, estado y resumen de su organización.",
       "limite": "Solo lectura por permiso actual. La autoría anterior no habilita acciones.",
       "revisiones": {
-        "V3F-Sistema": "44f07dc2241757ee88bdec87ea3671743f204ef13a5e4875085fdcfa4f19231d",
-        "M-V3F-Sistema": "53c50b3a35dcfe19e3d57eb81296d591a438e61b0b8fb3065241f2af945fc78d"
+        "V3F-Sistema": "4f7066dd075ad37a73baf4853477ae0c8a9136206def4659c4755b9e37b8e544",
+        "M-V3F-Sistema": "c1555beb861d5b7f8ed4bb4acde46b345efe3fb728c6aaa10ff13bcfc0da15aa"
       }
     },
     "V3F-Resolucion": {
@@ -664,8 +664,8 @@
       "control": "La pregunta es exclusiva del solicitante dentro del plazo de esa resolución.",
       "limite": "Cada resolución permite volver a confirmar. Compará con Plazo vencido.",
       "revisiones": {
-        "V3F-Resolucion": "09205f71deb54717a0a81be2cfc4f26df9e8105bd08299b3fdd537b24dedaae2",
-        "M-V3F-Resolucion": "fc8d682c7bef9f6a9dfa73bc46ff67f893b85a89d445f5c6e89cb1ada41b4422"
+        "V3F-Resolucion": "2384e1ac4dd1a002b6a5f04b0edf798ce8c7695fb0b8575ac4c63148383b6419",
+        "M-V3F-Resolucion": "4db263da1bbcfc150ac5ee5789c6ae14618e6506324602147965f6394aa7e58e"
       }
     },
     "V3F-WhatsApp": {
@@ -674,8 +674,8 @@
       "control": "El acuse puede llegar sin clave. El enlace exige acceso actual.",
       "limite": "No se reutilizan botones anteriores. El operador tiene prioridad.",
       "revisiones": {
-        "V3F-WhatsApp": "6f8b3081728aa8447fedd28139196cf2563ea3a431e2c28a937b0e79694f638d",
-        "M-V3F-WhatsApp": "0b21da390987e488fdd4a107413af481ee113571f444a053a31233726e346797"
+        "V3F-WhatsApp": "a919f87f24d59656a9bb2c6cb0116c70e41560d96ffc11cbfb142cabb69118aa",
+        "M-V3F-WhatsApp": "0bf3fbb11323db5ac85e00a8715921954047f7847723a837a6763fb3e20150d0"
       }
     },
     "V3F-Agente": {
@@ -684,8 +684,8 @@
       "control": "La entrada requiere elegir Soporte. La atención humana conserva el turno.",
       "limite": "El resto de los casos y el ingreso continúan disponibles.",
       "revisiones": {
-        "V3F-Agente": "198c3ecab84013dbf163f34a49f9fa6652aa9d1bddfc6d06f446f3ead8e50f4d",
-        "M-V3F-Agente": "cd74863b120888f418ce524e8171071fafb72bd3a3f6d364f57b8fe9db80f91b"
+        "V3F-Agente": "147396119ca8d714f8fe60861a1c25c7967816a5f8e20f05c5be70a20a674bc4",
+        "M-V3F-Agente": "d87a2e9b2890a96ebe231ec8329307ccd0f6391b8d4fd5cefa052541f55b69bb"
       }
     }
   }

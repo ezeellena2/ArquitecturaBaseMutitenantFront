@@ -394,8 +394,8 @@
       "control": "El historial permite volver a S-082 sin alterar su decisión. Atención agrupa por origen y los guardados se conservan al cambiar el filtro.",
       "limite": "Lucía Fernández · Grupo Delta · Revalidar el destinatario y el recurso de origen al abrir. El aviso no concede acceso al objeto.",
       "revisiones": {
-        "V3B-Bandeja": "3d6ff49d9bbd7b1783006e8882732214f0902b62205f05754a45ecc06809906d",
-        "M-V3B-Bandeja": "519345848baa57bb25490502742550b158951313ddf4afeded8dbfd53ee4a9f8"
+        "V3B-Bandeja": "8392d7d4286110e2bce44a349654e01f20fbd4e893c7aedfef06c885f009b2c2",
+        "M-V3B-Bandeja": "bac49badfad3b44afb71f7a7c60dbcbd5278ca609fdf64fd2dd2364d3eef29e0"
       }
     },
     "V3B-Preferencias": {
@@ -404,8 +404,8 @@
       "control": "Al pasar a Personal desaparece el ejemplo de Delta y se conserva la selección propia de cada acceso.",
       "limite": "Lucía Fernández · Grupo Delta · Revalidar el destinatario y el recurso de origen al abrir. El aviso no concede acceso al objeto.",
       "revisiones": {
-        "V3B-Preferencias": "8b952941ce0210d79cb93d5aa4d7ae8349896125974b7ef23399d227d5d6e652",
-        "M-V3B-Preferencias": "8d63070a4226d99675d9bb0a4c59a8f7ca0582556e5063c4610e5c3ac8608c85"
+        "V3B-Preferencias": "9d4308b6166c8ad8dd759ca854d878e28d15ad785edf0e49cc3e60e2e3e0242e",
+        "M-V3B-Preferencias": "2583d9de3735214ad746443ebd15c0a2333c6fbc76773b91fb09acb3562bfa96"
       }
     },
     "V3B-Abrir": {
@@ -414,8 +414,8 @@
       "control": "La cancelación conserva Bosque. Las referencias ajenas, inexistentes o vencidas tienen la misma salida sin asunto.",
       "limite": "Lucía Fernández · Bosque · Revalidar el destinatario y el recurso de origen al abrir. El aviso no concede acceso al objeto.",
       "revisiones": {
-        "V3B-Abrir": "5766cb2dc4d245f7f9ef52e32571ffc5f1cccc717966e0c6e9974a3f239500ff",
-        "M-V3B-Abrir": "2e64edc434405fdaff628810420129def186ab7d43a3662b787d85d80283180d"
+        "V3B-Abrir": "8dc2a2afba9a924df69602d7e16876d2750998a384ddc32918ab9e80ad903155",
+        "M-V3B-Abrir": "e6634a61564360178c36a585dd7d28f588d9d1155b1758b86880f13b3ce51ed6"
       }
     },
     "V3B-Recordatorios": {
@@ -424,8 +424,8 @@
       "control": "Los próximos admiten cambios. Al cumplirse S-082 se actualizan estado y acciones en ambas listas.",
       "limite": "Lucía Fernández · Grupo Delta · Revalidar el destinatario y el recurso de origen al abrir. El aviso no concede acceso al objeto.",
       "revisiones": {
-        "V3B-Recordatorios": "6db689528e95dcfc2b429249a21d7573ea8d6f2a4616eb2792957b6a2eea7f1e",
-        "M-V3B-Recordatorios": "0a5909a1222b7a29b74c1c135314958fe9313d1aa4d9488d02f76ea4ee43504b"
+        "V3B-Recordatorios": "b12d58b24e4fb366eaaf8f434aefd4a5d9b2395e7db83cbd0d314b37e3f422a6",
+        "M-V3B-Recordatorios": "2788390bfcf58825b56eef034a2a7636fe534aa07d4a66e24b228ceaeb229b0c"
       }
     },
     "V3B-Recordatorio": {
@@ -434,8 +434,8 @@
       "control": "El horario corregido aparece antes de guardar. Si se retira el recurso, el editor se cierra sin conservar su referencia.",
       "limite": "Lucía Fernández · Grupo Delta · Revalidar el destinatario y el recurso de origen al abrir. El aviso no concede acceso al objeto.",
       "revisiones": {
-        "V3B-Recordatorio": "32e2b5acdc8437931541d92d8ee26ac5ebb1986451cf356b8e4dce08b629b3e3",
-        "M-V3B-Recordatorio": "ed795b16c77d3b6e41538edc6b38215beb495510cb3f0cdc72a299d758c08e45"
+        "V3B-Recordatorio": "52af1248d26a32bc87a7bc0066d6c0fa7171f679de8c3f823968074bd29d576a",
+        "M-V3B-Recordatorio": "f16dd31125e9234d1562d8f2d0452d51236ec3ba35a191a12a11482f4fa1fd3e"
       }
     },
     "V3B-Reglas": {
@@ -444,8 +444,8 @@
       "control": "Las inmediatas se consultan en Formularios. Pausar cancela los pendientes recuperables. Reanudar solo admite solicitudes nuevas.",
       "limite": "Noelia Ruiz · Grupo Delta · Revalidar el destinatario y el recurso de origen al abrir. El aviso no concede acceso al objeto.",
       "revisiones": {
-        "V3B-Reglas": "99ff2467effb5c099456708470e65fe10b75dc8eb24beb96546cb006b02f48a7",
-        "M-V3B-Reglas": "76d98307fdbb76189a523893bc8f7610f7dd89a68775a4eea2eb0e6843f0682a"
+        "V3B-Reglas": "9a3bc2bc0cb305374d0725138f05e70bc00d077bd50787dbf201b80ae098ef2a",
+        "M-V3B-Reglas": "cc155d275142434d6692f294caa01396ade605d39ddea5022e8bcecc42f9916e"
       }
     },
     "V3B-Regla": {
@@ -454,8 +454,8 @@
       "control": "El resumen refleja la demora elegida. La falta de rol impide activar y el duplicado permite consultar la definición.",
       "limite": "Noelia Ruiz · Grupo Delta · Revalidar el destinatario y el recurso de origen al abrir. El aviso no concede acceso al objeto.",
       "revisiones": {
-        "V3B-Regla": "2482c4db3d15da6f240e914d223273172cdd700b12860d5be475b3c7f1445779",
-        "M-V3B-Regla": "b8bde4f2dccf8d46cb0168e988d894b0b997c9b6e2386b5d31fe136d1f3f838a"
+        "V3B-Regla": "a7d833ea1248d8735af5fe17f3adb62b43dc198ae4ae0eba18e1cb3a456e17aa",
+        "M-V3B-Regla": "1fe6220cb7c2c5ccf2a0f6681f45fb0ddee735d0968b8c45ee7b66b9bf45010e"
       }
     },
     "V3B-Simulacion": {
@@ -464,8 +464,8 @@
       "control": "Solo queda la cronología autorizada. Al revocar la solicitud desaparecen el caso y sus decisiones.",
       "limite": "Noelia Ruiz · Grupo Delta · Revalidar el destinatario y el recurso de origen al abrir. El aviso no concede acceso al objeto.",
       "revisiones": {
-        "V3B-Simulacion": "580da52f7b95e947367d3b94603920a0f6c484066bfc111ce95c7ac9340778bc",
-        "M-V3B-Simulacion": "8e3dc45368b9ddb3eb39066c8b4ae421f29927b93160bd8047e34cdb838da01b"
+        "V3B-Simulacion": "03b59488d5ef0bd61e44606f442344feb704c1747294d28f21ca4ec94965a3d5",
+        "M-V3B-Simulacion": "dcd5ca3fec06d369d9da6ecbb8e2ba494576c7cbcc79a6f25d72c5bf8b122d7c"
       }
     },
     "V3B-Agenda": {
@@ -474,8 +474,8 @@
       "control": "La agenda distingue atrasos, correcciones y revisiones. Sin casos elegibles se retiran los vencimientos de ejemplo.",
       "limite": "Noelia Ruiz · Grupo Delta · Revalidar el destinatario y el recurso de origen al abrir. El aviso no concede acceso al objeto.",
       "revisiones": {
-        "V3B-Agenda": "c264af73a2f7b57fd96aaa0ebb432ddcbf06e40cdab6bb622b3d5d228dfd5094",
-        "M-V3B-Agenda": "fb386a4796acb5c3a6abe126a1384a9c26f5845448a5e8376a965ae9fe0c4b1d"
+        "V3B-Agenda": "d07cdaccbc022f457df18338055bc8edb035306e2d834116231de72dcc3a1689",
+        "M-V3B-Agenda": "cb9bfbb61342718cf454b5dd25aa67117ad8984e67789ddeda7a529630fdc456"
       }
     },
     "V3B-Resumen": {
@@ -484,8 +484,8 @@
       "control": "La modalidad desactivada oculta la próxima salida. Un correo pendiente requiere verificación.",
       "limite": "Lucía Fernández · Grupo Delta · Revalidar el destinatario y el recurso de origen al abrir. El aviso no concede acceso al objeto.",
       "revisiones": {
-        "V3B-Resumen": "2cedbdb78531ed37600cf0edd7fed01dfa76f1937f2a9e02c27ccfd0ac57fc29",
-        "M-V3B-Resumen": "5deb4c0bb586b485773136af00cf5b4377bc9dec08479039b142a2ab3ee09be0"
+        "V3B-Resumen": "8efa64e2890783b6ef78e5c23df2d44007b6c91dd641f0fbe9267f52c9645811",
+        "M-V3B-Resumen": "9531c3f5d08f239a3ea8db06bbe89a122a905167b610aba32c4827065a07728b"
       }
     },
     "V3B-Entregas": {
@@ -494,8 +494,8 @@
       "control": "Al perder acceso desaparece E-418 de ambas listas y se ajusta el total antes de exportar.",
       "limite": "Noelia Ruiz · Grupo Delta · Revalidar el destinatario y el recurso de origen al abrir. El aviso no concede acceso al objeto.",
       "revisiones": {
-        "V3B-Entregas": "31af9ce3b4df28dd1de32f80c5a60a3d75ad4f5423a8861955d17ab9d9297129",
-        "M-V3B-Entregas": "237a644d1b59fb72821e885848bbd02e13a0dcf6b3f9c689ea4474082ec4565b"
+        "V3B-Entregas": "aeeae4f0721ffbcbd23fe63fc61d8f6d6614b9a3de296adbbaabd82e4126fb3d",
+        "M-V3B-Entregas": "85fca30aed4eac1b5ab68c06e16ba9bb6797515f18bd7e8006d540c15c2199f6"
       }
     },
     "V3B-Diagnostico": {
@@ -504,8 +504,8 @@
       "control": "Se informa una causa propia por vez. Las preferencias no exponen roles ni decisiones privadas.",
       "limite": "Lucía Fernández · Grupo Delta · Revalidar el destinatario y el recurso de origen al abrir. El aviso no concede acceso al objeto.",
       "revisiones": {
-        "V3B-Diagnostico": "3b9dcd11a14b6b90074f76a662aef977bc0d97084d70cbf052e3214bd6f68169",
-        "M-V3B-Diagnostico": "3179352a8220c6bc200cf94bb358607c4d289369c7fd3f0c9cf0a77c6d382b84"
+        "V3B-Diagnostico": "b211cafad11a94e22f5ce4e9237d009b535608f373a3ee8f3f3fe00adafd8efd",
+        "M-V3B-Diagnostico": "fa19ad1c68e1e677317296f6ee9ea931b0cdedd3644b525b3c37e02570a9c92b"
       }
     },
     "V3B-Revision": {
@@ -514,8 +514,8 @@
       "control": "Un recibo tardío conserva la evidencia, cancela el reintento y deja una sola entrega.",
       "limite": "Noelia Ruiz · Grupo Delta · Revalidar el destinatario y el recurso de origen al abrir. El aviso no concede acceso al objeto.",
       "revisiones": {
-        "V3B-Revision": "60960dccc11995a475a944f053a02048c5615d2acf43cfee6e22541799506044",
-        "M-V3B-Revision": "5a9665017bfc93d6a20b927f40cc494e2ff229ddf4a4709ae2dbaa0933de1554"
+        "V3B-Revision": "1bcb9fc959482389aaff2be8dadd2c427a80aa4ff0ff26da36a59b78525dfc16",
+        "M-V3B-Revision": "98cd3ab994df04aec2804e717c209438cbc75d00ff1c75c3f7e21713b1e4c3df"
       }
     },
     "V3B-Remitentes": {
@@ -524,8 +524,8 @@
       "control": "La capacidad de acceso está reservada. Sin credencial o cupo no se habilita el remitente operativo.",
       "limite": "Alicia Pérez · Plataforma · Revalidar el destinatario y el recurso de origen al abrir. El aviso no concede acceso al objeto.",
       "revisiones": {
-        "V3B-Remitentes": "000c11e772281c4feef2da53ccd733fba6accfc41a71aa4fc1dfec76a0009761",
-        "M-V3B-Remitentes": "048ffba989aa868a82cc739904caf0fedd81eebf0e675fd280704a62a406864e"
+        "V3B-Remitentes": "8c2c900d0d26463a40b87f87d640205bdb463beb823de69a55ea0da7055f033f",
+        "M-V3B-Remitentes": "909b0005ce12d917ab818b2c770525f7a833c726c68ae06f449848b60eb6eb7a"
       }
     }
   }

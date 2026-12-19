@@ -1066,8 +1066,8 @@
       "control": "En escritorio el Asistente convive con los pendientes de Grupo Delta. En el teléfono se abre en su propio espacio.",
       "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Inicio": "ecaff404d3ea08f028f72401f1ce3acb1d1ff53f1848bc1e77657bd870f54be4",
-        "M-V2G-Inicio": "fdc4af199193a2f67d8d8f58f193b84973f90e24704ed6fc300b6b1f4a0e3f44"
+        "V2G-Inicio": "a9e24372ad1f1f3276d5172a99f7a881242ce1889b732b5f28fa4da92ccf28a5",
+        "M-V2G-Inicio": "d19459df2cc2f8a58d1942502ef825270163fdb0311c0383869716faf5f5ba05"
       }
     },
     "V2G-Consentimiento": {
@@ -1076,8 +1076,8 @@
       "control": "Antes de enviar, la persona conoce el tratamiento por un proveedor de IA y puede revisar la privacidad.",
       "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Consentimiento": "66f12599b7473e27b0ac07af08be9597a5767e1a42be3791a9db1e514a6f3e8a",
-        "M-V2G-Consentimiento": "7fe0ae1556efdb553b27cb24cea06bc2c9b5908c32152efbc790de6a9e293a11"
+        "V2G-Consentimiento": "c8bcaecd2423113eb7bcda5898c378e34a497bc4d8e1494dafb8300a9bc0eacc",
+        "M-V2G-Consentimiento": "22fdd0be0d212f70931d4e326bacff88b7142351bb0425dfd7e445ce3b2e4e83"
       }
     },
     "V2G-Rapidas": {
@@ -1086,8 +1086,8 @@
       "control": "Una lectura fija aplica los permisos de la organización. No requiere modelo ni consume cupo del proveedor.",
       "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Rapidas": "abbe93fad8f35ad78bb9ebfce972877cf8c581947237dce1bce587a605f3962c",
-        "M-V2G-Rapidas": "0c43446304c104cd1bc1ba79903e3bbb03ccffde89a9a5d7212e514784301b87"
+        "V2G-Rapidas": "a3cac35b0a5aab5a7cb74f904ece9fe3ff9849bb954587534c29f8d768aa1907",
+        "M-V2G-Rapidas": "edcc470350ff2b256296fb3e654d720d5c00142adfdca26d6100d1d4f401e32f"
       }
     },
     "V2G-Respuesta": {
@@ -1096,8 +1096,8 @@
       "control": "Seguí la respuesta en curso, el resultado parcial y el enlace autorizado a la pantalla de origen.",
       "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Respuesta": "3353403856791a2f67b2063a0babb6cdbd09e176108c59528a255b287313d1c8",
-        "M-V2G-Respuesta": "ef394804a1e62dfd7e57e8bb22f08faf540746c8525edba89b125a4ccbe5c5c7"
+        "V2G-Respuesta": "c8c12709bd1f3cfeeb2e1fd56d7bcb0fc8926c6f915a0272191442f51afd47a3",
+        "M-V2G-Respuesta": "931fa337429c89364f07a5a1562b0f65e61a5b03ab0c116407502edbac38122c"
       }
     },
     "V2G-Historial": {
@@ -1106,8 +1106,8 @@
       "control": "Las conversaciones duran según la política de retención. Las guardadas se conservan. Revisá el historial plegado y desplegado.",
       "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Historial": "20ef88991d6954240c20765a5a19ec6a136da8ccef1a9027b6d021099d8a9de3",
-        "M-V2G-Historial": "88910f528bafd0acc5bbad03010765e65c6dab3085f07ad8caf4bbe3bab2da44"
+        "V2G-Historial": "84c9340fa31eb6a65da66a326764034b6e16f29adb328c94ead6931ea16ebbde",
+        "M-V2G-Historial": "8578fa0ae0c43b19b25579c45e0851bedbc60a0c8a2a2a445563ee8211266e29"
       }
     },
     "V2G-Nombre": {
@@ -1116,8 +1116,8 @@
       "control": "Renombrar modifica el título de esta conversación. Comprobá validación, conflicto y cancelación.",
       "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Nombre": "4ad2d089269e2dcc4e454ca4b3d47dd22f7a3b5e40f18afcb2c8557f83e5a7cc",
-        "M-V2G-Nombre": "8121842df9d9d04e327455bb5020f628ee3d41f15021fbaf1e22d47b872bad39"
+        "V2G-Nombre": "20d10a03b109ffe27c17b1d0a5c6f7761a910711cae1c449fd3cc5a2b4cc20f0",
+        "M-V2G-Nombre": "78d2e07b2970cad15f70b6543d0b7df1ea731fa7f2b48b5623e0a17ec85eb876"
       }
     },
     "V2G-Exportar": {
@@ -1126,8 +1126,8 @@
       "control": "Elegí Markdown o PDF. Se exporta el diálogo autorizado, sin herramientas, secretos ni archivos adjuntos.",
       "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Exportar": "b0d31e63da00eabc42ef095c64c93111faefc4d66df28e71c8a8407d7e04eaa4",
-        "M-V2G-Exportar": "7e068948922eec59c8eb98c20d31b511a5d4b3cd9e2935fb6f8091b0730b6c99"
+        "V2G-Exportar": "16a3d0bbba4fb974b24c39d1fa4a10eb5ef28e704c92a2bd957370eda77852ab",
+        "M-V2G-Exportar": "f3d4c7f3ee14c8100991b2c31a4686b840dbf1726c7dc599580de005b8d3e4d3"
       }
     },
     "V2G-Borrar": {
@@ -1136,8 +1136,8 @@
       "control": "Antes de confirmar, verificá qué conversación, adjuntos y audios se borrarán. Se cancela también el turno activo.",
       "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Borrar": "275c79ff7790bb92bd93f5095ca816de9e68da788a7572b4a63de775aaa1b35c",
-        "M-V2G-Borrar": "f539fbcee97f35ec5c528929a5d2860064cd723379a4e6d9cea0ff646726242b"
+        "V2G-Borrar": "653304c8c76a826f79c172ebb37cd9de86c37f274b38b3e9e5dfacd146d85252",
+        "M-V2G-Borrar": "84f94e7e734bbc9142769f4e7c4b1d99c340c872762a6610306066537025caac"
       }
     },
     "V2G-Adjuntos": {
@@ -1146,8 +1146,8 @@
       "control": "Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
       "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Adjuntos": "3907b9a4594126c05e8125db73b821c6bf4ed00eed60562023281d727630df79",
-        "M-V2G-Adjuntos": "7b7e1681fe18bb416490f482729f0b7767389d3c9f0f4aad7be5fd41d84df60b"
+        "V2G-Adjuntos": "090f13df221a117dc1e501510c725246aa013d1126c27d0625d335fa1eff2c14",
+        "M-V2G-Adjuntos": "74c83f5571e78a9b460fdc594b5f332f590fcacbd6e240f199458b05d96be018"
       }
     },
     "V2G-Audio": {
@@ -1156,8 +1156,8 @@
       "control": "Solo Organización y cuando esté habilitado. Revisá la transcripción antes de usarla. Sin acceso al micrófono real.",
       "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Audio": "b12a19ff885f6592ae6c9e9ef46cdd8688ecf56525c5d200af90708b4e5b0a20",
-        "M-V2G-Audio": "1b96ec1751877c9ccb245cff33bbb72c4b15485905ef298fa1a207b66f030c9e"
+        "V2G-Audio": "d5a90954c2e3447af35f85ae3ef410fa0591d96a792290b53666523095c43797",
+        "M-V2G-Audio": "30c8cd39765f0eda11c991a2dc65f52b705a6cd276be567659b9450e9754d3cd"
       }
     },
     "V2G-Reporte": {
@@ -1166,8 +1166,8 @@
       "control": "Compará la vista previa autorizada y el total de filas. La descarga exige permiso vigente sobre los datos.",
       "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Reporte": "b4133369f1a55e12da6a5d058b7b028ec12cdb1086786d62252801a613c0473f",
-        "M-V2G-Reporte": "8a822b8dff376827eec58c06037f73b0ef44de031075c0d1d4004af5f404bd15"
+        "V2G-Reporte": "c2d3b0942cdb4a10082b97879cbabca04738ea5949438ff52827eb536142ae5f",
+        "M-V2G-Reporte": "da71a0a555a496cdd0eb4eb72b0ab500af4a75dcdb3ca915fc76e574ffc26092"
       }
     },
     "V2G-Propuesta": {
@@ -1176,8 +1176,8 @@
       "control": "Referencia futura de V3. Hoy la lista de acciones calificadas está vacía. La revisión humana ocurre en la pantalla de origen.",
       "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Propuesta": "e1ed1553a8dc1cdf34b980522ce514b370e43ee6f30de460724cf531d8589f7f",
-        "M-V2G-Propuesta": "1b97b1dc3e53014709bf0b992b6182d64399da06a1c909f735440f7f8edfc829"
+        "V2G-Propuesta": "fca0425f09fee3d564ae330d81a63f7613ca1f038d30e6accced3c3bd6ff27b8",
+        "M-V2G-Propuesta": "7f0df51cc2a996cdb3834494c168586cb2e80ecb27202f212ef71012f97506f5"
       }
     },
     "V2G-Configuracion": {
@@ -1186,8 +1186,8 @@
       "control": "Con la clave de Plataforma la organización puede elegir modelos permitidos y leer los topes vigentes.",
       "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Configuracion": "adbfebfda2a09ebbb31928f26f0e914733332a4f465a48d29133231ba04c797a",
-        "M-V2G-Configuracion": "250ec99bd864aa7a62a5fd96f169ba6ef413b6241ca145a8afd83d0ffe9b2edd"
+        "V2G-Configuracion": "cd4eeb55859519f3804004b470ca17f3acd6398340b1dbc7fceb7f8a342f4bae",
+        "M-V2G-Configuracion": "adba5a81cd25fe535a36d0d40a9e134872ed0eb26170146da985233eb402ddbc"
       }
     },
     "V2G-Clave": {
@@ -1196,8 +1196,8 @@
       "control": "Usar una clave propia requiere política habilitada y un Dueño activo con correo verificado.",
       "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Clave": "96c8814d36050ba7af9dd30f65f4b389ec9cb72fcb0c8461bb5d1697250ce9cf",
-        "M-V2G-Clave": "6fc8fb39b566fe1416c4da64f3d727f133ca404c4e46c731341d648bffdd4885"
+        "V2G-Clave": "9844e09f7de49302805a34bb51c46723bde18085a6580717df68636244f3a23c",
+        "M-V2G-Clave": "2d86103acf893900f3cd26c7b4794e48e5185438ffb93ee10d39418a49f53603"
       }
     },
     "V2G-Propia": {
@@ -1206,8 +1206,8 @@
       "control": "Una clave guardada solo muestra el sufijo. La sustitución es simulada. Los topes se administran según quién paga.",
       "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Propia": "fac5c447af24308181a53eec40ae0d7551df254bab983fb482663e3a6fe928a6",
-        "M-V2G-Propia": "9d00cfa97ccc33393d849f1b48d54195d1a29ccf1b599de83b7d2f5ed2895efb"
+        "V2G-Propia": "6b4b95d5a3c586baa8ce49cc61e4b5a9e234ebe1dbeaaacdc00f9b24509241fa",
+        "M-V2G-Propia": "ea91e2e18bca52620153db9e4d7b9d5a07ef07d41bb069afdaf1d61331f43234"
       }
     },
     "V2G-Modelo": {
@@ -1216,8 +1216,8 @@
       "control": "Verificá compatibilidad, esfuerzo y tarifa de ejemplo. Guardar un cambio exige una versión vigente.",
       "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Modelo": "3aca7a85ccc5229722330a0bc0c3f049d77524d960eeb201508d10fe91d05bed",
-        "M-V2G-Modelo": "44cd03b88492bf8ab087e00c3d5824f293e375e3401bfef99e70054bdf30cae5"
+        "V2G-Modelo": "5d208aef2d2aeaf783a70a4519a1fab65c6fb041efe352c946c48e953cb0609b",
+        "M-V2G-Modelo": "d33eb325e516193df7e5f5325ec332f8f4d6accbdcce0a3ab78898d5e61abab2"
       }
     },
     "V2G-Dia": {
@@ -1226,8 +1226,8 @@
       "control": "Resumen mensual de consultas completadas, personas y costo por día. Compará con el límite del período.",
       "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Dia": "86a7776f8a60cf7b23bd0aef067b40125a682a83736dac6321507ecb0bc92adb",
-        "M-V2G-Dia": "5e7e9c4f3024d164d9b7cb061c6b27e8d03966e57281724131104f0e93cfc8c3"
+        "V2G-Dia": "b756ed84b643f094b5afc6a47fd0a64bec7b065fe27b4af620327d9a46540136",
+        "M-V2G-Dia": "ceaaf43f4653eac3db9e58b3a3a1c718205fd54ca05f71301ac4450d45afa8d2"
       }
     },
     "V2G-Persona": {
@@ -1236,8 +1236,8 @@
       "control": "Revisá consultas de hoy, del mes y costo por persona dentro de la organización, sin abrir conversaciones privadas.",
       "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Persona": "6155602e9c37eab4a86452a7396919ef956bf1f4f0f7e075acfe2a46c93ba71d",
-        "M-V2G-Persona": "dcc701ae9d5dc46087a82dfc88b0021c12e412da1fbe9b48029e5737a13218a9"
+        "V2G-Persona": "cff33336bf429a9770e115d789f8f0081d433f945457b5bce5dcde80ee253ba2",
+        "M-V2G-Persona": "5e16caf45d3f0824fa0af3caab24a75e6a1339b622f0212d6e98b04d4a2c09eb"
       }
     },
     "V2G-Presupuesto": {
@@ -1246,8 +1246,8 @@
       "control": "Diferenciá el 80 % del 100 % y quién recibe el aviso según la clave que financia el uso.",
       "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Presupuesto": "4a826ff5074a2779de80f3bc6a1b113ec6eac307f6f88d65ab43eb61a365546f",
-        "M-V2G-Presupuesto": "516711772840f7ce84a4b4596af8346b9b94535e5d31fa42dc1e59e2b66ce672"
+        "V2G-Presupuesto": "0e79aeddb89eab971061b6e1e33e21562bce7706423b3ce0bc7724356b667af7",
+        "M-V2G-Presupuesto": "12b48cc9354c75434a0c04454f1a5569472428a07daf55d5df4a4f070717f74b"
       }
     },
     "V2G-Cupo": {
@@ -1256,8 +1256,8 @@
       "control": "Cada persona tiene su cupo en la organización. Una consulta en espera puede detenerse sin enviar otra.",
       "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Cupo": "5edf0b1fc83f725b5c5cdae7314abd40a3cb08d4fd7d2665bf90c3941ae427e4",
-        "M-V2G-Cupo": "070dd5d20b33fb74bfea8ea65c8256dca4fb2f9f10f4299dc5619f23e3f65d85"
+        "V2G-Cupo": "3c13edc227d58abe36575f0205a276d5ba486ffdf0823f8616efcc440b2c2872",
+        "M-V2G-Cupo": "d6d1892f01d462f446c87ec4c8b9edcd95b0736f28381c1273b96fe0202c513e"
       }
     },
     "V2G-Operador": {
@@ -1266,8 +1266,8 @@
       "control": "El Asistente se limita al contexto de Plataforma. Altas y recuperaciones se muestran solo con sus permisos.",
       "limite": "Martín Sosa · Plataforma · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Operador": "1448c712812889a68b6eee7fecc8d5a7969b69c751c88f970b15a37912a049de",
-        "M-V2G-Operador": "d498156d7d3d1ff0e98f7048d2b606f20a22bb8db0e56e76bf490c588e1db273"
+        "V2G-Operador": "4c60ba3584bf3d23604e8af1fdc33f2ad6058f1d3fe49b6628eedb5a2fee3994",
+        "M-V2G-Operador": "a8971087d16d634765b358b61da3f3103620ec688aa63562cc59f7828a56c780"
       }
     },
     "V2G-Lecturas": {
@@ -1276,8 +1276,8 @@
       "control": "Consultas rápidas de altas, recuperaciones, seguridad y uso. La disponibilidad depende de cada autorización.",
       "limite": "Martín Sosa · Plataforma · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Lecturas": "6e85f2a5fbf9c168041a2f6c1499585a6e09bf02563b7a5a8d3f3013f403e048",
-        "M-V2G-Lecturas": "375cd0ee03036f7752010aaeae31c3198bee647f75b9a8df656786d08ac0e397"
+        "V2G-Lecturas": "dc4c60f27b514eb3cfcb6371ded6f75c5dab869cd64725d12ae2fe05e3c80b6d",
+        "M-V2G-Lecturas": "c5dd42088a782166056296a9f470aa360c46bf7a8c7c5ac04e2b85b1423edcd5"
       }
     },
     "V2G-HistorialOperador": {
@@ -1286,8 +1286,8 @@
       "control": "Abrí conversaciones propias del operador. La lectura del uso global no da acceso a conversaciones ajenas.",
       "limite": "Martín Sosa · Plataforma · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-HistorialOperador": "3162be737e3ab304f2185b9e363cc9c0546f24a702d5b23bff3bde746c0ffac4",
-        "M-V2G-HistorialOperador": "081838e32d41b1b4aa7b065eeefafbfeb1df5d92eccb2a5d978653ae7c9f751f"
+        "V2G-HistorialOperador": "1986a00f04460c01d6a29bf74ff5892e7dee3417d2f921e948e81e412ddcc39a",
+        "M-V2G-HistorialOperador": "8d96a33e623533aa11f8f5566f321271ed2da95b9fcb9e6a11d2da291d6efa9c"
       }
     },
     "V2G-CupoOperador": {
@@ -1296,8 +1296,8 @@
       "control": "La reposición del cupo diario usa la zona del perfil. Las consultas rápidas siguen disponibles si corresponde.",
       "limite": "Martín Sosa · Plataforma · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-CupoOperador": "35f523d5eb2c32046175cfdb01e2a409acfb08ce14ba6cf01c7670c6aba6c045",
-        "M-V2G-CupoOperador": "f6cacf603759e12af5b7f2cf5bd9a81a0ad4125305f98047acbfd8ae43ea0c72"
+        "V2G-CupoOperador": "bb0cdf4c30ec126023e696f82ba6f7a7678177067a96c72b3aecad997c59585b",
+        "M-V2G-CupoOperador": "f7bfece7292c92a4a00988315fc835a7d062ece6b0e9376bfd544480a238ff9d"
       }
     },
     "V2G-Global": {
@@ -1306,8 +1306,8 @@
       "control": "Revisá la clave enmascarada, el modelo predeterminado, el esfuerzo y los topes de Plataforma.",
       "limite": "Martín Sosa · Plataforma · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Global": "1365b1bb341c381b0d41856e8ccc91d773fa94d12575d65cc09afdd070e10f42",
-        "M-V2G-Global": "9f3c41ba6a86623a95e1fa8675746114919de57ccb5c417cd86b5b49b3a4ce0b"
+        "V2G-Global": "964f33d9427a8e025f1a10452e6689a427e2fb54051e1ae89bbae7803c2ce560",
+        "M-V2G-Global": "b669ab0cda922f8e124255d878dc375fdefdaec0d809a5ab5e9c6b39bf497dc4"
       }
     },
     "V2G-Permitidos": {
@@ -1316,8 +1316,8 @@
       "control": "Elegí qué modelos pueden usar las organizaciones. Un modelo guardado puede no ser elegible para el chat.",
       "limite": "Martín Sosa · Plataforma · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Permitidos": "47536037f3379e93fc322bc192ce7e7a448c2c8573eedf2287fab41897a4c7c3",
-        "M-V2G-Permitidos": "33aec74501648b5859966c26e8e0360147abf944d95301ec3dc7b44c68dff9d3"
+        "V2G-Permitidos": "d8ae8f9ff66210038e1fbf7ab6347664011fd9a58728daf482597a280b741bfa",
+        "M-V2G-Permitidos": "842aef2bd070b707acaa12dc5e6c1e2604788051fc152f0f2d6abe98762dfeaa"
       }
     },
     "V2G-Limites": {
@@ -1326,8 +1326,8 @@
       "control": "Separá el tope mensual de cada organización del compartido por Personas. Compará los dos límites simultáneos.",
       "limite": "Martín Sosa · Plataforma · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Limites": "57244f0592dce4b5a274ba80dfbded67500c1f7040029a14b7ffd9d97949cc73",
-        "M-V2G-Limites": "912bd21c846c8b68c62ba5b0bc368e51f18d76a04636122663b21429721f8d9d"
+        "V2G-Limites": "39c7c271c1b89db3f331f9ccd4b2d2664c0c596882fa1227f8118d5e66da8197",
+        "M-V2G-Limites": "4754b6741ef168ffdac8c7c89195eaa0d9f2336dff8021fcb93a0ca11d9e51b7"
       }
     },
     "V2G-Retencion": {
@@ -1336,8 +1336,8 @@
       "control": "Los máximos de WhatsApp no sobrescriben la configuración guardada por la organización. Revisá la retención del Inicio.",
       "limite": "Martín Sosa · Plataforma · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Retencion": "02767040fdc5ab7852cbeebb2e167df09d0c97db5fab091b29b16fa55cc74eb7",
-        "M-V2G-Retencion": "9c19de237ced03f4fa7b56b0626c1f85205141e04e26d9be4e79c8e3deba0667"
+        "V2G-Retencion": "63929b3871c9edd77f7711809d64005c5959f923a9cd00d66c5d87fb437023f2",
+        "M-V2G-Retencion": "6f82b853921bddba7bdc8ab200727cd416297b21e6d1d515fac7ea9a0504920a"
       }
     },
     "V2G-Catalogo": {
@@ -1346,8 +1346,8 @@
       "control": "Buscá por nombre o identificador y compará precios de entrada y salida por millón de tokens.",
       "limite": "Martín Sosa · Plataforma · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Catalogo": "b41c7388304d5d35fd3516a151450b009e9cad4f6d1a203bf96b1e2545462969",
-        "M-V2G-Catalogo": "005b998a23559614a50e618ea152bb1eb43f99a82fac809a24139349d7ec70ad"
+        "V2G-Catalogo": "5e4f59d52d2786c202eeaf24acf8f85d56054f95db924b278e7ad65f6fe37c85",
+        "M-V2G-Catalogo": "17276a6286d98b8d2929c6e4535fe78a7b92b32cb637dcfc9af2adf4739c9973"
       }
     },
     "V2G-Editor": {
@@ -1356,8 +1356,8 @@
       "control": "Identificá el modelo, definí su vigencia y revisá los importes antes de continuar.",
       "limite": "Martín Sosa · Plataforma · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Editor": "0806f46abf9073a45fe3c183419e2d1fe20af808d7d026b91deaba582a66f7d5",
-        "M-V2G-Editor": "91e6276b72355ff29b4cf7d0732bcb0bcb136252232584f89737fcb4c1a5ec74"
+        "V2G-Editor": "9c3f98239946d3613e16981722a4f1363d97553ce2520dbb91b06b5bc86a478f",
+        "M-V2G-Editor": "f546e781c18abc21f9150a58f80b92fd0d255a4664219e31f7328690ed9bc9ee"
       }
     },
     "V2G-Capacidades": {
@@ -1366,8 +1366,8 @@
       "control": "Las capacidades necesarias para usar un modelo en el chat deben coincidir con su configuración técnica.",
       "limite": "Martín Sosa · Plataforma · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Capacidades": "f6e1d6ca3c8cce6ad4f4ce2a65ca114fbf16e02f0202e93fabb3c15d57eb7b06",
-        "M-V2G-Capacidades": "5b03348c8abee019764950981254909e82b144c3aeca88b3514345b9061f54c2"
+        "V2G-Capacidades": "6cae30ef959bab4f9ac5b8c52bafe440e972876bbefe1500fcf2af7f632f017d",
+        "M-V2G-Capacidades": "93bfc378d992d4a6b9de77caab864bb7bdb86140cf209e821b11a86908fc1268"
       }
     },
     "V2G-Tokens": {
@@ -1376,8 +1376,8 @@
       "control": "Compará contexto, salida, caché y umbral opcional. La edición no recalcula operaciones pasadas.",
       "limite": "Martín Sosa · Plataforma · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Tokens": "b1166cd32249b9b354cd89215ae8f05cd3314b21e09e0e8747d256d04ea20ff0",
-        "M-V2G-Tokens": "9c8e15c34d6b0e8f2da4e95fa72975eef0dc6b8d1e3f4a9d2db09eda749c2649"
+        "V2G-Tokens": "57ff0d19401f84f7d9f0e02b19e540190034d90ab263d1962b21bed5538b9d77",
+        "M-V2G-Tokens": "66841b116efab851467402534ac9de041eec5d6f0f2b3a68295d4a8c5fceed9c"
       }
     },
     "V2G-Consumo": {
@@ -1386,8 +1386,8 @@
       "control": "Compará organizaciones, clave que paga, consultas, costo y tope. Personas y Operadores se muestran agregados.",
       "limite": "Martín Sosa · Plataforma · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Consumo": "01664cf23b07f85bceb324ef5e16a4ecc40c0f7c1f45dd256b8d24a90ead89aa",
-        "M-V2G-Consumo": "26744304a6cb0c491063359c97bb2623d52561b676d6ab0973a07eb02222bc4d"
+        "V2G-Consumo": "e29ec7e5fa6c11de8a75789af2b1b37d4fd4845f3a88f51eaad6c2022e9e5944",
+        "M-V2G-Consumo": "120848a626c097b9b1635dad7dd6be5a67603b8c060a6de08a2383240d9e2ec9"
       }
     },
     "V2G-Costos": {
@@ -1396,8 +1396,8 @@
       "control": "El costo de la clave de Plataforma se distingue del uso con clave propia. No hay nombres globales ni contenido privado.",
       "limite": "Martín Sosa · Plataforma · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Costos": "fec252f66d87590a394eb7d70c58a7aed0afef09e76711bfe366da2e4e1b3993",
-        "M-V2G-Costos": "9ad52fc88c84a75ec113a8600f98b5ea800c046a0e1cdb9520693e6298276fb2"
+        "V2G-Costos": "a95006c33adc2f688f95875b990b2b3f9294121bd84257132c4867472bed22e5",
+        "M-V2G-Costos": "1b95ea675c20b59d5ed4c9fb31770c7e83cc8a6afdca8a8bc2897d0a776e8bcb"
       }
     },
     "V2G-Consulta": {
@@ -1406,8 +1406,8 @@
       "control": "Un operador con permiso de uso agregado puede revisar el mes sin tener chat, clave o permisos de configuración.",
       "limite": "Martín Sosa · Plataforma · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Consulta": "ba87d5c8456dbc0d0d4c6855cdf36348dc54924c745d31ca58b2e6d7d3765278",
-        "M-V2G-Consulta": "ad7b72dcfeac7dae9efacdcf9ea1bafa678ab497bbf71069f60488a24f82e1ea"
+        "V2G-Consulta": "735fd17574c6bc5c1048a08f1a22ac6e99601e936e59a1c0082afc660b941e21",
+        "M-V2G-Consulta": "8bbd331f88bca3f5e12c1d29cb4a70f678b8e83eed5a4600420c7fb723194849"
       }
     },
     "V2G-Politica": {
@@ -1416,8 +1416,8 @@
       "control": "Se gestiona en la ficha de una organización. Leer la política y cambiarla requieren permisos diferentes.",
       "limite": "Martín Sosa · Plataforma · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Politica": "5a57666c40991782ad6213d2d11a0cf581a053377a09ebc8dd549f78fb58d923",
-        "M-V2G-Politica": "954b70f9617df963caa61c77bd7b99ef360826820e0a5c09a6d3cf87b44ce47c"
+        "V2G-Politica": "2f2365bcbf791baa433d9ede91efd3cc577c8c6dbaff13e97f8e414e7105155e",
+        "M-V2G-Politica": "e6277c9fcd54f6c5038cbcf6c2386f8c868f9946dc47f7718c2ef8983fc9ea1f"
       }
     },
     "V2G-Campana": {
@@ -1426,8 +1426,8 @@
       "control": "En escritorio se abre un panel. En celular se abre Avisos. Contá solo lo que esta persona puede ver.",
       "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Campana": "f6c06114dddaaff0ffbd3c8b8d8f3b5ecd0d130efa8b895cd6190880b9fdbf5d",
-        "M-V2G-Campana": "74f926d104486a7a357480915e606414093aab8dd517d927980c55a23ae154cf"
+        "V2G-Campana": "b398969ce31339fa02be1af93228146806803d746d3ae708c7c829f808d3459b",
+        "M-V2G-Campana": "6f09bdbd325e22f26a2a9d2e436db63e16a2e21ea5481f2cbd2250c22e35f04a"
       }
     },
     "V2G-Abrir": {
@@ -1436,8 +1436,8 @@
       "control": "Al tocar la fila se registra la lectura y se navega al destino autorizado. Volvé para revisar el contador.",
       "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Abrir": "abd8d4b532966d5798e99ee3765e6234d2597f828261736a0391085e3f1357bd",
-        "M-V2G-Abrir": "c7ec5116f269a7350e3753fa2f94c1906996d757c02215fd4f3213ece556b16a"
+        "V2G-Abrir": "7bee1f6aafe7034857b515f1eb9baeceb7600789426066e133a0ef624a15b676",
+        "M-V2G-Abrir": "ac2a9d965527a65b30cf7656c0f84476018760857ebf014f64be7d81bf52eaa7"
       }
     },
     "V2G-CampanaPlataforma": {
@@ -1446,8 +1446,8 @@
       "control": "Los avisos de alta y recuperación dependen del permiso del operador. No se mezclan con los de Organización.",
       "limite": "Martín Sosa · Plataforma · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-CampanaPlataforma": "bace40ca2efb7e39a7abbc9aa9f435c5e079a9a0e801d174d3c607e5ff7d93ed",
-        "M-V2G-CampanaPlataforma": "1c80179fe8fde7a40cd81f56250f64330a79203d833c1d3058af9dc99bedbd75"
+        "V2G-CampanaPlataforma": "f8c2bfb0e9c032fad4458f6680e3aec696a1733d861dafc633f7fb97c26d246a",
+        "M-V2G-CampanaPlataforma": "fa1870cf85c0b848e52cf2a6a34fa6ed958b6ee21959d246f9b9eeec1d2926ff"
       }
     },
     "V2G-Version": {
@@ -1456,8 +1456,8 @@
       "control": "Una actualización aparece primero y recarga al abrirse. Compará la lista vacía, los errores y el reintento.",
       "limite": "Martín Sosa · Plataforma · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida.",
       "revisiones": {
-        "V2G-Version": "3cbeb75e7f930393c69c5f0f638647e4ba88f61be62ba74e1b1f2daaad014691",
-        "M-V2G-Version": "f0ed7bdbd874e74c97d5bad1bd11c8fa3378990d623d8f8611788c72c4c51768"
+        "V2G-Version": "51af9579d0ede131d2fba1a47d6b394ffd597bbd8d89ae56fbb362268ee559c4",
+        "M-V2G-Version": "b1ed8533a5bb20956ecadcdc44edd33a55fd60759059be4e1faa930db059ad92"
       }
     }
   }

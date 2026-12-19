@@ -478,8 +478,8 @@
       "control": "Elegí alcance antes de permisos. Compará una inclusión doble con un permiso que no podés otorgar.",
       "limite": "Organización · roles",
       "revisiones": {
-        "V6A-A01": "4e83feb70973572701602e2c5133fe45e0723dd11234beebae930cc96545a367",
-        "M-V6A-A01": "18ac4d83dee0660ea5bdd8527dd0020286e46f5129df03860cc8c387940c5980"
+        "V6A-A01": "7003bd005478eb4133708903b0ebbf5997ad70785f64f68bef6c019c4ca27a24",
+        "M-V6A-A01": "24f22cf942ee46fa4cd15d2e590f2541d427cafa650a36e50600d5ae65a76581"
       }
     },
     "V6A-A02": {
@@ -488,8 +488,8 @@
       "control": "Revisá si salió la invitación antes de reenviar. El estado de entrega no acredita la incorporación.",
       "limite": "Organización · invitaciones",
       "revisiones": {
-        "V6A-A02": "a1ef24bf89f895119fabada3ff7688f89b8fafb2b3c2f715c6cd9c9cf40ac759",
-        "M-V6A-A02": "e9f6adbd303cda90a91eef170b0e4cfcd46a59f3860457562d17bdbbe2c63dc8"
+        "V6A-A02": "e0c8011eba007aefdd995b8a66157408252b59c7cef63e1f07cf30d624474e90",
+        "M-V6A-A02": "39b009ac4ee4abac4937a085deb7aad55e40d1fa75e3665b8393f77549fe0d2a"
       }
     },
     "V6A-A03": {
@@ -498,8 +498,8 @@
       "control": "Separá pendiente, enviada, incierta y fallida. Revisá el canal antes de volver a invitar.",
       "limite": "Organización · usuarios",
       "revisiones": {
-        "V6A-A03": "8d1e1ef20a69e514ba42b8c74c002f0994f51c34a05d9934a8a4ad447351cf31",
-        "M-V6A-A03": "83f470f2ce7e40aa2526771ad17711a339e53f9068b98b5f96614993e61a1d7f"
+        "V6A-A03": "95d8a1370f4c3e127df8cafa8a9dfb463189af82bfeeda0225c81d2431f126da",
+        "M-V6A-A03": "e0ec8e4095057fd42f208b30b03faff2c70ca8c94784963f546a9e5715145709"
       }
     },
     "V6A-A04": {
@@ -508,8 +508,8 @@
       "control": "Los roles de Delta S.A. no confieren permisos en otra empresa.",
       "limite": "Empresa · administración de miembros",
       "revisiones": {
-        "V6A-A04": "4b021c78bb57eef6747e01083b3786bdae78974c4104b535163c96d851820530",
-        "M-V6A-A04": "8135db6a9efbbdf85eb6da82fca3fc6188e96afd4c567a3fc4b2fe1ab441a2b0"
+        "V6A-A04": "1964d72e966ae467ea8eabc938c9e51169eed3128a764fb0b835db5e4616e53c",
+        "M-V6A-A04": "9d42a7a6c1511b4f76c4ed3ad915e27c2af70e7491f6ca461cbed395af9dd2f3"
       }
     },
     "V6A-A05": {
@@ -518,8 +518,8 @@
       "control": "Invitá a un operador exclusivo con permisos individuales. Conservá el límite de quien invita.",
       "limite": "Plataforma · invitaciones",
       "revisiones": {
-        "V6A-A05": "5a41dd0d28606eded881ef7999fb4942f3b6df10ccf46e2c6dd1c11dae4c1291",
-        "M-V6A-A05": "f85d98d74c2ad9d6db881754bc041c2c44ffbb9428560c536468f902a32de127"
+        "V6A-A05": "359ef648dc530c850b80bdd1feedaa9f321e2f6fbc4b8e337296506709376cbb",
+        "M-V6A-A05": "f70e303e2ab0eea84dd1efb7bb55bbe9f6363a9cf4dbabe392806049973dc3f8"
       }
     },
     "V6A-A06": {
@@ -528,8 +528,8 @@
       "control": "Contrastá lo incluido con lo no otorgable y la entrega de la invitación. No asignes roles.",
       "limite": "Plataforma · administración de cuentas",
       "revisiones": {
-        "V6A-A06": "f5d8c35fdc91d697261d26016200e05f78432a3911bf07e13e5865a94230d41f",
-        "M-V6A-A06": "3533b5ef3503b8042987b549086e7c7e78dd60a2d4753716abacd524e342c744"
+        "V6A-A06": "52809d44d50cbe5f66b776e156866d84a0ed4b091308ef0ed8e37b7ec3727bc3",
+        "M-V6A-A06": "79892502f392fc80bd8d2b932b29631d0d584cd6341cf09c2eea426128777a92"
       }
     },
     "V6A-A07": {
@@ -538,8 +538,8 @@
       "control": "El plazo de los ingresos exceptúa el último de cada cuenta. No muestres IP en los ingresos.",
       "limite": "Plataforma · consulta autorizada",
       "revisiones": {
-        "V6A-A07": "affa1fe6cc6712870993cc7ef90824e4aec9990b4447a82cc1df4a77fb3b11ac",
-        "M-V6A-A07": "fd4647a71c5c69318504423cae8df908b1422f940fd12c9daa8270c2d1b1ce6a"
+        "V6A-A07": "742bbdb2b8f470619b995ed9bf5326cf158bfc59816a25e8c4918c007bd8ad16",
+        "M-V6A-A07": "cf726b2ad45de078c6deb167b61d426ddb8aec9aff4f1c2fe43cf38420616225"
       }
     },
     "V6A-A08": {
@@ -548,8 +548,8 @@
       "control": "Revisá la entrega incierta antes de registrar la revisión. No dupliques el envío.",
       "limite": "Organización · atención de WhatsApp",
       "revisiones": {
-        "V6A-A08": "f89986bcb2829f62645b95b4425ab92f1854436c7fbfb542c099fcbb4e3d0613",
-        "M-V6A-A08": "44c7a9a156d354d7830ccc9bf2b188dcc70aa2d69b297b51149ecb9ca5a785be"
+        "V6A-A08": "a9d547063efa7a8808c68901731d33d03c8479c0c01ba45b82eea2e53c7d36af",
+        "M-V6A-A08": "c5dbf1b7df4ea445aa975dede9af610565b30966cb2d4f9283bbfc734f4998b1"
       }
     },
     "V6A-A09": {
@@ -558,8 +558,8 @@
       "control": "Conservá el número de Plataforma y el contexto de la consulta. No abras chats privados de la organización.",
       "limite": "Plataforma · atención de consultas",
       "revisiones": {
-        "V6A-A09": "ed6033d312ec04bf5e4dd0d78ab244b4b21ac5ea7b290e5495ae49c5322ed895",
-        "M-V6A-A09": "ad53b48863ade41358d0d09f5afa2c4d61297c1713fc8f4d495f9a0a3ac66990"
+        "V6A-A09": "b8b5e39448cbe3c3ac2c6b7bbe70fc259c418fc4f9e2fedd9ca8bb88482218cb",
+        "M-V6A-A09": "42bbb3ef3511c818c5f55fef3abb64e88411ad5b55639461d04c49fc760f6876"
       }
     },
     "V6A-A10": {
@@ -568,8 +568,8 @@
       "control": "Contrastá 124 destinatarios con las seis filas de ejemplo. Un envío incierto no se convierte en entregado.",
       "limite": "Organización · difusión autorizada",
       "revisiones": {
-        "V6A-A10": "78e523a74ace08f5f200494454bab4ed8ff0f8c782a2bc73adcea2ea44aff15c",
-        "M-V6A-A10": "013ff420eac341b070b4075052c01cf69b45f83f756a14837380c374e1375170"
+        "V6A-A10": "c66ef3e4324c7a4d3334be0f717c1c7ac916892c2da73f2172e568f692c4f32a",
+        "M-V6A-A10": "5b95831042b01b055c82c539eef937e42c1a49ae8aee9368d34fbcb4a1972b3f"
       }
     },
     "V6A-A11": {
@@ -578,8 +578,8 @@
       "control": "Compará nombre, retención, país y costo. Revisá cambios ajenos antes de guardar.",
       "limite": "Plataforma · configuración",
       "revisiones": {
-        "V6A-A11": "80f0d64127332683561216b6b7d284a25da6e7cfc15ac21b630e8bc8965953a7",
-        "M-V6A-A11": "2d841478bcf4403db999ba165cef6fe770211a424676a526f85a0d27fbe2d6d4"
+        "V6A-A11": "2456dc9f38102918b3e4c38574706217b849bf1d5bdb8980c2e73036290e0d3c",
+        "M-V6A-A11": "71e18b6296a4f9e4441612b31b3cea234b028438b2de820e994be2ebaf7ff0f7"
       }
     },
     "V6A-A12": {
@@ -588,8 +588,8 @@
       "control": "Comprobá rango y máximo de Plataforma. No cambies el plazo de un formulario ya enviado.",
       "limite": "Organización · configuración",
       "revisiones": {
-        "V6A-A12": "dbcd1433ed106786950ae964c3717ae9e0dd447859d284f39ea79e0d40668f30",
-        "M-V6A-A12": "015dec356213be079ee241e73e75ea124abe298be19405ea055039fbfd21d4b5"
+        "V6A-A12": "6bbda56adde1dbd8f52a4d9ce65ee5a0f77ed65b67ef2c408777ec4ad6a70642",
+        "M-V6A-A12": "2d423b19d644560e1e74876fb458f286dbb25e39660dabba3d6ee772c9c275c7"
       }
     },
     "V6A-A13": {
@@ -598,8 +598,8 @@
       "control": "El cupo corresponde a esta organización. Cambiar de acceso no transfiere el contexto.",
       "limite": "Organización · conversación propia",
       "revisiones": {
-        "V6A-A13": "aeeaa66f735623a429381114a5275160b002be341a81a38018aa21a61461c434",
-        "M-V6A-A13": "d54a8ee4e192dc64de81dc29c703e34444db48767488bff35028e96a60932ea4"
+        "V6A-A13": "db222bdadb29fb65f522ee39ac2a1037e05b73ec81459b7b2523783d358554be",
+        "M-V6A-A13": "eabbfec70cdf1115ac78382ebcdb279c11be3b7cc21552af58afddf61db6903b"
       }
     },
     "V6A-A14": {
@@ -608,8 +608,8 @@
       "control": "Diferenciá la renovación del cupo diario del tope mensual del servicio.",
       "limite": "Persona · conversación propia",
       "revisiones": {
-        "V6A-A14": "053e5bc384a479a19bed2016ef672ac02ed23113d6006eb282b702919836b44f",
-        "M-V6A-A14": "efe3941a665473addd633130cda3c557e1a7f1f0278f04cda012aa123742d878"
+        "V6A-A14": "4135238e964184d4ca530602f0133b9c0fc8a1d52dd026317ea31211087a86f3",
+        "M-V6A-A14": "54be7b186ffdcb9ea15f11f5c3e58cdac665c3387fbea9bccda96003d927deda"
       }
     },
     "V6A-A15": {
@@ -618,8 +618,8 @@
       "control": "Separá el uso del operador de la organización consultada. La conversación preservada queda en lectura y exportación.",
       "limite": "Plataforma · operador autorizado",
       "revisiones": {
-        "V6A-A15": "bb661fc3a8cea745f14ee1a679410750486fd76be5245be693568430f55b164a",
-        "M-V6A-A15": "36b4aba5993f1042025a232d4be910cec9b21e43078ab9a2f5767dd81c147eeb"
+        "V6A-A15": "e6bae9e65e212419345c0aec677b370cef0bbfb444c64363d63b43342d90ab4f",
+        "M-V6A-A15": "b5ff01a9b0d4b98d03eb369696fb6d4cd9f2033716eebff415d6ba723c37b31a"
       }
     },
     "V6A-A16": {
@@ -628,8 +628,8 @@
       "control": "Revisá la región, buscá la zona y comprobá que el cambio se aplique solo a tu perfil.",
       "limite": "Persona · titular",
       "revisiones": {
-        "V6A-A16": "2640f040922efeeb602d844a595445ce20b2dc2a0982e88bdc9726182c86d0d4",
-        "M-V6A-A16": "90340465c9af2ee5cae382c18e7ddab0fc92c3b2bd1adf5224b0e3fcfa021484"
+        "V6A-A16": "b75b5f72940fab7898b31bce96f965e5cbc6e869043a923792778c6008a20270",
+        "M-V6A-A16": "1181fed8f19a50be55fd0a41c64ea68dfd64e6bcd315beb319487b0b92e12bba"
       }
     },
     "V6A-A17": {
@@ -638,8 +638,8 @@
       "control": "Diferenciá los valores de la organización de las preferencias de la cuenta.",
       "limite": "Organización · configuración",
       "revisiones": {
-        "V6A-A17": "3004fdae83c7bfdf8fa4510d4c8b078c8ff1a033a81d83878ba2a5aeeb8a2430",
-        "M-V6A-A17": "f66cc57314139e60734606cba3abd397c5c04e56aa86d0ae75b8a1e815ccff65"
+        "V6A-A17": "a6e1b782c93f8fba79700df4c3e736ac643be84b06e51c4118b11556f0d53a9a",
+        "M-V6A-A17": "1f6d0c2f55fb5dfb13b5165bd23fb15efdd69d3f3fa5a3a1fe454e8d85439298"
       }
     },
     "V6A-A18": {
@@ -648,8 +648,8 @@
       "control": "Revisá la zona, modificá un día y distinguí un día cerrado de un intervalo de atención.",
       "limite": "Organización · bot de WhatsApp",
       "revisiones": {
-        "V6A-A18": "393d6196d29703ad97424d5d6e3c11bbdc7834bb2790a03b8220598bf4bcc240",
-        "M-V6A-A18": "203954797b785b25926dfb85fb510f5d49dcf6f967120bc947ade5ead5eaf3a8"
+        "V6A-A18": "a25f141f88dcea4e703b409db0c4d02fd9d364c2b2529746ace295dd84feab8d",
+        "M-V6A-A18": "d85e00cc028fe789e337f371a1a95832539041c38046209f99327f4c240aeb3c"
       }
     },
     "V6A-A19": {
@@ -658,8 +658,8 @@
       "control": "Contrastá versión vigente, fecha y programación. La lectura del documento no implica aceptación.",
       "limite": "Plataforma · documentos",
       "revisiones": {
-        "V6A-A19": "9c4050319ed773309ad17e70b680f29ae143013b9f7b6e4fdb2e286a03bc865c",
-        "M-V6A-A19": "423f8bf57a83e821d96c93c3e553300b0adb7113edcab223069d068a6199d53c"
+        "V6A-A19": "f3dc07d9dd78e41a9f769f4d4611ae2c7d033f131d78440edbb4eaa0303e993c",
+        "M-V6A-A19": "55bb68604167d29d33179f844e1e4b9d24364d4966abf09c824b016dd52c513a"
       }
     },
     "V6A-A20": {
@@ -668,8 +668,8 @@
       "control": "Revisá el motivo de pausa y el saldo. Solo reanudá tras resolverlo. Cancelar preserva lo ya enviado.",
       "limite": "Organización · gestión de difusión",
       "revisiones": {
-        "V6A-A20": "672d534d9d18cdce771ebc4a4678a716c8edefba1b89f8b9087325615e91687d",
-        "M-V6A-A20": "e75082c77f02aeedec7ade836de30134d1f600fc85886d7fc266f171bc2c88f2"
+        "V6A-A20": "db695425a20ac692cb95c92f12e64f59f85b4fe885cdae714802d4ad5c19f119",
+        "M-V6A-A20": "de58598eb57f3155cc584812bad7151e979efbc3b0bf386c038ddeed6c36ffb7"
       }
     },
     "V6A-A21": {
@@ -678,8 +678,8 @@
       "control": "Compará el mismo objeto por columnas y tarjeta. Cada ejemplo conserva su acceso propio.",
       "limite": "Según la lista · solo consulta",
       "revisiones": {
-        "V6A-A21": "be7474477c182ad79ae8491bdaeef640d64d95155d308da64b02a613dee500fa",
-        "M-V6A-A21": "42422c99bbe6734a6094b3ea121fb00ab3ece8ea027b7ad440916365f1cf3a82"
+        "V6A-A21": "8f7f5b98e625a9a5a9cf2fca6122cc22fe51f15620b080123982fd76897ad80e",
+        "M-V6A-A21": "db434cf25c06c6bb25d6d406b63e671053086b33ebf5bc1759dba4edbcb8c219"
       }
     }
   }

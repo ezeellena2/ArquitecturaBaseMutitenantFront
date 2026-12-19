@@ -650,8 +650,8 @@
       "control": "Contrastá los totales de escritorio con los pendientes en los atajos del celular. La página despublicada va primero.",
       "limite": "Lucía Fernández · Grupo Delta · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Inicio": "1b91c0ddb9569166593516ece8fe464ce073b9e6d4f62b86b1403546d6536ea4",
-        "M-V2E-Inicio": "e988f48d2e8ece6d1184f3a5090b86e3910f293b178e1642cbfaae719eee152b"
+        "V2E-Inicio": "d01fc42fa1a13107c0f258cbe99e31af4857642ab9b62f47e8f021e3344ebd74",
+        "M-V2E-Inicio": "51f0e0e8355a87009fc26c808f52a3bc86705f6bdd8ac5b2dc14ca536d9cfc8a"
       }
     },
     "V2E-Pendientes": {
@@ -660,8 +660,8 @@
       "control": "Doce invitaciones vencidas. Se anticipan diez y el enlace conserva el filtro de vencidas en Usuarios.",
       "limite": "Lucía Fernández · Grupo Delta · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Pendientes": "61da7a8f436b79669557435f7fe2739e8a64f5feaacbbac1cfd7877e811f8fb5",
-        "M-V2E-Pendientes": "c07f13f4ca6c4e4881f7c97be5f2451c49138599b9985779561d7650acd2cd96"
+        "V2E-Pendientes": "f0bf9ba0d73f10c30fce0d5fa9d37aa529eae59fd253375746c3b639482152b1",
+        "M-V2E-Pendientes": "d4dda7b8034d41e4175b85767853dd6c1090ab67976c1ab7f503a6bf347ff974"
       }
     },
     "V2E-Modulos": {
@@ -670,8 +670,8 @@
       "control": "Revisá avisos de WhatsApp y aprobaciones de Formularios. Cada destino exige módulo y permiso vigentes.",
       "limite": "Lucía Fernández · Grupo Delta · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Modulos": "1ec712bb73fe7d385bcd1bf3a17be3274ad4e2a780bc5a2844eae4c48e4bb8a7",
-        "M-V2E-Modulos": "08adf8f8d9497b1d768af9ea33fa5c374c4170b803a771a18dfd22cd3e9c93d7"
+        "V2E-Modulos": "702cc2bda64eb702e1c9f9682a5ec3352714fff5fd0c9621d97b1a722904fbc3",
+        "M-V2E-Modulos": "edb36d312662e103658d4916e6be1e934aed25b70054ec9870c38a02cd455fa1"
       }
     },
     "V2E-Empresas": {
@@ -680,8 +680,8 @@
       "control": "Sin permiso asignado de Organización, cada empresa muestra su alcance. En Sur no se permite contar miembros.",
       "limite": "Lucía Fernández · Grupo Delta · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Empresas": "1d36f80798fa94e9b05c2c0baaceac7949c014aa120281eeb6f64df6d65ba616",
-        "M-V2E-Empresas": "fa22a3cbfdec03d936860a3f1090c9ed63883bb3baf469786418041b765d1119"
+        "V2E-Empresas": "847aa3c7429a0b1afe86490245c26fd5460e481f22304d43a00e2d246640012f",
+        "M-V2E-Empresas": "315eec0de316b416a069877c70d9f330a95a87027c803f2a37c7a4e9215d4439"
       }
     },
     "V2E-Empresa": {
@@ -690,8 +690,8 @@
       "control": "La invitación vencida se resuelve en Norte. La otra empresa conserva el acceso limitado.",
       "limite": "Lucía Fernández · Grupo Delta · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Empresa": "dc9ccecf110ea7f2e903fdff82cb1d69658c41512daa057eccca07839953e087",
-        "M-V2E-Empresa": "fb5fbc41422c86d2651a93bf8d118169fea1b15c4e540f2d9afeed9af8207824"
+        "V2E-Empresa": "ec02d16d76e09c4fa1ef5d515278f9834eed578d6d6170a3356cf149bcce106c",
+        "M-V2E-Empresa": "3ba0f6e3d75f3d5a7eb38e6a1cfb39261301cfe6f071c0c0ab7114957cdc49dc"
       }
     },
     "V2E-Menu": {
@@ -700,8 +700,8 @@
       "control": "Compará el menú lateral con Más en el celular. Los destinos llevan a los circuitos ya aprobados.",
       "limite": "Lucía Fernández · Grupo Delta · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Menu": "1b549ee8e1d0899843eb37eb4983e241c4a1ade5ed4483768eb6ba810c223a78",
-        "M-V2E-Menu": "5aae67a3f6753fa8e2b57ed67e1b49b39e5da9f6659d9b2a891505800cc9bffb"
+        "V2E-Menu": "1e63bc781479f09ad4c74a776e35de74b653f38cf42e79468f8019be3d48ad5c",
+        "M-V2E-Menu": "2ab484b3a71845416b8e7dbf31f49e262bc9a00fb4be74cb763baa2d6e4b9196"
       }
     },
     "V2E-Acceso": {
@@ -710,8 +710,8 @@
       "control": "Elegí un contexto. No se combinan los datos de Organización con los personales.",
       "limite": "Lucía Fernández · Grupo Delta · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Acceso": "baffa0f9f565e5834a750a05ee7f99ac05b56a4dfa92906db94967e1af442b9f",
-        "M-V2E-Acceso": "689ce369dcc0aa485145d975c2e30112d8d35e386cfc95b23e4a5894c501699e"
+        "V2E-Acceso": "434fb0878989f5384fed3ae3f04bd6178e7702bbc16aa227b9c08c3ef52f6a2c",
+        "M-V2E-Acceso": "c4ff84419633bc4c227fb768816b400d3c0ee61d9cf510aedb12d01b4da05f23"
       }
     },
     "V2E-Asistente": {
@@ -720,8 +720,8 @@
       "control": "El escritorio combina Inicio y Asistente cuando está habilitado. En celular se mantiene el inicio clásico con acceso separado.",
       "limite": "Lucía Fernández · Grupo Delta · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Asistente": "638e1c95a89d1b62b3dac8f503ea2b60ac6a6534928721e8c922792d2f0343a6",
-        "M-V2E-Asistente": "fa5e78a1ded21d697d37961334ae9c4ef32d219b8d9e48e84dff65c60a3b82a6"
+        "V2E-Asistente": "1840e9b86b1f909c823e45cf7c8e25d081f1bb01d2ab2f62707a2d99f59c5039",
+        "M-V2E-Asistente": "f7f100c8e5b311ad7d36d6bbbbd0f4ef34fc7f8150394ca0be10e758572cc5b0"
       }
     },
     "V2E-Plataforma": {
@@ -730,8 +730,8 @@
       "control": "Dos fuentes de trabajo independientes para un operador exclusivo. En celular también se accede a ellas desde Inicio.",
       "limite": "Martín Sosa · Plataforma · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Plataforma": "0b331816a636ce0c7323ef2465f718e33ad332be73872efcaf2085dd24e8e2e2",
-        "M-V2E-Plataforma": "995c5774c5b3fb68190e7d168e95f19c9623a70d89ac48d24091667a7a23027d"
+        "V2E-Plataforma": "61897730ea22dba40057752d9a14f660e0ebf2722162bc44b707f8f490dda95b",
+        "M-V2E-Plataforma": "38835d5795bdc2052008e700f5178124fd6eb42e9108e413fe347bb0a9ba3da3"
       }
     },
     "V2E-Organizaciones": {
@@ -740,8 +740,8 @@
       "control": "Diferenciá el enlace a una ficha del listado filtrado por estado de aprobación.",
       "limite": "Martín Sosa · Plataforma · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Organizaciones": "6681d617d88f6832a1df2a08a22caad25d515bf1e06a6f0f75e99f39d9a72092",
-        "M-V2E-Organizaciones": "14a16f695a6184ab10ccc5ddd2b6f6596eadbdfbb4a7807337743ac11fd0fcff"
+        "V2E-Organizaciones": "cfd657c3c62483d85ad37ac37b2777515457751ce48c6928f6a85ab151b05321",
+        "M-V2E-Organizaciones": "496278804d0ab38c2b97a8bcb6c613b60c84dff34e123d8d3bc0ca77307dffa5"
       }
     },
     "V2E-Recuperaciones": {
@@ -750,8 +750,8 @@
       "control": "Abrí los pedidos en V2E. No hay aprobación directa desde Inicio ni datos de los métodos de acceso.",
       "limite": "Martín Sosa · Plataforma · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Recuperaciones": "19a2cfebc86ffce40111b03c60c2c2234d59d09bc3179c0069b4e04d645ea378",
-        "M-V2E-Recuperaciones": "0751f119b4fa35f893f36511dca53c623ab02e7870839f68337461219f000480"
+        "V2E-Recuperaciones": "4339db030b670a4304304ad0b151b14c104e06b8ef3555c3b20b6b4d58c34a71",
+        "M-V2E-Recuperaciones": "18471f179d4e79971fcc05d46624c050d4732ba930876044da0b5c6a70a41988"
       }
     },
     "V2E-Administracion": {
@@ -760,8 +760,8 @@
       "control": "Recorré Gestión y Administración. El operador tiene permisos individuales y no cambia a un perfil personal.",
       "limite": "Martín Sosa · Plataforma · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Administracion": "5b621e3b584bf52955b1be671528b10c4f8925887cf81a7c94d6b063a02206de",
-        "M-V2E-Administracion": "8e1c7b278705c95df74f667993c541d824277c36be890d9413528dd0221113ea"
+        "V2E-Administracion": "f9ca5c7860415a20c19bc3240d6a0b1df146813a17994bbc2e53c94673c3b653",
+        "M-V2E-Administracion": "2ef93286d20a6bb67f2c57741ac994dc767eee1935254288983f8b847878537c"
       }
     },
     "V2E-Denegado": {
@@ -770,8 +770,8 @@
       "control": "Acceso denegado sin revelar datos del destino. La salida vuelve a una sección disponible.",
       "limite": "Lucía Fernández · Grupo Delta · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Denegado": "24228282d25a343145aeb3a1c1654b519da91f006b986ff15f0c7b1c9f44e730",
-        "M-V2E-Denegado": "3e4f0412122ed5818bcbed1c511a245000ba4b593030c15e91b52e550d2769ad"
+        "V2E-Denegado": "6b3b3c599e1412e45768bbf70fe942fde5aced77659fc66e2ae49b1976315c14",
+        "M-V2E-Denegado": "890e0499315c8263ccdc86671f6b1a31a2aabaca4fcdfe941f2723cf5cef39c4"
       }
     },
     "V2E-NoEncontrada": {
@@ -780,8 +780,8 @@
       "control": "Un recurso ajeno y uno inexistente tienen la misma respuesta visual. Sin pista del propietario.",
       "limite": "Lucía Fernández · Grupo Delta · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-NoEncontrada": "b91b41e4f1790d9cd613b9c8ca3d043db85ef527299e8ca9551302077b8dba02",
-        "M-V2E-NoEncontrada": "b76aacb8c9dd646ce79413423a390941a51a4e1b461893ce9abaeeb88fa6aaec"
+        "V2E-NoEncontrada": "f6e6d988b6c112d2d58765bad9cdbcd5acfb20d6a7471a2adfb31688195dee12",
+        "M-V2E-NoEncontrada": "8a97758b2b0e62f6d1aa9c90779a27dce463b24e5eb03099186e34f303f825ac"
       }
     },
     "V2E-Conflicto": {
@@ -790,8 +790,8 @@
       "control": "Conservá el borrador y revisá la versión actual antes de volver a editar. Sin sobreescritura automática.",
       "limite": "Lucía Fernández · Grupo Delta · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Conflicto": "2891bf92914a51625aa224a3589bb1c8dac3630fc5ac85e4f201c738aecf6801",
-        "M-V2E-Conflicto": "b1e4a81be4015f7477ce9c25dfa9b6cbcd1e35331a9d2fe2a7730381cefc9de4"
+        "V2E-Conflicto": "06e643c9bebb296aa14e3d63bdb6bf48cb8868bf8050ce63ca9f07a34189c400",
+        "M-V2E-Conflicto": "74648a28538bd24a4691411eeaaedfb755336ebf3ec913a560098e02e3cdd581"
       }
     },
     "V2E-Conexion": {
@@ -800,8 +800,8 @@
       "control": "Comprobá la salida al perder conexión. Diferenciá problemas de lectura y escrituras sin respuesta.",
       "limite": "Lucía Fernández · Grupo Delta · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Conexion": "d882d51b10422bf326554d08ba636be583cdad7f25d1b8b06462c36ef7963df0",
-        "M-V2E-Conexion": "0162c6ab1162b3cfcd8a26a581b2d4b824e3f1e0e597005ba3403c1dfeb32293"
+        "V2E-Conexion": "9b18352043ec31889dcce385d176d9239514af07cbd2e486cbc5fc9e6fc803a7",
+        "M-V2E-Conexion": "1024dc763a8c2e2a4fa4c3d9ac5a62b5d05ecf6015b74ff87d4312bf51ad07d3"
       }
     },
     "V2E-Tareas": {
@@ -810,8 +810,8 @@
       "control": "En Configuración de Plataforma se muestran solo las tareas registradas. El panel técnico sigue siendo de consulta.",
       "limite": "Martín Sosa · Plataforma · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Tareas": "1226e26d6ac48a2a8d087c17680333fb48c468c18d4351397e1e9072c72c0531",
-        "M-V2E-Tareas": "370e48063ce686e643a71c2c93dddbc34cb1c8352cf3ebd258139ff26b93f68c"
+        "V2E-Tareas": "b1586c3d97b69ff7d901a2f9890835892127e4687cfb908f796021da1cdd83e5",
+        "M-V2E-Tareas": "f3007d8a14db4205d4844952a475e72f4cb597526b3289e2e70678314d9335de"
       }
     },
     "V2E-Horario": {
@@ -820,8 +820,8 @@
       "control": "Revisá frecuencia, zona, última y próxima ejecución. Guardar la política no ejecuta la tarea.",
       "limite": "Martín Sosa · Plataforma · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Horario": "7f79090d9600f95a20c6118cf9a1a10944bdb0a0bf22cd444588850dfcea7f17",
-        "M-V2E-Horario": "bee53315361787ba7cc2057858144ef5b54deb5cb2ea7748cb067356c016a556"
+        "V2E-Horario": "9f31c55af4e93102071e03de46e297004012367d73784fc24b2e67b6aaba5377",
+        "M-V2E-Horario": "56bbde5cc03373bdef77f78b572ad65fd56af5d1c8911b1474e25041e3c6f8df"
       }
     },
     "V2E-Manual": {
@@ -830,8 +830,8 @@
       "control": "El modo manual no tiene próximo turno. Ejecutar ahora tiene su propio permiso y confirmación.",
       "limite": "Martín Sosa · Plataforma · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Manual": "5c726f5706f6e9b5e4e9fd4cf1581d0f6cf93422766d75626c88231a5b3bdce2",
-        "M-V2E-Manual": "2385ee8e6dcd3dc8c4ced607c04deabc5a5ce652b49a518f7966479500537a38"
+        "V2E-Manual": "f8735d14a853a344817eeddfc38bd123f80e88e777719ac5dc199e5f20a91eb9",
+        "M-V2E-Manual": "98ea00afdc7ae157f20a8ac50458c50c8f153bb40f04ba566b32745ed07db0a6"
       }
     },
     "V2E-Desactivada": {
@@ -840,8 +840,8 @@
       "control": "Sin próximos turnos ni disparos manuales. Solo es posible en tareas que admiten este modo.",
       "limite": "Martín Sosa · Plataforma · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Desactivada": "fd2b85ebfd4e0cf65aa55bcab464ae843e7d99b6d489f9852e5827c35fdda37a",
-        "M-V2E-Desactivada": "d1d8e80112e095aa237f5fda3a3a825b74acaae3666ced897da0cc77c2f6a6ec"
+        "V2E-Desactivada": "d2088975c8e70640e6cc7e67e2dfe9cec2d2364c2476a5b92e68e84dfe7d9499",
+        "M-V2E-Desactivada": "92a99dbd3e4114c7423f20dfafb8cdb542d3885bacb64eb78b1f49446068b97a"
       }
     },
     "V2E-Ejecutar": {
@@ -850,8 +850,8 @@
       "control": "Revisá tarea, solicitante y motivo antes de aceptar. La programación se conserva.",
       "limite": "Martín Sosa · Plataforma · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Ejecutar": "49654ac68e7a42ef62f172f6eb432f16d5646c4faf32ba1395ee619edbdce4cf",
-        "M-V2E-Ejecutar": "63c9e2821c17c82654e244f69acb24e3bbf84107db3a9bda8c6df98a9394a83d"
+        "V2E-Ejecutar": "71c74c1263aef3961ede2794ffd6b50ef01973cd5d5e3cb8529973b7dcbe6bfb",
+        "M-V2E-Ejecutar": "1538facc6134cc8fda4372e4666d54009cab244bb6196b3156acf8f45e1ef131"
       }
     },
     "V2E-Aceptada": {
@@ -860,8 +860,8 @@
       "control": "La ejecución 481 ya tiene identificador. Aceptada no equivale a completada.",
       "limite": "Martín Sosa · Plataforma · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Aceptada": "5cde03af542dba4c5cebd4f9d53943be2b0ca37656afa86bbc120cc8b39f12cb",
-        "M-V2E-Aceptada": "c9de86ea7a98490cc3dc273320c7b82665326471976a870d882e1ea1065898b6"
+        "V2E-Aceptada": "4b369a9fd89187add8ef276a2677b2589b9596a0f1915cc61f0804e3e84b0f46",
+        "M-V2E-Aceptada": "73535c9e27e1161df7e866cb1c94f989ca5d1324ccd233c6238a24b59af1b8a7"
       }
     },
     "V2E-Historial": {
@@ -870,8 +870,8 @@
       "control": "Seguí la ejecución 481 por origen, estado y hora. Compará detalle, paginación y primera ejecución.",
       "limite": "Martín Sosa · Plataforma · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Historial": "ee5415d00dc65a642064d057255cc9861f7d884b187259b2b68732ff839f9fba",
-        "M-V2E-Historial": "a7daf11c28d8072df652c2da06adeb52ee0b5ff80faf6cae74b4e5aa433585e9"
+        "V2E-Historial": "172f1184394ceb90bc6a6acda1a1f20069bf750fb6b62e38ab9c0215a1c6e36f",
+        "M-V2E-Historial": "b7d95eb7f5a51b2fbba08f5ae4580a24034a31b433ce8d730bb68bf25a468fd6"
       }
     },
     "V2E-Incierta": {
@@ -880,8 +880,8 @@
       "control": "Consultá el estado de la misma ejecución antes de cualquier nueva acción. Sin repetir el efecto.",
       "limite": "Martín Sosa · Plataforma · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto.",
       "revisiones": {
-        "V2E-Incierta": "6e9c4d61e4c2b3ac39713a49624d561f99c9afba1e878c5ed67bdd2956ee1334",
-        "M-V2E-Incierta": "acfb229b985c93fee21ee577e04396399402a34c925c55970d645c68556831a7"
+        "V2E-Incierta": "bc9064d21c0e27730b85f3d019a16f7e098756cb0dae9b71cccb0aa04bec96bb",
+        "M-V2E-Incierta": "4d0a250f15a0d3c3853f6fa187fc81fec70f7dfff3df4fc89af34c3aaca05a78"
       }
     }
   }

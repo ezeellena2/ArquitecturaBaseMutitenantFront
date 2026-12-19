@@ -394,8 +394,8 @@
       "control": "Solo el conector certificado admite automatización. El ensayo de lectura queda separado.",
       "limite": "Noelia Ruiz · Grupo Delta · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
       "revisiones": {
-        "V3E-Conexion": "56f803bf4d83b5ad7bd56a0d9592a2b753488653573ef9af56b846d8c4d624f0",
-        "M-V3E-Conexion": "ef18e2cc11100bff6cd8ae5b3d2333b138080a23d31b625e879e02fb9f55be92"
+        "V3E-Conexion": "43dcc199eaf7b2c384a4af7fbbd7bf4c7d1a1679b14cd4028fa3c0198fe750c3",
+        "M-V3E-Conexion": "efa796c4be0cb4683c64d5ddded466e734b044d2344dd1544fbda358ae5d9e93"
       }
     },
     "V3E-Mapeo": {
@@ -404,8 +404,8 @@
       "control": "La coincidencia ambigua queda en revisión. La primera lectura conserva la línea base sin emitir.",
       "limite": "Noelia Ruiz · Grupo Delta · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
       "revisiones": {
-        "V3E-Mapeo": "bcddbe38f5917c4428c46f0b4ef5213a644cd97981c1bdffa4b9f8eb2c4e094b",
-        "M-V3E-Mapeo": "6d0b63f97173c1bd5a10d2bf18628fed868d99052e375e64153688f17711725a"
+        "V3E-Mapeo": "53b60d2ce838f0d85d345f8259e8235d2284edcbc945204cff3fb55691513f1a",
+        "M-V3E-Mapeo": "b3912b9faffe57b78a2cc7fd9c238c017f5379fe8ccb01c5412ac214426d060b"
       }
     },
     "V3E-Sincronizacion": {
@@ -414,8 +414,8 @@
       "control": "Un cambio de esquema suspende la reanudación. Una lectura vacía válida conserva el cursor.",
       "limite": "Noelia Ruiz · Grupo Delta · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
       "revisiones": {
-        "V3E-Sincronizacion": "f666c02f1de5079b488955bd952014446f2e2a232a0c3e68e3f2d2955d8f03a0",
-        "M-V3E-Sincronizacion": "f980bb8bed66aaed0c186828dffc71dbb248917754848f83c0d20ef9d4d9a08a"
+        "V3E-Sincronizacion": "9beba0a2c3eb423aea4e4dd25d7100c5c47f5de6afdc7e2fb247085a4d877ed7",
+        "M-V3E-Sincronizacion": "1cf71b9126fbf9f47eac607a02545a5ab30df7df1eff9f94f23ecd39cc77f33e"
       }
     },
     "V3E-Entrada": {
@@ -424,8 +424,8 @@
       "control": "La recepción repetida conserva un único recibo. La rotación requiere confirmar su alcance.",
       "limite": "Noelia Ruiz · Grupo Delta · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
       "revisiones": {
-        "V3E-Entrada": "021c507d1dd2f62bb0234f306733c2cd9aea57b0f8d4e24632b94c4b7193b88b",
-        "M-V3E-Entrada": "085fdbe9e1511ddf5d6b90527cce04da21a9141bbdc6b9cfccc57c8711f1c47c"
+        "V3E-Entrada": "51a1cec9c602927bf0260675aa97a481cb19466d2a1cc65c850cb46e6be3e305",
+        "M-V3E-Entrada": "63a1de4c4174d74fbe3bfcec2e5089f33034ea870c5ddfcd3198c0a40f0619eb"
       }
     },
     "V3E-Catalogo": {
@@ -434,8 +434,8 @@
       "control": "La certificación se verifica para la familia elegida. La respuesta pendiente no habilita el canal.",
       "limite": "Alicia Pérez · Plataforma · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
       "revisiones": {
-        "V3E-Catalogo": "a4ec303964194e1df00d7f65683eddd4fcfd1753507f1a21e82ff635c06a8526",
-        "M-V3E-Catalogo": "9b0b4cc47bac3814ecf9ccf816a7b68e4848ad52aef79b65ca92e4fa81bea4b2"
+        "V3E-Catalogo": "3410e58ce2b36c5086cd747238830c48e990d78aaacfc48f32cb37db232701a1",
+        "M-V3E-Catalogo": "a91d7ba9db28642c8c70944ed4eeefe76f2a9d89a6978d70156b7a7c240ca788"
       }
     },
     "V3E-Canales": {
@@ -444,8 +444,8 @@
       "control": "La suspensión bloquea al proveedor sin activar su reemplazo y conserva las bajas.",
       "limite": "Noelia Ruiz · Grupo Delta · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
       "revisiones": {
-        "V3E-Canales": "948fbcdd8a4dfc938ecced4990c6d961b4e8fa0cac287ee951f1d9eb54ea82af",
-        "M-V3E-Canales": "b6db908a6e85b7e5076c4e5c439d15ff682def8f0f6111bd3167c79d2cc38125"
+        "V3E-Canales": "e0799f72849de26d472d057cedc86d30f4f04b035785f79974deba827afadb6a",
+        "M-V3E-Canales": "47523f2254e89b495a0f3e749731983c5995bcac6c3f7ee01a5c51c0c4ad64e2"
       }
     },
     "V3E-SMS": {
@@ -454,8 +454,8 @@
       "control": "Un resultado incierto impide usar tanto otro proveedor como otro canal. Se conserva el orden y el costo.",
       "limite": "Noelia Ruiz · Grupo Delta · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
       "revisiones": {
-        "V3E-SMS": "23a3ecf6d88618bd6ba6b6b37088c7589af7762fbadc72c0cecd31e338862881",
-        "M-V3E-SMS": "770d3766511ff2903a852da3442cd711db90f791f0a973da5ed19690b0efb7cd"
+        "V3E-SMS": "a130874177ec124f870f3044ba4a4c0151b87bcc09c36136e2f1f659608eb380",
+        "M-V3E-SMS": "aadc8c9b553935bf04aba4fded8eb1780bb3937438f9a2f2c9b2053190078dbe"
       }
     },
     "V3E-Dispositivos": {
@@ -464,8 +464,8 @@
       "control": "La denegación ofrece ayuda sin insistir con el permiso. Al cerrar sesión no quedan equipos visibles.",
       "limite": "Lucía Fernández · Personal · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
       "revisiones": {
-        "V3E-Dispositivos": "d0e4682fa834d92bc7b84c9fa046f116033503dc1e6653ba9eba30d9bcef92c7",
-        "M-V3E-Dispositivos": "b43cd92d22851269118080bfbf642040dbb651058271edd5d6285aa5f4e358a0"
+        "V3E-Dispositivos": "ff58fa6e2edd337a3829c120a60a3dd25698d79a629951ac0ebb000c998270b4",
+        "M-V3E-Dispositivos": "dfda419d241306ea5c7c92c4d33842f8c07b79bada967f3e69794366d6a4a535"
       }
     },
     "V3E-Preferencias": {
@@ -474,8 +474,8 @@
       "control": "Al retirar un canal se actualiza el orden. El cambio de emisor descarta las alternativas previas.",
       "limite": "Inés García · Personal · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
       "revisiones": {
-        "V3E-Preferencias": "b683e0d149aaf0d35dc2e85b9d058959de7eba7e5b51552960a6f29065768b4d",
-        "M-V3E-Preferencias": "d2a89a511b0d15a6f856c0982b45be971d6a9d0868bfc9875054c79aac637e0b"
+        "V3E-Preferencias": "45d2100ba30fcdef5d90399cf8573b40a5e35d5ee18842f4a0db7b3c7e0a2bfc",
+        "M-V3E-Preferencias": "f8807b1e23e621a6b8efca03147dc7ea132079c213e9e6aa08d24d87b9b4325e"
       }
     },
     "V3E-Aviso": {
@@ -484,8 +484,8 @@
       "control": "Descartar conserva el formulario y el comunicado en bandeja. Un acuse obligatorio sigue pendiente.",
       "limite": "Lucía Fernández · Grupo Delta · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
       "revisiones": {
-        "V3E-Aviso": "0d94c8a8eb0b792219637846c6568bba35c130948b374743dce8008bfaff4df3",
-        "M-V3E-Aviso": "da40f542b451c8aaebb28a98de13e54b4d00632fd6e2e05eb2a285e1fd54279b"
+        "V3E-Aviso": "0d5d6f99d2692ad776cd8ad7dca213a276b88a3886124660ea5abbf4f3f33158",
+        "M-V3E-Aviso": "9efdc83909eb8271c39cb96fdafab8fcd9c2b88e7f527e99f1a1028c9c4a9818"
       }
     },
     "V3E-Resultados": {
@@ -494,8 +494,8 @@
       "control": "Un grupo pequeño oculta cifras y accesos a detalle o exportación. El atraso conserva la fecha de corte.",
       "limite": "Noelia Ruiz · Grupo Delta · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
       "revisiones": {
-        "V3E-Resultados": "4edb79422fc7a5839fdc33bb2586cc7607b4c10eaf7aea236203d8f8cfa193c2",
-        "M-V3E-Resultados": "4635e81d2cafc5accd5268440edbe6478f27bf89f4c15ee8270ae7c6e3c51804"
+        "V3E-Resultados": "51d98a702bbefde892f978339828c32da919d14b465c5f4597c74c88a9553b36",
+        "M-V3E-Resultados": "0bbe97389ccff9c95df3530bdd1f752ea4a1bb50834d3b6e444573ab802774ba"
       }
     },
     "V3E-Operacion": {
@@ -504,8 +504,8 @@
       "control": "El operador debe justificar y verificar cambios. Con presión de conexiones la reapertura queda bloqueada.",
       "limite": "Alicia Pérez · Plataforma · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
       "revisiones": {
-        "V3E-Operacion": "7bcc99b53631b4b7d36ccc2c35dd3eefa2a2a8014d6c6d5e2215b8372eb50949",
-        "M-V3E-Operacion": "a75fb553ca22164171e0844f1482cd60ab4b102b85e547a6a2d39a229f2e24c8"
+        "V3E-Operacion": "5b890f9314910872778ae8ec81a170277cf273bf7a7c679632b08a892bb3ee5e",
+        "M-V3E-Operacion": "c9386a90c0c34c1144214ac5c4053f7d772644ab55788a723f5b2ff54d8852de"
       }
     },
     "V3E-Detalle": {
@@ -514,8 +514,8 @@
       "control": "El recibo se agrega a la cronología sin borrar la incertidumbre ni dar por leído el mensaje.",
       "limite": "Noelia Ruiz · Grupo Delta · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
       "revisiones": {
-        "V3E-Detalle": "536caab5d9ef23a5ed5f89631c667ddff2554576835f9a4f6b0a0cba1e815e53",
-        "M-V3E-Detalle": "9085b6f98e925f656d4267ed8c15b702f0ced7b4d9f0b5a1eab8e710646dd886"
+        "V3E-Detalle": "5f3d0382126b083c74e74495b0ef1560c0c11e1a48eec224c7a6ef0125841d03",
+        "M-V3E-Detalle": "80b48e192343d0d6a8b58559bd30ac1ab86824d4baca0da7cf6f65fe58896a72"
       }
     },
     "V3E-Recuperacion": {
@@ -524,8 +524,8 @@
       "control": "Si falta evidencia, las verificaciones permanecen pendientes y no se ofrece abrir el lote siguiente.",
       "limite": "Alicia Pérez · Plataforma · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar.",
       "revisiones": {
-        "V3E-Recuperacion": "73124c7a74d2c81ff3605533f677caee675d85e2205c73d924c5749ee27ba7b0",
-        "M-V3E-Recuperacion": "60aa66e2b5abe4f68ccf34ffd7642a2a954e7109adc1e08f7492afd7ca889b41"
+        "V3E-Recuperacion": "26ebc1a06628e1196ee0847cb79589523465ec7142b6a52d63e6e0aa2b5fecb4",
+        "M-V3E-Recuperacion": "a600b54f82e9729d239b41c0e3bb7f1695c09d5ee797624f4efe42eea60d15fa"
       }
     }
   }

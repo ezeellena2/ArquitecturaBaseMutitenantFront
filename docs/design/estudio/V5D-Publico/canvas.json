@@ -104,8 +104,8 @@
       "control": "Compará los dos ingresos, el ejemplo de perfiles y la búsqueda de empresas. Los accesos públicos se conservan aunque haya sesión.",
       "limite": "Visitante",
       "revisiones": {
-        "V5D-D01": "718cd67d9742c437da0311b0babb6b3b86f4a57efeecbe77d7d463eb91956533",
-        "M-V5D-D01": "c773567aef33e0ecd1b3835f28fc8980f13b42d7fccc36480ec796b6226c7dc0"
+        "V5D-D01": "b5a03e23de41481957381a843ebf7b0f344e016ebecf8c439294da0cafee0be8",
+        "M-V5D-D01": "95b549e3b4a8cafcabcf5888396b4759440f87c537d8311094b3ad7318be4e63"
       }
     },
     "V5D-D02": {
@@ -114,8 +114,8 @@
       "control": "Revisá búsqueda por nombre, paginación de diez en diez, coincidencias y apertura de la página pública.",
       "limite": "Visitante",
       "revisiones": {
-        "V5D-D02": "039c02e7e2c4d1639ef1c5048d262c67a79a571a8065d49436352d55d4c1fd25",
-        "M-V5D-D02": "37ea523feaabbf6b8a1ccdbb77c6099a1cd1f57909be50d0d605916f15a75b06"
+        "V5D-D02": "d895995291f6a0707168eb9bef93d057373b0b230a48a4459ddf3a4a801a423f",
+        "M-V5D-D02": "a7431bf42710d2ce9a04dc1911e0cb2a2b8f04009a9134b32bc904b80e08ba10"
       }
     },
     "V5D-D03": {
@@ -124,8 +124,8 @@
       "control": "La organización conserva su identidad. El marco usa la marca del portal. Solo se muestran los campos publicados.",
       "limite": "Visitante o cuenta identificada",
       "revisiones": {
-        "V5D-D03": "7cc2905ad2eea4fe97d6f5862ac9b9ba4b51e0d7a9dfe399520b8598db446d64",
-        "M-V5D-D03": "496ffb9184e4d0dcfe2f33cfa5f4373dc2ab69b074f64fadae26984d07fd956d"
+        "V5D-D03": "14e0a958dc297487cd206bf43f338216921e91fb52330f9f910fcb6ea6321df0",
+        "M-V5D-D03": "46177b9d848d41c890c0f693db55a2567f878329898b186eaeff782f6143080c"
       }
     },
     "V5D-D04": {
@@ -134,8 +134,8 @@
       "control": "Contrastá documento, versión, vigencia y origen. El texto es ilustrativo. La lectura no registra una aceptación.",
       "limite": "Lectura pública",
       "revisiones": {
-        "V5D-D04": "94aef3f3019af62a25a8a334a484e2451cebe18ef98b23994e9b1395992590f2",
-        "M-V5D-D04": "97f428d579d4e95c38d12b376f5fba17a0c7d1d5b3da525aa6a4e1fd1a0c78dd"
+        "V5D-D04": "6e764a177dcd0c36cb73196899408d396ba3f732cf728c6634c2554d48c4434f",
+        "M-V5D-D04": "15b3ddd77ab67d6301e0eb8962d3f06442b0d5740a27b92cf6f197bd2b5ef874"
       }
     }
   }

@@ -1,5 +1,7 @@
 # V1E · Biblioteca del sistema de diseño
 
+**Capítulos 03 y 04 · Decisión 325.** Al reconocer un registro, usá [Usuarios · Lista compacta](../Usuarios-Compacta/README.md). Nombre y hasta un dato en horizontal, estado habitual discreto, excepción escrita, ⋮ contextual y ficha de consulta. Para comparar, conservá las columnas necesarias. Contrastá [las 491 parejas](../revision-compacta.md) y [LC01–LC09](pruebas.md#listas-compactas) antes de sustituir otro listado.
+
 La guía sirve para preparar, comparar y revisar pantallas. Tiene dos fuentes adaptables, doce capítulos y dos recorridos de 36 pasos. Cada capítulo enlaza dos ejemplos seleccionados entre las 13 parejas MS. Abrí **Probar** para navegar, **Estados** para elegir un capítulo y **Recorridos → V1E** para ir del criterio al estado concreto. El cambio de capítulo dentro de una maqueta es local. Para compartir un ejemplo identificá también el estado y la marca.
 
 [Estudio](../../../../scripts/estudio-diseno/README.md) · [Reglas de pantalla](../../../rules/pantallas-y-ui.md) · [Teléfono](../../../rules/responsive.md) · [Tema](../../../architecture/tema.md) · [Pruebas y migración](pruebas.md) · [Inventario](../modernizacion.md)

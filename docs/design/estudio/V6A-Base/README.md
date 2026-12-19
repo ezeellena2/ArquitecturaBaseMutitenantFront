@@ -1,5 +1,7 @@
 # V6A · Segunda parte de la base
 
+**Decisión 325 · 18/12/2026.** Para lista, menú y consulta breve de Usuarios prevalece [Usuarios · Lista compacta](../Usuarios-Compacta/README.md), en las cuatro marcas. V2A-Usuarios y V6A-A02 conservan situaciones complementarias. V2A-Usuario y V6A-A03 conservan la edición. [Aplicación por familia](../revision-compacta.md).
+
 **Aprobación visual del 18/12/2026.** Las 21 parejas de Genérico, Nexobyte, Tower Travel y Del Sud conservan los estados presentados. El Estudio ofrece 147 pasos en cada tamaño. Las fuentes originales siguen disponibles.
 
 [Inventario V6](../inventario-v6.md#v6a) · [Escritorio](../../recorridos/v6a-escritorio.json) · [Celular](../../recorridos/v6a-telefono.json) · [V1E](../V1E-Sistema/guia.md)

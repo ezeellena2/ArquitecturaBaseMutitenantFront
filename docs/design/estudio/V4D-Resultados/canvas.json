@@ -528,8 +528,8 @@
       "control": "Una fila por respuesta. Filtros, adjuntos, bloques, origen y estado. Probar valores largos y mantener la selección al volver.",
       "limite": "formrecords.read para el conjunto. Acotar lo propio y las aprobaciones",
       "revisiones": {
-        "V4D-Resultados": "87ad546559ff87ee4c0e38ebd11487907f5d6ef5239efd2152f4fb67a3cf088d",
-        "M-V4D-Resultados": "1759ebe40698859cf4085b5b2f25d4de1ce1ee196d3de0216827a146e6fd5d63"
+        "V4D-Resultados": "d57405102cf0477d445c70a232b89ed9824efda81236ef5f499c07fc768e79ae",
+        "M-V4D-Resultados": "8f866e1a83bf05963dd03f0e2f87433c1ffec4bf2bcf4e9b4d61f4a805e6dfe7"
       }
     },
     "V4D-Filtros": {
@@ -538,8 +538,8 @@
       "control": "Integrar en la planilla móvil la hoja de filtros. Buscar opciones remotas y recuperar el conjunto al quitar el filtro.",
       "limite": "formrecords.read para el conjunto. Acotar lo propio y las aprobaciones",
       "revisiones": {
-        "V4D-Filtros": "cac59249287d9b88aaace139be63c06e1d069f0bc33ad79b250a213a9e3b1d16",
-        "M-V4D-Filtros": "051dd4916ec255fca8b4e387e2e1ccabd38e57da3d13a1222a98179153de65c0"
+        "V4D-Filtros": "abeb79dac6ea15f6357d479566b59fb08855c56ad7be6a4793cf95173f430523",
+        "M-V4D-Filtros": "3c17e206df84ed62306cd1cf656eeab6356d6d30a48d0fb6a5622e1f74783138"
       }
     },
     "V4D-Detalle": {
@@ -548,8 +548,8 @@
       "control": "Respetar la estructura publicada. Separar adjuntos, líneas, origen app o documento y actividad.",
       "limite": "formrecords.read y alcance del recurso",
       "revisiones": {
-        "V4D-Detalle": "699ca1ab1020c5958fa27010a570c6ff7e23a5840f9e4f961f6088dceb91b42e",
-        "M-V4D-Detalle": "78c0608572a7a9bcc8c07d4ff953faaabef5868c37abef2db36d4cae5be807d9"
+        "V4D-Detalle": "99b25bdd61873185cef9ae95d90c5c53669ef425ac8e4b447f56ddf83bdb6341",
+        "M-V4D-Detalle": "773fa3c715eeb1525feade4f6bd4638c134964a7506b77241729a8dfc84498b1"
       }
     },
     "V4D-Completa": {
@@ -558,8 +558,8 @@
       "control": "En móvil aprovechar el detalle a pantalla completa. Verificar enlaces directos, acceso propio y archivos vencidos.",
       "limite": "formrecords.read o formrecords.create sobre respuesta propia",
       "revisiones": {
-        "V4D-Completa": "3f90c20b4bd0355e97341758c534c5f6d29768f0f310b906c866bda610f206a4",
-        "M-V4D-Completa": "d3334a4adad565ffa990f054c88eea74e7531bb8e95ebd746bb9090eb27af070"
+        "V4D-Completa": "c7dafa9a2f0b7b73c93673f6ab7da121c3f6f0a1834c3c1e09154ec27bffa4ad",
+        "M-V4D-Completa": "1b75ecf280186157732ddef3e583c8f73252ba6b924bbb098fc8951a48711b46"
       }
     },
     "V4D-Cadena": {
@@ -568,8 +568,8 @@
       "control": "Integrar en la actividad móvil. Identificar sugerencia, aprobación humana y envío original sin revelar datos internos reservados.",
       "limite": "formrecords.read y alcance del recurso",
       "revisiones": {
-        "V4D-Cadena": "908702af2b55a11831160a308e011fee7c4efd23ed03750b9bb41e85261a4fb7",
-        "M-V4D-Cadena": "0499c958bdd5bf004485e29b09d069492ee3a2a9b369409a618336af019a23e6"
+        "V4D-Cadena": "6a32a6b7cba384987d68a5b05decab40533f015282cfe4d779b6a796e2aeea8e",
+        "M-V4D-Cadena": "5b9e88e346c81cb04835cae5c2ebc286db7473d8bb986969d2c032189169d5ad"
       }
     },
     "V4D-Propias": {
@@ -578,8 +578,8 @@
       "control": "Filtrar por autoría antes del recuento. Separar historial propio de lectura global y decisiones ajenas.",
       "limite": "formrecords.create y autoría para lo propio",
       "revisiones": {
-        "V4D-Propias": "1d308d1776369b5b7fae18be2ec9819c0ebf04c566eb748b9dcfc7e4adf5e4c9",
-        "M-V4D-Propias": "4d30aa8597b06e04f794fbcd6031aacb9a74012769938da33a133074f6743bcf"
+        "V4D-Propias": "b1716b5a2f4d49bf72d00c81d56e0aae6abaa2e12257a07673b239286c04f954",
+        "M-V4D-Propias": "6434f85dde23c7464161537826f248b5f9b96b81fdcd85df9c3b8ed42b192e55"
       }
     },
     "V4D-Aprobacion": {
@@ -588,8 +588,8 @@
       "control": "Confirmar sobre la revisión actual. Probar decisión concurrente y regreso al pendiente autorizado desde el aviso.",
       "limite": "formapprovals.decide",
       "revisiones": {
-        "V4D-Aprobacion": "780e7f3a0580f196a2c64e150216d53e932db16292de42c0788b4a280b9a4842",
-        "M-V4D-Aprobacion": "6cf3d2375e94760f9ac16d47bfa448f92fd2aa0ff1f4ec6e3e7a6f112cf11152"
+        "V4D-Aprobacion": "e8daab605cbb623c1d192cbf3b313035e8fac3ccca04f0392047e418d86902ae",
+        "M-V4D-Aprobacion": "964c437e8b7c87bd8fd43fddf4172b6c106b3d46d7ebca87dd668d035ebc66f4"
       }
     },
     "V4D-Corregir": {
@@ -598,8 +598,8 @@
       "control": "Exigir motivo cuando corresponda, distinguir el original, mostrar la corrección y su actividad.",
       "limite": "formrecords.correct",
       "revisiones": {
-        "V4D-Corregir": "3864418188bc46beef1ec797ae04e9dd1860230d48bf2cb60502d96a87827fdd",
-        "M-V4D-Corregir": "d935219077b2e2a3fd6916ac4bb6685977e9a8f6b2f417d45b5ed11c02b94f9e"
+        "V4D-Corregir": "614bac5035f43613c0150b8cfea3cc98f5b2ecf72e68cc5ce3a51c2349fa8dc5",
+        "M-V4D-Corregir": "d3ffa322f3b1558ee3f10f83a6423fd42200ba6580b007e7c71890b74b529512"
       }
     },
     "V4D-Anular": {
@@ -608,8 +608,8 @@
       "control": "Revisar efecto y autorización. Repetir con otra sesión, sin duplicar avisos ni perder historial.",
       "limite": "formrecords.correct",
       "revisiones": {
-        "V4D-Anular": "ea9111acc167bf0dbc10dc83dda8f4665828fd65eafe2f0ab69bbddd568702c2",
-        "M-V4D-Anular": "abd8066d88e6d35d48160826ee4aae9fc907c65daa2b8dd2ec018aa575a22e1c"
+        "V4D-Anular": "1b6033c925febebfae7db323c699cb760a6762b3e94407de0602241320f96015",
+        "M-V4D-Anular": "c6af720e09aa7af64cd1a3bd1ed6e70645716cd43d54c1dab4b379d282bf5e71"
       }
     },
     "V4D-Exportar": {
@@ -618,8 +618,8 @@
       "control": "Integrar en la planilla móvil. Revisar filtros, filas de bloque y cantidad antes de exportar. Revalidar la descarga.",
       "limite": "formrecords.export",
       "revisiones": {
-        "V4D-Exportar": "350b7347a8de27241fc72c4d7fb05bd486ecb31a5daf63094b6df36e1c5d3e4e",
-        "M-V4D-Exportar": "776d22f4223add10ef8bd6b9178b31ab7a5abaedd8858c01976b7833f452511b"
+        "V4D-Exportar": "075bbd9879b99c4b8fb3d456bb810eedff8332fc4d035db86b2c4ab99168c3c1",
+        "M-V4D-Exportar": "77066e7e3e15290f958d58adc1da06711796087cd81dc1a44d853904873aa816"
       }
     },
     "V4D-Tablero": {
@@ -628,8 +628,8 @@
       "control": "Contrastar totales, moneda y estado. Probar conjunto vacío, filtros y acceso retirado.",
       "limite": "formrecords.read y alcance del recurso",
       "revisiones": {
-        "V4D-Tablero": "0ecca35ee3fba334b25a7021f696005971c737ddc2afb3b984c98fdbc89ecde8",
-        "M-V4D-Tablero": "f3e8e5b4fee1797cf9e393e73deaa69b1e0424da5158bf295fb92d00441e3cac"
+        "V4D-Tablero": "00f073086d086cd8241b393103f3482af8bd720124dfd2518e2fc9ee48b59e6c",
+        "M-V4D-Tablero": "dfc96e335b7d31e4f406c55e99327a37787b73d0382b9ff2530f76f64d2e0a41"
       }
     },
     "V4D-Comprobante": {
@@ -638,8 +638,8 @@
       "control": "Separar plantilla exportada de la marca del panel. En celular definir el editor y la previsualización a tamaño legible.",
       "limite": "formrules.manage",
       "revisiones": {
-        "V4D-Comprobante": "7df931524ee08b1f991738eb556c5ddf7b3aa8f590bd5dbac51daf0a615b818c",
-        "M-V4D-Comprobante": "257d224b12380749076558e20db9f153246b0ac9a8cf83c9b2f77bb55c16aa67"
+        "V4D-Comprobante": "9bed1c926d2ee26349ddcf5a90d33b34bdd2bf451a6a18aa305539cc5eba232a",
+        "M-V4D-Comprobante": "e6ae7f7adaf54d6639759c7782e73624ac5227adec8f02484b74a6a713db7b58"
       }
     },
     "V4D-Documentos": {
@@ -648,8 +648,8 @@
       "control": "Distinguir documento, lectura y borrador. Verificar origen, alcance, errores y acceso al archivo al volver.",
       "limite": "formrecords.read. Para crear borrador, sumar forms.manage y Asistente",
       "revisiones": {
-        "V4D-Documentos": "e60e8c86f8eeb01f80100f8d6ff2ec6a85b27bac80b0826bce8df88aa3476861",
-        "M-V4D-Documentos": "44f3b44b2be23c6064712d139eaf749e714e0d2c926e5852c8d4e240a2da657f"
+        "V4D-Documentos": "e7af0c936bb2cb4da33799fe83eb834e1a5ea4f3269a7c3111454ea2c3d32e44",
+        "M-V4D-Documentos": "6f4e82f5b8b25dd37dec78e2aad9c4cfda400fab7e8769e20755fdd182a962ba"
       }
     },
     "V4D-Hilo": {
@@ -658,8 +658,8 @@
       "control": "Contrastar texto, archivos, líneas, corrección y anulación. No confundir fecha de envío con fecha de respuesta.",
       "limite": "whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
       "revisiones": {
-        "V4D-Hilo": "f998fd9b944b07560c0ddd7624f3706d0b03e3e612f14162cc010ab7f4b01ac4",
-        "M-V4D-Hilo": "d42f9e50c9bc1c2129dc721250448330f217bead2360cb2b08b9bcb843eca4b7"
+        "V4D-Hilo": "8287827a8669b99e758fb772fae83226642923729431550d075458e4a01e481d",
+        "M-V4D-Hilo": "f864f09ffec454ec965d0d94ec480cbd0b1ebaabec59c3e2b36985e207d17916"
       }
     },
     "V4D-Fotos": {
@@ -668,8 +668,8 @@
       "control": "Decisión 324. Mantener fecha de respuesta entre fotos, zona y ausencia de datos. Comprobar también Mis respuestas y tarjeta del chat.",
       "limite": "Permiso del origen, autoría cuando corresponda y acceso al archivo",
       "revisiones": {
-        "V4D-Fotos": "07fbab5a9bd35c51e96289dd6209a4a7c50a2a6eea5e5a23ac14e3c7e2bf5940",
-        "M-V4D-Fotos": "10646fbe47c09e595aa32157eaee126fb271531c79b4e8693d00707ee109b448"
+        "V4D-Fotos": "bdbd17ac22fc6a25807e498e2850b6a0ee02b5f26a0a4847a163fb324bf98ea7",
+        "M-V4D-Fotos": "85cae89a6fdc323a06191153db88241b4b5c8ef33eb468995e4df40d48d27236"
       }
     },
     "V4D-Adjuntos": {
@@ -678,8 +678,8 @@
       "control": "Revocar acceso y volver al hilo. El archivo no se habilita por haber recibido una notificación.",
       "limite": "whatsapp.internal para el hilo. Revalidar el recurso de Formularios",
       "revisiones": {
-        "V4D-Adjuntos": "4531ba3213e0eedd942ba4a63e654cbc35bc4f299221aeefcc10d3d0bd481d8e",
-        "M-V4D-Adjuntos": "245be92e287184c812ce7409645d180711ad24c2d942f5e113391114a4c06521"
+        "V4D-Adjuntos": "cb3d283b25a0d986b85607563e1a2b773c13527c8898c2f1c4a9a3764c02de38",
+        "M-V4D-Adjuntos": "84209cd8b1bfc790853c3554be7903a7b877ae21a48d4464f1c387bd892f5a4a"
       }
     },
     "V4D-Avisos": {
@@ -688,8 +688,8 @@
       "control": "Distinguir origen de la novedad y destinatario. Al perder el permiso, interrumpir apertura y conservar el hilo autorizado.",
       "limite": "whatsapp.internal o whatsapp.customers según bandeja. Verificar participación y operación",
       "revisiones": {
-        "V4D-Avisos": "17e2af3fb1ac97ba013baa83a8b6898ea372aff35e116353cfd5be165c7d710e",
-        "M-V4D-Avisos": "763a15b2228c7d3bed131bc3ed4bcd5fa94482b77aed212a765889fc4353d6ff"
+        "V4D-Avisos": "33ca89b3b76ba7253116512256947e531c40ab42bb16b796e8aec29f8b3a90c1",
+        "M-V4D-Avisos": "ab2b4ad0079f63bc7ffa8a905ded0ca9fee9665a6a1baa1e8d33ea81b88ba56e"
       }
     },
     "V4D-Campana": {
@@ -698,8 +698,8 @@
       "control": "Contrastar publicación, aprobación, sugerencia y documento. Reusar V2G y V3B. Abrir con la cuenta correcta y reconocer solo lo visto.",
       "limite": "Destinatario vigente. Revalidar el permiso del origen en cada apertura",
       "revisiones": {
-        "V4D-Campana": "ed31bc74efa36792b1055a37f7f006c3b2338019913296d71fc0ec9316b684f2",
-        "M-V4D-Campana": "4153c2082dac31c419412949c5d2b929225bfd81463d3774c8ec6c01effdbda0"
+        "V4D-Campana": "3fb79c765b03bd16b88206dc608dc43fad0415939b7c081a1a4bac97525fa2b7",
+        "M-V4D-Campana": "fc4983911e40d16a2a6d69649a448160b656993d1ba703edf98fcaf34ec4cd19"
       }
     },
     "V4D-Plantilla": {
@@ -708,8 +708,8 @@
       "control": "Ver el encabezado con y sin PDF y controlar uso de la plantilla por idioma. Un documento no habilita el canal.",
       "limite": "whatsapp.manage",
       "revisiones": {
-        "V4D-Plantilla": "8ecca907da6d3f2015766a29e6d81ad7069e63bdbae4108169a0ec1aa9f21b3a",
-        "M-V4D-Plantilla": "4bfa250f23e49d2a08f6892c78ca4e15c831a7628a0e743c7b95022e03f90e6f"
+        "V4D-Plantilla": "059fc300357ac8d89ddff689db9edcec4949671ef72fed2f4a2eff861b22b4f2",
+        "M-V4D-Plantilla": "c9b3eab02e329f70378115a8e769b024920c01c557427000fcbe94a259767baf"
       }
     }
   }

@@ -1,5 +1,7 @@
 # Accesibilidad
 
+**Lista compacta.** El [estado habitual](paginado-y-listados.md#lista-compacta) se anuncia con el nombre y queda escrito en la ficha. Explicá el punto en la leyenda o resumen. Usá texto para toda excepción. Nombre y ⋮ tienen focos independientes y etiqueta inequívoca. Probá Tab, activación por teclado, salida con Escape y retorno al invocador. Para acciones de menú respetá la navegación del componente. Una hoja modal contiene el foco y bloquea el fondo. Cerrá el menú al abrir la ficha. Si desaparece la fila, elegí el siguiente destino válido dentro del mismo acceso. No dependas de color, hover, arrastre ni un gesto oculto.
+
 **Regla:** toda pantalla cumple WCAG 2.2 AA. En cada archivo de pruebas de una pantalla se ejecuta **axe** sobre la pantalla cargada y se exige que pase. Verificá también teclado, foco y contraste real en el navegador.
 
 ## Cómo se hace
@@ -34,6 +36,8 @@
 - `src/areas/business/users/pages/UsersPage.test.tsx` (E6): axe en la lista y en el diálogo para invitar.
 
 ## Lo verifica
+
+- Para diseño compacto, [recorridos de Usuarios y matriz LC01–LC09](../design/estudio/V1E-Sistema/pruebas.md#listas-compactas). Compará ambos tamaños y las cuatro marcas. El montaje del ejemplo no acredita la adopción en la aplicación.
 - `harness.test.ts` (E0) exige axe en las pruebas de pantalla de cualquier carpeta. Reconoce nombres con inicial mayúscula terminados en `Page` antes de `.test.tsx` o `.spec.tsx`. Incluye `FormSettingsPage.test.tsx` (E18) y excluye la prueba del hook `useEditPage`.
 - El arnés del cambio detecta si se crea una prueba de pantalla sin axe o se quita su comprobación. Cada prueba de pantalla ejecuta axe en Vitest.
 

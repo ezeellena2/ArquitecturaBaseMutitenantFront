@@ -1,0 +1,92 @@
+{
+  "id": "usuarios-compacta-telefono",
+  "titulo": "Usuarios · Lista compacta · Celular",
+  "orden": 1302,
+  "resumen": "Referencia de presentación V7B. Siete comprobaciones de lectura y menú sin operar sobre cuentas.",
+  "pasos": [
+    {
+      "tablero": "M-Usuarios-Compacta",
+      "tweaks": {
+        "estado": "Gestión completa"
+      },
+      "actor": "María Ponce · Grupo Delta",
+      "titulo": "Lista",
+      "texto": "Tocá el nombre de Tomás Acosta.",
+      "resultado": "Ves la ficha y su estado completo. Cerrá para volver a la misma fila.",
+      "avanzar": "Tocá el nombre de Tomás Acosta.",
+      "ruta": "Organización / Usuarios"
+    },
+    {
+      "tablero": "M-Usuarios-Compacta",
+      "tweaks": {
+        "estado": "Gestión completa"
+      },
+      "actor": "María Ponce · Grupo Delta",
+      "titulo": "Miembro activo",
+      "texto": "Abrí ⋮ en Tomás. Probá Ver detalle.",
+      "resultado": "Seis opciones. La ficha reemplaza al menú. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Tomás. Probá Ver detalle.",
+      "ruta": "Organización / Usuarios"
+    },
+    {
+      "tablero": "M-Usuarios-Compacta",
+      "tweaks": {
+        "estado": "Gestión completa"
+      },
+      "actor": "María Ponce · Grupo Delta",
+      "titulo": "Baja",
+      "texto": "Abrí ⋮ en Bruno Alonso.",
+      "resultado": "Reactivar reemplaza a Dar de baja.",
+      "avanzar": "Abrí ⋮ en Bruno Alonso.",
+      "ruta": "Organización / Usuarios"
+    },
+    {
+      "tablero": "M-Usuarios-Compacta",
+      "tweaks": {
+        "estado": "Gestión completa"
+      },
+      "actor": "María Ponce · Grupo Delta",
+      "titulo": "Invitación",
+      "texto": "Compará los menús de Sofía Rojas y Nicolás Díaz.",
+      "resultado": "Entrega y vigencia se consultan por separado. La invitación admite reenvío y revocación.",
+      "avanzar": "Compará los menús de Sofía Rojas y Nicolás Díaz.",
+      "ruta": "Organización / Usuarios"
+    },
+    {
+      "tablero": "M-Usuarios-Compacta",
+      "tweaks": {
+        "estado": "Gestión completa"
+      },
+      "actor": "María Ponce · Grupo Delta",
+      "titulo": "Por borrar",
+      "texto": "Abrí ⋮ en Diego Ríos.",
+      "resultado": "Solo detalle y quita de la organización.",
+      "avanzar": "Abrí ⋮ en Diego Ríos.",
+      "ruta": "Organización / Usuarios"
+    },
+    {
+      "tablero": "M-Usuarios-Compacta",
+      "tweaks": {
+        "estado": "Solo invitar"
+      },
+      "actor": "María Ponce · Grupo Delta",
+      "titulo": "Invitar",
+      "texto": "Compará a Tomás con Sofía.",
+      "resultado": "Solo hay menú en invitaciones. Conserva detalle, reenvío y revocación.",
+      "avanzar": "Compará a Tomás con Sofía.",
+      "ruta": "Organización / Usuarios"
+    },
+    {
+      "tablero": "M-Usuarios-Compacta",
+      "tweaks": {
+        "estado": "Solo consulta"
+      },
+      "actor": "María Ponce · Grupo Delta",
+      "titulo": "Consultar",
+      "texto": "Abrí un nombre sin permisos de gestión.",
+      "resultado": "El detalle sigue disponible. Desaparecen el menú y el alta.",
+      "avanzar": "Abrí un nombre sin permisos de gestión.",
+      "ruta": "Organización / Usuarios"
+    }
+  ]
+}

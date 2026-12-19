@@ -1,5 +1,7 @@
 # V7A · Contratos de presentación y reglas de adopción
 
+**Decisión 325 · 18/12/2026.** Para lista, menú y consulta breve de Usuarios prevalece [Usuarios · Lista compacta](../Usuarios-Compacta/README.md), en las cuatro marcas. V2A-Usuarios y V6A-A02 conservan situaciones complementarias. V2A-Usuario y V6A-A03 conservan la edición. [Aplicación por familia](../revision-compacta.md).
+
 [Índice](README.md) · [Mapa de componentes](componentes.md) · [Tareas](tareas.md) · [Casos de prueba](pruebas.md)
 
 **Alcance documental.** Se propone cómo trasladar los diseños aprobados al front. Los nombres P identifican comportamientos y responsabilidades en este documento. No son componentes nuevos ni propiedades implementadas. Siguen vigentes [Tema](../../../architecture/tema.md), [Pantallas](../../../rules/pantallas-y-ui.md), [Adaptación](../../../rules/responsive.md), [Listados](../../../rules/paginado-y-listados.md), [Formatos](../../../rules/formatos.md) y [Accesibilidad](../../../rules/accesibilidad.md). Una modificación normativa se entrega con su detector y prueba en el mismo cambio futuro. La referencia visual es la pareja aprobada para ese acceso y estado.
