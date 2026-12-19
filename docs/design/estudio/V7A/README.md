@@ -176,4 +176,61 @@ Los códigos D01–D72 siguen el [orden del inventario](tareas.md). Los 393 esta
 - D57–D64 son diseño previsto. La agenda queda condicionada a su contrato. Aceptar la solicitud no confirma que haya terminado. En D63, P1, M y D muestran la ejecución sin confirmar. Consultar el estado antes de repetir. Conservar el nombre completo a 768 px.
 - D65–D68 cubren la campana existente. No habilitan N0–N12. D70 y D71 distinguen configuración del servicio de las preferencias de Organización.
 
-La siguiente revisión visual es V7E con 38 parejas. La implementación y las verificaciones funcionales siguen pendientes.
+La [decisión de V7E](#cierre-visual-de-v7e) cubre 38 parejas. La implementación y las verificaciones funcionales siguen pendientes.
+
+## Cierre visual de V7E
+
+**Decisión 332 · 19/12/2026.** Aprobadas 38 parejas de identidad, cuenta y portal público en Genérico para escritorio y celular. El prefijo `M-` identifica la fuente móvil. Se conservan los lienzos de Nexobyte, Tower Travel y Del Sud y queda pendiente contrastar su composición en el producto.
+
+Los códigos E01–E38 siguen el [inventario](tareas.md). Los 469 estados de origen, cuatro listas compactas, cuatro consultas, un menú y una variante de acciones suman 479 situaciones por dispositivo. En E25, E32, E33 y E35 la segunda fuente define la vista principal. La primera conserva los estados complementarios. En E32, M y D corresponden a la misma organización y P1 oculta las operaciones de fila.
+
+| Caso | Contexto | Fuentes | Casos por tamaño |
+| --- | --- | --- | ---: |
+| E01 · Ingreso personal | Ingreso | [V5A-A01](../V5A-Ingreso/V5A-A01.dc.html) · [M](../V5A-Ingreso/M-V5A-A01.dc.html) | 14 |
+| E02 · Ingreso de empresa | Ingreso | [V5A-A02](../V5A-Ingreso/V5A-A02.dc.html) · [M](../V5A-Ingreso/M-V5A-A02.dc.html) | 10 |
+| E03 · Confirmar el ingreso | Ingreso | [V5A-A03](../V5A-Ingreso/V5A-A03.dc.html) · [M](../V5A-Ingreso/M-V5A-A03.dc.html) | 13 |
+| E04 · Volver de Google | Ingreso | [V5A-A04](../V5A-Ingreso/V5A-A04.dc.html) · [M](../V5A-Ingreso/M-V5A-A04.dc.html) | 5 |
+| E05 · Acceso restringido | Ingreso | [V5A-A05](../V5A-Ingreso/V5A-A05.dc.html) · [M](../V5A-Ingreso/M-V5A-A05.dc.html) | 10 |
+| E06 · Segundo factor | Ingreso | [V5A-A06](../V5A-Ingreso/V5A-A06.dc.html) · [M](../V5A-Ingreso/M-V5A-A06.dc.html) | 8 |
+| E07 · Vincular autenticador | Ingreso | [V5A-A07](../V5A-Ingreso/V5A-A07.dc.html) · [M](../V5A-Ingreso/M-V5A-A07.dc.html) | 5 |
+| E08 · Guardar códigos | Ingreso | [V5A-A08](../V5A-Ingreso/V5A-A08.dc.html) · [M](../V5A-Ingreso/M-V5A-A08.dc.html) | 6 |
+| E09 · Transiciones de sesión | Ingreso | [V5A-A09](../V5A-Ingreso/V5A-A09.dc.html) · [M](../V5A-Ingreso/M-V5A-A09.dc.html) | 6 |
+| E10 · Crear cuenta personal | Ingreso | [V5A-A10](../V5A-Ingreso/V5A-A10.dc.html) · [M](../V5A-Ingreso/M-V5A-A10.dc.html) | 12 |
+| E11 · Verificar la cuenta | Ingreso | [V5A-A11](../V5A-Ingreso/V5A-A11.dc.html) · [M](../V5A-Ingreso/M-V5A-A11.dc.html) | 11 |
+| E12 · Registrar empresa | Ingreso | [V5A-A12](../V5A-Ingreso/V5A-A12.dc.html) · [M](../V5A-Ingreso/M-V5A-A12.dc.html) | 10 |
+| E13 · Verificar el contacto | Ingreso | [V5A-A13](../V5A-Ingreso/V5A-A13.dc.html) · [M](../V5A-Ingreso/M-V5A-A13.dc.html) | 11 |
+| E14 · Organización y empresa | Ingreso | [V5A-A14](../V5A-Ingreso/V5A-A14.dc.html) · [M](../V5A-Ingreso/M-V5A-A14.dc.html) | 11 |
+| E15 · Resultado del alta | Ingreso | [V5A-A15](../V5A-Ingreso/V5A-A15.dc.html) · [M](../V5A-Ingreso/M-V5A-A15.dc.html) | 6 |
+| E16 · Contacto anterior | Ingreso | [V5A-A16](../V5A-Ingreso/V5A-A16.dc.html) · [M](../V5A-Ingreso/M-V5A-A16.dc.html) | 9 |
+| E17 · Contacto nuevo | Ingreso | [V5A-A17](../V5A-Ingreso/V5A-A17.dc.html) · [M](../V5A-Ingreso/M-V5A-A17.dc.html) | 11 |
+| E18 · Verificar el nuevo contacto | Ingreso | [V5A-A18](../V5A-Ingreso/V5A-A18.dc.html) · [M](../V5A-Ingreso/M-V5A-A18.dc.html) | 12 |
+| E19 · Pedido recibido | Ingreso | [V5A-A19](../V5A-Ingreso/V5A-A19.dc.html) · [M](../V5A-Ingreso/M-V5A-A19.dc.html) | 2 |
+| E20 · Invitación a una organización | Accesos | [V5B-B01](../V5B-Accesos/V5B-B01.dc.html) · [M](../V5B-Accesos/M-V5B-B01.dc.html) | 20 |
+| E21 · Actualización de términos | Accesos | [V5B-B02](../V5B-Accesos/V5B-B02.dc.html) · [M](../V5B-Accesos/M-V5B-B02.dc.html) | 10 |
+| E22 · Enlace de empresa | Accesos | [V5B-B03](../V5B-Accesos/V5B-B03.dc.html) · [M](../V5B-Accesos/M-V5B-B03.dc.html) | 14 |
+| E23 · Enlace personal | Accesos | [V5B-B04](../V5B-Accesos/V5B-B04.dc.html) · [M](../V5B-Accesos/M-V5B-B04.dc.html) | 6 |
+| E24 · Organización no disponible | Accesos | [V5B-B05](../V5B-Accesos/V5B-B05.dc.html) · [M](../V5B-Accesos/M-V5B-B05.dc.html) | 10 |
+| E25 · Inicio personal | Personal | [V5C-C01](../V5C-Personal/V5C-C01.dc.html) · [M](../V5C-Personal/M-V5C-C01.dc.html) · [LC4-V5C-C01](../Formularios-Compactos/LC4-V5C-C01.dc.html) · [M](../Formularios-Compactos/M-LC4-V5C-C01.dc.html) | 11 |
+| E26 · Mi cuenta | Personal | [V5C-C02](../V5C-Personal/V5C-C02.dc.html) · [M](../V5C-Personal/M-V5C-C02.dc.html) | 38 |
+| E27 · Agregar un método | Personal | [V5C-C03](../V5C-Personal/V5C-C03.dc.html) · [M](../V5C-Personal/M-V5C-C03.dc.html) | 14 |
+| E28 · Verificar un método | Personal | [V5C-C04](../V5C-Personal/V5C-C04.dc.html) · [M](../V5C-Personal/M-V5C-C04.dc.html) | 18 |
+| E29 · Administrar métodos | Personal | [V5C-C05](../V5C-Personal/V5C-C05.dc.html) · [M](../V5C-Personal/M-V5C-C05.dc.html) | 21 |
+| E30 · Borrar mi cuenta | Personal | [V5C-C06](../V5C-Personal/V5C-C06.dc.html) · [M](../V5C-Personal/M-V5C-C06.dc.html) | 11 |
+| E31 · Asistente personal | Personal | [V5C-C07](../V5C-Personal/V5C-C07.dc.html) · [M](../V5C-Personal/M-V5C-C07.dc.html) | 36 |
+| E32 · Más y perfiles | Personal | [V5C-C08](../V5C-Personal/V5C-C08.dc.html) · [M](../V5C-Personal/M-V5C-C08.dc.html) · [LC4-V5C-C08](../Formularios-Compactos/LC4-V5C-C08.dc.html) · [M](../Formularios-Compactos/M-LC4-V5C-C08.dc.html) | 14 |
+| E33 · Avisos personales | Personal | [V5C-C09](../V5C-Personal/V5C-C09.dc.html) · [M](../V5C-Personal/M-V5C-C09.dc.html) · [LC3-V5C-C09](../Comunicacion-Compacta/LC3-V5C-C09.dc.html) · [M](../Comunicacion-Compacta/M-LC3-V5C-C09.dc.html) | 13 |
+| E34 · Portada | Público | [V5D-D01](../V5D-Publico/V5D-D01.dc.html) · [M](../V5D-Publico/M-V5D-D01.dc.html) | 12 |
+| E35 · Directorio de empresas | Público | [V5D-D02](../V5D-Publico/V5D-D02.dc.html) · [M](../V5D-Publico/M-V5D-D02.dc.html) · [LC4-V5D-D02](../Formularios-Compactos/LC4-V5D-D02.dc.html) · [M](../Formularios-Compactos/M-LC4-V5D-D02.dc.html) | 20 |
+| E36 · Página de la organización | Público | [V5D-D03](../V5D-Publico/V5D-D03.dc.html) · [M](../V5D-Publico/M-V5D-D03.dc.html) | 20 |
+| E37 · Documentos públicos | Público | [V5D-D04](../V5D-Publico/V5D-D04.dc.html) · [M](../V5D-Publico/M-V5D-D04.dc.html) | 14 |
+| E38 · Idioma y zona personal | Personal | [V6A-A16](../V6A-Base/V6A-A16.dc.html) · [M](../V6A-Base/M-V6A-A16.dc.html) | 5 |
+
+**Al adoptar en el producto**
+
+- E01–E21. Usar el paisaje de Genérico para el ingreso en escritorio. Reservar el ancho móvil al formulario. Mantener independientes el canal, el acceso, el segundo factor cuando corresponda y la aceptación de términos. Recuperar una cuenta pide verificar el contacto nuevo y esperar la decisión de Plataforma.
+- E22–E24 y E32. Comprobar perfil de origen, destino habilitado y regreso. Una organización suspendida no ofrece el cambio. La navegación sigue el acceso activo.
+- E25–E31 y E33. Distinguir método propio, administrado y chat vinculado. Leer el aviso de respaldo no resuelve el pendiente. La exportación de E26.25 a E26.36 corresponde a V5C 34–45 y conserva el rótulo de diseño previsto, sin ruta vigente.
+- E34–E37. La portada mantiene ambas acciones visibles en el primer encuadre móvil. El directorio conserva la búsqueda. Mostrar solo datos publicados en el subdominio y conservar el origen al consultar Privacidad. La lectura no registra aceptación.
+- E38. La preferencia de idioma y zona del titular es independiente de la configuración de Organización.
+
+V7F continúa en revisión visual con 146 parejas. La implementación y las verificaciones de producto quedan pendientes.
