@@ -51,6 +51,7 @@ Las pestañas copian la distribución móvil del tablero: `PageTabs.phoneColumns
 - `src/areas/business/roles/pages/RolesPage.tsx` y `roles/columns.tsx` (`rolePhoneRow`) (E4) · `src/areas/business/roles/pages/RoleEditorPage.tsx` (E4: los datos sueltos y los botones fijos abajo de M-Rol) · `src/shared/ui/Page.tsx` · los tableros M-* del [lienzo vigente](../design/lienzo/README.md).
 
 ## Lo verifica
+- `scripts/estudio-diseno/sistema-visual.test.mjs` comprueba los rangos MN, la correspondencia de U01 a U29 y las parejas de referencia. Revisá manualmente [MN01 a MN08](../design/estudio/V1E-Sistema/pruebas.md#marco-de-navegación) en los cuatro anchos. En la aplicación falta verificar foco, redistribución sin pérdida de trabajo y permisos efectivos.
 - Para diseño compacto, [recorridos de Usuarios y matriz LC01–LC09](../design/estudio/V1E-Sistema/pruebas.md#listas-compactas). Compará ambos tamaños y las cuatro marcas. El montaje del ejemplo no acredita la adopción en la aplicación.
 - V7B se comprueba con `UsersPage.test.tsx`, `UserDetailPage.test.tsx`, `app.test.tsx`, `theme-tokens.test.ts` y [la prueba visual](../../scripts/estudio-diseno/prueba-usuarios.mjs). Revisá en dispositivo el teclado, el área segura y el lector.
 - `scripts/estudio-diseno/sistema-visual.test.mjs` (V1E, después de E25) detecta un paso V1E en el dispositivo incorrecto. El ajuste con teclado, texto largo y área segura se comprueba en la pantalla.
