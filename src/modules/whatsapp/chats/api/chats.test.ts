@@ -69,6 +69,16 @@ describe("Contrato HTTP de formularios en conversaciones de WhatsApp (E14 · F1)
     expect(body).toEqual({ definitionId: "f-1", versionId: "v-1", text: null });
     expect(result).toEqual({ sessionId: "s-1", messageId: "m-1" });
   });
+
+  it("mantiene sin confirmar un envío con recibo vacío, incompleto o cortado", async () => {
+    for (const body of [null, '{"sessionId":"s-1"}', '{"messageId":"m-1"}', '{"sessionId":']) {
+      server.use(http.post("/api/organization/whatsapp/customers/conversations/conv-1/forms",
+        () => new HttpResponse(body, { status: 202 }), { once: true }));
+      await expect(sendForm({ kind: "organization", inbox: "customers" }, "conv-1",
+        { definitionId: "f-1", versionId: "v-1", text: null }, "idem-send-form-1"))
+        .rejects.toMatchObject({ isNetworkError: true });
+    }
+  });
 });
 
 describe("Adjuntos de la conversación (E18 · F1)", () => {

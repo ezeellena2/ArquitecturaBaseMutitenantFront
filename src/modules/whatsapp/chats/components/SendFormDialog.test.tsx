@@ -451,7 +451,7 @@ describe("Enviar formulario y lastForm en Chats (E14 · F8)", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it("ante corte de red relee el chat: si no llegó conserva la misma Idempotency-Key al reintentar, y si ya llegó muestra el envío; O54 pide confirmar solo con mensaje editado o intento sin resolver", async () => {
+  it("O54 pide confirmar al salir con un intento pendiente y permite recuperar el recibo por teclado", async () => {
     const keys: string[] = [];
     let attempt = 0;
     const state = setupOrgChat(chatRow());
@@ -460,8 +460,9 @@ describe("Enviar formulario y lastForm en Chats (E14 · F8)", () => {
       http.post(`${org}/internal/conversations/c-tomas/forms`, ({ request }) => {
         attempt++;
         keys.push(request.headers.get("Idempotency-Key") ?? "");
-        if (attempt <= 2) return HttpResponse.error();
-        return HttpResponse.json({ sessionId: "s-ok", messageId: "m-ok" }, { status: 202 });
+        if (attempt === 1) return HttpResponse.error();
+        return HttpResponse.json({ sessionId: "s-arrived", messageId: "m-form-arrived" },
+          { status: 202, headers: { "Idempotent-Replayed": "true" } });
       }),
     );
 
@@ -482,8 +483,8 @@ describe("Enviar formulario y lastForm en Chats (E14 · F8)", () => {
     await user.click(await screen.findByRole("option", { name: "Visita a cliente" }));
     await user.click(within(reopened).getByRole("button", { name: "Enviar formulario" }));
 
-    await waitFor(() => expect(keys).toHaveLength(1));
-    expect(reopened).toBeVisible();
+    expect(await within(reopened).findByText("No pudimos conectarnos. Revisá tu conexión.")).toBeVisible();
+    expect(keys).toHaveLength(1);
 
     // O54: con intento sin resolver, tocar Cancelar pide confirmación sin diálogo sobre diálogo.
     await user.click(within(reopened).getByRole("button", { name: "Cancelar" }));
@@ -492,7 +493,7 @@ describe("Enviar formulario y lastForm en Chats (E14 · F8)", () => {
     await user.click(within(confirm).getByRole("button", { name: /Seguir|Volver/i }));
     const activeDialog = await screen.findByRole("dialog", { name: "Enviar un formulario a Tomás Acosta" });
 
-    // Reintento #2 con la MISMA Idempotency-Key: esta vez la sesión ya aparece al releer el chat tras el corte.
+    // El servidor ya tiene el envío y devuelve su recibo al repetir el pedido.
     state.setMessages([
       chatMessage(),
       chatMessage({
@@ -507,45 +508,93 @@ describe("Enviar formulario y lastForm en Chats (E14 · F8)", () => {
       }),
     ]);
 
-    await user.click(within(activeDialog).getByRole("button", { name: "Enviar formulario" }));
-    await waitFor(() => expect(keys).toHaveLength(2));
-    expect(keys[1]).toBe(keys[0]);
-    expect(keys[0]).not.toBe("");
-
+    const retry = within(activeDialog).getByRole("button", { name: "Enviar formulario" });
+    retry.focus();
+    await user.keyboard("{Enter}");
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(keys[0]).toBeTruthy();
+    expect(keys).toEqual([keys[0], keys[0]]);
     expect(await screen.findByRole("group", { name: "Formulario: Visita a cliente" })).toBeVisible();
   });
 
-  it("conserva el intento al releer un pedido de ubicación sin correlación y otro formulario del chat", async () => {
-    const keys: (string | null)[] = [];
-    const state = setupOrgChat(chatRow());
-    server.use(http.post(`${org}/internal/conversations/c-tomas/forms`, ({ request }) => {
-      keys.push(request.headers.get("Idempotency-Key"));
-      if (keys.length === 1) {
-        state.setMessages([
-          chatMessage({ id: "location-request", direction: "Outbound", kind: "LocationRequest", text: null,
-            locationRequest: { formName: "Visita a cliente", state: "Waiting" } }),
-          chatMessage({ id: "other-form", direction: "Outbound", kind: "Form", text: "Completá el formulario «Visita a cliente».",
-            form: { sessionId: "other-session", formName: "Visita a cliente", versionNumber: 3, state: "Waiting", canReadValues: true } }),
-        ]);
+  it("una tarjeta ajena no confirma el envío común ni el que pide ubicación, aunque después se vean ambos mensajes", async () => {
+    for (const withLocation of [false, true]) {
+      const calls: { key: string | null; body: unknown }[] = [];
+      const state = setupOrgChat(chatRow());
+      const other = chatMessage({ id: "other-form", direction: "Outbound", kind: "Form", author: "María López",
+        text: "Completá el formulario «Visita a cliente».", status: "Sent",
+        form: { sessionId: "other-session", formName: "Visita a cliente", versionNumber: 3, state: "Waiting", canReadValues: true } });
+      const location = chatMessage({ id: "location-request", direction: "Outbound", kind: "LocationRequest", text: null,
+        locationRequest: { formName: "Visita a cliente", state: "Waiting" } });
+      server.use(http.post(`${org}/internal/conversations/c-tomas/forms`, async ({ request }) => {
+        calls.push({ key: request.headers.get("Idempotency-Key"), body: await request.json() });
+        if (calls.length === 1 || (withLocation && calls.length === 2)) {
+          state.setMessages(calls.length === 1 ? [other] : [other, location]);
+          return HttpResponse.error();
+        }
+        const receipt = withLocation ? { sessionId: "s-location", messageId: location.id } : { sessionId: "s-own", messageId: "m-own" };
+        return HttpResponse.json(receipt, { status: 202, headers: { "Idempotent-Replayed": "true" } });
+      }));
+
+      const { user, unmount } = mountWhatsApp(ownerWithForms, "/org/whatsapp/chats?inbox=internal");
+      await user.click(await screen.findByRole("button", { name: "Enviar formulario" }));
+      const dialog = await screen.findByRole("dialog", { name: "Enviar un formulario a Tomás Acosta" });
+      await openPicker(user, "Formulario", dialog);
+      await user.click(await screen.findByRole("option", { name: "Visita a cliente" }));
+      const submit = () => within(dialog).getByRole("button", { name: "Enviar formulario" });
+      for (const count of withLocation ? [1, 2] : [1]) {
+        await user.click(submit());
+        await waitFor(() => expect(screen.queryByText("No pudimos conectarnos. Revisá tu conexión.")).not.toBeNull());
+        expect(dialog).toBeVisible();
+        expect(calls).toHaveLength(count);
+      }
+      await user.click(submit());
+      await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+      expect(calls[0].key).toBeTruthy();
+      expect(calls[0].body).toEqual({ definitionId: "f-visita", versionId: "v-visita-3", text: null });
+      expect(calls).toEqual(withLocation ? [calls[0], calls[0], calls[0]] : [calls[0], calls[0]]);
+      unmount();
+    }
+  });
+
+  it("en teléfono conserva el pedido si también falla la relectura y usa otra clave al cambiar el mensaje", async () => {
+    asPhone();
+    setupOrgChat(chatRow());
+    const calls: { key: string | null; body: unknown }[] = [];
+    const readAfterCut = vi.fn(() => HttpResponse.error());
+    server.use(http.post(`${org}/internal/conversations/c-tomas/forms`, async ({ request }) => {
+      calls.push({ key: request.headers.get("Idempotency-Key"), body: await request.json() });
+      if (calls.length === 1) {
+        server.use(http.get(`${org}/internal/conversations/c-tomas`, readAfterCut, { once: true }));
         return HttpResponse.error();
       }
-      return HttpResponse.json({ sessionId: "s-location", messageId: "location-request" }, { status: 202 });
+      if (calls.length === 2) return HttpResponse.error();
+      return HttpResponse.json({ sessionId: "s-new", messageId: "m-new" }, { status: 202 });
     }));
-
-    const { user } = mountWhatsApp(ownerWithForms, "/org/whatsapp/chats?inbox=internal");
-    await user.click(await screen.findByRole("button", { name: "Enviar formulario" }));
-    const dialog = await screen.findByRole("dialog", { name: "Enviar un formulario a Tomás Acosta" });
+    const { user } = mountWhatsApp(ownerWithForms, "/org/whatsapp/chats/c-tomas?inbox=internal");
+    await user.click(await screen.findByRole("button", { name: "Acciones de Tomás Acosta" }));
+    await user.click(await screen.findByRole("menuitem", { name: "Enviar formulario" }));
+    const dialog = await screen.findByRole("dialog");
     await openPicker(user, "Formulario", dialog);
     await user.click(await screen.findByRole("option", { name: "Visita a cliente" }));
     const submit = () => within(dialog).getByRole("button", { name: "Enviar formulario" });
-    await user.click(submit());
-    expect(await within(dialog).findByText("No pudimos conectarnos. Revisá tu conexión.")).toBeVisible();
+    for (const count of [1, 2]) {
+      await user.click(submit());
+      expect(await within(dialog).findByText("No pudimos conectarnos. Revisá tu conexión.")).toBeVisible();
+      expect(readAfterCut).toHaveBeenCalledOnce();
+      expect(calls).toHaveLength(count);
+    }
+    expect(calls[0].key).toBeTruthy();
+    expect(calls[1]).toEqual(calls[0]);
+    const message = within(dialog).getByRole("textbox", { name: /Mensaje que lo acompaña/ });
+    await user.clear(message);
+    await user.paste("Nuevo pedido");
     await user.click(submit());
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
-    expect(keys).toHaveLength(2);
-    expect(keys[0]).toBeTruthy();
-    expect(keys[1]).toBe(keys[0]);
+    expect(calls).toHaveLength(3);
+    expect(calls[2].body).toMatchObject({ text: "Nuevo pedido" });
+    expect(calls[2].key).toBeTruthy();
+    expect(calls[2].key).not.toBe(calls[0].key);
   });
 
   it("dice en el diálogo un 5xx, un 429 y un corte de red al enviar, y deja volver a enviar", async () => {

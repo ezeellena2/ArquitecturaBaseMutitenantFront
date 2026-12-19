@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { CircleAlert, Clock } from "lucide-react";
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useController, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
@@ -29,7 +29,6 @@ import { Picker } from "@/shared/ui/Picker";
 import { Textarea } from "@/shared/ui/textarea";
 import type {
   SendWhatsAppFormRequest,
-  WhatsAppChatMessageResponse,
   WhatsAppConversationRowResponse,
   WhatsAppFormOfferProblemResponse,
   WhatsAppSendableFormResponse,
@@ -37,7 +36,6 @@ import type {
 import { countOf } from "../../lib/values";
 import {
   chatsScopeQueryRoot,
-  fetchConversation,
   sendForm,
   sendableFormOptions,
   type OrganizationChatsScope,
@@ -200,7 +198,7 @@ export function SendFormDialog({
   scope,
   row,
   name,
-  existingMessages,
+  onConnectionLost,
   initialCulture,
   returnFocusTo,
   onClose,
@@ -210,7 +208,7 @@ export function SendFormDialog({
   readonly scope: OrganizationChatsScope;
   readonly row: WhatsAppConversationRowResponse;
   readonly name: string;
-  readonly existingMessages: readonly WhatsAppChatMessageResponse[];
+  readonly onConnectionLost: () => void;
   readonly initialCulture?: string;
   readonly returnFocusTo?: HTMLElement | null;
   readonly onClose: () => void;
@@ -253,13 +251,10 @@ export function SendFormDialog({
 
   const [editedByOperator, setEditedByOperator] = useState(false);
   const [unresolvedAttempt, setUnresolvedAttempt] = useState(false);
-  const [recheckingAfterCut, setRecheckingAfterCut] = useState(false);
   const [windowClosedDuringOpen, setWindowClosedDuringOpen] = useState(false);
   const [unavailable, setUnavailable] = useState<{ definitionId: string; versionId: string; name: string } | null>(null);
   const [rejectedProblem, setRejectedProblem] = useState<WhatsAppFormOfferProblemResponse | null>(null);
   const [confirmingLeave, setConfirmingLeave] = useState(false);
-
-  const knownMessageIdsRef = useRef<ReadonlySet<string>>(new Set(existingMessages.map((m) => m.id)));
 
   const options = useResourceOptions(sendableFormOptions(scope, row.id));
   const selectedRow = options.items.find((item) => item.definitionId === definition.field.value)
@@ -287,31 +282,12 @@ export function SendFormDialog({
 
   const windowClosed = windowClosedDuringOpen || !row.windowOpenUntilUtc || isPast(row.windowOpenUntilUtc);
 
-  async function handleSendError(error: ApiError, request: SendWhatsAppFormRequest) {
+  function handleSendError(error: ApiError, request: SendWhatsAppFormRequest) {
     if (error.isNetworkError) {
-      setRecheckingAfterCut(true);
-      try {
-        const fresh = await fetchConversation(scope, row.id, { page: 1, pageSize: 20 });
-        void queryClient.invalidateQueries({ queryKey: chatsScopeQueryRoot(scope) });
-        const outgoing = fresh.messages.items.filter(
-          (item) => item.direction === "Outbound" && !knownMessageIdsRef.current.has(item.id),
-        );
-        // El pedido de ubicación no expone una identidad del intento. Si aparece, otra tarjeta de formulario no lo confirma.
-        const arrived = !outgoing.some((item) => item.kind === "LocationRequest")
-          && outgoing.some((item) => item.kind === "Form");
-        if (arrived) {
-          setUnresolvedAttempt(false);
-          onSent();
-          closeSucceeded();
-          return;
-        }
-      } catch {
-        // Si la relectura también falla por red, mantenemos el diálogo con la misma Idempotency-Key.
-      } finally {
-        setRecheckingAfterCut(false);
-      }
+      // El hilo puede mostrar envíos de otras personas. Solo el recibo del POST confirma este intento.
       setUnresolvedAttempt(true);
       fail(error);
+      onConnectionLost();
       return;
     }
 
@@ -346,11 +322,7 @@ export function SendFormDialog({
     fail(error);
   }
 
-  const action = useResourceAction<SendWhatsAppFormRequest>({
-    onError: (error, request) => {
-      void handleSendError(error, request);
-    },
-  });
+  const action = useResourceAction<SendWhatsAppFormRequest>({ onError: handleSendError });
 
   const send = useIdempotentMutation(
     action.guarded(
@@ -386,7 +358,7 @@ export function SendFormDialog({
     }
   }
 
-  const busy = send.isPending || recheckingAfterCut;
+  const busy = send.isPending;
   const firstOfferProblem = selected
     ? (selected.offerProblems[0] ?? rejectedProblem ?? undefined)
     : undefined;
@@ -407,8 +379,7 @@ export function SendFormDialog({
 
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     void form.handleSubmit((values) => {
-      if (!selected || submitDisabledReason !== undefined) return;
-      knownMessageIdsRef.current = new Set(existingMessages.map((m) => m.id));
+      if (busy || !selected || submitDisabledReason !== undefined) return;
       clear();
       send.mutate({
         definitionId: selected.definitionId,

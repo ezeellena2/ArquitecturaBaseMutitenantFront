@@ -317,7 +317,8 @@ export function ConversationView({ scope, id, links, back, phone }: {
     {notice ? <ConversationNotice notice={notice} name={name} number={row.channel.displayNumber} messages={messages} onClose={() => setNotice(null)} /> : null}
     {templateOpen ? <TemplateDialog scope={scope} row={row} name={name} onClose={() => setTemplateOpen(false)}
       onSent={() => { void refresh(); }} onConflict={(error) => rejected(error, "send")} /> : null}
-    {sendFormOpen && scope.kind === "organization" ? <SendFormDialog key={row.id} scope={scope} row={row} name={name} existingMessages={messages}
+    {sendFormOpen && scope.kind === "organization" ? <SendFormDialog key={scopeId} scope={scope} row={row} name={name}
+      onConnectionLost={() => { void threadQuery.refetchFirst(); }}
       initialCulture={formsData?.culture} returnFocusTo={sendFormOpen.trigger} onClose={() => setSendFormOpen(null)}
       onSent={() => { void refresh(); }} onConflict={(error) => rejected(error, "send")} /> : null}
     {attachment?.scopeId === scopeId ? <SendAttachmentDialog key={scopeId} scope={scope} conversationId={row.id} name={name} phone={phone}
