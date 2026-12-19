@@ -186,6 +186,7 @@ describe("tema aprobado", () => {
   it("V7B reserva la portada a la banda y conserva el foco sobre la marca", () => {
     expect(css).toMatch(/\[data-slot="page-cover"\]\s*\{\s*background: linear-gradient\(105deg, var\(--portada\), var\(--marca\)\)/);
     expect(css).toContain('[data-slot="page-cover"] :focus-visible');
+    expect(css).toMatch(/\[data-slot="page-cover"\] \[data-slot="info-tip"\]\s*\{\s*color: inherit/);
     expect(css).toMatch(/\[data-slot="page-cover"\]::before\s*\{[^}]*pointer-events: none/);
   });
 

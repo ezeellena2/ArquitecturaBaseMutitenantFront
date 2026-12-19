@@ -95,7 +95,7 @@ describe("TooltipContent", () => {
     render(<TooltipProvider><Tooltip open><TooltipTrigger>{"i"}</TooltipTrigger><TooltipContent>{"Ver usuarios\nInvitar usuarios"}</TooltipContent></Tooltip></TooltipProvider>);
 
     const content = document.querySelector("[data-slot='tooltip-content']");
-    expect(content).toHaveClass("whitespace-pre-line");
+    expect(content).toHaveClass("whitespace-pre-line", "wrap-anywhere", "max-w-[min(20rem,calc(100vw-1rem))]");
     expect(await screen.findByRole("tooltip")).toHaveTextContent("Ver usuarios Invitar usuarios");
   });
 });

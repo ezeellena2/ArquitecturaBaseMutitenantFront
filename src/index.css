@@ -373,6 +373,7 @@
   background: repeating-radial-gradient(circle at 115% 280%, transparent 0 .23rem, color-mix(in srgb, var(--detalle) 20%, transparent) .26rem .32rem);
   mask-image: linear-gradient(105deg, transparent 55%, currentColor 88%, transparent);
 }
+[data-slot="page-cover"] [data-slot="info-tip"] { color: inherit; }
 [data-slot="page-cover"] :focus-visible { outline: 2px solid var(--superficie); outline-offset: 2px; }
 
 .auth-brand-panel > .brand-cover {

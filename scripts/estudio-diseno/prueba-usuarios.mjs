@@ -10,9 +10,9 @@ import { catalog, render, themes } from "./catalogo.mjs";
 const output = path.resolve(".local/v7b");
 const root = path.join(output, "visual");
 const origin = "http://localhost:5192";
-const { boards } = catalog();
+export const { boards } = catalog();
 const cache = new Map();
-function sample(stage, id) {
+export function sample(stage, id) {
   if (!cache.has(stage)) cache.set(stage, JSON.parse(readFileSync("scripts/capturas/etapa-" + stage + ".json", "utf8")).cases);
   const entry = cache.get(stage).find(item => item.id === id);
   assert.ok(entry, stage + " · " + id);
@@ -33,7 +33,7 @@ const regressions = [
   ["base-12", "inicio-org-con-pendientes"],
 ];
 
-async function inspect(browser, entry, brand, width, task, conflictPath) {
+export async function inspect(browser, entry, brand, width, task, expectedError) {
   const viewport = { width, height: width <= 390 ? 844 : 900 };
   const context = await browser.newContext({ ...appContextOptions(viewport), serviceWorkers: "block", locale: "es-AR" });
   const errors = [];
@@ -50,8 +50,13 @@ async function inspect(browser, entry, brand, width, task, conflictPath) {
       return route.fulfill({ path: file });
     });
     context.on("page", page => page.on("pageerror", error => errors.push(error.message)));
+    let matched = false;
     context.on("response", response => {
-      if (response.status() === 409 && response.request().method() === "PUT" && new URL(response.url()).pathname === conflictPath) return;
+      if (response.status() === expectedError?.status && response.request().method() === expectedError.method &&
+          new URL(response.url()).pathname === expectedError.path && !matched) {
+        matched = true;
+        return;
+      }
       if (response.status() >= 400) errors.push(response.status() + " " + new URL(response.url()).pathname);
     });
     const app = await openApp(context, origin, { ...entry, viewport });
@@ -62,6 +67,7 @@ async function inspect(browser, entry, brand, width, task, conflictPath) {
       await task(app, context);
     }
     assert.deepEqual(errors, []);
+    if (expectedError) assert.ok(matched, "Faltó la respuesta esperada de " + expectedError.path);
   } finally {
     await context.close();
   }
@@ -122,7 +128,7 @@ async function english(browser, brand, width, state) {
     const clipped = await app.evaluate(() => [...document.querySelectorAll('main [data-slot="page-cover"], main button:not([data-slot="info-tip"]), main [role="alert"]')]
       .filter(el => el.clientWidth && el.scrollWidth > el.clientWidth + 1).map(el => el.textContent));
     assert.deepEqual(clipped, []);
-  }, state === "lastOwner" ? "/api/users/member-tomas" : undefined);
+  }, state === "lastOwner" ? { method: "PUT", path: "/api/users/member-tomas", status: 409 } : undefined);
   console.log("OK EN", brand, width, state);
 }
 
@@ -174,34 +180,40 @@ async function compare(browser, brand, width, [id, stage, fixture]) {
   console.log("OK", name);
 }
 
-mkdirSync(output, { recursive: true });
-await build({ build: { outDir: root, rolldownOptions: { input: "src/test/etapa8VisualApp.html" } } });
-const browser = await chromium.launch({ args: ["--disable-background-networking"] });
-let failures = 0;
-async function run(name, check) {
-  try { await check(); }
-  catch (error) { failures++; console.error(name, error.message.slice(0, 450)); }
+export async function prepare() {
+  mkdirSync(output, { recursive: true });
+  await build({ build: { outDir: root, rolldownOptions: { input: "src/test/etapa8VisualApp.html" } } });
 }
-try {
-  for (const [stage, fixture] of regressions) {
-    const entry = sample(stage, fixture);
-    await run(fixture, async () => {
-      await inspect(browser, entry, "generico", entry.viewport.width);
-      console.log("OK I08", fixture);
-    });
+
+if (import.meta.main) {
+  await prepare();
+  const browser = await chromium.launch({ args: ["--disable-background-networking"] });
+  let failures = 0;
+  async function run(name, check) {
+    try { await check(); }
+    catch (error) { failures++; console.error(name, error.message.slice(0, 450)); }
   }
-  assert.equal(themes.length, 4);
-  for (const { id: brand } of themes) {
-    await run(brand, async () => {
-      await inspect(browser, sample("11", "m-plat-wa-chats-consultas"), brand, 320, navigation);
-      console.log("OK I01", brand);
-    });
-    for (const width of [1440, 390, 320, 768]) {
-      for (const state of englishStates) await run(["EN",state,brand,width].join("_"), () => english(browser, brand, width, state));
-      for (const item of cases) await run([item[0], brand, width].join("_"), () => compare(browser, brand, width, item));
+  try {
+    for (const [stage, fixture] of regressions) {
+      const entry = sample(stage, fixture);
+      await run(fixture, async () => {
+        await inspect(browser, entry, "generico", entry.viewport.width);
+        console.log("OK I08", fixture);
+      });
     }
+    assert.equal(themes.length, 4);
+    for (const { id: brand } of themes) {
+      await run(brand, async () => {
+        await inspect(browser, sample("11", "m-plat-wa-chats-consultas"), brand, 320, navigation);
+        console.log("OK I01", brand);
+      });
+      for (const width of [1440, 390, 320, 768]) {
+        for (const state of englishStates) await run(["EN",state,brand,width].join("_"), () => english(browser, brand, width, state));
+        for (const item of cases) await run([item[0], brand, width].join("_"), () => compare(browser, brand, width, item));
+      }
+    }
+  } finally {
+    await browser.close();
   }
-} finally {
-  await browser.close();
+  assert.equal(failures, 0, "Revisá las muestras fallidas de V7B");
 }
-assert.equal(failures, 0, "Revisá las muestras fallidas de V7B");
