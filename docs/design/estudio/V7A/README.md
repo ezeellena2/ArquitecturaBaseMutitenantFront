@@ -85,4 +85,95 @@ Los códigos C01–C25 localizan la tarea principal. Las 188 situaciones por dis
 | C24 · Cuentas y operadores | Plataforma | [V6A-A05](../V6A-Base/V6A-A05.dc.html) · [M](../V6A-Base/M-V6A-A05.dc.html) · [LC4-V6A-A05](../Formularios-Compactos/LC4-V6A-A05.dc.html) · [M](../Formularios-Compactos/M-LC4-V6A-A05.dc.html) | 11 | Las invitaciones de operador tienen alcance de Plataforma. Contrastá permisos incluidos y permisos que no se pueden otorgar. |
 | C25 · Permisos del operador | Plataforma | [V6A-A06](../V6A-Base/V6A-A06.dc.html) · [M](../V6A-Base/M-V6A-A06.dc.html) | 10 | La ficha reúne asignaciones individuales y entrega de la invitación. Revisá reenvío, incertidumbre y rechazo del proveedor. |
 
-Integraciones dentro de la organización se coordina con V7F. V7D continúa con 72 parejas y la agenda queda sujeta a contrato.
+Integraciones dentro de la organización se coordina con V7F. La [decisión de V7D](#cierre-visual-de-v7d) conserva la agenda sujeta a contrato.
+
+## Cierre visual de V7D
+
+**Decisión 331 · 19/12/2026.** Aprobadas en Genérico para escritorio y celular las 72 parejas de configuración, auditoría, inicio, tareas y avisos. El marco de la decisión 328 se compone con el contenido de cada pareja. Usá el prefijo `M-` en el Estudio para repetir en teléfono. Nexobyte, Tower Travel y Del Sud conservan las fuentes y requieren cotejo al adoptar esta composición.
+
+Los códigos D01–D72 siguen el [orden del inventario](tareas.md). Los 393 estados de origen más 17 listas compactas, 12 variantes, 12 menús y 17 consultas suman 451 situaciones por dispositivo. En las filas con dos fuentes, la segunda prevalece para la lista compacta. La primera conserva edición, confirmaciones y estados alternativos. Los códigos P identifican variantes, M el menú y D el detalle. Las auditorías y las campanas abren la consulta directamente.
+
+| Caso | Acceso inicial | Fuente y presentación compacta | Casos por tamaño |
+| --- | --- | --- | ---: |
+| D01 · Configuración | Organización | [V2C-Configuracion](../V2C-Configuracion/V2C-Configuracion.dc.html) · [M](../V2C-Configuracion/M-V2C-Configuracion.dc.html) | 10 |
+| D02 · Agregar dominio | Organización | [V2C-AgregarDominio](../V2C-Configuracion/V2C-AgregarDominio.dc.html) · [M](../V2C-Configuracion/M-V2C-AgregarDominio.dc.html) | 4 |
+| D03 · Verificar dominio | Organización | [V2C-VerificarDominio](../V2C-Configuracion/V2C-VerificarDominio.dc.html) · [M](../V2C-Configuracion/M-V2C-VerificarDominio.dc.html) | 6 |
+| D04 · Quitar dominio | Organización | [V2C-QuitarDominio](../V2C-Configuracion/V2C-QuitarDominio.dc.html) · [M](../V2C-Configuracion/M-V2C-QuitarDominio.dc.html) | 6 |
+| D05 · Página en borrador | Organización | [V2C-Pagina](../V2C-Configuracion/V2C-Pagina.dc.html) · [M](../V2C-Configuracion/M-V2C-Pagina.dc.html) | 14 |
+| D06 · Vista previa | Organización | [V2C-VistaPrevia](../V2C-Configuracion/V2C-VistaPrevia.dc.html) · [M](../V2C-Configuracion/M-V2C-VistaPrevia.dc.html) | 3 |
+| D07 · Página publicada | Organización | [V2C-Publicada](../V2C-Configuracion/V2C-Publicada.dc.html) · [M](../V2C-Configuracion/M-V2C-Publicada.dc.html) | 6 |
+| D08 · Despublicar página | Organización | [V2C-Despublicar](../V2C-Configuracion/V2C-Despublicar.dc.html) · [M](../V2C-Configuracion/M-V2C-Despublicar.dc.html) | 4 |
+| D09 · Auditoría de Organización | Organización | [V2C-Auditoria](../V2C-Configuracion/V2C-Auditoria.dc.html) · [M](../V2C-Configuracion/M-V2C-Auditoria.dc.html) · [LC2-V2C-Auditoria](../Actividad-Compacta/LC2-V2C-Auditoria.dc.html) · [M](../Actividad-Compacta/M-LC2-V2C-Auditoria.dc.html) | 9 |
+| D10 · Filtrar movimientos | Organización | [V2C-Filtros](../V2C-Configuracion/V2C-Filtros.dc.html) · [M](../V2C-Configuracion/M-V2C-Filtros.dc.html) | 4 |
+| D11 · Detalle de un cambio | Organización | [V2C-Cambio](../V2C-Configuracion/V2C-Cambio.dc.html) · [M](../V2C-Configuracion/M-V2C-Cambio.dc.html) | 6 |
+| D12 · Acción de Plataforma | Organización | [V2C-Accion](../V2C-Configuracion/V2C-Accion.dc.html) · [M](../V2C-Configuracion/M-V2C-Accion.dc.html) | 2 |
+| D13 · Auditoría de Plataforma | Plataforma | [V2C-Seguridad](../V2C-Configuracion/V2C-Seguridad.dc.html) · [M](../V2C-Configuracion/M-V2C-Seguridad.dc.html) · [LC2-V2C-Seguridad](../Actividad-Compacta/LC2-V2C-Seguridad.dc.html) · [M](../Actividad-Compacta/M-LC2-V2C-Seguridad.dc.html) | 10 |
+| D14 · Filtrar eventos | Plataforma | [V2C-FiltrosSeguridad](../V2C-Configuracion/V2C-FiltrosSeguridad.dc.html) · [M](../V2C-Configuracion/M-V2C-FiltrosSeguridad.dc.html) | 4 |
+| D15 · Detalle de seguridad | Plataforma | [V2C-Evento](../V2C-Configuracion/V2C-Evento.dc.html) · [M](../V2C-Configuracion/M-V2C-Evento.dc.html) | 4 |
+| D16 · Detalle de ingreso | Plataforma | [V2C-Ingreso](../V2C-Configuracion/V2C-Ingreso.dc.html) · [M](../V2C-Configuracion/M-V2C-Ingreso.dc.html) | 4 |
+| D17 · Registro y altas | Plataforma | [V2D-Registro](../V2D-Plataforma/V2D-Registro.dc.html) · [M](../V2D-Plataforma/M-V2D-Registro.dc.html) | 10 |
+| D18 · Contacto | Plataforma | [V2D-Contacto](../V2D-Plataforma/V2D-Contacto.dc.html) · [M](../V2D-Plataforma/M-V2D-Contacto.dc.html) | 5 |
+| D19 · Nombre y correos | Plataforma | [V2D-Correos](../V2D-Plataforma/V2D-Correos.dc.html) · [M](../V2D-Plataforma/M-V2D-Correos.dc.html) | 6 |
+| D20 · Vista del correo | Plataforma | [V2D-Correo](../V2D-Plataforma/V2D-Correo.dc.html) · [M](../V2D-Plataforma/M-V2D-Correo.dc.html) | 3 |
+| D21 · Privacidad y retención | Plataforma | [V2D-Retencion](../V2D-Plataforma/V2D-Retencion.dc.html) · [M](../V2D-Plataforma/M-V2D-Retencion.dc.html) | 6 |
+| D22 · Cola de salida | Plataforma | [V2D-Cola](../V2D-Plataforma/V2D-Cola.dc.html) · [M](../V2D-Plataforma/M-V2D-Cola.dc.html) | 7 |
+| D23 · WhatsApp de Plataforma | Plataforma | [V2D-WhatsApp](../V2D-Plataforma/V2D-WhatsApp.dc.html) · [M](../V2D-Plataforma/M-V2D-WhatsApp.dc.html) | 6 |
+| D24 · Países y costo | Plataforma | [V2D-Paises](../V2D-Plataforma/V2D-Paises.dc.html) · [M](../V2D-Plataforma/M-V2D-Paises.dc.html) | 4 |
+| D25 · Límites del servicio | Plataforma | [V2D-Limites](../V2D-Plataforma/V2D-Limites.dc.html) · [M](../V2D-Plataforma/M-V2D-Limites.dc.html) | 5 |
+| D26 · Límites de módulos | Plataforma | [V2D-LimitesModulos](../V2D-Plataforma/V2D-LimitesModulos.dc.html) · [M](../V2D-Plataforma/M-V2D-LimitesModulos.dc.html) | 4 |
+| D27 · Guardar configuración | Plataforma | [V2D-Guardar](../V2D-Plataforma/V2D-Guardar.dc.html) · [M](../V2D-Plataforma/M-V2D-Guardar.dc.html) | 7 |
+| D28 · Confirmar identidad | Plataforma | [V2D-Identidad](../V2D-Plataforma/V2D-Identidad.dc.html) · [M](../V2D-Plataforma/M-V2D-Identidad.dc.html) | 5 |
+| D29 · Recuperaciones | Plataforma | [V2D-Recuperaciones](../V2D-Plataforma/V2D-Recuperaciones.dc.html) · [M](../V2D-Plataforma/M-V2D-Recuperaciones.dc.html) · [LC2-V2D-Recuperaciones](../Actividad-Compacta/LC2-V2D-Recuperaciones.dc.html) · [M](../Actividad-Compacta/M-LC2-V2D-Recuperaciones.dc.html) | 10 |
+| D30 · Filtrar pedidos | Plataforma | [V2D-Filtros](../V2D-Plataforma/V2D-Filtros.dc.html) · [M](../V2D-Plataforma/M-V2D-Filtros.dc.html) | 5 |
+| D31 · Revisar solicitud | Plataforma | [V2D-Revision](../V2D-Plataforma/V2D-Revision.dc.html) · [M](../V2D-Plataforma/M-V2D-Revision.dc.html) | 9 |
+| D32 · Pedido sin cuenta | Plataforma | [V2D-SinCuenta](../V2D-Plataforma/V2D-SinCuenta.dc.html) · [M](../V2D-Plataforma/M-V2D-SinCuenta.dc.html) | 3 |
+| D33 · Confirmar aprobación | Plataforma | [V2D-Aprobar](../V2D-Plataforma/V2D-Aprobar.dc.html) · [M](../V2D-Plataforma/M-V2D-Aprobar.dc.html) | 4 |
+| D34 · Confirmar rechazo | Plataforma | [V2D-Rechazar](../V2D-Plataforma/V2D-Rechazar.dc.html) · [M](../V2D-Plataforma/M-V2D-Rechazar.dc.html) | 3 |
+| D35 · Pedido aprobado | Plataforma | [V2D-Aprobada](../V2D-Plataforma/V2D-Aprobada.dc.html) · [M](../V2D-Plataforma/M-V2D-Aprobada.dc.html) | 2 |
+| D36 · Pedido rechazado | Plataforma | [V2D-Rechazada](../V2D-Plataforma/V2D-Rechazada.dc.html) · [M](../V2D-Plataforma/M-V2D-Rechazada.dc.html) | 2 |
+| D37 · Documentos legales | Plataforma | [V2D-Legales](../V2D-Plataforma/V2D-Legales.dc.html) · [M](../V2D-Plataforma/M-V2D-Legales.dc.html) · [LC2-V2D-Legales](../Actividad-Compacta/LC2-V2D-Legales.dc.html) · [M](../Actividad-Compacta/M-LC2-V2D-Legales.dc.html) | 10 |
+| D38 · Nueva versión | Plataforma | [V2D-Version](../V2D-Plataforma/V2D-Version.dc.html) · [M](../V2D-Plataforma/M-V2D-Version.dc.html) | 9 |
+| D39 · Confirmar publicación | Plataforma | [V2D-Confirmar](../V2D-Plataforma/V2D-Confirmar.dc.html) · [M](../V2D-Plataforma/M-V2D-Confirmar.dc.html) | 5 |
+| D40 · Identidad para publicar | Plataforma | [V2D-Publicar](../V2D-Plataforma/V2D-Publicar.dc.html) · [M](../V2D-Plataforma/M-V2D-Publicar.dc.html) | 6 |
+| D41 · Inicio de Organización | Organización | [V2E-Inicio](../V2E-Inicio/V2E-Inicio.dc.html) · [M](../V2E-Inicio/M-V2E-Inicio.dc.html) · [LC2-V2E-Inicio](../Actividad-Compacta/LC2-V2E-Inicio.dc.html) · [M](../Actividad-Compacta/M-LC2-V2E-Inicio.dc.html) | 10 |
+| D42 · Para resolver | Organización | [V2E-Pendientes](../V2E-Inicio/V2E-Pendientes.dc.html) · [M](../V2E-Inicio/M-V2E-Pendientes.dc.html) · [LC2-V2E-Pendientes](../Actividad-Compacta/LC2-V2E-Pendientes.dc.html) · [M](../Actividad-Compacta/M-LC2-V2E-Pendientes.dc.html) | 10 |
+| D43 · Pendientes de módulos | Organización | [V2E-Modulos](../V2E-Inicio/V2E-Modulos.dc.html) · [M](../V2E-Inicio/M-V2E-Modulos.dc.html) · [LC2-V2E-Modulos](../Actividad-Compacta/LC2-V2E-Modulos.dc.html) · [M](../Actividad-Compacta/M-LC2-V2E-Modulos.dc.html) | 9 |
+| D44 · Tus empresas | Organización | [V2E-Empresas](../V2E-Inicio/V2E-Empresas.dc.html) · [M](../V2E-Inicio/M-V2E-Empresas.dc.html) · [LC2-V2E-Empresas](../Actividad-Compacta/LC2-V2E-Empresas.dc.html) · [M](../Actividad-Compacta/M-LC2-V2E-Empresas.dc.html) | 9 |
+| D45 · Administrar una empresa | Organización | [V2E-Empresa](../V2E-Inicio/V2E-Empresa.dc.html) · [M](../V2E-Inicio/M-V2E-Empresa.dc.html) | 5 |
+| D46 · Administración y Más | Organización | [V2E-Menu](../V2E-Inicio/V2E-Menu.dc.html) · [M](../V2E-Inicio/M-V2E-Menu.dc.html) | 5 |
+| D47 · Cambiar de acceso | Organización | [V2E-Acceso](../V2E-Inicio/V2E-Acceso.dc.html) · [M](../V2E-Inicio/M-V2E-Acceso.dc.html) | 5 |
+| D48 · Inicio con Asistente | Organización | [V2E-Asistente](../V2E-Inicio/V2E-Asistente.dc.html) · [M](../V2E-Inicio/M-V2E-Asistente.dc.html) | 4 |
+| D49 · Inicio de Plataforma | Plataforma | [V2E-Plataforma](../V2E-Inicio/V2E-Plataforma.dc.html) · [M](../V2E-Inicio/M-V2E-Plataforma.dc.html) · [LC2-V2E-Plataforma](../Actividad-Compacta/LC2-V2E-Plataforma.dc.html) · [M](../Actividad-Compacta/M-LC2-V2E-Plataforma.dc.html) | 9 |
+| D50 · Organizaciones pendientes | Plataforma | [V2E-Organizaciones](../V2E-Inicio/V2E-Organizaciones.dc.html) · [M](../V2E-Inicio/M-V2E-Organizaciones.dc.html) · [LC2-V2E-Organizaciones](../Actividad-Compacta/LC2-V2E-Organizaciones.dc.html) · [M](../Actividad-Compacta/M-LC2-V2E-Organizaciones.dc.html) | 9 |
+| D51 · Recuperaciones pendientes | Plataforma | [V2E-Recuperaciones](../V2E-Inicio/V2E-Recuperaciones.dc.html) · [M](../V2E-Inicio/M-V2E-Recuperaciones.dc.html) · [LC2-V2E-Recuperaciones](../Actividad-Compacta/LC2-V2E-Recuperaciones.dc.html) · [M](../Actividad-Compacta/M-LC2-V2E-Recuperaciones.dc.html) | 8 |
+| D52 · Administración de Plataforma | Plataforma | [V2E-Administracion](../V2E-Inicio/V2E-Administracion.dc.html) · [M](../V2E-Inicio/M-V2E-Administracion.dc.html) | 5 |
+| D53 · Acceso restringido | Organización | [V2E-Denegado](../V2E-Inicio/V2E-Denegado.dc.html) · [M](../V2E-Inicio/M-V2E-Denegado.dc.html) | 5 |
+| D54 · Página no encontrada | Organización | [V2E-NoEncontrada](../V2E-Inicio/V2E-NoEncontrada.dc.html) · [M](../V2E-Inicio/M-V2E-NoEncontrada.dc.html) | 4 |
+| D55 · Cambio simultáneo | Organización | [V2E-Conflicto](../V2E-Inicio/V2E-Conflicto.dc.html) · [M](../V2E-Inicio/M-V2E-Conflicto.dc.html) | 5 |
+| D56 · Interrupciones y avisos | Organización | [V2E-Conexion](../V2E-Inicio/V2E-Conexion.dc.html) · [M](../V2E-Inicio/M-V2E-Conexion.dc.html) | 6 |
+| D57 · Tareas configurables | Plataforma | [V2E-Tareas](../V2E-Inicio/V2E-Tareas.dc.html) · [M](../V2E-Inicio/M-V2E-Tareas.dc.html) · [LC2-V2E-Tareas](../Actividad-Compacta/LC2-V2E-Tareas.dc.html) · [M](../Actividad-Compacta/M-LC2-V2E-Tareas.dc.html) | 13 |
+| D58 · Programación automática | Plataforma | [V2E-Horario](../V2E-Inicio/V2E-Horario.dc.html) · [M](../V2E-Inicio/M-V2E-Horario.dc.html) | 10 |
+| D59 · Ejecución manual | Plataforma | [V2E-Manual](../V2E-Inicio/V2E-Manual.dc.html) · [M](../V2E-Inicio/M-V2E-Manual.dc.html) | 5 |
+| D60 · Tarea desactivada | Plataforma | [V2E-Desactivada](../V2E-Inicio/V2E-Desactivada.dc.html) · [M](../V2E-Inicio/M-V2E-Desactivada.dc.html) | 4 |
+| D61 · Confirmar ejecución | Plataforma | [V2E-Ejecutar](../V2E-Inicio/V2E-Ejecutar.dc.html) · [M](../V2E-Inicio/M-V2E-Ejecutar.dc.html) | 5 |
+| D62 · Solicitud aceptada | Plataforma | [V2E-Aceptada](../V2E-Inicio/V2E-Aceptada.dc.html) · [M](../V2E-Inicio/M-V2E-Aceptada.dc.html) | 5 |
+| D63 · Historial de ejecuciones | Plataforma | [V2E-Historial](../V2E-Inicio/V2E-Historial.dc.html) · [M](../V2E-Inicio/M-V2E-Historial.dc.html) · [LC2-V2E-Historial](../Actividad-Compacta/LC2-V2E-Historial.dc.html) · [M](../Actividad-Compacta/M-LC2-V2E-Historial.dc.html) | 9 |
+| D64 · Resultado incierto | Plataforma | [V2E-Incierta](../V2E-Inicio/V2E-Incierta.dc.html) · [M](../V2E-Inicio/M-V2E-Incierta.dc.html) | 5 |
+| D65 · Campana de Organización | Organización | [V2G-Campana](../V2G-Asistente/V2G-Campana.dc.html) · [M](../V2G-Asistente/M-V2G-Campana.dc.html) · [LC3-V2G-Campana](../Comunicacion-Compacta/LC3-V2G-Campana.dc.html) · [M](../Comunicacion-Compacta/M-LC3-V2G-Campana.dc.html) | 8 |
+| D66 · Abrir un aviso | Organización | [V2G-Abrir](../V2G-Asistente/V2G-Abrir.dc.html) · [M](../V2G-Asistente/M-V2G-Abrir.dc.html) | 6 |
+| D67 · Campana de Plataforma | Plataforma | [V2G-CampanaPlataforma](../V2G-Asistente/V2G-CampanaPlataforma.dc.html) · [M](../V2G-Asistente/M-V2G-CampanaPlataforma.dc.html) · [LC3-V2G-CampanaPlataforma](../Comunicacion-Compacta/LC3-V2G-CampanaPlataforma.dc.html) · [M](../Comunicacion-Compacta/M-LC3-V2G-CampanaPlataforma.dc.html) | 8 |
+| D68 · Versión nueva y recuperación | Plataforma | [V2G-Version](../V2G-Asistente/V2G-Version.dc.html) · [M](../V2G-Asistente/M-V2G-Version.dc.html) | 5 |
+| D69 · Auditoría de seguridad | Plataforma | [V6A-A07](../V6A-Base/V6A-A07.dc.html) · [M](../V6A-Base/M-V6A-A07.dc.html) · [LC2-V6A-A07](../Actividad-Compacta/LC2-V6A-A07.dc.html) · [M](../Actividad-Compacta/M-LC2-V6A-A07.dc.html) | 5 |
+| D70 · Configuración de Plataforma | Plataforma | [V6A-A11](../V6A-Base/V6A-A11.dc.html) · [M](../V6A-Base/M-V6A-A11.dc.html) | 12 |
+| D71 · Idioma y zona de la organización | Organización | [V6A-A17](../V6A-Base/V6A-A17.dc.html) · [M](../V6A-Base/M-V6A-A17.dc.html) | 5 |
+| D72 · Documentos legales | Plataforma | [V6A-A19](../V6A-Base/V6A-A19.dc.html) · [M](../V6A-Base/M-V6A-A19.dc.html) · [LC2-V6A-A19](../Actividad-Compacta/LC2-V6A-A19.dc.html) · [M](../Actividad-Compacta/M-LC2-V6A-A19.dc.html) | 6 |
+
+**Puntos de control al adoptar**
+
+- D12 y D15 muestran el mismo hecho desde accesos distintos. El operador, su motivo y la IP internos quedan fuera de Organización. En D16 y D69 conservar la reserva de los ingresos.
+- D29–D36 distinguen revisión, decisión e identidad. Sin cuenta asociada se impide aprobar. D37–D40 y D72 separan publicación, vigencia y aceptación.
+- D41 conserva un único saludo. D46 y D52 evitan duplicar el regreso en Más. En D49–D51 altas y recuperaciones dependen de permisos y fallos independientes.
+- D57–D64 son diseño previsto. La agenda queda condicionada a su contrato. Aceptar la solicitud no confirma que haya terminado. En D63, P1, M y D muestran la ejecución sin confirmar. Consultar el estado antes de repetir. Conservar el nombre completo a 768 px.
+- D65–D68 cubren la campana existente. No habilitan N0–N12. D70 y D71 distinguen configuración del servicio de las preferencias de Organización.
+
+La siguiente revisión visual es V7E con 38 parejas. La implementación y las verificaciones funcionales siguen pendientes.
