@@ -23,11 +23,9 @@ Las pestañas copian la distribución móvil del tablero: `PageTabs.phoneColumns
 | Avisos | lo que acabás de hacer, abajo a la derecha, blanco con el filo de su tipo (210); lo demás, en la campana (decisión del usuario del 2026-10-25) | igual | lo que acabás de hacer, en una franja oscura abajo, con el filo de su tipo; lo demás, en la campana de la barra. El motivo de lo apagado y la (i), en un tooltip sobre el control, como en la compu (211) |
 | Pantallas públicas | dos mitades (formulario + panel de la marca) | igual | una columna, sin el panel; el sitio público, web con ☰ (la página de una organización, sin ☰) |
 | Directorio público | tarjetas, buscador web y paginado con rango/página/flechas | igual | misma forma web: sin selector de tamaño, Cargar más ni BottomNav |
-- **Cada listado declara su fila del teléfono** con `mobileRow`, y cada columna, si se ve cuando no hay fila propia:
+| Directorio público | tarjetas, buscador web y paginado con rango/página/flechas | igual | misma forma web: sin selector de tamaño, Cargar más ni BottomNav |
   ```tsx
-  <DataTable columns={columns} rows={rows} rowKey={(row) => row.id}
-    mobileRow={(user) => userPhoneRow(user, t, <RowActions … />)} />
-
+  <DataTable columns={columns} rows={rows} rowKey={(row) => row.id} mobileRow={(user) => userPhoneRow(user, t, <RowActions … />)} />
   { id: "name", mobile: "primary" },          // el dato principal: siempre visible
   { id: "status", mobile: "status" },         // el estado, a la derecha
   { id: "email", priority: "low" },           // se oculta en la tablet
@@ -44,8 +42,7 @@ Las pestañas copian la distribución móvil del tablero: `PageTabs.phoneColumns
 ## Prohibido
 - La web achicada en el teléfono: la marca arriba, la banda con ícono y resumen, cajas con cabecera arena o el ☰ (con sesión).
 - Duplicar la lógica de una pantalla para el teléfono. Se admiten variantes de presentación, como una fila para teléfono, con los mismos datos y acciones.
-- Anchos fijos en px en un contenedor de página.
-- Desplazar toda la página de costado. Las pestañas y la [tabla editable](paginado-y-listados.md) pueden desplazarse dentro de su propia caja.
+- Anchos fijos en px en un contenedor de página o desplazar toda la página de costado. Las pestañas y la [tabla editable](paginado-y-listados.md) pueden desplazarse dentro de su propia caja.
 - Esconder una acción en el teléfono sin que quede en el ⋮, en la barra o abajo.
 - Un `DataTable` sin exactamente una columna `mobile: "primary"`, incluso si declara `mobileRow`. El componente verifica la cantidad al renderizar.
 
@@ -53,7 +50,6 @@ Las pestañas copian la distribución móvil del tablero: `PageTabs.phoneColumns
 - `src/areas/business/roles/pages/RolesPage.tsx` y `roles/columns.tsx` (`rolePhoneRow`) (E4) · `src/areas/business/roles/pages/RoleEditorPage.tsx` (E4: los datos sueltos y los botones fijos abajo de M-Rol) · `src/shared/ui/Page.tsx` · los tableros M-* del [lienzo vigente](../design/lienzo/README.md).
 
 ## Lo verifica
-
 - Para diseño compacto, [recorridos de Usuarios y matriz LC01–LC09](../design/estudio/V1E-Sistema/pruebas.md#listas-compactas). Compará ambos tamaños y las cuatro marcas. El montaje del ejemplo no acredita la adopción en la aplicación.
 - V7B se comprueba con `UsersPage.test.tsx`, `UserDetailPage.test.tsx`, `app.test.tsx`, `theme-tokens.test.ts` y [la prueba visual](../../scripts/estudio-diseno/prueba-usuarios.mjs). Revisá en dispositivo el teclado, el área segura y el lector.
 - `scripts/estudio-diseno/sistema-visual.test.mjs` (V1E, después de E25) detecta un paso V1E en el dispositivo incorrecto. El ajuste con teclado, texto largo y área segura se comprueba en la pantalla.

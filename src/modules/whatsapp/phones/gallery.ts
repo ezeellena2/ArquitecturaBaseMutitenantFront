@@ -99,10 +99,10 @@ export const phonesGalleryCases: GalleryCase[] = [
   galleryCase("telefonos", "WA-Telefonos", "Revisar", phonesApp({ actions: review, readyText: "6 teléfonos · 2 ya son miembros · 3 invitaciones · 1 inválido" })),
   galleryCase("telefonos", "M-WA-Telefonos", "Pegar o subir", phonesApp({ actions: phonePaste, readyText: "Revisar 6 teléfonos" })),
   galleryCase("telefonos", "M-WA-Telefonos", "Revisar", phonesApp({ actions: phoneReview, readyText: "6 teléfonos · 3 invitaciones" })),
-  // «Cargar teléfonos» de la E11 en Usuarios: secundario en la banda; en el teléfono, en el ⋮ de la barra.
+  // V7B muestra el enlace de carga en el encabezado de la lista en ambos tamaños.
   galleryCase("telefonos", "Usuarios", "Lista", usersApp(desktopUsers, { readyText: "Cargar teléfonos" }), { props: {} }),
   galleryCase("telefonos", "M-Usuarios", "Lista", usersApp(phoneUsers, { readyText: "Tomás Acosta" })),
-  galleryCase("telefonos", "M-Usuarios", "Menú", usersApp(phoneUsers, { actions: [press("Más acciones")], readySelector: "[role='menu']", readyText: "Cargar teléfonos" })),
+  galleryCase("telefonos", "M-Usuarios", "Cargar teléfonos", usersApp(phoneUsers, { readySelector: "main header a[href='/org/usuarios/cargar-telefonos']", readyText: "Cargar teléfonos" }), { props: { estado: "Lista" } }),
 ];
 
 // CC25: la ficha de una invitación por teléfono se nombra por su número, en la banda y en el subtítulo.

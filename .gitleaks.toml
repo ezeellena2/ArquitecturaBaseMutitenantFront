@@ -55,6 +55,8 @@ paths = ['''^(?:b/)?docs/design/estudio/V2G-Asistente/canvas\.json$''']
 regexes = [
   '''^b1166cd32249b9b354cd89215ae8f05cd3314b21e09e0e8747d256d04ea20ff0$''',
   '''^9c8e15c34d6b0e8f2da4e95fa72975eef0dc6b8d1e3f4a9d2db09eda749c2649$''',
+  '''^57ff0d19401f84f7d9f0e02b19e540190034d90ab263d1962b21bed5538b9d77$''',
+  '''^66841b116efab851467402534ac9de041eec5d6f0f2b3a68295d4a8c5fceed9c$''',
 ]
 
 [[allowlists]]
@@ -65,4 +67,6 @@ paths = ['''^(?:b/)?docs/design/estudio/V2G-Asistente/canvas\.json$''']
 regexes = [
   '''^01664cf23b07f85bceb324ef5e16a4ecc40c0f7c1f45dd256b8d24a90ead89aa$''',
   '''^26744304a6cb0c491063359c97bb2623d52561b676d6ab0973a07eb02222bc4d$''',
+  '''^e29ec7e5fa6c11de8a75789af2b1b37d4fd4845f3a88f51eaad6c2022e9e5944$''',
+  '''^120848a626c097b9b1635dad7dd6be5a67603b8c060a6de08a2383240d9e2ec9$''',
 ]

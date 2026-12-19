@@ -46004,19 +46004,19 @@
       }
     },
     {
-      "id": "m-usuarios-menu",
+      "id": "m-usuarios-cargar-telefonos",
       "group": "telefonos",
       "board": "M-Usuarios",
-      "state": "Menú",
+      "state": "Cargar teléfonos",
       "stateKey": "estado",
       "props": {
-        "estado": "Menú"
+        "estado": "Lista"
       },
       "viewport": {
         "width": 390,
         "height": 844
       },
-      "label": "Menú",
+      "label": "Cargar teléfonos",
       "captureExtent": "viewport",
       "app": {
         "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fusuarios",
@@ -46024,16 +46024,8 @@
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-13T14:00:00Z",
-        "actions": [
-          {
-            "type": "press",
-            "role": "button",
-            "name": "Más acciones",
-            "exact": true,
-            "key": "Enter"
-          }
-        ],
-        "readySelector": "[role='menu']",
+        "actions": [],
+        "readySelector": "main header a[href='/org/usuarios/cargar-telefonos']",
         "readyText": "Cargar teléfonos",
         "responses": [
           {
