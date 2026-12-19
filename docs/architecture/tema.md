@@ -120,6 +120,19 @@ El estado es un **punto de 8 px y la palabra, sin fondo** («Criterio · Tablas 
 - **Avisos según el tipo** (210, desde la segunda parte de la base): **el fondo nunca dice el tipo.** Todo aviso, la franja de error de un formulario y el cartel o la banda que bloquean una pantalla son blancos, con la tinta de siempre, un filo de 3 px a la izquierda y el ícono en el color de su tipo: `--aviso-ok` con tilde (bien), `--t2` con (i) (información, para no confundirse con la marca), `--alerta` con triángulo (atención) y `--peligro` con octógono (`ErrorIcon`, error). La ✕ va adentro, a la derecha. La franja oscura del teléfono sigue igual para todos, con el mismo filo e ícono. Las clases salen de `shared/ui/noticeTones.ts` (`FormError`, `Banner`, `PhoneBand` y «Sin conexión»); el aviso de abajo lo pinta `index.css` con los mismos colores. `--marca-t`, `--alerta-t`, `--peligro-t` y `--peligro-banda` dejan de usarse en avisos.
 
 ## Menú lateral y panel de Administración
+
+**Marco aprobado · Decisión 328 del 19/12/2026.** Genérico en escritorio y celular. La comparación final de cada tarea usa el ancho real que deja su marco. Los ejemplos que aíslan el contenido conservan su valor para la densidad. Usá los tokens de cada marca y los [controles MN01 a MN08](../design/estudio/V1E-Sistema/pruebas.md#marco-de-navegación).
+
+| Acceso | Composición en escritorio | Teléfono con los módulos del ejemplo |
+| --- | --- | --- |
+| Personal | Inicio, Mensajes y Mi cuenta directos. La bandeja pertenece a Mensajes | Inicio, Asistente, Mensajes, Más |
+| Organización | Inicio y paneles de WhatsApp, Gestión de formularios y Administración. Usuarios y Roles dependen de Gestión de usuarios dentro de Administración | Inicio, Asistente, Chats, Contactos, Más |
+| Plataforma | Gestión agrupa Organizaciones, Cuentas y Recuperaciones. WhatsApp abre Consultas. Administración reúne Auditoría, Documentos legales, Configuración y grupos habilitados. Inicio depende del aporte correspondiente | Organizaciones, Asistente, Cuentas, Consultas, Más |
+
+Las combinaciones dependen de la navegación autorizada. El operador de Plataforma conserva su cuenta exclusiva. Al cambiar de perfil se descarta el contexto privado anterior. Separá el uso cotidiano de WhatsApp y Asistente de sus ajustes administrativos. En Organización, Datos de las personas depende de Administración. El sitio público conserva su propio marco.
+
+Al entrar o recargar una ruta de panel abrí el panel y el grupo de la coincidencia más específica. Una ficha hija conserva la opción madre. Explorar otro panel mantiene el contenido y las migas de la ruta actual hasta elegir destino. Contraer el lateral y cerrar el submenú son acciones independientes. Al redistribuir conservá búsqueda, filtros, orden, página, posición, selección, edición y foco según la tarea. Inicio y las entradas directas dejan libre el espacio del panel.
+
 - **Arriba:** Inicio y los módulos de uso diario del producto. **Abajo de todo**, después de una línea en `--lado-borde`: "Administración". Un módulo de uso diario (como WhatsApp, en la E11) abre su propio panel al lado del menú, como Administración, y se abre uno a la vez («Criterio · Menús», R10).
 - **Opciones.** La misma fila en el lateral y el panel, sin recortar nombres. La línea de separación ocupa el espacio entre filas, sin sumar alto. Un grupo abierto usa una guía vertical y deja espacio antes del siguiente.
 - **Barra superior.** Migas a la izquierda, con la actual destacada. A la derecha van la campana y el menú de cuenta.

@@ -1,8 +1,9 @@
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { catalog, themes, render, parseProps } from "./catalogo.mjs";
 
-// Alcance del control de diseño: solo la biblioteca V1E y sus referencias MS.
+// Biblioteca V1E, referencias MS y matriz de navegación del piloto.
 const { boards, tours } = catalog();
 const find = id => boards.find(b => b.id === id);
 const routes = tours.filter(t => t.title.startsWith("V1E · "));
@@ -60,5 +61,28 @@ test("MS conserva el recorrido aprobado y las variantes de mensaje", () => {
     const messages = steps.slice(38);
     assert.ok(messages.every(s => base(s.id) === "MS-Mensajes"));
     assert.deepEqual(new Set(messages.map(s => s.props.estado)),new Set(find(messages[0].id).props.estado.options));
+  }
+});
+
+test("el marco de los tres accesos cubre el recorrido y las parejas de Usuarios conservan sus estados", () => {
+  const guide = file => readFileSync(new URL("../../docs/design/estudio/" + file, import.meta.url), "utf8");
+  const matrix = guide("V1E-Sistema/pruebas.md");
+  const ranges = [...matrix.matchAll(/^\| (MN\d+) \| (\d+) a (\d+) \|/gm)];
+  const situations = ranges.flatMap(([, , start, end]) =>
+    Array.from({ length: Number(end) - Number(start) + 1 }, (_, i) => Number(start) + i));
+  assert.equal(new Set(ranges.map(([, id]) => id)).size, 8);
+  assert.deepEqual(situations, Array.from({ length: 37 }, (_, i) => i + 1));
+
+  const states = [...guide("V7A/piloto.md").matchAll(/^\| (U\d+) \| ([\w-]+) · (\d+) \|/gm)];
+  const expectedStates = ["V2A-Usuarios", "V2A-Usuario", "V6A-A02", "V6A-A03"].flatMap(id => {
+    const desktop = find(id).props.estado.options;
+    assert.deepEqual(find("M-" + id).props.estado.options, desktop, id);
+    return desktop.map((_, index) => [id, String(index + 1)]);
+  });
+  assert.equal(expectedStates.length, 29);
+  assert.deepEqual(states.map(([, , id, position]) => [id, position]), expectedStates);
+  assert.deepEqual(states.map(([, id]) => id), expectedStates.map((_, i) => "U" + String(i + 1).padStart(2, "0")));
+  for (const id of ["Usuarios-Compacta", "V2F-Consultas"]) {
+    assert.ok(find(id) && find("M-" + id), id);
   }
 });

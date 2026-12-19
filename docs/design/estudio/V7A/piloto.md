@@ -4,6 +4,10 @@
 
 [Índice](README.md) · [Pruebas](pruebas.md) · [Matriz de marcas](marcas.md) · [V2A](../V2A-Accesos/README.md) · [V6A](../V6A-Base/README.md)
 
+## Marco aprobado y cierre de Usuarios
+
+Decisión 328 del 19/12/2026. En Genérico se aprueba el [marco](../../../architecture/tema.md#menú-lateral-y-panel-de-administración). Usá [MN01 a MN08](../V1E-Sistema/pruebas.md#marco-de-navegación) y LC01 a LC09. En escritorio mostrar Administración, Gestión de usuarios y Usuarios. En teléfono abrir desde Más. Comparar nombre, menú y ficha del mismo registro, vuelta de la edición y filtros en ambos tamaños. Repetir la consulta de invitación y de miembro con cada combinación U30. El montaje conjunto de los estados de abajo queda para revisión visual. La aplicación se verifica por separado.
+
 ## Usuario, tarea y límites
 
 Una persona autorizada en Organización entra en `/org/usuarios`, busca una persona o invitación, comprueba a qué empresa pertenece, abre `/org/usuarios/:memberId`, inspecciona o modifica lo permitido y vuelve a la misma consulta. La persona de prueba trabaja en una organización ficticia con dos empresas activas y una inactiva. Usar un miembro, un último dueño activo, una invitación vigente, una vencida y una persona con borrado pendiente. Preparar un recurso de otra organización para verificar ausencia de datos. Mantener identificadores distintos para miembro e invitación.

@@ -16,6 +16,9 @@ Las tres últimas tandas aportan 91 parejas, 182 tableros y 337 pasos por tamañ
 
 ## Navegación de escritorio
 
+**Decisión 328 · 19/12/2026.** Marco aprobado para los tres accesos en Genérico, escritorio y celular. En [Usuarios](V7A/piloto.md) la referencia de cierre muestra Administración y Gestión de usuarios alrededor de la lista compacta. Contrastá los [casos de navegación](V1E-Sistema/pruebas.md#marco-de-navegación) sin volver a contar los estados como tareas.
+
+
 La presentación simplificada de las listas deja fuera parte del marco para concentrar la comparación en el contenido. Se mantiene la [regla del menú y el panel](../../architecture/tema.md#menú-lateral-y-panel-de-administración). En una ruta de panel se ve el lateral principal y un solo submenú contextual. Recargar vuelve a abrir el grupo correspondiente. Contraer el lateral conserva el panel. El botón del borde cierra solo el panel. El contenido se redistribuye y conserva su selección.
 
 - **Organización.** Administración agrupa Usuarios y Roles en Gestión de usuarios. Gestión de formularios muestra Formularios, Documentos recibidos, Catálogos, Biblioteca y Formularios que faltan según las facultades del acceso. Datos de las personas depende de Administración.

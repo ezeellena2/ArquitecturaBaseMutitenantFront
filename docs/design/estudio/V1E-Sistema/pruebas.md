@@ -125,6 +125,23 @@ El panel usa la referencia, el contexto, el control esperado, el límite y la re
 
 Para revisar una entrega abrir el control de Seguimiento desde la familia correspondiente, filtrar por marca y comprobar una tarea de ambos tamaños. Si el catálogo está abierto desde antes de actualizarlo, volver a iniciar el servidor propio. Las notas y los estados de otro navegador no se sincronizan por este procedimiento.
 
+## Marco de navegación
+
+Decisión 328. El marco en Genérico quedó aprobado el 19/12/2026. Aplicá [Tema](../../../architecture/tema.md#menú-lateral-y-panel-de-administración). La columna de casos identifica las situaciones del recorrido de 37 pares. El arnés documental controla las referencias y la cobertura. El comportamiento se comprueba en cada vista y más tarde en el producto.
+
+| Control | Casos | Prueba en ambos tamaños | Resultado |
+| --- | --- | --- | --- |
+| MN01 | 01 a 08 | Abrir Mensajes, hilo, cuenta, avisos y perfiles. Retirar módulos | Personal con destinos directos. Regreso a bandeja. Perfil suspendido inaccesible |
+| MN02 | 09 a 12 | Filtrar Usuarios. Contraer lateral, cerrar panel y reabrir. En teléfono volver a Más | Conserva consulta y opción. Las dos acciones son independientes |
+| MN03 | 13 a 16 | Abrir menú y consulta con teclado. Volver, elegir Roles y Empresas | Foco en origen. Grupo de la ruta abierto. Empresa y rol en su ámbito |
+| MN04 | 17 a 21 | Cambiar de Chats a ajustes de WhatsApp y a Catálogos. Explorar otro panel | La conversación es contenido. Sin selección falsa al explorar. Más recupera posición |
+| MN05 | 22 a 25 | Comparar Auditoría, cambio de perfil, lectura sola y módulos ausentes | Se retiran datos ajenos, operaciones y grupos sin autorización |
+| MN06 | 26 a 30 | Abrir Gestión, Cuentas, Recuperaciones y Consultas. Revisar Inicio móvil | Gestión y Administración separadas. Cinco destinos a 320 px. Inicio no activa Más |
+| MN07 | 31 a 34 | Abrir Administración, Número, Uso y cuenta del operador | Ámbito de Plataforma. Ausencia del selector de perfiles de la persona |
+| MN08 | 35 a 37 | Retirar módulos, limitar a Cuentas y abrir avisos en contexto habilitado | Cuatro destinos sin módulos y dos en lectura restringida. Un aviso no concede permisos |
+
+En 1440 y 768 px observar foco, migas y contenido con el grupo de la ruta hija abierto. En 390 y 320 px comprobar blanco táctil, texto completo y retorno. Revalidar con cambio de permiso, recarga, edición en curso y datos largos en la aplicación. Fuentes de control en `src/layouts/navigation/modulePanels.test.tsx`, el [piloto](../V7A/piloto.md) y las parejas del Estudio.
+
 ## Listas compactas
 
 Decisión 325. Ejecutar con el [par aprobado](../Usuarios-Compacta/README.md) y con cada familia que se proponga reemplazar. Recorridos «Usuarios · Lista compacta» en escritorio y celular. Alternar Genérico, Nexobyte, Tower Travel y Del Sud. Elegir el mismo registro y estado al comparar. La columna «Alcance» distingue la prueba posible hoy de la obligación al implementar.
