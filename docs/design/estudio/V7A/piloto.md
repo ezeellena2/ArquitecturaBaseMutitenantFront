@@ -1,0 +1,73 @@
+# V7B · Recorrido especificado desde V7A
+
+[Índice](README.md) · [Pruebas](pruebas.md) · [Matriz de marcas](marcas.md) · [V2A](../V2A-Accesos/README.md) · [V6A](../V6A-Base/README.md)
+
+## Usuario, tarea y límites
+
+Una persona autorizada en Organización entra en `/org/usuarios`, busca una persona o invitación, comprueba a qué empresa pertenece, abre `/org/usuarios/:memberId`, inspecciona o modifica lo permitido y vuelve a la misma consulta. La persona de prueba trabaja en una organización ficticia con dos empresas activas y una inactiva. Usar un miembro, un último dueño activo, una invitación vigente, una vencida y una persona con borrado pendiente. Preparar un recurso de otra organización para verificar ausencia de datos. Mantener identificadores distintos para miembro e invitación.
+
+**Referencias del front.** [Lista](../../../../src/areas/business/users/pages/UsersPage.tsx), [ficha](../../../../src/areas/business/users/pages/UserDetailPage.tsx), [tarjeta](../../../../src/areas/business/users/columns.tsx), [operaciones](../../../../src/areas/business/users/api/users.ts), [asignaciones](../../../../src/areas/business/users/lib/access.ts) y [entrega](../../../../src/shared/ui/InvitationDelivery.tsx). Las variantes complementan los estados de V2A con V6A. Se implementaría una sola lista y una ficha.
+
+## Qué conserva cada vista
+
+| Parte | Hoy y dato fuente | Criterio para el piloto |
+| --- | --- | --- |
+| Lista | La consulta paginada admite búsqueda, estado, empresa, sin empresa y orden. El resumen se consulta aparte sin filtros | Indicar que el conteo es global. No añadir cantidades a las opciones de filtro. La lista vacía por búsqueda ofrece salida sin sugerir que desaparecieron todos los miembros |
+| Empresa | Las opciones remotas dependen de companies.read y de la apertura del filtro | No cargar opciones restringidas ni predeterminar otra empresa en silencio al volver. Conservar el caso Sin empresa |
+| Tarjeta | Miembro con estado, rol de organización y empresa. Invitación con estado, entrega, empresa y vencimiento | Dar prioridad visual al nombre o contacto, situación y dato decisivo. Mantener identificados y alcanzables todos los datos requeridos, incluida la diferencia entre entrega y aceptación. No deducir el canal a partir del nombre |
+| Ficha | Roles de Organización, asignaciones por empresa y pestañas registradas | Guardar una vez con versión. Conservar asignaciones inactivas. Las acciones de la pestaña de un módulo permanecen dentro de esa pestaña. No exponer el formulario editable al perfil de consulta |
+| Retorno | El guardado actual invalida consultas y navega al listado | Verificar explícitamente búsqueda, filtros, orden, posición y foco. Resolver el retorno dentro del acceso. Si desapareció la fila, enfocar un vecino o el título sin reabrir el elemento. Acceso directo sin origen vuelve a Usuarios |
+| Propuesta | El Asistente entra por las acciones y guardas existentes | Mostrar actor, efecto, diferencias y limitaciones. Volver a validar la versión, la autorización y el destino. La sugerencia sigue necesitando la intervención humana correspondiente |
+
+## U30 · Permisos de invitación y edición
+
+El listado usa canManage para mostrar Revocar. En la ficha la acción figura dentro del menú condicionado por canManage. El controlador del back exige users.invite al revocar y Users.Invite y Users.Manage incluyen por separado Users.Read. El desajuste es de visibilidad y prueba. El servidor mantiene la autorización. Reproducir en ambas vistas con una invitación revocable y un miembro administrable distintos.
+
+| Permisos efectivos además de lectura | Invitar | Reenviar y revocar invitación válida | Editar acceso y estado de un miembro elegible |
+| --- | --- | --- | --- |
+| Ninguno | Oculto | Oculto | Oculto |
+| Solo invite | Disponible | Disponible | Oculto |
+| Solo manage | Oculto | Oculto | Disponible |
+| Ambos | Disponible | Disponible | Disponible |
+
+Verificar además acceso sin lectura, permiso revocado tras abrir, invitación ya aceptada o identificador ausente, cuenta en borrado y cambio de organización. Si el menú queda vacío, ocultar su disparador. No habilitar la administración de la invitación de empresa por extrapolación. El ámbito de empresa tiene sus propias rutas. El caso U30 es transversal y queda fuera de los 29 estados de lienzo.
+
+## Estados por pareja
+
+El paso es la posición en el selector de la pareja contando desde uno. Para el teléfono usar el mismo identificador con prefijo M-. Los resultados siguientes son criterios de producto para la prueba futura, aun cuando el lienzo solo ilustre un estado.
+
+| Caso | Pareja y posición | Estado aprobado | Acción a probar | Resultado exigible | Casos comunes |
+| --- | --- | --- | --- | --- | --- |
+| U01 | V2A-Usuarios · 1 | Usuarios | Ordenar por nombre, filtrar por empresa y entrar desde la fila | Conservar consulta y volver a la misma persona con foco | T13 T19 |
+| U02 | V2A-Usuarios · 2 | Invitar usuario | Abrir Invitar y cancelar antes de enviar | Solo users.invite ofrece el alta y se emiten cero POST | T11 T37 |
+| U03 | V2A-Usuarios · 3 | Invitación sin confirmar | Abrir la explicación de entrega incierta | Sin confirmar nunca equivale a aceptada ni se reenvía al consultar | T18 T42 |
+| U04 | V2A-Usuarios · 4 | Primera carga | Retener la primera consulta y liberarla | Estado de carga hasta resolver, sin mostrar vacío previo ni solicitar datos por fila | T45 |
+| U05 | V2A-Usuarios · 5 | Sin usuarios de empresa | Entrar sin miembros de la empresa del ejemplo | Distinguir el vacío de la falta de permiso y ofrecer solo acciones vigentes | T45 T47 |
+| U06 | V2A-Usuarios · 6 | Sin resultados | Buscar un valor inexistente y limpiar | Se conserva el filtro relevante y se puede recuperar la lista | T21 T24 |
+| U07 | V2A-Usuarios · 7 | Límite de solicitudes | Responder con cuota y espera del contrato | Bloquear reintento prematuro y no generar solicitudes periódicas | T46 |
+| U08 | V2A-Usuario · 1 | Acceso del usuario | Editar permisos de un miembro y cancelar el abandono | Se mantiene el borrador y la versión inicial | T43 |
+| U09 | V2A-Usuario · 2 | Cambiar roles de empresa | Cambiar el rol de una empresa conservando las demás | Solo se modifica la asignación elegida al guardar con versión | T33 T41 |
+| U10 | V2A-Usuario · 3 | Agregar empresa | Agregar una empresa autorizada con roles válidos | Sin duplicados, las asignaciones inactivas previas se conservan | T34 T35 |
+| U11 | V2A-Usuario · 4 | Último dueño | Intentar dejar la organización sin dueño activo | 409 LastTenantAdmin y datos recuperables, sin éxito local | T41 T50 |
+| U12 | V2A-Usuario · 5 | Organización no disponible | Retirar acceso durante la consulta de la ficha | Vaciar datos privados y regresar a un destino válido | T03 T47 |
+| U13 | V2A-Usuario · 6 | Solo lectura | Abrir con users.read sin manage ni invite | Acceso legible, sin guardar, revocar, invitar ni consultar opciones de edición | T49 |
+| U14 | V2A-Usuario · 7 | Quitar de la organización | Confirmar la quita del miembro con versión antigua | Mostrar el conflicto y conservar el acceso vigente sin reintento automático | T38 T41 |
+| U15 | V2A-Usuario · 8 | Quitar de la empresa | Quitar una empresa del borrador y guardar | Se actualiza la ficha del miembro sin borrar la membresía de la organización | T33 T41 |
+| U16 | V6A-A02 · 1 | Lista | Comparar miembro activo e invitación vencida | Identidad, empresa y estado tienen sentido sin depender del color | T17 T18 |
+| U17 | V6A-A02 · 2 | Entrega: por qué | Abrir y cerrar el motivo junto a la entrega | Canal y explicación asociados, foco restaurado | T09 T36 |
+| U18 | V6A-A02 · 3 | Reenviar una invitación sin confirmar | Solicitar reenvío con resultado anterior incierto | Advertencia del canal y confirmación antes de un único POST | T37 T42 |
+| U19 | V6A-A02 · 4 | Invitar usuario: lo que no podés dar | Elegir un rol superior al propio | No se concede. Rechazo por código visible sin perder el resto del formulario | T35 T50 |
+| U20 | V6A-A02 · 5 | Invitación reenviada | Resolver un reenvío y refrescar | Una actualización del estado lógico sin prometer aceptación ni entrega | T42 T45 |
+| U21 | V6A-A02 · 6 | Sin coincidencias | Aplicar una consulta sin filas y volver | No se pierden los filtros al abrir o cerrar el panel | T21 T24 |
+| U22 | V6A-A03 · 1 | Invitación: pendiente | Entrar con entrega Pending | Presentar espera y vigencia separadas, sin duplicar el envío | T18 T42 |
+| U23 | V6A-A03 · 2 | Invitación: enviada | Entrar con entrega Sent | La invitación sigue pendiente de aceptación si ese es el estado de membresía | T18 T25 |
+| U24 | V6A-A03 · 3 | Invitación: sin confirmar | Entrar con entrega Uncertain | Explicación y decisión explícita antes de reenviar | T37 T42 |
+| U25 | V6A-A03 · 4 | Reenviar una invitación sin confirmar | Confirmar reenvío desde la ficha | POST con el identificador de invitación y clave de la intención, no del miembro | T42 T49 |
+| U26 | V6A-A03 · 5 | Invitación: no se pudo enviar | Entrar con entrega Failed | Mostrar motivo recuperable para el canal sin reenvío espontáneo | T18 T45 |
+| U27 | V6A-A03 · 6 | Invitación por teléfono: sin confirmar | Entrar sin correo con invitación por teléfono | Solo contacto autorizado del canal y alternativa conforme al módulo disponible | T18 T48 |
+| U28 | V6A-A03 · 7 | Roles: lo que no podés dar | Intentar delegar un rol no otorgable | Rechazo según el servidor, roles anteriores conservados | T35 T50 |
+| U29 | V6A-A03 · 8 | Invitación reenviada | Terminar el reenvío y volver a la lista | Ficha y lista se reconcilian con el dato leído y el foco vuelve al origen | T19 T42 |
+
+## Condición de salida
+
+Cerrar primero el recorte de navegación de Plataforma en I01 y asegurar las muestras compartidas I08. En Usuarios, validar U30 antes de mover acciones. Extender a las demás áreas cuando U01–U29 cumplan su resultado, las cuatro combinaciones de U30 sean coherentes entre lista, ficha y API, la tarjeta anterior conserve su comportamiento y los controles de [marca y ancho](marcas.md) pasen. Un contrato faltante se remite a su área. No duplicar la ruta ni simular éxito para completar el recorrido.

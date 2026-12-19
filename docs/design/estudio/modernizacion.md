@@ -1,5 +1,7 @@
 # Modernización visual · Inventario de partida
 
+V7A · [Mapa de componentes, variantes, marcas y pruebas](V7A/README.md). La adopción progresiva conserva las parejas aprobadas y comienza con el [piloto de Usuarios](V7A/piloto.md).
+
 **Corte del 17/12/2026 · V3G.** El plan de Diseño vive en el back, en `docs/plans/2026-12-16-modernizacion-visual.md`. Esta lista permite localizar cada fuente incluso cuando se renueva la navegación. Para abrir una, buscá el ID en el Estudio. El prefijo `M-` identifica su vista de teléfono por convención. No deducir la aprobación, el acceso ni la existencia de una ruta por el nombre.
 
 [V3G](V1E-Sistema/pruebas.md#consolidación-v3g) ajusta la pareja de Suscribirme, seis acciones móviles y cuatro capítulos de V1E. Dos recorridos de 15 pasos reutilizan las fuentes. El [inventario de V4](inventario-v4.md) distribuye los 272 tableros de partida por acceso y tarea. Las etiquetas históricas de página agrupan fuentes y no determinan permisos.
