@@ -1,5 +1,7 @@
 # V5C · Perfil y cuenta personal
 
+**Presentación de listas · Decisión 327.** [Comunicación y atención](../Comunicacion-Compacta/README.md) para V5C-C09. [Formularios e integraciones](../Formularios-Compactos/README.md) para V5C-C01, V5C-C08. Usar la pareja compacta para identificación, acciones y consulta. Conservar aquí el resto de estados, permisos, edición y regreso.
+
 **Aprobación visual del 18/12/2026.** Las 9 parejas de Genérico, Nexobyte, Tower Travel y Del Sud conservan los estados presentados. El Estudio ofrece 168 pasos en cada tamaño. Las fuentes originales siguen disponibles.
 
 [Inventario V5](../inventario-v5.md#v5c) · [Escritorio](../../recorridos/v5c-escritorio.json) · [Celular](../../recorridos/v5c-telefono.json) · [V1E](../V1E-Sistema/guia.md)

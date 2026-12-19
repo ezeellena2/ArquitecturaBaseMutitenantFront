@@ -1,5 +1,7 @@
 # V4A · Formularios, carpetas y catálogos
 
+**Presentación de listas · Decisión 327.** [Formularios e integraciones](../Formularios-Compactos/README.md) para V4A-Formularios, V4A-Recuperar, V4A-Catalogos, V4A-Biblioteca, V4A-Faltan, V4A-Datos. Usar la pareja compacta para identificación, acciones y consulta. Conservar aquí el resto de estados, permisos, edición y regreso.
+
 **Aprobación visual del 17/12/2026.** Genérico, Nexobyte, Tower Travel y Del Sud. La copia aprobada conserva los 46 lienzos y 180 situaciones específicas por dispositivo. La selección de Estados agrega seis casos comunes por pareja. En la aplicación siguen pendientes la implementación de la modernización y las verificaciones de permisos, datos, idioma inglés, dispositivos físicos y concurrencia.
 
 [Inventario y originales](../inventario-v4.md#v4a) · [Escritorio](../../recorridos/v4a-escritorio.json) · [Celular](../../recorridos/v4a-telefono.json) · [Biblioteca](../V1E-Sistema/guia.md)

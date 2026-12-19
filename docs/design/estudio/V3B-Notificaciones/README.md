@@ -1,5 +1,7 @@
 # Notificaciones N1 a N3 · V3B
 
+**Presentación de listas · Decisión 327.** [Actividad y vencimientos](../Actividad-Compacta/README.md) para V3B-Recordatorios, V3B-Agenda. [Comunicación y atención](../Comunicacion-Compacta/README.md) para V3B-Bandeja, V3B-Reglas, V3B-Entregas, V3B-Remitentes. Usar la pareja compacta para identificación, acciones y consulta. Conservar aquí el resto de estados, permisos, edición y regreso.
+
 Aprobación visual del 17/12/2026 en Genérico, Nexobyte, Tower Travel y Del Sud. Abrí [escritorio](../../recorridos/v3b-escritorio.json) o [celular](../../recorridos/v3b-telefono.json) en el Estudio. Cada recorrido tiene 320 pasos. Los primeros 14 presentan las tareas principales y los 306 siguientes son casos independientes. Para ir al caso de la guía local sumá 14 a su número. Las variantes se pueden elegir también en Estados.
 
 ## Recorrido por acceso

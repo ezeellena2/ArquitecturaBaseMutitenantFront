@@ -1,5 +1,7 @@
 # Notificaciones N7 a N9 · V3D
 
+**Presentación de listas · Decisión 327.** [Actividad y vencimientos](../Actividad-Compacta/README.md) para V3D-Calendario. [Comunicación y atención](../Comunicacion-Compacta/README.md) para V3D-Origenes, V3D-Secuencia, V3D-Empresa. Usar la pareja compacta para identificación, acciones y consulta. Conservar aquí el resto de estados, permisos, edición y regreso.
+
 Aprobación visual del 17/12/2026 en Genérico, Nexobyte, Tower Travel y Del Sud. En el Estudio elegí [escritorio](../../recorridos/v3d-escritorio.json) o [celular](../../recorridos/v3d-telefono.json). Los pasos 1–12 corresponden a las pantallas 36–47 y los pasos 13–282 a situaciones independientes. Para comparar usá el [antecedente](../NT-Bandeja/canvas.json) y su pareja con prefijo `M-`.
 
 N7 conserva la atención simple cuando se retira Automatizaciones. N8 separa reglas de Organización, asignación de Empresa y seguimiento propio. N9 distingue propuesta, autorización humana y ejecución bajo mandato. Los ejemplos no generan efectos reales.

@@ -1,5 +1,7 @@
 # V3F · Soporte S1 a S7
 
+**Presentación de listas · Decisión 327.** [Comunicación y atención](../Comunicacion-Compacta/README.md) para V3F-Pedidos, V3F-Avisos, V3F-Similares. Usar la pareja compacta para identificación, acciones y consulta. Conservar aquí el resto de estados, permisos, edición y regreso.
+
 **Diseño aprobado el 17/12/2026.** Dieciocho tareas en Genérico, Nexobyte, Tower Travel y Del Sud. Dos tamaños de referencia, español e inglés. El catálogo de producto toma estas 36 fuentes. [SO](../SO-Pedidos/README.md) conserva los originales como comparación. La aprobación se limita a la presentación del alcance definido en la spec de Soporte.
 
 En el [Estudio](../../../../scripts/estudio-diseno/README.md) abrí **V3F-Pedidos** o **M-V3F-Pedidos**. Cambiá marca y en **Estados** elegí situación e idioma. Usá **Probar** para actuar dentro de la muestra. Al cambiar de paso los datos vuelven a su ejemplo. En Comparar, elegí el antecedente SO del mismo dispositivo. La cámara y galería de 07 en el teléfono sustituyen la barra de grabación de escritorio. En 09 y 18 entrás como operador de Plataforma.

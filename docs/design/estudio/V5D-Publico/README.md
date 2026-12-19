@@ -1,5 +1,7 @@
 # V5D · Portal y sitios públicos
 
+**Presentación de listas · Decisión 327.** [Formularios e integraciones](../Formularios-Compactos/README.md) para V5D-D02. Usar la pareja compacta para identificación, acciones y consulta. Conservar aquí el resto de estados, permisos, edición y regreso.
+
 **Aprobación visual del 18/12/2026.** Las 4 parejas de Genérico, Nexobyte, Tower Travel y Del Sud conservan los estados presentados. El Estudio ofrece 64 pasos en cada tamaño. Las fuentes originales siguen disponibles.
 
 [Inventario V5](../inventario-v5.md#v5d) · [Escritorio](../../recorridos/v5d-escritorio.json) · [Celular](../../recorridos/v5d-telefono.json) · [V1E](../V1E-Sistema/guia.md)

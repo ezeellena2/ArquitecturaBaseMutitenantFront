@@ -1,8 +1,27 @@
 # V1 a V6 · Revisión de listas y detalle
 
-**18/12/2026 · Diseño.** La decisión 325 aprueba [Usuarios de Organización](Usuarios-Compacta/README.md) en Genérico, Nexobyte, Tower Travel y Del Sud. La clasificación de las demás parejas orienta su próxima revisión. Conservan sus versiones aprobadas hasta comparar el cambio. La implementación del nuevo aspecto está pendiente.
+## Cierre de las cuatro tandas
 
-**Avance posterior al diagnóstico · Decisión 326.** [Siete parejas incorporadas](Accesos-Compactos/README.md) de V2A y V2B en las cuatro marcas. Con Usuarios suman nueve referencias de origen con presentación aprobada. De las 98 clasificadas para compactar o ajustar quedan 91 por decidir. La tabla conserva el diagnóstico inicial. Los 14 tableros nuevos son variantes y no se suman a las 491 parejas. Actividad y vencimientos sigue en propuesta. Para próximas revisiones se presenta solo Genérico en ambos tamaños. Se conserva la compatibilidad de marca y se revisan aparte las diferencias que afecten lectura, identidad o distribución.
+**19/12/2026 · Decisiones 325 a 327.** La clasificación de abajo registra el diagnóstico del 18/12. Las 61 referencias para compactar y las 37 para ajustar tienen presentación aprobada. Los cambios cubren la lista y su consulta. Los tableros previos conservan los derechos de acceso, la edición, las confirmaciones, la recuperación y los errores. Las 52 comparaciones mantienen los datos simultáneos, se conservan 338 tareas y V6A-A21 sigue como referencia transversal.
+
+| Referencia | Parejas de origen | Pasos por tamaño | Aprobación visual |
+| --- | ---: | ---: | --- |
+| [Usuarios](Usuarios-Compacta/README.md) · V2A-Usuarios y V6A-A02 | 2 | 7 | Cuatro marcas |
+| [01 · Accesos y empresas](Accesos-Compactos/README.md) | 7 | 28 | Cuatro marcas |
+| [02 · Actividad y vencimientos](Actividad-Compacta/README.md) | 27 | 95 | Genérico |
+| [03 · Comunicación y atención](Comunicacion-Compacta/README.md) | 35 | 130 | Genérico |
+| [04 · Formularios e integraciones](Formularios-Compactos/README.md) | 29 | 112 | Genérico |
+
+Las tres últimas tandas aportan 91 parejas, 182 tableros y 337 pasos por tamaño. Los sufijos reproducen el id de origen. Anteponer LC2-, LC3- o LC4- y luego M- para celular. En las cuatro tandas hay 98 variantes y Usuarios agrega una compartida por dos antecedentes. No volver a contarlas en el inventario de 491. Consultar la matriz de cada tanda para ubicar el ejemplo, los límites y los originales.
+
+## Navegación de escritorio
+
+La presentación simplificada de las listas deja fuera parte del marco para concentrar la comparación en el contenido. Se mantiene la [regla del menú y el panel](../../architecture/tema.md#menú-lateral-y-panel-de-administración). En una ruta de panel se ve el lateral principal y un solo submenú contextual. Recargar vuelve a abrir el grupo correspondiente. Contraer el lateral conserva el panel. El botón del borde cierra solo el panel. El contenido se redistribuye y conserva su selección.
+
+- **Organización.** Administración agrupa Usuarios y Roles en Gestión de usuarios. Gestión de formularios muestra Formularios, Documentos recibidos, Catálogos, Biblioteca y Formularios que faltan según las facultades del acceso. Datos de las personas depende de Administración.
+- **Plataforma.** Gestión reúne Organizaciones, Cuentas y Recuperaciones. Administración conserva Auditoría, Legales y Configuración. Respetar los aportes de módulos y la visibilidad efectiva.
+- **Excepciones.** Inicio puede quedar sin segundo panel. Personal y la página pública conservan su navegación propia. La columna de conversaciones y una ficha de detalle son contenido. En teléfono se mantienen las entradas inferiores y Más para los grupos correspondientes.
+- **Contraste.** Seguir `src/layouts/PrivateLayoutFrame.tsx`, `components/Sidebar.tsx` y `components/AdminPanel.tsx` dentro de layouts, `src/layouts/navigation/` y el registro del módulo. Probar panel abierto, cerrado y lateral contraído con filtro aplicado, volver de la ficha y verificar permisos. Los ejemplos abreviados no reemplazan el marco compartido.
 
 ## Qué conviene cambiar
 
@@ -28,7 +47,7 @@ Cada enlace abre el detalle por pantalla con las fuentes de escritorio y móvil,
 | [V6](V7A/revision-v6.md) | 49 | 1 | 8 | 3 | 13 | 23 | 1 | 781 |
 | **Total** | 491 | 2 | 61 | 37 | 52 | 338 | 1 | 6004 |
 
-**Prioridad**. Empezar por Roles, Cuentas, Operadores, Empresas, Miembros, Roles de empresa y Organizaciones. Son siete referencias próximas a Usuarios y permiten probar homónimos, filtros y alcance. Operadores conserva su filtro en Cuentas. Cruzar Miembros y Cuentas con A04 y A05 de V6. Hacer la comparación antes de tocar el resto de la biblioteca.
+**Cruces.** En Cuentas y Miembros sigue vigente la tanda 01. LC4-V6A-A04 y LC4-V6A-A05 precisan la invitación con entrega sin confirmar. Operadores sigue siendo un filtro de Cuentas. Separar permisos individuales y roles de empresa.
 
 ## Hallazgos y criterios de aceptación
 
@@ -44,7 +63,7 @@ Cada enlace abre el detalle por pantalla con las fuentes de escritorio y móvil,
 | Identidad y acceso público | Ingreso, segundo factor y destinos de invitación son pasos de decisión. Directorio sí permite reducir metadatos por organización. | Preservar método, perfil, error y siguiente paso. La consulta pública solo muestra datos publicados, sin acciones de administración. |
 | Conexiones, MCP y modelos | Hay que distinguir conexión, uso, autoridad efectiva, vencimiento y consumo. La revisión de herramienta y el costo por modelo exigen comparar. | En listas conservar nombre, ambiente o estado decisivo. No llevar secretos al detalle. Mantener pagador de voz y texto, finalidad y diferencia entre gestión y uso. Probar revocación sin exponer resultados privados. |
 
-## Recorrido de adopción
+## Recorrido de contraste antes de implementar
 
 1. **Identidad administrativa.** Usar las siete referencias de prioridad. Mostrar antes y propuesta con los mismos registros. Probar nombre repetido, cuenta suspendida y solo lectura. Conservar la diferencia entre permiso individual de operador y rol de empresa.
 2. **Actividad y vencimientos.** Auditorías, solicitudes, turnos, contratos y tareas de fondo. Probar dato incierto, expiración y ausencia de acciones. Nunca esconder el riesgo que cambia una decisión.
@@ -56,12 +75,29 @@ Para cada familia entregar qué campos salen de la fila, dónde se recuperan, me
 
 ## Cobertura y límites
 
+### Control final del 19/12
+
+| Superficie | Cobertura | Alcance del resultado |
+| --- | --- | --- |
+| V1 a V6 | 491 parejas en cuatro marcas, 3928 vistas iniciales en 1440 y 390 | Carga, contenido, marca, controles y ancho de documento. Se mantuvieron los textos y las firmas de controles respecto del diagnóstico. Las 12.008 situaciones tienen paso de recorrido. |
+| Usuarios y tandas 01 a 04 | 99 parejas compactas para 100 referencias de origen | Conservar identificadores, rutas, acciones y variantes anteriores. Sin sumar nuevas tareas. |
+| Tandas 02 a 04 | 728 vistas iniciales entre las cuatro marcas, 182 adaptaciones Genérico a 768 y 320 y 156 variantes adicionales en Genérico | Las acciones de fila coinciden entre marcas en el mismo estado. El cambio de ancho y la apertura de las fichas se prueban por separado. |
+| V6A-A21 | 13 situaciones por dos tamaños y cuatro marcas | 104 montajes para comparar orden y lectura, sin ruta ni permiso adicional. |
+
+La comprobación de las tres tandas en Genérico ejercitó 1348 aperturas de registro y 558 aperturas de menú, contando ambos dispositivos y las variantes de presentación. Incluye las campanas con su destino, consulta de la ejecución incierta, elección por zona, filtro del directorio, credenciales y destinos MCP. En Catálogos se verificó el regreso del foco al nombre con Escape desde Probar. Las operaciones de escritura se mantienen ilustrativas.
+
+**Fidelidad de Genérico.** Se contrastaron las 182 vistas iniciales de las tandas 02 a 04 con el contenido aprobado. En escritorio se excluyó la franja de marca del lateral. En Clientes y Aprobaciones de operadores, las capturas previas de ambos tamaños diferían del visor interactivo. Se verificó la coincidencia con el visor en los cuatro casos. Usar la versión interactiva para estos ejemplos.
+
+**Antes de implementar.** Repetir la consulta bajo el marco real, con el segundo panel abierto donde corresponda. Al alternar el lateral o cerrar el panel, la ruta y los filtros deben conservarse. En la aplicación quedan por verificar la invalidación de permisos mientras la ficha está abierta, el orden con paginado remoto y homónimos, las confirmaciones, el teclado completo, el lector de pantalla y los dispositivos físicos. Seguir [LC01 a LC09](V1E-Sistema/pruebas.md#listas-compactas) con los estados de los originales.
+
+### Antecedentes
+
 - **Alcance completo de fuentes.** 27 tandas, 491 parejas, 982 fuentes y 12.008 opciones vinculadas a un paso. Son 6004 por tamaño. En Soporte 07 se mantiene la diferencia entre grabación y cámara o galería.
-- **Vistas iniciales.** 3928 presentaciones a 1440 × 900 y 390 × 844, más 3928 controles a 768 y 320 px en Chromium. Se comprobó montaje, identificación de marca, ancho de documento y controles visibles. Los 7856 montajes tuvieron contenido, sin error de página ni desborde horizontal del documento. Cambiar el ancho de un marco fijo no demuestra redistribución del contenido.
+- **Diagnóstico del 18/12.** 3928 presentaciones a 1440 × 900 y 390 × 844, más 3928 controles a 768 y 320 px en Chromium. Se comprobó montaje, identificación de marca, ancho de documento y controles visibles. Los 7856 montajes tuvieron contenido, sin error de página ni desborde horizontal del documento. Cambiar el ancho de un marco fijo no demuestra redistribución del contenido.
 - **Marcas.** Las diferencias de firma de controles en la portada, el directorio y los documentos de V5D corresponden al texto del logo y a la marca seleccionada. Se mantiene el nombre accesible de retorno. La identidad de una organización pública se respeta por separado.
 - **Inspección de señales.** En MS las mediciones de ancho interno de seis cabeceras móviles incluyen la decoración. Verificar también el contenido real antes de reportar recorte. En V2C y V2F el detector de contraste de texto señaló interruptores sin texto interior. Evaluar el contraste del control y su indicador por separado. En V2A las filas de Paula y Ana junto al pie móvil recuperaron la zona vertical al centrarlas. Mantener el control de última fila y esquinas. Estas mediciones no certifican accesibilidad.
 - **Usuarios aprobado.** Se probaron tres perfiles por cuatro marcas y cuatro anchos. Se abrió la consulta por nombre, se comprobaron los menús por situación y el paso de menú a consulta sin superposición. Las acciones de gestión permanecen ilustrativas. El ejemplo usa el logo del Estudio.
 
-**Seguimiento del Estudio.** El cambio de la portada de V7B en la hoja común modificó las revisiones aunque las paletas que consume el Estudio seguían iguales. Al reconstruir el catálogo con la hoja de `4204720e` coincidieron las 982 revisiones anteriores. Se contrastaron las fuentes y las cuatro marcas con una muestra de salida por carpeta. Se renovaron únicamente las referencias de los manifiestos V1–V6. El estado local del navegador y las decisiones humanas son independientes. La biblioteca V1E y el nuevo ejemplo de Usuarios quedan fuera de las 491 parejas.
+**Seguimiento previo del 18/12.** El cambio de la portada de V7B en la hoja común modificó las revisiones aunque las paletas que consume el Estudio seguían iguales. Al reconstruir el catálogo con la hoja de `4204720e` coincidieron las 982 revisiones anteriores. Se contrastaron las fuentes y las cuatro marcas con una muestra de salida por carpeta. Se renovaron únicamente las referencias de los manifiestos V1–V6. El estado local del navegador y las decisiones humanas son independientes. La biblioteca V1E y el nuevo ejemplo de Usuarios quedan fuera de las 491 parejas.
 
 **Alcance de la revisión.** La matriz cubre las vistas iniciales y la existencia de recorridos para cada opción. Las capturas son de lienzos con datos ficticios. El control manual se concentró en las listas y en los casos dudosos. Las transiciones de cada estado, lector de pantalla, zoom, dispositivo físico, permisos reales, servicios y efectos necesitan sus pruebas específicas. No inferir conformidad integral a partir de un montaje ni sustituir la verificación de producto.

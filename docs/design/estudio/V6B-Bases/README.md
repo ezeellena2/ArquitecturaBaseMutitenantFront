@@ -1,5 +1,7 @@
 # V6B · Bases externas
 
+**Presentación de listas · Decisión 327.** [Formularios e integraciones](../Formularios-Compactos/README.md) para V6B-B01, V6B-B06. Usar la pareja compacta para identificación, acciones y consulta. Conservar aquí el resto de estados, permisos, edición y regreso.
+
 **Aprobación visual del 18/12/2026.** Las 12 parejas de Genérico, Nexobyte, Tower Travel y Del Sud conservan los estados presentados. El Estudio ofrece 240 pasos en cada tamaño. Las fuentes originales siguen disponibles.
 
 [Inventario V6](../inventario-v6.md#v6b) · [Escritorio](../../recorridos/v6b-escritorio.json) · [Celular](../../recorridos/v6b-telefono.json) · [V1E](../V1E-Sistema/guia.md)

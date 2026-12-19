@@ -1,5 +1,7 @@
 # V2B · Empresas y organizaciones
 
+**Presentación de listas · Decisión 327.** [Actividad y vencimientos](../Actividad-Compacta/README.md) para V2B-Historial, V2B-Duenos, V2B-Modulos. [Formularios e integraciones](../Formularios-Compactos/README.md) para V2B-Integraciones. Usar la pareja compacta para identificación, acciones y consulta. Conservar aquí el resto de estados, permisos, edición y regreso.
+
 **Decisión 326 · 18/12/2026.** Para Empresas, Miembros, Roles de empresa y Organizaciones prevalecen las [listas compactas de Accesos](../Accesos-Compactos/README.md) en la fila, ⋮ y consulta rápida de escritorio y celular. Se conservan los estados de este recorrido y las fichas de gestión.
 
 **Aprobada el 16/12/2026.** La aprobación abarca las 16 parejas y 66 situaciones adicionales en Genérico, Nexobyte, Tower Travel y Del Sud. Cada pareja incluye 1440 × 900 y 390 × 844. Son vistas de cuatro familias de pantallas ya existentes, incluidos diálogos y pestañas. Su adopción en la aplicación sigue pendiente.

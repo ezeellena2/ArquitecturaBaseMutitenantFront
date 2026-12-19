@@ -1,5 +1,7 @@
 # Administración global de Plataforma · V2D
 
+**Presentación de listas · Decisión 327.** [Actividad y vencimientos](../Actividad-Compacta/README.md) para V2D-Recuperaciones, V2D-Legales. Usar la pareja compacta para identificación, acciones y consulta. Conservar aquí el resto de estados, permisos, edición y regreso.
+
 Aprobada el 16/12/2026. Abrí el Estudio y elegí el recorrido de [escritorio](../../recorridos/v2d-escritorio.json) o [celular](../../recorridos/v2d-telefono.json). Los primeros 24 pasos recorren el circuito principal. Los pasos 25–128 son alternativas independientes. Cambiá entre Genérico, Nexobyte, Tower Travel y Del Sud sin cambiar el paso. Las parejas de la tabla son las fuentes para el Estudio.
 
 | Paso | Lienzos | Qué revisar | Situaciones adicionales |

@@ -1,5 +1,7 @@
 # V4C · Carga, conversaciones y atención
 
+**Presentación de listas · Decisión 327.** [Formularios e integraciones](../Formularios-Compactos/README.md) para V4C-Opciones, V4C-Archivos, V4C-Asistentes, V4C-Casos, V4C-Preguntas. Usar la pareja compacta para identificación, acciones y consulta. Conservar aquí el resto de estados, permisos, edición y regreso.
+
 **Aprobación visual del 17/12/2026.** Genérico, Nexobyte, Tower Travel y Del Sud. La copia aprobada conserva los 48 lienzos y 257 situaciones específicas por dispositivo. La selección de Estados agrega seis casos comunes por pareja. En la aplicación siguen pendientes la implementación de la modernización y las verificaciones de permisos, datos, idioma inglés, dispositivos físicos y concurrencia.
 
 [Inventario y originales](../inventario-v4.md#v4c) · [Escritorio](../../recorridos/v4c-escritorio.json) · [Celular](../../recorridos/v4c-telefono.json) · [Biblioteca](../V1E-Sistema/guia.md)

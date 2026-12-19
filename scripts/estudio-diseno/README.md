@@ -2,6 +2,10 @@
 
 Herramienta local del front para consultar el lienzo, diseñar variantes y preparar fuentes nuevas. Usa las dependencias del front. Desde la raíz de este repositorio ejecutá `npm run estudio` y abrí [el Estudio](http://127.0.0.1:4179/). Para otro puerto usá `npm run estudio -- 4180`. Si falta el navegador de pruebas para PNG, instalalo con `npx --yes playwright install chromium`. Cerrá el servidor con Ctrl+C. No hace falta levantar la aplicación, Aspire o una cuenta de Claude.
 
+## Listas de las cuatro tandas
+
+El [control V1 a V6](../../docs/design/estudio/revision-compacta.md) conserva las fuentes anteriores. Las listas se abren desde [Accesos](../../docs/design/estudio/Accesos-Compactos/README.md), [Actividad](../../docs/design/estudio/Actividad-Compacta/README.md), [Comunicación](../../docs/design/estudio/Comunicacion-Compacta/README.md) y [Formularios](../../docs/design/estudio/Formularios-Compactos/README.md). En Probar usá el nombre y el menú de la fila. En Estados compará las variantes disponibles. En Recorridos elegí el mismo dispositivo. Para contrastar el marco del producto conservá el lateral y el submenú según la [sección activa](../../docs/design/estudio/revision-compacta.md#navegación-de-escritorio).
+
 ## Accesos administrativos
 
 Abrí [V2C](../../docs/design/estudio/V2C-Configuracion/README.md) para los recorridos de 92 pasos. Del 01 al 08 revisá configuración de Organización, dominios y página. Del 09 al 16 compará las auditorías, especialmente 12 y 15. Los pasos 17 a 92 cubren variantes independientes.

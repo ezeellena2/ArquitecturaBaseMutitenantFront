@@ -1,5 +1,7 @@
 # WhatsApp de Plataforma · V2F
 
+**Presentación de listas · Decisión 327.** [Comunicación y atención](../Comunicacion-Compacta/README.md) para V2F-Consultas, V2F-Equipos, V2F-Plantillas, V2F-Sistema. Usar la pareja compacta para identificación, acciones y consulta. Conservar aquí el resto de estados, permisos, edición y regreso.
+
 Aprobación visual del 16/12/2026 en Genérico, Nexobyte, Tower Travel y Del Sud. Abrí [escritorio](../../recorridos/v2f-escritorio.json) o [celular](../../recorridos/v2f-telefono.json) en el Estudio. Los primeros 32 pasos forman el recorrido principal. Los pasos 33–178 son situaciones independientes. Usá Lucía Fernández para recorrer las acciones del chat.
 
 ## Mejoras aprobadas

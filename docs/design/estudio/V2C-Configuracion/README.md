@@ -1,5 +1,7 @@
 # V2C · Configuración, página y auditorías
 
+**Presentación de listas · Decisión 327.** [Actividad y vencimientos](../Actividad-Compacta/README.md) para V2C-Auditoria, V2C-Seguridad. Usar la pareja compacta para identificación, acciones y consulta. Conservar aquí el resto de estados, permisos, edición y regreso.
+
 **Aprobada el 16/12/2026** para Genérico, Nexobyte, Tower Travel y Del Sud. Las 16 parejas de 1440 × 900 y 390 × 844 incluyen 76 situaciones adicionales de configuración, correo, publicación y auditoría. Se conservan los antecedentes y las decisiones de alcance de la aplicación.
 
 Desde el front ejecutá `node scripts/estudio-diseno/servidor.mjs 4202` si no está disponible. En Recorridos elegí V2C de [escritorio](../../recorridos/v2c-escritorio.json) o [celular](../../recorridos/v2c-telefono.json). Primero se recorren las 16 tareas. Las otras 76 paradas son casos independientes. Para comparar usá el antecedente de cada fila y anteponé `M-` para teléfono. En 08 existe además `Pagina-Org-Despublicar` para escritorio. En 15 y 16 usá `M-Auditoria-Plat-Detalle` como referencia de teléfono.

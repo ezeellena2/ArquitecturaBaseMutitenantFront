@@ -1,5 +1,7 @@
 # V6C · Vigencias e integraciones MCP
 
+**Presentación de listas · Decisión 327.** [Actividad y vencimientos](../Actividad-Compacta/README.md) para V6C-C12. [Formularios e integraciones](../Formularios-Compactos/README.md) para V6C-C02, V6C-C08, V6C-C11. Usar la pareja compacta para identificación, acciones y consulta. Conservar aquí el resto de estados, permisos, edición y regreso.
+
 **Aprobación visual del 18/12/2026.** Las 14 parejas de Genérico, Nexobyte, Tower Travel y Del Sud conservan los estados presentados. El Estudio ofrece 280 pasos en cada tamaño. Las fuentes originales siguen disponibles.
 
 [Inventario V6](../inventario-v6.md#v6c) · [Escritorio](../../recorridos/v6c-escritorio.json) · [Celular](../../recorridos/v6c-telefono.json) · [V1E](../V1E-Sistema/guia.md)

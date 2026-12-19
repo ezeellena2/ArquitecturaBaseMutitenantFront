@@ -1,0 +1,1148 @@
+{
+  "id": "actividad-compacta-telefono",
+  "titulo": "Actividad y vencimientos · Celular",
+  "orden": 1306,
+  "resumen": "Listas aprobadas en Genérico. Identificación, apertura y acciones según el caso.",
+  "pasos": [
+    {
+      "tablero": "M-LC2-V2B-Historial",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Historial · Identificar",
+      "texto": "Buscá Suspendió la organización en la lista.",
+      "resultado": "Movimiento y fecha y hora. La fecha permite reconstruir el orden. La ficha conserva quién intervino y el motivo reservado a Plataforma.",
+      "avanzar": "Buscá Suspendió la organización en la lista.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-LC2-V2B-Historial",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Historial · Abrir detalle",
+      "texto": "Abrí Suspendió la organización por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Suspendió la organización por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-LC2-V2B-Duenos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Dueños · Identificar",
+      "texto": "Buscá Lucía Fernández en la lista.",
+      "resultado": "Titular y último ingreso. El punto indica un acceso activo. Si el primer dueño aún no aceptó, se indica la invitación pendiente en lugar de inventar un último ingreso.",
+      "avanzar": "Buscá Lucía Fernández en la lista.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-LC2-V2B-Duenos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Dueños · Abrir detalle",
+      "texto": "Abrí Lucía Fernández por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Lucía Fernández por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-LC2-V2C-Auditoria",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Auditoría · Identificar",
+      "texto": "Buscá Cambió los roles de Tomás Acosta en la lista.",
+      "resultado": "Movimiento y fecha y hora. Compará el último movimiento con el Historial de Plataforma. Acá se preservan el ámbito y el cambio, sin operador interno, motivo privado ni IP.",
+      "avanzar": "Buscá Cambió los roles de Tomás Acosta en la lista.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "M-LC2-V2C-Auditoria",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Auditoría · Abrir detalle",
+      "texto": "Abrí Cambió los roles de Tomás Acosta por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Cambió los roles de Tomás Acosta por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "M-LC2-V2C-Seguridad",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Auditoría de Plataforma · Identificar",
+      "texto": "Buscá Suspendió una organización en la lista.",
+      "resultado": "Evento y fecha y hora. La actividad administrativa permite consultar la intervención interna autorizada. La pestaña Ingresos presenta otro conjunto de datos.",
+      "avanzar": "Buscá Suspendió una organización en la lista.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "M-LC2-V2C-Seguridad",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Auditoría de Plataforma · Abrir detalle",
+      "texto": "Abrí Suspendió una organización por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Suspendió una organización por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "M-LC2-V6A-A07",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ingresos · Identificar",
+      "texto": "Buscá Sofía Rojas en la lista.",
+      "resultado": "Cuenta y fecha y hora. El intento fallido queda identificado con texto. No se incluye la IP. Esta vista de V6A corresponde a la pestaña de seguridad del mismo acceso.",
+      "avanzar": "Buscá Sofía Rojas en la lista.",
+      "ruta": "/plataforma/auditoria"
+    },
+    {
+      "tablero": "M-LC2-V6A-A07",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ingresos · Abrir detalle",
+      "texto": "Abrí Sofía Rojas por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Sofía Rojas por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/plataforma/auditoria"
+    },
+    {
+      "tablero": "M-LC2-V2D-Recuperaciones",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Recuperaciones · Identificar",
+      "texto": "Buscá Clara Pérez en la lista.",
+      "resultado": "Solicitante y fecha del pedido. El estado y el momento distinguen los dos pedidos de Clara. Los contactos se comparan solo en la consulta autorizada. La resolución exige la revisión completa.",
+      "avanzar": "Buscá Clara Pérez en la lista.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-LC2-V2D-Recuperaciones",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Recuperaciones · Abrir detalle",
+      "texto": "Abrí Clara Pérez por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Clara Pérez por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-LC2-V2D-Recuperaciones",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Recuperaciones · Acciones",
+      "texto": "Abrí ⋮ en Clara Pérez y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Revisar solicitud. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Clara Pérez y elegí la primera opción.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-LC2-V2D-Recuperaciones",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Recuperaciones · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "M-LC2-V2D-Legales",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Documentos legales · Identificar",
+      "texto": "Buscá Política de privacidad en la lista.",
+      "resultado": "Documento y versión y vigencia. Versión vigente y próxima fecha comparten la línea. Publicar abre un proceso independiente que conserva sus confirmaciones.",
+      "avanzar": "Buscá Política de privacidad en la lista.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-LC2-V2D-Legales",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Documentos legales · Abrir detalle",
+      "texto": "Abrí Política de privacidad por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Política de privacidad por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-LC2-V2D-Legales",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Documentos legales · Acciones",
+      "texto": "Abrí ⋮ en Política de privacidad y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Publicar nueva versión. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Política de privacidad y elegí la primera opción.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-LC2-V2D-Legales",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Documentos legales · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Plataforma / Documentos legales"
+    },
+    {
+      "tablero": "M-LC2-V6A-A19",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Versiones publicadas · Identificar",
+      "texto": "Buscá Términos y condiciones en la lista.",
+      "resultado": "Documento y versión y vigencia. Variante de V6A con otros datos de ejemplo. La nueva vigencia corresponde a Términos. Consultar la versión no registra aceptación.",
+      "avanzar": "Buscá Términos y condiciones en la lista.",
+      "ruta": "/plataforma/legales"
+    },
+    {
+      "tablero": "M-LC2-V6A-A19",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Versiones publicadas · Abrir detalle",
+      "texto": "Abrí Términos y condiciones por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Términos y condiciones por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/plataforma/legales"
+    },
+    {
+      "tablero": "M-LC2-V6A-A19",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Versiones publicadas · Acciones",
+      "texto": "Abrí ⋮ en Términos y condiciones y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Publicar nueva versión. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Términos y condiciones y elegí la primera opción.",
+      "ruta": "/plataforma/legales"
+    },
+    {
+      "tablero": "M-LC2-V6A-A19",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Versiones publicadas · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/plataforma/legales"
+    },
+    {
+      "tablero": "M-LC2-V2E-Inicio",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Inicio · Identificar",
+      "texto": "Buscá Revisar la página despublicada en la lista.",
+      "resultado": "Para resolver y prioridad o fecha. Los accesos de área siguen arriba. Los pendientes conservan el orden por urgencia y fecha. Cada destino revalida el permiso.",
+      "avanzar": "Buscá Revisar la página despublicada en la lista.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Inicio",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Inicio · Abrir detalle",
+      "texto": "Abrí Revisar la página despublicada por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Revisar la página despublicada por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Inicio",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Inicio · Acciones",
+      "texto": "Abrí ⋮ en Revisar la página despublicada y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ir a Página pública. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Revisar la página despublicada y elegí la primera opción.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Inicio",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Inicio · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Pendientes",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Para resolver · Identificar",
+      "texto": "Buscá Ana Torres en la lista.",
+      "resultado": "Invitación y venció el. Conservamos el total global y las diez más antiguas. El acceso Ver las 12 mantiene el filtro de las invitaciones vencidas.",
+      "avanzar": "Buscá Ana Torres en la lista.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Pendientes",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Para resolver · Abrir detalle",
+      "texto": "Abrí Ana Torres por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Ana Torres por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Pendientes",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Para resolver · Acciones",
+      "texto": "Abrí ⋮ en Ana Torres y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ir a Usuarios. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Ana Torres y elegí la primera opción.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Pendientes",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Para resolver · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Modulos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pendientes de módulos · Identificar",
+      "texto": "Buscá Agregar medio de pago en la lista.",
+      "resultado": "Pendiente y prioridad o fecha. Los grupos preservan el origen de cada pendiente. Revisar una compra no equivale a aprobarla. El medio de pago de Meta pertenece a WhatsApp.",
+      "avanzar": "Buscá Agregar medio de pago en la lista.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Modulos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pendientes de módulos · Abrir detalle",
+      "texto": "Abrí Agregar medio de pago por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Agregar medio de pago por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Modulos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pendientes de módulos · Acciones",
+      "texto": "Abrí ⋮ en Agregar medio de pago y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ir a WhatsApp. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Agregar medio de pago y elegí la primera opción.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Modulos",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pendientes de módulos · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Empresas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Tus empresas · Identificar",
+      "texto": "Buscá Norte en la lista.",
+      "resultado": "Empresa y rol. Inicio con permisos de empresa. La cantidad de miembros se consulta solo en Norte. En Sur se omite el dato incluso en la ficha.",
+      "avanzar": "Buscá Norte en la lista.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Empresas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Tus empresas · Abrir detalle",
+      "texto": "Abrí Norte por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Norte por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Empresas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Tus empresas · Acciones",
+      "texto": "Abrí ⋮ en Norte y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ir a Norte. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Norte y elegí la primera opción.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Empresas",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Tus empresas · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Plataforma",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Inicio de Plataforma · Identificar",
+      "texto": "Buscá Cooperativa Horizonte en la lista.",
+      "resultado": "Pendiente y solicitado el. Las dos fuentes se autorizan por separado. Ante una falla se mantiene la otra. El operador abre el destino sin resolver desde Inicio.",
+      "avanzar": "Buscá Cooperativa Horizonte en la lista.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Plataforma",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Inicio de Plataforma · Abrir detalle",
+      "texto": "Abrí Cooperativa Horizonte por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Cooperativa Horizonte por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Plataforma",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Inicio de Plataforma · Acciones",
+      "texto": "Abrí ⋮ en Cooperativa Horizonte y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ver solicitud. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Cooperativa Horizonte y elegí la primera opción.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Plataforma",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Inicio de Plataforma · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Organizaciones",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Organizaciones pendientes · Identificar",
+      "texto": "Buscá Cooperativa Horizonte en la lista.",
+      "resultado": "Organización y alta solicitada. Solo altas con permiso individual de lectura. El menú lleva a la ficha para evaluar la solicitud. No ofrece aprobar ni rechazar desde Inicio.",
+      "avanzar": "Buscá Cooperativa Horizonte en la lista.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Organizaciones",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Organizaciones pendientes · Abrir detalle",
+      "texto": "Abrí Cooperativa Horizonte por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Cooperativa Horizonte por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Organizaciones",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Organizaciones pendientes · Acciones",
+      "texto": "Abrí ⋮ en Cooperativa Horizonte y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ver solicitud. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Cooperativa Horizonte y elegí la primera opción.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Organizaciones",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Organizaciones pendientes · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Recuperaciones",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Recuperaciones pendientes · Identificar",
+      "texto": "Buscá Cambio de correo en la lista.",
+      "resultado": "Pedido y solicitado el. Solo recuperaciones autorizadas. Se muestran tipo y fecha. Ni correos ni teléfonos quedan expuestos en el Inicio.",
+      "avanzar": "Buscá Cambio de correo en la lista.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Recuperaciones",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Recuperaciones pendientes · Abrir detalle",
+      "texto": "Abrí Cambio de correo por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Cambio de correo por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Recuperaciones",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Recuperaciones pendientes · Acciones",
+      "texto": "Abrí ⋮ en Cambio de correo y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ir a Recuperaciones. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Cambio de correo y elegí la primera opción.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Recuperaciones",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Recuperaciones pendientes · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-LC2-V2E-Tareas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Tareas configurables · Identificar",
+      "texto": "Buscá Actualizar tarifas en la lista.",
+      "resultado": "Tarea y próximo turno. El próximo turno se muestra cuando existe. La tarea desactivada no ofrece ejecución manual. Historial, programación y ejecución tienen autorizaciones separadas.",
+      "avanzar": "Buscá Actualizar tarifas en la lista.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-LC2-V2E-Tareas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Tareas configurables · Abrir detalle",
+      "texto": "Abrí Actualizar tarifas por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Actualizar tarifas por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-LC2-V2E-Tareas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Tareas configurables · Acciones",
+      "texto": "Abrí ⋮ en Actualizar tarifas y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ver historial, Editar programación, Ejecutar ahora. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Actualizar tarifas y elegí la primera opción.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-LC2-V2E-Tareas",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Tareas configurables · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-LC2-V2E-Historial",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Historial de ejecuciones · Identificar",
+      "texto": "Buscá Ejecución 479 en la lista.",
+      "resultado": "Ejecución y hora. El número identifica el turno. En la variante «Sin confirmar» se consulta esa misma ejecución, sin reintento automático.",
+      "avanzar": "Buscá Ejecución 479 en la lista.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-LC2-V2E-Historial",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Historial de ejecuciones · Abrir detalle",
+      "texto": "Abrí Ejecución 479 por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Ejecución 479 por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-LC2-V2E-Historial",
+      "tweaks": {
+        "estado": "Sin confirmar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Historial de ejecuciones · Sin confirmar",
+      "texto": "Abrí ⋮ en la ejecución 481.",
+      "resultado": "Consultar estado sin volver a ejecutar.",
+      "avanzar": "Abrí ⋮ en la ejecución 481.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-LC2-MS-Modulos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Identificar",
+      "texto": "Buscá Formularios en la lista.",
+      "resultado": "Módulo y precio por mes. El menú separa pedido, prueba y suscripción. El checkout y las confirmaciones de Suscribirme siguen vigentes. No se solicitan tarjetas.",
+      "avanzar": "Buscá Formularios en la lista.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "M-LC2-MS-Modulos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Abrir detalle",
+      "texto": "Abrí Formularios por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Formularios por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "M-LC2-MS-Modulos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Acciones",
+      "texto": "Abrí ⋮ en Formularios y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Pedir, Probar gratis, Suscribirme. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Formularios y elegí la primera opción.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "M-LC2-MS-Modulos",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "M-LC2-MS-Catalogo",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Catálogo · Identificar",
+      "texto": "Buscá Formularios en la lista.",
+      "resultado": "Módulo y precio por mes. El cambio de precio permanece visible. Las modalidades y los contratos se consultan en la ficha de cada módulo.",
+      "avanzar": "Buscá Formularios en la lista.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "M-LC2-MS-Catalogo",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Catálogo · Abrir detalle",
+      "texto": "Abrí Formularios por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Formularios por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "M-LC2-MS-Catalogo",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Catálogo · Acciones",
+      "texto": "Abrí ⋮ en Formularios y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ver ficha, Nuevo precio, Retirar de la oferta. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Formularios y elegí la primera opción.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "M-LC2-MS-Catalogo",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Catálogo · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "M-LC2-MS-Pedidos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Identificar",
+      "texto": "Buscá Grupo Delta · Formularios en la lista.",
+      "resultado": "Organización y módulo y fecha del pedido. El par organización y módulo permite diferenciar pedidos. Los pedidos resueltos son de consulta. La acción del menú lleva a confirmación.",
+      "avanzar": "Buscá Grupo Delta · Formularios en la lista.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "M-LC2-MS-Pedidos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Abrir detalle",
+      "texto": "Abrí Grupo Delta · Formularios por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Grupo Delta · Formularios por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "M-LC2-MS-Pedidos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Acciones",
+      "texto": "Abrí ⋮ en Grupo Delta · Formularios y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Aprobar pedido, Rechazar pedido. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Grupo Delta · Formularios y elegí la primera opción.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "M-LC2-MS-Pedidos",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "M-LC2-MS-Suscripciones",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Suscripciones · Identificar",
+      "texto": "Buscá Omega S.A. · Formularios en la lista.",
+      "resultado": "Organización y módulo y cuota y próximo cobro. Los contratos de una misma organización se distinguen por módulo. La deuda y el fin de gracia se mantienen visibles. Los cobros se concilian por período e identificador.",
+      "avanzar": "Buscá Omega S.A. · Formularios en la lista.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "M-LC2-MS-Suscripciones",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Suscripciones · Abrir detalle",
+      "texto": "Abrí Omega S.A. · Formularios por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Omega S.A. · Formularios por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "M-LC2-MS-Suscripciones",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Suscripciones · Acciones",
+      "texto": "Abrí ⋮ en Omega S.A. · Formularios y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ver cobros del período. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Omega S.A. · Formularios y elegí la primera opción.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "M-LC2-MS-Suscripciones",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Suscripciones · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "M-LC2-MS-Organizacion",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulos y topes · Identificar",
+      "texto": "Buscá Formularios en la lista.",
+      "resultado": "Módulo y origen vigente. El origen explica qué sostiene cada acceso. Compará el máximo, el plan y la excepción en Formularios. La ficha de la organización no reemplaza al contrato.",
+      "avanzar": "Buscá Formularios en la lista.",
+      "ruta": "Plataforma · Organización · Módulos"
+    },
+    {
+      "tablero": "M-LC2-MS-Organizacion",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulos y topes · Abrir detalle",
+      "texto": "Abrí Formularios por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Formularios por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Plataforma · Organización · Módulos"
+    },
+    {
+      "tablero": "M-LC2-MS-Organizacion",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulos y topes · Acciones",
+      "texto": "Abrí ⋮ en Formularios y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ver topes, Editar excepción. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Formularios y elegí la primera opción.",
+      "ruta": "Plataforma · Organización · Módulos"
+    },
+    {
+      "tablero": "M-LC2-MS-Organizacion",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulos y topes · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Plataforma · Organización · Módulos"
+    },
+    {
+      "tablero": "M-LC2-V2B-Modulos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulos de la organización · Identificar",
+      "texto": "Buscá WhatsApp en la lista.",
+      "resultado": "Módulo y disponibilidad. La prueba de WhatsApp conserva la fecha de fin. Es la pestaña operativa actual, separada de la futura comparación de topes.",
+      "avanzar": "Buscá WhatsApp en la lista.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-LC2-V2B-Modulos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulos de la organización · Abrir detalle",
+      "texto": "Abrí WhatsApp por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí WhatsApp por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-LC2-V2B-Modulos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulos de la organización · Acciones",
+      "texto": "Abrí ⋮ en WhatsApp y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Editar habilitación. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en WhatsApp y elegí la primera opción.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-LC2-V2B-Modulos",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Módulos de la organización · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "M-LC2-V3B-Recordatorios",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Mis recordatorios · Identificar",
+      "texto": "Buscá Solicitud S-082 en la lista.",
+      "resultado": "Recordatorio y fecha local. La hora es local al recordatorio. Los próximos permiten cambios. Cumplidos y cancelados se consultan sin ofrecer edición.",
+      "avanzar": "Buscá Solicitud S-082 en la lista.",
+      "ruta": "/avisos/recordatorios"
+    },
+    {
+      "tablero": "M-LC2-V3B-Recordatorios",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Mis recordatorios · Abrir detalle",
+      "texto": "Abrí Solicitud S-082 por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Solicitud S-082 por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/avisos/recordatorios"
+    },
+    {
+      "tablero": "M-LC2-V3B-Recordatorios",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Mis recordatorios · Acciones",
+      "texto": "Abrí ⋮ en Solicitud S-082 y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Editar recordatorio, Cancelar recordatorio. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Solicitud S-082 y elegí la primera opción.",
+      "ruta": "/avisos/recordatorios"
+    },
+    {
+      "tablero": "M-LC2-V3B-Recordatorios",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Mis recordatorios · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/avisos/recordatorios"
+    },
+    {
+      "tablero": "M-LC2-V3B-Agenda",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Agenda · Identificar",
+      "texto": "Buscá Rendición R-016 en la lista.",
+      "resultado": "Evaluación y fecha local. Cada turno conserva su referencia y situación. La ficha distingue atraso, corrección y revisión reemplazada. No se reenvía desde la agenda.",
+      "avanzar": "Buscá Rendición R-016 en la lista.",
+      "ruta": "/automatizaciones/agenda"
+    },
+    {
+      "tablero": "M-LC2-V3B-Agenda",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Agenda · Abrir detalle",
+      "texto": "Abrí Rendición R-016 por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Rendición R-016 por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/automatizaciones/agenda"
+    },
+    {
+      "tablero": "M-LC2-V3D-Calendario",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Calendario de atención · Identificar",
+      "texto": "Buscá Jueves 24 de diciembre en la lista.",
+      "resultado": "Fecha y horario local. La zona y el cierre excepcional importan antes de actuar. Se mantiene el acceso a simulación e impacto. La edición del calendario conserva sus propios controles.",
+      "avanzar": "Buscá Jueves 24 de diciembre en la lista.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "M-LC2-V3D-Calendario",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Calendario de atención · Abrir detalle",
+      "texto": "Abrí Jueves 24 de diciembre por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Jueves 24 de diciembre por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "M-LC2-V3D-Calendario",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Calendario de atención · Acciones",
+      "texto": "Abrí ⋮ en Jueves 24 de diciembre y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Editar excepción, Simular horario. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Jueves 24 de diciembre y elegí la primera opción.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "M-LC2-V3D-Calendario",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Calendario de atención · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "M-LC2-V6C-C12",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Avisos de vencimiento · Identificar",
+      "texto": "Buscá Gestión comercial en la lista.",
+      "resultado": "Credencial y vencimiento. El aviso identifica la conexión y la fecha. Leer, marcar como leído y resolver la rotación son acciones distintas. Ninguna vista muestra la clave.",
+      "avanzar": "Buscá Gestión comercial en la lista.",
+      "ruta": "Inicio › Campana"
+    },
+    {
+      "tablero": "M-LC2-V6C-C12",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Avisos de vencimiento · Abrir detalle",
+      "texto": "Abrí Gestión comercial por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Gestión comercial por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Inicio › Campana"
+    },
+    {
+      "tablero": "M-LC2-V6C-C12",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Avisos de vencimiento · Acciones",
+      "texto": "Abrí ⋮ en Gestión comercial y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Marcar como leído, Abrir integración. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Gestión comercial y elegí la primera opción.",
+      "ruta": "Inicio › Campana"
+    },
+    {
+      "tablero": "M-LC2-V6C-C12",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Avisos de vencimiento · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Inicio › Campana"
+    }
+  ]
+}

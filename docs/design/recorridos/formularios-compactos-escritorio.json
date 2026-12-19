@@ -1,0 +1,1352 @@
+{
+  "id": "formularios-compactos-escritorio",
+  "titulo": "Formularios e integraciones · Escritorio",
+  "orden": 1309,
+  "resumen": "Listas aprobadas en Genérico. Identificación, apertura y acciones según el caso.",
+  "pasos": [
+    {
+      "tablero": "LC4-V4A-Formularios",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Formularios · Identificar",
+      "texto": "Buscá Visita a cliente en la lista.",
+      "resultado": "Formulario y carpeta. Unificar la lista y sus acciones por permiso. Volver desde una carga con filtros y selección. Verificar borrador, versión visible, baja y sin coincidencias.",
+      "avanzar": "Buscá Visita a cliente en la lista.",
+      "ruta": "Organización · Formularios"
+    },
+    {
+      "tablero": "LC4-V4A-Formularios",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Formularios · Abrir detalle",
+      "texto": "Abrí Visita a cliente por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Visita a cliente por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización · Formularios"
+    },
+    {
+      "tablero": "LC4-V4A-Formularios",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Formularios · Acciones",
+      "texto": "Abrí ⋮ en Visita a cliente y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Cargar respuesta, Mis respuestas. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Visita a cliente y elegí la primera opción.",
+      "ruta": "Organización · Formularios"
+    },
+    {
+      "tablero": "LC4-V4A-Formularios",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Formularios · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización · Formularios"
+    },
+    {
+      "tablero": "LC4-V4A-Recuperar",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Carpetas · Identificar",
+      "texto": "Buscá Proveedores en la lista.",
+      "resultado": "Carpeta y contenido. Distinguir solo catálogos, vacío, error, cuota y conflicto. Conservar selección al reintentar.",
+      "avanzar": "Buscá Proveedores en la lista.",
+      "ruta": "Organización · Menú y formularios visibles"
+    },
+    {
+      "tablero": "LC4-V4A-Recuperar",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Carpetas · Abrir detalle",
+      "texto": "Abrí Proveedores por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Proveedores por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización · Menú y formularios visibles"
+    },
+    {
+      "tablero": "LC4-V4A-Recuperar",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Carpetas · Acciones",
+      "texto": "Abrí ⋮ en Proveedores y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ver catálogos. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Proveedores y elegí la primera opción.",
+      "ruta": "Organización · Menú y formularios visibles"
+    },
+    {
+      "tablero": "LC4-V4A-Recuperar",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Carpetas · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización · Menú y formularios visibles"
+    },
+    {
+      "tablero": "LC4-V4A-Catalogos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Catálogos · Identificar",
+      "texto": "Buscá Proveedores en la lista.",
+      "resultado": "Catálogo y origen o estado. Mantener búsqueda y carpeta. Distinguir catálogo sin uso, retirado y propuesta sin guardar.",
+      "avanzar": "Buscá Proveedores en la lista.",
+      "ruta": "Organización · Catálogos"
+    },
+    {
+      "tablero": "LC4-V4A-Catalogos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Catálogos · Abrir detalle",
+      "texto": "Abrí Proveedores por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Proveedores por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización · Catálogos"
+    },
+    {
+      "tablero": "LC4-V4A-Catalogos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Catálogos · Acciones",
+      "texto": "Abrí ⋮ en Proveedores y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ver usos, Editar catálogo, Dar de baja. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Proveedores y elegí la primera opción.",
+      "ruta": "Organización · Catálogos"
+    },
+    {
+      "tablero": "LC4-V4A-Catalogos",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Catálogos · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización · Catálogos"
+    },
+    {
+      "tablero": "LC4-V4A-Biblioteca",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Biblioteca de formularios · Identificar",
+      "texto": "Buscá Visita a cliente en la lista.",
+      "resultado": "Plantilla y categoría. Categoría, búsqueda paginada y distinción entre biblioteca vacía y filtro sin resultados.",
+      "avanzar": "Buscá Visita a cliente en la lista.",
+      "ruta": "Organización · Biblioteca de Organización"
+    },
+    {
+      "tablero": "LC4-V4A-Biblioteca",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Biblioteca de formularios · Abrir detalle",
+      "texto": "Abrí Visita a cliente por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Visita a cliente por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización · Biblioteca de Organización"
+    },
+    {
+      "tablero": "LC4-V4A-Biblioteca",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Biblioteca de formularios · Acciones",
+      "texto": "Abrí ⋮ en Visita a cliente y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Usar plantilla. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Visita a cliente y elegí la primera opción.",
+      "ruta": "Organización · Biblioteca de Organización"
+    },
+    {
+      "tablero": "LC4-V4A-Biblioteca",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Biblioteca de formularios · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización · Biblioteca de Organización"
+    },
+    {
+      "tablero": "LC4-V4A-Faltan",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Formularios que faltan · Identificar",
+      "texto": "Buscá Remitos de proveedores en la lista.",
+      "resultado": "Tema y solicitudes. Separar pendientes de revisados y de propuesta. Preservar el tema al volver desde el Asistente.",
+      "avanzar": "Buscá Remitos de proveedores en la lista.",
+      "ruta": "Organización · Temas sin formulario"
+    },
+    {
+      "tablero": "LC4-V4A-Faltan",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Formularios que faltan · Abrir detalle",
+      "texto": "Abrí Remitos de proveedores por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Remitos de proveedores por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización · Temas sin formulario"
+    },
+    {
+      "tablero": "LC4-V4A-Faltan",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Formularios que faltan · Acciones",
+      "texto": "Abrí ⋮ en Remitos de proveedores y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Preparar con el Asistente, Marcar como revisado. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Remitos de proveedores y elegí la primera opción.",
+      "ruta": "Organización · Temas sin formulario"
+    },
+    {
+      "tablero": "LC4-V4A-Faltan",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Formularios que faltan · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización · Temas sin formulario"
+    },
+    {
+      "tablero": "LC4-V4A-Datos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Datos de las personas · Identificar",
+      "texto": "Buscá Zona en la lista.",
+      "resultado": "Dato y tipo. Separar definiciones y valores. Comprobar que el permiso de diseño no concede lectura de personas.",
+      "avanzar": "Buscá Zona en la lista.",
+      "ruta": "Organización · Datos de personas"
+    },
+    {
+      "tablero": "LC4-V4A-Datos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Datos de las personas · Abrir detalle",
+      "texto": "Abrí Zona por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Zona por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización · Datos de personas"
+    },
+    {
+      "tablero": "LC4-V4A-Datos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Datos de las personas · Acciones",
+      "texto": "Abrí ⋮ en Zona y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Editar definición, Dar de baja. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Zona y elegí la primera opción.",
+      "ruta": "Organización · Datos de personas"
+    },
+    {
+      "tablero": "LC4-V4A-Datos",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Datos de las personas · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización · Datos de personas"
+    },
+    {
+      "tablero": "LC4-V4B-Reglas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Reglas de Visita a cliente · Identificar",
+      "texto": "Buscá Se recibe en la lista.",
+      "resultado": "Cuando la respuesta y acción. Editor en escritorio y vista dedicada en teléfono. Comparar condición, destino y ejecución con permisos revocados.",
+      "avanzar": "Buscá Se recibe en la lista.",
+      "ruta": "Organización · Reglas y comprobante"
+    },
+    {
+      "tablero": "LC4-V4B-Reglas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Reglas de Visita a cliente · Abrir detalle",
+      "texto": "Abrí Se recibe por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Se recibe por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización · Reglas y comprobante"
+    },
+    {
+      "tablero": "LC4-V4B-Reglas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Reglas de Visita a cliente · Acciones",
+      "texto": "Abrí ⋮ en Se recibe y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Editar regla, Ver revisiones. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Se recibe y elegí la primera opción.",
+      "ruta": "Organización · Reglas y comprobante"
+    },
+    {
+      "tablero": "LC4-V4B-Reglas",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Reglas de Visita a cliente · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización · Reglas y comprobante"
+    },
+    {
+      "tablero": "LC4-V4C-Opciones",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Elegir proveedor · Identificar",
+      "texto": "Buscá Hierros del Sur en la lista.",
+      "resultado": "Proveedor y cuit. Probar lista extensa, búsqueda, cambio de respuesta previa y opción retirada durante la edición.",
+      "avanzar": "Buscá Hierros del Sur en la lista.",
+      "ruta": "Organización · Carga y respuestas propias"
+    },
+    {
+      "tablero": "LC4-V4C-Opciones",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Elegir proveedor · Abrir detalle",
+      "texto": "Elegí Hierros del Sur. Abrí su ficha desde ⋮, cerrá y cambiá de zona.",
+      "resultado": "El nombre selecciona y el menú permite consultar. Cambiar la zona reinicia la selección.",
+      "avanzar": "Elegí Hierros del Sur. Abrí su ficha desde ⋮, cerrá y cambiá de zona.",
+      "ruta": "Organización · Carga y respuestas propias"
+    },
+    {
+      "tablero": "LC4-V4C-Opciones",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Elegir proveedor · Acciones",
+      "texto": "Abrí ⋮ en Hierros del Sur y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Elegir proveedor. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Hierros del Sur y elegí la primera opción.",
+      "ruta": "Organización · Carga y respuestas propias"
+    },
+    {
+      "tablero": "LC4-V4C-Opciones",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Elegir proveedor · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización · Carga y respuestas propias"
+    },
+    {
+      "tablero": "LC4-V4C-Archivos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Fotos y documentos · Identificar",
+      "texto": "Buscá Remito.jpg en la lista.",
+      "resultado": "Archivo y tamaño. Mostrar cuota, permisos de cámara y galería, adjunto inválido, interrupción y reintento sin duplicar.",
+      "avanzar": "Buscá Remito.jpg en la lista.",
+      "ruta": "Organización · Carga y respuestas propias"
+    },
+    {
+      "tablero": "LC4-V4C-Archivos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Fotos y documentos · Abrir detalle",
+      "texto": "Abrí Remito.jpg por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Remito.jpg por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización · Carga y respuestas propias"
+    },
+    {
+      "tablero": "LC4-V4C-Archivos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Fotos y documentos · Acciones",
+      "texto": "Abrí ⋮ en Remito.jpg y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Usar cámara, Elegir de galería, Quitar foto. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Remito.jpg y elegí la primera opción.",
+      "ruta": "Organización · Carga y respuestas propias"
+    },
+    {
+      "tablero": "LC4-V4C-Archivos",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Fotos y documentos · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización · Carga y respuestas propias"
+    },
+    {
+      "tablero": "LC4-V4C-Asistentes",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Asistentes · Identificar",
+      "texto": "Buscá Delta Ventas en la lista.",
+      "resultado": "Asistente y atención. Comparar principal y secundarios, altas, edición, baja y reactivación. Mantener ámbito de la bandeja.",
+      "avanzar": "Buscá Delta Ventas en la lista.",
+      "ruta": "Organización · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "LC4-V4C-Asistentes",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Asistentes · Abrir detalle",
+      "texto": "Abrí Delta Ventas por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Delta Ventas por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "LC4-V4C-Asistentes",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Asistentes · Acciones",
+      "texto": "Abrí ⋮ en Delta Ventas y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Editar perfil, Casos de atención, Probar, Ver límites, Dar de baja. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Delta Ventas y elegí la primera opción.",
+      "ruta": "Organización · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "LC4-V4C-Asistentes",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Asistentes · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "LC4-V4C-Casos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Casos de atención · Identificar",
+      "texto": "Buscá Solicita ayuda en la lista.",
+      "resultado": "Caso y respuesta. Integrar en la ficha móvil del asistente. Diferenciar texto, documento y derivación a Soporte.",
+      "avanzar": "Buscá Solicita ayuda en la lista.",
+      "ruta": "Organización · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "LC4-V4C-Casos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Casos de atención · Abrir detalle",
+      "texto": "Abrí Solicita ayuda por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Solicita ayuda por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "LC4-V4C-Casos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Casos de atención · Acciones",
+      "texto": "Abrí ⋮ en Solicita ayuda y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Editar caso, Cambiar prioridad, Probar. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Solicita ayuda y elegí la primera opción.",
+      "ruta": "Organización · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "LC4-V4C-Casos",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Casos de atención · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "LC4-V4C-Preguntas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Preguntas sin respuesta · Identificar",
+      "texto": "Buscá Envíos al interior en la lista.",
+      "resultado": "Tema y preguntas. Filtrar pendientes, abrir origen autorizado y volver. La revisión no amplía conocimiento automáticamente.",
+      "avanzar": "Buscá Envíos al interior en la lista.",
+      "ruta": "Organización · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "LC4-V4C-Preguntas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Preguntas sin respuesta · Abrir detalle",
+      "texto": "Abrí Envíos al interior por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Envíos al interior por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "LC4-V4C-Preguntas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Preguntas sin respuesta · Acciones",
+      "texto": "Abrí ⋮ en Envíos al interior y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ver origen, Marcar como revisado, Descartar tema. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Envíos al interior y elegí la primera opción.",
+      "ruta": "Organización · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "LC4-V4C-Preguntas",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Preguntas sin respuesta · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "LC4-V4D-Propias",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Mis respuestas · Identificar",
+      "texto": "Buscá PED-000182 en la lista.",
+      "resultado": "Respuesta y estado. Filtrar por autoría antes del recuento. Separar historial propio de lectura global y decisiones ajenas.",
+      "avanzar": "Buscá PED-000182 en la lista.",
+      "ruta": "Organización · Carga y respuestas propias"
+    },
+    {
+      "tablero": "LC4-V4D-Propias",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Mis respuestas · Abrir detalle",
+      "texto": "Abrí PED-000182 por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí PED-000182 por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización · Carga y respuestas propias"
+    },
+    {
+      "tablero": "LC4-V4D-Propias",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Mis respuestas · Acciones",
+      "texto": "Abrí ⋮ en PED-000182 y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ver decisión. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en PED-000182 y elegí la primera opción.",
+      "ruta": "Organización · Carga y respuestas propias"
+    },
+    {
+      "tablero": "LC4-V4D-Propias",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Mis respuestas · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización · Carga y respuestas propias"
+    },
+    {
+      "tablero": "LC4-V4D-Documentos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Documentos recibidos · Identificar",
+      "texto": "Buscá Remito.pdf en la lista.",
+      "resultado": "Documento y lectura. Distinguir documento, lectura y borrador. Verificar origen, alcance, errores y acceso al archivo al volver.",
+      "avanzar": "Buscá Remito.pdf en la lista.",
+      "ruta": "Organización · Documentos recibidos"
+    },
+    {
+      "tablero": "LC4-V4D-Documentos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Documentos recibidos · Abrir detalle",
+      "texto": "Abrí Remito.pdf por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Remito.pdf por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización · Documentos recibidos"
+    },
+    {
+      "tablero": "LC4-V4D-Documentos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Documentos recibidos · Acciones",
+      "texto": "Abrí ⋮ en Remito.pdf y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Abrir original, Revisar lectura, Proponer formulario. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Remito.pdf y elegí la primera opción.",
+      "ruta": "Organización · Documentos recibidos"
+    },
+    {
+      "tablero": "LC4-V4D-Documentos",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Documentos recibidos · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización · Documentos recibidos"
+    },
+    {
+      "tablero": "LC4-V4D-Adjuntos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Archivos de Internos · Identificar",
+      "texto": "Buscá Remito.pdf en la lista.",
+      "resultado": "Adjunto y tamaño. Revocar acceso y volver al hilo. El archivo no se habilita por haber recibido una notificación.",
+      "avanzar": "Buscá Remito.pdf en la lista.",
+      "ruta": "Organización · WhatsApp · Internos"
+    },
+    {
+      "tablero": "LC4-V4D-Adjuntos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Archivos de Internos · Abrir detalle",
+      "texto": "Abrí Remito.pdf por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Remito.pdf por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización · WhatsApp · Internos"
+    },
+    {
+      "tablero": "LC4-V4D-Adjuntos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Archivos de Internos · Acciones",
+      "texto": "Abrí ⋮ en Remito.pdf y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Abrir archivo, Volver al hilo. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Remito.pdf y elegí la primera opción.",
+      "ruta": "Organización · WhatsApp · Internos"
+    },
+    {
+      "tablero": "LC4-V4D-Adjuntos",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Archivos de Internos · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización · WhatsApp · Internos"
+    },
+    {
+      "tablero": "LC4-V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Biblioteca oficial · Identificar",
+      "texto": "Buscá Visita a cliente en la lista.",
+      "resultado": "Plantilla y estado. Filtrar por categoría y vigencia. Separar borrador, publicación y retiro de la copia de Organización.",
+      "avanzar": "Buscá Visita a cliente en la lista.",
+      "ruta": "Plataforma · Biblioteca"
+    },
+    {
+      "tablero": "LC4-V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Biblioteca oficial · Abrir detalle",
+      "texto": "Abrí Visita a cliente por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Visita a cliente por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Plataforma · Biblioteca"
+    },
+    {
+      "tablero": "LC4-V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Biblioteca oficial · Acciones",
+      "texto": "Abrí ⋮ en Visita a cliente y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ver uso, Editar borrador, Reglas sugeridas, Revisar publicación, Retirar plantilla. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Visita a cliente y elegí la primera opción.",
+      "ruta": "Plataforma · Biblioteca"
+    },
+    {
+      "tablero": "LC4-V4E-Biblioteca",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Biblioteca oficial · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Plataforma · Biblioteca"
+    },
+    {
+      "tablero": "LC4-V4E-Categorias",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Categorías · Identificar",
+      "texto": "Buscá Calidad en la lista.",
+      "resultado": "Categoría y uso. Diseñar búsqueda y edición móvil. Validar duplicado, categoría en uso y cambios simultáneos.",
+      "avanzar": "Buscá Calidad en la lista.",
+      "ruta": "Plataforma · Biblioteca"
+    },
+    {
+      "tablero": "LC4-V4E-Categorias",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Categorías · Abrir detalle",
+      "texto": "Abrí Calidad por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Calidad por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Plataforma · Biblioteca"
+    },
+    {
+      "tablero": "LC4-V4E-Categorias",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Categorías · Acciones",
+      "texto": "Abrí ⋮ en Calidad y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Editar categoría, Cambiar orden, Eliminar categoría. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Calidad y elegí la primera opción.",
+      "ruta": "Plataforma · Biblioteca"
+    },
+    {
+      "tablero": "LC4-V4E-Categorias",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Categorías · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Plataforma · Biblioteca"
+    },
+    {
+      "tablero": "LC4-V4E-Reglas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Reglas sugeridas · Identificar",
+      "texto": "Buscá Al aprobar desde $ 100.000 en la lista.",
+      "resultado": "Evento y ejemplo. Distinguir ejemplo de ejecución en una organización. Revalidar configuración de destino al copiar.",
+      "avanzar": "Buscá Al aprobar desde $ 100.000 en la lista.",
+      "ruta": "Plataforma · Biblioteca"
+    },
+    {
+      "tablero": "LC4-V4E-Reglas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Reglas sugeridas · Abrir detalle",
+      "texto": "Abrí Al aprobar desde $ 100.000 por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Al aprobar desde $ 100.000 por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Plataforma · Biblioteca"
+    },
+    {
+      "tablero": "LC4-V4E-Reglas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Reglas sugeridas · Acciones",
+      "texto": "Abrí ⋮ en Al aprobar desde $ 100.000 y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Editar sugerencia. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Al aprobar desde $ 100.000 y elegí la primera opción.",
+      "ruta": "Plataforma · Biblioteca"
+    },
+    {
+      "tablero": "LC4-V4E-Reglas",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Reglas sugeridas · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Plataforma · Biblioteca"
+    },
+    {
+      "tablero": "LC4-V5C-C01",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Inicio · Identificar",
+      "texto": "Buscá Avisos en la lista.",
+      "resultado": "Accesos y contenido. Abrí Mi cuenta, la campana y los módulos habilitados. En escritorio el Asistente puede ocupar Inicio. En teléfono tiene sección propia.",
+      "avanzar": "Buscá Avisos en la lista.",
+      "ruta": "/ · Personal"
+    },
+    {
+      "tablero": "LC4-V5C-C01",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Inicio · Abrir detalle",
+      "texto": "Abrí Avisos por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Avisos por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/ · Personal"
+    },
+    {
+      "tablero": "LC4-V5C-C08",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Más · Identificar",
+      "texto": "Buscá Grupo Delta en la lista.",
+      "resultado": "Perfil y acceso. Compará el menú de la cuenta en escritorio con Más en celular. Revisá el perfil actual, la disponibilidad de cada organización y la salida.",
+      "avanzar": "Buscá Grupo Delta en la lista.",
+      "ruta": "Menú de cuenta · /mas en celular"
+    },
+    {
+      "tablero": "LC4-V5C-C08",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Más · Abrir detalle",
+      "texto": "Abrí Grupo Delta por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Grupo Delta por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Menú de cuenta · /mas en celular"
+    },
+    {
+      "tablero": "LC4-V5C-C08",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Más · Acciones",
+      "texto": "Abrí ⋮ en Grupo Delta y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Cambiar de perfil. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Grupo Delta y elegí la primera opción.",
+      "ruta": "Menú de cuenta · /mas en celular"
+    },
+    {
+      "tablero": "LC4-V5C-C08",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Más · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Menú de cuenta · /mas en celular"
+    },
+    {
+      "tablero": "LC4-V5D-D02",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Visitante · Público",
+      "titulo": "Directorio de empresas · Identificar",
+      "texto": "Buscá Estudio Jacarandá en la lista.",
+      "resultado": "Empresa y sitio público. Revisá búsqueda por nombre, paginación de diez en diez, coincidencias y apertura de la página pública.",
+      "avanzar": "Buscá Estudio Jacarandá en la lista.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "LC4-V5D-D02",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Visitante · Público",
+      "titulo": "Directorio de empresas · Abrir detalle",
+      "texto": "Abrí Estudio Jacarandá por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Estudio Jacarandá por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/empresas"
+    },
+    {
+      "tablero": "LC4-V2B-Integraciones",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Integraciones · Identificar",
+      "texto": "Buscá ERP central en la lista.",
+      "resultado": "Credencial y vencimiento. La pestaña depende del módulo y de los permisos de Plataforma. Una credencial se administra a pedido.",
+      "avanzar": "Buscá ERP central en la lista.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "LC4-V2B-Integraciones",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Integraciones · Abrir detalle",
+      "texto": "Abrí ERP central por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí ERP central por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "LC4-V2B-Integraciones",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Integraciones · Acciones",
+      "texto": "Abrí ⋮ en ERP central y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Rotar a pedido, Dar de baja a pedido. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en ERP central y elegí la primera opción.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "LC4-V2B-Integraciones",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Integraciones · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "LC4-V6A-A04",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Miembros de empresa · Identificar",
+      "texto": "Buscá Sofía Rojas en la lista.",
+      "resultado": "Miembro y rol o entrega. Los roles de Delta S.A. no confieren permisos en otra empresa.",
+      "avanzar": "Buscá Sofía Rojas en la lista.",
+      "ruta": "/org/empresas/:id"
+    },
+    {
+      "tablero": "LC4-V6A-A04",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Miembros de empresa · Abrir detalle",
+      "texto": "Abrí Sofía Rojas por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Sofía Rojas por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/org/empresas/:id"
+    },
+    {
+      "tablero": "LC4-V6A-A04",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Miembros de empresa · Acciones",
+      "texto": "Abrí ⋮ en Sofía Rojas y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ver entrega, Reenviar invitación, Revocar invitación. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Sofía Rojas y elegí la primera opción.",
+      "ruta": "/org/empresas/:id"
+    },
+    {
+      "tablero": "LC4-V6A-A04",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Miembros de empresa · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/org/empresas/:id"
+    },
+    {
+      "tablero": "LC4-V6A-A05",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cuentas y operadores · Identificar",
+      "texto": "Buscá Sofía Rojas en la lista.",
+      "resultado": "Cuenta y perfil o entrega. Invitá a un operador exclusivo con permisos individuales. Conservá el límite de quien invita.",
+      "avanzar": "Buscá Sofía Rojas en la lista.",
+      "ruta": "/plataforma/cuentas"
+    },
+    {
+      "tablero": "LC4-V6A-A05",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cuentas y operadores · Abrir detalle",
+      "texto": "Abrí Sofía Rojas por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Sofía Rojas por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/plataforma/cuentas"
+    },
+    {
+      "tablero": "LC4-V6A-A05",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cuentas y operadores · Acciones",
+      "texto": "Abrí ⋮ en Sofía Rojas y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ver entrega, Reenviar invitación, Revocar invitación. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Sofía Rojas y elegí la primera opción.",
+      "ruta": "/plataforma/cuentas"
+    },
+    {
+      "tablero": "LC4-V6A-A05",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cuentas y operadores · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/plataforma/cuentas"
+    },
+    {
+      "tablero": "LC4-V6B-B01",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Bases externas · Identificar",
+      "texto": "Buscá Ventas en la lista.",
+      "resultado": "Conexión y estado. Diferenciá conexión pausada, suspensión y baja. Verificá que al salir no se borre el historial.",
+      "avanzar": "Buscá Ventas en la lista.",
+      "ruta": "/org/configuracion › Bases externas"
+    },
+    {
+      "tablero": "LC4-V6B-B01",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Bases externas · Abrir detalle",
+      "texto": "Abrí Ventas por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Ventas por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/org/configuracion › Bases externas"
+    },
+    {
+      "tablero": "LC4-V6B-B01",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Bases externas · Acciones",
+      "texto": "Abrí ⋮ en Ventas y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Editar, Probar conexión, Pausar. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Ventas y elegí la primera opción.",
+      "ruta": "/org/configuracion › Bases externas"
+    },
+    {
+      "tablero": "LC4-V6B-B01",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Bases externas · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/org/configuracion › Bases externas"
+    },
+    {
+      "tablero": "LC4-V6B-B06",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cuentas de Cloudflare · Identificar",
+      "texto": "Buscá Cuenta principal en la lista.",
+      "resultado": "Cuenta y llaves en uso. Contrastá capacidad disponible, advertencia y cupo agotado. Rotá sin mostrar secretos y protegé las conexiones activas.",
+      "avanzar": "Buscá Cuenta principal en la lista.",
+      "ruta": "Configuración de Plataforma › Bases externas"
+    },
+    {
+      "tablero": "LC4-V6B-B06",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cuentas de Cloudflare · Abrir detalle",
+      "texto": "Abrí Cuenta principal por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Cuenta principal por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Configuración de Plataforma › Bases externas"
+    },
+    {
+      "tablero": "LC4-V6B-B06",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cuentas de Cloudflare · Acciones",
+      "texto": "Abrí ⋮ en Cuenta principal y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Rotar llave, Retirar cuenta. Revisá el bloqueo explicado.",
+      "avanzar": "Abrí ⋮ en Cuenta principal y elegí la primera opción.",
+      "ruta": "Configuración de Plataforma › Bases externas"
+    },
+    {
+      "tablero": "LC4-V6B-B06",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cuentas de Cloudflare · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Configuración de Plataforma › Bases externas"
+    },
+    {
+      "tablero": "LC4-V6C-C02",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Integraciones · Identificar",
+      "texto": "Buscá Gestión comercial en la lista.",
+      "resultado": "Cliente externo y estado. Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
+      "avanzar": "Buscá Gestión comercial en la lista.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "LC4-V6C-C02",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Integraciones · Abrir detalle",
+      "texto": "Abrí Gestión comercial por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Gestión comercial por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "LC4-V6C-C02",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Integraciones · Acciones",
+      "texto": "Abrí ⋮ en Gestión comercial y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Rotar secreto, Dar de baja. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Gestión comercial y elegí la primera opción.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "LC4-V6C-C02",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Integraciones · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/org/configuracion/integraciones"
+    },
+    {
+      "tablero": "LC4-V6C-C08",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Conexiones MCP · Identificar",
+      "texto": "Buscá Tarifas en la lista.",
+      "resultado": "Destino y estado. El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "avanzar": "Buscá Tarifas en la lista.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "LC4-V6C-C08",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Conexiones MCP · Abrir detalle",
+      "texto": "Abrí Tarifas por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Tarifas por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "LC4-V6C-C08",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Conexiones MCP · Acciones",
+      "texto": "Abrí ⋮ en Tarifas y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Revisar el cambio. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Tarifas y elegí la primera opción.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "LC4-V6C-C08",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Conexiones MCP · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Configuración › Conexiones MCP"
+    },
+    {
+      "tablero": "LC4-V6C-C11",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Asistencia a organizaciones · Identificar",
+      "texto": "Buscá Gestión comercial en la lista.",
+      "resultado": "Acceso y alcance. Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "avanzar": "Buscá Gestión comercial en la lista.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "LC4-V6C-C11",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Asistencia a organizaciones · Abrir detalle",
+      "texto": "Abrí Gestión comercial por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Gestión comercial por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "LC4-V6C-C11",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Asistencia a organizaciones · Acciones",
+      "texto": "Abrí ⋮ en Gestión comercial y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Rotar a pedido, Dar de baja a pedido. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Gestión comercial y elegí la primera opción.",
+      "ruta": "Organizaciones › Grupo Delta"
+    },
+    {
+      "tablero": "LC4-V6C-C11",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Asistencia a organizaciones · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organizaciones › Grupo Delta"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Notificaciones N4 a N6 · V3C
 
+**Presentación de listas · Decisión 327.** [Comunicación y atención](../Comunicacion-Compacta/README.md) para V3C-Plantillas, V3C-Operadores, V3C-Comunicados. Usar la pareja compacta para identificación, acciones y consulta. Conservar aquí el resto de estados, permisos, edición y regreso.
+
 Aprobación visual del 17/12/2026 en Genérico, Nexobyte, Tower Travel y Del Sud. En el Estudio elegí [escritorio](../../recorridos/v3c-escritorio.json) o [celular](../../recorridos/v3c-telefono.json). Los pasos 1–21 corresponden a las pantallas 15–35 en orden. Los pasos 22–475 son situaciones independientes. Abrí Estados para elegir una por nombre. Para comparar con el [antecedente](../NT-Bandeja/canvas.json) usá el ID indicado y su par con prefijo `M-`.
 
 N4 separa mínimos de Plataforma, controles de Organización, edición de plantillas y revisión humana. N5 distingue al operador que comunica del responsable que recibe y acusa. N6 separa al administrador de campaña, la persona suscripta y el contacto externo con enlace. Ninguna simulación envía, cobra ni altera un permiso.

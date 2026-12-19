@@ -1,5 +1,7 @@
 # Asistente y Campana · V2G
 
+**Presentación de listas · Decisión 327.** [Comunicación y atención](../Comunicacion-Compacta/README.md) para V2G-Historial, V2G-HistorialOperador, V2G-Campana, V2G-CampanaPlataforma. Usar la pareja compacta para identificación, acciones y consulta. Conservar aquí el resto de estados, permisos, edición y regreso.
+
 Diseño aprobado el 16/12/2026 para Genérico, Nexobyte, Tower Travel y Del Sud. En el Estudio, elegí el recorrido de [escritorio](../../recorridos/v2g-escritorio.json) o [celular](../../recorridos/v2g-telefono.json). Los primeros 40 pasos constituyen el recorrido principal y los pasos 41–229 son situaciones independientes. Cada acción usa muestras locales. Reiniciá la vista para recuperar el estado de partida.
 
 ## Lectura por acceso

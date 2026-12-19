@@ -1,5 +1,7 @@
 # Inicio, navegación y tareas · V2E
 
+**Presentación de listas · Decisión 327.** [Actividad y vencimientos](../Actividad-Compacta/README.md) para V2E-Inicio, V2E-Pendientes, V2E-Modulos, V2E-Empresas, V2E-Plataforma, V2E-Organizaciones, V2E-Recuperaciones, V2E-Tareas, V2E-Historial. Usar la pareja compacta para identificación, acciones y consulta. Conservar aquí el resto de estados, permisos, edición y regreso.
+
 Aprobada el 16/12/2026 en Genérico, Nexobyte, Tower Travel y Del Sud. Abrí [escritorio](../../recorridos/v2e-escritorio.json) o [celular](../../recorridos/v2e-telefono.json) en el Estudio. Los pasos 01–24 son el recorrido principal. Los pasos 25–128 son casos independientes.
 
 **Decisión 09–11.** El Inicio de Plataforma en teléfono incorpora los pendientes autorizados. Consultar altas requiere `platform.tenants.read`. Recuperaciones requiere `platform.recoveries.manage`. Si una fuente falla, conservar la otra. Volver con el mismo contexto. El caso de referencia móvil vigente muestra el encabezado previo. Se mantienen los permisos individuales y la ausencia de selector personal del operador.

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Actividad y vencimientos · Recuperaciones pendientes · Escritorio</title>
+<script src="../../lienzo/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-index="14" data-prefix="" data-mode="{{modo}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Vista de referencia","Ocultar acciones"],"default":"Vista de referencia","section":"Presentación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { modo: String(Math.max(0, ["Vista de referencia","Ocultar acciones"].indexOf(this.props.estado))) }
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

@@ -1,0 +1,1568 @@
+{
+  "id": "comunicacion-compacta-telefono",
+  "titulo": "Comunicación y atención · Celular",
+  "orden": 1308,
+  "resumen": "Listas aprobadas en Genérico. Identificación, apertura y acciones según el caso.",
+  "pasos": [
+    {
+      "tablero": "M-LC3-V2F-Consultas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Consultas · Identificar",
+      "texto": "Buscá Lucía Fernández en la lista.",
+      "resultado": "Conversaciones y hora. Buscá por nombre o número. En escritorio se ven lista y conversación. En celular se abre primero la lista.",
+      "avanzar": "Buscá Lucía Fernández en la lista.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-LC3-V2F-Consultas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Consultas · Abrir conversación",
+      "texto": "Abrí Lucía Fernández por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La conversación queda al lado en escritorio y ocupa el teléfono al abrirla.",
+      "avanzar": "Abrí Lucía Fernández por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-LC3-V2F-Consultas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Consultas · Acciones",
+      "texto": "Abrí ⋮ en Lucía Fernández y elegí la primera opción.",
+      "resultado": "Abrir conversación y ofrecer Tomar conversación, Pasar a otro equipo, Pasar a una persona, Agregar nota interna. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Lucía Fernández y elegí la primera opción.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-LC3-V2F-Consultas",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Consultas · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Plataforma / WhatsApp / Consultas"
+    },
+    {
+      "tablero": "M-LC3-V2F-Equipos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Equipos de Plataforma · Identificar",
+      "texto": "Buscá Soporte en la lista.",
+      "resultado": "Equipo y aviso. Los equipos agrupan operadores y distribuyen consultas. No conceden permisos para leer la bandeja.",
+      "avanzar": "Buscá Soporte en la lista.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-LC3-V2F-Equipos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Equipos de Plataforma · Abrir detalle",
+      "texto": "Abrí Soporte por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Soporte por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-LC3-V2F-Equipos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Equipos de Plataforma · Acciones",
+      "texto": "Abrí ⋮ en Soporte y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Editar equipo, Eliminar equipo. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Soporte y elegí la primera opción.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-LC3-V2F-Equipos",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Equipos de Plataforma · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Plataforma / WhatsApp / Equipos"
+    },
+    {
+      "tablero": "M-LC3-V2F-Plantillas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Plantillas de consultas · Identificar",
+      "texto": "Buscá Seguimiento de consulta en la lista.",
+      "resultado": "Plantilla y estado en meta. Separá las plantillas de Utilidad de las plantillas del sistema. Buscá por nombre y compará el estado en Meta.",
+      "avanzar": "Buscá Seguimiento de consulta en la lista.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-LC3-V2F-Plantillas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Plantillas de consultas · Abrir detalle",
+      "texto": "Abrí Seguimiento de consulta por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Seguimiento de consulta por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-LC3-V2F-Plantillas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Plantillas de consultas · Acciones",
+      "texto": "Abrí ⋮ en Seguimiento de consulta y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Duplicar, Eliminar plantilla. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Seguimiento de consulta y elegí la primera opción.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-LC3-V2F-Plantillas",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Plantillas de consultas · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-LC3-V2F-Sistema",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Plantillas del sistema · Identificar",
+      "texto": "Buscá Código de ingreso en la lista.",
+      "resultado": "Mensaje y finalidad. Inventario protegido de mensajes del núcleo. Navegación por páginas, idioma y estado. Sin altas ni borrado.",
+      "avanzar": "Buscá Código de ingreso en la lista.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-LC3-V2F-Sistema",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Plantillas del sistema · Abrir detalle",
+      "texto": "Abrí Código de ingreso por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Código de ingreso por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "M-LC3-V2G-Historial",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Asistente de Organización · Identificar",
+      "texto": "Buscá Usuarios de Grupo Delta en la lista.",
+      "resultado": "Conversación y actividad. Las conversaciones duran según la política de retención. Las guardadas se conservan. Revisá el historial plegado y desplegado.",
+      "avanzar": "Buscá Usuarios de Grupo Delta en la lista.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "M-LC3-V2G-Historial",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Asistente de Organización · Abrir conversación",
+      "texto": "Abrí Usuarios de Grupo Delta por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La conversación queda al lado en escritorio y ocupa el teléfono al abrirla.",
+      "avanzar": "Abrí Usuarios de Grupo Delta por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "M-LC3-V2G-Historial",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Asistente de Organización · Acciones",
+      "texto": "Abrí ⋮ en Usuarios de Grupo Delta y elegí la primera opción.",
+      "resultado": "Abrir conversación y ofrecer Cambiar nombre, Guardar conversación, Exportar, Eliminar conversación. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Usuarios de Grupo Delta y elegí la primera opción.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "M-LC3-V2G-Historial",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Asistente de Organización · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "M-LC3-V2G-HistorialOperador",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Asistente de Plataforma · Identificar",
+      "texto": "Buscá Organizaciones por aprobar en la lista.",
+      "resultado": "Conversación y actividad. Abrí conversaciones propias del operador. La lectura del uso global no da acceso a conversaciones ajenas.",
+      "avanzar": "Buscá Organizaciones por aprobar en la lista.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "M-LC3-V2G-HistorialOperador",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Asistente de Plataforma · Abrir conversación",
+      "texto": "Abrí Organizaciones por aprobar por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La conversación queda al lado en escritorio y ocupa el teléfono al abrirla.",
+      "avanzar": "Abrí Organizaciones por aprobar por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "M-LC3-V2G-HistorialOperador",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Asistente de Plataforma · Acciones",
+      "texto": "Abrí ⋮ en Organizaciones por aprobar y elegí la primera opción.",
+      "resultado": "Abrir conversación y ofrecer Cambiar nombre, Guardar conversación, Exportar, Eliminar conversación. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Organizaciones por aprobar y elegí la primera opción.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "M-LC3-V2G-HistorialOperador",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Asistente de Plataforma · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "M-LC3-V2G-Campana",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Avisos de Organización · Identificar",
+      "texto": "Buscá 3 documentos por revisar en la lista.",
+      "resultado": "Aviso y hora. En escritorio se abre un panel. En celular se abre Avisos. Contá solo lo que esta persona puede ver.",
+      "avanzar": "Buscá 3 documentos por revisar en la lista.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-LC3-V2G-Campana",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Avisos de Organización · Abrir aviso",
+      "texto": "Abrí 3 documentos por revisar por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "Distinguir lectura de resolución. La acción de destino conserva su permiso.",
+      "avanzar": "Abrí 3 documentos por revisar por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-LC3-V2G-CampanaPlataforma",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Avisos de Plataforma · Identificar",
+      "texto": "Buscá Cooperativa Horizonte espera aprobación en la lista.",
+      "resultado": "Aviso y hora. Los avisos de alta y recuperación dependen del permiso del operador. No se mezclan con los de Organización.",
+      "avanzar": "Buscá Cooperativa Horizonte espera aprobación en la lista.",
+      "ruta": "Plataforma / Avisos"
+    },
+    {
+      "tablero": "M-LC3-V2G-CampanaPlataforma",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Avisos de Plataforma · Abrir aviso",
+      "texto": "Abrí Cooperativa Horizonte espera aprobación por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "Distinguir lectura de resolución. La acción de destino conserva su permiso.",
+      "avanzar": "Abrí Cooperativa Horizonte espera aprobación por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Plataforma / Avisos"
+    },
+    {
+      "tablero": "M-LC3-V3A-Clientes",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Clientes · Identificar",
+      "texto": "Buscá Valentina Costa en la lista.",
+      "resultado": "Clientes y hora. Verificá los totales de cada bandeja y buscá una conversación por nombre o número.",
+      "avanzar": "Buscá Valentina Costa en la lista.",
+      "ruta": "Organización / WhatsApp / Chats"
+    },
+    {
+      "tablero": "M-LC3-V3A-Clientes",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Clientes · Abrir conversación",
+      "texto": "Abrí Valentina Costa por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La conversación queda al lado en escritorio y ocupa el teléfono al abrirla.",
+      "avanzar": "Abrí Valentina Costa por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización / WhatsApp / Chats"
+    },
+    {
+      "tablero": "M-LC3-V3A-Clientes",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Clientes · Acciones",
+      "texto": "Abrí ⋮ en Valentina Costa y elegí la primera opción.",
+      "resultado": "Abrir conversación y ofrecer Tomar conversación, Pasar a otro equipo, Pasar a una persona, Agregar nota interna. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Valentina Costa y elegí la primera opción.",
+      "ruta": "Organización / WhatsApp / Chats"
+    },
+    {
+      "tablero": "M-LC3-V3A-Clientes",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Clientes · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización / WhatsApp / Chats"
+    },
+    {
+      "tablero": "M-LC3-V3A-Internos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Internos · Identificar",
+      "texto": "Buscá Bruno Silva en la lista.",
+      "resultado": "Internos y hora. Un teléfono verificado de un miembro activo va a Internos. Separá las dos bandejas por permiso.",
+      "avanzar": "Buscá Bruno Silva en la lista.",
+      "ruta": "Organización / WhatsApp / Chats"
+    },
+    {
+      "tablero": "M-LC3-V3A-Internos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Internos · Abrir conversación",
+      "texto": "Abrí Bruno Silva por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La conversación queda al lado en escritorio y ocupa el teléfono al abrirla.",
+      "avanzar": "Abrí Bruno Silva por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización / WhatsApp / Chats"
+    },
+    {
+      "tablero": "M-LC3-V3A-Internos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Internos · Acciones",
+      "texto": "Abrí ⋮ en Bruno Silva y elegí la primera opción.",
+      "resultado": "Abrir conversación y ofrecer Tomar conversación, Pasar a otro equipo, Pasar a una persona, Agregar nota interna. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Bruno Silva y elegí la primera opción.",
+      "ruta": "Organización / WhatsApp / Chats"
+    },
+    {
+      "tablero": "M-LC3-V3A-Internos",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Internos · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización / WhatsApp / Chats"
+    },
+    {
+      "tablero": "M-LC3-V3A-Contactos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Contactos · Identificar",
+      "texto": "Buscá Marcos Ponce en la lista.",
+      "resultado": "Contacto y promociones. Buscá por nombre o número y compará etiquetas y consentimiento.",
+      "avanzar": "Buscá Marcos Ponce en la lista.",
+      "ruta": "Organización / WhatsApp / Contactos"
+    },
+    {
+      "tablero": "M-LC3-V3A-Contactos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Contactos · Abrir detalle",
+      "texto": "Abrí Marcos Ponce por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Marcos Ponce por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización / WhatsApp / Contactos"
+    },
+    {
+      "tablero": "M-LC3-V3A-Contactos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Contactos · Acciones",
+      "texto": "Abrí ⋮ en Marcos Ponce y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ver ficha completa, Editar contacto. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Marcos Ponce y elegí la primera opción.",
+      "ruta": "Organización / WhatsApp / Contactos"
+    },
+    {
+      "tablero": "M-LC3-V3A-Contactos",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Contactos · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización / WhatsApp / Contactos"
+    },
+    {
+      "tablero": "M-LC3-V3A-Difusiones",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Difusiones · Identificar",
+      "texto": "Buscá Novedades en la lista.",
+      "resultado": "Difusión y estado. Compará estado, fechas y destinatarios. Comprobá pausa, duplicación y cancelación.",
+      "avanzar": "Buscá Novedades en la lista.",
+      "ruta": "Organización / WhatsApp / Difusiones"
+    },
+    {
+      "tablero": "M-LC3-V3A-Difusiones",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Difusiones · Abrir detalle",
+      "texto": "Abrí Novedades por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Novedades por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización / WhatsApp / Difusiones"
+    },
+    {
+      "tablero": "M-LC3-V3A-Difusiones",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Difusiones · Acciones",
+      "texto": "Abrí ⋮ en Novedades y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Revisar saldo, Duplicar, Cancelar difusión. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Novedades y elegí la primera opción.",
+      "ruta": "Organización / WhatsApp / Difusiones"
+    },
+    {
+      "tablero": "M-LC3-V3A-Difusiones",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Difusiones · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización / WhatsApp / Difusiones"
+    },
+    {
+      "tablero": "M-LC3-V3A-Numeros",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Números · Identificar",
+      "texto": "Buscá •• 0186 · Delta Norte en la lista.",
+      "resultado": "Número y estado. Identificá empresa, estado, calidad y medio de pago de cada número.",
+      "avanzar": "Buscá •• 0186 · Delta Norte en la lista.",
+      "ruta": "Organización / Administración / WhatsApp"
+    },
+    {
+      "tablero": "M-LC3-V3A-Numeros",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Números · Abrir detalle",
+      "texto": "Abrí •• 0186 · Delta Norte por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí •• 0186 · Delta Norte por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización / Administración / WhatsApp"
+    },
+    {
+      "tablero": "M-LC3-V3A-Numeros",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Números · Acciones",
+      "texto": "Abrí ⋮ en •• 0186 · Delta Norte y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Revisar medio de pago, Configurar atención, Desconectar. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en •• 0186 · Delta Norte y elegí la primera opción.",
+      "ruta": "Organización / Administración / WhatsApp"
+    },
+    {
+      "tablero": "M-LC3-V3A-Numeros",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Números · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización / Administración / WhatsApp"
+    },
+    {
+      "tablero": "M-LC3-V3A-Equipos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Equipos de atención · Identificar",
+      "texto": "Buscá Ventas en la lista.",
+      "resultado": "Equipo y aviso. Cada equipo pertenece a una bandeja. El filtro de equipo no concede acceso.",
+      "avanzar": "Buscá Ventas en la lista.",
+      "ruta": "Organización / Administración / WhatsApp"
+    },
+    {
+      "tablero": "M-LC3-V3A-Equipos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Equipos de atención · Abrir detalle",
+      "texto": "Abrí Ventas por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Ventas por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización / Administración / WhatsApp"
+    },
+    {
+      "tablero": "M-LC3-V3A-Equipos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Equipos de atención · Acciones",
+      "texto": "Abrí ⋮ en Ventas y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Editar equipo, Eliminar equipo. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Ventas y elegí la primera opción.",
+      "ruta": "Organización / Administración / WhatsApp"
+    },
+    {
+      "tablero": "M-LC3-V3A-Equipos",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Equipos de atención · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización / Administración / WhatsApp"
+    },
+    {
+      "tablero": "M-LC3-V3A-Plantillas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Plantillas · Identificar",
+      "texto": "Buscá Novedad de enero en la lista.",
+      "resultado": "Plantilla y estado en meta. El estado de aprobación corresponde a la cuenta de Meta del número elegido.",
+      "avanzar": "Buscá Novedad de enero en la lista.",
+      "ruta": "Organización / Administración / WhatsApp"
+    },
+    {
+      "tablero": "M-LC3-V3A-Plantillas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Plantillas · Abrir detalle",
+      "texto": "Abrí Novedad de enero por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Novedad de enero por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización / Administración / WhatsApp"
+    },
+    {
+      "tablero": "M-LC3-V3A-Plantillas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Plantillas · Acciones",
+      "texto": "Abrí ⋮ en Novedad de enero y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Duplicar, Eliminar plantilla. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Novedad de enero y elegí la primera opción.",
+      "ruta": "Organización / Administración / WhatsApp"
+    },
+    {
+      "tablero": "M-LC3-V3A-Plantillas",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Plantillas · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización / Administración / WhatsApp"
+    },
+    {
+      "tablero": "M-LC3-V3A-Mensajes",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Mensajes · Identificar",
+      "texto": "Buscá Delta Centro en la lista.",
+      "resultado": "Conversaciones y hora. Solo conversaciones vinculadas a la cuenta personal. No se muestran notas internas.",
+      "avanzar": "Buscá Delta Centro en la lista.",
+      "ruta": "Personal / Mensajes"
+    },
+    {
+      "tablero": "M-LC3-V3A-Mensajes",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Mensajes · Abrir conversación",
+      "texto": "Abrí Delta Centro por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La conversación queda al lado en escritorio y ocupa el teléfono al abrirla.",
+      "avanzar": "Abrí Delta Centro por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Personal / Mensajes"
+    },
+    {
+      "tablero": "M-LC3-V3A-Mensajes",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Mensajes · Acciones",
+      "texto": "Abrí ⋮ en Delta Centro y elegí la primera opción.",
+      "resultado": "Abrir conversación y ofrecer Desvincular conversación. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Delta Centro y elegí la primera opción.",
+      "ruta": "Personal / Mensajes"
+    },
+    {
+      "tablero": "M-LC3-V3A-Mensajes",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Mensajes · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Personal / Mensajes"
+    },
+    {
+      "tablero": "M-LC3-V3B-Bandeja",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Avisos · Identificar",
+      "texto": "Buscá Se aprobó tu solicitud S-082 en la lista.",
+      "resultado": "Novedades y fecha. El historial permite volver a S-082 sin alterar su decisión. Atención agrupa por origen y los guardados se conservan al cambiar el filtro.",
+      "avanzar": "Buscá Se aprobó tu solicitud S-082 en la lista.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-LC3-V3B-Bandeja",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Avisos · Abrir aviso",
+      "texto": "Abrí Se aprobó tu solicitud S-082 por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "Distinguir lectura de resolución. La acción de destino conserva su permiso.",
+      "avanzar": "Abrí Se aprobó tu solicitud S-082 por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-LC3-V3B-Bandeja",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Avisos · Acciones",
+      "texto": "Abrí ⋮ en Se aprobó tu solicitud S-082 y elegí la primera opción.",
+      "resultado": "Abrir aviso y ofrecer Guardar, Recordarme, ¿Por qué no me llegó?. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Se aprobó tu solicitud S-082 y elegí la primera opción.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-LC3-V3B-Bandeja",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Avisos · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-LC3-V3B-Reglas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Reglas · Identificar",
+      "texto": "Buscá Escalar solicitudes en la lista.",
+      "resultado": "Regla y situación. Las inmediatas se consultan en Formularios. Pausar cancela los pendientes recuperables. Reanudar solo admite solicitudes nuevas.",
+      "avanzar": "Buscá Escalar solicitudes en la lista.",
+      "ruta": "/automatizaciones/reglas"
+    },
+    {
+      "tablero": "M-LC3-V3B-Reglas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Reglas · Abrir detalle",
+      "texto": "Abrí Escalar solicitudes por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Escalar solicitudes por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/automatizaciones/reglas"
+    },
+    {
+      "tablero": "M-LC3-V3B-Reglas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Reglas · Acciones",
+      "texto": "Abrí ⋮ en Escalar solicitudes y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ver revisión, Editar borrador, Probar sin enviar, Pausar regla. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Escalar solicitudes y elegí la primera opción.",
+      "ruta": "/automatizaciones/reglas"
+    },
+    {
+      "tablero": "M-LC3-V3B-Reglas",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Reglas · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/automatizaciones/reglas"
+    },
+    {
+      "tablero": "M-LC3-V3B-Entregas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Entregas · Identificar",
+      "texto": "Buscá E-418 · Correo en la lista.",
+      "resultado": "Referencia y canal y resultado. Al perder acceso desaparece E-418 de ambas listas y se ajusta el total antes de exportar.",
+      "avanzar": "Buscá E-418 · Correo en la lista.",
+      "ruta": "/automatizaciones/entregas"
+    },
+    {
+      "tablero": "M-LC3-V3B-Entregas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Entregas · Abrir detalle",
+      "texto": "Abrí E-418 · Correo por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí E-418 · Correo por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/automatizaciones/entregas"
+    },
+    {
+      "tablero": "M-LC3-V3B-Entregas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Entregas · Acciones",
+      "texto": "Abrí ⋮ en E-418 · Correo y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Revisar evidencia. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en E-418 · Correo y elegí la primera opción.",
+      "ruta": "/automatizaciones/entregas"
+    },
+    {
+      "tablero": "M-LC3-V3B-Entregas",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Entregas · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/automatizaciones/entregas"
+    },
+    {
+      "tablero": "M-LC3-V3B-Remitentes",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Remitentes de servicio · Identificar",
+      "texto": "Buscá Servicio en la lista.",
+      "resultado": "Remitente y estado. La capacidad de acceso está reservada. Sin credencial o cupo no se habilita el remitente operativo.",
+      "avanzar": "Buscá Servicio en la lista.",
+      "ruta": "/plataforma/comunicaciones/remitentes"
+    },
+    {
+      "tablero": "M-LC3-V3B-Remitentes",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Remitentes de servicio · Abrir detalle",
+      "texto": "Abrí Servicio por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Servicio por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/plataforma/comunicaciones/remitentes"
+    },
+    {
+      "tablero": "M-LC3-V3B-Remitentes",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Remitentes de servicio · Acciones",
+      "texto": "Abrí ⋮ en Servicio y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Probar entrega, Habilitar servicio. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Servicio y elegí la primera opción.",
+      "ruta": "/plataforma/comunicaciones/remitentes"
+    },
+    {
+      "tablero": "M-LC3-V3B-Remitentes",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Remitentes de servicio · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/plataforma/comunicaciones/remitentes"
+    },
+    {
+      "tablero": "M-LC3-V3C-Plantillas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Plantillas de avisos · Identificar",
+      "texto": "Buscá Recordatorio de turno en la lista.",
+      "resultado": "Plantilla y revisión. Las revisiones en uso permiten consultar dependencias. Solo lectura conserva consulta sin ofrecer cambios.",
+      "avanzar": "Buscá Recordatorio de turno en la lista.",
+      "ruta": "/automatizaciones/plantillas"
+    },
+    {
+      "tablero": "M-LC3-V3C-Plantillas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Plantillas de avisos · Abrir detalle",
+      "texto": "Abrí Recordatorio de turno por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Recordatorio de turno por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/automatizaciones/plantillas"
+    },
+    {
+      "tablero": "M-LC3-V3C-Plantillas",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Plantillas de avisos · Acciones",
+      "texto": "Abrí ⋮ en Recordatorio de turno y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Comparar versiones, Ver dependencias, Crear borrador. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Recordatorio de turno y elegí la primera opción.",
+      "ruta": "/automatizaciones/plantillas"
+    },
+    {
+      "tablero": "M-LC3-V3C-Plantillas",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Plantillas de avisos · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/automatizaciones/plantillas"
+    },
+    {
+      "tablero": "M-LC3-V3C-Operadores",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Aprobaciones · Identificar",
+      "texto": "Buscá Mantenimiento en la lista.",
+      "resultado": "Comunicado y alcance y máximo. El operador sin prueba no puede decidir y la revocación retira la cola antes de confirmar.",
+      "avanzar": "Buscá Mantenimiento en la lista.",
+      "ruta": "/plataforma/comunicaciones/aprobaciones"
+    },
+    {
+      "tablero": "M-LC3-V3C-Operadores",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Aprobaciones · Abrir detalle",
+      "texto": "Abrí Mantenimiento por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Mantenimiento por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/plataforma/comunicaciones/aprobaciones"
+    },
+    {
+      "tablero": "M-LC3-V3C-Operadores",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Aprobaciones · Acciones",
+      "texto": "Abrí ⋮ en Mantenimiento y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Revisar aprobación, Devolver. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Mantenimiento y elegí la primera opción.",
+      "ruta": "/plataforma/comunicaciones/aprobaciones"
+    },
+    {
+      "tablero": "M-LC3-V3C-Operadores",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Aprobaciones · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/plataforma/comunicaciones/aprobaciones"
+    },
+    {
+      "tablero": "M-LC3-V3C-Comunicados",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Comunicados · Identificar",
+      "texto": "Buscá Mantenimiento en la lista.",
+      "resultado": "Comunicado y situación. El operador de consulta conserva la cobertura sin acciones de alta, edición ni resolución.",
+      "avanzar": "Buscá Mantenimiento en la lista.",
+      "ruta": "/plataforma/comunicaciones"
+    },
+    {
+      "tablero": "M-LC3-V3C-Comunicados",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Comunicados · Abrir detalle",
+      "texto": "Abrí Mantenimiento por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Mantenimiento por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/plataforma/comunicaciones"
+    },
+    {
+      "tablero": "M-LC3-V3C-Comunicados",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Comunicados · Acciones",
+      "texto": "Abrí ⋮ en Mantenimiento y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ver cobertura, Publicar actualización, Resolver incidente, Detener recordatorios. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Mantenimiento y elegí la primera opción.",
+      "ruta": "/plataforma/comunicaciones"
+    },
+    {
+      "tablero": "M-LC3-V3C-Comunicados",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Comunicados · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/plataforma/comunicaciones"
+    },
+    {
+      "tablero": "M-LC3-V3D-Origenes",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Orígenes de eventos · Identificar",
+      "texto": "Buscá Solicitud pendiente en la lista.",
+      "resultado": "Evento y ámbito. Los orígenes retirados desaparecen del listado. La regla dependiente continúa en pausa.",
+      "avanzar": "Buscá Solicitud pendiente en la lista.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "M-LC3-V3D-Origenes",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Orígenes de eventos · Abrir detalle",
+      "texto": "Abrí Solicitud pendiente por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Solicitud pendiente por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "M-LC3-V3D-Origenes",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Orígenes de eventos · Acciones",
+      "texto": "Abrí ⋮ en Solicitud pendiente y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Crear regla. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Solicitud pendiente y elegí la primera opción.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "M-LC3-V3D-Origenes",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Orígenes de eventos · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "M-LC3-V3D-Secuencia",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Secuencia de avisos · Identificar",
+      "texto": "Buscá Esperar acuse en la lista.",
+      "resultado": "Paso y condición. La secuencia admite reordenamiento por teclado. Ciclos y ramas incompletas impiden revisar.",
+      "avanzar": "Buscá Esperar acuse en la lista.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "M-LC3-V3D-Secuencia",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Secuencia de avisos · Abrir detalle",
+      "texto": "Abrí Esperar acuse por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Esperar acuse por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "M-LC3-V3D-Secuencia",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Secuencia de avisos · Acciones",
+      "texto": "Abrí ⋮ en Esperar acuse y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Editar paso, Subir paso, Bajar paso. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Esperar acuse y elegí la primera opción.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "M-LC3-V3D-Secuencia",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Secuencia de avisos · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "M-LC3-V3D-Empresa",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Reglas de Delta S.A. · Identificar",
+      "texto": "Buscá Revisar visitas en la lista.",
+      "resultado": "Regla y situación. El ámbito incluye empresa y revisión. Al perder la asignación se descartan las reglas y sus acciones.",
+      "avanzar": "Buscá Revisar visitas en la lista.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "M-LC3-V3D-Empresa",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Reglas de Delta S.A. · Abrir detalle",
+      "texto": "Abrí Revisar visitas por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Revisar visitas por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "M-LC3-V3D-Empresa",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Reglas de Delta S.A. · Acciones",
+      "texto": "Abrí ⋮ en Revisar visitas y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ver revisión, Crear borrador, Probar sin enviar, Pausar regla. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Revisar visitas y elegí la primera opción.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "M-LC3-V3D-Empresa",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Reglas de Delta S.A. · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "M-LC3-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Catálogo de canales · Identificar",
+      "texto": "Buscá SMS en la lista.",
+      "resultado": "Familia y costo unitario. La certificación se verifica para la familia elegida. La respuesta pendiente no habilita el canal.",
+      "avanzar": "Buscá SMS en la lista.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-LC3-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Catálogo de canales · Abrir detalle",
+      "texto": "Abrí SMS por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí SMS por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-LC3-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Catálogo de canales · Acciones",
+      "texto": "Abrí ⋮ en SMS y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Revisar certificación. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en SMS y elegí la primera opción.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-LC3-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Catálogo de canales · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-LC3-V3E-Canales",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Canales de la organización · Identificar",
+      "texto": "Buscá SMS en la lista.",
+      "resultado": "Canal y salud. La suspensión bloquea al proveedor sin activar su reemplazo y conserva las bajas.",
+      "avanzar": "Buscá SMS en la lista.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-LC3-V3E-Canales",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Canales de la organización · Abrir detalle",
+      "texto": "Abrí SMS por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí SMS por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-LC3-V3E-Canales",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Canales de la organización · Acciones",
+      "texto": "Abrí ⋮ en SMS y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Revisar conexión. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en SMS y elegí la primera opción.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-LC3-V3E-Canales",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Canales de la organización · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-LC3-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Mis dispositivos · Identificar",
+      "texto": "Buscá Navegador actual en la lista.",
+      "resultado": "Equipo y última actividad. La denegación ofrece ayuda sin insistir con el permiso. Al cerrar sesión no quedan equipos visibles.",
+      "avanzar": "Buscá Navegador actual en la lista.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-LC3-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Mis dispositivos · Abrir detalle",
+      "texto": "Abrí Navegador actual por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Navegador actual por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-LC3-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Mis dispositivos · Acciones",
+      "texto": "Abrí ⋮ en Navegador actual y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ver en pantalla bloqueada, Habilitar en este equipo. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Navegador actual y elegí la primera opción.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-LC3-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Mis dispositivos · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-LC3-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedidos de soporte · Identificar",
+      "texto": "Buscá No puedo guardar el formulario en la lista.",
+      "resultado": "Asunto y estado. Se conservan la selección y los filtros. «Míos» reúne autoría y seguimiento del período actual.",
+      "avanzar": "Buscá No puedo guardar el formulario en la lista.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-LC3-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedidos de soporte · Abrir detalle",
+      "texto": "Abrí No puedo guardar el formulario por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí No puedo guardar el formulario por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-LC3-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedidos de soporte · Acciones",
+      "texto": "Abrí ⋮ en No puedo guardar el formulario y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Abrir conversación, Configurar avisos. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en No puedo guardar el formulario y elegí la primera opción.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-LC3-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedidos de soporte · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-LC3-V3F-Avisos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Avisos de Soporte · Identificar",
+      "texto": "Buscá SOP-279 · Respuesta y resolución en la lista.",
+      "resultado": "Novedad y último cambio. Respuesta y resolución comparten entrega. Una novedad posterior conserva su propia entrada.",
+      "avanzar": "Buscá SOP-279 · Respuesta y resolución en la lista.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-LC3-V3F-Avisos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Avisos de Soporte · Abrir aviso",
+      "texto": "Abrí SOP-279 · Respuesta y resolución por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "Distinguir lectura de resolución. La acción de destino conserva su permiso.",
+      "avanzar": "Abrí SOP-279 · Respuesta y resolución por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-LC3-V3F-Avisos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Avisos de Soporte · Acciones",
+      "texto": "Abrí ⋮ en SOP-279 · Respuesta y resolución y elegí la primera opción.",
+      "resultado": "Abrir aviso y ofrecer Abrir pedido, Configurar avisos. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en SOP-279 · Respuesta y resolución y elegí la primera opción.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-LC3-V3F-Avisos",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Avisos de Soporte · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-LC3-V3F-Similares",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedidos parecidos · Identificar",
+      "texto": "Buscá No se guardan los cambios en Formularios en la lista.",
+      "resultado": "Sugerencia y estado. Solo aparecen abiertos humanos compartidos y recibidos de la organización.",
+      "avanzar": "Buscá No se guardan los cambios en Formularios en la lista.",
+      "ruta": "/soporte/nuevo · Sugerencias"
+    },
+    {
+      "tablero": "M-LC3-V3F-Similares",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedidos parecidos · Abrir detalle",
+      "texto": "Abrí No se guardan los cambios en Formularios por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí No se guardan los cambios en Formularios por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "/soporte/nuevo · Sugerencias"
+    },
+    {
+      "tablero": "M-LC3-V3F-Similares",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedidos parecidos · Acciones",
+      "texto": "Abrí ⋮ en No se guardan los cambios en Formularios y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Abrir pedido. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en No se guardan los cambios en Formularios y elegí la primera opción.",
+      "ruta": "/soporte/nuevo · Sugerencias"
+    },
+    {
+      "tablero": "M-LC3-V3F-Similares",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedidos parecidos · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "/soporte/nuevo · Sugerencias"
+    },
+    {
+      "tablero": "M-LC3-V4D-Campana",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Notificaciones · Identificar",
+      "texto": "Buscá Pedido por aprobar en la lista.",
+      "resultado": "Novedad y recibida. Contrastar publicación, aprobación, sugerencia y documento. Reusar V2G y V3B. Abrir con la cuenta correcta y reconocer solo lo visto.",
+      "avanzar": "Buscá Pedido por aprobar en la lista.",
+      "ruta": "Organización · Campana y regreso"
+    },
+    {
+      "tablero": "M-LC3-V4D-Campana",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Notificaciones · Abrir aviso",
+      "texto": "Abrí Pedido por aprobar por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "Distinguir lectura de resolución. La acción de destino conserva su permiso.",
+      "avanzar": "Abrí Pedido por aprobar por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización · Campana y regreso"
+    },
+    {
+      "tablero": "M-LC3-V5C-C09",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Avisos personales · Identificar",
+      "texto": "Buscá Agregá un método de ingreso personal en la lista.",
+      "resultado": "Aviso y fecha. Abrir el aviso reduce el contador y lleva a Mi cuenta. El pendiente desaparece al verificar un método propio. No se mezclan avisos de empresa.",
+      "avanzar": "Buscá Agregá un método de ingreso personal en la lista.",
+      "ruta": "Campana · /avisos en celular"
+    },
+    {
+      "tablero": "M-LC3-V5C-C09",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Avisos personales · Abrir aviso",
+      "texto": "Abrí Agregá un método de ingreso personal por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "Distinguir lectura de resolución. La acción de destino conserva su permiso.",
+      "avanzar": "Abrí Agregá un método de ingreso personal por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Campana · /avisos en celular"
+    },
+    {
+      "tablero": "M-LC3-V6A-A20",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Seguimiento de difusiones · Identificar",
+      "texto": "Buscá Promo de fin de año en la lista.",
+      "resultado": "Campaña y enviados. Revisá el motivo de pausa y el saldo. Solo reanudá tras resolverlo. Cancelar preserva lo ya enviado.",
+      "avanzar": "Buscá Promo de fin de año en la lista.",
+      "ruta": "Organización / Difusiones"
+    },
+    {
+      "tablero": "M-LC3-V6A-A20",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Seguimiento de difusiones · Abrir detalle",
+      "texto": "Abrí Promo de fin de año por el nombre. Cerrá y volvé a la misma fila.",
+      "resultado": "La consulta se centra en escritorio y sube desde el borde inferior en celular.",
+      "avanzar": "Abrí Promo de fin de año por el nombre. Cerrá y volvé a la misma fila.",
+      "ruta": "Organización / Difusiones"
+    },
+    {
+      "tablero": "M-LC3-V6A-A20",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Seguimiento de difusiones · Acciones",
+      "texto": "Abrí ⋮ en Promo de fin de año y elegí la primera opción.",
+      "resultado": "Abrir detalle y ofrecer Ver resultados, Duplicar, Cancelar difusión. Las operaciones son ilustrativas.",
+      "avanzar": "Abrí ⋮ en Promo de fin de año y elegí la primera opción.",
+      "ruta": "Organización / Difusiones"
+    },
+    {
+      "tablero": "M-LC3-V6A-A20",
+      "tweaks": {
+        "estado": "Ocultar acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Seguimiento de difusiones · Ocultar acciones",
+      "texto": "Compará la lista con la referencia.",
+      "resultado": "Se omite el menú de fila. El nombre conserva la consulta.",
+      "avanzar": "Compará la lista con la referencia.",
+      "ruta": "Organización / Difusiones"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # V1 a V6 · Contraste integral con el front
 
+**Listas · Decisión 327 del 19/12/2026.** [Control de las 491 parejas](revision-compacta.md#cierre-de-las-cuatro-tandas). Las 98 referencias a compactar o ajustar tienen variante aprobada. Se mantiene el [menú con panel contextual](revision-compacta.md#navegación-de-escritorio). La adopción en el producto sigue pendiente.
+
 **Accesos · Decisión 326.** [Siete listas compactas](Accesos-Compactos/README.md) aprobadas para las cuatro marcas. Complementan los estados originales de V2A y V2B sin ampliar el inventario.
 
 **Revisión de densidad · 18/12/2026.** [Diagnóstico y criterio de las 491 parejas](revision-compacta.md). [Usuarios · Lista compacta](Usuarios-Compacta/README.md) actualiza el aspecto de dos referencias a un mismo listado. La biblioteca, los recorridos y este ejemplo quedan fuera del total de tareas.

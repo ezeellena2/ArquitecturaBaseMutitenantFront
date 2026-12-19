@@ -1,0 +1,1064 @@
+{
+  "v": 3,
+  "title": "Formularios e integraciones · Listas compactas",
+  "launch": {
+    "view": "canvas",
+    "page": "formularios-compactos"
+  },
+  "pages": [
+    {
+      "id": "formularios-compactos",
+      "name": "Formularios e integraciones"
+    }
+  ],
+  "boards": {
+    "LC4-V4A-Formularios.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Formularios · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 0
+    },
+    "M-LC4-V4A-Formularios.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Formularios · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 0
+    },
+    "LC4-V4A-Recuperar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Carpetas · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 1100
+    },
+    "M-LC4-V4A-Recuperar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Carpetas · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 1100
+    },
+    "LC4-V4A-Catalogos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Catálogos · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 2200
+    },
+    "M-LC4-V4A-Catalogos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Catálogos · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 2200
+    },
+    "LC4-V4A-Biblioteca.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Biblioteca de formularios · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 3300
+    },
+    "M-LC4-V4A-Biblioteca.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Biblioteca de formularios · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 3300
+    },
+    "LC4-V4A-Faltan.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Formularios que faltan · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 4400
+    },
+    "M-LC4-V4A-Faltan.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Formularios que faltan · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 4400
+    },
+    "LC4-V4A-Datos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Datos de las personas · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 5500
+    },
+    "M-LC4-V4A-Datos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Datos de las personas · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 5500
+    },
+    "LC4-V4B-Reglas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Reglas de Visita a cliente · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 6600
+    },
+    "M-LC4-V4B-Reglas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Reglas de Visita a cliente · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 6600
+    },
+    "LC4-V4C-Opciones.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Elegir proveedor · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 7700
+    },
+    "M-LC4-V4C-Opciones.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Elegir proveedor · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 7700
+    },
+    "LC4-V4C-Archivos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Fotos y documentos · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 8800
+    },
+    "M-LC4-V4C-Archivos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Fotos y documentos · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 8800
+    },
+    "LC4-V4C-Asistentes.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Asistentes · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 9900
+    },
+    "M-LC4-V4C-Asistentes.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Asistentes · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 9900
+    },
+    "LC4-V4C-Casos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Casos de atención · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 11000
+    },
+    "M-LC4-V4C-Casos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Casos de atención · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 11000
+    },
+    "LC4-V4C-Preguntas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Preguntas sin respuesta · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 12100
+    },
+    "M-LC4-V4C-Preguntas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Preguntas sin respuesta · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 12100
+    },
+    "LC4-V4D-Propias.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Mis respuestas · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 13200
+    },
+    "M-LC4-V4D-Propias.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Mis respuestas · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 13200
+    },
+    "LC4-V4D-Documentos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Documentos recibidos · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 14300
+    },
+    "M-LC4-V4D-Documentos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Documentos recibidos · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 14300
+    },
+    "LC4-V4D-Adjuntos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Archivos de Internos · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 15400
+    },
+    "M-LC4-V4D-Adjuntos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Archivos de Internos · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 15400
+    },
+    "LC4-V4E-Biblioteca.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Biblioteca oficial · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 16500
+    },
+    "M-LC4-V4E-Biblioteca.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Biblioteca oficial · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 16500
+    },
+    "LC4-V4E-Categorias.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Categorías · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 17600
+    },
+    "M-LC4-V4E-Categorias.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Categorías · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 17600
+    },
+    "LC4-V4E-Reglas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Reglas sugeridas · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 18700
+    },
+    "M-LC4-V4E-Reglas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Reglas sugeridas · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 18700
+    },
+    "LC4-V5C-C01.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Inicio · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 19800
+    },
+    "M-LC4-V5C-C01.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Inicio · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 19800
+    },
+    "LC4-V5C-C08.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Más · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 20900
+    },
+    "M-LC4-V5C-C08.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Más · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 20900
+    },
+    "LC4-V5D-D02.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Directorio de empresas · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 22000
+    },
+    "M-LC4-V5D-D02.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Directorio de empresas · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 22000
+    },
+    "LC4-V2B-Integraciones.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Integraciones · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 23100
+    },
+    "M-LC4-V2B-Integraciones.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Integraciones · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 23100
+    },
+    "LC4-V6A-A04.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Miembros de empresa · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 24200
+    },
+    "M-LC4-V6A-A04.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Miembros de empresa · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 24200
+    },
+    "LC4-V6A-A05.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Cuentas y operadores · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 25300
+    },
+    "M-LC4-V6A-A05.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Cuentas y operadores · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 25300
+    },
+    "LC4-V6B-B01.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Bases externas · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 26400
+    },
+    "M-LC4-V6B-B01.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Bases externas · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 26400
+    },
+    "LC4-V6B-B06.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Cuentas de Cloudflare · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 27500
+    },
+    "M-LC4-V6B-B06.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Cuentas de Cloudflare · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 27500
+    },
+    "LC4-V6C-C02.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Integraciones · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 28600
+    },
+    "M-LC4-V6C-C02.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Integraciones · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 28600
+    },
+    "LC4-V6C-C08.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Conexiones MCP · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 29700
+    },
+    "M-LC4-V6C-C08.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Conexiones MCP · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 29700
+    },
+    "LC4-V6C-C11.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Formularios e integraciones · Asistencia a organizaciones · Escritorio",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 30800
+    },
+    "M-LC4-V6C-C11.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Formularios e integraciones · Asistencia a organizaciones · Celular",
+      "is_interactive": true,
+      "page": "formularios-compactos",
+      "x": 1510,
+      "y": 30800
+    }
+  },
+  "notes": {
+    "LC4-V4A-Formularios": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 916,
+      "w": 1900,
+      "h": 128,
+      "text": "V4A-Formularios · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Conservar destino y permisos al volver. No perder la carpeta ni acciones de publicación"
+    },
+    "LC4-V4A-Recuperar": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 2016,
+      "w": 1900,
+      "h": 128,
+      "text": "V4A-Recuperar · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Mantener elección, permisos y recuperación de conflicto"
+    },
+    "LC4-V4A-Catalogos": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 3116,
+      "w": 1900,
+      "h": 128,
+      "text": "V4A-Catalogos · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Conservar destino y permisos al volver. No perder la carpeta ni acciones de publicación"
+    },
+    "LC4-V4A-Biblioteca": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 4216,
+      "w": 1900,
+      "h": 128,
+      "text": "V4A-Biblioteca · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Conservar destino y permisos al volver. No perder la carpeta ni acciones de publicación"
+    },
+    "LC4-V4A-Faltan": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 5316,
+      "w": 1900,
+      "h": 128,
+      "text": "V4A-Faltan · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Conservar destino y permisos al volver. No perder la carpeta ni acciones de publicación"
+    },
+    "LC4-V4A-Datos": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 6416,
+      "w": 1900,
+      "h": 128,
+      "text": "V4A-Datos · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Separar lectura de valores y administración de datos"
+    },
+    "LC4-V4B-Reglas": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 7516,
+      "w": 1900,
+      "h": 128,
+      "text": "V4B-Reglas · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Conservar orden, versión y comprobación previa a publicar"
+    },
+    "LC4-V4C-Opciones": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 8616,
+      "w": 1900,
+      "h": 128,
+      "text": "V4C-Opciones · Grupo Delta · El nombre selecciona y el menú permite consultar. Cambiar la zona reinicia la selección. Mantener selección, orden, progreso y retorno. Evitar abrir una ficha en vez de elegir"
+    },
+    "LC4-V4C-Archivos": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 9716,
+      "w": 1900,
+      "h": 128,
+      "text": "V4C-Archivos · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Mantener selección, orden, progreso y retorno. Evitar abrir una ficha en vez de elegir"
+    },
+    "LC4-V4C-Asistentes": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 10816,
+      "w": 1900,
+      "h": 128,
+      "text": "V4C-Asistentes · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Mantener atención pendiente y destino de resolución"
+    },
+    "LC4-V4C-Casos": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 11916,
+      "w": 1900,
+      "h": 128,
+      "text": "V4C-Casos · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Preservar prioridad, destino y orden de evaluación"
+    },
+    "LC4-V4C-Preguntas": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 13016,
+      "w": 1900,
+      "h": 128,
+      "text": "V4C-Preguntas · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Mantener atención pendiente y destino de resolución"
+    },
+    "LC4-V4D-Propias": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 14116,
+      "w": 1900,
+      "h": 128,
+      "text": "V4D-Propias · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Preservar plazo y versión. Separar lectura de aprobación o descarga"
+    },
+    "LC4-V4D-Documentos": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 15216,
+      "w": 1900,
+      "h": 128,
+      "text": "V4D-Documentos · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Preservar plazo y versión. Separar lectura de aprobación o descarga"
+    },
+    "LC4-V4D-Adjuntos": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 16316,
+      "w": 1900,
+      "h": 128,
+      "text": "V4D-Adjuntos · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Mantener el hilo de origen y el acceso directo al archivo"
+    },
+    "LC4-V4E-Biblioteca": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 17416,
+      "w": 1900,
+      "h": 128,
+      "text": "V4E-Biblioteca · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Gestión móvil completa con identidad y motivo cuando corresponda"
+    },
+    "LC4-V4E-Categorias": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 18516,
+      "w": 1900,
+      "h": 128,
+      "text": "V4E-Categorias · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Gestión móvil completa con identidad y motivo cuando corresponda"
+    },
+    "LC4-V4E-Reglas": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 19616,
+      "w": 1900,
+      "h": 128,
+      "text": "V4E-Reglas · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Mantener visible la revisión previa a publicar"
+    },
+    "LC4-V5C-C01": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 20716,
+      "w": 1900,
+      "h": 128,
+      "text": "V5C-C01 · Personal · La consulta se centra en escritorio y sube desde el borde inferior en celular. No ocultar método activo ni destino de un cambio de acceso"
+    },
+    "LC4-V5C-C08": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 21816,
+      "w": 1900,
+      "h": 128,
+      "text": "V5C-C08 · Personal · La consulta se centra en escritorio y sube desde el borde inferior en celular. No ocultar método activo ni destino de un cambio de acceso"
+    },
+    "LC4-V5D-D02": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 22916,
+      "w": 1900,
+      "h": 128,
+      "text": "V5D-D02 · Público · La consulta se centra en escritorio y sube desde el borde inferior en celular. Conservar navegación pública y separación de perfil. Sin menú administrativo"
+    },
+    "LC4-V2B-Integraciones": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 24016,
+      "w": 1900,
+      "h": 128,
+      "text": "V2B-Integraciones · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. No exponer secreto, identidad del cliente ni material de entrega"
+    },
+    "LC4-V6A-A04": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 25116,
+      "w": 1900,
+      "h": 128,
+      "text": "V6A-A04 · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Distinguir empresa de Organización y operador de cuenta. Contrastar V2A y V2B"
+    },
+    "LC4-V6A-A05": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 26216,
+      "w": 1900,
+      "h": 128,
+      "text": "V6A-A05 · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Distinguir empresa de Organización y operador de cuenta. Contrastar V2A y V2B"
+    },
+    "LC4-V6B-B01": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 27316,
+      "w": 1900,
+      "h": 128,
+      "text": "V6B-B01 · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. No exponer credenciales, filas, cadenas de conexión ni identificadores privados. Separar pausa y baja"
+    },
+    "LC4-V6B-B06": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 28416,
+      "w": 1900,
+      "h": 128,
+      "text": "V6B-B06 · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Preservar el límite de uso y el aviso de suspensión sin mostrar claves"
+    },
+    "LC4-V6C-C02": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 29516,
+      "w": 1900,
+      "h": 128,
+      "text": "V6C-C02 · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Separar descubrimiento, autorización y uso. Conservar vencimientos y secreto oculto"
+    },
+    "LC4-V6C-C08": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 30616,
+      "w": 1900,
+      "h": 128,
+      "text": "V6C-C08 · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Mantener sentido de la conexión, revisión cambiada y revocación"
+    },
+    "LC4-V6C-C11": {
+      "page": "formularios-compactos",
+      "x": 0,
+      "y": 31716,
+      "w": 1900,
+      "h": 128,
+      "text": "V6C-C11 · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Conservar vencimiento del acceso. No revelar comentarios privados"
+    }
+  },
+  "controles": {
+    "LC4-V4A-Formularios": {
+      "spec": "Decisión 327 · V4A-Formularios",
+      "ruta": "Organización · Formularios",
+      "control": "Unificar la lista y sus acciones por permiso. Volver desde una carga con filtros y selección. Verificar borrador, versión visible, baja y sin coincidencias.",
+      "limite": "forms.read, formrecords.read, formrecords.create o formapprovals.decide según acción Datos ficticios.",
+      "revisiones": {
+        "LC4-V4A-Formularios": "15676e24d2ea91a1461c7fb1b89a69348e33f7e92c22afedd3091b541d00c537",
+        "M-LC4-V4A-Formularios": "cefc93dde802a2ca39f976e96a3e3f7d27acf59529c6007ab7db40467cc6e97c"
+      }
+    },
+    "LC4-V4A-Recuperar": {
+      "spec": "Decisión 327 · V4A-Recuperar",
+      "ruta": "Organización · Menú y formularios visibles",
+      "control": "Distinguir solo catálogos, vacío, error, cuota y conflicto. Conservar selección al reintentar.",
+      "limite": "E26 conserva el permiso del elemento. La carpeta no concede acceso Datos ficticios.",
+      "revisiones": {
+        "LC4-V4A-Recuperar": "840ec3a107bb6f1372b858c2854a5c258db46aeb82ad2b59af81473f05e6c147",
+        "M-LC4-V4A-Recuperar": "9d1152d42a661de12768ae461fb23f956542bc88e6b1b9110cd66ae1a61c8239"
+      }
+    },
+    "LC4-V4A-Catalogos": {
+      "spec": "Decisión 327 · V4A-Catalogos",
+      "ruta": "Organización · Catálogos",
+      "control": "Mantener búsqueda y carpeta. Distinguir catálogo sin uso, retirado y propuesta sin guardar.",
+      "limite": "formcatalogs.read para abrir. Ver usos requiere forms.read Datos ficticios.",
+      "revisiones": {
+        "LC4-V4A-Catalogos": "ba91b791e82e0d29deb68e6055e29b625abdf08ce6e06f040a426b26963e53a4",
+        "M-LC4-V4A-Catalogos": "7f5a04625c2d2fbd96fd32a145d85be7b2f3d55328b88a097db92a81e3ceda25"
+      }
+    },
+    "LC4-V4A-Biblioteca": {
+      "spec": "Decisión 327 · V4A-Biblioteca",
+      "ruta": "Organización · Biblioteca de Organización",
+      "control": "Categoría, búsqueda paginada y distinción entre biblioteca vacía y filtro sin resultados.",
+      "limite": "forms.manage Datos ficticios.",
+      "revisiones": {
+        "LC4-V4A-Biblioteca": "7ea0b6661a29f35a60dd98cbd1d8a9a5d137737e917d734d3eefd163208b00c0",
+        "M-LC4-V4A-Biblioteca": "3478cc9c985b6b4f07b80a6db31d275947498cc61d1353e0f78651b3afca65fd"
+      }
+    },
+    "LC4-V4A-Faltan": {
+      "spec": "Decisión 327 · V4A-Faltan",
+      "ruta": "Organización · Temas sin formulario",
+      "control": "Separar pendientes de revisados y de propuesta. Preservar el tema al volver desde el Asistente.",
+      "limite": "forms.manage y Asistente Datos ficticios.",
+      "revisiones": {
+        "LC4-V4A-Faltan": "9351dd2cc9b5c1a417cc1147d128c5e7a6ecd3fa6ca67bf552f42d1578d8d3b4",
+        "M-LC4-V4A-Faltan": "659cfc14b9c7a41274782f3d71bc1fdede156ffea1d9d8e63f2ad3f62d218d03"
+      }
+    },
+    "LC4-V4A-Datos": {
+      "spec": "Decisión 327 · V4A-Datos",
+      "ruta": "Organización · Datos de personas",
+      "control": "Separar definiciones y valores. Comprobar que el permiso de diseño no concede lectura de personas.",
+      "limite": "formpersondata.manage. Para valores, también users.read Datos ficticios.",
+      "revisiones": {
+        "LC4-V4A-Datos": "3ab3f8e90a84cfaf8a27a991a3a6dcc2d9a288021e92ac62b196a8d0cee70369",
+        "M-LC4-V4A-Datos": "c65131eecbd68c4a7ccdde7ca38e8516f644dda18dc2341366c688f32076bcd8"
+      }
+    },
+    "LC4-V4B-Reglas": {
+      "spec": "Decisión 327 · V4B-Reglas",
+      "ruta": "Organización · Reglas y comprobante",
+      "control": "Editor en escritorio y vista dedicada en teléfono. Comparar condición, destino y ejecución con permisos revocados.",
+      "limite": "formrules.manage Datos ficticios.",
+      "revisiones": {
+        "LC4-V4B-Reglas": "aea1265d38833e897f132a82818d862b792c161a5617b6581d024f62bd90d904",
+        "M-LC4-V4B-Reglas": "e293d74e1bfdac1bd42a1f886a885e7bff2a0999c84d9b8a3685e51e5246503a"
+      }
+    },
+    "LC4-V4C-Opciones": {
+      "spec": "Decisión 327 · V4C-Opciones",
+      "ruta": "Organización · Carga y respuestas propias",
+      "control": "Probar lista extensa, búsqueda, cambio de respuesta previa y opción retirada durante la edición.",
+      "limite": "formrecords.create y autoría para lo propio Datos ficticios.",
+      "revisiones": {
+        "LC4-V4C-Opciones": "5ba482e8c08bb00f460ee38d9a98dd8b5b4bc9cc9b02786fa2e120da3937e132",
+        "M-LC4-V4C-Opciones": "bc388db8e314994952a0a97fa74ba28cef5741d47c9736928a56c4f7512d2bb7"
+      }
+    },
+    "LC4-V4C-Archivos": {
+      "spec": "Decisión 327 · V4C-Archivos",
+      "ruta": "Organización · Carga y respuestas propias",
+      "control": "Mostrar cuota, permisos de cámara y galería, adjunto inválido, interrupción y reintento sin duplicar.",
+      "limite": "formrecords.create y autoría para lo propio Datos ficticios.",
+      "revisiones": {
+        "LC4-V4C-Archivos": "1668a43d9c5e5c76b73e00653377f39be7d30309ee1f109672f579c7a1edac82",
+        "M-LC4-V4C-Archivos": "677b8314a6b6ea8fc495a042afea15151cee54ef97d74880afbd5499a43c14a8"
+      }
+    },
+    "LC4-V4C-Asistentes": {
+      "spec": "Decisión 327 · V4C-Asistentes",
+      "ruta": "Organización · WhatsApp · Asistente",
+      "control": "Comparar principal y secundarios, altas, edición, baja y reactivación. Mantener ámbito de la bandeja.",
+      "limite": "whatsapp.manage y disponibilidad de Asistente Datos ficticios.",
+      "revisiones": {
+        "LC4-V4C-Asistentes": "1f4c6b6d4a82fcf9d820e9abf6555533f12b8a82faddf28c9bc73864760f23b4",
+        "M-LC4-V4C-Asistentes": "477fb2c2ca57c5f4bfbd501d3475413bc60fc90090704e0405b322a0b5d7175a"
+      }
+    },
+    "LC4-V4C-Casos": {
+      "spec": "Decisión 327 · V4C-Casos",
+      "ruta": "Organización · WhatsApp · Asistente",
+      "control": "Integrar en la ficha móvil del asistente. Diferenciar texto, documento y derivación a Soporte.",
+      "limite": "whatsapp.manage y disponibilidad de Asistente Datos ficticios.",
+      "revisiones": {
+        "LC4-V4C-Casos": "6b77a75abd90f9a6b7ca2d127471027bd9615a735d0f5d016c8e0c8869e7243b",
+        "M-LC4-V4C-Casos": "c7131220570f4467d8ffee624c453cb2b5637cc3a5e6631c39cc258d05154fda"
+      }
+    },
+    "LC4-V4C-Preguntas": {
+      "spec": "Decisión 327 · V4C-Preguntas",
+      "ruta": "Organización · WhatsApp · Asistente",
+      "control": "Filtrar pendientes, abrir origen autorizado y volver. La revisión no amplía conocimiento automáticamente.",
+      "limite": "whatsapp.manage y disponibilidad de Asistente Datos ficticios.",
+      "revisiones": {
+        "LC4-V4C-Preguntas": "71878631a6f36fb2b1b2a5f1eab9f6f772fe36a68c9da5bce1bef52fda649be7",
+        "M-LC4-V4C-Preguntas": "fdec2b8eb8190d04c7ca570e5c3076593d5bf863ec5b6ec6e87e61cffa57555b"
+      }
+    },
+    "LC4-V4D-Propias": {
+      "spec": "Decisión 327 · V4D-Propias",
+      "ruta": "Organización · Carga y respuestas propias",
+      "control": "Filtrar por autoría antes del recuento. Separar historial propio de lectura global y decisiones ajenas.",
+      "limite": "formrecords.create y autoría para lo propio Datos ficticios.",
+      "revisiones": {
+        "LC4-V4D-Propias": "89ee3d8fbcdeaa34bfdef6f4f8ef657ef43a68c0b43e210155d017cb47c1f133",
+        "M-LC4-V4D-Propias": "4487c2849778b1beee9ff10288f9006f8f87cdc41ff52a3e51cce6ca8d219eb8"
+      }
+    },
+    "LC4-V4D-Documentos": {
+      "spec": "Decisión 327 · V4D-Documentos",
+      "ruta": "Organización · Documentos recibidos",
+      "control": "Distinguir documento, lectura y borrador. Verificar origen, alcance, errores y acceso al archivo al volver.",
+      "limite": "formrecords.read. Para crear borrador, sumar forms.manage y Asistente Datos ficticios.",
+      "revisiones": {
+        "LC4-V4D-Documentos": "202147b248e595615acb4791f51543cadd7ac93bc93c25ca0d72592419adc242",
+        "M-LC4-V4D-Documentos": "7fd68a274849f963157d991454d8ef21fe6b2e94f996aa5566360479e5257e31"
+      }
+    },
+    "LC4-V4D-Adjuntos": {
+      "spec": "Decisión 327 · V4D-Adjuntos",
+      "ruta": "Organización · WhatsApp · Internos",
+      "control": "Revocar acceso y volver al hilo. El archivo no se habilita por haber recibido una notificación.",
+      "limite": "whatsapp.internal para el hilo. Revalidar el recurso de Formularios Datos ficticios.",
+      "revisiones": {
+        "LC4-V4D-Adjuntos": "05878fbb3016ef396ae7ad4ca82e72bf92bd936a56770c14b3d92885a860171c",
+        "M-LC4-V4D-Adjuntos": "f28f9886493c6a20319ddf1c3e65d9ddd91f4495f85462369723ca2c6611800d"
+      }
+    },
+    "LC4-V4E-Biblioteca": {
+      "spec": "Decisión 327 · V4E-Biblioteca",
+      "ruta": "Plataforma · Biblioteca",
+      "control": "Filtrar por categoría y vigencia. Separar borrador, publicación y retiro de la copia de Organización.",
+      "limite": "platform.formtemplates.manage Datos ficticios.",
+      "revisiones": {
+        "LC4-V4E-Biblioteca": "31e8950c195a8a285580f17136c982fff9c2bd3c847289096a16c47f77a3ae28",
+        "M-LC4-V4E-Biblioteca": "325dfc3d3a5f7fe2fb16f8038cda1e861846a91500bb5a4bbaa43e7f45140690"
+      }
+    },
+    "LC4-V4E-Categorias": {
+      "spec": "Decisión 327 · V4E-Categorias",
+      "ruta": "Plataforma · Biblioteca",
+      "control": "Diseñar búsqueda y edición móvil. Validar duplicado, categoría en uso y cambios simultáneos.",
+      "limite": "platform.formtemplates.manage Datos ficticios.",
+      "revisiones": {
+        "LC4-V4E-Categorias": "635ea345090dde86c691ac2674982964ab961d8cc05e7a70f53bf392e80c8c5f",
+        "M-LC4-V4E-Categorias": "f6945d10278b2d720e3794849f894d515188ae0cd6921b7b99dd922647639dff"
+      }
+    },
+    "LC4-V4E-Reglas": {
+      "spec": "Decisión 327 · V4E-Reglas",
+      "ruta": "Plataforma · Biblioteca",
+      "control": "Distinguir ejemplo de ejecución en una organización. Revalidar configuración de destino al copiar.",
+      "limite": "platform.formtemplates.manage Datos ficticios.",
+      "revisiones": {
+        "LC4-V4E-Reglas": "a64cde15b2288505cc62276a6c2081460fe468f23f832e047f7a254e965ccdb7",
+        "M-LC4-V4E-Reglas": "90fb2e2f7338ba34afd023233f2c7c070462e180e993429e9d0cd234c7e450e1"
+      }
+    },
+    "LC4-V5C-C01": {
+      "spec": "Decisión 327 · V5C-C01",
+      "ruta": "/ · Personal",
+      "control": "Abrí Mi cuenta, la campana y los módulos habilitados. En escritorio el Asistente puede ocupar Inicio. En teléfono tiene sección propia.",
+      "limite": "Persona Datos ficticios.",
+      "revisiones": {
+        "LC4-V5C-C01": "32c9768feb5b4736813cc461fdbccf84919ba61187cc6d8d4645586053f68291",
+        "M-LC4-V5C-C01": "849d832405850b83f60a86c63ce1109c8a7c14d3a55a771ef9045b3f0bcf92b9"
+      }
+    },
+    "LC4-V5C-C08": {
+      "spec": "Decisión 327 · V5C-C08",
+      "ruta": "Menú de cuenta · /mas en celular",
+      "control": "Compará el menú de la cuenta en escritorio con Más en celular. Revisá el perfil actual, la disponibilidad de cada organización y la salida.",
+      "limite": "Persona Datos ficticios.",
+      "revisiones": {
+        "LC4-V5C-C08": "0cf4809e8a861b788ce672805fffb4195c09a0e73b85bff444976363a274be65",
+        "M-LC4-V5C-C08": "ba50821be733b53f896459d79de01dd2b6644bfd4ca9dba64184a7066ccec588"
+      }
+    },
+    "LC4-V5D-D02": {
+      "spec": "Decisión 327 · V5D-D02",
+      "ruta": "/empresas",
+      "control": "Revisá búsqueda por nombre, paginación de diez en diez, coincidencias y apertura de la página pública.",
+      "limite": "Visitante Datos ficticios.",
+      "revisiones": {
+        "LC4-V5D-D02": "daae1a912d08bb4c9b84eaecc20738fee49f7e531ee4604dc5f3393ad8e75d74",
+        "M-LC4-V5D-D02": "86bc9dbcffb6d156ed0e176de330711aea2818a6887b9f7c79d36356646e13e8"
+      }
+    },
+    "LC4-V2B-Integraciones": {
+      "spec": "Decisión 327 · V2B-Integraciones",
+      "ruta": "Plataforma / Organizaciones",
+      "control": "La pestaña depende del módulo y de los permisos de Plataforma. Una credencial se administra a pedido.",
+      "limite": "Martín Sosa · Plataforma · Revisar el alcance por empresa y organización antes de mostrar miembros o aceptar cambios. Datos ficticios.",
+      "revisiones": {
+        "LC4-V2B-Integraciones": "ae08437073baa4a6f99bef7da813163b66e3c38bac8b0bce24954e5607bc0c49",
+        "M-LC4-V2B-Integraciones": "b42013992f1ca32edcbca275026a7e8172508cb354a4296d8fac158e742c36d2"
+      }
+    },
+    "LC4-V6A-A04": {
+      "spec": "Decisión 327 · V6A-A04",
+      "ruta": "/org/empresas/:id",
+      "control": "Los roles de Delta S.A. no confieren permisos en otra empresa.",
+      "limite": "Empresa · administración de miembros Datos ficticios.",
+      "revisiones": {
+        "LC4-V6A-A04": "250b602bb73c815707dddc5f5b3e66d7cc3ad7537848e16ccee7d1a038937da2",
+        "M-LC4-V6A-A04": "fe8a88e3e64a6162c77848e0b5e92c6d60e850e06b1c3a8b4b0d4c8104a6d1cc"
+      }
+    },
+    "LC4-V6A-A05": {
+      "spec": "Decisión 327 · V6A-A05",
+      "ruta": "/plataforma/cuentas",
+      "control": "Invitá a un operador exclusivo con permisos individuales. Conservá el límite de quien invita.",
+      "limite": "Plataforma · invitaciones Datos ficticios.",
+      "revisiones": {
+        "LC4-V6A-A05": "a5b960ef95ae89d9c2c02c09c7e4866b816b24bd6d86711c4f0d954bf6efe942",
+        "M-LC4-V6A-A05": "36da8c1851571b156ca8143bd968302a39ec8c3e2ee1dcd01a0f4f4cf8863299"
+      }
+    },
+    "LC4-V6B-B01": {
+      "spec": "Decisión 327 · V6B-B01",
+      "ruta": "/org/configuracion › Bases externas",
+      "control": "Diferenciá conexión pausada, suspensión y baja. Verificá que al salir no se borre el historial.",
+      "limite": "Organización · gestión Datos ficticios.",
+      "revisiones": {
+        "LC4-V6B-B01": "48c620fb61092925a5cdb34ce6d643efef4cdfdbe1d065ffb66358cee8ce8860",
+        "M-LC4-V6B-B01": "49e0ae65142cd83bb1e1bf84fb3492c30ca8dcfaa6faa966a94e5e4cd615e42a"
+      }
+    },
+    "LC4-V6B-B06": {
+      "spec": "Decisión 327 · V6B-B06",
+      "ruta": "Configuración de Plataforma › Bases externas",
+      "control": "Contrastá capacidad disponible, advertencia y cupo agotado. Rotá sin mostrar secretos y protegé las conexiones activas.",
+      "limite": "Plataforma · operador autorizado Datos ficticios.",
+      "revisiones": {
+        "LC4-V6B-B06": "5ae595ff5d0018643ad2bcd7bbde7d3170f0d52bffb85edfe004633621bd0fcc",
+        "M-LC4-V6B-B06": "8550be02da81b656a66564be88f2496b082ac49aeee829a43428857ffe9da2d3"
+      }
+    },
+    "LC4-V6C-C02": {
+      "spec": "Decisión 327 · V6C-C02",
+      "ruta": "/org/configuracion/integraciones",
+      "control": "Compará estados y acciones del cliente que entra. La baja es definitiva. Una credencial vencida admite rotación.",
+      "limite": "Organización · Integraciones Datos ficticios.",
+      "revisiones": {
+        "LC4-V6C-C02": "77e592ce667dfb1b247fb980e709d94ba92b2ca0067ef2d3ec55781b505770f7",
+        "M-LC4-V6C-C02": "466803aa09cea2649921237a4985bc4c57a7faedcf5aba4eced31c19f5fd0a2a"
+      }
+    },
+    "LC4-V6C-C08": {
+      "spec": "Decisión 327 · V6C-C08",
+      "ruta": "Configuración › Conexiones MCP",
+      "control": "El Asistente consulta hacia afuera. Compará pausada, activa y revisión cambiada. Activar requiere aprobación vigente.",
+      "limite": "Organización · MCP externo Datos ficticios.",
+      "revisiones": {
+        "LC4-V6C-C08": "d8fdacab1d05b3de1e37322a667b9231e36dcffcc4b55331439b39c83080e657",
+        "M-LC4-V6C-C08": "c48255271700501004251b72d9c48df95f8bd399124f6397176111b884dbcccd"
+      }
+    },
+    "LC4-V6C-C11": {
+      "spec": "Decisión 327 · V6C-C11",
+      "ruta": "Organizaciones › Grupo Delta",
+      "control": "Separá lectura de gestión a pedido. Plataforma ve cantidades de comentarios y nunca su contenido. El alcance saliente es independiente.",
+      "limite": "Plataforma · Permisos individuales Datos ficticios.",
+      "revisiones": {
+        "LC4-V6C-C11": "532236b7ceb2e78e61d58610da75e0b81f0e194abff07d271b300ae996ad52de",
+        "M-LC4-V6C-C11": "bb3563757c2f2b85ae0cf5988b45a9298088025b6e01d3be6f85f0d479e04091"
+      }
+    }
+  }
+}

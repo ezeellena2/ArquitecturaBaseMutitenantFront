@@ -1,5 +1,7 @@
 # WhatsApp, Mensajes y Asistente · V3A
 
+**Presentación de listas · Decisión 327.** [Comunicación y atención](../Comunicacion-Compacta/README.md) para V3A-Clientes, V3A-Internos, V3A-Contactos, V3A-Difusiones, V3A-Numeros, V3A-Equipos, V3A-Plantillas, V3A-Mensajes. Usar la pareja compacta para identificación, acciones y consulta. Conservar aquí el resto de estados, permisos, edición y regreso.
+
 Aprobación visual del 17/12/2026 en Genérico, Nexobyte, Tower Travel y Del Sud. Abrí el recorrido de [escritorio](../../recorridos/v3a-escritorio.json) o [celular](../../recorridos/v3a-telefono.json) en el Estudio. Los pasos 01–56 forman el recorrido principal y 57–333 son situaciones independientes. Cada demostración usa datos ficticios y vuelve al estado de muestra al navegar. Los controles de otros destinos, autorizaciones y envíos son ilustrativos.
 
 ## Cómo revisar por acceso

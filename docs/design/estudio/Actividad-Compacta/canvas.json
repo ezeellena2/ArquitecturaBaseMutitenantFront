@@ -1,0 +1,992 @@
+{
+  "v": 3,
+  "title": "Actividad y vencimientos · Listas compactas",
+  "launch": {
+    "view": "canvas",
+    "page": "actividad-compacta"
+  },
+  "pages": [
+    {
+      "id": "actividad-compacta",
+      "name": "Actividad y vencimientos"
+    }
+  ],
+  "boards": {
+    "LC2-V2B-Historial.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Historial · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 0
+    },
+    "M-LC2-V2B-Historial.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Historial · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 0
+    },
+    "LC2-V2B-Duenos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Dueños · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 1100
+    },
+    "M-LC2-V2B-Duenos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Dueños · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 1100
+    },
+    "LC2-V2C-Auditoria.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Auditoría · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 2200
+    },
+    "M-LC2-V2C-Auditoria.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Auditoría · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 2200
+    },
+    "LC2-V2C-Seguridad.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Auditoría de Plataforma · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 3300
+    },
+    "M-LC2-V2C-Seguridad.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Auditoría de Plataforma · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 3300
+    },
+    "LC2-V6A-A07.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Ingresos · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 4400
+    },
+    "M-LC2-V6A-A07.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Ingresos · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 4400
+    },
+    "LC2-V2D-Recuperaciones.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Recuperaciones · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 5500
+    },
+    "M-LC2-V2D-Recuperaciones.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Recuperaciones · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 5500
+    },
+    "LC2-V2D-Legales.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Documentos legales · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 6600
+    },
+    "M-LC2-V2D-Legales.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Documentos legales · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 6600
+    },
+    "LC2-V6A-A19.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Versiones publicadas · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 7700
+    },
+    "M-LC2-V6A-A19.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Versiones publicadas · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 7700
+    },
+    "LC2-V2E-Inicio.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Inicio · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 8800
+    },
+    "M-LC2-V2E-Inicio.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Inicio · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 8800
+    },
+    "LC2-V2E-Pendientes.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Para resolver · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 9900
+    },
+    "M-LC2-V2E-Pendientes.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Para resolver · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 9900
+    },
+    "LC2-V2E-Modulos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Pendientes de módulos · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 11000
+    },
+    "M-LC2-V2E-Modulos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Pendientes de módulos · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 11000
+    },
+    "LC2-V2E-Empresas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Tus empresas · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 12100
+    },
+    "M-LC2-V2E-Empresas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Tus empresas · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 12100
+    },
+    "LC2-V2E-Plataforma.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Inicio de Plataforma · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 13200
+    },
+    "M-LC2-V2E-Plataforma.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Inicio de Plataforma · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 13200
+    },
+    "LC2-V2E-Organizaciones.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Organizaciones pendientes · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 14300
+    },
+    "M-LC2-V2E-Organizaciones.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Organizaciones pendientes · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 14300
+    },
+    "LC2-V2E-Recuperaciones.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Recuperaciones pendientes · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 15400
+    },
+    "M-LC2-V2E-Recuperaciones.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Recuperaciones pendientes · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 15400
+    },
+    "LC2-V2E-Tareas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Tareas configurables · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 16500
+    },
+    "M-LC2-V2E-Tareas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Tareas configurables · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 16500
+    },
+    "LC2-V2E-Historial.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Historial de ejecuciones · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 17600
+    },
+    "M-LC2-V2E-Historial.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Historial de ejecuciones · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 17600
+    },
+    "LC2-MS-Modulos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Módulos · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 18700
+    },
+    "M-LC2-MS-Modulos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Módulos · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 18700
+    },
+    "LC2-MS-Catalogo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Catálogo · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 19800
+    },
+    "M-LC2-MS-Catalogo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Catálogo · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 19800
+    },
+    "LC2-MS-Pedidos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Pedidos · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 20900
+    },
+    "M-LC2-MS-Pedidos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Pedidos · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 20900
+    },
+    "LC2-MS-Suscripciones.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Suscripciones · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 22000
+    },
+    "M-LC2-MS-Suscripciones.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Suscripciones · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 22000
+    },
+    "LC2-MS-Organizacion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Módulos y topes · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 23100
+    },
+    "M-LC2-MS-Organizacion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Módulos y topes · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 23100
+    },
+    "LC2-V2B-Modulos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Módulos de la organización · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 24200
+    },
+    "M-LC2-V2B-Modulos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Módulos de la organización · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 24200
+    },
+    "LC2-V3B-Recordatorios.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Mis recordatorios · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 25300
+    },
+    "M-LC2-V3B-Recordatorios.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Mis recordatorios · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 25300
+    },
+    "LC2-V3B-Agenda.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Agenda · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 26400
+    },
+    "M-LC2-V3B-Agenda.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Agenda · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 26400
+    },
+    "LC2-V3D-Calendario.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Calendario de atención · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 27500
+    },
+    "M-LC2-V3D-Calendario.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Calendario de atención · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 27500
+    },
+    "LC2-V6C-C12.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Actividad y vencimientos · Avisos de vencimiento · Escritorio",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 28600
+    },
+    "M-LC2-V6C-C12.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Actividad y vencimientos · Avisos de vencimiento · Celular",
+      "is_interactive": true,
+      "page": "actividad-compacta",
+      "x": 1510,
+      "y": 28600
+    }
+  },
+  "notes": {
+    "LC2-V2B-Historial": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 916,
+      "w": 1900,
+      "h": 128,
+      "text": "V2B-Historial · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Conservar orden de eventos y filtros"
+    },
+    "LC2-V2B-Duenos": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 2016,
+      "w": 1900,
+      "h": 128,
+      "text": "V2B-Duenos · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Mantener la lectura de titularidad sin inventar acciones"
+    },
+    "LC2-V2C-Auditoria": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 3116,
+      "w": 1900,
+      "h": 128,
+      "text": "V2C-Auditoria · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Retener filtros y orden. Separar información interna de Plataforma"
+    },
+    "LC2-V2C-Seguridad": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 4216,
+      "w": 1900,
+      "h": 128,
+      "text": "V2C-Seguridad · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Retener filtros y orden. Separar información interna de Plataforma"
+    },
+    "LC2-V6A-A07": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 5316,
+      "w": 1900,
+      "h": 128,
+      "text": "V6A-A07 · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Fallo explícito. Preservar auditoría de Plataforma y filtros"
+    },
+    "LC2-V2D-Recuperaciones": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 6416,
+      "w": 1900,
+      "h": 128,
+      "text": "V2D-Recuperaciones · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Antes de resolver mantener a la vista el cambio de contacto y su verificación"
+    },
+    "LC2-V2D-Legales": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 7516,
+      "w": 1900,
+      "h": 128,
+      "text": "V2D-Legales · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Distinguir borrador y publicado. No publicar desde la consulta"
+    },
+    "LC2-V6A-A19": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 8616,
+      "w": 1900,
+      "h": 128,
+      "text": "V6A-A19 · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Mantener publicación programada visible"
+    },
+    "LC2-V2E-Inicio": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 9716,
+      "w": 1900,
+      "h": 128,
+      "text": "V2E-Inicio · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Preservar prioridad, total global y acceso directo al destino"
+    },
+    "LC2-V2E-Pendientes": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 10816,
+      "w": 1900,
+      "h": 128,
+      "text": "V2E-Pendientes · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Preservar prioridad, total global y acceso directo al destino"
+    },
+    "LC2-V2E-Modulos": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 11916,
+      "w": 1900,
+      "h": 128,
+      "text": "V2E-Modulos · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Preservar prioridad, total global y acceso directo al destino"
+    },
+    "LC2-V2E-Empresas": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 13016,
+      "w": 1900,
+      "h": 128,
+      "text": "V2E-Empresas · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Preservar prioridad, total global y acceso directo al destino"
+    },
+    "LC2-V2E-Plataforma": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 14116,
+      "w": 1900,
+      "h": 128,
+      "text": "V2E-Plataforma · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Preservar prioridad, total global y acceso directo al destino"
+    },
+    "LC2-V2E-Organizaciones": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 15216,
+      "w": 1900,
+      "h": 128,
+      "text": "V2E-Organizaciones · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Preservar prioridad, total global y acceso directo al destino"
+    },
+    "LC2-V2E-Recuperaciones": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 16316,
+      "w": 1900,
+      "h": 128,
+      "text": "V2E-Recuperaciones · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Preservar prioridad, total global y acceso directo al destino"
+    },
+    "LC2-V2E-Tareas": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 17416,
+      "w": 1900,
+      "h": 128,
+      "text": "V2E-Tareas · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Mantener visible resultado incierto. No facilitar reintentos a ciegas"
+    },
+    "LC2-V2E-Historial": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 18516,
+      "w": 1900,
+      "h": 128,
+      "text": "V2E-Historial · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Mantener visible resultado incierto. No facilitar reintentos a ciegas"
+    },
+    "LC2-MS-Modulos": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 19616,
+      "w": 1900,
+      "h": 128,
+      "text": "MS-Modulos · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Mantener alta, prueba y vencimiento decisivo. No mezclar acceso con contratación"
+    },
+    "LC2-MS-Catalogo": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 20716,
+      "w": 1900,
+      "h": 128,
+      "text": "MS-Catalogo · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Preservar próxima vigencia si el importe cambia"
+    },
+    "LC2-MS-Pedidos": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 21816,
+      "w": 1900,
+      "h": 128,
+      "text": "MS-Pedidos · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Mostrar el alcance antes de decidir. No contratar desde la lectura"
+    },
+    "LC2-MS-Suscripciones": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 22916,
+      "w": 1900,
+      "h": 128,
+      "text": "MS-Suscripciones · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Hacer identificable el contrato. Deuda, próximo importe y moneda visibles si determinan la gestión"
+    },
+    "LC2-MS-Organizacion": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 24016,
+      "w": 1900,
+      "h": 128,
+      "text": "MS-Organizacion · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Mantener visible deuda o vencimiento decisivo. No confundir suspensión con baja"
+    },
+    "LC2-V2B-Modulos": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 25116,
+      "w": 1900,
+      "h": 128,
+      "text": "V2B-Modulos · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Mantener el alcance de la organización. Ocultar secretos"
+    },
+    "LC2-V3B-Recordatorios": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 26216,
+      "w": 1900,
+      "h": 128,
+      "text": "V3B-Recordatorios · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Conservar pausa, zona y origen. Abrir sin activar"
+    },
+    "LC2-V3B-Agenda": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 27316,
+      "w": 1900,
+      "h": 128,
+      "text": "V3B-Agenda · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Conservar retrasos, zona y cancelaciones"
+    },
+    "LC2-V3D-Calendario": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 28416,
+      "w": 1900,
+      "h": 128,
+      "text": "V3D-Calendario · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Conservar orden, canal opcional y precedencia. Seguir no concede acceso"
+    },
+    "LC2-V6C-C12": {
+      "page": "actividad-compacta",
+      "x": 0,
+      "y": 29516,
+      "w": 1900,
+      "h": 128,
+      "text": "V6C-C12 · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Separar lectura de la rotación. Nunca exponer el secreto"
+    }
+  },
+  "controles": {
+    "LC2-V2B-Historial": {
+      "spec": "Decisión 327 · V2B-Historial",
+      "ruta": "Plataforma / Organizaciones",
+      "control": "La fecha permite reconstruir el orden. La ficha conserva quién intervino y el motivo reservado a Plataforma.",
+      "limite": "Martín Sosa · Plataforma · Revisar el alcance por empresa y organización antes de mostrar miembros o aceptar cambios. Datos ficticios.",
+      "revisiones": {
+        "LC2-V2B-Historial": "7f4cf50ddb2c2c512b8c41926aa656fdda035c4754dfa7aa8e123cdb4911d008",
+        "M-LC2-V2B-Historial": "98bf6d30ee8b974fa625e9bfe1c03a9fbdf6576d3053e4c344fea1080e21e9a6"
+      }
+    },
+    "LC2-V2B-Duenos": {
+      "spec": "Decisión 327 · V2B-Duenos",
+      "ruta": "Plataforma / Organizaciones",
+      "control": "El punto indica un acceso activo. Si el primer dueño aún no aceptó, se indica la invitación pendiente en lugar de inventar un último ingreso.",
+      "limite": "Martín Sosa · Plataforma · Revisar el alcance por empresa y organización antes de mostrar miembros o aceptar cambios. Datos ficticios.",
+      "revisiones": {
+        "LC2-V2B-Duenos": "5f2e22f27baf44cfa5dbe0533f802688c11c3f61fbdf7c9298fcc573829444cc",
+        "M-LC2-V2B-Duenos": "61a76743101f635f20d8ff56ac7f961b362719f349c906d29b22d9424182017f"
+      }
+    },
+    "LC2-V2C-Auditoria": {
+      "spec": "Decisión 327 · V2C-Auditoria",
+      "ruta": "Organización / Auditoría",
+      "control": "Compará el último movimiento con el Historial de Plataforma. Acá se preservan el ámbito y el cambio, sin operador interno, motivo privado ni IP.",
+      "limite": "Lucía Fernández · Grupo Delta · Separar información pública de configuración y auditoría. Reservar motivos y datos internos de Plataforma. Datos ficticios.",
+      "revisiones": {
+        "LC2-V2C-Auditoria": "4009480d6c8ee5c851c05b097661e43ba9fc3abea8688152df04982e5a3048a3",
+        "M-LC2-V2C-Auditoria": "581751fc905fcfc51b3de9bec3763d7a2baa8550786bfbdea52f5bc83627ae1c"
+      }
+    },
+    "LC2-V2C-Seguridad": {
+      "spec": "Decisión 327 · V2C-Seguridad",
+      "ruta": "Plataforma / Auditoría",
+      "control": "La actividad administrativa permite consultar la intervención interna autorizada. La pestaña Ingresos presenta otro conjunto de datos.",
+      "limite": "Martín Sosa · Plataforma · Separar información pública de configuración y auditoría. Reservar motivos y datos internos de Plataforma. Datos ficticios.",
+      "revisiones": {
+        "LC2-V2C-Seguridad": "da61d9c7b2e2c1fb59ee8218545be7a24c215dae31ae8ba2034ec5a26a283189",
+        "M-LC2-V2C-Seguridad": "61f2d949386fc59b460a45c89d2029a0d2694dfdb32885b59cd0d5741d4b2e77"
+      }
+    },
+    "LC2-V6A-A07": {
+      "spec": "Decisión 327 · V6A-A07",
+      "ruta": "/plataforma/auditoria",
+      "control": "El intento fallido queda identificado con texto. No se incluye la IP. Esta vista de V6A corresponde a la pestaña de seguridad del mismo acceso.",
+      "limite": "Plataforma · consulta autorizada Datos ficticios.",
+      "revisiones": {
+        "LC2-V6A-A07": "57b73f4d1b65209fd218ff045a068d0aee9bb2030dd7a500d5de260a4876308e",
+        "M-LC2-V6A-A07": "d35b7464dacf12ce2de7cbc7e9347a31710d05e1af0d1b33f0f8f563fd5135d9"
+      }
+    },
+    "LC2-V2D-Recuperaciones": {
+      "spec": "Decisión 327 · V2D-Recuperaciones",
+      "ruta": "Plataforma / Recuperaciones",
+      "control": "El estado y el momento distinguen los dos pedidos de Clara. Los contactos se comparan solo en la consulta autorizada. La resolución exige la revisión completa.",
+      "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión. Datos ficticios.",
+      "revisiones": {
+        "LC2-V2D-Recuperaciones": "ab1fd69a27f051ba235246baed926302b460dd80c739f94fb8ac67f7d0c9273b",
+        "M-LC2-V2D-Recuperaciones": "706a198d4944ce6cb35374723c4d05d6a6a9865edff7e9f0eeb26d38fa9aa3aa"
+      }
+    },
+    "LC2-V2D-Legales": {
+      "spec": "Decisión 327 · V2D-Legales",
+      "ruta": "Plataforma / Documentos legales",
+      "control": "Versión vigente y próxima fecha comparten la línea. Publicar abre un proceso independiente que conserva sus confirmaciones.",
+      "limite": "Martín Sosa · Plataforma · Verificar el permiso del operador y el alcance global. Repetir la revisión si cambió la versión. Datos ficticios.",
+      "revisiones": {
+        "LC2-V2D-Legales": "73c3c8f05f05fd4da7f382866b7ecf46a1ca186cd1807d05cbf40a629cefd35b",
+        "M-LC2-V2D-Legales": "d23bf3ad7e16f8259abfe4f076469ee026a4c81a0ed9365470e1ca5d9805fd3d"
+      }
+    },
+    "LC2-V6A-A19": {
+      "spec": "Decisión 327 · V6A-A19",
+      "ruta": "/plataforma/legales",
+      "control": "Variante de V6A con otros datos de ejemplo. La nueva vigencia corresponde a Términos. Consultar la versión no registra aceptación.",
+      "limite": "Plataforma · documentos Datos ficticios.",
+      "revisiones": {
+        "LC2-V6A-A19": "9e5658c41c3545a977850b26e665c05dc70c862a95ac6b6eb2179614e4360906",
+        "M-LC2-V6A-A19": "4c87e6eb406feae15e4434fe18fa07a9b8b3fd2d558a599801d25591cc65f333"
+      }
+    },
+    "LC2-V2E-Inicio": {
+      "spec": "Decisión 327 · V2E-Inicio",
+      "ruta": "Organización / Inicio",
+      "control": "Los accesos de área siguen arriba. Los pendientes conservan el orden por urgencia y fecha. Cada destino revalida el permiso.",
+      "limite": "Lucía Fernández · Grupo Delta · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto. Datos ficticios.",
+      "revisiones": {
+        "LC2-V2E-Inicio": "3a058a55f6b09af53146938ac5a17b0c2c5b1714897f63c7b071eac818f0e13e",
+        "M-LC2-V2E-Inicio": "d3f591ee1af02cd5d026c97dca5988ec2483861100474ab40b62f7c9f78d14f2"
+      }
+    },
+    "LC2-V2E-Pendientes": {
+      "spec": "Decisión 327 · V2E-Pendientes",
+      "ruta": "Organización / Inicio",
+      "control": "Conservamos el total global y las diez más antiguas. El acceso Ver las 12 mantiene el filtro de las invitaciones vencidas.",
+      "limite": "Lucía Fernández · Grupo Delta · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto. Datos ficticios.",
+      "revisiones": {
+        "LC2-V2E-Pendientes": "e9c00263ee5d3530785f69e4067b94322f0f4ddaeedf7d518e078340642950bb",
+        "M-LC2-V2E-Pendientes": "38b7beaceda52eb5f3c291608fa3f25be1a570bcf026a6632b28d495cee66bf1"
+      }
+    },
+    "LC2-V2E-Modulos": {
+      "spec": "Decisión 327 · V2E-Modulos",
+      "ruta": "Organización / Inicio",
+      "control": "Los grupos preservan el origen de cada pendiente. Revisar una compra no equivale a aprobarla. El medio de pago de Meta pertenece a WhatsApp.",
+      "limite": "Lucía Fernández · Grupo Delta · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto. Datos ficticios.",
+      "revisiones": {
+        "LC2-V2E-Modulos": "df52de360d095eed3120ab6d88bffcbb895ddc18f81ff70aaac10a953a040f54",
+        "M-LC2-V2E-Modulos": "a42c13e35639983272775f22e20bdd1207cc942279536a1b7237214e74a7b260"
+      }
+    },
+    "LC2-V2E-Empresas": {
+      "spec": "Decisión 327 · V2E-Empresas",
+      "ruta": "Organización / Inicio",
+      "control": "Inicio con permisos de empresa. La cantidad de miembros se consulta solo en Norte. En Sur se omite el dato incluso en la ficha.",
+      "limite": "Lucía Fernández · Grupo Delta · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto. Datos ficticios.",
+      "revisiones": {
+        "LC2-V2E-Empresas": "6a205e197c637a01c3b22c2952ae0082687aa7f4fa6d8bde3ddcd35055cb80fb",
+        "M-LC2-V2E-Empresas": "1e54844e339e84f20c171777522a946a363245a5117b83e45b3fcd08d635f35a"
+      }
+    },
+    "LC2-V2E-Plataforma": {
+      "spec": "Decisión 327 · V2E-Plataforma",
+      "ruta": "Plataforma / Inicio",
+      "control": "Las dos fuentes se autorizan por separado. Ante una falla se mantiene la otra. El operador abre el destino sin resolver desde Inicio.",
+      "limite": "Martín Sosa · Plataforma · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto. Datos ficticios.",
+      "revisiones": {
+        "LC2-V2E-Plataforma": "1d49f946dff7d36e21d3dd20ab711aa674d0cb6d043ed7db5f17d0cb23aa85e0",
+        "M-LC2-V2E-Plataforma": "83f72bef9ee5624c8114408e0511bd4f8d42053e57b334b4c43a7d719cb0532e"
+      }
+    },
+    "LC2-V2E-Organizaciones": {
+      "spec": "Decisión 327 · V2E-Organizaciones",
+      "ruta": "Plataforma / Inicio",
+      "control": "Solo altas con permiso individual de lectura. El menú lleva a la ficha para evaluar la solicitud. No ofrece aprobar ni rechazar desde Inicio.",
+      "limite": "Martín Sosa · Plataforma · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto. Datos ficticios.",
+      "revisiones": {
+        "LC2-V2E-Organizaciones": "89004b7b8d362cc77787a8a6d3bf191f486c116ed7efcf28a5cf69bf98ae0d47",
+        "M-LC2-V2E-Organizaciones": "965336a4fe43b0d17e981840ed89f0fab4354d9c614c74e5dba2f9c756bfdd51"
+      }
+    },
+    "LC2-V2E-Recuperaciones": {
+      "spec": "Decisión 327 · V2E-Recuperaciones",
+      "ruta": "Plataforma / Inicio",
+      "control": "Solo recuperaciones autorizadas. Se muestran tipo y fecha. Ni correos ni teléfonos quedan expuestos en el Inicio.",
+      "limite": "Martín Sosa · Plataforma · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto. Datos ficticios.",
+      "revisiones": {
+        "LC2-V2E-Recuperaciones": "03c6d8e2fcfa4f07192d4a2b6eab5e3233e92a360b82c3c66c61584ffe7371c9",
+        "M-LC2-V2E-Recuperaciones": "0d5f20c803e42ebe43a65ddb3d4b4b57f8e0e2c3c4ddb139779b9102334ca43d"
+      }
+    },
+    "LC2-V2E-Tareas": {
+      "spec": "Decisión 327 · V2E-Tareas",
+      "ruta": "Plataforma / Configuración / Tareas",
+      "control": "El próximo turno se muestra cuando existe. La tarea desactivada no ofrece ejecución manual. Historial, programación y ejecución tienen autorizaciones separadas.",
+      "limite": "Martín Sosa · Plataforma · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto. Datos ficticios.",
+      "revisiones": {
+        "LC2-V2E-Tareas": "373f579ac1e4dfd78978b3b4253799dbaf21b56ec594a7a36a5147408658b6c1",
+        "M-LC2-V2E-Tareas": "2a51f856defa37736959c627202519121847f94c89479b16fedd6ab5f425d416"
+      }
+    },
+    "LC2-V2E-Historial": {
+      "spec": "Decisión 327 · V2E-Historial",
+      "ruta": "Plataforma / Configuración / Tareas",
+      "control": "El número identifica el turno. En la variante «Sin confirmar» se consulta esa misma ejecución, sin reintento automático.",
+      "limite": "Martín Sosa · Plataforma · Recalcular menú, pendientes y destino al cambiar de acceso. No repetir una operación de resultado incierto. Datos ficticios.",
+      "revisiones": {
+        "LC2-V2E-Historial": "61d070e39d338966be71a2ff4d3ceae72231397e6b4a37f80beb310984a6e072",
+        "M-LC2-V2E-Historial": "56b751a6ea4df77ae7195dc5736b32b34fd5977f9de692d7b09483e49cba06ce"
+      }
+    },
+    "LC2-MS-Modulos": {
+      "spec": "Decisión 327 · MS-Modulos",
+      "ruta": "/org/modulos",
+      "control": "El menú separa pedido, prueba y suscripción. El checkout y las confirmaciones de Suscribirme siguen vigentes. No se solicitan tarjetas.",
+      "limite": "Lucía Fernández · Grupo Delta · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro. Datos ficticios.",
+      "revisiones": {
+        "LC2-MS-Modulos": "51a2a1dbd1e2a3e4abc295ded27be60b781f19303af3c9d9e16441390ddf8d38",
+        "M-LC2-MS-Modulos": "a8498f8f9c85bc5007d1e22cb1083278f6fc0622799f8c4681b776fa90001b21"
+      }
+    },
+    "LC2-MS-Catalogo": {
+      "spec": "Decisión 327 · MS-Catalogo",
+      "ruta": "/plataforma/modulos",
+      "control": "El cambio de precio permanece visible. Las modalidades y los contratos se consultan en la ficha de cada módulo.",
+      "limite": "Martín Sosa · Plataforma · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro. Datos ficticios.",
+      "revisiones": {
+        "LC2-MS-Catalogo": "5d965766c171a60e992f82f550c985a859b068559d183dd8cf3341a7169dac34",
+        "M-LC2-MS-Catalogo": "726070a9b001c0a662cf14257e6aaef38337281908bbbd1f4a87185e8b7a5360"
+      }
+    },
+    "LC2-MS-Pedidos": {
+      "spec": "Decisión 327 · MS-Pedidos",
+      "ruta": "/plataforma/modulos/pedidos",
+      "control": "El par organización y módulo permite diferenciar pedidos. Los pedidos resueltos son de consulta. La acción del menú lleva a confirmación.",
+      "limite": "Martín Sosa · Plataforma · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro. Datos ficticios.",
+      "revisiones": {
+        "LC2-MS-Pedidos": "525aa2fe97d9344d96992c121acd233e1fa2e3aa6d55231598213f8e6b019715",
+        "M-LC2-MS-Pedidos": "975203c869b46826386ba536cd62fb6332ccf9a2d5a2993587dcc82ce7788b80"
+      }
+    },
+    "LC2-MS-Suscripciones": {
+      "spec": "Decisión 327 · MS-Suscripciones",
+      "ruta": "/plataforma/modulos/suscripciones",
+      "control": "Los contratos de una misma organización se distinguen por módulo. La deuda y el fin de gracia se mantienen visibles. Los cobros se concilian por período e identificador.",
+      "limite": "Martín Sosa · Plataforma · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro. Datos ficticios.",
+      "revisiones": {
+        "LC2-MS-Suscripciones": "0e53dc3622dfb473f964f517d69db7ab9da7e5331bb8ed8554a091e2cdc55a32",
+        "M-LC2-MS-Suscripciones": "38c399e7229c83d33a3b585dbcbcc1774b9cb450289399ca96f583a6a6e5601c"
+      }
+    },
+    "LC2-MS-Organizacion": {
+      "spec": "Decisión 327 · MS-Organizacion",
+      "ruta": "Plataforma · Organización · Módulos",
+      "control": "El origen explica qué sostiene cada acceso. Compará el máximo, el plan y la excepción en Formularios. La ficha de la organización no reemplaza al contrato.",
+      "limite": "Martín Sosa · Plataforma · Distinguir oferta, contratación, habilitación y pago. Un regreso del proveedor no confirma el cobro. Datos ficticios.",
+      "revisiones": {
+        "LC2-MS-Organizacion": "c67e728f768b3b252c9cac44a2e0a5f05c5e64edb668fc71394c2560bbc9528f",
+        "M-LC2-MS-Organizacion": "3ae58725e2a18c34f778e1a3729c47d4425295d33b16acda621d3f5ac167723e"
+      }
+    },
+    "LC2-V2B-Modulos": {
+      "spec": "Decisión 327 · V2B-Modulos",
+      "ruta": "Plataforma / Organizaciones",
+      "control": "La prueba de WhatsApp conserva la fecha de fin. Es la pestaña operativa actual, separada de la futura comparación de topes.",
+      "limite": "Martín Sosa · Plataforma · Revisar el alcance por empresa y organización antes de mostrar miembros o aceptar cambios. Datos ficticios.",
+      "revisiones": {
+        "LC2-V2B-Modulos": "89126f8cdf5d4a2a4b032ea5e0b7909b88bb70a11cb53d406597250501437098",
+        "M-LC2-V2B-Modulos": "ad183ffb4b593fc078306db22d1c7535d3468635caae33f08c9519738c8fd26e"
+      }
+    },
+    "LC2-V3B-Recordatorios": {
+      "spec": "Decisión 327 · V3B-Recordatorios",
+      "ruta": "/avisos/recordatorios",
+      "control": "La hora es local al recordatorio. Los próximos permiten cambios. Cumplidos y cancelados se consultan sin ofrecer edición.",
+      "limite": "Lucía Fernández · Grupo Delta · Revalidar el destinatario y el recurso de origen al abrir. El aviso no concede acceso al objeto. Datos ficticios.",
+      "revisiones": {
+        "LC2-V3B-Recordatorios": "659f03209f0a33bd2bebca82e6f820b4f12bd990cd9de8173a016e6a5f020872",
+        "M-LC2-V3B-Recordatorios": "f66048ca9b26468b8012a61d48fce0f7f244e36a0d286587ab915d4a43728dda"
+      }
+    },
+    "LC2-V3B-Agenda": {
+      "spec": "Decisión 327 · V3B-Agenda",
+      "ruta": "/automatizaciones/agenda",
+      "control": "Cada turno conserva su referencia y situación. La ficha distingue atraso, corrección y revisión reemplazada. No se reenvía desde la agenda.",
+      "limite": "Noelia Ruiz · Grupo Delta · Revalidar el destinatario y el recurso de origen al abrir. El aviso no concede acceso al objeto. Datos ficticios.",
+      "revisiones": {
+        "LC2-V3B-Agenda": "083e91325ab30a98a27f13d61b9c6e3ea90c42e0834c4b68f49c53b02f4307c6",
+        "M-LC2-V3B-Agenda": "675678fd37e625591b556c6b4d718612a1e75d3bbf0cb9fff20394a6f49b43cf"
+      }
+    },
+    "LC2-V3D-Calendario": {
+      "spec": "Decisión 327 · V3D-Calendario",
+      "ruta": "/automatizaciones/calendarios/{id}",
+      "control": "La zona y el cierre excepcional importan antes de actuar. Se mantiene el acceso a simulación e impacto. La edición del calendario conserva sus propios controles.",
+      "limite": "Noelia Ruiz · Grupo Delta · Revalidar el alcance por empresa, regla y objeto. El seguimiento no concede lectura ni habilita nuevos canales. Datos ficticios.",
+      "revisiones": {
+        "LC2-V3D-Calendario": "0c5cbaba9bbbc86219dadd0da5b94a2ffa96d4930d5d1af509734a8b682130cc",
+        "M-LC2-V3D-Calendario": "e892e7b4bdc720103a7fb6a67176459f9c0381f897186a32156e291c66c1924a"
+      }
+    },
+    "LC2-V6C-C12": {
+      "spec": "Decisión 327 · V6C-C12",
+      "ruta": "Inicio › Campana",
+      "control": "El aviso identifica la conexión y la fecha. Leer, marcar como leído y resolver la rotación son acciones distintas. Ninguna vista muestra la clave.",
+      "limite": "Organización · Avisos Datos ficticios.",
+      "revisiones": {
+        "LC2-V6C-C12": "d79aaf56d4a80380f81ee2415c6327131a61f5686ae3df25d22e3acdeedbf5ff",
+        "M-LC2-V6C-C12": "d4ca2abc44864132b7abf3887e2952b8faecb5903339c764d8c7d68cb334f948"
+      }
+    }
+  }
+}

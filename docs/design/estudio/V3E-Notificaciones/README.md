@@ -1,5 +1,7 @@
 # Notificaciones N10 a N12 · V3E
 
+**Presentación de listas · Decisión 327.** [Comunicación y atención](../Comunicacion-Compacta/README.md) para V3E-Catalogo, V3E-Canales, V3E-Dispositivos. Usar la pareja compacta para identificación, acciones y consulta. Conservar aquí el resto de estados, permisos, edición y regreso.
+
 Aprobación visual del 17/12/2026. En [escritorio](../../recorridos/v3e-escritorio.json) y [celular](../../recorridos/v3e-telefono.json) los pasos 1–14 muestran las pantallas principales. Para ver un caso adicional de la guía sumá 14 a su número. Genérico, Nexobyte, Tower Travel y Del Sud comparten los mismos ejemplos. [Índice de 61 parejas y siete circuitos](../notificaciones.md).
 
 | Pantalla | Pareja | Fuente | Acceso inicial | Control | Otros pasos |

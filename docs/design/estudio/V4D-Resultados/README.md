@@ -1,5 +1,7 @@
 # V4D · Resultados, archivos y avisos
 
+**Presentación de listas · Decisión 327.** [Comunicación y atención](../Comunicacion-Compacta/README.md) para V4D-Campana. [Formularios e integraciones](../Formularios-Compactos/README.md) para V4D-Propias, V4D-Documentos, V4D-Adjuntos. Usar la pareja compacta para identificación, acciones y consulta. Conservar aquí el resto de estados, permisos, edición y regreso.
+
 **Aprobación visual del 17/12/2026.** Genérico, Nexobyte, Tower Travel y Del Sud. La copia aprobada conserva los 38 lienzos y 233 situaciones específicas por dispositivo. La selección de Estados agrega seis casos comunes por pareja. En la aplicación siguen pendientes la implementación de la modernización y las verificaciones de permisos, datos, idioma inglés, dispositivos físicos y concurrencia.
 
 [Inventario y originales](../inventario-v4.md#v4d) · [Escritorio](../../recorridos/v4d-escritorio.json) · [Celular](../../recorridos/v4d-telefono.json) · [Biblioteca](../V1E-Sistema/guia.md)

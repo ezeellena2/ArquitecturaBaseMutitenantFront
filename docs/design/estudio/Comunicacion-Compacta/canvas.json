@@ -1,0 +1,1280 @@
+{
+  "v": 3,
+  "title": "Comunicación y atención · Listas compactas",
+  "launch": {
+    "view": "canvas",
+    "page": "comunicacion-compacta"
+  },
+  "pages": [
+    {
+      "id": "comunicacion-compacta",
+      "name": "Comunicación y atención"
+    }
+  ],
+  "boards": {
+    "LC3-V2F-Consultas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Consultas · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 0
+    },
+    "M-LC3-V2F-Consultas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Consultas · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 0
+    },
+    "LC3-V2F-Equipos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Equipos de Plataforma · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 1100
+    },
+    "M-LC3-V2F-Equipos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Equipos de Plataforma · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 1100
+    },
+    "LC3-V2F-Plantillas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Plantillas de consultas · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 2200
+    },
+    "M-LC3-V2F-Plantillas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Plantillas de consultas · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 2200
+    },
+    "LC3-V2F-Sistema.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Plantillas del sistema · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 3300
+    },
+    "M-LC3-V2F-Sistema.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Plantillas del sistema · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 3300
+    },
+    "LC3-V2G-Historial.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Asistente de Organización · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 4400
+    },
+    "M-LC3-V2G-Historial.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Asistente de Organización · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 4400
+    },
+    "LC3-V2G-HistorialOperador.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Asistente de Plataforma · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 5500
+    },
+    "M-LC3-V2G-HistorialOperador.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Asistente de Plataforma · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 5500
+    },
+    "LC3-V2G-Campana.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Avisos de Organización · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 6600
+    },
+    "M-LC3-V2G-Campana.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Avisos de Organización · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 6600
+    },
+    "LC3-V2G-CampanaPlataforma.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Avisos de Plataforma · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 7700
+    },
+    "M-LC3-V2G-CampanaPlataforma.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Avisos de Plataforma · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 7700
+    },
+    "LC3-V3A-Clientes.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Clientes · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 8800
+    },
+    "M-LC3-V3A-Clientes.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Clientes · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 8800
+    },
+    "LC3-V3A-Internos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Internos · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 9900
+    },
+    "M-LC3-V3A-Internos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Internos · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 9900
+    },
+    "LC3-V3A-Contactos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Contactos · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 11000
+    },
+    "M-LC3-V3A-Contactos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Contactos · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 11000
+    },
+    "LC3-V3A-Difusiones.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Difusiones · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 12100
+    },
+    "M-LC3-V3A-Difusiones.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Difusiones · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 12100
+    },
+    "LC3-V3A-Numeros.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Números · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 13200
+    },
+    "M-LC3-V3A-Numeros.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Números · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 13200
+    },
+    "LC3-V3A-Equipos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Equipos de atención · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 14300
+    },
+    "M-LC3-V3A-Equipos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Equipos de atención · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 14300
+    },
+    "LC3-V3A-Plantillas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Plantillas · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 15400
+    },
+    "M-LC3-V3A-Plantillas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Plantillas · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 15400
+    },
+    "LC3-V3A-Mensajes.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Mensajes · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 16500
+    },
+    "M-LC3-V3A-Mensajes.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Mensajes · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 16500
+    },
+    "LC3-V3B-Bandeja.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Avisos · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 17600
+    },
+    "M-LC3-V3B-Bandeja.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Avisos · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 17600
+    },
+    "LC3-V3B-Reglas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Reglas · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 18700
+    },
+    "M-LC3-V3B-Reglas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Reglas · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 18700
+    },
+    "LC3-V3B-Entregas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Entregas · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 19800
+    },
+    "M-LC3-V3B-Entregas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Entregas · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 19800
+    },
+    "LC3-V3B-Remitentes.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Remitentes de servicio · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 20900
+    },
+    "M-LC3-V3B-Remitentes.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Remitentes de servicio · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 20900
+    },
+    "LC3-V3C-Plantillas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Plantillas de avisos · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 22000
+    },
+    "M-LC3-V3C-Plantillas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Plantillas de avisos · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 22000
+    },
+    "LC3-V3C-Operadores.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Aprobaciones · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 23100
+    },
+    "M-LC3-V3C-Operadores.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Aprobaciones · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 23100
+    },
+    "LC3-V3C-Comunicados.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Comunicados · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 24200
+    },
+    "M-LC3-V3C-Comunicados.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Comunicados · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 24200
+    },
+    "LC3-V3D-Origenes.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Orígenes de eventos · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 25300
+    },
+    "M-LC3-V3D-Origenes.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Orígenes de eventos · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 25300
+    },
+    "LC3-V3D-Secuencia.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Secuencia de avisos · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 26400
+    },
+    "M-LC3-V3D-Secuencia.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Secuencia de avisos · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 26400
+    },
+    "LC3-V3D-Empresa.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Reglas de Delta S.A. · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 27500
+    },
+    "M-LC3-V3D-Empresa.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Reglas de Delta S.A. · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 27500
+    },
+    "LC3-V3E-Catalogo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Catálogo de canales · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 28600
+    },
+    "M-LC3-V3E-Catalogo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Catálogo de canales · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 28600
+    },
+    "LC3-V3E-Canales.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Canales de la organización · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 29700
+    },
+    "M-LC3-V3E-Canales.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Canales de la organización · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 29700
+    },
+    "LC3-V3E-Dispositivos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Mis dispositivos · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 30800
+    },
+    "M-LC3-V3E-Dispositivos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Mis dispositivos · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 30800
+    },
+    "LC3-V3F-Pedidos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Pedidos de soporte · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 31900
+    },
+    "M-LC3-V3F-Pedidos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Pedidos de soporte · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 31900
+    },
+    "LC3-V3F-Avisos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Avisos de Soporte · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 33000
+    },
+    "M-LC3-V3F-Avisos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Avisos de Soporte · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 33000
+    },
+    "LC3-V3F-Similares.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Pedidos parecidos · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 34100
+    },
+    "M-LC3-V3F-Similares.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Pedidos parecidos · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 34100
+    },
+    "LC3-V4D-Campana.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Notificaciones · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 35200
+    },
+    "M-LC3-V4D-Campana.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Notificaciones · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 35200
+    },
+    "LC3-V5C-C09.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Avisos personales · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 36300
+    },
+    "M-LC3-V5C-C09.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Avisos personales · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 36300
+    },
+    "LC3-V6A-A20.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Comunicación y atención · Seguimiento de difusiones · Escritorio",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 37400
+    },
+    "M-LC3-V6A-A20.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Comunicación y atención · Seguimiento de difusiones · Celular",
+      "is_interactive": true,
+      "page": "comunicacion-compacta",
+      "x": 1510,
+      "y": 37400
+    }
+  },
+  "notes": {
+    "LC3-V2F-Consultas": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 916,
+      "w": 1900,
+      "h": 128,
+      "text": "V2F-Consultas · Plataforma · La conversación queda al lado en escritorio y ocupa el teléfono al abrirla. Abrir el hilo al tocar. Conservar último mensaje, urgencia y canal. ⋮ para acciones del hilo"
+    },
+    "LC3-V2F-Equipos": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 2016,
+      "w": 1900,
+      "h": 128,
+      "text": "V2F-Equipos · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Conservar número o empresa que determina la gestión"
+    },
+    "LC3-V2F-Plantillas": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 3116,
+      "w": 1900,
+      "h": 128,
+      "text": "V2F-Plantillas · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Estado de aprobación visible. Separar plantilla de mensaje enviado"
+    },
+    "LC3-V2F-Sistema": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 4216,
+      "w": 1900,
+      "h": 128,
+      "text": "V2F-Sistema · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Estado de aprobación visible. Separar plantilla de mensaje enviado"
+    },
+    "LC3-V2G-Historial": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 5316,
+      "w": 1900,
+      "h": 128,
+      "text": "V2G-Historial · Grupo Delta · La conversación queda al lado en escritorio y ocupa el teléfono al abrirla. Abrir el hilo al tocar. Conservar último mensaje, urgencia y canal. ⋮ para acciones del hilo"
+    },
+    "LC3-V2G-HistorialOperador": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 6416,
+      "w": 1900,
+      "h": 128,
+      "text": "V2G-HistorialOperador · Plataforma · La conversación queda al lado en escritorio y ocupa el teléfono al abrirla. Abrir el hilo al tocar. Conservar último mensaje, urgencia y canal. ⋮ para acciones del hilo"
+    },
+    "LC3-V2G-Campana": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 7516,
+      "w": 1900,
+      "h": 128,
+      "text": "V2G-Campana · Grupo Delta · Distinguir lectura de resolución. La acción de destino conserva su permiso. Distinguir leído, resuelto y acuse. Revalidar acceso al destino"
+    },
+    "LC3-V2G-CampanaPlataforma": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 8616,
+      "w": 1900,
+      "h": 128,
+      "text": "V2G-CampanaPlataforma · Plataforma · Distinguir lectura de resolución. La acción de destino conserva su permiso. Distinguir leído, resuelto y acuse. Revalidar acceso al destino"
+    },
+    "LC3-V3A-Clientes": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 9716,
+      "w": 1900,
+      "h": 128,
+      "text": "V3A-Clientes · Grupo Delta · La conversación queda al lado en escritorio y ocupa el teléfono al abrirla. Abrir el hilo al tocar. Conservar último mensaje, urgencia y canal. ⋮ para acciones del hilo"
+    },
+    "LC3-V3A-Internos": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 10816,
+      "w": 1900,
+      "h": 128,
+      "text": "V3A-Internos · Grupo Delta · La conversación queda al lado en escritorio y ocupa el teléfono al abrirla. Abrir el hilo al tocar. Conservar último mensaje, urgencia y canal. ⋮ para acciones del hilo"
+    },
+    "LC3-V3A-Contactos": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 11916,
+      "w": 1900,
+      "h": 128,
+      "text": "V3A-Contactos · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Desambiguar homónimos, respetar finalidad y organización"
+    },
+    "LC3-V3A-Difusiones": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 13016,
+      "w": 1900,
+      "h": 128,
+      "text": "V3A-Difusiones · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. No ocultar fallos, desconexión ni envíos inciertos"
+    },
+    "LC3-V3A-Numeros": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 14116,
+      "w": 1900,
+      "h": 128,
+      "text": "V3A-Numeros · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. No ocultar fallos, desconexión ni envíos inciertos"
+    },
+    "LC3-V3A-Equipos": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 15216,
+      "w": 1900,
+      "h": 128,
+      "text": "V3A-Equipos · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Conservar número o empresa que determina la gestión"
+    },
+    "LC3-V3A-Plantillas": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 16316,
+      "w": 1900,
+      "h": 128,
+      "text": "V3A-Plantillas · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Estado de aprobación visible. Separar plantilla de mensaje enviado"
+    },
+    "LC3-V3A-Mensajes": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 17416,
+      "w": 1900,
+      "h": 128,
+      "text": "V3A-Mensajes · Personal · La conversación queda al lado en escritorio y ocupa el teléfono al abrirla. Abrir el hilo al tocar. Conservar último mensaje, urgencia y canal. ⋮ para acciones del hilo"
+    },
+    "LC3-V3B-Bandeja": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 18516,
+      "w": 1900,
+      "h": 128,
+      "text": "V3B-Bandeja · Grupo Delta · Distinguir lectura de resolución. La acción de destino conserva su permiso. Distinguir leído, resuelto y acuse. Revalidar acceso al destino"
+    },
+    "LC3-V3B-Reglas": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 19616,
+      "w": 1900,
+      "h": 128,
+      "text": "V3B-Reglas · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Conservar pausa, zona y origen. Abrir sin activar"
+    },
+    "LC3-V3B-Entregas": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 20716,
+      "w": 1900,
+      "h": 128,
+      "text": "V3B-Entregas · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Distinguir entrega fallida e incierta de lectura y resolución"
+    },
+    "LC3-V3B-Remitentes": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 21816,
+      "w": 1900,
+      "h": 128,
+      "text": "V3B-Remitentes · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Advertir remitente reservado o no verificado"
+    },
+    "LC3-V3C-Plantillas": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 22916,
+      "w": 1900,
+      "h": 128,
+      "text": "V3C-Plantillas · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Estado de aprobación visible. Separar plantilla de mensaje enviado"
+    },
+    "LC3-V3C-Operadores": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 24016,
+      "w": 1900,
+      "h": 128,
+      "text": "V3C-Operadores · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Mantener cobertura, costo y evidencia para decidir antes de confirmar"
+    },
+    "LC3-V3C-Comunicados": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 25116,
+      "w": 1900,
+      "h": 128,
+      "text": "V3C-Comunicados · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Conservar gravedad y resolución pendiente"
+    },
+    "LC3-V3D-Origenes": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 26216,
+      "w": 1900,
+      "h": 128,
+      "text": "V3D-Origenes · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Preservar contexto de empresa y mandato"
+    },
+    "LC3-V3D-Secuencia": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 27316,
+      "w": 1900,
+      "h": 128,
+      "text": "V3D-Secuencia · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Conservar orden, canal opcional y precedencia. Seguir no concede acceso"
+    },
+    "LC3-V3D-Empresa": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 28416,
+      "w": 1900,
+      "h": 128,
+      "text": "V3D-Empresa · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Preservar contexto de empresa y mandato"
+    },
+    "LC3-V3E-Catalogo": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 29516,
+      "w": 1900,
+      "h": 128,
+      "text": "V3E-Catalogo · Plataforma · La consulta se centra en escritorio y sube desde el borde inferior en celular. Conservar autorización por finalidad, incidentes y pendientes de conciliación"
+    },
+    "LC3-V3E-Canales": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 30616,
+      "w": 1900,
+      "h": 128,
+      "text": "V3E-Canales · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Conservar autorización por finalidad, incidentes y pendientes de conciliación"
+    },
+    "LC3-V3E-Dispositivos": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 31716,
+      "w": 1900,
+      "h": 128,
+      "text": "V3E-Dispositivos · Personal · La consulta se centra en escritorio y sube desde el borde inferior en celular. Conservar autorización por finalidad, incidentes y pendientes de conciliación"
+    },
+    "LC3-V3F-Pedidos": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 32816,
+      "w": 1900,
+      "h": 128,
+      "text": "V3F-Pedidos · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Mantener visibilidad, urgencia y autorización antes de abrir otro caso"
+    },
+    "LC3-V3F-Avisos": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 33916,
+      "w": 1900,
+      "h": 128,
+      "text": "V3F-Avisos · Grupo Delta · Distinguir lectura de resolución. La acción de destino conserva su permiso. Distinguir leído, resuelto y acuse. Revalidar acceso al destino"
+    },
+    "LC3-V3F-Similares": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 35016,
+      "w": 1900,
+      "h": 128,
+      "text": "V3F-Similares · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. Mantener el formulario principal y acceso al caso permitido sin perder el borrador"
+    },
+    "LC3-V4D-Campana": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 36116,
+      "w": 1900,
+      "h": 128,
+      "text": "V4D-Campana · Grupo Delta · Distinguir lectura de resolución. La acción de destino conserva su permiso. Distinguir leído, resuelto y acuse. Revalidar acceso al destino"
+    },
+    "LC3-V5C-C09": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 37216,
+      "w": 1900,
+      "h": 128,
+      "text": "V5C-C09 · Personal · Distinguir lectura de resolución. La acción de destino conserva su permiso. Distinguir leído, resuelto y acuse. Revalidar acceso al destino"
+    },
+    "LC3-V6A-A20": {
+      "page": "comunicacion-compacta",
+      "x": 0,
+      "y": 38316,
+      "w": 1900,
+      "h": 128,
+      "text": "V6A-A20 · Grupo Delta · La consulta se centra en escritorio y sube desde el borde inferior en celular. No sugerir reenvío ante estado incierto"
+    }
+  },
+  "controles": {
+    "LC3-V2F-Consultas": {
+      "spec": "Decisión 327 · V2F-Consultas",
+      "ruta": "Plataforma / WhatsApp / Consultas",
+      "control": "Buscá por nombre o número. En escritorio se ven lista y conversación. En celular se abre primero la lista.",
+      "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas. Datos ficticios.",
+      "revisiones": {
+        "LC3-V2F-Consultas": "4c6ef1767e9373e8a4419bb1a1a2e143978a871674ff27fa3287a07b99479a49",
+        "M-LC3-V2F-Consultas": "27210f836aa2465554390f94598727f79a811d6a2ecada0a8feb9833b56484a2"
+      }
+    },
+    "LC3-V2F-Equipos": {
+      "spec": "Decisión 327 · V2F-Equipos",
+      "ruta": "Plataforma / WhatsApp / Equipos",
+      "control": "Los equipos agrupan operadores y distribuyen consultas. No conceden permisos para leer la bandeja.",
+      "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas. Datos ficticios.",
+      "revisiones": {
+        "LC3-V2F-Equipos": "b6f1951af2d8d64df314fa5d5da8cac045694859dcceff1b11dc95e28ec8dca3",
+        "M-LC3-V2F-Equipos": "821b035fe8e7e40f9a4360d267c5f9bc70f4c2508af6d36d3ead019654dc71e9"
+      }
+    },
+    "LC3-V2F-Plantillas": {
+      "spec": "Decisión 327 · V2F-Plantillas",
+      "ruta": "Plataforma / WhatsApp / Plantillas",
+      "control": "Separá las plantillas de Utilidad de las plantillas del sistema. Buscá por nombre y compará el estado en Meta.",
+      "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas. Datos ficticios.",
+      "revisiones": {
+        "LC3-V2F-Plantillas": "eacbb033f17712448921b4ecebf0c2ba5eb3c0150a484ec04f01492d61cb8483",
+        "M-LC3-V2F-Plantillas": "cfdc7efc18e3cd8d46502b98c1ea9fad06204268ec9dd5e4efd95bf36f315521"
+      }
+    },
+    "LC3-V2F-Sistema": {
+      "spec": "Decisión 327 · V2F-Sistema",
+      "ruta": "Plataforma / WhatsApp / Plantillas",
+      "control": "Inventario protegido de mensajes del núcleo. Navegación por páginas, idioma y estado. Sin altas ni borrado.",
+      "limite": "Martín Sosa · Plataforma · Operar con el número de Plataforma y el permiso vigente. Conservar propósito e idioma al revisar plantillas. Datos ficticios.",
+      "revisiones": {
+        "LC3-V2F-Sistema": "05a8dac245958ba041c623b5a6936fd7ab34630305f98268263bbd9cbb34efc5",
+        "M-LC3-V2F-Sistema": "454697d2d2203a4554d3cd6bc78ad25c54ef52cc2e6d94313ed39e77016e0b98"
+      }
+    },
+    "LC3-V2G-Historial": {
+      "spec": "Decisión 327 · V2G-Historial",
+      "ruta": "Organización / Asistente",
+      "control": "Las conversaciones duran según la política de retención. Las guardadas se conservan. Revisá el historial plegado y desplegado.",
+      "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida. Datos ficticios.",
+      "revisiones": {
+        "LC3-V2G-Historial": "f08d70559fdd300af37d59b56b693327729c102b6cb4e5115d198690ac1e216a",
+        "M-LC3-V2G-Historial": "c2a7431f163262f7feb5e45854dabb3e4bf896eae4347569a81fb22bb2bf7c54"
+      }
+    },
+    "LC3-V2G-HistorialOperador": {
+      "spec": "Decisión 327 · V2G-HistorialOperador",
+      "ruta": "Plataforma / Asistente",
+      "control": "Abrí conversaciones propias del operador. La lectura del uso global no da acceso a conversaciones ajenas.",
+      "limite": "Martín Sosa · Plataforma · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida. Datos ficticios.",
+      "revisiones": {
+        "LC3-V2G-HistorialOperador": "2fadf149c7902639e090fd0073d4dd0fb13c96a655a969013ff3cd9d2f297c0d",
+        "M-LC3-V2G-HistorialOperador": "d2f46bd08d12ef5b07c7ad0db8497d0f0e9cbee76dd3e629a7a589250d1e57f3"
+      }
+    },
+    "LC3-V2G-Campana": {
+      "spec": "Decisión 327 · V2G-Campana",
+      "ruta": "Organización / Avisos",
+      "control": "En escritorio se abre un panel. En celular se abre Avisos. Contá solo lo que esta persona puede ver.",
+      "limite": "Lucía Fernández · Grupo Delta · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida. Datos ficticios.",
+      "revisiones": {
+        "LC3-V2G-Campana": "cda407c2e62ffda49b625e029f4aab9aef20af50629e8ab796858a23932be569",
+        "M-LC3-V2G-Campana": "e05f707bc82ccf87f0a2fed6c7d8e93e6812d361f598e193393d78fb2482b409"
+      }
+    },
+    "LC3-V2G-CampanaPlataforma": {
+      "spec": "Decisión 327 · V2G-CampanaPlataforma",
+      "ruta": "Plataforma / Avisos",
+      "control": "Los avisos de alta y recuperación dependen del permiso del operador. No se mezclan con los de Organización.",
+      "limite": "Martín Sosa · Plataforma · Respetar el acceso actual. Separar lectura, propuesta, confirmación y ejecución. No reutilizar una autorización vencida. Datos ficticios.",
+      "revisiones": {
+        "LC3-V2G-CampanaPlataforma": "f350b23cdeddfc6ca5519370ccf229df3d7be05a09bd4bdc1aa0b0045768c190",
+        "M-LC3-V2G-CampanaPlataforma": "a949c7fcc3e29be0e7a2de3eb0abcdb9987708e9e12d28df0710cbd10433c745"
+      }
+    },
+    "LC3-V3A-Clientes": {
+      "spec": "Decisión 327 · V3A-Clientes",
+      "ruta": "Organización / WhatsApp / Chats",
+      "control": "Verificá los totales de cada bandeja y buscá una conversación por nombre o número.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3A-Clientes": "ffd5569c8c900effb97245cfba4b56696e779fd1bb8b280bc2fef3ce4a272366",
+        "M-LC3-V3A-Clientes": "bc890cdd598d9153545db4267bc478c91c194d73f3a5b7978c026488a613b47e"
+      }
+    },
+    "LC3-V3A-Internos": {
+      "spec": "Decisión 327 · V3A-Internos",
+      "ruta": "Organización / WhatsApp / Chats",
+      "control": "Un teléfono verificado de un miembro activo va a Internos. Separá las dos bandejas por permiso.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3A-Internos": "c959cd2e8c304f09452f8c8c8ffe36f75420949c6359845eff8f409918b338c0",
+        "M-LC3-V3A-Internos": "c05068c908d99178f7d9e4231e6d10a22e3d74e7d3b3fbff8e1e87da37203ef7"
+      }
+    },
+    "LC3-V3A-Contactos": {
+      "spec": "Decisión 327 · V3A-Contactos",
+      "ruta": "Organización / WhatsApp / Contactos",
+      "control": "Buscá por nombre o número y compará etiquetas y consentimiento.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3A-Contactos": "042f001b34dafd94cef883b8a6f0a5868e319ef5f4d21c6ee0f3441b208dd6a5",
+        "M-LC3-V3A-Contactos": "a5d9912c166f55851924bbc3b7282ad15e44511be424e6f42b0c862ff1621d47"
+      }
+    },
+    "LC3-V3A-Difusiones": {
+      "spec": "Decisión 327 · V3A-Difusiones",
+      "ruta": "Organización / WhatsApp / Difusiones",
+      "control": "Compará estado, fechas y destinatarios. Comprobá pausa, duplicación y cancelación.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3A-Difusiones": "d60b10d8f091b4a06f0636ec3ae8cfc89b44086017e16826273a0807403fb748",
+        "M-LC3-V3A-Difusiones": "177237e523863df545291253fceea9a1809a6eac58921d51c8792d54edaf08a9"
+      }
+    },
+    "LC3-V3A-Numeros": {
+      "spec": "Decisión 327 · V3A-Numeros",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "Identificá empresa, estado, calidad y medio de pago de cada número.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3A-Numeros": "fcb5d397f1b36143a4ffcceeae4d565318f66f0a8225a5923418d3850053be10",
+        "M-LC3-V3A-Numeros": "f08d70926eafa3d6c1c880b2a44ed850f63e60b044df05c3c930968afee68f49"
+      }
+    },
+    "LC3-V3A-Equipos": {
+      "spec": "Decisión 327 · V3A-Equipos",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "Cada equipo pertenece a una bandeja. El filtro de equipo no concede acceso.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3A-Equipos": "39cddcdf74b326e5d4f58dcfacc1cc00e083d09096d35b65e200876478007a60",
+        "M-LC3-V3A-Equipos": "98487560dbc7433cff8913704eb099a82cac44500a169966ea270e20bd0bd36e"
+      }
+    },
+    "LC3-V3A-Plantillas": {
+      "spec": "Decisión 327 · V3A-Plantillas",
+      "ruta": "Organización / Administración / WhatsApp",
+      "control": "El estado de aprobación corresponde a la cuenta de Meta del número elegido.",
+      "limite": "Lucía Fernández · Grupo Delta · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3A-Plantillas": "1589ba0fdf166a0df99709a7baaf71c869554701f397044fadda5971310a87ff",
+        "M-LC3-V3A-Plantillas": "a8b834717d84340b306fe201fc8b716d4a9561604471d33e5d1d14da0bb9aefd"
+      }
+    },
+    "LC3-V3A-Mensajes": {
+      "spec": "Decisión 327 · V3A-Mensajes",
+      "ruta": "Personal / Mensajes",
+      "control": "Solo conversaciones vinculadas a la cuenta personal. No se muestran notas internas.",
+      "limite": "Lucía Fernández · Personal · Confirmar la identidad y la relación con el hilo. Conservar la prioridad humana y separar las conversaciones personales. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3A-Mensajes": "249b8577512ad6c96881cdb4e172d19110449d5a70ba062752a70878a79c4172",
+        "M-LC3-V3A-Mensajes": "3a990d87a3e74189bd48d49d723febc565f0cdae841d0bd4aba6e25be06e017e"
+      }
+    },
+    "LC3-V3B-Bandeja": {
+      "spec": "Decisión 327 · V3B-Bandeja",
+      "ruta": "/avisos",
+      "control": "El historial permite volver a S-082 sin alterar su decisión. Atención agrupa por origen y los guardados se conservan al cambiar el filtro.",
+      "limite": "Lucía Fernández · Grupo Delta · Revalidar el destinatario y el recurso de origen al abrir. El aviso no concede acceso al objeto. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3B-Bandeja": "06bd5c24e09bb279e592c18230f4a4ee0ef2fa5cf46fc85aba4c8979431aee58",
+        "M-LC3-V3B-Bandeja": "455a50521831db34dbe2932addc2fa6cd667f7d9bbd0897d012c6e0428f95147"
+      }
+    },
+    "LC3-V3B-Reglas": {
+      "spec": "Decisión 327 · V3B-Reglas",
+      "ruta": "/automatizaciones/reglas",
+      "control": "Las inmediatas se consultan en Formularios. Pausar cancela los pendientes recuperables. Reanudar solo admite solicitudes nuevas.",
+      "limite": "Noelia Ruiz · Grupo Delta · Revalidar el destinatario y el recurso de origen al abrir. El aviso no concede acceso al objeto. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3B-Reglas": "26f39c94e851b461c8e7af4989d8df80870378def76cb577015b4cacf210056b",
+        "M-LC3-V3B-Reglas": "8eadacb0a0dedcf8f4bea80ad79b3f64d2aa214fa9df9ead39025d12a2b826d4"
+      }
+    },
+    "LC3-V3B-Entregas": {
+      "spec": "Decisión 327 · V3B-Entregas",
+      "ruta": "/automatizaciones/entregas",
+      "control": "Al perder acceso desaparece E-418 de ambas listas y se ajusta el total antes de exportar.",
+      "limite": "Noelia Ruiz · Grupo Delta · Revalidar el destinatario y el recurso de origen al abrir. El aviso no concede acceso al objeto. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3B-Entregas": "5e374a68ef1fb660518681ac25549cce2f277ac17fca65f13b0149a97456ac89",
+        "M-LC3-V3B-Entregas": "9cbc00f676d91b601d2a44ce6390131f83db70c8e98997855d642a42b447ac13"
+      }
+    },
+    "LC3-V3B-Remitentes": {
+      "spec": "Decisión 327 · V3B-Remitentes",
+      "ruta": "/plataforma/comunicaciones/remitentes",
+      "control": "La capacidad de acceso está reservada. Sin credencial o cupo no se habilita el remitente operativo.",
+      "limite": "Alicia Pérez · Plataforma · Revalidar el destinatario y el recurso de origen al abrir. El aviso no concede acceso al objeto. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3B-Remitentes": "f8e4fa1dbe722a462d5ada67a2a0dbe06cb1c2fa60af5461a096426bde52bbe1",
+        "M-LC3-V3B-Remitentes": "8ec1c082273ca65a8fe5300d1870a19ac38e5a8716650c0a1aacdcd7604c273e"
+      }
+    },
+    "LC3-V3C-Plantillas": {
+      "spec": "Decisión 327 · V3C-Plantillas",
+      "ruta": "/automatizaciones/plantillas",
+      "control": "Las revisiones en uso permiten consultar dependencias. Solo lectura conserva consulta sin ofrecer cambios.",
+      "limite": "Noelia Ruiz · Grupo Delta · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3C-Plantillas": "ccbaf6646941ecdaf67948462cf84edf817ec6a71158a7f8f55a34670e5e0487",
+        "M-LC3-V3C-Plantillas": "99ce5790cbb9a6828941447d940b5a07ba2c7113e563e47c51b16813898ded35"
+      }
+    },
+    "LC3-V3C-Operadores": {
+      "spec": "Decisión 327 · V3C-Operadores",
+      "ruta": "/plataforma/comunicaciones/aprobaciones",
+      "control": "El operador sin prueba no puede decidir y la revocación retira la cola antes de confirmar.",
+      "limite": "Alicia Pérez · Plataforma · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3C-Operadores": "e12bbee9b74ab434be2c80082bea0d88eb74f812d5e28d4de7e7bcb787987a41",
+        "M-LC3-V3C-Operadores": "92c86d33650c7b91f0134edf3ce6df37d02e0f6a39ec2c5f183e0247e5ac6bd2"
+      }
+    },
+    "LC3-V3C-Comunicados": {
+      "spec": "Decisión 327 · V3C-Comunicados",
+      "ruta": "/plataforma/comunicaciones",
+      "control": "El operador de consulta conserva la cobertura sin acciones de alta, edición ni resolución.",
+      "limite": "Alicia Pérez · Plataforma · Respetar las políticas mínimas, la finalidad y el permiso sobre la audiencia. Una ampliación requiere revisión humana. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3C-Comunicados": "195251afe5ee1d1e9bc1a84955b29e1b5efceade1ca43ee3a3e116efb30ec82c",
+        "M-LC3-V3C-Comunicados": "6a23685917da345bc99800487276b75f0b4b3b29094b56d35b59803e886fec89"
+      }
+    },
+    "LC3-V3D-Origenes": {
+      "spec": "Decisión 327 · V3D-Origenes",
+      "ruta": "/automatizaciones/origenes",
+      "control": "Los orígenes retirados desaparecen del listado. La regla dependiente continúa en pausa.",
+      "limite": "Noelia Ruiz · Grupo Delta · Revalidar el alcance por empresa, regla y objeto. El seguimiento no concede lectura ni habilita nuevos canales. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3D-Origenes": "fd57e9a20f9b30c5a0ce82a3f2d0790f7deabae9e5c8e6044d92fd8482082bc4",
+        "M-LC3-V3D-Origenes": "a3572295bd56c1a4ab0a4eaf8d0a31f4d0c7215f0279ea7e1bdc433839c5e1f0"
+      }
+    },
+    "LC3-V3D-Secuencia": {
+      "spec": "Decisión 327 · V3D-Secuencia",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia",
+      "control": "La secuencia admite reordenamiento por teclado. Ciclos y ramas incompletas impiden revisar.",
+      "limite": "Noelia Ruiz · Grupo Delta · Revalidar el alcance por empresa, regla y objeto. El seguimiento no concede lectura ni habilita nuevos canales. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3D-Secuencia": "877f8ffb46b0f733e9aa910e32202ebd6071bea0b1e6f5ccc97f1e2ef9355ccb",
+        "M-LC3-V3D-Secuencia": "e75a823e6758e07868d0b441af3953c183c0b74701ceecd4f48ec613ca73cbb2"
+      }
+    },
+    "LC3-V3D-Empresa": {
+      "spec": "Decisión 327 · V3D-Empresa",
+      "ruta": "/empresas/{companyId}/automatizaciones",
+      "control": "El ámbito incluye empresa y revisión. Al perder la asignación se descartan las reglas y sus acciones.",
+      "limite": "Noelia Ruiz · Grupo Delta · Revalidar el alcance por empresa, regla y objeto. El seguimiento no concede lectura ni habilita nuevos canales. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3D-Empresa": "b74882673bc85cf3bbd9c6c083647332e6a2497aaa7f66a759b6045f9b3ca1d4",
+        "M-LC3-V3D-Empresa": "f0f84dd96e1f4814e3f71a11e03e5d1e73d2728a9f188b78aa7a6769ea8da4d7"
+      }
+    },
+    "LC3-V3E-Catalogo": {
+      "spec": "Decisión 327 · V3E-Catalogo",
+      "ruta": "/plataforma/comunicaciones/canales",
+      "control": "La certificación se verifica para la familia elegida. La respuesta pendiente no habilita el canal.",
+      "limite": "Alicia Pérez · Plataforma · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3E-Catalogo": "1366733b2e0afc843c07eadfca9532c9d8d6f17624d9dd3a8afdaf4f9619d854",
+        "M-LC3-V3E-Catalogo": "e2dd560855bd48d9b48fc2f25e4c51f983173cab273ec8df46ab62f4060640a1"
+      }
+    },
+    "LC3-V3E-Canales": {
+      "spec": "Decisión 327 · V3E-Canales",
+      "ruta": "/automatizaciones/canales",
+      "control": "La suspensión bloquea al proveedor sin activar su reemplazo y conserva las bajas.",
+      "limite": "Noelia Ruiz · Grupo Delta · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3E-Canales": "d273038455b9a919b081bebfce252a15fccfc79ca497a1443072a6b75a12554c",
+        "M-LC3-V3E-Canales": "cad0f8f44105bde9e72665872eafe93ecaee3af8763b65f644d81dcf98dce56c"
+      }
+    },
+    "LC3-V3E-Dispositivos": {
+      "spec": "Decisión 327 · V3E-Dispositivos",
+      "ruta": "/avisos/dispositivos",
+      "control": "La denegación ofrece ayuda sin insistir con el permiso. Al cerrar sesión no quedan equipos visibles.",
+      "limite": "Lucía Fernández · Personal · Distinguir fuente autorizada, destinatario y resultado por destino. Conciliar un estado incierto antes de reintentar. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3E-Dispositivos": "68cfee1ef8d2cb2f514f4a2bf89a8b7ba08124e1c45cff4ab1ed35e076cb99fd",
+        "M-LC3-V3E-Dispositivos": "cec1cba5b6080138b0e1a2d18112045097e3efb8608b83be569f064fae425193"
+      }
+    },
+    "LC3-V3F-Pedidos": {
+      "spec": "Decisión 327 · V3F-Pedidos",
+      "ruta": "/soporte",
+      "control": "Se conservan la selección y los filtros. «Míos» reúne autoría y seguimiento del período actual.",
+      "limite": "Una nueva membresía empieza vacía. Compará con Reactivación y De todos. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3F-Pedidos": "fa197042b768a62eb95d64340dfe0157011a8d85cfe0bb5f5b86af5187965c3f",
+        "M-LC3-V3F-Pedidos": "8151bf597e882163ac6c84050ac403f3ddc69d58dbc2a0a563cb45f2cba91a9b"
+      }
+    },
+    "LC3-V3F-Avisos": {
+      "spec": "Decisión 327 · V3F-Avisos",
+      "ruta": "/avisos",
+      "control": "Respuesta y resolución comparten entrega. Una novedad posterior conserva su propia entrada.",
+      "limite": "Antes de autorizar el cambio no se revela el contenido. Cancelar mantiene el acceso. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3F-Avisos": "9ccb0aeb1730f3a4f289ce50b0b3fe1c75b0b138b54e7a8542713aa8fd5a7308",
+        "M-LC3-V3F-Avisos": "426025e9955ebc1ce5ac4422ef7991a6f5769840f6592171ccdfa253fb2523f5"
+      }
+    },
+    "LC3-V3F-Similares": {
+      "spec": "Decisión 327 · V3F-Similares",
+      "ruta": "/soporte/nuevo · Sugerencias",
+      "control": "Solo aparecen abiertos humanos compartidos y recibidos de la organización.",
+      "limite": "Los casos privados no se proponen a terceros. Datos ficticios.",
+      "revisiones": {
+        "LC3-V3F-Similares": "1fcebff0f200fe057f0eebff890b2fd9615a690d61570c349c84d4062cef22e3",
+        "M-LC3-V3F-Similares": "39963470731c6691c1b37fdd124048d533c9b0b51c2bc8799bc21394972b18c8"
+      }
+    },
+    "LC3-V4D-Campana": {
+      "spec": "Decisión 327 · V4D-Campana",
+      "ruta": "Organización · Campana y regreso",
+      "control": "Contrastar publicación, aprobación, sugerencia y documento. Reusar V2G y V3B. Abrir con la cuenta correcta y reconocer solo lo visto.",
+      "limite": "Destinatario vigente. Revalidar el permiso del origen en cada apertura Datos ficticios.",
+      "revisiones": {
+        "LC3-V4D-Campana": "59a1df43e7632c5e330ef5645207297247d2a6a5881d0bf35673a9a3a7a7e22d",
+        "M-LC3-V4D-Campana": "3e686aac59bae571ca50a5de30dcbee0f0b667fcc09071903b4159cdf2759893"
+      }
+    },
+    "LC3-V5C-C09": {
+      "spec": "Decisión 327 · V5C-C09",
+      "ruta": "Campana · /avisos en celular",
+      "control": "Abrir el aviso reduce el contador y lleva a Mi cuenta. El pendiente desaparece al verificar un método propio. No se mezclan avisos de empresa.",
+      "limite": "Persona Datos ficticios.",
+      "revisiones": {
+        "LC3-V5C-C09": "9cb6ffea9bd5e24a2801fdcc724f02cd048eb61fe8e9c8db72b66f00edd51727",
+        "M-LC3-V5C-C09": "4d861de547445f681402d605e38fb50ead05815f013eded7d334e5361f355b93"
+      }
+    },
+    "LC3-V6A-A20": {
+      "spec": "Decisión 327 · V6A-A20",
+      "ruta": "Organización / Difusiones",
+      "control": "Revisá el motivo de pausa y el saldo. Solo reanudá tras resolverlo. Cancelar preserva lo ya enviado.",
+      "limite": "Organización · gestión de difusión Datos ficticios.",
+      "revisiones": {
+        "LC3-V6A-A20": "2552b889fdfac37f86d7f4a79e7e45dc47736864878a78454d0ade2efe09a6c3",
+        "M-LC3-V6A-A20": "bf96cd2a9c09bb9f08847bb024c842062f2c0f3c96cbd0439537dc72b5ee9c41"
+      }
+    }
+  }
+}
