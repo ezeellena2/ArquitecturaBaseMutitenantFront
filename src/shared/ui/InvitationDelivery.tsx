@@ -1,3 +1,6 @@
+import { Banner } from "./Banner";
+import { Button } from "./button";
+import { Mail } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { InvitationDeliveryStatus } from "@/shared/api/types";
@@ -27,7 +30,7 @@ export function InvitationDeliveryBadge({ value, channel, info = true }: { value
   const reason = value === "Pending" ? t("invitationDelivery.why.Pending")
     : value === "Uncertain" || value === "Failed" ? t(`invitationDelivery.why.${value}${channelKey[channel]}`) : null;
   if (value == null || !info || !reason) return <StatusBadge tones={invitationDeliveryTones} value={value} />;
-  return <span className="inline-flex items-center gap-1">
+  return <span className="inline-flex min-w-0 items-center gap-1">
     <StatusBadge tones={invitationDeliveryTones} value={value} />
     <InfoTip text={reason} title={format.formatEnum(invitationDeliveryTones.enum, value)} />
   </span>;
@@ -57,16 +60,23 @@ export interface InvitationDetail { key: string; label: string; value: ReactNode
 
 /// La caja «Invitación» de una ficha (tableros Usuario-Base2, M-Usuario-Base2, Cuenta-Plat-Base2 y M-Cuenta-Plat-Base2; 291):
 /// cada dato con su nombre en `DetailGrid` borde a borde. «Reenviar invitación» va en su encabezado cuando no está en la banda.
-export function InvitationSection({ details, resend }: {
+export function InvitationSection({ details, resend, stacked, warning }: {
+  warning?: string;
+  stacked?: boolean;
   details: readonly InvitationDetail[];
   resend?: { onClick: () => void; pending: boolean };
 }) {
   const { t } = useTranslation();
   const { phone } = useAppChrome();
-  return <Section title={t("invitationDelivery.box.title")} action={resend ? { label: t("invitationDelivery.box.resend"), icon: RotateIcon,
+  return <Section headingIcon={stacked ? <Mail className="size-4" /> : undefined} title={t("invitationDelivery.box.title")} action={resend && !warning ? { label: t("invitationDelivery.box.resend"), icon: RotateIcon,
     onClick: resend.onClick, pending: resend.pending, pendingLabel: t("invitationDelivery.resend.pending") } : undefined}>
-    <DetailGrid flush phone={phone} items={details.map((detail) => ({
-      key: detail.key, label: detail.label, value: detail.value, valueClassName: "flex flex-wrap items-center gap-1",
+    <DetailGrid layout={stacked ? "stacked" : "table"} className={stacked ? "p-4 xl:grid-cols-4 max-[22.5rem]:grid-cols-1" : undefined} flush phone={phone} items={details.map((detail) => ({
+      key: detail.key, compact: stacked, label: detail.label, value: detail.value, valueClassName: "flex flex-wrap items-center gap-1",
     }))} />
+    {warning ? <div className="flex flex-col items-start gap-3 px-4 pb-4">
+      <Banner tone="warning">{warning}</Banner>
+      {resend ? <Button type="button" variant="outline" className="min-h-11" onClick={resend.onClick}
+        pending={resend.pending} pendingLabel={t("invitationDelivery.resend.pending")}>{t("invitationDelivery.box.resend")}</Button> : null}
+    </div> : null}
   </Section>;
 }

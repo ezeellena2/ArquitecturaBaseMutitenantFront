@@ -5843,6 +5843,20 @@
               "needsPersonalLoginMethod": false,
               "pendingLegalDocuments": []
             }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
           }
         ]
       }
@@ -6868,6 +6882,20 @@
               "version": 42,
               "needsPersonalLoginMethod": false,
               "pendingLegalDocuments": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
             }
           }
         ]

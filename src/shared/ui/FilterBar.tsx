@@ -66,7 +66,7 @@ export interface FilterBarProps {
   className?: string;
   /** En el teléfono, los íconos de la barra según el tablero de la lista: lupa y filtro (M-Usuarios), solo el filtro
    *  (M-Roles, M-Empresas, M-Auditoria-Org) o ninguno (M-Empresa). */
-  phoneTools?: "search-and-filter" | "filter" | "none";
+  phoneTools?: "search-and-filter" | "filter" | "none" | "inline";
   /** En el teléfono, la bajada de «Filtros»: la lista que se filtra («Catálogos», tablero M-FRM-Catalogos). */
   screen?: string;
   /** El buscador y los filtros en una sola fila, el buscador con lo que queda: la columna de Chats (WA-Chats, .filtro). */
@@ -99,7 +99,7 @@ function selectedOf(filter: FilterBarFilter) {
 
 /** Sin filtro, la primera opción («Todos») es la marcada. */
 function checkedOf(filter: FilterBarFilter): string {
-  return selectedOf(filter) ? filter.value : filter.options[0]?.value ?? "";
+  return selectedOf(filter) || (filter.active && filter.selectedLabel && filter.value) ? filter.value : filter.options[0]?.value ?? "";
 }
 
 /** Lo elegido, como lo dice un chip: «Proveedor: Aceros Rosario». */
@@ -177,6 +177,19 @@ export function FilterBar({
   // arriba. La lupa abre el buscador debajo de la barra; el filtro abre «Filtros» a pantalla completa, con cada filtro en
   // su pieza (262), sin cantidades, que se aplica al elegir, y «Limpiar todo» y «Listo» abajo. Con algo aplicado, el ícono
   // lleva un punto.
+  if (phone && phoneTools === "inline") return <div role="search" aria-label={label} className="flex flex-col gap-2 px-3 pt-3">
+    {hasSearchControl ? <div className="relative">
+      <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[var(--t3)]" />
+      <Input type="search" value={searchValue} maxLength={searchMaxLength} onChange={(event) => onSearchChange!(event.target.value)}
+        aria-label={searchLabel} placeholder={searchLabel} className="min-h-11 pl-10 max-md:pl-10" />
+    </div> : null}
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(min(7rem,100%),1fr))] gap-2">
+      {filters.map((filter) => <FilterField key={filter.key} filter={filter} phone={false} />)}
+    </div>
+    {hasFilters ? <ClearButton onClick={onClear}>{t("filters.clearAll")}</ClearButton> : null}
+    {sort && sortableColumns(sort.columns).length > 0 ? <SortBy sort={sort} phone /> : null}
+  </div>;
+
   if (phone) return <>
     <AppBarTools>
       {hasSearchControl && phoneTools === "search-and-filter" ? <AppIconButton label={searchLabel!} aria-pressed={searchOpen} onClick={() => setSearchOpen((open) => !open)}><SearchIcon /></AppIconButton> : null}

@@ -7813,6 +7813,14 @@
                 }
               ]
             }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "untaken": 0
+            }
           }
         ]
       }
@@ -8487,6 +8495,14 @@
                   "read": false
                 }
               ]
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "untaken": 0
             }
           }
         ]
@@ -24300,6 +24316,20 @@
                 }
               ]
             }
+          },
+          {
+            "method": "GET",
+            "path": "/api/me/whatsapp/chats",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 0,
+              "hasPrevious": false,
+              "hasNext": false
+            }
           }
         ]
       }
@@ -24476,6 +24506,20 @@
                   ]
                 }
               ]
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/me/whatsapp/chats",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 0,
+              "hasPrevious": false,
+              "hasNext": false
             }
           }
         ]
@@ -25242,7 +25286,7 @@
         "actions": [],
         "readySelector": "main",
         "readyTexts": [
-          "27/09/2026 10:42",
+          "27/09/2026, 10:42",
           "carla.bianchi@delta.ejemplo.com"
         ],
         "responses": [

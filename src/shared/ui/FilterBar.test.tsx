@@ -21,6 +21,17 @@ const filter = (key: string, name: string, overrides: Partial<FilterBarFilter> =
 });
 
 describe("FilterBar", () => {
+  it("V7B conserva la opción remota al volver y permite quitarla", async () => {
+    const onChange = vi.fn();
+    renderWithProviders(<AppChromeProvider value={{ phone: true, parent: null, subtitle: null, hideBottomNav: () => {} }}>
+      <FilterBar label="Filtros" phoneTools="inline" onClear={vi.fn()} clearLabel="Limpiar"
+        filters={[filter("company", "Empresa", { value: "c", active: true, selectedLabel: "Delta", onChange })]} />
+    </AppChromeProvider>);
+    await userEvent.click(screen.getByRole("button", { name: /Delta/ }));
+    await userEvent.click(await screen.findByRole("option", { name: "Todos" }));
+    expect(onChange).toHaveBeenCalledWith("all");
+  });
+
   it("pone el buscador antes de los filtros, en una fila, con el radio de un control", () => {
     const { container } = render(
       <FilterBar label="Filtros" searchLabel="Buscar" searchValue="" onSearchChange={vi.fn()}

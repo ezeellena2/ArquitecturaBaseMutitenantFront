@@ -75,7 +75,11 @@ interface PageProps {
   /** La ayuda que sirve (116): una (i) junto al título, con su tooltip, que también se abre con un toque (211). */
   help?: string;
   summary?: ReactNode;
-  backTo?: { to: string; label: string };
+  backTo?: { to: string; label: string; state?: unknown };
+  /** Estable entre pestañas aunque una extensión gestione sus propios botones. */
+  footerActions?: boolean;
+  /** V7B. La banda mantiene título, navegación y controles. En móvil el título ya está en AppBar. */
+  cover?: { leading: ReactNode; phoneAction?: ReactNode };
   status?: ReactNode;
   actions?: ReactNode;
   /** En el teléfono, un aviso pegado a la acción fija de abajo (M-Rol, el límite de uso). En la compu lo pone la pantalla. */
@@ -128,10 +132,15 @@ export function SublineSeparator(): ReactNode {
   return <span aria-hidden="true" data-slot="subline-separator" className="mx-1.5 shrink-0 text-[var(--t3)]">{"·"}</span>;
 }
 
+// Los trazos quedan detrás del contenido y se atenúan hacia el texto de la izquierda.
+const coverClass = "relative isolate flex min-h-22 items-center justify-between gap-3 px-4 py-3 text-[var(--superficie)] md:min-h-26 md:px-5";
+
 /// Banda de ancho completo y cuerpo con su propio margen, sin el ícono de la sección (173). Las acciones adicionales se
 /// pasan ya traducidas y van en el menú ⋮; la principal queda a la derecha.
 export function Page({
   title,
+  cover,
+  footerActions,
   titleAside,
   help,
   summary,
@@ -250,26 +259,31 @@ export function Page({
       {/* M-Avisos (.ap-cuerpo): debajo de un cartel, el cuerpo con margen arranca a 14 y no a 4. Lo decide el cartel que se
           ve: el de useEditPage es siempre un fragmento, vacío si no hay nada que avisar. */}
       <div data-slot="page-banner" className="contents">{banner}</div>
+      {cover ? <div data-slot="page-cover" className={cn(coverClass, "mx-3 mt-3")}>
+        <div className="min-w-0 text-[0.8125rem] wrap-anywhere">{summary}</div>
+        {cover.phoneAction}
+      </div> : null}
       <AppBarLeadingToolsProvider value={leadingTools}><AppBarToolsProvider value={tools}><div className={cn(phoneBodyClasses[phoneBody], phoneBody === "padded" ? "[[data-slot=page-banner]:not(:empty)+&]:pt-3.5" : null)}>{content}</div></AppBarToolsProvider></AppBarLeadingToolsProvider>
       {fab ? <Fab label={fab.label} onClick={fab.onClick} to={fab.to} /> : actions ? <FixedActions notice={actionsNotice}>{actions}</FixedActions> : null}
     </div>);
   }
 
-  return withTabs(
-    <>
+  const desktop = <>
       {/* «Criterio · Marco», La banda de la página (.bnd): el título crece con el contenido. */}
-      <header className="flex min-h-[4.71rem] flex-wrap items-center justify-between gap-4 border-b border-[var(--borde)] bg-[var(--superficie)] px-4 py-3 lg:flex-nowrap lg:px-6">
+      <header data-slot={cover ? "page-cover" : undefined}
+        className={cover ? cn(coverClass, "mx-4 mt-4 flex-wrap lg:mx-6 lg:mt-5 [&_h1]:text-2xl [&_h1]:text-[var(--superficie)] [&_[data-slot=page-subline]]:mt-1 [&_[data-slot=page-subline]]:text-[var(--superficie)]") : "flex min-h-[4.71rem] flex-wrap items-center justify-between gap-4 border-b border-[var(--borde)] bg-[var(--superficie)] px-4 py-3 lg:flex-nowrap lg:px-6"}>
         <div className="flex min-w-0 flex-[1_1_12rem] items-center gap-3 md:flex-1">
           {backTo ? (
             <Link
-              to={backTo.to}
+              to={backTo.to} state={backTo.state}
               aria-label={backTo.label}
               title={backTo.label}
-              className="inline-flex size-7 shrink-0 items-center justify-center rounded-[0.4375rem] border border-[var(--borde)] text-[var(--t2)] hover:bg-[var(--s2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)]"
+              className={cn(cover && "bg-[var(--superficie)]", "inline-flex size-7 shrink-0 items-center justify-center rounded-[0.4375rem] border border-[var(--borde)] text-[var(--t2)] hover:bg-[var(--s2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)]")}
             >
               <ChevronLeftIcon strokeWidth={2} className="size-4" />
             </Link>
           ) : null}
+          {cover ? <span aria-hidden="true" className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-current/25 bg-current/10 font-semibold">{cover.leading}</span> : null}
           <div className="min-w-0">
             {info ? <span className="flex min-w-0 items-center gap-1.5">
               <h1 aria-describedby={helpId} className="min-w-0 wrap-break-word titulo-pagina text-[1.125rem] font-bold leading-tight tracking-[-0.03em] text-[var(--t1)]">{title}</h1>
@@ -292,8 +306,8 @@ export function Page({
             )}
           </div>
         </div>
-        {visibleMoreActions.length > 0 || actions || barAction ? (
-          <div className="flex shrink-0 items-center gap-2">
+        {visibleMoreActions.length > 0 || (actions && !footerActions) || barAction ? (
+          <div className={cn("flex items-center gap-2", cover ? "max-w-full flex-wrap" : "shrink-0")}>
             {visibleMoreActions.length > 0 && moreActions ? (
               <DropdownMenu open={moreMenuOpen && !morePending} onOpenChange={(open) => setMoreMenuOpen(open && !morePending)}>
                 <DropdownMenuTrigger asChild>
@@ -314,7 +328,7 @@ export function Page({
             {barAction ? barAction.href
               ? <Button type="button" variant="outline" asChild><a href={barAction.href} target="_blank" rel="noreferrer">{barAction.label}</a></Button>
               : <Button type="button" variant="outline" onClick={barAction.onClick}>{barAction.label}</Button> : null}
-            {actions ? <span className="flex shrink-0 items-center gap-2">{actions}</span> : null}
+            {actions && !footerActions ? <span className="flex items-center gap-2">{actions}</span> : null}
           </div>
         ) : null}
       </header>
@@ -324,6 +338,9 @@ export function Page({
         <div data-slot="page-tabs" className="border-b border-[var(--borde)] px-1 [&>[role=tablist]]:-mb-px">{tabList}</div>
         <div className="pt-4">{content}</div>
       </div> : content}</div>
-    </>,
-  );
+      {actions && footerActions ? <footer data-slot="page-actions" className="sticky bottom-0 z-10 mt-auto flex flex-wrap justify-end gap-2 border-t border-[var(--borde)] bg-[var(--superficie)] px-4 py-3 lg:px-6 print:hidden">
+        {actions}
+      </footer> : null}
+    </>;
+  return withTabs(footerActions ? <div className="flex min-h-full flex-col">{desktop}</div> : desktop);
 }

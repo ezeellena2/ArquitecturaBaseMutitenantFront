@@ -1,11 +1,12 @@
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { companyOptions } from "@/shared/api/resourceOptions";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Pencil, Plus, Power, Trash2 } from "lucide-react";
+import { Pencil, Plus, Power, Trash2, Users } from "lucide-react";
 import { CloseIcon, RotateIcon } from "@/shared/ui/icons";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { usePermissions } from "@/auth/usePermissions";
 import { apiErrorMessage, isRateLimitError, toastActionError } from "@/shared/api/errorMessage";
@@ -71,9 +72,15 @@ export function UsersPage() {
   const organizationName = activeOrganization(currentUser)?.name ?? "";
   const client = useQueryClient();
   const navigate = useNavigate();
+  const location = useLocation();
+  const origin = { search: location.search, organization: currentUser?.activeTenantId, account: currentUser?.id };
+  const returned = location.state as { focusMember?: string; organization?: string; account?: string } | null;
+  const focusMember = returned?.organization === origin.organization && returned?.account === origin.account ? returned?.focusMember : undefined;
+  const restored = useRef<string | null>(null);
   const pageActions = useModulePageActions("users");
   const format = useFormat();
   const { phone } = useAppChrome();
+  const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const { filters, pagination, query, result: users, paginationProps } = usePagedQuery({
     filterKeys: userFilterKeys,
     defaultSort: "displayName",
@@ -88,6 +95,12 @@ export function UsersPage() {
     },
     queryKey: usersQueryKey, queryFn: fetchUsers, meta: { silent: true, blocksView: true },
   });
+  useEffect(() => {
+    if (!focusMember || !users.data || users.isPlaceholderData || restored.current === location.key) return;
+    restored.current = location.key;
+    const href = "/org/usuarios/" + encodeURIComponent(focusMember);
+    Array.from(document.links).find((link) => link.getAttribute("href") === href)?.focus();
+  }, [users.data, users.isPlaceholderData, focusMember, location.key]);
   const { state, companyId, withoutCompany } = query;
   const companyFilter = withoutCompany ? withoutCompanyValue : companyId;
   // El resumen cuenta todo lo de la lista: los conteos se piden una vez, sin la búsqueda ni los filtros, porque los filtros
@@ -120,57 +133,64 @@ export function UsersPage() {
     onError: (error) => { closeConfirmation(); toastActionError(error, t); },
   });
 
-  const rowActions = (member: OrganizationUserResponse) => <UserRowActions member={member} pending={changeStatus.isPending && changeStatus.variables?.memberId === member.memberId}
+  const targetNow = users.data?.items.find((item) => item.memberId === target?.memberId);
+  const allowed = targetNow && (confirmAction === "revoke"
+    ? canInvite && Boolean(targetNow.invitationId) && targetNow.invitationId === target?.invitationId && (targetNow.state === "Invited" || targetNow.state === "Expired")
+    : canManage && (confirmAction === "disable" ? targetNow.state === "Active" : targetNow.state === "PendingDeletion"));
+
+  const rowActions = (member: OrganizationUserResponse) => <UserRowActions key={canInvite ? member.invitationId : undefined} member={member} pending={changeStatus.isPending && changeStatus.variables?.memberId === member.memberId}
       label={t("users:rowActions", { name: member.displayName || userContactText(member, format) })}
       title={member.displayName || userContactText(member, format)}
       actions={(resend) => [
-        { label: t("users:actions.view"), accessibleName: t("users:actions.view"), icon: Pencil, onSelect: () => { void navigate(`/org/usuarios/${encodeURIComponent(member.memberId)}`); } },
+        { label: t("users:actions.view"), accessibleName: t("users:actions.view"), icon: Pencil, onSelect: () => { void navigate(`/org/usuarios/${encodeURIComponent(member.memberId)}`, { state: origin }); } },
         { label: t("users:actions.resend"), accessibleName: t("users:actions.resend"), icon: RotateIcon, onSelect: resend, hidden: !canInvite || !member.invitationId || (member.state !== "Invited" && member.state !== "Expired") },
         { label: t("users:actions.enable"), accessibleName: t("users:actions.enable"), icon: Power, onSelect: () => changeStatus.mutate({ ...member, isActive: true }), hidden: !canManage || member.state !== "Inactive" },
         { label: t("users:actions.disable"), accessibleName: t("users:actions.disable"), icon: Power, destructive: true, onSelect: () => { setTarget(member); setConfirmAction("disable"); }, hidden: !canManage || member.state !== "Active" },
         // «Criterio · Menús» y tablero Usuarios (v109): abajo, después de la franja, en rojo y con la ✕.
-        { label: t("users:actions.revoke"), accessibleName: t("users:actions.revoke"), icon: CloseIcon, destructive: true, onSelect: () => { setTarget(member); setConfirmAction("revoke"); }, hidden: !canManage || !member.invitationId || (member.state !== "Invited" && member.state !== "Expired") },
+        { label: t("users:actions.revoke"), accessibleName: t("users:actions.revoke"), icon: CloseIcon, destructive: true, onSelect: () => { setTarget(member); setConfirmAction("revoke"); }, hidden: !canInvite || !member.invitationId || (member.state !== "Invited" && member.state !== "Expired") },
         { label: t("users:actions.remove"), accessibleName: t("users:actions.remove"), icon: Trash2, destructive: true, onSelect: () => { setTarget(member); setConfirmAction("remove"); }, hidden: !canManage || member.state !== "PendingDeletion" },
       ]}
     />;
   const tableColumns: Column<OrganizationUserResponse>[] = [
-    ...createUserColumns(t),
+    ...createUserColumns(t, origin),
     { id: "actions", header: t("users:columns.actions"), type: "actions", cell: rowActions },
   ];
   // «N invitaciones» del tablero: las pendientes y las vencidas.
-  const listSummary = counts.data ? <span className="max-md:text-[0.75rem]">{t("users:summary", { total: format.formatInteger(counts.data.all), active: format.formatInteger(counts.data.active), invited: format.formatInteger(counts.data.invited + counts.data.expired) })}</span> : undefined;
+  const listSummary = counts.data ? <span className="max-md:text-[0.8125rem]">{t("users:summary", { total: format.formatInteger(counts.data.all), active: format.formatInteger(counts.data.active), invited: format.formatInteger(counts.data.invited + counts.data.expired) })}</span> : undefined;
   // Sin filtro el botón dice «Estado: todos» o «Empresa: todas» y el menú ofrece «Todos» o «Todas», como el tablero.
   const currentState = state ?? "";
 
-  // Lo que suman los módulos («Cargar teléfonos», tablero Usuarios): un secundario en la banda y, en el teléfono, el ⋮ de
-  // la barra (M-Usuarios).
-  const moduleActions = pageActions.map((action) => <Button key={action.to} asChild variant="outline"><Link to={action.to}>{t(action.labelKey)}</Link></Button>);
-  const invite = canInvite ? <Button type="button" onClick={() => setInviteOpen(true)}><Plus aria-hidden="true" className="size-3.5" strokeWidth={2.25} />{t("users:invite.open")}</Button> : null;
+  const moduleActions = pageActions.map((action) => <Button key={action.to} asChild variant="link" className="min-h-11 text-[var(--marca-tx)]"><Link to={action.to}>{t(action.labelKey)}</Link></Button>);
+  const invite = canInvite ? <Button type="button" variant="outline" className="min-h-11 shrink-0 bg-[var(--superficie)] px-3 text-[var(--marca-tx)]" onClick={() => setInviteOpen(true)}>
+    <Plus aria-hidden="true" className="size-3.5" strokeWidth={2.25} />{t("users:invite.open")}
+  </Button> : null;
 
   return <>
-    <Page title={t("users:title")} summary={listSummary} phoneBody="flush"
-      fab={canInvite ? { label: t("users:invite.open"), onClick: () => setInviteOpen(true) } : undefined}
-      moreActions={phone && pageActions.length ? { label: t("users:detail.moreActions"), items: pageActions.map((action) => ({ label: t(action.labelKey), onSelect: () => { void navigate(action.to); } })) } : undefined}
-      actions={moduleActions.length || invite ? <>{phone ? null : moduleActions}{invite}</> : undefined}>
-      <div className="flex flex-col gap-3 md:gap-3.5">
-        <FilterBar sort={{ columns: tableColumns, value: pagination.sort, onChange: pagination.setSort }} screen={t("users:title")}
+    <Page title={t("users:title")} summary={listSummary} phoneSubtitle={organizationName} phoneBody="gray"
+      cover={{ leading: <Users className="size-5" />, phoneAction: invite }} actions={phone ? undefined : invite}>
+      <Surface className="overflow-hidden rounded-2xl max-md:mx-3 max-md:mt-3">
+        <header className="flex min-h-14 flex-wrap items-center justify-between gap-x-2 border-b border-[var(--borde)] px-3 py-1 md:px-5">
+          <h2 className="flex items-center gap-2 text-sm font-semibold"><Users aria-hidden="true" className="size-4 text-[var(--marca-tx)]" />{t("users:accesses")}</h2>
+          {moduleActions}
+        </header>
+        <FilterBar phoneTools="inline" className="rounded-none border-0 md:p-4" sort={{ columns: tableColumns, value: pagination.sort, onChange: pagination.setSort }} screen={t("users:title")}
           label={t("users:filters.label")}
           searchLabel={t("users:filters.search")}
           searchValue={pagination.search ?? ""}
           onSearchChange={pagination.setSearch}
           filters={[
             { key: "state", label: t("users:filters.state"), menuLabel: t("users:filters.stateMenu"), value: currentState, active: state !== undefined, onChange: (value) => filters.setFilter("state", value === "all" ? undefined : value), options: userStates.map((value) => ({ value: value ?? "all", label: t(`users:filters.states.${value ?? "all"}`) })) },
-            ...(canFilterByCompany ? [{ key: "companyId", label: t("users:filters.company"), menuLabel: t("users:filters.companyMenu"), remote: companies.remote, onOpenChange: setCompaniesOpen, selectedLabel: companies.knownItems.find((item) => item.id === companyFilter)?.name, value: companyFilter ?? "", active: companyFilter !== undefined, onChange: (value: string) => filters.setFilter("companyId", value === "all" ? undefined : value), options: [
+            ...(canFilterByCompany ? [{ key: "companyId", label: t("users:filters.company"), menuLabel: t("users:filters.companyMenu"), remote: companies.remote, onOpenChange: setCompaniesOpen, selectedLabel: companies.knownItems.find((item) => item.id === companyFilter)?.name ?? (companyId ? t("users:filters.selectedCompany") : undefined), value: companyFilter ?? "", active: companyFilter !== undefined, onChange: (value: string) => filters.setFilter("companyId", value === "all" ? undefined : value), options: [
               ...companyCountTargets.map((target) => ({ value: target, label: target === "all" ? t("users:filters.allCompanies") : target === withoutCompanyValue ? t("users:filters.withoutCompany") : companies.data?.items.find((item) => item.id === target)?.name ?? target })),
             ] }] : []),
           ]}
           clearLabel={t("common:actions.clear")}
           onClear={filters.clear}
         />
-        <Surface className="overflow-hidden" phoneFlush>
-          <DataTable
+        <div className="md:px-4 md:pb-3 [&_tbody_tr]:h-14 [&_td]:shadow-none! [&_th]:shadow-none! [&_th]:bg-[var(--s2)]!">
+          <DataTable preferList={narrow}
             columns={tableColumns}
-            mobileRow={(member) => userPhoneRow(member, t, rowActions(member))}
+            mobileRow={(member) => userPhoneRow(member, t, rowActions(member), origin)}
             rows={users.data?.items ?? []}
             rowKey={(member) => member.memberId}
             isLoading={users.isPending}
@@ -185,20 +205,20 @@ export function UsersPage() {
             onSortChange={pagination.setSort}
           />
           {paginationProps ? <Pagination {...paginationProps} /> : null}
-        </Surface>
-      </div>
+        </div>
+      </Surface>
     </Page>
 
-    {inviteOpen ? <InviteUserDialog onClose={() => setInviteOpen(false)} onInvited={invalidate} /> : null}
+    {inviteOpen && canInvite ? <InviteUserDialog onClose={() => setInviteOpen(false)} onInvited={invalidate} /> : null}
 
-    <ConfirmDialog open={confirmAction !== null} onOpenChange={(open) => { if (!open) { setConfirmAction(null); setTarget(null); } }} destructive={confirmAction === "remove" || confirmAction === "revoke"}
+    <ConfirmDialog open={confirmAction !== null && Boolean(allowed)} onOpenChange={(open) => { if (!open) { setConfirmAction(null); setTarget(null); } }} destructive={confirmAction === "remove" || confirmAction === "revoke"}
       title={target ? t(`users:confirm.${confirmAction}`, { name: target.displayName || userContactText(target, format), email: userContactText(target, format), organization: organizationName }) : ""}
       description={confirmAction ? t(`users:confirm.${confirmAction}Description`, { organization: organizationName }) : undefined}
       confirmLabel={confirmAction ? t(`users:confirm.${confirmAction}Confirm`) : ""}
       pending={confirmAction === "revoke" ? revoke.isPending : confirmAction === "disable" ? changeStatus.isPending : confirmAction === "remove" ? remove.isPending : false}
       pendingLabel={confirmAction === "revoke" ? t("users:confirm.revoking") : confirmAction === "disable" ? t("users:confirm.disabling") : t("users:confirm.removing")}
       onConfirm={() => {
-        if (!target || !confirmAction) return;
+        if (!target || !confirmAction || !allowed) return;
         if (confirmAction === "revoke" && target.invitationId) revoke.mutate(target);
         if (confirmAction === "disable") changeStatus.mutate({ ...target, isActive: false });
         if (confirmAction === "remove") remove.mutate(target);

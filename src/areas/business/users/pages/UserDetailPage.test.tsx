@@ -1,3 +1,5 @@
+import { currentUserQueryKey } from "@/auth/useCurrentUser";
+import { currentUsers } from "@/test/mocks/currentUsers";
 import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { delay, http, HttpResponse } from "msw";
@@ -7,7 +9,7 @@ import { configureI18n, changeCulture } from "@/shared/i18n";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
-import { userQueryKey } from "../api/users";
+import { userQueryKey, usersQueryKey } from "../api/users";
 import { asPhone } from "@/test/utils/phone";
 
 const ownerRole = { id: "role-owner", name: "Dueño", isSystemRole: true, scope: "Organization" as const, companyId: null };
@@ -113,7 +115,110 @@ beforeEach(async () => {
 });
 
 describe("UserDetailPage (tablero Usuario)", () => {
-  // Tablero M-Usuario: en el teléfono el correo va debajo del nombre; el estado y los roles son filas con › que abren
+  it("U30 · cierra Agregar empresa si pierde la administración", async () => {
+    api(member);
+    const user = userEvent.setup();
+    const { queryClient } = renderRouteWithProviders("/org/usuarios/member-1", { as: "business-e6-admin" });
+    await user.click(await screen.findByRole("button", { name: "Agregar empresa" }));
+    await screen.findByRole("dialog", { name: "Agregar empresa" });
+    const organization = ["users.read", "users.invite"];
+    act(() => { queryClient.setQueryData(currentUserQueryKey, { ...currentUsers["business-e6-admin"],
+      permissions: organization, effectivePermissions: { organization, companies: {}, platform: [] } }); });
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(screen.queryByRole("button", { name: "Guardar cambios" })).not.toBeInTheDocument();
+  });
+
+  it("U12 · un 404 al releer retira los datos privados y las acciones anteriores", async () => {
+    api(member);
+    const { queryClient } = renderRouteWithProviders("/org/usuarios/member-1", { as: "business-e6-admin" });
+    await screen.findByRole("region", { name: "Empresas" });
+    server.use(http.get("/api/users/member-1", () => HttpResponse.json(
+      { status: 404, code: "Tenancy.Member.NotFound", title: "No encontrado" }, { status: 404 })));
+    await act(async () => { await queryClient.invalidateQueries({ queryKey: userQueryKey(member.memberId) }); });
+    expect(await screen.findByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
+    expect(screen.queryByRole("region", { name: "Empresas" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Guardar cambios" })).not.toBeInTheDocument();
+  });
+
+  it("U29 · cambiar el identificador de invitación conserva el borrador e invalida la lista", async () => {
+    const invitation = { ...member, userId: null, state: "Invited" as never, invitationId: "inv-1" };
+    api(invitation);
+    server.use(http.post("/api/users/invitations/inv-1/resend", () => {
+      invitation.invitationId = "inv-2";
+      return HttpResponse.json("inv-2");
+    }));
+    const user = userEvent.setup();
+    const { queryClient } = renderRouteWithProviders("/org/usuarios/member-1", { as: "business-e6-admin" });
+    const list = usersQueryKey({ page: 1, pageSize: 10 });
+    queryClient.setQueryData(list, { items: [invitation] });
+    await open(user, await screen.findByRole("button", { name: /Roles de la organización/ }));
+    await user.click(await screen.findByRole("option", { name: /Soporte/ }));
+    await user.keyboard("{Escape}");
+    expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeEnabled();
+    await user.click(screen.getByRole("button", { name: "Reenviar invitación" }));
+    await waitFor(() => expect(queryClient.getQueryData(userQueryKey(member.memberId))).toMatchObject({ invitationId: "inv-2" }));
+    expect(queryClient.getQueryState(list)?.isInvalidated).toBe(true);
+    expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeEnabled();
+  });
+
+  it("U30 · perder invite cierra la confirmación y conserva la consulta", async () => {
+    const user = userEvent.setup();
+    const deleted: string[] = [];
+    api({ ...member, state: "Invited" as never, userId: null, invitationId: "inv-1" }, { deleted });
+    const { queryClient } = renderRouteWithProviders("/org/usuarios/member-1", { as: "business-e6-admin" });
+    await screen.findByRole("region", { name: "Invitación" });
+    await open(user, screen.getByRole("button", { name: "Más acciones" }));
+    await user.click(await screen.findByRole("menuitem", { name: "Revocar invitación" }));
+    await screen.findByRole("dialog");
+    const organization = ["users.read", "users.manage"];
+    act(() => { queryClient.setQueryData(currentUserQueryKey, { ...currentUsers["business-e6-admin"],
+      permissions: organization, effectivePermissions: { organization, companies: {}, platform: [] } }); });
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(screen.queryByRole("button", { name: "Reenviar invitación" })).not.toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Invitación" })).toBeVisible();
+    expect(deleted).toEqual([]);
+  });
+
+  it("U13 · una invitación sin identificador y con solo lectura no consulta opciones de edición", async () => {
+    api({ ...member, userId: null, state: "Invited" as never, invitationId: null });
+    const requested: string[] = [];
+    server.use(http.get(/\/api\/(roles|companies)\/paged/, ({ request }) => {
+      requested.push(new URL(request.url).pathname);
+      return HttpResponse.json(page([]));
+    }));
+    const organization = ["users.read"];
+    renderRouteWithProviders("/org/usuarios/member-1", { as: "business-e6-admin",
+      me: { ...currentUsers["business-e6-admin"], permissions: organization, effectivePermissions: { organization, platform: [], companies: {} } } });
+    await screen.findByRole("region", { name: "Invitación" });
+    expect(screen.queryByRole("button", { name: /Más acciones|Reenviar invitación|Guardar cambios|Agregar empresa/ })).not.toBeInTheDocument();
+    expect(requested).toEqual([]);
+  });
+
+  it("U30 · una invitación sin identificador no ofrece reenviar ni revocar aunque se pueda invitar", async () => {
+    api({ ...member, userId: null, state: "Expired" as never, invitationId: null });
+    renderRouteWithProviders("/org/usuarios/member-1", { as: "business-e6-admin" });
+    await screen.findByRole("region", { name: "Invitación" });
+    expect(screen.queryByRole("button", { name: /Más acciones|Reenviar invitación/ })).not.toBeInTheDocument();
+  });
+
+  it.each([[true, false], [false, true], [false, false], [true, true]])("U30 · invitar %s, administrar %s", async (invite, manage) => {
+    const user = userEvent.setup();
+    const organization = ["users.read", ...(invite ? ["users.invite"] : []), ...(manage ? ["users.manage"] : [])];
+    const me = { ...currentUsers["business-e6-admin"], permissions: organization, effectivePermissions: { organization, companies: {}, platform: [] } };
+    const invitation = { ...member, userId: null, state: "Invited" as never, invitationId: "inv-1" };
+    api(invitation);
+    renderRouteWithProviders("/org/usuarios/member-1", { as: "business-e6-admin", me });
+    await screen.findByRole("region", { name: "Invitación" });
+    expect(Boolean(screen.queryByRole("button", { name: "Reenviar invitación" }))).toBe(invite);
+    const more = screen.queryByRole("button", { name: "Más acciones" });
+    expect(Boolean(more)).toBe(invite);
+    if (invite && more) {
+      await open(user, more);
+      expect(await screen.findByRole("menuitem", { name: "Revocar invitación" })).toBeVisible();
+    }
+  });
+
+  // Tablero M-Usuario: en el teléfono el correo va en la banda de identidad; el estado y los roles son filas con › que abren
   // una hoja para elegir, y las empresas, una tarjeta con «Agregar empresa» en texto.
   it("en el teléfono el estado y los roles se eligen en una hoja", async () => {
     const restore = asPhone();
@@ -123,7 +228,8 @@ describe("UserDetailPage (tablero Usuario)", () => {
       renderRouteWithProviders("/org/usuarios/member-1", { as: "business-e6-admin" });
 
       const bar = (await screen.findByRole("heading", { level: 1, name: "Lucía Fernández" })).closest("header")!;
-      expect(bar).toHaveTextContent("lucia@example.com");
+      expect(bar).toHaveTextContent("Empresa A");
+      expect(document.querySelector("[data-slot=page-cover]")).toHaveTextContent("lucia@example.com");
       const access = screen.getByRole("region", { name: "Acceso a la organización" });
       const rolesRow = await within(access).findByRole("button", { name: /Roles de la organización/ });
       expect(rolesRow).toHaveTextContent("Ninguno");
@@ -142,9 +248,10 @@ describe("UserDetailPage (tablero Usuario)", () => {
       await user.click(within(stateSheet).getByRole("radio", { name: "De baja" }));
       await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
       expect(within(access).getByRole("button", { name: /Estado/ })).toHaveTextContent("De baja");
-      // La barra nunca dice «Cambios sin guardar» (base de la 12): sigue con el correo.
+      // La barra nunca dice «Cambios sin guardar» (base de la 12): sigue con la organización.
       expect(bar).not.toHaveTextContent("Cambios sin guardar");
-      expect(bar).toHaveTextContent("lucia@example.com");
+      expect(bar).toHaveTextContent("Empresa A");
+      expect(document.querySelector("[data-slot=page-cover]")).toHaveTextContent("lucia@example.com");
 
       // M-Usuario-Base2 («Elegir los roles»): la fila abre la pieza a pantalla completa, sin «Todos», y «Listo (N)» aplica
       // lo marcado (F11). Lo elegido queda en la ficha hasta guardar.
@@ -331,7 +438,8 @@ describe("UserDetailPage (tablero Usuario)", () => {
         roles: [], invitationId: "inv-1", invitationIssuedAtUtc: "2026-09-25T12:00:00Z", invitationExpiresAtUtc: "2026-10-02T12:00:00Z" });
       renderRouteWithProviders("/org/usuarios/member-1", { as: "business-e6-admin" });
       const bar = (await screen.findByRole("heading", { level: 1, name: "sofia@example.com" })).closest("header")!;
-      await waitFor(() => expect(bar).toHaveTextContent("Invitación pendiente · vence el 02/10/2026"));
+      expect(bar).toHaveTextContent("Empresa A");
+      await waitFor(() => expect(screen.getByText("Invitación pendiente").closest("[data-slot=page-cover]")).toHaveTextContent("vence el 02/10/2026"));
       expect(bar.textContent?.match(/sofia@example\.com/g)).toHaveLength(1);
     } finally {
       restore();
@@ -361,6 +469,7 @@ describe("UserDetailPage (tablero Usuario)", () => {
     const values = [...box.querySelectorAll("dd")].map((value) => value.textContent);
     expect(values.slice(0, 3)).toEqual(["Correo", "sofia@example.com", "02/10/2026, 18:00"]);
     expect(values[3]).toMatch(/^Sin confirmar/);
+    expect(within(box).getByText("No sabemos si le llegó. Consultá con la persona antes de reenviar.")).toBeVisible();
     expect(within(box).getByRole("button", { name: "Más información sobre Sin confirmar" }))
       .toHaveAccessibleDescription("No sabemos si llegó: el servidor de correo no confirmó el envío. Revisá con la persona antes de reenviarla.");
     expect(await axe(container)).toHaveNoViolations();

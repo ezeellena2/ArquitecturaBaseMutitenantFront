@@ -1,7 +1,9 @@
 {
   "title": "Usuarios",
   "back": "Volver a Usuarios",
-  "summary": "{{total}} usuarios · {{active}} activos · {{invited}} invitaciones",
+  "checkBeforeResend": "No sabemos si le llegó. Consultá con la persona antes de reenviar.",
+  "accesses": "Accesos",
+  "summary": "Total · {{total}} usuarios · {{active}} activos · {{invited}} invitaciones",
   "columns": {
     "person": "Usuario",
     "email": "Correo",
@@ -29,6 +31,7 @@
     "state": "Estado: todos",
     "stateMenu": "Filtrar por estado",
     "company": "Empresa: todas",
+    "selectedCompany": "Empresa seleccionada",
     "companyMenu": "Filtrar por empresa",
     "allCompanies": "Todas",
     "withoutCompany": "Sin empresa",

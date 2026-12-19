@@ -358,6 +358,23 @@
   mask: url("/brands/nexobyte.png") center / contain no-repeat;
   clip-path: polygon(20% 0,61% 0,61% 71%,71% 71%,71% 100%,20% 100%);
 }
+/* V7B. Solo la banda de Page usa la portada dentro del panel. */
+[data-slot="page-cover"] {
+  background: linear-gradient(105deg, var(--portada), var(--marca));
+  border-radius: 1rem;
+}
+[data-slot="page-cover"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: repeating-radial-gradient(circle at 115% 280%, transparent 0 .23rem, color-mix(in srgb, var(--detalle) 20%, transparent) .26rem .32rem);
+  mask-image: linear-gradient(105deg, transparent 55%, currentColor 88%, transparent);
+}
+[data-slot="page-cover"] :focus-visible { outline: 2px solid var(--superficie); outline-offset: 2px; }
+
 .auth-brand-panel > .brand-cover {
   position: absolute;
   inset: 0;

@@ -6024,6 +6024,17 @@
               "hasPrevious": false,
               "hasNext": false
             }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/documents/facets",
+            "status": 200,
+            "body": {
+              "total": 0,
+              "states": [],
+              "forms": [],
+              "companies": []
+            }
           }
         ]
       }

@@ -183,6 +183,12 @@ describe("tema aprobado", () => {
     expect(spawnSync("git", ["check-ignore", "-q", "dist/probe.js"], { cwd: root }).status).toBe(0);
   });
 
+  it("V7B reserva la portada a la banda y conserva el foco sobre la marca", () => {
+    expect(css).toMatch(/\[data-slot="page-cover"\]\s*\{\s*background: linear-gradient\(105deg, var\(--portada\), var\(--marca\)\)/);
+    expect(css).toContain('[data-slot="page-cover"] :focus-visible');
+    expect(css).toMatch(/\[data-slot="page-cover"\]::before\s*\{[^}]*pointer-events: none/);
+  });
+
   it("declara todos los tokens de color de tema.md", () => {
     const colorsSection = theme.split("## Colores")[1]?.split("## Forma")[0] ?? "";
     const tokens = colorsSection

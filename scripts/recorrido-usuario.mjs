@@ -16,6 +16,7 @@ import { loadAssistantJourneyDefinitions } from "./recorrido-usuario-asistente.m
 import { e11Definitions, e11ManualChecks, runE11Journey } from "./recorrido-usuario-e11.mjs";
 import { e9Definitions, e9ManualChecks, factorSecretMasks, runE9Journey } from "./recorrido-usuario-e9.mjs";
 import { base12Definitions, base12ManualChecks, runBase12Journey } from "./recorrido-usuario-base12.mjs";
+import { usersJourney } from "./recorrido-usuario-v7b.mjs";
 import { base12bDefinitions, base12bManualChecks, runBase12bJourney } from "./recorrido-usuario-base12b.mjs";
 import { accionesDefinitions, accionesManualChecks, runAccionesJourney } from "./recorrido-usuario-acciones.mjs";
 import { formsDefinitions, formsManualChecks, runFormsJourney } from "./recorrido-usuario-forms.mjs";
@@ -170,6 +171,7 @@ const definitions = [
 // y a 390 y repetido después de los arreglos, se llevaba más de dos horas de cada verificación). Una etapa con su recorrido
 // suma acá su clave, y lo que sus pasos necesiten antes, si es más que la Dueña y el operador.
 export const stageJourneys = Object.freeze([
+  usersJourney,
   Object.freeze({ claves: Object.freeze(["12-catalogos", "13-campos"]), title: "12 · Catálogos y 13 · Campos de los catálogos",
     definitions: formsDefinitions, manual: formsManualChecks, run: runFormsJourney }),
   // La E14 necesita, además, el control de WhatsApp del entorno (`env`) para el número y el cliente de prueba.
@@ -760,7 +762,7 @@ export async function main({ build = true, widths: selectedWidths = widths, stag
       console.info("Inicia entorno E2E aislado.");
       env = await createEnvironment({ build });
       const savedCookies = await env.oldSession();
-      const isolatedSession = stage === "23-asistente" || stage === "24-varios-asistentes" || stage === "25-documentos";
+      const isolatedSession = stage === "v7b-usuarios" || stage === "23-asistente" || stage === "24-varios-asistentes" || stage === "25-documentos";
       async function openContext(directory) {
         context = await chromium.launchPersistentContext(path.join(env.directory, directory), {
           headless: true, ignoreHTTPSErrors: true, locale: "es-AR", viewport: viewport(1440),

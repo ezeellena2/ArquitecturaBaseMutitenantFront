@@ -9,6 +9,8 @@ type SectionPhone = "card" | "inset" | "untitled" | "loose";
 
 interface SectionProps {
   title: string;
+  /** Cabecera integrada de la variante V7B. */
+  headingIcon?: ReactNode;
   /** A lo sumo una acción chica: «Agregar dominio», «Sumar empresa». Apagada por algo que no es obvio, `disabledReason` dice
    * por qué, como en `Button` (211). En la compu lleva el «+»; otra acción trae su dibujo en `icon` (el de reenviar, en
    * «Reenviar invitación»), y una que va directo a la red muestra que trabaja con `pending` (115). */
@@ -38,7 +40,7 @@ const SectionPhoneContext = createContext<SectionPhone>("card");
 /// Una caja por tema («Criterio · Formularios»): en la compu, con el título en el encabezado arena de 40 y la acción
 /// chica a la derecha; en el teléfono (tableros M-*, .ap-gtit y .ap-grupo), el título gris arriba, la acción en texto
 /// y debajo una tarjeta blanca o los campos sueltos.
-export function Section({ title, action, meta, tools, help, role, phone = "card", children }: SectionProps) {
+export function Section({ title, headingIcon, action, meta, tools, help, role, phone = "card", children }: SectionProps) {
   const id = useId();
   const helpId = `${id}-help`;
   const describedBy = help ? helpId : undefined;
@@ -50,7 +52,7 @@ export function Section({ title, action, meta, tools, help, role, phone = "card"
   const actionIcon = ActionIcon ? <ActionIcon className="size-3.5" strokeWidth={2.25} /> : <Plus aria-hidden="true" className="size-3.5" strokeWidth={2.25} />;
   const body = <SectionPhoneContext.Provider value={phone}>{children}</SectionPhoneContext.Provider>;
 
-  if (chrome.phone) {
+  if (chrome.phone && !headingIcon) {
     if (phone === "untitled") return <section role={role} aria-labelledby={id} className="flex flex-col">
       <h2 id={id} className="sr-only">{title}</h2>
       {body}
@@ -73,15 +75,15 @@ export function Section({ title, action, meta, tools, help, role, phone = "card"
 
   // «Criterio · Formularios» (.caja2) y tableros Configuración y Página pública (.w-caja): la caja de un formulario lleva
   // borde y 12 de radio, sin sombra; la sombra suave es de las tablas (Surface).
-  return <div className="overflow-hidden rounded-[0.75rem] border border-[var(--borde)] bg-[var(--superficie)]">
+  return <div className={cn("overflow-hidden rounded-[0.75rem] border border-[var(--borde)] bg-[var(--superficie)]", headingIcon && "rounded-2xl")}>
     <section role={role} aria-labelledby={id} aria-describedby={describedBy}>
       {/* «Criterio · Tablas» (.lista .cab) y tableros Cuenta, Usuario y Configuración (.w-cab): 16 a la izquierda y 4 a la
           derecha, con el botón chico a 4 del borde; lo que cuenta la caja, a 16 (4 y 12 suyos). */}
-      <header className="flex min-h-10 items-center justify-between gap-3 border-b border-[var(--borde-cab)] bg-[var(--cab)] pr-1 pl-4 text-[0.8125rem] font-semibold text-[var(--t1)]">
-        {titled(<h2 id={id}>{title}</h2>)}
+      <header className={headingIcon ? "flex min-h-13 flex-wrap items-center justify-between gap-x-2 border-b border-[var(--borde)] px-3 py-1 text-sm font-semibold md:px-5" : "flex min-h-10 items-center justify-between gap-3 border-b border-[var(--borde-cab)] bg-[var(--cab)] pr-1 pl-4 text-[0.8125rem] font-semibold text-[var(--t1)]"}>
+        {titled(<h2 id={id} className={headingIcon ? "flex items-center gap-2" : undefined}>{headingIcon ? <span aria-hidden="true" className="text-[var(--marca-tx)]">{headingIcon}</span> : null}{title}</h2>)}
         {/* Tablero Rol (.w-cab > span): lo que cuenta la caja, en 13 y peso 500, gris claro. */}
         {meta ? <span className="pr-3 text-[0.8125rem] font-medium text-[var(--t3)]">{meta}</span> : null}
-        {action ? <Button type="button" variant="outline" size="sm" onClick={action.onClick} disabled={action.disabled} disabledReason={action.disabledReason}
+        {action ? <Button type="button" variant={headingIcon ? "link" : "outline"} className={headingIcon ? "min-h-11 text-[var(--marca-tx)]" : undefined} size="sm" onClick={action.onClick} disabled={action.disabled} disabledReason={action.disabledReason}
           pending={action.pending} pendingLabel={action.pendingLabel}>{actionIcon}{action.label}</Button> : null}
         {tools ? <span className="flex shrink-0 flex-wrap items-center justify-end gap-2 py-1.5 pr-1">{tools}</span> : null}
       </header>

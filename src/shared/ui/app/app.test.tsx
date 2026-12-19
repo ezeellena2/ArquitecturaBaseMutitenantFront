@@ -63,8 +63,9 @@ describe("marco de app del teléfono", () => {
 
     const nav = screen.getByRole("navigation", { name: "Secciones" });
     expect(nav).toHaveClass("grid", "border-t");
-    // Columnas iguales, como el tablero; a 320, cada una mide al menos su rótulo («Organizaciones»), sin partir palabras.
-    expect(nav).toHaveStyle({ gridTemplateColumns: "repeat(2, minmax(min-content, 1fr))" });
+    expect(screen.getByText("Inicio")).toHaveClass("wrap-anywhere");
+    // La barra reparte el ancho disponible incluso si el nombre de la sección necesita dos líneas.
+    expect(nav).toHaveStyle({ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" });
     expect(screen.getByRole("link", { name: "Más" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("link", { name: "Más" })).toHaveClass("text-[var(--marca-tx)]", "font-semibold");
     // 173: la inicial va en un cuadrado relleno de la marca, sin círculo ni degradé, como en la compu.

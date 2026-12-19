@@ -52,7 +52,7 @@ export function AppBar({ title, titleHelp, titleAside, subtitle, back, actions, 
   /** Lo que va al lado del título y no es parte de su nombre: «Versión 4» después del número (M-FRM-Respuesta, .e15-ver). */
   titleAside?: ReactNode;
   subtitle?: ReactNode;
-  back?: { to: string; label: string };
+  back?: { to: string; label: string; state?: unknown };
   actions?: ReactNode;
   leading?: ReactNode;
 }) {
@@ -61,7 +61,7 @@ export function AppBar({ title, titleHelp, titleAside, subtitle, back, actions, 
   const titleRef = useFittedTitle(title, Boolean(back));
   const heading = <h1 ref={titleRef} className={cn("truncate font-bold tracking-[-0.02em] text-[var(--t1)]", back ? "text-[1.25rem]" : "text-[1.5rem]", "leading-[1.15]")}>{title}</h1>;
   return <><header data-slot="app-bar" className={cn("sticky top-0 z-20 box-content flex h-15 shrink-0 items-center gap-1 bg-[var(--superficie)] pt-[env(safe-area-inset-top)] pr-1.5 print:[&>*:not([data-slot=app-bar-title])]:hidden", back ? "pl-1" : "pl-4")}>
-    {back ? <Link to={back.to} aria-label={back.label} title={back.label} className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-[var(--t1)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]">
+    {back ? <Link to={back.to} state={back.state} aria-label={back.label} title={back.label} className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-[var(--t1)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]">
       <ChevronLeft className="size-6.5" strokeWidth={1.9} aria-hidden="true" />
     </Link> : null}
     {leading}

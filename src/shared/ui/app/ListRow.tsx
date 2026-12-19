@@ -57,10 +57,11 @@ export interface ListCardField {
 // Tableros M-Filas-Base2, M-Usuarios-Base2 y Criterio-Tablas (.b2-tj, 263 y 291): en el teléfono, la fila de una lista es una
 // tarjeta con el nombre en 16 y sus datos en la pieza común `DetailGrid` (2fr/3fr), sin datos unidos con «·» debajo del nombre.
 // El ⋮ va arriba a la derecha, con 44 para tocar; tocar la tarjeta abre su ficha.
-export function ListCard({ leading, title, fields, trailing, footer, to, state, onClick, className }: {
+export function ListCard({ leading, title, fields, layout, trailing, footer, to, state, onClick, className }: {
   leading?: ReactNode;
   title: ReactNode;
   fields: readonly ListCardField[];
+  layout?: "table" | "stacked";
   trailing?: ReactNode;
   /** Acción de la fila debajo de sus datos, por encima del área que abre la ficha. */
   footer?: ReactNode;
@@ -70,23 +71,25 @@ export function ListCard({ leading, title, fields, trailing, footer, to, state, 
   onClick?: () => void;
   className?: string;
 }) {
-  const titleClass = "text-base leading-[1.3] font-semibold text-[var(--t1)] [overflow-wrap:anywhere]";
+  const titleClass = cn("text-base leading-[1.3] font-semibold text-[var(--t1)] [overflow-wrap:anywhere]", layout === "stacked" && trailing && "pr-9");
   const heading = to
     ? <Link to={to} state={state} className={cn(titleClass, "after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-[var(--foco)]")}>{title}</Link>
     : <span className={titleClass}>{title}</span>;
   const body = <>
     {leading ? <span className="shrink-0">{leading}</span> : null}
-    <span className="flex min-w-0 flex-1 flex-col">
+    <span className={layout === "stacked" ? "contents" : "flex min-w-0 flex-1 flex-col"}>
       {heading}
       {fields.length > 0 ? <DetailGrid
-        phone
-        className={cn("mt-2", trailing ? "-mr-9" : undefined)}
-        items={fields.map((field) => ({ key: field.label, label: field.label, value: field.value }))}
+        phone layout={layout}
+        className={cn("mt-2", trailing && layout !== "stacked" ? "-mr-9" : undefined, layout === "stacked" && "col-span-2 mt-0 gap-x-2 [&_dt]:text-xs [&_dd]:mt-1 [&_dd]:text-sm")}
+        items={fields.map((field) => ({ key: field.label, label: field.label, value: field.value, compact: !field.wide }))}
       /> : null}
     </span>
   </>;
-  const bodyClass = "flex min-w-0 gap-3.5 text-left";
-  return <li className={cn("relative border-b border-[var(--borde)] bg-[var(--superficie)] py-3 pl-4", trailing ? "pr-13" : "pr-4", className)}>
+  const bodyClass = layout === "stacked"
+    ? "grid min-w-0 grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 text-left"
+    : "flex min-w-0 gap-3.5 text-left";
+  return <li className={cn("relative border-b border-[var(--borde)] bg-[var(--superficie)] py-3 pl-4", trailing && layout !== "stacked" ? "pr-13" : "pr-4", className)}>
     {onClick && !to ? <button type="button" onClick={onClick} className={cn(bodyClass, "w-full")}>{body}</button>
       : <span className={bodyClass}>{body}</span>}
     {footer ? <div className="relative z-10 mt-3 w-fit">{footer}</div> : null}

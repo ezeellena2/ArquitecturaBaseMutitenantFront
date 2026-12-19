@@ -3,6 +3,7 @@
 **Regla:** toda pantalla funciona a **390 px** (teléfono), **768 px** (tablet) y **1440 px** (computadora), y desde **320 px**, el teléfono más chico, sin cortar nada ni desplazarse de costado (traspaso 10). 320 es un ancho de prueba, sin tablero propio: se compara con el de 390. **Con sesión, el teléfono es una app** (tableros M-* y «Criterio · Marco y pantallas»), no la web achicada. Las piezas de `shared/ui` arman la app solas según lo que **declara** quien las usa: nadie dibuja una segunda versión a mano. **El acceso B2C y las páginas públicas se piensan primero para el teléfono.** Las reglas visuales del teléfono están en `frontend.md`, «UI y pantallas» › «Teléfono»; esta ficha dice cómo se declaran.
 
 ## Cómo se hace
+- **V7B.** En `BottomNav` cada destino recibe la misma fracción del ancho disponible. El rótulo puede ocupar varias líneas y conserva el nombre accesible entero. En Usuarios la banda de marca va después del aviso de error y antes del cuerpo móvil. El botón de alta integrado conserva un blanco de 44 px. Comprobá los cinco destinos de Plataforma, Más y el último registro con teclado y área segura.
 - **Modernización por tarea.** Para cada pareja conservá contexto, selección, filtro y retorno. Al pasar de columnas a una ficha, anteponé identidad, estado y dato decisivo. Una acción fija deja espacio para el último campo, el teclado y el área segura. Comprobá el foco y blancos de 44 × 44 px sin superposición incluso en las barras compactas de MS. Respetá la pieza de ingreso.
 - Compará el mismo caso en Genérico, Nexobyte, Tower Travel y Del Sud a 1440 × 900 y 390 × 844. Cambiá el ancho real a 768 y 320 para comprobar el salto. El zoom del visor no prueba redistribución. Ver [casos V1E](../design/estudio/V1E-Sistema/pruebas.md).
 
@@ -50,6 +51,7 @@ Las pestañas copian la distribución móvil del tablero: `PageTabs.phoneColumns
 - `src/areas/business/roles/pages/RolesPage.tsx` y `roles/columns.tsx` (`rolePhoneRow`) (E4) · `src/areas/business/roles/pages/RoleEditorPage.tsx` (E4: los datos sueltos y los botones fijos abajo de M-Rol) · `src/shared/ui/Page.tsx` · los tableros M-* del [lienzo vigente](../design/lienzo/README.md).
 
 ## Lo verifica
+- V7B se comprueba con `UsersPage.test.tsx`, `UserDetailPage.test.tsx`, `app.test.tsx`, `theme-tokens.test.ts` y [la prueba visual](../../scripts/estudio-diseno/prueba-usuarios.mjs). Revisá en dispositivo el teclado, el área segura y el lector.
 - `scripts/estudio-diseno/sistema-visual.test.mjs` (V1E, después de E25) detecta un paso V1E en el dispositivo incorrecto. El ajuste con teclado, texto largo y área segura se comprueba en la pantalla.
 - `columns-mobile.test.ts` (E1) recorre las definiciones exportadas de áreas y módulos. El arnés local revisa los arrays estáticos tocados en `columns.tsx` o en `DataTable`.
 

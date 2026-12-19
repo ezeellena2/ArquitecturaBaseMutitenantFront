@@ -6,7 +6,7 @@
 
 Una persona autorizada en Organización entra en `/org/usuarios`, busca una persona o invitación, comprueba a qué empresa pertenece, abre `/org/usuarios/:memberId`, inspecciona o modifica lo permitido y vuelve a la misma consulta. La persona de prueba trabaja en una organización ficticia con dos empresas activas y una inactiva. Usar un miembro, un último dueño activo, una invitación vigente, una vencida y una persona con borrado pendiente. Preparar un recurso de otra organización para verificar ausencia de datos. Mantener identificadores distintos para miembro e invitación.
 
-**Referencias del front.** [Lista](../../../../src/areas/business/users/pages/UsersPage.tsx), [ficha](../../../../src/areas/business/users/pages/UserDetailPage.tsx), [tarjeta](../../../../src/areas/business/users/columns.tsx), [operaciones](../../../../src/areas/business/users/api/users.ts), [asignaciones](../../../../src/areas/business/users/lib/access.ts) y [entrega](../../../../src/shared/ui/InvitationDelivery.tsx). Las variantes complementan los estados de V2A con V6A. Se implementaría una sola lista y una ficha.
+**Referencias del front.** [Lista](../../../../src/areas/business/users/pages/UsersPage.tsx), [ficha](../../../../src/areas/business/users/pages/UserDetailPage.tsx), [tarjeta](../../../../src/areas/business/users/columns.tsx), [operaciones](../../../../src/areas/business/users/api/users.ts), [asignaciones](../../../../src/areas/business/users/lib/access.ts) y [entrega](../../../../src/shared/ui/InvitationDelivery.tsx). Las variantes complementan los estados de V2A con V6A. Las cuatro referencias comparten una lista y una ficha.
 
 ## Qué conserva cada vista
 
@@ -21,7 +21,7 @@ Una persona autorizada en Organización entra en `/org/usuarios`, busca una pers
 
 ## U30 · Permisos de invitación y edición
 
-El listado usa canManage para mostrar Revocar. En la ficha la acción figura dentro del menú condicionado por canManage. El controlador del back exige users.invite al revocar y Users.Invite y Users.Manage incluyen por separado Users.Read. El desajuste es de visibilidad y prueba. El servidor mantiene la autorización. Reproducir en ambas vistas con una invitación revocable y un miembro administrable distintos.
+El hallazgo original era que ambas vistas dependían de canManage para revocar. V7B usa canInvite y verifica que la invitación siga vigente o vencida y tenga identificador. El controlador del back exige users.invite al revocar y Users.Invite y Users.Manage incluyen por separado Users.Read. El desajuste es de visibilidad y prueba. El servidor mantiene la autorización. Reproducir en ambas vistas con una invitación revocable y un miembro administrable distintos.
 
 | Permisos efectivos además de lectura | Invitar | Reenviar y revocar invitación válida | Editar acceso y estado de un miembro elegible |
 | --- | --- | --- | --- |
@@ -67,6 +67,12 @@ El paso es la posición en el selector de la pareja contando desde uno. Para el 
 | U27 | V6A-A03 · 6 | Invitación por teléfono: sin confirmar | Entrar sin correo con invitación por teléfono | Solo contacto autorizado del canal y alternativa conforme al módulo disponible | T18 T48 |
 | U28 | V6A-A03 · 7 | Roles: lo que no podés dar | Intentar delegar un rol no otorgable | Rechazo según el servidor, roles anteriores conservados | T35 T50 |
 | U29 | V6A-A03 · 8 | Invitación reenviada | Terminar el reenvío y volver a la lista | Ficha y lista se reconcilian con el dato leído y el foco vuelve al origen | T19 T42 |
+
+## Comprobaciones del piloto
+
+- `node scripts/estudio-diseno/prueba-usuarios.mjs` compila la entrada visual sin levantar la aplicación de desarrollo. Verifica las diez muestras de I08, el foco en Más a 320 y las cuatro parejas en cuatro marcas y cuatro anchos. En `.local/v7b` quedan las capturas de la aplicación con sufijo `-a` y las referencias aprobadas con `-b` a 390 y 1440. Los anchos de 320 y 768 usan el front sin escalar. En inglés controla la lista, la entrega incierta, la ficha de solo lectura y el conflicto al quitar el último dueño en cada combinación de marca y ancho. La ficha usa el mismo miembro a ambos anchos y el caso de entrega incierta por correo.
+- `node scripts/recorrido-usuario.mjs --etapa=v7b-usuarios` requiere el entorno de prueba aislado. Usa un perfil independiente por ancho. Prepara las cuatro entregas de B12B, revisa un reenvío con confirmación y verifica búsqueda, estado, orden y foco al volver. La matriz U30 requiere además las pruebas de permisos de ambas vistas.
+- La galería usa ejemplos de la base de la 12. El total, las personas y los roles pueden diferir del dibujo. El resumen agrega pendientes y vencidas según el contrato. El dato de entrega se ve por invitación. La selección de roles conserva la búsqueda remota, las restricciones y la hoja móvil. La acción de administración de cada persona permanece en su menú. La edición de la biblioteca oficial de Plataforma pertenece a V7G.
 
 ## Condición de salida
 

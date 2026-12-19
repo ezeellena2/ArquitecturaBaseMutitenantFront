@@ -1,7 +1,9 @@
 {
   "title": "Users",
   "back": "Back to Users",
-  "summary": "{{total}} users · {{active}} active · {{invited}} invitations",
+  "checkBeforeResend": "Delivery is unconfirmed. Check with the person before resending.",
+  "accesses": "Access",
+  "summary": "Total · {{total}} users · {{active}} active · {{invited}} invitations",
   "columns": {
     "person": "User",
     "email": "Email",
@@ -29,6 +31,7 @@
     "state": "Status: all",
     "stateMenu": "Filter by status",
     "company": "Company: all",
+    "selectedCompany": "Selected company",
     "companyMenu": "Filter by company",
     "allCompanies": "All",
     "withoutCompany": "No company",

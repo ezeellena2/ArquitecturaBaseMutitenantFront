@@ -1,18 +1,19 @@
+import { initials } from "@/shared/lib/initials";
 import { companyOptions, companyQuery, roleOptions } from "@/shared/api/resourceOptions";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueries, useQueryClient } from "@tanstack/react-query";
-import { Building2 } from "lucide-react";
+import { Building2, Contact } from "lucide-react";
 import { CloseIcon, ShieldIcon, UserMinusIcon } from "@/shared/ui/icons";
 import { Suspense, useCallback, useMemo, useState } from "react";
 import { useController } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
-import { useNavigate, useParams, useSearchParams } from "react-router";
+import { useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { z } from "zod";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { usePermissions } from "@/auth/usePermissions";
-import { actionErrorMessage, isNotFoundError, toastActionError } from "@/shared/api/errorMessage";
+import { actionErrorMessage, isNotFoundError, isOrganizationUnavailableError, toastActionError } from "@/shared/api/errorMessage";
 import type { OrganizationUserResponse, UpdateOrganizationUserRequest } from "@/shared/api/types";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
@@ -93,26 +94,37 @@ function Separator() {
 export function UserDetailPage() {
   const { t } = useTranslation(["users", "common"]);
   const { memberId = "" } = useParams();
+  const { data: me } = useCurrentUser();
+  const { state } = useLocation();
+  const origin = state as { search?: string; organization?: string; account?: string } | null;
+  const sameAccess = me?.activeTenantId && origin?.organization === me.activeTenantId && origin.account === me.id;
+  const params = new URLSearchParams(sameAccess && typeof origin.search === "string" ? origin.search : "");
+  for (const key of [...params.keys()]) {
+    if (!["page", "pageSize", "sort", "search", "state", "companyId"].includes(key)) params.delete(key);
+  }
+  const back = { to: "/org/usuarios" + (params.size ? "?" + params.toString() : ""), label: t("users:back"),
+    state: sameAccess ? { focusMember: memberId, organization: me.activeTenantId, account: me.id } : undefined };
   const format = useFormat();
   const user = useQuery({ queryKey: userQueryKey(memberId), queryFn: () => fetchUser(memberId), enabled: Boolean(memberId), meta: { silent: true, blocksView: true } });
-  useBreadcrumbLeaf(user.data ? user.data.displayName || userContactText(user.data, format) || undefined : undefined);
+  const unavailable = isNotFoundError(user.error) || isOrganizationUnavailableError(user.error);
+  useBreadcrumbLeaf(!unavailable && user.data ? user.data.displayName || userContactText(user.data, format) || undefined : undefined);
 
-  if (user.isPending) return <Page backTo={{ to: "/org/usuarios", label: t("users:back") }} title={t("users:detail.loading")}><p role="status">{t("common:states.loading")}</p></Page>;
+  if (user.isPending) return <Page backTo={back} title={t("users:detail.loading")}><p role="status">{t("common:states.loading")}</p></Page>;
   // «Criterio · Avisos» (Pantalla de error): la ficha no cargó y no hay nada que mostrar; si no existe (404),
   // «No encontramos esta página» (errores.md).
-  if (user.error && !user.data) return isNotFoundError(user.error)
-    ? <NotFoundPage homePath={homeOf("business")} screen={t("users:detail.title")} back={{ to: "/org/usuarios", label: t("users:back") }} />
-    : <LoadErrorPage onRetry={() => { void user.refetch(); }} screen={t("users:detail.title")} back={{ to: "/org/usuarios", label: t("users:back") }} />;
-  if (!user.data) return <Page backTo={{ to: "/org/usuarios", label: t("users:back") }} title={t("users:detail.title")}><EmptyState title={t("users:empty.missing")} /></Page>;
+  if (user.error && (!user.data || unavailable)) return isNotFoundError(user.error)
+    ? <NotFoundPage homePath={homeOf("business")} screen={t("users:detail.title")} back={back} />
+    : <LoadErrorPage onRetry={() => { void user.refetch(); }} screen={t("users:detail.title")} back={back} />;
+  if (!user.data) return <Page backTo={back} title={t("users:detail.title")}><EmptyState title={t("users:empty.missing")} /></Page>;
   // Lo que se edita depende del estado: si cambia (aceptó la invitación, la deshabilitó otra persona, pidió la baja), la
   // ficha se arma de nuevo con lo guardado.
-  return <UserDetail key={`${memberId}:${user.data.state}`} memberId={memberId} member={user.data} reload={async () => (await user.refetch()).data} />;
+  return <UserDetail back={back} key={`${memberId}:${user.data.state}`} memberId={memberId} member={user.data} reload={async () => (await user.refetch()).data} />;
 }
 
 /// La ficha de una persona (tableros Usuario y M-Usuario), como el editor de Roles: el acceso con React Hook Form y zod,
 /// la versión de `useEditForm`, y el 409, «Cambios sin guardar», la franja y «¿Salir sin guardar?» de `useEditPage`. Las
 /// empresas se guardan al momento, desde su diálogo o el ⋮, y conservan lo que se está editando del acceso.
-function UserDetail({ memberId, member, reload }: { memberId: string; member: OrganizationUserResponse; reload: () => Promise<OrganizationUserResponse | undefined> }) {
+function UserDetail({ memberId, member, reload, back }: { back: { to: string; label: string; state?: unknown }; memberId: string; member: OrganizationUserResponse; reload: () => Promise<OrganizationUserResponse | undefined> }) {
   const { t } = useTranslation(["users", "common"]);
   const format = useFormat();
   const { data: currentUser } = useCurrentUser();
@@ -172,6 +184,7 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
   const [removeVersion, setRemoveVersion] = useState(member.version);
   const openRemove = () => { setRemoveVersion(member.version); setConfirmAction("remove"); };
   const isInvitation = member.state === "Invited" || member.state === "Expired";
+  const canActOnInvitation = canInvite && isInvitation && Boolean(member.invitationId);
   const isMember = member.state === "Active" || member.state === "Inactive";
   const pendingDeletion = member.state === "PendingDeletion";
   const editable = canManage && !pendingDeletion;
@@ -220,7 +233,8 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
     onContinueEditing: () => setFailure(undefined),
     errorMessage: (error) => userErrorMessage(error, t, { self, action: failure?.action ?? "save" }),
   });
-  const refresh = () => Promise.all([client.invalidateQueries({ queryKey: userQueryKey(memberId) }), client.invalidateQueries({ queryKey: usersQueryRoot })]);
+  // La raíz ya incluye la ficha, las páginas y los conteos. Una sola invalidación al cambiar la invitación.
+  const refresh = () => client.invalidateQueries({ queryKey: usersQueryRoot });
   // El error del diálogo de empresas va arriba de sus botones y se va con él (la X, Escape y «Cancelar» cierran igual).
   // Un 409 de concurrencia deja la ficha vieja: al cerrarlo se vuelve a leer, salvo con cambios sin guardar, que una
   // relectura podría llevarse (si cambió el estado, la ficha se arma de nuevo); el próximo «Guardar cambios» muestra el
@@ -256,7 +270,7 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
     // Ya no hay nada que perder: la salida al listado no pregunta. Con la propuesta, la tarjeta pasa a aplicada antes de irse.
     onSuccess: async (_result, { message, markApplied }) => {
       if (markApplied) void markApplied();
-      toastSuccess(sentence(message)); await client.invalidateQueries({ queryKey: usersQueryRoot }); edit.allowNextNavigation(); void navigate("/org/usuarios");
+      toastSuccess(sentence(message)); await client.invalidateQueries({ queryKey: usersQueryRoot }); edit.allowNextNavigation(); void navigate(back.to);
     },
     onError: (error) => setFailure({ error, action: "remove" }),
   });
@@ -265,9 +279,24 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
     onSuccess: async () => { toastSuccess(sentence(t("users:detail.messages.revoked", { email: userContactText(member, format) }))); await refresh(); },
     onError: (error) => toastActionError(error, t),
   });
-  const resend = useIdempotentMutation((invitationId: string, key) => resendUserInvitation(invitationId, key));
+  const resend = useIdempotentMutation((invitationId: string, key) => resendUserInvitation(invitationId, key),
+    { sameOperation: (previous, next) => previous === next });
   // Usuario-Base2 (0066 §4): si la anterior quedó «Sin confirmar», reenviar pide revisar con la persona antes.
   const confirmResend = useResendInvitation(member.invitationDelivery, resendInvitation);
+
+  // Una relectura puede renovar solo el enlace. Descartar la confirmación anterior sin desmontar los borradores.
+  const currentInvitation = canActOnInvitation ? member.invitationId : null;
+  const [previousInvitation, setPreviousInvitation] = useState(currentInvitation);
+  if (previousInvitation !== currentInvitation) {
+    setPreviousInvitation(currentInvitation);
+    if (confirmAction === "revoke") setConfirmAction(null);
+    if (confirmResend.confirming) confirmResend.close();
+  }
+  if (!editable && (companyDialog || sheet || confirmAction === "disable")) {
+    if (companyDialog) setCompanyDialog(null);
+    if (sheet) setSheet(null);
+    if (confirmAction === "disable") setConfirmAction(null);
+  }
 
   const displayName = member.displayName || userContactText(member, format);
   const channel = userInvitationChannel(member);
@@ -287,6 +316,7 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
   }
 
   function saveAccess(values: AccessForm, settled?: () => void) {
+    if (!editable) return;
     setFailure(undefined);
     // Con la propuesta, su empresa va con lo demás: la reemplaza con sus roles, o se suma.
     const companies = companiesWithProposal(changeableAssignments, proposedAssignment);
@@ -305,6 +335,7 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
   // Las empresas se guardan al momento, desde el diálogo o el ⋮: no esperan a «Guardar cambios». El ⋮ actúa sobre la
   // última lectura; el diálogo, sobre la de cuando se abrió.
   function saveCompanies(assignments: CompanyAssignment[], message: string, origin: SaveOrigin, sentVersion = member.version) {
+    if (!editable) return;
     if (origin === "dialog") companyFailure.clear(); else setFailure(undefined);
     save.mutate({ request: { roleIds: organizationRoleIds(member), companies: assignments, version: sentVersion }, message, origin });
   }
@@ -332,11 +363,11 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
   }
 
   function resendInvitation(settled?: () => void) {
-    if (!member.invitationId) return;
+    if (!canActOnInvitation || !member.invitationId) return;
     resend.mutate(member.invitationId, {
       onSuccess: async () => {
         toastSuccess(sentence(t("users:detail.messages.resent", { email: userContactText(member, format) })));
-        await client.invalidateQueries({ queryKey: userQueryKey(memberId) });
+        await refresh();
       },
       onError: (error) => toastActionError(error, t),
       onSettled: settled,
@@ -363,7 +394,7 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
     revoke: { title: t("users:detail.confirm.revokeTitle", { email: userContactText(member, format) }), description: t("users:detail.confirm.revokeDescription"), label: t("users:detail.confirm.revokeConfirm"), pending: revoke.isPending, pendingLabel: t("users:detail.confirm.revoking"), run: () => { if (member.invitationId) revoke.mutate(member.invitationId, { onSettled: settled }); } },
   };
   const shownConfirm = removing ? "remove" : confirmAction;
-  const confirmation = shownConfirm ? confirmations[shownConfirm] : null;
+  const confirmation = shownConfirm && (shownConfirm === "revoke" ? canActOnInvitation : canManage) ? confirmations[shownConfirm] : null;
   // Tableros Usuario y M-Usuario: punto de color y palabra, sin pastilla, con los tonos de Usuarios.
   const stateLabel = <StatusBadge tones={userStateTones} value={shownState} className="text-[var(--t3)]" />;
   const roleNames = current.roleIds.map((id) => orgOptions.knownItems.find((role) => role.id === id)?.name ?? member.roles.find((role) => role.id === id)?.name)
@@ -382,7 +413,7 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
     : <Trans ns="users" i18nKey="detail.since" components={{ date: <DateText value={member.createdAtUtc} kind="date" /> }} />;
   // Tablero Usuario (175): el estado una vez, en la banda; quien pidió borrar su cuenta lleva cuándo se borra en su (i).
   const summary = <>
-    <StatusBadge tones={userStateTones} value={shownState} />
+    <StatusBadge className="rounded-full bg-[var(--superficie)] px-2 py-1" tones={userStateTones} value={shownState} />
     {pendingDeletion && member.deletionScheduledForUtc ? <InfoTip standalone className="ml-1" title={format.formatEnum("OrganizationUserState", shownState)}
       text={t("users:detail.deletionWhy", { date: format.formatDate(member.deletionScheduledForUtc) })} /> : null}
     <SublineSeparator />
@@ -391,7 +422,7 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
     {detail}
   </>;
 
-  const accessBody = <div className="flex flex-col gap-4 max-md:gap-0">
+  const accessBody = <div className="flex flex-col gap-4 max-md:gap-3 max-md:p-3">
     {/* Tablero Usuario: el error de guardado, en una franja debajo de la banda. En el teléfono va en la banda debajo de
         la barra (M-Usuario, v106): la pone useEditPage en `banner`. */}
     {edit.formError}
@@ -401,16 +432,15 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
     {changedSinceProposal ? <Banner tone="warning" className="max-md:mx-4 max-md:mt-4">{t("users:detail.proposal.changedSince", { name: displayName })}</Banner> : null}
     {proposing ? <AssistantProposalChangesSection rows={changeRows} /> : null}
 
-    {/* Tableros Usuario-Base2 y M-Usuario-Base2 (0066 §4): la caja «Invitación», primera en el cuerpo, con por dónde salió,
-        a quién, hasta cuándo vale y su entrega; «Reenviar invitación» en su encabezado. */}
-    {isInvitation ? <InvitationSection details={[
+    {/* Entrega incierta: antes de reenviar se lee la advertencia y se conserva la confirmación. */}
+    {isInvitation ? <InvitationSection stacked warning={member.invitationDelivery === "Uncertain" && canActOnInvitation ? t("users:checkBeforeResend") : undefined} details={[
       { key: "channel", label: t("common:invitationDelivery.box.channel"), value: t(channel === "email" ? "common:invitationDelivery.box.channelEmail" : "common:invitationDelivery.box.channelWhatsApp") },
       { key: "contact", label: t(channel === "email" ? "common:invitationDelivery.box.email" : "common:invitationDelivery.box.phone"), value: userContact(member) ?? <EmptyValue /> },
       { key: "expires", label: t("common:invitationDelivery.box.expires"), value: <DateText value={member.invitationExpiresAtUtc} kind="dateTime" /> },
       { key: "delivery", label: t("common:invitationDelivery.column"), value: <InvitationDeliveryBadge value={member.invitationDelivery} channel={channel} /> },
-    ]} resend={canInvite && member.invitationId ? { onClick: () => confirmResend.start(), pending: resend.isPending } : undefined} /> : null}
+    ]} resend={canActOnInvitation ? { onClick: () => confirmResend.start(), pending: resend.isPending } : undefined} /> : null}
 
-    <Section title={t("users:detail.accessTitle")}>
+    <Section headingIcon={<Contact className="size-4" />} title={t("users:detail.accessTitle")}>
       <form id="user-access" noValidate aria-label={displayName || t("users:detail.title")} onSubmit={(event) => { void submit(event); }}>
         {/* Tablero M-Usuario: en el teléfono, filas con › que abren una hoja para elegir. */}
         {phone ? <ul className="m-0 list-none p-0">
@@ -439,7 +469,7 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
       </form>
     </Section>
 
-    <Section title={t("users:detail.companyAccess")} action={editable ? { label: t("users:detail.addCompany"),
+    <Section headingIcon={<Building2 className="size-4" />} title={t("users:detail.companyAccess")} action={editable ? { label: t("users:detail.addCompany"),
       disabled: companies.isPending || save.isPending,
       // 211: con todas las empresas asignadas no hay nada para agregar, y el botón lo dice.
       disabledReason: !companies.isPending && companies.allCount !== undefined && companies.allCount === activeAssignedCount ? t("users:detail.allCompaniesAssigned") : undefined,
@@ -470,13 +500,13 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
     </Suspense> : null }));
 
   return <>
-    <Page banner={edit.banner} backTo={{ to: "/org/usuarios", label: t("users:back") }} title={displayName || t("users:detail.title")} summary={summary}
+    <Page footerActions={!pendingDeletion} cover={inModuleTab ? undefined : { leading: initials(member.displayName, "@") }} banner={edit.banner} backTo={back} title={displayName || t("users:detail.title")} summary={summary}
       titleAside={proposing ? <AssistantProposalMark /> : undefined}
-      // M-Usuario-Base2: el título de una invitación ya es su contacto; debajo, su estado y cuándo vence.
-      phoneSubtitle={isInvitation ? <><StatusBadge tones={userStateTones} value={shownState} />{" · "}{detail}</> : userContact(member) ?? undefined} phoneBody={inModuleTab ? "flush" : "gray"}
+      // El módulo conserva el subtítulo cuando ocupa el lugar de la banda.
+      phoneSubtitle={!inModuleTab ? organizationName : isInvitation ? <><StatusBadge tones={userStateTones} value={shownState} />{" · "}{detail}</> : userContact(member) ?? undefined} phoneBody={inModuleTab ? "flush" : "gray"}
       // Usuario-Base2: «Reenviar invitación» va a la vista, en la caja «Invitación»; el ⋮ queda con revocarla o quitar (209).
-      moreActions={canManage && !pendingDeletion ? { label: t("users:detail.moreActions"), items: [
-        { label: t("users:actions.revoke"), icon: CloseIcon, onSelect: () => setConfirmAction("revoke"), destructive: true, hidden: !isInvitation || !member.invitationId },
+      moreActions={canActOnInvitation || (canManage && isMember) ? { label: t("users:detail.moreActions"), items: [
+        { label: t("users:actions.revoke"), icon: CloseIcon, onSelect: () => setConfirmAction("revoke"), destructive: true, hidden: !canActOnInvitation },
         { label: t("users:actions.remove"), icon: UserMinusIcon, onSelect: openRemove, destructive: true, hidden: !isMember },
       ] } : undefined}
       // FRM-Usuario-Datos: en la pestaña de un módulo, sus botones van adentro de ella; los del acceso, solo en «Acceso».
@@ -495,11 +525,11 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
     </Page>
     {/* Tablero M-Usuario (v99): el estado, con tilde y sin descripción, se elige y la hoja se cierra. Los roles van en la
         pieza (arriba, la fila de «Roles de la organización»). */}
-    <ChoiceSheet open={sheet === "state"} onOpenChange={(open) => { if (!open) setSheet(null); }} title={t("users:detail.status")}>
+    <ChoiceSheet open={editable && sheet === "state"} onOpenChange={(open) => { if (!open) setSheet(null); }} title={t("users:detail.status")}>
       {(["Active", "Inactive"] as const).map((value) => <RadioRow key={value} name="user-state" label={t(`users:states.${value}`)}
         checked={current.isActive === (value === "Active")} onChoose={() => { changeAccess({ isActive: value === "Active" }); setSheet(null); }} />)}
     </ChoiceSheet>
-    {companyDialog ? <UserCompanyDialog mode={companyDialog.mode} assignment={companyDialog.assignment} companyName={companyName(companyDialog.assignment.companyId)}
+    {editable && companyDialog ? <UserCompanyDialog mode={companyDialog.mode} assignment={companyDialog.assignment} companyName={companyName(companyDialog.assignment.companyId)}
       assignedRoles={member.companies.find((company) => company.companyId === companyDialog.assignment.companyId)?.roles}
       excludedCompanyIds={[...assignedCompanyIds]} companies={activeCompanies.filter((company) => !assignedCompanyIds.has(company.id))} roles={companyRoles} pending={save.isPending} error={dialogError}
       returnFocusTo={companyDialog.returnFocusTo} onEdit={companyFailure.clear} onClose={companyFailure.close}
@@ -513,7 +543,7 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
       description={confirmation?.description} confirmLabel={confirmation?.label ?? ""}
       pending={confirmation?.pending ?? false} pendingLabel={confirmation?.pendingLabel}
       onConfirm={() => confirmation?.run()} />
-    <ResendInvitationDialog resend={confirmResend} name={displayName} person={invitationPerson(member.displayName)} channel={channel} pending={resend.isPending} />
+    {canActOnInvitation ? <ResendInvitationDialog resend={confirmResend} name={displayName} person={invitationPerson(member.displayName)} channel={channel} pending={resend.isPending} /> : null}
     {edit.leaveDialog}
   </>;
 }

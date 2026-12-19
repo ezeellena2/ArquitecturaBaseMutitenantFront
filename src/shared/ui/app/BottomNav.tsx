@@ -27,20 +27,18 @@ export function BottomNavBadge({ count }: { count: number }) {
 
 // Tableros M-* (.ap-nav): hasta cuatro secciones y «Más». La elegida, en verde sobre una píldora clara.
 export function BottomNav({ label, items }: { label: string; items: readonly BottomNavItem[] }) {
-  return <nav aria-label={label} data-slot="bottom-nav" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(min-content, 1fr))` }}
+  return <nav aria-label={label} data-slot="bottom-nav" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
     className="grid shrink-0 border-t border-[var(--borde)] bg-[var(--superficie)] px-1 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] print:hidden">
     {items.map((item) => {
       return <Link key={item.key} to={item.to} aria-current={item.active ? "page" : undefined}
-        className={cn("flex flex-col items-center gap-1 text-[0.71875rem] font-medium text-[var(--t2)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]", item.active && "font-semibold text-[var(--marca-tx)]")}>
-        <span aria-hidden="true" className={cn("relative inline-flex h-7.5 w-14 items-center justify-center rounded-[0.9375rem]", item.active && "bg-[var(--marca-t)]")}>
+        className={cn("flex min-h-11 min-w-0 flex-col items-center gap-1 text-[0.71875rem] font-medium text-[var(--t2)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]", item.active && "font-semibold text-[var(--marca-tx)]")}>
+        <span aria-hidden="true" className={cn("relative inline-flex h-7.5 w-14 max-w-full items-center justify-center rounded-[0.9375rem]", item.active && "bg-[var(--marca-t)]")}>
           {item.avatar
             ? <Avatar size="nav" initials={item.avatar} muted={item.avatarMuted} className={item.active ? "shadow-[0_0_0_2px_var(--superficie),0_0_0_4px_var(--marca)]" : undefined} />
             : item.icon ?? null}
           {item.badge ?? null}
         </span>
-        {/* Columnas iguales, como el tablero; a 320, un rótulo largo («Organizaciones») ocupa lo que mide y las demás se
-            reparten el resto, sin partir una palabra ni pisar la de al lado. */}
-        <span className="text-center">{item.label}</span>
+        <span className="max-w-full text-center leading-tight hyphens-auto wrap-anywhere">{item.label}</span>
         {/* El ícono no se lee: la cantidad se repite para el lector, después del rótulo («Chats 2»). */}
         {item.badge ? <>{" "}<span className="sr-only">{item.badge}</span></> : null}
       </Link>;

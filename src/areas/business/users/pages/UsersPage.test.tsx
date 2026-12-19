@@ -1,3 +1,4 @@
+import { currentUsers } from "@/test/mocks/currentUsers";
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
@@ -28,6 +29,62 @@ beforeEach(async () => {
 });
 
 describe("UsersPage", () => {
+  it("vuelve con la consulta y el foco en quien abrió la ficha", async () => {
+    const user = userEvent.setup();
+    server.use(
+      http.get("/api/users/paged", () => HttpResponse.json({ items: [member], page: 1, pageSize: 10, totalCount: 1, totalPages: 1, hasPrevious: false, hasNext: false })),
+      http.get("/api/users/filter-counts", () => HttpResponse.json({ all: 1, active: 1, invited: 0, expired: 0, inactive: 0, pendingDeletion: 0 })),
+      http.get("/api/users/member-1", () => HttpResponse.json(member)),
+    );
+    const search = "?state=Active&sort=email&search=Luc";
+    const { router } = renderRouteWithProviders("/org/usuarios" + search, { as: "business-e6-admin", me: { ...currentUsers["business-e6-admin"], permissions: ["users.read"], effectivePermissions: { organization: ["users.read"], platform: [], companies: {} } } });
+    await user.click(await screen.findByRole("link", { name: "Lucía Fernández" }));
+    await screen.findByRole("region", { name: "Acceso a la organización" });
+    await user.click(screen.getByRole("link", { name: "Volver a Usuarios" }));
+    expect(await screen.findByRole("link", { name: "Lucía Fernández" })).toHaveFocus();
+    expect(router.state.location.search).toBe(search);
+  });
+
+  it("U04–U06 · distingue la carga del vacío y permite quitar una búsqueda sin coincidencias", async () => {
+    let release: (() => void) | undefined;
+    const pending = new Promise<void>((resolve) => { release = resolve; });
+    const user = userEvent.setup();
+    server.use(
+      http.get("/api/users/paged", async () => {
+        await pending;
+        return HttpResponse.json({ items: [], page: 1, pageSize: 10, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false });
+      }),
+      http.get("/api/users/filter-counts", () => HttpResponse.json({ all: 0, active: 0, invited: 0, expired: 0, inactive: 0, pendingDeletion: 0 })),
+    );
+    const { router } = renderRouteWithProviders("/org/usuarios?search=ausente", { as: "business-e6-admin" });
+    await screen.findByRole("searchbox");
+    expect(document.querySelector('[data-slot="first-load"]')).toBeInTheDocument();
+    expect(screen.queryByText("Ningún usuario coincide con los filtros")).not.toBeInTheDocument();
+    release?.();
+    await user.click(await screen.findByRole("button", { name: "Limpiar filtros" }));
+    expect(await screen.findByText("Todavía no hay usuarios en la organización")).toBeVisible();
+    expect(router.state.location.search).toBe("");
+  });
+
+  it.each([[true, false], [false, true], [false, false], [true, true]])("U30 · invitar %s, administrar %s", async (invite, manage) => {
+    const user = userEvent.setup();
+    const organization = ["users.read", ...(invite ? ["users.invite"] : []), ...(manage ? ["users.manage"] : [])];
+    const me = { ...currentUsers["business-e6-admin"], permissions: organization, effectivePermissions: { organization, companies: {}, platform: [] } };
+    const invitation = { ...member, userId: null, state: "Invited" as never, invitationId: "inv-1" };
+    server.use(
+      http.get("/api/users/paged", () => HttpResponse.json({ items: [invitation], page: 1, pageSize: 10, totalCount: 1, totalPages: 1, hasPrevious: false, hasNext: false })),
+      http.get("/api/users/filter-counts", () => HttpResponse.json({ all: 1, active: 0, pendingDeletion: 0, invited: 1, expired: 0, inactive: 0 })),
+    );
+    renderRouteWithProviders("/org/usuarios", { as: "business-e6-admin", me });
+    const trigger = await screen.findByRole("button", { name: "Acciones de Lucía Fernández" });
+    expect(Boolean(screen.queryByRole("button", { name: "Invitar usuario" }))).toBe(invite);
+    trigger.focus();
+    await user.keyboard("{Enter}");
+    const actions = (await screen.findAllByRole("menuitem")).map((item) => item.textContent);
+    expect(actions.includes("Reenviar invitación")).toBe(invite);
+    expect(actions.includes("Revocar invitación")).toBe(invite);
+  });
+
   // 115: «Reactivar» del ⋮ va directo a la red; mientras espera, el ⋮ de la fila cambia su dibujo por el aro y no se abre.
   it("«Reactivar» del ⋮ muestra que trabaja hasta la respuesta", async () => {
     let release: (() => void) | undefined;
@@ -50,7 +107,7 @@ describe("UsersPage", () => {
     await waitFor(() => expect(trigger).not.toHaveAttribute("aria-busy"));
   });
 
-  // Tablero M-Usuarios: en el teléfono, filas de borde a borde con el círculo y el estado, y crear es un «+» flotante.
+  // Tablero M-Usuarios: en el teléfono, una sola acción de invitar y filtros visibles.
   it("en el teléfono es una lista con «+» para invitar", async () => {
     const restore = asPhone();
     try {
@@ -65,7 +122,9 @@ describe("UsersPage", () => {
       expect(row).toHaveAttribute("href", "/org/usuarios/member-1");
       expect(screen.queryByRole("table")).not.toBeInTheDocument();
       expect(within(row.closest("li")!).getByText("Activo")).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: "Invitar usuario" })).toHaveClass("fixed", "size-14");
+      expect(screen.getByRole("button", { name: "Invitar usuario" })).toHaveClass("min-h-11");
+      expect(screen.getByRole("searchbox")).toBeVisible();
+      expect(row.closest("li")?.querySelector("dl")).toHaveClass("grid-cols-2");
       expect(screen.getByRole("link", { name: "Volver a Más" })).toHaveAttribute("href", "/mas");
     } finally {
       restore();
@@ -127,17 +186,16 @@ describe("UsersPage", () => {
     expect(screen.getByRole("link", { name: "Lucía Fernández" })).toHaveClass("font-medium", "text-[var(--t1)]");
     expect(screen.getByRole("link", { name: "Lucía Fernández" })).not.toHaveClass("text-[var(--marca-tx)]");
     // Tablero Usuarios (base de la 12): un dato por celda, con el correo y «Vence» en sus columnas.
-    expect(screen.getByRole("columnheader", { name: "Usuario" })).toHaveClass("w-[20%]");
-    expect(screen.getByRole("columnheader", { name: "Correo" })).toHaveClass("w-[22%]");
-    expect(screen.getByRole("columnheader", { name: "Rol en la organización" })).toHaveClass("w-[15%]");
-    expect(screen.getByRole("columnheader", { name: "Estado" })).toHaveClass("w-40.5");
-    expect(screen.getByRole("columnheader", { name: "Vence" })).toHaveClass("w-30");
+    expect(screen.getByRole("columnheader", { name: "Usuario" })).toHaveClass("w-[18%]");
+    expect(screen.getByRole("columnheader", { name: "Correo" })).toHaveClass("w-[19%]");
+    expect(screen.getByRole("columnheader", { name: "Rol en la organización" })).toHaveClass("w-[11%]");
+    expect(screen.getByRole("columnheader", { name: "Estado" })).toHaveClass("w-[13%]");
+    expect(screen.getByRole("columnheader", { name: "Vence" })).toHaveClass("w-[11%]");
     expect(screen.getByRole("columnheader", { name: "Usuario" })).toBeVisible();
     expect(screen.getByRole("columnheader", { name: "Rol en la organización" })).toBeVisible();
     expect(screen.getByRole("columnheader", { name: "Empresa" })).toBeVisible();
     expect(screen.getByRole("columnheader", { name: "Correo" })).toBeVisible();
-    // Tableros de listas (.pagina, compacto): 14 entre la caja de los filtros y la tabla.
-    expect(screen.getByRole("search").parentElement).toHaveClass("md:gap-3.5");
+    expect(screen.getByRole("search").parentElement).toContainElement(screen.getByRole("table"));
     expect(screen.getByText("lucia@example.com")).toBeVisible();
     expect(await axe(container)).toHaveNoViolations();
 
