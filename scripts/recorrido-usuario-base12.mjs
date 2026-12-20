@@ -232,10 +232,15 @@ export async function runBase12Journey({ page, platformPage, width, env, base, r
   const noticeLink = (scope, text) => scope.getByRole("link", { name: new RegExp(`^${escapeRegExp(text)}`, "u") });
   const readNotifications = async (target, home) => {
     // Al marcar leído, la pantalla anterior también vuelve a pedir avisos. Su cuerpo se pierde al navegar.
+    // Si la respuesta que llega primero es la de la pantalla anterior, su cuerpo ya no existe: se espera la siguiente (KAN-274, B12-12).
     await target.goto(url(home), { waitUntil: "commit" });
-    const reply = await target.waitForResponse(responseFor("/api/notifications"));
-    assert.equal(reply.status(), 200, "La campana lee sus avisos.");
-    return reply.json();
+    for (let reply = await target.waitForResponse(responseFor("/api/notifications")), attempt = 0; ; attempt++) {
+      assert.equal(reply.status(), 200, "La campana lee sus avisos.");
+      try { return await reply.json(); } catch (error) {
+        if (attempt >= 2 || !/No data found|navigated away/u.test(String(error?.message))) throw error;
+        reply = await target.waitForResponse(responseFor("/api/notifications"));
+      }
+    }
   };
   const openBell = async (target) => {
     await bellOf(target).click();

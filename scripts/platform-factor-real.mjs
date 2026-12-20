@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { createHmac } from "node:crypto";
+import { createHmac, randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
 import { fillOtp } from "./test-e2e-real-ui.mjs";
 
@@ -106,6 +106,20 @@ export async function confirmRecentAuthentication(page, email, { keeper = factor
   await fillOtp(page, await keeper.code(email));
   await dialog.getByRole("button", { name: "Confirmar", exact: true }).click();
   await dialog.waitFor({ state: "hidden", timeout });
+}
+
+/**
+ * La prueba reciente del ingreso por la API, sin diálogo: para el paso que escribe en Plataforma con un pedido directo
+ * (sin el cliente que abre «Confirmá que sos vos»), cuando una pasada larga dejó vencer los 10 minutos (KAN-274, E22-01).
+ */
+export async function renewRecentAuthentication(page, email, { keeper = factorKeeper } = {}) {
+  const code = await keeper.code(email);
+  const status = await page.evaluate(async ({ code, key }) => {
+    const { api } = await import("/src/shared/api/httpClient.ts");
+    try { await api.post("/api/platform/reauthentication", { method: "authenticator", code }, { headers: { "Idempotency-Key": key } }); return 200; }
+    catch (error) { return error.status ?? 0; }
+  }, { code, key: randomUUID() });
+  assert.equal(status, 200, `Renovar la prueba reciente del ingreso respondió ${status}.`);
 }
 
 const confirmers = new WeakMap();
