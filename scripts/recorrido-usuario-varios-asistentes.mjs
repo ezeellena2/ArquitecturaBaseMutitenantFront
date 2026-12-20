@@ -30,7 +30,7 @@ const role = (page, kind, name) => page.getByRole(kind, { name, exact: typeof na
 const button = (page, name) => role(page, "button", name);
 
 export const variosAsistentesDefinitions = Object.freeze([
-  def("01", "Una organización nueva ya tiene su principal", "Antes de crear asistentes, la lista muestra el principal con el nombre de la organización."),
+  def("01", "El asistente principal antes de crear equipos", "Una organización nueva usa su nombre. Después de E23 se conserva el mismo principal con el nombre guardado."),
   def("02", "Lucía crea y asigna los asistentes", "Ventas y Soporte tienen un asistente activo, distinto al principal y con su propio perfil."),
   def("03", "Martina elige en el menú", "Elige «Consultar un pedido», que no es la primera opción. El equipo Soporte recibe el chat y su asistente responde."),
   def("04", "El mismo chat pasa a Ventas", "Ventas contesta con la referencia previa. El chat conserva el mensaje y la respuesta de Soporte."),
@@ -204,6 +204,23 @@ async function deactivateAgent(page, url, agent) {
   await dialog.waitFor({ state: "hidden" });
 }
 
+export function assertPrimaryAgent(items, { isolatedSession, organization, tenantId, e23Primary }) {
+  const principals = items.filter((item) => item.isPrimary);
+  assert.equal(principals.length, 1, "La organización tiene un único asistente principal.");
+  const [primary] = principals;
+  assert.ok(primary.isActive, "El asistente principal está activo.");
+  assert.ok(!items.some((item) => !item.isPrimary && item.isActive), "Todavía no hay otro asistente activo.");
+  if (isolatedSession) {
+    assert.equal(primary.name, organization, "El principal lleva el nombre de la organización nueva.");
+  } else {
+    assert.ok(e23Primary?.id, "Falta el principal configurado en E23.");
+    assert.equal(tenantId, e23Primary.tenantId, "E24 continúa en la organización de E23.");
+    assert.equal(primary.id, e23Primary.id, "El principal conserva su identidad de E23.");
+    assert.equal(primary.name, e23Primary.name, "El principal conserva el nombre guardado en E23.");
+  }
+  return primary;
+}
+
 export async function runVariosAsistentesJourney(ctx) {
   const { page, platformPage, width, env, base, login, owner, operator, record, signal } = ctx;
   const control = await requireSimulatedChannel(env.command, "E24");
@@ -293,20 +310,20 @@ export async function runVariosAsistentesJourney(ctx) {
       await control("prepare", { email: owner, access: "business", tenantId });
       customer = await newContact(0);
       await page.goto(url(agentsRoute));
-      await role(page, "link", organization).waitFor();
+      // La navegación reinicia la sesión de la página. Esperar la fila autenticada antes de consultar la API.
+      const link = role(page, "link", ctx.isolatedSession ? organization : ctx.e23Primary.name);
+      await link.waitFor();
       const { items } = await cargarWebApi(page, agentsApi);
-      primary = items.find((item) => item.isPrimary);
-      assert.ok(primary?.isActive, "La organización nueva tiene su asistente principal activo.");
-      assert.equal(primary.name, organization, "El principal lleva el nombre de la organización.");
-      assert.ok(!items.some((item) => !item.isPrimary && item.isActive), "Todavía no hay otro asistente activo.");
-      return `La lista mostró el principal «${organization}» antes de crear otros asistentes.`;
+      primary = assertPrimaryAgent(items, { organization, tenantId, isolatedSession: ctx.isolatedSession, e23Primary: ctx.e23Primary });
+      assert.equal(await link.getAttribute("href"), `${agentsRoute}/${primary.id}`, "El enlace abre la ficha del principal.");
+      return `La lista mostró el principal «${primary.name}» antes de crear otros asistentes.`;
     },
     async () => {
       // Ventas se crea antes que Soporte: una opción que tomara el primer equipo o el primer asistente no pasaría el paso 3.
       salesAgent = await createAgent(page, url, "Asistente Ventas E24");
       supportAgent = await createAgent(page, url, "Asistente Soporte E24");
       const { items } = await cargarWebApi(page, agentsApi);
-      assert.equal(items.find((item) => item.isPrimary)?.id, primary.id, "El principal es el mismo que se creó al abrir la lista.");
+      assert.equal(items.find((item) => item.isPrimary)?.id, primary.id, "El principal es el mismo que antes de crear los asistentes.");
       for (const [agent, key] of [[primary, "principal"], [salesAgent, "ventas"], [supportAgent, "soporte"]]) await configureProfile(page, agent, key);
       await page.goto(url(teamsRoute));
       sales = await createTeam(page, width, "Ventas E24");

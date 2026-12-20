@@ -11,7 +11,7 @@ import { execFileSync } from "node:child_process";
 import { e8Definitions, e8ManualChecks, e8SourceRevision, requireE8Control } from "./recorrido-usuario-whatsapp.mjs";
 import * as whatsappJourney from "./recorrido-usuario-whatsapp.mjs";
 import { casosAgentTarget, requireSimulatedChannel } from "./recorrido-usuario-casos-asistente.mjs";
-import { assertRepliesOnce, assertReplyAuthor, assertTeamReply } from "./recorrido-usuario-varios-asistentes.mjs";
+import { assertPrimaryAgent, assertRepliesOnce, assertReplyAuthor, assertTeamReply } from "./recorrido-usuario-varios-asistentes.mjs";
 import { botOption, chatsInboxEndpoints, e11Definitions, e11ManualChecks, enterPersonalHome, nationalPhone, outboundCount, runE11Journey,
   untakenInInbox } from "./recorrido-usuario-e11.mjs";
 import { e9Definitions, e9ManualChecks, factorSecretMasks, newcomerOf, operatorNameOf, runE9Journey, waitForAuditList } from "./recorrido-usuario-e9.mjs";
@@ -140,6 +140,32 @@ test("E24 registra el recorrido de los dos equipos y sus ocho pasos", () => {
   assert.ok(stage.definitions.every(({ recorrido }) => recorrido === "dos-equipos-con-su-asistente"));
 });
 
+test("E23 y E24 se pueden probar seguidas con la misma organización", () => {
+  const stage = stageJourneyOf("23-24-asistentes");
+  assert.ok(stage);
+  assert.deepEqual(stage.definitions, [...whatsappJourney.casosAsistenteDefinitions, ...whatsappJourney.variosAsistentesDefinitions]);
+});
+
+test("E24 distingue el principal nuevo del que se configuró en E23", () => {
+  const organization = "Recorrido 390";
+  const tenantId = "org-1";
+  const primary = { id: "id-1", name: "Asistente de Grupo Delta", isActive: true, isPrimary: true };
+  const fresh = { ...primary, name: organization };
+  const isolated = { tenantId, organization, isolatedSession: true };
+  const continuous = { tenantId, organization, e23Primary: { id: primary.id, name: primary.name, tenantId } };
+  assert.equal(assertPrimaryAgent([fresh], isolated), fresh);
+  assert.throws(() => assertPrimaryAgent([primary], isolated), /nombre/u);
+  assert.equal(assertPrimaryAgent([{ isActive: false, isPrimary: false }, primary], continuous), primary);
+  assert.throws(() => assertPrimaryAgent([fresh], continuous), /nombre/u);
+  assert.throws(() => assertPrimaryAgent([{ ...primary, name: "Otro" }], continuous), /nombre/u);
+  assert.throws(() => assertPrimaryAgent([{ ...primary, id: "otro" }], continuous), /identidad/u);
+  assert.throws(() => assertPrimaryAgent([primary], { ...continuous, tenantId: "org-2" }), /organización/u);
+  assert.throws(() => assertPrimaryAgent([primary], { organization, tenantId }), /E23/u);
+  assert.throws(() => assertPrimaryAgent([primary, fresh], continuous), /único/u);
+  assert.throws(() => assertPrimaryAgent([{ ...primary, isActive: false }], continuous), /activo/u);
+  assert.throws(() => assertPrimaryAgent([primary, { ...fresh, isPrimary: false }], continuous), /otro asistente/u);
+});
+
 test("E24 exige el proveedor simulado antes de tocar datos o páginas", async () => {
   const calls = [];
   const command = async (namespace, { id, kind }) => {
@@ -191,7 +217,7 @@ test("E23 resuelve la ruta singular del corte anterior y la plural del principal
   assert.deepEqual(await casosAgentTarget(request({ status: 404 })),
     { route: "/org/whatsapp/asistente", path: "/api/organization/whatsapp/assistant/agent" });
   assert.deepEqual(await casosAgentTarget(request({ status: 200, body: { items: [{ id: "other", isPrimary: false, isActive: true }, principal] } })),
-    { route: `/org/whatsapp/asistentes/${principal.id}`, path: `${path}/${principal.id}` });
+    { id: principal.id, route: `/org/whatsapp/asistentes/${principal.id}`, path: `${path}/${principal.id}` });
   await assert.rejects(casosAgentTarget(request({ status: 403 })), /lista de asistentes/u);
   assert.deepEqual(reads, [{ route: path }, { route: path }, { route: path }]);
 });
@@ -582,6 +608,40 @@ test("E11 toca la fila del menú por su título y cuenta lo que salió sin acept
   assert.throws(() => nationalPhone("+541155554521"), /sintético/);
 });
 
+test("E11-01 captura la pestaña de la fase fallida y conserva el error original", async () => {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage();
+    const failure = new Error("Mensaje privado");
+    const platformPage = { url: () => new URL("/plataforma", baseUrl).href, goto: async () => { throw failure; } };
+    await page.context().route("**/*", (route) => new URL(route.request().url()).pathname === "/api/me"
+      ? route.fulfill({ json: { access: "business", activeTenantId: "empresa" } })
+      : route.fulfill({ contentType: "text/html", body: "<script>fetch('/api/me')</script>" }));
+    for (const phase of ["owner", "modules"]) {
+      const loginBusiness = async () => {
+        await page.goto(new URL("/login/empresa?origen=privado", baseUrl).href);
+        if (phase === "owner") throw failure;
+      };
+      const record = async (id, width, getPage, action, diagnostic) => {
+        assert.equal(id, "E11-01");
+        await assert.rejects(action, (error) => error === failure);
+        const expected = phase === "owner" ? page : platformPage;
+        assert.equal(getPage() === expected, true, phase);
+        assert.ok(diagnostic(failure).startsWith(`Ruta ${new URL(expected.url()).pathname};`));
+        assert.ok(diagnostic(failure).includes(`fase ${phase};`));
+        assert.doesNotMatch(diagnostic(failure), /privado/u);
+        throw failure;
+      };
+      await assert.rejects(runE11Journey({ page, platformPage, width: 1440, base: baseUrl, env: { whatsapp: { begin() {} } },
+        record, loginBusiness }), (error) => error === failure);
+    }
+  } finally { await browser.close(); }
+});
+
+test("E11-01 tiene un recorrido dirigido desde el cruce de accesos del Asistente", () => {
+  assert.deepEqual(stageJourneyOf("8b-11-accesos")?.definitions, [e11Definitions[0]]);
+});
+
 test("E11 aislada conserva la secuencia completa y la ayuda manual", () => {
   assert.equal(stageJourneyOf("11-whatsapp").definitions, e11Definitions);
   assert.equal(stageJourneyOf("11-whatsapp").manual, e11ManualChecks);
@@ -616,6 +676,22 @@ test("E11-05 y E11-15: en la compu la persona nueva acepta el aviso del asistent
     await enterPersonalHome(page, 1440, { assistant: false, awaitApp: async () => { order.push("inicio alternativo"); },
       acceptNotice: async () => assert.fail("El operador anterior no determina las funciones de Personal.") });
     assert.deepEqual(order, ["app", "inicio alternativo"]);
+  } finally { await browser.close(); }
+});
+
+test("E23-08: al volver al Inicio de empresa, se abre el perfil después del aviso del asistente", async () => {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    page.setDefaultTimeout(2_000);
+    await page.setContent(`<header aria-hidden="true"><button onclick="document.querySelector('main').hidden = false">Dueña, Recorrido 1440</button></header>
+      <div role="dialog" aria-label="Antes de tu primera consulta"><button
+        onclick="document.querySelector('header').removeAttribute('aria-hidden'); this.parentNode.remove()">Entendido</button></div>
+      <main hidden><button role="menuitem">Salir</button></main>`);
+    const profile = await profileMenuPastNotice(page, "Recorrido 1440");
+    await profile.press("Enter");
+    await page.getByRole("menuitem", { name: "Salir", exact: true }).waitFor();
+    assert.equal(await page.getByRole("dialog").count(), 0);
   } finally { await browser.close(); }
 });
 

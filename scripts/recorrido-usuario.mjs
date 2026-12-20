@@ -144,15 +144,16 @@ export async function waitForPlatformHome(page) {
 }
 
 /**
- * En la compu, el Inicio de una persona es el asistente: la primera vez, «Antes de tu primera consulta» es modal y deja fuera del
+ * En la compu, Inicio puede mostrar el asistente. La primera vez, «Antes de tu primera consulta» es modal y deja fuera del
  * árbol accesible el menú del perfil. Se espera el menú o el aviso, se acepta el aviso y se espera el menú (B12-04 a 1440, 19/12).
  */
-export async function profileMenuPastNotice(page, profile) {
+export async function profileMenuPastNotice(page, profile, onStage) {
   const menu = page.getByRole("button", { name: new RegExp(`, ${profile}$`) });
   const notice = assistantNotice(page);
   await menu.or(notice).first().waitFor();
-  await acceptOpenAssistantNotice(page);
+  await acceptOpenAssistantNotice(page, onStage);
   await menu.waitFor();
+  return menu;
 }
 
 export async function platformAssistantLimitation(response) {
@@ -200,6 +201,15 @@ const definitions = [
 // suma acá su clave, y lo que sus pasos necesiten antes, si es más que la Dueña y el operador.
 export const stageJourneys = Object.freeze([
   usersJourney,
+  // Solo la transición que comparte las dos pestañas del Asistente con E11-01. El resto de E11 sigue en 11-whatsapp.
+  Object.freeze({ claves: Object.freeze(["8b-11-accesos"]), title: "8b y 11 · Volver a Empresa tras consultar el Asistente",
+    definitions: [e11Definitions[0]], manual: e11ManualChecks,
+    run: async (ctx) => {
+      await runAssistantJourney({ page: ctx.page, platformPage: ctx.platformPage, width: ctx.width, env: ctx.env, base: ctx.base,
+        businessEmail: ctx.owner, operatorEmail: ctx.operator, organizationName: ctx.organization, signOut: ctx.signOut,
+        record: ctx.record, crossOnly: true });
+      await runE11Journey({ ...ctx, loginBusiness: () => ctx.login(ctx.owner, "business"), activationOnly: true });
+    } }),
   Object.freeze({ claves: Object.freeze(["11-whatsapp"]), title: "11 · Atención por WhatsApp",
     definitions: e11Definitions, manual: e11ManualChecks,
     run: (ctx) => runE11Journey({ ...ctx, loginBusiness: () => ctx.login(ctx.owner, "business") }) }),
@@ -237,6 +247,9 @@ export const stageJourneys = Object.freeze([
     definitions: casosAsistenteDefinitions, manual: casosAsistenteManualChecks, run: runCasosAsistenteJourney }),
   Object.freeze({ claves: Object.freeze(["24-varios-asistentes"]), title: "24 · Varios asistentes",
     definitions: variosAsistentesDefinitions, manual: variosAsistentesManualChecks, run: runVariosAsistentesJourney }),
+  Object.freeze({ claves: Object.freeze(["23-24-asistentes"]), title: "23 y 24 · Del asistente principal a los equipos",
+    definitions: [...casosAsistenteDefinitions, ...variosAsistentesDefinitions],
+    manual: [...casosAsistenteManualChecks, ...variosAsistentesManualChecks], run: runAssistantSequence }),
   // Los reportes del asistente (KAN-335) también: su número y su cliente, que escribe para que haya un chat que contar, y las
   // órdenes del asistente del preparador. Prende WhatsApp por su cuenta, así corre sola o detrás de la E17.
   Object.freeze({ claves: Object.freeze(["catalogo-y-reportes"]), title: "Catálogo de capacidades y reportes",
@@ -253,6 +266,11 @@ export const stageJourneys = Object.freeze([
 ]);
 export function stageJourneyOf(clave) {
   return stageJourneys.find((journey) => journey.claves.includes(clave)) ?? null;
+}
+
+async function runAssistantSequence(ctx) {
+  const e23Primary = await runCasosAsistenteJourney(ctx);
+  await runVariosAsistentesJourney({ ...ctx, e23Primary });
 }
 
 async function runWidth({ width, context, env, record, output, signal, journey = null, isolatedSession = false }) {
@@ -329,7 +347,8 @@ async function runWidth({ width, context, env, record, output, signal, journey =
       await signOutMobile(target);
     } else {
       lastAction = `abrir menú ${profile}`;
-      await target.getByRole("button", { name: new RegExp(`, ${profile}$`) }).press("Enter");
+      const menu = await profileMenuPastNotice(target, profile, (stage) => console.info("Salida de escritorio:", stage));
+      await menu.press("Enter");
       lastAction = "elegir Salir";
       await target.getByRole("menuitem", { name: /^Salir/ }).press("Enter");
     }
@@ -771,8 +790,7 @@ async function runWidth({ width, context, env, record, output, signal, journey =
   await runCargarWebJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator });
   await runReglasYAprobacionJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator });
   await runBibliotecaJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator });
-  await runCasosAsistenteJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator, signal });
-  await runVariosAsistentesJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator, signal });
+  await runAssistantSequence({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator, signal });
   await runReportesJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator });
   await runDocumentosJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator, signal });
   // Salida real de la sesión de Plataforma, sin tocar cookies a mano entre recorridos.

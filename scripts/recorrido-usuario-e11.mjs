@@ -84,7 +84,7 @@ export async function enterPersonalHome(page, width, { awaitApp, assistant = tru
 }
 
 /** Sigue a E8 y 8b en las mismas pestañas: arranca y termina con la persona afuera y Plataforma adentro. */
-export async function runE11Journey({ page, platformPage, width, env, base, record, signOut, awaitApp, loginBusiness, organization }) {
+export async function runE11Journey({ page, platformPage, width, env, base, record, signOut, awaitApp, loginBusiness, organization, activationOnly = false }) {
   const begin = requireE8Control(env);
   const customer = width === 1440 ? "+5491134567884" : "+5491134567885";
   const option = "Hacer un pedido";
@@ -94,10 +94,10 @@ export async function runE11Journey({ page, platformPage, width, env, base, reco
   const note = `Revisar stock antes de confirmar (${width}).`;
   const organizationApi = "/api/organization/whatsapp";
   let phase = "step"; let lastHttp = null;
-  const step = (id, action, target = page) => {
+  const step = (id, action, getPage = () => page) => {
     phase = "step"; lastHttp = null;
-    return record(`E11-${id}`, width, () => target, action,
-      (error) => `Ruta ${new URL(target.url()).pathname}; tipo ${safeActionErrorKind(error)}; fase ${phase}; HTTP ${JSON.stringify(lastHttp)}. Las pruebas privadas se omiten.`);
+    return record(`E11-${id}`, width, getPage, action,
+      (error) => `Ruta ${new URL(getPage().url()).pathname}; tipo ${safeActionErrorKind(error)}; fase ${phase}; HTTP ${JSON.stringify(lastHttp)}. Las pruebas privadas se omiten.`);
   };
   const url = (route) => new URL(route, base).href;
   const responseFor = (endpoint, method = "GET") => (reply) => new URL(reply.url()).pathname === endpoint && reply.request().method() === method;
@@ -158,7 +158,11 @@ export async function runE11Journey({ page, platformPage, width, env, base, reco
     await act(platformPage, () => dialog.getByRole("button", { name: "Prender", exact: true }).click(), `/api/platform/tenants/${tenantId}/features/whatsapp`, "PUT");
     await dialog.waitFor({ state: "hidden" });
     return "Plataforma prendió WhatsApp con motivo y la versión leída, por UI.";
-  }, platformPage);
+  }, () => phase === "modules" ? platformPage : page);
+  if (activationOnly) {
+    await leave(organization, "/org");
+    return;
+  }
   await step("02", async () => {
     org = await begin(`walkthrough-e11-org-${width}`, customer);
     numberId = (await org("orgNumber", { tenantId })).numberId;
