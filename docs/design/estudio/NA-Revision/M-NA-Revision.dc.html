@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avisos puntuales · Centro de avisos · Organización · Teléfono · Diseño aprobado</title>
+<script src="../../lienzo/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-page="avisos" data-language="{{lang}}" data-mode="{{mode}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","section":"Situación","options":["Todos","Borradores","Programados","Historial","Desde una ficha","Empresa delegada","Solo lectura","Sin coincidencias","Cargando","Sin registros","Error recuperable","Datos parciales","Sin conexión","Hay cambios","Límite alcanzado","Mantenimiento","Módulo inactivo","No disponible"],"default":"Todos"},"idioma":{"editor":"enum","section":"Texto de muestra","options":["Español","English"],"default":"Español"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+ renderVals(){return {mode:String(Math.max(0,["Todos","Borradores","Programados","Historial","Desde una ficha","Empresa delegada","Solo lectura","Sin coincidencias","Cargando","Sin registros","Error recuperable","Datos parciales","Sin conexión","Hay cambios","Límite alcanzado","Mantenimiento","Módulo inactivo","No disponible"].indexOf(this.props.estado))),lang:this.props.idioma==="English"?"en":"es"}}
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+{
+  "titulo": "NA · Reglas de guardia · Escritorio · Diseño aprobado",
+  "pasos": [
+    {
+      "tablero": "NA-Guardia.dc.html",
+      "titulo": "Reglas de guardia · Todas",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F5 · Todas",
+      "tweaks": {
+        "estado": "Todas",
+        "idioma": "Español"
+      },
+      "avanzar": "Elegí una señal y revisá la pausa.",
+      "resultado": "Reanudar aplica solo a hechos nuevos.",
+      "ruta": "NA-Guardia"
+    },
+    {
+      "tablero": "NA-Alerta.dc.html",
+      "titulo": "Editor de alertas · Condiciones",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F5 · Condiciones",
+      "tweaks": {
+        "estado": "Condiciones",
+        "idioma": "Español"
+      },
+      "avanzar": "Configurá guardia y reemplazo. Simulá una caída.",
+      "resultado": "La recuperación detiene la escalada y E10 conserva un episodio.",
+      "ruta": "NA-Alerta"
+    },
+    {
+      "tablero": "NA-Guardia.dc.html",
+      "titulo": "Reglas de guardia · Solo lectura",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F5 · Solo lectura",
+      "tweaks": {
+        "estado": "Solo lectura",
+        "idioma": "Español"
+      },
+      "avanzar": "Elegí una señal y revisá la pausa.",
+      "resultado": "Reanudar aplica solo a hechos nuevos.",
+      "ruta": "NA-Guardia"
+    },
+    {
+      "tablero": "NA-Guardia.dc.html",
+      "titulo": "Reglas de guardia · Guardia ausente",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F5 · Guardia ausente",
+      "tweaks": {
+        "estado": "Guardia ausente",
+        "idioma": "Español"
+      },
+      "avanzar": "Elegí una señal y revisá la pausa.",
+      "resultado": "Reanudar aplica solo a hechos nuevos.",
+      "ruta": "NA-Guardia"
+    },
+    {
+      "tablero": "NA-Guardia.dc.html",
+      "titulo": "Reglas de guardia · Señal retirada",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F5 · Señal retirada",
+      "tweaks": {
+        "estado": "Señal retirada",
+        "idioma": "Español"
+      },
+      "avanzar": "Elegí una señal y revisá la pausa.",
+      "resultado": "Reanudar aplica solo a hechos nuevos.",
+      "ruta": "NA-Guardia"
+    },
+    {
+      "tablero": "NA-Guardia.dc.html",
+      "titulo": "Reglas de guardia · Pausada",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F5 · Pausada",
+      "tweaks": {
+        "estado": "Pausada",
+        "idioma": "Español"
+      },
+      "avanzar": "Elegí una señal y revisá la pausa.",
+      "resultado": "Reanudar aplica solo a hechos nuevos.",
+      "ruta": "NA-Guardia"
+    },
+    {
+      "tablero": "NA-Guardia.dc.html",
+      "titulo": "Reglas de guardia · Sin Automations",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F5 · Sin Automations",
+      "tweaks": {
+        "estado": "Sin Automations",
+        "idioma": "Español"
+      },
+      "avanzar": "Elegí una señal y revisá la pausa.",
+      "resultado": "Reanudar aplica solo a hechos nuevos.",
+      "ruta": "NA-Guardia"
+    },
+    {
+      "tablero": "NA-Alerta.dc.html",
+      "titulo": "Editor de alertas · Guardia y canales",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F5 · Guardia y canales",
+      "tweaks": {
+        "estado": "Guardia y canales",
+        "idioma": "Español"
+      },
+      "avanzar": "Configurá guardia y reemplazo. Simulá una caída.",
+      "resultado": "La recuperación detiene la escalada y E10 conserva un episodio.",
+      "ruta": "NA-Alerta"
+    },
+    {
+      "tablero": "NA-Alerta.dc.html",
+      "titulo": "Editor de alertas · Pico breve",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F5 · Pico breve",
+      "tweaks": {
+        "estado": "Pico breve",
+        "idioma": "Español"
+      },
+      "avanzar": "Configurá guardia y reemplazo. Simulá una caída.",
+      "resultado": "La recuperación detiene la escalada y E10 conserva un episodio.",
+      "ruta": "NA-Alerta"
+    },
+    {
+      "tablero": "NA-Alerta.dc.html",
+      "titulo": "Editor de alertas · Persistencia",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F5 · Persistencia",
+      "tweaks": {
+        "estado": "Persistencia",
+        "idioma": "Español"
+      },
+      "avanzar": "Configurá guardia y reemplazo. Simulá una caída.",
+      "resultado": "La recuperación detiene la escalada y E10 conserva un episodio.",
+      "ruta": "NA-Alerta"
+    },
+    {
+      "tablero": "NA-Alerta.dc.html",
+      "titulo": "Editor de alertas · Sin muestras",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F5 · Sin muestras",
+      "tweaks": {
+        "estado": "Sin muestras",
+        "idioma": "Español"
+      },
+      "avanzar": "Configurá guardia y reemplazo. Simulá una caída.",
+      "resultado": "La recuperación detiene la escalada y E10 conserva un episodio.",
+      "ruta": "NA-Alerta"
+    },
+    {
+      "tablero": "NA-Alerta.dc.html",
+      "titulo": "Editor de alertas · Recuperación",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F5 · Recuperación",
+      "tweaks": {
+        "estado": "Recuperación",
+        "idioma": "Español"
+      },
+      "avanzar": "Configurá guardia y reemplazo. Simulá una caída.",
+      "resultado": "La recuperación detiene la escalada y E10 conserva un episodio.",
+      "ruta": "NA-Alerta"
+    },
+    {
+      "tablero": "NA-Alerta.dc.html",
+      "titulo": "Editor de alertas · Caída total",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F5 · Caída total",
+      "tweaks": {
+        "estado": "Caída total",
+        "idioma": "Español"
+      },
+      "avanzar": "Configurá guardia y reemplazo. Simulá una caída.",
+      "resultado": "La recuperación detiene la escalada y E10 conserva un episodio.",
+      "ruta": "NA-Alerta"
+    },
+    {
+      "tablero": "NA-Alerta.dc.html",
+      "titulo": "Editor de alertas · Revisión",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F5 · Revisión",
+      "tweaks": {
+        "estado": "Revisión",
+        "idioma": "Español"
+      },
+      "avanzar": "Configurá guardia y reemplazo. Simulá una caída.",
+      "resultado": "La recuperación detiene la escalada y E10 conserva un episodio.",
+      "ruta": "NA-Alerta"
+    },
+    {
+      "tablero": "NA-Alerta.dc.html",
+      "titulo": "Editor de alertas · Solo información",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F5 · Solo información",
+      "tweaks": {
+        "estado": "Solo información",
+        "idioma": "Español"
+      },
+      "avanzar": "Configurá guardia y reemplazo. Simulá una caída.",
+      "resultado": "La recuperación detiene la escalada y E10 conserva un episodio.",
+      "ruta": "NA-Alerta"
+    }
+  ]
+}
