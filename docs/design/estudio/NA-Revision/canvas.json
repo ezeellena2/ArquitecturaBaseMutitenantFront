@@ -1,0 +1,760 @@
+{
+  "v": 3,
+  "title": "Notificaciones y Alertas · Diseño aprobado",
+  "launch": {
+    "view": "canvas",
+    "page": "NA-0"
+  },
+  "pages": [
+    {
+      "name": "Avisos puntuales",
+      "id": "NA-0"
+    },
+    {
+      "name": "Reglas de guardia",
+      "id": "NA-1"
+    },
+    {
+      "name": "Incidencias · Organización",
+      "id": "NA-2"
+    },
+    {
+      "name": "Incidencias · Plataforma",
+      "id": "NA-3"
+    },
+    {
+      "name": "Campana y Formularios",
+      "id": "NA-4"
+    },
+    {
+      "name": "Reglas, impacto y aprobación",
+      "id": "NA-5"
+    },
+    {
+      "name": "Canales y evidencia",
+      "id": "NA-6"
+    },
+    {
+      "name": "Creación asistida",
+      "id": "NA-7"
+    },
+    {
+      "name": "Bajas y garantías",
+      "id": "NA-8"
+    },
+    {
+      "name": "Operación y comunicados",
+      "id": "NA-9"
+    },
+    {
+      "name": "Avisos personales",
+      "id": "NA-10"
+    }
+  ],
+  "boards": {
+    "NA-Revision.dc.html": {
+      "page": "NA-0",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 90,
+      "title": "Avisos puntuales · Centro de avisos · Organización · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-Revision.dc.html": {
+      "page": "NA-0",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 90,
+      "title": "Avisos puntuales · Centro de avisos · Organización · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-Crear.dc.html": {
+      "page": "NA-0",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 1120,
+      "title": "Crear aviso · Organización · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-Crear.dc.html": {
+      "page": "NA-0",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 1120,
+      "title": "Crear aviso · Organización · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-Seguimiento.dc.html": {
+      "page": "NA-0",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 2150,
+      "title": "Seguimiento del aviso · Organización · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-Seguimiento.dc.html": {
+      "page": "NA-0",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 2150,
+      "title": "Seguimiento del aviso · Organización · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-Guardia.dc.html": {
+      "page": "NA-1",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 90,
+      "title": "Reglas de guardia · Plataforma · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-Guardia.dc.html": {
+      "page": "NA-1",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 90,
+      "title": "Reglas de guardia · Plataforma · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-Alerta.dc.html": {
+      "page": "NA-1",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 1120,
+      "title": "Editor de alertas · Plataforma · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-Alerta.dc.html": {
+      "page": "NA-1",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 1120,
+      "title": "Editor de alertas · Plataforma · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-Incidencias.dc.html": {
+      "page": "NA-2",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 90,
+      "title": "Centro de incidencias · Organización · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-Incidencias.dc.html": {
+      "page": "NA-2",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 90,
+      "title": "Centro de incidencias · Organización · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-Detalle.dc.html": {
+      "page": "NA-2",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 1120,
+      "title": "Detalle de incidencia · Organización · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-Detalle.dc.html": {
+      "page": "NA-2",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 1120,
+      "title": "Detalle de incidencia · Organización · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-Operacion.dc.html": {
+      "page": "NA-3",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 90,
+      "title": "Centro de incidencias · Plataforma · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-Operacion.dc.html": {
+      "page": "NA-3",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 90,
+      "title": "Centro de incidencias · Plataforma · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-Operativa.dc.html": {
+      "page": "NA-3",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 1120,
+      "title": "Detalle de incidencia · Plataforma · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-Operativa.dc.html": {
+      "page": "NA-3",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 1120,
+      "title": "Detalle de incidencia · Plataforma · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-Campana.dc.html": {
+      "page": "NA-4",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 90,
+      "title": "Notificaciones · Organización · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-Campana.dc.html": {
+      "page": "NA-4",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 90,
+      "title": "Notificaciones · Organización · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-Forms.dc.html": {
+      "page": "NA-4",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 1120,
+      "title": "Solicitud S-082 · Organización · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-Forms.dc.html": {
+      "page": "NA-4",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 1120,
+      "title": "Solicitud S-082 · Organización · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-Condiciones.dc.html": {
+      "page": "NA-5",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 90,
+      "title": "Regla de organización · Organización · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-Condiciones.dc.html": {
+      "page": "NA-5",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 90,
+      "title": "Regla de organización · Organización · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-Impacto.dc.html": {
+      "page": "NA-5",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 1120,
+      "title": "Impacto de publicación · Organización · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-Impacto.dc.html": {
+      "page": "NA-5",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 1120,
+      "title": "Impacto de publicación · Organización · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-Aprobacion.dc.html": {
+      "page": "NA-5",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 2150,
+      "title": "Revisión del aviso · Organización · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-Aprobacion.dc.html": {
+      "page": "NA-5",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 2150,
+      "title": "Revisión del aviso · Organización · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-WhatsApp.dc.html": {
+      "page": "NA-6",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 90,
+      "title": "WhatsApp de la organización · Organización · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-WhatsApp.dc.html": {
+      "page": "NA-6",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 90,
+      "title": "WhatsApp de la organización · Organización · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-Entrega.dc.html": {
+      "page": "NA-6",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 1120,
+      "title": "Evidencia de entrega · Organización · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-Entrega.dc.html": {
+      "page": "NA-6",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 1120,
+      "title": "Evidencia de entrega · Organización · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-Asistente.dc.html": {
+      "page": "NA-7",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 90,
+      "title": "Asistente · Organización · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-Asistente.dc.html": {
+      "page": "NA-7",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 90,
+      "title": "Asistente · Organización · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-Baja.dc.html": {
+      "page": "NA-8",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 90,
+      "title": "Baja de cuentas · Plataforma · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-Baja.dc.html": {
+      "page": "NA-8",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 90,
+      "title": "Baja de cuentas · Plataforma · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-Protegida.dc.html": {
+      "page": "NA-8",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 1120,
+      "title": "Plantilla de seguridad · Plataforma · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-Protegida.dc.html": {
+      "page": "NA-8",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 1120,
+      "title": "Plantilla de seguridad · Plataforma · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-Cuenta.dc.html": {
+      "page": "NA-8",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 2150,
+      "title": "Mi cuenta · Personal · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-Cuenta.dc.html": {
+      "page": "NA-8",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 2150,
+      "title": "Mi cuenta · Personal · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-Comunicado.dc.html": {
+      "page": "NA-9",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 90,
+      "title": "Comunicado institucional · Plataforma · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-Comunicado.dc.html": {
+      "page": "NA-9",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 90,
+      "title": "Comunicado institucional · Plataforma · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-CampanaP.dc.html": {
+      "page": "NA-9",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 1120,
+      "title": "Avisos de Plataforma · Plataforma · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-CampanaP.dc.html": {
+      "page": "NA-9",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 1120,
+      "title": "Avisos de Plataforma · Plataforma · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-AprobacionP.dc.html": {
+      "page": "NA-9",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 2150,
+      "title": "Aprobación de guardia · Plataforma · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-AprobacionP.dc.html": {
+      "page": "NA-9",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 2150,
+      "title": "Aprobación de guardia · Plataforma · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-ImpactoP.dc.html": {
+      "page": "NA-9",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 3180,
+      "title": "Impacto de publicación · Plataforma · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-ImpactoP.dc.html": {
+      "page": "NA-9",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 3180,
+      "title": "Impacto de publicación · Plataforma · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    },
+    "NA-Sesion.dc.html": {
+      "page": "NA-10",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 90,
+      "title": "Avisos en sesión · Personal · Diseño aprobado",
+      "is_interactive": true
+    },
+    "M-NA-Sesion.dc.html": {
+      "page": "NA-10",
+      "w": 390,
+      "h": 844,
+      "x": 1610,
+      "y": 90,
+      "title": "Avisos en sesión · Personal · Teléfono · Diseño aprobado",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "NA-Revision.dc.html",
+    "M-NA-Revision.dc.html",
+    "NA-Crear.dc.html",
+    "M-NA-Crear.dc.html",
+    "NA-Seguimiento.dc.html",
+    "M-NA-Seguimiento.dc.html",
+    "NA-Guardia.dc.html",
+    "M-NA-Guardia.dc.html",
+    "NA-Alerta.dc.html",
+    "M-NA-Alerta.dc.html",
+    "NA-Incidencias.dc.html",
+    "M-NA-Incidencias.dc.html",
+    "NA-Detalle.dc.html",
+    "M-NA-Detalle.dc.html",
+    "NA-Operacion.dc.html",
+    "M-NA-Operacion.dc.html",
+    "NA-Operativa.dc.html",
+    "M-NA-Operativa.dc.html",
+    "NA-Campana.dc.html",
+    "M-NA-Campana.dc.html",
+    "NA-Forms.dc.html",
+    "M-NA-Forms.dc.html",
+    "NA-Condiciones.dc.html",
+    "M-NA-Condiciones.dc.html",
+    "NA-Impacto.dc.html",
+    "M-NA-Impacto.dc.html",
+    "NA-Aprobacion.dc.html",
+    "M-NA-Aprobacion.dc.html",
+    "NA-WhatsApp.dc.html",
+    "M-NA-WhatsApp.dc.html",
+    "NA-Entrega.dc.html",
+    "M-NA-Entrega.dc.html",
+    "NA-Asistente.dc.html",
+    "M-NA-Asistente.dc.html",
+    "NA-Baja.dc.html",
+    "M-NA-Baja.dc.html",
+    "NA-Protegida.dc.html",
+    "M-NA-Protegida.dc.html",
+    "NA-Cuenta.dc.html",
+    "M-NA-Cuenta.dc.html",
+    "NA-Comunicado.dc.html",
+    "M-NA-Comunicado.dc.html",
+    "NA-CampanaP.dc.html",
+    "M-NA-CampanaP.dc.html",
+    "NA-AprobacionP.dc.html",
+    "M-NA-AprobacionP.dc.html",
+    "NA-ImpactoP.dc.html",
+    "M-NA-ImpactoP.dc.html",
+    "NA-Sesion.dc.html",
+    "M-NA-Sesion.dc.html"
+  ],
+  "notes": {
+    "nota-0": {
+      "page": "NA-0",
+      "x": 2080,
+      "y": 90,
+      "w": 330,
+      "h": 320,
+      "text": "N4 F9 · N8 F7 · Centro de avisos · Organización\nAvisos puntuales · Diseño aprobado.\nPatrón LC3-V3B-Reglas y V1E. Filtrá por estado y origen. Abrí el nombre o el menú. El regreso conserva filtro y posición."
+    },
+    "nota-1": {
+      "page": "NA-0",
+      "x": 2080,
+      "y": 1120,
+      "w": 330,
+      "h": 320,
+      "text": "N4 F9 · N8 F7 · Organización\nCrear aviso · Diseño aprobado.\nPatrón V3C-Plantilla y V1E. Elegí alcance, contenido y programación. Revisá y guardá. Guardar deja el borrador sin envío. Cambiar de empresa invalida la selección."
+    },
+    "nota-2": {
+      "page": "NA-0",
+      "x": 2080,
+      "y": 2150,
+      "w": 330,
+      "h": 320,
+      "text": "N4 F9 · Organización\nSeguimiento del aviso · Diseño aprobado.\nPatrón LC3-V3B-Entregas y V1E. Abrí un comprobante y cancelá el saldo disponible. La aceptación y la incertidumbre se conservan."
+    },
+    "nota-3": {
+      "page": "NA-1",
+      "x": 2080,
+      "y": 90,
+      "w": 330,
+      "h": 320,
+      "text": "N12 F5 · Plataforma\nReglas de guardia · Diseño aprobado.\nPatrón V3E-Operacion y V1E. Elegí una señal y revisá la pausa. Reanudar aplica solo a hechos nuevos."
+    },
+    "nota-4": {
+      "page": "NA-1",
+      "x": 2080,
+      "y": 1120,
+      "w": 330,
+      "h": 320,
+      "text": "N12 F5 · Plataforma\nEditor de alertas · Diseño aprobado.\nPatrón V3D-Secuencia y V1E. Configurá guardia y reemplazo. Simulá una caída. La recuperación detiene la escalada y E10 conserva un episodio."
+    },
+    "nota-5": {
+      "page": "NA-2",
+      "x": 2080,
+      "y": 90,
+      "w": 330,
+      "h": 320,
+      "text": "N12 F6 · Organización\nCentro de incidencias · Diseño aprobado.\nPatrón V3E-Resultados y V1E. Filtrá por responsable y empresa. Solo se ven casos de la empresa permitida."
+    },
+    "nota-6": {
+      "page": "NA-2",
+      "x": 2080,
+      "y": 1120,
+      "w": 330,
+      "h": 320,
+      "text": "N12 F6 · Organización\nDetalle de incidencia · Diseño aprobado.\nPatrón V3E-Detalle y V1E. Acusá y tomá por separado. Revisá el recurso. Solo el origen confirma el cierre."
+    },
+    "nota-7": {
+      "page": "NA-3",
+      "x": 2080,
+      "y": 90,
+      "w": 330,
+      "h": 320,
+      "text": "N12 F6 · Plataforma\nCentro de incidencias · Diseño aprobado.\nPatrón V3E-Operacion y V1E. Filtrá por prioridad y acuse. La vista no contiene datos de clientes."
+    },
+    "nota-8": {
+      "page": "NA-3",
+      "x": 2080,
+      "y": 1120,
+      "w": 330,
+      "h": 320,
+      "text": "N12 F6 · Plataforma\nDetalle de incidencia · Diseño aprobado.\nPatrón V3E-Detalle y V1E. Reasigná y cerrá con evidencia. Se conserva la cronología del episodio."
+    },
+    "nota-9": {
+      "page": "NA-4",
+      "x": 2080,
+      "y": 90,
+      "w": 330,
+      "h": 320,
+      "text": "01–03 · D65–66 · Organización\nNotificaciones · Diseño aprobado.\nPatrón LC3-V2G-Campana y V1E. Revisá los motivos y tu copia. Leer y acusar son acciones separadas."
+    },
+    "nota-10": {
+      "page": "NA-4",
+      "x": 2080,
+      "y": 1120,
+      "w": 330,
+      "h": 320,
+      "text": "G086 · 56–57 · Organización\nSolicitud S-082 · Diseño aprobado.\nPatrón LC3-V4D-Campana y V1E. Escribí una observación y descartá la banda. El texto permanece y la decisión queda en Formularios."
+    },
+    "nota-11": {
+      "page": "NA-5",
+      "x": 2080,
+      "y": 90,
+      "w": 330,
+      "h": 320,
+      "text": "06–09 · 39–44 · 50 · Organización\nRegla de organización · Diseño aprobado.\nPatrón V3D-Secuencia y V1E. Compará titular, autor y cobertura. Sin señal suficiente el resultado es desconocido."
+    },
+    "nota-12": {
+      "page": "NA-5",
+      "x": 2080,
+      "y": 1120,
+      "w": 330,
+      "h": 320,
+      "text": "08–09 · 20–21 · 42 · Organización\nImpacto de publicación · Diseño aprobado.\nPatrón V3B-Simulacion y V1E. Compará 48 y 24 horas. Cambiá el corte. El caso A conserva 18 horas. B migra a 14 solo si se incluye."
+    },
+    "nota-13": {
+      "page": "NA-5",
+      "x": 2080,
+      "y": 2150,
+      "w": 330,
+      "h": 320,
+      "text": "15–22 · 20 · Organización\nRevisión del aviso · Diseño aprobado.\nPatrón V3C-Aprobaciones y V1E. Revisá costo y versión. No se envía nada al aprobar."
+    },
+    "nota-14": {
+      "page": "NA-6",
+      "x": 2080,
+      "y": 90,
+      "w": 330,
+      "h": 320,
+      "text": "36–38 · Organización\nWhatsApp de la organización · Diseño aprobado.\nPatrón V3D-WhatsApp y V1E. Revisá titular y plantilla. La falta de autorización bloquea el canal."
+    },
+    "nota-15": {
+      "page": "NA-6",
+      "x": 2080,
+      "y": 1120,
+      "w": 330,
+      "h": 320,
+      "text": "11–13 · 58–61 · Organización\nEvidencia de entrega · Diseño aprobado.\nPatrón V3B-Diagnostico y V1E. Compará hora, evidencia y omisiones. Ante incertidumbre no hay segundo intento."
+    },
+    "nota-16": {
+      "page": "NA-7",
+      "x": 2080,
+      "y": 90,
+      "w": 330,
+      "h": 320,
+      "text": "45 · AV-09C · Organización\nAsistente · Diseño aprobado.\nPatrón V3D-Asistente y V1E. Ajustá, simulá y confirmá el borrador. El comprobante inactivo permite volver a consultar."
+    },
+    "nota-17": {
+      "page": "NA-8",
+      "x": 2080,
+      "y": 90,
+      "w": 330,
+      "h": 320,
+      "text": "E10 · D21 · Plataforma\nBaja de cuentas · Diseño aprobado.\nPatrón V2D-Retencion y V1E. Elegí método y simulá la baja. El simulador no usa cuentas ni datos reales."
+    },
+    "nota-18": {
+      "page": "NA-8",
+      "x": 2080,
+      "y": 1120,
+      "w": 330,
+      "h": 320,
+      "text": "19 · E10 · Plataforma\nPlantilla de seguridad · Diseño aprobado.\nPatrón V3C-Plantilla y V1E. Alterná español e inglés. El texto está protegido y no permite reenviar."
+    },
+    "nota-19": {
+      "page": "NA-8",
+      "x": 2080,
+      "y": 2150,
+      "w": 330,
+      "h": 320,
+      "text": "E10 · baja aceptada · Personal\nMi cuenta · Diseño aprobado.\nPatrón V2D-Retencion y V1E. Revisá la fecha de baja. El plazo aceptado se mantiene."
+    },
+    "nota-20": {
+      "page": "NA-9",
+      "x": 2080,
+      "y": 90,
+      "w": 330,
+      "h": 320,
+      "text": "23–25 · 27 · Plataforma\nComunicado institucional · Diseño aprobado.\nPatrón V3C-Comunicados y V1E. Prepará un comunicado desde el incidente. Requiere una aprobación distinta."
+    },
+    "nota-21": {
+      "page": "NA-9",
+      "x": 2080,
+      "y": 1120,
+      "w": 330,
+      "h": 320,
+      "text": "D67–68 · 59 · Plataforma\nAvisos de Plataforma · Diseño aprobado.\nPatrón LC3-V2G-CampanaPlataforma y V1E. Abrí el aviso y su evidencia. El acuse de operador no reemplaza el institucional."
+    },
+    "nota-22": {
+      "page": "NA-9",
+      "x": 2080,
+      "y": 2150,
+      "w": 330,
+      "h": 320,
+      "text": "21 · N12 · Plataforma\nAprobación de guardia · Diseño aprobado.\nPatrón LC3-V3C-Operadores y V1E. Contrastá la revisión. Aprobar no despacha ni activa la regla."
+    },
+    "nota-23": {
+      "page": "NA-9",
+      "x": 2080,
+      "y": 3180,
+      "w": 330,
+      "h": 320,
+      "text": "21 · N12 F5 · Plataforma\nImpacto de publicación · Diseño aprobado.\nPatrón V3B-Revision y V1E. Compará el impacto autorizado. Reanudar no migra pendientes."
+    },
+    "nota-24": {
+      "page": "NA-10",
+      "x": 2080,
+      "y": 90,
+      "w": 330,
+      "h": 320,
+      "text": "56–57 · Personal\nAvisos en sesión · Diseño aprobado.\nPatrón V3E-Aviso y V1E. Descartá la banda y revisá el estado. Descartar no implica lectura ni acuse."
+    }
+  }
+}

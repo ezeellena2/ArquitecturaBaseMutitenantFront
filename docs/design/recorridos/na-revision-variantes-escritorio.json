@@ -1,0 +1,1136 @@
+{
+  "titulo": "NA · Cambios sobre la base · Escritorio · Diseño aprobado",
+  "pasos": [
+    {
+      "tablero": "NA-Campana.dc.html",
+      "titulo": "Notificaciones · Tres causas",
+      "actor": "Organización",
+      "texto": "Organización · 01–03 · D65–66 · Tres causas",
+      "tweaks": {
+        "estado": "Tres causas",
+        "idioma": "Español"
+      },
+      "avanzar": "Revisá los motivos y tu copia.",
+      "resultado": "Leer y acusar son acciones separadas.",
+      "ruta": "NA-Campana"
+    },
+    {
+      "tablero": "NA-Campana.dc.html",
+      "titulo": "Notificaciones · Mi copia",
+      "actor": "Organización",
+      "texto": "Organización · 01–03 · D65–66 · Mi copia",
+      "tweaks": {
+        "estado": "Mi copia",
+        "idioma": "Español"
+      },
+      "avanzar": "Revisá los motivos y tu copia.",
+      "resultado": "Leer y acusar son acciones separadas.",
+      "ruta": "NA-Campana"
+    },
+    {
+      "tablero": "NA-Campana.dc.html",
+      "titulo": "Notificaciones · Sin acceso",
+      "actor": "Organización",
+      "texto": "Organización · 01–03 · D65–66 · Sin acceso",
+      "tweaks": {
+        "estado": "Sin acceso",
+        "idioma": "Español"
+      },
+      "avanzar": "Revisá los motivos y tu copia.",
+      "resultado": "Leer y acusar son acciones separadas.",
+      "ruta": "NA-Campana"
+    },
+    {
+      "tablero": "NA-Campana.dc.html",
+      "titulo": "Notificaciones · Una regla retirada",
+      "actor": "Organización",
+      "texto": "Organización · 01–03 · D65–66 · Una regla retirada",
+      "tweaks": {
+        "estado": "Una regla retirada",
+        "idioma": "Español"
+      },
+      "avanzar": "Revisá los motivos y tu copia.",
+      "resultado": "Leer y acusar son acciones separadas.",
+      "ruta": "NA-Campana"
+    },
+    {
+      "tablero": "NA-Campana.dc.html",
+      "titulo": "Notificaciones · Banda en sesión",
+      "actor": "Organización",
+      "texto": "Organización · 01–03 · D65–66 · Banda en sesión",
+      "tweaks": {
+        "estado": "Banda en sesión",
+        "idioma": "Español"
+      },
+      "avanzar": "Revisá los motivos y tu copia.",
+      "resultado": "Leer y acusar son acciones separadas.",
+      "ruta": "NA-Campana"
+    },
+    {
+      "tablero": "NA-Campana.dc.html",
+      "titulo": "Notificaciones · Descartada",
+      "actor": "Organización",
+      "texto": "Organización · 01–03 · D65–66 · Descartada",
+      "tweaks": {
+        "estado": "Descartada",
+        "idioma": "Español"
+      },
+      "avanzar": "Revisá los motivos y tu copia.",
+      "resultado": "Leer y acusar son acciones separadas.",
+      "ruta": "NA-Campana"
+    },
+    {
+      "tablero": "NA-Campana.dc.html",
+      "titulo": "Notificaciones · Personal",
+      "actor": "Organización",
+      "texto": "Organización · 01–03 · D65–66 · Personal",
+      "tweaks": {
+        "estado": "Personal",
+        "idioma": "Español"
+      },
+      "avanzar": "Revisá los motivos y tu copia.",
+      "resultado": "Leer y acusar son acciones separadas.",
+      "ruta": "NA-Campana"
+    },
+    {
+      "tablero": "NA-Forms.dc.html",
+      "titulo": "Solicitud S-082 · Desde Formularios",
+      "actor": "Organización",
+      "texto": "Organización · G086 · 56–57 · Desde Formularios",
+      "tweaks": {
+        "estado": "Desde Formularios",
+        "idioma": "Español"
+      },
+      "avanzar": "Escribí una observación y descartá la banda.",
+      "resultado": "El texto permanece y la decisión queda en Formularios.",
+      "ruta": "NA-Forms"
+    },
+    {
+      "tablero": "NA-Forms.dc.html",
+      "titulo": "Solicitud S-082 · Banda en sesión",
+      "actor": "Organización",
+      "texto": "Organización · G086 · 56–57 · Banda en sesión",
+      "tweaks": {
+        "estado": "Banda en sesión",
+        "idioma": "Español"
+      },
+      "avanzar": "Escribí una observación y descartá la banda.",
+      "resultado": "El texto permanece y la decisión queda en Formularios.",
+      "ruta": "NA-Forms"
+    },
+    {
+      "tablero": "NA-Forms.dc.html",
+      "titulo": "Solicitud S-082 · Descartada",
+      "actor": "Organización",
+      "texto": "Organización · G086 · 56–57 · Descartada",
+      "tweaks": {
+        "estado": "Descartada",
+        "idioma": "Español"
+      },
+      "avanzar": "Escribí una observación y descartá la banda.",
+      "resultado": "El texto permanece y la decisión queda en Formularios.",
+      "ruta": "NA-Forms"
+    },
+    {
+      "tablero": "NA-Forms.dc.html",
+      "titulo": "Solicitud S-082 · Cambios sin guardar",
+      "actor": "Organización",
+      "texto": "Organización · G086 · 56–57 · Cambios sin guardar",
+      "tweaks": {
+        "estado": "Cambios sin guardar",
+        "idioma": "Español"
+      },
+      "avanzar": "Escribí una observación y descartá la banda.",
+      "resultado": "El texto permanece y la decisión queda en Formularios.",
+      "ruta": "NA-Forms"
+    },
+    {
+      "tablero": "NA-Condiciones.dc.html",
+      "titulo": "Regla de organización · Institucional",
+      "actor": "Organización",
+      "texto": "Organización · 06–09 · 39–44 · 50 · Institucional",
+      "tweaks": {
+        "estado": "Institucional",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará titular, autor y cobertura.",
+      "resultado": "Sin señal suficiente el resultado es desconocido.",
+      "ruta": "NA-Condiciones"
+    },
+    {
+      "tablero": "NA-Condiciones.dc.html",
+      "titulo": "Regla de organización · Autor retirado",
+      "actor": "Organización",
+      "texto": "Organización · 06–09 · 39–44 · 50 · Autor retirado",
+      "tweaks": {
+        "estado": "Autor retirado",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará titular, autor y cobertura.",
+      "resultado": "Sin señal suficiente el resultado es desconocido.",
+      "ruta": "NA-Condiciones"
+    },
+    {
+      "tablero": "NA-Condiciones.dc.html",
+      "titulo": "Regla de organización · Sin mandato",
+      "actor": "Organización",
+      "texto": "Organización · 06–09 · 39–44 · 50 · Sin mandato",
+      "tweaks": {
+        "estado": "Sin mandato",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará titular, autor y cobertura.",
+      "resultado": "Sin señal suficiente el resultado es desconocido.",
+      "ruta": "NA-Condiciones"
+    },
+    {
+      "tablero": "NA-Condiciones.dc.html",
+      "titulo": "Regla de organización · Cobertura incompleta",
+      "actor": "Organización",
+      "texto": "Organización · 06–09 · 39–44 · 50 · Cobertura incompleta",
+      "tweaks": {
+        "estado": "Cobertura incompleta",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará titular, autor y cobertura.",
+      "resultado": "Sin señal suficiente el resultado es desconocido.",
+      "ruta": "NA-Condiciones"
+    },
+    {
+      "tablero": "NA-Condiciones.dc.html",
+      "titulo": "Regla de organización · Hora repetida",
+      "actor": "Organización",
+      "texto": "Organización · 06–09 · 39–44 · 50 · Hora repetida",
+      "tweaks": {
+        "estado": "Hora repetida",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará titular, autor y cobertura.",
+      "resultado": "Sin señal suficiente el resultado es desconocido.",
+      "ruta": "NA-Condiciones"
+    },
+    {
+      "tablero": "NA-Condiciones.dc.html",
+      "titulo": "Regla de organización · Recuperación",
+      "actor": "Organización",
+      "texto": "Organización · 06–09 · 39–44 · 50 · Recuperación",
+      "tweaks": {
+        "estado": "Recuperación",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará titular, autor y cobertura.",
+      "resultado": "Sin señal suficiente el resultado es desconocido.",
+      "ruta": "NA-Condiciones"
+    },
+    {
+      "tablero": "NA-Condiciones.dc.html",
+      "titulo": "Regla de organización · Silencio por canal",
+      "actor": "Organización",
+      "texto": "Organización · 06–09 · 39–44 · 50 · Silencio por canal",
+      "tweaks": {
+        "estado": "Silencio por canal",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará titular, autor y cobertura.",
+      "resultado": "Sin señal suficiente el resultado es desconocido.",
+      "ruta": "NA-Condiciones"
+    },
+    {
+      "tablero": "NA-Condiciones.dc.html",
+      "titulo": "Regla de organización · Regla personal",
+      "actor": "Organización",
+      "texto": "Organización · 06–09 · 39–44 · 50 · Regla personal",
+      "tweaks": {
+        "estado": "Regla personal",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará titular, autor y cobertura.",
+      "resultado": "Sin señal suficiente el resultado es desconocido.",
+      "ruta": "NA-Condiciones"
+    },
+    {
+      "tablero": "NA-Condiciones.dc.html",
+      "titulo": "Regla de organización · Sin incidencias",
+      "actor": "Organización",
+      "texto": "Organización · 06–09 · 39–44 · 50 · Sin incidencias",
+      "tweaks": {
+        "estado": "Sin incidencias",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará titular, autor y cobertura.",
+      "resultado": "Sin señal suficiente el resultado es desconocido.",
+      "ruta": "NA-Condiciones"
+    },
+    {
+      "tablero": "NA-Impacto.dc.html",
+      "titulo": "Impacto de publicación · Solo nuevos",
+      "actor": "Organización",
+      "texto": "Organización · 08–09 · 20–21 · 42 · Solo nuevos",
+      "tweaks": {
+        "estado": "Solo nuevos",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará 48 y 24 horas. Cambiá el corte.",
+      "resultado": "El caso A conserva 18 horas. B migra a 14 solo si se incluye.",
+      "ruta": "NA-Impacto"
+    },
+    {
+      "tablero": "NA-Impacto.dc.html",
+      "titulo": "Impacto de publicación · Incluir pendientes compatibles",
+      "actor": "Organización",
+      "texto": "Organización · 08–09 · 20–21 · 42 · Incluir pendientes compatibles",
+      "tweaks": {
+        "estado": "Incluir pendientes compatibles",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará 48 y 24 horas. Cambiá el corte.",
+      "resultado": "El caso A conserva 18 horas. B migra a 14 solo si se incluye.",
+      "ruta": "NA-Impacto"
+    },
+    {
+      "tablero": "NA-Impacto.dc.html",
+      "titulo": "Impacto de publicación · Cambió el corte",
+      "actor": "Organización",
+      "texto": "Organización · 08–09 · 20–21 · 42 · Cambió el corte",
+      "tweaks": {
+        "estado": "Cambió el corte",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará 48 y 24 horas. Cambiá el corte.",
+      "resultado": "El caso A conserva 18 horas. B migra a 14 solo si se incluye.",
+      "ruta": "NA-Impacto"
+    },
+    {
+      "tablero": "NA-Impacto.dc.html",
+      "titulo": "Impacto de publicación · Conservan el horario anterior",
+      "actor": "Organización",
+      "texto": "Organización · 08–09 · 20–21 · 42 · Conservan el horario anterior",
+      "tweaks": {
+        "estado": "Conservan el horario anterior",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará 48 y 24 horas. Cambiá el corte.",
+      "resultado": "El caso A conserva 18 horas. B migra a 14 solo si se incluye.",
+      "ruta": "NA-Impacto"
+    },
+    {
+      "tablero": "NA-Impacto.dc.html",
+      "titulo": "Impacto de publicación · Resuelto en origen",
+      "actor": "Organización",
+      "texto": "Organización · 08–09 · 20–21 · 42 · Resuelto en origen",
+      "tweaks": {
+        "estado": "Resuelto en origen",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará 48 y 24 horas. Cambiá el corte.",
+      "resultado": "El caso A conserva 18 horas. B migra a 14 solo si se incluye.",
+      "ruta": "NA-Impacto"
+    },
+    {
+      "tablero": "NA-Impacto.dc.html",
+      "titulo": "Impacto de publicación · Aceptado o incierto",
+      "actor": "Organización",
+      "texto": "Organización · 08–09 · 20–21 · 42 · Aceptado o incierto",
+      "tweaks": {
+        "estado": "Aceptado o incierto",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará 48 y 24 horas. Cambiá el corte.",
+      "resultado": "El caso A conserva 18 horas. B migra a 14 solo si se incluye.",
+      "ruta": "NA-Impacto"
+    },
+    {
+      "tablero": "NA-Impacto.dc.html",
+      "titulo": "Impacto de publicación · Publicado",
+      "actor": "Organización",
+      "texto": "Organización · 08–09 · 20–21 · 42 · Publicado",
+      "tweaks": {
+        "estado": "Publicado",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará 48 y 24 horas. Cambiá el corte.",
+      "resultado": "El caso A conserva 18 horas. B migra a 14 solo si se incluye.",
+      "ruta": "NA-Impacto"
+    },
+    {
+      "tablero": "NA-Aprobacion.dc.html",
+      "titulo": "Revisión del aviso · Aprobación humana",
+      "actor": "Organización",
+      "texto": "Organización · 15–22 · 20 · Aprobación humana",
+      "tweaks": {
+        "estado": "Aprobación humana",
+        "idioma": "Español"
+      },
+      "avanzar": "Revisá costo y versión.",
+      "resultado": "No se envía nada al aprobar.",
+      "ruta": "NA-Aprobacion"
+    },
+    {
+      "tablero": "NA-Aprobacion.dc.html",
+      "titulo": "Revisión del aviso · Otro revisor",
+      "actor": "Organización",
+      "texto": "Organización · 15–22 · 20 · Otro revisor",
+      "tweaks": {
+        "estado": "Otro revisor",
+        "idioma": "Español"
+      },
+      "avanzar": "Revisá costo y versión.",
+      "resultado": "No se envía nada al aprobar.",
+      "ruta": "NA-Aprobacion"
+    },
+    {
+      "tablero": "NA-Aprobacion.dc.html",
+      "titulo": "Revisión del aviso · Nueva audiencia",
+      "actor": "Organización",
+      "texto": "Organización · 15–22 · 20 · Nueva audiencia",
+      "tweaks": {
+        "estado": "Nueva audiencia",
+        "idioma": "Español"
+      },
+      "avanzar": "Revisá costo y versión.",
+      "resultado": "No se envía nada al aprobar.",
+      "ruta": "NA-Aprobacion"
+    },
+    {
+      "tablero": "NA-Aprobacion.dc.html",
+      "titulo": "Revisión del aviso · Sin permiso",
+      "actor": "Organización",
+      "texto": "Organización · 15–22 · 20 · Sin permiso",
+      "tweaks": {
+        "estado": "Sin permiso",
+        "idioma": "Español"
+      },
+      "avanzar": "Revisá costo y versión.",
+      "resultado": "No se envía nada al aprobar.",
+      "ruta": "NA-Aprobacion"
+    },
+    {
+      "tablero": "NA-Aprobacion.dc.html",
+      "titulo": "Revisión del aviso · Revisión vencida",
+      "actor": "Organización",
+      "texto": "Organización · 15–22 · 20 · Revisión vencida",
+      "tweaks": {
+        "estado": "Revisión vencida",
+        "idioma": "Español"
+      },
+      "avanzar": "Revisá costo y versión.",
+      "resultado": "No se envía nada al aprobar.",
+      "ruta": "NA-Aprobacion"
+    },
+    {
+      "tablero": "NA-Aprobacion.dc.html",
+      "titulo": "Revisión del aviso · Riesgo bajo",
+      "actor": "Organización",
+      "texto": "Organización · 15–22 · 20 · Riesgo bajo",
+      "tweaks": {
+        "estado": "Riesgo bajo",
+        "idioma": "Español"
+      },
+      "avanzar": "Revisá costo y versión.",
+      "resultado": "No se envía nada al aprobar.",
+      "ruta": "NA-Aprobacion"
+    },
+    {
+      "tablero": "NA-WhatsApp.dc.html",
+      "titulo": "WhatsApp de la organización · Número propio",
+      "actor": "Organización",
+      "texto": "Organización · 36–38 · Número propio",
+      "tweaks": {
+        "estado": "Número propio",
+        "idioma": "Español"
+      },
+      "avanzar": "Revisá titular y plantilla.",
+      "resultado": "La falta de autorización bloquea el canal.",
+      "ruta": "NA-WhatsApp"
+    },
+    {
+      "tablero": "NA-WhatsApp.dc.html",
+      "titulo": "WhatsApp de la organización · Plantilla retirada",
+      "actor": "Organización",
+      "texto": "Organización · 36–38 · Plantilla retirada",
+      "tweaks": {
+        "estado": "Plantilla retirada",
+        "idioma": "Español"
+      },
+      "avanzar": "Revisá titular y plantilla.",
+      "resultado": "La falta de autorización bloquea el canal.",
+      "ruta": "NA-WhatsApp"
+    },
+    {
+      "tablero": "NA-WhatsApp.dc.html",
+      "titulo": "WhatsApp de la organización · Sin autorización",
+      "actor": "Organización",
+      "texto": "Organización · 36–38 · Sin autorización",
+      "tweaks": {
+        "estado": "Sin autorización",
+        "idioma": "Español"
+      },
+      "avanzar": "Revisá titular y plantilla.",
+      "resultado": "La falta de autorización bloquea el canal.",
+      "ruta": "NA-WhatsApp"
+    },
+    {
+      "tablero": "NA-WhatsApp.dc.html",
+      "titulo": "WhatsApp de la organización · Sin número",
+      "actor": "Organización",
+      "texto": "Organización · 36–38 · Sin número",
+      "tweaks": {
+        "estado": "Sin número",
+        "idioma": "Español"
+      },
+      "avanzar": "Revisá titular y plantilla.",
+      "resultado": "La falta de autorización bloquea el canal.",
+      "ruta": "NA-WhatsApp"
+    },
+    {
+      "tablero": "NA-Entrega.dc.html",
+      "titulo": "Evidencia de entrega · Hora original",
+      "actor": "Organización",
+      "texto": "Organización · 11–13 · 58–61 · Hora original",
+      "tweaks": {
+        "estado": "Hora original",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará hora, evidencia y omisiones.",
+      "resultado": "Ante incertidumbre no hay segundo intento.",
+      "ruta": "NA-Entrega"
+    },
+    {
+      "tablero": "NA-Entrega.dc.html",
+      "titulo": "Evidencia de entrega · Fecha sustituida",
+      "actor": "Organización",
+      "texto": "Organización · 11–13 · 58–61 · Fecha sustituida",
+      "tweaks": {
+        "estado": "Fecha sustituida",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará hora, evidencia y omisiones.",
+      "resultado": "Ante incertidumbre no hay segundo intento.",
+      "ruta": "NA-Entrega"
+    },
+    {
+      "tablero": "NA-Entrega.dc.html",
+      "titulo": "Evidencia de entrega · Resultado incierto",
+      "actor": "Organización",
+      "texto": "Organización · 11–13 · 58–61 · Resultado incierto",
+      "tweaks": {
+        "estado": "Resultado incierto",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará hora, evidencia y omisiones.",
+      "resultado": "Ante incertidumbre no hay segundo intento.",
+      "ruta": "NA-Entrega"
+    },
+    {
+      "tablero": "NA-Entrega.dc.html",
+      "titulo": "Evidencia de entrega · Omisión",
+      "actor": "Organización",
+      "texto": "Organización · 11–13 · 58–61 · Omisión",
+      "tweaks": {
+        "estado": "Omisión",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará hora, evidencia y omisiones.",
+      "resultado": "Ante incertidumbre no hay segundo intento.",
+      "ruta": "NA-Entrega"
+    },
+    {
+      "tablero": "NA-Entrega.dc.html",
+      "titulo": "Evidencia de entrega · Cobertura incompleta",
+      "actor": "Organización",
+      "texto": "Organización · 11–13 · 58–61 · Cobertura incompleta",
+      "tweaks": {
+        "estado": "Cobertura incompleta",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará hora, evidencia y omisiones.",
+      "resultado": "Ante incertidumbre no hay segundo intento.",
+      "ruta": "NA-Entrega"
+    },
+    {
+      "tablero": "NA-Entrega.dc.html",
+      "titulo": "Evidencia de entrega · Acuse acreditado",
+      "actor": "Organización",
+      "texto": "Organización · 11–13 · 58–61 · Acuse acreditado",
+      "tweaks": {
+        "estado": "Acuse acreditado",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará hora, evidencia y omisiones.",
+      "resultado": "Ante incertidumbre no hay segundo intento.",
+      "ruta": "NA-Entrega"
+    },
+    {
+      "tablero": "NA-Asistente.dc.html",
+      "titulo": "Asistente · Aplicación",
+      "actor": "Organización",
+      "texto": "Organización · 45 · AV-09C · Aplicación",
+      "tweaks": {
+        "estado": "Aplicación",
+        "idioma": "Español"
+      },
+      "avanzar": "Ajustá, simulá y confirmá el borrador.",
+      "resultado": "El comprobante inactivo permite volver a consultar.",
+      "ruta": "NA-Asistente"
+    },
+    {
+      "tablero": "NA-Asistente.dc.html",
+      "titulo": "Asistente · Voz",
+      "actor": "Organización",
+      "texto": "Organización · 45 · AV-09C · Voz",
+      "tweaks": {
+        "estado": "Voz",
+        "idioma": "Español"
+      },
+      "avanzar": "Ajustá, simulá y confirmá el borrador.",
+      "resultado": "El comprobante inactivo permite volver a consultar.",
+      "ruta": "NA-Asistente"
+    },
+    {
+      "tablero": "NA-Asistente.dc.html",
+      "titulo": "Asistente · WhatsApp interno",
+      "actor": "Organización",
+      "texto": "Organización · 45 · AV-09C · WhatsApp interno",
+      "tweaks": {
+        "estado": "WhatsApp interno",
+        "idioma": "Español"
+      },
+      "avanzar": "Ajustá, simulá y confirmá el borrador.",
+      "resultado": "El comprobante inactivo permite volver a consultar.",
+      "ruta": "NA-Asistente"
+    },
+    {
+      "tablero": "NA-Asistente.dc.html",
+      "titulo": "Asistente · MCP · Codex",
+      "actor": "Organización",
+      "texto": "Organización · 45 · AV-09C · MCP · Codex",
+      "tweaks": {
+        "estado": "MCP · Codex",
+        "idioma": "Español"
+      },
+      "avanzar": "Ajustá, simulá y confirmá el borrador.",
+      "resultado": "El comprobante inactivo permite volver a consultar.",
+      "ruta": "NA-Asistente"
+    },
+    {
+      "tablero": "NA-Asistente.dc.html",
+      "titulo": "Asistente · MCP · Claude",
+      "actor": "Organización",
+      "texto": "Organización · 45 · AV-09C · MCP · Claude",
+      "tweaks": {
+        "estado": "MCP · Claude",
+        "idioma": "Español"
+      },
+      "avanzar": "Ajustá, simulá y confirmá el borrador.",
+      "resultado": "El comprobante inactivo permite volver a consultar.",
+      "ruta": "NA-Asistente"
+    },
+    {
+      "tablero": "NA-Asistente.dc.html",
+      "titulo": "Asistente · Ambigüedad",
+      "actor": "Organización",
+      "texto": "Organización · 45 · AV-09C · Ambigüedad",
+      "tweaks": {
+        "estado": "Ambigüedad",
+        "idioma": "Español"
+      },
+      "avanzar": "Ajustá, simulá y confirmá el borrador.",
+      "resultado": "El comprobante inactivo permite volver a consultar.",
+      "ruta": "NA-Asistente"
+    },
+    {
+      "tablero": "NA-Asistente.dc.html",
+      "titulo": "Asistente · Canal sin certificar",
+      "actor": "Organización",
+      "texto": "Organización · 45 · AV-09C · Canal sin certificar",
+      "tweaks": {
+        "estado": "Canal sin certificar",
+        "idioma": "Español"
+      },
+      "avanzar": "Ajustá, simulá y confirmá el borrador.",
+      "resultado": "El comprobante inactivo permite volver a consultar.",
+      "ruta": "NA-Asistente"
+    },
+    {
+      "tablero": "NA-Asistente.dc.html",
+      "titulo": "Asistente · Prueba reforzada",
+      "actor": "Organización",
+      "texto": "Organización · 45 · AV-09C · Prueba reforzada",
+      "tweaks": {
+        "estado": "Prueba reforzada",
+        "idioma": "Español"
+      },
+      "avanzar": "Ajustá, simulá y confirmá el borrador.",
+      "resultado": "El comprobante inactivo permite volver a consultar.",
+      "ruta": "NA-Asistente"
+    },
+    {
+      "tablero": "NA-Asistente.dc.html",
+      "titulo": "Asistente · Permiso revocado",
+      "actor": "Organización",
+      "texto": "Organización · 45 · AV-09C · Permiso revocado",
+      "tweaks": {
+        "estado": "Permiso revocado",
+        "idioma": "Español"
+      },
+      "avanzar": "Ajustá, simulá y confirmá el borrador.",
+      "resultado": "El comprobante inactivo permite volver a consultar.",
+      "ruta": "NA-Asistente"
+    },
+    {
+      "tablero": "NA-Asistente.dc.html",
+      "titulo": "Asistente · Repetición",
+      "actor": "Organización",
+      "texto": "Organización · 45 · AV-09C · Repetición",
+      "tweaks": {
+        "estado": "Repetición",
+        "idioma": "Español"
+      },
+      "avanzar": "Ajustá, simulá y confirmá el borrador.",
+      "resultado": "El comprobante inactivo permite volver a consultar.",
+      "ruta": "NA-Asistente"
+    },
+    {
+      "tablero": "NA-Asistente.dc.html",
+      "titulo": "Asistente · Mandato técnico",
+      "actor": "Organización",
+      "texto": "Organización · 45 · AV-09C · Mandato técnico",
+      "tweaks": {
+        "estado": "Mandato técnico",
+        "idioma": "Español"
+      },
+      "avanzar": "Ajustá, simulá y confirmá el borrador.",
+      "resultado": "El comprobante inactivo permite volver a consultar.",
+      "ruta": "NA-Asistente"
+    },
+    {
+      "tablero": "NA-Baja.dc.html",
+      "titulo": "Baja de cuentas · Política de bajas",
+      "actor": "Plataforma",
+      "texto": "Plataforma · E10 · D21 · Política de bajas",
+      "tweaks": {
+        "estado": "Política de bajas",
+        "idioma": "Español"
+      },
+      "avanzar": "Elegí método y simulá la baja.",
+      "resultado": "El simulador no usa cuentas ni datos reales.",
+      "ruta": "NA-Baja"
+    },
+    {
+      "tablero": "NA-Baja.dc.html",
+      "titulo": "Baja de cuentas · Simulador ficticio",
+      "actor": "Plataforma",
+      "texto": "Plataforma · E10 · D21 · Simulador ficticio",
+      "tweaks": {
+        "estado": "Simulador ficticio",
+        "idioma": "Español"
+      },
+      "avanzar": "Elegí método y simulá la baja.",
+      "resultado": "El simulador no usa cuentas ni datos reales.",
+      "ruta": "NA-Baja"
+    },
+    {
+      "tablero": "NA-Baja.dc.html",
+      "titulo": "Baja de cuentas · Cuenta de Plataforma",
+      "actor": "Plataforma",
+      "texto": "Plataforma · E10 · D21 · Cuenta de Plataforma",
+      "tweaks": {
+        "estado": "Cuenta de Plataforma",
+        "idioma": "Español"
+      },
+      "avanzar": "Elegí método y simulá la baja.",
+      "resultado": "El simulador no usa cuentas ni datos reales.",
+      "ruta": "NA-Baja"
+    },
+    {
+      "tablero": "NA-Baja.dc.html",
+      "titulo": "Baja de cuentas · Sesiones revocadas",
+      "actor": "Plataforma",
+      "texto": "Plataforma · E10 · D21 · Sesiones revocadas",
+      "tweaks": {
+        "estado": "Sesiones revocadas",
+        "idioma": "Español"
+      },
+      "avanzar": "Elegí método y simulá la baja.",
+      "resultado": "El simulador no usa cuentas ni datos reales.",
+      "ruta": "NA-Baja"
+    },
+    {
+      "tablero": "NA-Baja.dc.html",
+      "titulo": "Baja de cuentas · Error de eliminación",
+      "actor": "Plataforma",
+      "texto": "Plataforma · E10 · D21 · Error de eliminación",
+      "tweaks": {
+        "estado": "Error de eliminación",
+        "idioma": "Español"
+      },
+      "avanzar": "Elegí método y simulá la baja.",
+      "resultado": "El simulador no usa cuentas ni datos reales.",
+      "ruta": "NA-Baja"
+    },
+    {
+      "tablero": "NA-Protegida.dc.html",
+      "titulo": "Plantilla de seguridad · Español",
+      "actor": "Plataforma",
+      "texto": "Plataforma · 19 · E10 · Español",
+      "tweaks": {
+        "estado": "Español",
+        "idioma": "Español"
+      },
+      "avanzar": "Alterná español e inglés.",
+      "resultado": "El texto está protegido y no permite reenviar.",
+      "ruta": "NA-Protegida"
+    },
+    {
+      "tablero": "NA-Protegida.dc.html",
+      "titulo": "Plantilla de seguridad · English",
+      "actor": "Plataforma",
+      "texto": "Plataforma · 19 · E10 · English",
+      "tweaks": {
+        "estado": "English",
+        "idioma": "Español"
+      },
+      "avanzar": "Alterná español e inglés.",
+      "resultado": "El texto está protegido y no permite reenviar.",
+      "ruta": "NA-Protegida"
+    },
+    {
+      "tablero": "NA-Protegida.dc.html",
+      "titulo": "Plantilla de seguridad · Omisiones",
+      "actor": "Plataforma",
+      "texto": "Plataforma · 19 · E10 · Omisiones",
+      "tweaks": {
+        "estado": "Omisiones",
+        "idioma": "Español"
+      },
+      "avanzar": "Alterná español e inglés.",
+      "resultado": "El texto está protegido y no permite reenviar.",
+      "ruta": "NA-Protegida"
+    },
+    {
+      "tablero": "NA-Protegida.dc.html",
+      "titulo": "Plantilla de seguridad · Aviso de cancelación",
+      "actor": "Plataforma",
+      "texto": "Plataforma · 19 · E10 · Aviso de cancelación",
+      "tweaks": {
+        "estado": "Aviso de cancelación",
+        "idioma": "Español"
+      },
+      "avanzar": "Alterná español e inglés.",
+      "resultado": "El texto está protegido y no permite reenviar.",
+      "ruta": "NA-Protegida"
+    },
+    {
+      "tablero": "NA-Cuenta.dc.html",
+      "titulo": "Mi cuenta · Fecha confirmada",
+      "actor": "Personal",
+      "texto": "Personal · E10 · baja aceptada · Fecha confirmada",
+      "tweaks": {
+        "estado": "Fecha confirmada",
+        "idioma": "Español"
+      },
+      "avanzar": "Revisá la fecha de baja.",
+      "resultado": "El plazo aceptado se mantiene.",
+      "ruta": "NA-Cuenta"
+    },
+    {
+      "tablero": "NA-Cuenta.dc.html",
+      "titulo": "Mi cuenta · Cuenta suspendida",
+      "actor": "Personal",
+      "texto": "Personal · E10 · baja aceptada · Cuenta suspendida",
+      "tweaks": {
+        "estado": "Cuenta suspendida",
+        "idioma": "Español"
+      },
+      "avanzar": "Revisá la fecha de baja.",
+      "resultado": "El plazo aceptado se mantiene.",
+      "ruta": "NA-Cuenta"
+    },
+    {
+      "tablero": "NA-Comunicado.dc.html",
+      "titulo": "Comunicado institucional · Borrador de incidente",
+      "actor": "Plataforma",
+      "texto": "Plataforma · 23–25 · 27 · Borrador de incidente",
+      "tweaks": {
+        "estado": "Borrador de incidente",
+        "idioma": "Español"
+      },
+      "avanzar": "Prepará un comunicado desde el incidente.",
+      "resultado": "Requiere una aprobación distinta.",
+      "ruta": "NA-Comunicado"
+    },
+    {
+      "tablero": "NA-Comunicado.dc.html",
+      "titulo": "Comunicado institucional · Aprobación independiente",
+      "actor": "Plataforma",
+      "texto": "Plataforma · 23–25 · 27 · Aprobación independiente",
+      "tweaks": {
+        "estado": "Aprobación independiente",
+        "idioma": "Español"
+      },
+      "avanzar": "Prepará un comunicado desde el incidente.",
+      "resultado": "Requiere una aprobación distinta.",
+      "ruta": "NA-Comunicado"
+    },
+    {
+      "tablero": "NA-Comunicado.dc.html",
+      "titulo": "Comunicado institucional · Acuse institucional",
+      "actor": "Plataforma",
+      "texto": "Plataforma · 23–25 · 27 · Acuse institucional",
+      "tweaks": {
+        "estado": "Acuse institucional",
+        "idioma": "Español"
+      },
+      "avanzar": "Prepará un comunicado desde el incidente.",
+      "resultado": "Requiere una aprobación distinta.",
+      "ruta": "NA-Comunicado"
+    },
+    {
+      "tablero": "NA-CampanaP.dc.html",
+      "titulo": "Avisos de Plataforma · Guardia vigente",
+      "actor": "Plataforma",
+      "texto": "Plataforma · D67–68 · 59 · Guardia vigente",
+      "tweaks": {
+        "estado": "Guardia vigente",
+        "idioma": "Español"
+      },
+      "avanzar": "Abrí el aviso y su evidencia.",
+      "resultado": "El acuse de operador no reemplaza el institucional.",
+      "ruta": "NA-CampanaP"
+    },
+    {
+      "tablero": "NA-CampanaP.dc.html",
+      "titulo": "Avisos de Plataforma · Sin guardia",
+      "actor": "Plataforma",
+      "texto": "Plataforma · D67–68 · 59 · Sin guardia",
+      "tweaks": {
+        "estado": "Sin guardia",
+        "idioma": "Español"
+      },
+      "avanzar": "Abrí el aviso y su evidencia.",
+      "resultado": "El acuse de operador no reemplaza el institucional.",
+      "ruta": "NA-CampanaP"
+    },
+    {
+      "tablero": "NA-CampanaP.dc.html",
+      "titulo": "Avisos de Plataforma · Recuperación",
+      "actor": "Plataforma",
+      "texto": "Plataforma · D67–68 · 59 · Recuperación",
+      "tweaks": {
+        "estado": "Recuperación",
+        "idioma": "Español"
+      },
+      "avanzar": "Abrí el aviso y su evidencia.",
+      "resultado": "El acuse de operador no reemplaza el institucional.",
+      "ruta": "NA-CampanaP"
+    },
+    {
+      "tablero": "NA-CampanaP.dc.html",
+      "titulo": "Avisos de Plataforma · Resultado incierto",
+      "actor": "Plataforma",
+      "texto": "Plataforma · D67–68 · 59 · Resultado incierto",
+      "tweaks": {
+        "estado": "Resultado incierto",
+        "idioma": "Español"
+      },
+      "avanzar": "Abrí el aviso y su evidencia.",
+      "resultado": "El acuse de operador no reemplaza el institucional.",
+      "ruta": "NA-CampanaP"
+    },
+    {
+      "tablero": "NA-AprobacionP.dc.html",
+      "titulo": "Aprobación de guardia · Revisión pendiente",
+      "actor": "Plataforma",
+      "texto": "Plataforma · 21 · N12 · Revisión pendiente",
+      "tweaks": {
+        "estado": "Revisión pendiente",
+        "idioma": "Español"
+      },
+      "avanzar": "Contrastá la revisión.",
+      "resultado": "Aprobar no despacha ni activa la regla.",
+      "ruta": "NA-AprobacionP"
+    },
+    {
+      "tablero": "NA-AprobacionP.dc.html",
+      "titulo": "Aprobación de guardia · Solo lectura",
+      "actor": "Plataforma",
+      "texto": "Plataforma · 21 · N12 · Solo lectura",
+      "tweaks": {
+        "estado": "Solo lectura",
+        "idioma": "Español"
+      },
+      "avanzar": "Contrastá la revisión.",
+      "resultado": "Aprobar no despacha ni activa la regla.",
+      "ruta": "NA-AprobacionP"
+    },
+    {
+      "tablero": "NA-AprobacionP.dc.html",
+      "titulo": "Aprobación de guardia · Revisión vencida",
+      "actor": "Plataforma",
+      "texto": "Plataforma · 21 · N12 · Revisión vencida",
+      "tweaks": {
+        "estado": "Revisión vencida",
+        "idioma": "Español"
+      },
+      "avanzar": "Contrastá la revisión.",
+      "resultado": "Aprobar no despacha ni activa la regla.",
+      "ruta": "NA-AprobacionP"
+    },
+    {
+      "tablero": "NA-AprobacionP.dc.html",
+      "titulo": "Aprobación de guardia · Publicado",
+      "actor": "Plataforma",
+      "texto": "Plataforma · 21 · N12 · Publicado",
+      "tweaks": {
+        "estado": "Publicado",
+        "idioma": "Español"
+      },
+      "avanzar": "Contrastá la revisión.",
+      "resultado": "Aprobar no despacha ni activa la regla.",
+      "ruta": "NA-AprobacionP"
+    },
+    {
+      "tablero": "NA-ImpactoP.dc.html",
+      "titulo": "Impacto de publicación · Solo nuevos",
+      "actor": "Plataforma",
+      "texto": "Plataforma · 21 · N12 F5 · Solo nuevos",
+      "tweaks": {
+        "estado": "Solo nuevos",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará el impacto autorizado.",
+      "resultado": "Reanudar no migra pendientes.",
+      "ruta": "NA-ImpactoP"
+    },
+    {
+      "tablero": "NA-ImpactoP.dc.html",
+      "titulo": "Impacto de publicación · Incluir pendientes compatibles",
+      "actor": "Plataforma",
+      "texto": "Plataforma · 21 · N12 F5 · Incluir pendientes compatibles",
+      "tweaks": {
+        "estado": "Incluir pendientes compatibles",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará el impacto autorizado.",
+      "resultado": "Reanudar no migra pendientes.",
+      "ruta": "NA-ImpactoP"
+    },
+    {
+      "tablero": "NA-ImpactoP.dc.html",
+      "titulo": "Impacto de publicación · Cambió el corte",
+      "actor": "Plataforma",
+      "texto": "Plataforma · 21 · N12 F5 · Cambió el corte",
+      "tweaks": {
+        "estado": "Cambió el corte",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará el impacto autorizado.",
+      "resultado": "Reanudar no migra pendientes.",
+      "ruta": "NA-ImpactoP"
+    },
+    {
+      "tablero": "NA-ImpactoP.dc.html",
+      "titulo": "Impacto de publicación · Conservan el horario anterior",
+      "actor": "Plataforma",
+      "texto": "Plataforma · 21 · N12 F5 · Conservan el horario anterior",
+      "tweaks": {
+        "estado": "Conservan el horario anterior",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará el impacto autorizado.",
+      "resultado": "Reanudar no migra pendientes.",
+      "ruta": "NA-ImpactoP"
+    },
+    {
+      "tablero": "NA-ImpactoP.dc.html",
+      "titulo": "Impacto de publicación · Resuelto en origen",
+      "actor": "Plataforma",
+      "texto": "Plataforma · 21 · N12 F5 · Resuelto en origen",
+      "tweaks": {
+        "estado": "Resuelto en origen",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará el impacto autorizado.",
+      "resultado": "Reanudar no migra pendientes.",
+      "ruta": "NA-ImpactoP"
+    },
+    {
+      "tablero": "NA-ImpactoP.dc.html",
+      "titulo": "Impacto de publicación · Aceptado o incierto",
+      "actor": "Plataforma",
+      "texto": "Plataforma · 21 · N12 F5 · Aceptado o incierto",
+      "tweaks": {
+        "estado": "Aceptado o incierto",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará el impacto autorizado.",
+      "resultado": "Reanudar no migra pendientes.",
+      "ruta": "NA-ImpactoP"
+    },
+    {
+      "tablero": "NA-ImpactoP.dc.html",
+      "titulo": "Impacto de publicación · Publicado",
+      "actor": "Plataforma",
+      "texto": "Plataforma · 21 · N12 F5 · Publicado",
+      "tweaks": {
+        "estado": "Publicado",
+        "idioma": "Español"
+      },
+      "avanzar": "Compará el impacto autorizado.",
+      "resultado": "Reanudar no migra pendientes.",
+      "ruta": "NA-ImpactoP"
+    },
+    {
+      "tablero": "NA-Sesion.dc.html",
+      "titulo": "Avisos en sesión · Banda en sesión",
+      "actor": "Personal",
+      "texto": "Personal · 56–57 · Banda en sesión",
+      "tweaks": {
+        "estado": "Banda en sesión",
+        "idioma": "Español"
+      },
+      "avanzar": "Descartá la banda y revisá el estado.",
+      "resultado": "Descartar no implica lectura ni acuse.",
+      "ruta": "NA-Sesion"
+    },
+    {
+      "tablero": "NA-Sesion.dc.html",
+      "titulo": "Avisos en sesión · Descartada",
+      "actor": "Personal",
+      "texto": "Personal · 56–57 · Descartada",
+      "tweaks": {
+        "estado": "Descartada",
+        "idioma": "Español"
+      },
+      "avanzar": "Descartá la banda y revisá el estado.",
+      "resultado": "Descartar no implica lectura ni acuse.",
+      "ruta": "NA-Sesion"
+    },
+    {
+      "tablero": "NA-Sesion.dc.html",
+      "titulo": "Avisos en sesión · Mi copia",
+      "actor": "Personal",
+      "texto": "Personal · 56–57 · Mi copia",
+      "tweaks": {
+        "estado": "Mi copia",
+        "idioma": "Español"
+      },
+      "avanzar": "Descartá la banda y revisá el estado.",
+      "resultado": "Descartar no implica lectura ni acuse.",
+      "ruta": "NA-Sesion"
+    },
+    {
+      "tablero": "NA-Sesion.dc.html",
+      "titulo": "Avisos en sesión · Silencio por canal",
+      "actor": "Personal",
+      "texto": "Personal · 56–57 · Silencio por canal",
+      "tweaks": {
+        "estado": "Silencio por canal",
+        "idioma": "Español"
+      },
+      "avanzar": "Descartá la banda y revisá el estado.",
+      "resultado": "Descartar no implica lectura ni acuse.",
+      "ruta": "NA-Sesion"
+    }
+  ]
+}

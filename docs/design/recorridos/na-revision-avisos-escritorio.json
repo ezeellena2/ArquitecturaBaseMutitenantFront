@@ -1,0 +1,278 @@
+{
+  "titulo": "NA · Avisos puntuales · Escritorio · Diseño aprobado",
+  "pasos": [
+    {
+      "tablero": "NA-Revision.dc.html",
+      "titulo": "Avisos puntuales · Todos",
+      "actor": "Centro de avisos · Organización",
+      "texto": "Centro de avisos · Organización · N4 F9 · N8 F7 · Todos",
+      "tweaks": {
+        "estado": "Todos",
+        "idioma": "Español"
+      },
+      "avanzar": "Filtrá por estado y origen. Abrí el nombre o el menú.",
+      "resultado": "El regreso conserva filtro y posición.",
+      "ruta": "NA-Revision"
+    },
+    {
+      "tablero": "NA-Crear.dc.html",
+      "titulo": "Crear aviso · Destinatarios",
+      "actor": "Organización",
+      "texto": "Organización · N4 F9 · N8 F7 · Destinatarios",
+      "tweaks": {
+        "estado": "Destinatarios",
+        "idioma": "Español"
+      },
+      "avanzar": "Elegí alcance, contenido y programación. Revisá y guardá.",
+      "resultado": "Guardar deja el borrador sin envío. Cambiar de empresa invalida la selección.",
+      "ruta": "NA-Crear"
+    },
+    {
+      "tablero": "NA-Seguimiento.dc.html",
+      "titulo": "Seguimiento del aviso · En curso",
+      "actor": "Organización",
+      "texto": "Organización · N4 F9 · En curso",
+      "tweaks": {
+        "estado": "En curso",
+        "idioma": "Español"
+      },
+      "avanzar": "Abrí un comprobante y cancelá el saldo disponible.",
+      "resultado": "La aceptación y la incertidumbre se conservan.",
+      "ruta": "NA-Seguimiento"
+    },
+    {
+      "tablero": "NA-Revision.dc.html",
+      "titulo": "Avisos puntuales · Borradores",
+      "actor": "Centro de avisos · Organización",
+      "texto": "Centro de avisos · Organización · N4 F9 · N8 F7 · Borradores",
+      "tweaks": {
+        "estado": "Borradores",
+        "idioma": "Español"
+      },
+      "avanzar": "Filtrá por estado y origen. Abrí el nombre o el menú.",
+      "resultado": "El regreso conserva filtro y posición.",
+      "ruta": "NA-Revision"
+    },
+    {
+      "tablero": "NA-Revision.dc.html",
+      "titulo": "Avisos puntuales · Programados",
+      "actor": "Centro de avisos · Organización",
+      "texto": "Centro de avisos · Organización · N4 F9 · N8 F7 · Programados",
+      "tweaks": {
+        "estado": "Programados",
+        "idioma": "Español"
+      },
+      "avanzar": "Filtrá por estado y origen. Abrí el nombre o el menú.",
+      "resultado": "El regreso conserva filtro y posición.",
+      "ruta": "NA-Revision"
+    },
+    {
+      "tablero": "NA-Revision.dc.html",
+      "titulo": "Avisos puntuales · Historial",
+      "actor": "Centro de avisos · Organización",
+      "texto": "Centro de avisos · Organización · N4 F9 · N8 F7 · Historial",
+      "tweaks": {
+        "estado": "Historial",
+        "idioma": "Español"
+      },
+      "avanzar": "Filtrá por estado y origen. Abrí el nombre o el menú.",
+      "resultado": "El regreso conserva filtro y posición.",
+      "ruta": "NA-Revision"
+    },
+    {
+      "tablero": "NA-Revision.dc.html",
+      "titulo": "Avisos puntuales · Desde una ficha",
+      "actor": "Centro de avisos · Organización",
+      "texto": "Centro de avisos · Organización · N4 F9 · N8 F7 · Desde una ficha",
+      "tweaks": {
+        "estado": "Desde una ficha",
+        "idioma": "Español"
+      },
+      "avanzar": "Filtrá por estado y origen. Abrí el nombre o el menú.",
+      "resultado": "El regreso conserva filtro y posición.",
+      "ruta": "NA-Revision"
+    },
+    {
+      "tablero": "NA-Revision.dc.html",
+      "titulo": "Avisos puntuales · Empresa delegada",
+      "actor": "Centro de avisos · Organización",
+      "texto": "Centro de avisos · Organización · N4 F9 · N8 F7 · Empresa delegada",
+      "tweaks": {
+        "estado": "Empresa delegada",
+        "idioma": "Español"
+      },
+      "avanzar": "Filtrá por estado y origen. Abrí el nombre o el menú.",
+      "resultado": "El regreso conserva filtro y posición.",
+      "ruta": "NA-Revision"
+    },
+    {
+      "tablero": "NA-Revision.dc.html",
+      "titulo": "Avisos puntuales · Solo lectura",
+      "actor": "Centro de avisos · Organización",
+      "texto": "Centro de avisos · Organización · N4 F9 · N8 F7 · Solo lectura",
+      "tweaks": {
+        "estado": "Solo lectura",
+        "idioma": "Español"
+      },
+      "avanzar": "Filtrá por estado y origen. Abrí el nombre o el menú.",
+      "resultado": "El regreso conserva filtro y posición.",
+      "ruta": "NA-Revision"
+    },
+    {
+      "tablero": "NA-Revision.dc.html",
+      "titulo": "Avisos puntuales · Sin coincidencias",
+      "actor": "Centro de avisos · Organización",
+      "texto": "Centro de avisos · Organización · N4 F9 · N8 F7 · Sin coincidencias",
+      "tweaks": {
+        "estado": "Sin coincidencias",
+        "idioma": "Español"
+      },
+      "avanzar": "Filtrá por estado y origen. Abrí el nombre o el menú.",
+      "resultado": "El regreso conserva filtro y posición.",
+      "ruta": "NA-Revision"
+    },
+    {
+      "tablero": "NA-Crear.dc.html",
+      "titulo": "Crear aviso · Contenido y canales",
+      "actor": "Organización",
+      "texto": "Organización · N4 F9 · N8 F7 · Contenido y canales",
+      "tweaks": {
+        "estado": "Contenido y canales",
+        "idioma": "Español"
+      },
+      "avanzar": "Elegí alcance, contenido y programación. Revisá y guardá.",
+      "resultado": "Guardar deja el borrador sin envío. Cambiar de empresa invalida la selección.",
+      "ruta": "NA-Crear"
+    },
+    {
+      "tablero": "NA-Crear.dc.html",
+      "titulo": "Crear aviso · Programación",
+      "actor": "Organización",
+      "texto": "Organización · N4 F9 · N8 F7 · Programación",
+      "tweaks": {
+        "estado": "Programación",
+        "idioma": "Español"
+      },
+      "avanzar": "Elegí alcance, contenido y programación. Revisá y guardá.",
+      "resultado": "Guardar deja el borrador sin envío. Cambiar de empresa invalida la selección.",
+      "ruta": "NA-Crear"
+    },
+    {
+      "tablero": "NA-Crear.dc.html",
+      "titulo": "Crear aviso · Revisión",
+      "actor": "Organización",
+      "texto": "Organización · N4 F9 · N8 F7 · Revisión",
+      "tweaks": {
+        "estado": "Revisión",
+        "idioma": "Español"
+      },
+      "avanzar": "Elegí alcance, contenido y programación. Revisá y guardá.",
+      "resultado": "Guardar deja el borrador sin envío. Cambiar de empresa invalida la selección.",
+      "ruta": "NA-Crear"
+    },
+    {
+      "tablero": "NA-Crear.dc.html",
+      "titulo": "Crear aviso · Cambió la empresa",
+      "actor": "Organización",
+      "texto": "Organización · N4 F9 · N8 F7 · Cambió la empresa",
+      "tweaks": {
+        "estado": "Cambió la empresa",
+        "idioma": "Español"
+      },
+      "avanzar": "Elegí alcance, contenido y programación. Revisá y guardá.",
+      "resultado": "Guardar deja el borrador sin envío. Cambiar de empresa invalida la selección.",
+      "ruta": "NA-Crear"
+    },
+    {
+      "tablero": "NA-Crear.dc.html",
+      "titulo": "Crear aviso · Límite excedido",
+      "actor": "Organización",
+      "texto": "Organización · N4 F9 · N8 F7 · Límite excedido",
+      "tweaks": {
+        "estado": "Límite excedido",
+        "idioma": "Español"
+      },
+      "avanzar": "Elegí alcance, contenido y programación. Revisá y guardá.",
+      "resultado": "Guardar deja el borrador sin envío. Cambiar de empresa invalida la selección.",
+      "ruta": "NA-Crear"
+    },
+    {
+      "tablero": "NA-Crear.dc.html",
+      "titulo": "Crear aviso · Aprobado",
+      "actor": "Organización",
+      "texto": "Organización · N4 F9 · N8 F7 · Aprobado",
+      "tweaks": {
+        "estado": "Aprobado",
+        "idioma": "Español"
+      },
+      "avanzar": "Elegí alcance, contenido y programación. Revisá y guardá.",
+      "resultado": "Guardar deja el borrador sin envío. Cambiar de empresa invalida la selección.",
+      "ruta": "NA-Crear"
+    },
+    {
+      "tablero": "NA-Crear.dc.html",
+      "titulo": "Crear aviso · Guardado",
+      "actor": "Organización",
+      "texto": "Organización · N4 F9 · N8 F7 · Guardado",
+      "tweaks": {
+        "estado": "Guardado",
+        "idioma": "Español"
+      },
+      "avanzar": "Elegí alcance, contenido y programación. Revisá y guardá.",
+      "resultado": "Guardar deja el borrador sin envío. Cambiar de empresa invalida la selección.",
+      "ruta": "NA-Crear"
+    },
+    {
+      "tablero": "NA-Crear.dc.html",
+      "titulo": "Crear aviso · Desde Asistente",
+      "actor": "Organización",
+      "texto": "Organización · N4 F9 · N8 F7 · Desde Asistente",
+      "tweaks": {
+        "estado": "Desde Asistente",
+        "idioma": "Español"
+      },
+      "avanzar": "Elegí alcance, contenido y programación. Revisá y guardá.",
+      "resultado": "Guardar deja el borrador sin envío. Cambiar de empresa invalida la selección.",
+      "ruta": "NA-Crear"
+    },
+    {
+      "tablero": "NA-Seguimiento.dc.html",
+      "titulo": "Seguimiento del aviso · Saldo cancelado",
+      "actor": "Organización",
+      "texto": "Organización · N4 F9 · Saldo cancelado",
+      "tweaks": {
+        "estado": "Saldo cancelado",
+        "idioma": "Español"
+      },
+      "avanzar": "Abrí un comprobante y cancelá el saldo disponible.",
+      "resultado": "La aceptación y la incertidumbre se conservan.",
+      "ruta": "NA-Seguimiento"
+    },
+    {
+      "tablero": "NA-Seguimiento.dc.html",
+      "titulo": "Seguimiento del aviso · Solo lectura",
+      "actor": "Organización",
+      "texto": "Organización · N4 F9 · Solo lectura",
+      "tweaks": {
+        "estado": "Solo lectura",
+        "idioma": "Español"
+      },
+      "avanzar": "Abrí un comprobante y cancelá el saldo disponible.",
+      "resultado": "La aceptación y la incertidumbre se conservan.",
+      "ruta": "NA-Seguimiento"
+    },
+    {
+      "tablero": "NA-Seguimiento.dc.html",
+      "titulo": "Seguimiento del aviso · Acuse pendiente",
+      "actor": "Organización",
+      "texto": "Organización · N4 F9 · Acuse pendiente",
+      "tweaks": {
+        "estado": "Acuse pendiente",
+        "idioma": "Español"
+      },
+      "avanzar": "Abrí un comprobante y cancelá el saldo disponible.",
+      "resultado": "La aceptación y la incertidumbre se conservan.",
+      "ruta": "NA-Seguimiento"
+    }
+  ]
+}

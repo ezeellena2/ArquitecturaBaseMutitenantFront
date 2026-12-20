@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detalle de incidencia · Organización · Diseño aprobado</title>
+<script src="../../lienzo/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-page="episodio" data-language="{{lang}}" data-mode="{{mode}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","section":"Situación","options":["Sin responsable","Toma simultánea","Perdió acceso el responsable","Permiso revocado","Resuelta en origen","Reaparición","Solo lectura","Cargando","Sin registros","Error recuperable","Datos parciales","Sin conexión","Hay cambios","Límite alcanzado","Mantenimiento","Módulo inactivo","No disponible"],"default":"Sin responsable"},"idioma":{"editor":"enum","section":"Texto de muestra","options":["Español","English"],"default":"Español"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+ renderVals(){return {mode:String(Math.max(0,["Sin responsable","Toma simultánea","Perdió acceso el responsable","Permiso revocado","Resuelta en origen","Reaparición","Solo lectura","Cargando","Sin registros","Error recuperable","Datos parciales","Sin conexión","Hay cambios","Límite alcanzado","Mantenimiento","Módulo inactivo","No disponible"].indexOf(this.props.estado))),lang:this.props.idioma==="English"?"en":"es"}}
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

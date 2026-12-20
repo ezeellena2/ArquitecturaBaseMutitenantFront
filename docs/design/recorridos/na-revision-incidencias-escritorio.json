@@ -1,0 +1,356 @@
+{
+  "titulo": "NA · Incidencias · Escritorio · Diseño aprobado",
+  "pasos": [
+    {
+      "tablero": "NA-Incidencias.dc.html",
+      "titulo": "Centro de incidencias · Abiertas",
+      "actor": "Organización",
+      "texto": "Organización · N12 F6 · Abiertas",
+      "tweaks": {
+        "estado": "Abiertas",
+        "idioma": "Español"
+      },
+      "avanzar": "Filtrá por responsable y empresa.",
+      "resultado": "Solo se ven casos de la empresa permitida.",
+      "ruta": "NA-Incidencias"
+    },
+    {
+      "tablero": "NA-Detalle.dc.html",
+      "titulo": "Detalle de incidencia · Sin responsable",
+      "actor": "Organización",
+      "texto": "Organización · N12 F6 · Sin responsable",
+      "tweaks": {
+        "estado": "Sin responsable",
+        "idioma": "Español"
+      },
+      "avanzar": "Acusá y tomá por separado. Revisá el recurso.",
+      "resultado": "Solo el origen confirma el cierre.",
+      "ruta": "NA-Detalle"
+    },
+    {
+      "tablero": "NA-Operacion.dc.html",
+      "titulo": "Centro de incidencias · Abiertas",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F6 · Abiertas",
+      "tweaks": {
+        "estado": "Abiertas",
+        "idioma": "Español"
+      },
+      "avanzar": "Filtrá por prioridad y acuse.",
+      "resultado": "La vista no contiene datos de clientes.",
+      "ruta": "NA-Operacion"
+    },
+    {
+      "tablero": "NA-Operativa.dc.html",
+      "titulo": "Detalle de incidencia · Sin responsable",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F6 · Sin responsable",
+      "tweaks": {
+        "estado": "Sin responsable",
+        "idioma": "Español"
+      },
+      "avanzar": "Reasigná y cerrá con evidencia.",
+      "resultado": "Se conserva la cronología del episodio.",
+      "ruta": "NA-Operativa"
+    },
+    {
+      "tablero": "NA-Incidencias.dc.html",
+      "titulo": "Centro de incidencias · Sin acuse",
+      "actor": "Organización",
+      "texto": "Organización · N12 F6 · Sin acuse",
+      "tweaks": {
+        "estado": "Sin acuse",
+        "idioma": "Español"
+      },
+      "avanzar": "Filtrá por responsable y empresa.",
+      "resultado": "Solo se ven casos de la empresa permitida.",
+      "ruta": "NA-Incidencias"
+    },
+    {
+      "tablero": "NA-Incidencias.dc.html",
+      "titulo": "Centro de incidencias · Sin responsable",
+      "actor": "Organización",
+      "texto": "Organización · N12 F6 · Sin responsable",
+      "tweaks": {
+        "estado": "Sin responsable",
+        "idioma": "Español"
+      },
+      "avanzar": "Filtrá por responsable y empresa.",
+      "resultado": "Solo se ven casos de la empresa permitida.",
+      "ruta": "NA-Incidencias"
+    },
+    {
+      "tablero": "NA-Incidencias.dc.html",
+      "titulo": "Centro de incidencias · Sin resolver",
+      "actor": "Organización",
+      "texto": "Organización · N12 F6 · Sin resolver",
+      "tweaks": {
+        "estado": "Sin resolver",
+        "idioma": "Español"
+      },
+      "avanzar": "Filtrá por responsable y empresa.",
+      "resultado": "Solo se ven casos de la empresa permitida.",
+      "ruta": "NA-Incidencias"
+    },
+    {
+      "tablero": "NA-Incidencias.dc.html",
+      "titulo": "Centro de incidencias · Solo lectura",
+      "actor": "Organización",
+      "texto": "Organización · N12 F6 · Solo lectura",
+      "tweaks": {
+        "estado": "Solo lectura",
+        "idioma": "Español"
+      },
+      "avanzar": "Filtrá por responsable y empresa.",
+      "resultado": "Solo se ven casos de la empresa permitida.",
+      "ruta": "NA-Incidencias"
+    },
+    {
+      "tablero": "NA-Incidencias.dc.html",
+      "titulo": "Centro de incidencias · Sin coincidencias",
+      "actor": "Organización",
+      "texto": "Organización · N12 F6 · Sin coincidencias",
+      "tweaks": {
+        "estado": "Sin coincidencias",
+        "idioma": "Español"
+      },
+      "avanzar": "Filtrá por responsable y empresa.",
+      "resultado": "Solo se ven casos de la empresa permitida.",
+      "ruta": "NA-Incidencias"
+    },
+    {
+      "tablero": "NA-Detalle.dc.html",
+      "titulo": "Detalle de incidencia · Toma simultánea",
+      "actor": "Organización",
+      "texto": "Organización · N12 F6 · Toma simultánea",
+      "tweaks": {
+        "estado": "Toma simultánea",
+        "idioma": "Español"
+      },
+      "avanzar": "Acusá y tomá por separado. Revisá el recurso.",
+      "resultado": "Solo el origen confirma el cierre.",
+      "ruta": "NA-Detalle"
+    },
+    {
+      "tablero": "NA-Detalle.dc.html",
+      "titulo": "Detalle de incidencia · Perdió acceso el responsable",
+      "actor": "Organización",
+      "texto": "Organización · N12 F6 · Perdió acceso el responsable",
+      "tweaks": {
+        "estado": "Perdió acceso el responsable",
+        "idioma": "Español"
+      },
+      "avanzar": "Acusá y tomá por separado. Revisá el recurso.",
+      "resultado": "Solo el origen confirma el cierre.",
+      "ruta": "NA-Detalle"
+    },
+    {
+      "tablero": "NA-Detalle.dc.html",
+      "titulo": "Detalle de incidencia · Permiso revocado",
+      "actor": "Organización",
+      "texto": "Organización · N12 F6 · Permiso revocado",
+      "tweaks": {
+        "estado": "Permiso revocado",
+        "idioma": "Español"
+      },
+      "avanzar": "Acusá y tomá por separado. Revisá el recurso.",
+      "resultado": "Solo el origen confirma el cierre.",
+      "ruta": "NA-Detalle"
+    },
+    {
+      "tablero": "NA-Detalle.dc.html",
+      "titulo": "Detalle de incidencia · Resuelta en origen",
+      "actor": "Organización",
+      "texto": "Organización · N12 F6 · Resuelta en origen",
+      "tweaks": {
+        "estado": "Resuelta en origen",
+        "idioma": "Español"
+      },
+      "avanzar": "Acusá y tomá por separado. Revisá el recurso.",
+      "resultado": "Solo el origen confirma el cierre.",
+      "ruta": "NA-Detalle"
+    },
+    {
+      "tablero": "NA-Detalle.dc.html",
+      "titulo": "Detalle de incidencia · Reaparición",
+      "actor": "Organización",
+      "texto": "Organización · N12 F6 · Reaparición",
+      "tweaks": {
+        "estado": "Reaparición",
+        "idioma": "Español"
+      },
+      "avanzar": "Acusá y tomá por separado. Revisá el recurso.",
+      "resultado": "Solo el origen confirma el cierre.",
+      "ruta": "NA-Detalle"
+    },
+    {
+      "tablero": "NA-Detalle.dc.html",
+      "titulo": "Detalle de incidencia · Solo lectura",
+      "actor": "Organización",
+      "texto": "Organización · N12 F6 · Solo lectura",
+      "tweaks": {
+        "estado": "Solo lectura",
+        "idioma": "Español"
+      },
+      "avanzar": "Acusá y tomá por separado. Revisá el recurso.",
+      "resultado": "Solo el origen confirma el cierre.",
+      "ruta": "NA-Detalle"
+    },
+    {
+      "tablero": "NA-Operacion.dc.html",
+      "titulo": "Centro de incidencias · Sin acuse",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F6 · Sin acuse",
+      "tweaks": {
+        "estado": "Sin acuse",
+        "idioma": "Español"
+      },
+      "avanzar": "Filtrá por prioridad y acuse.",
+      "resultado": "La vista no contiene datos de clientes.",
+      "ruta": "NA-Operacion"
+    },
+    {
+      "tablero": "NA-Operacion.dc.html",
+      "titulo": "Centro de incidencias · Sin responsable",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F6 · Sin responsable",
+      "tweaks": {
+        "estado": "Sin responsable",
+        "idioma": "Español"
+      },
+      "avanzar": "Filtrá por prioridad y acuse.",
+      "resultado": "La vista no contiene datos de clientes.",
+      "ruta": "NA-Operacion"
+    },
+    {
+      "tablero": "NA-Operacion.dc.html",
+      "titulo": "Centro de incidencias · Sin resolver",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F6 · Sin resolver",
+      "tweaks": {
+        "estado": "Sin resolver",
+        "idioma": "Español"
+      },
+      "avanzar": "Filtrá por prioridad y acuse.",
+      "resultado": "La vista no contiene datos de clientes.",
+      "ruta": "NA-Operacion"
+    },
+    {
+      "tablero": "NA-Operacion.dc.html",
+      "titulo": "Centro de incidencias · Solo lectura",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F6 · Solo lectura",
+      "tweaks": {
+        "estado": "Solo lectura",
+        "idioma": "Español"
+      },
+      "avanzar": "Filtrá por prioridad y acuse.",
+      "resultado": "La vista no contiene datos de clientes.",
+      "ruta": "NA-Operacion"
+    },
+    {
+      "tablero": "NA-Operacion.dc.html",
+      "titulo": "Centro de incidencias · Sin coincidencias",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F6 · Sin coincidencias",
+      "tweaks": {
+        "estado": "Sin coincidencias",
+        "idioma": "Español"
+      },
+      "avanzar": "Filtrá por prioridad y acuse.",
+      "resultado": "La vista no contiene datos de clientes.",
+      "ruta": "NA-Operacion"
+    },
+    {
+      "tablero": "NA-Operativa.dc.html",
+      "titulo": "Detalle de incidencia · Toma simultánea",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F6 · Toma simultánea",
+      "tweaks": {
+        "estado": "Toma simultánea",
+        "idioma": "Español"
+      },
+      "avanzar": "Reasigná y cerrá con evidencia.",
+      "resultado": "Se conserva la cronología del episodio.",
+      "ruta": "NA-Operativa"
+    },
+    {
+      "tablero": "NA-Operativa.dc.html",
+      "titulo": "Detalle de incidencia · Perdió acceso el responsable",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F6 · Perdió acceso el responsable",
+      "tweaks": {
+        "estado": "Perdió acceso el responsable",
+        "idioma": "Español"
+      },
+      "avanzar": "Reasigná y cerrá con evidencia.",
+      "resultado": "Se conserva la cronología del episodio.",
+      "ruta": "NA-Operativa"
+    },
+    {
+      "tablero": "NA-Operativa.dc.html",
+      "titulo": "Detalle de incidencia · Permiso revocado",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F6 · Permiso revocado",
+      "tweaks": {
+        "estado": "Permiso revocado",
+        "idioma": "Español"
+      },
+      "avanzar": "Reasigná y cerrá con evidencia.",
+      "resultado": "Se conserva la cronología del episodio.",
+      "ruta": "NA-Operativa"
+    },
+    {
+      "tablero": "NA-Operativa.dc.html",
+      "titulo": "Detalle de incidencia · Cierre con evidencia",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F6 · Cierre con evidencia",
+      "tweaks": {
+        "estado": "Cierre con evidencia",
+        "idioma": "Español"
+      },
+      "avanzar": "Reasigná y cerrá con evidencia.",
+      "resultado": "Se conserva la cronología del episodio.",
+      "ruta": "NA-Operativa"
+    },
+    {
+      "tablero": "NA-Operativa.dc.html",
+      "titulo": "Detalle de incidencia · Reaparición",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F6 · Reaparición",
+      "tweaks": {
+        "estado": "Reaparición",
+        "idioma": "Español"
+      },
+      "avanzar": "Reasigná y cerrá con evidencia.",
+      "resultado": "Se conserva la cronología del episodio.",
+      "ruta": "NA-Operativa"
+    },
+    {
+      "tablero": "NA-Operativa.dc.html",
+      "titulo": "Detalle de incidencia · Recuperación",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F6 · Recuperación",
+      "tweaks": {
+        "estado": "Recuperación",
+        "idioma": "Español"
+      },
+      "avanzar": "Reasigná y cerrá con evidencia.",
+      "resultado": "Se conserva la cronología del episodio.",
+      "ruta": "NA-Operativa"
+    },
+    {
+      "tablero": "NA-Operativa.dc.html",
+      "titulo": "Detalle de incidencia · Error de baja",
+      "actor": "Plataforma",
+      "texto": "Plataforma · N12 F6 · Error de baja",
+      "tweaks": {
+        "estado": "Error de baja",
+        "idioma": "Español"
+      },
+      "avanzar": "Reasigná y cerrá con evidencia.",
+      "resultado": "Se conserva la cronología del episodio.",
+      "ruta": "NA-Operativa"
+    }
+  ]
+}
