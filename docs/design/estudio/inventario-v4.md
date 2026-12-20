@@ -25,7 +25,7 @@
 
 [Registro de Formularios](../../../src/modules/forms/registration.ts) · [Chats](../../../src/modules/whatsapp/chats/routes.ts) · [Mensajes](../../../src/modules/whatsapp/personal/routes.ts) · [Accesos a WhatsApp](../../../src/modules/whatsapp/access.ts) · [Asistente](../../../src/modules/assistant/registration.ts) · [Criterios del lienzo](../lienzo/README.md#lista-de-chequeo-de-diseño)
 
-En el back consultar `docs/features/formularios.md` y sus fichas de catálogo, datos, diseño, reglas, respuestas, documentos e integración. Para lo planificado usar `docs/plans/formularios/26-carpetas.md` y `ampliaciones-traspaso-22.md` para las decisiones 317, 320 y 324. Para la aprobación de avisos rige el [índice de Notificaciones](notificaciones.md). En Soporte usar [V3F](V3F-Soporte/README.md).
+En el back consultar `docs/features/formularios.md` y sus fichas de catálogo, datos, diseño, reglas, respuestas, documentos e integración. Para lo planificado usar `docs/plans/formularios/etapas/26-carpetas/spec.md` y `ampliaciones-traspaso-22.md` para las decisiones 317, 320 y 324. Para la aprobación de avisos rige el [índice de Notificaciones](notificaciones.md). En Soporte usar [V3F](V3F-Soporte/README.md).
 
 ## V4A
 

@@ -177,7 +177,7 @@ Las cuatro marcas se pueden elegir en el Estudio. Los botones y ejemplos simulan
 
 Referencia elegida para el enfoque de escritorio · IA-CtxRol en Genérico. En la ficha Vendedores se conserva la tarea, con el Asistente a la derecha, referencia que se puede quitar, origen de la respuesta y revisión del cambio en la ficha. En teléfono vuelve a la misma ficha con la selección vigente. La preferencia por esta composición no aprueba automáticamente las demás vistas, estados ni marcas. La muestra queda separada de las pantallas vigentes.
 
-[Plan maestro](https://github.com/ezeellena2/ArquitecturaBaseMutitenant/blob/main/docs/plans/2026-12-18-ia-plan-maestro.md) · [Regla de desarrollo](../../../rules/estructura-y-features.md) · [Patrones V1E](../V1E-Sistema/guia.md). Se agregan ocho pares a los 117 existentes. Los estados del selector son ejemplos independientes. En Probar, seguí las opciones de respuesta. El micrófono carga una frase de muestra sin grabar. Los botones no invocan servicios.
+[Plan maestro](https://github.com/ezeellena2/ArquitecturaBaseMutitenant/blob/main/docs/plans/inteligencia-artificial/plan-maestro.md) · [Regla de desarrollo](../../../rules/estructura-y-features.md) · [Patrones V1E](../V1E-Sistema/guia.md). Se agregan ocho pares a los 117 existentes. Los estados del selector son ejemplos independientes. En Probar, seguí las opciones de respuesta. El micrófono carga una frase de muestra sin grabar. Los botones no invocan servicios.
 
 | Pareja en el Estudio | Acceso y caso | Referencia de partida | Revisión propuesta |
 |---|---|---|---|
@@ -198,7 +198,7 @@ Validación de maqueta en las cuatro marcas del Estudio a 1440, 768, 390 y 320. 
 
 ## Identidad y permisos por canal
 
-En el mapa abrí «Quién es quién» para ubicar Plataforma, las organizaciones y sus empresas. «Áreas» explica los accesos y «Una pregunta» muestra qué se comprueba al recibir un audio. El mapa es una guía, sin acciones sobre cuentas reales. El resto de las vistas propone recorridos para revisar según el [contrato de identidad](https://github.com/ezeellena2/ArquitecturaBaseMutitenant/blob/main/docs/plans/formularios/ia-p1-capacidades-parte-identidad.md).
+En el mapa abrí «Quién es quién» para ubicar Plataforma, las organizaciones y sus empresas. «Áreas» explica los accesos y «Una pregunta» muestra qué se comprueba al recibir un audio. El mapa es una guía, sin acciones sobre cuentas reales. El resto de las vistas propone recorridos para revisar según el [contrato de identidad](https://github.com/ezeellena2/ArquitecturaBaseMutitenant/blob/main/docs/plans/inteligencia-artificial/etapas/ia-p1-capacidades/spec-parte-identidad.md).
 
 | Vista | Escritorio y teléfono | Referencia | Qué probar |
 |---|---|---|---|

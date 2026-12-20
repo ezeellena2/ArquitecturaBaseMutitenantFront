@@ -32,5 +32,5 @@ Con el [Estudio](../../../../scripts/estudio-diseno/README.md) en el puerto 4223
 
 - Comparar en Genérico, Nexobyte, Tower Travel y Del Sud. Los títulos de los tableros ya no incluyen leyendas de revisión. La tipografía y los íconos son locales. Los selectores, las acciones de fila, las tarjetas y los detalles representan los componentes propios del producto.
 - En Catálogos, probar también **Editor con uso** y enfocar o tocar la acción bloqueada. En Asistente, contrastar **Sin modelo de canal** con **Sin modelo de documentos**. En WhatsApp, comparar **Sin tarifa**, **Costo aproximado** y **Sin plantilla compatible**.
-- Referencia de producto en el back, `docs/plans/formularios/ampliaciones-traspaso-22.md`, decisiones 317–324. La propuesta de [Carpetas](../E26-CM1/README.md) corresponde a E26 y tiene recorridos separados.
+- Referencia de producto en el back, `docs/plans/traspasos/22/spec.md`, decisiones 317–324. La propuesta de [Carpetas](../E26-CM1/README.md) corresponde a E26 y tiene recorridos separados.
 - Son escenas locales con ejemplos ficticios. Las revisiones del manifiesto identifican el diseño cotejado. Queda pendiente, en cada entrega, la prueba con componentes reales, accesibilidad con lector, traducciones y contratos.

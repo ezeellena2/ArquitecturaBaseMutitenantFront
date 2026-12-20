@@ -1,7 +1,7 @@
 {
   "controles": {
     "NT-Bandeja": {
-      "spec": "n1-bandeja.md",
+      "spec": "docs/plans/notificaciones/etapas/n01-bandeja/spec.md",
       "ruta": "/avisos",
       "control": "El historial permite volver a S-082 sin alterar su decisión. Atención agrupa por origen y los guardados se conservan al cambiar el filtro.",
       "limite": "S-082 sale del resumen, sigue localizable y se puede guardar. En teléfono mostrar asunto, fecha y menú de fila. Ante 404 retirar la fila. Una fuente caída muestra cobertura parcial y reintento sin borrar el resto.",
@@ -11,7 +11,7 @@
       }
     },
     "NT-Preferencias": {
-      "spec": "n1-bandeja.md",
+      "spec": "docs/plans/notificaciones/etapas/n01-bandeja/spec.md",
       "ruta": "/avisos/preferencias",
       "control": "Al pasar a Personal desaparece el ejemplo de Delta y se conserva la selección propia de cada acceso.",
       "limite": "Alternar en Personal no modifica Delta. En móvil la explicación precede al control. Conflicto ofrece «Ver lo nuevo» y mantiene el valor aún no aplicado.",
@@ -21,7 +21,7 @@
       }
     },
     "NT-Abrir": {
-      "spec": "n1-bandeja.md",
+      "spec": "docs/plans/notificaciones/etapas/n01-bandeja/spec.md",
       "ruta": "/avisos/abrir/{ref}",
       "control": "La cancelación conserva Bosque. Las referencias ajenas, inexistentes o vencidas tienen la misma salida sin asunto.",
       "limite": "Probar desde Bosque un vínculo de Delta en teléfono. Cancelar devuelve a la sesión anterior. Vencido, inexistente y ajeno muestran la misma salida segura. Nunca mostrar el asunto antes de autorizar.",
@@ -31,7 +31,7 @@
       }
     },
     "NT-Recordatorios": {
-      "spec": "n2-escalamientos.md",
+      "spec": "docs/plans/notificaciones/etapas/n02-escalamientos/spec.md",
       "ruta": "/avisos/recordatorios",
       "control": "Los próximos admiten cambios. Al cumplirse S-082 se actualizan estado y acciones en ambas listas.",
       "limite": "En teléfono agrupar por fecha civil con más resultados al final. Al vencer durante una edición cerrar el editor con el estado actual sin crear otra ocurrencia.",
@@ -41,7 +41,7 @@
       }
     },
     "NT-Recordatorio": {
-      "spec": "n2-escalamientos.md",
+      "spec": "docs/plans/notificaciones/etapas/n02-escalamientos/spec.md",
       "ruta": "Diálogo de recordatorio en /avisos/recordatorios",
       "control": "El horario corregido aparece antes de guardar. Si se retira el recurso, el editor se cierra sin conservar su referencia.",
       "limite": "En teléfono usar controles de fecha del sistema. Fecha pasada, hora inexistente, recurso revocado y doble toque tienen explicación y salida. Mostrar la corrección por cambio horario antes de guardar.",
@@ -51,7 +51,7 @@
       }
     },
     "NT-Reglas": {
-      "spec": "n2-escalamientos.md",
+      "spec": "docs/plans/notificaciones/etapas/n02-escalamientos/spec.md",
       "ruta": "/automatizaciones/reglas",
       "control": "Las inmediatas se consultan en Formularios. Pausar cancela los pendientes recuperables. Reanudar solo admite solicitudes nuevas.",
       "limite": "Sin módulo se retira la navegación. En teléfono distinguir el estado activo del borrador. Pausar exige leer el efecto sobre el trabajo recuperable.",
@@ -61,7 +61,7 @@
       }
     },
     "NT-Regla": {
-      "spec": "n2-escalamientos.md",
+      "spec": "docs/plans/notificaciones/etapas/n02-escalamientos/spec.md",
       "ruta": "/automatizaciones/reglas/{id}",
       "control": "El resumen refleja la demora elegida. La falta de rol impide activar y el duplicado permite consultar la definición.",
       "limite": "En móvil una decisión por sección. Duplicado abre la definición accesible. Si falta el rol, impedir activación y permitir corregir. No revelar miembros.",
@@ -71,7 +71,7 @@
       }
     },
     "NT-Simulacion": {
-      "spec": "n2-escalamientos.md",
+      "spec": "docs/plans/notificaciones/etapas/n02-escalamientos/spec.md",
       "ruta": "Panel de prueba en /automatizaciones/reglas/{id}",
       "control": "Solo queda la cronología autorizada. Al revocar la solicitud desaparecen el caso y sus decisiones.",
       "limite": "En móvil lista vertical. Revocar el caso durante la vista y eliminar los datos. Volver al editor sin producir entradas, cuota de envío ni auditoría de entrega.",
@@ -81,7 +81,7 @@
       }
     },
     "NT-Agenda": {
-      "spec": "n2-escalamientos.md",
+      "spec": "docs/plans/notificaciones/etapas/n02-escalamientos/spec.md",
       "ruta": "/automatizaciones/agenda",
       "control": "La agenda distingue atrasos, correcciones y revisiones. Sin casos elegibles se retiran los vencimientos de ejemplo.",
       "limite": "En móvil fecha y estado primero. Mostrar atraso, cancelación por corrección y cambio de revisión. La agenda vacía explica si nunca hubo un caso elegible.",
@@ -91,7 +91,7 @@
       }
     },
     "NT-Resumen": {
-      "spec": "n3-correo.md",
+      "spec": "docs/plans/notificaciones/etapas/n03-correo/spec.md",
       "ruta": "/avisos/resumen",
       "control": "La modalidad desactivada oculta la próxima salida. Un correo pendiente requiere verificación.",
       "limite": "En teléfono mostrar el efecto de cruzar medianoche y el próximo día hábil cuando corresponda a un calendario instalado. Sin correo verificado ofrecer ir a Mi cuenta. Evitar resumen vacío.",
@@ -101,7 +101,7 @@
       }
     },
     "NT-Entregas": {
-      "spec": "n3-correo.md",
+      "spec": "docs/plans/notificaciones/etapas/n03-correo/spec.md",
       "ruta": "/automatizaciones/entregas",
       "control": "Al perder acceso desaparece E-418 de ambas listas y se ajusta el total antes de exportar.",
       "limite": "En teléfono el detalle sustituye columnas secundarias. Separar aceptación de lectura. Sin permiso de origen desaparece también de totales y descarga.",
@@ -111,7 +111,7 @@
       }
     },
     "NT-Diagnostico": {
-      "spec": "n3-correo.md",
+      "spec": "docs/plans/notificaciones/etapas/n03-correo/spec.md",
       "ruta": "/avisos/diagnostico/{id}",
       "control": "Se informa una causa propia por vez. Las preferencias no exponen roles ni decisiones privadas.",
       "limite": "En móvil una explicación y una acción. No identificar reglas privadas, roles o decisiones de otro usuario. El administrador solo recibe una causa operacional.",
@@ -121,7 +121,7 @@
       }
     },
     "NT-Revision": {
-      "spec": "n3-correo.md",
+      "spec": "docs/plans/notificaciones/etapas/n03-correo/spec.md",
       "ruta": "/automatizaciones/entregas/{id}/revision",
       "control": "Un recibo tardío conserva la evidencia, cancela el reintento y deja una sola entrega.",
       "limite": "En teléfono separar revisión de reintento. Doble clic conserva la operación original. Un recibo tardío durante la confirmación invalida la acción.",
@@ -131,7 +131,7 @@
       }
     },
     "Plat-NT-Remitentes": {
-      "spec": "n3-correo.md",
+      "spec": "docs/plans/notificaciones/etapas/n03-correo/spec.md",
       "ruta": "/plataforma/comunicaciones/remitentes",
       "control": "La capacidad de acceso está reservada. Sin credencial o cupo no se habilita el remitente operativo.",
       "limite": "En teléfono ocultar material de conexión. Credencial inválida o falta de capacidad impide habilitar. Un fallo del grupo operativo no toca códigos ni invitaciones.",
@@ -141,7 +141,7 @@
       }
     },
     "Plat-NT-Politicas": {
-      "spec": "n4-politicas.md",
+      "spec": "docs/plans/notificaciones/etapas/n04-politicas/spec.md",
       "ruta": "/plataforma/comunicaciones/politicas",
       "control": "El valor efectivo precede a la edición. Un tramo superpuesto o sin cobertura bloquea publicar.",
       "limite": "En móvil mostrar primero el valor efectivo. Rechazar huecos, solapamientos ambiguos y cambios sin motivo. Publicación concurrente fuerza comparación.",
@@ -151,7 +151,7 @@
       }
     },
     "NT-Politicas": {
-      "spec": "n4-politicas.md",
+      "spec": "docs/plans/notificaciones/etapas/n04-politicas/spec.md",
       "ruta": "/automatizaciones/politicas",
       "control": "El límite solicitado no puede superar el de Plataforma. La reducción mantiene en pausa las reglas afectadas.",
       "limite": "En móvil apilar los tres valores con rótulo. Una reducción de Plataforma muestra qué se detuvo sin reactivar lo anterior.",
@@ -161,7 +161,7 @@
       }
     },
     "NT-Plantillas": {
-      "spec": "n4-politicas.md",
+      "spec": "docs/plans/notificaciones/etapas/n04-politicas/spec.md",
       "ruta": "/automatizaciones/plantillas",
       "control": "Las revisiones en uso permiten consultar dependencias. Solo lectura conserva consulta sin ofrecer cambios.",
       "limite": "En teléfono mantener idioma y revisión. No permitir borrar una revisión usada. Sin permiso de edición conservar lectura cuando corresponda.",
@@ -171,7 +171,7 @@
       }
     },
     "NT-Plantilla": {
-      "spec": "n4-politicas.md",
+      "spec": "docs/plans/notificaciones/etapas/n04-politicas/spec.md",
       "ruta": "/automatizaciones/plantillas/{id}",
       "control": "La vista previa usa el borrador editado. Una variable retirada o variante requerida ausente frena la publicación.",
       "limite": "En móvil alternar edición y vista previa sin perder el texto. Campo retirado invalida la publicación. Sin variante requerida no emitir. No exigir dos traducciones al cliente.",
@@ -181,7 +181,7 @@
       }
     },
     "Plat-NT-Plantillas": {
-      "spec": "n4-politicas.md",
+      "spec": "docs/plans/notificaciones/etapas/n04-politicas/spec.md",
       "ruta": "/plataforma/comunicaciones/plantillas",
       "control": "Las variables de las dos variantes deben coincidir antes de solicitar revisión de servicio.",
       "limite": "En teléfono señalar idioma faltante sin duplicar formularios. Una categoría de identidad reservada no se ofrece en promociones. Falta de paridad bloquea publicación.",
@@ -191,7 +191,7 @@
       }
     },
     "NT-Aprobaciones": {
-      "spec": "n4-politicas.md",
+      "spec": "docs/plans/notificaciones/etapas/n04-politicas/spec.md",
       "ruta": "/automatizaciones/aprobaciones",
       "control": "Se ve quién preparó el alcance y qué cambió. El autor queda excluido de la aprobación independiente.",
       "limite": "Mostrar si se necesita prueba reciente, si es el mismo autor o si venció la revisión. En móvil fijar el resumen de costo antes de confirmar, sin ocultar diferencias.",
@@ -201,7 +201,7 @@
       }
     },
     "Plat-NT-Aprobaciones": {
-      "spec": "n4-politicas.md",
+      "spec": "docs/plans/notificaciones/etapas/n04-politicas/spec.md",
       "ruta": "/plataforma/comunicaciones/aprobaciones",
       "control": "El operador sin prueba no puede decidir y la revocación retira la cola antes de confirmar.",
       "limite": "En móvil explicar el bloqueo de identidad. Si se retira el permiso antes de aceptar, cerrar el detalle y no modificar la aprobación.",
@@ -211,7 +211,7 @@
       }
     },
     "NT-Ensayo": {
-      "spec": "n4-politicas.md",
+      "spec": "docs/plans/notificaciones/etapas/n04-politicas/spec.md",
       "ruta": "/automatizaciones/ensayos/{id}",
       "control": "El ensayo compara el resultado anterior. Si falta simulador no se muestra un resultado exitoso.",
       "limite": "En teléfono conservar la advertencia en cada paso. Un adaptador sin soporte de ensayo bloquea el escenario. Salir nunca convierte el ensayo en envío.",
@@ -221,7 +221,7 @@
       }
     },
     "Plat-NT-Comunicados": {
-      "spec": "n5-plataforma.md",
+      "spec": "docs/plans/notificaciones/etapas/n05-plataforma/spec.md",
       "ruta": "/plataforma/comunicaciones",
       "control": "El operador de consulta conserva la cobertura sin acciones de alta, edición ni resolución.",
       "limite": "En móvil mostrar estado y cobertura. Señalar destinatarios todavía en preparación. Un operador de lectura no recibe acciones de cambio.",
@@ -231,7 +231,7 @@
       }
     },
     "Plat-NT-Editor": {
-      "spec": "n5-plataforma.md",
+      "spec": "docs/plans/notificaciones/etapas/n05-plataforma/spec.md",
       "ruta": "/plataforma/comunicaciones/{id}",
       "control": "El corte que cambia exige preparación nueva. Sin destino autorizado no se incorpora a otros miembros.",
       "limite": "En teléfono dividir selección y revisión. Un cambio de corte, contenido o severidad invalida confirmación. Sin destino válido ofrecer corregir y nunca elegir otros miembros.",
@@ -241,7 +241,7 @@
       }
     },
     "Plat-NT-Resultado": {
-      "spec": "n5-plataforma.md",
+      "spec": "docs/plans/notificaciones/etapas/n05-plataforma/spec.md",
       "ruta": "/plataforma/comunicaciones/{id}/cobertura",
       "control": "El detalle institucional conserva el motivo agregado y la cobertura pendiente sin datos personales.",
       "limite": "En teléfono ofrecer detalle de organización sin personas, contenido privado ni direcciones. Mostrar cobertura parcial mientras haya bases en mantenimiento.",
@@ -251,7 +251,7 @@
       }
     },
     "NT-Responsables": {
-      "spec": "n5-plataforma.md",
+      "spec": "docs/plans/notificaciones/etapas/n05-plataforma/spec.md",
       "ruta": "/comunicados/responsables",
       "control": "Reemplazar la dirección invalida el canal anterior. El desafío exige verificación antes de guardar.",
       "limite": "En teléfono desafío en pantalla propia con reenvío limitado. Cambiar dirección invalida la anterior. Sin suscripción comercial se mantiene la gestión.",
@@ -261,7 +261,7 @@
       }
     },
     "NT-Comunicado-Lectura": {
-      "spec": "n5-plataforma.md",
+      "spec": "docs/plans/notificaciones/etapas/n05-plataforma/spec.md",
       "ruta": "/comunicados/{id}",
       "control": "El acuse confirmado reemplaza el pedido pendiente y conserva el historial de actualizaciones.",
       "limite": "En móvil ver la última actualización primero. Distinguir lectura personal de acuse institucional. Un segundo responsable ve el acuse ya registrado y la hora.",
@@ -271,7 +271,7 @@
       }
     },
     "NT-Publicos": {
-      "spec": "n6-clientes.md",
+      "spec": "docs/plans/notificaciones/etapas/n06-clientes/spec.md",
       "ruta": "/automatizaciones/publicos",
       "control": "El segmento requiere estimación nueva si cambia la fuente. No se puede continuar al editor con el corte inválido.",
       "limite": "En móvil condiciones verticales y resumen sin listado nominal. Un origen cambiado requiere recalcular. Una estimación no autoriza el envío.",
@@ -281,7 +281,7 @@
       }
     },
     "NT-Campana": {
-      "spec": "n6-clientes.md",
+      "spec": "docs/plans/notificaciones/etapas/n06-clientes/spec.md",
       "ruta": "/automatizaciones/campanas/{id}",
       "control": "La prueba tiene un destino de control explícito. Presupuesto, remitente y corte bloquean la revisión cuando corresponde.",
       "limite": "En móvil pasos con resumen persistente. Bloquear remitente no verificado, tope superado y audiencia en preparación. Diferenciar prueba real de ensayo.",
@@ -291,7 +291,7 @@
       }
     },
     "NT-Campana-Revision": {
-      "spec": "n6-clientes.md",
+      "spec": "docs/plans/notificaciones/etapas/n06-clientes/spec.md",
       "ruta": "/automatizaciones/campanas/{id}/revision",
       "control": "La revisión ampliada exige aprobación nueva. Pausa, reanudación y detención corresponden al estado vigente.",
       "limite": "En móvil mostrar destino y costo antes de confirmar. Una baja reduce el envío. Una ampliación origina otra revisión y nunca añade filas al corte aprobado.",
@@ -301,7 +301,7 @@
       }
     },
     "NT-Consentimientos": {
-      "spec": "n6-clientes.md",
+      "spec": "docs/plans/notificaciones/etapas/n06-clientes/spec.md",
       "ruta": "/comunicados/consentimientos",
       "control": "El último retiro prevalece. El detalle usa datos enmascarados y no ofrece conceder consentimiento.",
       "limite": "En teléfono mostrar estado y fecha, ocultar destino completo. La retirada se conserva con módulo apagado. No conceder consentimiento en nombre del cliente.",
@@ -311,7 +311,7 @@
       }
     },
     "NT-Importacion": {
-      "spec": "n6-clientes.md",
+      "spec": "docs/plans/notificaciones/etapas/n06-clientes/spec.md",
       "ruta": "/automatizaciones/importaciones/{id}",
       "control": "La interrupción permite reanudar desde la fila confirmada. El lote confirmado no vuelve a ofrecer el alta.",
       "limite": "En teléfono ofrecer resumen y motivos de fila sin consultar identidades globales. Ante interrupción reanudar sin duplicados. Evidencia ausente mantiene al contacto excluido.",
@@ -321,7 +321,7 @@
       }
     },
     "NT-Suscripciones-Organizaciones": {
-      "spec": "n6-clientes.md",
+      "spec": "docs/plans/notificaciones/etapas/n06-clientes/spec.md",
       "ruta": "/cuenta/suscripciones",
       "control": "Al cambiar de organización se eliminan datos, autorizaciones y acciones de la organización anterior.",
       "limite": "En teléfono resaltar la organización antes de retirar. No aparecen roles laborales. Un cambio en Delta no altera Bosque y prevalece frente a una importación.",
@@ -331,7 +331,7 @@
       }
     },
     "NT-Baja": {
-      "spec": "n6-clientes.md",
+      "spec": "docs/plans/notificaciones/etapas/n06-clientes/spec.md",
       "ruta": "/avisos/gestionar",
       "control": "La visita no produce una baja. La confirmación es neutra y no muestra direcciones ni cambia la sesión.",
       "limite": "En teléfono acción visible sin rastreo ni contenido privado. Visita automática, prueba vencida y doble envío no revelan contactos. El POST automático del proveedor es independiente.",
@@ -341,7 +341,7 @@
       }
     },
     "NT-Dominio": {
-      "spec": "n6-clientes.md",
+      "spec": "docs/plans/notificaciones/etapas/n06-clientes/spec.md",
       "ruta": "/automatizaciones/remitentes",
       "control": "El remitente sin dominio autorizado no permite probar ni publicar con la identidad de acceso.",
       "limite": "En teléfono presentar cada requisito en una fila. Dominio pendiente o suspendido impide publicar. Nunca usar el remitente de ingreso como reserva.",
@@ -351,7 +351,7 @@
       }
     },
     "NT-WhatsApp": {
-      "spec": "n7-whatsapp.md",
+      "spec": "docs/plans/notificaciones/etapas/n07-whatsapp/spec.md",
       "ruta": "Panel en regla o campaña",
       "control": "La cuenta seleccionada limita sus números. No se ofrecen números ajenos ni plantillas retiradas.",
       "limite": "En móvil destacar el número elegido. Plantilla retirada, ventana cerrada o cuenta ajena bloquean la salida. No ofrecer números de Plataforma.",
@@ -361,7 +361,7 @@
       }
     },
     "NT-Canal-Estado": {
-      "spec": "n7-whatsapp.md",
+      "spec": "docs/plans/notificaciones/etapas/n07-whatsapp/spec.md",
       "ruta": "/automatizaciones/canales/whatsapp",
       "control": "La desconexión conserva la comprobación más reciente y la historia de la difusión.",
       "limite": "En móvil separar disponibilidad de resultado. Ante desconexión mostrar última comprobación y suspender nuevas admisiones sin enviar de nuevo.",
@@ -371,7 +371,7 @@
       }
     },
     "NT-Conversacion": {
-      "spec": "n7-whatsapp.md",
+      "spec": "docs/plans/notificaciones/etapas/n07-whatsapp/spec.md",
       "ruta": "Dentro de la conversación autorizada de WhatsApp",
       "control": "La conversación simple conserva la atención aun sin automatizaciones y oculta la referencia de campaña.",
       "limite": "En móvil volver a la conversación y conservar posición. Perder el permiso elimina el vínculo. Con solo WhatsApp contratado subsiste la difusión simple.",
@@ -381,7 +381,7 @@
       }
     },
     "NT-Origenes": {
-      "spec": "n8-secuencias.md",
+      "spec": "docs/plans/notificaciones/etapas/n08-secuencias/spec.md",
       "ruta": "/automatizaciones/origenes",
       "control": "Los orígenes retirados desaparecen del listado. La regla dependiente continúa en pausa.",
       "limite": "En teléfono describir el evento en lenguaje de negocio. Un módulo apagado retira sus orígenes y deja la revisión dependiente pausada.",
@@ -391,7 +391,7 @@
       }
     },
     "NT-Secuencia": {
-      "spec": "n8-secuencias.md",
+      "spec": "docs/plans/notificaciones/etapas/n08-secuencias/spec.md",
       "ruta": "/automatizaciones/reglas/{id}/secuencia",
       "control": "La secuencia admite reordenamiento por teclado. Ciclos y ramas incompletas impiden revisar.",
       "limite": "En móvil un paso por tarjeta numerada. Mostrar ramas sin salida, referencias cruzadas y ciclo directo antes de publicar. Desconocido no equivale a no leído.",
@@ -401,7 +401,7 @@
       }
     },
     "NT-Calendario": {
-      "spec": "n8-secuencias.md",
+      "spec": "docs/plans/notificaciones/etapas/n08-secuencias/spec.md",
       "ruta": "/automatizaciones/calendarios/{id}",
       "control": "Una hora repetida usa la primera aparición válida y genera una sola ejecución. Un día cerrado desplaza la próxima apertura.",
       "limite": "En teléfono agenda cronológica. Ver hora faltante o repetida y día sin disponibilidad. Un cambio genera nueva revisión y no resucita períodos ejecutados.",
@@ -411,7 +411,7 @@
       }
     },
     "NT-Simulacion-Temporal": {
-      "spec": "n8-secuencias.md",
+      "spec": "docs/plans/notificaciones/etapas/n08-secuencias/spec.md",
       "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia",
       "control": "La simulación por revisión distingue el freno por frecuencia y retira el ejemplo ante pérdida de permiso.",
       "limite": "En teléfono lista vertical antes y después. Nunca enviar ni avanzar el cursor. Un cambio de permisos elimina la muestra.",
@@ -421,7 +421,7 @@
       }
     },
     "NT-Empresa": {
-      "spec": "n8-secuencias.md",
+      "spec": "docs/plans/notificaciones/etapas/n08-secuencias/spec.md",
       "ruta": "/empresas/{companyId}/automatizaciones",
       "control": "El ámbito incluye empresa y revisión. Al perder la asignación se descartan las reglas y sus acciones.",
       "limite": "En teléfono confirmar contexto al cambiar de empresa. Una asignación revocada limpia la lista. Sin autoridad empresarial no aparece la delegación.",
@@ -431,7 +431,7 @@
       }
     },
     "NT-Seguimiento": {
-      "spec": "n8-secuencias.md",
+      "spec": "docs/plans/notificaciones/etapas/n08-secuencias/spec.md",
       "ruta": "Acción del recurso de origen",
       "control": "El silencio afecta solo a S-082. La pérdida de acceso elimina el editor y los datos de fondo.",
       "limite": "En teléfono acción en menú del recurso. El silencio no bloquea comunicaciones obligatorias. Al retirar acceso desaparece la referencia y se cancela lo recuperable.",
@@ -441,7 +441,7 @@
       }
     },
     "NT-Asistente": {
-      "spec": "n9-asistente-mcp.md",
+      "spec": "docs/plans/notificaciones/etapas/n09-asistente-mcp/spec.md",
       "ruta": "Tarjeta del Asistente",
       "control": "El chat solicita desambiguación antes de abrir el borrador. El cambio de alcance vuelve a una persona.",
       "limite": "En móvil regresar al chat tras cancelar. Una referencia ambigua exige elegir entre opciones autorizadas. No sustituir una autorización vencida con texto del modelo.",
@@ -451,7 +451,7 @@
       }
     },
     "NT-Integraciones": {
-      "spec": "n9-asistente-mcp.md",
+      "spec": "docs/plans/notificaciones/etapas/n09-asistente-mcp/spec.md",
       "ruta": "/automatizaciones/reglas/{id}/mandatos",
       "control": "Revocar la credencial deja el mandato inactivo sin acciones de disparo ni material secreto.",
       "limite": "En móvil mostrar límites antes de confirmar. Una credencial revocada aparece inactiva. No mostrar claves ni permitir que una integración apruebe su mandato.",
@@ -461,7 +461,7 @@
       }
     },
     "NT-Ejecucion": {
-      "spec": "n9-asistente-mcp.md",
+      "spec": "docs/plans/notificaciones/etapas/n09-asistente-mcp/spec.md",
       "ruta": "/automatizaciones/ejecuciones/{id}",
       "control": "Una solicitud repetida conserva EX-240. El mandato vencido no ofrece otro destinatario.",
       "limite": "En teléfono repetir una solicitud perdida devuelve el mismo recibo. Sin mandato o revisión válida no se ofrecen destinatarios alternativos.",
@@ -471,7 +471,7 @@
       }
     },
     "NT-Fuente-Externa": {
-      "spec": "n10-fuentes-externas.md",
+      "spec": "docs/plans/notificaciones/etapas/n10-fuentes-externas/spec.md",
       "ruta": "/automatizaciones/fuentes",
       "control": "Solo el conector certificado admite automatización. El ensayo de lectura queda separado.",
       "limite": "En teléfono configuración resumida. Sin conector certificado explicar qué falta. No mostrar secretos, SQL ni herramientas no aprobadas.",
@@ -481,7 +481,7 @@
       }
     },
     "NT-Mapeo": {
-      "spec": "n10-fuentes-externas.md",
+      "spec": "docs/plans/notificaciones/etapas/n10-fuentes-externas/spec.md",
       "ruta": "/automatizaciones/fuentes/{id}/mapeo",
       "control": "La coincidencia ambigua queda en revisión. La primera lectura conserva la línea base sin emitir.",
       "limite": "En móvil asignar un campo por vez. Instrucciones devueltas por el origen son datos inertes. Una referencia ambigua va a revisión, sin asociar por correo.",
@@ -491,7 +491,7 @@
       }
     },
     "NT-Sincronizacion": {
-      "spec": "n10-fuentes-externas.md",
+      "spec": "docs/plans/notificaciones/etapas/n10-fuentes-externas/spec.md",
       "ruta": "/automatizaciones/fuentes/{id}/corridas",
       "control": "Un cambio de esquema suspende la reanudación. Una lectura vacía válida conserva el cursor.",
       "limite": "En móvil distinguir vacío válido, atraso y lectura parcial. La nueva línea base muestra que no reproducirá históricos. Nunca mostrar las filas externas.",
@@ -501,7 +501,7 @@
       }
     },
     "NT-Entrada": {
-      "spec": "n10-fuentes-externas.md",
+      "spec": "docs/plans/notificaciones/etapas/n10-fuentes-externas/spec.md",
       "ruta": "/automatizaciones/entradas/{id}",
       "control": "La recepción repetida conserva un único recibo. La rotación requiere confirmar su alcance.",
       "limite": "En móvil ocultar detalles de autenticación. Repetición se correlaciona sin nuevo hecho. Cambiar la conexión no amplía el público.",
@@ -511,7 +511,7 @@
       }
     },
     "Plat-NT-Canales": {
-      "spec": "n11-canales.md",
+      "spec": "docs/plans/notificaciones/etapas/n11-canales/spec.md",
       "ruta": "/plataforma/comunicaciones/canales",
       "control": "La certificación se verifica para la familia elegida. La respuesta pendiente no habilita el canal.",
       "limite": "En teléfono separar instalado de certificado. Una familia sin receptor probado conserva estado pendiente. No habilitar por herencia accidental.",
@@ -521,7 +521,7 @@
       }
     },
     "NT-Canales": {
-      "spec": "n11-canales.md",
+      "spec": "docs/plans/notificaciones/etapas/n11-canales/spec.md",
       "ruta": "/automatizaciones/canales",
       "control": "La suspensión bloquea al proveedor sin activar su reemplazo y conserva las bajas.",
       "limite": "En móvil mostrar advertencias de costo y verificación. Suspender uno conserva bajas y no cambia automáticamente la autorización del segundo.",
@@ -531,7 +531,7 @@
       }
     },
     "NT-Canal": {
-      "spec": "n11-canales.md",
+      "spec": "docs/plans/notificaciones/etapas/n11-canales/spec.md",
       "ruta": "/automatizaciones/canales/{id}",
       "control": "Un resultado incierto impide usar tanto otro proveedor como otro canal. Se conserva el orden y el costo.",
       "limite": "En teléfono mostrar el orden final y su costo. Resultado incierto bloquea ambas alternativas. Un destino inválido no dispara una llamada de prueba libre.",
@@ -541,7 +541,7 @@
       }
     },
     "NT-Dispositivos": {
-      "spec": "n11-canales.md",
+      "spec": "docs/plans/notificaciones/etapas/n11-canales/spec.md",
       "ruta": "/avisos/dispositivos",
       "control": "La denegación ofrece ayuda sin insistir con el permiso. Al cerrar sesión no quedan equipos visibles.",
       "limite": "En teléfono probar bloqueo y reapertura. Al cerrar sesión se desvincula. Con permiso denegado ofrecer ayuda y conservar la bandeja. La siguiente cuenta no ve datos de la anterior.",
@@ -551,7 +551,7 @@
       }
     },
     "NT-Preferencia-Canal": {
-      "spec": "n11-canales.md",
+      "spec": "docs/plans/notificaciones/etapas/n11-canales/spec.md",
       "ruta": "/avisos/canales",
       "control": "Al retirar un canal se actualiza el orden. El cambio de emisor descarta las alternativas previas.",
       "limite": "En móvil reordenar con botones accesibles. Un retiro impide usar ese canal como alternativa. Al cambiar de acceso recargar desde cero.",
@@ -561,7 +561,7 @@
       }
     },
     "NT-Aviso-Interno": {
-      "spec": "n11-canales.md",
+      "spec": "docs/plans/notificaciones/etapas/n11-canales/spec.md",
       "ruta": "Banda en el acceso activo",
       "control": "Descartar conserva el formulario y el comunicado en bandeja. Un acuse obligatorio sigue pendiente.",
       "limite": "En móvil no tapar navegación ni formulario. No robar foco. Descartar la banda no equivale a acusar recibo.",
@@ -571,7 +571,7 @@
       }
     },
     "NT-Resultados": {
-      "spec": "n12-operacion.md",
+      "spec": "docs/plans/notificaciones/etapas/n12-operacion/spec.md",
       "ruta": "/automatizaciones/resultados",
       "control": "Un grupo pequeño oculta cifras y accesos a detalle o exportación. El atraso conserva la fecha de corte.",
       "limite": "En móvil mostrar tendencia y detalle accesible sin gráficos obligatorios. Suprimir cohortes identificables y combinaciones que las reconstruyan. Atraso visible.",
@@ -581,7 +581,7 @@
       }
     },
     "Plat-NT-Operacion": {
-      "spec": "n12-operacion.md",
+      "spec": "docs/plans/notificaciones/etapas/n12-operacion/spec.md",
       "ruta": "/plataforma/comunicaciones/operacion",
       "control": "El operador debe justificar y verificar cambios. Con presión de conexiones la reapertura queda bloqueada.",
       "limite": "En teléfono separar consulta de cambio operativo. Mostrar alcance antes de confirmar y límites aún activos. El freno comercial no desactiva Identidad.",
@@ -591,7 +591,7 @@
       }
     },
     "NT-Detalle-Ejecucion": {
-      "spec": "n12-operacion.md",
+      "spec": "docs/plans/notificaciones/etapas/n12-operacion/spec.md",
       "ruta": "/automatizaciones/resultados/{id}",
       "control": "El recibo se agrega a la cronología sin borrar la incertidumbre ni dar por leído el mensaje.",
       "limite": "En teléfono un hecho por fila. Diferenciar falta de confirmación, entrega y lectura. La evidencia tardía se agrega sin borrar la incertidumbre anterior.",
@@ -601,7 +601,7 @@
       }
     },
     "Plat-NT-Recuperacion": {
-      "spec": "n12-operacion.md",
+      "spec": "docs/plans/notificaciones/etapas/n12-operacion/spec.md",
       "ruta": "/plataforma/comunicaciones/recuperacion/{id}",
       "control": "Si falta evidencia, las verificaciones permanecen pendientes y no se ofrece abrir el lote siguiente.",
       "limite": "En móvil solo controles cuyo alcance se puede revisar completo. Evidencia faltante mantiene el bloqueo. El panel no restaura bases ni ejecuta comandos.",
