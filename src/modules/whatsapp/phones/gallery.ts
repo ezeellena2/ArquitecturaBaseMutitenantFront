@@ -51,6 +51,8 @@ const phoneUsers = [users.lucia, users.tomas, users.julieta, users.diego, users.
 const userCounts = { all: total, active: 6, pendingDeletion: 1, invited: 5, expired: 1, inactive: 1, companyAll: total, withoutCompany: 2,
   companies: { [delta.id]: 9, [deltaSur.id]: 3, [deltaNorte.id]: 2 } };
 
+const phoneImportMenu = { actions: [press("Más acciones")], readySelector: '[role="menuitem"]', readyText: "Cargar teléfonos" };
+
 const usersApp = (rows: OrganizationUserResponse[], options: { actions?: GalleryAction[]; readySelector?: string; readyText: string }) => galleryApp("business", "/org/usuarios", [
   api("GET", "/api/users/paged", page(rows, total)),
   api("GET", "/api/users/filter-counts", userCounts),
@@ -99,10 +101,10 @@ export const phonesGalleryCases: GalleryCase[] = [
   galleryCase("telefonos", "WA-Telefonos", "Revisar", phonesApp({ actions: review, readyText: "6 teléfonos · 2 ya son miembros · 3 invitaciones · 1 inválido" })),
   galleryCase("telefonos", "M-WA-Telefonos", "Pegar o subir", phonesApp({ actions: phonePaste, readyText: "Revisar 6 teléfonos" })),
   galleryCase("telefonos", "M-WA-Telefonos", "Revisar", phonesApp({ actions: phoneReview, readyText: "6 teléfonos · 3 invitaciones" })),
-  // V7B muestra el enlace de carga en el encabezado de la lista en ambos tamaños.
-  galleryCase("telefonos", "Usuarios", "Lista", usersApp(desktopUsers, { readyText: "Cargar teléfonos" }), { props: {} }),
+  // La carga se ofrece en Más acciones de la lista, en escritorio y en el teléfono.
+  galleryCase("telefonos", "Usuarios", "Lista", usersApp(desktopUsers, phoneImportMenu), { props: {} }),
   galleryCase("telefonos", "M-Usuarios", "Lista", usersApp(phoneUsers, { readyText: "Tomás Acosta" })),
-  galleryCase("telefonos", "M-Usuarios", "Cargar teléfonos", usersApp(phoneUsers, { readySelector: "main header a[href='/org/usuarios/cargar-telefonos']", readyText: "Cargar teléfonos" }), { props: { estado: "Lista" } }),
+  galleryCase("telefonos", "M-Usuarios", "Cargar teléfonos", usersApp(phoneUsers, phoneImportMenu), { props: { estado: "Lista" } }),
 ];
 
 // CC25: la ficha de una invitación por teléfono se nombra por su número, en la banda y en el subtítulo.

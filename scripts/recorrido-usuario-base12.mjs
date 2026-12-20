@@ -314,7 +314,13 @@ export async function runBase12Journey({ page, platformPage, width, env, base, r
       : submit.click());
     assert.equal(created.status(), 201, "La invitación se crea.");
     await dialog.waitFor({ state: "hidden" });
-    await rowWith(page, email).getByText("Invitación pendiente", { exact: true }).waitFor();
+    const invitation = rowWith(page, email);
+    await invitation.getByText("Invitación", { exact: true }).waitFor();
+    await invitation.getByRole("button", { name: email, exact: true }).click();
+    const detail = page.getByRole("dialog", { name: "Detalle del usuario" });
+    await detail.getByText("Invitación pendiente", { exact: true }).waitFor();
+    await detail.getByRole("button", { name: "Cerrar", exact: true }).last().click();
+    await detail.waitFor({ state: "hidden" });
     return before;
   };
   const invitationLink = async (email, before) => {

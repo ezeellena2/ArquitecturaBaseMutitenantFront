@@ -615,6 +615,25 @@ describe("UserDetailPage (tablero Usuario)", () => {
     expect(await screen.findByText("Sumamos a Lucía Fernández a Delta S.A.")).toBeVisible();
   });
 
+  it.each(["version", "permiso"])("U15 · cancela la quita al cambiar %s", async (reason) => {
+    const user = userEvent.setup();
+    const put: unknown[] = [];
+    const assigned = { ...member, companies: [{ companyId: company.id, companyName: company.name, status: "Active" as const, roles: [] }] };
+    api(assigned, { put });
+    const { queryClient } = renderRouteWithProviders("/org/usuarios/member-1", { as: "business-e6-admin" });
+    await open(user, await screen.findByRole("button", { name: "Acciones de Delta S.A." }));
+    await user.click(await screen.findByRole("menuitem", { name: "Quitar de la empresa" }));
+    await screen.findByRole("dialog", { name: /¿Quitar a Lucía/ });
+    act(() => {
+      if (reason === "version") queryClient.setQueryData(userQueryKey(member.memberId), { ...assigned, version: assigned.version + 1 });
+      else queryClient.setQueryData(currentUserQueryKey, { ...currentUsers["business-e6-admin"], permissions: ["users.read"],
+        effectivePermissions: { organization: ["users.read"], companies: {}, platform: [] } });
+    });
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(put).toEqual([]);
+    expect(screen.getByText("Delta S.A.")).toBeVisible();
+  });
+
   it("cada empresa es una fila con sus roles y el ⋮ «Cambiar roles» y «Quitar de la empresa»", async () => {
     const user = userEvent.setup();
     const put: unknown[] = [];
@@ -628,7 +647,17 @@ describe("UserDetailPage (tablero Usuario)", () => {
     expect(within(companies).getByText("Administrador")).toBeVisible();
     await open(user, within(companies).getByRole("button", { name: "Acciones de Delta S.A." }));
     expect((await screen.findAllByRole("menuitem")).map((item) => item.textContent)).toEqual(["Cambiar roles", "Quitar de la empresa"]);
-    await user.click(screen.getByRole("menuitem", { name: "Quitar de la empresa" }));
+    const chooseRemoval = () => user.click(screen.getByRole("menuitem", { name: "Quitar de la empresa" }));
+    const trigger = within(companies).getByRole("button", { name: "Acciones de Delta S.A.", hidden: true });
+    await chooseRemoval();
+    const confirmation = await screen.findByRole("dialog", { name: "¿Quitar a Lucía Fernández de Delta S.A.?" });
+    expect(put).toEqual([]);
+    await user.click(within(confirmation).getByRole("button", { name: "Cancelar" }));
+    await waitFor(() => expect(trigger).toHaveFocus());
+    expect(put).toEqual([]);
+    await open(user, trigger);
+    await chooseRemoval();
+    await user.dblClick(within(await screen.findByRole("dialog")).getByRole("button", { name: "Quitar" }));
     await waitFor(() => expect(put).toEqual([{ roleIds: ["role-owner"], companies: [], version: 2 }]));
     expect(await screen.findByText("Quitamos a Lucía Fernández de Delta S.A.")).toBeVisible();
   });

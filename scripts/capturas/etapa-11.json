@@ -45001,8 +45001,16 @@
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-13T14:00:00Z",
-        "actions": [],
-        "readySelector": "main",
+        "actions": [
+          {
+            "type": "press",
+            "role": "button",
+            "name": "Más acciones",
+            "exact": true,
+            "key": "Enter"
+          }
+        ],
+        "readySelector": "[role=\"menuitem\"]",
         "readyText": "Cargar teléfonos",
         "responses": [
           {
@@ -46024,8 +46032,16 @@
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-13T14:00:00Z",
-        "actions": [],
-        "readySelector": "main header a[href='/org/usuarios/cargar-telefonos']",
+        "actions": [
+          {
+            "type": "press",
+            "role": "button",
+            "name": "Más acciones",
+            "exact": true,
+            "key": "Enter"
+          }
+        ],
+        "readySelector": "[role=\"menuitem\"]",
         "readyText": "Cargar teléfonos",
         "responses": [
           {

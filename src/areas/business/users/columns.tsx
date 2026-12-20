@@ -1,15 +1,15 @@
 import { initials } from "@/shared/lib/initials";
 import { Avatar } from "@/shared/ui/Avatar";
 import type { TFunction } from "i18next";
-import { Link } from "react-router";
+import type { SortableColumn } from "@/shared/ui/tableSort";
 import type { Column } from "@/shared/ui/DataTable";
 import type { OrganizationUserResponse } from "@/shared/api/types";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { DateText } from "@/shared/ui/format/DateText";
 import type { ReactNode } from "react";
-import { ListCard, RowAvatar } from "@/shared/ui/app/ListRow";
+import { CompactIdentity, RowAvatar } from "@/shared/ui/app/ListRow";
 import { defineStatusTones } from "@/shared/format/statusTones";
-import { StatusBadge } from "@/shared/ui/format/StatusBadge";
+import { StatusBadge, StatusMark } from "@/shared/ui/format/StatusBadge";
 import { EmailText } from "@/shared/ui/format/EmailText";
 import { PhoneText } from "@/shared/ui/format/PhoneText";
 import type { FormatState } from "@/shared/format/useFormat";
@@ -45,55 +45,94 @@ function companiesText(user: OrganizationUserResponse, t: TFunction): string | n
   return others.length > 0 ? t("users:columns.companyAndMore", { company: first.companyName, count: others.length }) : first.companyName;
 }
 
-function personAvatar(user: OrganizationUserResponse) {
+export function personAvatar(user: OrganizationUserResponse) {
   if (!user.displayName) return <RowAvatar name="" invitation phone={!user.email && Boolean(user.phone)} />;
   return <Avatar initials={initials(user.displayName)} className="rounded-full bg-[var(--marca-t)] text-[var(--marca-tx)]" />;
 }
 
-export function userPhoneRow(user: OrganizationUserResponse, t: TFunction, trailing: ReactNode, origin?: unknown): ReactNode {
-  const invitation = isUserInvitation(user);
-  const state = { label: t("users:columns.state"), value: <StatusBadge tones={userStateTones} value={user.state} /> };
-  const company = { label: t("users:columns.companies"), value: companiesText(user, t) ?? <EmptyValue /> };
-  const roles = user.roles.filter((role) => role.scope === "Organization").map((role) => role.name).join(", ");
-  const fields = invitation
-    ? [state, { label: t("common:invitationDelivery.column"), value: <InvitationDeliveryBadge value={user.invitationDelivery} channel={userInvitationChannel(user)} info={false} /> },
-      company, { label: t("users:columns.expires"), value: <DateText value={user.invitationExpiresAtUtc} kind="dateTime" /> }]
-    : [...(user.email && user.displayName ? [{ label: t("users:columns.email"), value: userContact(user) }] : []),
-      { label: t("users:card.role"), value: roles || <EmptyValue /> }, company, state];
-  return <ListCard layout="stacked" state={origin} key={user.memberId} to={`/org/usuarios/${encodeURIComponent(user.memberId)}`}
-    leading={personAvatar(user)}
-    title={user.displayName || userContact(user) || ""} fields={fields} trailing={trailing} />;
+type OpenDetail = (user: OrganizationUserResponse, trigger: HTMLElement) => void;
+
+// LC06. Solo se agrega un contacto autorizado cuando dos nombres visibles coinciden.
+export function repeatedNames(rows: readonly OrganizationUserResponse[]) {
+  const seen = new Set<string>();
+  const repeated = new Set<string>();
+  for (const row of rows) {
+    const name = row.displayName?.trim().toLowerCase();
+    if (!name) continue;
+    if (seen.has(name)) repeated.add(name);
+    seen.add(name);
+  }
+  return (row: OrganizationUserResponse) => repeated.has(row.displayName?.trim().toLowerCase() ?? "");
 }
 
-export function createUserColumns(t: TFunction, origin?: unknown): Column<OrganizationUserResponse>[] {
+type NeedsContact = ReturnType<typeof repeatedNames>;
+
+function identity(user: OrganizationUserResponse, t: TFunction, open: OpenDetail, needsContact: NeedsContact) {
+  const active = user.state === "Active";
+  return <CompactIdentity id={user.memberId} leading={personAvatar(user)}
+    title={needsContact(user) && (user.email || user.phone)
+      ? <>{user.displayName} <span className="font-normal text-[var(--t2)]">{"· "}{userContact(user)}</span></>
+      : user.displayName || userContact(user) || <EmptyValue />}
+    status={active ? <><StatusMark tones={userStateTones} value={user.state} /><span className="sr-only">{t("users:states.Active")}</span></> : null}
+    onOpen={(trigger) => open(user, trigger)} />;
+}
+
+function summary(user: OrganizationUserResponse, t: TFunction, phone: boolean) {
+  if (user.state === "Active") return phone ? null : companiesText(user, t) ?? t("users:filters.withoutCompany");
+  if (user.state === "Invited" || user.state === "Expired") return <span className="font-medium text-[var(--t2)]">
+    {t(user.state === "Invited" ? "users:columns.invited" : "users:columns.expired")}
+  </span>;
+  return <StatusBadge tones={userStateTones} value={user.state} />;
+}
+
+export function userPhoneRow(user: OrganizationUserResponse, t: TFunction, trailing: ReactNode, open: OpenDetail, needsContact: NeedsContact): ReactNode {
+  return <li className="flex min-h-14 items-center gap-2 border-b border-[var(--borde)] py-1 pr-1 pl-3 last:border-none">
+    {identity(user, t, open, needsContact)}
+    <span className="max-w-[38%] text-right text-xs wrap-anywhere empty:hidden">{summary(user, t, true)}</span>
+    {trailing}
+  </li>;
+}
+
+export function createUserColumns(t: TFunction, open: OpenDetail, needsContact: NeedsContact): Column<OrganizationUserResponse>[] {
   return [
-    {
-      // Tablero Usuarios (base de la 12): un dato por celda; el correo y hasta cuándo vale una invitación, en sus columnas.
-      id: "displayName", header: t("users:columns.person"), type: "custom", mobile: "primary", sortable: true, className: "w-[18%]",
-      cell: (user) => <Link state={origin} className="flex min-h-11 items-center gap-2 font-medium text-[var(--t1)] hover:underline" to={`/org/usuarios/${encodeURIComponent(user.memberId)}`}>{personAvatar(user)}<span className="min-w-0 wrap-anywhere">{user.displayName || userContact(user) || <EmptyValue />}</span></Link>,
-    },
-    // Tablero Usuarios: el correo, en gris; una invitación por teléfono no tiene correo y va con «—».
-    { id: "email", sortable: true, header: t("users:columns.email"), type: "custom", className: "w-[19%]",
-      cell: (user) => user.email ? <span className="text-[var(--t2)]"><EmailText value={user.email} /></span> : <EmptyValue /> },
-    {
-      id: "roles", header: t("users:columns.organizationRoles"), type: "text", className: "w-[11%]",
-      value: (user) => user.roles.filter((role) => role.scope === "Organization").map((role) => role.name).join(", ") || null,
-    },
-    {
-      id: "companies", header: t("users:columns.companies"), type: "custom",
-      // Tablero Usuarios: la primera empresa con «y N más».
-      cell: (user) => {
-        const companies = companiesText(user, t);
-        return companies ? <span className="text-[var(--t1)]">{companies}</span> : <EmptyValue />;
-      },
-    },
-    { id: "state", sortable: true, header: t("users:columns.state"), type: "status", tones: userStateTones, value: (user) => user.state, mobile: "status", className: "w-[13%] max-md:w-[38%]" },
-    // Tablero Usuarios-Base2 (0066 §4): cómo salió la invitación, después del estado, con su porqué en la (i).
-    { id: "invitationDelivery", sortable: true, sortAs: "status", header: t("common:invitationDelivery.column"), type: "custom", className: "w-[13%]",
-      cell: (user) => <InvitationDeliveryBadge value={isUserInvitation(user) ? user.invitationDelivery : null} channel={userInvitationChannel(user)} /> },
-    {
-      id: "invitationExpiresAtUtc", sortable: true, header: t("users:columns.expires"), type: "date", className: "w-[11%]",
-      value: (user) => isUserInvitation(user) ? user.invitationExpiresAtUtc ?? null : null,
-    },
+    { id: "displayName", header: t("users:columns.person"), type: "custom", sortable: true, mobile: "primary",
+      cell: (user) => identity(user, t, open, needsContact) },
+    { id: "companies", header: t("users:columns.summary"), type: "custom", className: "w-[36%] text-right",
+      cell: (user) => <div className="text-right text-[var(--t2)] wrap-anywhere">{summary(user, t, false)}</div> },
   ];
+}
+
+// El selector conserva los criterios del servidor aunque el dato se consulte en la ficha.
+export function userSortColumns(t: TFunction): SortableColumn[] {
+  return [
+    { id: "displayName", header: t("users:columns.person"), type: "text", sortable: true },
+    { id: "email", header: t("users:columns.email"), type: "text", sortable: true },
+    { id: "state", header: t("users:columns.state"), type: "status", sortable: true },
+    { id: "invitationDelivery", header: t("common:invitationDelivery.column"), type: "custom", sortable: true, sortAs: "status" },
+    { id: "invitationExpiresAtUtc", header: t("users:columns.expires"), type: "date", sortable: true },
+  ];
+}
+
+export function userDetails(user: OrganizationUserResponse, t: TFunction) {
+  const roles = user.roles.filter((role) => role.scope === "Organization").map((role) => role.name);
+  return [
+    ...(user.email ? [{ key: "email", label: t("users:columns.email"), value: <EmailText value={user.email} /> }] : []),
+    ...(user.phone ? [{ key: "phone", label: t("common:invitationDelivery.box.phone"), value: <PhoneText value={user.phone} /> }] : []),
+    { key: "roles", label: t("users:card.role"), value: roles.join(", ") || t("users:detail.noRoles") },
+    { key: "companies", label: t("users:detail.companyAccess"), value: user.companies.length ? <ul>{user.companies.map((company) =>
+      <li key={company.companyId}>{company.companyName}{company.roles?.length ? " · " + company.roles.map((role) => role.name).join(", ") : null}</li>)}</ul> : t("users:filters.withoutCompany") },
+    ...(isUserInvitation(user) ? [
+      { key: "delivery", label: t("common:invitationDelivery.column"), value: <InvitationDeliveryBadge value={user.invitationDelivery} channel={userInvitationChannel(user)} /> },
+      { key: "expires", label: t("users:columns.expires"), value: <DateText value={user.invitationExpiresAtUtc} kind="dateTime" /> },
+    ] : [{ key: "since", label: t("users:columns.since"), value: <DateText value={user.createdAtUtc} /> }]),
+  ];
+}
+
+export function removalDescription(member: OrganizationUserResponse, organizationName: string, t: TFunction) {
+  const managedDomain = member.hasManagedEmail && member.email ? member.email.slice(member.email.indexOf("@") + 1) : null;
+  return member.state === "PendingDeletion"
+    ? t("users:detail.confirm.removePendingDeletionDescription", { organization: organizationName })
+    : managedDomain
+      ? t("users:detail.confirm.removeManagedDescription", { organization: organizationName, domain: managedDomain })
+      : t("users:detail.confirm.removeDescription", { organization: organizationName });
 }

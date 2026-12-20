@@ -300,24 +300,21 @@ export function base12bSteps(ctx) {
     }
     return { reply, dialog };
   };
-  // La ficha de una invitación, buscada en Usuarios por su correo: la caja «Invitación».
   const openInvitation = async (email) => {
     await page.goto(url(`/org/usuarios?search=${encodeURIComponent(email)}`));
     await heading(page, "Usuarios");
-    await page.getByRole("link", { name: new RegExp(escapeRegExp(email), "u") }).filter({ visible: true }).first().click();
-    await page.waitForURL((current) => /^\/org\/usuarios\/[^/]+$/u.test(current.pathname));
-    const box = page.getByRole("region", { name: "Invitación", exact: true });
-    await box.waitFor();
-    return box;
+    await page.getByRole("button", { name: email, exact: true }).click();
+    const detail = page.getByRole("dialog", { name: "Detalle del usuario" });
+    await detail.getByText(email, { exact: true }).first().waitFor();
+    assert.equal(new URL(page.url()).pathname, "/org/usuarios");
+    return detail;
   };
-  // La entrega que dice la caja: la cola sale cada 250 ms en el entorno, así que se recarga hasta verla.
-  const deliveryIn = async (state, timeout = 60_000) => {
+  const deliveryIn = async (email, state, timeout = 60_000) => {
     const word = deliveryWords[state];
     for (const deadline = Date.now() + timeout; ;) {
-      const box = page.getByRole("region", { name: "Invitación", exact: true });
+      const box = await openInvitation(email);
       if (await box.getByText(word, { exact: true }).waitFor({ timeout: 5_000 }).then(() => true, () => false)) return box;
       assert.ok(Date.now() < deadline, `La entrega no llegó a «${word}».`);
-      await page.reload();
     }
   };
 
@@ -583,13 +580,13 @@ export function base12bSteps(ctx) {
       assert.ok(picked.every((name) => chosen.includes(name)) || /y 1 más/u.test(chosen), `La pieza dice las dos elegidas por su nombre o con «y N más», y dice «${chosen}».`);
       await dialog.getByRole("button", { name: /^Invitar$|^Enviar invitación$/u }).click();
       await dialog.waitFor({ state: "hidden" });
-      // Usuarios muestra Estado en la propia lista en ambos anchos (phoneTools="inline").
+      if (phone) await page.getByRole("button", { name: "Filtrar usuarios" }).click();
       const state = page.getByRole("button", { name: /^Estado/u }).filter({ visible: true }).first();
       await state.click();
       const options = await page.getByRole("option").filter({ visible: true }).allInnerTexts();
       assert.ok(options.length > 1 && options.every((text) => !/\(\d+\)|\b\d+\s*$/u.test(text.trim())), "El filtro que era segmentado no muestra cantidades.");
       await page.getByRole("option", { name: /^Invitación pendiente/u }).click();
-      if (phone) await state.waitFor();
+      if (phone) await page.getByRole("button", { name: "Listo", exact: true }).click();
       await page.waitForURL((current) => [...current.searchParams.values()].some((value) => /invit/iu.test(value)));
       await page.getByText(invitee, { exact: true }).filter({ visible: true }).first().waitFor();
       // La zona horaria: se busca por su ciudad y dice la hora de su país.
@@ -610,52 +607,54 @@ export function base12bSteps(ctx) {
     "09": async () => {
       await asOwner("/org/usuarios");
       await heading(page, "Usuarios");
-      const sortOf = () => new URL(page.url()).searchParams.get("orden") ?? new URL(page.url()).searchParams.get("sort");
+      const field = page.getByRole("button", { name: /^Columna/u });
+      const direction = page.getByRole("button", { name: /^Orden( |$)/u });
+      const by = page.getByRole("button", { name: /^Ordenar por/u });
+      const filters = page.getByRole("button", { name: "Filtrar usuarios" });
+      const select = async (control, name) => {
+        await control.click();
+        await page.getByRole("option", { name }).click();
+      };
       if (!phone) {
-        const header = page.getByRole("columnheader", { name: /^Vence/u });
-        const values = async () => {
-          const headers = await page.getByRole("columnheader").allInnerTexts();
-          const index = headers.findIndex((text) => text.trim().startsWith("Vence"));
-          const rows = page.getByRole("row").filter({ has: page.getByRole("cell") });
-          return Promise.all((await rows.all()).map(async (row) => (await row.getByRole("cell").nth(index).innerText()).trim()));
-        };
-        // Ordena el servidor: se lee la tabla cuando llega la respuesta con el orden pedido.
-        const sortedBy = (direction) => page.waitForResponse((response) => {
-          const current = new URL(response.url());
-          return current.pathname.startsWith("/api/users") && response.ok()
-            && (current.searchParams.get("sort") ?? "").replace(/^-/u, "") === "invitationExpiresAtUtc"
-            && (current.searchParams.get("sort") ?? "").startsWith("-") === (direction === "descending");
-        });
-        const settle = async () => { await page.locator('table[data-slot="table"]:not([aria-busy="true"])').first().waitFor(); await page.waitForTimeout(300); };
-        let reply = page.waitForResponse((response) => new URL(response.url()).pathname.startsWith("/api/users") && response.ok()
-          && /invitationExpiresAtUtc/u.test(new URL(response.url()).search));
-        await header.getByRole("button").click();
-        await reply; await settle();
-        const first = await header.getAttribute("aria-sort");
-        assert.ok(["ascending", "descending"].includes(first), `El encabezado dice cómo ordena, y dice «${first}».`);
-        const sorted = await values();
-        assert.ok(sorted.some((value) => value === "—" || value === "") && sorted.some((value) => /\d/u.test(value)),
-          "Hay personas sin vencimiento y una invitación con su fecha (la del paso 08).");
-        assert.ok(emptiesLast(sorted), `Ordenado ${first}, lo vacío va al final.`);
-        reply = sortedBy(first === "ascending" ? "descending" : "ascending");
-        await header.getByRole("button").click();
-        await reply; await settle();
-        const second = await header.getAttribute("aria-sort");
-        assert.notEqual(second, first, "El segundo toque invierte el orden.");
-        assert.ok(emptiesLast(await values()), `Ordenado ${second}, lo vacío sigue al final.`);
+        const header = page.getByRole("columnheader", { name: /^Usuario/u });
+        for (const order of ["descending", "ascending"]) {
+          await header.getByRole("button").click();
+          await page.getByRole("columnheader", { name: /^Usuario/u }).and(page.locator(`[aria-sort="${order}"]`)).waitFor();
+        }
       }
-      const by = page.getByRole("button", { name: /^Ordenar por/u }).filter({ visible: true }).first();
-      await by.click();
-      await page.getByRole("button", { name: /^Columna/u }).filter({ visible: true }).first().click();
-      await page.getByRole("option", { name: /^Usuario/u }).click();
-      await page.getByRole("button", { name: /^Orden( |$)/u }).filter({ visible: true }).first().click();
-      await page.getByRole("option", { name: /^De la Z a la A/u }).click();
-      if (phone) await page.getByRole("button", { name: /^Listo/u }).filter({ visible: true }).first().click().catch(() => {});
-      await page.keyboard.press("Escape").catch(() => {});
-      await page.getByRole("button", { name: "Ordenar por: Usuario, de la Z a la A", exact: true }).filter({ visible: true }).first().waitFor();
-      const sort = sortOf();
-      assert.ok(sort, "El orden queda en la dirección.");
-      return `${phone ? "" : "El encabezado «Vence» ordenó en los dos sentidos con lo vacío al final; "}«Ordenar por» quedó en «Usuario, de la Z a la A» y en la dirección (${sort}).`;
+      await (phone ? filters : by).click();
+      // Vence sigue disponible en el selector. Validar ambas respuestas y las identidades visibles en el orden recibido.
+      for (const sort of ["-invitationExpiresAtUtc", "invitationExpiresAtUtc"]) {
+        const reply = page.waitForResponse((response) => {
+          const current = new URL(response.url());
+          return current.pathname === "/api/users/paged" && response.ok() && current.searchParams.get("sort") === sort;
+        });
+        if (sort.startsWith("-")) await select(field, /^Vence/u);
+        else await select(direction, /^Más vieja primero/iu);
+        const { items } = await (await reply).json();
+        const dates = items.map((row) => row.invitationExpiresAtUtc);
+        assert.ok(dates.some(Boolean) && dates.some((date) => !date), "Deben aparecer invitaciones y miembros sin fecha.");
+        assert.ok(emptiesLast(dates), `Orden ${sort} con los vacíos al final.`);
+        const present = dates.filter(Boolean).map((date) => Date.parse(date));
+        assert.deepEqual(present, [...present].sort((a, b) => sort.startsWith("-") ? b - a : a - b));
+        await page.waitForFunction((ids) => {
+          const rows = document.querySelectorAll("main button[data-detail-id]");
+          return rows.length === ids.length && ids.every((id, i) => rows[i].dataset.detailId === id);
+        }, items.map((row) => row.memberId));
+      }
+      await select(field, /^Usuario/u);
+      await select(direction, /^De la Z a la A/u);
+      await page.waitForURL((current) => current.searchParams.get("sort") === "-displayName");
+      if (phone) {
+        await page.getByRole("button", { name: "Listo", exact: true }).click();
+        await filters.click();
+        assert.match(await direction.innerText(), /de la Z a la A/iu);
+        await page.getByRole("button", { name: "Listo", exact: true }).click();
+      } else {
+        await page.keyboard.press("Escape");
+        await page.getByRole("button", { name: "Ordenar por: Usuario, de la Z a la A", exact: true }).waitFor();
+      }
+      return "Vence mantuvo los vacíos al final en ambos sentidos. Usuario quedó de la Z a la A en el selector y en la dirección.";
     },
     // 270 y 273: el plazo de la organización quedó guardado, y el correo de un código llega con el nombre nuevo.
     "10": async () => {
@@ -755,8 +754,7 @@ export function base12bSteps(ctx) {
       }
       const seen = [];
       for (const state of states) {
-        await openInvitation(emails[state]);
-        const box = await deliveryIn(state);
+        const box = await deliveryIn(emails[state], state);
         if (state !== "Sent") {
           const why = await tooltipOf(page, box.getByRole("button", { name: `Más información sobre ${deliveryWords[state]}`, exact: true }));
           assert.equal(why, emailDeliveryReasons[state], `La (i) de «${deliveryWords[state]}» dice por qué.`);
@@ -766,13 +764,19 @@ export function base12bSteps(ctx) {
       }
       // «Reenviar invitación» de la «Sin confirmar»: pide revisar con la persona antes, y la nueva sale.
       const box = await openInvitation(emails.Uncertain);
-      await box.getByRole("button", { name: "Reenviar invitación", exact: true }).click();
+      await box.getByText("Sin confirmar", { exact: true }).waitFor();
+      await box.getByRole("button", { name: "Cerrar", exact: true }).last().click();
+      await box.waitFor({ state: "hidden" });
+      await page.getByRole("button", { name: `Acciones de ${emails.Uncertain}`, exact: true }).click();
+      await page.getByRole("menuitem", { name: "Reenviar invitación", exact: true }).click();
       const confirm = page.getByRole("dialog", { name: /^¿Reenviar la invitación a /u });
       await confirm.waitFor();
       assert.ok((await confirm.innerText()).replace(/\s+/gu, " ").includes(resendUncertainText), "La confirmación pide revisar con la persona antes de reenviar.");
       await confirm.getByRole("button", { name: "Reenviar", exact: true }).click();
       await page.getByText(`Reenviamos la invitación a ${emails.Uncertain}.`, { exact: true }).first().waitFor();
-      await deliveryIn("Sent");
+      const sent = await deliveryIn(emails.Uncertain, "Sent");
+      await sent.getByRole("button", { name: "Cerrar", exact: true }).last().click();
+      await sent.waitFor({ state: "hidden" });
       return `Las cuatro invitaciones dijeron ${seen.map((word) => `«${word}»`).join(", ")}, con su (i) salvo la enviada; «Reenviar» de la «Sin confirmar» pidió revisar con la persona y la reenvió, que quedó «Enviada».`;
     },
     // 0066 §2 y tableros WA-Chats-Base2 y Plat-WA-Chats-Base2: lo que salió sin que WhatsApp lo confirmara queda «Sin

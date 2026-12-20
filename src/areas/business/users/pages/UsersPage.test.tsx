@@ -1,5 +1,7 @@
+import { currentUserQueryKey } from "@/auth/useCurrentUser";
+import { usersQueryRoot } from "../api/users";
 import { currentUsers } from "@/test/mocks/currentUsers";
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -8,7 +10,7 @@ import { configureI18n, changeCulture } from "@/shared/i18n";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
-import { asPhone, cardData } from "@/test/utils/phone";
+import { asPhone } from "@/test/utils/phone";
 
 const ownerRole = {
   id: "role-owner", name: "Dueño", isSystemRole: true, scope: "Organization" as const, companyId: null,
@@ -28,7 +30,53 @@ beforeEach(async () => {
   await changeCulture("es-AR");
 });
 
+function mockMembers(items: { memberId: string; [key: string]: unknown }[]) {
+  server.use(
+    http.get("/api/users/paged", () => HttpResponse.json({ items, page: 1, pageSize: 10, totalCount: items.length, totalPages: 1, hasPrevious: false, hasNext: false })),
+    http.get("/api/users/filter-counts", () => HttpResponse.json({ all: items.length, active: items.length, pendingDeletion: 0, invited: 0, expired: 0, inactive: 0 })),
+    ...items.map((item) => http.get("/api/users/" + item.memberId, () => HttpResponse.json(item))),
+  );
+}
+
 describe("UsersPage", () => {
+  it.each([
+    { phone: false, manage: false }, { phone: false, manage: true },
+    { phone: true, manage: false }, { phone: true, manage: true },
+  ])("Por borrar · muestra la fecha sin habilitar edición (teléfono $phone, gestión $manage)", async ({ phone, manage }) => {
+    const restore = phone ? asPhone() : undefined;
+    try {
+      const user = userEvent.setup();
+      const organization = manage ? ["users.read", "users.manage"] : ["users.read"];
+      const pending = { ...member, state: "PendingDeletion", deletionScheduledForUtc: "2026-10-27T15:00:00Z" };
+      server.use(
+        http.get("/api/users/member-1", () => HttpResponse.json(pending)),
+        http.get("/api/users/paged", () => HttpResponse.json({ items: [pending], page: 1, pageSize: 10, totalCount: 1, totalPages: 1, hasPrevious: false, hasNext: false })),
+        http.get("/api/users/filter-counts", () => HttpResponse.json({ all: 1, active: 0, invited: 0, expired: 0, inactive: 0, pendingDeletion: 1 })),
+      );
+      const me = { ...currentUsers["business-e6-admin"], permissions: organization, effectivePermissions: { organization, platform: [], companies: {} } };
+      const { router } = renderRouteWithProviders("/org/usuarios", { as: "business-e6-admin", me });
+      const identity = await screen.findByRole("button", { name: member.displayName });
+      const actions = screen.queryByRole("button", { name: "Acciones de Lucía Fernández" });
+      if (manage) {
+        expect(actions).toBeVisible();
+        actions?.focus();
+        await user.keyboard("{Enter}");
+        const detail = await screen.findByRole("menuitem", { name: "Ver detalle" });
+        expect(screen.queryByRole("menuitem", { name: /Editar acceso|Administrar|Activar/ })).not.toBeInTheDocument();
+        await user.click(detail);
+      } else {
+        expect(actions).not.toBeInTheDocument();
+        await user.click(identity);
+      }
+      const dialog = await screen.findByRole("dialog", { name: "Detalle del usuario" });
+      const why = await within(dialog).findByRole("img", { name: "Pidió borrar su cuenta. Se borra el 27/10/2026." });
+      expect(why).toHaveAttribute("tabindex", "0");
+      expect(within(dialog).queryByRole("button", { name: "Guardar cambios" })).not.toBeInTheDocument();
+      expect(router.state.location.pathname).toBe("/org/usuarios");
+    } finally { restore?.(); }
+  });
+
+
   it("vuelve con la consulta y el foco en quien abrió la ficha", async () => {
     const user = userEvent.setup();
     server.use(
@@ -38,10 +86,37 @@ describe("UsersPage", () => {
     );
     const search = "?state=Active&sort=email&search=Luc";
     const { router } = renderRouteWithProviders("/org/usuarios" + search, { as: "business-e6-admin", me: { ...currentUsers["business-e6-admin"], permissions: ["users.read"], effectivePermissions: { organization: ["users.read"], platform: [], companies: {} } } });
-    await user.click(await screen.findByRole("link", { name: "Lucía Fernández" }));
+    const identity = await screen.findByRole("button", { name: "Lucía Fernández" });
+    expect(screen.queryByRole("button", { name: /Acciones de Lucía/ })).not.toBeInTheDocument();
+    identity.focus();
+    await user.keyboard("{Enter}");
+    const detail = await screen.findByRole("dialog", { name: "Detalle del usuario" });
+    expect(await within(detail).findByText("lucia@example.com")).toBeVisible();
+    expect(within(detail).getByText("Dueño")).toBeVisible();
+    expect(router.state.location.pathname).toBe("/org/usuarios");
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(identity).toHaveFocus());
+    expect(router.state.location.search).toBe(search);
+  });
+
+  it.each(["Editar acceso", "Administrar roles", "Administrar empresas"])("M1 · %s abre su sección y vuelve al origen", async (action) => {
+    const user = userEvent.setup();
+    server.use(
+      http.get("/api/users/paged", () => HttpResponse.json({ items: [member], page: 1, pageSize: 10, totalCount: 1, totalPages: 1, hasPrevious: false, hasNext: false })),
+      http.get("/api/users/filter-counts", () => HttpResponse.json({ all: 1, active: 1, invited: 0, expired: 0, inactive: 0, pendingDeletion: 0 })),
+      http.get("/api/users/member-1", () => HttpResponse.json(member)),
+    );
+    const search = "?state=Active&sort=email&search=Luc";
+    const { router } = renderRouteWithProviders("/org/usuarios" + search, { as: "business-e6-admin" });
+    (await screen.findByRole("button", { name: "Acciones de Lucía Fernández" })).focus();
+    await user.keyboard("{Enter}");
+    await user.click(await screen.findByRole("menuitem", { name: action }));
     await screen.findByRole("region", { name: "Acceso a la organización" });
+    const selector = action === "Editar acceso" ? "#user-access" : action === "Administrar roles" ? "[data-role-section]" : "[data-company-section]";
+    await waitFor(() => expect(document.querySelector(selector)).toHaveFocus());
     await user.click(screen.getByRole("link", { name: "Volver a Usuarios" }));
-    expect(await screen.findByRole("link", { name: "Lucía Fernández" })).toHaveFocus();
+    const identity = await screen.findByRole("button", { name: "Lucía Fernández" });
+    await waitFor(() => expect(identity).toHaveFocus());
     expect(router.state.location.search).toBe(search);
   });
 
@@ -76,11 +151,20 @@ describe("UsersPage", () => {
       http.get("/api/users/filter-counts", () => HttpResponse.json({ all: 1, active: 0, pendingDeletion: 0, invited: 1, expired: 0, inactive: 0 })),
     );
     renderRouteWithProviders("/org/usuarios", { as: "business-e6-admin", me });
+    await screen.findByRole("button", { name: "Lucía Fernández" });
+    if (!invite && !manage) {
+      expect(screen.queryByRole("button", { name: "Acciones de Lucía Fernández" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Invitar usuario" })).not.toBeInTheDocument();
+      return;
+    }
     const trigger = await screen.findByRole("button", { name: "Acciones de Lucía Fernández" });
     expect(Boolean(screen.queryByRole("button", { name: "Invitar usuario" }))).toBe(invite);
     trigger.focus();
     await user.keyboard("{Enter}");
     const actions = (await screen.findAllByRole("menuitem")).map((item) => item.textContent);
+    expect(actions[0]).toBe("Ver detalle");
+    expect(actions.includes("Administrar roles")).toBe(manage);
+    expect(actions.includes("Administrar empresas")).toBe(manage);
     expect(actions.includes("Reenviar invitación")).toBe(invite);
     expect(actions.includes("Revocar invitación")).toBe(invite);
   });
@@ -118,47 +202,45 @@ describe("UsersPage", () => {
       );
       renderRouteWithProviders("/org/usuarios", { as: "business-e6-admin" });
 
-      const row = await screen.findByRole("link", { name: /Lucía Fernández/ });
-      expect(row).toHaveAttribute("href", "/org/usuarios/member-1");
+      const row = await screen.findByRole("button", { name: "Lucía Fernández" });
+      expect(row).toHaveAttribute("aria-haspopup", "dialog");
       expect(screen.queryByRole("table")).not.toBeInTheDocument();
       expect(within(row.closest("li")!).getByText("Activo")).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Invitar usuario" })).toHaveClass("min-h-11");
       expect(screen.getByRole("searchbox")).toBeVisible();
-      expect(row.closest("li")?.querySelector("dl")).toHaveClass("grid-cols-2");
+      expect(row.closest("li")?.querySelector("dl")).toBeNull();
       expect(screen.getByRole("link", { name: "Volver a Más" })).toHaveAttribute("href", "/mas");
     } finally {
       restore();
     }
   });
 
-  // Lienzo v99 («Fecha corta»): en la lista del teléfono, cuándo vence va sin el año si es del año en curso; si no, completa.
-  // M-Usuarios-Base2 (263): la invitación es una tarjeta con su estado, su entrega, su empresa y hasta cuándo vale, cada dato
-  // nombrado.
-  it("en el teléfono, la invitación es una tarjeta que dice hasta cuándo vale, con la fecha completa", async () => {
-    vi.useFakeTimers({ toFake: ["Date"] });
-    vi.setSystemTime(new Date("2026-10-01T15:00:00Z"));
+  it("en el teléfono se consulta la fecha completa y la entrega desde la identidad", async () => {
     const restore = asPhone();
     try {
       const invitation = { ...member, userId: null, roles: [], state: "Invited" as const, invitationId: "invitation-1", invitationIssuedAtUtc: "2026-09-25T12:00:00Z" };
-      server.use(
-        http.get("/api/users/paged", () => HttpResponse.json({ items: [
+      const items = [
           { ...invitation, memberId: "member-2", displayName: "Sofía Herrera", email: "sofia@example.com", invitationExpiresAtUtc: "2026-10-02T12:00:00Z", invitationDelivery: "Uncertain" },
           { ...invitation, memberId: "member-3", displayName: "Valentina Ruiz", email: "valentina@example.com", invitationExpiresAtUtc: "2027-01-05T12:00:00Z" },
-        ], page: 1, pageSize: 10, totalCount: 2, totalPages: 1, hasPrevious: false, hasNext: false })),
+        ];
+      server.use(
+        ...items.map((item) => http.get("/api/users/" + item.memberId, () => HttpResponse.json(item))),
+        http.get("/api/users/paged", () => HttpResponse.json({ items, page: 1, pageSize: 10, totalCount: 2, totalPages: 1, hasPrevious: false, hasNext: false })),
         http.get("/api/users/filter-counts", () => HttpResponse.json({ all: 2, active: 0, pendingDeletion: 0, invited: 2, expired: 0, inactive: 0 })),
         http.get("/api/companies/paged", () => HttpResponse.json({ items: [], page: 1, pageSize: 100, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false })),
       );
       renderRouteWithProviders("/org/usuarios", { as: "business-e6-admin" });
 
-      const thisYear = (await screen.findByRole("link", { name: /Sofía Herrera/ })).closest("li")!;
-      // formatos.md (base de la 12): la fecha va completa, con su año, también la del año en curso.
-      expect(within(thisYear).getByText("02/10/2026, 09:00")).toHaveAttribute("datetime", "2026-10-02T12:00:00Z");
-      // M-Usuarios-Base2 (0066 §4): la entrega va segunda, sin su (i), que no se toca dentro de la tarjeta: la dice la ficha.
-      expect(cardData(thisYear)).toEqual([["Estado", "Invitación pendiente"], ["Entrega", "Sin confirmar"], ["Empresa", "—"], ["Vence", "02/10/2026, 09:00"]]);
-      expect(within(thisYear).queryByRole("button", { name: /^Más información/ })).not.toBeInTheDocument();
-      expect(thisYear.textContent).not.toContain("·");
-      const nextYear = screen.getByRole("link", { name: /Valentina Ruiz/ }).closest("li")!;
-      expect(within(nextYear).getByText("05/01/2027, 09:00")).toBeInTheDocument();
+      const user = userEvent.setup();
+      const identity = await screen.findByRole("button", { name: "Sofía Herrera" });
+      expect(within(identity.closest("li")!).queryByText("02/10/2026, 09:00")).not.toBeInTheDocument();
+      await user.click(identity);
+      const detail = await screen.findByRole("dialog");
+      expect(await within(detail).findByText("02/10/2026, 09:00")).toHaveAttribute("datetime", "2026-10-02T12:00:00Z");
+      expect(within(detail).getByText("Sin confirmar")).toBeVisible();
+      await user.keyboard("{Escape}");
+      await user.click(screen.getByRole("button", { name: "Valentina Ruiz" }));
+      expect(await within(await screen.findByRole("dialog")).findByText("05/01/2027, 09:00")).toBeVisible();
     } finally {
       restore();
       vi.useRealTimers();
@@ -181,22 +263,12 @@ describe("UsersPage", () => {
     const { container, router } = renderRouteWithProviders("/org/usuarios", { as: "business-e6-admin" });
 
     expect(await screen.findByRole("heading", { level: 1, name: "Usuarios" })).toBeVisible();
-    expect(await screen.findByRole("link", { name: "Lucía Fernández" })).toHaveAttribute("href", "/org/usuarios/member-1");
-    // Tablero Usuarios: el nombre en el color del texto, no en verde, y las columnas con sus anchos.
-    expect(screen.getByRole("link", { name: "Lucía Fernández" })).toHaveClass("font-medium", "text-[var(--t1)]");
-    expect(screen.getByRole("link", { name: "Lucía Fernández" })).not.toHaveClass("text-[var(--marca-tx)]");
-    // Tablero Usuarios (base de la 12): un dato por celda, con el correo y «Vence» en sus columnas.
-    expect(screen.getByRole("columnheader", { name: "Usuario" })).toHaveClass("w-[18%]");
-    expect(screen.getByRole("columnheader", { name: "Correo" })).toHaveClass("w-[19%]");
-    expect(screen.getByRole("columnheader", { name: "Rol en la organización" })).toHaveClass("w-[11%]");
-    expect(screen.getByRole("columnheader", { name: "Estado" })).toHaveClass("w-[13%]");
-    expect(screen.getByRole("columnheader", { name: "Vence" })).toHaveClass("w-[11%]");
+    const identity = await screen.findByRole("button", { name: "Lucía Fernández" });
+    expect(identity).toHaveAttribute("aria-haspopup", "dialog");
     expect(screen.getByRole("columnheader", { name: "Usuario" })).toBeVisible();
-    expect(screen.getByRole("columnheader", { name: "Rol en la organización" })).toBeVisible();
-    expect(screen.getByRole("columnheader", { name: "Empresa" })).toBeVisible();
-    expect(screen.getByRole("columnheader", { name: "Correo" })).toBeVisible();
+    expect(screen.getByRole("columnheader", { name: "Empresa o estado" })).toBeVisible();
     expect(screen.getByRole("search").parentElement).toContainElement(screen.getByRole("table"));
-    expect(screen.getByText("lucia@example.com")).toBeVisible();
+    expect(within(screen.getByRole("table")).queryByText("lucia@example.com")).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
 
     await user.type(screen.getByRole("searchbox", { name: "Buscar por nombre o correo" }), "Lucía");
@@ -242,13 +314,11 @@ describe("UsersPage", () => {
     // «N invitaciones» cuenta las pendientes y las vencidas.
     await waitFor(() => expect(heading.parentElement).toHaveTextContent("11 usuarios · 6 activos · 3 invitaciones"));
     const company = await screen.findByText("Delta S.A. y 1 más");
-    // Tablero Usuarios (base de la 12): un dato por celda. La empresa sin sus roles debajo, el correo en «Correo» y hasta
-    // cuándo vale una invitación en «Vence»; las filas, de 40 como mínimo.
     expect(company.closest("td")).toHaveTextContent(/^Delta S\.A\. y 1 más$/);
     expect(screen.queryByText("Delta Sur S.R.L.")).not.toBeInTheDocument();
     expect(screen.queryByText("Solo lectura")).not.toBeInTheDocument();
-    expect(screen.getAllByText("lucia@example.com").some((cell) => cell.closest("td"))).toBe(true);
-    expect(screen.getAllByRole("cell").some((cell) => cell.textContent === "02/10/2026")).toBe(true);
+    expect(screen.getAllByRole("cell").some((cell) => cell.textContent === "lucia@example.com")).toBe(false);
+    expect(screen.getAllByRole("cell").some((cell) => cell.textContent === "02/10/2026")).toBe(false);
     expect(document.querySelector('[data-slot="cell-detail"]')).toBeNull();
     expect(screen.getAllByRole("row").slice(1).every((row) => row.classList.contains("h-10"))).toBe(true);
 
@@ -272,20 +342,21 @@ describe("UsersPage", () => {
   });
 
   // Tablero Usuarios (base de la 12): una invitación vencida dice «Invitación vencida» y su fecha va en «Vence».
-  it("tablero Usuarios: la invitación vencida dice su estado y la fecha va en «Vence»", async () => {
+  it("la invitación vencida indica su estado y la fecha se consulta en el detalle", async () => {
     const expired = { ...member, memberId: "member-3", userId: null, displayName: "", email: "valentina@example.com", state: "Expired" as const,
       roles: [], invitationId: "invitation-3", invitationIssuedAtUtc: "2026-09-22T12:00:00Z", invitationExpiresAtUtc: "2026-09-29T12:00:00Z" };
     server.use(
+      http.get("/api/users/member-3", () => HttpResponse.json(expired)),
       http.get("/api/users/paged", () => HttpResponse.json({ items: [expired], page: 1, pageSize: 10, totalCount: 1, totalPages: 1, hasPrevious: false, hasNext: false })),
       http.get("/api/users/filter-counts", () => HttpResponse.json({ all: 1, active: 0, pendingDeletion: 0, invited: 0, expired: 1, inactive: 0 })),
       http.get("/api/companies/paged", () => HttpResponse.json({ items: [], page: 1, pageSize: 100, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false })),
     );
     renderRouteWithProviders("/org/usuarios", { as: "business-e6-admin" });
 
-    const state = await screen.findByText("Invitación vencida");
-    // La fecha va en «Vence», la columna que sigue a «Entrega» (Usuarios-Base2).
-    expect(state.closest("tr")!.querySelectorAll("td")[6]).toHaveTextContent(/^29\/09\/2026$/);
-    expect(screen.queryByText(/^Vence /)).not.toBeInTheDocument();
+    const state = await screen.findByText("Vencida");
+    const user = userEvent.setup();
+    await user.click(within(state.closest("tr")!).getByRole("button", { name: /^(?!Acciones)/ }));
+    expect(await within(await screen.findByRole("dialog")).findByText(/^29\/09\/2026/)).toBeVisible();
   });
 
   it("tablero Usuarios: confirmaciones y avisos con el nombre, en pasado", async () => {
@@ -333,7 +404,7 @@ describe("UsersPage", () => {
       http.delete("/api/users/invitations/invitation-4", () => new HttpResponse(null, { status: 204 })),
     );
     renderRouteWithProviders("/org/usuarios", { as: "business-e6-admin" });
-    expect(await screen.findByRole("link", { name: /555-0200/ })).toHaveAttribute("href", "/org/usuarios/member-4");
+    expect(await screen.findByRole("button", { name: /^(?!Acciones).*555-0200$/ })).toHaveAttribute("aria-haspopup", "dialog");
     const trigger = await screen.findByRole("button", { name: /^Acciones de .*555-0200$/ });
     trigger.focus();
     await user.keyboard("{Enter}");
@@ -347,35 +418,45 @@ describe("UsersPage", () => {
   // (i) según el canal; la enviada va sin (i) y quien no tiene invitación pendiente, con la raya.
   it("tablero Usuarios-Base2: «Entrega» dice cómo salió cada invitación, con su porqué en la (i)", async () => {
     const invitation = { ...member, userId: null, roles: [], state: "Invited" as const, invitationIssuedAtUtc: "2026-09-25T12:00:00Z", invitationExpiresAtUtc: "2027-10-02T12:00:00Z" };
-    server.use(
-      http.get("/api/users/paged", () => HttpResponse.json({ items: [
+    const items = [
         { ...member, invitationDelivery: null },
         { ...invitation, memberId: "member-2", displayName: "Sofía Herrera", email: "sofia@example.com", invitationId: "inv-2", invitationDelivery: "Uncertain" },
         { ...invitation, memberId: "member-3", displayName: "", email: null, phone: "+5493515550200", invitationId: "inv-3", invitationDelivery: "Failed" },
         { ...invitation, memberId: "member-4", displayName: "Ana Gómez", email: "ana@example.com", invitationId: "inv-4", invitationDelivery: "Sent" },
         { ...invitation, memberId: "member-5", displayName: "Beto Ruiz", email: "beto@example.com", invitationId: "inv-5", invitationDelivery: "Pending" },
-      ], page: 1, pageSize: 10, totalCount: 5, totalPages: 1, hasPrevious: false, hasNext: false })),
+      ];
+    server.use(
+      ...items.map((item) => http.get("/api/users/" + item.memberId, () => HttpResponse.json(item))),
+      http.get("/api/users/paged", () => HttpResponse.json({ items, page: 1, pageSize: 10, totalCount: 5, totalPages: 1, hasPrevious: false, hasNext: false })),
       http.get("/api/users/filter-counts", () => HttpResponse.json({ all: 5, active: 1, pendingDeletion: 0, invited: 4, expired: 0, inactive: 0 })),
       http.get("/api/companies/paged", () => HttpResponse.json({ items: [], page: 1, pageSize: 100, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false })),
     );
     const { container } = renderRouteWithProviders("/org/usuarios", { as: "business-e6-admin" });
 
-    const sofia = (await screen.findByRole("link", { name: "Sofía Herrera" })).closest("tr")!;
-    const headers = screen.getAllByRole("columnheader").map((header) => header.textContent);
-    expect(headers.indexOf("Entrega")).toBe(headers.indexOf("Estado") + 1);
-    expect(within(sofia).getByText("Sin confirmar")).toBeVisible();
-    expect(within(sofia).getByRole("button", { name: "Más información sobre Sin confirmar" }))
+    const user = userEvent.setup();
+    const show = async (name: string | RegExp) => {
+      await user.click(await screen.findByRole("button", { name }));
+      const dialog = within(await screen.findByRole("dialog"));
+      await dialog.findByText("Rol");
+      return dialog;
+    };
+    const sofia = await show("Sofía Herrera");
+    expect(sofia.getByText("Sin confirmar")).toBeVisible();
+    expect(sofia.getByRole("button", { name: "Más información sobre Sin confirmar" }))
       .toHaveAccessibleDescription("No sabemos si llegó: el servidor de correo no confirmó el envío. Revisá con la persona antes de reenviarla.");
-    const byPhone = screen.getByRole("link", { name: /555-0200/ }).closest("tr")!;
-    expect(within(byPhone).getByRole("button", { name: "Más información sobre No se pudo enviar" }))
+    await user.keyboard("{Escape}");
+    const byPhone = await show(/^(?!Acciones).*555-0200/);
+    expect(byPhone.getByRole("button", { name: "Más información sobre No se pudo enviar" }))
       .toHaveAccessibleDescription("WhatsApp no pudo entregarla a ese número.");
-    const ana = screen.getByRole("link", { name: "Ana Gómez" }).closest("tr")!;
-    expect(within(ana).getByText("Enviada")).toBeVisible();
-    expect(within(ana).queryByRole("button", { name: /^Más información/ })).not.toBeInTheDocument();
-    expect(within(screen.getByRole("link", { name: "Beto Ruiz" }).closest("tr")!).getByRole("button", { name: "Más información sobre Pendiente" }))
+    await user.keyboard("{Escape}");
+    const ana = await show("Ana Gómez");
+    expect(ana.getByText("Enviada")).toBeVisible();
+    expect(ana.queryByRole("button", { name: /^Más información/ })).not.toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    expect((await show("Beto Ruiz")).getByRole("button", { name: "Más información sobre Pendiente" }))
       .toHaveAccessibleDescription("Está en la cola: sale en unos minutos.");
-    const lucia = screen.getByRole("link", { name: "Lucía Fernández" }).closest("tr")!;
-    expect(within(lucia).getAllByRole("cell")[headers.indexOf("Entrega")]).toHaveTextContent("—");
+    await user.keyboard("{Escape}");
+    expect((await show("Lucía Fernández")).queryByText("Entrega")).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
 
@@ -680,19 +761,30 @@ describe("UsersPage", () => {
   it("reenviar A y B, y reintentar A después de B: cada una con su clave y sin 422", async () => {
     const user = userEvent.setup();
     const invitation = { ...member, userId: null, roles: [], state: "Invited" as const, invitationIssuedAtUtc: "2026-09-25T12:00:00Z", invitationExpiresAtUtc: "2027-10-02T12:00:00Z" };
+    let release: (() => void) | undefined;
+    const sorting = new Promise<void>((resolve) => { release = resolve; });
+    let reads = 0;
+    let complete: (() => void) | undefined;
+    const sending = new Promise<void>((resolve) => { complete = resolve; });
     const owners = new Map<string, string>(); const sent: { invitationId: string; key: string }[] = [];
     server.use(
-      http.get("/api/users/paged", () => HttpResponse.json({ items: [
+      http.get("/api/users/paged", async () => {
+        const ordered = ++reads > 1;
+        if (ordered) await sorting;
+        const items = [
         { ...invitation, memberId: "member-a", displayName: "Ana Gómez", email: "ana@example.com", invitationId: "inv-a" },
         { ...invitation, memberId: "member-b", displayName: "Beto Ruiz", email: "beto@example.com", invitationId: "inv-b" },
-      ], page: 1, pageSize: 10, totalCount: 2, totalPages: 1, hasPrevious: false, hasNext: false })),
+        ];
+        return HttpResponse.json({ items: ordered ? items.reverse() : items, page: 1, pageSize: 10, totalCount: 2, totalPages: 1, hasPrevious: false, hasNext: false });
+      }),
       http.get("/api/users/filter-counts", () => HttpResponse.json({ all: 2, active: 0, pendingDeletion: 0, invited: 2, expired: 0, inactive: 0 })),
       http.get("/api/companies/paged", () => HttpResponse.json({ items: [], page: 1, pageSize: 100, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false })),
-      http.post("/api/users/invitations/:invitationId/resend", ({ params, request }) => {
+      http.post("/api/users/invitations/:invitationId/resend", async ({ params, request }) => {
         const invitationId = String(params.invitationId); const key = request.headers.get("Idempotency-Key") ?? "";
         sent.push({ invitationId, key });
         if (owners.has(key) && owners.get(key) !== invitationId) return HttpResponse.json({ code: "Request.IdempotencyKeyReused" }, { status: 422 });
         owners.set(key, invitationId);
+        if (sent.length === 1) await sending;
         return sent.length === 1 ? HttpResponse.error() : HttpResponse.json("inv-new");
       }),
     );
@@ -703,7 +795,19 @@ describe("UsersPage", () => {
     };
 
     await resend("Ana Gómez");
-    await waitFor(() => expect(sent).toHaveLength(1));
+    try {
+      await waitFor(() => expect(sent).toHaveLength(1));
+      const trigger = screen.getByRole("button", { name: "Acciones de Ana Gómez" });
+      await waitFor(() => expect(trigger).toHaveAttribute("aria-busy", "true"));
+      await user.click(trigger);
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    } finally { complete?.(); }
+    await waitFor(() => expect(screen.getByRole("button", { name: "Acciones de Ana Gómez" })).not.toHaveAttribute("aria-busy"));
+    await user.click(within(screen.getByRole("columnheader", { name: "Usuario" })).getByRole("button"));
+    try {
+      await waitFor(() => expect(screen.getByRole("table")).toHaveAttribute("aria-busy", "true"));
+    } finally { release?.(); }
+    await waitFor(() => expect(screen.getByRole("table")).not.toHaveAttribute("aria-busy"));
     await resend("Beto Ruiz");
     expect(await screen.findByText("Reenviamos la invitación a beto@example.com.")).toBeVisible();
     await resend("Ana Gómez");
@@ -754,4 +858,147 @@ describe("UsersPage", () => {
     expect(screen.getByText(/50 usuarios/)).toBeVisible();
     expect(await axe(container)).toHaveNoViolations();
   });
+});
+
+describe.each([false, true])("Usuarios · identidad y permisos · teléfono %s", (phone) => {
+  beforeEach(() => phone ? asPhone() : undefined);
+  const as = "business-e6-admin";
+  const neighbor = { ...member, displayName: "Ana Paz", memberId: "member-2", userId: "user-2", email: "ana@example.com" };
+  const identity = () => screen.findByRole("button", { name: member.displayName });
+  const menu = async (user: ReturnType<typeof userEvent.setup>, name: string | RegExp) => {
+    const trigger = await screen.findByRole("button", { name });
+    trigger.focus();
+    await user.keyboard("{Enter}");
+    await screen.findByRole("menu");
+    return trigger;
+  };
+  beforeEach(() => {
+    mockMembers([member, neighbor]);
+  });
+
+  it("distingue homónimos en identidad, menú y quita y actúa sobre la persona elegida", async () => {
+    const user = userEvent.setup();
+    const removed: string[] = [];
+    mockMembers([member, { ...neighbor, displayName: member.displayName }]);
+    server.use(http.delete("/api/users/:id", ({ params }) => { removed.push(String(params.id)); return new HttpResponse(null, { status: 204 }); }));
+    renderRouteWithProviders("/org/usuarios", { as });
+    const chosen = await screen.findByRole("button", { name: /^Lucía Fernández.*ana@example/ });
+    expect(chosen).toHaveAccessibleDescription("Activo");
+    await menu(user, /^Acciones de Lucía Fernández.*ana@example/);
+    const options = screen.getByRole("menu");
+    const sheet = options.closest('[role="dialog"]') ?? options;
+    expect(sheet).toHaveTextContent(neighbor.email);
+    expect(Array.from(sheet.querySelectorAll("wbr"), (breakpoint) => breakpoint.nextSibling?.textContent)).toEqual(["example", ".com"]);
+    await user.click(within(options).getByRole("menuitem", { name: "Quitar de la organización" }));
+    const dialog = await screen.findByRole("dialog", { name: /¿Quitar a Lucía Fernández.*ana@example/ });
+    await user.click(within(dialog).getByRole("button", { name: "Quitar" }));
+    await waitFor(() => expect(removed).toEqual([neighbor.memberId]));
+  });
+
+  it("distingue por teléfono a quien no tiene correo antes de reactivar", async () => {
+    const user = userEvent.setup();
+    const updates: string[] = [];
+    mockMembers([{ ...member, state: "Inactive" }, { ...neighbor, state: "Inactive", displayName: member.displayName, email: null, phone: "+5493515550200" }]);
+    server.use(http.put("/api/users/:id/status", ({ params }) => { updates.push(String(params.id)); return HttpResponse.json({ version: 3 }); }));
+    renderRouteWithProviders("/org/usuarios", { as });
+    await menu(user, /^Acciones de Lucía Fernández.*555-0200/);
+    await user.click(screen.getByRole("menuitem", { name: "Reactivar" }));
+    await waitFor(() => expect(updates).toEqual([neighbor.memberId]));
+  });
+
+  it("cancelar Quitar vuelve al ⋮ del miembro sin enviar la baja", async () => {
+    const user = userEvent.setup();
+    const remove = vi.fn();
+    server.use(http.delete("/api/users/:id", () => { remove(); return new HttpResponse(null, { status: 204 }); }));
+    renderRouteWithProviders("/org/usuarios", { as });
+    const trigger = await menu(user, "Acciones de Lucía Fernández");
+    await user.click(screen.getByRole("menuitem", { name: "Quitar de la organización" }));
+    await user.click(await screen.findByRole("button", { name: "Cancelar" }));
+    await waitFor(() => expect(trigger).toHaveFocus());
+    expect(remove).not.toHaveBeenCalled();
+  });
+
+  it.each([true, false])("al retirar la fila vuelve al vecino o al buscador (vecino %s)", async (hasNeighbor) => {
+    const user = userEvent.setup();
+    const { queryClient } = renderRouteWithProviders("/org/usuarios", { as });
+    const origin = await identity();
+    expect(origin).toHaveAccessibleDescription("Activo");
+    await user.click(origin);
+    await screen.findByText(member.email);
+    mockMembers(hasNeighbor ? [neighbor] : []);
+    await act(async () => { await queryClient.invalidateQueries({ queryKey: usersQueryRoot }); });
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    const next = hasNeighbor ? screen.getByRole("button", { name: neighbor.displayName }) : screen.getByRole("searchbox");
+    await waitFor(() => expect(next).toHaveFocus());
+  });
+
+  it.each([403, 404])("revalida antes de cada lectura, sin revelar el contacto al recibir %s", async (status) => {
+    const user = userEvent.setup();
+    const me = { ...currentUsers[as], permissions: ["users.read"], effectivePermissions: { organization: ["users.read"], platform: [], companies: {} } };
+    renderRouteWithProviders("/org/usuarios", { as, me });
+    const origin = await identity();
+    await user.click(origin);
+    await screen.findByText(member.email);
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(origin).toHaveFocus());
+    let release: (() => void) | undefined;
+    const waiting = new Promise<void>((resolve) => { release = resolve; });
+    const get = vi.fn();
+    server.use(http.get("/api/users/member-1", async () => {
+      get();
+      await waiting;
+      return HttpResponse.json({ status, code: status === 403 ? "Authorization.Forbidden" : "Users.User.NotFound" }, { status });
+    }));
+    try {
+      await user.click(origin);
+      expect(screen.queryByText(member.email)).not.toBeInTheDocument();
+      await waitFor(() => expect(get).toHaveBeenCalledOnce());
+    } finally { release?.(); }
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Detalle del usuario" })).not.toBeInTheDocument());
+    expect(screen.queryByText(member.email)).not.toBeInTheDocument();
+  });
+
+  it.each(["permiso", "organización"])("descarta respuestas tardías al cambiar de %s", async (change) => {
+    const user = userEvent.setup();
+    let release: (() => void) | undefined;
+    const waiting = new Promise<void>((resolve) => { release = resolve; });
+    const aborted = vi.fn();
+    const started = vi.fn();
+    server.use(http.get("/api/users/member-1", async ({ request }) => {
+      request.signal.addEventListener("abort", aborted);
+      started();
+      await waiting;
+      return HttpResponse.json(member);
+    }));
+    const { queryClient } = renderRouteWithProviders("/org/usuarios", { as });
+    try {
+      await user.click(await identity());
+      await waitFor(() => expect(started).toHaveBeenCalledOnce());
+      expect(screen.queryByText(member.email)).not.toBeInTheDocument();
+      act(() => {
+        queryClient.setQueryData(currentUserQueryKey, change === "permiso"
+          ? { ...currentUsers[as], permissions: [], effectivePermissions: { organization: [], platform: [], companies: {} } }
+          : { ...currentUsers[as], activeTenantId: "other-organization" });
+      });
+      await waitFor(() => expect(aborted).toHaveBeenCalledOnce());
+    } finally { release?.(); }
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(screen.queryByText(member.email)).not.toBeInTheDocument();
+  });
+});
+
+it.each(["Escape", "Listo"])("Filtros en el teléfono · %s devuelve el foco al botón", async (close) => {
+  const restore = asPhone();
+  try {
+    const user = userEvent.setup();
+    mockMembers([member]);
+    renderRouteWithProviders("/org/usuarios", { as: "business-e6-admin" });
+    const trigger = await screen.findByRole("button", { name: "Filtrar usuarios" });
+    trigger.focus();
+    await user.keyboard("{Enter}");
+    const dialog = await screen.findByRole("dialog", { name: "Filtros" });
+    if (close === "Escape") await user.keyboard("{Escape}");
+    else await user.click(within(dialog).getByRole("button", { name: "Listo" }));
+    await waitFor(() => expect(trigger).toHaveFocus());
+  } finally { restore(); }
 });

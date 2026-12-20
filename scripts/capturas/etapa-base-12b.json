@@ -27,7 +27,7 @@
         "now": "2026-10-13T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "Sin confirmar",
+        "readyText": "Tomás Acosta",
         "responses": [
           {
             "method": "GET",
@@ -698,6 +698,12 @@
         "userFixture": "visual-owner",
         "now": "2026-10-13T14:00:00Z",
         "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "011 15-5555-8812",
+            "exact": true
+          },
           {
             "type": "click",
             "role": "button",
@@ -2853,7 +2859,7 @@
         "now": "2026-10-13T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "Sin confirmar",
+        "readyText": "Tomás Acosta",
         "responses": [
           {
             "method": "GET",
@@ -3499,7 +3505,7 @@
         "now": "2026-10-13T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "Sin confirmar",
+        "readyText": "Tomás Acosta",
         "responses": [
           {
             "method": "GET",

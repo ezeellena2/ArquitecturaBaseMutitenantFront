@@ -1,5 +1,11 @@
 import assert from "node:assert/strict";
 
+export async function waitForTransientNotices(page) {
+  // Sonner pausa su vencimiento mientras el puntero queda sobre la franja del último clic.
+  await page.mouse.move(0, 0);
+  await page.locator('[data-sonner-toast]:not([data-type="error"]):not([data-type="loading"])').first().waitFor({ state: "detached" });
+}
+
 export const accountAddMethodName = /^(Agregar correo o teléfono|Agregar correo|Add email or phone|Add email)$/;
 
 /** Usa la acción publicada según la capacidad y elige explícitamente el correo si hay dos métodos. */

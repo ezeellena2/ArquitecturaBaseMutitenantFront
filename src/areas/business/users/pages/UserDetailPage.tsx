@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueries, useQueryClient } from "@tanstack/react-query";
 import { Building2, Contact } from "lucide-react";
 import { CloseIcon, ShieldIcon, UserMinusIcon } from "@/shared/ui/icons";
-import { Suspense, useCallback, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useController } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
 import { useLocation, useNavigate, useParams, useSearchParams } from "react-router";
@@ -49,7 +49,7 @@ import { DateText } from "@/shared/ui/format/DateText";
 import { StatusBadge } from "@/shared/ui/format/StatusBadge";
 import { activeOrganization, homeOf } from "@/tenancy/access";
 import { fetchUser, removeUser, resendUserInvitation, revokeUserInvitation, updateUser, userQueryKey, usersQueryRoot } from "../api/users";
-import { userContact, userContactText, userInvitationChannel, userStateTones } from "../columns";
+import { removalDescription, userContact, userContactText, userInvitationChannel, userStateTones } from "../columns";
 import { useFormat } from "@/shared/format/useFormat";
 import { ChoiceSheet, RadioRow } from "@/shared/ui/app/ChoiceSheet";
 import { RolesField } from "../components/RolesField";
@@ -123,7 +123,7 @@ export function UserDetailPage() {
 
 /// La ficha de una persona (tableros Usuario y M-Usuario), como el editor de Roles: el acceso con React Hook Form y zod,
 /// la versión de `useEditForm`, y el 409, «Cambios sin guardar», la franja y «¿Salir sin guardar?» de `useEditPage`. Las
-/// empresas se guardan al momento, desde su diálogo o el ⋮, y conservan lo que se está editando del acceso.
+/// empresas se guardan al confirmar su diálogo, y conservan lo que se está editando del acceso.
 function UserDetail({ memberId, member, reload, back }: { back: { to: string; label: string; state?: unknown }; memberId: string; member: OrganizationUserResponse; reload: () => Promise<OrganizationUserResponse | undefined> }) {
   const { t } = useTranslation(["users", "common"]);
   const format = useFormat();
@@ -150,6 +150,7 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
   const isActiveField = useController({ control: form.control, name: "isActive" });
   const roleIdsField = useController({ control: form.control, name: "roleIds" });
   const current: AccessForm = { isActive: isActiveField.field.value, roleIds: roleIdsField.field.value };
+  const [removal, setRemoval] = useState<{ companyId: string; version: number; trigger: HTMLElement | null } | null>(null);
   const [companyDialog, setCompanyDialog] = useState<CompanyDialogState | null>(null);
   // FRM-Usuario-Datos: las pestañas que suman los módulos («Datos»). Sin ninguna, la ficha va como siempre, sin la barra. Cada
   // una se monta al abrirla y sigue montada, con lo que tenga escrito; si tiene cambios sin guardar, salir pregunta.
@@ -203,6 +204,9 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
   const companyRoles = companyRoleQuery.knownItems;
   const activeCompanies = registry.filter((company) => company.status === "Active");
   const { preserved: preservedCompanyIds, changeable: changeableAssignments } = companyAssignments(member.companies, registry);
+  const removingCompany = removal && editable && member.version === removal.version && !preservedCompanyIds.has(removal.companyId)
+    ? member.companies.find((company) => company.companyId === removal.companyId) : undefined;
+  if (removal && !removingCompany) setRemoval(null);
   // La propuesta es de esta persona y entra en la ficha: una empresa que la ficha conserva como está (inactiva) no entra.
   const proposalFor = (proposal: { readonly target?: { readonly id: string } | null }) => proposal.target?.id === memberId;
   const editReady = editProposal.status === "ready" && editable && proposalFor(editProposal.proposal)
@@ -306,7 +310,6 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
   const activeAssignedCount = new Set(registry.filter((company) => company.status === "Active" && assignedCompanyIds.has(company.id)).map((company) => company.id)).size;
   const companyName = (companyId: string) => activeCompanies.find((company) => company.id === companyId)?.name
     ?? member.companies.find((company) => company.companyId === companyId)?.companyName ?? "";
-  const managedDomain = member.hasManagedEmail && member.email ? member.email.slice(member.email.indexOf("@") + 1) : null;
 
   // Lo elegido va en el orden de lo guardado: sacar un rol y volver a ponerlo no cuenta como un cambio.
   function changeAccess(change: Partial<AccessForm>) {
@@ -335,9 +338,10 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
   // Las empresas se guardan al momento, desde el diálogo o el ⋮: no esperan a «Guardar cambios». El ⋮ actúa sobre la
   // última lectura; el diálogo, sobre la de cuando se abrió.
   function saveCompanies(assignments: CompanyAssignment[], message: string, origin: SaveOrigin, sentVersion = member.version) {
-    if (!editable) return;
+    if (!editable || save.isPending) return;
     if (origin === "dialog") companyFailure.clear(); else setFailure(undefined);
-    save.mutate({ request: { roleIds: organizationRoleIds(member), companies: assignments, version: sentVersion }, message, origin });
+    save.mutate({ request: { roleIds: organizationRoleIds(member), companies: assignments, version: sentVersion }, message, origin },
+      { onSettled: () => setRemoval(null) });
   }
 
   function saveCompanyDialog({ mode, version: openedVersion }: CompanyDialogState, assignment: CompanyAssignment) {
@@ -374,11 +378,7 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
     });
   }
 
-  const removeDescription = pendingDeletion
-    ? t("users:detail.confirm.removePendingDeletionDescription", { organization: organizationName })
-    : managedDomain
-      ? t("users:detail.confirm.removeManagedDescription", { organization: organizationName, domain: managedDomain })
-      : t("users:detail.confirm.removeDescription", { organization: organizationName });
+  const removeDescription = removalDescription(member, organizationName, t);
   // La confirmación espera la respuesta y se cierra con ella, sea cual sea («Criterio · Diálogos»).
   const settled = () => setConfirmAction(null);
   const confirmations = {
@@ -422,7 +422,16 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
     {detail}
   </>;
 
-  const accessBody = <div className="flex flex-col gap-4 max-md:gap-3 max-md:p-3">
+  const { state: entry } = useLocation();
+  const section = (entry as { section?: string } | null)?.section;
+  const accessBodyRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!editable || !section || inModuleTab) return;
+    const destination = section === "companies" ? "[data-company-section]" : section === "roles" ? "[data-role-section]" : "form";
+    accessBodyRef.current?.querySelector<HTMLElement>(destination)?.focus();
+  }, [editable, section, inModuleTab]);
+
+  const accessBody = <div ref={accessBodyRef} className="flex flex-col gap-4 max-md:gap-3 max-md:p-3">
     {/* Tablero Usuario: el error de guardado, en una franja debajo de la banda. En el teléfono va en la banda debajo de
         la barra (M-Usuario, v106): la pone useEditPage en `banner`. */}
     {edit.formError}
@@ -441,14 +450,14 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
     ]} resend={canActOnInvitation ? { onClick: () => confirmResend.start(), pending: resend.isPending } : undefined} /> : null}
 
     <Section headingIcon={<Contact className="size-4" />} title={t("users:detail.accessTitle")}>
-      <form id="user-access" noValidate aria-label={displayName || t("users:detail.title")} onSubmit={(event) => { void submit(event); }}>
+      <form tabIndex={-1} id="user-access" noValidate aria-label={displayName || t("users:detail.title")} onSubmit={(event) => { void submit(event); }}>
         {/* Tablero M-Usuario: en el teléfono, filas con › que abren una hoja para elegir. */}
         {phone ? <ul className="m-0 list-none p-0">
           {/* 175: el renglón «Estado» va solo si se puede cambiar; si no, repetía la banda. */}
           {editable && isMember ? <SettingsItem title={t("users:detail.status")} detail={stateLabel} onClick={() => setSheet("state")} /> : null}
           {/* M-Usuario-Base2 («Elegir los roles»): la fila abre la pieza a pantalla completa, con la descripción de cada rol, lo
               que no se puede dar apagado con su motivo (269) y «Listo (N)». */}
-          {editable ? <li className={settingsLineClass}>
+          {editable ? <li data-role-section="" tabIndex={-1} className={settingsLineClass}>
             <Picker trigger="row" multiple label={t("users:detail.organizationRoles")} placeholder={t("users:detail.noRoles")} remote={orgOptions.remote}
               selectedOptions={selectedRoleOptions}
               options={orgRoles.map((role) => ({ value: role.id, label: role.name, description: role.description ?? undefined, disabledReason: role.grantable === false ? t("common:roleChoice.notGrantable") : undefined }))}
@@ -460,15 +469,16 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
               options={[{ value: "Active", label: t("users:states.Active"), description: t("users:detail.statusActiveDescription") },
                 { value: "Inactive", label: t("users:states.Inactive"), description: t("users:detail.statusInactiveDescription") }]} />
           </FormField> : null}
-          {editable ? <RolesField label={t("users:detail.organizationRoles")} allLabel={t("users:detail.allRoles")}
+          {editable ? <div data-role-section="" tabIndex={-1}><RolesField label={t("users:detail.organizationRoles")} allLabel={t("users:detail.allRoles")}
             remote={orgOptions.remote} allCount={orgOptions.allCount} allOptions={async () => (await orgOptions.allItems()).map((role) => ({ value: role.id, label: role.name, disabledReason: role.grantable === false ? t("common:roleChoice.notGrantable") : undefined }))}
             review={rolesReview} selectedOptions={selectedRoleOptions} options={orgRoles.map((role) => ({ value: role.id, label: role.name, description: role.description ?? undefined, disabledReason: role.grantable === false ? t("common:roleChoice.notGrantable") : undefined }))} value={current.roleIds}
-            onChange={(roleIds) => changeAccess({ roleIds })} placeholder={t("users:detail.noRoles")} />
+            onChange={(roleIds) => changeAccess({ roleIds })} placeholder={t("users:detail.noRoles")} /></div>
             : <ReadOnlyField control="select" label={t("users:detail.organizationRoles")} muted={!member.roles.some((role) => role.scope === "Organization")}>{member.roles.filter((role) => role.scope === "Organization").map((role) => role.name).join(", ") || t("users:detail.noRoles")}</ReadOnlyField>}
         </SectionFields>}
       </form>
     </Section>
 
+    <div data-company-section="" tabIndex={-1} aria-label={t("users:detail.companyAccess")} role="group">
     <Section headingIcon={<Building2 className="size-4" />} title={t("users:detail.companyAccess")} action={editable ? { label: t("users:detail.addCompany"),
       disabled: companies.isPending || save.isPending,
       // 211: con todas las empresas asignadas no hay nada para agregar, y el botón lo dice.
@@ -485,12 +495,13 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
                 { label: t("users:detail.changeCompanyRoles"), accessibleName: t("users:detail.changeCompanyRoles"), icon: ShieldIcon,
                   onSelect: (trigger) => openCompanyDialog({ mode: "roles", assignment, version: member.version, returnFocusTo: trigger }) },
                 { label: t("users:detail.removeCompanyAction"), accessibleName: t("users:detail.removeCompanyAction"), icon: UserMinusIcon, destructive: true,
-                  onSelect: () => saveCompanies(changeableAssignments.filter((item) => item.companyId !== company.companyId), t("users:detail.messages.companyRemoved", { name: displayName, company: company.companyName }), "page") },
+                  onSelect: (trigger) => setRemoval({ companyId: company.companyId, version: member.version, trigger }) },
               ]} /> : null}
             </ListItem>;
           })}
         </List>}
     </Section>
+    </div>
   </div>;
 
   // Lo de cada módulo se carga al abrir su pestaña, con su espera adentro de ella y no en la de la pantalla entera.
@@ -534,6 +545,16 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
       excludedCompanyIds={[...assignedCompanyIds]} companies={activeCompanies.filter((company) => !assignedCompanyIds.has(company.id))} roles={companyRoles} pending={save.isPending} error={dialogError}
       returnFocusTo={companyDialog.returnFocusTo} onEdit={companyFailure.clear} onClose={companyFailure.close}
       onSave={(assignment) => saveCompanyDialog(companyDialog, assignment)} /> : null}
+    {removingCompany && removal ? <ConfirmDialog open destructive returnFocusTo={removal.trigger}
+      onOpenChange={(open) => { if (!open) setRemoval(null); }}
+      title={t("users:detail.confirm.removeCompany", { name: displayName, company: removingCompany.companyName })}
+      description={t("users:detail.confirm.removeCompanyDescription", { organization: organizationName })}
+      confirmLabel={t("users:confirm.removeConfirm")} pending={save.isPending} pendingLabel={t("users:confirm.removing")}
+      onConfirm={() => {
+        if (!removal || !removingCompany || save.isPending) return;
+        saveCompanies(changeableAssignments.filter((item) => item.companyId !== removal.companyId),
+          t("users:detail.messages.companyRemoved", { name: displayName, company: removingCompany.companyName }), "page", removal.version);
+      }} /> : null}
     <ConfirmDialog open={confirmation !== null} onOpenChange={(open) => {
       if (open) return;
       setConfirmAction(null);

@@ -2,32 +2,27 @@ import { screen } from "@testing-library/react";
 import type { TFunction } from "i18next";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { OrganizationUserResponse } from "@/shared/api/types";
-import type { Column } from "@/shared/ui/DataTable";
 import { configureI18n } from "@/shared/i18n";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { renderWithProviders } from "@/test/utils/renderWithProviders";
-import { createUserColumns } from "./columns";
+import { userDetails, userSortColumns } from "./columns";
 
 beforeAll(async () => { await configureI18n(referenceDataFixture().cultures); });
 
 const t = ((key: string) => key) as unknown as TFunction;
 const user = (patch: Partial<OrganizationUserResponse>) => ({ memberId: "member-1", userId: null, displayName: "", email: null, phone: null,
   state: "Invited", hasManagedEmail: false, roles: [], companies: [], ...patch }) as unknown as OrganizationUserResponse;
-const emailCell = (row: OrganizationUserResponse) => {
-  const column = createUserColumns(t).find((entry) => entry.id === "email") as Extract<Column<OrganizationUserResponse>, { cell: unknown }>;
-  return renderWithProviders(<p>{column.cell(row)}</p>);
-};
-
-// Tablero Usuarios: la columna «Correo» lleva solo el correo, en gris; una invitación por teléfono va con «—».
-describe("columna «Correo» de Usuarios", () => {
-  it("una invitación por teléfono no repite el teléfono", async () => {
-    emailCell(user({ phone: "+5491155558812" }));
-    expect(await screen.findByRole("img", { name: "Sin dato" })).toHaveTextContent("—");
-    expect(screen.queryByText(/5555/)).not.toBeInTheDocument();
+describe("Consulta breve de Usuarios", () => {
+  it("la invitación por teléfono usa su canal sin mostrar un correo ficticio", () => {
+    const fields = userDetails(user({ phone: "+5491155558812", state: "Invited" }), t);
+    expect(fields.find((item) => item.key === "phone")?.label).toBe("common:invitationDelivery.box.phone");
+    expect(fields.some((item) => item.key === "expires")).toBe(true);
   });
 
-  it("el correo va en gris", () => {
-    emailCell(user({ email: "lucia.fernandez@delta.ejemplo.com", displayName: "Lucía Fernández", state: "Active" }));
-    expect(screen.getByText("lucia.fernandez@delta.ejemplo.com")).toHaveClass("text-[var(--t2)]");
+  it("el correo queda disponible en el detalle y se puede seguir ordenando por él", () => {
+    const fields = userDetails(user({ email: "lucia.fernandez@delta.ejemplo.com", displayName: "Lucía Fernández", state: "Active" }), t);
+    renderWithProviders(<p>{fields.find((item) => item.key === "email")?.value}</p>);
+    expect(screen.getByText("lucia.fernandez@delta.ejemplo.com")).toBeVisible();
+    expect(userSortColumns(t).map((field) => field.id)).toEqual(["displayName", "email", "state", "invitationDelivery", "invitationExpiresAtUtc"]);
   });
 });

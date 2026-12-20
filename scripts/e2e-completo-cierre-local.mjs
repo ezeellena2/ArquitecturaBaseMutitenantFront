@@ -90,19 +90,6 @@ export function requireOwnerPreserved(before, after, problem) {
 }
 
 const read = async (h, page, route) => { const response = await h.api(page, route); assert.equal(response.status(), 200); return response.json(); };
-async function rolePicker(page, label, name, selected = true) {
-  await page.getByRole("button", { name: new RegExp(`^${label}`) }).click();
-  const sheet = page.getByRole("dialog", { name: label, exact: true });
-  const option = page.getByRole("menuitemcheckbox", { name, exact: true });
-  await sheet.or(option).filter({ visible: true }).first().waitFor();
-  if (await sheet.isVisible()) {
-    await sheet.getByRole("checkbox", { name, exact: true }).setChecked(selected);
-    await sheet.getByRole("button", { name: "Listo", exact: true }).click();
-  } else {
-    if (await option.getAttribute("aria-checked") !== String(selected)) await option.click();
-    await page.keyboard.press("Escape");
-  }
-}
 async function createRole(h, page, name, company) {
   await page.goto(new URL("/org/roles", h.base).href);
   await page.getByRole("heading", { name: "Roles y permisos", exact: true }).waitFor();
@@ -137,7 +124,13 @@ export async function runLocalClosureCases(h) {
       const users = await read(h, page, "/api/users/paged?pageSize=100"); const member = users.items.find((item) => item.userId === owner.me.id); assert.ok(member?.memberId);
       const route = `/api/users/${member.memberId}`; const before = await read(h, page, route);
       await page.goto(new URL(`/org/usuarios/${member.memberId}`, h.base).href);
-      await rolePicker(page, "Roles de la organización", "Dueño", false);
+      await pickerButton(page, "Roles de la organización").click();
+      const ownerRole = page.getByRole("option", { name: "Dueño", exact: true });
+      await expect(ownerRole).toHaveAttribute("aria-selected", "true");
+      await ownerRole.click();
+      await expect(ownerRole).toHaveAttribute("aria-selected", "false");
+      if (h.width === 390) await page.getByRole("button", { name: "Listo (0)", exact: true }).click();
+      else await page.keyboard.press("Escape");
       const response = await clickForResponse(page, page.getByRole("button", { name: "Guardar cambios", exact: true }), route, "PUT", 409);
       const problem = await requireProblem(response, 409, "Tenancy.Member.LastTenantAdmin");
       requireOwnerPreserved(before, await read(h, page, route), problem);
@@ -160,13 +153,25 @@ export async function runLocalClosureCases(h) {
       await clickForResponse(page, page.getByRole("button", { name: "Guardar cambios", exact: true }), "/api/me", "PUT");
       await leave(); await h.login(page, owner.email, "business"); signedIn = true;
       await page.goto(new URL("/org/usuarios", h.base).href); await page.getByRole("heading", { name: "Usuarios", exact: true }).waitFor();
-      const memberLink = page.locator(`a[href="/org/usuarios/${reserved.memberId}"]`).filter({ visible: true }).first(); await memberLink.click();
+      const identity = page.locator(`button[data-detail-id="${reserved.memberId}"]`);
+      const row = page.getByRole(h.width === 390 ? "listitem" : "row").filter({ has: identity });
+      await row.getByRole("button", { name: /^Acciones de /u }).click();
+      const opened = await clickForResponse(page, page.getByRole("menuitem", { name: "Editar acceso", exact: true }), `/api/users/${reserved.memberId}`, "GET");
+      const detail = await opened.json();
+      assert.equal(detail.memberId, reserved.memberId);
+      assert.equal(detail.email, email);
       await page.waitForURL((url) => url.pathname === `/org/usuarios/${reserved.memberId}`);
       const active = await read(h, page, `/api/users/${reserved.memberId}`); assert.equal(active.state, "Active"); assert.equal(active.companies.length, 0);
       await page.goto(new URL(`/org/empresas/${company.id}`, h.base).href); await page.getByRole("heading", { name: company.name, exact: true }).waitFor();
       await page.getByRole("button", { name: "Agregar miembro", exact: true }).filter({ visible: true }).first().click(); const dialog = page.getByRole("dialog", { name: "Agregar miembro", exact: true });
       await pickerButton(dialog, "Usuario").click(); await page.getByRole("option", { name: active.displayName, exact: true }).click();
-      await rolePicker(page, "Roles en la empresa", role.name);
+      await pickerButton(dialog, "Roles en la empresa").click();
+      const choice = page.getByRole("option", { name: role.name, exact: true });
+      await choice.click();
+      await expect(choice).toHaveAttribute("aria-selected", "true");
+      if (h.width === 390) await page.getByRole("button", { name: "Listo (1)", exact: true }).click();
+      else await page.keyboard.press("Escape");
+      await expect(pickerButton(dialog, "Roles en la empresa")).toContainText(role.name);
       await clickForResponse(page, dialog.getByRole("button", { name: "Agregar miembro", exact: true }), `/api/companies/${company.id}/members`, "POST", 204); await dialog.waitFor({ state: "hidden" });
       const after = await read(h, page, `/api/users/${reserved.memberId}`); assert.deepEqual(after.roles, active.roles); assert.ok(after.companies.some((item) => item.companyId === company.id && item.roles.some((assigned) => assigned.id === role.id)));
       await page.getByText(active.displayName, { exact: true }).first().waitFor();
