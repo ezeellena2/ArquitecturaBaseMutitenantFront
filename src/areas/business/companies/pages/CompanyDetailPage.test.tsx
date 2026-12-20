@@ -1062,10 +1062,12 @@ it.each([200, 404, 500])("V7C revisión vuelve a Roles de la empresa tras consul
     await user.keyboard("{Enter}");
     expect(screen.queryByRole("menuitem", { name: "Editar" })).not.toBeInTheDocument();
     await user.click(await screen.findByRole("menuitem", { name: "Ver permisos" }));
+    // El enlace de regreso ya está en la vista de carga y se reemplaza al recibir la respuesta.
+    const title = status === 200 ? ownRole.name : status === 404 ? "No encontramos esta página" : "No pudimos abrir esta pantalla";
+    expect(await screen.findByRole("heading", { level: status === 500 ? 2 : 1, name: title })).toBeVisible();
     const back = await screen.findByRole("link", { name: "Volver a la empresa" });
     expect(router.state.location.pathname).toBe("/org/roles/role-reader");
     expect(screen.queryByRole("button", { name: "Guardar cambios" })).not.toBeInTheDocument();
-    if (status === 200) expect(screen.getByRole("heading", { level: 1, name: ownRole.name })).toBeVisible();
     await user.click(back);
     await waitFor(() => expect(router.state.location.pathname).toBe("/org/empresas/company-1"));
     expect(router.state.location.search).toContain("tab=roles");
@@ -1093,6 +1095,7 @@ it("V7C vigencia al volver del editor de un rol propio conserva la empresa, su p
   within(row).getByRole("button", { name: /Acciones/ }).focus();
   await user.keyboard("{Enter}");
   await user.click(await screen.findByRole("menuitem", { name: "Editar" }));
+  expect(await screen.findByRole("heading", { level: 1, name: ownRole.name })).toBeVisible();
   const back = await screen.findByRole("link", { name: "Volver a la empresa" });
   expect(router.state.location.pathname).toBe("/org/roles/role-reader");
   await queryClient.invalidateQueries({ queryKey: ["roles", "company-own"], refetchType: "none" });
