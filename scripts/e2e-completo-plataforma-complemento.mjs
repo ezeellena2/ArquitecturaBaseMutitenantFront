@@ -1,3 +1,4 @@
+import { inspectOwner, inspectRow, listIdentity } from "./test-e2e-real-listas.mjs";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { clickForResponse, invitationTokenFromMessage } from "./e2e-completo-negocio.mjs";
@@ -100,11 +101,8 @@ export async function runPendingOrganizationApprovalSteps({ step, page, visitHom
   await step(20, page, approveFromList, [12]);
 }
 
-export async function waitForOrganizationHistoryReason(h, page, reason) {
-  const panel = page.getByRole("tabpanel");
-  // OrganizationHistoryTab une actor y motivo en una línea del teléfono.
-  if (h.width === 390) await panel.getByRole("listitem").filter({ hasText: reason }).waitFor();
-  else await panel.getByText(reason, { exact: true }).filter({ visible: true }).first().waitFor();
+export function waitForOrganizationHistoryReason(page, eventId, reason) {
+  return inspectRow(page, listIdentity(page.getByRole("tabpanel"), eventId), [reason]);
 }
 
 export async function waitForAccountHistoryReason(page, reason) {
@@ -814,7 +812,7 @@ export async function runSupplementPlatformCases(h) {
       const closed = await read(h, page, `/api/platform/tenants/${ownPending.id}`); assert.equal(closed.status, "Closed"); assert.equal(closed.version, receipt.version); assert.equal(closed.lastStateChange.reason, reason); assert.match(closed.lastStateChange.atUtc, /Z$/u);
       const history = await read(h, page, `/api/platform/tenants/${ownPending.id}/history?limit=100`); const changes = history.items.filter((item) => item.reason === reason); assert.equal(changes.length, 1); assert.equal(changes[0].occurredAtUtc, closed.lastStateChange.atUtc); assert.equal(changes[0].action, closed.lastStateChange.action);
       await notice(h.env, ownerEmail, before, (text) => /No aprobamos la solicitud de alta/u.test(text)); requireUniqueOrganizationNotice(await h.env.messages(ownerEmail, before), { name, kind: "rejected", reason });
-      await page.reload(); await page.getByRole("heading", { name, exact: true }).waitFor(); await page.getByText("Cerrada", { exact: true }).first().waitFor(); await page.getByRole("tab", { name: "Historial", exact: true }).click(); await waitForOrganizationHistoryReason(h, page, reason);
+      await page.reload(); await page.getByRole("heading", { name, exact: true }).waitFor(); await page.getByText("Cerrada", { exact: true }).first().waitFor(); await page.getByRole("tab", { name: "Historial", exact: true }).click(); await waitForOrganizationHistoryReason(page, changes[0].id, reason);
       return "Rechazo propio: versión incorrecta409 sin efecto; prueba vencida403 sin aviso, confirmación real200 con el mismo cuerpo/clave. Replay200 idéntico y cuerpo distinto422; Closed conserva motivo/UTC y sólo un evento y un correo sin motivo interno.";
     }, [1]);
     await step(18, page, () => runOwnAccountLifecycle(h, {
@@ -831,10 +829,10 @@ export async function runSupplementPlatformCases(h) {
       await assertPlatformProblem(await h.api(page, `/api/platform/tenants/${person.me.activeTenantId}`), 404, "Tenancy.Tenant.NotFound");
       await page.goto(url(`/plataforma/organizaciones?${query}`)); assert.equal(new URL(page.url()).searchParams.get("status"), "Active"); assert.equal(new URL(page.url()).searchParams.get("source"), "SelfService"); await openPlatformListItem(page, `/plataforma/organizaciones/${business.me.activeTenantId}`, business.organization); await page.getByRole("heading", { name: business.organization, exact: true }).waitFor();
       const detail = await read(h, page, `/api/platform/tenants/${business.me.activeTenantId}`); assert.equal(detail.id, row.id); assert.equal(detail.companyCount, row.companyCount); assert.equal(detail.memberCount, row.memberCount); assert.equal(detail.owners.length, 1); assert.equal(detail.owners[0].id, business.me.id); assert.equal(detail.owners[0].identityStatus, "Active"); assert.equal(detail.owners[0].membershipStatus, "Active"); assert.equal(detail.owners[0].email, business.email);
-      assert.deepEqual(Object.keys(detail).sort(), [...Object.keys(row), "owners", "lastStateChange"].sort()); await page.getByRole("tab", { name: /^Dueños/ }).click(); await page.getByRole("tabpanel").getByText(business.email, { exact: true }).first().waitFor(); await page.getByRole("tabpanel").getByText("Activo", { exact: true }).first().waitFor();
+      assert.deepEqual(Object.keys(detail).sort(), [...Object.keys(row), "owners", "lastStateChange"].sort()); await page.getByRole("tab", { name: /^Dueños/ }).click(); await inspectOwner(page, business.email, business.me.id);
       const history = await read(h, page, `/api/platform/tenants/${business.me.activeTenantId}/history?limit=100`); assert.equal(new Set(history.items.map((item) => item.id)).size, history.items.length);
       await page.getByRole("tab", { name: "Historial", exact: true }).click();
-      for (const reason of ["Preparación del filtro de auditoría propio.", "Restaurar organización propia tras preparar auditoría."]) { const events = history.items.filter((item) => item.reason === reason); assert.equal(events.length, 1); assert.match(events[0].occurredAtUtc, /Z$/u); assert.ok(events[0].actor && events[0].actorRole); await waitForOrganizationHistoryReason(h, page, reason); }
+      for (const reason of ["Preparación del filtro de auditoría propio.", "Restaurar organización propia tras preparar auditoría."]) { const events = history.items.filter((item) => item.reason === reason); assert.equal(events.length, 1); assert.match(events[0].occurredAtUtc, /Z$/u); assert.ok(events[0].actor && events[0].actorRole); await waitForOrganizationHistoryReason(page, events[0].id, reason); }
       return "Lista/facets y filtros buscaron sólo la organización propia Active/SelfService, con contadores1/1 y proyección global cerrada; búsquedas contradictorias vacías y Personal404. Dueños mostró la identidad activa actual y Historial sus dos cambios UTC reales.";
     }, [1]);
   }

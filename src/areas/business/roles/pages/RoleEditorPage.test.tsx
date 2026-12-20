@@ -1,7 +1,7 @@
 import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, onTestFinished } from "vitest";
 import { axe } from "vitest-axe";
 import { configureI18n, changeCulture } from "@/shared/i18n";
 import type { RoleResponse } from "@/shared/api/types";
@@ -9,6 +9,7 @@ import { server } from "@/test/mocks/server";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
 import { asPhone } from "@/test/utils/phone";
+import { currentUsers } from "@/test/mocks/currentUsers";
 
 const role: RoleResponse = {
   id: "role-custom",
@@ -46,6 +47,36 @@ beforeEach(async () => {
 });
 
 describe("RoleEditorPage", () => {
+  it("V7C revisión conserva la empresa y filtros al crear un rol durante carga y error", async () => {
+    onTestFinished(asPhone());
+    const user = userEvent.setup();
+    let release!: () => void;
+    const wait = new Promise<void>((resolve) => { release = resolve; });
+    server.use(
+      http.get("/api/companies/paged", () => HttpResponse.json(companies)),
+      http.get("/api/permissions", () => HttpResponse.json(permissionGroups)),
+      http.post("/api/roles", () => HttpResponse.json("role-new", { status: 201 })),
+      http.get("/api/roles/role-new", async () => { await wait; return HttpResponse.json({}, { status: 500 }); }),
+    );
+    const me = currentUsers["business-e6-admin"];
+    const path = "/org/empresas/company-1";
+    const search = "?tab=roles&roles.search=Solo";
+    const state = { listOrigin: { account: me.id, organization: me.activeTenantId, access: me.access, path, search, id: "" } };
+    const { router } = renderRouteWithProviders("/org/roles/nuevo?scope=SpecificCompany&companyId=company-1", { as: "business-e6-admin", state });
+    const back = () => screen.queryByRole("link", { name: "Volver a la empresa" });
+    await user.type(await screen.findByRole("textbox", { name: "Nombre" }), "Administración Delta");
+    expect(back()).toHaveAttribute("href", path + search);
+    await user.click(await screen.findByRole("button", { name: "Abrir o cerrar Miembros de empresa" }));
+    await user.click(await screen.findByRole("checkbox", { name: "Ver miembros" }));
+    await user.click(screen.getAllByRole("button", { name: "Crear rol" })[0]);
+    await waitFor(() => expect(router.state.location.pathname).toBe("/org/roles/role-new"));
+    await waitFor(() => expect(screen.queryByRole("textbox", { name: "Nombre" })).not.toBeInTheDocument());
+    expect(back()).toHaveAttribute("href", path + search);
+    release();
+    await screen.findByRole("button", { name: "Reintentar" });
+    expect(back()).toHaveAttribute("href", path + search);
+  });
+
   it("permite administrar integraciones desde un rol de la organización", async () => {
     const user = userEvent.setup();
     server.use(http.get("/api/roles/role-custom", () => HttpResponse.json({ ...role, permissions: ["integrations.manage"] })),
@@ -549,7 +580,7 @@ describe("RoleEditorPage", () => {
   // Tablero Rol-Base2 (260 y 269): en la compu, la tabla «Permiso» sola, sin cuentas; el editor siembra con lo que el rol
   // permite (un rol viejo sin «Ver roles» abre con él, sin cambios sin guardar), lo incluido va marcado y apagado con su
   // motivo, y lo que quien edita no puede dar, apagado con el suyo.
-  it("en la compu los permisos van en áreas plegables, con lo incluido y lo que no podés dar apagados con su motivo", async () => {
+  it("V7C-fidelidad en la compu los permisos van en áreas plegables, con lo incluido y lo que no podés dar apagados con su motivo", async () => {
     const user = userEvent.setup();
     let body: unknown;
     const groups = [
@@ -571,7 +602,8 @@ describe("RoleEditorPage", () => {
 
     const table = await screen.findByRole("table", { name: "Permisos" });
     expect(within(table).getByRole("columnheader", { name: "Permiso" })).toBeVisible();
-    expect(screen.queryByRole("heading", { level: 2, name: "Permisos" })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Permisos" })).toBeVisible();
+    expect(screen.getByRole("region", { name: "Permisos" })).toContainElement(table);
     expect(screen.getByRole("button", { name: "Abrir o cerrar Roles" })).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByRole("button", { name: "Abrir o cerrar Configuración" })).toHaveAttribute("aria-expanded", "false");
     const read = screen.getByRole("checkbox", { name: "Ver roles" });
@@ -611,9 +643,7 @@ describe("RoleEditorPage", () => {
     expect(description).not.toHaveClass("resize-y");
   });
 
-  // Tablero M-Rol: en el teléfono los campos van sueltos, «Vale en» como el desplegable apagado (A11), «Permisos» sin cuentas
-  // y los botones fijos abajo.
-  it("en el teléfono los campos van sueltos y los botones fijos abajo", async () => {
+  it("V7C-fidelidad en el teléfono el alcance va en la portada, con datos y permisos en tarjetas y botones fijos abajo", async () => {
     const restore = asPhone();
     try {
       server.use(
@@ -627,10 +657,12 @@ describe("RoleEditorPage", () => {
       expect(screen.getByRole("button", { name: /^Vale en / })).toBeDisabled();
       expect(screen.getByRole("button", { name: /^Vale en / })).toHaveTextContent("Toda la organización");
       expect(await axe(container)).toHaveNoViolations();
-      expect(screen.getByRole("heading", { level: 1, name: "Solo lectura" }).closest("header")).toHaveTextContent("Vale en toda la organización · 0 usuarios lo tienen");
-      expect(screen.getByRole("heading", { name: "Datos del rol" })).toHaveClass("sr-only");
-      // M-Rol-Base2: «Permisos» arriba y la tabla «Permiso» en su tarjeta, sin cuentas.
-      expect(screen.getByRole("heading", { level: 2, name: "Permisos" })).toHaveClass("text-[0.84375rem]");
+      expect(screen.getByRole("heading", { level: 1, name: "Solo lectura" })).toBeVisible();
+      const scope = screen.getByText("Vale en toda la organización · 0 usuarios lo tienen");
+      expect(scope.closest('[data-slot="page-cover"]')).toBeVisible();
+      expect(screen.getByRole("heading", { name: "Datos del rol" })).not.toHaveClass("sr-only");
+      expect(screen.getByRole("region", { name: "Datos del rol" })).toContainElement(screen.getByRole("textbox", { name: "Nombre" }));
+      expect(screen.getByRole("heading", { level: 2, name: "Permisos" })).toBeVisible();
       expect(within(screen.getByRole("table", { name: "Permisos" })).getByRole("columnheader", { name: "Permiso" })).toBeVisible();
       expect(screen.queryByText("1 de 2 elegidos")).not.toBeInTheDocument();
       const fixed = screen.getByRole("button", { name: "Guardar cambios" }).parentElement!;

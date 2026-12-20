@@ -1,3 +1,4 @@
+import { identityRow, listIdentity, visitAccount } from "./test-e2e-real-listas.mjs";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
@@ -348,13 +349,10 @@ export async function runE8Journey({ page, platformPage, width, env, base, site,
         () => search.fill(phone));
       assert.equal(reply.status(), 200); const item = (await reply.json()).items.find((account) => account.id === me.id);
       assert.equal(item?.displayName, null); assert.equal(item.maskedPrimaryPhone, me.mask);
-      const link = platformPage.getByRole("link").and(platformPage.locator(`a[href='/plataforma/cuentas/${me.id}']`));
-      // Tablero Cuentas: una cuenta sin nombre lleva su contacto en «Cuenta» y en su columna; el correo de respaldo, en ninguna.
-      const row = platformPage.getByRole(width === 390 ? "listitem" : "row").filter({ has: link }); await row.getByText(me.mask, { exact: true }).first().waitFor();
+      const row = identityRow(platformPage, listIdentity(platformPage, me.id)); await row.getByText(me.mask, { exact: true }).first().waitFor();
       await row.getByRole("button", { name: `Acciones de ${me.mask}`, exact: true }).waitFor(); assert.equal(await row.getByText(backupEmail, { exact: true }).count(), 0);
       const endpoint = `/api/platform/accounts/${me.id}`;
-      const [detail] = await responsesForAction(platformPage, [responseFor(endpoint)], () => link.click()); assert.equal(detail.status(), 200);
-      const account = await detail.json(); assert.equal(account.maskedPrimaryPhone, me.mask);
+      const account = await visitAccount(platformPage, me.id, me.mask); assert.equal(account.maskedPrimaryPhone, me.mask);
       assert.ok(account.loginMethods.some((method) => method.type === "Phone" && method.isPrimary && method.maskedValue === me.mask));
       const backup = account.loginMethods.find((method) => method.type === "Email" && !method.isPrimary);
       assert.ok(backup?.verifiedAtUtc && backup.canSignIn);

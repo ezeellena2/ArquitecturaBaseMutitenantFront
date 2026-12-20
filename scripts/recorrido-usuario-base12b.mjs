@@ -1,3 +1,4 @@
+import { openRoleEditor } from "./test-e2e-real-listas.mjs";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { createAssistantControl } from "./assistant-real-control.mjs";
@@ -398,8 +399,7 @@ export function base12bSteps(ctx) {
         // Mientras edita, la Dueña le saca «Ver la auditoría» a su rol.
         await page.goto(url("/org/roles"));
         await heading(page, "Roles y permisos");
-        // En la compu, el nombre del rol es su link; en el teléfono, la tarjeta entera, que suma sus datos al nombre.
-        await page.getByRole("link", { name: new RegExp(`^${escapeRegExp(roleName)}( |$)`, "u") }).filter({ visible: true }).first().click();
+        await openRoleEditor(page, roleName);
         await checkIn(page, "Auditoría", "Ver la auditoría");
         await save(page).click();
         await page.locator('[data-sonner-toast][data-type="success"]').first().waitFor();

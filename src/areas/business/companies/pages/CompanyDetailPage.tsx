@@ -2,7 +2,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, Power } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useParams } from "react-router";
+import { useListOrigin, useListReturn } from "@/shared/hooks/useListReturn";
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { usePermissions } from "@/auth/usePermissions";
 import { isNotFoundError, toastActionError } from "@/shared/api/errorMessage";
@@ -51,18 +52,28 @@ export function CompanyDetailPage() {
   const queryClient = useQueryClient();
   const canManageCompany = can("companies.manage");
   // B4: quien administra solo esta empresa no abre Empresas (`companies.read`); vuelve al Inicio, de donde llegó.
-  const back = can("companies.read") ? { to: "/org/empresas", label: t("companies:back") } : { to: homeOf("business"), label: t("companies:backHome") };
+  const list = useListReturn("/org/empresas");
+  const back = can("companies.read") ? { ...list, label: t("companies:back") } : { to: homeOf("business"), label: t("companies:backHome") };
   const canReadMembers = canInCompany(id, "company.members.read");
   const canManageMembers = canInCompany(id, "company.members.manage");
   const canReadRoles = can("roles.read");
   const canManageRoles = can("roles.manage");
   const members = useCompanyMembers(id, canReadMembers);
   const roles = useCompanyRoles(id, { canReadRoles, canReadMembers });
-  const company = useQuery({ queryKey: companyQueryKey(id), queryFn: () => fetchCompany(id), enabled: Boolean(id), meta: { silent: true, blocksView: true } });
+  const company = useQuery({ queryKey: companyQueryKey(id), queryFn: ({ signal }) => fetchCompany(id, signal), enabled: Boolean(id), refetchOnMount: "always", meta: { silent: true, blocksView: true } });
   useBreadcrumbLeaf(company.data?.name);
-  const [chosenTab, setTab] = useState<CompanyTab>("members");
+  const [params, setParams] = useSearchParams();
+  const { state } = useLocation();
+  const navigate = useNavigate();
+  const origin = useListOrigin(false);
+  function setTab(value: string) {
+    const next = new URLSearchParams(params);
+    if (value === "roles") next.set("tab", value);
+    else next.delete("tab");
+    setParams(next, { replace: true, state: { listOrigin: state?.listOrigin } });
+  }
   // F9: sin permiso para ver los miembros de la empresa, la pestaña «Miembros» no aparece y la ficha abre en «Roles».
-  const tab: CompanyTab = canReadMembers ? chosenTab : "roles";
+  const tab: CompanyTab = canReadRoles && (!canReadMembers || params.get("tab") === "roles") ? "roles" : "members";
   const [dialog, setDialog] = useState<BandDialog | null>(null);
   const changeCompanyState = useMutation({
     mutationFn: ({ status, version }: StatusChange) => changeCompanyStatus(id, { status, version }),
@@ -75,10 +86,11 @@ export function CompanyDetailPage() {
     onError: (error) => { setDialog((current) => current?.kind === "deactivate" ? null : current); toastActionError(error, t); },
   });
 
-  if (company.isPending) return <Page title={t("companies:detail.loading")}><p role="status" className="p-4 text-[0.8125rem] text-[var(--t2)]">{t("common:states.loading")}</p></Page>;
+  if (dialog && (dialog.kind === "addMember" ? !canManageMembers || company.data?.status !== "Active" : !canManageCompany)) setDialog(null);
+  if (company.isPending || !company.isFetchedAfterMount) return <Page title={t("companies:detail.loading")}><p role="status" className="p-4 text-[0.8125rem] text-[var(--t2)]">{t("common:states.loading")}</p></Page>;
   // «Criterio · Avisos» (Pantalla de error): la ficha no cargó y no hay nada que mostrar; si no existe (404),
   // «No encontramos esta página» (errores.md).
-  if (!company.data) return isNotFoundError(company.error)
+  if (!company.data || company.data.id !== id || company.isError) return isNotFoundError(company.error)
     ? <NotFoundPage homePath={homeOf("business")} screen={t("companies:detail.title")} back={back} />
     : <LoadErrorPage onRetry={() => { void company.refetch(); }} screen={t("companies:detail.title")} back={back} />;
   const data = company.data;
@@ -93,7 +105,7 @@ export function CompanyDetailPage() {
       phoneSubtitle={<>{data.taxId ? <><TaxIdText value={data.taxId} withType />{" · "}</> : null}<TimeZoneText value={data.timeZoneId} /></>}
       fab={tab === "members"
         ? canAdd ? { label: t("companies:actions.addMember"), onClick: () => setDialog({ kind: "addMember" }) } : undefined
-        : canManageRoles ? { label: t("companies:detail.createRole"), to: createRolePath } : undefined}
+        : canManageRoles ? { label: t("companies:detail.createRole"), onClick: () => { void navigate(createRolePath, { state: origin("") }); } } : undefined}
       // Tablero Empresa: el estado primero, con punto y palabra; después el CUIT y la zona, formateados.
       summary={<>
         <StatusBadge tones={companyStatusTones} value={data.status} /><SublineSeparator />
@@ -103,7 +115,7 @@ export function CompanyDetailPage() {
       actions={<>
         {canManageCompany ? <Button type="button" variant="outline" onClick={() => setDialog({ kind: "edit" })}>{t("companies:actions.editCompany")}</Button> : null}
         {canAdd && tab === "members" ? <Button type="button" onClick={() => setDialog({ kind: "addMember" })}><Plus aria-hidden="true" className="size-3.5" strokeWidth={2.25} />{t("companies:actions.addMember")}</Button> : null}
-        {canManageRoles && tab === "roles" ? <Button asChild><Link to={createRolePath}><Plus aria-hidden="true" className="size-3.5" strokeWidth={2.25} />{t("companies:detail.createRole")}</Link></Button> : null}
+        {canManageRoles && tab === "roles" ? <Button asChild><Link to={createRolePath} state={origin("")}><Plus aria-hidden="true" className="size-3.5" strokeWidth={2.25} />{t("companies:detail.createRole")}</Link></Button> : null}
       </>}
       // «Reactivar» va directo a la red: mientras espera, el ⋮ muestra que trabaja (115).
       moreActions={canManageCompany ? { label: t("companies:actions.more"), pending: changeCompanyState.isPending, items: [
@@ -117,10 +129,10 @@ export function CompanyDetailPage() {
       ] } : undefined}
       // Tablero Empresa: las pestañas abren el contenido, debajo de la banda, con la cantidad en gris. Quien no lee los roles
       // de la organización (el Administrador de empresa) ve un solo grupo, Miembros, y la ficha va sin la barra (Page).
-      tabs={{ label: t("companies:detail.tabsLabel"), value: tab, onValueChange: (value) => setTab(value as CompanyTab), items: [
+      tabs={{ label: t("companies:detail.tabsLabel"), value: tab, onValueChange: setTab, items: [
         { value: "members", label: t("companies:detail.members"), count: members.result.data?.totalCount ?? data.memberCount, hidden: !canReadMembers,
-          className: "flex flex-col gap-3 md:gap-4", content: <CompanyMembersTab company={data} list={members} /> },
-        { value: "roles", label: t("companies:detail.roles"), count: roles.ownCount, hidden: !canReadRoles, content: <CompanyRolesTab roles={roles} /> },
+          className: "flex flex-col gap-3 md:gap-4", content: <CompanyMembersTab key={data.id} company={data} list={members} /> },
+        { value: "roles", label: t("companies:detail.roles"), count: roles.ownCount, hidden: !canReadRoles, content: <CompanyRolesTab key={data.id} company={data} roles={roles} /> },
       ] }} />
 
     {/* Cada diálogo se monta solo mientras está abierto, es dueño de su borrador y de su error y devuelve el foco. */}

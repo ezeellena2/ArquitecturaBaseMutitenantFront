@@ -1,3 +1,4 @@
+import type { QueryClient, QueryKey } from "@tanstack/react-query";
 import { useState } from "react";
 import type { InvitationDeliveryStatus } from "@/shared/api/types";
 
@@ -17,6 +18,21 @@ export function useResendInvitation(delivery: InvitationDeliveryStatus | null | 
 }
 
 export type ResendInvitation = ReturnType<typeof useResendInvitation>;
+
+interface DeliveryRow { invitationDelivery?: InvitationDeliveryStatus | null }
+
+/** La consulta puede advertir una entrega incierta después de la carga de la lista.
+ * Solo actualizamos esa advertencia en la misma invitación de la página vigente. */
+export function rememberUncertainDelivery<T extends DeliveryRow>(client: QueryClient, key: QueryKey,
+  detail: DeliveryRow, updatedAt: number, sameInvitation: (row: T) => boolean) {
+  if (detail.invitationDelivery !== "Uncertain") return;
+  const page = client.getQueryState<{ items: T[] }>(key);
+  if (!page?.data || page.dataUpdatedAt > updatedAt) return;
+  const invitation = page.data.items.find(sameInvitation);
+  if (!invitation || invitation.invitationDelivery === "Uncertain") return;
+  const items = page.data.items.map((row) => row === invitation ? { ...row, invitationDelivery: "Uncertain" } : row);
+  client.setQueryData(key, { ...page.data, items }, { updatedAt });
+}
 
 /// Con quién revisar antes de reenviar (`person` de `ResendInvitationDialog`): el nombre de la persona, solo si es un nombre.
 /// La invitación de alguien sin nombre trae en `displayName` su correo o su teléfono, y entonces el diálogo dice «la persona»

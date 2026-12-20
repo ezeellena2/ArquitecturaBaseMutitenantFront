@@ -1,6 +1,14 @@
 import type { PagedResultOfPlatformTenantResponse } from "@/shared/api/types";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Plus, Power, RotateCw, Trash2 } from "lucide-react";
+import { useListOrigin } from "@/shared/hooks/useListReturn";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
+import { repeatedNames } from "@/shared/lib/repeatedNames";
+import { useAppChrome } from "@/shared/ui/app/AppChrome";
+import { CompactPhoneRow } from "@/shared/ui/app/ListRow";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
+import { useQuickDetail } from "@/shared/hooks/useQuickDetail";
+import { QuickDetail } from "@/shared/ui/QuickDetail";
+import { FileText, Info, Landmark, Plus, Power, RotateCw, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
@@ -16,13 +24,13 @@ import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
 import { Button } from "@/shared/ui/button";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
 import { FilterBar } from "@/shared/ui/FilterBar";
-import { CheckIcon, CloseIcon, EyeIcon } from "@/shared/ui/icons";
+import { CheckIcon, CloseIcon } from "@/shared/ui/icons";
 import { Page } from "@/shared/ui/Page";
 import { Pagination } from "@/shared/ui/Pagination";
 import { RowActions } from "@/shared/ui/RowActions";
 import { Surface } from "@/shared/ui/Surface";
-import { fetchTenantCounts, fetchTenants, retryTenantProvisioning, tenantCountsQueryKey, tenantsQueryKey, tenantsQueryRoot, type TenantAction, type TenantsQuery } from "../api/tenants";
-import { createOrganizationColumns, organizationPath, organizationPhoneRow } from "../columns";
+import { fetchTenant, tenantQueryKey, fetchTenantCounts, fetchTenants, retryTenantProvisioning, tenantCountsQueryKey, tenantsQueryKey, tenantsQueryRoot, type TenantAction, type TenantsQuery } from "../api/tenants";
+import { createOrganizationColumns, organizationPath, organizationDetails, organizationException, organizationIdentity, organizationSort } from "../columns";
 import { CreateOrganizationDialog } from "../components/CreateOrganizationDialog";
 import { OrganizationStateDialog, type OrganizationStateConfirmation } from "../components/OrganizationStateDialog";
 
@@ -65,11 +73,24 @@ export function OrganizationsPage() {
   const retry = useIdempotentMutation((organization: PlatformTenantResponse, key) => retryTenantProvisioning(organization.id, { version: organization.version }, key), {
     sameOperation: (previous, next) => previous.id === next.id && previous.version === next.version,
   });
-  const openConfirmation = (organization: PlatformTenantResponse, action: TenantAction, trigger: HTMLElement | null) => { setConfirmation({ organization, action, trigger }); };
+  const rows = (organizations.data?.items ?? []).map(effective);
+  const duplicate = repeatedNames(rows, (row) => row.name);
+  const label = (row: PlatformTenantResponse) => duplicate(row) && (row.slug || row.ownerName || row.ownerEmail)
+    ? [row.name, row.slug || row.ownerName || row.ownerEmail].join(" · ") : row.name;
+  const openConfirmation = (organization: PlatformTenantResponse, action: TenantAction, trigger: HTMLElement | null) => {
+    setConfirmation({ organization: { ...organization, name: label(organization) }, action, trigger });
+  };
+  const { phone } = useAppChrome();
+  const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
+  const origin = useListOrigin(organizations.isSuccess && !organizations.isPlaceholderData && !organizations.isFetching);
+  const { selection, open, close } = useQuickDetail(JSON.stringify([canRead, canManage, query]), organizations.isFetching);
+  const show = (row: PlatformTenantResponse, trigger: HTMLElement | null) => open(row.id, trigger, rows.indexOf(row));
+  const identity = (row: PlatformTenantResponse) => organizationIdentity(row, show, label(row));
   // «Reintentar el alta» va directo a la red: mientras espera, el ⋮ de su fila muestra que trabaja (115).
-  const rowActions = (organization: PlatformTenantResponse) => <RowActions label={t("platformTenants:rowActions", { name: organization.name })} title={organization.name}
+  const rowActions = (organization: PlatformTenantResponse) => <RowActions label={t("platformTenants:rowActions", { name: label(organization) })} title={label(organization)}
     pending={retry.isPending && retry.variables?.id === organization.id} actions={[
-    { label: t("platformTenants:actions.view"), accessibleName: t("platformTenants:actions.view"), icon: EyeIcon, onSelect: () => { void navigate(organizationPath(organization.id)); } },
+    { label: t("common:actions.viewDetail"), accessibleName: t("common:actions.viewDetail"), icon: Info, onSelect: (trigger) => show(organization, trigger) },
+    { label: t("platformTenants:actions.view"), accessibleName: t("platformTenants:actions.view"), icon: FileText, onSelect: () => { void navigate(organizationPath(organization.id), { state: origin(organization.id) }); } },
     { label: t("platformTenants:actions.approve"), accessibleName: t("platformTenants:actions.approve"), icon: CheckIcon, hidden: !canManage || organization.status !== "PendingApproval", onSelect: (trigger) => openConfirmation(organization, "approve", trigger) },
     { label: t("platformTenants:actions.retry"), accessibleName: t("platformTenants:actions.retry"), icon: RotateCw, hidden: !canManage || organization.status !== "Provisioning", onSelect: () => retry.mutate(organization, { onSuccess: (response) => { wrote(organization.id, response.version, "Active"); toastSuccess(t("platformTenants:messages.retried", { name: organization.name })); void invalidate(); }, onError: (error) => toastActionError(error, t) }) },
     { label: t("platformTenants:actions.reactivate"), accessibleName: t("platformTenants:actions.reactivate"), icon: Power, hidden: !canManage || organization.status !== "Suspended", onSelect: (trigger) => openConfirmation(organization, "reactivate", trigger) },
@@ -77,31 +98,39 @@ export function OrganizationsPage() {
     { label: t("platformTenants:actions.suspend"), accessibleName: t("platformTenants:actions.suspend"), icon: Power, destructive: true, hidden: !canManage || organization.status !== "Active", onSelect: (trigger) => openConfirmation(organization, "suspend", trigger) },
     { label: t("platformTenants:actions.close"), accessibleName: t("platformTenants:actions.close"), icon: Trash2, destructive: true, hidden: !canManage || organization.status !== "Suspended", onSelect: (trigger) => openConfirmation(organization, "close", trigger) },
   ]} />;
-  const columns: Column<PlatformTenantResponse>[] = [...createOrganizationColumns(t), { id: "actions", header: t("platformTenants:columns.actions"), type: "actions", cell: rowActions }];
+  const columns: Column<PlatformTenantResponse>[] = [...createOrganizationColumns(t, identity), { id: "actions", header: t("platformTenants:columns.actions"), type: "actions", cell: rowActions }];
   const pending = globalCounts.data?.statuses.find((item) => item.status === "PendingApproval")?.count ?? 0;
   const summary = globalCounts.data ? t("platformTenants:summary", { total: format.formatInteger(globalCounts.data.total), pending: format.formatInteger(pending), count: pending }) : undefined;
   const filtered = Boolean(query.status || query.source || pagination.search);
+  const createButton = canManage ? <Button type="button" variant="outline" onClick={() => setCreateOpen(true)}
+    className="min-h-11 shrink-0 bg-[var(--superficie)] px-3 text-[var(--marca-tx)] max-md:px-2 max-md:text-xs">
+    {!phone ? <Plus aria-hidden="true" className="size-3.5" strokeWidth={2.25} /> : null}{t("platformTenants:create.title")}
+  </Button> : null;
   return <>
-    <Page title={t("platformTenants:title")} summary={summary} phoneSubtitle={t("platformTenants:platform")} phoneBody="flush"
-      fab={canManage ? { label: t("platformTenants:create.title"), onClick: () => setCreateOpen(true) } : undefined}
-      actions={canManage ? <Button onClick={() => setCreateOpen(true)}><Plus aria-hidden="true" className="size-3.5" strokeWidth={2.25} />{t("platformTenants:create.title")}</Button> : undefined}>
-      <div className="flex flex-col gap-3 md:gap-3.5">
-        <FilterBar sort={{ columns: columns, value: pagination.sort, onChange: pagination.setSort }} screen={t("platformTenants:title")} label={t("platformTenants:filters.label")} searchLabel={t("platformTenants:filters.search")} searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch}
+    <Page title={t("platformTenants:title")} summary={summary} phoneSubtitle={t("platformTenants:platform")} phoneBody="gray"
+      cover={{ leading: <Landmark className="size-5" />, phoneAction: createButton }} actions={phone ? undefined : createButton}>
+      <Surface className="overflow-hidden rounded-2xl max-md:mx-3 max-md:mt-3">
+        <FilterBar phoneTools="compact" className="rounded-none border-0 md:p-4" sort={{ columns: organizationSort(t), value: pagination.sort, onChange: pagination.setSort }} screen={t("platformTenants:title")} label={t("platformTenants:filters.label")} searchLabel={t("platformTenants:filters.search")} searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch}
           filters={[
             { key: "status", label: t("platformTenants:filters.status"), menuLabel: t("platformTenants:filters.statusMenu"), value: query.status ?? "", active: query.status !== undefined, onChange: (value) => filters.setFilter("status", value === "all" ? undefined : value), options: statuses.map((value) => ({ value: value ?? "all", label: t(`platformTenants:filters.statuses.${value ?? "all"}`) })) },
             { key: "source", label: t("platformTenants:filters.source"), menuLabel: t("platformTenants:filters.sourceMenu"), value: query.source ?? "", active: query.source !== undefined, onChange: (value) => filters.setFilter("source", value === "all" ? undefined : value), options: sources.map((value) => ({ value: value ?? "all", label: t(`platformTenants:filters.sources.${value ?? "all"}`) })) },
           ]} clearLabel={t("common:actions.clear")} onClear={filters.clear} />
-        <Surface className="overflow-hidden" phoneFlush>
-          <DataTable columns={columns} rows={(organizations.data?.items ?? []).map(effective)} mobileRow={(organization) => organizationPhoneRow(organization, t, rowActions(organization))} rowKey={(organization) => organization.id}
+        <DataTable columns={columns} preferList={narrow} rows={rows} rowKey={(row) => row.id}
+          mobileRow={(row) => <CompactPhoneRow identity={identity(row)} summary={organizationException(row)} trailing={rowActions(row)} />}
             isLoading={organizations.isPending} isFetching={organizations.isFetching} error={organizations.error ? apiErrorMessage(organizations.error, t) : undefined}
             onRetry={() => { void organizations.refetch(); void globalCounts.refetch(); }} emptyTitle={t(filtered ? "platformTenants:empty.filtered" : "platformTenants:empty.all")}
             emptyAction={filtered ? <Button variant="outline" onClick={filters.clear}>{t("platformTenants:empty.clear")}</Button> : undefined} sort={pagination.sort} onSortChange={pagination.setSort} />
           {paginationProps ? <Pagination {...paginationProps} /> : null}
-        </Surface>
-      </div>
+      </Surface>
     </Page>
-    {createOpen ? <CreateOrganizationDialog onClose={() => setCreateOpen(false)} onCreated={invalidate} /> : null}
-    {confirmation ? <OrganizationStateDialog confirmation={confirmation}
+    {selection && canRead && !organizations.isPlaceholderData && rows.some((row) => row.id === selection.id)
+      ? <QuickDetail selection={selection} onClose={close} title={t("platformTenants:quick.organization")}
+        fullRecord queryKey={tenantQueryKey(selection.id)} load={(signal) => fetchTenant(selection.id, signal)}
+        matches={(row) => row.id === selection.id} onMissing={() => organizations.refetch()}>
+        {(row) => <DetailGrid layout="summary" items={organizationDetails(row, t)} />}
+      </QuickDetail> : null}
+    {createOpen && canManage ? <CreateOrganizationDialog onClose={() => setCreateOpen(false)} onCreated={invalidate} /> : null}
+    {confirmation && canManage ? <OrganizationStateDialog confirmation={confirmation}
       onClose={(conflicted) => { if (conflicted) { setOwnWrites((previous) => { const next = new Map(previous); next.delete(confirmation.organization.id); return next; }); void invalidateNotifications(client); } setConfirmation((current) => current === confirmation ? null : current); }}
       onSuccess={(response, status) => { wrote(confirmation.organization.id, response.version, status); toastSuccess(t(`platformTenants:messages.${confirmation.action}`, { name: confirmation.organization.name, email: maskEmail(confirmation.organization.ownerEmail ?? "") })); void invalidate(); }} /> : null}
   </>;

@@ -70,6 +70,9 @@
     "moreActions": "More actions"
   },
   "actions": {
+    "viewDetail": "View details",
+    "detail": "Details",
+    "backToMembers": "Back to members",
     "cancel": "Cancel",
     "confirm": "Confirm",
     "save": "Save",
@@ -93,6 +96,7 @@
     "understood": "Got it"
   },
   "states": {
+    "recordUnavailable": "This record is no longer available.",
     "loading": "Loading…",
     "saving": "Saving…",
     "empty": "Nothing to show",

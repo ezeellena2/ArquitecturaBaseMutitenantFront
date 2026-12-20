@@ -115,6 +115,16 @@ beforeEach(async () => {
 });
 
 describe("UserDetailPage (tablero Usuario)", () => {
+  it("vuelve desde la ficha al miembro de la empresa original con sus filtros", async () => {
+    api(member);
+    const me = currentUsers["business-e6-admin"];
+    const path = "/org/empresas/company-delta";
+    const state = { listOrigin: { path, search: "?state=Active&sort=displayName", id: member.memberId,
+      account: me.id, organization: me.activeTenantId, access: me.access } };
+    renderRouteWithProviders("/org/usuarios/member-1", { as: "business-e6-admin", state });
+    expect(await screen.findByRole("link", { name: "Volver a Miembros" })).toHaveAttribute("href", path + state.listOrigin.search);
+  });
+
   it("U30 · cierra Agregar empresa si pierde la administración", async () => {
     api(member);
     const user = userEvent.setup();
@@ -1193,4 +1203,24 @@ describe("UserDetailPage con una propuesta del asistente", () => {
     expect(writes.deleted).toEqual([]);
     expect(writes.applied).toEqual([]);
   });
+});
+
+it("V7C vigencia de Miembros al quitar una empresa desde la ficha de usuario", async () => {
+  const user = userEvent.setup();
+  const put: unknown[] = [];
+  api({ ...member, companies: [{ companyId: company.id, companyName: company.name, status: "Active", roles: [] }] }, { put });
+  const { queryClient } = renderRouteWithProviders("/org/usuarios/member-1", { as: "business-e6-admin" });
+  const key = ["companies", company.id, "members", { page: 1 }];
+  let reads = 0;
+  const load = () => queryClient.fetchQuery({ queryKey: key, staleTime: 30_000, queryFn: () => {
+    reads++;
+    return put.length ? [] : [member.memberId];
+  } });
+  expect(await load()).toEqual([member.memberId]);
+  await open(user, await screen.findByRole("button", { name: "Acciones de Delta S.A." }));
+  await user.click(await screen.findByRole("menuitem", { name: "Quitar de la empresa" }));
+  await user.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Quitar" }));
+  await screen.findByText("Quitamos a Lucía Fernández de Delta S.A.");
+  expect(await load()).toEqual([]);
+  expect(reads).toBe(2);
 });

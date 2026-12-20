@@ -1,3 +1,4 @@
+import { OperatorActionDialog } from "../components/OperatorActionDialog";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, type ComponentType } from "react";
 import { useTranslation } from "react-i18next";
@@ -23,7 +24,8 @@ import { Button } from "@/shared/ui/button";
 import { DateText } from "@/shared/ui/format/DateText";
 import { NumberText } from "@/shared/ui/format/NumberText";
 import { StatusBadge } from "@/shared/ui/format/StatusBadge";
-import { Pencil, Power, Trash2 } from "lucide-react";
+import { Banner } from "@/shared/ui/Banner";
+import { Pencil, Power, ShieldCheck, Trash2 } from "lucide-react";
 import { CloseIcon, LockIcon, LogOutIcon } from "@/shared/ui/icons";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
 import { NotFoundPage } from "@/shared/ui/NotFoundPage";
@@ -32,10 +34,7 @@ import { accountQueryKey, accountsQueryRoot, fetchAccount, type AccountAction } 
 import { resendOperatorInvitation } from "../api/operators";
 import { accountLabel, accountStateTones, isOperatorInvitation } from "../columns";
 import { AccountDeletionDialog, AccountReasonDialog, RevokeInvitationDialog, type AccountConfirmation } from "../components/AccountDialogs";
-import { OperatorPermissionsDialog } from "../components/OperatorPermissionsDialog";
-import { RemoveOperatorDialog } from "../components/RemoveOperatorDialog";
-import { ResetAuthenticatorDialog } from "../components/ResetAuthenticatorDialog";
-import { platformAuditQueryRoot } from "@/shared/api/resourceOptions";
+import { useListReturn } from "@/shared/hooks/useListReturn";
 import { accountStateConflictCodes } from "../errors";
 import { AccountHistoryTab } from "../tabs/AccountHistoryTab";
 import { AccountMethodsTab } from "../tabs/AccountMethodsTab";
@@ -64,7 +63,7 @@ function AccountDetail({ id }: { id: string }) {
   const query = useQuery({ queryKey: accountQueryKey(id), queryFn: () => fetchAccount(id), enabled: Boolean(id) && canPlatform("platform.accounts.read"), meta: { silent: true, blocksView: true } });
   const [written, setWritten] = useState<OwnOperatorWrite>();
   useBreadcrumbLeaf(query.data ? accountLabel(query.data, t) : undefined);
-  const back = { to: "/plataforma/cuentas", label: t("platformAccounts:detail.back") };
+  const back = { ...useListReturn("/plataforma/cuentas"), label: t("platformAccounts:detail.back") };
   if (query.isPending) return <Page title={t("platformAccounts:detail.loading")} backTo={back}><span role="status">{t("common:states.loading")}</span></Page>;
   if (!query.data) return isNotFoundError(query.error) ? <NotFoundPage homePath="/plataforma" screen={t("platformAccounts:detail.title")} back={back} />
     : <LoadErrorPage onRetry={() => { void query.refetch(); }} screen={t("platformAccounts:detail.title")} back={back} />;
@@ -84,6 +83,7 @@ function AccountView({ data, self, canManage, canOperators, canAudit, onOperator
   onOperatorWrite: (response: VersionResponse, permissions: string[]) => void; onConflict: () => void;
 }) {
   const { t } = useTranslation(["platformAccounts", "common"]); const { phone } = useAppChrome(); const format = useFormat(); const client = useQueryClient(); const navigate = useNavigate();
+  const back = useListReturn("/plataforma/cuentas");
   const [tab, setTab] = useState(data.kind === "Operator" ? "permissions" : "methods");
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
   const active = useMountedRef();
@@ -121,7 +121,7 @@ function AccountView({ data, self, canManage, canOperators, canAudit, onOperator
       toastSuccess(t(detail?.deletion?.scheduledForUtc ? "platformAccounts:messages.deletion" : "platformAccounts:messages.deletedWithoutDate", { name, date: detail?.deletion?.scheduledForUtc ? format.formatDate(detail.deletion.scheduledForUtc) : "" }));
     } else toastSuccess(t(confirmation.action === "revoke" ? "platformAccounts:messages.revoked" : `platformAccounts:messages.${confirmation.action}`, { name }));
     invalidate();
-    if (confirmation.action === "revoke") void navigate("/plataforma/cuentas");
+    if (confirmation.action === "revoke") void navigate(back.to, { state: back.state });
   };
   const permissionCount = data.operatorPermissions?.length ?? 0;
   const expires = <>{t(data.state === "InvitationExpired" ? "platformAccounts:detail.expired" : "platformAccounts:detail.expires")} <DateText value={data.invitationExpiresAtUtc} /></>;
@@ -147,15 +147,18 @@ function AccountView({ data, self, canManage, canOperators, canAudit, onOperator
         : null;
   // Tableros Cuenta-Plat-Base2 y M-Cuenta-Plat-Base2 (0066 §4): la invitación de un operador, primera en el cuerpo, con el
   // correo, hasta cuándo vale y su entrega. En la compu, «Reenviar invitación» sigue en la banda; en el teléfono, en su título.
-  const invitationBox = <InvitationSection details={[
+  const invitationBox = <InvitationSection stacked details={[
     { key: "email", label: t("common:invitationDelivery.box.email"), value: data.primaryEmail ? <EmailText value={data.primaryEmail} /> : <EmptyValue /> },
     { key: "expires", label: t("common:invitationDelivery.box.expires"), value: <DateText value={data.invitationExpiresAtUtc} kind="dateTime" /> },
     { key: "delivery", label: t("common:invitationDelivery.column"), value: <InvitationDeliveryBadge value={data.invitationDelivery} channel="email" /> },
   ]} resend={phone && canResend ? { onClick: () => confirmResend.start(), pending: busy } : undefined} />;
   return <>
-    <Page title={name} backTo={{ to: "/plataforma/cuentas", label: t("platformAccounts:detail.back") }} phoneBody="flush"
-      summary={<><StatusBadge tones={accountStateTones} value={data.state} />{why ? <InfoTip standalone className="ml-1" text={why} title={format.formatEnum("PlatformAccountState", data.state)} /> : null}<SublineSeparator />{operator ? operatorSummary : personSummary}</>}
-      phoneSubtitle={<><StatusBadge tones={accountStateTones} value={data.state} />{" · "}{operator ? invitation ? expires : <>{t("platformAccounts:detail.operatorInline")} {" · "}<NumberText value={permissionCount} /> {t("platformAccounts:detail.permissionCount", { count: permissionCount })}</> : <>{t(data.state === "Deleted" ? "platformAccounts:detail.deletedInline" : "platformAccounts:detail.lastSignInInline")} <DateText value={data.state === "Deleted" ? data.deletedAtUtc : data.lastSignInAtUtc} kind={data.state === "Deleted" ? "date" : "dateTime"} /></>}</>}
+    <Page title={name}
+      cover={operator ? { leading: <ShieldCheck className="size-5" /> } : undefined}
+      banner={operator && self ? <Banner className="max-md:mx-3 max-md:mt-3">{t("platformAccounts:ownOperator")}</Banner> : undefined}
+      backTo={{ ...back, label: t("platformAccounts:detail.back") }} phoneBody={operator && tab === "permissions" ? "gray" : "flush"}
+      summary={<><StatusBadge tones={accountStateTones} value={data.state} className={operator ? "rounded-full bg-[var(--superficie)] px-2 py-0.5" : undefined} />{why ? <InfoTip standalone className="ml-1" text={why} title={format.formatEnum("PlatformAccountState", data.state)} /> : null}<SublineSeparator />{operator ? operatorSummary : personSummary}</>}
+      phoneSubtitle={operator ? t("platformAccounts:platform") : <><StatusBadge tones={accountStateTones} value={data.state} />{" · "}{t(data.state === "Deleted" ? "platformAccounts:detail.deletedInline" : "platformAccounts:detail.lastSignInInline")} <DateText value={data.state === "Deleted" ? data.deletedAtUtc : data.lastSignInAtUtc} kind={data.state === "Deleted" ? "date" : "dateTime"} /></>}
       actions={!phone ? <>{mutable && canOperators && operator && !invitation ? <Button variant="outline" onClick={(event) => open("permissions", event.currentTarget)}>{t("platformAccounts:operator.change")}</Button> : null}
         {canResend ? <Button variant="outline" pending={busy} pendingLabel={t("platformAccounts:detail.resending")} onClick={(event) => confirmResend.start(event.currentTarget)}>{t("platformAccounts:actions.resend")}</Button> : null}</> : undefined}
       // «Criterio · Menús»: cada opción con su ícono gris (Cuenta-Plat: candado en «Restablecer el autenticador», ✕ en «Quitar
@@ -174,20 +177,18 @@ function AccountView({ data, self, canManage, canOperators, canAudit, onOperator
       tabs={{ label: t("platformAccounts:detail.tabsLabel"), value: tab, onValueChange: setTab, phoneColumns: 2, items: [
         { value: "methods", label: t("platformAccounts:detail.methods"), count: data.loginMethods.length, hidden: operator, content: <AccountMethodsTab methods={data.loginMethods} /> },
         { value: "organizations", label: t("platformAccounts:detail.organizations"), count: data.organizations.length, hidden: operator, content: <AccountOrganizationsTab organizations={data.organizations} /> },
-        { value: "permissions", label: t("platformAccounts:detail.permissions"), count: permissionCount, hidden: !operator, content: invitation
-          ? <div className="flex flex-col gap-4 max-md:gap-3">{invitationBox}<AccountPermissionsTab permissions={data.operatorPermissions ?? []} /></div>
-          : <AccountPermissionsTab permissions={data.operatorPermissions ?? []} /> },
+        { value: "permissions", label: t("platformAccounts:detail.permissions"), count: permissionCount, hidden: !operator, content:
+          <div className="flex flex-col gap-4 max-md:mx-3 max-md:mt-3 max-md:gap-3">
+            {invitation ? invitationBox : null}
+            <AccountPermissionsTab permissions={data.operatorPermissions ?? []} />
+          </div> },
         { value: "history", label: t("platformAccounts:detail.history"), hidden: !canAudit || invitation, content: canAudit && !invitation ? <AccountHistoryTab id={data.id} /> : null },
       ] }} />
-    {confirmation ? confirmation.action === "permissions" ? <OperatorPermissionsDialog account={confirmation.account} returnFocusTo={confirmation.trigger} onClose={(conflicted) => { if (conflicted) onConflict(); close(); }} onSaved={(response, permissions) => {
-      if (!active.current) return; onOperatorWrite(response, permissions); toastSuccess(t("platformAccounts:operator.saved", { name })); invalidate();
-    }} /> : confirmation.action === "removeOperator" ? <RemoveOperatorDialog account={confirmation.account} returnFocusTo={confirmation.trigger} onClose={(conflicted) => { if (conflicted) onConflict(); close(); }} onRemoved={() => {
-      if (!active.current) return; toastSuccess(t("platformAccounts:operator.removed", { name })); invalidate(); void navigate("/plataforma/cuentas");
-    }} /> : confirmation.action === "resetAuthenticator" ? <ResetAuthenticatorDialog account={confirmation.account} returnFocusTo={confirmation.trigger} onClose={(conflicted) => { if (conflicted) onConflict(); close(); }} onReset={(response) => {
-      if (!active.current) return;
-      onOperatorWrite(response, data.operatorPermissions ?? []); toastSuccess(t("platformAccounts:operator.resetDone", { name })); invalidate();
-      void client.invalidateQueries({ queryKey: platformAuditQueryRoot });
-    }} /> : confirmation.action === "revoke" ? <RevokeInvitationDialog confirmation={confirmation} onClose={close} onSuccess={() => success(undefined)} />
+    {confirmation ? confirmation.action === "permissions" || confirmation.action === "removeOperator" || confirmation.action === "resetAuthenticator"
+      ? <OperatorActionDialog action={confirmation.action} account={confirmation.account} trigger={confirmation.trigger}
+          onClose={(conflicted) => { if (conflicted) onConflict(); close(); }} onWrite={onOperatorWrite}
+          onRemoved={() => { void navigate(back.to, { state: back.state }); }} />
+      : confirmation.action === "revoke" ? <RevokeInvitationDialog confirmation={confirmation} onClose={close} onSuccess={() => success(undefined)} />
       : confirmation.action === "deletion" ? <AccountDeletionDialog confirmation={confirmation} onClose={close} onSuccess={success} /> : <AccountReasonDialog confirmation={confirmation} onClose={close} onSuccess={success} /> : null}
     <ResendInvitationDialog resend={confirmResend} name={name} person={invitationPerson(data.displayName)} channel="email" pending={resend.isPending} />
   </>;

@@ -1,4 +1,6 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { currentUserQueryKey } from "@/auth/useCurrentUser";
+import { currentUsers } from "@/test/mocks/currentUsers";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -7,7 +9,7 @@ import type { HomeResponse } from "@/shared/api/types";
 import { changeCulture, configureI18n } from "@/shared/i18n";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
-import { asPhone, cardData } from "@/test/utils/phone";
+import { asPhone } from "@/test/utils/phone";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
 
 // Decisiones del usuario del 2026-10-05 (6e, lienzo v108, tableros Empresa y M-Empresa) y del back (96 a 99): quien
@@ -66,6 +68,19 @@ async function openActions(user: ReturnType<typeof userEvent.setup>, name: strin
   await user.keyboard("{Enter}");
 }
 
+async function openMember(name: string) {
+  const trigger = await screen.findByRole("button", { name });
+  await userEvent.setup().click(trigger);
+  const dialog = await screen.findByRole("dialog", { name: "Detalle del miembro" });
+  await within(dialog).findByText(name);
+  return dialog;
+}
+
+async function closeMember() {
+  await userEvent.setup().keyboard("{Escape}");
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+}
+
 beforeAll(async () => { await import("./CompanyDetailPage"); });
 
 beforeEach(async () => {
@@ -105,12 +120,17 @@ describe("CompanyDetailPage: las invitaciones de la empresa (6e)", () => {
 
     const pending = (await screen.findByText("Sofía Herrera")).closest("tr")!;
     expect(within(pending).getByText("Invitación pendiente").parentElement!.querySelector("[data-slot='status-dot']")).toHaveClass("bg-[var(--punto-pendiente)]");
-    expect(within(pending).getAllByRole("cell").at(-2)).toHaveTextContent("02/10/2026");
+    expect(pending).not.toHaveTextContent("02/10/2026");
+    expect(await openMember(sofia.displayName)).toHaveTextContent("02/10/2026");
+    await closeMember();
     const expired = screen.getByText("Martín Paz").closest("tr")!;
     expect(within(expired).getByText("Invitación vencida").parentElement!.querySelector("[data-slot='status-dot']")).toHaveClass("bg-[var(--punto-alerta)]");
-    expect(within(expired).getAllByRole("cell").at(-2)).toHaveTextContent("29/09/2026");
+    expect(await openMember(martin.displayName)).toHaveTextContent("29/09/2026");
+    await closeMember();
     const active = screen.getByText("Valentina Ruiz").closest("tr")!;
-    expect(within(active).getAllByRole("cell").at(-2)).toHaveTextContent("—");
+    expect(active).toHaveTextContent("Administrador");
+    expect(within(await openMember(valentina.displayName)).queryByText("Vence")).not.toBeInTheDocument();
+    await closeMember();
     expect(await axe(container)).toHaveNoViolations();
   });
 
@@ -122,7 +142,7 @@ describe("CompanyDetailPage: las invitaciones de la empresa (6e)", () => {
     renderRouteWithProviders("/org/empresas/company-1", { as });
 
     await openActions(user, "Sofía Herrera");
-    expect((await screen.findAllByRole("menuitem")).map((item) => item.textContent)).toEqual(["Reenviar invitación", "Revocar invitación"]);
+    expect((await screen.findAllByRole("menuitem")).map((item) => item.textContent)).toEqual(["Ver entrega", "Reenviar invitación", "Revocar invitación"]);
     expect(screen.getByRole("menuitem", { name: "Revocar invitación" })).toHaveAttribute("data-variant", "destructive");
     // «Criterio · Menús» y tablero Empresa (v109): «Revocar invitación» va abajo, después de la franja, en rojo y con la ✕.
     expect(screen.getByRole("separator")).toBeInTheDocument();
@@ -141,12 +161,15 @@ describe("CompanyDetailPage: las invitaciones de la empresa (6e)", () => {
     const calls = companyApi([valentina, { ...sofia, invitationDelivery: "Uncertain" }]);
     const { container } = renderRouteWithProviders("/org/empresas/company-1", { as: companyAdmin });
 
-    const row = (await screen.findByText("Sofía Herrera")).closest("tr")!;
-    const headers = screen.getAllByRole("columnheader").map((header) => header.textContent);
-    expect(headers.indexOf("Entrega")).toBe(headers.indexOf("Estado") + 1);
-    expect(within(row).getByRole("button", { name: "Más información sobre Sin confirmar" }))
+    await openActions(user, sofia.displayName);
+    await user.click(await screen.findByRole("menuitem", { name: "Ver entrega" }));
+    const row = await screen.findByRole("dialog", { name: "Detalle del miembro" });
+    expect(await within(row).findByRole("button", { name: "Más información sobre Sin confirmar" }))
       .toHaveAccessibleDescription("No sabemos si llegó: el servidor de correo no confirmó el envío. Revisá con la persona antes de reenviarla.");
-    expect(within(screen.getByText("Valentina Ruiz").closest("tr")!).getAllByRole("cell")[headers.indexOf("Entrega")]).toHaveTextContent("—");
+    expect(calls.resend).toEqual([]);
+    await closeMember();
+    expect(within(await openMember(valentina.displayName)).queryByText("Entrega")).not.toBeInTheDocument();
+    await closeMember();
     expect(await axe(container)).toHaveNoViolations();
 
     await openActions(user, "Sofía Herrera");
@@ -210,7 +233,8 @@ describe("CompanyDetailPage: las invitaciones de la empresa (6e)", () => {
 
     const row = (await screen.findByText("Sofía Herrera")).closest("tr")!;
     expect(row).toHaveTextContent("Invitación pendiente");
-    expect(row).toHaveTextContent("02/10/2026");
+    expect(await openMember(sofia.displayName)).toHaveTextContent("02/10/2026");
+    await closeMember();
     expect(screen.getByRole("button", { name: "Acciones para Valentina Ruiz" })).toBeVisible();
     expect(screen.queryByRole("button", { name: "Acciones para Sofía Herrera" })).not.toBeInTheDocument();
   });
@@ -295,21 +319,25 @@ describe("CompanyDetailPage: reenvíos por invitación (R04)", () => {
 });
 
 describe("CompanyDetailPage en el teléfono: las invitaciones de la empresa (M-Empresa, 6e)", () => {
-  // Tablero M-Empresa (v108): en la línea de abajo, los roles, el estado y «vence 02/10» o «venció 29/09», con la fecha
-  // corta del teléfono.
-  // M-Empresa-Base2 (263): cada miembro es una tarjeta con sus datos nombrados; la invitación lleva el estado, su entrega
-  // (0066 §4), los roles y hasta cuándo vale, sin datos unidos con «·».
-  it("la tarjeta de la invitación dice hasta cuándo vale, cada dato con su nombre", async () => {
+  it("la fila conserva el estado, el detalle muestra entrega, rol y vencimiento", async () => {
     asPhone();
     companyApi([valentina, sofia, martin]);
     renderRouteWithProviders("/org/empresas/company-1", { as: companyAdmin });
 
     const sofiaRow = (await screen.findByText("Sofía Herrera")).closest("li")!;
-    expect(cardData(sofiaRow).map(([label]) => label)).toEqual(["Estado", "Entrega", "Roles", "Vence"]);
-    expect(cardData(sofiaRow).slice(0, 3)).toEqual([["Estado", "Invitación pendiente"], ["Entrega", "Enviada"], ["Roles", "Solo lectura"]]);
-    expect(cardData(sofiaRow)[3][1]).toMatch(/^02\/10/);
-    expect(cardData(screen.getByText("Martín Paz").closest("li")!).slice(0, 3)).toEqual([["Estado", "Invitación vencida"], ["Entrega", "—"], ["Roles", "Solo lectura"]]);
-    expect(cardData(screen.getByText("Valentina Ruiz").closest("li")!)).toEqual([["Roles", "Administrador"], ["Estado", "Activo"]]);
+    expect(sofiaRow).toHaveTextContent("Invitación pendiente");
+    expect(sofiaRow).not.toHaveTextContent("Solo lectura");
+    const pending = await openMember(sofia.displayName);
+    for (const fact of ["Invitación pendiente", "Entrega", "Enviada", "Solo lectura", "Vence", "02/10"]) expect(pending).toHaveTextContent(fact);
+    await closeMember();
+    const expired = await openMember(martin.displayName);
+    for (const fact of ["Invitación vencida", "Entrega", "—", "Solo lectura", "29/09"]) expect(expired).toHaveTextContent(fact);
+    await closeMember();
+    const active = await openMember(valentina.displayName);
+    expect(active).toHaveTextContent("Administrador");
+    expect(active).toHaveTextContent("Activo");
+    expect(active).not.toHaveTextContent("Entrega");
+    await closeMember();
     expect(sofiaRow.textContent).not.toContain("·");
   });
 
@@ -325,7 +353,7 @@ describe("CompanyDetailPage en el teléfono: las invitaciones de la empresa (M-E
     const sheet = await screen.findByRole("dialog", { name: "Sofía Herrera" });
     expect(sheet).toHaveClass("bottom-0", "rounded-t-[1.25rem]");
     const menu = within(sheet).getByRole("menu", { name: "Acciones para Sofía Herrera" });
-    expect(within(menu).getAllByRole("menuitem").map((item) => item.textContent)).toEqual(["Reenviar invitación", "Revocar invitación"]);
+    expect(within(menu).getAllByRole("menuitem").map((item) => item.textContent)).toEqual(["Ver entrega", "Reenviar invitación", "Revocar invitación"]);
     expect(within(menu).getByRole("separator")).toBeInTheDocument();
     expect(within(menu).getByRole("menuitem", { name: "Revocar invitación" })).toHaveClass("text-[var(--peligro)]");
     await user.click(within(menu).getByRole("menuitem", { name: "Revocar invitación" }));
@@ -346,4 +374,89 @@ describe("CompanyDetailPage en el teléfono: las invitaciones de la empresa (M-E
     expect(within(sections).getByRole("link", { name: section })).toHaveAttribute("aria-current", "page");
     expect(within(sections).getAllByRole("link").filter((link) => link.getAttribute("aria-current") === "page")).toHaveLength(1);
   });
+});
+
+it.each([false, true])("V7C entrega compartida se retira al perder users.invite con gestión de A (lectura demorada %s)", async (pending) => {
+  const user = userEvent.setup();
+  const calls = companyApi([sofia]);
+  let permitted = true;
+  let release!: () => void;
+  const response = new Promise<void>((resolve) => { release = resolve; });
+  let callsToMembers = 0;
+  server.use(http.get("/api/companies/company-1/members/paged", async () => {
+    const authorized = permitted;
+    if (++callsToMembers === 2 && pending) await response;
+    return HttpResponse.json(page([authorized ? sofia : { ...sofia, invitationId: null, invitationDelivery: null, invitationExpiresAtUtc: null }]));
+  }));
+  const { queryClient } = renderRouteWithProviders("/org/empresas/company-1", { as: owner });
+  await screen.findByRole("button", { name: sofia.displayName });
+  function permissions(invite: boolean) {
+    act(() => { queryClient.setQueryData(currentUserQueryKey, { ...currentUsers[owner], effectivePermissions: {
+      organization: ["companies.read", "users.read", ...(invite ? ["users.invite"] : [])],
+      companies: { [company.id]: ["company.members.read", "company.members.manage"] }, platform: [],
+    } }); });
+  }
+  permissions(true);
+  await waitFor(() => expect(screen.queryByRole("tab", { name: /Roles/ })).not.toBeInTheDocument());
+  await openActions(user, sofia.displayName);
+  await user.click(await screen.findByRole("menuitem", { name: "Ver entrega" }));
+  const dialog = await screen.findByRole("dialog");
+  await waitFor(() => expect(callsToMembers).toBe(2));
+  if (!pending) expect(await within(dialog).findByText("Entrega")).toBeVisible();
+  permitted = false;
+  permissions(false);
+  release();
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  await waitFor(() => expect(callsToMembers).toBeGreaterThan(2));
+  expect(await screen.findByRole("button", { name: sofia.displayName })).toBeVisible();
+  expect(screen.queryByRole("button", { name: "Acciones para Sofía Herrera" })).not.toBeInTheDocument();
+  expect(calls.resend).toEqual([]);
+});
+
+it("V7C entrega de miembro recién consultada obliga a confirmar antes de reenviar", async () => {
+  const user = userEvent.setup();
+  const calls = companyApi([sofia]);
+  renderRouteWithProviders("/org/empresas/company-1", { as: companyAdmin });
+  await openActions(user, sofia.displayName);
+  server.use(http.get("/api/companies/company-1/members/paged", () => HttpResponse.json(page([{ ...sofia, invitationDelivery: "Uncertain" }]))));
+  await user.click(await screen.findByRole("menuitem", { name: "Ver entrega" }));
+  const dialog = await screen.findByRole("dialog");
+  expect(await within(dialog).findByText("Sin confirmar")).toBeVisible();
+  await closeMember();
+  await openActions(user, sofia.displayName);
+  await user.click(await screen.findByRole("menuitem", { name: "Reenviar invitación" }));
+  expect(await screen.findByRole("dialog", { name: "¿Reenviar la invitación a Sofía Herrera?" })).toBeVisible();
+  expect(calls.resend).toEqual([]);
+});
+
+it("V7C vigencia de users.invite en esta empresa sin gestión de miembros", async () => {
+  const user = userEvent.setup();
+  const calls = companyApi([sofia]);
+  const { queryClient } = renderRouteWithProviders("/org/empresas/company-1", { as: owner });
+  await screen.findByRole("button", { name: sofia.displayName });
+  function permissions(organization: string[]) {
+    act(() => { queryClient.setQueryData(currentUserQueryKey, { ...currentUsers[owner],
+      effectivePermissions: { organization, companies: { [company.id]: ["company.members.read"] }, platform: [] } }); });
+  }
+  permissions(["users.invite", "companies.read"]);
+  await waitFor(() => expect(screen.queryByRole("button", { name: "Agregar miembro" })).not.toBeInTheDocument());
+  await openActions(user, sofia.displayName);
+  expect(await screen.findByRole("menuitem", { name: "Reenviar invitación" })).toBeVisible();
+  await user.click(screen.getByRole("menuitem", { name: "Revocar invitación" }));
+  await screen.findByRole("dialog");
+  permissions(["companies.read"]);
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  expect(screen.queryByRole("button", { name: "Acciones para Sofía Herrera" })).not.toBeInTheDocument();
+  expect(calls.revoke).toEqual([]);
+  expect(calls.resend).toEqual([]);
+});
+
+it.each([false, true])("C23 distingue la invitación pendiente de la entrega sin confirmar (celular %s)", async (phone) => {
+  if (phone) asPhone();
+  companyApi([{ ...sofia, invitationDelivery: "Uncertain" }]);
+  renderRouteWithProviders("/org/empresas/company-1", { as: companyAdmin });
+  const row = (await screen.findByText(sofia.displayName)).closest(phone ? "li" : "tr")!;
+  expect(row).toHaveTextContent("Invitación pendiente");
+  expect(row).toHaveTextContent("Sin confirmar");
+  expect(row.querySelector("[aria-label='Más información sobre Sin confirmar']")).toBeNull();
 });

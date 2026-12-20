@@ -97,6 +97,19 @@ export function ListCard({ leading, title, fields, layout, trailing, footer, to,
   </li>;
 }
 
+/** El disparador de consulta y el menú de acciones son controles hermanos. */
+export function CompactPhoneRow({ identity, summary, trailing }: {
+  identity: ReactNode;
+  summary?: ReactNode;
+  trailing?: ReactNode;
+}) {
+  return <li className="flex min-h-14 items-center gap-2 border-b border-[var(--borde)] py-1 pr-1 pl-3 last:border-none">
+    {identity}
+    <span className="max-w-[38%] text-right text-xs wrap-anywhere empty:hidden">{summary}</span>
+    {trailing}
+  </li>;
+}
+
 export function CompactIdentity({ id, leading, title, status, onOpen }: {
   id: string;
   leading: ReactNode;

@@ -4,6 +4,12 @@
   "summary_one": "{{total}} organizaciones · {{pending}} espera aprobación",
   "summary_other": "{{total}} organizaciones · {{pending}} esperan aprobación",
   "rowActions": "Acciones de {{name}}",
+  "quick": {
+    "organization": "Detalle de la organización", "history": "Movimiento", "owner": "Titularidad", "module": "Habilitación",
+    "ownerInvite": "Al crear la organización, vamos a invitar a esta dirección a quien va a ser Dueño.",
+    "scope": "Esta habilitación es administrativa. No cambia el contrato comercial.",
+    "validity": "Vigencia", "unlimited": "Sin vencimiento", "disabled": "Sin habilitación", "slug": "Subdominio"
+  },
   "filters": {
     "label": "Filtrar organizaciones", "search": "Buscar por nombre o correo",
     "status": "Estado: todas", "statusMenu": "Filtrar por estado",
@@ -12,7 +18,7 @@
     "sources": { "all": "Todos", "SelfService": "Autoservicio", "Platform": "Creada por la plataforma" }
   },
   "columns": { "organization": "Organización", "owner": "Dueño", "companies": "Empresas", "members": "Miembros", "status": "Estado", "actions": "Acciones", "source": "Origen", "created": "Alta", "noCompanies": "sin empresas", "company_one": "empresa", "company_other": "empresas", "member_one": "miembro", "member_other": "miembros" },
-  "actions": { "view": "Ver ficha", "approve": "Aprobar", "reject": "Rechazar", "retry": "Reintentar el alta", "suspend": "Suspender", "reactivate": "Reactivar", "close": "Cerrar" },
+  "actions": { "view": "Ver ficha completa", "approve": "Aprobar", "reject": "Rechazar", "retry": "Reintentar el alta", "suspend": "Suspender", "reactivate": "Reactivar", "close": "Cerrar" },
   "empty": { "all": "Todavía no hay organizaciones", "filtered": "Ninguna organización coincide con los filtros", "clear": "Limpiar filtros" },
   "create": { "title": "Crear organización", "name": "Nombre de la organización", "firstCompany": "Primera empresa", "email": "Correo del Dueño", "zone": "Zona horaria", "culture": "Idioma y región", "submit": "Crear organización", "pending": "Creando…", "nameRequired": "Escribí el nombre de la organización.", "companyRequired": "Escribí el nombre de la primera empresa.", "emailRequired": "Escribí el correo.", "emailInvalid": "Revisá el correo: no parece válido." },
   "confirm": {

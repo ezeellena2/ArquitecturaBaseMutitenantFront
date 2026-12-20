@@ -9,7 +9,7 @@ import { changeCulture, configureI18n } from "@/shared/i18n";
 import { platformOperator } from "@/test/mocks/currentUsers";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
-import { asPhone, cardData } from "@/test/utils/phone";
+import { asPhone } from "@/test/utils/phone";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
 import { tenantQueryKey, tenantsQueryRoot } from "../api/tenants";
 
@@ -52,8 +52,10 @@ describe("Ficha de Organización", () => {
     expect(screen.getByText(/3 empresas · 11 miembros/)).toBeVisible();
     expect(screen.getByRole("tab", { name: "Historial" })).toBeVisible();
     expect(screen.getByRole("tab", { name: "Dueños 1" })).toBeVisible();
-    for (const header of ["Fecha y hora", "Qué pasó", "Quién", "Motivo"]) expect(await screen.findByRole("columnheader", { name: header })).toBeVisible();
-    expect(await screen.findByText(history.action)).toBeVisible();
+    for (const header of ["Fecha y hora", "Qué pasó"]) expect(await screen.findByRole("columnheader", { name: header })).toBeVisible();
+    expect(await screen.findByRole("button", { name: history.action })).toBeVisible();
+    expect(screen.queryByText("Se resolvió el reclamo")).not.toBeInTheDocument();
+    expect(within(screen.getByRole("tabpanel")).getAllByRole("button")).toHaveLength(1);
     expect(screen.queryByText(history.summary)).not.toBeInTheDocument();
     await waitFor(() => expect(screen.queryByRole("tab", { name: /^Módulos/ })).not.toBeInTheDocument());
     expect(await axe(container)).toHaveNoViolations();
@@ -117,7 +119,12 @@ describe("Ficha de Organización", () => {
     const after: (string | null)[] = []; const user = userEvent.setup();
     server.use(http.get("/api/platform/tenants/delta/history", ({ request }) => { const cursor = new URL(request.url).searchParams.get("after"); after.push(cursor); return HttpResponse.json(cursor ? { items: [{ ...history, id: "event-2", action: "Pidió crear la organización", summary: "{}", reason: null }], hasMore: false } : { items: [history], hasMore: true, nextCursor: "opaque/&=" }); }));
     render(); await user.click(await screen.findByRole("button", { name: "Cargar más" })); expect(await screen.findByText("Pidió crear la organización")).toBeVisible();
-    expect(screen.getByText(history.action)).toBeVisible(); expect(screen.queryByText(history.summary)).not.toBeInTheDocument(); expect(screen.queryByText("{}")).not.toBeInTheDocument(); expect(after).toEqual([null, "opaque/&="]); expect(screen.queryByRole("button", { name: "Cargar más" })).not.toBeInTheDocument();
+    expect(screen.getByText(history.action)).toBeVisible(); expect(screen.queryByText(history.summary)).not.toBeInTheDocument(); expect(screen.queryByText("{}")).not.toBeInTheDocument(); expect(after).toEqual([null, "opaque/&="]);
+    await user.click(screen.getByRole("button", { name: "Pidió crear la organización" }));
+    expect(await within(await screen.findByRole("dialog")).findByText("Martín Sosa")).toBeVisible();
+    expect(after).toEqual([null, "opaque/&=", "opaque/&="]);
+    expect(screen.queryByText("{}")).not.toBeInTheDocument();
+    await user.keyboard("{Escape}"); expect(screen.queryByRole("button", { name: "Cargar más" })).not.toBeInTheDocument();
   });
   it("Historial vacío y fallo tienen su recuperación local", async () => {
     const user = userEvent.setup(); server.use(http.get("/api/platform/tenants/delta/history", () => HttpResponse.error())); render();
@@ -128,18 +135,39 @@ describe("Ficha de Organización", () => {
     ["Active", "Active", "Activo"], ["Suspended", "Active", "Suspendido"], ["PendingDeletion", "Active", "Por borrar"], ["Deleted", "Active", "Borrado"], ["Active", "Inactive", "De baja"], ["Active", "Removed", "Terminada"], ["Active", "Invited", "Invitación pendiente"],
   ] as const)("Dueño %s/%s refleja identidad y membresía", async (identityStatus, membershipStatus, label) => {
     detail({ ...organization, owners: [{ ...owner, identityStatus, membershipStatus }] }); const user = userEvent.setup(); render(); await user.click(await screen.findByRole("tab", { name: "Dueños 1" }));
-    expect(await screen.findByText("Lucía Fernández")).toBeVisible(); expect(screen.getByText("lucia@example.com")).toBeVisible(); expect(screen.getByText("Nunca")).toBeVisible(); expect(screen.getByText(label)).toBeVisible();
+    const name = await screen.findByRole("button", { name: "Lucía Fernández" });
+    expect(screen.queryByText("lucia@example.com")).not.toBeInTheDocument();
+    await user.click(name);
+    const dialog = within(await screen.findByRole("dialog"));
+    expect(await dialog.findByText("lucia@example.com")).toBeVisible();
+    expect(dialog.getByText("Nunca")).toBeVisible();
+    expect(dialog.getByText(label)).toBeVisible();
+  });
+  it("C18 diferencia titulares homónimos y no ofrece transferencia al consultar", async () => {
+    const user = userEvent.setup();
+    detail({ ...organization, owners: [owner, { ...owner, id: "lucia-2", email: "otra@example.com" }] });
+    render();
+    await user.click(await screen.findByRole("tab", { name: "Dueños 2" }));
+    const identity = await screen.findByRole("button", { name: "Lucía Fernández · otra@example.com" });
+    expect(identity).toHaveAttribute("data-detail-id", "lucia-2");
+    await user.click(identity);
+    const dialog = within(await screen.findByRole("dialog"));
+    expect(await dialog.findByText("otra@example.com")).toBeVisible();
+    expect(dialog.queryByText("lucia@example.com")).not.toBeInTheDocument();
+    expect(dialog.queryByRole("menuitem")).not.toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(identity).toHaveFocus());
   });
   it("sin Dueño todavía deriva sólo el contacto pendiente; sin contacto queda vacío", async () => {
     const user = userEvent.setup(); detail({ ...organization, owners: [], ownerName: "Registrante antiguo" }); const { queryClient } = render(); await user.click(await screen.findByRole("tab", { name: "Dueños 1" }));
-    expect(await screen.findByText("Invitación pendiente")).toBeVisible(); expect(screen.getByText("lucia@example.com")).toBeVisible(); expect(screen.queryByText("Registrante antiguo")).not.toBeInTheDocument(); expect(screen.getByRole("img", { name: "Sin dato" })).toBeVisible();
+    expect(await screen.findByText("Invitación pendiente")).toBeVisible(); expect(screen.getByText("lucia@example.com")).toBeVisible(); expect(screen.queryByText("Registrante antiguo")).not.toBeInTheDocument(); expect(screen.getByRole("button", { name: "lucia@example.com" })).toBeVisible();
     detail({ ...organization, owners: [], ownerEmail: null }); await act(async () => { await queryClient.invalidateQueries({ queryKey: tenantsQueryRoot }); }); expect(await screen.findByText("Todavía no hay Dueños")).toBeVisible(); expect(screen.getByRole("tab", { name: "Dueños 0" })).toBeVisible();
   });
   it("Dueños llega entera y ordena en el navegador por sus columnas, con lo vacío al final (264)", async () => {
     const ana = { ...owner, id: "ana", displayName: "Ana Paz", email: "ana@example.com", lastSignInAtUtc: "2026-01-10T11:40:00Z" };
     const bruno = { ...owner, id: "bruno", displayName: "Bruno Gil", email: "bruno@example.com", lastSignInAtUtc: "2026-01-12T11:40:00Z" };
     detail({ ...organization, owners: [owner, ana, bruno] }); const user = userEvent.setup(); render(); await user.click(await screen.findByRole("tab", { name: "Dueños 3" }));
-    const names = () => within(screen.getByRole("tabpanel")).getAllByRole("row").slice(1).map((row) => within(row).getAllByRole("cell")[0]?.textContent);
+    const names = () => within(screen.getByRole("tabpanel")).getAllByRole("row").slice(1).map((row) => within(row).getByRole("button").textContent);
     expect(await within(screen.getByRole("tabpanel")).findByText("Ana Paz")).toBeVisible(); expect(names()).toEqual(["Lucía Fernández", "Ana Paz", "Bruno Gil"]);
     await user.click(screen.getByRole("button", { name: "Dueño" }));
     expect(names()).toEqual(["Ana Paz", "Bruno Gil", "Lucía Fernández"]); expect(screen.getByRole("columnheader", { name: /Dueño/ })).toHaveAttribute("aria-sort", "ascending");
@@ -150,8 +178,9 @@ describe("Ficha de Organización", () => {
   });
   it("Dueño sin nombre/correo conserva null; último ingreso con fecha y hora", async () => {
     const user = userEvent.setup(); detail({ ...organization, owners: [{ ...owner, displayName: null, email: null, lastSignInAtUtc: "2026-01-12T11:40:00Z" }] }); render(); await user.click(await screen.findByRole("tab", { name: "Dueños 1" }));
-    // El Dueño y su correo van cada uno en su columna (base de la 12): sin dato, los dos dicen la raya.
-    expect(await screen.findAllByRole("img", { name: "Sin dato" })).toHaveLength(2); expect(within(screen.getByRole("tabpanel")).getByText("12/01/2026, 08:40")).toBeVisible();
+    expect(within(screen.getByRole("tabpanel")).getByText("12/01/2026, 08:40")).toBeVisible();
+    await user.click(await screen.findByRole("button", { name: "Sin dato" }));
+    expect(await within(await screen.findByRole("dialog")).findAllByRole("img", { name: "Sin dato" })).toHaveLength(2);
   });
   it("404 y error inicial usan las pantallas comunes y Reintentar vuelve a pedir", async () => {
     const user = userEvent.setup(); server.use(http.get("/api/platform/tenants/delta", () => HttpResponse.json({ code: "Tenancy.Tenant.NotFound" }, { status: 404 }))); const first = render();
@@ -166,11 +195,17 @@ describe("Ficha de Organización", () => {
   it("403 principal y falta de read bloquean la ficha", async () => {
     server.use(http.get("/api/platform/tenants/delta", () => HttpResponse.json({ code: "Auth.Forbidden" }, { status: 403 }))); render(); expect(await screen.findByText("No tenés permiso.")).toBeVisible();
   });
-  // 263: cada evento del historial es una tarjeta con la fecha y hora, quién y el motivo, cada dato con su nombre.
-  it("a 390 el ⋮ abre la hoja con menuitem y el historial va en tarjetas con sus datos nombrados; axe", async () => {
+  it("a 390 el ⋮ abre la hoja con menuitem y el historial conserva el motivo en el detalle; axe", async () => {
     asPhone(); const user = userEvent.setup(); const { container } = render(); expect(await screen.findByRole("heading", { name: "Grupo Delta" })).toBeVisible();
     expect(screen.getByText(/3 empresas · 11 miembros/)).toBeVisible(); const card = (await screen.findByText(history.action)).closest("li")!;
-    expect(cardData(card)).toEqual([["Fecha y hora", "20/09/2026, 11:02"], ["Quién", "Martín Sosa"], ["Motivo", "Se resolvió el reclamo"]]); expect(card.textContent).not.toContain("·");
+    expect(card).toHaveTextContent("20/09/2026, 11:02");
+    expect(card).not.toHaveTextContent("Se resolvió el reclamo");
+    await user.click(within(card).getByRole("button", { name: history.action }));
+    const detail = within(await screen.findByRole("dialog"));
+    expect(await detail.findByText("Se resolvió el reclamo")).toBeVisible();
+    expect(detail.getByText("Martín Sosa")).toBeVisible();
+    expect(detail.queryByText(history.summary)).not.toBeInTheDocument();
+    await user.keyboard("{Escape}");
     expect(screen.getByText(history.action)).toBeVisible(); expect(screen.queryByText(history.summary)).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Suspender" })).not.toBeInTheDocument(); const trigger = screen.getByRole("button", { name: "Acciones de Grupo Delta" }); await user.click(trigger); expect(within(await screen.findByRole("dialog", { name: "Grupo Delta" })).getByRole("menuitem", { name: "Suspender" })).toBeVisible(); await user.keyboard("{Escape}"); expect(await axe(container)).toHaveNoViolations();
   });
@@ -179,12 +214,19 @@ describe("Ficha de Organización", () => {
     await act(async () => { queryClient.setQueryData(currentUserQueryKey, { ...platformOperator, culture: "en-US" }); });
     expect(await screen.findByRole("tab", { name: "History" })).toBeVisible(); expect(screen.getByRole("button", { name: "Actions for Grupo Delta" })).toBeVisible(); expect(screen.getByText(/01\/12\/2026/)).toBeVisible();
   });
-  // 263: cada Dueño es una tarjeta con el estado, el último ingreso y el correo, cada dato con su nombre.
-  it("Dueños a 390 es una tarjeta sin avatar con estado, último ingreso y correo; axe", async () => {
+  it("Dueños a 390 ofrece solo consulta con estado, último ingreso y correo; axe", async () => {
     asPhone(); const user = userEvent.setup(); const { container } = render(); await user.click(await screen.findByRole("tab", { name: "Dueños 1" }));
     const panel = screen.getByRole("tabpanel"); expect(within(panel).queryByRole("table")).not.toBeInTheDocument();
-    expect(cardData(within(panel).getByRole("listitem"))).toEqual([["Estado", "Activo"], ["Último ingreso", "Nunca"], ["Correo", "lucia@example.com"]]);
-    expect(panel.querySelector("[data-slot=avatar]")).toBeNull(); expect(await axe(container)).toHaveNoViolations();
+    const row = within(panel).getByRole("listitem");
+    expect(within(row).getAllByRole("button")).toHaveLength(1);
+    expect(row).not.toHaveTextContent("lucia@example.com");
+    await user.click(within(row).getByRole("button", { name: "Lucía Fernández" }));
+    const detail = within(await screen.findByRole("dialog"));
+    expect(await detail.findByText("lucia@example.com")).toBeVisible();
+    expect(detail.getByText("Activo")).toBeVisible();
+    expect(detail.getByText("Nunca")).toBeVisible();
+    await user.keyboard("{Escape}");
+    expect(await axe(container)).toHaveNoViolations();
   });
   it("la versión propia habilita Reactivar antes del GET y otra lectura no la pisa ni inventa fecha", async () => {
     const user = userEvent.setup(); let reads = 0; let release: (() => void) | undefined; let body: unknown;
@@ -275,4 +317,3 @@ describe("Ficha de Organización", () => {
     expect(await screen.findByText("No tenés permiso.")).toBeVisible(); expect(reads).toBe(1);
   });
 });
-

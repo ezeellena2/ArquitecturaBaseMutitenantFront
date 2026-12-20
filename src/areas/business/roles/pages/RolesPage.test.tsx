@@ -1,4 +1,6 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { currentUserQueryKey } from "@/auth/useCurrentUser";
+import { currentUsers } from "@/test/mocks/currentUsers";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -8,7 +10,7 @@ import type { RoleResponse } from "@/shared/api/types";
 import { server } from "@/test/mocks/server";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
-import { asPhone, cardData } from "@/test/utils/phone";
+import { asPhone } from "@/test/utils/phone";
 
 const owner: RoleResponse = {
   id: "role-owner",
@@ -87,24 +89,19 @@ describe("RolesPage", () => {
     const { router, container } = renderRouteWithProviders("/org/roles", { as: "business-e6-admin" });
 
     expect(await screen.findByRole("heading", { level: 1, name: "Roles y permisos" })).toBeVisible();
-    expect(await screen.findByRole("link", { name: "Dueño" })).toHaveAttribute("href", "/org/roles/role-owner");
+    expect(await screen.findByRole("button", { name: "Dueño" })).toHaveAttribute("data-detail-id", "role-owner");
     expect(screen.getByRole("link", { name: "Crear rol" })).toHaveAttribute("href", "/org/roles/nuevo");
     expect(screen.getByRole("columnheader", { name: "Rol" })).toBeVisible();
     expect(screen.getByRole("columnheader", { name: "Vale en" })).toBeVisible();
-    // Tablero Roles: el nombre en el color del texto, «Vale en» a la izquierda y los números en columnas angostas.
-    expect(screen.getByRole("link", { name: "Dueño" })).toHaveClass("font-medium", "text-[var(--t1)]");
-    expect(screen.getByRole("columnheader", { name: "Rol" })).toHaveClass("w-[30%]");
-    expect(screen.getByRole("columnheader", { name: "Vale en" })).not.toHaveClass("text-right");
-    expect(screen.getByRole("columnheader", { name: "Usuarios" })).toHaveClass("w-28", "text-right");
-    expect(screen.getByRole("columnheader", { name: "Permisos" })).toHaveClass("w-28", "text-right");
-    expect(screen.queryByRole("columnheader", { name: "Descripción" })).not.toBeInTheDocument();
-    // Tablero Roles (base de la 12): si es de sistema o personalizado va en su columna, «Tipo».
-    expect(screen.getByRole("columnheader", { name: "Tipo" })).toBeVisible();
-    expect(screen.getAllByText("De sistema")).toHaveLength(2);
-    for (const system of screen.getAllByText("De sistema")) expect(system.closest("td")).not.toBeNull();
-    expect(document.querySelector('[data-slot="cell-detail"]')).toBeNull();
-    // Tableros de listas (.pagina, compacto): 14 entre la caja de los filtros y la tabla.
-    expect(screen.getByRole("search").parentElement).toHaveClass("md:gap-3.5");
+    expect(screen.getByRole("button", { name: "Dueño" })).toHaveAccessibleDescription("Toda la organización · De sistema");
+    const system = screen.getByRole("button", { name: "Dueño" });
+    const custom = screen.getByRole("button", { name: "Solo lectura" });
+    expect(system.querySelector("svg.lucide-lock-keyhole")).toHaveAttribute("aria-hidden", "true");
+    expect(custom.querySelector("svg.lucide-shield-check")).toHaveAttribute("aria-hidden", "true");
+    for (const header of ["Tipo", "Usuarios", "Permisos", "Descripción"]) {
+      expect(screen.queryByRole("columnheader", { name: header })).not.toBeInTheDocument();
+    }
+    expect(screen.getByRole("search").parentElement).toHaveClass("overflow-hidden");
     // «Vale en» de un rol de una empresa es el nombre de la empresa.
     expect(await screen.findByRole("cell", { name: "Delta S.A." })).toBeVisible();
     expect(await axe(container)).toHaveNoViolations();
@@ -134,13 +131,13 @@ describe("RolesPage", () => {
     (await screen.findByRole("button", { name: "Acciones para Solo lectura" })).focus();
     await user.keyboard("{Enter}");
     const own = await screen.findByRole("menu");
-    expect(within(own).getAllByRole("menuitem").map((item) => item.textContent)).toEqual(["Editar", "Dar de baja"]);
+    expect(within(own).getAllByRole("menuitem").map((item) => item.textContent)).toEqual(["Ver detalle", "Editar", "Dar de baja"]);
     await user.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("menu")).not.toBeInTheDocument());
     screen.getByRole("button", { name: "Acciones para Dueño" }).focus();
     await user.keyboard("{Enter}");
     const system = await screen.findByRole("menu");
-    expect(within(system).getAllByRole("menuitem").map((item) => item.textContent)).toEqual(["Ver permisos"]);
+    expect(within(system).getAllByRole("menuitem").map((item) => item.textContent)).toEqual(["Ver detalle", "Ver permisos"]);
   });
 
   // R10 y 211: con usuarios, «Dar de baja» va apagado y el clic o el toque abren su motivo sobre la opción, sin correrla, en
@@ -191,15 +188,19 @@ describe("RolesPage", () => {
           total: { all: 1_000, organization: 1_000, company: 0 }, anyCompany: 0, companies: {} })),
         http.get("/api/roles/paged", () => HttpResponse.json({ items: [crowded], page: 1, pageSize: 10, totalCount: 1_000, totalPages: 100, hasPrevious: false, hasNext: true })),
       );
-      // El resumen va en la banda de la compu; la tarjeta con usuarios y permisos, en el teléfono.
+      server.use(http.get("/api/roles/role-owner", () => HttpResponse.json(crowded)));
       const desktop = renderRouteWithProviders("/org/roles", { as });
       expect(await screen.findByText(summary)).toBeVisible();
       desktop.unmount();
       const restore = asPhone();
       try {
         renderRouteWithProviders("/org/roles", { as });
-        const card = (await screen.findByRole("link", { name: new RegExp(owner.name) })).closest("li")!;
-        expect(cardData(card).slice(2)).toEqual([[culture === "es-AR" ? "Usuarios" : "Users", users], [culture === "es-AR" ? "Permisos" : "Permissions", permissions]]);
+        await userEvent.setup().click(await screen.findByRole("button", { name: owner.name }));
+        const dialog = await screen.findByRole("dialog");
+        expect(await within(dialog).findByText(users)).toBeVisible();
+        expect(within(dialog).getByText(permissions)).toBeVisible();
+        expect(within(dialog).getByText(culture === "es-AR" ? "Usuarios" : "Users")).toBeVisible();
+        expect(within(dialog).getByText(culture === "es-AR" ? "Permisos" : "Permissions")).toBeVisible();
       } finally { restore(); }
     });
 
@@ -226,7 +227,7 @@ describe("RolesPage", () => {
     const confirm = await screen.findByRole("dialog", { name: "¿Dar de baja el rol Último rol?" });
     await user.click(within(confirm).getByRole("button", { name: "Dar de baja" }));
 
-    expect(await screen.findByRole("link", { name: "Rol 01" })).toBeVisible();
+    expect(await screen.findByRole("button", { name: "Rol 01" })).toBeVisible();
     await waitFor(() => expect(router.state.location.search).toBe(""));
   });
 
@@ -266,9 +267,42 @@ describe("RolesPage", () => {
     expect(roleRequests).toBe(0);
   });
 
-  // Tablero M-Filas-Base2 (M-Roles, 263): en el teléfono cada rol es una tarjeta con su tipo, dónde vale, cuántos lo tienen y
-  // cuántos permisos tiene, cada dato con su nombre; los filtros van en un ícono de la barra y crear es el «+» flotante.
-  it("en el teléfono es una lista con «+» para crear un rol", async () => {
+  it("recupera el foco en la fila vecina tras un 404 y una recarga lenta en el teléfono", async () => {
+    const restore = asPhone();
+    const user = userEvent.setup();
+    let release!: () => void;
+    const pending = new Promise<void>((resolve) => { release = resolve; });
+    let removed = false;
+    try {
+      server.use(
+        http.get("/api/companies/paged", () => HttpResponse.json(companies)),
+        http.get("/api/roles/paged", async () => {
+          if (removed) await pending;
+          const items = removed ? [owner, companyAdmin] : [owner, companyReader, companyAdmin];
+          return HttpResponse.json({ items, page: 1, pageSize: 10, totalCount: items.length, totalPages: 1, hasPrevious: false, hasNext: false });
+        }),
+        http.get(`/api/roles/${companyReader.id}`, () => {
+          removed = true;
+          return HttpResponse.json({ status: 404, code: "Roles.Role.NotFound" }, { status: 404 });
+        }),
+      );
+      renderRouteWithProviders("/org/roles", { as: "business-e6-admin" });
+      const row = await screen.findByRole("button", { name: "Solo lectura" });
+      await user.click(row);
+      await waitFor(() => {
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+        expect(row.closest("ul")).toHaveAttribute("inert");
+      });
+      release();
+      await waitFor(() => expect(row).not.toBeInTheDocument());
+      await waitFor(() => expect(screen.getByRole("button", { name: "Administrador" })).toHaveFocus());
+    } finally {
+      release();
+      restore();
+    }
+  });
+
+  it("en el teléfono el alcance acompaña al nombre y la banda conserva el alta", async () => {
     const restore = asPhone();
     try {
       server.use(
@@ -277,13 +311,13 @@ describe("RolesPage", () => {
       );
       const { container } = renderRouteWithProviders("/org/roles", { as: "business-e6-admin" });
 
-      const row = await screen.findByRole("link", { name: /Dueño/ });
-      expect(row).toHaveAttribute("href", "/org/roles/role-owner");
-      expect(cardData(row.closest("li")!)).toEqual([["Tipo", "De sistema"], ["Vale en", "Toda la organización"], ["Usuarios", "1"], ["Permisos", "2"]]);
-      expect(row.closest("li")!.textContent).not.toContain("·");
-      expect(cardData((await screen.findByRole("link", { name: /Solo lectura/ })).closest("li")!)[1]).toEqual(["Vale en", "Delta S.A."]);
+      const row = await screen.findByRole("button", { name: "Dueño" });
+      expect(row).toHaveAttribute("aria-haspopup", "dialog");
+      expect(row.closest("li")).toHaveTextContent("Toda la organización");
+      expect(row).toHaveAccessibleDescription("Toda la organización · De sistema");
+      expect((await screen.findByRole("button", { name: "Solo lectura" })).closest("li")).toHaveTextContent("Delta S.A.");
       expect(screen.queryByRole("table")).not.toBeInTheDocument();
-      expect(screen.getByRole("link", { name: "Crear rol" })).toHaveClass("fixed", "size-14");
+      expect(screen.getByRole("link", { name: "Crear rol" })).not.toHaveClass("fixed");
       expect(screen.getByRole("link", { name: "Crear rol" })).toHaveAttribute("href", "/org/roles/nuevo");
       expect(await axe(container)).toHaveNoViolations();
     } finally {
@@ -364,8 +398,43 @@ describe("RolesPage con una propuesta del asistente", () => {
     const writes = proposalApi(wholesale, { state: "unavailable", unavailableReason: "target" });
     renderRouteWithProviders("/org/roles?proposal=p-1", { as: "business-role-manager" });
 
-    await screen.findByRole("cell", { name: "Ventas mayoristas" });
+    await screen.findByRole("button", { name: "Ventas mayoristas" });
     expect(screen.queryByRole("dialog", { name: /¿Dar de baja el rol/ })).not.toBeInTheDocument();
     expect(writes.deleted).toEqual([]);
   });
+});
+
+// Dos registros con el mismo rótulo, identificados por su alcance.
+it("V7C consulta el rol homónimo de la empresa elegida sin abrir el editor", async () => {
+  const user = userEvent.setup();
+  const other = { ...companyReader, id: "other", companyId: "company-2", companyName: "Sucursal Sur", description: "Consulta del Sur" };
+  server.use(
+    http.get("/api/roles/paged", () => HttpResponse.json({ items: [companyReader, other], page: 1, pageSize: 10, totalCount: 2, totalPages: 1 })),
+    http.get("/api/roles/other", () => HttpResponse.json({ ...other, description: "Descripción actualizada" })),
+  );
+  const { router } = renderRouteWithProviders("/org/roles", { as: "business-e6-admin" });
+  const trigger = await screen.findByRole("button", { name: /Acciones para Solo lectura.*Sucursal Sur/ });
+  trigger.focus();
+  await user.keyboard("{Enter}");
+  await user.click(await screen.findByRole("menuitem", { name: "Ver detalle" }));
+  const detail = await screen.findByRole("dialog", { name: "Detalle del rol" });
+  expect(await within(detail).findByText("Descripción actualizada")).toBeVisible();
+  expect(within(detail).getByText("Sucursal Sur")).toBeVisible();
+  expect(router.state.location.pathname).toBe("/org/roles");
+  await user.keyboard("{Escape}");
+  await waitFor(() => expect(trigger).toHaveFocus());
+});
+
+it("V7C vigencia al perder gestión de roles con la baja abierta", async () => {
+  const user = userEvent.setup();
+  server.use(http.get("/api/roles/paged", () => HttpResponse.json({ items: [companyReader], page: 1, pageSize: 10, totalCount: 1, totalPages: 1 })));
+  const { queryClient } = renderRouteWithProviders("/org/roles", { as: "business-e6-admin" });
+  (await screen.findByRole("button", { name: "Acciones para Solo lectura" })).focus();
+  await user.keyboard("{Enter}");
+  await user.click(await screen.findByRole("menuitem", { name: "Dar de baja" }));
+  await screen.findByRole("dialog", { name: /¿Dar de baja/ });
+  act(() => { queryClient.setQueryData(currentUserQueryKey, { ...currentUsers["business-e6-admin"],
+    effectivePermissions: { organization: ["roles.read"], companies: {}, platform: [] } }); });
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  expect(screen.getByRole("button", { name: "Solo lectura" })).toBeVisible();
 });

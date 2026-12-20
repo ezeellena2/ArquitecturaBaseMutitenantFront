@@ -244,18 +244,24 @@ test("un replay201 sin Location sigue fallando aunque conserve cuerpo e IDs", ()
   assert.throws(() => platform.requireCreatedReplayLocation(response(location), response(location + "-ajena")), /replay201.*Location/u);
 });
 
-test("el motivo de Historial se verifica en la fila propia aunque móvil lo combine con el actor", async () => {
+test("el motivo de Historial se abre por id en el panel y se comprueba dentro de la consulta, fuera del banner", async () => {
   for (const width of [390, 1440]) for (const present of [true, false]) {
-    let waited = false; const reason = "Motivo propio único";
-    const result = { waitFor: async () => { waited = true; assert.ok(present, "La fila no contiene el motivo, aunque exista en el banner exterior."); } };
-    const panel = {
-      getByRole: (role) => { assert.equal(width, 390); assert.equal(role, "listitem"); return { filter: ({ hasText }) => { assert.equal(hasText, reason); return result; } }; },
-      getByText: (text, options) => { assert.equal(width, 1440); assert.equal(text, reason); assert.deepEqual(options, { exact: true }); return { filter: () => ({ first: () => result }) }; },
-    };
-    const page = { getByRole: (role) => { assert.equal(role, "tabpanel"); return panel; } };
-    const verify = () => platform.waitForOrganizationHistoryReason({ width }, page, reason);
-    if (present) await verify(); else await assert.rejects(verify, /fila no contiene/u);
-    assert.equal(waited, true);
+    const calls = []; const reason = "Motivo propio único";
+    const panel = { locator: (selector) => {
+      assert.equal(selector, 'button[data-detail-id="evento-1"]');
+      return { click: async () => calls.push("abrir") };
+    } };
+    const dialog = { getByText: (text, options) => {
+      assert.equal(text, reason); assert.deepEqual(options, { exact: true });
+      return { first: () => ({ waitFor: async () => { calls.push("motivo"); assert.ok(present, "El motivo no está en el detalle."); } }) };
+    }, waitFor: async ({ state }) => { assert.equal(state, "hidden"); calls.push("cerrado"); } };
+    const page = { getByRole: (role) => {
+      if (role === "tabpanel") return panel;
+      assert.equal(role, "dialog"); return dialog;
+    }, keyboard: { press: async (key) => { calls.push(key); } } };
+    const verify = () => platform.waitForOrganizationHistoryReason(page, "evento-1", reason);
+    if (present) await verify(); else await assert.rejects(verify, /motivo no está/u);
+    assert.deepEqual(calls, ["abrir", "motivo", ...(present ? ["Escape", "cerrado"] : [])], String(width));
   }
 });
 

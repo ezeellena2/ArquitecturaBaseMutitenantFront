@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { useAppChrome } from "@/shared/ui/app/AppChrome";
+import { KeyRound } from "lucide-react";
+import { Section } from "@/shared/ui/Section";
 import { PermissionPicker } from "@/shared/ui/PermissionPicker";
 import { allowedPermissions } from "@/shared/ui/permissionAreas";
 import { usePlatformPermissionGroups } from "../lib/permissionCatalog";
@@ -8,9 +9,8 @@ import { usePlatformPermissionGroups } from "../lib/permissionCatalog";
 /// tienen algo y abiertas, cada permiso que tiene con su tilde, también lo incluido.
 export function AccountPermissionsTab({ permissions }: { permissions: readonly string[] }) {
   const { t } = useTranslation("platformAccounts");
-  const { phone } = useAppChrome();
   const { groups } = usePlatformPermissionGroups();
-  return <div className={phone ? "mx-4" : undefined}>
-    <PermissionPicker label={t("detail.permissions")} readOnly openWhenRead groups={groups} picked={allowedPermissions(groups, permissions)} />
-  </div>;
+  return <Section title={t("detail.permissions")} headingIcon={<KeyRound className="size-4" />}>
+    <PermissionPicker framed={false} label={t("detail.permissions")} readOnly openWhenRead groups={groups} picked={allowedPermissions(groups, permissions)} />
+  </Section>;
 }

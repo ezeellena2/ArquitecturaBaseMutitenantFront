@@ -12,7 +12,7 @@ beforeAll(async () => { await configureI18n(referenceDataFixture().cultures); })
 
 const t = ((key: string) => key) as unknown as TFunction;
 const ownerCell = (patch: Partial<PlatformTenantResponse>) => {
-  const column = createOrganizationColumns(t).find((entry) => entry.id === "ownerName") as Extract<Column<PlatformTenantResponse>, { cell: unknown }>;
+  const column = createOrganizationColumns(t, () => null).find((entry) => entry.id === "ownerName") as Extract<Column<PlatformTenantResponse>, { cell: unknown }>;
   return renderWithProviders(<p>{column.cell({ ownerName: null, ownerEmail: null, ...patch } as PlatformTenantResponse)}</p>);
 };
 

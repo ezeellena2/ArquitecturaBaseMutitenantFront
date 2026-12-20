@@ -31,7 +31,7 @@ export const companiesQueryKey = (query: CompaniesQuery) => [...companiesQueryRo
 export const companiesCountQueryKey = () => [...companiesQueryRoot, "counts"] as const;
 
 export const companyMembersQueryRoot = (companyId: string) => [...companiesQueryRoot, companyId, "members"] as const;
-export const companyMembersQueryKey = (companyId: string, query: CompanyMembersQuery) => [...companyMembersQueryRoot(companyId), query] as const;
+export const companyMembersQueryKey = (companyId: string, query: CompanyMembersQuery, canInvite: boolean) => [...companyMembersQueryRoot(companyId), query, canInvite] as const;
 
 
 export function fetchCompanies(query: CompaniesQuery): Promise<PagedResultOfCompanyResponse> {
@@ -57,9 +57,9 @@ export function changeCompanyStatus(companyId: string, request: ChangeCompanySta
   return api.put<VersionResponse>(`/api/companies/${encodeURIComponent(companyId)}/status`, request);
 }
 
-export function fetchCompanyMembers(companyId: string, query: CompanyMembersQuery): Promise<PagedResultOfCompanyMemberHttpResponse> {
+export function fetchCompanyMembers(companyId: string, query: CompanyMembersQuery, signal?: AbortSignal): Promise<PagedResultOfCompanyMemberHttpResponse> {
   const search = toSearch(query);
-  return api.get<PagedResultOfCompanyMemberHttpResponse>(`/api/companies/${encodeURIComponent(companyId)}/members/paged${search ? `?${search}` : ""}`);
+  return api.get<PagedResultOfCompanyMemberHttpResponse>(`/api/companies/${encodeURIComponent(companyId)}/members/paged${search ? `?${search}` : ""}`, { signal });
 }
 
 export function addCompanyMember(companyId: string, request: AddCompanyMemberRequest, idempotencyKey: string): Promise<void> {

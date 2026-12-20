@@ -1,3 +1,4 @@
+import { visitAccount } from "./test-e2e-real-listas.mjs";
 import assert from "node:assert/strict";
 import settingsTexts from "../src/locales/es/platformSettings.json" with { type: "json" };
 import { assistantApi } from "./assistant-real-ui.mjs";
@@ -77,10 +78,9 @@ export async function runE9Journey({ platformPage: page, width, env, base, recor
   const openAccount = async () => {
     await page.goto(url("/plataforma/cuentas"));
     const search = "Buscar por nombre, correo o teléfono";
-    // En el teléfono la búsqueda está detrás del 🔍 de la barra, que lleva el mismo nombre: se abre como una persona.
-    if (width === 390) await page.getByRole("button", { name: search, exact: true }).click();
     await page.getByRole("searchbox", { name: search, exact: true }).fill(name);
-    await page.getByRole("link", { name: new RegExp(`^${name}`, "u") }).filter({ visible: true }).first().click();
+    const account = await visitAccount(page, null, name);
+    assert.equal(account.primaryEmail, newcomer);
     await page.getByRole("heading", { name, exact: true }).waitFor();
   };
   const writes = watchResponses(page, isOperatorWrite);

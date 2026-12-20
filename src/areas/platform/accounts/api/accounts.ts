@@ -19,7 +19,7 @@ export function fetchAccountHistory(id: string, after: string | null): Promise<P
 }
 export function fetchAccounts(query: AccountsQuery): Promise<PagedResultOfPlatformAccountResponse> { return api.get(`/api/platform/accounts/paged${toSearch(query, true)}`); }
 export function fetchAccountCounts(query: AccountCountsQuery): Promise<PlatformAccountFilterCounts> { return api.get(`/api/platform/accounts/filter-counts${toSearch(query, true)}`); }
-export function fetchAccount(id: string): Promise<PlatformAccountDetailResponse> { return api.get(`/api/platform/accounts/${encodeURIComponent(id)}`); }
+export function fetchAccount(id: string, signal?: AbortSignal): Promise<PlatformAccountDetailResponse> { return api.get(`/api/platform/accounts/${encodeURIComponent(id)}`, { signal }); }
 export function changeAccount(id: string, action: AccountAction, request: PlatformAccountReasonRequest, key: string): Promise<void> {
   return api.post(`/api/platform/accounts/${encodeURIComponent(id)}/${action}`, request, { headers: { "Idempotency-Key": key } });
 }

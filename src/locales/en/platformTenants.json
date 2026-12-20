@@ -4,6 +4,12 @@
   "summary_one": "{{total}} organizations · {{pending}} awaits approval",
   "summary_other": "{{total}} organizations · {{pending}} await approval",
   "rowActions": "Actions for {{name}}",
+  "quick": {
+    "organization": "Organization details", "history": "Event", "owner": "Ownership", "module": "Module access",
+    "ownerInvite": "Creating the organization sends an invitation to this address for the new Owner.",
+    "scope": "This administrative setting does not change the commercial agreement.",
+    "validity": "Validity", "unlimited": "No expiration", "disabled": "Not enabled", "slug": "Subdomain"
+  },
   "filters": {
     "label": "Filter organizations", "search": "Search by name or email",
     "status": "Status: all", "statusMenu": "Filter by status",
@@ -12,7 +18,7 @@
     "sources": { "all": "All", "SelfService": "Self service", "Platform": "Created by the platform" }
   },
   "columns": { "organization": "Organization", "owner": "Owner", "companies": "Companies", "members": "Members", "status": "Status", "actions": "Actions", "source": "Source", "created": "Created", "noCompanies": "no companies", "company_one": "company", "company_other": "companies", "member_one": "member", "member_other": "members" },
-  "actions": { "view": "View details", "approve": "Approve", "reject": "Reject", "retry": "Retry setup", "suspend": "Suspend", "reactivate": "Reactivate", "close": "Close" },
+  "actions": { "view": "View full record", "approve": "Approve", "reject": "Reject", "retry": "Retry setup", "suspend": "Suspend", "reactivate": "Reactivate", "close": "Close" },
   "empty": { "all": "There are no organizations yet", "filtered": "No organization matches the filters", "clear": "Clear filters" },
   "create": { "title": "Create organization", "name": "Organization name", "firstCompany": "First company", "email": "Owner's email", "zone": "Time zone", "culture": "Language and region", "submit": "Create organization", "pending": "Creating…", "nameRequired": "Enter the organization name.", "companyRequired": "Enter the first company name.", "emailRequired": "Enter the email.", "emailInvalid": "Check the email: it doesn't look valid." },
   "confirm": {

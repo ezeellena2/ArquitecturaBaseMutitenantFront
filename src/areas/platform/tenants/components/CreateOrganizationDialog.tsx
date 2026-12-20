@@ -88,13 +88,14 @@ export function CreateOrganizationDialog({ onClose, onCreated }: { onClose: () =
             <EmailField name={emailName} ref={emailRef} value={emailValue} onBlur={emailBlur} maxLength={validationConstraints.CreatePlatformTenantHttpRequest.ownerEmail.maxLength} onChange={(value) => { emailChange(value ?? ""); clearFailure(); }} />
           </FormField>
           <div className="grid gap-3.5 md:grid-cols-2">
-            <FormField label={t("platformTenants:create.zone")} error={form.formState.errors.timeZoneId?.message}>
-              <TimeZoneSelect value={zone.field.value} onChange={(value) => { zone.field.onChange(value); clearFailure(); }} placeholder={t("platformTenants:create.zone")} />
-            </FormField>
             <FormField label={t("platformTenants:create.culture")} error={form.formState.errors.culture?.message}>
               <CultureSelect value={culture.field.value} onChange={(value) => { culture.field.onChange(value); clearFailure(); }} placeholder={t("platformTenants:create.culture")} />
             </FormField>
+            <FormField label={t("platformTenants:create.zone")} error={form.formState.errors.timeZoneId?.message}>
+              <TimeZoneSelect value={zone.field.value} onChange={(value) => { zone.field.onChange(value); clearFailure(); }} placeholder={t("platformTenants:create.zone")} />
+            </FormField>
           </div>
+          <p className="text-sm text-[var(--t2)]">{t("platformTenants:quick.ownerInvite")}</p>
           <FormError message={rateLimitedActionMessage(failure, t)} />
         </DialogBody>
         <DialogFooter>

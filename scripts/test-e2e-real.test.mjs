@@ -1,3 +1,4 @@
+import { identityRow, inspectOwner, inspectRow, listIdentity, openCompanyMembers, openOrganization, openRoleEditor, visitAccount } from "./test-e2e-real-listas.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { randomUUID } from "node:crypto";
@@ -585,7 +586,7 @@ async function openPlatformOrganization(page, name) {
   await platformNavigate(page, "Gestión", "Organizaciones");
   // Los recorridos anteriores crean organizaciones: el destino puede estar fuera de la primera página.
   await page.getByRole("searchbox", { name: "Buscar por nombre o correo", exact: true }).fill(name);
-  await page.getByRole("link", { name, exact: true }).click();
+  await openOrganization(page, name);
   await page.getByRole("heading", { name, exact: true }).waitFor();
 }
 
@@ -630,7 +631,7 @@ async function confirmPlatformReason(page, action, { confirm = action, row = fal
 async function openPlatformAccount(page, name) {
   await platformNavigate(page, "Gestión", "Cuentas");
   await page.getByRole("searchbox", { name: "Buscar por nombre, correo o teléfono", exact: true }).fill(name);
-  await page.getByRole("link", { name, exact: true }).click();
+  await visitAccount(page, null, name);
   await page.getByRole("heading", { name, exact: true }).waitFor();
 }
 
@@ -936,10 +937,7 @@ test("registro real y puerta empresa usan un PostgreSQL aislado, front, Api y pi
                   await platformPage.reload();
                   await platformPage.getByRole("heading", { name: acceptedOrganization, exact: true }).waitFor();
                   await platformPage.getByRole("tab", { name: /^Dueños/ }).click();
-                  // Tablero Dueños: el correo es el detalle de la fila, no un enlace a Cuentas.
-                  const owner = platformPage.getByRole("row").filter({ hasText: ownerEmail });
-                  await owner.getByText(ownerEmail, { exact: true }).waitFor();
-                  await owner.getByText("Activo", { exact: true }).waitFor();
+                  await inspectOwner(platformPage, ownerEmail);
                 }
                 setStage("el invitado sale antes de probar la otra puerta");
                 await invited.setViewportSize({ width: 1440, height: 900 });
@@ -960,8 +958,7 @@ test("registro real y puerta empresa usan un PostgreSQL aislado, front, Api y pi
           const companyName = `${business.organizationName} Centro`;
           setStage("la primera empresa guarda el CUIT válido del registro");
           await accountPage.goto(new URL("/org/empresas", baseUrl).href);
-          // En teléfono el enlace incluye nombre, CUIT, zona y estado de la fila.
-          await accountPage.getByRole("link", { name: companyName }).click();
+          await openCompanyMembers(accountPage, companyName);
           await accountPage.getByRole("heading", { name: companyName, exact: true }).waitFor();
           const companyPath = new URL(accountPage.url()).pathname;
           const companyId = companyPath.split("/").at(-1);
@@ -1015,7 +1012,7 @@ test("registro real y puerta empresa usan un PostgreSQL aislado, front, Api y pi
           await create.getByRole("button", { name: "Cancelar", exact: true }).click();
           await create.waitFor({ state: "hidden" });
           setStage("editar otro dato conserva el CUIT guardado aunque el país ya no lo ofrezca");
-          await accountPage.getByRole("link", { name: companyName }).click();
+          await openCompanyMembers(accountPage, companyName, companyId);
           if (width === 390) {
             await accountPage.getByRole("button", { name: "Más acciones", exact: true }).click();
             await accountPage.getByRole("menuitem", { name: "Editar empresa", exact: true }).click();
@@ -1246,7 +1243,7 @@ test("registro real y puerta empresa usan un PostgreSQL aislado, front, Api y pi
             assert.equal(await reduced.getByRole("button", { name: "Crear organización", exact: true }).count(), 0);
             assert.equal(await reduced.getByRole("button", { name: "Administración", exact: true }).count(), 0);
             assert.equal(await reduced.getByRole("link", { name: "Cuentas", exact: true }).count(), 0);
-            await reduced.getByRole("link", { name: "Empresa E2E", exact: true }).click();
+            await openOrganization(reduced, "Empresa E2E");
             await reduced.getByRole("heading", { name: "Empresa E2E", exact: true }).waitFor();
             assert.equal(await reduced.getByRole("button", { name: "Suspender", exact: true }).count(), 0);
             assert.equal(await reduced.getByRole("tab", { name: "Dominio verificado", exact: true }).count(), 0);
@@ -1470,12 +1467,12 @@ test("registro real y puerta empresa usan un PostgreSQL aislado, front, Api y pi
             await expectPath(owner, "/org", "Dueño acepta el alta de Plataforma");
             await expectProfile(owner, name, "el Dueño entra a la organización creada");
             await owner.goto(new URL("/org/empresas", baseUrl).href);
-            await owner.getByRole("link", { name: "Empresa creada T25", exact: true }).waitFor();
+            await listIdentity(owner, null, "Empresa creada T25").waitFor();
           } finally { await ownerContext.close(); }
           setStage("la lista real de Cuentas confirma organización sin Personal para el Dueño invitado");
           await platformNavigate(platformPage, "Gestión", "Cuentas");
           await platformPage.getByRole("searchbox", { name: "Buscar por nombre, correo o teléfono", exact: true }).fill(ownerEmail);
-          const invitedOwner = platformPage.getByRole("row").filter({ has: platformPage.getByRole("link", { name: ownerEmail, exact: true }) });
+          const invitedOwner = identityRow(platformPage, listIdentity(platformPage, null, ownerEmail));
           await invitedOwner.getByRole("cell", { name: "1 organización", exact: true }).waitFor();
           assert.equal(await invitedOwner.getByRole("cell", { name: /Personal/ }).count(), 0,
             "Aceptar la invitación de Plataforma concede empresa sin crear un espacio Personal.");
@@ -1780,7 +1777,7 @@ test("registro real y puerta empresa usan un PostgreSQL aislado, front, Api y pi
           setStage("abre el listado real y actualiza un rol desde la pantalla de edición");
           await rolesPage.goto(new URL("/org/roles", baseUrl).href);
           await rolesPage.getByRole("heading", { name: "Roles y permisos" }).waitFor();
-          await rolesPage.getByRole("link", { name: updatedName }).click();
+          await openRoleEditor(rolesPage, updatedName, roleId);
           await rolesPage.getByRole("heading", { name: updatedName }).waitFor();
           const roleNameField = rolesPage.getByRole("textbox", { name: "Nombre" });
           await roleNameField.fill(`${updatedName} desde pantalla`);
@@ -1933,7 +1930,7 @@ test("registro real y puerta empresa usan un PostgreSQL aislado, front, Api y pi
           assert.equal(companyResponse.status(), 201, "La pantalla real debe crear la empresa.");
           e2eCompanyId = await companyResponse.json();
           assert.match(e2eCompanyId, /^[0-9a-f-]{36}$/i);
-          await adminPage.getByRole("link", { name: e2eCompanyName, exact: true }).waitFor();
+          await listIdentity(adminPage, e2eCompanyId, e2eCompanyName).waitFor();
 
           for (const existingAccount of [false, true]) {
             const email = `e2e-ui-invitation-${randomUUID()}@example.test`;
@@ -2048,7 +2045,10 @@ test("registro real y puerta empresa usan un PostgreSQL aislado, front, Api y pi
             assert.equal(await companyAdminPage.getByRole("tablist").count(), 0);
             const companyMembers = companyAdminPage.getByRole("table");
             await companyMembers.waitFor();
-            await companyMembers.getByRole("row").filter({ hasText: companyAdminEmail }).getByText("Administrador", { exact: true }).waitFor();
+            const ownIdentity = listIdentity(companyMembers, null, companyAdminEmail);
+            const memberId = await ownIdentity.getAttribute("data-detail-id");
+            assert.ok(memberId);
+            await inspectRow(companyAdminPage, ownIdentity, ["Administrador", companyAdminEmail]);
             assert.equal(await companyAdminPage.getByText("No tenés permiso.", { exact: true }).count(), 0);
 
             setStage("busca un miembro y filtra los miembros por estado");
@@ -2058,14 +2058,14 @@ test("registro real y puerta empresa usan un PostgreSQL aislado, front, Api y pi
             });
             const searched = membersRead((params) => params.get("search") === companyAdminEmail);
             await companyAdminPage.getByRole("searchbox", { name: "Buscar por nombre o correo", exact: true }).fill(companyAdminEmail);
-            await searched;
-            await companyMembers.getByRole("row").filter({ hasText: companyAdminEmail }).waitFor();
+            assert.equal((await (await searched).json()).items[0].memberId, memberId);
+            await listIdentity(companyMembers, memberId).waitFor();
             const filtered = membersRead((params) => params.get("state") === "Active");
             await companyAdminPage.getByRole("button", { name: "Estado: todos", exact: true }).click();
             await companyAdminPage.getByRole("option", { name: /^Activos/ }).click();
             await filtered;
             assert.equal(new URL(companyAdminPage.url()).searchParams.get("state"), "Active");
-            await companyMembers.getByRole("row").filter({ hasText: companyAdminEmail }).getByText("Activo", { exact: true }).waitFor();
+            await inspectRow(companyAdminPage, listIdentity(companyMembers, memberId), [companyAdminEmail, "Activo"]);
           } finally {
             await companyAdminContext.close();
           }

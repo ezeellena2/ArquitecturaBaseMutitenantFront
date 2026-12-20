@@ -9407,10 +9407,9 @@
           {
             "type": "press",
             "role": "button",
-            "name": "Acciones para Solo lectura",
+            "name": "Acciones para Solo lectura · Delta S.A.",
             "exact": true,
-            "key": "Enter",
-            "nth": 0
+            "key": "Enter"
           }
         ],
         "readySelector": "main",

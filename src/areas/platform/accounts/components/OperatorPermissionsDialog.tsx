@@ -16,7 +16,8 @@ import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTi
 import { FormError } from "@/shared/ui/FormError";
 import { FormField } from "@/shared/ui/FormField";
 import { PermissionPicker } from "@/shared/ui/PermissionPicker";
-import { allowedPermissions, type PermissionAreaGroup } from "@/shared/ui/permissionAreas";
+import { Banner } from "@/shared/ui/Banner";
+import { areaHasUngrantable, allowedPermissions, type PermissionAreaGroup } from "@/shared/ui/permissionAreas";
 import { Textarea } from "@/shared/ui/textarea";
 import { accountsQueryRoot } from "../api/accounts";
 import { changeOperatorPermissions } from "../api/operators";
@@ -71,6 +72,7 @@ function OperatorPermissionsForm({ account, returnFocusTo, onClose, onSaved, gro
   return <Dialog open onOpenChange={(open) => { if (!open) close(); }}><DialogContent onCloseAutoFocus={restoreFocus}>
     <DialogHeader><DialogTitle>{t("platformAccounts:operator.changeTitle", { name: accountLabel(account, t) })}</DialogTitle></DialogHeader>
     <form noValidate onSubmit={(event) => { void submit(event); }} className="flex min-h-0 flex-col"><DialogBody>
+      {groups.some(areaHasUngrantable) ? <Banner>{t("platformAccounts:restricted")}</Banner> : null}
       <FormField label={t("platformAccounts:invite.permissions")} error={form.formState.errors.permissions?.message}>
         <PermissionPicker label={t("platformAccounts:invite.permissions")} className="max-h-[29.375rem] overflow-auto" groups={groups}
           picked={permissions.field.value} saved={initial} onChange={(value) => { permissions.field.onChange(value); form.clearErrors("permissions"); clear(); }} />

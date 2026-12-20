@@ -1,17 +1,22 @@
 import type { TFunction } from "i18next";
-import { Link } from "react-router";
-import type { CompanyResponse } from "@/shared/api/types";
+import { Building2 } from "lucide-react";
+import { Avatar } from "@/shared/ui/Avatar";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
+import { EnumText } from "@/shared/ui/format/EnumText";
+import { EmailText, TextWithEmails } from "@/shared/ui/format/EmailText";
+import type { CompanyResponse, RoleResponse } from "@/shared/api/types";
 import type { Column } from "@/shared/ui/DataTable";
+import type { SortableColumn } from "@/shared/ui/tableSort";
 import { TaxIdText } from "@/shared/ui/format/TaxIdText";
 import { TimeZoneText } from "@/shared/ui/format/TimeZoneText";
 import type { ReactNode } from "react";
-import { ListCard, RowAvatar } from "@/shared/ui/app/ListRow";
+import { CompactIdentity, RowAvatar } from "@/shared/ui/app/ListRow";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { NumberText } from "@/shared/ui/format/NumberText";
 import { defineStatusTones, type StatusTones } from "@/shared/format/statusTones";
 import type { CompanyMemberState } from "@/shared/api/types";
 import { DateText } from "@/shared/ui/format/DateText";
-import { StatusBadge } from "@/shared/ui/format/StatusBadge";
+import { StatusBadge, StatusMark } from "@/shared/ui/format/StatusBadge";
 import { isPast } from "@/shared/time/serverClock";
 import { InvitationDeliveryBadge, type InvitationChannel } from "@/shared/ui/InvitationDelivery";
 
@@ -31,15 +36,33 @@ export const companyMemberStateTones: StatusTones<CompanyMemberDisplayState> = {
   enum: contractMemberStateTones.enum, tones: { ...contractMemberStateTones.tones, Expired: "warning" },
 };
 
-/// Tablero M-Filas-Base2 (M-Empresas, 263): en el teléfono cada empresa es una tarjeta con su estado, sus miembros, el CUIT
-/// (sin CUIT, una raya) y la zona, cada dato con su nombre.
-export function companyPhoneRow(company: CompanyResponse, t: TFunction, trailing: ReactNode): ReactNode {
-  return <ListCard key={company.id} to={`/org/empresas/${encodeURIComponent(company.id)}`} title={company.name} fields={[
-    { label: t("companies:columns.status"), value: <StatusBadge tones={companyStatusTones} value={company.status} /> },
-    { label: t("companies:columns.members"), value: <NumberText value={company.memberCount} /> },
-    { label: t("companies:columns.taxId"), value: <TaxIdText value={company.taxId} /> },
-    { label: t("companies:columns.timeZone"), value: <TimeZoneText value={company.timeZoneId} /> },
-  ]} trailing={trailing} />;
+export function companyIdentity(company: CompanyResponse, phone: boolean, onOpen: (trigger: HTMLButtonElement) => void, tax?: string) {
+  const title = tax ? <>{company.name}<span className={phone ? "text-xs font-normal text-[var(--t2)]" : "sr-only"}>{` · ${tax}`}</span></> : company.name;
+  return <CompactIdentity id={company.id} title={title}
+    leading={<Avatar initials="" icon={<Building2 aria-hidden="true" className="size-4" />} />} onOpen={onOpen}
+    status={company.status === "Active" ? <><StatusMark tones={companyStatusTones} value={company.status} />
+      <EnumText enum="CompanyStatus" value={company.status} className="sr-only" /></> :
+      phone ? null : <StatusBadge tones={companyStatusTones} value={company.status} />} />;
+}
+
+export function companySummary(company: CompanyResponse, phone: boolean) {
+  if (phone && company.status !== "Active") return <StatusBadge tones={companyStatusTones} value={company.status} />;
+  return phone ? null : <TaxIdText value={company.taxId} />;
+}
+
+export function companyDetails(company: CompanyResponse, t: TFunction, organization?: string) {
+  return <>
+    <div className="flex flex-wrap items-center gap-2 pb-3">
+      <p className="font-semibold wrap-anywhere">{company.name}</p>
+      <StatusBadge tones={companyStatusTones} value={company.status} />
+    </div>
+    <DetailGrid layout="summary" items={[
+      ...(organization ? [{ key: "organization", label: t("companies:organization"), value: organization }] : []),
+      { key: "tax", label: t("companies:columns.taxId"), value: <TaxIdText value={company.taxId} withType /> },
+      { key: "timeZone", label: t("companies:columns.timeZone"), value: <TimeZoneText value={company.timeZoneId} /> },
+      { key: "members", label: t("companies:columns.members"), value: <NumberText value={company.memberCount} /> },
+    ]} />
+  </>;
 }
 
 type CompanyMember = import("@/shared/api/types").CompanyMemberResponse;
@@ -71,43 +94,86 @@ function invitationExpiresAt(member: CompanyMember): string | null {
   return isCompanyInvitation(member) ? member.invitationExpiresAtUtc ?? null : null;
 }
 
-/// Tablero M-Empresa-Base2 (263): en el teléfono cada miembro es una tarjeta con su círculo, sus roles y su estado; una
-/// invitación lleva primero el estado y su entrega (0066 §4), con su (i), y suma hasta cuándo vale. Cada dato con su nombre,
-/// sin el correo.
-export function companyMemberPhoneRow(member: CompanyMember, t: TFunction, trailing: ReactNode): ReactNode {
-  const roles = { label: t("companies:card.roles"), value: member.roles.map((role) => role.name).join(", ") || <EmptyValue /> };
-  const state = { label: t("companies:memberColumns.state"), value: <StatusBadge tones={companyMemberStateTones} value={memberState(member)} /> };
-  const expiresAt = invitationExpiresAt(member);
-  return <ListCard key={member.memberId} leading={<RowAvatar name={member.displayName} />} title={member.displayName}
-    fields={expiresAt ? [state, { label: t("common:invitationDelivery.column"), value: invitationDelivery(member) }, roles,
-      { label: t("companies:memberColumns.expires"), value: <DateText value={expiresAt} kind="dateTime" /> }] : [roles, state]}
-    trailing={trailing} />;
+export function memberName(member: CompanyMember, t: TFunction) {
+  return member.displayName || member.email || t("format:emptyLabel");
 }
 
-export function createCompanyColumns(t: TFunction): Column<CompanyResponse>[] {
+export function memberIdentity(member: CompanyMember, name: string, phone: boolean, onOpen: (trigger: HTMLElement) => void) {
+  const state = memberState(member);
+  return <CompactIdentity id={member.memberId} title={<TextWithEmails value={name} />} leading={<RowAvatar name={name} />} onOpen={onOpen}
+    status={state === "Active" ? <><StatusMark tones={companyMemberStateTones} value={state} />
+      <EnumText enum="CompanyMemberState" value={state} className="sr-only" /></> :
+      phone ? null : <StatusBadge tones={companyMemberStateTones} value={state} />} />;
+}
+
+export function memberSummary(member: CompanyMember, phone: boolean) {
+  const state = memberState(member);
+  const uncertain = isCompanyInvitation(member) && member.invitationDelivery === "Uncertain";
+  const warning = uncertain ? <InvitationDeliveryBadge value={member.invitationDelivery} channel={memberInvitationChannel(member)} info={false} /> : null;
+  if (phone && uncertain) return <><EnumText enum="CompanyMemberState" value={state} className="sr-only" />{warning}</>;
+  if (phone) return state === "Active" ? null : <StatusBadge tones={companyMemberStateTones} value={state} />;
+  const roles = member.roles.map((role) => role.name).join(", ");
+  return warning ? <span className="inline-flex flex-wrap items-center gap-2">{roles}{warning}</span> : roles || <EmptyValue />;
+}
+
+export function memberDetails(member: CompanyMember, company: CompanyResponse, t: TFunction) {
+  const expires = invitationExpiresAt(member);
+  return <>
+    <div className="flex flex-wrap items-center gap-2 pb-3">
+      <p className="font-semibold wrap-anywhere"><TextWithEmails value={memberName(member, t)} /></p>
+      <StatusBadge tones={companyMemberStateTones} value={memberState(member)} />
+    </div>
+    <DetailGrid layout="summary" items={[
+      { key: "company", label: t("companies:columns.name"), value: company.name },
+      ...(member.email && member.email !== memberName(member, t) ? [{ key: "email", label: t("companies:memberColumns.email"), value: <EmailText value={member.email} /> }] : []),
+      { key: "roles", label: t("companies:memberColumns.roles"), value: member.roles.map((role) => role.name).join(", ") || <EmptyValue /> },
+      ...(isCompanyInvitation(member) ? [{ key: "delivery", label: t("common:invitationDelivery.column"), value: invitationDelivery(member) }] : []),
+      ...(expires ? [{ key: "expires", label: t("companies:memberColumns.expires"), value: <DateText value={expires} kind="dateTime" /> }] : []),
+    ]} />
+  </>;
+}
+
+export function createCompanyColumns(t: TFunction, identity: (row: CompanyResponse) => ReactNode, actions: (row: CompanyResponse) => ReactNode): Column<CompanyResponse>[] {
   return [
-    // Tablero Empresas (base de la 12): un dato por celda; el CUIT va en su columna y, sin CUIT, una raya.
-    {
-      id: "name", header: t("companies:columns.name"), type: "custom", mobile: "primary", sortable: true, className: "w-[28%]",
-      cell: (company) => <Link className="font-medium text-[var(--t1)] hover:underline" to={`/org/empresas/${encodeURIComponent(company.id)}`}>{company.name}</Link>,
-    },
-    { id: "taxId", sortable: true, header: t("companies:columns.taxId"), type: "taxId", className: "w-38", value: (company) => company.taxId },
-    { id: "timeZoneId", sortable: true, header: t("companies:columns.timeZone"), type: "timeZone", value: (company) => company.timeZoneId },
-    { id: "memberCount", sortable: true, header: t("companies:columns.members"), type: "integer", className: "w-28", value: (company) => company.memberCount },
-    { id: "status", sortable: true, header: t("companies:columns.status"), type: "status", tones: companyStatusTones, value: (company) => company.status, mobile: "status", className: "w-40.5 max-md:w-[38%]" },
+    { id: "name", header: t("companies:columns.name"), type: "custom", mobile: "primary", sortable: true, cell: identity },
+    { id: "taxId", header: t("companies:columns.taxId"), type: "custom", sortable: true, sortAs: "code",
+      className: "w-[38%]", cell: (company) => companySummary(company, false) },
+    { id: "actions", header: t("companies:columns.actions"), type: "actions", cell: actions },
   ];
 }
 
-export function createCompanyMemberColumns(t: TFunction): Column<CompanyMember>[] {
+export function createCompanyMemberColumns(t: TFunction, identity: (row: CompanyMember) => ReactNode, actions: (row: CompanyMember) => ReactNode): Column<CompanyMember>[] {
   return [
-    // Tablero Empresa (base de la 12): un dato por celda; el correo y hasta cuándo vale una invitación, en sus columnas.
-    { id: "displayName", header: t("companies:memberColumns.name"), type: "custom", mobile: "primary", sortable: true, className: "w-[24%]",
-      cell: (member) => <span className="font-medium text-[var(--t1)]">{member.displayName}</span> },
-    { id: "email", sortable: true, header: t("companies:memberColumns.email"), type: "text", value: (member) => member.email },
-    { id: "roles", header: t("companies:memberColumns.roles"), type: "text", value: (member) => member.roles.map((role) => role.name).join(", ") || null },
-    { id: "state", sortable: true, header: t("companies:memberColumns.state"), type: "status", tones: companyMemberStateTones, value: memberState, mobile: "status", className: "w-40.5 max-md:w-[38%]" },
-    // Tablero Empresa-Base2 (0066 §4): cómo salió la invitación, después del estado.
-    { id: "invitationDelivery", sortable: true, sortAs: "status", header: t("common:invitationDelivery.column"), type: "custom", className: "w-40", cell: invitationDelivery },
-    { id: "invitationExpiresAtUtc", sortable: true, header: t("companies:memberColumns.expires"), type: "date", className: "w-30", value: invitationExpiresAt },
+    { id: "displayName", header: t("companies:memberColumns.name"), type: "custom", mobile: "primary", sortable: true, cell: identity },
+    { id: "roles", header: t("companies:memberColumns.roles"), type: "custom", className: "w-[38%]", cell: (member) => memberSummary(member, false) },
+    { id: "actions", header: t("companies:columns.actions"), type: "actions", cell: actions },
+  ];
+}
+
+export function createCompanyRoleColumns(t: TFunction, identity: (row: RoleResponse) => ReactNode, actions: (row: RoleResponse) => ReactNode): Column<RoleResponse>[] {
+  return [
+    { id: "name", sortable: true, header: t("companies:roleColumns.name"), type: "custom", mobile: "primary", cell: identity },
+    { id: "userCount", sortable: true, header: t("companies:roleColumns.users"), type: "integer", className: "w-33", value: (role) => role.userCount },
+    { id: "actions", header: t("companies:columns.actions"), type: "actions", cell: actions },
+  ];
+}
+
+export function companySortColumns(t: TFunction): SortableColumn[] {
+  return [
+    { id: "name", header: t("companies:columns.name"), type: "text", sortable: true },
+    { id: "taxId", header: t("companies:columns.taxId"), type: "taxId", sortable: true },
+    { id: "timeZoneId", header: t("companies:columns.timeZone"), type: "timeZone", sortable: true },
+    { id: "memberCount", header: t("companies:columns.members"), type: "integer", sortable: true },
+    { id: "status", header: t("companies:columns.status"), type: "status", sortable: true },
+  ];
+}
+
+export function memberSortColumns(t: TFunction): SortableColumn[] {
+  return [
+    { id: "displayName", header: t("companies:memberColumns.name"), type: "text", sortable: true },
+    { id: "email", header: t("companies:memberColumns.email"), type: "text", sortable: true },
+    { id: "state", header: t("companies:memberColumns.state"), type: "status", sortable: true },
+    { id: "invitationDelivery", header: t("common:invitationDelivery.column"), type: "custom", sortable: true, sortAs: "status" },
+    { id: "invitationExpiresAtUtc", header: t("companies:memberColumns.expires"), type: "date", sortable: true },
   ];
 }

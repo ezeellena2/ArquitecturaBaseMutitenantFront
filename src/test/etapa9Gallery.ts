@@ -192,7 +192,7 @@ function roles(): GalleryCase {
   return galleryCase("roles", "Roles", "Menú de un rol con usuarios", galleryApp("visual-owner", "/org/roles", [
     api("GET", "/api/roles/paged", { items: boardRoles, page: 1, pageSize: 10, totalCount: boardRoles.length, totalPages: 1, hasPrevious: false, hasNext: false }),
     api("GET", "/api/roles/filter-counts", counts), api("GET", "/api/companies/paged", companiesPage), owner,
-  ], { now, readyText: "Lo tienen 4 usuarios. Quitáselo primero.", actions: [press("Acciones para Solo lectura", "button", "Enter", 0)] }),
+  ], { now, readyText: "Lo tienen 4 usuarios. Quitáselo primero.", actions: [press("Acciones para Solo lectura · Delta S.A.")] }),
   { boardActions: [{ type: "click", selector: '[aria-label="Acciones de Solo lectura"]' }] });
 }
 

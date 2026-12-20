@@ -4,7 +4,7 @@ import { http, HttpResponse } from "msw";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
-import { asPhone, cardData } from "@/test/utils/phone";
+import { asPhone } from "@/test/utils/phone";
 import { platformOperator } from "@/test/mocks/currentUsers";
 import { domainPage } from "@/test/mocks/domainPage";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
@@ -72,10 +72,16 @@ describe("Módulos de Organización", () => {
   it("organización Closed no tiene ⋮", async () => {
     server.use(http.get("/api/platform/tenants/delta", () => HttpResponse.json({ ...testOrganization, status: "Closed" }))); const user = userEvent.setup(); renderTabs(); await openTab(user, "Módulos"); await screen.findByText("WhatsApp"); expect(screen.queryByRole("button", { name: /Acciones de/ })).not.toBeInTheDocument();
   });
-  // 263: cada módulo es una tarjeta con el estado y el origen, cada dato con su nombre, sin unirlos con «·».
-  it("390 muestra cada módulo en una tarjeta con estado y origen, sin tabla; axe", async () => {
+  it("390 consulta estado, vigencia y origen sin activar el módulo; axe", async () => {
     asPhone(); const user = userEvent.setup(); const { container } = renderTabs(); await openTab(user, "Módulos"); const card = (await screen.findByText("WhatsApp")).closest("li")!; expect(screen.queryByRole("table")).not.toBeInTheDocument();
-    expect(cardData(card)).toEqual([["Estado", "Prendido"], ["Origen", "Plan"]]); expect(cardData(screen.getByText("Módulo B").closest("li")!)).toEqual([["Estado", "Prueba hasta 27/10/2026"], ["Origen", "Prueba"]]);
+    expect(card).toHaveTextContent("Prendido");
+    await user.click(within(card).getByRole("button", { name: "WhatsApp" }));
+    const detail = within(await screen.findByRole("dialog"));
+    expect(await detail.findByText("Plan")).toBeVisible();
+    expect(detail.getByText("Prendido")).toBeVisible();
+    expect(detail.queryByRole("button", { name: "Apagar" })).not.toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    expect(screen.getByText("Módulo B").closest("li")).toHaveTextContent("Prueba hasta 27/10/2026");
     await menuAction(user, "Módulo B", "Extender prueba"); expect(screen.getByRole("textbox", { name: "Hasta" })).toBeRequired(); expect(await axe(container)).toHaveNoViolations();
   });
   it("en-US usa fecha civil del formato y textos traducidos", async () => {

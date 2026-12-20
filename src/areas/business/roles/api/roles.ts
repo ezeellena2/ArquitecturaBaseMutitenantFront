@@ -30,8 +30,8 @@ export function fetchRoleCounts(search?: string): Promise<RoleFilterCountsRespon
   return api.get<RoleFilterCountsResponse>(`/api/roles/filter-counts${query ? `?${query}` : ""}`);
 }
 
-export function fetchRole(roleId: string): Promise<RoleResponse> {
-  return api.get<RoleResponse>(`/api/roles/${encodeURIComponent(roleId)}`);
+export function fetchRole(roleId: string, signal?: AbortSignal): Promise<RoleResponse> {
+  return api.get<RoleResponse>(`/api/roles/${encodeURIComponent(roleId)}`, { signal });
 }
 
 export function fetchPermissionGroups(): Promise<PermissionGroupResponse[]> {

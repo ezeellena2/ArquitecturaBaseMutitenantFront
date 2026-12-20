@@ -1,5 +1,5 @@
 import { initials } from "@/shared/lib/initials";
-import { companyOptions, companyQuery, roleOptions } from "@/shared/api/resourceOptions";
+import { companiesQueryRoot, companyOptions, companyQuery, roleOptions } from "@/shared/api/resourceOptions";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueries, useQueryClient } from "@tanstack/react-query";
@@ -11,6 +11,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { z } from "zod";
+import { useListReturn } from "@/shared/hooks/useListReturn";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { usePermissions } from "@/auth/usePermissions";
 import { actionErrorMessage, isNotFoundError, isOrganizationUnavailableError, toastActionError } from "@/shared/api/errorMessage";
@@ -102,7 +103,12 @@ export function UserDetailPage() {
   for (const key of [...params.keys()]) {
     if (!["page", "pageSize", "sort", "search", "state", "companyId"].includes(key)) params.delete(key);
   }
-  const back = { to: "/org/usuarios" + (params.size ? "?" + params.toString() : ""), label: t("users:back"),
+  const { canInCompany } = usePermissions();
+  const companyId = /^\/org\/empresas\/([a-zA-Z0-9-]+)$/.exec(state?.listOrigin?.path ?? "")?.[1];
+  const members = useListReturn(companyId ? "/org/empresas/" + companyId : "/org/empresas");
+  const back = companyId && members.state && state?.listOrigin?.id === memberId && canInCompany(companyId, "company.members.read")
+    ? { ...members, label: t("common:actions.backToMembers") }
+    : { to: "/org/usuarios" + (params.size ? "?" + params.toString() : ""), label: t("users:back"),
     state: sameAccess ? { focusMember: memberId, organization: me.activeTenantId, account: me.id } : undefined };
   const format = useFormat();
   const user = useQuery({ queryKey: userQueryKey(memberId), queryFn: () => fetchUser(memberId), enabled: Boolean(memberId), meta: { silent: true, blocksView: true } });
@@ -237,8 +243,11 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
     onContinueEditing: () => setFailure(undefined),
     errorMessage: (error) => userErrorMessage(error, t, { self, action: failure?.action ?? "save" }),
   });
-  // La raíz ya incluye la ficha, las páginas y los conteos. Una sola invalidación al cambiar la invitación.
-  const refresh = () => client.invalidateQueries({ queryKey: usersQueryRoot });
+  // Miembros y sus conteos también reflejan cambios hechos desde la ficha de Usuario.
+  const refresh = () => Promise.all([
+    client.invalidateQueries({ queryKey: usersQueryRoot }),
+    client.invalidateQueries({ queryKey: companiesQueryRoot }),
+  ]);
   // El error del diálogo de empresas va arriba de sus botones y se va con él (la X, Escape y «Cancelar» cierran igual).
   // Un 409 de concurrencia deja la ficha vieja: al cerrarlo se vuelve a leer, salvo con cambios sin guardar, que una
   // relectura podría llevarse (si cambió el estado, la ficha se arma de nuevo); el próximo «Guardar cambios» muestra el
@@ -274,7 +283,7 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
     // Ya no hay nada que perder: la salida al listado no pregunta. Con la propuesta, la tarjeta pasa a aplicada antes de irse.
     onSuccess: async (_result, { message, markApplied }) => {
       if (markApplied) void markApplied();
-      toastSuccess(sentence(message)); await client.invalidateQueries({ queryKey: usersQueryRoot }); edit.allowNextNavigation(); void navigate(back.to);
+      toastSuccess(sentence(message)); await refresh(); edit.allowNextNavigation(); void navigate(back.to, { state: back.state });
     },
     onError: (error) => setFailure({ error, action: "remove" }),
   });

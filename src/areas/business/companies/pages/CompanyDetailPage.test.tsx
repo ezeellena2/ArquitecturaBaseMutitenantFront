@@ -8,6 +8,7 @@ import { referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
 import { companyQueryKey } from "../api/companies";
+import { asPhone } from "@/test/utils/phone";
 import { pickerName } from "@/test/picker";
 
 const company = {
@@ -102,16 +103,16 @@ describe("CompanyDetailPage", () => {
     const rolesTab = await screen.findByRole("tab", { name: /^Roles/ });
     await waitFor(() => expect(rolesTab).toHaveTextContent("12"));
     await user.click(rolesTab);
-    expect(await screen.findByRole("link", { name: own[0].name })).toBeVisible();
-    expect(screen.queryByRole("link", { name: companyAdmin.name })).not.toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: own[11].name })).not.toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: own[0].name })).toBeVisible();
+    expect(screen.queryByRole("button", { name: companyAdmin.name })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: own[11].name })).not.toBeInTheDocument();
     await user.click(within(screen.getByRole("tabpanel")).getByRole("button", { name: "Página siguiente" }));
-    expect(await screen.findByRole("link", { name: own[11].name })).toBeVisible();
+    expect(await screen.findByRole("button", { name: own[11].name })).toBeVisible();
     expect(requests.filter((url) => url.searchParams.get("onlyOwn") === "true").map((url) => url.searchParams.get("page"))).toEqual(["1", "2"]);
     await user.click(screen.getByRole("tab", { name: /^Miembros/ }));
     expect(await screen.findByText("Lucía Fernández")).toBeVisible();
     await user.click(screen.getByRole("tab", { name: /^Roles/ }));
-    expect(await screen.findByRole("link", { name: own[11].name })).toBeVisible();
+    expect(await screen.findByRole("button", { name: own[11].name })).toBeVisible();
   });
   it("tablero Empresa: banda, columnas y filtros accesibles de Miembros", async () => {
     detailApi([member]);
@@ -120,10 +121,9 @@ describe("CompanyDetailPage", () => {
     const edit = await screen.findByRole("button", { name: "Editar empresa" });
     expect(edit.querySelector("svg")).toBeNull();
     expect(screen.getByRole("button", { name: "Agregar miembro" })).toBeVisible();
-    for (const name of ["Miembro", "Roles en la empresa", "Estado"]) expect(await screen.findByRole("columnheader", { name })).toBeVisible();
-    // Tablero Empresa (base de la 12): un dato por celda; el correo va en su columna.
-    expect(screen.getByRole("columnheader", { name: "Miembro" })).toHaveClass("w-[24%]");
-    expect(screen.getByText("lucia@example.com").closest("td")).not.toBeNull();
+    for (const name of ["Miembro", "Roles en la empresa"]) expect(await screen.findByRole("columnheader", { name })).toBeVisible();
+    expect(screen.queryByText("lucia@example.com")).toBeNull();
+    expect(screen.getByRole("button", { name: "Lucía Fernández" })).toHaveAccessibleDescription("Activo");
     expect(document.querySelector('[data-slot="cell-detail"]')).toBeNull();
     expect(screen.getByRole("button", { name: "Rol: todos" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Estado: todos" })).toBeVisible();
@@ -138,9 +138,9 @@ describe("CompanyDetailPage", () => {
     expect(await screen.findByRole("link", { name: "Crear rol" })).toHaveAttribute("href", "/org/roles/nuevo?scope=SpecificCompany&companyId=company-1");
     expect(screen.queryByRole("button", { name: "Agregar miembro" })).not.toBeInTheDocument();
     const roles = screen.getByRole("tabpanel");
-    for (const name of ["Rol", "Usuarios", "Permisos"]) expect(within(roles).getByRole("columnheader", { name })).toBeVisible();
+    for (const name of ["Rol", "Usuarios"]) expect(within(roles).getByRole("columnheader", { name })).toBeVisible();
     expect(within(roles).queryByRole("columnheader", { name: "Vale en" })).not.toBeInTheDocument();
-    expect(within(roles).getByRole("link", { name: "Solo lectura" })).toBeVisible();
+    expect(within(roles).getByRole("button", { name: "Solo lectura" })).toBeVisible();
     expect(within(roles).queryByText("Administrador")).not.toBeInTheDocument();
     // Tablero Empresa, pestaña Roles: el mismo pie que Miembros; con un solo rol, «1 de 1».
     expect(within(roles).getByText("1 de 1")).toBeVisible();
@@ -262,7 +262,8 @@ describe("CompanyDetailPage", () => {
     const members = await screen.findByRole("tabpanel");
     const dot = async (name: string, state: string) => {
       const row = (await within(members).findByText(name)).closest("tr")!;
-      return within(row).getByText(state).parentElement!.querySelector("[data-slot='status-dot']");
+      expect(within(row).getByText(state)).toBeInTheDocument();
+      return row.querySelector("[data-slot='status-dot']");
     };
     expect(await dot("Lucía Fernández", "Activo")).toHaveClass("bg-[var(--punto-ok)]");
     expect(await dot("Diego Ríos", "Por borrar")).toHaveClass("bg-[var(--punto-alerta)]");
@@ -270,17 +271,14 @@ describe("CompanyDetailPage", () => {
     expect(await dot("Paula Méndez", "Invitación pendiente")).toHaveClass("bg-[var(--punto-pendiente)]");
   });
 
-  // Tablero Empresa (base de la 12): la tabla de miembros tiene las columnas del tablero, en su orden; las acciones, sin
-  // rótulo visible.
-  // Empresa-Base2 (0066 §4): «Entrega» va después del estado.
-  it("los miembros van con Miembro, Correo, Roles en la empresa, Estado, Entrega, Vence y Acciones, como el tablero", async () => {
+  it("en la fila compacta se conservan el miembro, los roles y las acciones", async () => {
     detailApi([member]);
     renderRouteWithProviders("/org/empresas/company-1", { as: "business-e6-admin" });
 
     const members = await screen.findByRole("tabpanel");
     await within(members).findByText("Lucía Fernández");
     expect(within(members).getAllByRole("columnheader").map((header) => header.textContent))
-      .toEqual(["Miembro↑", "Correo", "Roles en la empresa", "Estado", "Entrega", "Vence", "Acciones"]);
+      .toEqual(["Miembro↑", "Roles en la empresa", "Acciones"]);
   });
 
   // F1: el 403 bloquea la vista solo si viene de la consulta principal; el de los roles (una consulta secundaria)
@@ -1010,4 +1008,136 @@ describe("CompanyDetailPage", () => {
     await waitFor(() => expect(sent).toEqual([expect.objectContaining({ name: "Delta Norte S.A.", version: 3 })]));
     expect(await within(dialog).findByRole("alert")).toHaveTextContent("Otra persona cambió esto. Revisá la versión más reciente antes de guardar.");
   });
+});
+
+it("V7C abre el rol propio, sin ofrecer edición de otra empresa", async () => {
+  const user = userEvent.setup();
+  detailApi([member]);
+  renderRouteWithProviders("/org/empresas/company-1?tab=roles", { as: "business-e6-admin" });
+  const name = await screen.findByRole("button", { name: "Solo lectura" });
+  await user.click(name);
+  const dialog = await screen.findByRole("dialog", { name: "Detalle del rol" });
+  expect(await within(dialog).findByText(company.name)).toBeVisible();
+  expect(within(dialog).getByText("4")).toBeVisible();
+  await user.keyboard("{Escape}");
+  await waitFor(() => expect(name).toHaveFocus());
+});
+
+it("V7C relee solo el miembro de esta empresa y cierra al retirarlo de la página", async () => {
+  const user = userEvent.setup();
+  const rows = [member];
+  detailApi(rows);
+  renderRouteWithProviders("/org/empresas/company-1", { as: "business-e6-admin" });
+  const name = await screen.findByRole("button", { name: member.displayName });
+  expect(screen.queryByText(member.email)).toBeNull();
+  rows[0] = { ...member, email: "vigente@example.com" };
+  await user.click(name);
+  const dialog = await screen.findByRole("dialog", { name: "Detalle del miembro" });
+  expect(await within(dialog).findByText(rows[0].email)).toBeVisible();
+  await user.keyboard("{Escape}");
+  await waitFor(() => expect(name).toHaveFocus());
+  rows.pop();
+  await user.click(name);
+  await waitFor(() => expect(screen.queryByRole("button", { name: member.displayName })).toBeNull());
+  expect(screen.queryByText("vigente@example.com")).toBeNull();
+});
+
+it.each([200, 404, 500])("V7C revisión vuelve a Roles de la empresa tras consultar permisos sin gestión, respuesta %i", async (status) => {
+  const restore = asPhone();
+  try {
+    const user = userEvent.setup();
+    detailApi([member]);
+    server.use(
+      http.get("/api/roles/paged", ({ request }) => {
+        const page = Number(new URL(request.url).searchParams.get("page") ?? 1);
+        return HttpResponse.json({ items: [ownRole], page, pageSize: 10, totalCount: 11, totalPages: 2, hasPrevious: page > 1, hasNext: page < 2 });
+      }),
+      http.get("/api/roles/role-reader", () => status === 200 ? HttpResponse.json({ ...ownRole, companyName: company.name }) :
+        HttpResponse.json({ code: status === 404 ? "Roles.Role.NotFound" : "General.Unexpected" }, { status })),
+      http.get("/api/permissions", () => HttpResponse.json([])),
+    );
+    const { router } = renderRouteWithProviders("/org/empresas/company-1?tab=roles&roles.page=2", { as: "business-companies-reader" });
+    const actions = await screen.findByRole("button", { name: /Acciones.*Solo lectura/ });
+    actions.focus();
+    await user.keyboard("{Enter}");
+    expect(screen.queryByRole("menuitem", { name: "Editar" })).not.toBeInTheDocument();
+    await user.click(await screen.findByRole("menuitem", { name: "Ver permisos" }));
+    const back = await screen.findByRole("link", { name: "Volver a la empresa" });
+    expect(router.state.location.pathname).toBe("/org/roles/role-reader");
+    expect(screen.queryByRole("button", { name: "Guardar cambios" })).not.toBeInTheDocument();
+    if (status === 200) expect(screen.getByRole("heading", { level: 1, name: ownRole.name })).toBeVisible();
+    await user.click(back);
+    await waitFor(() => expect(router.state.location.pathname).toBe("/org/empresas/company-1"));
+    expect(router.state.location.search).toContain("tab=roles");
+    expect(router.state.location.search).toContain("roles.page=2");
+    await waitFor(() => expect(screen.getByRole("button", { name: ownRole.name })).toHaveFocus());
+  } finally { restore(); }
+});
+
+it("V7C vigencia al volver del editor de un rol propio conserva la empresa, su pestaña, el orden y la búsqueda de Empresas", async () => {
+  const user = userEvent.setup();
+  detailApi([member]);
+  server.use(
+    http.get("/api/companies/paged", () => HttpResponse.json({ items: [company], page: 1, pageSize: 10, totalCount: 1, totalPages: 1 })),
+    http.get("/api/companies/filter-counts", () => HttpResponse.json({ all: 1, active: 1, inactive: 0 })),
+    http.get("/api/roles/role-reader", () => HttpResponse.json({ ...ownRole, grantable: true, companyName: company.name })),
+    http.get("/api/permissions", () => HttpResponse.json([])),
+  );
+  const { router, queryClient } = renderRouteWithProviders("/org/empresas?search=Delta", { as: "business-e6-admin" });
+  (await screen.findByRole("button", { name: "Acciones para Delta S.A." })).focus();
+  await user.keyboard("{Enter}");
+  await user.click(await screen.findByRole("menuitem", { name: "Ver roles de la empresa" }));
+  const role = await screen.findByRole("button", { name: ownRole.name });
+  expect(router.state.location.search).toContain("tab=roles");
+  const row = role.closest("tr")!;
+  within(row).getByRole("button", { name: /Acciones/ }).focus();
+  await user.keyboard("{Enter}");
+  await user.click(await screen.findByRole("menuitem", { name: "Editar" }));
+  const back = await screen.findByRole("link", { name: "Volver a la empresa" });
+  expect(router.state.location.pathname).toBe("/org/roles/role-reader");
+  await queryClient.invalidateQueries({ queryKey: ["roles", "company-own"], refetchType: "none" });
+  let release!: () => void;
+  const response = new Promise<void>((resolve) => { release = resolve; });
+  server.use(http.get("/api/companies/company-1/roles/paged", async () => {
+    await response;
+    return HttpResponse.json({ items: [ownRole], page: 1, pageSize: 10, totalCount: 1, totalPages: 1 });
+  }));
+  await user.click(back);
+  const stale = await screen.findByRole("button", { name: ownRole.name });
+  release();
+  expect(stale.closest("[aria-busy=true]")).not.toBeNull();
+  expect(stale).not.toHaveFocus();
+  expect(await screen.findByRole("tab", { name: /^Roles/ })).toHaveAttribute("aria-selected", "true");
+  await waitFor(() => expect(screen.getByRole("button", { name: ownRole.name })).toHaveFocus());
+  await user.click(screen.getByRole("link", { name: "Volver a Empresas" }));
+  await waitFor(() => expect(router.state.location.search).toBe("?search=Delta"));
+  expect(await screen.findByRole("searchbox", { name: "Buscar por nombre o CUIT" })).toHaveValue("Delta");
+}, 15_000);
+
+it("identifica por correo a quien no tiene nombre y conserva el estado accesible en la fila y el diálogo", async () => {
+  const user = userEvent.setup();
+  detailApi([{ ...member, displayName: "" }]);
+  renderRouteWithProviders("/org/empresas/company-1", { as: "business-e6-admin" });
+  const name = await screen.findByRole("button", { name: member.email });
+  expect(name).toHaveAccessibleDescription("Activo");
+  const trigger = screen.getByRole("button", { name: "Acciones para lucia@example.com" });
+  trigger.focus();
+  await user.keyboard("{Enter}");
+  await user.click(await screen.findByRole("menuitem", { name: "Cambiar roles" }));
+  expect(await screen.findByRole("dialog", { name: "Roles de lucia@example.com" })).toBeVisible();
+});
+
+it("V7C vigencia de la ficha de empresa al reingresar en menos de 30 segundos", async () => {
+  detailApi([member]);
+  const { router, queryClient } = renderRouteWithProviders("/org/empresas/company-1", { as: "business-e6-admin" });
+  await screen.findByRole("button", { name: "Editar empresa" });
+  queryClient.setQueryDefaults(companyQueryKey(company.id), { staleTime: 30_000 });
+  server.use(
+    http.get("/api/companies/paged", () => HttpResponse.json({ items: [company], page: 1, pageSize: 10, totalCount: 1, totalPages: 1 })),
+    http.get("/api/companies/filter-counts", () => HttpResponse.json({ all: 1, active: 1, inactive: 0 })),
+  );
+  await act(async () => { await router.navigate("/org/empresas"); });
+  server.use(http.get("/api/companies/company-1", () => HttpResponse.json({ ...company, name: "Delta nueva" })));
+  await act(async () => { await router.navigate("/org/empresas/company-1"); });
+  expect(await screen.findByRole("heading", { name: /Delta nueva/ })).toBeVisible();
 });

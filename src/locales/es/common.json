@@ -70,6 +70,9 @@
     "moreActions": "Más acciones"
   },
   "actions": {
+    "viewDetail": "Ver detalle",
+    "detail": "Detalle",
+    "backToMembers": "Volver a Miembros",
     "cancel": "Cancelar",
     "confirm": "Confirmar",
     "save": "Guardar",
@@ -93,6 +96,7 @@
     "understood": "Entendido"
   },
   "states": {
+    "recordUnavailable": "Este registro ya no está disponible.",
     "loading": "Cargando…",
     "saving": "Guardando…",
     "empty": "No hay nada para mostrar",

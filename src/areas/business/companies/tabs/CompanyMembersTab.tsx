@@ -2,7 +2,13 @@ import { companyRoleOptions, companyCandidateOptions } from "@/shared/api/resour
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { useResourceAction } from "@/shared/hooks/useResourceAction";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Power, ShieldCheck, UserRound } from "lucide-react";
+import { useListOrigin } from "@/shared/hooks/useListReturn";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
+import { CompactPhoneRow } from "@/shared/ui/app/ListRow";
+import { useQuickDetail } from "@/shared/hooks/useQuickDetail";
+import { QuickDetail } from "@/shared/ui/QuickDetail";
+import { repeatedNames } from "@/shared/lib/repeatedNames";
+import { Contact, Power, ShieldCheck, UserRound } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
@@ -13,22 +19,22 @@ import type { CompanyMemberResponse, CompanyResponse } from "@/shared/api/types"
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
-import { DataTable, type Column } from "@/shared/ui/DataTable";
+import { DataTable } from "@/shared/ui/DataTable";
 import { FilterBar } from "@/shared/ui/FilterBar";
 import { FormError } from "@/shared/ui/FormError";
 import { Pagination } from "@/shared/ui/Pagination";
 import { CloseIcon, RotateIcon } from "@/shared/ui/icons";
-import { invitationPerson, useResendInvitation } from "@/shared/hooks/useResendInvitation";
+import { invitationPerson, rememberUncertainDelivery, useResendInvitation } from "@/shared/hooks/useResendInvitation";
 import { ResendInvitationDialog } from "@/shared/ui/InvitationDelivery";
 import { RowActions } from "@/shared/ui/RowActions";
 import { Surface } from "@/shared/ui/Surface";
 import {
-  changeCompanyMemberStatus,
+  changeCompanyMemberStatus, companyMembersQueryKey, fetchCompanyMembers,
   companiesQueryRoot,
   resendCompanyInvitation,
   revokeCompanyInvitation,
 } from "../api/companies";
-import { companyMemberPhoneRow, createCompanyMemberColumns, isCompanyInvitation, memberInvitationChannel } from "../columns";
+import { createCompanyMemberColumns, memberName, memberIdentity, memberSummary, memberDetails, memberSortColumns, isCompanyInvitation, memberInvitationChannel } from "../columns";
 import { MemberRolesDialog } from "../components/MemberRolesDialog";
 import { memberStates, type CompanyMembersList } from "./useCompanyMembers";
 
@@ -36,7 +42,8 @@ import { memberStates, type CompanyMembersList } from "./useCompanyMembers";
 /// su clave y su dueño, así reenviar otra no le cambia la clave y un reintento conserva sus avisos. Reenviar manda la misma
 /// invitación (decisión 97); la lista se vuelve a leer con la invitación nueva y su vencimiento. Si la anterior quedó «Sin
 /// confirmar», reenviar pide revisar con la persona antes (Empresa-Base2, 0066 §4).
-function InvitationRowActions({ company, member, hidden, onRevoke }: { company: CompanyResponse; member: CompanyMemberResponse; hidden: boolean;
+function InvitationRowActions({ company, member, name, onDetail, onRevoke }: { name: string;
+  onDetail: (trigger: HTMLButtonElement | null) => void; company: CompanyResponse; member: CompanyMemberResponse;
   onRevoke: (trigger: HTMLButtonElement | null) => void }) {
   const { t } = useTranslation(["companies", "common"]);
   const queryClient = useQueryClient();
@@ -49,10 +56,11 @@ function InvitationRowActions({ company, member, hidden, onRevoke }: { company: 
   };
   const confirmResend = useResendInvitation(member.invitationDelivery, send);
   return <>
-    <RowActions label={t("companies:memberActions", { name: member.displayName })} title={member.displayName} pending={resend.isPending} actions={[
-      { label: t("companies:actions.resendInvitation"), accessibleName: t("companies:actions.resendInvitation"), icon: RotateIcon, hidden, onSelect: confirmResend.start },
+    <RowActions label={t("companies:memberActions", { name })} title={name} pending={resend.isPending} actions={[
+      { label: t("companies:viewDelivery"), accessibleName: t("companies:viewDelivery"), icon: Contact, onSelect: onDetail },
+      { label: t("companies:actions.resendInvitation"), accessibleName: t("companies:actions.resendInvitation"), icon: RotateIcon, onSelect: confirmResend.start },
       // «Criterio · Menús» y tablero Empresa (v109): abajo, después de la franja, en rojo y con la ✕.
-      { label: t("companies:actions.revokeInvitation"), accessibleName: t("companies:actions.revokeInvitation"), icon: CloseIcon, destructive: true, hidden, onSelect: onRevoke },
+      { label: t("companies:actions.revokeInvitation"), accessibleName: t("companies:actions.revokeInvitation"), icon: CloseIcon, destructive: true, onSelect: onRevoke },
     ]} />
     <ResendInvitationDialog resend={confirmResend} name={member.displayName || member.email || ""} person={invitationPerson(member.displayName)} channel={memberInvitationChannel(member)} pending={resend.isPending} />
   </>;
@@ -79,6 +87,9 @@ export function CompanyMembersTab({ company, list }: {
   const { can, canInCompany } = usePermissions();
   const canReadMembers = canInCompany(company.id, "company.members.read");
   const canManageMembers = canInCompany(company.id, "company.members.manage");
+  const editable = company.status === "Active";
+  const manage = canReadMembers && editable && canManageMembers;
+  const invite = canReadMembers && editable && (canManageMembers || list.canInvite);
   const [roleOptionsOpen, setRoleOptionsOpen] = useState(false);
   const roleOptions = useResourceOptions(companyRoleOptions(company.id, canReadMembers), canReadMembers && roleOptionsOpen);
   // La ficha de Usuario pide `users.read` de la organización: sin ese permiso, «Ver usuario» no se ofrece (B4).
@@ -93,7 +104,7 @@ export function CompanyMembersTab({ company, list }: {
       { status: member.membershipStatus === "Active" ? "Inactive" : "Active", version: member.version }),
     onSuccess: async (_result, member) => {
       setRemoveTarget(null);
-      toastSuccess(t(member.membershipStatus === "Active" ? "companies:messages.memberRemoved" : "companies:messages.memberRestored", { name: member.displayName }));
+      toastSuccess(t(member.membershipStatus === "Active" ? "companies:messages.memberRemoved" : "companies:messages.memberRestored", { name: memberName(member, t) }));
       await Promise.all([queryClient.invalidateQueries({ queryKey: companiesQueryRoot }), queryClient.invalidateQueries({ queryKey: companyCandidateOptions(company.id).queryKeyRoot })]);
     },
     // La confirmación espera la respuesta y se cierra con ella, sea cual sea («Criterio · Diálogos»).
@@ -110,37 +121,49 @@ export function CompanyMembersTab({ company, list }: {
     onError: (error) => { setRevokeTarget(null); toastActionError(error, t); },
   });
 
+  const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
+  const { rows, canInvite } = list;
+  const origin = useListOrigin(members.isSuccess && !members.isPlaceholderData && !members.isFetching);
+  const { selection, open, close } = useQuickDetail(JSON.stringify([company.id, query, canReadMembers, canManageMembers, canViewUsers, invite, canInvite]), members.isFetching);
+  const ambiguous = repeatedNames(rows, (member) => member.displayName);
+  const label = (member: CompanyMemberResponse) => ambiguous(member) && member.email && member.displayName !== member.email
+    ? `${member.displayName} · ${member.email}` : memberName(member, t);
+  const identity = (member: CompanyMemberResponse) => memberIdentity(member, label(member), narrow, (trigger) => open(member.memberId, trigger, rows.indexOf(member)));
+  if (!manage) {
+    if (rolesTarget) setRolesTarget(null);
+    if (removeTarget) setRemoveTarget(null);
+  }
+  // El servidor solo expone el identificador de las invitaciones resolubles desde esta empresa.
+  if (revokeTarget && (!invite || !rows.some((row) => row.memberId === revokeTarget.member.memberId
+    && row.invitationId === revokeTarget.member.invitationId))) setRevokeTarget(null);
   if (!canReadMembers) return <FormError message={t("companies:detail.membersForbidden")} />;
-
-  const editable = company.status === "Active";
   const memberActions = (member: CompanyMemberResponse) => {
-    // Tableros Empresa y M-Empresa (v108): el ⋮ de una invitación trae solo «Reenviar invitación» y, de peligro, «Revocar
-    // invitación». Sin `invitationId` (una invitación que no se resuelve desde esta empresa) va sin ⋮.
+    const showDetail = (trigger: HTMLButtonElement | null) => open(member.memberId, trigger, rows.indexOf(member));
     if (isCompanyInvitation(member)) {
-      return <InvitationRowActions company={company} member={member} hidden={!canManageMembers || !editable || !member.invitationId}
+      if (!invite || !member.invitationId) return null;
+      return <InvitationRowActions key={member.invitationId} name={label(member)} company={company} member={member} onDetail={showDetail}
         onRevoke={(trigger) => setRevokeTarget({ member, trigger })} />;
     }
     const removing = member.membershipStatus === "Active";
-    return <RowActions label={t("companies:memberActions", { name: member.displayName })} title={member.displayName}
+    if (!canViewUsers && !manage) return null;
+    return <RowActions label={t("companies:memberActions", { name: label(member) })} title={label(member)} showMenuTitle={ambiguous(member)}
       pending={changeMemberState.isPending && changeMemberState.variables?.memberId === member.memberId} actions={[
+      { label: t("common:actions.viewDetail"), accessibleName: t("common:actions.viewDetail"), icon: Contact, onSelect: showDetail },
       { label: t("companies:actions.changeRoles"), accessibleName: t("companies:actions.changeRoles"), icon: ShieldCheck, onSelect: (trigger) => setRolesTarget({ member, trigger }),
-        hidden: !canManageMembers || member.state !== "Active" || member.membershipStatus !== "Active" || !editable },
-      { label: t("companies:actions.viewUser"), accessibleName: t("companies:actions.viewUser"), icon: UserRound, onSelect: () => { void navigate(`/org/usuarios/${encodeURIComponent(member.memberId)}`); }, hidden: !canViewUsers },
+        hidden: !manage || member.state !== "Active" || member.membershipStatus !== "Active" },
+      { label: t("companies:actions.viewUser"), accessibleName: t("companies:actions.viewUser"), icon: UserRound, onSelect: () => { void navigate(`/org/usuarios/${encodeURIComponent(member.memberId)}`, { state: origin(member.memberId) }); }, hidden: !canViewUsers },
       // Tablero Empresa: «Quitar de la empresa» (también con la baja pedida) pide confirmación; «Volver a sumar» es directo.
       { label: t(removing ? "companies:actions.removeMember" : "companies:actions.restoreMember"), accessibleName: t(removing ? "companies:actions.removeMember" : "companies:actions.restoreMember"),
-        icon: Power, destructive: removing, hidden: !canManageMembers || !editable,
+        icon: Power, destructive: removing, hidden: !manage,
         onSelect: (trigger) => { if (removing) setRemoveTarget({ member, trigger }); else changeMemberState.mutate(member); } },
     ]} />;
   };
-  const columns: Column<CompanyMemberResponse>[] = [
-    ...createCompanyMemberColumns(t),
-    { id: "actions", header: t("companies:columns.actions"), type: "actions", cell: memberActions },
-  ];
+  const columns = createCompanyMemberColumns(t, identity, memberActions);
   // Sin filtro el botón dice «Estado: todos» o «Rol: todos» y el menú ofrece «Todos», como el tablero, sin cantidades (143).
   const filtered = Boolean(state || roleId || withoutRoles || pagination.search);
 
   return <>
-    <FilterBar sort={{ columns: columns, value: pagination.sort, onChange: pagination.setSort }} phoneTools="none" label={t("companies:detail.filters.label")} searchLabel={t("companies:detail.filters.search")} searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch}
+    <FilterBar sort={{ columns: memberSortColumns(t), value: pagination.sort, onChange: pagination.setSort }} phoneTools="compact" label={t("companies:detail.filters.label")} searchLabel={t("companies:detail.filters.search")} searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch}
       filters={[
         { key: "roleId", label: t("companies:detail.filters.role"), menuLabel: t("companies:detail.filters.roleMenu"), remote: roleOptions.remote, onOpenChange: setRoleOptionsOpen, selectedLabel: roleOptions.knownItems.find((role) => role.id === roleId)?.name, value: filters.values.roleId ?? "", active: filters.values.roleId !== undefined,
           onChange: (value) => filters.setFilter("roleId", value === "all" ? undefined : value),
@@ -151,9 +174,10 @@ export function CompanyMembersTab({ company, list }: {
             ...(state === "Expired" ? [{ value: "Expired", label: t("companies:detail.filters.states.Expired") }] : [])] },
       ]}
       clearLabel={t("common:actions.clear")} onClear={filters.clear} />
-    <Surface className="overflow-hidden" phoneFlush>
-      <DataTable columns={columns} mobileRow={(member) => companyMemberPhoneRow(member, t, memberActions(member))} rows={members.data?.items ?? []} rowKey={(member) => member.memberId}
-        isLoading={members.isPending} isFetching={members.isFetching} error={members.error ? apiErrorMessage(members.error, t) : undefined}
+    <Surface className="overflow-hidden rounded-2xl max-md:mx-3">
+      <DataTable preferList={narrow} columns={columns}
+        mobileRow={(member) => <CompactPhoneRow identity={identity(member)} summary={memberSummary(member, true)} trailing={memberActions(member)} />} rows={rows} rowKey={(member) => member.memberId}
+        isLoading={members.isPending || list.changingScope} isFetching={members.isFetching} error={members.error ? apiErrorMessage(members.error, t) : undefined}
         onRetry={() => { void members.refetch(); }}
         emptyTitle={filtered ? t("companies:detail.empty.filtered") : t("companies:detail.empty.all")}
         emptyAction={filtered ? <Button type="button" variant="outline" onClick={filters.clear}>{t("common:actions.clearFilters")}</Button> : undefined}
@@ -161,10 +185,19 @@ export function CompanyMembersTab({ company, list }: {
       {paginationProps ? <Pagination {...paginationProps} /> : null}
     </Surface>
 
-    {rolesTarget ? <MemberRolesDialog companyId={company.id} companyName={company.name} member={rolesTarget.member} returnFocusTo={rolesTarget.trigger}
+    {selection && rows.some((member) => member.memberId === selection.id) ?
+      <QuickDetail selection={selection} onClose={close} title={t("companies:quickMember")} queryKey={companyMembersQueryKey(company.id, query, canInvite)}
+        load={async (signal) => (await fetchCompanyMembers(company.id, query, signal)).items.find((member) => member.memberId === selection.id)}
+        onRead={(member, at) => rememberUncertainDelivery<CompanyMemberResponse>(queryClient,
+          companyMembersQueryKey(company.id, query, canInvite), member, at, (row) => row.memberId === member.memberId
+            && Boolean(member.invitationId) && row.invitationId === member.invitationId)}
+        matches={(member) => member.memberId === selection.id} onMissing={() => members.refetch()}>
+        {(member) => memberDetails(member, company, t)}
+      </QuickDetail> : null}
+    {rolesTarget ? <MemberRolesDialog companyId={company.id} companyName={company.name} member={rolesTarget.member} name={label(rolesTarget.member)} returnFocusTo={rolesTarget.trigger}
       onClose={() => setRolesTarget(null)} /> : null}
     {removeTarget ? <ConfirmDialog open onOpenChange={(open) => { if (!open) setRemoveTarget(null); }}
-      title={t("companies:confirm.removeMember", { name: removeTarget.member.displayName })}
+      title={t("companies:confirm.removeMember", { name: label(removeTarget.member) })}
       description={t("companies:confirm.removeMemberDescription", { company: company.name })}
       confirmLabel={t("companies:confirm.removeMemberConfirm")} destructive returnFocusTo={removeTarget.trigger}
       pending={changeMemberState.isPending} pendingLabel={t("companies:confirm.removingMember")}
