@@ -5,6 +5,7 @@ import { fillOtp } from "./test-e2e-real-ui.mjs";
 import { navigationResponses, reloadResponse, responsesForAction, safeActionErrorKind } from "./test-e2e-real-whatsapp-action.mjs";
 import { readJourneyIdentity, requireE8Control, safeJourneyHttp, sendWithCooldown } from "./recorrido-usuario-whatsapp.mjs";
 import { pickerButton } from "./e2e-pieza.mjs";
+import { waitForTransientNotices } from "./recorrido-usuario.mjs";
 
 // E11: la atención por WhatsApp de una organización, con el canal privado de Testing de la E8 (WhatsAppBrowserControl) y
 // sin Meta. El número lo conecta el control; lo que escribe la persona entra firmado al webhook real y el bot corre con el
@@ -174,6 +175,8 @@ export async function runE11Journey({ page, platformPage, width, env, base, reco
   await step("03", async () => {
     await page.goto(url("/org/whatsapp/equipos"));
     for (const name of ["Ventas", "Soporte"]) {
+      // En el teléfono, el aviso del equipo anterior queda sobre el botón flotante y el puntero encima lo pausa (KAN-274).
+      if (name !== "Ventas") await waitForTransientNotices(page);
       await page.getByRole("button", { name: "Crear equipo", exact: true }).first().click();
       const dialog = page.getByRole("dialog", { name: "Crear equipo", exact: true });
       await dialog.getByRole("textbox", { name: "Nombre", exact: true }).fill(name);

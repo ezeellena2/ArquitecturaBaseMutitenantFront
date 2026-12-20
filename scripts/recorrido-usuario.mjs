@@ -33,6 +33,7 @@ import { reportesDefinitions, reportesManualChecks, runReportesJourney } from ".
 import { documentosDefinitions, documentosManualChecks, runDocumentosJourney } from "./recorrido-usuario-documentos.mjs";
 import { mcpDefinitions, runMcpJourney } from "./recorrido-usuario-mcp.mjs";
 import { outboxValidityDefinitions, runOutboxValidityJourney } from "./recorrido-usuario-outbox-vigencia.mjs";
+import { exploracionDefinitions, exploracionManualChecks, runExploracionJourney } from "./recorrido-usuario-exploracion.mjs";
 import { runAssistantJourney } from "./assistant-real-ui.mjs";
 import { completeOperatorFactor } from "./platform-factor-real.mjs";
 
@@ -142,6 +143,18 @@ export async function waitForPlatformHome(page) {
   await profile.waitFor();
 }
 
+/**
+ * En la compu, el Inicio de una persona es el asistente: la primera vez, «Antes de tu primera consulta» es modal y deja fuera del
+ * árbol accesible el menú del perfil. Se espera el menú o el aviso, se acepta el aviso y se espera el menú (B12-04 a 1440, 19/12).
+ */
+export async function profileMenuPastNotice(page, profile) {
+  const menu = page.getByRole("button", { name: new RegExp(`, ${profile}$`) });
+  const notice = assistantNotice(page);
+  await menu.or(notice).first().waitFor();
+  await acceptOpenAssistantNotice(page);
+  await menu.waitFor();
+}
+
 export async function platformAssistantLimitation(response) {
   assert.equal(response.ok(), true, "State del asistente debe responder sin stubs antes del recorrido E8b.");
   return "State del asistente está disponible; los seis guiones E8b se verifican después del núcleo.";
@@ -234,6 +247,9 @@ export const stageJourneys = Object.freeze([
     definitions: mcpDefinitions, manual: [], run: runMcpJourney }),
   Object.freeze({ claves: Object.freeze(["outbox-vigencia"]), title: "Vigencias de la cola de salida",
     definitions: outboxValidityDefinitions, manual: [], run: runOutboxValidityJourney }),
+  // Pruebas de tester de la integral (KAN-274): casos que deberían fallar bien, sin cortar en el primer defecto.
+  Object.freeze({ claves: Object.freeze(["exploracion"]), title: "Pruebas de tester E12–E25",
+    definitions: exploracionDefinitions, manual: exploracionManualChecks, run: runExploracionJourney }),
 ]);
 export function stageJourneyOf(clave) {
   return stageJourneys.find((journey) => journey.claves.includes(clave)) ?? null;
@@ -300,7 +316,7 @@ async function runWidth({ width, context, env, record, output, signal, journey =
   const awaitApp = async (target, profile = "Personal", route = "/") => {
     await target.waitForURL((url) => url.origin === baseUrl.origin && url.pathname === route);
     if (width === 390) await target.getByRole("navigation", { name: "Secciones", exact: true }).waitFor();
-    else await target.getByRole("button", { name: new RegExp(`, ${profile}$`) }).waitFor();
+    else await profileMenuPastNotice(target, profile);
   };
   const signOut = async (target = page, profile = "Personal") => {
     lastAction = `abrir salida de ${profile}`;

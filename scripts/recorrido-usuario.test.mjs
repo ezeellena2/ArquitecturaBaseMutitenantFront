@@ -2,8 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { EventEmitter } from "node:events";
 import { chromium } from "playwright";
+import { runExploracionJourney } from "./recorrido-usuario-exploracion.mjs";
+
 import { assertFullOperator, operatorAreaCount, operatorChoices } from "./test-e2e-real-e9.mjs";
-import { journeyDate, journeyFailure, parseJourneyArguments, platformAssistantLimitation, renderIndex, recordedStep, safeDiagnostic, signOutMobile, stageJourneyOf, waitCodeMessage, waitForPlatformHome, waitForTransientNotices, withCleanup } from "./recorrido-usuario.mjs";
+import { journeyDate, journeyFailure, parseJourneyArguments, platformAssistantLimitation, profileMenuPastNotice, renderIndex, recordedStep, safeDiagnostic, signOutMobile, stageJourneyOf, waitCodeMessage, waitForPlatformHome, waitForTransientNotices, withCleanup } from "./recorrido-usuario.mjs";
 import { baseUrl } from "./recorrido-usuario-entorno.mjs";
 import { execFileSync } from "node:child_process";
 import { e8Definitions, e8ManualChecks, e8SourceRevision, requireE8Control } from "./recorrido-usuario-whatsapp.mjs";
@@ -617,6 +619,26 @@ test("E11-05 y E11-15: en la compu la persona nueva acepta el aviso del asistent
   } finally { await browser.close(); }
 });
 
+test("B12-04: al entrar como persona en la compu, el aviso del asistente que tapa el menú del perfil se acepta antes de esperarlo", async () => {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage();
+    // La invitada entró por primera vez como persona y el aviso modal tapó el menú que esperaba awaitApp: así cortó B12-04 a 1440 (19/12).
+    await page.setContent('<header aria-hidden="true"><button>persona@example.test, Personal</button></header><main><div role="dialog" aria-label="Antes de tu primera consulta"><button>Entendido</button></div></main>');
+    await page.evaluate(() => document.querySelector('[role="dialog"] button').addEventListener("click", () => {
+      document.body.dataset.accepted = "explicit";
+      document.querySelector('[role="dialog"]').remove();
+      document.querySelector("header").removeAttribute("aria-hidden");
+    }));
+    page.setDefaultTimeout(2_000);
+    await profileMenuPastNotice(page, "Personal");
+    assert.equal(await page.locator("body").getAttribute("data-accepted"), "explicit");
+    // Sin aviso, con el menú a la vista, sigue de largo.
+    await page.setContent("<header><button>Grupo Delta, Organización</button></header>");
+    await profileMenuPastNotice(page, "Organización");
+  } finally { await browser.close(); }
+});
+
 test("E9-07: Auditoría espera a que llegue la lista antes de buscar los eventos del autenticador", async () => {
   const browser = await chromium.launch({ headless: true });
   try {
@@ -1020,4 +1042,26 @@ test("Plataforma atiende el aviso tardío entre el título y el perfil", async (
     await waitForPlatformHome(page);
     assert.equal(await page.getByRole("dialog").count(), 0);
   } finally { await browser.close(); }
+});
+
+test("exploración no aprueba un paso cuando la API falla o el caso no se ejecuta", async () => {
+  const platformPage = {
+    goto: async () => {}, getByRole() { return this; }, first() { return this; },
+    click: async () => {}, waitFor: async () => {}, count: async () => 0, keyboard: { press: async () => {} },
+  };
+  for (const status of [500, null]) {
+    const page = { evaluate: async (_, request) => {
+      if (request.route === "/api/me") return { status: 200, body: { activeTenantId: "11111111-2222-3333-4444-555555555555" } };
+      if (status === null) throw new Error("Sin respuesta");
+      return { status, code: "Internal" };
+    } };
+    const result = {};
+    const first = async (id, width, shot, action) => {
+      assert.equal(id, "EXP-12");
+      await recordedStep({ result, action, capture: async () => "", persist: async () => {} });
+    };
+    await assert.rejects(runExploracionJourney({ page, platformPage, width: 390, base: "https://example.test/",
+      record: first, login: async () => {}, operator: "qa@example.test" }), /EXP-12.*sin aprobar/u);
+    assert.equal(result.status, "failed");
+  }
 });

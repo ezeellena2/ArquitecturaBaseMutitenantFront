@@ -5,6 +5,7 @@ import { pickerButton } from "./e2e-pieza.mjs";
 import { fieldName, formsApi, signOutOwnerFromHome } from "./recorrido-usuario-formularios.mjs";
 import { act, apiResponse, enableModule, formsModuleName, pick, sessionOf, toggleMany } from "./recorrido-usuario-forms.mjs";
 import { createVisitCategory, libraryApi, platformTemplateApi, supervisorName } from "./test-e2e-real-biblioteca.mjs";
+import { renewRecentAuthentication } from "./platform-factor-real.mjs";
 
 const visible = (locator) => locator.filter({ visible: true }).first();
 const role = (scope, kind, name) => visible(scope.getByRole(kind, { name, exact: typeof name === "string" }));
@@ -78,6 +79,8 @@ export async function runBibliotecaJourney(ctx) {
     async () => {
       // Plataforma permite editar en escritorio. En el tramo a 390 se comprueba también su vista de lectura.
       if (phone) await platformPage.setViewportSize({ width: 1440, height: platformViewport.height });
+      // La categoría se crea por la API, sin el diálogo de «Confirmá que sos vos»: en una pasada larga la prueba reciente venció.
+      await renewRecentAuthentication(platformPage, operator);
       category = await createVisitCategory(platformPage, categoryName);
       await platformPage.goto(url(platformRoute));
       await role(platformPage, "heading", "Biblioteca de formularios").waitFor();

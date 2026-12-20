@@ -10898,6 +10898,12 @@
             "role": "button",
             "name": "Editar Productos",
             "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Atrás",
+            "exact": true
           }
         ],
         "readySelector": "main",
@@ -14032,6 +14038,21 @@
               "submitLabel": "Enviar pedido",
               "questions": [
                 {
+                  "help": null,
+                  "required": true,
+                  "maxLength": null,
+                  "decimals": null,
+                  "minSelections": null,
+                  "maxSelections": null,
+                  "catalogId": null,
+                  "presentation": null,
+                  "options": [],
+                  "recipientFilters": null,
+                  "fieldId": "00000000-0000-4000-8000-000000000313",
+                  "type": "ShortText",
+                  "label": "Cliente"
+                },
+                {
                   "fieldId": "00000000-0000-4000-8000-000000000070",
                   "type": "YesNo",
                   "label": "¿Se concretó la venta?",
@@ -14045,6 +14066,34 @@
                   "presentation": null,
                   "options": [],
                   "recipientFilters": null
+                },
+                {
+                  "help": null,
+                  "required": false,
+                  "maxLength": null,
+                  "decimals": null,
+                  "minSelections": null,
+                  "maxSelections": null,
+                  "catalogId": null,
+                  "presentation": null,
+                  "options": [
+                    {
+                      "choiceId": "00000000-0000-4000-8000-000000000317",
+                      "label": "Venta nueva"
+                    },
+                    {
+                      "choiceId": "00000000-0000-4000-8000-000000000318",
+                      "label": "Seguimiento"
+                    },
+                    {
+                      "choiceId": "00000000-0000-4000-8000-000000000319",
+                      "label": "Reclamo"
+                    }
+                  ],
+                  "recipientFilters": null,
+                  "fieldId": "00000000-0000-4000-8000-000000000314",
+                  "type": "Choice",
+                  "label": "Motivo"
                 },
                 {
                   "fieldId": "00000000-0000-4000-8000-000000000073",
@@ -14069,6 +14118,21 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "help": null,
+                  "required": false,
+                  "maxLength": null,
+                  "decimals": null,
+                  "minSelections": null,
+                  "maxSelections": null,
+                  "catalogId": null,
+                  "presentation": null,
+                  "options": [],
+                  "recipientFilters": null,
+                  "fieldId": "00000000-0000-4000-8000-000000000315",
+                  "type": "Date",
+                  "label": "Fecha de entrega"
                 },
                 {
                   "fieldId": "00000000-0000-4000-8000-000000000074",
