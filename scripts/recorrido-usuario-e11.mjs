@@ -1,11 +1,10 @@
 import assert from "node:assert/strict";
 import { acceptAssistantNoticeFromHome } from "./assistant-real-ui.mjs";
 import { checkByLabel } from "./platform-factor-real.mjs";
-import { fillOtp } from "./test-e2e-real-ui.mjs";
+import { fillOtp, waitForTransientNotices } from "./test-e2e-real-ui.mjs";
 import { navigationResponses, reloadResponse, responsesForAction, safeActionErrorKind } from "./test-e2e-real-whatsapp-action.mjs";
 import { readJourneyIdentity, requireE8Control, safeJourneyHttp, sendWithCooldown } from "./recorrido-usuario-whatsapp.mjs";
 import { pickerButton } from "./e2e-pieza.mjs";
-import { waitForTransientNotices } from "./recorrido-usuario.mjs";
 
 // E11: la atención por WhatsApp de una organización, con el canal privado de Testing de la E8 (WhatsAppBrowserControl) y
 // sin Meta. El número lo conecta el control; lo que escribe la persona entra firmado al webhook real y el bot corre con el

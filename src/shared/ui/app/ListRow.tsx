@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { Link } from "react-router";
 import { cn } from "@/shared/lib/utils";
 import { Avatar } from "../Avatar";
@@ -95,6 +95,23 @@ export function ListCard({ leading, title, fields, layout, trailing, footer, to,
     {footer ? <div className="relative z-10 mt-3 w-fit">{footer}</div> : null}
     {trailing ? <span className="absolute top-1 right-1 z-10 inline-flex [&>[data-slot=row-actions]]:text-[var(--t2)]">{trailing}</span> : null}
   </li>;
+}
+
+export function CompactIdentity({ id, leading, title, status, onOpen }: {
+  id: string;
+  leading: ReactNode;
+  title: ReactNode;
+  status?: ReactNode;
+  onOpen: (trigger: HTMLButtonElement) => void;
+}) {
+  const statusId = useId();
+  return <div className="flex min-w-0 flex-1 items-center gap-1.5">
+    <button type="button" aria-haspopup="dialog" aria-describedby={status ? statusId : undefined} data-detail-id={id} onClick={(event) => onOpen(event.currentTarget)}
+      className="flex min-h-11 min-w-0 items-center gap-2 rounded-md text-left text-sm font-semibold text-[var(--t1)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--foco)]">
+      {leading}<span className="min-w-0 wrap-anywhere">{title}</span>
+    </button>
+    {status ? <span id={statusId} className="contents">{status}</span> : null}
+  </div>;
 }
 
 /// El cuadrado de una persona en una fila (`Avatar`, en la marca); una invitación sin nombre, en gris: «@» si es por correo

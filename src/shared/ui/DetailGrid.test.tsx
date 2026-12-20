@@ -48,6 +48,17 @@ describe("DetailGrid (Criterio-Tablas, 291)", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
+  it("en la consulta breve conserva el orden y permite que un valor largo pase al renglón siguiente", async () => {
+    const { container } = render(<DetailGrid items={items} layout="summary" aria-label="Detalle del usuario" />);
+    const grid = screen.getByLabelText("Detalle del usuario");
+    expect(grid).toHaveClass("divide-y");
+    expect(Array.from(grid.querySelectorAll("dt"), (term) => term.textContent)).toEqual(["Quién", "Nombre"]);
+    const label = screen.getByText("Quién");
+    expect(label.parentElement).toHaveClass("flex-wrap", "justify-between");
+    expect(label.nextElementSibling).toHaveClass("text-right", "wrap-anywhere");
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
   it("sin filas no dibuja un <dl> vacío", () => {
     const { container } = render(<DetailGrid items={[]} />);
     expect(container.querySelector("dl")).toBeNull();

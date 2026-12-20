@@ -36,8 +36,8 @@ export function fetchUserCounts(query: Pick<UsersQuery, "search" | "state" | "co
   return api.get<OrganizationUserFilterCountsResponse>(`/api/users/filter-counts${search ? `?${search}` : ""}`);
 }
 
-export function fetchUser(memberId: string): Promise<OrganizationUserResponse> {
-  return api.get<OrganizationUserResponse>(`/api/users/${encodeURIComponent(memberId)}`);
+export function fetchUser(memberId: string, signal?: AbortSignal): Promise<OrganizationUserResponse> {
+  return api.get<OrganizationUserResponse>(`/api/users/${encodeURIComponent(memberId)}`, { signal });
 }
 
 export function inviteUser(request: InviteOrganizationUserRequest, idempotencyKey: string): Promise<OrganizationInvitationIssuedResponse> {

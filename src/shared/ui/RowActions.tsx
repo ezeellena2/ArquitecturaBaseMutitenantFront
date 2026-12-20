@@ -7,9 +7,11 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "./dropdown-menu";
+import { TextWithEmails } from "./format/EmailText";
 import { MoreVerticalIcon } from "./icons";
 import { InformativeTooltip } from "./InformativeTooltip";
 
@@ -60,7 +62,7 @@ export function ActionMenuItem({ id, label, accessibleName, icon: Icon, destruct
 /// Las opciones sin permiso se omiten y las destructivas quedan separadas al final. En el teléfono, el ⋮ abre una hoja
 /// desde abajo con el dato de la fila (`title`, por ejemplo «Sofía Herrera») de título. Mientras una opción que va directo a
 /// la red espera su respuesta (`pending`), el ⋮ cambia su dibujo por el aro, lo anuncia con `aria-busy` y no se abre (115).
-export function RowActions({ label, title, actions, pending = false }: { label: string; title?: string; actions: readonly RowAction[]; pending?: boolean }): ReactNode {
+export function RowActions({ label, title, actions, pending = false, showMenuTitle }: { label: string; title?: string; showMenuTitle?: boolean; actions: readonly RowAction[]; pending?: boolean }): ReactNode {
   const trigger = useRef<HTMLButtonElement>(null);
   const reasonId = useId();
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -97,7 +99,8 @@ export function RowActions({ label, title, actions, pending = false }: { label: 
   return (
     <DropdownMenu open={menuOpen && !pending} onOpenChange={(open) => setMenuOpen(open && !pending)}>
       <DropdownMenuTrigger asChild>{button}</DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent align="end" aria-label={label}>
+        {showMenuTitle && title ? <DropdownMenuLabel className="max-w-64 whitespace-normal wrap-anywhere"><TextWithEmails value={title} /></DropdownMenuLabel> : null}
         {regular.map((action, index) => <ActionMenuItem key={`${reasonId}-r${index}`} id={`${reasonId}-r${index}`} label={action.label}
           accessibleName={action.accessibleName} icon={action.icon} disabledReason={action.disabledReason} onSelect={() => action.onSelect(trigger.current)} />)}
         {regular.length > 0 && destructive.length > 0 ? <DropdownMenuSeparator /> : null}
@@ -142,7 +145,7 @@ export function PhoneActionsSheet<T extends PhoneSheetAction>({ open, onOpenChan
   };
   return <Dialog open={open} onOpenChange={onOpenChange}>
     <DialogContent size="sm" showCloseButton={false} aria-describedby={undefined} onInteractOutside={() => onOpenChange(false)}>
-      <DialogHeader><DialogTitle>{title}</DialogTitle></DialogHeader>
+      <DialogHeader><DialogTitle><TextWithEmails value={title} /></DialogTitle></DialogHeader>
       <div role="menu" aria-label={label} className="flex flex-col pb-[calc(2.125rem+env(safe-area-inset-bottom))]">
         {regular.map((action, index) => option(action, false, `${reasonId}-r${index}`))}
         {regular.length > 0 && destructive.length > 0 ? <div role="separator" className="h-2 border-t border-[var(--borde)] bg-[var(--s2)]" /> : null}

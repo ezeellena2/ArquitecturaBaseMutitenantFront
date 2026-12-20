@@ -1,3 +1,4 @@
+import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { useId, useState, type ReactNode } from "react";
 import { ListFilter } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -66,7 +67,7 @@ export interface FilterBarProps {
   className?: string;
   /** En el teléfono, los íconos de la barra según el tablero de la lista: lupa y filtro (M-Usuarios), solo el filtro
    *  (M-Roles, M-Empresas, M-Auditoria-Org) o ninguno (M-Empresa). */
-  phoneTools?: "search-and-filter" | "filter" | "none" | "inline";
+  phoneTools?: "search-and-filter" | "filter" | "none" | "inline" | "compact";
   /** En el teléfono, la bajada de «Filtros»: la lista que se filtra («Catálogos», tablero M-FRM-Catalogos). */
   screen?: string;
   /** El buscador y los filtros en una sola fila, el buscador con lo que queda: la columna de Chats (WA-Chats, .filtro). */
@@ -157,6 +158,7 @@ export function FilterBar({
   const { phone } = useAppChrome();
   const [searchOpen, setSearchOpen] = useState(searchValue.trim().length > 0);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const restoreFilterFocus = useRestoreFocusOnClose(sheetOpen);
   const shown = filters.slice(0, visibleFilters);
   const more = filters.slice(visibleFilters);
   const applied = more.filter((filter) => filter.active);
@@ -177,12 +179,14 @@ export function FilterBar({
   // arriba. La lupa abre el buscador debajo de la barra; el filtro abre «Filtros» a pantalla completa, con cada filtro en
   // su pieza (262), sin cantidades, que se aplica al elegir, y «Limpiar todo» y «Listo» abajo. Con algo aplicado, el ícono
   // lleva un punto.
+  const compact = phoneTools === "compact";
+  const searchInput = phone && (compact || phoneTools === "inline") && hasSearchControl ? <div className="relative min-w-0 flex-1">
+    <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[var(--t3)]" />
+    <Input type="search" value={searchValue} maxLength={searchMaxLength} onChange={(event) => onSearchChange!(event.target.value)}
+      aria-label={searchLabel} placeholder={compact ? t("actions.search") : searchLabel} className="min-h-11 pl-10 max-md:pl-10" />
+  </div> : null;
   if (phone && phoneTools === "inline") return <div role="search" aria-label={label} className="flex flex-col gap-2 px-3 pt-3">
-    {hasSearchControl ? <div className="relative">
-      <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[var(--t3)]" />
-      <Input type="search" value={searchValue} maxLength={searchMaxLength} onChange={(event) => onSearchChange!(event.target.value)}
-        aria-label={searchLabel} placeholder={searchLabel} className="min-h-11 pl-10 max-md:pl-10" />
-    </div> : null}
+    {searchInput}
     <div className="grid grid-cols-[repeat(auto-fit,minmax(min(7rem,100%),1fr))] gap-2">
       {filters.map((filter) => <FilterField key={filter.key} filter={filter} phone={false} />)}
     </div>
@@ -191,13 +195,19 @@ export function FilterBar({
   </div>;
 
   if (phone) return <>
-    <AppBarTools>
+    {compact ? <div role="search" aria-label={label} className="flex items-center gap-2 border-b border-[var(--borde)] p-3">
+      {searchInput}
+      <Button type="button" variant="outline" className="relative size-11 shrink-0 p-0" aria-label={label} aria-haspopup="dialog" onClick={() => setSheetOpen(true)}>
+        <ListFilter aria-hidden="true" />
+        {anyFilterDot ? <span data-slot="filter-dot" aria-hidden="true" className="absolute top-2 right-2 size-2 rounded-full bg-[var(--marca)]" /> : null}
+      </Button>
+    </div> : <AppBarTools>
       {hasSearchControl && phoneTools === "search-and-filter" ? <AppIconButton label={searchLabel!} aria-pressed={searchOpen} onClick={() => setSearchOpen((open) => !open)}><SearchIcon /></AppIconButton> : null}
       {showPhoneFilterButton ? <AppIconButton label={label} onClick={() => setSheetOpen(true)}>
         <ListFilter />
         {anyFilterDot ? <span data-slot="filter-dot" aria-hidden="true" className="absolute top-2 right-2 size-2 rounded-full bg-[var(--marca)]" /> : null}
       </AppIconButton> : null}
-    </AppBarTools>
+    </AppBarTools>}
     {hasSearchControl && searchOpen && phoneTools === "search-and-filter" ? <div className="px-4 pt-1 pb-2">
       <label className="flex h-11.5 items-center gap-2.5 rounded-[0.75rem] bg-[var(--s3)] px-3.5 text-[var(--t3)]">
         <SearchIcon className="size-4.5 shrink-0" />
@@ -211,9 +221,9 @@ export function FilterBar({
       </FilterChip>)}
       <ClearButton onClick={onClear}>{t("filters.clearAll")}</ClearButton>
     </div> : null}
-    {sort && sortableColumns(sort.columns).length > 0 ? <SortBy sort={sort} phone /> : null}
+    {!compact && sort && sortableColumns(sort.columns).length > 0 ? <SortBy sort={sort} phone /> : null}
     <Dialog open={sheetOpen} onOpenChange={setSheetOpen}>
-      <DialogContent showCloseButton={false} {...(screen ? {} : { "aria-describedby": undefined })} data-slot="filters-screen"
+      <DialogContent showCloseButton={false} onCloseAutoFocus={restoreFilterFocus} {...(screen ? {} : { "aria-describedby": undefined })} data-slot="filters-screen"
         className="max-md:inset-0 max-md:h-dvh max-md:max-h-none max-md:grid-rows-[auto_minmax(0,1fr)_auto] max-md:rounded-none [&>[data-slot=dialog-handle]]:hidden">
         <header className="flex h-15 shrink-0 items-center gap-1 pt-[env(safe-area-inset-top)] pr-1.5 pl-1">
           <button type="button" onClick={() => setSheetOpen(false)} aria-label={t("actions.back")} title={t("actions.back")}
@@ -227,6 +237,7 @@ export function FilterBar({
         </header>
         <div className="min-h-0 overflow-y-auto pb-4">
           {filters.map((filter) => <FilterField key={filter.key} filter={filter} phone />)}
+          {compact && sort && sortableColumns(sort.columns).length > 0 ? <SortFields sort={sort} phone /> : null}
           {phoneFiltersContent}
         </div>
         <div className="flex gap-2.5 border-t border-[var(--borde)] px-4 pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]">

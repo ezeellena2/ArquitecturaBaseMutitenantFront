@@ -143,7 +143,7 @@ export function createBrowserSupport({ context, env, base, width }) {
     await page.setViewportSize(viewportOf(1440));
     try {
       await withFirstConsultationNotice(page, async () => {
-        const menu = page.getByRole("button", { name: /, (Personal|Plataforma|.+)$/ }).filter({ visible: true }).last();
+        const menu = page.locator("header.app-topbar").getByRole("button", { name: /, .+$/u }).filter({ visible: true });
         await menu.click();
         await page.getByRole("menuitem", { name: "Salir", exact: true }).click();
         await page.getByRole("link", { name: "Ingresá", exact: true }).filter({ visible: true }).first().waitFor();

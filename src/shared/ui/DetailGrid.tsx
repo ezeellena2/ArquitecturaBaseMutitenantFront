@@ -27,11 +27,18 @@ export function DetailGrid({
   items: readonly DetailGridItem[];
   flush?: boolean;
   phone?: boolean;
-  layout?: "table" | "stacked";
+  layout?: "table" | "stacked" | "summary";
   className?: string;
   "aria-label"?: string;
 }) {
   if (items.length === 0) return null;
+  // Consulta breve. Al no entrar un valor junto al rótulo pasa a la línea siguiente.
+  if (layout === "summary") return <dl aria-label={ariaLabel} className={cn("divide-y divide-[var(--borde)] border-t border-[var(--borde)] text-sm", className)}>
+    {items.map(({ key, label, value, valueClassName }) => <div key={key} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-3">
+      <dt className="text-[var(--t2)]">{label}</dt>
+      <dd className={cn("min-w-0 text-right font-medium wrap-anywhere", valueClassName)}>{value}</dd>
+    </div>)}
+  </dl>;
   if (layout === "stacked") return <dl aria-label={ariaLabel} className={cn("m-0 grid grid-cols-2 gap-x-3 gap-y-2.5", className)}>
     {items.map(({ key, label, value, valueClassName, compact }) => <div key={key} className={cn("min-w-0", !compact && "col-span-2")}>
       <dt className="text-[0.8125rem] text-[var(--t2)]">{label}</dt>

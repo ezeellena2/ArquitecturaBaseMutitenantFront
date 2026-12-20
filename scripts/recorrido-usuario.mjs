@@ -9,7 +9,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { chromium } from "playwright";
 import { baseUrl, createEnvironment } from "./recorrido-usuario-entorno.mjs";
 import { safeDiagnostic } from "./recorrido-diagnostico.mjs";
-import { acceptOpenAssistantNotice, assistantNotice, expectRecoveryEmailInUse, fillOtp } from "./test-e2e-real-ui.mjs";
+import { acceptOpenAssistantNotice, assistantNotice, expectRecoveryEmailInUse, fillOtp, waitForTransientNotices } from "./test-e2e-real-ui.mjs";
 import { pickupCode } from "./test-e2e-real-mail.mjs";
 import { casosAsistenteDefinitions, casosAsistenteManualChecks, e8Definitions, e8ManualChecks, e8SourceRevision, runCasosAsistenteJourney, runE8Journey, runVariosAsistentesJourney, variosAsistentesDefinitions, variosAsistentesManualChecks } from "./recorrido-usuario-whatsapp.mjs";
 import { loadAssistantJourneyDefinitions } from "./recorrido-usuario-asistente.mjs";
@@ -120,11 +120,7 @@ export async function signOutMobile(page) {
   await page.getByRole("button", { name: "Salir", exact: true }).click();
 }
 
-export async function waitForTransientNotices(page) {
-  // Sonner pausa su vencimiento mientras el puntero queda sobre la franja del último clic.
-  await page.mouse.move(0, 0);
-  await page.locator('[data-sonner-toast]:not([data-type="error"]):not([data-type="loading"])').first().waitFor({ state: "detached" });
-}
+export { waitForTransientNotices };
 
 export async function waitForPlatformHome(page) {
   const phone = page.viewportSize().width === 390;

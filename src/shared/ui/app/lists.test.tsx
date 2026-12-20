@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { beforeAll, describe, expect, it, vi } from "vitest";
@@ -124,6 +124,7 @@ describe("listas en el teléfono", () => {
     expect(screen.getByRole("dialog", { name: "Filtros" })).toBeVisible();
     expect(within(sheet).getByRole("button", { name: "Limpiar todo" })).toBeDisabled();
     await userEvent.click(within(sheet).getByRole("button", { name: "Listo" }));
+    await waitFor(() => expect(trigger).toHaveFocus());
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
     rerender(<MemoryRouter><AppChromeProvider value={phone}><Page title="Usuarios">

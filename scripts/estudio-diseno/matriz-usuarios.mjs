@@ -64,14 +64,6 @@ function setup(n, width) {
     delete app.readyText;
     delete app.readyTexts;
   }
-  // En las tarjetas la ayuda vive en la ficha. Abrir el enlace de la misma invitación.
-  if ((n === 3 || n === 17) && width < 1280) {
-    const detail = sample("base-12b", "usuario-invitacion-por-telefono-sin-confirmar").app;
-    const target = user.items.find(item => item.invitationDelivery === "Uncertain");
-    assert.equal(detail.responses[0].body.memberId, target.memberId);
-    data.push(...detail.responses);
-    app.actions.unshift({ type: "click", role: "link", name: "011 15-5555-8812", exact: false });
-  }
   if (n === 4) {
     app.hang = endpoint + "?*";
     app.readySelector = '[data-slot="first-load"]';
@@ -112,6 +104,7 @@ function setup(n, width) {
     const request = { method: "POST", path: "/api/users/invitations/" + destination.invitationId + "/resend" };
     destination.invitationId = "invitation-renewed";
     destination.invitationDelivery = "Sent";
+    if (n === 20) data.unshift({ method: "GET", path: "/api/users/" + destination.memberId, afterResponse: request, status: 200, body: destination });
     data.unshift({ ...request, status: 200, body: destination.invitationId }, { ...first, afterResponse: request, body: updated });
   }
   return { entry, expected };
@@ -156,6 +149,8 @@ async function exercise(n, page) {
     if (n === 15) {
       const request = page.waitForRequest(r => r.method() === "PUT");
       await menu.click();
+      await dialog.getByText("¿Quitar a Tomás Acosta de Delta S.A.?", { exact: true }).waitFor();
+      await button(dialog, "Quitar").click();
       const body = (await request).postDataJSON();
       assert.equal(body.version, 1);
       assert.deepEqual(body.companies, []);
@@ -193,7 +188,7 @@ async function exercise(n, page) {
     await button(dialog, "Quitar").click();
     await text(/Otra persona cambió esto mientras lo editabas|Alguien cambió esto/);
   }
-  if (n === 16) await text("Invitación vencida");
+  if (n === 16) await text("Vencida");
   if (n === 18 || n === 25) await button(dialog, "Reenviar").waitFor();
   if (n === 20 || n === 29) {
     const request = page.waitForRequest(r => r.method() === "POST");
@@ -201,6 +196,15 @@ async function exercise(n, page) {
     const sent = await request;
     assert.ok(sent.headers()["idempotency-key"]);
     await text("Reenviamos la invitación");
+    if (n === 20) {
+      const identity = button(page, "011 15-5555-8812");
+      const path = "/api/users/" + await identity.getAttribute("data-detail-id");
+      const response = page.waitForResponse(r => r.request().method() === "GET" && new URL(r.url()).pathname === path);
+      await identity.click();
+      assert.equal((await response).status(), 200);
+      await dialog.getByText("Enviada", { exact: true }).waitFor();
+      return;
+    }
     await text("Enviada");
   }
 }

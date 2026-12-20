@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { localApiUrl, requireSyntheticEmail, viewportOf, syntheticEmail, withFirstConsultationNotice, withSuccessToastClearance } from "./e2e-completo-soporte.mjs";
+import { createBrowserSupport, localApiUrl, requireSyntheticEmail, viewportOf, syntheticEmail, withFirstConsultationNotice, withSuccessToastClearance } from "./e2e-completo-soporte.mjs";
 
 test("la espera de una notificación de éxito quita el hover, no la borra y retira el handler", async () => {
   const calls = []; let handler;
@@ -85,4 +85,33 @@ test("el ingreso rechaza datos reales y admite sólo buzones sintéticos de prue
   requireSyntheticEmail("e2e-managed@corp.example.test");
   for (const email of ["cuenta@gmail.com", "usuario@example.test.evil.com", "\n@example.test", "sin-arroba"]) assert.throws(() => requireSyntheticEmail(email));
   assert.deepEqual(viewportOf(390), { width: 390, height: 844 });
+});
+
+test("Salir usa el perfil de la barra aunque Usuarios tenga un botón Ordenar con coma", async () => {
+  const { signOut } = createBrowserSupport({ context: { on() {}, pages: () => [] } });
+  const hits = [];
+  const target = label => ({
+    filter() { return this; }, first() { return this; }, last() { return this; },
+    click: async () => hits.push(label), waitFor: async () => hits.push(label),
+  });
+  const original = viewportOf(390);
+  const page = {
+    viewportSize: () => original,
+    setViewportSize: async ({ width }) => hits.push(width),
+    addLocatorHandler: async () => {}, removeLocatorHandler: async () => {},
+    locator(selector) {
+      assert.equal(selector, "header.app-topbar");
+      return { getByRole(role, { name }) {
+        assert.equal(role, "button");
+        assert.match("Lucía, Grupo Delta", name);
+        return target("perfil");
+      } };
+    },
+    getByRole(role, { name }) {
+      if (role === "button") return target("Ordenar por: Usuario, de la A a la Z");
+      return target(name);
+    },
+  };
+  await signOut(page);
+  assert.deepEqual(hits, [1440, "perfil", "Salir", "Ingresá", 390]);
 });
