@@ -4,7 +4,9 @@
 
 **18 de diciembre de 2026 · Preparación documental.** Se conserva la aprobación visual V1–V6. Este mapa toma el front `76e30ad0` y la referencia funcional del back `6d97c78df`. Describe el camino de adopción. Los cambios de UI, reglas ejecutables y pruebas nuevas quedan para las entregas de desarrollo.
 
-**Primera entrega recomendada.** Resolver el recorte de navegación en Plataforma y las muestras incompletas. Después recorrer Usuarios de Organización desde el filtro hasta el regreso de la ficha. Combinar V2A y V6A en las rutas actuales. Antes de mover acciones, contrastar los permisos de revocación. Reutilizar una tarjeta de entidad optativa y mantener la grilla para datos comparables.
+**[Cierre visual B–H](#cierre-visual-de-v7h) · decisión 335.** La próxima tarea de producto es [adaptar el piloto existente](piloto.md#adopción-pendiente).
+
+**Prioridad original de V7A.** Resolver el recorte de navegación en Plataforma y las muestras incompletas. Después recorrer Usuarios de Organización desde el filtro hasta el regreso de la ficha. Combinar V2A y V6A en las rutas actuales. Antes de mover acciones, contrastar los permisos de revocación. Reutilizar una tarjeta de entidad optativa y mantener la grilla para datos comparables.
 
 ## Cómo usar el mapa
 
@@ -514,4 +516,41 @@ La [decisión de V7G](#cierre-visual-de-v7g) cubre las 97 parejas de Formularios
 - G069–G087. En el teléfono, número y estado en la primera línea, cliente e importe en la segunda. Abrir el número muestra recepción, ítems y adjuntos. Desde ⋮ se consulta o abre la respuesta según acceso. En escritorio se comparan columnas. Conservar selección y filtros en G078 y G079. G083 distingue origen de fecha según T22R.
 - G088–G097. Distinguir máximos de Formularios, permisos de biblioteca y configuración de IA. La gestión móvil de G090–G096, incluida su entrada desde G089, requiere implementar los controles de permiso individual, identidad y motivo. La publicación conserva las copias existentes.
 
-V7H queda en revisión visual. A21 es un comparador de listas y carece de ruta propia.
+## Cierre visual de V7H
+
+**Decisión 335 · 19/12/2026.** Se aprueba en Genérico el comparador A21 de [escritorio](../V6A-Base/V6A-A21.dc.html) y [celular](../V6A-Base/M-V6A-A21.dc.html), pasos 135–147 de V6A. Se preservan las fuentes aprobadas. H01–H13 vinculan cada ejemplo con su lista real en las tablas anteriores. El comparador carece de ruta y acciones de negocio. Para probar el menú se vuelve al anfitrión.
+
+En escritorio compará las columnas. Si el espacio útil disminuye, conservá la identidad y los datos indicados con contexto, sin cifras sueltas. Nombre o Enter abre la consulta en diálogo o en hoja inferior. Escape o Cerrar devuelve la posición, la búsqueda y el foco. H02 compara el orden de la misma lista de H01. En total son doce consultas y un ordenamiento, cada uno con su vista inicial y su resultado.
+
+| Caso | Lista de origen | Acceso y permiso de referencia | Datos para reconocer | Control al abrir o aplicar |
+| --- | --- | --- | --- | --- |
+| H01 · Roles | C01 · `V2A-Roles` | Organización · `roles.read` | Rol · Vale en · Usuarios | Compará el alcance del rol antes de abrir los permisos. Dos roles con igual nombre pueden corresponder a ámbitos distintos. |
+| H02 · Ordenar roles | C01 · `V2A-Roles` | Organización · `roles.read` | Rol · Vale en · Usuarios | Ordená por el número de usuarios o permisos. Al cerrar sin aplicar se conserva el orden anterior. |
+| H03 · Empresas | C07 · `V2B-Empresas` | Organización · `companies.read` | Empresa · Estado · Miembros | El estado distingue las empresas de baja. Consultá la zona y el identificador en la ficha. |
+| H04 · Organizaciones | C15 · `V2B-Organizaciones` | Plataforma · `platform.tenants.read` | Organización · Estado · Alta | Compará revisión, suspensión y alta. La consulta de Plataforma conserva el acceso del operador. |
+| H05 · Recuperaciones | D29 · `V2D-Recuperaciones` | Plataforma · `platform.recoveries.manage` | Solicitante · Estado · Fecha y hora | Los métodos de contacto están enmascarados. Abrir la ficha no resuelve la recuperación. |
+| H06 · Auditoría de la organización | D09 · `V2C-Auditoria` | Organización · `audit.read` | Acción · Dónde · Fecha y hora | Verificá la empresa y la fecha del cambio. El detalle de Organización no muestra el motivo interno de Plataforma. |
+| H07 · Auditoría de Plataforma | D13 · `V2C-Seguridad` | Plataforma · `platform.audit.read` | Acción · Sobre · Fecha y hora | Compará la persona afectada y la fecha. El motivo y el operador quedan en el detalle del ámbito autorizado. |
+| H08 · Contactos | F082 · `V3A-Contactos` | Organización · `whatsapp.customers` | Contacto · Promociones · Número | La baja de promociones queda visible. El teléfono enmascarado permite distinguir contactos. |
+| H09 · Difusiones | F086 · `V3A-Difusiones` | Organización · `whatsapp.broadcasts` | Difusión · Estado · Fecha | Separá la fecha del estado. Sin dato y cero envíos tienen significados diferentes. |
+| H10 · Equipos | F102 · `V3A-Equipos` | Organización · `whatsapp.manage` | Equipo · Bandeja · Aviso | Diferenciá bandeja y plazo. Consultá las personas del equipo desde el nombre. |
+| H11 · Plantillas | F106 · `V3A-Plantillas` | Organización · `whatsapp.manage` | Plantilla · Estado · Idioma | La plantilla, el estado y el idioma identifican la variante. El tipo y la fecha se consultan al abrirla. |
+| H12 · Documentos legales | D37 · `V2D-Legales` | Plataforma · `platform.legal.manage` | Documento · Vigente · Programada | Contrastá la versión vigente con la programada. La fecha de entrada en vigor está en la ficha. |
+| H13 · Números de WhatsApp | F090 · `V3A-Numeros` | Organización · `whatsapp.manage` | Número · Estado · Atiende a | Identificá el número por su terminación y a quién atiende. La consulta incluye consumo y nombre verificado. |
+
+### Alcance y adopción
+
+| Familia | Parejas | Estados de origen por tamaño | Vistas compuestas por tamaño en Genérico | Situaciones que requieren otro control |
+| --- | ---: | ---: | ---: | --- |
+| V7B | 4 | 29 | 53 | [Diferencias del piloto](piloto.md#adopción-pendiente) |
+| V7C | 25 | 137 | 188 | Revisar delegación y alcance por empresa |
+| V7D | 72 | 393 | 451 | 8 parciales |
+| V7E | 38 | 469 | 479 | 1 parcial |
+| V7F | 146 | 1.083 | 1.157 | 8 parciales |
+| V7G | 97 | 1.626 | 1.702 | 19 parciales y 2 referencias de canal externo |
+| V7H | 1 | 13 | 26 | Patrón de comparación |
+| K, N, Soporte, KAN-477 y P5 | 108 | 2.254 | — | Contratos propios. Respectivamente 14, 61, 18, 12 y 3 parejas |
+
+Las [491 parejas](tareas.md) reúnen 6.004 estados por dispositivo. B–G suman 382 parejas (344 con anfitrión, 36 parciales y 2 externas). Con A21 hay 4.056 vistas de composición por tamaño. Los casos adicionales de interacción no son pantallas nuevas. En 490 parejas las opciones coinciden. En Soporte 07, `V3F-Grabacion`, se conserva Grabando en escritorio y Cámara o galería en teléfono para el primer estado. Los otros once coinciden.
+
+Los cuatro temas se pueden montar sobre las 982 fuentes. La revisión de composición B–H alcanza Genérico. Se conservan las aprobaciones previas por marca, incluida la lista compacta de Usuarios. Para adoptar en producto usar [pruebas de biblioteca](../V1E-Sistema/pruebas.md#comparador-a21), [variantes](variantes.md), [marcas](marcas.md) y [aceptación](pruebas.md). Verificar cada operación contra la sesión y los datos actuales del área.

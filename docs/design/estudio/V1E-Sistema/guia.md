@@ -112,3 +112,16 @@ No extrapolar los canales MS a campañas de Notificaciones. La elegibilidad de c
 ## 11 y 12 · Pruebas y salida
 
 Seguí la [matriz de pruebas y adopción](pruebas.md). El montaje de un lienzo acredita que hay contenido. Las pruebas del catálogo verifican referencias y estados. La comparación visual, la aprobación de producto y las pruebas de la aplicación se registran por separado.
+
+## Cómo usar el cierre V7H
+
+La [decisión 335](../V7A/README.md#cierre-visual-de-v7h) completa el control de los capítulos 03 y 04. Para cada tarea elegí el anfitrión, el acceso, el dato que distingue dos resultados parecidos y la operación esperada. Probá qué sucede al tocar la identidad y qué permanece visible antes de decidir.
+
+| Intención | Patrón que se reutiliza | Límite de la adaptación |
+| --- | --- | --- |
+| Reconocer un registro | Lista compacta, identidad y estado. Compará H01, H03 y H08 | Escribí las excepciones. Un punto necesita alternativa accesible. La consulta reúne el resto sin duplicar un botón de ojo |
+| Comparar valores | Tabla con orden y encabezados, alternativa por ancho útil. H02, H06, H07 y H09 | Conservá significado, unidad, zona, alcance y distinción entre cero y ausencia. Mantené visible el dato que decide la comparación |
+| Consultar y operar | Diálogo centrado u hoja inferior. ⋮ por registro si hay acciones autorizadas | Separá consulta, edición y confirmación. El menú de la sección pertenece a la página. H05 permite inspeccionar sin resolver |
+| Elegir, conversar o decidir | Conservá la interacción de la tarea. En G046 el nombre selecciona y el detalle está en ⋮ | Un hilo conserva su destino. En G069 la respuesta se reconoce por número, estado, cliente e importe. En G086 leer no resuelve. En un pago se ve qué se cobrará y cuándo |
+
+Para adaptar otra familia, cruzá [el mapa de piezas](../V7A/componentes.md), [las variantes](../V7A/variantes.md) y [la comprobación por marca](../V7A/marcas.md) con los [casos de A21](pruebas.md#comparador-a21). Mantené separadas la referencia original, su composición aprobada y la comprobación de producto.

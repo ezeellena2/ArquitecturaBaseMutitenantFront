@@ -159,3 +159,20 @@ Decisión 325. Ejecutar con el [par aprobado](../Usuarios-Compacta/README.md) y 
 | LC09 | Comparar lista, tabla analítica, chat, aprobación y pago | Se conservan las columnas necesarias, destino del hilo, alcance, moneda, plazo, riesgo y consecuencia de decidir. Nada se ejecuta desde una lectura | Cada revisión y su recorrido funcional |
 
 Para reproducir el control de fuentes desde el front usá `node scripts/estudio-diseno/inventario.mjs Usuarios-Compacta M-Usuarios-Compacta` y `node --test scripts/estudio-diseno/sistema-visual.test.mjs scripts/estudio-diseno/catalogo.test.mjs`. El montaje y la integridad del recorrido son controles estructurales. La inspección del resultado se hace por caso.
+
+## Comparador A21
+
+Usar [H01 a H13](../V7A/README.md#cierre-visual-de-v7h) en ambos dispositivos. H es una referencia visual en Genérico. La aceptación de producto se ejecuta en cada anfitrión que se adapte. Cruzar [MN01 a MN08](#marco-de-navegación) y [LC01 a LC09](#listas-compactas) con los casos que correspondan.
+
+| Casos | Preparación y acción | Resultado esperado |
+| --- | --- | --- |
+| H01–H02 | Roles homónimos con distinto alcance. Ordenar por usuarios y por permisos, cancelar el segundo cambio y reabrir | El ámbito identifica la fila. Orden vigente visible y anunciado. Cancelar mantiene el último orden aplicado. Teclado y toque llegan a la misma ficha |
+| H03–H04 | Empresa de baja, organización suspendida y otra en revisión. Cambiar de acceso con la consulta visible | Estado legible. Se descarta la respuesta anterior. La ficha de Plataforma conserva su ámbito y la consulta no ingresa a la organización |
+| H05–H07 | Abrir recuperación y dos auditorías con una fecha similar. Revisar detalle, cerrar y volver al último registro | Métodos protegidos, fecha y sujeto inequívocos. Sin resolución implícita ni motivos de Plataforma visibles en Organización |
+| H08–H09 | Baja de promociones, teléfono enmascarado, envíos sin dato y con cero | Se distinguen los cuatro casos. Sin habilitar contacto, reenvío o promoción desde la consulta |
+| H10–H11 y H13 | Dos bandejas, plantillas de igual nombre en idiomas distintos y números con distinta atención | Preservar plazo, idioma y destino. Consultar equipo, versión o consumo en la identidad correcta. Al retirar el módulo se cierra el detalle y desaparece el acceso |
+| H12 | Documento vigente y otro programado, con fechas diferentes | Versión y entrada en vigor diferenciadas. La consulta no publica ni modifica la programación |
+
+En cada lista probar búsqueda sin coincidencias, limpiar, abrir el último resultado con Enter y cerrar con Escape. Probar también acción por toque, foco al origen, pérdida del permiso, dato largo, zoom y teclado móvil. Conservar el filtro al cerrar. En una lista sin operación adicional omitir ⋮. No sumar H02 al total de listas ni exigir una acción de escritura al comparador.
+
+En producto probar los cuatro [temas y anchos](../V7A/marcas.md), textos en español e inglés, orden de lectura, interacción sin ratón y áreas táctiles. Una captura comprueba presentación. Para acreditar autorización, concurrencia o ausencia de efectos se requiere la operación contra el anfitrión real y su prueba dirigida.

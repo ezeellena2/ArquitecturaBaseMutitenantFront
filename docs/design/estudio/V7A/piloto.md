@@ -58,7 +58,7 @@ El paso es la posición en el selector de la pareja contando desde uno. Para el 
 | U12 | V2A-Usuario · 5 | Organización no disponible | Retirar acceso durante la consulta de la ficha | Vaciar datos privados y regresar a un destino válido | T03 T47 |
 | U13 | V2A-Usuario · 6 | Solo lectura | Abrir con users.read sin manage ni invite | Acceso legible, sin guardar, revocar, invitar ni consultar opciones de edición | T49 |
 | U14 | V2A-Usuario · 7 | Quitar de la organización | Confirmar la quita del miembro con versión antigua | Mostrar el conflicto y conservar el acceso vigente sin reintento automático | T38 T41 |
-| U15 | V2A-Usuario · 8 | Quitar de la empresa | Elegir Quitar de la empresa en el menú de la asignación | Se actualiza la ficha del miembro sin borrar la membresía de la organización | T33 T41 |
+| U15 | V2A-Usuario · 8 | Quitar de la empresa | Elegir Quitar de la empresa, revisar persona y empresa, cancelar y repetir confirmando | Al cancelar no cambia el vínculo. Al confirmar se actualiza la ficha una vez y se conserva la membresía de la organización | T33 T41 |
 | U16 | V6A-A02 · 1 | Lista | Comparar miembro activo e invitación vencida | Identidad, empresa y estado tienen sentido sin depender del color | T17 T18 |
 | U17 | V6A-A02 · 2 | Entrega: por qué | Abrir y cerrar el motivo junto a la entrega | Canal y explicación asociados, foco restaurado | T09 T36 |
 | U18 | V6A-A02 · 3 | Reenviar una invitación sin confirmar | Solicitar reenvío con resultado anterior incierto | Advertencia del canal y confirmación antes de un único POST | T37 T42 |
@@ -88,7 +88,7 @@ Decisión 329 del 19/12/2026. Genérico en escritorio y celular. Los 29 casos de
 | U30D | Gestión e invitaciones | Sofía reúne las operaciones autorizadas. El permiso de gestión de miembros se evalúa aparte. |
 | M1 | Menú del miembro activo | Tomás reúne consulta, acceso, roles, empresas, baja y quita. Las acciones delicadas quedan al final. |
 | M2 | Detalle rápido | Nombre y avatar abren una misma ficha. En celular se presenta desde abajo. |
-| M3 | Más de una empresa | La fila compacta resume la cantidad y la ficha enumera las dos empresas de Paula. |
+| M3 | Más de una empresa | En escritorio la fila resume las empresas. En ambos tamaños la ficha enumera las dos empresas de Paula. |
 | M4 | Borrado pendiente | Diego admite consulta y quita según la autorización. Se retiran las operaciones de edición. |
 | M5 | Miembro de baja | Reactivar reemplaza a Dar de baja. Quitar conserva una decisión independiente. |
 | M6 | Filtros y orden | Combiná estado, empresa y orden. Sin empresa se distingue de Todas las empresas. |
@@ -103,15 +103,34 @@ Decisión 329 del 19/12/2026. Genérico en escritorio y celular. Los 29 casos de
 | M15 | Regreso a Usuarios | Se recuperan la empresa, la búsqueda, el orden y el foco después de la ficha. |
 | M16 | Propuesta del Asistente | La persona revisa el origen, el alcance y los cambios antes de continuar a la edición autorizada. |
 | M17 | Selector de roles | Buscá por nombre. Se pueden elegir varios roles. Los que exceden el alcance quedan deshabilitados. |
-| M18 | Después de quitar una empresa | Propuesta para U15. Paula conserva Grupo Delta y Delta Sur. El resultado aparece por encima de las acciones. |
+| M18 | Después de quitar una empresa | Resultado aprobado para U15. Paula conserva Grupo Delta y Delta Sur. El resultado aparece por encima de las acciones. |
 | M19 | Acciones de WhatsApp | Cargar teléfonos requiere el módulo y permiso de invitación. En celular el menú de la sección es independiente del de cada fila. |
 | M20 | Pestaña de Formularios | La ficha ofrece Datos al contar con Formularios y permiso de gestión. Las acciones del módulo permanecen en su pestaña. |
+
+## Adopción pendiente
+
+**Contraste de la implementación con las decisiones 325, 328, 329 y 335.** El piloto previo ya aporta lista, edición, conteos, navegación y gestión. Estas diferencias se revisan sobre [las columnas](../../../../src/areas/business/users/columns.tsx), [la página](../../../../src/areas/business/users/pages/UsersPage.tsx), [la ficha](../../../../src/areas/business/users/pages/UserDetailPage.tsx) y sus pruebas. Las cuatro parejas de origen y las 53 situaciones de composición cumplen funciones distintas.
+
+| Orden y caso | Cómo se observa en el piloto | Resultado que debe probar el cambio |
+| --- | --- | --- |
+| 1 · U15, M18 | En Empresas, elegir Quitar llama directamente a `saveCompanies` desde el menú. | Antes de guardar, identificar miembro y empresa. Cancelar por botón, Escape o cierre produce cero escrituras. Confirmar dos veces produce una. Conservar asignaciones protegidas. Probar cambio de versión o permiso con la capa abierta. U14 conserva su confirmación independiente. |
+| 2 · U30A–D y M1, M4, M5, M14 | `rowActions` añade siempre la opción que navega a la ficha. Incluso una fila de solo lectura tiene ⋮. Para un miembro activo, la quita y las asignaciones se buscan en la ficha. | Ocultar ⋮ cuando solo hay consulta. Con gestión, entrar a la sección correspondiente de la ficha y separar baja de quita. Con invitación, mostrar únicamente operaciones vigentes. Para borrado pendiente conservar consulta y quita autorizada. Recalcular si el registro cambia. |
+| 3 · M2, M3, M12, M13 y M15 | El enlace de la tabla y el destino de `userPhoneRow` conducen a la ruta de la ficha completa. | Identidad o Enter abre una consulta breve. Desde ⋮, Ver detalle reemplaza al menú. Foco y filtros vuelven al origen. Cerrar ante pérdida de acceso, descartar respuestas tardías y evitar consultas de edición. Mantener enlaces directos y edición explícita. |
+| 4 · U01, U03, U17 y M6 | La tarjeta `stacked` incluye correo, rol, empresa y estado o información de entrega y vencimiento. La tabla repite información complementaria. El teléfono mantiene filtros en línea. | Mostrar identidad y punto con nombre accesible para activo, texto para excepción. En escritorio conservar empresa o estado. Consultar fechas en el detalle. En teléfono agrupar filtros y orden con indicador de aplicación. Ver roles, contacto, empresas y vigencia al consultar. La entrega incierta se reconoce antes de reenviar. |
+| 5 · M7–M9, M16, M19 y M20 | El piloto aporta retorno por ruta, acciones de módulo y edición. Hay que comprobar el marco completo con la nueva consulta. | Probar Administración abierta, contraída y cerrada, Más y teclado. Sin perder borrador. Conservar Cargar teléfonos en acciones de sección y Datos en su pestaña cuando corresponda. Revisar una propuesta del Asistente sin ejecutarla al abrir. |
+
+### Qué se conserva y qué se vuelve a probar
+
+- Reutilizar [RowActions](../../../../src/shared/ui/RowActions.tsx) con opciones visibles, hoja móvil y separación de acciones delicadas. La lista del área decide cuándo se ofrece. [ListRow](../../../../src/shared/ui/app/ListRow.tsx) debe seguir aceptando a los consumidores de la tarjeta anterior. No cambiar todos los `Link` del producto.
+- Conservar las comprobaciones de `users.invite` para revocar y reenviar, identificador de invitación y estado admitido. La gestión de miembros requiere `users.manage`. Mantener conteos del servidor, filtro por empresa condicionado a `companies.read` y defensa de último dueño. La consulta solo solicita datos de la persona elegida si faltan en la fila.
+- En [UsersPage.test.tsx](../../../../src/areas/business/users/pages/UsersPage.test.tsx) separar apertura del detalle y entrada a editar. Mover las expectativas de fecha completa y entrega a la consulta donde corresponda. Conservar el formato, el motivo y el canal. Probar el retorno tras filtrar y la desaparición del registro. En [UserDetailPage.test.tsx](../../../../src/areas/business/users/pages/UserDetailPage.test.tsx) comprobar U15 y en [asignaciones](../../../../src/areas/business/users/pages/UserDetailCompanyAssignments.test.tsx) preservar el cambio de roles. En [RowActions.test.tsx](../../../../src/shared/ui/RowActions.test.tsx) comprobar foco, menú vacío, teclado y acción pendiente.
+- Mantener U01–U29 como origen. Completar las referencias de la galería con U30A–D y M1–M20 y contrastar contra el [cierre](#cierre-visual-aprobado). Comprobar las cuatro marcas sin reemplazar la referencia Genérico. El permiso se prueba también en servidor.
 
 ## Comprobaciones del piloto
 
 - `node scripts/estudio-diseno/matriz-usuarios.mjs` coteja los ids y las 29 situaciones de esta tabla con los dos tableros de cada pareja. Compila la entrada de pruebas y recorre el front con las cuatro marcas en 1440, 390, 768 y 320. Abrir `.local/v7b/matriz/index.html`. Cada opción tiene un enlace local y se puede ampliar. Para repetir solo las celdas afectadas, pasar sus claves separadas por espacios, por ejemplo `U17-generico-320 U03-del-sud-390`.
 - Son 464 vistas en español, con 232 referencias aprobadas para los dos anchos principales. Los datos de ejemplo de los lienzos y de la galería son distintos. Verificar el orden, la operación y los mensajes. Las capturas no acreditan por sí solas el guardado, la autorización del servidor, recepción externa ni los controles físicos.
-- En U03 y U17 la explicación se consulta en la tabla. Con tarjetas se abre la ficha de la misma invitación y se toca la ayuda. El lienzo muestra un diálogo. U14 conserva las acciones del conflicto cuando se intenta quitar una versión anterior. U15 usa la escritura inmediata de la asignación de empresa. U20 y U29 simulan la nueva lectura tras el reenvío. Para comprobar el envío real del entorno aislado usar el recorrido.
+- **Referencia histórica del piloto anterior a la adaptación.** En U03 y U17 la explicación se consulta en la tabla. Con tarjetas se abre la ficha de la misma invitación y se toca la ayuda. El lienzo muestra un diálogo. U14 conserva las acciones del conflicto cuando se intenta quitar una versión anterior. U15 usa la escritura inmediata de la asignación de empresa. U20 y U29 simulan la nueva lectura tras el reenvío. Para comprobar el envío real del entorno aislado usar el recorrido.
 
 - `node scripts/estudio-diseno/prueba-usuarios.mjs` compila la entrada visual sin levantar la aplicación de desarrollo. Verifica las diez muestras de I08, el foco en Más a 320 y las cuatro parejas en cuatro marcas y cuatro anchos. En `.local/v7b` quedan las capturas de la aplicación con sufijo `-a` y las referencias aprobadas con `-b` a 390 y 1440. Los anchos de 320 y 768 usan el front sin escalar. En inglés controla la lista, la entrega incierta, la ficha de solo lectura y el conflicto al quitar el último dueño en cada combinación de marca y ancho. La ficha usa el mismo miembro a ambos anchos y el caso de entrega incierta por correo.
 - `node scripts/recorrido-usuario.mjs --etapa=v7b-usuarios` requiere el entorno de prueba aislado. Usa un perfil independiente por ancho. Prepara las cuatro entregas de B12B, revisa un reenvío con confirmación y verifica búsqueda, estado, orden y foco al volver. La matriz U30 requiere además las pruebas de permisos de ambas vistas.
@@ -119,4 +138,4 @@ Decisión 329 del 19/12/2026. Genérico en escritorio y celular. Los 29 casos de
 
 ## Condición de salida
 
-Cerrar primero el recorte de navegación de Plataforma en I01 y asegurar las muestras compartidas I08. En Usuarios, validar U30 antes de mover acciones. Extender a las demás áreas cuando U01–U29 cumplan su resultado, las cuatro combinaciones de U30 sean coherentes entre lista, ficha y API, la tarjeta anterior conserve su comportamiento y los controles de [marca y ancho](marcas.md) pasen. Un contrato faltante se remite a su área. No duplicar la ruta ni simular éxito para completar el recorrido.
+Mantener las comprobaciones del recorte de navegación de Plataforma en I01 y de las muestras compartidas I08. En Usuarios, validar U30 antes de mover acciones. Extender a las demás áreas cuando U01–U29 y M1–M20 cumplan su resultado, las cuatro combinaciones de U30 sean coherentes entre lista, ficha y API, la tarjeta anterior conserve su comportamiento y los controles de [marca y ancho](marcas.md) pasen. Un contrato faltante se remite a su área. No duplicar la ruta ni simular éxito para completar el recorrido.
