@@ -11,6 +11,7 @@ import { safeDiagnostic } from "./recorrido-diagnostico.mjs";
 const agentsPath = "/api/organization/whatsapp/assistant/agents";
 const legacyTarget = Object.freeze({ route: "/org/whatsapp/asistente", path: "/api/organization/whatsapp/assistant/agent" });
 const bootstrapName = "Auxiliar del recorrido E23";
+const primaryName = "Asistente de Grupo Delta";
 const attentionPath = "/api/organization/whatsapp/attention";
 const formName = "Pedido de service E23";
 const answer = "Sí, hacemos envíos a Córdoba.";
@@ -61,7 +62,7 @@ export async function casosAgentTarget(request) {
   }
   const primary = directory.body.items.find((item) => item.isPrimary === true && item.isActive === true);
   assert.match(primary?.id ?? "", /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/iu, "La lista no mostró el asistente principal activo.");
-  return { route: `/org/whatsapp/asistentes/${primary.id}`, path: `${agentsPath}/${primary.id}` };
+  return { id: primary.id, route: `/org/whatsapp/asistentes/${primary.id}`, path: `${agentsPath}/${primary.id}` };
 }
 
 export async function readWhen(page, route, match, { signal, label }) {
@@ -135,7 +136,7 @@ export async function runCasosAsistenteJourney(ctx) {
 
       target = await casosAgentTarget((request) => assistantApi(page, request));
       await page.goto(url(`${target.route}?tab=perfil`));
-      await role(page, "textbox", /^Nombre/u).fill("Asistente de Grupo Delta");
+      await role(page, "textbox", /^Nombre/u).fill(primaryName);
       await role(page, "textbox", /Mensaje fijo al derivar/u).fill("Te paso con una persona del equipo.");
       await role(page, "tab", "Casos").click();
       await button(page, "Agregar caso").click();
@@ -146,6 +147,7 @@ export async function runCasosAsistenteJourney(ctx) {
       await button(editor, "Confirmar").click();
       await saveAgent();
       const saved = await cargarWebApi(page, target.path);
+      assert.equal(saved.profile?.name, primaryName, "El principal guardó el nombre elegido en E23.");
       assert.ok(saved.cases.some((item) => item.name === "Envíos y pedidos" && item.active));
       await button(page, "Probar").click();
       await role(page, "textbox", /^Mensajes/u).fill("¿Hacen envíos a Córdoba?");
@@ -267,6 +269,7 @@ export async function runCasosAsistenteJourney(ctx) {
       await record(casosAsistenteDefinitions[index].id, width, () => page, step, (error) => safeDiagnostic(error.message));
     }
     completed = true;
+    return { tenantId, id: target.id, name: primaryName };
   } finally {
     await platformPage.setViewportSize(platformViewport);
     if (ownerReady && completed && !ctx.isolatedSession) {
