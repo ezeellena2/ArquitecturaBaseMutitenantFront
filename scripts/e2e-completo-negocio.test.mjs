@@ -4,18 +4,64 @@ import { backendUseCases } from "./e2e-completo-inventario-back.mjs";
 import { businessDefinitions, clickForResponse, invitationTokenFromMessage, requireOrganizationPermissions, requireProblem, requireSoleCompanyAdministrator, roleScopeNegativeAssignment, runBusinessDependencyCase } from "./e2e-completo-negocio.mjs";
 import * as business from "./e2e-completo-negocio.mjs";
 
-test("el rol listado se identifica por su href real y el texto hijo exacto aunque el enlace móvil incluya conteos y empresa", async () => {
+test("BIZ-37 abre Ver permisos desde el rol correcto y comprueba la ruta y el GET aunque haya homónimos", async () => {
+  const role = { id: "lectura", name: "Auditor" };
+  for (const returnedId of [role.id, "otro"]) {
+    const events = [];
+    const identity = { waitFor: async () => {}, getByText: (label, options) => {
+      assert.equal(label, role.name); assert.equal(options.exact, true);
+      return { waitFor: async () => {} };
+    } };
+    const row = { getByRole(kind, { name, exact }) {
+      assert.deepEqual([kind, name, exact], ["button", "Acciones para Auditor", true]);
+      return { click: async () => events.push("menú") };
+    } };
+    const page = {
+      locator(selector) {
+        if (selector === 'button[data-detail-id="lectura"]') return identity;
+        assert.equal(selector, "tr, li");
+        return { filter: ({ has }) => { assert.equal(has, identity); return row; } };
+      },
+      getByRole(kind, { name, exact }) {
+        assert.equal(kind, "menuitem"); assert.equal(exact, true);
+        if (name === "Ver permisos") return { waitFor: async () => {}, click: async () => events.push(name) };
+        return { count: async () => { events.push(name); return 0; } };
+      },
+      async waitForResponse(matches) {
+        events.push("esperar GET");
+        const reply = (id, method) => ({ url: () => "https://app.test/api/roles/" + id, request: () => ({ method: () => method }),
+          status: () => 200, json: async () => ({ ...role, id: returnedId }) });
+        assert.ok(!matches(reply("otro", "GET")) && !matches(reply(role.id, "PUT")));
+        const response = reply(role.id, "GET");
+        assert.ok(matches(response));
+        return response;
+      },
+      async waitForURL(matches) {
+        assert.ok(!matches(new URL("https://app.test/org/roles/otro")));
+        assert.ok(matches(new URL("https://app.test/org/roles/lectura")));
+        events.push("ruta");
+      },
+    };
+    const open = () => business.openReadOnlyBusinessRole(page, role);
+    if (returnedId !== role.id) await assert.rejects(open, { code: "ERR_ASSERTION", actual: returnedId, expected: role.id });
+    else {
+      await open();
+      assert.deepEqual(events, ["menú", "Editar", "Dar de baja", "esperar GET", "Ver permisos", "ruta"]);
+    }
+  }
+});
+
+test("el rol listado exige el identificador de su botón y el nombre exacto dentro de él, incluso si hay homónimos", async () => {
   const role = { id: "rol-propio", name: "Lectura empresa propia" };
   for (const missingName of [false, true]) {
-    const calls = []; const failure = new Error("El nombre real no está dentro del enlace propio");
-    const link = { waitFor: async () => calls.push("enlace propio visible"), getByText: (text, options) => {
+    const calls = []; const failure = new Error("El nombre real no está dentro del botón propio");
+    const button = { waitFor: async () => calls.push("botón propio visible"), getByText: (text, options) => {
       assert.equal(text, role.name); assert.deepEqual(options, { exact: true }); return { waitFor: async () => { if (missingName) throw failure; calls.push("nombre exacto visible"); } };
     } };
-    const page = { getByRole: (kind, options) => { assert.equal(kind, "link"); assert.equal(options, undefined, "El nombre accesible móvil también contiene usuarios, empresa y permisos."); return { and: (target) => { assert.equal(target, "href propio"); return link; } }; },
-      locator: (selector) => { assert.equal(selector, '[href="/org/roles/rol-propio"]'); return "href propio"; } };
-    if (missingName) await assert.rejects(() => business.requireBusinessRoleLink(page, role), (error) => error === failure);
-    else assert.equal(await business.requireBusinessRoleLink(page, role), link);
-    assert.deepEqual(calls, ["enlace propio visible", ...(!missingName ? ["nombre exacto visible"] : [])]);
+    const page = { locator: (selector) => { assert.equal(selector, 'button[data-detail-id="rol-propio"]'); return button; } };
+    if (missingName) await assert.rejects(() => business.requireBusinessRoleIdentity(page, role), (error) => error === failure);
+    else assert.equal(await business.requireBusinessRoleIdentity(page, role), button);
+    assert.deepEqual(calls, ["botón propio visible", ...(!missingName ? ["nombre exacto visible"] : [])]);
   }
 });
 

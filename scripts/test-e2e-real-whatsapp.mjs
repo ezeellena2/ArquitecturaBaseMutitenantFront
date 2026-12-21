@@ -1,3 +1,4 @@
+import { identityRow, listIdentity, visitAccount } from "./test-e2e-real-listas.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -237,17 +238,15 @@ async function platformPhoneAccount(page, phone, identity) {
   const item = (await response.json()).items.find((account) => account.id === identity.id);
   assert.ok(item); assert.equal(item.displayName, null); assert.equal(item.maskedPrimaryPhone, identity.mask);
   const endpoint = `/api/platform/accounts/${identity.id}`;
-  const link = page.getByRole("link").and(page.locator(`a[href='/plataforma/cuentas/${identity.id}']`));
-  const row = page.getByRole(page.viewportSize().width === 390 ? "listitem" : "row").filter({ has: link });
+  const row = identityRow(page, listIdentity(page, identity.id));
   detail("comprobar máscara, correo de respaldo oculto y acciones");
   await row.waitFor(); assert.equal(await row.count(), 1);
-  // Tablero Cuentas: una cuenta sin nombre lleva su contacto en «Cuenta» y en su columna; el correo de respaldo, en ninguna.
+  // La identidad compacta muestra la máscara del método principal y omite el respaldo.
   await row.getByText(identity.mask, { exact: true }).first().waitFor();
   assert.equal(await row.getByText(identity.email, { exact: true }).count(), 0);
   await row.getByRole("button", { name: `Acciones de ${identity.mask}`, exact: true }).waitFor();
   detail("abrir ficha y comprobar métodos de ingreso por GET");
-  const [detailResponse] = await responsesForAction(page, [(reply) => pathname(reply) === endpoint], () => link.click());
-  assert.equal(detailResponse.status(), 200); const account = await detailResponse.json();
+  const account = await visitAccount(page, identity.id, identity.mask);
   assert.equal(account.id, identity.id); assert.equal(account.displayName, null); assert.equal(account.maskedPrimaryPhone, identity.mask);
   const principal = account.loginMethods.find((method) => method.isPrimary);
   assert.equal(principal?.type, "Phone"); assert.equal(principal.maskedValue, identity.mask);

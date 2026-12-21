@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { useSearchParams } from "react-router";
+import { useLocation, useSearchParams } from "react-router";
 
 /// Escribe en la query string. `undefined` y `""` borran el parámetro en vez de escribirlo vacío: un valor
 /// por omisión no va en la URL, así el enlace que se comparte dice solo lo que se eligió.
@@ -14,6 +14,8 @@ import { useSearchParams } from "react-router";
 /// Por eso todo lo que tiene que viajar junto va en **una sola** llamada: `setFilter` manda el filtro y el
 /// `page: undefined` en el mismo objeto, y `clear` manda todas las claves de una.
 export function useQueryUpdate() {
+  const { state } = useLocation();
+  const listOrigin = state?.listOrigin;
   const [, setParams] = useSearchParams();
 
   return useCallback(
@@ -32,9 +34,9 @@ export function useQueryUpdate() {
 
           return next;
         },
-        { replace: true },
+        { replace: true, state: listOrigin ? { listOrigin } : undefined },
       );
     },
-    [setParams],
+    [setParams, listOrigin],
   );
 }

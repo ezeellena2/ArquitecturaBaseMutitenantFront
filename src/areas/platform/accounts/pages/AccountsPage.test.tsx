@@ -8,7 +8,7 @@ import type { ApiSchemas } from "@/shared/api/types";
 import { meHandlerFor, referenceDataFixture } from "@/test/mocks/handlers";
 import { platformOperator } from "@/test/mocks/currentUsers";
 import { server } from "@/test/mocks/server";
-import { asPhone, cardData } from "@/test/utils/phone";
+import { asPhone } from "@/test/utils/phone";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
 import { accountQueryKey, accountsQueryRoot } from "../api/accounts";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
@@ -36,13 +36,114 @@ beforeEach(async () => {
   server.use(http.get("/api/platform/accounts/paged", () => HttpResponse.json(list())), http.get("/api/platform/accounts/filter-counts", () => HttpResponse.json(counts)), http.get("/api/platform/accounts/lucia", () => HttpResponse.json(detail)));
 });
 describe("Cuentas de Plataforma", () => {
+  it("V7C consulta por identidad, respeta la máscara y vuelve al filtro desde la ficha", async () => {
+    let reads = 0;
+    const user = userEvent.setup();
+    const masked = { ...person, maskedPrimaryPhone: "•••• 4321" };
+    server.use(http.get("/api/platform/accounts/paged", () => HttpResponse.json(list([masked]))),
+      http.get("/api/platform/accounts/lucia", () => { reads++; return HttpResponse.json({ ...detail, ...masked }); }));
+    const { router } = renderRouteWithProviders("/plataforma/cuentas?kind=Person&search=lucia", { as: "platform-operator-reader" });
+    const name = await screen.findByRole("button", { name: "Lucía Fernández" });
+    expect(name).toHaveAccessibleDescription("Activa");
+    expect(reads).toBe(0);
+    await user.click(name);
+    const link = await screen.findByRole("link", { name: "Abrir ficha" });
+    expect(link).toHaveAttribute("href", "/plataforma/cuentas/lucia");
+    expect(reads).toBe(1);
+    expect(screen.getByRole("dialog")).toHaveTextContent("•••• 4321");
+    expect(screen.getByRole("dialog")).not.toHaveTextContent("lucia@example.com");
+    expect(await axe(screen.getByRole("dialog"))).toHaveNoViolations();
+    await user.click(link);
+    await waitFor(() => expect(router.state.location.pathname).toBe("/plataforma/cuentas/lucia"));
+    await screen.findByRole("heading", { level: 1, name: "Lucía Fernández" });
+    const back = await screen.findByRole("link", { name: "Volver a Cuentas" });
+    await user.click(back);
+    await waitFor(() => expect(screen.getByRole("button", { name: "Lucía Fernández" })).toHaveFocus());
+    expect(router.state.location.search).toBe("?kind=Person&search=lucia");
+  });
+  it("V7C separa las seis acciones de otro operador y relee su asignación antes de quitarlo", async () => {
+    const user = userEvent.setup();
+    const operator = { ...person, kind: "Operator" as const, hasPersonalSpace: false, organizationCount: 0 };
+    const reads: string[] = [];
+    server.use(http.get("/api/platform/accounts/paged", () => HttpResponse.json(list([operator]))),
+      http.get("/api/platform/accounts/lucia", () => { reads.push("lucia"); return HttpResponse.json({ ...detail, ...operator, operatorPermissions: ["platform.accounts.read"], operatorVersion: 7 }); }));
+    renderRouteWithProviders("/plataforma/cuentas?kind=Operator", { as: "platform-operator" });
+    (await screen.findByRole("button", { name: "Acciones de Lucía Fernández" })).focus();
+    await user.keyboard("{ArrowDown}");
+    expect((await screen.findAllByRole("menuitem")).map(item => item.textContent)).toEqual([
+      "Cambiar permisos", "Restablecer el autenticador", "Cerrar sus sesiones", "Suspender", "Quitar operador", "Borrar la cuenta",
+    ]);
+    expect(reads).toEqual([]);
+    await user.click(screen.getByRole("menuitem", { name: "Quitar operador" }));
+    expect(await screen.findByRole("dialog", { name: /Quitar.*Lucía Fernández/ })).toBeVisible();
+    expect(reads).toEqual(["lucia"]);
+    await user.click(screen.getByRole("button", { name: "Cancelar" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Acciones de Lucía Fernández" })).toHaveFocus());
+  });
+  it.each([
+    ["Cambiar permisos", "Guardar cambios", "PUT", "operator"],
+    ["Quitar operador", "Quitar", "DELETE", "operator"],
+    ["Restablecer el autenticador", "Restablecer", "POST", "authenticator/reset"],
+  ])("V7C revisión conserva la versión de apertura aunque se relea la misma cuenta al %s", async (label, confirm, method, path) => {
+    const user = userEvent.setup();
+    const operator = { ...person, kind: "Operator" as const, hasPersonalSpace: false, organizationCount: 0 };
+    let version = 7;
+    const reads: number[] = [];
+    const writes: unknown[] = [];
+    server.use(
+      http.get("/api/platform/accounts/paged", () => HttpResponse.json(list([operator]))),
+      http.get("/api/platform/accounts/lucia", () => {
+        reads.push(version);
+        return HttpResponse.json({ ...detail, ...operator, operatorPermissions: ["platform.accounts.read"], operatorVersion: version });
+      }),
+      http.all(`/api/platform/accounts/lucia/${path}`, async ({ request }) => {
+        writes.push({ method: request.method, body: await request.json() });
+        return HttpResponse.json({ code: "General.ConcurrencyConflict", detail: "Conflicto." }, { status: 409 });
+      }),
+    );
+    const { queryClient } = renderRouteWithProviders("/plataforma/cuentas?kind=Operator", { as: "platform-operator" });
+    await action(user, label);
+    if (method === "PUT") await user.click(await screen.findByRole("checkbox", { name: "Administrar cuentas" }));
+    fireEvent.change(await screen.findByRole("textbox", { name: "Motivo" }), { target: { value: "Revisión" } });
+    version = 8;
+    await act(async () => { await queryClient.invalidateQueries({ queryKey: accountsQueryRoot }); });
+    await waitFor(() => expect(reads).toEqual([7, 8]));
+    await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: confirm }));
+    await waitFor(() => expect(writes).toHaveLength(1));
+    expect(writes).toEqual([{ method, body: expect.objectContaining({ version: 7, reason: "Revisión" }) }]);
+    expect(screen.getByRole("dialog")).toBeVisible();
+  });
+
+  it("V7C revisión de la ficha que conserva la suspensión que acaba de mostrar el detalle aunque hubiera una lectura anterior", async () => {
+    const user = userEvent.setup();
+    server.use(http.get("/api/platform/accounts/lucia", () => HttpResponse.json({ ...detail, state: "Suspended" })));
+    const { queryClient } = renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator-reader" });
+    await screen.findByRole("button", { name: "Lucía Fernández" });
+    queryClient.setQueryDefaults(accountQueryKey(person.id), { staleTime: 30_000 });
+    queryClient.setQueryData(accountQueryKey(person.id), detail);
+    await user.click(screen.getByRole("button", { name: "Lucía Fernández" }));
+    const open = await screen.findByRole("link", { name: "Abrir ficha" });
+    expect(screen.getByRole("dialog")).toHaveTextContent("Suspendida");
+    await user.click(open);
+    await screen.findByRole("heading", { level: 1, name: "Lucía Fernández" });
+    expect(screen.getAllByText("Suspendida").length).toBeGreaterThan(0);
+    expect(screen.queryByText("Activa")).not.toBeInTheDocument();
+  });
+
+  it("V7C homónimos mantienen el contacto en menú y confirmación", async () => {
+    const user = userEvent.setup();
+    server.use(http.get("/api/platform/accounts/paged", () => HttpResponse.json(list([person, { ...person, id: "otra", primaryEmail: "otra@example.com" }]))));
+    renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" });
+    await action(user, "Suspender", "Lucía Fernández · otra@example.com");
+    expect(screen.getByRole("dialog")).toHaveTextContent("Lucía Fernández · otra@example.com");
+  });
   it.each([false, true])("Phone principal con correo de respaldo: móvil=%s identifica fila, acciones y aviso con la máscara", async (phone) => {
     if (phone) asPhone();
     const mask = "•••• 4521";
     server.use(http.get("/api/platform/accounts/paged", () => HttpResponse.json(list([{ ...person, displayName: null, primaryEmail: "respaldo@example.test", maskedPrimaryPhone: mask }]))),
       http.post("/api/platform/accounts/lucia/suspend", () => new HttpResponse(null, { status: 204 })));
     const user = userEvent.setup(); const { container } = renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" });
-    expect(await screen.findByRole("link", { name: phone ? /•••• 4521/u : mask })).toHaveAttribute("href", "/plataforma/cuentas/lucia");
+    expect(await screen.findByRole("button", { name: mask })).toHaveAttribute("data-detail-id", "lucia");
     expect(screen.queryByText("respaldo@example.test")).not.toBeInTheDocument();
     if (phone) {
       expect(container.querySelector("[data-slot='avatar']")).toHaveTextContent("—");
@@ -53,22 +154,21 @@ describe("Cuentas de Plataforma", () => {
     await reason(user, "Suspender");
     expect(await screen.findByText(`Suspendimos la cuenta de ${mask}.`)).toBeVisible();
   });
-  it("Phone principal con nombre: conserva el nombre y muestra la máscara como contacto", async () => {
+  it("Phone principal con nombre: la máscara queda en la consulta", async () => {
     server.use(http.get("/api/platform/accounts/paged", () => HttpResponse.json(list([{ ...person, maskedPrimaryPhone: "•••• 4521" }]))));
     renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" });
-    expect(await screen.findByRole("link", { name: "Lucía Fernández" })).toBeVisible();
-    expect(screen.getByText("•••• 4521")).toBeVisible();
+    expect(await screen.findByRole("button", { name: "Lucía Fernández" })).toBeVisible();
+    expect(screen.queryByText("•••• 4521")).not.toBeInTheDocument();
     expect(screen.queryByText(person.primaryEmail!)).not.toBeInTheDocument();
   });
-  // M-Cuentas-Base2 (263): en el teléfono cada cuenta es una tarjeta con sus perfiles, su estado y el último ingreso, cada dato
-  // con su nombre y sin el contacto.
-  it("390: la cuenta es una tarjeta con sus datos nombrados, sin el contacto", async () => {
+  it("390: la cuenta compacta reserva el contacto y los datos secundarios para el detalle", async () => {
     asPhone();
     server.use(http.get("/api/platform/accounts/paged", () => HttpResponse.json(list([{ ...person, maskedPrimaryPhone: "•••• 4521" }]))));
     renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" });
-    const card = (await screen.findByRole("link", { name: /Lucía Fernández/u })).closest("li")!;
-    expect(cardData(card).map(([label]) => label)).toEqual(["Perfiles", "Estado", "Último ingreso"]);
-    expect(card.querySelector("dl")).toHaveClass("grid-cols-[minmax(min-content,2fr)_3fr]");
+    const card = (await screen.findByRole("button", { name: "Lucía Fernández" })).closest("li")!;
+    expect(within(card).getByText("Persona")).toBeVisible();
+    expect(within(card).getByRole("button", { name: "Lucía Fernández" })).toHaveAccessibleDescription("Activa");
+    expect(card.querySelector("dl")).toBeNull();
     expect(screen.queryByText("•••• 4521")).not.toBeInTheDocument();
     expect(card.textContent).not.toContain("·");
   });
@@ -77,10 +177,10 @@ describe("Cuentas de Plataforma", () => {
     server.use(http.get("/api/platform/accounts/paged", () => HttpResponse.json(list([{ ...person, displayName: null, primaryEmail: null }]))),
       http.post("/api/platform/accounts/lucia/suspend", () => new HttpResponse(null, { status: 204 })));
     const user = userEvent.setup(); const { container } = renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" });
-    // La cuenta y «Correo o teléfono» van cada una en su columna (base de la 12): sin dato, las dos dicen la raya.
+    // Sin dato conserva la raya accesible y el id de consulta.
     const [empty] = await screen.findAllByRole("img", { name: "Sin dato" });
     expect(empty).toHaveTextContent("—");
-    expect(empty.closest("a")).toHaveAttribute("href", "/plataforma/cuentas/lucia");
+    expect(empty.closest("button")).toHaveAttribute("data-detail-id", "lucia");
     if (phone) {
       await user.click(screen.getByRole("button", { name: "Acciones de Sin dato" }));
       expect(screen.getByRole("dialog", { name: "Sin dato" })).toBeVisible();
@@ -98,30 +198,30 @@ describe("Cuentas de Plataforma", () => {
       return sort === "name" || sort === "-name" ? HttpResponse.json(list()) : HttpResponse.json({ code: "Validation.Failed", errors: { sort: ["Orden no admitido."] } }, { status: 400 });
     }));
     renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" });
-    expect(await screen.findByRole("link", { name: "Lucía Fernández" })).toBeVisible();
+    expect(await screen.findByRole("button", { name: "Lucía Fernández" })).toBeVisible();
     expect(sorts[0]).toBe("name");
     await user.click(screen.getByRole("button", { name: /^Cuenta/ }));
     await waitFor(() => expect(sorts.at(-1)).toBe("-name"));
-    // 264: toda columna con un dato ordena; los perfiles son varios valores y no.
-    expect(within(screen.getByRole("columnheader", { name: "Último ingreso" })).getByRole("button")).toBeInTheDocument();
-    expect(within(screen.getByRole("columnheader", { name: "Perfiles" })).queryByRole("button")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /^Ordenar por:/ }));
+    await user.click(screen.getByRole("button", { name: /^Columna/ }));
+    const options = await screen.findByRole("listbox", { name: "Columna" });
+    expect(within(options).getAllByRole("option").map(item => item.textContent)).toEqual(["Cuenta", "Correo o teléfono", "Último ingreso", "Estado", "Entrega"]);
   });
   it("banda global, perfiles reales, invitación Nunca/Vence y sin errores axe", async () => {
     const { container } = renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" });
     expect(await screen.findByRole("heading", { name: "Cuentas", level: 1 })).toBeVisible();
     expect(await screen.findByText("11 cuentas · 1 suspendida")).toBeVisible();
-    expect(screen.getByRole("link", { name: "Lucía Fernández" })).toHaveAttribute("href", "/plataforma/cuentas/lucia");
+    expect(screen.getByRole("button", { name: "Lucía Fernández" })).toHaveAttribute("data-detail-id", "lucia");
     expect(screen.getByText("Personal + 2 organizaciones")).toBeVisible();
-    // Tablero Cuentas (base de la 12): un dato por celda; hasta cuándo vale la invitación lo dice su estado, sin otra línea.
-    expect(screen.getByText("Nunca")).toBeVisible(); expect(screen.queryByText(/Vence el/)).not.toBeInTheDocument();
+    expect(screen.queryByText("Nunca")).not.toBeInTheDocument(); expect(screen.queryByText(/Vence el/)).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
   it.each([
     ["Active", ["Cerrar sus sesiones", "Suspender", "Borrar la cuenta"]],
     ["Suspended", ["Cerrar sus sesiones", "Reactivar", "Borrar la cuenta"]],
     ["NeedsRecovery", ["Cerrar sus sesiones", "Suspender", "Borrar la cuenta"]],
-    ["Invited", ["Reenviar invitación", "Revocar invitación"]],
-    ["InvitationExpired", ["Reenviar invitación", "Revocar invitación"]],
+    ["Invited", ["Ver entrega", "Reenviar invitación", "Revocar invitación"]],
+    ["InvitationExpired", ["Ver entrega", "Reenviar invitación", "Revocar invitación"]],
   ] as [Account["state"], string[]][])("%s ofrece sus acciones reales", async (state, labels) => {
     const user = userEvent.setup(); server.use(http.get("/api/platform/accounts/paged", () => HttpResponse.json(list([{ ...person, state }]))));
     renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" });
@@ -134,11 +234,11 @@ describe("Cuentas de Plataforma", () => {
       { ...person, id: "pending", state: "PendingDeletion" }, { ...person, id: "deleted", displayName: "Cuenta eliminada", primaryEmail: null, state: "Deleted" },
       { ...person, id: platformOperator.id, displayName: "Martín Sosa", kind: "Operator" }, { ...person, id: "nameless", displayName: null, primaryEmail: "sin.nombre@example.com", hasPersonalSpace: false, organizationCount: 1 },
     ]))));
-    renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" }); await screen.findByRole("link", { name: "Cuenta eliminada" });
+    renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" }); await screen.findByRole("button", { name: "Cuenta eliminada" });
     expect(screen.queryByRole("button", { name: /Acciones de (Lucía|Martín|Cuenta eliminada)/ })).not.toBeInTheDocument();
-    // Tablero Cuentas: sin nombre, la cuenta se nombra por su correo, que va también en «Correo o teléfono».
-    expect(screen.getAllByText("sin.nombre@example.com")).toHaveLength(2); expect(screen.getByText("1 organización")).toBeVisible();
-    expect(within(screen.getByRole("link", { name: "Cuenta eliminada" }).closest("tr")!).getAllByText("—").length).toBeGreaterThan(0);
+    // El contacto ya es la identidad de la cuenta y no se repite en la columna de resumen.
+    expect(screen.getAllByText("sin.nombre@example.com")).toHaveLength(1); expect(screen.getByText("1 organización")).toBeVisible();
+    expect(within(screen.getByRole("button", { name: "Cuenta eliminada" }).closest("tr")!).getByText("Borrada")).toBeVisible();
   });
   it.each(["suspend", "reactivate", "revoke-sessions"] as const)("%s manda sólo motivo, conserva franja409 y relee al cerrar", async (path) => {
     const user = userEvent.setup(); let reads = 0; let body: unknown;
@@ -167,6 +267,22 @@ describe("Cuentas de Plataforma", () => {
     renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" }); await action(user, "Suspender"); await reason(user, "Suspender");
     expect(await within(screen.getByRole("dialog")).findByText("Tiene que quedar al menos un operador activo que pueda administrar operadores.")).toBeVisible();
   });
+  it("V7C entrega de operador recién consultada obliga a confirmar antes de reenviar", async () => {
+    const user = userEvent.setup();
+    let resends = 0;
+    server.use(http.get("/api/platform/accounts/invite", () => HttpResponse.json({ ...detail, ...invitation, invitationDelivery: "Uncertain" })),
+      http.post("/api/platform/operators/invite/invitation/resend", () => { resends++; return HttpResponse.json({ id: "invite" }); }));
+    renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" });
+    await action(user, "Ver entrega", "julieta@example.com");
+    const dialog = await screen.findByRole("dialog");
+    expect(await within(dialog).findByText("Sin confirmar")).toBeVisible();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    await action(user, "Reenviar invitación", "julieta@example.com");
+    expect(await screen.findByRole("dialog", { name: "¿Reenviar la invitación a julieta@example.com?" })).toBeVisible();
+    expect(resends).toBe(0);
+  });
+
   it("reenviar es directo y revocar confirma sin motivo", async () => {
     const user = userEvent.setup(); let resends = 0; let revokes = 0;
     server.use(http.post("/api/platform/operators/invite/invitation/resend", () => { resends++; return HttpResponse.json({ id: "invite", expiresAtUtc: "2026-10-08T12:00:00Z" }); }), http.delete("/api/platform/operators/invite/invitation", () => { revokes++; return new HttpResponse(null, { status: 204 }); }));
@@ -175,19 +291,23 @@ describe("Cuentas de Plataforma", () => {
     await action(user, "Revocar invitación", "julieta@example.com"); expect(screen.queryByRole("textbox", { name: "Motivo" })).not.toBeInTheDocument(); await user.click(screen.getByRole("button", { name: "Revocar" }));
     expect(await screen.findByText("Revocamos la invitación a julieta@example.com.")).toBeVisible(); expect(revokes).toBe(1);
   });
-  // Cuentas-Base2 (0066 §4): «Entrega», después del estado, dice cómo salió la invitación de un operador, con su porqué en la
-  // (i); si quedó «Sin confirmar», reenviar pide revisar con la persona antes y «Cancelar» no manda nada.
   it("Cuentas-Base2: «Entrega» con su (i), y reenviar una sin confirmar pide revisar con la persona", async () => {
     const user = userEvent.setup(); let resends = 0;
     server.use(http.get("/api/platform/accounts/paged", () => HttpResponse.json(list([person, { ...invitation, invitationDelivery: "Uncertain" }]))),
       http.post("/api/platform/operators/invite/invitation/resend", () => { resends++; return HttpResponse.json({ id: "invite", expiresAtUtc: "2026-10-08T12:00:00Z" }); }));
     const { container } = renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" });
-    const row = (await screen.findByRole("link", { name: "julieta@example.com" })).closest("tr")!;
-    const headers = screen.getAllByRole("columnheader").map((header) => header.textContent);
-    expect(headers.indexOf("Entrega")).toBe(headers.indexOf("Estado") + 1);
-    expect(within(row).getByRole("button", { name: "Más información sobre Sin confirmar" }))
+    const row = (await screen.findByRole("button", { name: "julieta@example.com" })).closest("tr")!;
+    expect(within(row).getByText("Sin confirmar")).toBeVisible();
+    server.use(http.get("/api/platform/accounts/invite", () => HttpResponse.json({ ...detail, ...invitation, invitationDelivery: "Uncertain" })));
+    await action(user, "Ver entrega", "julieta@example.com");
+    const quick = await screen.findByRole("dialog");
+    expect(await within(quick).findByRole("button", { name: "Más información sobre Sin confirmar" }))
       .toHaveAccessibleDescription("No sabemos si llegó: el servidor de correo no confirmó el envío. Revisá con la persona antes de reenviarla.");
-    expect(within(screen.getByRole("link", { name: "Lucía Fernández" }).closest("tr")!).getAllByRole("cell")[headers.indexOf("Entrega")]).toHaveTextContent("—");
+    expect(quick).toHaveTextContent("Vence");
+    expect(quick).toHaveTextContent("Nunca");
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(within(screen.getByRole("button", { name: "Lucía Fernández" }).closest("tr")!).queryByText("Sin confirmar")).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
     await action(user, "Reenviar invitación", "julieta@example.com");
     let dialog = await screen.findByRole("dialog", { name: "¿Reenviar la invitación a julieta@example.com?" });
@@ -200,19 +320,19 @@ describe("Cuentas de Plataforma", () => {
     expect(await screen.findByText("Reenviamos la invitación a julieta@example.com.")).toBeVisible(); expect(resends).toBe(1);
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
-  // M-Cuentas-Base2: la tarjeta de una invitación lleva su entrega después del estado, sin la (i), que no se toca dentro de la
-  // tarjeta: la dice la ficha.
-  it("390: la invitación de un operador lleva su entrega y hasta cuándo vale", async () => {
+  it("390: la invitación muestra su entrega y el vencimiento se consulta por nombre", async () => {
     asPhone();
     server.use(http.get("/api/platform/accounts/paged", () => HttpResponse.json(list([{ ...invitation, invitationDelivery: "Failed" }]))));
     renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" });
-    const card = (await screen.findByRole("link", { name: /julieta@/u })).closest("li")!;
-    expect(cardData(card).map(([label]) => label)).toEqual(["Perfiles", "Estado", "Entrega", "Vence"]);
-    expect(cardData(card)[2]).toEqual(["Entrega", "No se pudo enviar"]);
+    const card = (await screen.findByRole("button", { name: "julieta@example.com" })).closest("li")!;
+    expect(within(card).getByText("No se pudo enviar")).toBeVisible();
+    server.use(http.get("/api/platform/accounts/invite", () => HttpResponse.json({ ...detail, ...invitation, invitationDelivery: "Failed" })));
+    await userEvent.click(within(card).getByRole("button", { name: "julieta@example.com" }));
+    expect(await within(await screen.findByRole("dialog")).findByText("Vence")).toBeVisible();
     expect(within(card).queryByRole("button", { name: /^Más información/ })).not.toBeInTheDocument();
   });
   it("sólo lectura no ofrece invitación ni acciones", async () => {
-    renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator-reader" }); await screen.findByRole("link", { name: "Lucía Fernández" });
+    renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator-reader" }); await screen.findByRole("button", { name: "Lucía Fernández" });
     expect(screen.queryByRole("button", { name: "Invitar operador" })).not.toBeInTheDocument(); expect(screen.queryByRole("button", { name: /Acciones de/ })).not.toBeInTheDocument();
   });
   it("invitar exige correo, permite permisos vacíos al backend y ubica ambos409 y400 en sus campos", async () => {
@@ -255,7 +375,7 @@ describe("Cuentas de Plataforma", () => {
   });
   it("390 usa fila con avatar, estados, acciones y hoja; axe", async () => {
     asPhone(); const user = userEvent.setup(); const { container } = renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" });
-    await screen.findByRole("link", { name: /Lucía Fernández/ }); expect(screen.getByText("Plataforma", { selector: "span" })).toBeVisible(); expect(screen.queryByRole("table")).not.toBeInTheDocument(); expect(screen.getByRole("button", { name: "Buscar por nombre, correo o teléfono" })).toBeVisible();
+    await screen.findByRole("button", { name: "Lucía Fernández" }); expect(screen.getByText("Plataforma", { selector: "span" })).toBeVisible(); expect(screen.queryByRole("table")).not.toBeInTheDocument(); expect(screen.getByRole("searchbox", { name: "Buscar por nombre, correo o teléfono" })).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Acciones de Lucía Fernández" })); expect(await screen.findByRole("dialog")).toBeVisible(); expect(await axe(container)).toHaveNoViolations();
   });
   it("cambiar la URL abandona confirmación y una respuesta tardía no notifica ni cierra otra", async () => {
@@ -445,7 +565,7 @@ describe("Cuentas de Plataforma", () => {
   it("filtros cruzados, búsqueda y orden viven en la URL; la banda conserva totales globales", async () => {
     const user = userEvent.setup(); const requested: Record<string, string>[] = []; const crossed = { total: 99, states: [{ state: "Active", count: 3 }, { state: "Suspended", count: 2 }], kinds: [{ kind: "Person", count: 8 }, { kind: "Operator", count: 4 }] };
     server.use(http.get("/api/platform/accounts/filter-counts", ({ request }) => HttpResponse.json(new URL(request.url).search ? crossed : counts)), http.get("/api/platform/accounts/paged", ({ request }) => { requested.push(Object.fromEntries(new URL(request.url).searchParams)); return HttpResponse.json(list([person])); }));
-    const { router } = renderRouteWithProviders("/plataforma/cuentas?kind=Person&state=Active&search=lucia", { as: "platform-operator" }); await screen.findByRole("link", { name: "Lucía Fernández" });
+    const { router } = renderRouteWithProviders("/plataforma/cuentas?kind=Person&state=Active&search=lucia", { as: "platform-operator" }); await screen.findByRole("button", { name: "Lucía Fernández" });
     expect(await screen.findByText("11 cuentas · 1 suspendida")).toBeVisible(); const state = screen.getByRole("button", { name: "Activas" }); state.focus(); await user.keyboard("{ArrowDown}");
     // 143: las opciones de un filtro no dicen cuántas filas traen.
     expect(screen.getByRole("option", { name: /^Todos/ })).not.toHaveTextContent(/\d/); expect(screen.getByRole("option", { name: /^Suspendidas/ })).toHaveTextContent(/^Suspendidas$/); await user.click(screen.getByRole("option", { name: /^Suspendidas/ }));
@@ -456,10 +576,10 @@ describe("Cuentas de Plataforma", () => {
   it.each([1, 50])("%s filas del servidor, sin recortar ni paginar en cliente", async (size) => {
     const rows = Array.from({ length: size }, (_, index) => ({ ...person, id: String(index), displayName: `Persona ${index}` }));
     server.use(http.get("/api/platform/accounts/paged", () => HttpResponse.json({ ...list(rows), pageSize: size === 50 ? 50 : 10 })));
-    renderRouteWithProviders(`/plataforma/cuentas${size === 50 ? "?pageSize=50" : ""}`, { as: "platform-operator" }); await screen.findByRole("link", { name: "Persona 0" }); expect(within(screen.getByRole("table")).getAllByRole("row")).toHaveLength(size + 1);
+    renderRouteWithProviders(`/plataforma/cuentas${size === 50 ? "?pageSize=50" : ""}`, { as: "platform-operator" }); await screen.findByRole("button", { name: "Persona 0" }); expect(within(screen.getByRole("table")).getAllByRole("row")).toHaveLength(size + 1);
   });
   it("accounts.manage y operators.manage ofrecen sólo sus acciones", async () => {
-    const user = userEvent.setup(); const { queryClient } = renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" }); await screen.findByRole("link", { name: "Lucía Fernández" });
+    const user = userEvent.setup(); const { queryClient } = renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" }); await screen.findByRole("button", { name: "Lucía Fernández" });
     await act(async () => { queryClient.setQueryData(currentUserQueryKey, { ...platformOperator, effectivePermissions: { platform: ["platform.accounts.read", "platform.accounts.manage"], organization: [], companies: {} } }); });
     await waitFor(() => expect(screen.queryByRole("button", { name: "Invitar operador" })).not.toBeInTheDocument()); expect(screen.queryByRole("button", { name: "Acciones de julieta@example.com" })).not.toBeInTheDocument(); await action(user, "Suspender"); await user.click(screen.getByRole("button", { name: "Cancelar" }));
     await act(async () => { queryClient.setQueryData(currentUserQueryKey, { ...platformOperator, effectivePermissions: { platform: ["platform.accounts.read", "platform.operators.manage"], organization: [], companies: {} } }); });
@@ -473,7 +593,7 @@ describe("Cuentas de Plataforma", () => {
     expect(await screen.findByText("No tenés permiso.")).toBeVisible(); expect(reads).toBe(0);
   });
   it("en-US traduce estados, perfiles, métodos y confirmaciones", async () => {
-    const user = userEvent.setup(); const { queryClient } = renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" }); await screen.findByRole("link", { name: "Lucía Fernández" });
+    const user = userEvent.setup(); const { queryClient } = renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" }); await screen.findByRole("button", { name: "Lucía Fernández" });
     await act(async () => { queryClient.setQueryData(currentUserQueryKey, { ...platformOperator, culture: "en-US" }); });
     expect(await screen.findByRole("heading", { name: "Accounts" })).toBeVisible(); expect(screen.getByText("Personal + 2 organizations")).toBeVisible(); expect(screen.queryByText("Email code")).not.toBeInTheDocument(); expect(screen.getByText("Invitation pending")).toBeVisible();
     const trigger = screen.getByRole("button", { name: "Actions for Lucía Fernández" }); trigger.focus(); await user.keyboard("{ArrowDown}"); await user.click(screen.getByRole("menuitem", { name: "Suspend" })); expect(screen.getByRole("dialog")).toHaveTextContent("Suspend the account for Lucía Fernández?");

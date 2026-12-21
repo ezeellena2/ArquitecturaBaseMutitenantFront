@@ -1,3 +1,4 @@
+import { useListReturn } from "@/shared/hooks/useListReturn";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Suspense, useState, type ComponentType } from "react";
 import { useTranslation } from "react-i18next";
@@ -75,7 +76,7 @@ function OrganizationDetail({ id }: { id: string }) {
     client.setQueryData<PlatformTenantDetailResponse>(tenantQueryKey(id), (data) => data ? { ...data, version, status, lastStateChange: null } : data);
   }
   const retry = useIdempotentMutation((data: PlatformTenantDetailResponse, key) => retryTenantProvisioning(data.id, { version: data.version }, key), { sameOperation: (previous, next) => previous.id === next.id && previous.version === next.version });
-  const back = { to: moduleHome ? "/plataforma/organizaciones" : homeOf("platform"), label: t("platformTenants:detail.back") };
+  const back = { ...useListReturn(moduleHome ? "/plataforma/organizaciones" : homeOf("platform")), label: t("platformTenants:detail.back") };
   if (organization.isPending) return <Page title={t("platformTenants:detail.loading")} backTo={back}><p role="status" className="p-4 text-[0.8125rem] text-[var(--t2)]">{t("common:states.loading")}</p></Page>;
   if (!organization.data) return isNotFoundError(organization.error)
     ? <NotFoundPage homePath={homeOf("platform")} screen={t("platformTenants:detail.title")} back={back} />
@@ -106,7 +107,7 @@ function OrganizationDetail({ id }: { id: string }) {
       ] } : undefined}
       tabs={{ label: t("platformTenants:detail.tabsLabel"), value: tab, onValueChange: setTab, items: [
         { value: "history", label: t("platformTenants:detail.history"), content: <OrganizationHistoryTab id={id} /> },
-        { value: "owners", label: t("platformTenants:detail.owners"), count: organizationOwners(data).length, content: <OrganizationOwnersTab organization={data} /> },
+        { value: "owners", label: t("platformTenants:detail.owners"), count: organizationOwners(data).length, content: <OrganizationOwnersTab organization={data} refreshing={organization.isFetching} /> },
         { value: "modules", label: t("platformTenants:modules.title"), count: features.data?.length, hidden: features.data?.length === 0,
           content: <OrganizationModulesTab organization={data} query={features} writes={featureWrites} onWrite={(key, write) => setFeatureWrites((previous) => new Map(previous).set(key, write))}
             moduleWrites={moduleWrites} onModuleWrite={(key, write) => setModuleWrites((previous) => new Map(previous).set(key, write))}

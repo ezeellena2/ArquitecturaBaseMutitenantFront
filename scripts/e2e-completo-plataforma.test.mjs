@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { chromium } from "playwright";
 import { assertPlatformProblem, createPlatformRecorder, platformDefinitions, platformWriteAttempts, assertDeniedPlatformWrites, assertReadOnlyPlatformPermissions } from "./e2e-completo-plataforma.mjs";
 import { backendUseCases } from "./e2e-completo-inventario-back.mjs";
 import { guidedCases, screens } from "./e2e-completo-inventario-front.mjs";
@@ -44,39 +45,50 @@ test("la reparación de sesión sólo declara26/35/28 y sus preparaciones no acr
   assert.deepEqual(recorded, ["PLAT-26", "PLAT-28"]); assert.deepEqual(blocked, ["PLAT-35"]); assert.equal(closed, 3);
 });
 
-test("las búsquedas de organizaciones y cuentas montan el campo móvil desde su lupa antes de llenarlo", async () => {
+test("la búsqueda espera su campo visible en móvil y escritorio sin volver a cerrar el buscador", async () => {
   for (const [helper, label] of [["searchPlatformOrganizations", "Buscar por nombre o correo"], ["searchPlatformAccounts", "Buscar por nombre, correo o teléfono"]]) for (const width of [390, 1440]) {
-    let visible = width === 1440; let typed;
-    const page = { getByRole: (role, { name }) => {
-      assert.equal(name, label);
-      if (role === "button") return { click: async () => { assert.equal(width, 390); visible = true; } };
-      assert.equal(role, "searchbox");
-      return { fill: async (value) => { assert.equal(visible, true, "El input móvil sólo existe después de abrir la lupa."); typed = value; } };
+    let typed;
+    const page = { getByRole: (role, { name, exact }) => {
+      assert.equal(name, label); assert.equal(role, "searchbox"); assert.equal(exact, true);
+      return { fill: async (value) => { typed = value; } };
     } };
     await platform[helper]({ width }, page, "Organización propia");
     assert.equal(typed, "Organización propia");
   }
 });
 
-test("abrir la fila exige href propio y texto aunque el nombre móvil incluya sus metadatos", async () => {
-  for (const resource of ["organizaciones", "cuentas"]) for (const mobile of [false, true]) {
-    const route = `/plataforma/${resource}/11111111-1111-4111-8111-111111111111`;
-    const label = resource === "cuentas" ? "e2e-propia@example.test" : "Organización propia";
-    const target = { href: route, text: label, name: mobile ? `${label} hace un momento Activa Personal` : label };
-    const rows = [target, { href: route + "-ajena", text: label, name: label }, { href: route, text: "Otra persona", name: "Otra persona" }];
-    let clicked;
-    const locator = (items) => ({
-      filter: ({ hasText }) => locator(items.filter((item) => item.text.includes(hasText))),
-      and: (other) => locator(items.filter((item) => other.items.includes(item))), items,
-      click: async () => { assert.equal(items.length, 1); clicked = items[0]; },
-    });
-    const page = {
-      getByRole: (role, options) => { assert.equal(role, "link"); assert.equal(options, undefined, "El título no es todo el nombre accesible móvil."); return locator(rows); },
-      locator: (selector) => { assert.equal(selector, `a[href="${route}"]`); return locator(rows.filter((item) => item.href === route)); },
-    };
-    await platform.openPlatformListItem(page, route, label); assert.equal(clicked, target);
-    await assert.rejects(() => platform.openPlatformListItem(page, route, "Texto ausente"));
-  }
+test("una ficha de Plataforma exige identidad, texto y ruta del registro correcto en escritorio y teléfono", async () => {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    for (const resource of ["organizaciones", "cuentas"]) for (const width of [390, 1440]) {
+      const page = await browser.newPage({ viewport: { width, height: 844 } });
+      page.setDefaultTimeout(1800);
+      const route = "/plataforma/" + resource + "/propia";
+      const label = resource === "cuentas" ? "propia@example.test" : "Mi organización";
+      const row = (id) => {
+        const body = `<button data-detail-id="${id}" onclick="fetch('/api/platform/accounts/${id}').then(() => document.querySelector('dialog').showModal())"><span>${label}</span></button>
+          <button data-slot="row-actions" onclick="document.querySelector('[role=menuitem]').hidden=false">Acciones</button>`;
+        return width === 390 ? "<ul><li>" + body + "</li></ul>" : "<table><tr><td>" + body + "</td></tr></table>";
+      };
+      await page.route("https://prueba.invalid/api/platform/accounts/propia", (r) => r.fulfill({ json: { id: "propia" } }));
+      await page.route("https://prueba.invalid/plataforma/**", (r) => r.fulfill({ contentType: "text/html; charset=utf-8", body:
+        row("otra") + row("propia") +
+        `<button role="menuitem" hidden onclick="location.href='${route}'">Ver ficha completa</button>
+        <dialog><a href="${route}">Abrir ficha</a></dialog>` }));
+      await page.goto("https://prueba.invalid/plataforma/" + resource);
+      // Un homónimo no debe activar el control de otra fila.
+      await page.locator('button[data-detail-id="otra"]').evaluate((button) => {
+        button.onclick = () => { throw new Error("Identidad ajena"); };
+        button.nextElementSibling.onclick = () => { throw new Error("Menú ajeno"); };
+      });
+      await platform.openPlatformListItem(page, route, label);
+      assert.equal(new URL(page.url()).pathname, route);
+      await page.goto("https://prueba.invalid/plataforma/" + resource);
+      page.setDefaultTimeout(200);
+      await assert.rejects(() => platform.openPlatformListItem(page, route, "Texto ausente"), /Timeout/);
+      await page.close();
+    }
+  } finally { await browser.close(); }
 });
 
 test("la preparación de lectura de cuentas sólo escribe por UI si falta ese permiso", async () => {

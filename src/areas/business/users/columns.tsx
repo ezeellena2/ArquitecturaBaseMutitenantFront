@@ -7,7 +7,8 @@ import type { OrganizationUserResponse } from "@/shared/api/types";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { DateText } from "@/shared/ui/format/DateText";
 import type { ReactNode } from "react";
-import { CompactIdentity, RowAvatar } from "@/shared/ui/app/ListRow";
+import { repeatedNames as repeatedVisibleNames } from "@/shared/lib/repeatedNames";
+import { CompactIdentity, CompactPhoneRow, RowAvatar } from "@/shared/ui/app/ListRow";
 import { defineStatusTones } from "@/shared/format/statusTones";
 import { StatusBadge, StatusMark } from "@/shared/ui/format/StatusBadge";
 import { EmailText } from "@/shared/ui/format/EmailText";
@@ -54,15 +55,7 @@ type OpenDetail = (user: OrganizationUserResponse, trigger: HTMLElement) => void
 
 // LC06. Solo se agrega un contacto autorizado cuando dos nombres visibles coinciden.
 export function repeatedNames(rows: readonly OrganizationUserResponse[]) {
-  const seen = new Set<string>();
-  const repeated = new Set<string>();
-  for (const row of rows) {
-    const name = row.displayName?.trim().toLowerCase();
-    if (!name) continue;
-    if (seen.has(name)) repeated.add(name);
-    seen.add(name);
-  }
-  return (row: OrganizationUserResponse) => repeated.has(row.displayName?.trim().toLowerCase() ?? "");
+  return repeatedVisibleNames(rows, (row) => row.displayName);
 }
 
 type NeedsContact = ReturnType<typeof repeatedNames>;
@@ -86,11 +79,7 @@ function summary(user: OrganizationUserResponse, t: TFunction, phone: boolean) {
 }
 
 export function userPhoneRow(user: OrganizationUserResponse, t: TFunction, trailing: ReactNode, open: OpenDetail, needsContact: NeedsContact): ReactNode {
-  return <li className="flex min-h-14 items-center gap-2 border-b border-[var(--borde)] py-1 pr-1 pl-3 last:border-none">
-    {identity(user, t, open, needsContact)}
-    <span className="max-w-[38%] text-right text-xs wrap-anywhere empty:hidden">{summary(user, t, true)}</span>
-    {trailing}
-  </li>;
+  return <CompactPhoneRow identity={identity(user, t, open, needsContact)} summary={summary(user, t, true)} trailing={trailing} />;
 }
 
 export function createUserColumns(t: TFunction, open: OpenDetail, needsContact: NeedsContact): Column<OrganizationUserResponse>[] {

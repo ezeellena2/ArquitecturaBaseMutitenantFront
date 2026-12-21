@@ -7,7 +7,7 @@ import { configureI18n, changeCulture } from "@/shared/i18n";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
-import { asPhone, cardData } from "@/test/utils/phone";
+import { asPhone } from "@/test/utils/phone";
 import type { PlatformTenantResponse, TenantStatus } from "@/shared/api/types";
 import { tenantsQueryRoot } from "../api/tenants";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
@@ -22,7 +22,7 @@ function list(items = [organization], totalCount = items.length, pageSize = 10) 
 async function openMenu(user: ReturnType<typeof userEvent.setup>) {
   const trigger = await screen.findByRole("button", { name: "Acciones de Grupo Delta" });
   trigger.focus(); await user.keyboard("{ArrowDown}");
-  await screen.findByRole("menuitem", { name: "Ver ficha" });
+  await screen.findByRole("menuitem", { name: "Ver ficha completa" });
 }
 async function openAction(user: ReturnType<typeof userEvent.setup>, label: string) {
   await openMenu(user);
@@ -34,14 +34,63 @@ beforeEach(async () => {
   server.use(http.get("/api/platform/tenants/paged", () => HttpResponse.json(list())), http.get("/api/platform/tenants/filter-counts", () => HttpResponse.json(counts)));
 });
 describe("OrganizationsPage", () => {
+  it("C15 distingue organizaciones homónimas en la fila, el menú y la confirmación", async () => {
+    const user = userEvent.setup();
+    const north = { ...organization, slug: "delta-norte" };
+    const south = { ...organization, id: "sur", slug: "delta-sur" };
+    server.use(http.get("/api/platform/tenants/paged", () => HttpResponse.json(list([north, south]))));
+    renderRouteWithProviders("/plataforma", { as: "platform-operator" });
+    expect(await screen.findByRole("button", { name: "Grupo Delta · delta-norte" })).toHaveAttribute("data-detail-id", "delta");
+    await user.click(screen.getByRole("button", { name: "Acciones de Grupo Delta · delta-sur" }));
+    await user.click(await screen.findByRole("menuitem", { name: "Suspender" }));
+    expect(await screen.findByRole("dialog")).toHaveTextContent("¿Suspender Grupo Delta · delta-sur?");
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.getByRole("button", { name: "Acciones de Grupo Delta · delta-sur" })).toHaveFocus());
+  });
+  it("C15 consulta por nombre y descarta el contacto al retirar la lectura", async () => {
+    let reads = 0;
+    server.use(http.get("/api/platform/tenants/delta", () => ++reads === 1
+      ? HttpResponse.json({ ...organization, ownerName: "Contacto autorizado", owners: [] })
+      : HttpResponse.json({ code: "General.Forbidden" }, { status: 403 })));
+    const user = userEvent.setup();
+    const { router } = renderRouteWithProviders("/plataforma", { as: "platform-operator-reader" });
+    const identity = await screen.findByRole("button", { name: "Grupo Delta" });
+    expect(reads).toBe(0);
+    await user.click(identity);
+    const dialog = await screen.findByRole("dialog");
+    expect(await within(dialog).findByText("Contacto autorizado")).toBeVisible();
+    expect(within(dialog).getByText("12/01/2026")).toBeVisible();
+    expect(router.state.location.pathname).toBe("/plataforma");
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(identity).toHaveFocus());
+    await user.click(identity);
+    expect(screen.queryByText("Contacto autorizado")).not.toBeInTheDocument();
+    await waitFor(() => expect(reads).toBe(2));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(screen.queryByText("Contacto autorizado")).not.toBeInTheDocument();
+  });
+  it("C15 abre la ficha desde el menú y vuelve al orden y los filtros de la lista", async () => {
+    server.use(http.get("/api/platform/tenants/delta", () => HttpResponse.json({ ...organization, owners: [] })),
+      http.get("/api/platform/tenants/delta/features", () => HttpResponse.json([])),
+      http.get("/api/platform/tenants/delta/history", () => HttpResponse.json({ items: [], hasMore: false })));
+    const user = userEvent.setup();
+    const { router } = renderRouteWithProviders("/plataforma?status=Active&sort=-createdAtUtc", { as: "platform-operator-reader" });
+    await openAction(user, "Ver ficha completa");
+    expect(await screen.findByRole("heading", { name: "Grupo Delta" })).toBeVisible();
+    expect(router.state.location.pathname).toBe("/plataforma/organizaciones/delta");
+    const back = screen.getAllByRole("link", { name: "Organizaciones" }).find((link) => link.getAttribute("href")?.includes("status=Active"));
+    expect(back).toBeDefined();
+    await user.click(back!);
+    await waitFor(() => expect(screen.getByRole("button", { name: "Grupo Delta" })).toHaveFocus());
+    expect(router.state.location.search).toContain("sort=-createdAtUtc");
+  });
   it("muestra la banda global, las columnas del tablero y Crear, sin montar la ficha futura", async () => {
     const { container } = renderRouteWithProviders("/plataforma", { as: "platform-operator" });
     expect(await screen.findByRole("heading", { name: "Organizaciones", level: 1 })).toBeVisible();
     expect(await screen.findByText("7 organizaciones · 2 esperan aprobación")).toBeVisible();
-    expect(screen.getByRole("link", { name: "Grupo Delta" })).toHaveAttribute("href", "/plataforma/organizaciones/delta");
-    // Tablero Organizaciones (base de la 12): un dato por celda; el alta en su columna y el Dueño por su nombre.
-    expect(screen.getByRole("columnheader", { name: "Alta" })).toBeVisible();
-    expect(screen.getByRole("cell", { name: "12/01/2026" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Grupo Delta" })).toHaveAccessibleDescription("Activa");
+    expect(screen.queryByRole("columnheader", { name: "Alta" })).not.toBeInTheDocument();
+    expect(screen.queryByText("12/01/2026")).not.toBeInTheDocument();
     expect(screen.getByRole("cell", { name: "Lucía Fernández" })).toBeVisible();
     expect(screen.queryByText("lucia@example.com")).not.toBeInTheDocument();
     expect(screen.queryByText(/Autoservicio/)).not.toBeInTheDocument();
@@ -80,7 +129,7 @@ describe("OrganizationsPage", () => {
     const user = userEvent.setup(); const requests: URL[] = []; const countRequests: URL[] = [];
     server.use(http.get("/api/platform/tenants/paged", ({ request }) => { requests.push(new URL(request.url)); return HttpResponse.json(list()); }), http.get("/api/platform/tenants/filter-counts", ({ request }) => { const url = new URL(request.url); countRequests.push(url); return HttpResponse.json(url.search ? { total: 1, statuses: [{ status: "Active", count: 1 }], sources: [{ source: "SelfService", count: 1 }] } : counts); }));
     const { router } = renderRouteWithProviders("/plataforma?page=2&pageSize=50", { as: "platform-operator" });
-    await screen.findByRole("link", { name: "Grupo Delta" });
+    await screen.findByRole("button", { name: "Grupo Delta" });
     expect(requests[0].searchParams.get("sort")).toBe("name");
     await user.type(screen.getByRole("searchbox", { name: "Buscar por nombre o correo" }), "Delta");
     expect(requests.at(-1)?.searchParams.get("search")).toBeNull();
@@ -103,11 +152,11 @@ describe("OrganizationsPage", () => {
     await waitFor(() => expect(router.state.location.search).not.toMatch(/search|status|source/u));
   });
   it.each([
-    ["PendingApproval", ["Ver ficha", "Aprobar", "Rechazar"]],
-    ["Active", ["Ver ficha", "Suspender"]],
-    ["Suspended", ["Ver ficha", "Reactivar", "Cerrar"]],
-    ["Provisioning", ["Ver ficha", "Reintentar el alta"]],
-    ["Closed", ["Ver ficha"]],
+    ["PendingApproval", ["Ver detalle", "Ver ficha completa", "Aprobar", "Rechazar"]],
+    ["Active", ["Ver detalle", "Ver ficha completa", "Suspender"]],
+    ["Suspended", ["Ver detalle", "Ver ficha completa", "Reactivar", "Cerrar"]],
+    ["Provisioning", ["Ver detalle", "Ver ficha completa", "Reintentar el alta"]],
+    ["Closed", ["Ver detalle", "Ver ficha completa"]],
   ] as [TenantStatus, string[]][])("%s ofrece sólo sus acciones y separa el peligro al final", async (status, labels) => {
     const user = userEvent.setup(); server.use(http.get("/api/platform/tenants/paged", () => HttpResponse.json(list([{ ...organization, status }]))));
     renderRouteWithProviders("/plataforma", { as: "platform-operator" });
@@ -258,27 +307,33 @@ describe("OrganizationsPage", () => {
   it("la tabla muestra 50 filas cuando se elige 50 por página", async () => {
     const user = userEvent.setup(); const rows = Array.from({ length: 50 }, (_, index) => ({ ...organization, id: `org-${index}`, name: `Grupo ${index}` }));
     server.use(http.get("/api/platform/tenants/paged", ({ request }) => { const size = Number(new URL(request.url).searchParams.get("pageSize") ?? "10"); return HttpResponse.json(list(rows.slice(0, size), 50, size)); }));
-    const { router } = renderRouteWithProviders("/plataforma", { as: "platform-operator" }); await screen.findByRole("link", { name: "Grupo 0" }); expect(screen.getAllByRole("row")).toHaveLength(11);
+    const { router } = renderRouteWithProviders("/plataforma", { as: "platform-operator" }); await screen.findByRole("button", { name: "Grupo 0" }); expect(screen.getAllByRole("row")).toHaveLength(11);
     screen.getByRole("button", { name: pickerName("Filas por página") }).focus(); await user.keyboard("{ArrowDown}"); await user.click(await screen.findByRole("option", { name: "50 por página" }));
     await waitFor(() => expect(screen.getAllByRole("row")).toHaveLength(51)); expect(router.state.location.search).toContain("pageSize=50"); expect(screen.getByText("1–50 de 50")).toBeVisible();
   });
   it("sin manage conserva Ver ficha y oculta todas las escrituras y Crear", async () => {
     const user = userEvent.setup(); renderRouteWithProviders("/plataforma", { as: "platform-operator-reader" });
     await openMenu(user);
-    expect(screen.getAllByRole("menuitem")).toHaveLength(1); expect(screen.getByRole("menuitem", { name: "Ver ficha" })).toBeVisible(); expect(screen.queryByRole("button", { name: "Crear organización" })).not.toBeInTheDocument();
+    expect(screen.getAllByRole("menuitem")).toHaveLength(2); expect(screen.getByRole("menuitem", { name: "Ver ficha completa" })).toBeVisible(); expect(screen.queryByRole("button", { name: "Crear organización" })).not.toBeInTheDocument();
   });
-  it("en el teléfono a 390 usa filas sin avatar, fecha completa, Sigma sin empresas y Cargar más", async () => {
+  it("a 390 identifica la organización, consulta el Dueño y conserva Cargar más", async () => {
     const restore = asPhone(); const user = userEvent.setup(); const pageSizes: string[] = [];
     const rows = [{ ...organization, id: "omega", name: "Omega", ownerName: null, companyCount: 1, memberCount: 1 }, { ...organization, id: "sigma", name: "Sigma", ownerName: "Rosa Luna", companyCount: 0, memberCount: 0, status: "Provisioning" as const }];
     try {
       server.use(http.get("/api/platform/tenants/paged", ({ request }) => { const size = new URL(request.url).searchParams.get("pageSize") ?? "10"; pageSizes.push(size); return HttpResponse.json(list(rows, 50, Number(size))); }));
       const { container } = renderRouteWithProviders("/plataforma", { as: "platform-operator" });
-      const omega = await screen.findByRole("link", { name: /^Omega/u });
-      // M-Filas-Base2 (M-Organizaciones, 263): una tarjeta con el estado, el alta, el Dueño y el origen, cada dato nombrado.
-      expect(cardData(omega.closest("li")!).map(([label]) => label)).toEqual(["Estado", "Alta", "Dueño", "Origen"]);
-      expect(cardData(omega.closest("li")!).slice(1, 3)).toEqual([["Alta", "12/01/2026"], ["Dueño", "lucia@example.com"]]);
-      expect(cardData(screen.getByRole("link", { name: /Sigma/ }).closest("li")!)[2]).toEqual(["Dueño", "Rosa Luna"]); expect(omega.closest("li")!.textContent).not.toContain("·");
-      expect(screen.queryByRole("table")).not.toBeInTheDocument(); expect(omega.closest("li")!.querySelector("[data-slot='avatar']")).toBeNull(); expect(screen.getByRole("button", { name: "Crear organización" })).toHaveClass("fixed", "size-14");
+      server.use(http.get("/api/platform/tenants/omega", () => HttpResponse.json({ ...rows[0], owners: [] })));
+      const omega = await screen.findByRole("button", { name: "Omega" });
+      expect(omega.closest("li")).not.toHaveTextContent("lucia@example.com");
+      expect(screen.getByRole("button", { name: "Sigma" }).closest("li")).toHaveTextContent("Falló el alta");
+      expect(screen.queryByRole("table")).not.toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Crear organización" })).toBeEnabled();
+      await user.click(omega);
+      const dialog = within(await screen.findByRole("dialog"));
+      expect(await dialog.findByText("lucia@example.com")).toBeVisible();
+      expect(dialog.getByText("12/01/2026")).toBeVisible();
+      expect(dialog.getByText("Autoservicio")).toBeVisible();
+      await user.keyboard("{Escape}");
       await user.click(screen.getByRole("button", { name: "Cargar más" })); await waitFor(() => expect(pageSizes.at(-1)).toBe("20"));
       expect(await axe(container)).toHaveNoViolations();
     } finally { restore(); }
@@ -302,13 +357,18 @@ describe("OrganizationsPage", () => {
     const user = userEvent.setup(); let failing = true;
     server.use(http.get("/api/platform/tenants/paged", () => failing ? HttpResponse.json({ detail: "Error" }, { status: 500 }) : HttpResponse.json(list())));
     const first = renderRouteWithProviders("/plataforma", { as: "platform-operator" });
-    await user.click(await screen.findByRole("button", { name: "Reintentar" })); failing = false; await user.click(screen.getByRole("button", { name: "Reintentar" })); expect(await screen.findByRole("link", { name: "Grupo Delta" })).toBeVisible(); first.unmount();
+    await user.click(await screen.findByRole("button", { name: "Reintentar" })); failing = false; await user.click(screen.getByRole("button", { name: "Reintentar" })); expect(await screen.findByRole("button", { name: "Grupo Delta" })).toBeVisible(); first.unmount();
     server.use(http.get("/api/platform/tenants/paged", () => HttpResponse.json({ code: "General.Forbidden" }, { status: 403 })));
     renderRouteWithProviders("/plataforma", { as: "platform-operator" }); expect(await screen.findByText("No tenés permiso.")).toBeVisible();
   });
   it("en en-US traduce la pantalla y presenta la fecha con esa cultura", async () => {
-    const { queryClient } = renderRouteWithProviders("/plataforma", { as: "platform-operator" }); await screen.findByRole("link", { name: "Grupo Delta" });
+    const { queryClient } = renderRouteWithProviders("/plataforma", { as: "platform-operator" }); await screen.findByRole("button", { name: "Grupo Delta" });
     await act(async () => { queryClient.setQueryData(currentUserQueryKey, { ...platformOperator, culture: "en-US" }); });
-    expect(await screen.findByRole("heading", { name: "Organizations", level: 1 })).toBeVisible(); await waitFor(() => expect(screen.getByRole("cell", { name: "01/12/2026" })).toBeVisible()); expect(screen.getByRole("columnheader", { name: "Created" })).toBeVisible(); expect(screen.getByRole("button", { name: "Create organization" })).toBeVisible();
+    expect(await screen.findByRole("heading", { name: "Organizations", level: 1 })).toBeVisible(); expect(screen.getByRole("button", { name: "Create organization" })).toBeVisible();
+    server.use(http.get("/api/platform/tenants/delta", () => HttpResponse.json({ ...organization, owners: [] })));
+    await userEvent.click(screen.getByRole("button", { name: "Grupo Delta" }));
+    const dialog = within(await screen.findByRole("dialog"));
+    expect(await dialog.findByText("01/12/2026")).toBeVisible();
+    expect(dialog.getByText("Created")).toBeVisible();
   });
 });

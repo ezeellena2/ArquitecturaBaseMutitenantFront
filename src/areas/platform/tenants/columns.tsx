@@ -1,22 +1,25 @@
 import type { TFunction } from "i18next";
 import type { ReactNode } from "react";
-import { Link } from "react-router";
+import { Clock3, Landmark, ShieldCheck } from "lucide-react";
+import { Avatar } from "@/shared/ui/Avatar";
+import { NumberText } from "@/shared/ui/format/NumberText";
+import type { SortableColumn } from "@/shared/ui/tableSort";
 import type { PlatformTenantDetailResponse, PlatformTenantHistoryResponse, PlatformTenantOwnerResponse, PlatformTenantResponse } from "@/shared/api/types";
 import { tenantStatusTones, type StatusTones } from "@/shared/format/statusTones";
 export { tenantStatusTones } from "@/shared/format/statusTones";
 import type { Column } from "@/shared/ui/DataTable";
-import { ListCard } from "@/shared/ui/app/ListRow";
+import { CompactIdentity } from "@/shared/ui/app/ListRow";
 import { DateText } from "@/shared/ui/format/DateText";
 import { EmailText } from "@/shared/ui/format/EmailText";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { EnumText } from "@/shared/ui/format/EnumText";
-import { StatusBadge } from "@/shared/ui/format/StatusBadge";
+import { StatusBadge, StatusMark } from "@/shared/ui/format/StatusBadge";
 
 export const organizationPath = (id: string) => `/plataforma/organizaciones/${encodeURIComponent(id)}`;
 
 type OwnerState = "Active" | "Suspended" | "PendingDeletion" | "Deleted" | "Inactive" | "Removed" | "Invited";
 const ownerStatusTones: StatusTones<OwnerState> = { enum: "PlatformOwnerState", tones: { Active: "success", Suspended: "warning", PendingDeletion: "warning", Deleted: "neutral", Inactive: "neutral", Removed: "neutral", Invited: "pending" } };
-interface OwnerRow { id: string; name?: string | null; email?: string | null; lastSignInAtUtc?: string | null; state: OwnerState }
+export interface OwnerRow { id: string; name?: string | null; email?: string | null; lastSignInAtUtc?: string | null; state: OwnerState }
 function ownerState(owner: PlatformTenantOwnerResponse): OwnerState {
   if (owner.identityStatus !== "Active") return owner.identityStatus;
   return owner.membershipStatus;
@@ -27,58 +30,87 @@ export function organizationOwners(organization: PlatformTenantDetailResponse): 
     ? organization.owners.map((owner) => ({ id: owner.id, name: owner.displayName, email: owner.email, lastSignInAtUtc: owner.lastSignInAtUtc, state: ownerState(owner) }))
     : organization.ownerEmail ? [{ id: "pending-contact", name: null, email: organization.ownerEmail, lastSignInAtUtc: null, state: "Invited" }] : [];
 }
-export function createOrganizationOwnerColumns(t: TFunction): Column<OwnerRow>[] {
+type Open<T> = (row: T, trigger: HTMLElement) => void;
+const iconClass = "rounded-full bg-[var(--marca-t)] text-[var(--marca-tx)]";
+
+export const lastSignIn = (row: OwnerRow, t: TFunction) => row.lastSignInAtUtc
+  ? <DateText value={row.lastSignInAtUtc} kind="dateTime" /> : t("platformTenants:detail.never");
+
+export const ownerBadge = (row: OwnerRow) => <StatusBadge tones={ownerStatusTones} value={row.state} />;
+
+export function ownerIdentity(row: OwnerRow, open: Open<OwnerRow>, duplicate: boolean) {
+  const email = row.email ? <EmailText value={row.email} /> : null;
+  return <CompactIdentity id={row.id}
+    leading={<Avatar initials="" className={iconClass} icon={<ShieldCheck className="size-4" />} />}
+    title={row.name ? <>{row.name}{duplicate && email ? <>{" · "}{email}</> : null}</> : email ?? <EmptyValue />}
+    status={row.state === "Active" ? <><StatusMark tones={ownerStatusTones} value={row.state} />
+      <span className="sr-only"><EnumText enum="PlatformOwnerState" value={row.state} /></span></> : ownerBadge(row)}
+    onOpen={(trigger) => open(row, trigger)} />;
+}
+
+export function createOrganizationOwnerColumns(t: TFunction, identity: (row: OwnerRow) => ReactNode): Column<OwnerRow>[] {
   return [
-    // Tablero Organizacion (Dueños, base de la 12): el correo en su columna.
-    // Llegan enteros con la ficha: ordenan en el navegador (264).
-    { id: "name", sortable: true, header: t("platformTenants:columns.owner"), type: "text", mobile: "primary", value: (row) => row.name },
+    { id: "name", sortable: true, header: t("platformTenants:columns.owner"), type: "custom", mobile: "primary", sortValue: (row) => row.name, cell: identity },
+    { id: "lastSignInAtUtc", sortable: true, sortAs: "date", sortValue: (row) => row.lastSignInAtUtc, header: t("platformTenants:detail.lastSignIn"), type: "custom", cell: (row) => lastSignIn(row, t) },
     { id: "email", sortable: true, header: t("platformTenants:detail.email"), type: "text", value: (row) => row.email },
-    { id: "lastSignInAtUtc", sortable: true, sortAs: "date", sortValue: (row) => row.lastSignInAtUtc, header: t("platformTenants:detail.lastSignIn"), type: "custom", cell: (row) => row.lastSignInAtUtc ? <DateText value={row.lastSignInAtUtc} kind="dateTime" /> : t("platformTenants:detail.never") },
-    { id: "state", sortable: true, header: t("platformTenants:columns.status"), type: "status", mobile: "status", tones: ownerStatusTones, value: (row) => row.state },
+    { id: "state", sortable: true, header: t("platformTenants:columns.status"), type: "status", tones: ownerStatusTones, value: (row) => row.state },
   ];
 }
-/// 263: en el teléfono cada Dueño es una tarjeta con el estado, el último ingreso y el correo, cada dato con el nombre de su
-/// columna.
-export function organizationOwnerPhoneRow(row: OwnerRow, t: TFunction): ReactNode {
-  return <ListCard key={row.id} title={row.name || <EmptyValue />} fields={[
-    { label: t("platformTenants:columns.status"), value: <StatusBadge tones={ownerStatusTones} value={row.state} /> },
-    { label: t("platformTenants:detail.lastSignIn"), value: row.lastSignInAtUtc ? <DateText value={row.lastSignInAtUtc} kind="dateTime" /> : t("platformTenants:detail.never") },
-    { label: t("platformTenants:detail.email"), value: row.email ? <EmailText value={row.email} /> : <EmptyValue />, wide: true },
-  ]} />;
+
+export function historyIdentity(row: PlatformTenantHistoryResponse, open: Open<PlatformTenantHistoryResponse>) {
+  return <CompactIdentity id={row.id} leading={<Avatar initials="" className={iconClass} icon={<Clock3 className="size-4" />} />}
+    title={row.action} onOpen={(trigger) => open(row, trigger)} />;
 }
-export function createOrganizationHistoryColumns(t: TFunction): Column<PlatformTenantHistoryResponse>[] {
+
+export function createOrganizationHistoryColumns(t: TFunction, open: Open<PlatformTenantHistoryResponse>): Column<PlatformTenantHistoryResponse>[] {
   return [
+    { id: "action", header: t("platformTenants:detail.historyColumns.what"), type: "custom", mobile: "primary", cell: (row) => historyIdentity(row, open) },
     { id: "occurredAtUtc", header: t("platformTenants:detail.historyColumns.when"), type: "dateTime", value: (row) => row.occurredAtUtc },
-    { id: "action", header: t("platformTenants:detail.historyColumns.what"), type: "text", mobile: "primary", value: (row) => row.action },
-    { id: "actor", header: t("platformTenants:detail.historyColumns.who"), type: "text", value: (row) => row.actor },
-    { id: "reason", header: t("platformTenants:detail.historyColumns.reason"), type: "text", value: (row) => row.reason },
   ];
 }
 
-/** El dueño: su nombre o, si todavía no lo tiene, su correo, que se parte después de la @ como en el tablero. */
-function ownerOf(organization: PlatformTenantResponse): ReactNode {
-  return organization.ownerName || (organization.ownerEmail ? <EmailText value={organization.ownerEmail} /> : <EmptyValue />);
+function ownerOf(row: PlatformTenantResponse): ReactNode {
+  return row.ownerName || (row.ownerEmail ? <EmailText value={row.ownerEmail} /> : <EmptyValue />);
 }
 
-/// Tablero M-Filas-Base2 (M-Organizaciones, 263): en el teléfono cada organización es una tarjeta con su estado, el alta, el
-/// Dueño y el origen, cada dato con su nombre; las empresas y los miembros se leen en la ficha.
-export function organizationPhoneRow(organization: PlatformTenantResponse, t: TFunction, trailing: ReactNode): ReactNode {
-  return <ListCard key={organization.id} to={organizationPath(organization.id)} title={organization.name} fields={[
-    { label: t("platformTenants:columns.status"), value: <StatusBadge tones={tenantStatusTones} value={organization.status} /> },
-    { label: t("platformTenants:columns.created"), value: <DateText value={organization.createdAtUtc} kind="date" /> },
-    { label: t("platformTenants:columns.owner"), value: ownerOf(organization) },
-    { label: t("platformTenants:columns.source"), value: <EnumText enum="TenantRegistrationSource" value={organization.source} /> },
-  ]} trailing={trailing} />;
+export function organizationIdentity(row: PlatformTenantResponse, open: Open<PlatformTenantResponse>, name: string) {
+  return <CompactIdentity id={row.id} leading={<Avatar initials="" className={iconClass} icon={<Landmark className="size-4" />} />}
+    title={name} status={row.status === "Active" ? <><StatusMark tones={tenantStatusTones} value={row.status} />
+      <span className="sr-only"><EnumText enum="TenantStatus" value={row.status} /></span></> : null}
+    onOpen={(trigger) => open(row, trigger)} />;
 }
-export function createOrganizationColumns(t: TFunction): Column<PlatformTenantResponse>[] {
+
+export const organizationException = (row: PlatformTenantResponse) =>
+  row.status !== "Active" ? <StatusBadge tones={tenantStatusTones} value={row.status} /> : null;
+
+export function createOrganizationColumns(t: TFunction, identity: (row: PlatformTenantResponse) => ReactNode): Column<PlatformTenantResponse>[] {
   return [
-    // Tablero Organizaciones (base de la 12): un dato por celda; el alta en su columna y el Dueño por su nombre o su correo.
-    { id: "name", header: t("platformTenants:columns.organization"), type: "custom", mobile: "primary", sortable: true, className: "w-[26%]",
-      cell: (organization) => <Link className="font-medium text-[var(--t1)] hover:underline" to={organizationPath(organization.id)}>{organization.name}</Link> },
-    { id: "createdAtUtc", sortable: true, header: t("platformTenants:columns.created"), type: "date", className: "w-30", value: (organization) => organization.createdAtUtc },
+    { id: "name", header: t("platformTenants:columns.organization"), type: "custom", mobile: "primary", sortable: true, cell: identity },
     { id: "ownerName", sortable: true, header: t("platformTenants:columns.owner"), type: "custom", cell: ownerOf },
-    { id: "companyCount", sortable: true, header: t("platformTenants:columns.companies"), type: "integer", value: (organization) => organization.companyCount },
-    { id: "memberCount", sortable: true, header: t("platformTenants:columns.members"), type: "integer", value: (organization) => organization.memberCount },
-    { id: "status", sortable: true, header: t("platformTenants:columns.status"), type: "status", mobile: "status", tones: tenantStatusTones, value: (organization) => organization.status },
+    { id: "status", sortable: true, header: t("platformTenants:columns.status"), type: "custom", sortAs: "status", cell: organizationException },
+  ];
+}
+
+export function organizationSort(t: TFunction): SortableColumn[] {
+  return [
+    { id: "name", header: t("platformTenants:columns.organization"), type: "text", sortable: true },
+    { id: "createdAtUtc", header: t("platformTenants:columns.created"), type: "date", sortable: true },
+    { id: "ownerName", header: t("platformTenants:columns.owner"), type: "text", sortable: true },
+    { id: "companyCount", header: t("platformTenants:columns.companies"), type: "integer", sortable: true },
+    { id: "memberCount", header: t("platformTenants:columns.members"), type: "integer", sortable: true },
+    { id: "status", header: t("platformTenants:columns.status"), type: "status", sortable: true },
+  ];
+}
+
+export function organizationDetails(row: PlatformTenantDetailResponse, t: TFunction) {
+  return [
+    { key: "name", label: t("platformTenants:columns.organization"), value: row.name },
+    { key: "status", label: t("platformTenants:columns.status"), value: <StatusBadge tones={tenantStatusTones} value={row.status} /> },
+    { key: "owner", label: t("platformTenants:columns.owner"), value: ownerOf(row) },
+    { key: "created", label: t("platformTenants:columns.created"), value: <DateText value={row.createdAtUtc} kind="date" /> },
+    { key: "companies", label: t("platformTenants:columns.companies"), value: <NumberText value={row.companyCount} /> },
+    { key: "members", label: t("platformTenants:columns.members"), value: <NumberText value={row.memberCount} /> },
+    { key: "source", label: t("platformTenants:columns.source"), value: <EnumText enum="TenantRegistrationSource" value={row.source} /> },
+    ...(row.slug ? [{ key: "slug", label: t("platformTenants:quick.slug"), value: row.slug }] : []),
   ];
 }

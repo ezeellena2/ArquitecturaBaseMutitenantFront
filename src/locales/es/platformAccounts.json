@@ -3,8 +3,19 @@
   "platform": "Plataforma",
   "summary_one": "{{total}} cuentas · {{suspended}} suspendida",
   "summary_other": "{{total}} cuentas · {{suspended}} suspendidas",
+  "self": "Vos",
+  "person": "Persona",
+  "openAccount": "Abrir ficha",
+  "viewDelivery": "Ver entrega",
+  "quick": "Detalle de la cuenta",
+  "quickOperator": "Detalle del operador",
+  "operatorChanged": "El acceso del operador cambió. Volvé a consultarlo.",
+  "ownOperator": "Estás viendo tu cuenta de operador. No podés modificar tus propios permisos.",
+  "restricted": "No podés conceder ni quitar permisos que no tenés. Las opciones restringidas no se pueden seleccionar.",
   "rowActions": "Acciones de {{name}}",
   "columns": {
+    "summary": "Perfil o estado",
+    "activity": "Último ingreso o estado",
     "account": "Cuenta",
     "profiles": "Perfiles",
     "lastSignIn": "Último ingreso",
@@ -24,6 +35,7 @@
     "organizations_other": "{{count}} organizaciones"
   },
   "filters": {
+    "active": "Activa",
     "label": "Filtrar cuentas",
     "search": "Buscar por nombre, correo o teléfono",
     "kind": "Tipo: todas",

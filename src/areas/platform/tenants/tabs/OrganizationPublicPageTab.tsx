@@ -53,12 +53,10 @@ export function OrganizationPublicPageTab({ organization, query, write, onWrite,
   ];
   return <>
     <Surface phoneFlush><DataTable columns={columns} rows={rows} rowKey={(page) => page.slug ?? organization.id} isLoading={query.isPending} isFetching={query.isFetching}
-      // 263: en el teléfono la página es una tarjeta con el estado, la fecha de publicación y el motivo, cada dato con el nombre
-      // de su columna.
       mobileRow={(page) => <ListCard key={page.slug ?? organization.id} title={address(page) || <EmptyValue />} fields={[
         { label: t("platformTenants:columns.status"), value: <StatusBadge tones={tones} value={state(page)} /> },
-        { label: t("platformTenants:publicPage.publishedOn"), value: <DateText value={state(page) === "Published" ? page.publishedAtUtc : null} /> },
-        { label: t("platformTenants:detail.historyColumns.reason"), value: reason(page) || <EmptyValue />, wide: true },
+        ...(state(page) === "Published" ? [{ label: t("platformTenants:publicPage.publishedOn"), value: <DateText value={page.publishedAtUtc} /> }] : []),
+        ...(state(page) === "Blocked" ? [{ label: t("platformTenants:detail.historyColumns.reason"), value: reason(page) || <EmptyValue />, wide: true }] : []),
       ]} trailing={rowActions(page)} />}
       error={query.error ? apiErrorMessage(query.error, t) : undefined} onRetry={() => { void query.refetch(); }} /></Surface>
     {confirmation ? <PublicPageReasonDialog organization={organization} confirmation={confirmation} onClose={(conflicted) => {

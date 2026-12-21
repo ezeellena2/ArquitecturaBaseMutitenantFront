@@ -3,8 +3,19 @@
   "platform": "Platform",
   "summary_one": "{{total}} accounts · {{suspended}} suspended",
   "summary_other": "{{total}} accounts · {{suspended}} suspended",
+  "self": "You",
+  "person": "Person",
+  "openAccount": "Open account",
+  "viewDelivery": "View delivery",
+  "quick": "Account details",
+  "quickOperator": "Operator details",
+  "operatorChanged": "The operator’s access changed. Check it again.",
+  "ownOperator": "You’re viewing your own operator account. You can’t change your own permissions.",
+  "restricted": "You can’t grant or remove permissions you don’t hold. Restricted options are disabled.",
   "rowActions": "Actions for {{name}}",
   "columns": {
+    "summary": "Profile or status",
+    "activity": "Last sign-in or status",
     "account": "Account",
     "profiles": "Profiles",
     "lastSignIn": "Last sign-in",
@@ -24,6 +35,7 @@
     "organizations_other": "{{count}} organizations"
   },
   "filters": {
+    "active": "Active",
     "label": "Filter accounts",
     "search": "Search by name, email or phone",
     "kind": "Type: all",

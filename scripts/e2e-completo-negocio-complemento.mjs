@@ -1,3 +1,4 @@
+import { openCompanyMembers } from "./test-e2e-real-listas.mjs";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
@@ -220,7 +221,7 @@ async function checkCompanyFilters(h, page, { owner, prefix, b, inactive }) {
   await chooseFilter(h, page, { label: "Filtrar empresas", index: 0, key: "status", value: "Inactive", option: "Dadas de baja" });
   list = await (await filtered).json(); assert.equal(list.totalCount, 1); assert.equal(list.items[0].id, inactive.id);
   assert.equal(new URL(page.url()).searchParams.get("search"), prefix); assert.equal(new URL(page.url()).searchParams.get("status"), "Inactive");
-  await page.getByRole("link", { name: new RegExp(`^${escapeRegex(inactive.name)}`) }).first().click(); await heading(page, inactive.name);
+  await openCompanyMembers(page, inactive.name, inactive.id); await heading(page, inactive.name);
   assert.equal((await read(h, page, `/api/companies/${inactive.id}`)).status, "Inactive");
   return "La organización nueva mostró3 empresas, dos coinciden con la búsqueda y una inactiva; filtro y ficha conservaron el recurso y estado correctos.";
 }

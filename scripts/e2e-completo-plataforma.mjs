@@ -1,3 +1,4 @@
+import { inspectOwner, openOrganization, visitAccount } from "./test-e2e-real-listas.mjs";
 import { operatorAreaCount } from "./test-e2e-real-e9.mjs";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -181,17 +182,15 @@ export async function openAction(page, label, options) {
   else await chooseBarAction(page, actions, name, options);
 }
 
-async function searchPlatformList(h, page, value, name) {
-  if (h.width === 390) await page.getByRole("button", { name, exact: true }).click();
-  await page.getByRole("searchbox", { name, exact: true }).fill(value);
-}
+export const searchPlatformOrganizations = (_h, page, value) => page.getByRole("searchbox", { name: "Buscar por nombre o correo", exact: true }).fill(value);
+export const searchPlatformAccounts = (_h, page, value) => page.getByRole("searchbox", { name: "Buscar por nombre, correo o teléfono", exact: true }).fill(value);
 
-export const searchPlatformOrganizations = (h, page, value) => searchPlatformList(h, page, value, "Buscar por nombre o correo");
-export const searchPlatformAccounts = (h, page, value) => searchPlatformList(h, page, value, "Buscar por nombre, correo o teléfono");
-
-/** ListRow incluye fecha y estado en el nombre accesible; el recurso y su texto siguen siendo los mismos. */
 export async function openPlatformListItem(page, route, label) {
-  await page.getByRole("link").filter({ hasText: label }).and(page.locator(`a[href="${route}"]`)).click();
+  const match = /^\/plataforma\/(organizaciones|cuentas)\/([^/]+)$/u.exec(route);
+  assert.ok(match, "Se esperaba una ficha de Plataforma.");
+  if (match[1] === "organizaciones") await openOrganization(page, label, match[2]);
+  else await visitAccount(page, match[2], label);
+  assert.equal(new URL(page.url()).pathname, route);
 }
 
 export async function assertPlatformSettingsConflict(page, expectedDraft) {
@@ -359,7 +358,7 @@ function createPlatformLifecycleActions(h, state) {
       await panel.waitFor();
       await panel.getByRole("status").waitFor({ state: "hidden" });
       if (title === "Dominio verificado") await panel.getByText("Sin dominio de correo", { exact: true }).waitFor();
-      else if (title === "Dueños") await panel.getByText(state.business.email, { exact: false }).first().waitFor();
+      else if (title === "Dueños") await inspectOwner(page, state.business.email, state.business.me.id);
       else if (title === "Página pública") await panel.getByText("Borrador", { exact: true }).first().waitFor();
       else assert.ok((await panel.innerText()).trim().length > 0, "La pestaña debe mostrar datos o un vacío explícito.");
       assert.equal(await panel.getByRole("alert").count(), 0, "La pestaña no debe mostrar un fallo de carga.");

@@ -1,4 +1,13 @@
 {
+  "organization": "Organization",
+  "quickCompany": "Company details",
+  "quickMember": "Member details",
+  "viewMembers": "View members",
+  "viewRoles": "View company roles",
+  "viewDelivery": "View delivery",
+  "backCompany": "Back to company",
+  "roleUsers_one": "{{n}} user",
+  "roleUsers_other": "{{n}} users",
   "title": "Companies",
   "summaryFallback_one": "{{n}} company",
   "summaryFallback_other": "{{n}} companies",

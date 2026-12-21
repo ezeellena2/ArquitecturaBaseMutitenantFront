@@ -1,7 +1,10 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { asPhone } from "@/test/utils/phone";
+import { currentUserQueryKey } from "@/auth/useCurrentUser";
+import { currentUsers } from "@/test/mocks/currentUsers";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
-import { beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { configureI18n, changeCulture } from "@/shared/i18n";
 import { referenceDataFixture } from "@/test/mocks/handlers";
@@ -24,6 +27,31 @@ beforeEach(async () => {
 });
 
 describe("CompaniesPage", () => {
+  it.each([true, false])("V7C revisión distingue homónimas por CUIT en la fila, el menú y la baja (celular %s)", async (phone) => {
+    if (phone) {
+      onTestFinished(asPhone());
+      const phoneMedia = window.matchMedia;
+      vi.stubGlobal("matchMedia", (query: string) => query === "(max-width: 1279px)"
+        ? { ...phoneMedia(query), matches: true } : phoneMedia(query));
+    }
+    const user = userEvent.setup();
+    const other = { ...company, id: "company-2", taxId: { ...company.taxId, number: "20123456786" } };
+    server.use(
+      http.get("/api/companies/paged", () => HttpResponse.json({ items: [company, other], page: 1, pageSize: 10, totalCount: 2, totalPages: 1 })),
+      http.get("/api/companies/filter-counts", () => HttpResponse.json({ all: 2, active: 2, inactive: 0 })),
+    );
+    renderRouteWithProviders("/org/empresas", { as: "business-e6-admin" });
+    const name = "Delta S.A. · 20-12345678-6";
+    const trigger = await screen.findByRole("button", { name: `Acciones para ${name}` });
+    expect(trigger.closest(phone ? "li" : "tr")).toHaveTextContent("20-12345678-6");
+    expect(screen.getByRole("button", { name: "Acciones para Delta S.A. · 30-71234567-1" })).toBeVisible();
+    if (phone) await user.click(trigger);
+    else { trigger.focus(); await user.keyboard("{Enter}"); }
+    expect(await screen.findByText(name)).toBeVisible();
+    await user.click(screen.getByRole("menuitem", { name: "Dar de baja" }));
+    expect(await screen.findByRole("dialog", { name: `¿Dar de baja ${name}?` })).toBeVisible();
+  });
+
   it("presenta una empresa, sus conteos y el filtro de estado del servidor", async () => {
     const user = userEvent.setup();
     const requests: URL[] = [];
@@ -38,21 +66,15 @@ describe("CompaniesPage", () => {
     const { router, container } = renderRouteWithProviders("/org/empresas", { as: "business-e6-admin" });
 
     expect(await screen.findByRole("heading", { level: 1, name: "Empresas" })).toBeVisible();
-    expect(await screen.findByRole("link", { name: "Delta S.A." })).toHaveAttribute("href", "/org/empresas/company-1");
-    // Tablero Empresas: el nombre en el color del texto y «Miembros» angosta, con el número a la derecha.
-    expect(screen.getByRole("link", { name: "Delta S.A." })).toHaveClass("font-medium", "text-[var(--t1)]");
-    // Tablero Empresas (base de la 12): un dato por celda; el CUIT va en su columna, entero y sin partirse en sus guiones.
-    expect(screen.getByRole("columnheader", { name: "Empresa" })).toHaveClass("w-[28%]");
-    expect(screen.getByRole("columnheader", { name: "Miembros" })).toHaveClass("w-28", "text-right");
-    expect(screen.getByRole("columnheader", { name: "Estado" })).toHaveClass("w-40.5");
-    expect(screen.getAllByRole("columnheader").map((header) => header.textContent))
-      .toEqual(["Empresa↑", "CUIT", "Zona horaria", "Miembros", "Estado", "Acciones"]);
+    const identity = await screen.findByRole("button", { name: "Delta S.A." });
+    expect(identity).toHaveAttribute("data-detail-id", "company-1");
+    expect(identity).toHaveAccessibleDescription("Activa");
+    expect(screen.getAllByRole("columnheader").map((header) => header.textContent)).toEqual(["Empresa↑", "CUIT", "Acciones"]);
     expect(screen.getByText("30-71234567-1")).toHaveClass("whitespace-nowrap");
     expect(screen.getAllByRole("row")[1]).toHaveClass("h-10");
     // Tablero Empresas: «1 empresa · 1 activa» y el filtro «Estado: todas».
     expect(screen.getByText("1 empresa · 1 activa")).toBeVisible();
-    // Tableros de listas (.pagina, compacto): 14 entre la caja de los filtros y la tabla.
-    expect(screen.getByRole("search").parentElement).toHaveClass("md:gap-3.5");
+    expect(screen.getByRole("search").parentElement).toHaveClass("overflow-hidden");
     expect(await axe(container)).toHaveNoViolations();
 
     await user.click(screen.getByRole("button", { name: "Estado: todas" }));
@@ -75,7 +97,7 @@ describe("CompaniesPage", () => {
     );
 
     const { container } = renderRouteWithProviders("/org/empresas?pageSize=50", { as: "business-e6-admin" });
-    expect(await screen.findByRole("link", { name: "Empresa 50" })).toHaveAttribute("href", "/org/empresas/company-50");
+    expect(await screen.findByRole("button", { name: "Empresa 50" })).toHaveAttribute("data-detail-id", "company-50");
     expect(screen.getAllByRole("row")).toHaveLength(51);
     expect(screen.getByText(/50 empresas/)).toBeVisible();
     expect(document.querySelector('[data-slot="cell-detail"]')).toBeNull();
@@ -314,7 +336,7 @@ describe("CompaniesPage", () => {
     rowActions.focus();
     await user.keyboard("{Enter}");
     // Tablero Empresas: «Ver ficha», «Editar» y, después de la franja, «Dar de baja» en rojo.
-    expect((await screen.findAllByRole("menuitem")).map((item) => item.textContent)).toEqual(["Ver ficha", "Editar", "Dar de baja"]);
+    expect((await screen.findAllByRole("menuitem")).map((item) => item.textContent)).toEqual(["Ver detalle", "Ver miembros", "Ver roles de la empresa", "Editar", "Dar de baja"]);
     await user.click(await screen.findByRole("menuitem", { name: "Dar de baja" }));
     const confirm = await screen.findByRole("dialog", { name: "¿Dar de baja Delta S.A.?" });
     expect(confirm).toHaveTextContent("Nadie entra a esta empresa mientras esté de baja. Sus datos y sus miembros se conservan.");
@@ -356,4 +378,41 @@ describe("CompaniesPage", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     await waitFor(() => expect(rowActions).toHaveFocus());
   });
+});
+
+it("al consultar la empresa se lee su ficha vigente sin entrar a gestión", async () => {
+  const user = userEvent.setup();
+  let reads = 0;
+  server.use(
+    http.get("/api/companies/paged", () => HttpResponse.json({ items: [company], page: 1, pageSize: 10, totalCount: 1, totalPages: 1 })),
+    http.get("/api/companies/filter-counts", () => HttpResponse.json({ all: 1, active: 1, inactive: 0 })),
+    http.get("/api/companies/company-1", () => { reads++; return HttpResponse.json({ ...company, memberCount: 7 }); }),
+  );
+  const { router } = renderRouteWithProviders("/org/empresas", { as: "business-e6-admin" });
+  const name = await screen.findByRole("button", { name: company.name });
+  expect(reads).toBe(0);
+  await user.click(name);
+  const dialog = await screen.findByRole("dialog", { name: "Detalle de la empresa" });
+  expect(await within(dialog).findByText("7")).toBeVisible();
+  expect(dialog).toHaveTextContent("30-71234567-1");
+  expect(dialog).toHaveTextContent("Buenos Aires");
+  expect(reads).toBe(1);
+  expect(router.state.location.pathname).toBe("/org/empresas");
+  await user.keyboard("{Escape}");
+  await waitFor(() => expect(name).toHaveFocus());
+});
+
+it("V7C vigencia al perder gestión de companies con la baja abierta", async () => {
+  const user = userEvent.setup();
+  server.use(http.get("/api/companies/filter-counts", () => HttpResponse.json({ all: 1, active: 1, inactive: 0 })),
+    http.get("/api/companies/paged", () => HttpResponse.json({ items: [company], page: 1, pageSize: 10, totalCount: 1, totalPages: 1 })));
+  const { queryClient } = renderRouteWithProviders("/org/empresas", { as: "business-e6-admin" });
+  (await screen.findByRole("button", { name: "Acciones para Delta S.A." })).focus();
+  await user.keyboard("{Enter}");
+  await user.click(await screen.findByRole("menuitem", { name: "Dar de baja" }));
+  await screen.findByRole("dialog", { name: /¿Dar de baja/ });
+  act(() => { queryClient.setQueryData(currentUserQueryKey, { ...currentUsers["business-e6-admin"],
+    effectivePermissions: { organization: ["companies.read"], companies: {}, platform: [] } }); });
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  expect(screen.getByRole("button", { name: "Delta S.A." })).toBeVisible();
 });

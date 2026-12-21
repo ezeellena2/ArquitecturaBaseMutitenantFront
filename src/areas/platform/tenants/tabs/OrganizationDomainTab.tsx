@@ -45,7 +45,7 @@ export function OrganizationDomainTab({ organization, query, paginationProps, so
   ];
   return <>
     <Surface phoneFlush><DataTable columns={columns} rows={rows} rowKey={(row) => row.id} isLoading={query.isPending} isFetching={query.isFetching} sort={sort} onSortChange={onSortChange}
-      mobileRow={(row) => <ListRow key={row.id} title={row.domain} meta={<StatusBadge tones={tenantDomainStatusTones} value={row.status} />} lines={[row.status === "Pending" ? row.txtRecordValue || <EmptyValue key="txt" /> : <EmptyValue key="txt" />]} trailing={rowActions(row)} />}
+      mobileRow={(row) => <ListRow key={row.id} title={row.domain} meta={<StatusBadge tones={tenantDomainStatusTones} value={row.status} />} lines={row.status === "Pending" ? [<span key="txt" className="wrap-anywhere">{t("platformTenants:domains.txt")} <code>{row.txtRecordValue || <EmptyValue />}</code></span>] : []} trailing={rowActions(row)} />}
       error={query.error ? apiErrorMessage(query.error, t) : undefined} onRetry={() => { void query.refetch(); }} emptyTitle={t("platformTenants:domains.empty")} />{paginationProps ? <Pagination {...paginationProps} /> : null}</Surface>
     {confirmation ? <DomainReasonDialog organization={organization} confirmation={confirmation} onClose={(stale) => {
       if (stale) onConflict(confirmation.domain.domain); setConfirmation((current) => current === confirmation ? null : current);

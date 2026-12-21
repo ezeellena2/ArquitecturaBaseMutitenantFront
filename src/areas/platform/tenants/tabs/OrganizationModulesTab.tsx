@@ -21,8 +21,13 @@ import { RowActions } from "@/shared/ui/RowActions";
 import { StatusDot } from "@/shared/ui/StatusDot";
 import { Surface } from "@/shared/ui/Surface";
 import { sortRows } from "@/shared/ui/tableSort";
-import { ListCard } from "@/shared/ui/app/ListRow";
-import { tenantFeaturesQueryKey, tenantQueryKey, tenantsQueryRoot, updateTenantFeature } from "../api/tenants";
+import { Folders, Info } from "lucide-react";
+import { Avatar } from "@/shared/ui/Avatar";
+import { useQuickDetail } from "@/shared/hooks/useQuickDetail";
+import { QuickDetail } from "@/shared/ui/QuickDetail";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
+import { CompactPhoneRow, CompactIdentity } from "@/shared/ui/app/ListRow";
+import { fetchTenantFeatures, tenantFeaturesQueryKey, tenantQueryKey, tenantsQueryRoot, updateTenantFeature } from "../api/tenants";
 import { tenantReasonCodeFields } from "../errors";
 
 export type OwnFeatureWrite = Pick<PlatformFeatureResponse, "version" | "enabled" | "source" | "expiresOn">;
@@ -74,8 +79,16 @@ export function OrganizationModulesTab({ organization, query, writes, onWrite, o
     return nameKey ? t(nameKey, { defaultValue: key }) : t(`platformTenants:modules.${key}`, { defaultValue: key });
   };
   const status = (row: PlatformFeatureResponse) => <StatusDot tone={state(row) === "Trial" ? "pending" : state(row) === "On" ? "success" : "neutral"} label={state(row) === "Trial" ? t("platformTenants:modules.trialUntil", { date: row.expiresOn ? format.formatDate(row.expiresOn) : format.formatEmpty() }) : <EnumText enum="PlatformModuleState" value={state(row)} />} />;
+  const canRead = canPlatform("platform.tenants.read");
+  const { selection, open, close } = useQuickDetail(JSON.stringify([organization.id, canRead, editable]), query.isFetching);
+  const show = (feature: PlatformFeatureResponse, trigger: HTMLElement | null) => open(feature.key, trigger, visibleRows.indexOf(feature));
+  const identity = (feature: PlatformFeatureResponse) => <CompactIdentity id={feature.key} title={moduleName(feature.key)}
+    leading={<Avatar initials="" icon={<Folders className="size-4" />} className="rounded-full bg-[var(--marca-t)] text-[var(--marca-tx)]" />}
+    onOpen={(trigger) => show(feature, trigger)} />;
   function openGeneric(value: Confirmation) { setDialogOwner(null); setConfirmation(value); }
   const rowActions = (feature: PlatformFeatureResponse) => <RowActions label={t("platformTenants:rowActions", { name: moduleName(feature.key) })} title={moduleName(feature.key)} actions={[
+    { label: t("common:actions.viewDetail"), accessibleName: t("common:actions.viewDetail"), icon: Info,
+      hidden: !editable && !contributions.get(feature.key)?.actions?.some((item) => !item.hidden), onSelect: (trigger) => show(feature, trigger) },
     { label: t("platformTenants:modules.actions.enable"), accessibleName: t("platformTenants:modules.actions.enable"), icon: PowerIcon, hidden: !editable || state(feature) === "On", onSelect: (trigger) => openGeneric({ feature, action: "enable", trigger }) },
     { label: t("platformTenants:modules.actions.extend"), accessibleName: t("platformTenants:modules.actions.extend"), icon: CalendarIcon, hidden: !editable || state(feature) !== "Trial", onSelect: (trigger) => openGeneric({ feature, action: "extend", trigger }) },
     ...(contributions.get(feature.key)?.actions ?? []),
@@ -83,24 +96,37 @@ export function OrganizationModulesTab({ organization, query, writes, onWrite, o
   ]} />;
   const columns: Column<PlatformFeatureResponse>[] = [
     // Tablero Organizacion (Módulos, base de la 12): lo que aporta cada módulo va en su columna, «Detalle».
-    { id: "key", sortable: true, header: t("platformTenants:modules.module"), type: "text", mobile: "primary", value: (row) => moduleName(row.key) },
+    { id: "key", sortable: true, header: t("platformTenants:modules.module"), type: "custom", mobile: "primary", sortValue: (row) => moduleName(row.key), cell: identity },
     { id: "detail", header: t("platformTenants:modules.detail"), type: "custom", cell: (row) => contributions.get(row.key)?.description ?? <EmptyValue /> },
     { id: "state", sortable: true, sortAs: "status", sortValue: (row) => moduleStates.indexOf(state(row)), header: t("platformTenants:columns.status"), type: "custom", mobile: "status", cell: status },
     { id: "source", sortable: true, header: t("platformTenants:modules.source"), type: "enum", enum: "TenantFeatureSource", value: (row) => row.source },
     { id: "actions", header: t("platformTenants:columns.actions"), type: "actions", cell: rowActions },
   ];
+  const visibleRows = sortRows(rows, columns, sort);
   return <>
-    <Surface phoneFlush><DataTable columns={columns} rows={sortRows(rows, columns, sort)} rowKey={(row) => row.key} isLoading={query.isPending} isFetching={query.isFetching}
+    <Surface phoneFlush><DataTable columns={columns} rows={visibleRows} rowKey={(row) => row.key} isLoading={query.isPending} isFetching={query.isFetching}
       sort={sort} onSortChange={setSort}
-      // 263: en el teléfono cada módulo es una tarjeta con el estado, el origen y, si el módulo lo aporta, su detalle, cada dato
-      // con el nombre de su columna.
-      mobileRow={(row) => <ListCard key={row.key} title={moduleName(row.key)} fields={[
-        { label: t("platformTenants:columns.status"), value: status(row) },
-        { label: t("platformTenants:modules.source"), value: <EnumText enum="TenantFeatureSource" value={row.source} /> },
-        ...(contributions.get(row.key)?.description ? [{ label: t("platformTenants:modules.detail"), value: contributions.get(row.key)?.description, wide: true }] : []),
-      ]} trailing={rowActions(row)} />}
+      mobileRow={(row) => <CompactPhoneRow identity={identity(row)}
+        summary={<>{status(row)}{contributions.get(row.key)?.description}</>} trailing={rowActions(row)} />}
       error={query.error ? apiErrorMessage(query.error, t) : undefined} onRetry={() => { void query.refetch(); }} /></Surface>
     {moduleUi}
+    {selection && canRead && !dialogOwner && !confirmation && rows.some((row) => row.key === selection.id)
+      ? <QuickDetail selection={selection} onClose={close} title={t("platformTenants:quick.module")}
+        queryKey={tenantFeaturesQueryKey(organization.id)}
+        load={async (signal) => (await fetchTenantFeatures(organization.id, signal)).find((row) => row.key === selection.id)}
+        matches={(row) => row.key === selection.id} onMissing={() => query.refetch()}>
+        {(feature) => <>
+          <DetailGrid layout="summary" items={[
+            { key: "name", label: t("platformTenants:modules.module"), value: moduleName(feature.key) },
+            { key: "organization", label: t("platformTenants:columns.organization"), value: organization.name },
+            { key: "state", label: t("platformTenants:columns.status"), value: status(feature) },
+            { key: "source", label: t("platformTenants:modules.source"), value: <EnumText enum="TenantFeatureSource" value={feature.source} /> },
+            { key: "validity", label: t("platformTenants:quick.validity"), value: !feature.enabled ? t("platformTenants:quick.disabled")
+              : feature.expiresOn ? format.formatDate(feature.expiresOn) : t("platformTenants:quick.unlimited") },
+          ]} />
+          <p className="text-sm text-[var(--t2)]">{t("platformTenants:quick.scope")}</p>
+        </>}
+      </QuickDetail> : null}
     {confirmation ? <ModuleReasonDialog organization={organization} moduleLabel={moduleName(confirmation.feature.key)} confirmation={confirmation} onClose={(conflicted) => {
       if (conflicted) onConflict(confirmation.feature.key); setConfirmation((current) => current === confirmation ? null : current);
     }} onSuccess={(write) => {

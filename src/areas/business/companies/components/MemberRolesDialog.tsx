@@ -34,11 +34,12 @@ const serverFields: Record<string, keyof MemberRolesForm> = { roleIds: "roleIds"
  * Se monta solo mientras está abierto y, al cerrar, le devuelve el foco al ⋮ de la fila (`returnFocusTo`), porque la
  * opción se fue con el menú.
  */
-export function MemberRolesDialog({ companyId, companyName, member, onClose, returnFocusTo }: {
+export function MemberRolesDialog({ companyId, companyName, member, name, onClose, returnFocusTo }: {
   companyId: string;
   /** El nombre de la empresa: el motivo de un rol que quien edita no puede dar ahí (269). */
   companyName: string;
   member: CompanyMemberResponse;
+  name: string;
   onClose: () => void;
   returnFocusTo?: HTMLElement | null;
 }) {
@@ -62,7 +63,7 @@ export function MemberRolesDialog({ companyId, companyName, member, onClose, ret
   const submit = form.handleSubmit((values) => {
     save.mutate({ roleIds: values.roleIds, version: member.version }, {
       onSuccess: async () => {
-        toastSuccess(t("companies:messages.rolesUpdated", { name: member.displayName }));
+        toastSuccess(t("companies:messages.rolesUpdated", { name }));
         onClose();
         await queryClient.invalidateQueries({ queryKey: companiesQueryRoot });
       },
@@ -72,7 +73,7 @@ export function MemberRolesDialog({ companyId, companyName, member, onClose, ret
 
   return <Dialog open onOpenChange={(open) => { if (!open) close(); }}>
     <DialogContent size="sm" aria-describedby={undefined} onCloseAutoFocus={restoreFocus}>
-      <DialogHeader><DialogTitle>{t("companies:editMemberRoles.title", { name: member.displayName })}</DialogTitle></DialogHeader>
+      <DialogHeader><DialogTitle>{t("companies:editMemberRoles.title", { name })}</DialogTitle></DialogHeader>
       <form noValidate onSubmit={(event) => { void submit(event); }} className="flex min-h-0 flex-col">
         <DialogBody>
           <FormField label={t("companies:editMemberRoles.roles")} error={form.formState.errors.roleIds?.message}>

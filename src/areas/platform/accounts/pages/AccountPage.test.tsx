@@ -40,6 +40,22 @@ beforeEach(async () => {
 afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 describe("Ficha de Cuenta de Plataforma", () => {
+  it("V7C explica por qué la cuenta propia se muestra solo en consulta", async () => {
+    data = platformAccountDetailFixture({ kind: "Operador" });
+    const { queryClient } = open();
+    await screen.findByRole("heading", { level: 1 });
+    act(() => queryClient.setQueryData(currentUserQueryKey, { ...platformOperator, id: data.id }));
+    expect(await screen.findByText("Estás viendo tu cuenta de operador. No podés modificar tus propios permisos.")).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Cambiar permisos" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Acciones de / })).not.toBeInTheDocument();
+  });
+  it("V7C anticipa las restricciones del catálogo al editar permisos", async () => {
+    data = platformAccountDetailFixture({ kind: "Operador" });
+    server.use(http.get("/api/platform/permissions", () => HttpResponse.json(platformPermissionsFixture(["platform.assistant.configure"]))));
+    open();
+    await userEvent.click(await screen.findByRole("button", { name: "Cambiar permisos" }));
+    expect(await screen.findByText("No podés conceder ni quitar permisos que no tenés. Las opciones restringidas no se pueden seleccionar.")).toBeVisible();
+  });
   it.each([
     ["Persona", "Cerrar sesiones", "¿Cerrar las sesiones de Sin dato?"],
     ["Persona", "Borrar la cuenta", "¿Borrar la cuenta de Sin dato?"],
@@ -470,11 +486,12 @@ describe("Ficha de Cuenta de Plataforma", () => {
   });
   // Cuenta-Plat-Base2 (0066 §4): la caja «Invitación», primera en el cuerpo, con el correo, hasta cuándo vale y su entrega,
   // con el porqué en la (i); «Reenviar invitación» sigue en la banda y, si quedó «Sin confirmar», pide revisar antes.
-  it("Cuenta-Plat-Base2: la caja «Invitación» con su entrega, y reenviar una sin confirmar pide revisar antes", async () => {
+  it("V7C-fidelidad Cuenta-Plat-Base2: la caja «Invitación» con su entrega, y reenviar una sin confirmar pide revisar antes", async () => {
     data = { ...platformAccountDetailFixture({ kind: "Invitación de operador pendiente" }), invitationDelivery: "Uncertain" }; let resends = 0;
     server.use(http.post("/api/platform/operators/:id/invitation/resend", () => { resends++; return HttpResponse.json({ id: data.id, expiresAtUtc: "2026-10-08T12:00:00Z" }); }));
     const user = userEvent.setup(); const { container } = open();
     const box = await screen.findByRole("region", { name: "Invitación" });
+    expect(screen.getByRole("region", { name: "Permisos" })).toContainElement(screen.getByRole("table", { name: "Permisos" }));
     expect([...box.querySelectorAll("dt")].map((term) => term.textContent)).toEqual(["Correo", "Vence", "Entrega"]);
     expect([...box.querySelectorAll("dd")].slice(0, 2).map((value) => value.textContent)).toEqual(["julieta.molina@arquitecturabase.ejemplo.com", "04/10/2026, 17:35"]);
     expect(within(box).getByRole("button", { name: "Más información sobre Sin confirmar" }))
@@ -494,12 +511,13 @@ describe("Ficha de Cuenta de Plataforma", () => {
   });
   // M-Cuenta-Plat-Base2: en el teléfono, «Reenviar invitación» va en el título del grupo «Invitación», no en el ⋮; una que no
   // se pudo enviar se reenvía directo.
-  it("M-Cuenta-Plat-Base2: «Reenviar invitación» en el grupo «Invitación» y no en el ⋮", async () => {
+  it("V7C-fidelidad M-Cuenta-Plat-Base2: «Reenviar invitación» en el grupo «Invitación» y no en el ⋮", async () => {
     asPhone();
     data = { ...platformAccountDetailFixture({ kind: "Invitación de operador pendiente" }), invitationDelivery: "Failed" }; let resends = 0;
     server.use(http.post("/api/platform/operators/:id/invitation/resend", () => { resends++; return HttpResponse.json({ id: data.id, expiresAtUtc: "2026-10-08T12:00:00Z" }); }));
     const user = userEvent.setup(); open();
     const box = await screen.findByRole("region", { name: "Invitación" });
+    expect(screen.getByRole("heading", { level: 2, name: "Permisos" })).toBeVisible();
     expect(cardData(box)[2]?.[0]).toBe("Entrega");
     expect(cardData(box)[2]?.[1]).toMatch(/^No se pudo enviar/);
     expect(within(box).getByRole("button", { name: "Más información sobre No se pudo enviar" }))

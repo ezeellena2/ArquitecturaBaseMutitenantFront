@@ -1,3 +1,4 @@
+import { identityRow, listIdentity } from "./test-e2e-real-listas.mjs";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
@@ -361,8 +362,7 @@ export async function runBase12Journey({ page, platformPage, width, env, base, r
     assert.equal(reply.status(), 200, "Plataforma busca la cuenta.");
     const items = (await reply.json()).items;
     assert.equal(items.length, 1, "La búsqueda encuentra la cuenta del recorrido, y solo esa.");
-    const link = platformPage.locator(`a[href='/plataforma/cuentas/${items[0].id}']`);
-    return { account: items[0], row: platformPage.getByRole(isPhone(platformPage) ? "listitem" : "row").filter({ has: link }) };
+    return { account: items[0], row: identityRow(platformPage, listIdentity(platformPage, items[0].id)) };
   };
   const platformHome = async () => {
     await platformPage.waitForURL((current) => current.pathname === "/plataforma/organizaciones");

@@ -1,3 +1,4 @@
+import { identityRow, listIdentity } from "./test-e2e-real-listas.mjs";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
@@ -421,10 +422,24 @@ export async function runBusinessCompanyRoleRepairCases(h, { run = runBusinessAc
   }));
 }
 
-export async function requireBusinessRoleLink(page, role) {
-  // ListRow móvil incluye conteos, empresa y permisos dentro del enlace: su nombre accesible excede role.name.
-  const link = page.getByRole("link").and(page.locator(`[href="/org/roles/${role.id}"]`));
-  await link.waitFor(); await link.getByText(role.name, { exact: true }).waitFor(); return link;
+export async function requireBusinessRoleIdentity(page, role) {
+  const identity = listIdentity(page, role.id);
+  await identity.waitFor();
+  await identity.getByText(role.name, { exact: true }).waitFor();
+  return identity;
+}
+
+export async function openReadOnlyBusinessRole(page, role) {
+  const identity = await requireBusinessRoleIdentity(page, role);
+  await identityRow(page, identity).getByRole("button", { name: `Acciones para ${role.name}`, exact: true }).click();
+  const view = page.getByRole("menuitem", { name: "Ver permisos", exact: true });
+  await view.waitFor();
+  for (const name of ["Editar", "Dar de baja"]) assert.equal(await page.getByRole("menuitem", { name, exact: true }).count(), 0);
+  const response = await clickForResponse(page, view, `/api/roles/${role.id}`, "GET");
+  await page.waitForURL((url) => url.pathname === `/org/roles/${role.id}`);
+  const detail = await response.json();
+  assert.equal(detail.id, role.id);
+  assert.equal(detail.name, role.name);
 }
 
 /** Sólo los trece afectados originales; las altas propias son preparación y no acreditan otros registros. */
@@ -492,7 +507,7 @@ export async function runBusinessAccessRepairCases(h) {
     await run("26", [], async () => {
       await as(owner.email); companyRole = await createReadRole(h, page, `Lectura empresa reparación ${tag}`, "Ver miembros", { companyName: company.name, area: "Miembros" });
       const detail = await read(h, page, `/api/roles/${companyRole.id}`); assert.equal(detail.scope, "SpecificCompany"); assert.equal(detail.companyId, company.id); assert.deepEqual(detail.permissions, ["company.members.read"]);
-      await filterRolesByCompany(h, page, company); await requireBusinessRoleLink(page, companyRole); return "Rol específico propio creado y listado con filtro UI, companyId API200 y vale en URL.";
+      await filterRolesByCompany(h, page, company); await requireBusinessRoleIdentity(page, companyRole); return "Rol específico propio creado y listado con filtro UI, companyId API200 y vale en URL.";
     });
     await run("27", ["24", "26"], async () => {
       await as(owner.email); await page.goto(new URL(`/org/empresas/${company.id}`, h.base).href);
@@ -893,11 +908,7 @@ export async function runBusinessCases(h) {
     await page.goto(new URL("/org/roles", h.base).href);
     await page.getByRole("heading", { name: "Roles y permisos", exact: true }).waitFor();
     assert.equal(await page.getByRole("link", { name: "Crear rol", exact: true }).count(), 0);
-    await page.getByRole("button", { name: `Acciones para ${roleB.name}`, exact: true }).click();
-    await page.getByRole("menuitem", { name: "Ver permisos", exact: true }).waitFor();
-    for (const name of ["Editar", "Dar de baja"]) assert.equal(await page.getByRole("menuitem", { name, exact: true }).count(), 0);
-    await page.keyboard.press("Escape");
-    await page.goto(new URL(`/org/roles/${roleB.id}`, h.base).href);
+    await openReadOnlyBusinessRole(page, roleB);
     await page.getByRole("heading", { name: roleB.name, exact: true }).waitFor();
     assert.equal(await page.getByRole("textbox", { name: "Nombre", exact: true }).count(), 0);
     assert.equal(await page.getByRole("button", { name: "Guardar cambios", exact: true }).count(), 0);
@@ -1019,7 +1030,7 @@ export async function runBusinessCases(h) {
     assert.equal(detail.scope, "SpecificCompany"); assert.equal(detail.companyId, companyA.id);
     assert.deepEqual(detail.permissions, ["company.members.read"]);
     await filterRolesByCompany(h, page, companyA);
-    await requireBusinessRoleLink(page, companyRole);
+    await requireBusinessRoleIdentity(page, companyRole);
     return "Rol específico creado por UI y listado bajo el filtro de su empresa con companyId real.";
   });
   await run("27", ["09", "26"], async () => {

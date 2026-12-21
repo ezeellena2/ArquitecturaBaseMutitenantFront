@@ -1,3 +1,4 @@
+import { focusIdentity } from "@/shared/hooks/useListReturn";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { companyOptions } from "@/shared/api/resourceOptions";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
@@ -71,12 +72,6 @@ function UserRowActions({ member, label, title, actions, pending, ambiguous, pla
   </>;
 }
 
-function focusUser(memberId: string, index = 0) {
-  const rows = Array.from(document.querySelectorAll<HTMLButtonElement>("button[data-detail-id]"));
-  const next = rows.find((button) => button.dataset.detailId === memberId) ?? rows[Math.min(index, rows.length - 1)];
-  (next ?? document.querySelector<HTMLInputElement>('input[type="search"]'))?.focus();
-}
-
 export function UsersPage() {
   const { data } = useCurrentUser();
   const { can } = usePermissions();
@@ -119,7 +114,7 @@ function UserList() {
   useEffect(() => {
     if (!focusMember || !users.data || users.isPlaceholderData || restored.current === location.key) return;
     restored.current = location.key;
-    focusUser(focusMember);
+    focusIdentity(focusMember);
   }, [users.data, users.isPlaceholderData, focusMember, location.key]);
   const { state, companyId, withoutCompany } = query;
   const companyFilter = withoutCompany ? withoutCompanyValue : companyId;
@@ -317,7 +312,7 @@ function UserQuickDetail({ memberId, index, trigger, onClose }: {
       if (trigger?.isConnected) restore(event);
       else {
         event.preventDefault();
-        focusUser(memberId, index);
+        focusIdentity(memberId, index);
       }
     }}>
       <DialogHeader><DialogTitle>{t("users:quickDetail")}</DialogTitle></DialogHeader>

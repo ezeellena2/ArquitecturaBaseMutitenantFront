@@ -15,8 +15,8 @@ export const tenantFeaturesQueryKey = (id: string) => [...tenantsQueryRoot, "fea
 export const tenantDomainsQueryKey = (id: string) => [...tenantsQueryRoot, "domains", id] as const;
 export const tenantPublicPageQueryKey = (id: string) => [...tenantsQueryRoot, "public-site", id] as const;
 
-export function fetchTenantFeatures(id: string): Promise<PlatformFeatureResponse[]> {
-  return api.get(`/api/platform/tenants/${encodeURIComponent(id)}/features`);
+export function fetchTenantFeatures(id: string, signal?: AbortSignal): Promise<PlatformFeatureResponse[]> {
+  return api.get(`/api/platform/tenants/${encodeURIComponent(id)}/features`, { signal });
 }
 export function updateTenantFeature(id: string, key: string, request: UpdatePlatformFeatureRequest): Promise<VersionResponse> {
   return api.put(`/api/platform/tenants/${encodeURIComponent(id)}/features/${encodeURIComponent(key)}`, request);
@@ -43,13 +43,13 @@ export function changeTenantPublicPage(id: string, action: PublicPageAction, req
   return api.post(`/api/platform/tenants/${encodeURIComponent(id)}/public-site/${action}`, request, { headers: { "Idempotency-Key": key } });
 }
 
-export function fetchTenant(id: string): Promise<PlatformTenantDetailResponse> {
-  return api.get<PlatformTenantDetailResponse>(`/api/platform/tenants/${encodeURIComponent(id)}`);
+export function fetchTenant(id: string, signal?: AbortSignal): Promise<PlatformTenantDetailResponse> {
+  return api.get<PlatformTenantDetailResponse>(`/api/platform/tenants/${encodeURIComponent(id)}`, { signal });
 }
-export function fetchTenantHistory(id: string, after: string | null, limit = 25): Promise<PlatformTenantHistoryCursorResponse> {
+export function fetchTenantHistory(id: string, after: string | null, limit = 25, signal?: AbortSignal): Promise<PlatformTenantHistoryCursorResponse> {
   const params = new URLSearchParams({ limit: String(limit) });
   if (after !== null) params.set("after", after);
-  return api.get<PlatformTenantHistoryCursorResponse>(`/api/platform/tenants/${encodeURIComponent(id)}/history?${params}`);
+  return api.get<PlatformTenantHistoryCursorResponse>(`/api/platform/tenants/${encodeURIComponent(id)}/history?${params}`, { signal });
 }
 
 export function fetchTenants(query: TenantsQuery): Promise<PagedResultOfPlatformTenantResponse> {
