@@ -550,6 +550,8 @@ function LoadedFormEditor({
   const filesAvailable = me?.moduleCapabilities?.some((item) => item.key === "form-files" && item.available) ?? false;
   const hasActiveVersion = saved.activeVersion !== null && saved.activeVersion !== undefined;
   const deactivated = saved.deactivated != null;
+  const showOfficialPreview = hasActiveVersion && !deactivated && !saved.activeVersion?.appOnly
+    && !draft.appOnly && saved.whatsAppConnected !== false;
   // Reactivar es publicar (E17, 175): «Reactivar» apagado dice el mismo motivo que «Publicar en WhatsApp».
   const reactivateReason = formPublishDisabledReason(
     saved,
@@ -613,7 +615,7 @@ function LoadedFormEditor({
         onDiscardDraft={() => setDiscardOpen(true)}
         onSaveDraft={editor.save}
         onOpenPublish={() => setPublishOpen(true)}
-        showOfficialPreview={!draft.appOnly && saved.whatsAppConnected !== false}
+        showOfficialPreview={showOfficialPreview}
         onOpenOfficialPreview={() => {
           officialPreviewTriggerRef.current = null;
           setOfficialPreviewOpen(true);
@@ -665,7 +667,7 @@ function LoadedFormEditor({
           },
         ],
       }
-    : phone && hasActiveVersion && !saved.activeVersion?.appOnly && !draft.appOnly
+    : phone && showOfficialPreview
       ? {
           label: t("forms:form.moreActions", { name: saved.name }),
           items: [
@@ -835,7 +837,7 @@ function LoadedFormEditor({
         onReloadSaved={editor.resetTo}
         onSyncPublication={publication.putInCache}
       />
-      {saved.activeVersion && !saved.activeVersion.appOnly && !draft.appOnly ? (
+      {saved.activeVersion && showOfficialPreview ? (
         <OfficialPreviewDialog
           open={officialPreviewOpen}
           onOpenChange={setOfficialPreviewOpen}

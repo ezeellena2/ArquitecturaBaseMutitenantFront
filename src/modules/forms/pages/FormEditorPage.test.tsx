@@ -79,6 +79,24 @@ beforeEach(() => {
 });
 
 describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
+  it("en el teléfono deja de ofrecer la vista oficial de una versión previa cuando se apaga WhatsApp", async () => {
+    const saved = makeForm({
+      activeVersion: { id: "v3", number: 3, publishedAtUtc: "2026-10-08T17:00:00Z" },
+      whatsAppConnected: false,
+      hasConnectedNumber: false,
+    });
+    server.use(http.get("/api/organization/forms/f-visita", () => HttpResponse.json(saved)));
+    const restore = asPhone();
+    try {
+      mountForms(formDesigner, "/org/formularios/f-visita");
+      await screen.findByRole("heading", { level: 1, name: saved.name });
+      expect(screen.queryByRole("button", { name: "Acciones de Visita a cliente" })).toBeNull();
+      expect(screen.queryByRole("combobox", { name: /Dónde se completa/ })).not.toBeInTheDocument();
+    } finally {
+      restore();
+    }
+  });
+
   it("guarda el motivo de oferta como parte de Diseño y lo puede borrar sin publicar", async () => {
     const saved = makeForm({ offerWhen: "Cuando alguien visita un cliente." });
     const writes: UpdateFormDraftRequest[] = [];
