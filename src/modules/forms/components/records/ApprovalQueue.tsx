@@ -18,9 +18,10 @@ import { Pagination, type PaginationProps } from "@/shared/ui/Pagination";
 import { RowActions } from "@/shared/ui/RowActions";
 import { SidePanel } from "@/shared/ui/SidePanel";
 import { Surface } from "@/shared/ui/Surface";
-import type { FormApprovalItem, PagedFormApprovalItems } from "../../api/types";
+import type { FormApprovalItem, FormRecordColumnsResponse, PagedFormApprovalItems } from "../../api/types";
 import { approvalPosition, useFormApprovalReading } from "../../hooks/useFormApprovalReading";
 import { useRecordArrowKeys } from "../../hooks/useRecordReading";
+import { formRecordHeader } from "../../lib/formTabs";
 import { approvalFullHref, recordLinkState } from "../../lib/recordFilters";
 import { formatCustomerCell, formatRespondentName } from "../../lib/values";
 import { formsPath } from "../../registration";
@@ -33,7 +34,7 @@ interface ApprovalQueueProps {
   formId: string;
   formName: string | undefined;
   recordCount: number | null | undefined;
-  version: number | null | undefined;
+  recordColumns: FormRecordColumnsResponse | undefined;
   canRead: boolean;
   scopeKey: string;
   taskId: string | null;
@@ -45,7 +46,7 @@ interface ApprovalQueueProps {
   tabs: (content: ReactNode) => PageTabs | undefined;
 }
 
-export function ApprovalQueue({ formId, formName, recordCount, version, canRead, scopeKey, taskId, openFirst, query, pagination, onSelect, views, tabs }: ApprovalQueueProps) {
+export function ApprovalQueue({ formId, formName, recordCount, recordColumns, canRead, scopeKey, taskId, openFirst, query, pagination, onSelect, views, tabs }: ApprovalQueueProps) {
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
   const reading = useFormApprovalReading(formId, taskId);
@@ -108,8 +109,7 @@ export function ApprovalQueue({ formId, formName, recordCount, version, canRead,
     : query.data ? t("forms:approval.queueSubtitle", { n: format.formatInteger(query.data.totalCount) }) : undefined;
   return <>
     <Page title={task?.formName ?? formName ?? t("forms:approval.pending")} phoneBody="flush" tabs={pageTabs}
-      status={version == null ? undefined : t("forms:records.bandStatus", { n: format.formatInteger(version) })}
-      phoneSubtitle={subtitle}
+      {...formRecordHeader(t, format, recordColumns, subtitle)}
       backTo={{ to: formsPath, label: t("forms:form.backToList") }}>
       {pageTabs ? null : content}
     </Page>

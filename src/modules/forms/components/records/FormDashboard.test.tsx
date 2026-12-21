@@ -184,6 +184,19 @@ async function cardAction(user: ReturnType<typeof mountForms>["user"], title: st
 }
 
 describe("El tablero de respuestas (E15 · F8)", () => {
+  it("indica que el formulario está de baja y conserva el total en teléfono", async () => {
+    const restore = asPhone();
+    try {
+      server.use(http.get(`/api/organization/forms/${formId}/records/columns`, () =>
+        HttpResponse.json({ ...columnsResponse, deactivatedAtUtc: "2026-10-09T13:12:00Z" })));
+      mountForms(reader, dashboardPath);
+      await waitFor(() => expect(screen.queryByText("De baja · versión 4 · 24 respuestas")).not.toBeNull());
+      expect(screen.queryByText("Respuestas · versión 4 publicada")).not.toBeInTheDocument();
+    } finally {
+      restore();
+    }
+  });
+
   it("conserva la moneda y todos los dígitos del total de un cálculo", async () => {
     server.use(http.post(`/api/organization/forms/${formId}/records/dashboard`, () => {
       const data = dashboard("Day");

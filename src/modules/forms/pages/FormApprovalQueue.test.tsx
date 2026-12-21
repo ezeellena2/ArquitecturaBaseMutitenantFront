@@ -328,6 +328,17 @@ it("abre por defecto la cola con trabajo y envía Por resolver a la planilla y a
   expect(within(await screen.findByRole("dialog", { name: "Exportar respuestas a Excel" })).getByText("Por resolver")).toBeVisible();
 });
 
+it("muestra la baja también en Por aprobar cuando se pueden leer las respuestas", async () => {
+  serveQueue(true);
+  server.use(
+    http.get(`${root}/records/columns`, () => HttpResponse.json({ ...columns, deactivatedAtUtc: "2026-12-12T14:30:00Z" })),
+    http.post(`${root}/records/facets`, () => HttpResponse.json({ dimensions: [], total: 2 })),
+  );
+  mountForms(formsMember(["formapprovals.decide", "formrecords.read"], ["forms"]), `${planilla}?vista=por-aprobar`);
+  await waitFor(() => expect(screen.queryByText("De baja · versión 2")).not.toBeNull());
+  expect(screen.queryByText("Respuestas · versión 2 publicada")).not.toBeInTheDocument();
+});
+
 it("conserva la misma posición y el id de tarea al pasar de la vista rápida a la completa", async () => {
   serveQueue(true);
   server.use(
