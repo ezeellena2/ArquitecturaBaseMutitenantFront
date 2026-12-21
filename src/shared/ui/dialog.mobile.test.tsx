@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { beforeAll, describe, expect, it } from "vitest";
 import { configureI18n } from "@/shared/i18n";
+import { CheckboxField } from "./CheckboxField";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "./dialog";
 
@@ -9,6 +10,33 @@ beforeAll(async () => {
 });
 
 describe("Dialog mobile layout", () => {
+  // E19: al editar Monto, el cuadrado de «Obligatoria» quedaba encima de «Cancelar».
+  // jsdom no calcula la superposición. El cuerpo debe contener las capas de sus campos antes del pie fijo.
+  it("keeps positioned controls inside the body stacking context below the sticky footer", () => {
+    render(
+      <Dialog open>
+        <DialogContent aria-describedby={undefined}>
+          <DialogHeader><DialogTitle>{"Editar pregunta"}</DialogTitle></DialogHeader>
+          <DialogBody>
+            <CheckboxField label="Obligatoria" checked={false} onCheckedChange={() => {}} />
+          </DialogBody>
+          <DialogFooter><button type="button">{"Cancelar"}</button></DialogFooter>
+        </DialogContent>
+      </Dialog>,
+    );
+
+    const body = screen.getByRole("checkbox", { name: "Obligatoria" }).closest('[data-slot="dialog-body"]');
+    const footer = screen.getByRole("button", { name: "Cancelar" }).closest('[data-slot="dialog-footer"]');
+    expect(body).toHaveClass("isolate");
+    expect(footer).toHaveClass("sticky", "bottom-0");
+    expect(body?.nextElementSibling).toBe(footer);
+    // Con Tab, el campo enfocado debe quedar por encima del pie incluso si los botones ocupan dos filas.
+    expect(screen.getByRole("dialog")).toHaveClass(
+      "has-[[data-slot=dialog-footer]]:scroll-pb-[calc(8.5rem+env(safe-area-inset-bottom))]",
+      "md:has-[[data-slot=dialog-footer]]:scroll-pb-16",
+    );
+  });
+
   it("opens from the bottom on phones and stays centered from tablet size", () => {
     render(
       <Dialog open>

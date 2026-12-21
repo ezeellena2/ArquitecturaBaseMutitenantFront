@@ -98,6 +98,9 @@ function DialogContent({
         hidden={concealed || undefined}
         className={cn(
           "fixed bottom-0 left-0 z-50 grid max-h-[calc(100dvh-1rem)] w-full grid-cols-1 gap-0 overflow-y-auto rounded-t-[1.25rem] border-0 bg-[var(--superficie)] p-0 text-[0.9375rem] outline-none md:text-[0.8125rem] data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom md:bottom-auto md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-[0.75rem] md:data-[state=closed]:fade-out-0 md:data-[state=open]:fade-in-0",
+          // Al avanzar con Tab, dejá el foco por encima del pie fijo. En el teléfono pueden apilarse dos botones
+          // (48 + 10 + 48, más 8 arriba y 16 abajo). El margen de desplazamiento no modifica el alto de la hoja.
+          "has-[[data-slot=dialog-footer]]:scroll-pb-[calc(8.5rem+env(safe-area-inset-bottom))] md:has-[[data-slot=dialog-footer]]:scroll-pb-16",
           size === "sm" ? "md:max-w-105" : size === "preview" ? "md:max-w-160" : "md:max-w-140",
           // Lienzo v106 («Criterio · Decisiones»): en el teléfono toda hoja sube desde abajo con el alto de lo que lleva;
           // ninguna ocupa la pantalla completa.
@@ -159,7 +162,8 @@ function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-body"
-      className={cn("flex flex-col gap-3.5 px-5 pt-2 pb-4 md:p-5", className)}
+      // El z-index de los campos (p. ej. CheckboxField) se limita al cuerpo al desplazarse debajo del pie fijo.
+      className={cn("isolate flex flex-col gap-3.5 px-5 pt-2 pb-4 md:p-5", className)}
       {...props}
     />
   )
