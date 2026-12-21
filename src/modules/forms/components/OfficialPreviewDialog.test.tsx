@@ -1,7 +1,7 @@
 import { act, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { now as serverNow } from "@/shared/time/serverClock";
+import * as serverClock from "@/shared/time/serverClock";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
@@ -276,6 +276,7 @@ describe("OfficialPreviewDialog + «Ver vista oficial» (E14 · F6)", () => {
 
   it("marca la vista como vencida al cumplirse expiresAtUtc, desmonta el iframe y permite «Cargarla de nuevo»", async () => {
     let calls = 0;
+    const expiresAt = Math.ceil(serverClock.now()) + 60_000;
 
     server.use(
       http.get("/api/organization/forms/f-visita", () => HttpResponse.json(makeForm())),
@@ -284,8 +285,7 @@ describe("OfficialPreviewDialog + «Ver vista oficial» (E14 · F6)", () => {
         if (calls === 1) {
           return HttpResponse.json<FormPreviewLinkResponse>({
             url: previewUrl,
-            // El mismo reloj que el diálogo: el del servidor puede ir hasta un segundo atrás del de la máquina.
-            expiresAtUtc: new Date(serverNow() + 80).toISOString(),
+            expiresAtUtc: new Date(expiresAt).toISOString(),
           });
         }
         return HttpResponse.json<FormPreviewLinkResponse>({
@@ -297,15 +297,25 @@ describe("OfficialPreviewDialog + «Ver vista oficial» (E14 · F6)", () => {
 
     const { user, container } = mountForms(formPublisher, "/org/formularios/f-visita");
     await screen.findByRole("heading", { level: 1, name: "Visita a cliente" });
-    await user.click(screen.getByRole("button", { name: "Ver vista oficial" }));
+    const clock = vi.spyOn(serverClock, "now").mockReturnValue(expiresAt - 60_000);
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"], shouldAdvanceTime: true });
+    let dlg: HTMLElement;
+    try {
+      await user.click(screen.getByRole("button", { name: "Ver vista oficial" }));
+      dlg = await screen.findByRole("dialog", { name: "Vista oficial · versión 4" });
+      const frame = await within(dlg).findByTitle("Vista oficial de WhatsApp · versión 4");
+      expect(frame).toBeInTheDocument();
 
-    const dlg = await screen.findByRole("dialog", { name: "Vista oficial · versión 4" });
-    expect(await within(dlg).findByTitle("Vista oficial de WhatsApp · versión 4")).toBeInTheDocument();
-
-    // Al pasar expiresAtUtc se desmonta el iframe y ofrece «Cargarla de nuevo».
-    await act(async () => {
-      await new Promise((resolve) => setTimeout(resolve, 140));
-    });
+      // El temporizador despierta medio milisegundo antes según el reloj del servidor.
+      clock.mockReturnValue(expiresAt - 0.5);
+      await act(async () => { await vi.advanceTimersByTimeAsync(60_000); });
+      expect(frame).toBeInTheDocument();
+      clock.mockReturnValue(expiresAt);
+      await act(async () => { await vi.advanceTimersByTimeAsync(1); });
+    } finally {
+      vi.useRealTimers();
+      clock.mockRestore();
+    }
 
     expect(await within(dlg).findByText("La vista oficial venció.")).toBeVisible();
     expect(within(dlg).queryByTitle("Vista oficial de WhatsApp · versión 4")).not.toBeInTheDocument();

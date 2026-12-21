@@ -109,16 +109,18 @@ function OfficialPreviewSession({
 
   useEffect(() => {
     if (expiresAtMs === null || dataUpdatedAt === 0) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const checkExpiration = () => {
-      if (expiresAtMs <= now()) {
+      clearTimeout(timer);
+      const remaining = expiresAtMs - now();
+      if (remaining <= 0) {
         setExpiredAtStamp(dataUpdatedAt);
+        return;
       }
+      // El reloj del servidor admite fracciones de milisegundo y el temporizador puede adelantarse.
+      timer = setTimeout(checkExpiration, Math.min(Math.ceil(remaining), MAX_TIMEOUT_MS));
     };
     checkExpiration();
-    const remaining = expiresAtMs - now();
-    if (remaining <= 0) return;
-
-    const timer = setTimeout(checkExpiration, Math.min(remaining, MAX_TIMEOUT_MS));
     window.addEventListener("focus", checkExpiration);
     document.addEventListener("visibilitychange", checkExpiration);
     return () => {
