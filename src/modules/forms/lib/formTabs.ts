@@ -1,6 +1,7 @@
 import type { QueryClient } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
 import { createElement, type ReactNode } from "react";
+import type { FormatState } from "@/shared/format/useFormat";
 import { NumberText } from "@/shared/ui/format/NumberText";
 import type { PageTab, PageTabs } from "@/shared/ui/Page";
 import { formEntryQueryRoot } from "../api/entry";
@@ -9,6 +10,7 @@ import { formRecordsByFormQueryRoot, type FormRecordScope } from "../api/records
 import type {
   FormDashboardResponse,
   FormOverviewResponse,
+  FormRecordColumnsResponse,
   FormRecordFacetsResponse,
   FormRecordFiltersRequest,
   FormSummaryResponse,
@@ -36,6 +38,20 @@ export interface FormTabSlots {
   readonly design?: ReactNode;
   readonly rules?: ReactNode;
   readonly suggestions?: ReactNode;
+}
+
+/** La baja conserva la versión del historial. En teléfono el recuento reemplaza el estado solo si sigue activo. */
+export function formRecordHeader(
+  t: TFunction,
+  format: FormatState,
+  columns: FormRecordColumnsResponse | undefined,
+  phoneSummary: string | undefined,
+) {
+  if (columns?.activeVersionNumber == null) return { status: undefined, phoneSubtitle: phoneSummary };
+  const n = format.formatInteger(columns.activeVersionNumber);
+  if (!columns.deactivatedAtUtc) return { status: t("forms:records.bandStatus", { n }), phoneSubtitle: phoneSummary };
+  const status = t("forms:forms.status.deactivatedVersion", { n });
+  return { status, phoneSubtitle: phoneSummary ? `${status} · ${phoneSummary}` : status };
 }
 
 /** Ruta de cada pestaña de un formulario guardado (E15 F2). */

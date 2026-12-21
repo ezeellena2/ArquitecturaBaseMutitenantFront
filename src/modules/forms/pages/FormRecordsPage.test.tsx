@@ -5,6 +5,7 @@ import { axe } from "vitest-axe";
 import { asPhone, cardData } from "@/test/utils/phone";
 import { clearAccessError } from "@/shared/api/accessErrorStore";
 import { createQueryClient } from "@/shared/api/queryClient";
+import { changeCulture } from "@/shared/i18n";
 import { server } from "@/test/mocks/server";
 import { formRecordsByFormQueryRoot, formRecordsSearchQueryKey } from "../api/records";
 import type {
@@ -167,6 +168,25 @@ beforeEach(() => {
 });
 
 describe("FormRecordsPage (E15 · F3)", () => {
+  it("muestra la baja de las columnas y conserva la versión del historial al cambiar de idioma", async () => {
+    const api = `/api/organization/forms/${formId}/records`;
+    server.use(
+      http.get(`${api}/columns`, () => HttpResponse.json({ ...columnsResponse, deactivatedAtUtc: "2026-10-09T13:12:00Z" })),
+      http.post(`${api}/search`, () => HttpResponse.json(makeRows(false))),
+    );
+    mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+    expect(screen.queryByText("Respuestas · versión 4 publicada")).toBeNull();
+    expect(screen.getByText("De baja · versión 4")).toBeVisible();
+    try {
+      await act(async () => { await changeCulture("en-US"); });
+      expect(await screen.findByText("Deactivated · version 4")).toBeVisible();
+      expect(screen.queryByText("Responses · version 4 published")).toBeNull();
+    } finally {
+      await act(async () => { await changeCulture("es-AR"); });
+    }
+  });
+
   it("quien solo carga lee columnas, facetas y planilla propias sin Cargó, exportación ni tablero", async () => {
     const own = `/api/organization/forms/${formId}/own-records`;
     const ownRows = { ...makeRows(false), totalCount: 2, totalPages: 1, hasNext: false };
@@ -316,6 +336,7 @@ describe("FormRecordsPage (E15 · F3)", () => {
 
     const { container, router, user } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
 
+    expect(await screen.findByText("Respuestas · versión 4 publicada")).toBeVisible();
     expect(await screen.findByRole("link", { name: "VIS-000130" })).toHaveAttribute(
       "href",
       `/org/formularios/${formId}/respuestas?respuesta=${rec1}`,

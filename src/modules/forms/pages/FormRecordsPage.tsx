@@ -32,7 +32,7 @@ import { RecordsFilterBar } from "../components/records/RecordsFilterBar";
 import { useFormRecordsData } from "../hooks/useFormRecordsData";
 import { FormRecordScopeContext, FormRecordWriteScopeContext } from "../hooks/formRecordScope";
 import { rememberRecordReturn, useFormRecordViewState } from "../hooks/useFormRecordViewState";
-import { cachedFormSummary, createFormTabs, formTabPath, type FormTabKey } from "../lib/formTabs";
+import { cachedFormSummary, createFormTabs, formRecordHeader, formTabPath, type FormTabKey } from "../lib/formTabs";
 import {
   buildRecordCompanyFilter,
   buildRecordFilterChips,
@@ -145,7 +145,7 @@ function WorkflowRecords({ formId, ...props }: FormRecordsShellProps & { formId:
   </Page>;
   if (queue) return <ApprovalQueue formId={formId} formName={name} canRead={canRead} scopeKey={recordScopeKey(me, scope)}
     taskId={taskId} openFirst={openFirst} query={result} pagination={paginationProps} views={views} recordCount={recordCount}
-    version={canRead ? columns.data?.activeVersionNumber : undefined}
+    recordColumns={canRead ? columns.data : undefined}
     onSelect={(next) => update({ vista: "por-aprobar", respuesta: next ?? undefined, abrir: undefined })}
     tabs={(content) => canBrowse || canDesign || canManageFormRules(me)
       ? createFormTabs(t, "records", (next) => void navigate(formTabPath(formId, next)), { records: content }, {
@@ -246,7 +246,8 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, save
     return <NotFoundPage homePath={homeOf("business")} screen={t("forms:form.screen")} back={back} />;
   }
 
-  const formName = columnsQuery.data.formName;
+  const columns = columnsQuery.data;
+  const formName = columns.formName;
   const settledTotal = settledPage?.totalCount;
   const filteredTotal = searchQuery.data?.totalCount ?? null;
   // El total del formulario: el de las facetas o, si no llegó, el de un resultado ya resuelto de un pedido sin filtros.
@@ -306,7 +307,6 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, save
     hasPublishedVersion: true,
     recordCount: unfilteredTotal,
   };
-  const bandStatus = t("forms:records.bandStatus", { n: format.formatInteger(activeVersionNumber) });
 
   if (activeTab === "dashboard") {
     return (
@@ -320,8 +320,7 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, save
           <Page
             title={formName}
             backTo={back}
-            status={bandStatus}
-            phoneSubtitle={phoneSummary(!view.hasAnyActiveFilter && total === 0, total)}
+            {...formRecordHeader(t, format, columns, phoneSummary(!view.hasAnyActiveFilter && total === 0, total))}
             phoneBody="gray"
             actions={actions}
             tabs={createFormTabs(t, "dashboard", handleTabChange, { records: null, dashboard: content, design: null }, tabsAccess)}
@@ -357,7 +356,6 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, save
   const rowsBlock = dynamicColumns.find((column) => column.type === "Rows" && !column.retired)
     ?? dynamicColumns.find((column) => column.type === "Rows");
 
-  const columns = columnsQuery.data;
   const canLoad = canCreateFormRecords(me) && !columns.deactivatedAtUtc ? columns.canLoad : undefined;
   const addLabel = t("forms:records.addResponse");
   const addHref = formEntryPath(id);
@@ -397,8 +395,7 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, save
     <Page
       title={formName}
       backTo={back}
-      status={bandStatus}
-      phoneSubtitle={phoneSummary(isTrulyEmptyForm, filteredTotal)}
+      {...formRecordHeader(t, format, columns, phoneSummary(isTrulyEmptyForm, filteredTotal))}
       phoneBody="flush"
       fab={phone && canLoad === true ? { label: addLabel, to: addHref } : undefined}
       actions={(!phone && (canExport || canLoad === true)) || canLoad === false ? (
