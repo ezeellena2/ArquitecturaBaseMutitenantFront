@@ -251,6 +251,28 @@ describe("QuestionEditor (E14 · F3)", () => {
 });
 
 describe("Mostrar si (E19 · F2)", () => {
+  it("al cancelar en el teléfono descarta el texto y la casilla y vuelve a Editar Monto", async () => {
+    const question = { ...createEmptyQuestion("Number"), label: "Monto", required: false };
+    const { user } = mountEditor([{ itemKind: "question", question }], { phone: true });
+    const edit = screen.getByRole("button", { name: "Editar Monto" });
+    const sheet = () => within(screen.getByRole("dialog", { name: "Editar pregunta" }));
+    const required = () => sheet().getByRole("checkbox", { name: "Obligatoria" });
+    const label = () => sheet().getByRole("textbox", { name: /^Pregunta/ });
+
+    await user.click(edit);
+    await user.clear(label());
+    await user.paste("Importe");
+    await user.click(required());
+    expect(required()).toBeChecked();
+    await user.click(sheet().getByRole("button", { name: "Cancelar" }));
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(edit).toHaveFocus();
+    await user.click(edit);
+    expect(label()).toHaveValue("Monto");
+    expect(required()).not.toBeChecked();
+  });
+
   it.each([false, true])("confirma la pérdida de Mostrar si al convertir a Cálculo (móvil: %s)", async (phone) => {
     const source = { ...createEmptyQuestion(), fieldId: "motivo", clientFieldId: undefined, label: "Motivo" };
     const target = { ...createEmptyQuestion(), fieldId: phone ? "detalle" : null, label: "Detalle", visibleIf: [
