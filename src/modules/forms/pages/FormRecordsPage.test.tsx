@@ -5,7 +5,7 @@ import { axe } from "vitest-axe";
 import { asPhone, cardData } from "@/test/utils/phone";
 import { clearAccessError } from "@/shared/api/accessErrorStore";
 import { createQueryClient } from "@/shared/api/queryClient";
-import { changeCulture } from "@/shared/i18n";
+import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { server } from "@/test/mocks/server";
 import { formRecordsByFormQueryRoot, formRecordsSearchQueryKey } from "../api/records";
 import type {
@@ -174,17 +174,19 @@ describe("FormRecordsPage (E15 · F3)", () => {
       http.get(`${api}/columns`, () => HttpResponse.json({ ...columnsResponse, deactivatedAtUtc: "2026-10-09T13:12:00Z" })),
       http.post(`${api}/search`, () => HttpResponse.json(makeRows(false))),
     );
-    mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
+    const { client } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
     expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
     expect(screen.queryByText("Respuestas · versión 4 publicada")).toBeNull();
     expect(screen.getByText("De baja · versión 4")).toBeVisible();
     try {
-      await act(async () => { await changeCulture("en-US"); });
+      // Al releer el catálogo, la cultura de la cuenta tiene prioridad sobre la del navegador.
+      await act(async () => { client.setQueryData(currentUserQueryKey, { ...readerAndExporter, culture: "en-US" }); });
       expect(await screen.findByText("Deactivated · version 4")).toBeVisible();
       expect(screen.queryByText("Responses · version 4 published")).toBeNull();
     } finally {
-      await act(async () => { await changeCulture("es-AR"); });
+      await act(async () => { client.setQueryData(currentUserQueryKey, readerAndExporter); });
     }
+    expect(await screen.findByText("De baja · versión 4")).toBeVisible();
   });
 
   it("quien solo carga lee columnas, facetas y planilla propias sin Cargó, exportación ni tablero", async () => {
