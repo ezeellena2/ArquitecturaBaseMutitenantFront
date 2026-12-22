@@ -9,7 +9,7 @@ import type { MeResponse, PlatformAuditEventResponse } from "@/shared/api/types"
 import { referenceDataFixture, meHandlerFor } from "@/test/mocks/handlers";
 import { platformOperator } from "@/test/mocks/currentUsers";
 import { server } from "@/test/mocks/server";
-import { asPhone, cardData } from "@/test/utils/phone";
+import { asPhone } from "@/test/utils/phone";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { routes } from "@/app/routes";
 import { AppProviders } from "@/app/providers";
@@ -49,6 +49,51 @@ async function openMenu(user: ReturnType<typeof userEvent.setup>, name: string) 
 }
 
 describe("SecurityAuditPage", () => {
+  it("D15 en teléfono, al desaparecer la última fila devuelve el foco a la lista vacía", async () => {
+    asPhone();
+    const view = mount();
+    await userEvent.setup().click(await screen.findByText(event.summary));
+    await screen.findByRole("dialog");
+    server.use(http.get("/api/platform/audit", () => HttpResponse.json(page([]))));
+    await act(async () => { await view.queryClient.invalidateQueries({ queryKey: ["platform-audit"] }); });
+    await screen.findByText("No hay movimientos para mostrar");
+    await waitFor(() => expect(screen.getByRole("group", { name: "Evento" })).toHaveFocus());
+  });
+
+  it.each([true, false])("D15 devuelve el foco si desaparece la fila del detalle, quedan otras filas %s", async (otherRows) => {
+    const next = { ...event, id: "next", summary: "Reactivó la cuenta" };
+    let entries = [event, next];
+    server.use(http.get("/api/platform/audit", () => HttpResponse.json(page(entries))));
+    const view = mount();
+    await userEvent.setup().click(await screen.findByText(event.summary));
+    await screen.findByRole("dialog");
+    entries = otherRows ? [next] : [];
+    await act(async () => { await view.queryClient.invalidateQueries({ queryKey: ["platform-audit"] }); });
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    await waitFor(() => expect(otherRows ? screen.getByRole("button", { name: /Reactivó la cuenta/ }) : screen.getByRole("searchbox")).toHaveFocus());
+  });
+
+  it.each(["SignIn", "SignInFailed"])("D16 y D69 muestra la cuenta de %s, sin IP ni motivo, y permite quitar solo esa cuenta", async (action) => {
+    const user = userEvent.setup();
+    server.use(http.get("/api/platform/audit", () => HttpResponse.json(page([{
+      ...event, type: "signins", action, summary: "Ingreso por correo", actor: "Ana Gómez", actorRole: "Persona",
+    }]))));
+    const { router } = mount("/plataforma/auditoria?accountId=account-1&period=7&type=signins");
+    const trigger = await screen.findByRole("button", { name: "Ver el detalle: Ingreso por correo" });
+    expect(screen.queryByText(event.reason!)).not.toBeInTheDocument();
+    await user.click(trigger);
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog).toHaveTextContent("CuentaAna Gómez");
+    expect(dialog).not.toHaveTextContent(/Dirección IP|181.45|Motivo|Denuncia/);
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(trigger).toHaveFocus());
+    expect(router.state.location.search).toContain("accountId=account-1");
+    await user.click(screen.getByRole("button", { name: "Quitar Cuenta: Ana Gómez" }));
+    await waitFor(() => expect(router.state.location.search).not.toContain("accountId"));
+    expect(router.state.location.search).toContain("period=7");
+    expect(router.state.location.search).toContain("type=signins");
+  });
+
   // F3 (Etapa 9, Auditoria-Plat de la v125 y back 82493d8c): una fila por acción. El alta, las confirmaciones y los ingresos
   // del segundo factor van en Ingresos, sin motivo; el restablecimiento va en Cuentas, con la cuenta restablecida y el motivo
   // del operador. El texto es el del back, con el filtro de siempre; nunca muestran códigos ni secretos.
@@ -121,12 +166,12 @@ describe("SecurityAuditPage", () => {
     expect(requests.at(-1)?.searchParams.get("pageSize")).toBe("10");
   });
 
-  it("sólo audit.read carga la lista con período 30, cinco columnas y filtros sin cantidades", async () => {
+  it("sólo audit.read carga la lista con período 30, dos columnas y filtros sin cantidades", async () => {
     const urls: URL[] = [];
     server.use(http.get("/api/platform/audit", ({ request }) => { urls.push(new URL(request.url)); return HttpResponse.json(page()); }));
     const { container } = mount();
     expect(await screen.findByRole("button", { name: "Ver el detalle: Suspendió la cuenta" })).toBeVisible();
-    expect(screen.getAllByRole("columnheader").map((header) => header.textContent)).toEqual(["Fecha y hora", "Qué pasó", "Sobre", "Quién", "Motivo"]);
+    expect(screen.getAllByRole("columnheader").map((header) => header.textContent)).toEqual(["Evento", "Fecha y hora"]);
     expect(screen.getByRole("button", { name: "Últimos 30 días" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Tipo: todos" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Organización: todas" })).toBeVisible();
@@ -234,15 +279,14 @@ describe("SecurityAuditPage", () => {
     await waitFor(() => expect(requests.at(-1)?.get("search")).toBe("Ana"));
   });
 
-  // M-Filas-Base2 (M-Auditoria-Plat, 263): cada evento es una tarjeta con la fecha y hora, sobre qué y quién, cada dato nombrado.
-  it("390 usa título envuelto, la tarjeta con sus datos nombrados y hoja común con vacíos", async () => {
+  it("390 usa una fila compacta y una hoja común con vacíos", async () => {
     asPhone(); const user = userEvent.setup();
     server.use(http.get("/api/platform/audit", () => HttpResponse.json(page([{ ...event, reason: null, ipAddress: null }]))));
     const { container } = mount();
     const title = await screen.findByText("Suspendió la cuenta");
     const row = title.closest("li")!;
-    expect(cardData(row)).toEqual([["Fecha y hora", "26/09/2026, 17:30"], ["Sobre", "Ana Gómez"], ["Quién", "Laura Díaz"]]);
-    expect(row.textContent).not.toContain("·");
+    expect(row).toHaveTextContent("26/09/2026, 17:30");
+    expect(row).not.toHaveTextContent("Motivo");
     expect(title).not.toHaveClass("truncate");
     expect(screen.getByText("Administración")).toBeVisible();
     expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();

@@ -1,4 +1,9 @@
 {
+  "event": "Event",
+  "securityScope": "Security activity · Your local time",
+  "account": "Account",
+  "accountFilter": "Account: {{name}}",
+  "filteredAccount": "Filtered account",
   "title": "Audit",
   "retention_one": "Sign-ins are kept for {{count}} month.",
   "retention_other": "Sign-ins are kept for {{count}} months.",

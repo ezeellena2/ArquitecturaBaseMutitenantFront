@@ -112,7 +112,8 @@ export function CompactPhoneRow({ identity, summary, trailing }: {
   </li>;
 }
 
-export function CompactIdentity({ id, leading, title, status, onOpen }: {
+export function CompactIdentity({ id, leading, title, status, onOpen, label }: {
+  label?: string;
   id: string;
   leading: ReactNode;
   title: ReactNode;
@@ -121,7 +122,7 @@ export function CompactIdentity({ id, leading, title, status, onOpen }: {
 }) {
   const statusId = useId();
   return <div className="flex min-w-0 flex-[1_1_10rem] flex-wrap items-center gap-1.5">
-    <button type="button" aria-haspopup="dialog" aria-describedby={status ? statusId : undefined} data-detail-id={id} onClick={(event) => onOpen(event.currentTarget)}
+    <button type="button" aria-haspopup="dialog" aria-label={label} aria-describedby={status ? statusId : undefined} data-detail-id={id} onClick={(event) => onOpen(event.currentTarget)}
       className="flex min-h-11 max-w-fit min-w-0 flex-[1_1_10rem] items-center gap-2 rounded-md text-left text-sm font-semibold text-[var(--t1)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--foco)]">
       {leading}<span className="min-w-0 wrap-anywhere">{title}</span>
     </button>

@@ -6,6 +6,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { configureI18n, changeCulture } from "@/shared/i18n";
 import { referenceDataFixture } from "@/test/mocks/handlers";
+import { currentUserQueryKey } from "@/auth/useCurrentUser";
+import { businessE6Admin, businessWithoutPermissions } from "@/test/mocks/currentUsers";
 import { server } from "@/test/mocks/server";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
 import { asPhone } from "@/test/utils/phone";
@@ -22,6 +24,71 @@ async function openMenu(user: ReturnType<typeof userEvent.setup>, name: string) 
 }
 
 describe("AuditPage", () => {
+  it("D12 al cambiar de organización no conserva el detalle, las filas ni los actores de la anterior", async () => {
+    const user = userEvent.setup();
+    let first = true;
+    const actor = { actorId: "person", actorKind: "User", displayName: "Ana Privada", actorText: "Persona" };
+    server.use(
+      http.get("/api/organization/audit", () => HttpResponse.json({ items: first ? [{
+        ...actor, id: "a", actionText: "Cambio privado", occurredAtUtc: "2026-10-02T12:00:00Z",
+        actorDisplayName: actor.displayName, whereText: "Empresa A", changes: [],
+      }] : [], hasMore: false })),
+      http.get("/api/organization/audit/actors/paged", () => HttpResponse.json(pagedOptions(first ? [actor] : []))),
+    );
+    const { queryClient } = renderRouteWithProviders("/org/auditoria", { as: "business-e6-admin" });
+    await screen.findByText("Cambio privado");
+    await openMenu(user, "Quién: todos");
+    await screen.findByRole("option", { name: "Ana Privada" });
+    await user.keyboard("{Escape}");
+    await user.click(screen.getByText("Cambio privado"));
+    await screen.findByRole("dialog");
+    first = false;
+    await act(async () => { queryClient.setQueryData(currentUserQueryKey, { ...businessE6Admin, activeTenantId: "empresa-b",
+      organizations: [{ ...businessE6Admin.organizations[0], id: "empresa-b", name: "Empresa B" }] }); });
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(screen.queryByText("Cambio privado")).not.toBeInTheDocument();
+    await screen.findByText("No hay movimientos para mostrar");
+    await openMenu(user, "Quién: todos");
+    await screen.findByRole("option", { name: "Todas las personas" });
+    expect(screen.queryByText("Ana Privada")).not.toBeInTheDocument();
+  });
+
+  it("D12 perder el permiso retira el detalle y recuperarlo no lo vuelve a abrir", async () => {
+    server.use(http.get("/api/organization/audit", () => HttpResponse.json({ items: [{
+      id: "a", actionText: "Aprobó la organización", occurredAtUtc: "2026-10-02T12:00:00Z",
+      actorKind: "PlatformOperator", actorText: "Plataforma", whereText: "Empresa A", changes: [],
+    }], hasMore: false })));
+    const { queryClient } = renderRouteWithProviders("/org/auditoria", { as: "business-e6-admin" });
+    await userEvent.setup().click(await screen.findByText("Aprobó la organización"));
+    await screen.findByRole("dialog");
+    await act(async () => { queryClient.setQueryData(currentUserQueryKey, businessWithoutPermissions); });
+    await screen.findByText("No tenés permiso.");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.queryByText("Aprobó la organización")).not.toBeInTheDocument();
+    await act(async () => { queryClient.setQueryData(currentUserQueryKey, businessE6Admin); });
+    await screen.findByText("Aprobó la organización");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("D12 reserva la identidad de Plataforma y cierra el movimiento al cambiar de filtro", async () => {
+    const user = userEvent.setup();
+    server.use(http.get("/api/organization/audit", () => HttpResponse.json({ items: [{
+      id: "approval", actionText: "Aprobó la organización", occurredAtUtc: "2026-10-02T12:00:00Z", whereText: "Grupo Delta",
+      actorKind: "PlatformOperator", actorText: "Plataforma", actorDisplayName: "Operadora interna", actorEmail: "operadora@example.test",
+      changes: [{ field: "Estado", oldValue: "Pendiente", newValue: "Activa" }],
+    }], hasMore: false })));
+    const { router } = renderRouteWithProviders("/org/auditoria?category=organization", { as: "business-e6-admin" });
+    const trigger = await screen.findByRole("button", { name: /Aprobó la organización/ });
+    expect(screen.queryByText("Operadora interna")).not.toBeInTheDocument();
+    await user.click(trigger);
+    const detail = await screen.findByRole("dialog");
+    expect(detail).toHaveTextContent("QuiénPlataforma");
+    expect(detail).not.toHaveTextContent(/Operadora interna|operadora@example/);
+    expect(detail).toHaveTextContent("Pendiente → Activa");
+    await router.navigate("/org/auditoria?category=roles");
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  });
+
   it("identifica a la integración en la fila, el detalle y el filtro de auditoría", async () => {
     const requests: URLSearchParams[] = [];
     const actor = { actorId: "credential-1", actorKind: "Integration", actorText: "Integración BI de ventas", displayName: "BI de ventas" };
@@ -102,33 +169,25 @@ describe("AuditPage", () => {
     const { container } = renderRouteWithProviders("/org/auditoria", { as: "business-e6-admin" });
 
     expect(await screen.findByText("Cambió los roles de Tomás Acosta")).toBeVisible();
-    expect(screen.getByText("Delta S.A.")).toBeVisible();
-    // Tablero Auditoria-Org: banda sin bajada, «Fecha y hora», filtros «Tema: todos» y «Quién: todos», sin el ojo.
-    const heading = screen.getByRole("heading", { level: 1, name: "Auditoría" });
-    expect(heading.parentElement!.querySelector("[data-slot='page-subline']")).toBeNull();
-    // Columnas del tablero: 140px, 2.4fr, 1.4fr y 1.2fr, más los márgenes de cada celda. «Quién» se lleva el 21 % para que
-    // «Dónde» y «Quién» arranquen donde el tablero (1013 y 1227 a 1440).
-    expect(screen.getByRole("columnheader", { name: "Fecha y hora" })).toHaveClass("w-40.5");
-    expect(screen.getByRole("columnheader", { name: "Fecha y hora" })).not.toHaveClass("text-right");
-    expect(screen.getByRole("columnheader", { name: "Dónde" })).toHaveClass("w-[23%]");
-    expect(screen.getByRole("columnheader", { name: "Quién" })).toHaveClass("w-[21%]");
+    expect(screen.getAllByRole("columnheader").map((header) => header.textContent)).toEqual(["Movimiento", "Fecha y hora"]);
+    expect(screen.getByText("Lucía")).toBeVisible();
     expect(screen.getByRole("searchbox", { name: "Buscar en la auditoría" })).toBeVisible();
     // Tableros de listas (.pagina, compacto): 14 entre la caja de los filtros y la tabla.
     expect(screen.getByRole("search").parentElement).toHaveClass("md:gap-3.5");
     expect(screen.getByRole("button", { name: "Tema: todos" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Quién: todos" })).toBeVisible();
-    expect(screen.getByRole("button", { name: "Ver el detalle de Cambió los roles de Tomás Acosta" }).querySelector("svg")).toBeNull();
+    expect(screen.getByRole("button", { name: "Ver el detalle de Cambió los roles de Tomás Acosta" })).toHaveAttribute("aria-haspopup", "dialog");
     expect(await axe(container)).toHaveNoViolations();
     expect(requestUrls[0]?.searchParams.get("period")).toBe("30");
     expect(requestUrls[0]?.searchParams.get("limit")).toBe("25");
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", { name: "Ver el detalle de Cambió los roles de Tomás Acosta" }));
-    // Detalle: Quién (nombre · correo), Dónde, «antes → después» y «Cerrar»; la fecha no se repite bajo el título.
+    // Detalle: Quién (nombre · correo), Dónde, «antes → después» y «Cerrar»; fecha y hora en ambos anchos.
     const detail = await screen.findByRole("dialog", { name: "Cambió los roles de Tomás Acosta" });
     // «Criterio · Diálogos»: uno de los dos anchos de la pieza, el normal de 560 (Auditoria-Org).
     expect(detail).toHaveClass("md:max-w-140");
     expect(detail).not.toHaveClass("md:max-w-160");
-    expect(detail).not.toHaveTextContent("02/10/2026");
+    expect(detail).toHaveTextContent("02/10/2026, 09:00");
     expect(detail).toHaveTextContent("QuiénLucía · lucia@example.com");
     expect(detail).toHaveTextContent("DóndeDelta S.A.");
     expect(detail).toHaveTextContent("Roles en la empresaSin roles → Solo lectura");
@@ -165,6 +224,12 @@ describe("AuditPage", () => {
 
     expect(await screen.findByText("Deshabilitó a Tomás Acosta")).toBeVisible();
     expect(screen.getByText("Habilitó a Tomás Acosta")).toBeVisible();
+    const trigger = screen.getByRole("button", { name: /Deshabilitó a Tomás Acosta/ });
+    await user.click(trigger);
+    await screen.findByRole("dialog");
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(trigger).toHaveFocus());
+    expect(requests).toHaveLength(2);
     expect(requests.at(-1)?.get("after")).toBe("cursor-1");
     expect(requests.at(-1)?.get("period")).toBe("30");
     expect(screen.queryByRole("button", { name: "Cargar más" })).not.toBeInTheDocument();
@@ -228,9 +293,7 @@ describe("AuditPage", () => {
     expect(requests.at(-1)?.has("actorId")).toBe(false);
   });
 
-  // Tablero M-Auditoria-Org y lienzo v99 («Fecha corta»): en el teléfono, cuándo va sin el año si es del año en curso
-  // («02/10 09:00»); el de otro año va completo.
-  it("en el teléfono, el movimiento del año en curso va sin el año y el de otro año, completo", async () => {
+  it("en el teléfono, ambos movimientos muestran la fecha completa", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-10-03T15:00:00Z"));
     const restore = asPhone();

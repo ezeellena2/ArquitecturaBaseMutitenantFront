@@ -1,4 +1,6 @@
 {
+  "movement": "Activity",
+  "periodScope": "Period based on the organization’s time zone",
   "title": "Audit",
   "empty": "There are no entries to show",
   "details": "View details",
