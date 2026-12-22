@@ -13,14 +13,16 @@ import { ApiError } from "@/shared/api/ApiError";
 import { countOf } from "@/shared/format/countOf";
 import { useFormat } from "@/shared/format/useFormat";
 import { tenantDomainStatusTones } from "@/shared/format/statusTones";
-import { StatusMark } from "@/shared/ui/format/StatusBadge";
-import { actionErrorMessage, apiErrorMessage, toastActionError } from "@/shared/api/errorMessage";
+import { StatusBadge, StatusMark } from "@/shared/ui/format/StatusBadge";
+import { actionErrorMessage, apiErrorMessage, isNotFoundError, isStateConflict, toastActionError } from "@/shared/api/errorMessage";
 import { applyApiErrorToForm } from "@/shared/api/formErrors";
 import type { OrganizationDomainResponse, OrganizationSettingsResponse } from "@/shared/api/types";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
 import { Pagination } from "@/shared/ui/Pagination";
 import { useEditForm } from "@/shared/hooks/useEditForm";
 import { useEditPage } from "@/shared/hooks/useEditPage";
+import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
+import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
@@ -58,6 +60,7 @@ import { useModuleOrganizationSettings } from "@/shared/modules/useModules";
 /// Los datos de la organización no tienen reglas propias en la pantalla: lo que el back rechaza de un dato va debajo de
 /// ese dato, y lo demás, en la franja.
 const settingsFormSchema = z.object({ name: z.string(), defaultCulture: z.string(), defaultTimeZoneId: z.string(), defaultCurrency: z.string() });
+const domainConflicts = ["Settings.TenantDomain.AlreadyVerified", "Settings.TenantDomain.AlreadyRemoved"] as const;
 const domainFilterKeys = ["domainStatus"] as const;
 type SettingsForm = z.infer<typeof settingsFormSchema>;
 
@@ -132,6 +135,8 @@ function SettingsEditor({ settings, loadError, reload, children }: {
   const [domainToRemove, setDomainToRemove] = useState<OrganizationDomainResponse | null>(null);
   // Tablero Configuracion-Verificar: después de «Siguiente» o de «Verificar», el TXT va en un diálogo, no en la fila.
   const [domainToVerify, setDomainToVerify] = useState<OrganizationDomainResponse | null>(null);
+  const [domainTrigger, setDomainTrigger] = useState<HTMLButtonElement | null>(null);
+  const restoreDomainFocus = useRestoreFocusOnClose(domainToVerify !== null, domainTrigger);
   const [verifyFailure, setVerifyFailure] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const save = useMutation({
@@ -141,13 +146,25 @@ function SettingsEditor({ settings, loadError, reload, children }: {
   const verifyDomain = useMutation({
     mutationFn: (domain: OrganizationDomainResponse) => verifyOrganizationDomain(domain.id),
     onSuccess: async (_result, domain) => { closeVerify(); toastSuccess(t("settings:domains.verified", { domain: domain.domain })); await client.invalidateQueries({ queryKey: organizationDomainsKey }); },
-    onError: (error) => setVerifyFailure(actionErrorMessage(error, t)),
+    onError: (error) => {
+      if (isNotFoundError(error) || isStateConflict(error, domainConflicts)) {
+        closeVerify();
+        toastActionError(error, t);
+        void client.invalidateQueries({ queryKey: organizationDomainsKey });
+      } else setVerifyFailure(actionErrorMessage(error, t));
+    },
   });
   const removeDomain = useMutation({
     mutationFn: (domain: OrganizationDomainResponse) => removeOrganizationDomain(domain.id, domain.version),
     onSuccess: async (_result, domain) => { setDomainToRemove(null); toastSuccess(t("settings:domains.removed", { domain: domain.domain })); await client.invalidateQueries({ queryKey: organizationDomainsKey }); },
     // La confirmación espera la respuesta y se cierra con ella, sea cual sea («Criterio · Diálogos»).
-    onError: (error) => { setDomainToRemove(null); toastActionError(error, t); },
+    onError: (error) => {
+      setDomainToRemove(null);
+      if (isStateConflict(error, domainConflicts) || isNotFoundError(error)) {
+        toastError(t("settings:domains.changed"));
+        void client.invalidateQueries({ queryKey: organizationDomainsKey });
+      } else toastActionError(error, t);
+    },
   });
 
   function rejected(error: unknown) {
@@ -209,7 +226,7 @@ function SettingsEditor({ settings, loadError, reload, children }: {
   }
 
   const error = loadError ?? domains.error;
-  const showGeneralError = error ? apiErrorMessage(error, t) : undefined;
+  const showGeneralError = loadError ? apiErrorMessage(loadError, t) : undefined;
   const activeDomains = (domains.data?.items ?? []).filter((domain) => domain.status !== "Removed");
   const summary = [settings.name];
   // V7D D01. Durante la demora de búsqueda pueden diferir la URL y la consulta enviada.
@@ -254,12 +271,17 @@ function SettingsEditor({ settings, loadError, reload, children }: {
         </Section>
 
         <Section title={t("settings:domains.title")} headingIcon={<Globe className="size-4" />}
-          action={canManage ? { label: t("settings:domains.add"), onClick: () => setAddingDomain(true) } : undefined}>
+          action={canManage ? { label: t("settings:domains.add"), onClick: () => { setDomainTrigger(document.activeElement instanceof HTMLButtonElement ? document.activeElement : null); setAddingDomain(true); } } : undefined}>
           {domainFilters.values.domainStatus === "Pending" ? <div className="flex items-center gap-3 px-4 py-2 text-[0.8125rem] text-[var(--t2)]">
             <span>{t("settings:domains.status.Pending")}</span><Button type="button" variant="link" size="sm" onClick={domainFilters.clear}>{t("common:actions.clearFilters")}</Button>
           </div> : null}
+          {domains.isError ? <Banner tone="danger" action={<Button type="button" variant="link" size="sm"
+            disabled={domains.isFetching} onClick={() => { void domains.refetch(); }}>{t("common:actions.retry")}</Button>}>
+            {apiErrorMessage(domains.error, t)}
+          </Banner> : null}
           {domains.isPending ? <p role="status" className="p-4 text-[0.8125rem] text-[var(--t2)]">{t("common:states.loading")}</p>
             // Tableros Configuracion (.o-dom-vacio) y M-Configuracion-Dominio (.ap-it.apag): en el teléfono, una fila apagada.
+            : domains.isError && !activeDomains.length ? null
             : activeDomains.length === 0 ? <p className="px-4 py-3.5 text-[0.8125rem] text-[var(--t3)] max-md:flex max-md:min-h-14 max-md:items-center max-md:py-2 max-md:pr-3.5 max-md:pl-4 max-md:text-[0.96875rem] max-md:font-medium max-md:text-[var(--t1)] max-md:opacity-55">{t("settings:domains.empty")}</p>
               : <List label={t("settings:domains.title")}>{activeDomains.map((domain) => <ListItem key={domain.id} icon={<Globe aria-hidden="true" />} title={domain.domain}
                 detail={<span className="inline-flex items-center gap-1.5 max-md:block max-md:whitespace-normal">
@@ -271,10 +293,10 @@ function SettingsEditor({ settings, loadError, reload, children }: {
                     ? ` · ${t("settings:domains.managedEmails", { count: domain.managedEmailCount, organization: organizationName })}` : null}</span>
                 </span>}>
                 {/* Criterio-Tablas-Base2 (261): ninguna fila lleva un botón con texto; «Verificar» va primero en su ⋮. */}
-                {canManage ? <RowActions label={t("settings:domains.actions", { domain: domain.domain })} title={domain.domain} actions={[
+                {canManage && !domains.isError && !domains.isPlaceholderData ? <RowActions label={t("settings:domains.actions", { domain: domain.domain })} title={domain.domain} actions={[
                   { label: t("settings:domains.verify"), accessibleName: t("settings:domains.verify"), icon: ShieldCheckIcon,
-                    hidden: domain.status !== "Pending" || !domain.txtRecordValue, onSelect: () => openVerify(domain) },
-                  { label: t("settings:domains.remove"), accessibleName: t("settings:domains.remove"), icon: Trash2, destructive: true, onSelect: () => setDomainToRemove(domain) },
+                    hidden: domain.status !== "Pending" || !domain.txtRecordValue, onSelect: (trigger) => { setDomainTrigger(trigger); openVerify(domain); } },
+                  { label: t("settings:domains.remove"), accessibleName: t("settings:domains.remove"), icon: Trash2, destructive: true, onSelect: (trigger) => { setDomainTrigger(trigger); setDomainToRemove(domain); } },
                 ]} /> : null}
               </ListItem>)}</List>}
           {domainPagination ? <Pagination {...domainPagination} /> : null}
@@ -286,9 +308,13 @@ function SettingsEditor({ settings, loadError, reload, children }: {
     {addingDomain ? <AddDomainDialog onClose={() => setAddingDomain(false)} onAdded={(added) => { void domainAdded(added); }} /> : null}
 
     <Dialog open={domainToVerify !== null} onOpenChange={(open) => { if (!open && !verifyDomain.isPending) closeVerify(); }}>
-      <DialogContent>
-        <DialogHeader><DialogTitle>{t("settings:domains.verifyTitle", { domain: domainToVerify?.domain ?? "" })}</DialogTitle></DialogHeader>
-        {/* Tablero Configuracion-Verificar: lo que hay que hacer, con la letra de los diálogos, y el registro TXT. */}
+      <DialogContent onCloseAutoFocus={restoreDomainFocus} showCloseButton={!verifyDomain.isPending}>
+        <DialogHeader>
+          <div className="flex flex-wrap items-center gap-2">
+            <DialogTitle className="min-w-0 wrap-anywhere">{t("settings:domains.verifyTitle", { domain: domainToVerify?.domain ?? "" })}</DialogTitle>
+            {domainToVerify ? <StatusBadge tones={tenantDomainStatusTones} value={domainToVerify.status} /> : null}
+          </div>
+        </DialogHeader>
         <DialogBody>
           <DialogDescription>{t("settings:domains.verifyDescription")}</DialogDescription>
           {/* Tablero M-Configuracion-Verificar: en el teléfono, el rótulo como el de los campos (13,5 y gris), el registro en
@@ -296,7 +322,7 @@ function SettingsEditor({ settings, loadError, reload, children }: {
               Configuracion-Verificar (.rt y .o-codigo): el rótulo en 12,5 y gris medio, el registro en 13 en una caja de
               radio 8 con 10 y 12 de relleno. Los dos, con la altura normal de su letra. */}
           <div className="flex flex-col gap-1.5">
-            <span className={phone ? "text-[0.84375rem] leading-[normal] font-semibold text-[var(--t2)]" : "text-[0.78125rem] font-semibold text-[var(--t2)]"}>{t("settings:domains.txtLabel", { domain: domainToVerify?.domain ?? "" })}</span>
+            <span className={cn("wrap-anywhere font-semibold text-[var(--t2)]", phone ? "text-[0.84375rem] leading-[normal]" : "text-[0.78125rem]")}>{t("settings:domains.txtLabel", { domain: domainToVerify?.domain ?? "" })}</span>
             <div className={phone ? "flex min-h-12 items-center gap-2 rounded-[0.75rem] bg-[var(--s3)] pl-3.5 pr-1.5" : "flex items-center gap-3 rounded-[0.5rem] border border-[var(--borde)] bg-[var(--s2)] px-3 py-2.5"}>
               <code className={cn("min-w-0 flex-1 break-all font-mono text-[var(--t1)]", phone ? "text-[0.875rem] leading-[normal]" : "text-[0.8125rem] leading-[normal]")}>{domainToVerify?.txtRecordValue}</code>
               {phone
@@ -307,7 +333,8 @@ function SettingsEditor({ settings, loadError, reload, children }: {
                 : <Button type="button" variant="outline" size="sm" onClick={() => { if (domainToVerify?.txtRecordValue) copyTxt(domainToVerify.txtRecordValue); }}>{copied ? t("settings:domains.copied") : t("settings:domains.copy")}</Button>}
             </div>
           </div>
-          {verifyFailure ? <FormError message={verifyFailure} /> : null}
+          {verifyFailure ? <FormError message={verifyFailure} />
+            : <Banner>{t("settings:domains.verifyEffect", { organization: organizationName })}</Banner>}
         </DialogBody>
         <DialogFooter>
           <Button type="button" variant="outline" disabled={verifyDomain.isPending} onClick={closeVerify}>{t("common:actions.cancel")}</Button>
@@ -318,12 +345,14 @@ function SettingsEditor({ settings, loadError, reload, children }: {
 
     <ConfirmDialog
       open={domainToRemove !== null}
+      wrapLongWords
       onOpenChange={(open) => { if (!open) setDomainToRemove(null); }}
       title={t("settings:domains.removeTitle", { domain: domainToRemove?.domain ?? "" })}
-      // Tableros Configuracion-Quitar y M-Configuracion-Quitar (v108): con correos administrados, qué pasa con ellos («Los
-      // 10 que ya lo están siguen igual.», «El que ya lo está sigue igual.»); sin ninguno, solo lo de los correos nuevos.
-      description={[t("settings:domains.removeDescription", { domain: domainToRemove?.domain ?? "", organization: organizationName }),
-        ...(domainToRemove && domainToRemove.managedEmailCount > 0 ? [t("settings:domains.removeKept", { count: domainToRemove.managedEmailCount })] : [])].join(" ")}
+      returnFocusTo={domainTrigger}
+      description={domainToRemove?.status === "Pending" ? t("settings:domains.removePending")
+        : t("settings:domains.removeDescription", { domain: domainToRemove?.domain ?? "", organization: organizationName })}
+      notice={domainToRemove?.status === "Verified" && domainToRemove.managedEmailCount > 0
+        ? <Banner tone="warning">{t("settings:domains.removeKept", countOf(format, domainToRemove.managedEmailCount))}</Banner> : null}
       confirmLabel={t("settings:domains.remove")}
       destructive
       pending={removeDomain.isPending} pendingLabel={t("settings:domains.removing")}

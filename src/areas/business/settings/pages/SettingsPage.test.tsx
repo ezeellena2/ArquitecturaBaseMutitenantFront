@@ -409,13 +409,12 @@ describe("SettingsPage", () => {
     expect(await screen.findByText("Guardamos la configuración.")).toBeVisible();
   });
 
-  // Tableros Configuracion-Quitar y M-Configuracion-Quitar (v108): el texto dice qué pasa con los correos que ya administra
-  // la organización, para 10, para 1 y, sin ninguno, sin esa frase.
+  // D04 · V2C-QuitarDominio: la franja de advertencia solo aparece si hay correos ya administrados.
   it.each([
-    [10, "Los correos nuevos de delta.example.test ya no quedan administrados por Empresa A. Los 10 que ya lo están siguen igual."],
-    [1, "Los correos nuevos de delta.example.test ya no quedan administrados por Empresa A. El que ya lo está sigue igual."],
-    [0, "Los correos nuevos de delta.example.test ya no quedan administrados por Empresa A."],
-  ])("quita un dominio con %i correos administrados, con su versión y el texto del tablero", async (managedEmailCount, text) => {
+    { managedEmailCount: 10, warning: "Los 10 correos que ya están administrados siguen igual." },
+    { managedEmailCount: 1, warning: "El correo que ya está administrado sigue igual." },
+    { managedEmailCount: 0, warning: null },
+  ])("quita un dominio con su versión y el aviso correspondiente (correos administrados: $managedEmailCount)", async ({ managedEmailCount, warning }) => {
     let removeUrl: URL | undefined;
     server.use(
       http.get("/api/organization/settings", () => HttpResponse.json(settings)),
@@ -428,9 +427,14 @@ describe("SettingsPage", () => {
     (await screen.findByRole("button", { name: "Acciones de delta.example.test" })).focus();
     await user.keyboard("{Enter}");
     await user.click(await screen.findByRole("menuitem", { name: "Quitar" }));
-    const dialog = await screen.findByRole("dialog", { name: "¿Quitar delta.example.test?" });
-    expect(within(dialog).getByText(/^Los correos nuevos/).textContent).toBe(text);
-    await user.click(within(dialog).getByRole("button", { name: "Quitar" }));
+    const dialog = within(await screen.findByRole("dialog", { name: "¿Quitar delta.example.test?" }));
+    expect(dialog.getByText("Los correos nuevos de delta.example.test ya no quedan administrados por Empresa A.")).toBeVisible();
+    if (warning) {
+      expect(within(dialog.getByRole("status")).getByText(warning)).toBeVisible();
+    } else {
+      expect(dialog.queryByRole("status")).not.toBeInTheDocument();
+    }
+    await user.click(dialog.getByRole("button", { name: "Quitar" }));
     await waitFor(() => expect(removeUrl?.searchParams.get("version")).toBe("4"));
   });
 

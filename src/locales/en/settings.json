@@ -39,8 +39,8 @@
     "actions": "Actions for {{domain}}",
     "removeTitle": "Remove {{domain}}?",
     "removeDescription": "New emails from {{domain}} will no longer be managed by {{organization}}.",
-    "removeKept_one": "The one already managed stays as it is.",
-    "removeKept_other": "The {{count}} already managed stay as they are.",
+    "removeKept_one": "The email address already managed will stay that way.",
+    "removeKept_other": "The {{n}} email addresses already managed will stay that way.",
     "removed": "We removed {{domain}}.",
     "next": "Next",
     "verifyTitle": "Verify {{domain}}",
@@ -50,6 +50,13 @@
     "copied": "Copied",
     "check": "Check",
     "checking": "Checking…",
-    "removing": "Removing…"
+    "removing": "Removing…",
+    "domainOnly": "Enter only the domain, without @.",
+    "example": "company.example",
+    "duplicate": "This domain is already registered.",
+    "beforeVerification": "Next, you’ll verify the domain with a DNS TXT record. Email addresses will remain unmanaged until then.",
+    "verifyEffect": "Once verified, {{organization}} will manage existing and future email addresses on this domain.",
+    "removePending": "Pending verification will be canceled. Email addresses on this domain will not be managed.",
+    "changed": "The domain has changed. Review the list before trying to remove it again."
   }
 }

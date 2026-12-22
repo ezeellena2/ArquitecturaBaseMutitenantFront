@@ -9,6 +9,8 @@ interface ConfirmDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: string;
+  /** Para identificadores sin espacios, por ejemplo un dominio completo en el título y la explicación. */
+  wrapLongWords?: boolean;
   /** Junto al título, sin sumarse a su nombre: «Propuesta del asistente» cuando la abre una propuesta (Confirmar-Propuesta). */
   titleAside?: ReactNode;
   description?: string;
@@ -47,6 +49,7 @@ export function ConfirmDialog({
   onOpenChange,
   title,
   titleAside,
+  wrapLongWords,
   description,
   confirmLabel,
   confirmDisabledReason,
@@ -69,6 +72,7 @@ export function ConfirmDialog({
     <Dialog open={open} onOpenChange={(next) => { if (!pending) onOpenChange(next); }}>
       <DialogContent
         showCloseButton={false}
+        className={wrapLongWords ? "wrap-anywhere" : undefined}
         onOpenAutoFocus={(event) => { event.preventDefault(); cancel.current?.focus(); }}
         onCloseAutoFocus={restoreFocus}
         size="sm"
