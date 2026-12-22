@@ -173,6 +173,8 @@ describe("Vida del guardado de Configuración", { timeout: 15_000 }, () => {
     server.use(http.put("/api/platform/settings", async () => { await new Promise<void>((resolve) => { release = resolve; }); return result === "success" ? HttpResponse.json({ version: 37 }) : result === "network" ? HttpResponse.error() : HttpResponse.json({ code: "Validation.Failed", detail: "Anterior", errors: { salesEmail: ["Anterior"] } }, { status: 400 }); }));
     const user = userEvent.setup(); const page = await editor(); await confirm(user); await waitFor(() => expect(release).toBeDefined());
     await user.click(within(await back(page)).getByRole("button", { name: "Salir sin guardar" })); await waitFor(() => expect(page.router.state.location.pathname).toBe("/plataforma/legales"));
+    // La URL cambia antes de que React desmonte el editor y cancele el PUT pendiente.
+    expect(await screen.findByRole("heading", { name: "Documentos legales", level: 1 })).toBeVisible();
     await finishMutation(page, release); expect(page.router.state.location.pathname).toBe("/plataforma/legales"); expect(screen.queryByText("Guardamos la configuración.")).not.toBeInTheDocument(); expect(screen.queryByText("Anterior")).not.toBeInTheDocument(); expect(screen.queryByRole("button", { name: "Reintentar" })).not.toBeInTheDocument();
   });
   it("Retry creado antes de Atrás consulta blocker vivo y queda inerte durante y después del bloqueo", async () => {
