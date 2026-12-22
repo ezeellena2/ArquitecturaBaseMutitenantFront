@@ -323,13 +323,13 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
         {/* Tablero Config-Plat-Base2: «Nombre y correos» (273) con «Así llega», y «Privacidad y retención» (272). */}
         <div {...section("mail")}><Section headingIcon={<MailOpen className="size-4" />} title={t("platformSettings:namesTitle")} phone="inset"><SectionFields className="grid gap-3.5 lg:grid-cols-2 lg:gap-x-5">
           <FormField required label={t("platformSettings:fields.appName")} help={t("platformSettings:help.appName", { max: format.formatInteger(emailNameMaxLength) })} error={errors.appName?.message}>
-            <Input {...form.register("appName", { onChange: () => changed("appName") })} maxLength={emailNameMaxLength} autoComplete="off" />
+            <Input {...form.register("appName")} onChangeCapture={() => changed("appName")} maxLength={emailNameMaxLength} autoComplete="off" />
           </FormField>
           <FormField required label={t("platformSettings:fields.senderName")} help={t("platformSettings:help.senderName", { max: format.formatInteger(emailNameMaxLength) })} error={errors.senderName?.message}>
-            <Input {...form.register("senderName", { onChange: () => changed("senderName") })} maxLength={emailNameMaxLength} autoComplete="off" />
+            <Input {...form.register("senderName")} onChangeCapture={() => changed("senderName")} maxLength={emailNameMaxLength} autoComplete="off" />
           </FormField>
           <FormField label={t("platformSettings:fields.emailLogoUrl")} help={t("platformSettings:help.emailLogoUrl")} error={errors.emailLogoUrl?.message}>
-            <Input {...form.register("emailLogoUrl", { onChange: () => changed("emailLogoUrl") })} type="url" inputMode="url" placeholder="https://" autoComplete="off" />
+            <Input {...form.register("emailLogoUrl")} onChangeCapture={() => changed("emailLogoUrl")} type="url" inputMode="url" placeholder="https://" autoComplete="off" />
           </FormField>
           <EmailPreview appName={appName} senderName={senderName} senderAddress={settings.senderAddress} logoUrl={logoUrl} />
         </SectionFields></Section></div>
