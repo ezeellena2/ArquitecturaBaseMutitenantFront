@@ -1,4 +1,4 @@
-import { act, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -56,15 +56,123 @@ function versionedApi(initial: typeof page) {
 }
 
 function subline() {
-  return screen.getByRole("heading", { level: 1, name: "Página pública" }).parentElement!.querySelector("[data-slot='page-subline']")!;
+  return screen.getByRole("heading", { level: 1, name: "Página pública" }).parentElement!.querySelector<HTMLElement>("[data-slot='page-subline']")!;
 }
 
 beforeEach(async () => {
   await configureI18n(referenceDataFixture().cultures);
   await changeCulture("es-AR");
+  server.use(http.get("/api/public-site/slug-availability", () => HttpResponse.json({ availability: "Available" })));
 });
 
 describe("PublicPagePage (tablero Pagina-Org)", () => {
+  it("D05 protege los campos, el logo y el descarte mientras espera el PUT y no reenvía", async () => {
+    const user = userEvent.setup();
+    const current = { ...page, logoDataUri: "data:image/png;base64,YQ==" };
+    const versions: number[] = [];
+    let release!: () => void;
+    const pending = new Promise<void>((resolve) => { release = resolve; });
+    server.use(
+      http.get("/api/organization/public-page", () => HttpResponse.json(current)),
+      http.put("/api/organization/public-page", async ({ request }) => {
+        const body = await request.json() as { name: string; version: number };
+        versions.push(body.version);
+        await pending;
+        current.name = body.name;
+        current.version = body.version + 1;
+        return HttpResponse.json({ version: current.version });
+      }),
+    );
+    renderRouteWithProviders("/org/pagina", { as: "business-e6-admin" });
+    const name = await screen.findByRole("textbox", { name: "Nombre de la página" });
+    const discard = screen.getByRole("button", { name: "Descartar cambios" });
+    await user.type(name, " Sur");
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    try {
+      await waitFor(() => expect(versions).toEqual([8]));
+      await user.type(name, " Norte");
+      expect.soft(name).toHaveValue("Grupo Delta Sur");
+      expect.soft(discard).toBeDisabled();
+      expect.soft(screen.getByRole("button", { name: "Guardando…" })).toBeDisabled();
+      for (const input of screen.getAllByRole("textbox")) expect.soft(input).toBeDisabled();
+      expect.soft(screen.getByLabelText("Subir imagen")).toBeDisabled();
+      expect.soft(screen.getByRole("button", { name: "Quitar imagen" })).toBeDisabled();
+      fireEvent.submit(screen.getByRole("form", { name: "Página pública" }));
+      await user.click(discard);
+      expect.soft(name).toHaveValue("Grupo Delta Sur");
+    } finally {
+      release();
+    }
+    await waitFor(() => expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled());
+    expect(versions).toEqual([8]);
+    expect(name).toHaveValue("Grupo Delta Sur");
+    expect(discard).toBeEnabled();
+    await user.type(name, " 2");
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(versions).toEqual([8, 9]));
+  });
+
+  it("D05 y D06: distingue la organización, la versión que se publica y los cambios locales de la vista previa", async () => {
+    const user = userEvent.setup();
+    const calls: string[] = [];
+    api({ ...page, isPublished: false }, calls);
+    renderRouteWithProviders("/org/pagina", { as: "business-e6-admin" });
+    const name = await screen.findByRole("textbox", { name: "Nombre de la página" });
+    await user.clear(name);
+    await user.type(name, "Mi vista local");
+    expect(subline()).toHaveTextContent("Empresa A · Borrador");
+    expect(within(subline()).getByText("Borrador", { exact: true })).toBeVisible();
+    expect(subline().closest('[data-slot="page-cover"]')).toBeVisible();
+    expect(screen.getByText("Al publicar se usa la versión guardada.")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Guardar cambios" }).closest('[data-slot="page-actions"]')).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Vista previa" }));
+    const preview = await screen.findByRole("dialog", { name: "Vista previa" });
+    expect(preview).toHaveTextContent("Mi vista local");
+    expect(preview).not.toHaveTextContent("Empresa A");
+    await user.click(within(preview.querySelector<HTMLElement>("[data-slot=dialog-footer]")!).getByRole("button", { name: "Cerrar" }));
+    expect(calls).toEqual([]);
+  });
+
+  it("D07: editar la dirección no cambia lo que se abre y cancelar el retiro no escribe", async () => {
+    const user = userEvent.setup();
+    const calls: string[] = [];
+    api(page, calls);
+    renderRouteWithProviders("/org/pagina", { as: "business-e6-admin" });
+    const slug = await screen.findByRole("textbox", { name: "Dirección de la página" });
+    await user.clear(slug);
+    await user.type(slug, "nuevo");
+    expect(screen.getByText("La página sigue visible en grupo-delta.localtest.me:5174 hasta que guardes la nueva dirección.")).toBeVisible();
+    expect(screen.getByRole("link", { name: "Ver página" })).toHaveAttribute("href", "https://grupo-delta.localtest.me:5174/");
+    await user.click(screen.getByRole("switch"));
+    const dialog = await screen.findByRole("dialog", { name: "¿Despublicar la página?" });
+    expect(dialog).toHaveTextContent("grupo-delta.localtest.me:5174");
+    await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+    expect(slug).toHaveValue("nuevo");
+    expect(slug).toHaveAccessibleDescription(".localtest.me:5174");
+    expect(calls).toEqual([]);
+  });
+
+  it("D08: una relectura no reemplaza la dirección ni la versión del retiro abierto", async () => {
+    const user = userEvent.setup();
+    const backend = versionedApi(page);
+    server.use(http.post("/api/organization/public-page/unpublish", async ({ request }) => {
+      const body = await request.json() as { version: number };
+      backend.writes.push(body);
+      return HttpResponse.json({ code: "General.ConcurrencyConflict" }, { status: 409, headers: { "Content-Type": "application/problem+json" } });
+    }));
+    const { queryClient } = renderRouteWithProviders("/org/pagina", { as: "business-e6-admin" });
+    await user.click(await screen.findByRole("switch"));
+    const dialog = await screen.findByRole("dialog", { name: "¿Despublicar la página?" });
+    backend.current = { ...page, slug: "otro", version: 9 };
+    await act(() => queryClient.invalidateQueries({ queryKey: ["organization-public-page"] }));
+    await waitFor(() => expect(screen.getByText("Ver página").closest("a")).toHaveAttribute("href", "https://otro.localtest.me:5174/"));
+    expect(dialog).toHaveTextContent("grupo-delta.localtest.me:5174");
+    await user.click(within(dialog).getByRole("button", { name: "Despublicar" }));
+    await waitFor(() => expect(backend.writes).toEqual([{ version: 8 }]));
+    await waitFor(() => expect(dialog).not.toBeInTheDocument());
+    expect(screen.getByRole("switch")).toBeChecked();
+  });
+
   it("la descripción limita el pegado al máximo que acepta el servidor", async () => {
     api(page);
     renderRouteWithProviders("/org/pagina", { as: "business-e6-admin" });
@@ -112,7 +220,7 @@ describe("PublicPagePage (tablero Pagina-Org)", () => {
     expect(visible.parentElement).toHaveClass("min-h-14");
     expect(visible).toHaveClass("data-[size=default]:w-9", "data-[size=default]:h-5", "data-[state=unchecked]:bg-[var(--borde2)]");
     expect(screen.getByText("GD")).toHaveClass("size-10", "rounded-[0.625rem]", "text-[0.875rem]");
-    expect(subline()).toHaveTextContent(/^Publicada$/);
+    expect(subline()).toHaveTextContent(/^Empresa A · Publicada$/);
     expect(screen.getByRole("link", { name: "Ver página" })).toHaveAttribute("href", "https://grupo-delta.localtest.me:5174/");
     expect(screen.queryByRole("button", { name: "Despublicar" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled();
@@ -149,7 +257,7 @@ describe("PublicPagePage (tablero Pagina-Org)", () => {
 
     const visible = await screen.findByRole("switch", { name: "Visible en grupo-delta.localtest.me:5174" });
     expect(visible).not.toBeChecked();
-    expect(subline()).toHaveTextContent(/^Borrador$/);
+    expect(subline()).toHaveTextContent(/^Empresa A · Borrador$/);
     expect(screen.getByRole("button", { name: "Vista previa" })).toBeVisible();
     await user.click(visible);
     await waitFor(() => expect(calls).toEqual(["publish {\"version\":8}"]));
@@ -228,7 +336,7 @@ describe("PublicPagePage (tablero Pagina-Org)", () => {
     const toggle = await screen.findByRole("switch", { name: "Visible en grupo-delta.localtest.me:5174" });
     expect(toggle).toHaveAttribute("aria-disabled", "true");
     expect(toggle).not.toBeDisabled();
-    expect(subline()).toHaveTextContent(/^Despublicada por la plataforma$/);
+    expect(subline()).toHaveTextContent(/^Empresa A · Despublicada por la plataforma$/);
     // Tablero Pagina-Org (.o-fila-tit, .o-i): la ⓘ va a 6 de la dirección, en su mismo grupo, y el interruptor aparte; en
     // el teléfono la dirección entra entera.
     const info = screen.getByRole("button", { name: "Ver el motivo y qué podés hacer" });
@@ -271,7 +379,7 @@ describe("PublicPagePage (tablero Pagina-Org)", () => {
     api({ ...page, slug: null as unknown as string, isPublished: false }, calls);
     renderRouteWithProviders("/org/pagina", { as: "business-e6-admin" });
 
-    const toggle = await screen.findByRole("switch", { name: /^Visible en/ });
+    const toggle = await screen.findByRole("switch", { name: "Sin dirección guardada" });
     expect(toggle).toHaveAttribute("aria-disabled", "true");
     await user.click(toggle);
     const notice = await screen.findByRole("dialog", { name: "Página sin dirección" });
@@ -313,10 +421,10 @@ describe("PublicPagePage (tablero Pagina-Org)", () => {
     const { router } = renderRouteWithProviders("/org/pagina", { as: "business-e6-admin" });
 
     const name = await within(await screen.findByRole("region", { name: "Página" })).findByRole("textbox", { name: "Nombre de la página" });
-    expect(subline()).toHaveTextContent(/^Publicada$/);
+    expect(subline()).toHaveTextContent(/^Empresa A · Publicada$/);
     await user.clear(name);
     await user.type(name, "Grupo Delta Norte");
-    expect(subline()).toHaveTextContent(/^Publicada$/);
+    expect(subline()).toHaveTextContent(/^Empresa A · Publicada$/);
 
     await user.click(screen.getByRole("link", { name: "Empresas" }));
     expect(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" })).toBeVisible();
@@ -450,7 +558,7 @@ describe("PublicPagePage (tablero Pagina-Org)", () => {
 
     await user.click(screen.getByRole("switch", { name: "Visible en grupo-delta.localtest.me:5174" }));
     expect(await screen.findByText("Publicamos tu página.")).toBeVisible();
-    await waitFor(() => expect(subline()).toHaveTextContent(/^Publicada$/));
+    await waitFor(() => expect(subline()).toHaveTextContent(/^Empresa A · Publicada$/));
     expect(name).toHaveValue("Grupo Delta Norte");
     await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
 

@@ -39,8 +39,8 @@
     "actions": "Acciones de {{domain}}",
     "removeTitle": "¿Quitar {{domain}}?",
     "removeDescription": "Los correos nuevos de {{domain}} ya no quedan administrados por {{organization}}.",
-    "removeKept_one": "El que ya lo está sigue igual.",
-    "removeKept_other": "Los {{count}} que ya lo están siguen igual.",
+    "removeKept_one": "El correo que ya está administrado sigue igual.",
+    "removeKept_other": "Los {{n}} correos que ya están administrados siguen igual.",
     "removed": "Quitamos {{domain}}.",
     "next": "Siguiente",
     "verifyTitle": "Verificar {{domain}}",
@@ -50,6 +50,13 @@
     "copied": "Copiado",
     "check": "Comprobar",
     "checking": "Comprobando…",
-    "removing": "Quitando…"
+    "removing": "Quitando…",
+    "domainOnly": "Escribí solo el dominio, sin @.",
+    "example": "empresa.example",
+    "duplicate": "Este dominio ya está registrado.",
+    "beforeVerification": "Después vas a verificarlo con un registro TXT en el DNS. Hasta entonces, los correos siguen sin administrar.",
+    "verifyEffect": "Al verificar, {{organization}} administrará los correos actuales y futuros de este dominio.",
+    "removePending": "Se cancela la verificación pendiente. No se van a administrar correos de este dominio.",
+    "changed": "El dominio cambió. Revisá la lista antes de volver a quitarlo."
   }
 }

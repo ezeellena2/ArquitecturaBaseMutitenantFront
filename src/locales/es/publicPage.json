@@ -1,5 +1,11 @@
 {
   "title": "Página pública",
+  "logoHint": "PNG, JPEG o WebP · Hasta 512 KiB",
+  "addressPending": "La página sigue visible en {{host}} hasta que guardes la nueva dirección.",
+  "publishSaved": "Al publicar se usa la versión guardada.",
+  "visibleToAll": "Visible para todos",
+  "missingAddress": "Sin dirección guardada",
+  "saveAddress": "Guardá una dirección para publicar.",
   "logoTitle": "Logo",
   "contactTitle": "Contacto",
   "saved": "Guardamos la página.",

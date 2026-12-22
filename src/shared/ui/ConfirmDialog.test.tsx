@@ -34,6 +34,13 @@ describe("ConfirmDialog", () => {
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 
+  it("parte un dominio largo como último recurso solo cuando el diálogo lo solicita", () => {
+    const title = "¿Quitar correo.sucursales.empresa-del-sur.example.test?";
+    renderWithProviders(<ConfirmDialog open wrapLongWords title={title} description={title} onOpenChange={() => {}} confirmLabel="Quitar" onConfirm={() => {}} />);
+    expect(screen.getByRole("dialog", { name: title })).toHaveClass("wrap-anywhere");
+    expect(screen.getByRole("heading", { name: title })).toHaveTextContent(title);
+  });
+
   // La galería en el teléfono (base de la 12, segunda parte): «¿Reenviar la invitación a julieta.molina@arquitecturabase.
   // ejemplo.com?» ensanchaba el diálogo a 450 px en 390. Un correo del título baja de renglón después de la @ y antes de un
   // punto del dominio (174), nunca en cualquier letra.
@@ -41,6 +48,7 @@ describe("ConfirmDialog", () => {
     renderWithProviders(<ConfirmDialog open onOpenChange={() => {}} confirmLabel="Reenviar" onConfirm={() => {}}
       title="¿Reenviar la invitación a julieta.molina@arquitecturabase.ejemplo.com?" />);
     const title = screen.getByRole("heading", { name: "¿Reenviar la invitación a julieta.molina@arquitecturabase.ejemplo.com?" });
+    expect(screen.getByRole("dialog")).not.toHaveClass("wrap-anywhere");
     expect(title.innerHTML).toContain("julieta.molina@<wbr>arquitecturabase<wbr>.ejemplo<wbr>.com?");
     expect(title.innerHTML).toContain("¿Reenviar la invitación a ");
   });

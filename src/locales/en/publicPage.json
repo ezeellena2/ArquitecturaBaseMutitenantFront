@@ -1,5 +1,11 @@
 {
   "title": "Public page",
+  "logoHint": "PNG, JPEG or WebP · Up to 512 KiB",
+  "addressPending": "The page stays visible at {{host}} until you save the new address.",
+  "publishSaved": "Publishing uses the saved version.",
+  "visibleToAll": "Visible to everyone",
+  "missingAddress": "No saved address",
+  "saveAddress": "Save an address to publish.",
   "logoTitle": "Logo",
   "contactTitle": "Contact",
   "saved": "We saved the page.",
