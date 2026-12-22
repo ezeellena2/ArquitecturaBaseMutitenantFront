@@ -39,7 +39,9 @@ export function PhoneOrganizationHome({ organization, moduleCards, groups, onOpe
   groups: readonly PendingRowGroup[];
 }) {
   return <>
-    <Shortcuts organization={organization} moduleCards={moduleCards} groups={groups} />
+    <div className="@container">
+      <Shortcuts organization={organization} moduleCards={moduleCards} groups={groups} />
+    </div>
     <div className="h-2 shrink-0 bg-[var(--s2)]" />
     <ToResolveRows groups={groups} onOpen={onOpen} />
   </>;
@@ -76,7 +78,7 @@ function Shortcuts({ organization, moduleCards, groups }: { organization: HomeOr
     ...moduleCards.map(({ card }) => ({ key: card.key, Icon: card.icon, to: card.to, label: t(card.shortKey) })),
   ];
 
-  return <nav aria-label={t("areas")} className="grid grid-cols-3 min-[384px]:grid-cols-4 gap-1.5 px-2 pb-4 pt-5">
+  return <nav aria-label={t("areas")} className="grid grid-cols-3 @sm:grid-cols-4 gap-1.5 px-2 pb-4 pt-5">
     {shortcuts.map(({ key: area, Icon, to, label }) => {
       const count = pendingByArea.get(area) ?? 0;
       return <Link key={area} to={to} aria-label={count > 0 ? t("shortcutPending", { area: label, count }) : label}
