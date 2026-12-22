@@ -54,6 +54,11 @@ describe("contrato de auditoría de organización entre back y front", () => {
     expect(page).toContain("row.whereText");
     // El nombre afectado llega en actionText («Cambió los roles de Tomás Acosta»), como el tablero Auditoria-Org.
     expect(page).toContain("row.actionText");
-    expect(page).toContain("selected.actorEmail");
+    // «Quién» solo muestra el correo de una persona. El detalle conserva esa restricción en ambos anchos.
+    expect(builder).toContain("row.ActorKind == AuditActorKind.User ? row.ActorEmail : null");
+    expect(openApi.components.schemas.OrganizationAuditEntryResponse.properties).toHaveProperty("actorEmail");
+    expect(page).toContain('const email = row.actorKind === "User" ? row.actorEmail : null');
+    expect(page).toMatch(/\{email && <span[^>]*>\{email\}<\/span>\}/);
+    expect(page).toContain("[actorName(row), email].filter(Boolean)");
   });
 });
