@@ -1,7 +1,7 @@
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { configureI18n, changeCulture } from "@/shared/i18n";
 import { referenceDataFixture } from "@/test/mocks/handlers";
@@ -66,6 +66,37 @@ beforeEach(async () => {
 });
 
 describe("PublicPagePage (tablero Pagina-Org)", () => {
+  it("D05 distingue la lectura del logo del guardado y no envía un borrador a medio cargar", async () => {
+    const user = userEvent.setup();
+    const backend = versionedApi(page);
+    renderRouteWithProviders("/org/pagina", { as: "business-e6-admin" });
+    const name = await screen.findByRole("textbox", { name: "Nombre de la página" });
+    const save = screen.getByRole("button", { name: "Guardar cambios" });
+    expect(save).toBeDisabled();
+    await user.type(name, " Sur");
+    expect(save).toBeEnabled();
+    const read = FileReader.prototype.readAsDataURL;
+    let release!: () => void;
+    const reader = vi.spyOn(FileReader.prototype, "readAsDataURL").mockImplementationOnce(function (this: FileReader, file) {
+      release = () => read.call(this, file);
+    });
+    try {
+      await user.upload(screen.getByLabelText("Subir imagen"), new File(["a"], "logo.png", { type: "image/png" }));
+      expect(save).toBeDisabled();
+      expect(save).toHaveAccessibleName("Cargando…");
+      expect(screen.getByRole("button", { name: "Descartar cambios" })).toBeDisabled();
+      fireEvent.submit(screen.getByRole("form", { name: "Página pública" }));
+      await user.click(save);
+      expect(backend.writes).toHaveLength(0);
+      release();
+      await waitFor(() => expect(save).toBeEnabled());
+      await user.click(save);
+      await waitFor(() => expect(backend.writes).toMatchObject([{ name: "Grupo Delta Sur", logoBase64: "YQ==" }]));
+    } finally {
+      reader.mockRestore();
+    }
+  });
+
   it("D05 protege los campos, el logo y el descarte mientras espera el PUT y no reenvía", async () => {
     const user = userEvent.setup();
     const current = { ...page, logoDataUri: "data:image/png;base64,YQ==" };

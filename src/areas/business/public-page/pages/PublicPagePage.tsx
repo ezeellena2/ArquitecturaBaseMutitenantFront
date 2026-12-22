@@ -245,7 +245,8 @@ function PublicPageEditor({ page, loadError, reload }: { page: PublicPageRespons
         : { label: t("publicPage:preview"), onClick: () => setPreviewOpen(true) }}
       actions={<>
         <Button type="button" variant="outline" disabled={writing || readingLogo} onClick={discard}>{t("publicPage:discard")}</Button>
-        <Button type="submit" form="public-page-editor" disabled={!isDirty || readingLogo} pending={writing}>{t("publicPage:save")}</Button>
+        <Button type="submit" form="public-page-editor" disabled={!isDirty} pending={writing || readingLogo}
+          pendingLabel={readingLogo ? t("common:states.loading") : undefined}>{t("publicPage:save")}</Button>
       </>}
     >
       {/* Tablero M-Pagina-Org: los campos van adentro de la tarjeta blanca, uno debajo del otro. */}
