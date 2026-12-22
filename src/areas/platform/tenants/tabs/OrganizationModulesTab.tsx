@@ -1,6 +1,7 @@
+import { focusIdentity } from "@/shared/hooks/useListReturn";
 import { useMountedRef } from "@/shared/hooks/useMountedRef";
 import { useQueryClient, type UseQueryResult } from "@tanstack/react-query";
-import { useCallback, useLayoutEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { usePermissions } from "@/auth/usePermissions";
@@ -53,6 +54,14 @@ export function OrganizationModulesTab({ organization, query, writes, onWrite, o
   const { data: me } = useCurrentUser();
   const moduleWriteKey = useCallback((key: string) => JSON.stringify([me?.access, me?.id, me?.activeTenantId ?? null, key]), [me?.access, me?.id, me?.activeTenantId]);
   const editable = canPlatform("platform.tenants.manage") && organization.status !== "Closed";
+  const confirmingKey = useRef<string | undefined>(undefined);
+  if (!editable && confirmation) setConfirmation(null);
+  useEffect(() => {
+    if (!editable && confirmingKey.current && document.activeElement === document.body) {
+      focusIdentity(confirmingKey.current);
+    }
+    confirmingKey.current = confirmation?.feature.key;
+  }, [editable, confirmation]);
   const rows = useMemo(() => (query.data ?? []).map((feature) => ({ ...feature, ...writes.get(feature.key) })), [query.data, writes]);
   const onContribution = useCallback((key: string, ui: OrganizationUi | null) => {
     setContributions((current) => {
@@ -127,7 +136,7 @@ export function OrganizationModulesTab({ organization, query, writes, onWrite, o
           <p className="text-sm text-[var(--t2)]">{t("platformTenants:quick.scope")}</p>
         </>}
       </QuickDetail> : null}
-    {confirmation ? <ModuleReasonDialog organization={organization} moduleLabel={moduleName(confirmation.feature.key)} confirmation={confirmation} onClose={(conflicted) => {
+    {confirmation && editable ? <ModuleReasonDialog organization={organization} moduleLabel={moduleName(confirmation.feature.key)} confirmation={confirmation} onClose={(conflicted) => {
       if (conflicted) onConflict(confirmation.feature.key); setConfirmation((current) => current === confirmation ? null : current);
     }} onSuccess={(write) => {
       onWrite(confirmation.feature.key, write);

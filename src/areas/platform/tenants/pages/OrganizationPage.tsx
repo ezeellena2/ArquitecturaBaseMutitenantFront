@@ -1,6 +1,6 @@
 import { useListReturn } from "@/shared/hooks/useListReturn";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Suspense, useState, type ComponentType } from "react";
+import { Suspense, useEffect, useRef, useState, type ComponentType } from "react";
 import { useTranslation } from "react-i18next";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
 import { useParams } from "react-router";
@@ -67,6 +67,15 @@ function OrganizationDetail({ id }: { id: string }) {
   const [domainWrites, setDomainWrites] = useState(() => new Map<string, OwnDomainWrite>());
   const [publicPageWrite, setPublicPageWrite] = useState<OwnPublicPageWrite>();
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
+  const wasConfirming = useRef(false);
+  if (!canManage && confirmation) setConfirmation(null);
+  useEffect(() => {
+    // Con el permiso se va también el botón que abrió la confirmación.
+    if (!canManage && wasConfirming.current && document.activeElement === document.body) {
+      document.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus();
+    }
+    wasConfirming.current = Boolean(confirmation);
+  }, [canManage, confirmation]);
   const [ownWrites, setOwnWrites] = useState(() => new Map<string, OwnWrite>());
   // Un cambio de estado también resuelve la organización que esperaba aprobación en la campana.
   const invalidate = () => Promise.all([client.invalidateQueries({ queryKey: tenantsQueryRoot }), invalidateNotifications(client)]);
@@ -125,7 +134,7 @@ function OrganizationDetail({ id }: { id: string }) {
           </Suspense>,
         })),
       ] }} />
-    {confirmation ? <OrganizationStateDialog confirmation={confirmation} onClose={(conflicted) => {
+    {confirmation && canManage ? <OrganizationStateDialog confirmation={confirmation} onClose={(conflicted) => {
       if (conflicted) { setOwnWrites((previous) => { const next = new Map(previous); next.delete(confirmation.organization.id); return next; }); void invalidateNotifications(client); }
       setConfirmation((current) => current === confirmation ? null : current);
     }} onSuccess={(response, status) => {

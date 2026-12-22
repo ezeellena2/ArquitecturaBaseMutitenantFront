@@ -272,7 +272,7 @@ export function Page({
       {/* «Criterio · Marco», La banda de la página (.bnd): el título crece con el contenido. */}
       <header data-slot={cover ? "page-cover" : undefined}
         className={cover ? cn(coverClass, "mx-4 mt-4 flex-wrap lg:mx-6 lg:mt-5 [&_h1]:text-2xl [&_h1]:text-[var(--superficie)] [&_[data-slot=page-subline]]:mt-1 [&_[data-slot=page-subline]]:text-[var(--superficie)]") : "flex min-h-[4.71rem] flex-wrap items-center justify-between gap-4 border-b border-[var(--borde)] bg-[var(--superficie)] px-4 py-3 lg:flex-nowrap lg:px-6"}>
-        <div className="flex min-w-0 flex-[1_1_12rem] items-center gap-3 md:flex-1">
+        <div className={cn("flex min-w-0 flex-[1_1_12rem] items-center gap-3", !cover && "md:flex-1")}>
           {backTo ? (
             <Link
               to={backTo.to} state={backTo.state}

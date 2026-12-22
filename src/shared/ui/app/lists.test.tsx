@@ -9,10 +9,25 @@ import { FilterBar } from "../FilterBar";
 import { Page } from "../Page";
 import { Pagination } from "../Pagination";
 import { AppChromeProvider } from "./AppChrome";
-import { ListCard, ListRow, RowAvatar } from "./ListRow";
+import { CompactIdentity, CompactPhoneRow, ListCard, ListRow, RowAvatar } from "./ListRow";
 
 beforeAll(async () => {
   await configureI18n([{ code: "es-AR", languageCode: "es", fallbackCulture: null, isEnabled: true, isDefault: true }]);
+});
+
+it("permite bajar el alcance sin desplazar el menú ni comprimir el estado de la identidad", () => {
+  const name = "Administración regional";
+  const status = "Invitación pendiente";
+  const identity = <CompactIdentity id="1" title={name} leading="A" status={status} onOpen={vi.fn()} />;
+  render(<ul><CompactPhoneRow identity={identity} summary="Organización" trailing={<button>{"Acciones"}</button>} /></ul>);
+
+  const button = screen.getByRole("button", { name: /Administración regional/ });
+  expect(button).toHaveAccessibleDescription(status);
+  expect(screen.getByText(status)).toHaveClass("shrink-0", "max-w-full");
+  const group = screen.getByText("Organización").parentElement;
+  expect(group).toHaveClass("flex-wrap");
+  expect(group).toContainElement(button);
+  expect(group).not.toContainElement(screen.getByRole("button", { name: "Acciones" }));
 });
 
 const phone = { phone: true, parent: { to: "/mas", label: "Volver a Más" }, subtitle: "Administración", hideBottomNav: () => {} };

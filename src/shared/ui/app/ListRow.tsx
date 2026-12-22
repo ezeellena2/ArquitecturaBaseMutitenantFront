@@ -104,8 +104,10 @@ export function CompactPhoneRow({ identity, summary, trailing }: {
   trailing?: ReactNode;
 }) {
   return <li className="flex min-h-14 items-center gap-2 border-b border-[var(--borde)] py-1 pr-1 pl-3 last:border-none">
-    {identity}
-    <span className="max-w-[38%] text-right text-xs wrap-anywhere empty:hidden">{summary}</span>
+    <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2">
+      {identity}
+      <span className="ml-auto min-w-0 text-right text-xs wrap-anywhere empty:hidden">{summary}</span>
+    </div>
     {trailing}
   </li>;
 }
@@ -118,12 +120,12 @@ export function CompactIdentity({ id, leading, title, status, onOpen }: {
   onOpen: (trigger: HTMLButtonElement) => void;
 }) {
   const statusId = useId();
-  return <div className="flex min-w-0 flex-1 items-center gap-1.5">
+  return <div className="flex min-w-0 flex-[1_1_10rem] flex-wrap items-center gap-1.5">
     <button type="button" aria-haspopup="dialog" aria-describedby={status ? statusId : undefined} data-detail-id={id} onClick={(event) => onOpen(event.currentTarget)}
-      className="flex min-h-11 min-w-0 items-center gap-2 rounded-md text-left text-sm font-semibold text-[var(--t1)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--foco)]">
+      className="flex min-h-11 max-w-fit min-w-0 flex-[1_1_10rem] items-center gap-2 rounded-md text-left text-sm font-semibold text-[var(--t1)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--foco)]">
       {leading}<span className="min-w-0 wrap-anywhere">{title}</span>
     </button>
-    {status ? <span id={statusId} className="contents">{status}</span> : null}
+    {status ? <span id={statusId} className="inline-flex max-w-full shrink-0">{status}</span> : null}
   </div>;
 }
 

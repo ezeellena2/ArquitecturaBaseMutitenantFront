@@ -932,6 +932,72 @@ describe.each([false, true])("Usuarios · identidad y permisos · teléfono %s",
     await waitFor(() => expect(next).toHaveFocus());
   });
 
+  it("consulta rápida · tras un 404 espera la recarga para enfocar la siguiente fila", async () => {
+    const user = userEvent.setup();
+    let resolve!: () => void;
+    const promise = new Promise<void>((release) => { resolve = release; });
+    renderRouteWithProviders("/org/usuarios", { as });
+    const origin = await identity();
+    const reloading = vi.fn();
+    server.use(
+      http.get("/api/users/member-1", () => HttpResponse.json({ code: "Users.User.NotFound" }, { status: 404 })),
+      http.get("/api/users/paged", async () => {
+        reloading();
+        await promise;
+        return HttpResponse.json({ items: [neighbor], page: 1, pageSize: 10, totalCount: 1, totalPages: 1, hasPrevious: false, hasNext: false });
+      }),
+    );
+    try {
+      await user.click(origin);
+      await waitFor(() => expect(reloading).toHaveBeenCalledOnce());
+      await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+      if (phone) await waitFor(() => expect(origin.closest("ul")).toHaveAttribute("inert"));
+    } finally { resolve(); }
+    await waitFor(() => expect(origin).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole("button", { name: neighbor.displayName })).toHaveFocus());
+  });
+
+  it("consulta rápida · tras un 500 solo vuelve a leer al pulsar Reintentar", async () => {
+    const user = userEvent.setup();
+    const read = vi.fn();
+    server.use(http.get("/api/users/member-1", () => {
+      read();
+      return read.mock.calls.length === 1 ? HttpResponse.json({ status: 500 }, { status: 500 }) : HttpResponse.json(member);
+    }));
+    renderRouteWithProviders("/org/usuarios", { as });
+    await user.click(await identity());
+    const detail = within(await screen.findByRole("dialog"));
+    const retry = await detail.findByRole("button", { name: "Reintentar" });
+    expect(read).toHaveBeenCalledOnce();
+    expect(detail.queryByText(member.email)).not.toBeInTheDocument();
+    await user.click(retry);
+    expect(await detail.findByText(member.email)).toBeVisible();
+    expect(read).toHaveBeenCalledTimes(2);
+  });
+
+  it("consulta rápida · exige confirmar el reenvío si la entrega pasó a Sin confirmar", async () => {
+    const user = userEvent.setup();
+    const sent = vi.fn();
+    const invitation = { ...member, userId: null, roles: [], state: "Invited", invitationId: "inv-1",
+      invitationDelivery: "Pending", invitationIssuedAtUtc: "2026-09-25T12:00:00Z", invitationExpiresAtUtc: "2027-10-02T12:00:00Z" };
+    mockMembers([invitation]);
+    server.use(
+      http.get("/api/users/member-1", () => HttpResponse.json({ ...invitation, invitationDelivery: "Uncertain" })),
+      http.post("/api/users/invitations/inv-1/resend", () => { sent(); return HttpResponse.json("inv-new"); }),
+    );
+    renderRouteWithProviders("/org/usuarios", { as });
+    await user.click(await identity());
+    expect(await within(await screen.findByRole("dialog")).findByText("Sin confirmar")).toBeVisible();
+    await user.keyboard("{Escape}");
+    await menu(user, "Acciones de " + member.displayName);
+    await user.click(await screen.findByRole("menuitem", { name: "Reenviar invitación" }));
+    await waitFor(() => expect(screen.queryByRole("dialog") || sent.mock.calls.length).toBeTruthy());
+    expect(sent).not.toHaveBeenCalled();
+    const dialog = await screen.findByRole("dialog", { name: "¿Reenviar la invitación a Lucía Fernández?" });
+    await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+    expect(sent).not.toHaveBeenCalled();
+  });
+
   it.each([403, 404])("revalida antes de cada lectura, sin revelar el contacto al recibir %s", async (status) => {
     const user = userEvent.setup();
     const me = { ...currentUsers[as], permissions: ["users.read"], effectivePermissions: { organization: ["users.read"], platform: [], companies: {} } };

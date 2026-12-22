@@ -45,6 +45,23 @@ beforeEach(async () => {
 });
 
 describe("Ficha de Organización", () => {
+  it("V7C descarta la suspensión al perder gestión y devuelve el foco a la pestaña activa", async () => {
+    const user = userEvent.setup();
+    const suspend = vi.fn();
+    server.use(http.post("/api/platform/tenants/delta/suspend", () => { suspend(); return HttpResponse.json({ version: 3 }); }));
+    const { queryClient } = render();
+    await openAction(user, "Suspender");
+    await user.type(screen.getByRole("textbox", { name: "Motivo" }), "Revisión");
+    const submit = within(screen.getByRole("dialog")).getByRole("button", { name: "Suspender" });
+    act(() => queryClient.setQueryData(currentUserQueryKey, { ...platformOperator, effectivePermissions: { ...platformOperator.effectivePermissions, platform: ["platform.tenants.read"] } }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole("tab", { name: "Historial" })).toHaveFocus());
+    fireEvent.click(submit);
+    act(() => queryClient.setQueryData(currentUserQueryKey, platformOperator));
+    await screen.findByRole("button", { name: /^Acciones de Grupo / });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(suspend).not.toHaveBeenCalled();
+  });
   it("monta banda, resumen, Historial sin cantidad y Dueños con cantidad; axe", async () => {
     const { container } = render();
     expect(await screen.findByRole("heading", { name: "Grupo Delta" })).toBeVisible();

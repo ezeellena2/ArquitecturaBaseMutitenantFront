@@ -11,6 +11,13 @@ import { changeCulture, configureI18n } from "@/shared/i18n";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 
 describe("Page", () => {
+  it("mantiene el espacio del título cuando la portada comparte ancho con el menú lateral", () => {
+    renderWithProviders(<Page title="Empresas" cover={{ leading: "E" }}><p>{"Contenido"}</p></Page>);
+    const title = screen.getByRole("heading", { level: 1 }).closest("header")?.firstElementChild;
+    expect(title).toHaveClass("flex-[1_1_12rem]");
+    expect(title).not.toHaveClass("md:flex-1");
+  });
+
   it("names the screen with a single level-one heading", () => {
     renderWithProviders(
       <Page title="Usuarios">

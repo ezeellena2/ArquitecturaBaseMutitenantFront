@@ -5,8 +5,8 @@ import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { InfoTip } from "@/shared/ui/InfoTip";
 import { StatusBadge } from "@/shared/ui/format/StatusBadge";
-import { Dialog, DialogBody, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogClose } from "@/shared/ui/dialog";
-import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
+import { QuickDetail } from "@/shared/ui/QuickDetail";
+import { useQuickDetail } from "@/shared/hooks/useQuickDetail";
 import { Building2, Contact, Shield, Pencil, Plus, Smartphone, Power, Trash2, Users } from "lucide-react";
 import { CloseIcon, RotateIcon } from "@/shared/ui/icons";
 import { useEffect, useRef, useState } from "react";
@@ -14,7 +14,7 @@ import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { usePermissions } from "@/auth/usePermissions";
-import { apiErrorMessage, isNotFoundError, isPermissionLossError, isRateLimitError, toastActionError } from "@/shared/api/errorMessage";
+import { apiErrorMessage, isRateLimitError, toastActionError } from "@/shared/api/errorMessage";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import type { OrganizationUserResponse, OrganizationUserState } from "@/shared/api/types";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
@@ -28,16 +28,15 @@ import { Pagination } from "@/shared/ui/Pagination";
 import { RowActions, type RowAction } from "@/shared/ui/RowActions";
 import { useResourceAction } from "@/shared/hooks/useResourceAction";
 import { Surface } from "@/shared/ui/Surface";
-import { FormError } from "@/shared/ui/FormError";
-import { toastError, toastSuccess } from "@/shared/ui/sonner";
-import { changeUserStatus, fetchUser, fetchUserCounts, fetchUsers, removeUser, resendUserInvitation, revokeUserInvitation, userCountsQueryKey, usersQueryKey, usersQueryRoot, type UsersQuery } from "../api/users";
+import { toastSuccess } from "@/shared/ui/sonner";
+import { changeUserStatus, fetchUser, fetchUserCounts, fetchUsers, removeUser, resendUserInvitation, revokeUserInvitation, userQueryKey, userCountsQueryKey, usersQueryKey, usersQueryRoot, type UsersQuery } from "../api/users";
 import { createUserColumns, repeatedNames, personAvatar, userStateTones, removalDescription, userDetails, userSortColumns, userContactText, userInvitationChannel, userPhoneRow } from "../columns";
 import { InviteUserDialog } from "../components/InviteUserDialog";
 import { activeOrganization } from "@/tenancy/access";
 import { useModulePageActions } from "@/shared/modules/useModules";
 import { useFormat } from "@/shared/format/useFormat";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
-import { invitationPerson, useResendInvitation } from "@/shared/hooks/useResendInvitation";
+import { invitationPerson, rememberUncertainDelivery, useResendInvitation } from "@/shared/hooks/useResendInvitation";
 import { ResendInvitationDialog } from "@/shared/ui/InvitationDelivery";
 
 const userFilterKeys = ["state", "companyId"] as const;
@@ -126,13 +125,11 @@ function UserList() {
   // Las opciones del filtro «Empresa»: «Todas», cada empresa activa y «Sin empresa», sin cantidades (143).
   const companyCountTargets = ["all", ...(companies.data?.items ?? []).filter((company) => company.status === "Active").map((company) => company.id), withoutCompanyValue];
   const [inviteOpen, setInviteOpen] = useState(false);
-  const [reading, setReading] = useState<{ id: string; index: number; trigger: HTMLElement | null } | null>(null);
-  const selected = reading && !users.error && !users.isPlaceholderData
-    ? users.data?.items.find((item) => item.memberId === reading.id) : undefined;
-  if (reading && !selected) setReading(null);
-  const showDetail = (member: OrganizationUserResponse, trigger: HTMLElement | null) => setReading({
-    id: member.memberId, index: users.data?.items.indexOf(member) ?? 0, trigger,
-  });
+  const { selection, open, close } = useQuickDetail(JSON.stringify(["users", query, canManage, canInvite]), users.isFetching);
+  const visible = selection && !users.error && !users.isPlaceholderData && users.data?.items.some((item) => item.memberId === selection.id);
+  if (selection && !visible) close();
+  const showDetail = (member: OrganizationUserResponse, trigger: HTMLElement | null) =>
+    open(member.memberId, trigger, users.data?.items.indexOf(member) ?? 0);
   const [confirmTrigger, setConfirmTrigger] = useState<HTMLElement | null>(null);
   const [target, setTarget] = useState<OrganizationUserResponse | null>(null);
   const [confirmAction, setConfirmAction] = useState<"revoke" | "disable" | "remove" | null>(null);
@@ -261,7 +258,13 @@ function UserList() {
       </Surface>
     </Page>
 
-    {reading && selected ? <UserQuickDetail memberId={selected.memberId} index={reading.index} trigger={reading.trigger} onClose={() => setReading(null)} /> : null}
+    {selection && visible ? <QuickDetail selection={selection} onClose={close} title={t("users:quickDetail")}
+      queryKey={userQueryKey(selection.id)} load={(signal) => fetchUser(selection.id, signal)}
+      matches={(member) => member.memberId === selection.id} onMissing={invalidate}
+      onRead={(member, at) => rememberUncertainDelivery<OrganizationUserResponse>(client, usersQueryKey(query), member, at,
+        (row) => row.memberId === member.memberId && Boolean(member.invitationId) && row.invitationId === member.invitationId)}>
+      {(member) => <UserQuickDetail selected={member} />}
+    </QuickDetail> : null}
     {inviteOpen && canInvite ? <InviteUserDialog onClose={() => setInviteOpen(false)} onInvited={invalidate} /> : null}
 
     <ConfirmDialog returnFocusTo={confirmTrigger} open={confirmAction !== null && Boolean(allowed)} onOpenChange={(open) => { if (!open) { setConfirmAction(null); setTarget(null); } }} destructive={confirmAction === "remove" || confirmAction === "revoke"}
@@ -280,61 +283,20 @@ function UserList() {
   </>;
 }
 
-function UserQuickDetail({ memberId, index, trigger, onClose }: {
-  memberId: string;
-  index: number;
-  trigger: HTMLElement | null;
-  onClose: () => void;
-}) {
+function UserQuickDetail({ selected }: { selected: OrganizationUserResponse }) {
   const { t } = useTranslation(["users", "common"]);
   const format = useFormat();
-  const restore = useRestoreFocusOnClose(true, trigger);
-  const { data: account } = useCurrentUser();
-  // La lista identifica la fila, pero no autoriza una nueva consulta. Solo la respuesta
-  // obtenida en esta apertura y para este acceso puede mostrar el contacto.
-  const client = useQueryClient();
-  const detail = useQuery({
-    queryKey: [...usersQueryRoot, "quick", account?.id, account?.activeTenantId, memberId],
-    queryFn: ({ signal }) => fetchUser(memberId, signal),
-    gcTime: 0, refetchOnMount: "always", meta: { silent: true, blocksView: true, refreshesScreenOnForbidden: true },
-  });
-  useEffect(() => {
-    if (isPermissionLossError(detail.error)) onClose();
-    else if (isNotFoundError(detail.error)) {
-      onClose();
-      toastError(t("users:empty.missing"));
-      void client.invalidateQueries({ queryKey: usersQueryRoot, predicate: (query) => query.queryKey[1] !== "quick" });
-    }
-  }, [client, detail.error, onClose, t]);
-  const selected = detail.isFetchedAfterMount && !detail.isFetching && !detail.error && detail.data?.memberId === memberId ? detail.data : undefined;
-  return <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
-    <DialogContent size="sm" aria-describedby={undefined} onCloseAutoFocus={(event) => {
-      if (trigger?.isConnected) restore(event);
-      else {
-        event.preventDefault();
-        focusIdentity(memberId, index);
-      }
-    }}>
-      <DialogHeader><DialogTitle>{t("users:quickDetail")}</DialogTitle></DialogHeader>
-      <DialogBody>
-        {!selected ? detail.isPending || detail.isFetching
-          ? <p role="status">{t("users:detail.loading")}</p>
-          : <FormError message={detail.error ? apiErrorMessage(detail.error, t) : t("users:empty.missing")} />
-          : <>
-        <div className="flex items-center gap-3 pb-3">
-          {personAvatar(selected)}
-          <div className="min-w-0">
-            <p className="font-semibold wrap-anywhere">{selected.displayName || userContactText(selected, format)}</p>
-            <StatusBadge tones={userStateTones} value={selected.state} />
-            {selected.state === "PendingDeletion" && selected.deletionScheduledForUtc ? <InfoTip standalone className="ml-1"
-              title={format.formatEnum("OrganizationUserState", selected.state)}
-              text={t("users:detail.deletionWhy", { date: format.formatDate(selected.deletionScheduledForUtc) })} /> : null}
-          </div>
-        </div>
-        <DetailGrid layout="summary" items={userDetails(selected, t)} />
-        </>}
-      </DialogBody>
-      <DialogFooter><DialogClose asChild><Button type="button" className="min-h-11 max-md:w-full">{t("common:actions.close")}</Button></DialogClose></DialogFooter>
-    </DialogContent>
-  </Dialog>;
+  return <>
+    <div className="flex items-center gap-3 pb-3">
+      {personAvatar(selected)}
+      <div className="min-w-0">
+        <p className="font-semibold wrap-anywhere">{selected.displayName || userContactText(selected, format)}</p>
+        <StatusBadge tones={userStateTones} value={selected.state} />
+        {selected.state === "PendingDeletion" && selected.deletionScheduledForUtc ? <InfoTip standalone className="ml-1"
+          title={format.formatEnum("OrganizationUserState", selected.state)}
+          text={t("users:detail.deletionWhy", { date: format.formatDate(selected.deletionScheduledForUtc) })} /> : null}
+      </div>
+    </div>
+    <DetailGrid layout="summary" items={userDetails(selected, t)} />
+  </>;
 }

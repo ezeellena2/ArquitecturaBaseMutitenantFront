@@ -40,9 +40,10 @@ beforeEach(async () => {
 afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 describe("Ficha de Cuenta de Plataforma", () => {
-  it("V7C explica por qué la cuenta propia se muestra solo en consulta", async () => {
-    data = platformAccountDetailFixture({ kind: "Operador" });
-    const { queryClient } = open();
+  it.each(["original", "mayúsculas"])("V7C protege la cuenta propia al abrir el GUID en %s", async (format) => {
+    data = { ...platformAccountDetailFixture({ kind: "Operador" }), id: "fa2012d5-ca01-4213-90ed-19cc0d009aaa" };
+    const id = format === "original" ? data.id : data.id.toUpperCase();
+    const { queryClient } = renderRouteWithProviders(`/plataforma/cuentas/${id}`, { as: "platform-operator" });
     await screen.findByRole("heading", { level: 1 });
     act(() => queryClient.setQueryData(currentUserQueryKey, { ...platformOperator, id: data.id }));
     expect(await screen.findByText("Estás viendo tu cuenta de operador. No podés modificar tus propios permisos.")).toBeVisible();

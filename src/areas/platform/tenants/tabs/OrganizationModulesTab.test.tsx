@@ -13,6 +13,24 @@ import { menuAction, openTab, problem, renderTabs, setupTabs, submitReason, Test
 
 beforeEach(async () => { vi.unstubAllGlobals(); await setupTabs(); });
 describe("Módulos de Organización", () => {
+  it("V7C descarta el apagado al perder gestión y vuelve al nombre del módulo", async () => {
+    const user = userEvent.setup();
+    const update = vi.fn();
+    server.use(http.put("/api/platform/tenants/delta/features/:feature", () => { update(); return HttpResponse.json({ version: 4 }); }));
+    const { queryClient } = renderTabs();
+    await openTab(user, "Módulos");
+    await menuAction(user, "WhatsApp", "Apagar");
+    await user.type(screen.getByRole("textbox", { name: "Motivo" }), "Revisión");
+    const submit = within(screen.getByRole("dialog")).getByRole("button", { name: "Apagar" });
+    act(() => queryClient.setQueryData(currentUserQueryKey, { ...platformOperator, effectivePermissions: { ...platformOperator.effectivePermissions, platform: ["platform.tenants.read"] } }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole("button", { name: "WhatsApp" })).toHaveFocus());
+    fireEvent.click(submit);
+    act(() => queryClient.setQueryData(currentUserQueryKey, platformOperator));
+    await screen.findByRole("button", { name: /Acciones de WhatsApp/ });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(update).not.toHaveBeenCalled();
+  });
   it("catálogo de prueba muestra estado, origen y acciones; axe", async () => {
     const user = userEvent.setup(); const { container } = renderTabs(); await openTab(user, "Módulos");
     expect(await screen.findByText("WhatsApp")).toBeVisible(); expect(screen.getByText("Prendido")).toBeVisible(); expect(screen.getByText("Plan")).toBeVisible();

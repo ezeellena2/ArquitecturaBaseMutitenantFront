@@ -68,7 +68,7 @@ function AccountDetail({ id }: { id: string }) {
   if (!query.data) return isNotFoundError(query.error) ? <NotFoundPage homePath="/plataforma" screen={t("platformAccounts:detail.title")} back={back} />
     : <LoadErrorPage onRetry={() => { void query.refetch(); }} screen={t("platformAccounts:detail.title")} back={back} />;
   const data = written ? { ...query.data, operatorVersion: written.version, operatorPermissions: written.permissions } : query.data;
-  const self = currentUser?.id === id;
+  const self = currentUser?.id.toLowerCase() === data.id.toLowerCase();
   // Un cambio de cuenta, estado o permiso abandona permanentemente borradores, reintentos y callbacks del recorrido.
   const lifetime = `${self}:${canManage}:${canOperators}:${canAudit}:${data.kind}:${data.state}:${Boolean(data.deletion)}`;
   return <AccountView key={lifetime} data={data} self={self} canManage={canManage} canOperators={canOperators} canAudit={canAudit}
