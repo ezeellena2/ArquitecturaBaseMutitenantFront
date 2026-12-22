@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createInstance } from "i18next";
 import { HttpResponse, delay, http } from "msw";
@@ -19,7 +19,7 @@ import type { AssistantMessageResponse } from "@/modules/assistant/api/types";
 import { resetHttpClient } from "@/shared/api/httpClient";
 import type { AssistantProposalResponse } from "@/shared/api/types";
 import {
-  AssistantActionRegistryProvider, AssistantProposalDialog, assistantActions, type AssistantActionAdapter,
+  AssistantActionRegistryProvider, AssistantProposalDialog, assistantActions, assistantProposalQueryKey, type AssistantActionAdapter,
 } from "@/shared/assistant-actions";
 import { server } from "@/test/mocks/server";
 import { asPhone, cardData } from "@/test/utils/phone";
@@ -381,6 +381,33 @@ describe("AssistantActionCard", () => {
     } finally {
       restore();
     }
+  });
+
+  it.each([
+    ["es", "Volver a abrir un documento", "Revisar y volver a abrir", "Ya no tenés el permiso «Ver respuestas»."],
+    ["en", "Reopen a document", "Review and reopen", "You no longer have the View responses permission."],
+  ])("reapertura en %s: identifica el documento y retira el enlace si se pierde el permiso", async (language, name, open, reason) => {
+    const action = assistantActions.find((candidate) => candidate.id === "formdocuments.reopen")!;
+    const proposal: AssistantProposalResponse = {
+      id: "p-6", conversationId: "c-1", kind: "action", action: action.id, version: action.version, state: "new",
+      target: { id: "doc-1", label: "factura.pdf", version: 3 }, values: [],
+    };
+    const app = await mount(proposal, {
+      language,
+      registry: [{ action: "formdocuments.reopen@1", href: ({ target }) => `/org/formularios/documentos?documento=${target?.id}` }],
+    });
+    const found = await card(name);
+    expect(found).toHaveAttribute("aria-label", `${name}: factura.pdf`);
+    expect(within(found).getByRole("link", { name: open })).toHaveAttribute("href", "/org/formularios/documentos?documento=doc-1&proposal=p-6");
+
+    const revoked: AssistantProposalResponse = { ...proposal, state: "unavailable", unavailableReason: "permission", target: null };
+    server.use(http.get(`/api/organization/assistant/proposals/${proposal.id}`, () => HttpResponse.json(revoked)));
+    await act(async () => { await app.client.invalidateQueries({ queryKey: assistantProposalQueryKey(proposal.id) }); });
+    expect(await screen.findByText(reason)).toBeVisible();
+    const unavailable = await card(name);
+    expect(unavailable).toHaveAttribute("aria-label", name);
+    expect(within(unavailable).queryByRole("link")).toBeNull();
+    expect(unavailable).not.toHaveTextContent("factura.pdf");
   });
 
   it("en inglés", async () => {
