@@ -53,7 +53,7 @@ function AuditHistory({ access, organization }: { access: string; organization?:
     { meta: { silent: true, blocksView: true } });
   const [actorsOpen, setActorsOpen] = useState(false);
   const actors = useResourceOptions(auditActorOptions(access, { period, category, search: search || undefined }), actorsOpen);
-  const selectedActor = actors.knownItems.find((actor) => (actor.actorId ?? actor.actorKind) === (actorId ?? actorKind));
+  const selectedActor = actors.knownItems.find((actor) => (actor.actorId ?? actor.actorKind) === (actorKind ?? actorId));
   const periodValue = period;
   // Como el tablero: cualquier filtro distinto de «Últimos 30 días» sin búsqueda ni tema ni persona cuenta.
   const filtered = Boolean(category || actorId || actorKind || pagination.search || filters.values.period && period !== "30");
@@ -91,7 +91,8 @@ function AuditHistory({ access, organization }: { access: string; organization?:
               // Las personas y credenciales se eligen por id. Los actores sin id se eligen por tipo. Los dos filtros
               // viajan en un solo cambio de la URL.
               key: "actor", label: t("audit:filters.actor"), menuLabel: t("audit:filters.actorMenu"), remote: actors.remote, onOpenChange: setActorsOpen, selectedLabel: selectedActor
-                ? actorLabel(selectedActor.actorKind, selectedActor.actorText, selectedActor.displayName) : undefined,
+                ? actorLabel(selectedActor.actorKind, selectedActor.actorText, selectedActor.displayName)
+                : actorKind ? t(`audit:actorKinds.${actorKind}`) : undefined,
               value: actorKind ?? actorId ?? "", active: actorId !== undefined || actorKind !== undefined,
               onChange: (value) => {
                 const kind = auditActorKinds.find((item) => item === value);

@@ -24,6 +24,15 @@ async function openMenu(user: ReturnType<typeof userEvent.setup>, name: string) 
 }
 
 describe("AuditPage", () => {
+  it.each([["PlatformOperator", "Plataforma"], ["System", "Sistema"], ["Integration", "Integración"]])(
+    "D12 el enlace con actor %s mantiene visible el filtro incluso sin movimientos", async (kind, label) => {
+      server.use(http.get("/api/organization/audit", () => HttpResponse.json({ items: [], hasMore: false })));
+      renderRouteWithProviders("/org/auditoria?actorKind=" + kind, { as: "business-e6-admin" });
+      await screen.findByText("Nada coincide con los filtros");
+      expect(screen.getByRole("button", { name: label })).toBeVisible();
+    },
+  );
+
   it("D12 al cambiar de organización no conserva el detalle, las filas ni los actores de la anterior", async () => {
     const user = userEvent.setup();
     let first = true;
@@ -77,7 +86,8 @@ describe("AuditPage", () => {
       actorKind: "PlatformOperator", actorText: "Plataforma", actorDisplayName: "Operadora interna", actorEmail: "operadora@example.test",
       changes: [{ field: "Estado", oldValue: "Pendiente", newValue: "Activa" }],
     }], hasMore: false })));
-    const { router } = renderRouteWithProviders("/org/auditoria?category=organization", { as: "business-e6-admin" });
+    const { router } = renderRouteWithProviders("/org/auditoria?category=organization&actorKind=PlatformOperator", { as: "business-e6-admin" });
+    expect(await screen.findByRole("button", { name: "Plataforma" })).toBeVisible();
     const trigger = await screen.findByRole("button", { name: /Aprobó la organización/ });
     expect(screen.queryByText("Operadora interna")).not.toBeInTheDocument();
     await user.click(trigger);

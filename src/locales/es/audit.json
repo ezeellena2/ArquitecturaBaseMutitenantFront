@@ -16,6 +16,7 @@
     "who": "Quién",
     "actions": "Acciones"
   },
+  "actorKinds": { "System": "Sistema", "PlatformOperator": "Plataforma", "Integration": "Integración" },
   "filters": {
     "label": "Filtros de auditoría",
     "search": "Buscar en la auditoría",

@@ -16,6 +16,7 @@
     "who": "Who",
     "actions": "Actions"
   },
+  "actorKinds": { "System": "System", "PlatformOperator": "Platform", "Integration": "Integration" },
   "filters": {
     "label": "Audit filters",
     "search": "Search the audit log",
