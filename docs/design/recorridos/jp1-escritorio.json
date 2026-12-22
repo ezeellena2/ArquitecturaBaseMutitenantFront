@@ -1,0 +1,1040 @@
+{
+  "id": "jp1-escritorio",
+  "titulo": "JP1 · Tareas de Plataforma · escritorio",
+  "orden": 984,
+  "resumen": "Propuesta local · Sin efectos ni aprobación.",
+  "pasos": [
+    {
+      "tablero": "JP1-Tareas",
+      "tweaks": {
+        "estado": "Catálogo instalado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D57 · Tareas automáticas · Catálogo instalado",
+      "texto": "Abrí «Catálogo instalado» en Tareas automáticas.",
+      "resultado": "Buscá Envíos y abrí su ficha. Revisá qué protege y dónde cambia el plazo.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Tareas",
+      "tweaks": {
+        "estado": "Solo protegidas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D57 · Tareas automáticas · Solo protegidas",
+      "texto": "Buscá el motivo de cada protección. La lista sigue disponible en consulta.",
+      "resultado": "Buscá el motivo de cada protección. La lista sigue disponible en consulta.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Tareas",
+      "tweaks": {
+        "estado": "Solo consulta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D57 · Tareas automáticas · Solo consulta",
+      "texto": "Recorré la información sin editar ni ejecutar.",
+      "resultado": "Recorré la información sin editar ni ejecutar.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Tareas",
+      "tweaks": {
+        "estado": "Solo administrar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D57 · Tareas automáticas · Solo administrar",
+      "texto": "Cambiá el horario y volvé del historial sin habilitar la ejecución.",
+      "resultado": "Cambiá el horario y volvé del historial sin habilitar la ejecución.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Tareas",
+      "tweaks": {
+        "estado": "Solo ejecutar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D57 · Tareas automáticas · Solo ejecutar",
+      "texto": "Ejecutá con confirmación sin editar la programación.",
+      "resultado": "Ejecutá con confirmación sin editar la programación.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Tareas",
+      "tweaks": {
+        "estado": "Sin tareas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D57 · Tareas automáticas · Sin tareas",
+      "texto": "Abrí «Sin tareas» en Tareas automáticas.",
+      "resultado": "Buscá Envíos y abrí su ficha. Revisá qué protege y dónde cambia el plazo.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Tareas",
+      "tweaks": {
+        "estado": "Sin resultados"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D57 · Tareas automáticas · Sin resultados",
+      "texto": "Abrí «Sin resultados» en Tareas automáticas.",
+      "resultado": "Buscá Envíos y abrí su ficha. Revisá qué protege y dónde cambia el plazo.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Tareas",
+      "tweaks": {
+        "estado": "Módulo retirado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D57 · Tareas automáticas · Módulo retirado",
+      "texto": "Abrí «Módulo retirado» en Tareas automáticas.",
+      "resultado": "Buscá Envíos y abrí su ficha. Revisá qué protege y dónde cambia el plazo.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Tareas",
+      "tweaks": {
+        "estado": "Tarea desconocida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D57 · Tareas automáticas · Tarea desconocida",
+      "texto": "Abrí «Tarea desconocida» en Tareas automáticas.",
+      "resultado": "Buscá Envíos y abrí su ficha. Revisá qué protege y dónde cambia el plazo.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Tareas",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D57 · Tareas automáticas · Sin permiso",
+      "texto": "Comprobá que no se expongan tareas ni datos.",
+      "resultado": "Comprobá que no se expongan tareas ni datos.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Tareas",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D57 · Tareas automáticas · Cargando",
+      "texto": "Abrí «Cargando» en Tareas automáticas.",
+      "resultado": "Buscá Envíos y abrí su ficha. Revisá qué protege y dónde cambia el plazo.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Tareas",
+      "tweaks": {
+        "estado": "Error de lectura"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D57 · Tareas automáticas · Error de lectura",
+      "texto": "Abrí «Error de lectura» en Tareas automáticas.",
+      "resultado": "Buscá Envíos y abrí su ficha. Revisá qué protege y dónde cambia el plazo.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Tareas",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D57 · Tareas automáticas · Límite de solicitudes",
+      "texto": "Abrí «Límite de solicitudes» en Tareas automáticas.",
+      "resultado": "Buscá Envíos y abrí su ficha. Revisá qué protege y dónde cambia el plazo.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Tareas",
+      "tweaks": {
+        "estado": "Tras el corte"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D57 · Tareas automáticas · Tras el corte",
+      "texto": "Confirmá que los seis barridos retirados ya no ofrecen controles de calendario.",
+      "resultado": "Confirmá que los seis barridos retirados ya no ofrecen controles de calendario.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Tareas",
+      "tweaks": {
+        "estado": "Antes de separar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D57 · Tareas automáticas · Antes de separar",
+      "texto": "Verificá que los trabajos mixtos y los que esperan garantías estén protegidos.",
+      "resultado": "Verificá que los trabajos mixtos y los que esperan garantías estén protegidos.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Horario",
+      "tweaks": {
+        "estado": "Pausa de WhatsApp"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D58 · Programación · Pausa de WhatsApp",
+      "texto": "Abrí «Pausa de WhatsApp» en Programación.",
+      "resultado": "Contrastá fin de pausa y primer turno. Probá el límite continuo de siete días.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Horario",
+      "tweaks": {
+        "estado": "Semanal"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D58 · Programación · Semanal",
+      "texto": "Elegí uno o varios días. Sin selección no se puede guardar.",
+      "resultado": "Elegí uno o varios días. Sin selección no se puede guardar.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Horario",
+      "tweaks": {
+        "estado": "Copias temporales"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D58 · Programación · Copias temporales",
+      "texto": "Probá 1, 5 y 24 horas. Revisá la demora de borrado sin cambiar la vigencia de lectura.",
+      "resultado": "Probá 1, 5 y 24 horas. Revisá la demora de borrado sin cambiar la vigencia de lectura.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Horario",
+      "tweaks": {
+        "estado": "Solo consulta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D58 · Programación · Solo consulta",
+      "texto": "Recorré la información sin editar ni ejecutar.",
+      "resultado": "Recorré la información sin editar ni ejecutar.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Horario",
+      "tweaks": {
+        "estado": "Solo administrar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D58 · Programación · Solo administrar",
+      "texto": "Cambiá el horario y volvé del historial sin habilitar la ejecución.",
+      "resultado": "Cambiá el horario y volvé del historial sin habilitar la ejecución.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Horario",
+      "tweaks": {
+        "estado": "Solo ejecutar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D58 · Programación · Solo ejecutar",
+      "texto": "Ejecutá con confirmación sin editar la programación.",
+      "resultado": "Ejecutá con confirmación sin editar la programación.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Horario",
+      "tweaks": {
+        "estado": "Revisión vencida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D58 · Programación · Revisión vencida",
+      "texto": "Revisá la política actual antes de hacer cambios.",
+      "resultado": "Revisá la política actual antes de hacer cambios.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Horario",
+      "tweaks": {
+        "estado": "Guardando"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D58 · Programación · Guardando",
+      "texto": "No se puede ejecutar durante el guardado.",
+      "resultado": "No se puede ejecutar durante el guardado.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Horario",
+      "tweaks": {
+        "estado": "Hora repetida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D58 · Programación · Hora repetida",
+      "texto": "La segunda ocurrencia no dispara otra ejecución.",
+      "resultado": "La segunda ocurrencia no dispara otra ejecución.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Horario",
+      "tweaks": {
+        "estado": "Hora inexistente"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D58 · Programación · Hora inexistente",
+      "texto": "Se usa la primera hora válida posterior.",
+      "resultado": "Se usa la primera hora válida posterior.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Horario",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D58 · Programación · Sin permiso",
+      "texto": "Comprobá que no se expongan tareas ni datos.",
+      "resultado": "Comprobá que no se expongan tareas ni datos.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Horario",
+      "tweaks": {
+        "estado": "Sesiones sensibles"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D58 · Programación · Sesiones sensibles",
+      "texto": "Revisá la advertencia sobre opciones y ubicaciones al espaciar la limpieza.",
+      "resultado": "Revisá la advertencia sobre opciones y ubicaciones al espaciar la limpieza.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Horario",
+      "tweaks": {
+        "estado": "Plantillas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D58 · Programación · Plantillas",
+      "texto": "Al desactivar la conciliación siguen los avisos del proveedor y los reintentos.",
+      "resultado": "Al desactivar la conciliación siguen los avisos del proveedor y los reintentos.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Horario",
+      "tweaks": {
+        "estado": "Sin simulación vigente"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D58 · Programación · Sin simulación vigente",
+      "texto": "Cambiá los valores. La simulación anterior deja de valer.",
+      "resultado": "Cambiá los valores. La simulación anterior deja de valer.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Manual",
+      "tweaks": {
+        "estado": "Manual"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D59 · Ejecución a pedido · Manual",
+      "texto": "Abrí «Manual» en Ejecución a pedido.",
+      "resultado": "Comprobá que no hay próximo turno. Ejecutá solo con confirmación.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Manual",
+      "tweaks": {
+        "estado": "Solo ejecutar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D59 · Ejecución a pedido · Solo ejecutar",
+      "texto": "Ejecutá con confirmación sin editar la programación.",
+      "resultado": "Ejecutá con confirmación sin editar la programación.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Manual",
+      "tweaks": {
+        "estado": "Solo consultar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D59 · Ejecución a pedido · Solo consultar",
+      "texto": "Abrí «Solo consultar» en Ejecución a pedido.",
+      "resultado": "Comprobá que no hay próximo turno. Ejecutá solo con confirmación.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Manual",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D59 · Ejecución a pedido · Sin permiso",
+      "texto": "Comprobá que no se expongan tareas ni datos.",
+      "resultado": "Comprobá que no se expongan tareas ni datos.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Desactivada",
+      "tweaks": {
+        "estado": "Claves vencidas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D60 · Limpieza detenida · Claves vencidas",
+      "texto": "Abrí «Claves vencidas» en Limpieza detenida.",
+      "resultado": "Revisá el atraso y las garantías que se mantienen. Reactivar no ejecuta.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Desactivada",
+      "tweaks": {
+        "estado": "Documentos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D60 · Limpieza detenida · Documentos",
+      "texto": "Abrí «Documentos» en Limpieza detenida.",
+      "resultado": "Revisá el atraso y las garantías que se mantienen. Reactivar no ejecuta.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Desactivada",
+      "tweaks": {
+        "estado": "Conversaciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D60 · Limpieza detenida · Conversaciones",
+      "texto": "Abrí «Conversaciones» en Limpieza detenida.",
+      "resultado": "Revisá el atraso y las garantías que se mantienen. Reactivar no ejecuta.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Desactivada",
+      "tweaks": {
+        "estado": "Copias temporales"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D60 · Limpieza detenida · Copias temporales",
+      "texto": "Probá 1, 5 y 24 horas. Revisá la demora de borrado sin cambiar la vigencia de lectura.",
+      "resultado": "Probá 1, 5 y 24 horas. Revisá la demora de borrado sin cambiar la vigencia de lectura.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Desactivada",
+      "tweaks": {
+        "estado": "Contadores"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D60 · Limpieza detenida · Contadores",
+      "texto": "Abrí «Contadores» en Limpieza detenida.",
+      "resultado": "Revisá el atraso y las garantías que se mantienen. Reactivar no ejecuta.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Desactivada",
+      "tweaks": {
+        "estado": "Cargas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D60 · Limpieza detenida · Cargas",
+      "texto": "Abrí «Cargas» en Limpieza detenida.",
+      "resultado": "Revisá el atraso y las garantías que se mantienen. Reactivar no ejecuta.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Desactivada",
+      "tweaks": {
+        "estado": "Comentarios"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D60 · Limpieza detenida · Comentarios",
+      "texto": "Abrí «Comentarios» en Limpieza detenida.",
+      "resultado": "Revisá el atraso y las garantías que se mantienen. Reactivar no ejecuta.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Desactivada",
+      "tweaks": {
+        "estado": "Sesiones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D60 · Limpieza detenida · Sesiones",
+      "texto": "Abrí «Sesiones» en Limpieza detenida.",
+      "resultado": "Revisá el atraso y las garantías que se mantienen. Reactivar no ejecuta.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Desactivada",
+      "tweaks": {
+        "estado": "Plantillas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D60 · Limpieza detenida · Plantillas",
+      "texto": "Al desactivar la conciliación siguen los avisos del proveedor y los reintentos.",
+      "resultado": "Al desactivar la conciliación siguen los avisos del proveedor y los reintentos.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Ejecutar",
+      "tweaks": {
+        "estado": "Durante la pausa"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D61 · Confirmar ejecución · Durante la pausa",
+      "texto": "Abrí «Durante la pausa» en Confirmar ejecución.",
+      "resultado": "Verificá que una ejecución no altera la pausa ni el horario.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Ejecutar",
+      "tweaks": {
+        "estado": "Sin motivo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D61 · Confirmar ejecución · Sin motivo",
+      "texto": "Abrí «Sin motivo» en Confirmar ejecución.",
+      "resultado": "Verificá que una ejecución no altera la pausa ni el horario.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Ejecutar",
+      "tweaks": {
+        "estado": "Revisión vencida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D61 · Confirmar ejecución · Revisión vencida",
+      "texto": "Revisá la política actual antes de hacer cambios.",
+      "resultado": "Revisá la política actual antes de hacer cambios.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Ejecutar",
+      "tweaks": {
+        "estado": "Permiso retirado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D61 · Confirmar ejecución · Permiso retirado",
+      "texto": "Abrí «Permiso retirado» en Confirmar ejecución.",
+      "resultado": "Verificá que una ejecución no altera la pausa ni el horario.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Aceptada",
+      "tweaks": {
+        "estado": "Aceptada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D62 · Solicitud aceptada · Aceptada",
+      "texto": "Abrí «Aceptada» en Solicitud aceptada.",
+      "resultado": "Seguí el identificador 481 hasta obtener su resultado.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Aceptada",
+      "tweaks": {
+        "estado": "En curso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D62 · Solicitud aceptada · En curso",
+      "texto": "Abrí «En curso» en Solicitud aceptada.",
+      "resultado": "Seguí el identificador 481 hasta obtener su resultado.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Aceptada",
+      "tweaks": {
+        "estado": "Turno coincidente"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D62 · Solicitud aceptada · Turno coincidente",
+      "texto": "Abrí «Turno coincidente» en Solicitud aceptada.",
+      "resultado": "Seguí el identificador 481 hasta obtener su resultado.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Aceptada",
+      "tweaks": {
+        "estado": "Completada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D62 · Solicitud aceptada · Completada",
+      "texto": "Abrí «Completada» en Solicitud aceptada.",
+      "resultado": "Seguí el identificador 481 hasta obtener su resultado.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Aceptada",
+      "tweaks": {
+        "estado": "Fallida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D62 · Solicitud aceptada · Fallida",
+      "texto": "Abrí «Fallida» en Solicitud aceptada.",
+      "resultado": "Seguí el identificador 481 hasta obtener su resultado.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Aceptada",
+      "tweaks": {
+        "estado": "Resultado parcial"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D62 · Solicitud aceptada · Resultado parcial",
+      "texto": "Abrí «Resultado parcial» en Solicitud aceptada.",
+      "resultado": "Seguí el identificador 481 hasta obtener su resultado.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Historial",
+      "tweaks": {
+        "estado": "Resultados"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D63 · Historial · Resultados",
+      "texto": "Abrí «Resultados» en Historial.",
+      "resultado": "Compará parcial y omitida. Abrí la ejecución por su número.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Historial",
+      "tweaks": {
+        "estado": "Sin confirmar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D63 · Historial · Sin confirmar",
+      "texto": "Abrí «Sin confirmar» en Historial.",
+      "resultado": "Compará parcial y omitida. Abrí la ejecución por su número.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Historial",
+      "tweaks": {
+        "estado": "Omisión"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D63 · Historial · Omisión",
+      "texto": "Abrí «Omisión» en Historial.",
+      "resultado": "Compará parcial y omitida. Abrí la ejecución por su número.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Historial",
+      "tweaks": {
+        "estado": "Atraso por organización"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D63 · Historial · Atraso por organización",
+      "texto": "Abrí «Atraso por organización» en Historial.",
+      "resultado": "Compará parcial y omitida. Abrí la ejecución por su número.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Historial",
+      "tweaks": {
+        "estado": "Sin ejecuciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D63 · Historial · Sin ejecuciones",
+      "texto": "Abrí «Sin ejecuciones» en Historial.",
+      "resultado": "Compará parcial y omitida. Abrí la ejecución por su número.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Historial",
+      "tweaks": {
+        "estado": "Página anterior"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D63 · Historial · Página anterior",
+      "texto": "Abrí «Página anterior» en Historial.",
+      "resultado": "Compará parcial y omitida. Abrí la ejecución por su número.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Historial",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D63 · Historial · Sin permiso",
+      "texto": "Comprobá que no se expongan tareas ni datos.",
+      "resultado": "Comprobá que no se expongan tareas ni datos.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Incierta",
+      "tweaks": {
+        "estado": "Sin respuesta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D64 · Resultado incierto · Sin respuesta",
+      "texto": "Abrí «Sin respuesta» en Resultado incierto.",
+      "resultado": "Consultá la solicitud original sin repetir el efecto.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Incierta",
+      "tweaks": {
+        "estado": "Consulta interrumpida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D64 · Resultado incierto · Consulta interrumpida",
+      "texto": "Abrí «Consulta interrumpida» en Resultado incierto.",
+      "resultado": "Consultá la solicitud original sin repetir el efecto.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Incierta",
+      "tweaks": {
+        "estado": "Resultado recuperado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D64 · Resultado incierto · Resultado recuperado",
+      "texto": "Abrí «Resultado recuperado» en Resultado incierto.",
+      "resultado": "Consultá la solicitud original sin repetir el efecto.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas automáticas"
+    },
+    {
+      "tablero": "JP1-Envios",
+      "tweaks": {
+        "estado": "Reducción"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D21 · Retención de envíos · Reducción",
+      "texto": "Abrí «Reducción» en Retención de envíos.",
+      "resultado": "Compará 30 y 7 días. El cierre justo al límite se conserva.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Retención de envíos"
+    },
+    {
+      "tablero": "JP1-Envios",
+      "tweaks": {
+        "estado": "Impacto"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D21 · Retención de envíos · Impacto",
+      "texto": "Abrí «Impacto» en Retención de envíos.",
+      "resultado": "Compará 30 y 7 días. El cierre justo al límite se conserva.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Retención de envíos"
+    },
+    {
+      "tablero": "JP1-Envios",
+      "tweaks": {
+        "estado": "Solo consulta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D21 · Retención de envíos · Solo consulta",
+      "texto": "Recorré la información sin editar ni ejecutar.",
+      "resultado": "Recorré la información sin editar ni ejecutar.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Retención de envíos"
+    },
+    {
+      "tablero": "JP1-Envios",
+      "tweaks": {
+        "estado": "Conflicto"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D21 · Retención de envíos · Conflicto",
+      "texto": "Conservá el borrador, revisá la versión vigente y simulá otra vez.",
+      "resultado": "Conservá el borrador, revisá la versión vigente y simulá otra vez.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Retención de envíos"
+    },
+    {
+      "tablero": "JP1-Bajas",
+      "tweaks": {
+        "estado": "Solicitudes nuevas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D21 · Baja de cuentas · Solicitudes nuevas",
+      "texto": "Abrí «Solicitudes nuevas» en Baja de cuentas.",
+      "resultado": "Compará solicitud, recordatorios, vencimiento y confirmación de cierre.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Baja de cuentas"
+    },
+    {
+      "tablero": "JP1-Bajas",
+      "tweaks": {
+        "estado": "Cronología"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D21 · Baja de cuentas · Cronología",
+      "texto": "Abrí «Cronología» en Baja de cuentas.",
+      "resultado": "Compará solicitud, recordatorios, vencimiento y confirmación de cierre.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Baja de cuentas"
+    },
+    {
+      "tablero": "JP1-Bajas",
+      "tweaks": {
+        "estado": "Anticipación inválida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D21 · Baja de cuentas · Anticipación inválida",
+      "texto": "Corregí el aviso de siete días antes de reducir la gracia.",
+      "resultado": "Corregí el aviso de siete días antes de reducir la gracia.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Baja de cuentas"
+    },
+    {
+      "tablero": "JP1-Bajas",
+      "tweaks": {
+        "estado": "Sin recordatorios"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D21 · Baja de cuentas · Sin recordatorios",
+      "texto": "Los avisos de seguridad siguen activos.",
+      "resultado": "Los avisos de seguridad siguen activos.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Baja de cuentas"
+    },
+    {
+      "tablero": "JP1-Bajas",
+      "tweaks": {
+        "estado": "Cuenta suspendida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D21 · Baja de cuentas · Cuenta suspendida",
+      "texto": "La cuenta suspendida no puede cancelar la baja mientras siga suspendida.",
+      "resultado": "La cuenta suspendida no puede cancelar la baja mientras siga suspendida.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Baja de cuentas"
+    },
+    {
+      "tablero": "JP1-Mensajes",
+      "tweaks": {
+        "estado": "Mensajes técnicos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D23 · Retención de WhatsApp · Mensajes técnicos",
+      "texto": "Abrí «Mensajes técnicos» en Retención de WhatsApp.",
+      "resultado": "Separá los mensajes técnicos del chat y del máximo por organización.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Retención de WhatsApp"
+    },
+    {
+      "tablero": "JP1-Mensajes",
+      "tweaks": {
+        "estado": "Impacto"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D23 · Retención de WhatsApp · Impacto",
+      "texto": "Abrí «Impacto» en Retención de WhatsApp.",
+      "resultado": "Separá los mensajes técnicos del chat y del máximo por organización.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Retención de WhatsApp"
+    },
+    {
+      "tablero": "JP1-Mensajes",
+      "tweaks": {
+        "estado": "Solo consulta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D23 · Retención de WhatsApp · Solo consulta",
+      "texto": "Recorré la información sin editar ni ejecutar.",
+      "resultado": "Recorré la información sin editar ni ejecutar.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Retención de WhatsApp"
+    },
+    {
+      "tablero": "JP1-Mensajes",
+      "tweaks": {
+        "estado": "Conflicto"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D23 · Retención de WhatsApp · Conflicto",
+      "texto": "Conservá el borrador, revisá la versión vigente y simulá otra vez.",
+      "resultado": "Conservá el borrador, revisá la versión vigente y simulá otra vez.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Retención de WhatsApp"
+    },
+    {
+      "tablero": "JP1-Mensajes",
+      "tweaks": {
+        "estado": "Chat de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D23 · Retención de WhatsApp · Chat de Plataforma",
+      "texto": "Abrí «Chat de Plataforma» en Retención de WhatsApp.",
+      "resultado": "Separá los mensajes técnicos del chat y del máximo por organización.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Retención de WhatsApp"
+    },
+    {
+      "tablero": "JP1-Mensajes",
+      "tweaks": {
+        "estado": "Máximo por organización"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "D23 · Retención de WhatsApp · Máximo por organización",
+      "texto": "Abrí «Máximo por organización» en Retención de WhatsApp.",
+      "resultado": "Separá los mensajes técnicos del chat y del máximo por organización.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Retención de WhatsApp"
+    },
+    {
+      "tablero": "JP1-Documentos",
+      "tweaks": {
+        "estado": "Sin próximo turno"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "G088 · Documentos de Formularios · Sin próximo turno",
+      "texto": "Abrí «Sin próximo turno» en Documentos de Formularios.",
+      "resultado": "Elegí el corte y distinguí propuestas descartadas y documentos eliminables.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Documentos de Formularios"
+    },
+    {
+      "tablero": "JP1-Documentos",
+      "tweaks": {
+        "estado": "Impacto"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "G088 · Documentos de Formularios · Impacto",
+      "texto": "Abrí «Impacto» en Documentos de Formularios.",
+      "resultado": "Elegí el corte y distinguí propuestas descartadas y documentos eliminables.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Documentos de Formularios"
+    },
+    {
+      "tablero": "JP1-Documentos",
+      "tweaks": {
+        "estado": "Solo consulta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "G088 · Documentos de Formularios · Solo consulta",
+      "texto": "Recorré la información sin editar ni ejecutar.",
+      "resultado": "Recorré la información sin editar ni ejecutar.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Documentos de Formularios"
+    },
+    {
+      "tablero": "JP1-Documentos",
+      "tweaks": {
+        "estado": "Conflicto"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "G088 · Documentos de Formularios · Conflicto",
+      "texto": "Conservá el borrador, revisá la versión vigente y simulá otra vez.",
+      "resultado": "Conservá el borrador, revisá la versión vigente y simulá otra vez.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Documentos de Formularios"
+    },
+    {
+      "tablero": "JP1-Documentos",
+      "tweaks": {
+        "estado": "Vencimiento de propuestas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "G088 · Documentos de Formularios · Vencimiento de propuestas",
+      "texto": "Abrí «Vencimiento de propuestas» en Documentos de Formularios.",
+      "resultado": "Elegí el corte y distinguí propuestas descartadas y documentos eliminables.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Documentos de Formularios"
+    },
+    {
+      "tablero": "JP1-Conversaciones",
+      "tweaks": {
+        "estado": "Inactividad"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "F061 · Conversaciones del Asistente · Inactividad",
+      "texto": "Abrí «Inactividad» en Conversaciones del Asistente.",
+      "resultado": "Separá conversaciones guardadas, archivos y copias temporales.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Conversaciones del Asistente"
+    },
+    {
+      "tablero": "JP1-Conversaciones",
+      "tweaks": {
+        "estado": "Impacto"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "F061 · Conversaciones del Asistente · Impacto",
+      "texto": "Abrí «Impacto» en Conversaciones del Asistente.",
+      "resultado": "Separá conversaciones guardadas, archivos y copias temporales.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Conversaciones del Asistente"
+    },
+    {
+      "tablero": "JP1-Conversaciones",
+      "tweaks": {
+        "estado": "Solo consulta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "F061 · Conversaciones del Asistente · Solo consulta",
+      "texto": "Recorré la información sin editar ni ejecutar.",
+      "resultado": "Recorré la información sin editar ni ejecutar.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Conversaciones del Asistente"
+    },
+    {
+      "tablero": "JP1-Conversaciones",
+      "tweaks": {
+        "estado": "Conflicto"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "F061 · Conversaciones del Asistente · Conflicto",
+      "texto": "Conservá el borrador, revisá la versión vigente y simulá otra vez.",
+      "resultado": "Conservá el borrador, revisá la versión vigente y simulá otra vez.",
+      "avanzar": "Continuá con el siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Conversaciones del Asistente"
+    }
+  ]
+}

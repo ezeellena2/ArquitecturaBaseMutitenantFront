@@ -1,0 +1,363 @@
+{
+  "v": 3,
+  "title": "JP1 · Trabajos automáticos · Para revisar",
+  "launch": {
+    "view": "canvas",
+    "page": "tareas"
+  },
+  "pages": [
+    {
+      "id": "tareas",
+      "name": "Plataforma · Programación y resultados"
+    },
+    {
+      "id": "impacto",
+      "name": "Configuración · Simulaciones independientes"
+    }
+  ],
+  "boards": {
+    "JP1-Tareas.dc.html": {
+      "page": "tareas",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 120,
+      "title": "D57 · Tareas automáticas · Escritorio",
+      "is_interactive": true
+    },
+    "M-JP1-Tareas.dc.html": {
+      "page": "tareas",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 120,
+      "title": "D57 · Tareas automáticas · Teléfono",
+      "is_interactive": true
+    },
+    "JP1-Horario.dc.html": {
+      "page": "tareas",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 1160,
+      "title": "D58 · Programación · Escritorio",
+      "is_interactive": true
+    },
+    "M-JP1-Horario.dc.html": {
+      "page": "tareas",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 1160,
+      "title": "D58 · Programación · Teléfono",
+      "is_interactive": true
+    },
+    "JP1-Manual.dc.html": {
+      "page": "tareas",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 2200,
+      "title": "D59 · Ejecución a pedido · Escritorio",
+      "is_interactive": true
+    },
+    "M-JP1-Manual.dc.html": {
+      "page": "tareas",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 2200,
+      "title": "D59 · Ejecución a pedido · Teléfono",
+      "is_interactive": true
+    },
+    "JP1-Desactivada.dc.html": {
+      "page": "tareas",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 3240,
+      "title": "D60 · Limpieza detenida · Escritorio",
+      "is_interactive": true
+    },
+    "M-JP1-Desactivada.dc.html": {
+      "page": "tareas",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 3240,
+      "title": "D60 · Limpieza detenida · Teléfono",
+      "is_interactive": true
+    },
+    "JP1-Ejecutar.dc.html": {
+      "page": "tareas",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 4280,
+      "title": "D61 · Confirmar ejecución · Escritorio",
+      "is_interactive": true
+    },
+    "M-JP1-Ejecutar.dc.html": {
+      "page": "tareas",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 4280,
+      "title": "D61 · Confirmar ejecución · Teléfono",
+      "is_interactive": true
+    },
+    "JP1-Aceptada.dc.html": {
+      "page": "tareas",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 5320,
+      "title": "D62 · Solicitud aceptada · Escritorio",
+      "is_interactive": true
+    },
+    "M-JP1-Aceptada.dc.html": {
+      "page": "tareas",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 5320,
+      "title": "D62 · Solicitud aceptada · Teléfono",
+      "is_interactive": true
+    },
+    "JP1-Historial.dc.html": {
+      "page": "tareas",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 6360,
+      "title": "D63 · Historial · Escritorio",
+      "is_interactive": true
+    },
+    "M-JP1-Historial.dc.html": {
+      "page": "tareas",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 6360,
+      "title": "D63 · Historial · Teléfono",
+      "is_interactive": true
+    },
+    "JP1-Incierta.dc.html": {
+      "page": "tareas",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 7400,
+      "title": "D64 · Resultado incierto · Escritorio",
+      "is_interactive": true
+    },
+    "M-JP1-Incierta.dc.html": {
+      "page": "tareas",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 7400,
+      "title": "D64 · Resultado incierto · Teléfono",
+      "is_interactive": true
+    },
+    "JP1-Envios.dc.html": {
+      "page": "impacto",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 120,
+      "title": "D21 · Retención de envíos · Escritorio",
+      "is_interactive": true
+    },
+    "M-JP1-Envios.dc.html": {
+      "page": "impacto",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 120,
+      "title": "D21 · Retención de envíos · Teléfono",
+      "is_interactive": true
+    },
+    "JP1-Bajas.dc.html": {
+      "page": "impacto",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 1160,
+      "title": "D21 · Baja de cuentas · Escritorio",
+      "is_interactive": true
+    },
+    "M-JP1-Bajas.dc.html": {
+      "page": "impacto",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 1160,
+      "title": "D21 · Baja de cuentas · Teléfono",
+      "is_interactive": true
+    },
+    "JP1-Mensajes.dc.html": {
+      "page": "impacto",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 2200,
+      "title": "D23 · Retención de WhatsApp · Escritorio",
+      "is_interactive": true
+    },
+    "M-JP1-Mensajes.dc.html": {
+      "page": "impacto",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 2200,
+      "title": "D23 · Retención de WhatsApp · Teléfono",
+      "is_interactive": true
+    },
+    "JP1-Documentos.dc.html": {
+      "page": "impacto",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 3240,
+      "title": "G088 · Documentos de Formularios · Escritorio",
+      "is_interactive": true
+    },
+    "M-JP1-Documentos.dc.html": {
+      "page": "impacto",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 3240,
+      "title": "G088 · Documentos de Formularios · Teléfono",
+      "is_interactive": true
+    },
+    "JP1-Conversaciones.dc.html": {
+      "page": "impacto",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 4280,
+      "title": "F061 · Conversaciones del Asistente · Escritorio",
+      "is_interactive": true
+    },
+    "M-JP1-Conversaciones.dc.html": {
+      "page": "impacto",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 4280,
+      "title": "F061 · Conversaciones del Asistente · Teléfono",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "JP1-Tareas.dc.html",
+    "M-JP1-Tareas.dc.html",
+    "JP1-Horario.dc.html",
+    "M-JP1-Horario.dc.html",
+    "JP1-Manual.dc.html",
+    "M-JP1-Manual.dc.html",
+    "JP1-Desactivada.dc.html",
+    "M-JP1-Desactivada.dc.html",
+    "JP1-Ejecutar.dc.html",
+    "M-JP1-Ejecutar.dc.html",
+    "JP1-Aceptada.dc.html",
+    "M-JP1-Aceptada.dc.html",
+    "JP1-Historial.dc.html",
+    "M-JP1-Historial.dc.html",
+    "JP1-Incierta.dc.html",
+    "M-JP1-Incierta.dc.html",
+    "JP1-Envios.dc.html",
+    "M-JP1-Envios.dc.html",
+    "JP1-Bajas.dc.html",
+    "M-JP1-Bajas.dc.html",
+    "JP1-Mensajes.dc.html",
+    "M-JP1-Mensajes.dc.html",
+    "JP1-Documentos.dc.html",
+    "M-JP1-Documentos.dc.html",
+    "JP1-Conversaciones.dc.html",
+    "M-JP1-Conversaciones.dc.html"
+  ],
+  "notes": {},
+  "controles": {
+    "JP1-Tareas": {
+      "spec": "D57 · Tareas automáticas",
+      "ruta": "Plataforma / Configuración / Tareas automáticas",
+      "control": "Buscá Envíos y abrí su ficha. Revisá qué protege y dónde cambia el plazo.",
+      "limite": "Propuesta de JP1 sobre LC2-V2E-Tareas. Sin efectos ni aprobación. No ampliar permisos al volver."
+    },
+    "JP1-Horario": {
+      "spec": "D58 · Programación",
+      "ruta": "Plataforma / Configuración / Tareas automáticas",
+      "control": "Contrastá fin de pausa y primer turno. Probá el límite continuo de siete días.",
+      "limite": "Propuesta de JP1 sobre V2E-Horario. Sin efectos ni aprobación. No ampliar permisos al volver."
+    },
+    "JP1-Manual": {
+      "spec": "D59 · Ejecución a pedido",
+      "ruta": "Plataforma / Configuración / Tareas automáticas",
+      "control": "Comprobá que no hay próximo turno. Ejecutá solo con confirmación.",
+      "limite": "Propuesta de JP1 sobre V2E-Manual. Sin efectos ni aprobación. No ampliar permisos al volver."
+    },
+    "JP1-Desactivada": {
+      "spec": "D60 · Limpieza detenida",
+      "ruta": "Plataforma / Configuración / Tareas automáticas",
+      "control": "Revisá el atraso y las garantías que se mantienen. Reactivar no ejecuta.",
+      "limite": "Propuesta de JP1 sobre V2E-Desactivada. Sin efectos ni aprobación. No ampliar permisos al volver."
+    },
+    "JP1-Ejecutar": {
+      "spec": "D61 · Confirmar ejecución",
+      "ruta": "Plataforma / Configuración / Tareas automáticas",
+      "control": "Verificá que una ejecución no altera la pausa ni el horario.",
+      "limite": "Propuesta de JP1 sobre V2E-Ejecutar. Sin efectos ni aprobación. No ampliar permisos al volver."
+    },
+    "JP1-Aceptada": {
+      "spec": "D62 · Solicitud aceptada",
+      "ruta": "Plataforma / Configuración / Tareas automáticas",
+      "control": "Seguí el identificador 481 hasta obtener su resultado.",
+      "limite": "Propuesta de JP1 sobre V2E-Aceptada. Sin efectos ni aprobación. No ampliar permisos al volver."
+    },
+    "JP1-Historial": {
+      "spec": "D63 · Historial",
+      "ruta": "Plataforma / Configuración / Tareas automáticas",
+      "control": "Compará parcial y omitida. Abrí la ejecución por su número.",
+      "limite": "Propuesta de JP1 sobre LC2-V2E-Historial. Sin efectos ni aprobación. No ampliar permisos al volver."
+    },
+    "JP1-Incierta": {
+      "spec": "D64 · Resultado incierto",
+      "ruta": "Plataforma / Configuración / Tareas automáticas",
+      "control": "Consultá la solicitud original sin repetir el efecto.",
+      "limite": "Propuesta de JP1 sobre V2E-Incierta. Sin efectos ni aprobación. No ampliar permisos al volver."
+    },
+    "JP1-Envios": {
+      "spec": "D21 · Retención de envíos",
+      "ruta": "Plataforma / Configuración / Retención de envíos",
+      "control": "Compará 30 y 7 días. El cierre justo al límite se conserva.",
+      "limite": "Propuesta de JP1 sobre V2D-Retencion. Sin efectos ni aprobación. No ampliar permisos al volver."
+    },
+    "JP1-Bajas": {
+      "spec": "D21 · Baja de cuentas",
+      "ruta": "Plataforma / Configuración / Baja de cuentas",
+      "control": "Compará solicitud, recordatorios, vencimiento y confirmación de cierre.",
+      "limite": "Propuesta de JP1 sobre V2D-Retencion. Sin efectos ni aprobación. No ampliar permisos al volver."
+    },
+    "JP1-Mensajes": {
+      "spec": "D23 · Retención de WhatsApp",
+      "ruta": "Plataforma / Configuración / Retención de WhatsApp",
+      "control": "Separá los mensajes técnicos del chat y del máximo por organización.",
+      "limite": "Propuesta de JP1 sobre V2D-WhatsApp. Sin efectos ni aprobación. No ampliar permisos al volver."
+    },
+    "JP1-Documentos": {
+      "spec": "G088 · Documentos de Formularios",
+      "ruta": "Plataforma / Configuración / Documentos de Formularios",
+      "control": "Elegí el corte y distinguí propuestas descartadas y documentos eliminables.",
+      "limite": "Propuesta de JP1 sobre V4E-Maximos. Sin efectos ni aprobación. No ampliar permisos al volver."
+    },
+    "JP1-Conversaciones": {
+      "spec": "F061 · Conversaciones del Asistente",
+      "ruta": "Plataforma / Configuración / Conversaciones del Asistente",
+      "control": "Separá conversaciones guardadas, archivos y copias temporales.",
+      "limite": "Propuesta de JP1 sobre V2G-Retencion. Sin efectos ni aprobación. No ampliar permisos al volver."
+    }
+  }
+}
