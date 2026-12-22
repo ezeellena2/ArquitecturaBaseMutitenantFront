@@ -40,7 +40,7 @@ export function fetchAuditActors(filters: ActorOptionsFilters, page: PagedReques
   return api.get(`/api/organization/audit/actors/paged?${toSearch({ ...otherFilters, auditSearch, ...page })}`, { signal });
 }
 
-export function auditActorOptions(filters: ActorOptionsFilters): ResourceOptions<OrganizationAuditActorResponse> {
-  return { queryKeyRoot: [...auditQueryRoot, "actor-options", filters], lookupKeyRoot: [...auditQueryRoot, "actor-options"],
+export function auditActorOptions(access: string, filters: ActorOptionsFilters): ResourceOptions<OrganizationAuditActorResponse> {
+  return { queryKeyRoot: [...auditQueryRoot, "actor-options", access, filters], lookupKeyRoot: [...auditQueryRoot, "actor-options", access],
     id: (actor) => actor.actorId ?? actor.actorKind, queryFn: (query, signal) => fetchAuditActors(filters, query, signal) };
 }

@@ -36,7 +36,7 @@ export function fetchAuditOrganizations(filters: OrganizationOptionsFilters, pag
   return api.get(`/api/platform/audit/organizations/paged?${toSearch({ ...otherFilters, auditSearch, ...page })}`, { signal });
 }
 
-export function auditOrganizationOptions(filters: OrganizationOptionsFilters): ResourceOptions<PlatformAuditOrganizationResponse> {
-  return { queryKeyRoot: [...securityEventsQueryRoot, "organization-options", filters], lookupKeyRoot: [...securityEventsQueryRoot, "organization-options"],
+export function auditOrganizationOptions(access: string, filters: OrganizationOptionsFilters): ResourceOptions<PlatformAuditOrganizationResponse> {
+  return { queryKeyRoot: [...securityEventsQueryRoot, "organization-options", access, filters], lookupKeyRoot: [...securityEventsQueryRoot, "organization-options", access],
     id: (organization) => organization.id, queryFn: (query, signal) => fetchAuditOrganizations(filters, query, signal) };
 }

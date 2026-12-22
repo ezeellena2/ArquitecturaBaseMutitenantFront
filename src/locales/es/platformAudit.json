@@ -1,4 +1,9 @@
 {
+  "event": "Evento",
+  "securityScope": "Actividad de seguridad · Tu hora local",
+  "account": "Cuenta",
+  "accountFilter": "Cuenta: {{name}}",
+  "filteredAccount": "Cuenta filtrada",
   "title": "Auditoría",
   "retention_one": "Los ingresos se guardan {{count}} mes.",
   "retention_other": "Los ingresos se guardan {{count}} meses.",

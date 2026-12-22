@@ -1,4 +1,6 @@
 {
+  "movement": "Movimiento",
+  "periodScope": "Período según la zona de la organización",
   "title": "Auditoría",
   "empty": "No hay movimientos para mostrar",
   "details": "Ver detalle",
@@ -14,6 +16,7 @@
     "who": "Quién",
     "actions": "Acciones"
   },
+  "actorKinds": { "System": "Sistema", "PlatformOperator": "Plataforma", "Integration": "Integración" },
   "filters": {
     "label": "Filtros de auditoría",
     "search": "Buscar en la auditoría",

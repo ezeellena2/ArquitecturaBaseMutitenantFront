@@ -2066,8 +2066,10 @@ function abrirInicio() {
       o,
     ];
   }
+  // El permiso pertenece al recorrido, aunque cambien la pestaña o el estado de la tarea.
+  const jobAccess = mount.dataset.initial;
   function jobs(k, n) {
-    let read = ["jRead", "readonly"].includes(k),
+    let read = ["jRead", "readonly"].includes(jobAccess),
       manual = ["manual", "manualSaved", "reason"].includes(k),
       off = ["off", "offSaved"].includes(k),
       mode = manual ? "Manual" : off ? "Desactivado" : "Automático",
@@ -2308,8 +2310,8 @@ function abrirInicio() {
       ];
     }
     let exec = n === 20,
-      lock = k === "run" || read,
-      admin = k === "edit",
+      lock = jobAccess === "run" || read,
+      admin = jobAccess === "edit",
       busyE = k === "jBusy",
       madrid = ["repeat", "gap"].includes(k),
       daily = madrid || ["daily", "jSaved", "jReview", "jConflict"].includes(k);
@@ -2618,10 +2620,6 @@ function abrirInicio() {
   }
   for (let [, n, k] of stateMeta) prototypes[k] = makeE(k, n);
   for (let key of [
-    "jRead",
-    "readonly",
-    "edit",
-    "run",
     "jDeny",
     "plLimited",
     "onlyR",
@@ -2637,30 +2635,22 @@ function abrirInicio() {
     "jBusy",
   ]) {
     let prevent =
-      key === "edit"
-        ? ["auto", "manual", "off", "daily", "jSaved"]
-        : ["readonly", "run"].includes(key)
-          ? ["auto", "jobs"]
-          : key === "jRead"
-            ? ["jobs"]
-            : key === "limited" || key === "reduced"
-              ? ["more"]
-              : ["absent", "noMod", "without"].includes(key)
-                ? ["more"]
-                : key === "invalid" || key === "jBusy"
-                  ? ["execute", "auto", "manual", "off", "daily", "jSaved"]
-                  : [];
+      key === "limited" || key === "reduced"
+        ? ["more"]
+        : ["absent", "noMod", "without"].includes(key)
+          ? ["more"]
+          : key === "invalid" || key === "jBusy"
+            ? ["execute", "auto", "manual", "off", "daily", "jSaved"]
+            : [];
     for (let k of prevent)
       prototypes[key] = prototypes[key].replaceAll(
         'data-go="' + k + '"',
         'data-go="' +
-          (k === "jobs"
-            ? "jRead"
-            : k === "more"
-              ? key === "limited"
-                ? "reduced"
-                : "without"
-              : "@Vista según permiso") +
+          (k === "more"
+            ? key === "limited"
+              ? "reduced"
+              : "without"
+            : "@Vista según permiso") +
           '"',
       );
   }
