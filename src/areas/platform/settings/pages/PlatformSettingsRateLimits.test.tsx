@@ -28,6 +28,7 @@ describe("Límites de uso", { timeout: 15_000 }, () => {
   it("muestra los trece perfiles agrupados con sus valores de arranque", async () => {
     const { container } = renderRouteWithProviders("/plataforma/configuracion", { as: "platform-operator" });
     const group = await screen.findByRole("group", { name: "Límites de uso" });
+    expect(group).toHaveClass("@container");
     expect(within(group).getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual(["Para todo el servicio", "Ingreso", "Asistente", "WhatsApp", "Integraciones"]);
     expect(within(group).getAllByRole("textbox", { name: /^Pedidos · / })).toHaveLength(13);
     expect(field("Pedidos · Por dirección IP")).toHaveValue("300");

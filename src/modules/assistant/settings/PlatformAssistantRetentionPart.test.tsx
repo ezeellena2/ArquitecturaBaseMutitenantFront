@@ -28,6 +28,23 @@ const field = () => within(screen.getByRole("region", { name: "Privacidad y rete
 
 // Tablero Config-Plat-Base2 (272): «Conversaciones del Inicio», el cuarto plazo de «Privacidad y retención».
 describe("Configuración de Plataforma: las conversaciones del Inicio", { timeout: 15_000 }, () => {
+  it("F5 si falla el segundo módulo informa el guardado parcial sin atribuirlo a la configuración general", async () => {
+    let attempts = 0;
+    server.use(http.put("/api/platform/:module/settings", () => ++attempts === 1
+      ? HttpResponse.json({ version: 21 })
+      : HttpResponse.json({ code: "General.ConcurrencyConflict" }, { status: 409 })));
+    const { user } = mountSettings(operator, "/plataforma/configuracion");
+    const chats = await screen.findByRole("textbox", { name: "Guardar los mensajes de los chats" });
+    await waitFor(() => expect(field()).toHaveValue("30"));
+    fireEvent.change(field(), { target: { value: "12" } }); fireEvent.blur(field());
+    fireEvent.change(chats, { target: { value: "120" } }); fireEvent.blur(chats);
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    expect(await screen.findByText("Otra persona cambió esto mientras lo editabas.")).toBeVisible();
+    expect(attempts).toBe(2);
+    expect(screen.queryByText(/La configuración general se guardó/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Se guardaron algunos cambios/)).toBeVisible();
+  });
+
   it("muestra el plazo del asistente con su (i); axe", async () => {
     const { container } = mountSettings(operator, "/plataforma/configuracion");
     await waitFor(() => expect(field()).toHaveValue("30"));

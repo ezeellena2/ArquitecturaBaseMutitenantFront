@@ -28,9 +28,187 @@ async function send(user: ReturnType<typeof userEvent.setup>) {
   await user.click(within(dialog).getByRole("button", { name: "Guardar" }));
 }
 
+async function editBoth() {
+  const page = renderRouteWithProviders("/plataforma/configuracion", { as: "platform-operator" });
+  const field = await screen.findByRole("textbox", { name: "Guardar los mensajes de los chats" });
+  change("Correo de ventas", "nuevo@ejemplo.com");
+  fireEvent.change(field, { target: { value: "120" } }); fireEvent.blur(field);
+  return { ...page, field };
+}
+const invalidRetention = () => HttpResponse.json({ code: "Validation.Failed", errors: { chatRetentionDays: ["Revisá el plazo."] } }, { status: 400 });
+
 // Límite de 15 s: desde F4 la pantalla tiene los doce límites de uso con sus campos; sola tarda unos 2 s por test y con
 // toda la suite se acerca a los 5 s por defecto.
 describe("Configuración de Plataforma", { timeout: 15_000 }, () => {
+  it.each(["núcleo", "módulo"])("F5 salida mientras responde el %s conserva la escritura y frena la siguiente", async (delayed) => {
+    const user = userEvent.setup(); let core = 0; let parts = 0; let release!: () => void;
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    server.use(
+      http.put("/api/platform/settings", async () => { core++; if (delayed === "núcleo") await gate; return HttpResponse.json({ version: 2 }); }),
+      http.put("/api/platform/whatsapp/settings", async () => {
+        parts++;
+        if (delayed === "núcleo") return HttpResponse.json({ version: 2 });
+        await gate;
+        return HttpResponse.json({ code: "General.ConcurrencyConflict" }, { status: 409 });
+      }),
+    );
+    const { router, field, queryClient } = await editBoth();
+    await send(user);
+    await waitFor(() => expect(delayed === "núcleo" ? core : parts).toBe(1));
+    await act(async () => { await router.navigate("/plataforma/legales"); });
+    const dialog = await screen.findByRole("dialog", { name: "¿Salir sin guardar?" });
+    await act(async () => { release(); });
+    await waitFor(() => { expect(field).toBeEnabled(); expect(queryClient.isMutating()).toBe(0); });
+    await user.click(within(dialog).getByRole("button", { name: "Seguir editando" }));
+    expect(parts).toBe(delayed === "núcleo" ? 0 : 1);
+    expect(field).toHaveValue("120");
+    expect(screen.getByText(/La configuración general se guardó/)).toBeVisible();
+    if (delayed === "módulo") expect(screen.getByText("Otra persona cambió esto mientras lo editabas.")).toBeVisible();
+    else {
+      await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+      await waitFor(() => expect(parts).toBe(1));
+      expect(core).toBe(1);
+    }
+  });
+
+  it("F5 al revertir el módulo, editar y guardar solo correo no recupera el aviso parcial", async () => {
+    const user = userEvent.setup();
+    server.use(http.put("/api/platform/whatsapp/settings", invalidRetention));
+    const { field } = await editBoth();
+    await send(user);
+    expect(await screen.findByText(/La configuración general se guardó/)).toBeVisible();
+    fireEvent.change(field, { target: { value: "90" } }); fireEvent.blur(field);
+    expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled();
+    change("Correo de ventas", "otro@ejemplo.com");
+    expect(screen.queryByText(/La configuración general se guardó/)).not.toBeInTheDocument();
+    await send(user);
+    expect(await screen.findByText("Guardamos la configuración.")).toBeVisible();
+  });
+
+  it("F5 el error parcial en teléfono lleva al campo del módulo aunque se guarde desde Límites", async () => {
+    const restore = asPhone();
+    try {
+      const user = userEvent.setup();
+      server.use(http.put("/api/platform/whatsapp/settings", invalidRetention));
+      const { field } = await editBoth();
+      await user.click(screen.getByRole("button", { name: "Sección anterior" }));
+      await send(user);
+      expect(await screen.findByText("Revisá el plazo.")).toBeVisible();
+      await waitFor(() => expect(field).toHaveFocus());
+    } finally { restore(); }
+  });
+
+  it("F5 retirar gestión durante la prueba de identidad impide repetir el PUT aunque se confirme", async () => {
+    const user = userEvent.setup(); let writes = 0;
+    server.use(http.put("/api/platform/settings", () => ++writes === 1
+      ? HttpResponse.json({ code: "Auth.Platform.ReauthenticationRequired" }, { status: 403 })
+      : HttpResponse.json({ version: 2 })),
+    http.post("/api/platform/reauthentication", () => HttpResponse.json({})));
+    const { queryClient } = await editBoth();
+    await send(user);
+    const proof = await screen.findByRole("dialog", { name: "Confirmá que sos vos" });
+    await act(async () => { queryClient.setQueryData(currentUserQueryKey, { ...platformOperator,
+      effectivePermissions: { ...platformOperator.effectivePermissions, platform: ["platform.settings.read"] } }); });
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Guardar cambios", hidden: true })).not.toBeInTheDocument());
+    fireEvent.change(within(proof).getByRole("textbox", { name: "Código 1" }), { target: { value: "123456" } });
+    await user.click(within(proof).getByRole("button", { name: "Confirmar" }));
+    await waitFor(() => { expect(proof).not.toBeInTheDocument(); expect(queryClient.isMutating()).toBe(0); });
+    expect(writes).toBe(1);
+  });
+
+  it("F5 navegación conserva el borrador y el motivo distingue los cambios globales", async () => {
+    const user = userEvent.setup();
+    renderRouteWithProviders("/plataforma/configuracion", { as: "platform-operator" });
+    const nav = await screen.findByRole("navigation", { name: "Secciones de configuración" });
+    expect(screen.getByText("Plataforma · Todo el servicio")).toBeVisible();
+    const cap = screen.getByRole("textbox", { name: "Organizaciones propias por persona" });
+    expect(cap).toHaveAccessibleDescription(/1.*50/);
+    change("Organizaciones propias por persona", "5");
+    await user.click(within(nav).getByRole("button", { name: "Contacto" }));
+    expect(screen.getByRole("textbox", { name: "Correo de ventas" })).toHaveFocus();
+    change("Correo de ventas", "ventas2@ejemplo.com");
+    await user.click(within(nav).getByRole("button", { name: "Registro" }));
+    expect(cap).toHaveValue("5");
+    const dialog = await confirmation(user);
+    expect(dialog).toHaveTextContent("Organizaciones propias por persona · de 3 a 5");
+    expect(dialog).toHaveTextContent("Correo de ventas");
+    expect(dialog).not.toHaveTextContent("ventas2@ejemplo.com");
+  });
+
+  it("F5 retirar gestión cierra el motivo, retira el borrador y conserva la consulta", async () => {
+    const user = userEvent.setup(); let writes = 0;
+    server.use(http.put("/api/platform/settings", () => { writes++; return HttpResponse.json({ version: 2 }); }));
+    const { queryClient } = renderRouteWithProviders("/plataforma/configuracion", { as: "platform-operator" });
+    await screen.findByRole("textbox", { name: "Correo de ventas" });
+    change("Correo de ventas", "sin-guardar@ejemplo.com");
+    await confirmation(user);
+    await act(async () => { queryClient.setQueryData(currentUserQueryKey, { ...platformOperator,
+      effectivePermissions: { ...platformOperator.effectivePermissions, platform: ["platform.settings.read"] } }); });
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(screen.getByRole("textbox", { name: "Correo de ventas" })).toHaveValue("ventas@ejemplo.com");
+    expect(screen.queryByRole("button", { name: "Guardar cambios" })).not.toBeInTheDocument();
+    expect(writes).toBe(0);
+  });
+
+  it("F5 la parte pendiente no permite descartar ni modificar y el reintento no repite lo guardado", async () => {
+    const user = userEvent.setup(); let writes = 0; let attempts = 0; let release!: () => void;
+    const gate = new Promise<void>((done) => { release = done; });
+    server.use(
+      http.put("/api/platform/settings", () => { writes++; return HttpResponse.json({ version: 2 }); }),
+      http.put("/api/platform/whatsapp/settings", async () => {
+        if (++attempts > 1) return HttpResponse.json({ version: 2 });
+        await gate;
+        return invalidRetention();
+      }),
+    );
+    const { field } = await editBoth();
+    await send(user);
+    await waitFor(() => expect(attempts).toBe(1));
+    try {
+      expect(field).toBeDisabled();
+      expect(screen.getByRole("button", { name: "Descartar cambios" })).toBeDisabled();
+    } finally { release(); }
+    expect(await screen.findByText(/La configuración general se guardó/)).toBeVisible();
+    expect(await screen.findByText("Revisá el plazo.")).toBeVisible();
+    fireEvent.change(field, { target: { value: "100" } }); fireEvent.blur(field);
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(attempts).toBe(2));
+    expect(writes).toBe(1);
+  });
+
+  it("F5 al llegar al final conserva Límites aunque la sección sea más corta que la pantalla", async () => {
+    const user = userEvent.setup();
+    renderRouteWithProviders("/plataforma/configuracion", { as: "platform-operator" });
+    const nav = await screen.findByRole("navigation", { name: "Secciones de configuración" });
+    const main = nav.closest("main")!;
+    Object.defineProperties(main, { scrollTop: { value: 800 }, scrollHeight: { value: 1800 }, clientHeight: { value: 1000 } });
+    const last = within(nav).getByRole("button", { name: "Límites" });
+    const section = screen.getByRole("group", { name: "Límites de uso" }).closest("[data-settings-section]")!;
+    section.getBoundingClientRect = () => new DOMRect(0, 250, 900, 750);
+    await user.click(last);
+    fireEvent.scroll(main);
+    expect(last).toHaveAttribute("aria-current", "location");
+  });
+
+  it("F5 cancelar identidad conserva el motivo y el borrador sin reintentar", async () => {
+    const user = userEvent.setup(); let writes = 0;
+    server.use(http.put("/api/platform/settings", () => {
+      writes++;
+      return HttpResponse.json({ code: "Auth.Platform.ReauthenticationRequired" }, { status: 403 });
+    }));
+    renderRouteWithProviders("/plataforma/configuracion", { as: "platform-operator" });
+    await screen.findByRole("textbox", { name: "Correo de ventas" });
+    change("Correo de ventas", "nuevo@ejemplo.com");
+    await send(user);
+    const proof = await screen.findByRole("dialog", { name: "Confirmá que sos vos" });
+    await user.click(within(proof).getByRole("button", { name: "Cancelar" }));
+    const reason = await screen.findByRole("dialog", { name: "¿Guardar la configuración?" });
+    expect(within(reason).getByRole("textbox", { name: "Motivo" })).toHaveValue(" Revisamos el registro. ");
+    await user.click(within(reason).getByRole("button", { name: "Cancelar" }));
+    expect(screen.getByRole("textbox", { name: "Correo de ventas" })).toHaveValue("nuevo@ejemplo.com");
+    expect(writes).toBe(1);
+  });
+
   it("guarda desde una dirección con barra final, sin comparar la ruta a mano", async () => {
     const user = userEvent.setup(); renderRouteWithProviders("/plataforma/configuracion/", { as: "platform-operator" });
     await screen.findByRole("textbox", { name: "Correo de ventas" });
