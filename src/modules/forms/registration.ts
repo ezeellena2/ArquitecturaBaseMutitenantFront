@@ -7,7 +7,7 @@ import { canStartAuthoring } from "./assistant/startAuthoring";
 import { CatalogsIcon, FormsIcon } from "./components/icons";
 import { DocumentBadge } from "./documents/components/DocumentBadge";
 import { MissingFormsBadge } from "./components/MissingFormsBadge";
-import { discardDocumentAction, recordDocumentAction } from "./documents/lib/documentProposal";
+import { discardDocumentAction, recordDocumentAction, reopenDocumentAction } from "./documents/lib/documentProposal";
 import { proposedVoidTarget, recordVoidAction } from "./lib/recordVoidProposal";
 import { platformTemplatePermission, platformTemplateRoutes } from "./platformTemplateRegistration";
 
@@ -184,6 +184,7 @@ export const formsUserDetailTabs: readonly ModuleUserDetailTab[] = [
 export const formsAssistantActions: readonly AssistantActionAdapter[] = [
   { action: dismissMissingFormAction, href: () => missingFormsPath },
   { action: discardDocumentAction, href: ({ target }) => target ? formDocumentReviewPath(target.id) : formDocumentsPath },
+  { action: reopenDocumentAction, href: ({ target }) => target ? formDocumentReviewPath(target.id) : formDocumentsPath },
   { action: recordDocumentAction, href: ({ target }) => target ? formDocumentReviewPath(target.id) : formDocumentsPath,
     appliedHref: ({ target }) => target ? formDocumentReviewPath(target.id) : undefined },
   {
