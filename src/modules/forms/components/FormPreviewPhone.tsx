@@ -1,4 +1,4 @@
-import { Camera, Paperclip } from "lucide-react";
+import { Camera, ClipboardList, Paperclip, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useFormat } from "@/shared/format/useFormat";
@@ -15,6 +15,7 @@ import { apiTypeOfQuestion, isFileQuestion, toQuestionInput, type FormDraftState
 import { questionReferenceId } from "../lib/formDraftLogic";
 import { formLimits } from "../lib/formLimits";
 import { rowsBlock } from "../lib/rows";
+import { PreviewPhoneFrame } from "./PreviewPhoneFrame";
 import { LogicChoicePicker } from "./logic/LogicChoicePicker";
 import { LogicNumberInput } from "./logic/LogicNumberInput";
 
@@ -286,13 +287,11 @@ export function FormPreviewSheet({ draft, framed = false, focusRows = false }: {
     <div
       className={cn(
         "flex min-h-0 flex-1 flex-col bg-[var(--superficie)]",
-        framed ? "rounded-t-[1rem]" : "overflow-hidden rounded-[0.75rem] border border-[var(--borde)]",
+        framed ? "rounded-t-[1rem]!" : "overflow-hidden rounded-[0.75rem] border border-[var(--borde)]",
       )}
     >
       <div className="flex items-center gap-2.5 border-b border-[var(--borde)] px-3.5 py-3 text-[0.9375rem] font-semibold text-[var(--t1)]">
-        <span aria-hidden="true" className="text-[1.125rem] leading-none font-normal text-[var(--t2)]">
-          {"×"}
-        </span>
+        <X aria-hidden="true" className="size-4 shrink-0 text-[var(--t2)]" />
         <span className="min-w-0 flex-1 wrap-break-word">{title}</span>
         {pages.length > 1 ? <span className="shrink-0 text-[0.6875rem] text-[var(--t3)]">
           {t("formEditor.preview.page", { page: format.formatInteger(current + 1), total: format.formatInteger(pages.length) })}
@@ -303,7 +302,12 @@ export function FormPreviewSheet({ draft, framed = false, focusRows = false }: {
           {t("formEditor.rows.finish", { button: buttonText })}
         </p> : null}
         {items.length === 0 && view?.kind === "questions" ? (
-          <p className="py-6 text-center text-[0.78125rem] text-[var(--t3)]">{t("forms:formEditor.questions.empty")}</p>
+          <p className="my-auto flex flex-col items-center gap-2.5 py-6 text-center text-[0.78125rem] text-[var(--t3)]">
+            {framed ? <span className="grid size-12 place-items-center rounded-full bg-[var(--marca-t)] text-[var(--marca-tx)]">
+              <ClipboardList aria-hidden="true" className="size-6" />
+            </span> : null}
+            {t("forms:formEditor.questions.empty")}
+          </p>
         ) : (
           items.map((item) =>
             item.itemKind === "title" ? (
@@ -330,7 +334,7 @@ export function FormPreviewSheet({ draft, framed = false, focusRows = false }: {
           </Button>)}
         </fieldset> : null}
       </div>
-      <div className="flex items-center gap-2 border-t border-[var(--borde)] px-3.5 pt-2.5 pb-4">
+      <div className={cn("flex items-center gap-2 border-t border-[var(--borde)] px-3.5 pt-2.5", framed ? "pb-2.5" : "pb-4")}>
         {current > 0 ? <Button type="button" variant="outline" size="sm" onClick={goBack}>
           {t("formEditor.preview.previous")}
         </Button> : null}
@@ -349,21 +353,10 @@ export function FormPreviewSheet({ draft, framed = false, focusRows = false }: {
  * subtítulos de sección, cada pregunta con su tipo y ayuda, «(opcional)» y el texto del botón final.
  */
 export function FormPreviewPhone({ draft, expanded = false, focusRows = false }: { draft: FormDraftState; expanded?: boolean; focusRows?: boolean }) {
-  const { t } = useTranslation("forms");
   return (
-    <div
-      role="group"
-      aria-label={t("forms:catalog.preview.title")}
-      data-slot="form-preview-phone"
-      className={cn(
-        "relative mx-auto flex h-[36.25rem] w-full max-w-[18.75rem] flex-col overflow-hidden rounded-[2.125rem] border-8 border-[var(--t1)] bg-[var(--telefono-fondo)] text-[0.78125rem]",
-        // Los tableros de lógica dibujan el marco simulado de 300 × 700 a la escala de escritorio.
-        expanded && "xl:pointer-fine:h-[clamp(36.25rem,100dvh_-_12rem,58.3333rem)] xl:pointer-fine:max-w-[25rem] xl:pointer-fine:rounded-[2.8333rem]!",
-      )}
-    >
-      <div aria-hidden="true" className="h-[2.125rem] shrink-0" />
+    <PreviewPhoneFrame slot="form-preview-phone" expanded={expanded}>
       <FormPreviewSheet draft={draft} framed focusRows={focusRows} />
-    </div>
+    </PreviewPhoneFrame>
   );
 }
 

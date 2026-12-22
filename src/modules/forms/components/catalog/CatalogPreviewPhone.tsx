@@ -11,6 +11,7 @@ import { SegmentedControl } from "@/shared/ui/SegmentedControl";
 import type { FormCatalogPresentationIssue, FormCatalogPreviewResponse } from "../../api/types";
 import { catalogLimits } from "../../lib/catalogLimits";
 import { catalogRestrictedMessage } from "../../lib/catalogStatus";
+import { PreviewPhoneFrame } from "../PreviewPhoneFrame";
 
 /**
  * Una opción como la ve WhatsApp: en un catálogo a mano, el título y la descripción que arma «En WhatsApp» (E13), y lo que no
@@ -26,24 +27,16 @@ export interface PreviewOption {
 /** Hasta cuántas se eligen con «Varias» en la vista previa (FRM-Catalogo, «Vista previa con varias»). */
 const multipleMax = 3;
 
-/**
- * El teléfono de la vista previa (FRM-Catalogo y FRM-Catalogo-Filtros, .tel): el marco negro redondeado, la franja de arriba y
- * la hoja blanca con las esquinas de arriba redondas, con su encabezado. Corta lo que no entra, como el tablero.
- */
-function PhoneFrame({ header, subtitle, busy, tall = false, children }: {
-  header: ReactNode; subtitle?: string; busy?: boolean; tall?: boolean; children: ReactNode;
+function CatalogPhone({ header, subtitle, busy, children }: {
+  header: ReactNode; subtitle?: string; busy?: boolean; children: ReactNode;
 }) {
-  const { t } = useTranslation("forms");
-  return <div role="group" aria-label={t("forms:catalog.preview.title")} aria-busy={busy} data-slot="preview-phone"
-    className={cn("relative mx-auto flex w-full max-w-[20rem] flex-col overflow-hidden rounded-[2.125rem] border-8 border-[var(--t1)] bg-[var(--telefono-fondo)] text-[0.78125rem]",
-      tall ? "h-[26rem]" : "min-h-[14.75rem]")}>
-    <div aria-hidden="true" data-slot="preview-phone-band" className="h-[2.125rem] shrink-0" />
-    <div className="flex min-h-0 flex-1 flex-col rounded-t-[1rem] bg-[var(--superficie)]">
+  return <PreviewPhoneFrame slot="preview-phone" busy={busy}>
+    <div className="flex min-h-0 flex-1 flex-col rounded-t-[1rem]! bg-[var(--superficie)]">
       <div className="flex items-center gap-2.5 border-b border-[var(--borde)] px-3.5 py-3 text-[0.9375rem] font-semibold">{header}</div>
       {subtitle ? <p className="px-3.5 pt-2 pb-0.5 text-[0.75rem] text-[var(--t2)]">{subtitle}</p> : null}
       {children}
     </div>
-  </div>;
+  </PreviewPhoneFrame>;
 }
 
 /**
@@ -65,7 +58,7 @@ export function CatalogPreviewPhone({ options, withSwitch = true }: { options: r
   const switchTo = (next: boolean) => { setMultiple(next); setChosen([]); setOpen(false); };
   const picked = chosen.filter((key) => options.some((option) => option.key === key));
   const chosenText = !multiple && picked.length ? options.find((option) => option.key === picked[0])?.text : undefined;
-  const list = <ul className="flex min-h-0 flex-col overflow-hidden">
+  const list = <ul className="flex min-h-0 flex-col overflow-y-auto">
     {options.map((option) => <li key={option.key}>
       <label className="flex items-center gap-2.5 border-b border-[var(--borde)] px-3.5 py-2">
         <span className="min-w-0 flex-1 leading-[1.3]">
@@ -81,7 +74,7 @@ export function CatalogPreviewPhone({ options, withSwitch = true }: { options: r
   </ul>;
   // «Enviar», apagado (verde pálido) hasta elegir: el tablero lo dibuja así (.k-env).
   const send = <p aria-disabled={picked.length === 0 || undefined}
-    className={cn("mx-3.5 mt-auto mb-3.5 rounded-[0.5rem] py-2 text-center text-[0.78125rem] font-semibold text-[var(--superficie)]",
+    className={cn("mx-3.5 mt-auto mb-2.5 shrink-0 rounded-full py-2 text-center text-[0.78125rem] font-semibold text-[var(--superficie)]",
       picked.length ? "bg-[var(--ok)]" : "bg-[color-mix(in_oklch,var(--ok)_50%,transparent)]")}>{t("forms:catalog.preview.send")}</p>;
   const close = <span aria-hidden="true" className="text-[1.125rem] leading-none font-normal text-[var(--t2)]">{"×"}</span>;
   return <div className="flex flex-col gap-2.5">
@@ -92,12 +85,12 @@ export function CatalogPreviewPhone({ options, withSwitch = true }: { options: r
       ]} />
     </div> : null}
     {multiple
-      ? <PhoneFrame header={<>{close}{t("forms:catalog.preview.form")}</>} subtitle={t("forms:catalog.preview.chooseUpTo", { n: multipleMax })}>{list}{send}</PhoneFrame>
+      ? <CatalogPhone header={<>{close}{t("forms:catalog.preview.form")}</>} subtitle={t("forms:catalog.preview.chooseUpTo", { n: multipleMax })}>{list}{send}</CatalogPhone>
       : open
-        ? <PhoneFrame header={<button type="button" onClick={() => setOpen(false)} className="flex items-center gap-2.5 text-left font-semibold">
+        ? <CatalogPhone header={<button type="button" onClick={() => setOpen(false)} className="flex items-center gap-2.5 text-left font-semibold">
           <span aria-hidden="true">{"‹"}</span>{question}
-        </button>}>{list}</PhoneFrame>
-        : <PhoneFrame header={<>{close}{t("forms:catalog.preview.form")}</>}>
+        </button>}>{list}</CatalogPhone>
+        : <CatalogPhone header={<>{close}{t("forms:catalog.preview.form")}</>}>
           <div className="mx-3.5 my-2.5 flex flex-col gap-1.5">
             <span>{question}</span>
             <button type="button" onClick={() => setOpen(true)} disabled={options.length === 0}
@@ -106,7 +99,7 @@ export function CatalogPreviewPhone({ options, withSwitch = true }: { options: r
             </button>
           </div>
           {send}
-        </PhoneFrame>}
+        </CatalogPhone>}
   </div>;
 }
 
@@ -116,9 +109,9 @@ export function CatalogPreviewPhone({ options, withSwitch = true }: { options: r
  */
 export function CatalogListPhone(props: PreviewListProps) {
   const { t } = useTranslation("forms");
-  return <PhoneFrame tall busy={props.updating} header={<><span aria-hidden="true">{"‹"}</span>{t("forms:catalog.preview.question")}</>}>
+  return <CatalogPhone busy={props.updating} header={<><span aria-hidden="true">{"‹"}</span>{t("forms:catalog.preview.question")}</>}>
     <PreviewListState {...props} variant="phone" />
-  </PhoneFrame>;
+  </CatalogPhone>;
 }
 
 /**
@@ -189,7 +182,7 @@ function PreviewListState({ preview, updating, error, onRetry, variant }: Previe
     <InfoTip text={t("forms:catalog.preview.moreHelp", { total: format.formatInteger(preview.total), max: format.formatInteger(catalogLimits.previewOptions) })} title={moreText} />
   </p> : null;
   if (card) return <>{preview.options.length ? <OptionCards options={preview.options} /> : <NoneBox text={emptyText} />}{moreLine}</>;
-  return <div className="min-h-0 flex-1 overflow-hidden">
+  return <div className="min-h-0 flex-1 overflow-y-auto">
     {preview.options.length === 0 ? <p className="px-3 py-6 text-center text-[var(--t3)]">{emptyText}</p> : <ul className="flex flex-col">
       {preview.options.map((option, index) => <li key={index} className="flex items-center gap-2.5 border-b border-[var(--borde)] px-3.5 py-2">
         <span className="min-w-0 flex-1 leading-[1.3]">
