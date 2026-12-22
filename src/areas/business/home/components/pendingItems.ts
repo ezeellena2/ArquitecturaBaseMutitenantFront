@@ -24,8 +24,6 @@ export interface PendingRow {
   icon: IconComponent;
   areaLabel: string;
   title: string;
-  /** Cómo lo nombra la tabla de la compu, si no es `title`: un dominio se nombra a sí mismo (tablero Inicio-Org). */
-  tableTitle?: string;
   detail?: string;
   state: string;
   phoneState: string;
@@ -46,6 +44,15 @@ export interface PendingRowGroup {
   rows: readonly PendingRow[];
   to: string;
 }
+
+export type OpenPending = (row: PendingRow, trigger: HTMLButtonElement) => void;
+
+// El índice desempata filas de la vista previa. Nunca usar el asunto como clave de caché.
+function pendingKey(item: PendingItem, index: number) {
+  return `${item.kind}:${item.companyId ?? ""}:${item.targetId ?? ""}:${index}`;
+}
+
+const pendingDomains = `${areaPaths.settings}?domainStatus=Pending`;
 
 /** Lo que suman los módulos: sus tipos de pendiente y las tarjetas a las que pertenecen (su rótulo y su ícono). */
 export interface ModuleHomeParts {
@@ -74,7 +81,8 @@ export function describePendingGroups(home: HomeResponse | undefined, t: TFuncti
       const card = modules.cards.find((entry) => entry.key === contributed.card);
       if (!card) return [];
       const state = t(contributed.stateKey);
-      const rows = group.items.map((item, index): PendingRow => ({ ...contributed.describe(item), key: `${index}-${group.kind}`, area: card.key, icon: card.icon,
+      const rows = group.items.map((item, index): PendingRow => ({ ...contributed.describe(item),
+        key: pendingKey({ ...item, companyId: group.companyId ?? item.companyId }, index), area: card.key, icon: card.icon,
         areaLabel: t(card.titleKey), state, phoneState: state, tone: item.urgent ? "danger" : "warning", action: t(contributed.actionKey),
         since: item.sinceUtc ?? null, company: item.companyName ?? null }));
       return rows.length ? [{ key: `${group.kind}:${group.companyId ?? ""}`, title: t(contributed.groupKey), area: card.key,
@@ -87,7 +95,7 @@ export function describePendingGroups(home: HomeResponse | undefined, t: TFuncti
     const to = group.kind === "invitationExpired" ? group.companyId
       ? `/org/empresas/${encodeURIComponent(group.companyId)}?state=Expired` : "/org/usuarios?state=Expired"
       : group.kind === "deletionRequested" ? "/org/usuarios?state=PendingDeletion"
-        : group.kind === "domainUnverified" ? "/org/configuracion?domainStatus=Pending" : first.to;
+        : group.kind === "domainUnverified" ? pendingDomains : first.to;
     return [{ key: `${group.kind}:${group.companyId ?? ""}`, title: t(`home:pending.${group.kind}.group`),
       area: first.area, areaLabel: group.companyName ?? first.areaLabel, totalCount: group.totalCount, rows, to }];
   });
@@ -98,10 +106,10 @@ export const pendingTotal = (groups: readonly PendingRowGroup[]) => groups.reduc
 /** Arma el texto de una fila de «Para resolver» (ADR 0040). Un tipo que el front no conoce no se muestra. */
 export function describePending(item: PendingItem, index: number, t: TFunction,
   formatDate: (value: string) => string): PendingRow | null {
-  const base = (area: HomeArea, kind: string, fields: { title: string; tableTitle?: string; detail?: string; to: string }): PendingRow => {
+  const base = (area: HomeArea, kind: string, fields: { title: string; detail?: string; to: string }): PendingRow => {
     const state = t(`home:pending.${kind}.state`);
     return {
-      key: `${index}-${kind}`, area, icon: areaIcons[area], areaLabel: t(`home:cards.${area}.title`), state,
+      key: pendingKey(item, index), area, icon: areaIcons[area], areaLabel: t(`home:cards.${area}.title`), state,
       phoneState: kind === "invitationExpired" ? t("home:pending.invitationExpired.phoneState") : state,
       tone: item.urgent ? "danger" : "warning", action: t(`home:pending.${kind}.action`), since: item.sinceUtc ?? null,
       company: item.companyName ?? null,
@@ -119,9 +127,7 @@ export function describePending(item: PendingItem, index: number, t: TFunction,
         detail: item.dueAtUtc ? t("home:pending.deletionRequested.detail", { date: formatDate(item.dueAtUtc) }) : undefined,
         to: `/org/usuarios/${item.targetId ?? ""}` });
     case "domainUnverified":
-      // Tablero Inicio-Org: en la tabla de la compu el pendiente es el dominio; el teléfono dice «Dominio de correo».
-      return base("settings", item.kind, { title: t("home:pending.domainUnverified.title"), tableTitle: item.subject ?? undefined,
-        detail: item.subject ?? undefined, to: areaPaths.settings });
+      return base("settings", item.kind, { title: item.subject || t("home:pending.domainUnverified.title"), to: pendingDomains });
     case "publicPageDraft":
     case "publicPageBlocked":
       return base("publicPage", item.kind, { title: t(`home:pending.${item.kind}.title`), to: areaPaths.publicPage });

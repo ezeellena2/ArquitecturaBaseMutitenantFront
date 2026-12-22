@@ -13,6 +13,10 @@ import { PhoneNotificationBell } from "@/layouts/notifications/NotificationBell"
 import { companyDetail } from "./companyDetail";
 import { areaIcons, areaPaths, pendingTotal, type HomeArea, type PendingRow, type PendingRowGroup } from "./pendingItems";
 import type { ModuleCardRow } from "./HomeCards";
+import type { OpenPending } from "./pendingItems";
+import { PendingIdentity } from "./PendingIdentity";
+import { CompactPhoneRow } from "@/shared/ui/app/ListRow";
+import { DateText } from "@/shared/ui/format/DateText";
 
 const areas: readonly HomeArea[] = ["users", "roles", "companies", "publicPage", "settings", "audit"];
 
@@ -27,16 +31,21 @@ const rowLine = "before:absolute before:left-18 before:right-0 before:top-0 befo
 const titleRow = "flex items-baseline gap-2 px-5 pb-1 pt-4";
 const titleClass = "text-[1.125rem] leading-[normal] font-bold tracking-[-0.01em] text-[var(--t1)]";
 
-/**
- * Tableros M-Inicio-Org y M-Inicio-Miembro (C, app): cabecera de color con el saludo y la organización. Con permisos
- * de la organización, atajos redondos con el globito de sus pendientes y «Para resolver» en filas con ícono redondo del
- * color de la urgencia y botón cápsula. Con roles solo en empresas, «Tus empresas» en filas y, si administra alguna, su
- * «Para resolver». No es la compu achicada.
- */
-export function PhoneHome({ organization, moduleCards = [], companies, groups, firstName, organizationName }: {
-  organization: HomeOrganizationSummary | null;
+export function PhoneOrganizationHome({ organization, moduleCards, groups, onOpen }: {
+  onOpen: OpenPending;
+  organization: HomeOrganizationSummary;
   /** Los atajos de los módulos (M-Inicio-Org: «WhatsApp»), después de los del núcleo. */
-  moduleCards?: readonly ModuleCardRow[];
+  moduleCards: readonly ModuleCardRow[];
+  groups: readonly PendingRowGroup[];
+}) {
+  return <>
+    <Shortcuts organization={organization} moduleCards={moduleCards} groups={groups} />
+    <div className="h-2 shrink-0 bg-[var(--s2)]" />
+    <ToResolveRows groups={groups} onOpen={onOpen} />
+  </>;
+}
+
+export function PhoneMemberHome({ companies, groups, firstName, organizationName }: {
   companies: readonly HomeCompanyCard[];
   groups: readonly PendingRowGroup[];
   firstName: string;
@@ -49,18 +58,12 @@ export function PhoneHome({ organization, moduleCards = [], companies, groups, f
     organizationName={organizationName}
     bell={<PhoneNotificationBell tone="cover" />}
   >
-    {organization ? <>
-      <Shortcuts organization={organization} moduleCards={moduleCards} groups={groups} />
-      <div className="h-2 shrink-0 bg-[var(--s2)]" />
+    <YourCompanies companies={companies} />
+    {/* M-Inicio-Miembro («Administra su empresa»): la franja gris, 8 debajo de las empresas, y su «Para resolver». */}
+    {groups.length > 0 ? <>
+      <div className="mt-2 h-2 shrink-0 bg-[var(--s2)]" />
       <ToResolveRows groups={groups} />
-    </> : <>
-      <YourCompanies companies={companies} />
-      {/* M-Inicio-Miembro («Administra su empresa»): la franja gris, 8 debajo de las empresas, y su «Para resolver». */}
-      {groups.length > 0 ? <>
-        <div className="mt-2 h-2 shrink-0 bg-[var(--s2)]" />
-        <ToResolveRows groups={groups} />
-      </> : null}
-    </>}
+    </> : null}
   </PhoneHomeSheet>;
 }
 
@@ -73,13 +76,13 @@ function Shortcuts({ organization, moduleCards, groups }: { organization: HomeOr
     ...moduleCards.map(({ card }) => ({ key: card.key, Icon: card.icon, to: card.to, label: t(card.shortKey) })),
   ];
 
-  return <nav aria-label={t("areas")} className="grid grid-cols-4 gap-y-4 px-2 pb-4.5 pt-5.5">
+  return <nav aria-label={t("areas")} className="grid grid-cols-3 min-[384px]:grid-cols-4 gap-1.5 px-2 pb-4 pt-5">
     {shortcuts.map(({ key: area, Icon, to, label }) => {
       const count = pendingByArea.get(area) ?? 0;
       return <Link key={area} to={to} aria-label={count > 0 ? t("shortcutPending", { area: label, count }) : label}
-        className="flex flex-col items-center gap-1.75 text-center text-[0.78125rem] leading-[normal] font-medium text-[var(--t1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)]">
-        <span className="relative inline-flex size-14 items-center justify-center rounded-full bg-[var(--marca-t)] text-[var(--marca-tx)]">
-          <Icon aria-hidden="true" className="size-6" />
+        className="flex min-w-0 flex-col items-center gap-1 py-1 text-center text-xs leading-[normal] font-medium text-[var(--t1)] wrap-anywhere focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)]">
+        <span className="relative inline-flex size-11.5 items-center justify-center rounded-full border border-[var(--borde)] bg-[var(--superficie)] text-[var(--marca-tx)]">
+          <Icon aria-hidden="true" className="size-5" />
           {count > 0 ? <span aria-hidden="true" className="absolute -right-0.5 -top-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-[0.625rem] bg-[var(--peligro)] px-1.5 text-[0.71875rem] font-bold text-[var(--superficie)] shadow-[0_0_0_2px_var(--superficie)]"><NumberText value={count} /></span> : null}
         </span>
         {label}
@@ -112,7 +115,7 @@ function YourCompanies({ companies }: { companies: readonly HomeCompanyCard[] })
 }
 
 /** M-Inicio-Org y M-Inicio-Miembro: «Para resolver», con la cantidad, en filas con ícono redondo y botón cápsula. */
-function ToResolveRows({ groups }: { groups: readonly PendingRowGroup[] }) {
+function ToResolveRows({ groups, onOpen }: { groups: readonly PendingRowGroup[]; onOpen?: OpenPending }) {
   const { t } = useTranslation("home");
   const titleId = useId();
 
@@ -129,6 +132,9 @@ function ToResolveRows({ groups }: { groups: readonly PendingRowGroup[] }) {
           <span className="ml-auto font-semibold"><NumberText value={group.totalCount} /></span>
         </div>
         <ul>{group.rows.map((row) => {
+          if (onOpen) return <CompactPhoneRow key={row.key} identity={<PendingIdentity row={row} onOpen={onOpen} phone />}
+            summary={row.since ? <DateText value={row.since} /> : null}
+            trailing={<Link to={row.to} className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-[var(--marca-tx)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]">{row.action}</Link>} />;
           const Icon = row.icon;
           return <li key={row.key} className={`${rowClass} ${rowLine}`}>
             <span aria-hidden="true" className={`inline-flex size-10 shrink-0 items-center justify-center rounded-full ${toneCircle[tone(row)]}`}><Icon className="size-5" /></span>

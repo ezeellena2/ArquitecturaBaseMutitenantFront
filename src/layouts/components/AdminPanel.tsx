@@ -1,5 +1,5 @@
 import { ChevronDown, ChevronLeft } from "lucide-react";
-import { Fragment, useState } from "react";
+import { Fragment, useState, type Ref } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
 import { findAdministrationEntry } from "../navigation/administration";
@@ -25,7 +25,9 @@ function groupPanelLinks(links: readonly NavigationLink[]): NavigationLink[][] {
 // grupo («Gestión de usuarios») arranca abierto solo si estás en una de sus pantallas, con sus opciones a 18 de sangría;
 // si no, va cerrado, con la flechita a la derecha, y lleva a su primera opción. Lo que la persona abre o cierra a mano
 // vale mientras está en esa pantalla, como el panel mismo.
-export function AdminPanel({ panel, open, onClose, currentLink }: { panel: NavigationPanel | null; open: boolean; onClose: () => void; currentLink?: NavigationLink | null }) {
+export function AdminPanel({ panel, open, onClose, currentLink, closeRef }: {
+  panel: NavigationPanel | null; open: boolean; onClose: () => void; currentLink?: NavigationLink | null; closeRef?: Ref<HTMLButtonElement>;
+}) {
   const { t } = useTranslation();
   const pathname = useLocation().pathname;
   const [toggled, setToggled] = useState<{ pathname: string; sections: Record<string, boolean> }>({ pathname, sections: {} });
@@ -68,7 +70,7 @@ export function AdminPanel({ panel, open, onClose, currentLink }: { panel: Navig
 
   return <nav aria-label={t(panel.labelKey)} className="menu-panel relative flex h-full w-[16.4375rem] max-lg:w-48 shrink-0 flex-col border-r border-[var(--lado-borde)] bg-[var(--panel)] print:hidden">
     <div className="menu-cabecera flex min-h-[3.71rem] shrink-0 items-center border-b border-[var(--lado-borde)] px-5.5 py-2 text-base font-bold tracking-[-0.025em] wrap-anywhere text-[var(--t1)]">{t(panel.labelKey)}</div>
-    <button type="button" aria-label={t("layout.sidebar.closePanel", { name: t(panel.labelKey) })} onClick={onClose} className={panelEdgeButtonClass}>
+    <button ref={closeRef} type="button" aria-label={t("layout.sidebar.closePanel", { name: t(panel.labelKey) })} onClick={onClose} className={panelEdgeButtonClass}>
       <ChevronLeft className="size-4.5" strokeWidth={1.75} aria-hidden="true" />
     </button>
     {linkGroups.length > 1 ? (

@@ -20,6 +20,12 @@
     "domain": "Dominio",
     "domainRequired": "Escribí el dominio.",
     "empty": "Sin dominio",
+    "verifiedCount_one": "{{n}} dominio verificado",
+    "verifiedCount_other": "{{n}} dominios verificados",
+    "pendingCount_one": "{{n}} pendiente",
+    "pendingCount_other": "{{n}} pendientes",
+    "pendingOnly_one": "{{n}} dominio pendiente",
+    "pendingOnly_other": "{{n}} dominios pendientes",
     "status": {
       "Pending": "Pendiente",
       "Verified": "Verificado",

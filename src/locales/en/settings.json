@@ -20,6 +20,12 @@
     "domain": "Domain",
     "domainRequired": "Enter the domain.",
     "empty": "No domain",
+    "verifiedCount_one": "{{n}} verified domain",
+    "verifiedCount_other": "{{n}} verified domains",
+    "pendingCount_one": "{{n}} pending",
+    "pendingCount_other": "{{n}} pending",
+    "pendingOnly_one": "{{n}} pending domain",
+    "pendingOnly_other": "{{n}} pending domains",
     "status": {
       "Pending": "Pending",
       "Verified": "Verified",

@@ -19,7 +19,7 @@ import { awaitHomePastNotice, base12Definitions, base12ManualChecks, bellLabel, 
   whileHeld, workingButtonProblems, workingButtonState } from "./recorrido-usuario-base12.mjs";
 import { base12bDefinitions, base12bManualChecks, base12bPlatformCaptures, chatDeliveryOrder, chatPhones, dailyEmailLimitProblems, dailyEmailLimitText,
   dailyLimitProblems, decodeMimeWords, deliveryWords, emailDeliveryReasons, emptiesLast, invitationDeliveryOrder, invitationQuotaOrders, isJoinedPercent,
-  isMonthRange, isReviewedLine, keyUnreadableText, loadedHomeHeading, resendUncertainText, runBase12bJourney, screenWaitProblems, senderNameOf,
+  isMonthRange, isReviewedLine, keyUnreadableText, base12bSteps, resendUncertainText, runBase12bJourney, screenWaitProblems, senderNameOf,
   uncertainChatReason, waitInHours } from "./recorrido-usuario-base12b.mjs";
 import { readFileSync } from "node:fs";
 
@@ -1024,9 +1024,41 @@ test("la segunda parte corre sus quince pasos en orden y captura en la pestaña 
   }
 });
 
-test("el Inicio cargado se espera por su título: «Inicio» en la compu y el nombre de la organización en el teléfono (B12B-11)", () => {
-  assert.equal(loadedHomeHeading(false, "Recorrido 1440 ab12cd34"), "Inicio");
-  assert.equal(loadedHomeHeading(true, "Recorrido 390 ab12cd34"), "Recorrido 390 ab12cd34");
+test("D41 · B12B-11 espera el Inicio de la organización con los datos cargados antes de salir", async () => {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const context = await browser.newContext();
+    context.setDefaultTimeout(600);
+    const page = await context.newPage();
+    const organization = "Recorrido (Sur)";
+    const bar = `<header data-slot="app-bar"><h1>Inicio</h1><span>${organization}</span></header>`;
+    const profile = `<button>Dueña, ${organization}</button>`;
+    const summary = `<p data-slot="page-subline"><span>${organization} · 13/10/2026</span></p>`;
+    const phone = `${bar}<div data-slot="page-cover"><strong>Buen día</strong>${summary}</div>`;
+    const desktop = `${profile}<header data-slot="page-cover"><h1>Buen día, Ana</h1>${summary}</header>`;
+    const data = '<nav aria-label="Áreas de la organización">Usuarios</nav><section aria-labelledby="pending"><h2 id="pending">Para resolver</h2><span>0</span></section>';
+    const assistant = `${profile}<header><h1>Inicio</h1><p data-slot="page-subline"><span>${organization}</span></p></header><section aria-label="Asistente">${data}</section>`;
+    let home;
+    await page.context().route(`${baseUrl.origin}/**`, route => {
+      const path = new URL(route.request().url()).pathname;
+      const body = path === "/org" ? `<main>${home}</main>` : path === "/org/usuarios" ? "<h1>Usuarios</h1>" : '<a href="/">Ingresá</a>';
+      return route.fulfill({ contentType: "text/html; charset=utf-8", body });
+    });
+    const visit = (width, content) => {
+      home = content;
+      return base12bSteps({ page, width, base: baseUrl, organization, signOut: async () => {
+        const other = page.context().pages().find(tab => tab !== page);
+        await other.goto(new URL("/login", baseUrl).href);
+      } })["11"]();
+    };
+    await visit(390, phone + data);
+    await visit(1440, desktop + data);
+    await visit(1440, assistant);
+    await assert.rejects(visit(390, bar), { name: "TimeoutError" });
+    await assert.rejects(visit(390, phone.replace("Buen día", "Otro") + data), { name: "TimeoutError" });
+    await assert.rejects(visit(1440, desktop.replace("Recorrido (Sur) ·", "Otra ·") + data), { name: "TimeoutError" });
+    await assert.rejects(visit(1440, assistant.replace("<span>0</span>", "")), { name: "TimeoutError" });
+  } finally { await browser.close(); }
 });
 
 test("el mes va como rango del primero al último día, y el porcentaje va pegado", () => {

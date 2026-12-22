@@ -20140,7 +20140,8 @@
         "actions": [],
         "readySelector": "main",
         "readyTexts": [
-          "Hola, Lucía",
+          "Buen día, Lucía",
+          "Para resolver",
           "carla.bianchi@delta.ejemplo.com"
         ],
         "responses": [
@@ -20390,7 +20391,8 @@
         "actions": [],
         "readySelector": "main",
         "readyTexts": [
-          "Hola, Lucía",
+          "Buen día, Lucía",
+          "Para resolver",
           "carla.bianchi@delta.ejemplo.com"
         ],
         "responses": [
@@ -25286,6 +25288,8 @@
         "actions": [],
         "readySelector": "main",
         "readyTexts": [
+          "Buen día, Lucía",
+          "Para resolver",
           "27/09/2026, 10:42",
           "carla.bianchi@delta.ejemplo.com"
         ],

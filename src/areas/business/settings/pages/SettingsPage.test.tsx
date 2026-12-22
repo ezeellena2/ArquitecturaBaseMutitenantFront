@@ -45,6 +45,134 @@ async function openDomainVerify(user: ReturnType<typeof userEvent.setup>, phone 
 }
 
 describe("SettingsPage", () => {
+  const cover = () => document.querySelector("[data-slot=page-cover]");
+
+  it("V7D al renombrar sin cambiar la región actualiza el nombre que usa Inicio", async () => {
+    let current = { ...settings, name: businessE6Admin.organizations[0].name };
+    server.use(
+      http.get("/api/organization/settings", () => HttpResponse.json(current)),
+      http.get("/api/organization/settings/domains/paged", () => HttpResponse.json(domainPage([]))),
+      http.put("/api/organization/settings", async ({ request }) => {
+        const body = await request.json() as typeof settings;
+        current = { ...body, version: body.version + 1 };
+        return HttpResponse.json({ version: current.version });
+      }),
+    );
+    const { queryClient } = renderRouteWithProviders("/org/configuracion", { as: "business-e6-admin" });
+    const user = userEvent.setup();
+    const name = await screen.findByRole("textbox", { name: "Nombre de la organización" });
+    server.use(http.get("/api/me", () => HttpResponse.json({
+      ...businessE6Admin, organizations: [{ ...businessE6Admin.organizations[0], name: current.name }],
+    } satisfies MeResponse)));
+    await user.clear(name);
+    await user.paste("Grupo Delta Sur");
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(cover()).toHaveTextContent("Grupo Delta Sur"));
+    await waitFor(() => expect(queryClient.getQueryData<MeResponse>(currentUserQueryKey)?.organizations[0].name).toBe("Grupo Delta Sur"));
+  });
+
+  it("V7D al perder y recuperar la edición no reaparece el borrador anterior", async () => {
+    server.use(
+      http.get("/api/organization/settings", () => HttpResponse.json(settings)),
+      http.get("/api/organization/settings/domains/paged", () => HttpResponse.json(domainPage([]))),
+    );
+    const { queryClient } = renderRouteWithProviders("/org/configuracion", { as: "business-e6-admin" });
+    const user = userEvent.setup();
+    const name = await screen.findByRole("textbox", { name: "Nombre de la organización" });
+    await user.type(name, " sin guardar");
+    act(() => { queryClient.setQueryData(currentUserQueryKey, {
+      ...businessE6Admin, permissions: ["settings.read"],
+      effectivePermissions: { ...businessE6Admin.effectivePermissions, organization: ["settings.read"] },
+    } satisfies MeResponse); });
+    await waitFor(() => expect(name).not.toBeInTheDocument());
+    act(() => { queryClient.setQueryData(currentUserQueryKey, businessE6Admin); });
+    expect(await screen.findByRole("textbox", { name: "Nombre de la organización" })).toHaveValue(settings.name);
+    expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled();
+  });
+
+  it("V7D conserva la zona personal al cambiar la de la organización y protege la espera del guardado", async () => {
+    let release!: () => void;
+    const wait = new Promise<void>((resolve) => { release = resolve; });
+    let current = settings;
+    server.use(
+      http.get("/api/organization/settings", () => HttpResponse.json(current)),
+      http.get("/api/organization/settings/domains/paged", () => HttpResponse.json(domainPage([]))),
+      http.put("/api/organization/settings", async ({ request }) => {
+        const body = await request.json() as typeof settings;
+        await wait;
+        current = { ...body, version: body.version + 1 };
+        return HttpResponse.json({ version: current.version });
+      }),
+    );
+    const { queryClient } = renderRouteWithProviders("/org/configuracion", { as: "business-e6-admin" });
+    const user = userEvent.setup();
+    const zone = await screen.findByRole("button", { name: /^Zona horaria predeterminada / });
+    await user.click(zone);
+    await user.click(await screen.findByRole("option", { name: /Córdoba/ }));
+    try {
+      await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+      expect(screen.getByRole("button", { name: "Descartar cambios" })).toBeDisabled();
+      expect(screen.getByRole("textbox", { name: "Nombre de la organización" })).toBeDisabled();
+      expect(zone).toBeDisabled();
+    } finally {
+      release();
+    }
+    await waitFor(() => expect(current.defaultTimeZoneId).toBe("America/Argentina/Cordoba"));
+    await waitFor(() => expect(zone).toBeEnabled());
+    expect(queryClient.getQueryData<MeResponse>(currentUserQueryKey)?.timeZoneId).toBe(settings.defaultTimeZoneId);
+  });
+
+  it.each(["?search=delta", "?domainStatus=Pending"])("la portada con filtro %s omite el recuento incluso si cabe en una página", async (filter) => {
+    server.use(
+      http.get("/api/organization/settings", () => HttpResponse.json(settings)),
+      http.get("/api/organization/settings/domains/paged", () => HttpResponse.json(domainPage([pending]))),
+    );
+    renderRouteWithProviders(`/org/configuracion${filter}`, { as: "business-e6-admin" });
+    await screen.findByText(pending.domain);
+    expect(cover()).toHaveTextContent(/Grupo Delta$/);
+  });
+
+  it("al limpiar el filtro la portada espera los datos definitivos y excluye dominios retirados", async () => {
+    let release!: () => void;
+    const wait = new Promise<void>((resolve) => { release = resolve; });
+    server.use(
+      http.get("/api/organization/settings", () => HttpResponse.json(settings)),
+      http.get("/api/organization/settings/domains/paged", async ({ request }) => {
+        if (new URL(request.url).searchParams.has("status")) return HttpResponse.json(domainPage([pending]));
+        await wait;
+        return HttpResponse.json(domainPage([pending, { ...verified, id: "v", domain: "norte.test" },
+          { ...verified, id: "r", domain: "sur.test", status: "Removed" }]));
+      }),
+    );
+    const user = userEvent.setup();
+    renderRouteWithProviders("/org/configuracion?domainStatus=Pending", { as: "business-settings-reader" });
+    await screen.findByText(pending.domain);
+    try {
+      await user.click(screen.getByRole("button", { name: "Limpiar filtros" }));
+      expect(screen.getByText(pending.domain)).toBeVisible();
+      expect(cover()).toHaveTextContent(/Grupo Delta$/);
+    } finally {
+      release();
+    }
+    await screen.findByText("norte.test");
+    expect(cover()).toHaveTextContent("Grupo Delta · 1 dominio verificado · 1 pendiente");
+    expect(screen.queryByRole("button", { name: "Guardar cambios" })).not.toBeInTheDocument();
+  });
+
+  it("si falla una relectura la portada deja de contar los dominios en caché", async () => {
+    server.use(
+      http.get("/api/organization/settings", () => HttpResponse.json(settings)),
+      http.get("/api/organization/settings/domains/paged", () => HttpResponse.json(domainPage([verified]))),
+    );
+    const { queryClient } = renderRouteWithProviders("/org/configuracion", { as: "business-e6-admin" });
+    await screen.findByText(verified.domain);
+    expect(cover()).toHaveTextContent("Grupo Delta · 1 dominio verificado");
+    server.use(http.get("/api/organization/settings/domains/paged", () => HttpResponse.json({ status: 500, title: "Error" }, { status: 500 })));
+    await act(() => queryClient.invalidateQueries({ queryKey: ["organization-domains"] }));
+    await waitFor(() => expect(cover()).toHaveTextContent(/Grupo Delta$/));
+    expect(screen.getByText(verified.domain)).toBeVisible();
+  });
+
   it("desde Inicio pagina sólo dominios pendientes y limpiar recupera verificados", async () => {
     const rows = Array.from({ length: 12 }, (_, index) => ({ ...pending, id: `pending-${index}`, domain: `pending-${index}.example.test` }));
     const requests: URL[] = [];
@@ -84,8 +212,10 @@ describe("SettingsPage", () => {
     renderRouteWithProviders("/org/configuracion", { as: "business-e6-admin" });
     await screen.findByText(rows[0].domain);
     expect(screen.queryByText(rows[11].domain)).not.toBeInTheDocument();
+    expect(cover()).toHaveTextContent(/Grupo Delta$/);
     await user.click(screen.getByRole("button", { name: "Página siguiente" }));
     expect(await screen.findByText(rows[11].domain)).toBeVisible();
+    expect(cover()).toHaveTextContent(/Grupo Delta$/);
     expect(requests.map((url) => url.searchParams.get("page"))).toEqual(["1", "2"]);
   });
   it("al guardar otra región relee el país de la organización en el perfil sin cambiar la cultura personal", async () => {
@@ -113,9 +243,7 @@ describe("SettingsPage", () => {
     expect(queryClient.getQueryData<MeResponse>(currentUserQueryKey)?.culture).toBe("es-AR");
     expect(await axe(container)).toHaveNoViolations();
   });
-  // Tablero M-Configuracion: en el teléfono los datos son campos sueltos sobre blanco, sin título; el dominio va en una
-  // tarjeta con «Agregar dominio» en texto, y «Descartar cambios» y «Guardar cambios» fijos abajo.
-  it("en el teléfono son campos sueltos y el dominio en una tarjeta", async () => {
+  it("en el teléfono la portada acompaña las dos tarjetas y las acciones quedan al pie", async () => {
     const restore = asPhone();
     try {
       server.use(
@@ -125,13 +253,19 @@ describe("SettingsPage", () => {
       renderRouteWithProviders("/org/configuracion", { as: "business-e6-admin" });
 
       await screen.findByRole("textbox", { name: "Nombre de la organización" });
-      expect(screen.getByRole("heading", { name: "Datos de la organización" })).toHaveClass("sr-only");
-      // La galería a 390 y 320 (base de la 12, segunda parte): sin columnas propias, la grilla tomaba el ancho de la zona
-      // horaria («Buenos Aires · hora de Argentina · GMT−3») y la pantalla se desplazaba de costado. Una columna que no crece.
-      expect(screen.getByRole("textbox", { name: "Nombre de la organización" }).closest(".grid")).toHaveClass("grid-cols-1", "md:grid-cols-2");
+      for (const name of ["Datos de la organización", "Dominio de correo"]) {
+        const heading = screen.getByRole("heading", { name });
+        expect(heading).not.toHaveClass("sr-only");
+        expect(heading.querySelector("svg")).toBeInTheDocument();
+      }
+      // D01: también a 768 con el panel abierto queda una columna. Las dos dependen del espacio en el formulario.
+      const name = screen.getByRole("textbox", { name: "Nombre de la organización" });
+      expect(name.closest("form")).toHaveClass("@container");
+      expect(name.closest(".grid")).toHaveClass("grid-cols-1", "@3xl:grid-cols-2");
       const domains = screen.getByRole("region", { name: "Dominio de correo" });
       expect(within(domains).getByRole("button", { name: "Agregar dominio" })).toHaveClass("text-[var(--marca-tx)]");
-      expect((await within(domains).findByText("delta.example.test")).closest("ul")!.parentElement).toHaveClass("rounded-[0.875rem]");
+      await within(domains).findByText("delta.example.test");
+      expect(cover()).toHaveTextContent(/^Grupo Delta · 1 dominio verificado$/);
       // Tablero M-Configuracion: «● Verificado · 10 correos administrados por …» sigue en otra línea en lugar de cortarse.
       expect(within(domains).getByText("Verificado").parentElement!.parentElement).toHaveClass("max-md:whitespace-normal");
       expect(screen.getByRole("button", { name: "Guardar cambios" }).parentElement).toHaveAttribute("data-slot", "fixed-actions");
@@ -151,6 +285,7 @@ describe("SettingsPage", () => {
     renderRouteWithProviders("/org/configuracion", { as: "business-e6-admin" });
 
     const empty = await screen.findByText("Sin dominio");
+    expect(cover()).toHaveTextContent(/Grupo Delta$/);
     expect(empty).toHaveClass("px-4", "py-3.5", "text-[0.8125rem]", "text-[var(--t3)]");
     expect(empty).toHaveClass("max-md:flex", "max-md:min-h-14", "max-md:items-center", "max-md:py-2", "max-md:pr-3.5", "max-md:pl-4",
       "max-md:text-[0.96875rem]", "max-md:font-medium", "max-md:text-[var(--t1)]", "max-md:opacity-55");
@@ -171,6 +306,7 @@ describe("SettingsPage", () => {
     renderRouteWithProviders("/org/configuracion", { as: "business-e6-admin" });
 
     expect((await screen.findByText("delta.example.test")).closest("li")).toHaveTextContent("Verificado · 10 correos administrados por Empresa A");
+    expect(cover()).toHaveTextContent("Grupo Delta · 3 dominios verificados · 1 pendiente");
     expect(screen.getByText("delta-norte.example.test").closest("li")).toHaveTextContent("Verificado · 1 correo administrado por Empresa A");
     // Configuracion-Quitar (v108, «Ningún correo administrado»): sin correos administrados, «Verificado» va sin la cantidad.
     const unused = screen.getByText("delta-oeste.example.test").closest("li")!;
@@ -233,16 +369,19 @@ describe("SettingsPage", () => {
     expect(await screen.findByRole("textbox", { name: "Nombre de la organización" })).toHaveValue("Grupo Delta");
   });
 
-  // 173 («Criterio · Marco»): la banda va sin el ícono de la sección.
-  it("el título va sin el ícono de la sección", async () => {
+  it("en escritorio la portada tiene un único título con ícono y las acciones van al pie", async () => {
     server.use(
       http.get("/api/organization/settings", () => HttpResponse.json(settings)),
       http.get("/api/organization/settings/domains/paged", () => HttpResponse.json(domainPage([verified]))),
     );
     renderRouteWithProviders("/org/configuracion", { as: "business-e6-admin" });
 
-    const header = (await screen.findByRole("heading", { level: 1, name: "Configuración" })).closest("header")!;
-    expect(header.querySelector("svg")).toBeNull();
+    await screen.findByText(verified.domain);
+    expect(screen.getByRole("heading", { level: 1, name: "Configuración" }).closest("header")).toBe(cover());
+    expect(cover()?.querySelector("svg")).toBeInTheDocument();
+    for (const name of ["Descartar cambios", "Guardar cambios"]) {
+      expect(screen.getByRole("button", { name }).closest("footer")).toHaveAttribute("data-slot", "page-actions");
+    }
   });
 
   it("guarda con la versión y la ficha pasa axe", async () => {
@@ -496,7 +635,7 @@ describe("SettingsPage", () => {
 
   // «Criterio · Botones» (base de la 12): la banda nunca dice «Cambios sin guardar»; que «Guardar cambios» esté habilitado
   // ya lo dice.
-  it("con cambios, la banda no dice «Cambios sin guardar» y se habilita «Guardar cambios»", async () => {
+  it("la portada conserva el nombre guardado mientras se edita y al descartar", async () => {
     const user = userEvent.setup();
     server.use(
       http.get("/api/organization/settings", () => HttpResponse.json(settings)),
@@ -505,14 +644,16 @@ describe("SettingsPage", () => {
     renderRouteWithProviders("/org/configuracion", { as: "business-e6-admin" });
 
     const name = await screen.findByRole("textbox", { name: "Nombre de la organización" });
-    const subline = () => screen.getByRole("heading", { level: 1, name: "Configuración" }).parentElement!.querySelector("[data-slot='page-subline']");
-    expect(subline()).toBeNull();
+    await screen.findByText(verified.domain);
+    const summary = /Grupo Delta · 1 dominio verificado$/;
+    expect(cover()).toHaveTextContent(summary);
     await user.clear(name);
     await user.paste("Grupo Delta Sur");
-    expect(subline()).toBeNull();
+    expect(cover()).toHaveTextContent(summary);
+    expect(cover()).not.toHaveTextContent("Cambios sin guardar");
     expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeEnabled();
     await user.click(screen.getByRole("button", { name: "Descartar cambios" }));
-    expect(subline()).toBeNull();
+    expect(cover()).toHaveTextContent(summary);
   });
 
   // concurrencia.md (E7): la relectura de fondo trae la moneda que cambió otra persona, pero la ficha sigue con lo que se

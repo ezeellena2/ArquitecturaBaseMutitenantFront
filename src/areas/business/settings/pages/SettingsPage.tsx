@@ -1,7 +1,7 @@
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Globe, Trash2 } from "lucide-react";
+import { Building2, Globe, Trash2 } from "lucide-react";
 import { Suspense, useState } from "react";
 import { useController } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -10,11 +10,13 @@ import { currentUserQueryKey, useCurrentUser } from "@/auth/useCurrentUser";
 import { useReferenceData } from "@/shared/referenceData/useReferenceData";
 import { usePermissions } from "@/auth/usePermissions";
 import { ApiError } from "@/shared/api/ApiError";
+import { countOf } from "@/shared/format/countOf";
+import { useFormat } from "@/shared/format/useFormat";
 import { tenantDomainStatusTones } from "@/shared/format/statusTones";
 import { StatusMark } from "@/shared/ui/format/StatusBadge";
 import { actionErrorMessage, apiErrorMessage, toastActionError } from "@/shared/api/errorMessage";
 import { applyApiErrorToForm } from "@/shared/api/formErrors";
-import type { OrganizationDomainResponse, OrganizationSettingsResponse, UpdateOrganizationSettingsRequest } from "@/shared/api/types";
+import type { OrganizationDomainResponse, OrganizationSettingsResponse } from "@/shared/api/types";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
 import { Pagination } from "@/shared/ui/Pagination";
 import { useEditForm } from "@/shared/hooks/useEditForm";
@@ -24,7 +26,7 @@ import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import { FormError } from "@/shared/ui/FormError";
 import { FormField } from "@/shared/ui/FormField";
-import { CopyIcon, ShieldCheckIcon } from "@/shared/ui/icons";
+import { CopyIcon, ShieldCheckIcon, SlidersHorizontalIcon } from "@/shared/ui/icons";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
 import { CultureSelect } from "@/shared/ui/fields/CultureSelect";
 import { CurrencySelect } from "@/shared/ui/fields/CurrencySelect";
@@ -75,7 +77,8 @@ export function SettingsPage() {
   const zones = parts.map(({ id, me, Content }) => <Suspense key={id} fallback={<FormSkeleton zones={1} />}>
     <Content key={me.activeTenantId + ":" + me.id} me={me} />
   </Suspense>);
-  return can("settings.read") ? <OrganizationSettingsRead>{zones}</OrganizationSettingsRead>
+  // Una autorización nueva no recupera el borrador ni los diálogos de la autorización anterior.
+  return can("settings.read") ? <OrganizationSettingsRead key={can("settings.manage") ? "manage" : "read"}>{zones}</OrganizationSettingsRead>
     : <Page title={t("title")}><div className="flex flex-col gap-4 max-md:gap-3.5">{zones}</div></Page>;
 }
 
@@ -100,13 +103,15 @@ function SettingsEditor({ settings, loadError, reload, children }: {
 }) {
   const { t } = useTranslation(["settings", "common"]);
   const { data: currentUser } = useCurrentUser();
+  const format = useFormat();
   const { data: referenceData } = useReferenceData();
   const { can } = usePermissions();
   const canManage = can("settings.manage");
   const organizationName = activeOrganization(currentUser)?.name ?? "";
   const { phone } = useAppChrome();
   const client = useQueryClient();
-  const { result: domains, filters: domainFilters, paginationProps: domainPagination } = usePagedQuery({ filterKeys: domainFilterKeys, defaultSort: "domain",
+  const { result: domains, filters: domainFilters, pagination, query, paginationProps: domainPagination } = usePagedQuery({
+    filterKeys: domainFilterKeys, defaultSort: "domain",
     toQuery: (page, values): OrganizationDomainsQuery => ({ ...page, status: values.domainStatus === "Pending" ? "Pending" : undefined }),
     queryKey: organizationDomainsPageKey, queryFn: fetchOrganizationDomainsPage, meta: { silent: true } });
   const { form, version, resetTo, wrote } = useEditForm({ read: settings, toValues: valuesFromSettings, resolver: zodResolver(settingsFormSchema) });
@@ -129,7 +134,10 @@ function SettingsEditor({ settings, loadError, reload, children }: {
   const [domainToVerify, setDomainToVerify] = useState<OrganizationDomainResponse | null>(null);
   const [verifyFailure, setVerifyFailure] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
-  const save = useMutation({ mutationFn: (request: UpdateOrganizationSettingsRequest) => updateOrganizationSettings(request) });
+  const save = useMutation({
+    mutationFn: (request: SettingsForm & { version: number }) => updateOrganizationSettings(request),
+    onSuccess: (result, { version: sentVersion, ...values }) => saved(values, sentVersion, result.version),
+  });
   const verifyDomain = useMutation({
     mutationFn: (domain: OrganizationDomainResponse) => verifyOrganizationDomain(domain.id),
     onSuccess: async (_result, domain) => { closeVerify(); toastSuccess(t("settings:domains.verified", { domain: domain.domain })); await client.invalidateQueries({ queryKey: organizationDomainsKey }); },
@@ -153,16 +161,20 @@ function SettingsEditor({ settings, loadError, reload, children }: {
     setFailure(undefined);
     form.reset(values);
     toastSuccess(t("settings:saved"));
-    await client.invalidateQueries({ queryKey: organizationSettingsKey });
     const country = referenceData?.cultures.find((entry) => entry.code === values.defaultCulture)?.countryCode;
-    if (country && country !== currentUser?.organizationCountryCode)
-      await client.invalidateQueries({ queryKey: currentUserQueryKey });
+    // Inicio y el menú leen el nombre en el perfil, no en la ficha de Configuración.
+    const refreshProfile = values.name !== organizationName || (country && country !== currentUser?.organizationCountryCode);
+    await Promise.all([
+      client.invalidateQueries({ queryKey: organizationSettingsKey }),
+      refreshProfile && client.invalidateQueries({ queryKey: currentUserQueryKey }),
+    ]);
     wrote(sentVersion, savedVersion, client.getQueryData<OrganizationSettingsResponse>(organizationSettingsKey));
   }
 
   const submit = form.handleSubmit((values) => {
+    if (!isDirty || save.isPending) return;
     setFailure(undefined);
-    save.mutate({ ...values, version }, { onSuccess: (result) => { void saved(values, version, result.version); }, onError: rejected });
+    save.mutate({ ...values, version }, { onError: rejected });
   });
 
   // «Descartar cambios» vuelve a la última lectura de lo guardado, con su versión.
@@ -199,29 +211,38 @@ function SettingsEditor({ settings, loadError, reload, children }: {
   const error = loadError ?? domains.error;
   const showGeneralError = error ? apiErrorMessage(error, t) : undefined;
   const activeDomains = (domains.data?.items ?? []).filter((domain) => domain.status !== "Removed");
+  const summary = [settings.name];
+  // V7D D01. Durante la demora de búsqueda pueden diferir la URL y la consulta enviada.
+  if (!error && domains.isSuccess && !domains.isPlaceholderData && domains.fetchStatus === "idle"
+    && !domainFilters.active.length && !pagination.search && !query.search
+    && domainPagination?.page === 1 && domainPagination.totalPages === 1 && !domainPagination.hasNext && !domainPagination.hasPrevious
+    && domains.data.items.length === domainPagination.totalCount) {
+    const verified = activeDomains.filter((domain) => domain.status === "Verified").length;
+    const pending = activeDomains.filter((domain) => domain.status === "Pending").length;
+    if (verified) summary.push(t("settings:domains.verifiedCount", countOf(format, verified)));
+    if (pending) summary.push(t(verified ? "settings:domains.pendingCount" : "settings:domains.pendingOnly", countOf(format, pending)));
+  }
 
   return <>
-    {/* Tablero Configuracion: el título lleva la rueda; los deslizadores son el ícono del menú. */}
-    <Page banner={edit.banner}
-      title={t("settings:title")}
+    <Page banner={edit.banner} footerActions phoneBody="gray" phoneSubtitle={settings.name}
+      title={t("settings:title")} cover={{ leading: <SlidersHorizontalIcon className="size-5" /> }} summary={summary.join(" · ")}
       actions={canManage ? <>
-        <Button type="button" variant="outline" onClick={discard}>{t("settings:discard")}</Button>
+        <Button type="button" variant="outline" disabled={save.isPending} onClick={discard}>{t("settings:discard")}</Button>
         <Button type="submit" form="settings-editor" disabled={!isDirty} pending={save.isPending}>{t("settings:save")}</Button>
       </> : undefined}
     >
-      <div className="flex flex-col gap-4 max-md:gap-3.5">
+      <div className="flex flex-col gap-3.5 max-md:mx-3 max-md:mt-3">
         {showGeneralError ? <FormError message={showGeneralError} /> : null}
         {edit.formError}
-        {/* Tablero M-Configuracion: en el teléfono los datos van sueltos sobre blanco, sin título a la vista. */}
-        <Section title={t("settings:dataTitle")} phone="untitled">
-          <form id="settings-editor" noValidate aria-label={t("settings:title")} onSubmit={(event) => { void submit(event); }}>
-            <SectionFields className="grid grid-cols-1 gap-4 md:grid-cols-2 max-md:gap-3.5">
+        <Section title={t("settings:dataTitle")} headingIcon={<Building2 className="size-4" />}>
+          <form id="settings-editor" className="@container" noValidate aria-label={t("settings:title")} onSubmit={(event) => { void submit(event); }}>
+            <SectionFields className="grid grid-cols-1 gap-4 @3xl:grid-cols-2 max-md:gap-3.5">
               {/* «Criterio · Formularios», A11: sin permiso para cambiar, el mismo campo, apagado. */}
               {canManage ? <>
-                <FormField label={t("settings:fields.name")} required error={errors.name?.message}><Input {...form.register("name")} maxLength={validationConstraints.UpdateOrganizationSettingsHttpRequest.name.maxLength} /></FormField>
-                <FormField label={t("settings:fields.culture")} error={errors.defaultCulture?.message}><CultureSelect value={culture.field.value} onChange={culture.field.onChange} placeholder={t("settings:chooseCulture")} /></FormField>
-                <FormField label={t("settings:fields.timeZone")} error={errors.defaultTimeZoneId?.message}><TimeZoneSelect value={timeZone.field.value} onChange={timeZone.field.onChange} placeholder={t("settings:chooseTimeZone")} /></FormField>
-                <FormField label={t("settings:fields.currency")} error={errors.defaultCurrency?.message}><CurrencySelect value={currency.field.value} onChange={currency.field.onChange} placeholder={t("settings:chooseCurrency")} /></FormField>
+                <FormField label={t("settings:fields.name")} required error={errors.name?.message}><Input {...form.register("name")} disabled={save.isPending} maxLength={validationConstraints.UpdateOrganizationSettingsHttpRequest.name.maxLength} /></FormField>
+                <FormField label={t("settings:fields.culture")} error={errors.defaultCulture?.message}><CultureSelect disabled={save.isPending} value={culture.field.value} onChange={culture.field.onChange} placeholder={t("settings:chooseCulture")} /></FormField>
+                <FormField label={t("settings:fields.timeZone")} error={errors.defaultTimeZoneId?.message}><TimeZoneSelect disabled={save.isPending} value={timeZone.field.value} onChange={timeZone.field.onChange} placeholder={t("settings:chooseTimeZone")} /></FormField>
+                <FormField label={t("settings:fields.currency")} error={errors.defaultCurrency?.message}><CurrencySelect disabled={save.isPending} value={currency.field.value} onChange={currency.field.onChange} placeholder={t("settings:chooseCurrency")} /></FormField>
               </> : <>
                 <ReadOnlyField label={t("settings:fields.name")}>{settings.name}</ReadOnlyField>
                 <ReadOnlyField control="select" label={t("settings:fields.culture")}><CultureText value={settings.defaultCulture} /></ReadOnlyField>
@@ -232,7 +253,8 @@ function SettingsEditor({ settings, loadError, reload, children }: {
           </form>
         </Section>
 
-        <Section title={t("settings:domains.title")} phone="inset" action={canManage ? { label: t("settings:domains.add"), onClick: () => setAddingDomain(true) } : undefined}>
+        <Section title={t("settings:domains.title")} headingIcon={<Globe className="size-4" />}
+          action={canManage ? { label: t("settings:domains.add"), onClick: () => setAddingDomain(true) } : undefined}>
           {domainFilters.values.domainStatus === "Pending" ? <div className="flex items-center gap-3 px-4 py-2 text-[0.8125rem] text-[var(--t2)]">
             <span>{t("settings:domains.status.Pending")}</span><Button type="button" variant="link" size="sm" onClick={domainFilters.clear}>{t("common:actions.clearFilters")}</Button>
           </div> : null}

@@ -206,11 +206,28 @@ export const codeEmailText = (eml) => plainTextBody(eml) ?? "";
 
 const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 
-/**
- * El título del Inicio de la organización ya cargado: en la compu, «Inicio»; en el teléfono (M-Inicio-Org, PhoneHome), el
- * nombre de la organización debajo de «Hola». En el teléfono, «Inicio» se ve solo mientras carga: no sirve para esperarlo.
- */
-export const loadedHomeHeading = (phone, organization) => phone ? organization : "Inicio";
+// D41: el título «Inicio» también se ve durante la carga. Esperar las áreas y el total, incluso cuando vale cero.
+export async function waitForOrganizationHome(page, phone, organization) {
+  const main = page.getByRole("main");
+  await main.getByRole("navigation", { name: "Áreas de la organización", exact: true }).waitFor();
+  const pending = main.getByRole("region", { name: "Para resolver", exact: true });
+  await pending.locator("h2 + span").filter({ hasText: /^\d+(?:\.\d{3})*$/u }).waitFor();
+  const greeting = /^Buen día(?:, .+)?$/u;
+  if (phone) {
+    const bar = main.locator('[data-slot="app-bar"]');
+    await bar.getByRole("heading", { level: 1, name: "Inicio", exact: true }).waitFor();
+    await bar.getByText(organization, { exact: true }).waitFor();
+    await main.locator('[data-slot="page-cover"]').getByText(greeting).waitFor();
+  } else if (await main.getByRole("region", { name: "Asistente", exact: true }).isVisible()) {
+    // D48 conserva el título de Inicio y su propio resumen.
+    await main.getByRole("heading", { level: 1, name: "Inicio", exact: true }).waitFor();
+    await main.locator('[data-slot="page-subline"]').getByText(organization, { exact: true }).waitFor();
+  } else {
+    const cover = main.locator('[data-slot="page-cover"]');
+    await cover.getByRole("heading", { level: 1, name: greeting }).waitFor();
+    await cover.locator('[data-slot="page-subline"]').filter({ hasText: new RegExp(`^${escapeRegExp(organization)} · `, "u") }).waitFor();
+  }
+}
 
 /**
  * Los pasos, cada uno una función que devuelve lo que pasó. El recorrido los corre en orden con su registro; en la puerta,
@@ -719,7 +736,7 @@ export function base12bSteps(ctx) {
     // F7: salir en una pestaña cierra la sesión en las demás de ese lado (BroadcastChannel).
     "11": async () => {
       await asOwner("/org");
-      await heading(page, loadedHomeHeading(phone, organization));
+      await waitForOrganizationHome(page, phone, organization);
       const other = await page.context().newPage();
       await other.setViewportSize(page.viewportSize());
       try {

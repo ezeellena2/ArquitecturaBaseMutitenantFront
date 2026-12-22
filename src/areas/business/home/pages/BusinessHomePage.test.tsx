@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import type { AssistantProposalResponse, HomeResponse } from "@/shared/api/types";
 import { changeCulture, configureI18n } from "@/shared/i18n";
+import { visualOwner } from "@/test/mocks/currentUsers";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
 import { emulatedScreen } from "@/test/utils/printMedia";
@@ -51,6 +52,85 @@ afterEach(() => {
 });
 
 describe("BusinessHomePage", () => {
+  it("D41: Ver menú abre Administración una sola vez y al cerrar vuelve al botón", async () => {
+    const user = userEvent.setup();
+    serveHome({ organization, companies: [], pending: [] });
+    renderRouteWithProviders("/org", { as: "visual-owner" });
+    const menu = await screen.findByRole("button", { name: "Ver menú" });
+    await user.click(menu);
+    const panel = screen.getByRole("navigation", { name: "Administración" });
+    const close = within(panel).getByRole("button", { name: "Cerrar Administración" });
+    expect(close).toHaveFocus();
+    expect(within(panel).getByRole("link", { name: "Empresas" })).toHaveAttribute("href", "/org/empresas");
+    await user.click(menu);
+    expect(close).toHaveFocus();
+    await user.click(close);
+    expect(panel).not.toBeInTheDocument();
+    expect(menu).toHaveFocus();
+  });
+  it("D41: sin Administración no ofrece abrir un panel vacío", async () => {
+    serveHome({ organization: {}, companies: [], pending: [] });
+    renderRouteWithProviders("/org", { as: "business-no-permissions" });
+    await screen.findByRole("region", { name: "Para resolver" });
+    expect(screen.queryByRole("button", { name: "Ver menú" })).not.toBeInTheDocument();
+  });
+  it("D41: el menú del teléfono abre Más y permite volver sin repetir el saludo", async () => {
+    phone(true);
+    const user = userEvent.setup();
+    serveHome({ organization, companies: [], pending: [] });
+    renderRouteWithProviders("/org", { as: "visual-owner" });
+    const menu = await screen.findByRole("link", { name: "Ver menú" });
+    expect(menu).toHaveAttribute("href", "/mas");
+    await user.click(menu);
+    expect(await screen.findByRole("heading", { name: "Más" })).toBeVisible();
+    await user.click(screen.getByRole("link", { name: "Inicio" }));
+    expect(await screen.findByText("Buen día, Lucía")).toBeVisible();
+  });
+
+  it.each([false, true])("D41: revisa el dominio antes de abrir la configuración filtrada, teléfono %s", async (mobile) => {
+    phone(mobile);
+    const user = userEvent.setup();
+    let reads = 0;
+    server.use(http.get("/api/home", () => {
+      reads++;
+      return HttpResponse.json({ organization, companies: [], pending: [pending[2]] });
+    }));
+    renderRouteWithProviders("/org", { as: "visual-owner" });
+    const region = await screen.findByRole("region", { name: "Para resolver" });
+    const detail = within(region).getByRole("button", { name: "delta.ejemplo.com" });
+    await user.click(detail);
+    const dialog = await screen.findByRole("dialog", { name: "Pendiente" });
+    expect(await within(dialog).findByText("delta.ejemplo.com")).toBeVisible();
+    expect(reads).toBe(2);
+    expect(within(dialog).getByText("Configuración")).toBeVisible();
+    expect(within(dialog).getByRole("link", { name: "Verificar" })).toHaveAttribute("href", "/org/configuracion?domainStatus=Pending");
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(detail).toHaveFocus());
+  });
+  it("D41: al perder el pendiente entre lecturas no expone el nuevo ocupante de la fila", async () => {
+    const user = userEvent.setup();
+    serveHome({ organization, companies: [], pending: [pending[2]!] });
+    renderRouteWithProviders("/org", { as: "visual-owner" });
+    const region = await screen.findByRole("region", { name: "Para resolver" });
+    const detail = within(region).getByRole("button", { name: "delta.ejemplo.com" });
+    vi.setSystemTime(new Date("2026-10-03T18:01:00Z"));
+    serveHome({ organization, companies: [], pending: [{ ...pending[2]!, targetId: "otro", subject: "otro.example" }] });
+    await user.click(detail);
+    expect(await within(region).findByText("otro.example")).toBeVisible();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await waitFor(() => expect(within(region).getByRole("button", { name: "otro.example" })).toHaveFocus());
+  });
+  it.each([true, false])("D41: la urgencia de una página es explícita y no se deduce del texto, teléfono %s", async (mobile) => {
+    phone(mobile);
+    serveHome({ organization, companies: [], pending: [
+      { area: "publicPage", kind: "publicPageBlocked", urgent: true },
+      { area: "publicPage", kind: "publicPageDraft", urgent: false },
+    ] });
+    renderRouteWithProviders("/org", { as: "visual-owner" });
+    const region = await screen.findByRole("region", { name: "Para resolver" });
+    expect(within(region).getByText("Urgente").closest(mobile ? "li" : "tr")).toHaveTextContent("Despublicada por la plataforma");
+    expect(within(region).getByText("Borrador").closest(mobile ? "li" : "tr")).not.toHaveTextContent("Urgente");
+  });
   it("al cambiar de acceso cancela la lectura tardía y retira grupos de la sesión anterior", async () => {
     let receivedSignal: AbortSignal | undefined;
     let release!: () => void;
@@ -128,9 +208,12 @@ describe("BusinessHomePage", () => {
     const areas = await screen.findByRole("navigation", { name: "Áreas de la organización" });
     const audit = within(areas).getByRole("link", { name: /^Auditoría/ });
     expect(audit).toHaveTextContent("01/10/2026, 10:42");
-    // Con el asistente abierto al costado, la grilla pone las tarjetas que entran en el ancho que le queda, de 15 rem como
-    // mínimo, y no cuatro fijas: así ninguna parte palabras (174).
-    expect(areas).toHaveClass("grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))]");
+    // D41 apila el dato debajo del título. Con un panel al costado usa solo las columnas que entran (174).
+    expect(areas).toHaveClass("grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))]");
+    expect(audit).toHaveClass("flex-col");
+    await userEvent.setup().click(screen.getByRole("button", { name: "Ver menú" }));
+    expect(screen.getByRole("navigation", { name: "Administración" })).toBeVisible();
+    expect(audit).toHaveTextContent("01/10/2026, 10:42");
     expect(areas.className).not.toMatch(/lg:grid-cols-4/);
     expect(audit).not.toHaveTextContent("Último cambio");
   });
@@ -139,8 +222,9 @@ describe("BusinessHomePage", () => {
     serveHome({ organization, companies: [], pending });
     const { container } = renderRouteWithProviders("/org", { as: "visual-owner" });
 
-    expect(await screen.findByRole("heading", { level: 1, name: "Inicio" })).toBeVisible();
     const areas = await screen.findByRole("navigation", { name: "Áreas de la organización" });
+    expect(screen.getByRole("heading", { level: 1, name: "Buen día, Lucía" })).toBeVisible();
+    expect(screen.getByText("03/10/2026").closest('[data-slot="page-cover"]')).toHaveTextContent("Grupo Delta · 03/10/2026");
     const card = (name: string) => within(areas).getByRole("link", { name: new RegExp(`^${name}`) });
     expect(card("Usuarios")).toHaveAttribute("href", "/org/usuarios");
     expect(card("Usuarios")).toHaveTextContent("11 usuarios");
@@ -152,6 +236,7 @@ describe("BusinessHomePage", () => {
     // El punto del tono que registra el Inicio para el estado de la página (statusTones), como la Página pública.
     expect(card("Página pública").querySelector("[data-slot='status-dot']")).toHaveClass("bg-[var(--punto-ok)]");
     expect(card("Configuración")).toHaveTextContent("delta.ejemplo.com");
+    expect(card("Configuración").querySelectorAll("wbr")).toHaveLength(2);
     expect(card("Auditoría")).toHaveTextContent("03/10/2026, 10:42");
     expect(card("Auditoría")).not.toHaveTextContent("hoy");
 
@@ -163,6 +248,7 @@ describe("BusinessHomePage", () => {
     expect(areas.parentElement).toHaveClass("gap-5");
     expect(within(toResolve).getByRole("heading", { name: "Para resolver" }).parentElement).toHaveClass("py-3");
     const invitation = within(toResolve).getByText("carla.bianchi@delta.ejemplo.com").closest("tr")!;
+    expect(invitation.querySelectorAll("wbr")).toHaveLength(3);
     // Tablero Inicio-Org (base de la 12): un dato por celda; el pendiente va solo, sin la segunda línea gris.
     expect(invitation).not.toHaveTextContent(/^Invitación/);
     expect(document.querySelector('[data-slot="cell-detail"]')).toBeNull();
@@ -174,12 +260,40 @@ describe("BusinessHomePage", () => {
     expect(deletion).not.toHaveTextContent("Se borra el 27/10/2026");
     expect(deletion).toHaveTextContent("Por borrar");
     expect(within(deletion).getByRole("link", { name: "Ver" })).toHaveAttribute("href", "/org/usuarios/member-diego");
-    // En la tabla de la compu, un dominio se nombra a sí mismo (tablero Inicio-Org); el teléfono dice «Dominio de correo».
+    // D41 identifica el dominio en los dos anchos.
     const domain = within(toResolve).getByText("delta.ejemplo.com").closest("tr")!;
+    expect(domain.querySelectorAll("wbr")).toHaveLength(2);
     expect(domain).not.toHaveTextContent("Configuración");
     expect(domain).toHaveTextContent("Pendiente");
-    expect(within(domain).getByRole("link", { name: "Verificar" })).toHaveAttribute("href", "/org/configuracion");
+    expect(within(domain).getByRole("link", { name: "Verificar" })).toHaveAttribute("href", "/org/configuracion?domainStatus=Pending");
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it.each([false, true])("D41: un solo saludo, zona de la cuenta y fecha en inglés, teléfono %s", async (onPhone) => {
+    phone(onPhone);
+    vi.setSystemTime(new Date("2026-10-04T02:59:00Z"));
+    serveHome({ organization, companies: [], pending: [] });
+    renderRouteWithProviders("/org", { as: "business-e6-admin-english" });
+
+    await screen.findByRole("navigation", { name: "Organization areas" });
+    const greeting = screen.getByText("Hello, Ana");
+    const cover = greeting.closest('[data-slot="page-cover"]');
+    expect(cover).toHaveTextContent("Empresa A · 10/03/2026");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(onPhone ? "Home" : "Hello, Ana");
+  });
+
+  it("D41: sin nombre, saluda sin mostrar el correo y actualiza el día al cruzar la medianoche", async () => {
+    vi.useFakeTimers({ toFake: ["Date", "setInterval", "clearInterval"] });
+    vi.setSystemTime(new Date("2026-10-04T02:59:30Z"));
+    serveHome({ organization, companies: [], pending: [] });
+    renderRouteWithProviders("/org", { as: "visual-owner", me: { ...visualOwner, firstName: null, displayName: null } });
+
+    await screen.findByRole("navigation", { name: "Áreas de la organización" });
+    const cover = screen.getByRole("heading", { level: 1, name: "Buen día" }).closest('[data-slot="page-cover"]');
+    expect(cover).toHaveTextContent("Grupo Delta · 03/10/2026");
+    expect(cover).not.toHaveTextContent("@");
+    act(() => { vi.advanceTimersByTime(60_000); });
+    expect(cover).toHaveTextContent("Grupo Delta · 04/10/2026");
   });
 
   it("sin pendientes dice «Nada para resolver»", async () => {
@@ -227,6 +341,8 @@ describe("BusinessHomePage", () => {
     const { container } = renderRouteWithProviders("/org", { as: "visual-error-org" });
 
     expect(await screen.findByRole("heading", { level: 2, name: "Tus empresas" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Inicio" })).toBeVisible();
+    expect(container.querySelector('[data-slot="page-cover"]')).toBeNull();
     const company = screen.getByRole("link", { name: /Delta Norte S\.A\./ });
     expect(company).toHaveAttribute("href", "/org/empresas/company-dn");
     expect(company).toHaveTextContent("DN");
@@ -243,7 +359,8 @@ describe("BusinessHomePage", () => {
     expect(await screen.findByRole("navigation", { name: "Áreas de la organización" })).toBeVisible();
 
     screenMedia.print(718);
-    expect(screen.queryByText("Hola, Lucía")).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Buen día, Lucía" })).toBeVisible();
+    expect(screen.queryByRole("link", { name: /^Avisos/ })).not.toBeInTheDocument();
     expect(screen.getByRole("navigation", { name: "Áreas de la organización" })).toBeInTheDocument();
     screenMedia.endPrint();
     expect(screen.getByRole("navigation", { name: "Áreas de la organización" })).toBeInTheDocument();
@@ -254,20 +371,15 @@ describe("BusinessHomePage", () => {
     serveHome({ organization, companies: [], pending });
     const { container } = renderRouteWithProviders("/org", { as: "visual-owner" });
 
-    expect(await screen.findByText("Hola, Lucía")).toBeVisible();
-    expect(screen.getByRole("heading", { level: 1, name: "Grupo Delta" })).toBeVisible();
-    // M-Inicio-Org (.c-top, .c-hola): la cabecera con 10 arriba y 46 abajo, el saludo con la altura normal de su letra y el
-    // nombre con interlineado 1,15.
-    expect(screen.getByText("Hola, Lucía")).toHaveClass("leading-[normal]");
-    expect(screen.getByRole("heading", { level: 1, name: "Grupo Delta" })).toHaveClass("leading-[1.15]");
-    expect(screen.getByRole("heading", { level: 1, name: "Grupo Delta" }).parentElement).toHaveClass("pt-2.5", "pb-11.5");
-    // .c-campana: la campana blanca de la cabecera verde, a 8 de arriba y 16 de la derecha, lleva a «Avisos»; el saludo y
-    // el nombre le dejan su lugar.
+    await screen.findByRole("navigation", { name: "Áreas de la organización" });
+    expect(screen.getByRole("heading", { level: 1, name: "Inicio" })).toBeVisible();
+    const cover = screen.getByText("Buen día, Lucía").closest('[data-slot="page-cover"]');
+    expect(cover).toHaveTextContent("Grupo Delta · 03/10/2026");
+    // D41 mantiene una sola campana, la que incluye la barra de Inicio.
     const bell = await screen.findByRole("link", { name: /^Avisos/ });
     expect(bell).toHaveAttribute("href", "/avisos");
-    expect(bell).toHaveClass("size-11", "text-[var(--superficie)]");
-    expect(bell.parentElement).toHaveClass("absolute", "top-2", "right-4");
-    expect(screen.getByRole("heading", { level: 1, name: "Grupo Delta" }).parentElement).toHaveClass("relative", "pr-17");
+    expect(bell).toHaveClass("size-11");
+    expect(bell.closest('[data-slot="app-bar"]')).toHaveTextContent("Grupo Delta");
     const shortcuts = screen.getByRole("navigation", { name: "Áreas de la organización" });
     // .c-atajos a, .c-tit y .c-p: los rótulos de los atajos, el título y las dos líneas de cada fila con la altura normal
     // de su letra (las filas, de 60).
@@ -282,11 +394,13 @@ describe("BusinessHomePage", () => {
 
     const toResolve = screen.getByRole("region", { name: "Para resolver" });
     const invitation = within(toResolve).getByText("carla.bianchi@delta.ejemplo.com").closest("li")!;
+    expect(invitation.querySelectorAll("wbr")).toHaveLength(3);
+    expect(within(toResolve).getByText("delta.ejemplo.com").querySelectorAll("wbr")).toHaveLength(2);
     expect(invitation).toHaveTextContent("Invitación vencida");
     expect(invitation).not.toHaveTextContent("Usuarios");
     expect(within(invitation).getByRole("link", { name: "Reenviar" })).toHaveAttribute("href", "/org/usuarios?state=Expired");
-    expect(within(toResolve).getByText("Dominio de correo").closest("li")).toHaveTextContent("Pendiente");
-    expect(within(toResolve).getByText("Dominio de correo").closest("li")).not.toHaveTextContent("Configuración");
+    expect(within(toResolve).getByText("delta.ejemplo.com").closest("li")).toHaveTextContent("Pendiente");
+    expect(within(toResolve).getByText("delta.ejemplo.com").closest("li")).not.toHaveTextContent("Configuración");
     expect(screen.queryByRole("table")).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });

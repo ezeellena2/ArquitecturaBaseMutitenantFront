@@ -1,16 +1,26 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { ArrowRight, Sun } from "lucide-react";
+import { Link } from "react-router";
+import { Button } from "@/shared/ui/button";
+import { QuickDetail } from "@/shared/ui/QuickDetail";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
+import { useQuickDetail } from "@/shared/hooks/useQuickDetail";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { useFormat } from "@/shared/format/useFormat";
+import { nowUtc } from "@/shared/time/serverClock";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
+import { DateText } from "@/shared/ui/format/DateText";
 import { Page } from "@/shared/ui/Page";
 import { ModuleHome } from "@/shared/modules/ModuleRegistry";
 import { useModuleBusinessHome } from "@/shared/modules/useModules";
 import { fetchHome, homeQueryKey } from "../api/home";
 import { AreaCards, CompanyCards } from "../components/HomeCards";
-import { PhoneHome } from "../components/PhoneHome";
-import { describePendingGroups } from "../components/pendingItems";
+import { PhoneMemberHome, PhoneOrganizationHome } from "../components/PhoneHome";
+import { describePendingGroups, type OpenPending } from "../components/pendingItems";
 import { ToResolve } from "../components/ToResolve";
+import { PendingTitle } from "../components/PendingIdentity";
 import { activeOrganization } from "@/tenancy/access";
 import { AssistantProposalDialog } from "@/shared/assistant-actions";
 
@@ -24,7 +34,7 @@ export function BusinessHomePage() {
   const { t } = useTranslation(["home", "common"]);
   const format = useFormat();
   const { data: currentUser } = useCurrentUser();
-  const { phone } = useAppChrome();
+  const { phone, homeMenu } = useAppChrome();
   const home = useQuery({ queryKey: homeQueryKey, queryFn: ({ signal }) => fetchHome(signal), meta: { blocksView: true } });
   const client = useQueryClient();
   const proposalDialog = <AssistantProposalDialog onSaved={() => client.invalidateQueries({ queryKey: homeQueryKey })} />;
@@ -32,30 +42,79 @@ export function BusinessHomePage() {
   const modules = useModuleBusinessHome();
   const groups = describePendingGroups(home.data, t, format.formatDate, modules);
   const organization = home.data?.organization;
+  const rows = groups.flatMap((group) => group.rows);
+  const { open, selection, close } = useQuickDetail(
+    JSON.stringify(["home", currentUser?.effectivePermissions, currentUser?.features]), home.isFetching);
+  const showPending: OpenPending = (row, trigger) => open(row.key, trigger, rows.indexOf(row));
+  const selected = selection ? rows[selection.index] : undefined;
+  useEffect(() => {
+    if (selection && selected?.key !== selection.id) close();
+  }, [selection, selected?.key, close]);
   // CC08: el back manda las tarjetas de los módulos que la persona ve; el front pone su rótulo, su ícono y su destino.
   const moduleCards = (home.data?.moduleCards ?? []).flatMap((row) => {
     const card = modules.cards.find((entry) => entry.key === row.key);
     return card ? [{ card, total: row.total }] : [];
   });
 
-  // Tableros M-Inicio-Org y M-Inicio-Miembro: en el teléfono, los dos inicios son la billetera.
-  if (phone && home.data) {
-    return <><PhoneHome organization={organization ?? null} moduleCards={moduleCards} companies={home.data.companies} groups={groups} organizationName={organizationName}
+  if (phone && home.data && !organization) {
+    return <><PhoneMemberHome companies={home.data.companies} groups={groups} organizationName={organizationName}
       firstName={currentUser?.displayName?.trim().split(/\s+/)[0] ?? ""} />{proposalDialog}</>;
   }
-  // Tableros Inicio-Org e Inicio-Miembro (.ini): los bloques del inicio van a 20 uno del otro.
-  const content = <>
-    {organization ? <div className="flex flex-col gap-5">
-      <AreaCards organization={organization} moduleCards={moduleCards} />
-      <ToResolve groups={groups} />
-    </div> : null}
-    {home.data && !organization ? <div className="flex flex-col gap-5">
-      <h2 className="mb-[-0.375rem] mt-1 text-[0.9375rem] font-semibold text-[var(--t1)]">{t("home:yourCompanies")}</h2>
-      <CompanyCards companies={home.data.companies} />
-      {groups.length > 0 ? <ToResolve groups={groups} /> : null}
-    </div> : null}
+
+  const title = t("common:home.title");
+  const member = home.data && !organization ? <div className="flex flex-col gap-5">
+    <h2 className="mb-[-0.375rem] mt-1 text-[0.9375rem] font-semibold text-[var(--t1)]">{t("home:yourCompanies")}</h2>
+    <CompanyCards companies={home.data.companies} />
+    {groups.length > 0 ? <ToResolve groups={groups} /> : null}
+  </div> : null;
+  const cards = organization ? <AreaCards organization={organization} moduleCards={moduleCards} /> : null;
+  const pending = <ToResolve groups={groups} onOpen={showPending} />;
+  // D41: la portada pertenece al inicio de Organización. El módulo conserva su propio encabezado.
+  const name = currentUser?.firstName?.trim();
+  const greeting = name ? t("home:organizationGreeting", { name }) : t("home:organizationGreetingUnnamed");
+  const menu = !homeMenu ? null : "to" in homeMenu
+    ? <Button variant="outline" asChild className="min-h-11"><Link to={homeMenu.to}>{t("home:viewMenu")}<ArrowRight aria-hidden="true" /></Link></Button>
+    : <Button variant="outline" onClick={(event) => homeMenu.open(event.currentTarget)}>{t("home:viewMenu")}<ArrowRight aria-hidden="true" /></Button>;
+  const original = organization ? <Page title={phone ? title : greeting} phoneBody="flush" phoneSubtitle={organizationName}
+    cover={{ leading: <Sun className="size-5" />, phoneAction: menu }} actions={phone ? undefined : menu}
+    summary={<>
+      {phone ? <strong className="mb-1 block text-[1.125rem] leading-tight tracking-tight">{greeting}</strong> : null}
+      {organizationName ? <>{organizationName}{" · "}</> : null}<HomeDate />
+    </>}>
+    {phone ? <PhoneOrganizationHome organization={organization} moduleCards={moduleCards} groups={groups} onOpen={showPending} />
+      : <div className="flex flex-col gap-5">{cards}{pending}</div>}
+  </Page> : <Page title={title} summary={organizationName}>{member}</Page>;
+  const moduleContent = organization ? <div className="flex flex-col gap-5">{pending}{cards}</div> : member;
+  return <>{phone ? original : <ModuleHome access="business" fallback={original}>{moduleContent}</ModuleHome>}{proposalDialog}
+    {organization && selection && selected?.key === selection.id ? <QuickDetail selection={selection} onClose={close}
+      title={t("home:toResolve.pending")} queryKey={homeQueryKey}
+      load={async (signal) => {
+        const fresh = await fetchHome(signal);
+        if (!fresh.organization) return;
+        return describePendingGroups(fresh, t, format.formatDate, modules)
+          .flatMap((group) => group.rows).find((row) => row.key === selection.id);
+      }}
+      matches={(row) => row.title === selected.title && row.to === selected.to}
+      onMissing={home.refetch}
+      footer={(row) => <Button variant="outline" asChild className="min-h-11 max-md:w-full"><Link to={row.to}>{row.action}</Link></Button>}>
+      {(row) => <DetailGrid layout="summary" items={[
+        { key: "pending", label: t("home:toResolve.pending"), value: <PendingTitle row={row} /> },
+        { key: "area", label: t("home:toResolve.area"), value: row.areaLabel },
+        { key: "state", label: t("home:toResolve.state"), value: row.state },
+        { key: "since", label: t("home:toResolve.since"), value: <DateText value={row.since} /> },
+        ...(row.company ? [{ key: "company", label: t("home:toResolve.company"), value: row.company }] : []),
+        ...(row.detail ? [{ key: "detail", label: t("home:pendingDetail"), value: row.detail }] : []),
+      ]} />}
+    </QuickDetail> : null}
   </>;
-  const original = <Page title={t("common:home.title")} summary={organizationName}>{content}</Page>;
-  const moduleContent = organization ? <div className="flex flex-col gap-5"><ToResolve groups={groups} /><AreaCards organization={organization} moduleCards={moduleCards} /></div> : content;
-  return <>{phone ? original : <ModuleHome access="business" fallback={original}>{moduleContent}</ModuleHome>}{proposalDialog}</>;
+}
+
+/** Si el Inicio sigue abierto a medianoche, cambia solo la fecha, sin volver a pedir los datos. */
+function HomeDate() {
+  const [instant, setInstant] = useState(nowUtc);
+  useEffect(() => {
+    const timer = setInterval(() => setInstant(nowUtc()), 60_000);
+    return () => clearInterval(timer);
+  }, []);
+  return <DateText value={instant} className="whitespace-nowrap" />;
 }

@@ -8,8 +8,13 @@ import { Fragment } from "react";
 export function EmailText({ value }: { value: string }) {
   const at = value.indexOf("@");
   if (at < 0) return <>{value}</>;
-  const [first, ...rest] = value.slice(at + 1).split(".");
-  return <>{value.slice(0, at + 1)}<wbr />{first}{rest.map((part, index) => <Fragment key={index}><wbr />{`.${part}`}</Fragment>)}</>;
+  return <>{value.slice(0, at + 1)}<wbr /><DomainText value={value.slice(at + 1)} /></>;
+}
+
+/** Las etiquetas de dominio se parten antes del punto. No insertar espacios al copiar. */
+export function DomainText({ value }: { value: string }) {
+  const [first, ...rest] = value.split(".");
+  return <>{first}{rest.map((part, index) => <Fragment key={index}><wbr />{`.${part}`}</Fragment>)}</>;
 }
 
 /**

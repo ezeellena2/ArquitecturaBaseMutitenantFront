@@ -79,10 +79,19 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
   const { pathname } = useLocation();
   const cleanPath = pathname.replace(/\/+$/, "") || "/";
   const panelEntry = findNavigationPanelEntry(navigation, cleanPath);
-  const [toggledPanel, setToggledPanel] = useState<{ pathname: string; panel: NavigationPanelKey | null } | null>(null);
+  const [toggledPanel, setToggledPanel] = useState<{ pathname: string; panel: NavigationPanelKey | null; trigger?: HTMLButtonElement } | null>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const selectedPanel = toggledPanel?.pathname === pathname ? toggledPanel.panel : panelEntry?.panel ?? null;
   const openPanel = selectedPanel && navigationPanel(shownNavigation, selectedPanel) ? selectedPanel : null;
   const togglePanel = (panel: NavigationPanelKey) => setToggledPanel({ pathname, panel: openPanel === panel ? null : panel });
+  const openAdministration = useCallback((trigger: HTMLButtonElement) => {
+    setToggledPanel({ pathname, panel: "administration", trigger });
+  }, [pathname, setToggledPanel]);
+  useEffect(() => {
+    if (toggledPanel?.pathname === pathname && toggledPanel.trigger?.isConnected && openPanel === "administration") {
+      closeRef.current?.focus();
+    }
+  }, [toggledPanel, pathname, openPanel]);
   const [bottomNavHidden, setBottomNavHidden] = useState(false);
   const hideBottomNav = useCallback((hidden: boolean) => setBottomNavHidden(hidden), []);
   const [activeSectionHidden, setActiveSectionHidden] = useState(false);
@@ -134,6 +143,9 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
   const coverBell = useMemo(() => <PhoneNotificationBell tone="cover" />, []);
   const chrome = useMemo<AppChrome>(() => ({
     phone: isMobile,
+    homeMenu: scope !== "business" || !onHome ? undefined
+      : isMobile ? navigation.moreTo ? { to: navigation.moreTo } : undefined
+      : shownNavigation.administration ? { open: openAdministration } : undefined,
     parent: isMobile && navigation.moreTo && !onHome && !onMore && !bottomSection ? { to: navigation.moreTo, label: t("layout.app.backToMore") } : null,
     // La bajada nombra el panel; la pantalla de un módulo dentro de Administración suma el módulo: «Administración · WhatsApp».
     subtitle: routePanel && !bottomSection && !onMore ? panelEntry?.section?.moreGroup
@@ -151,7 +163,7 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
     hideActiveSection,
     homePath: home?.path ?? navigation.breadcrumbRoot?.path ?? null,
     markHome,
-  }), [isMobile, navigation.moreTo, navigation.breadcrumbRoot?.path, routePanel, onHome, onMore, bottomSection, panelEntry, context?.title, routeTitle, childBackTo, childBackLabel, scope, greeting, organization?.name, coverBell, hideBottomNav, hideActiveSection, home?.path, markHome, t]);
+  }), [isMobile, navigation.moreTo, navigation.breadcrumbRoot?.path, routePanel, onHome, onMore, bottomSection, panelEntry, context?.title, routeTitle, childBackTo, childBackLabel, scope, greeting, organization?.name, coverBell, hideBottomNav, hideActiveSection, home?.path, markHome, t, openAdministration, shownNavigation.administration]);
   // Tableros M-Campana*: en el teléfono, la campana va en la barra de cada pantalla de primer nivel y lleva a «Avisos».
   const phoneBell = useMemo(() => <PhoneNotificationBell to={scope === "platform" ? platformNotificationsPath : notificationsPath} />, [scope]);
   const shellRef = useRef<HTMLDivElement>(null);
@@ -176,9 +188,12 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
         onToggleModulePanel={togglePanel}
         onToggleCollapsed={() => setCollapsed((value) => !value)}
       />}
-      {!isMobile && <AdminPanel panel={openPanel ? navigationPanel(shownNavigation, openPanel) : null} open={openPanel !== null}
+      {!isMobile && <AdminPanel closeRef={closeRef} panel={openPanel ? navigationPanel(shownNavigation, openPanel) : null} open={openPanel !== null}
         currentLink={panelEntry?.panel === openPanel ? panelEntry.link : null}
-        onClose={() => setToggledPanel({ pathname, panel: null })} />}
+        onClose={() => {
+          setToggledPanel({ pathname, panel: null });
+          if (toggledPanel?.pathname === pathname) toggledPanel.trigger?.focus();
+        }} />}
       {/* `tabIndex={-1}`: toma el foco cuando le pasan las teclas que mueven la pantalla, sin sumarse al recorrido con Tab.
           Sin contorno: es la pantalla entera, y el foco visible lo muestran los controles de adentro. */}
       <div className={isMobile ? "contents" : "flex min-h-0 min-w-0 flex-1 flex-col"}>

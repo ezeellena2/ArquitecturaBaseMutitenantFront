@@ -5,6 +5,8 @@ import { createContext, useContext, type ReactNode } from "react";
 /// pantalla con una acción fija abajo esconde la barra de abajo (tablero «Criterio · Marco»).
 export interface AppChrome {
   phone: boolean;
+  /** D41 reutiliza Más en el teléfono y Administración en la compu, si el menú tiene destinos habilitados. */
+  homeMenu?: { to: string } | { open: (trigger: HTMLButtonElement) => void };
   parent: { to: string; label: string } | null;
   subtitle: string | null;
   /** El nombre de la pantalla de la ruta actual («Auditoría», «Roles y permisos», «Inicio»): lo usa el aviso sin permiso (Error-Org y M-Error-Org). */
