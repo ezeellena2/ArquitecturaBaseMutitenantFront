@@ -47,7 +47,6 @@ function Group({ saved, query, ...props }: ConversationListProps & { saved: bool
       const title = assistantConversationTitle(conversation, t);
       return <ThreadListItemPrimitive.Root className={`flex min-w-0 items-center gap-1 border-b border-[var(--borde)] pr-1 last:border-b-0 ${props.selectedId === conversation.id ? "bg-[var(--marca-t)] shadow-[inset_3px_0_0_var(--marca)]" : "hover:bg-[var(--s2)]"}`}>
       <ThreadListItemPrimitive.Trigger asChild><button type="button" aria-current={props.selectedId === conversation.id ? "true" : undefined}
-        aria-label={title}
         className="flex min-h-13 min-w-0 flex-1 items-center gap-2 px-2 py-2 text-left text-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--foco)]">
         <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-[var(--marca-t)] text-[var(--marca-tx)]">
           <Sparkles aria-hidden="true" className="size-4" />
