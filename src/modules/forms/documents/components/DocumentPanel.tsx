@@ -8,6 +8,7 @@ import { AssistantProposalMark, useAssistantProposal, useDropAssistantProposal, 
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useUnsavedChangesGuard } from "@/shared/hooks/useUnsavedChangesGuard";
 import { useFormat } from "@/shared/format/useFormat";
+import { now } from "@/shared/time/serverClock";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
 import { FormError } from "@/shared/ui/FormError";
@@ -31,9 +32,10 @@ import {
   changeDocumentState, documentDetailKey, documentsQueryKey, fetchDocument, readDocument, sameDocumentOperation, saveDocument, sendDocument,
 } from "../api";
 import type { FormDocumentDetail, SaveFormDocument } from "../types";
+import { documentDeadline } from "../lib/documentDeadline";
 import { reviewedDocumentValue } from "../lib/documentEntry";
 import { documentSelectionKey } from "../lib/documentFilters";
-import { discardDocumentAction, noDocumentProposalFields, recordDocumentAction, reviewedDocumentProposal, type ReadyDocumentProposal } from "../lib/documentProposal";
+import { discardDocumentAction, noDocumentProposalFields, recordDocumentAction, reopenDocumentAction, reviewedDocumentProposal, type ReadyDocumentProposal } from "../lib/documentProposal";
 import { duplicateDocumentRecord } from "../lib/duplicateDocument";
 import { DocumentPreview } from "./DocumentPreview";
 import { DocumentStatus } from "./DocumentStatus";
@@ -41,6 +43,42 @@ import { DocumentStatus } from "./DocumentStatus";
 type DocumentAction = "discard" | "reopen" | "pass";
 export type DocumentPanelIntent = DocumentAction | "inspect";
 const selectionKeys = [documentSelectionKey];
+const maxTimeoutMs = 2_147_483_647;
+
+function useDocumentDeadline(scope: string, id: string, deadline: number | null) {
+  const client = useQueryClient();
+  const [checkedAt, setCheckedAt] = useState<number>();
+  useEffect(() => {
+    if (deadline === null) return;
+    let timer: ReturnType<typeof setTimeout>;
+    let checked = false;
+    const check = () => {
+      clearTimeout(timer);
+      if (checked) return;
+      const remaining = deadline - now();
+      if (remaining > 0) {
+        timer = setTimeout(check, Math.min(Math.ceil(remaining), maxTimeoutMs));
+        return;
+      }
+      // La API decide si cambió el estado, el permiso o el plazo. Un solo pedido por corte.
+      checked = true;
+      setCheckedAt(deadline);
+      void client.invalidateQueries({ queryKey: documentDetailKey(scope, id), exact: true }, { cancelRefetch: false });
+      for (const key of ["search", "facets", "open-count"]) {
+        void client.invalidateQueries({ queryKey: [...documentsQueryKey(scope), key] }, { cancelRefetch: false });
+      }
+    };
+    check();
+    window.addEventListener("focus", check);
+    document.addEventListener("visibilitychange", check);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("focus", check);
+      document.removeEventListener("visibilitychange", check);
+    };
+  }, [client, scope, id, deadline]);
+  return deadline !== null && (deadline === checkedAt || now() >= deadline);
+}
 
 export function DocumentPanel({ scope, id, fileName, phone, allowReading, allowBuilding, intent, intentKey, onClose,
   closeHref, previousId, nextId, onSelect, position, total }: {
@@ -52,15 +90,18 @@ export function DocumentPanel({ scope, id, fileName, phone, allowReading, allowB
   const format = useFormat();
   const query = useQuery({ queryKey: documentDetailKey(scope, id), queryFn: ({ signal }) => fetchDocument(id, signal),
     staleTime: 0, gcTime: 0, meta: { silent: true } });
-  const detail = query.isError ? undefined : query.data;
+  const elapsed = useDocumentDeadline(scope, id, documentDeadline(query.data?.document));
+  const detail = query.isError || elapsed ? undefined : query.data;
   const label = detail?.document.fileName ?? fileName ?? t("forms:documents.title");
   const back = { to: closeHref, label: t("forms:documents.title") };
   useRecordArrowKeys(!phone, previousId, nextId, onSelect);
-  const body = detail ? <DocumentReview key={id} detail={detail} scope={scope} allowReading={allowReading}
+  // Una decisión o una edición iniciada antes del cambio de estado o permiso ya no corresponde.
+  const body = detail ? <DocumentReview key={id + ":" + detail.document.state + ":" + detail.document.canReview}
+    detail={detail} scope={scope} allowReading={allowReading}
     allowBuilding={allowBuilding} intent={intent} intentKey={intentKey} phoneBack={phone ? back : undefined}
     reload={async () => { await query.refetch(); }} />
-    : query.isError ? <FormError message={<>
-      <span>{apiErrorMessage(query.error, t)}</span>
+    : query.isError || (elapsed && !query.isFetching) ? <FormError message={<>
+      <span>{query.isError ? apiErrorMessage(query.error, t) : t("forms:documents.loadError")}</span>
       <Button type="button" variant="outline" onClick={() => void query.refetch()}>{t("common:actions.retry")}</Button>
     </>} /> : <FormSkeleton zones={2} />;
   return phone ? detail ? body : <Page title={label} backTo={back}>{body}</Page>
@@ -90,6 +131,8 @@ function DocumentReview({ detail, scope, allowReading, allowBuilding, intent, in
   const dropProposal = useDropAssistantProposal();
   const discard = useAssistantProposal(discardDocumentAction, noDocumentProposalFields);
   const record = useAssistantProposal(recordDocumentAction, noDocumentProposalFields, undefined, undefined, { readOnMount: false });
+  const reopen = useAssistantProposal(reopenDocumentAction, noDocumentProposalFields);
+  const reopenReady = reviewedDocumentProposal(reopen, document);
   const discardReady = reviewedDocumentProposal(discard, document);
   const recordReady = reviewedDocumentProposal(record, document);
   const [repeated, setRepeated] = useState<ApiError>();
@@ -102,6 +145,7 @@ function DocumentReview({ detail, scope, allowReading, allowBuilding, intent, in
   const unsaved = useUnsavedChangesGuard(dirty, selectionKeys);
   const ready: (ReadyDocumentProposal & { action: DocumentAction }) | undefined = discardReady && canChange && !dirty
     ? { ...discardReady, action: "discard" }
+    : reopenReady && !dirty ? { ...reopenReady, action: "reopen" }
     : recordReady && canChange && !dirty && definitionId && entry ? { ...recordReady, action: "pass" } : undefined;
   useLoadAssistantProposalOnce(ready, (proposal) => {
     if (proposal.action === "pass" && detail.requiresEntry) {
@@ -129,7 +173,8 @@ function DocumentReview({ detail, scope, allowReading, allowBuilding, intent, in
     sameDocumentOperation({ documentId: a.id, version: a.version, confirmRepeated: a.confirmRepeated },
       { documentId: b.id, version: b.version, confirmRepeated: b.confirmRepeated }) });
   const busy = edit.isPending || pass.isPending;
-  const decisionChanged = decisionVersion !== document.version || !document.canReview;
+  const decisionChanged = decisionVersion !== document.version || !document.canReview
+    || (confirm === "reopen" ? document.state !== "Discarded" : !pendingReview);
   function choose(action: DocumentAction) {
     setProposedDecision(null);
     setDecisionVersion(document.version);
@@ -165,7 +210,7 @@ function DocumentReview({ detail, scope, allowReading, allowBuilding, intent, in
   async function applyEdit(operation: Parameters<typeof edit.mutate>[0]) {
     try {
       const saved = await edit.mutateAsync(operation);
-      if (operation.type === "discard") await completeProposal("discard", saved.version);
+      if (operation.type === "discard" || operation.type === "reopen") await completeProposal(operation.type, saved.version);
       else closeConfirmation();
       setEdits({});
       setInvalid(new Set());
@@ -243,7 +288,7 @@ function DocumentReview({ detail, scope, allowReading, allowBuilding, intent, in
     {conflict && <Button type="button" variant="outline" onClick={() => {
       setEdits({}); setEditedVersion(undefined); setInvalid(new Set()); edit.reset(); pass.reset(); void reload();
     }}>{t("forms:documents.reload")}</Button>}
-    <DocumentPreview scope={scope} document={document} />
+    <DocumentPreview scope={scope} document={document} reload={reload} />
     {detail.isReading && <p role="status">{t("forms:documents.reading")}</p>}
     {allowReading && canChange && detail.candidateForms.length > 0 && <div className="grid gap-2">
       <Picker label={t("forms:documents.form")} placeholder={t("forms:documents.pickForm")}
@@ -282,7 +327,7 @@ function DocumentReview({ detail, scope, allowReading, allowBuilding, intent, in
     {allowBuilding && canChange && document.state === "Unclassified" && !dirty && !conflict && <Button variant="outline" asChild>
       <Link to={formDocumentBuildPath(document.id)} state={{ buildRequested: true }}>{t("forms:documents.build.title")}</Link>
     </Button>}
-    {dirty && <Button type="button" variant="outline" disabled={busy || conflict || invalid.size > 0} onClick={save}>
+    {canChange && dirty && <Button type="button" variant="outline" disabled={busy || conflict || invalid.size > 0} onClick={save}>
       {t("common:actions.save")}
     </Button>}
     {!phoneBack && actions && <div className="flex flex-wrap justify-end gap-2">{actions}</div>}

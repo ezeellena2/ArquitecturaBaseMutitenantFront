@@ -1,10 +1,12 @@
-import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import type { MeResponse } from "@/shared/api/types";
 import { changeCulture, configureI18n } from "@/shared/i18n";
+import * as serverClock from "@/shared/time/serverClock";
+import { parseUtcInstant } from "@/shared/time/parseUtcInstant";
 import { currentUsers } from "@/test/mocks/currentUsers";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
@@ -35,6 +37,115 @@ beforeEach(async () => {
 });
 
 describe("Documentos recibidos", () => {
+  function openDocument(read: () => Response, content: () => Response | Promise<Response>) {
+    server.use(
+      http.post(base + "/search", () => HttpResponse.json({ items: [row], totalCount: 1, page: 1, pageSize: 10 })),
+      http.post(base + "/facets", () => HttpResponse.json({ total: 1, states: [], forms: [], companies: [] })),
+      http.get(base + "/" + id, read),
+      http.get(base + "/" + id + "/content", content),
+    );
+    return renderRouteWithProviders("/org/formularios/documentos?documento=" + id, { as: "business-admin", me: user() });
+  }
+
+  it.each([true, false])("relee al vencer la propuesta y respeta el permiso de reapertura %s hasta el fin de conservación", async (canReview) => {
+    const expiresAtUtc = "2027-01-01T00:00:00Z";
+    const deleteAtUtc = "2027-01-01T00:01:00Z";
+    const expires = parseUtcInstant(expiresAtUtc).getTime();
+    const deletion = parseUtcInstant(deleteAtUtc).getTime();
+    const clock = vi.spyOn(serverClock, "now").mockReturnValue(expires - 60_000);
+    const read = vi.fn(() => {
+      if (serverClock.now() >= deletion) return HttpResponse.json({ code: "Forms.Document.NotFound" }, { status: 404 });
+      const document = serverClock.now() >= expires
+        ? { ...row, state: "Discarded", expiresAtUtc, deleteAtUtc, discardReason: "Expired", canReview }
+        : { ...row, expiresAtUtc };
+      return HttpResponse.json({ ...detail, document });
+    });
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"], shouldAdvanceTime: true });
+    try {
+      openDocument(read, () => new HttpResponse("original"));
+      await screen.findByRole("button", { name: "Descargar" });
+      fireEvent.click(screen.getByRole("button", { name: "Pasar al formulario" }));
+      const confirmation = await screen.findByRole("dialog", { name: "¿Pasarlo al formulario?" });
+      expect(read).toHaveBeenCalledTimes(1);
+      clock.mockReturnValue(expires);
+      await act(async () => { await vi.advanceTimersByTimeAsync(60_000); });
+      expect(confirmation).not.toBeInTheDocument();
+      await screen.findByText("Venció sin revisión.");
+      expect(Boolean(screen.queryByRole("button", { name: "Volver a abrir" }))).toBe(canReview);
+      expect(screen.queryByRole("button", { name: "Pasar al formulario" })).toBeNull();
+      await screen.findByRole("button", { name: "Descargar" });
+      expect(read).toHaveBeenCalledTimes(2);
+      clock.mockReturnValue(deletion);
+      await act(async () => { await vi.advanceTimersByTimeAsync(60_000); });
+      await screen.findByRole("button", { name: "Reintentar" });
+      expect(screen.queryByRole("button", { name: "Volver a abrir" })).toBeNull();
+      expect(screen.queryByRole("button", { name: "Descargar" })).toBeNull();
+      expect(read).toHaveBeenCalledTimes(3);
+    } finally {
+      vi.useRealTimers();
+      clock.mockRestore();
+    }
+  });
+
+  it.each([403, 404])("retira el original cuando la descarga responde %i y no guarda la vista previa", async (status) => {
+    const denied = () => HttpResponse.json({ code: status === 403 ? "Authorization.Forbidden" : "Forms.Document.NotFound" }, { status });
+    const content = vi.fn().mockImplementationOnce(() => new HttpResponse("vista previa")).mockImplementation(denied);
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    try {
+      openDocument(() => content.mock.calls.length > 1 ? denied() : HttpResponse.json(detail), content);
+      fireEvent.click(await screen.findByRole("button", { name: "Descargar" }));
+      expect(click).not.toHaveBeenCalled();
+      await screen.findByRole("button", { name: "Reintentar" });
+      expect(click).not.toHaveBeenCalled();
+      expect(content).toHaveBeenCalledTimes(2);
+      expect(screen.queryByRole("button", { name: "Descargar" })).toBeNull();
+      await waitFor(() => expect(screen.queryByRole("button", { name: "Descartar" })).toBeNull());
+    } finally {
+      click.mockRestore();
+    }
+  });
+
+  it("descarga una vez el original autorizado aunque solo pueda leerlo y haya doble clic", async () => {
+    const content = vi.fn().mockImplementationOnce(() => new HttpResponse("vista previa"))
+      .mockImplementation(() => new HttpResponse("actual", { headers: { "Content-Disposition": "attachment; filename=actual.docx" } }));
+    const saved: string[] = [];
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) {
+      saved.push(this.download);
+    });
+    try {
+      openDocument(() => HttpResponse.json({ ...detail, document: { ...row, canReview: false } }), content);
+      const download = await screen.findByRole("button", { name: "Descargar" });
+      expect(screen.queryByRole("button", { name: "Descartar" })).toBeNull();
+      fireEvent.click(download);
+      fireEvent.click(download);
+      await waitFor(() => expect(saved).toEqual(["actual.docx"]));
+      expect(content).toHaveBeenCalledTimes(2);
+    } finally {
+      click.mockRestore();
+    }
+  });
+
+  it("no entrega una descarga iniciada antes del fin de la conservación que llega vencida", async () => {
+    const deleteAtUtc = "2027-02-01T00:00:00Z";
+    const deletion = parseUtcInstant(deleteAtUtc).getTime();
+    const clock = vi.spyOn(serverClock, "now").mockReturnValue(deletion - 60_000);
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    const content = vi.fn().mockImplementationOnce(() => new HttpResponse("vista previa")).mockImplementation(() => {
+      clock.mockReturnValue(deletion);
+      return new HttpResponse("respuesta demorada");
+    });
+    try {
+      openDocument(() => HttpResponse.json({ ...detail, document: { ...row, state: "Unclassified", deleteAtUtc } }), content);
+      fireEvent.click(await screen.findByRole("button", { name: "Descargar" }));
+      await screen.findByRole("button", { name: "Reintentar" });
+      expect(content).toHaveBeenCalledTimes(2);
+      expect(click).not.toHaveBeenCalled();
+    } finally {
+      clock.mockRestore();
+      click.mockRestore();
+    }
+  });
+
   it("mantiene la búsqueda privada fuera de la dirección cuando el operador abre una fila", async () => {
     const search: unknown[] = [];
     server.use(
