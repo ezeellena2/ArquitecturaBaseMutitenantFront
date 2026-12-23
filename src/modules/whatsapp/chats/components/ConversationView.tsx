@@ -1,6 +1,6 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { Bot } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
 import { useCurrentUser } from "@/auth/useCurrentUser";
@@ -9,7 +9,7 @@ import { apiErrorMessage, isNotFoundError, toastActionError } from "@/shared/api
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useResourceAction } from "@/shared/hooks/useResourceAction";
 import { useFormat } from "@/shared/format/useFormat";
-import { cn } from "@/shared/lib/utils";
+import { useConversationManagement } from "./useConversationManagement";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { AppBarTools } from "@/shared/ui/app/AppBarTools";
 import { Button } from "@/shared/ui/button";
@@ -23,10 +23,8 @@ import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
 import { Page } from "@/shared/ui/Page";
 import { toastError } from "@/shared/ui/sonner";
 import type { WhatsAppChatMessageResponse } from "../../api/types";
-import { platformUntakenQueryKey, untakenQueryKey } from "../../api/untaken";
 import {
   addNote,
-  chatsScopeQueryRoot,
   conversationQueryKey,
   fetchConversation,
   fetchSendableForms,
@@ -37,8 +35,6 @@ import {
   sendableFormsPageSize,
   sendableFormsQueryKey,
   setConversationAssistantMode,
-  takeConversation,
-  transferConversation,
   type ChatsScope,
 } from "../api/chats";
 import { chronological, composerState, isUntaken, lastInbound, phoneLabel, pruneComposerFlags, rowDescriptors, type ComposerFlags } from "../lib/conversation";
@@ -84,7 +80,6 @@ export function ConversationView({ scope, id, links, back, phone }: {
   const { t } = useTranslation("whatsapp");
   const format = useFormat();
   const me = useCurrentUser();
-  const client = useQueryClient();
   const navigate = useNavigate();
   const { hideBottomNav } = useAppChrome();
   const scopeId = `${scope.kind === "platform" ? "platform" : scope.inbox}:${id}`;
@@ -124,10 +119,7 @@ export function ConversationView({ scope, id, links, back, phone }: {
       return { scopeId, flags: updater(pruned) };
     });
 
-  const refresh = () => Promise.all([
-    client.invalidateQueries({ queryKey: chatsScopeQueryRoot(scope) }),
-    client.invalidateQueries({ queryKey: scope.kind === "platform" ? platformUntakenQueryKey : untakenQueryKey }),
-  ]);
+  const { refresh, take, transfer } = useConversationManagement(scope, (error) => rejected(error, "take"));
 
   /** Los 409 del chat se dicen en el chat: el estado de abajo cambia y, si otra persona lo tomó, un aviso rojo. */
   function rejected(error: unknown, action: "send" | "take", inline = false) {
@@ -155,7 +147,6 @@ export function ConversationView({ scope, id, links, back, phone }: {
     } else if (!inline) toastActionError(error, t);
   }
 
-  const take = useMutation({ mutationFn: () => takeConversation(scope, id), onSuccess: refresh, onError: (error) => rejected(error, "take") });
   const attention = useMutation({
     mutationFn: (operation: AttentionOperation) => {
       if (scope.kind !== "organization") throw new Error("Only organization chats have an attention mode.");
@@ -176,11 +167,6 @@ export function ConversationView({ scope, id, links, back, phone }: {
   const noteAction = useResourceAction<ComposerOperation>({ onError: (error) => toastActionError(error, t) });
   const note = useIdempotentMutation(noteAction.guarded(({ text }, key: string) => addNote(scope, id, { text }, key), (_response, operation) => { operation.done(); void refresh(); }),
     { meta: noteAction.meta, sameOperation: sameText });
-  const transfer = useMutation({
-    mutationFn: ({ target, version }: { target: TransferTarget; version: number }) => transferConversation(scope, id, { ...target, version }),
-    onSuccess: refresh,
-    onError: (error) => { toastActionError(error, t); void refresh(); },
-  });
 
   // «Marcar como revisado» (0066): si ya no está «Sin confirmar» (409), el aviso dice por qué y el chat se relee.
   const review = useMutation({
@@ -233,7 +219,7 @@ export function ConversationView({ scope, id, links, back, phone }: {
   const attentionMenu: HeaderMenuItem[] = [];
   if (attentionMode && !readOnly) {
     if (attentionMode === "Assistant") {
-      attentionMenu.push({ label: t("chats.attention.takeManually"), icon: UserIcon, onSelect: () => take.mutate() });
+      attentionMenu.push({ label: t("chats.attention.takeManually"), icon: UserIcon, onSelect: () => take.mutate(id) });
     } else if (me.data?.effectivePermissions.organization.includes("whatsapp.manage")) {
       attentionMenu.push({
         label: t("chats.attention.setAssistant"), icon: UserIcon,
@@ -263,7 +249,7 @@ export function ConversationView({ scope, id, links, back, phone }: {
   const onSend = (text: string, done: () => void) => send.mutate({ text, done });
   const onNote = (text: string, done: () => void) => note.mutate({ text, done });
   // La versión es la de cuando se abrió «Pasar» (R01): si una relectura la cambió, el back responde 409.
-  const onTransfer = (target: TransferTarget, version: number) => transfer.mutate({ target, version });
+  const onTransfer = (target: TransferTarget, version: number) => transfer.mutate({ id, target, version });
 
   const formsData = sendableFormsQuery.data;
   const hideSendForm = !formsEnabled || (formsData !== undefined && !formsData.available && !formsData.reason);
@@ -306,7 +292,7 @@ export function ConversationView({ scope, id, links, back, phone }: {
       <span className="inline-flex min-w-0 flex-1 items-center gap-1.5 text-xs text-[var(--t2)]">
         <Bot aria-hidden="true" className="size-4 shrink-0" />{t("chats.attention.assistantAttending")}
       </span>
-      <Button type="button" size="sm" pending={take.isPending} onClick={() => take.mutate()}>{t("chats.attention.takeOver")}</Button>
+      <Button type="button" size="sm" pending={take.isPending} onClick={() => take.mutate(id)}>{t("chats.attention.takeOver")}</Button>
     </div>
     : <ChatComposer key={scopeId} state={state} phone={phone} sendPending={send.isPending} notePending={note.isPending}
     sendFormAction={sendFormAction} attachmentDisabledReason={blockedSendReason}
@@ -339,7 +325,7 @@ export function ConversationView({ scope, id, links, back, phone }: {
       moreActions={{ label: t("chats.header.actionsOf", { name }), pending: attentionPending, items: [
         // M-Plat-WA-Conversacion: «Ver la cuenta» va primero; en la organización, «Ver ficha del contacto» y «Enviar formulario».
         { label: t("chats.header.viewAccount"), hidden: !accountPath, onSelect: () => { if (accountPath) void navigate(accountPath); } },
-        { label: t("chats.header.take"), hidden: !untaken || readOnly || attentionMode === "Assistant", onSelect: () => take.mutate() },
+        { label: t("chats.header.take"), hidden: !untaken || readOnly || attentionMode === "Assistant", onSelect: () => take.mutate(id) },
         { label: t("chats.header.transfer"), hidden: readOnly, onSelect: (trigger) => setTransferOpen({ trigger }) },
         ...attentionMenu.flatMap((item) => "onSelect" in item ? [{ label: item.label, onSelect: item.onSelect }] : []),
         { label: t("chats.header.viewContact"), hidden: !contactPath, onSelect: () => { if (contactPath) void navigate(contactPath); } },
@@ -356,19 +342,19 @@ export function ConversationView({ scope, id, links, back, phone }: {
 
   const subtitle = [...(row.contactName ? [phoneLabel(format, row.displayNumber)] : []), ...descriptors].join(" · ");
   return <section aria-label={name} className="flex min-w-0 flex-1 flex-col">
-    <header className="flex min-h-15 shrink-0 items-center gap-3 border-b border-[var(--borde)] py-2 pr-3 pl-4">
+    <header className="flex min-h-15 shrink-0 flex-wrap items-center gap-3 border-b border-[var(--borde)] py-2 pr-3 pl-4">
       <ChatAvatar name={row.contactName} />
-      <div className="flex min-w-0 flex-1 flex-col leading-[1.3]">
+      <div className="flex min-w-0 flex-[1_1_10rem] flex-col leading-[1.3]">
         <h2 className="wrap-break-word text-[0.875rem] font-semibold text-[var(--t1)]">{name}</h2>
         {subtitle ? <span className="wrap-break-word text-[0.78125rem] text-[var(--t3)]">{subtitle}</span> : null}
       </div>
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
         {attentionMark ? <div className="text-xs text-[var(--t2)]">{attentionMark}</div> : null}
         {attentionLabel && row.pinned ? <span className="text-xs text-[var(--t2)]">{t("chats.attention.pinned")}</span> : null}
         {needsPerson ? <NeedsPersonLabel /> : null}
         {accountPath ? <Button asChild variant="outline" size="sm"><Link to={accountPath}>{t("chats.header.viewAccount")}</Link></Button> : null}
         {readOnly ? null : untaken && !assistantAttending
-          ? <Button type="button" size="sm" pending={take.isPending} pendingLabel={t("chats.header.taking")} onClick={() => take.mutate()}>{t("chats.header.take")}</Button>
+          ? <Button type="button" size="sm" pending={take.isPending} pendingLabel={t("chats.header.taking")} onClick={() => take.mutate(id)}>{t("chats.header.take")}</Button>
           : <TransferDropdown scope={scope} row={row} pending={transfer.isPending} onTransfer={onTransfer} />}
         <HeaderMenu name={row.contactName ? t("chats.header.actionsOf", { name }) : t("chats.header.chatActions")} pending={attentionPending}
           items={[...attentionMenu, ...(contactPath ? [{ label: t("chats.header.viewContact"), icon: EyeIcon, to: contactPath }] : [])]} />
@@ -428,9 +414,4 @@ function ConversationNotice({ notice, name, number, messages, onClose }: {
     reason={t("chats.notices.payment.reason")}
     detail={<Trans t={t} i18nKey={template ? "chats.notices.payment.detailTemplate" : "chats.notices.payment.detail"} components={{ number: <PhoneText value={number} /> }} />}
     steps={[t("chats.notices.payment.step"), ...(template ? [t("chats.notices.payment.stepReply", { name })] : [])]} />;
-}
-
-/** Que el chat abierto ocupe el alto de la pantalla en la compu: la bandeja y el hilo se desplazan cada uno. */
-export function ChatColumns({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("flex min-h-0 flex-1 bg-[var(--superficie)]", className)}>{children}</div>;
 }

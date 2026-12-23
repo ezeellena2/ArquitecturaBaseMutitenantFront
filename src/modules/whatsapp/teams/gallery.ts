@@ -28,6 +28,9 @@ function teamsApp(scope: Exclude<GalleryScope, "consumer">, options: { actions?:
   return galleryApp(scope, routes[scope], [
     api("GET", `${base[scope]}/member-options`, page(scope === "business" ? organizationMembers : operators)),
     api("GET", base[scope], page(teams)),
+    ...teams.map((item) => api("GET", `${base[scope]}/${item.id}`, { ...item,
+      members: (scope === "business" ? organizationMembers : operators).filter((member) => item.memberPreview.includes(member.name)),
+    })),
   ], options);
 }
 
@@ -51,8 +54,8 @@ export const teamsGalleryCases: readonly GalleryCase[] = [
     galleryCase("equipos", board, "Crear equipo", teamsApp("business", { actions: createOrganization(board.startsWith("M-")), readySelector: "[role='dialog']", readyText: "Carolina Vega, Paula Méndez" })),
     galleryCase("equipos", board, "Elegir el aviso", teamsApp("business", { actions: [...createOrganization(board.startsWith("M-")), openNotice], readySelector: "[role='listbox']", readyText: "No avisar" })),
   ]),
-  galleryCase("equipos", "Plat-WA-Equipos", "Lista", teamsApp("platform", { readyText: "Martín Sosa, Laura Díaz" })),
-  galleryCase("equipos", "M-Plat-WA-Equipos", "Lista", teamsApp("platform", { readyText: "Martín Sosa, Laura Díaz" })),
+  galleryCase("equipos", "Plat-WA-Equipos", "Lista", teamsApp("platform", { readyText: "Altas" })),
+  galleryCase("equipos", "M-Plat-WA-Equipos", "Lista", teamsApp("platform", { readyText: "Altas" })),
   ...(["Plat-WA-Equipos", "M-Plat-WA-Equipos"] as const).map((board) =>
     galleryCase("equipos", board, "Crear equipo", teamsApp("platform", { actions: createPlatform(board.startsWith("M-")), readySelector: "[role='dialog']", readyText: "Aviso por correo si nadie lo toma" }))),
 ];

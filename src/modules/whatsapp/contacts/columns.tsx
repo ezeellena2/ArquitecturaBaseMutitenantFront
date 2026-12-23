@@ -10,7 +10,9 @@ import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { PhoneText } from "@/shared/ui/format/PhoneText";
 import { StatusBadge } from "@/shared/ui/format/StatusBadge";
 import type { WhatsAppContactBroadcastResponse, WhatsAppContactConversationResponse, WhatsAppContactResponse } from "../api/types";
-import { ContactAvatar, ContactTitle } from "./components/ContactParts";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
+import { maskPhone } from "@/shared/format/personalData";
+import { ConsentOrigin } from "./components/ContactParts";
 // Cómo le llegó cada difusión: el estado del destinatario se registra una sola vez, en Difusiones.
 import { recipientStatusTones } from "../broadcasts/columns";
 
@@ -24,30 +26,25 @@ export const contactPath = (id: string) => `${contactsPath}/${encodeURIComponent
 export const chatPath = (conversationId: string) => `/org/whatsapp/chats/${encodeURIComponent(conversationId)}`;
 export const broadcastPath = (id: string) => `/org/whatsapp/difusiones/${encodeURIComponent(id)}`;
 
-export function createContactColumns(t: TFunction): Column<WhatsAppContactResponse>[] {
+/** H08 mantiene el número enmascarado. Los datos de actividad quedan en la consulta. */
+export function createContactColumns(t: TFunction, identity: (contact: WhatsAppContactResponse) => ReactNode): Column<WhatsAppContactResponse>[] {
   return [
-    // Tablero WA-Contactos (base de la 12): un dato por celda; el número en su columna.
-    {
-      id: "name", sortable: true, header: t("whatsapp:contacts.columns.contact"), type: "custom", mobile: "primary", className: "w-[24%]",
-      cell: (contact) => <Link className="font-medium text-[var(--t1)] hover:underline" to={contactPath(contact.id)}><ContactTitle contact={contact} /></Link>,
-    },
-    { id: "number", sortable: true, sortAs: "code", header: t("whatsapp:contacts.columns.number"), type: "custom", className: "w-[18%]", cell: (contact) => <PhoneText value={contact.displayNumber} /> },
-    { id: "tags", header: t("whatsapp:contacts.columns.tags"), type: "text", value: (contact) => contact.tags.join(", ") || null },
-    { id: "consent", sortable: true, header: t("whatsapp:contacts.columns.consent"), type: "status", tones: consentTones, mobile: "status", value: (contact) => contact.consent },
-    { id: "lastConversationAtUtc", sortable: true, header: t("whatsapp:contacts.columns.lastConversation"), type: "dateTime", className: "w-42.5", value: (contact) => contact.lastConversationAtUtc },
+    { id: "name", sortable: true, header: t("whatsapp:contacts.columns.contact"), type: "custom", mobile: "primary", cell: identity },
+    { id: "consent", sortable: true, header: t("whatsapp:contacts.columns.consent"), type: "status", tones: consentTones, mobile: "status", className: "w-[26%]", value: (contact) => contact.consent },
+    { id: "number", sortable: true, sortAs: "code", header: t("whatsapp:contacts.columns.number"), type: "custom", className: "w-36", cell: (contact) => maskPhone(contact.displayNumber) },
   ];
 }
 
-/// M-Filas-Base2 (M-WA-Contactos, 263): una tarjeta con el círculo y, cada dato con su nombre, el número, las promociones, las
-/// etiquetas y la última conversación. Sin nombre, el número va de título.
-export function contactPhoneRow(contact: WhatsAppContactResponse, t: TFunction, trailing?: ReactNode): ReactNode {
-  return <ListCard key={contact.id} to={contactPath(contact.id)} leading={<ContactAvatar name={contact.name} />}
-    title={<ContactTitle contact={contact} />} fields={[
-      { label: t("whatsapp:contacts.columns.number"), value: <PhoneText value={contact.displayNumber} /> },
-      { label: t("whatsapp:contacts.columns.consent"), value: <StatusBadge tones={consentTones} value={contact.consent} /> },
-      { label: t("whatsapp:contacts.columns.tags"), value: contact.tags.join(", ") || <EmptyValue /> },
-      { label: t("whatsapp:contacts.columns.lastConversation"), value: <DateText value={contact.lastConversationAtUtc} kind="dateTime" /> },
-    ]} trailing={trailing} />;
+export function contactDetail(contact: WhatsAppContactResponse, t: TFunction) {
+  return <DetailGrid layout="summary" items={[
+    { key: "name", label: t("whatsapp:contacts.columns.contact"), value: contact.name || <EmptyValue /> },
+    { key: "number", label: t("whatsapp:contacts.columns.number"), value: <PhoneText value={contact.displayNumber} /> },
+    { key: "consent", label: t("whatsapp:contacts.columns.consent"), value: <>
+      <StatusBadge tones={consentTones} value={contact.consent} /><ConsentOrigin contact={contact} />
+    </> },
+    { key: "tags", label: t("whatsapp:contacts.columns.tags"), value: contact.tags.join(", ") || <EmptyValue /> },
+    { key: "last", label: t("whatsapp:contacts.columns.lastConversation"), value: <DateText value={contact.lastConversationAtUtc} kind="dateTime" /> },
+  ]} />;
 }
 
 export function createContactConversationColumns(t: TFunction): Column<WhatsAppContactConversationResponse>[] {

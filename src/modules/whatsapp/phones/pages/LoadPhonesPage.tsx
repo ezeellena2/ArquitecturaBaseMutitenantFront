@@ -1,3 +1,4 @@
+import { Building2, ListChecks, Phone } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
@@ -16,6 +17,7 @@ import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { phoneCountryOptions } from "@/shared/phone/countries";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { ChoiceSheet, CheckRow, RadioRow } from "@/shared/ui/app/ChoiceSheet";
 import { SettingsItem } from "@/shared/ui/app/SettingsGroup";
@@ -28,7 +30,6 @@ import { Page } from "@/shared/ui/Page";
 import { RemoteOptionFooter, RemoteOptionSearch } from "@/shared/ui/RemoteOptionControls";
 import { Picker } from "@/shared/ui/Picker";
 import { Section, SectionFields } from "@/shared/ui/Section";
-import { Surface } from "@/shared/ui/Surface";
 import { Textarea } from "@/shared/ui/textarea";
 import type { WhatsAppPhoneImportPreviewRequest, WhatsAppPhoneImportPreviewResponse, WhatsAppPhoneImportRequest } from "../../api/types";
 import { importPhones, previewPhoneImport } from "../api/phoneImports";
@@ -84,6 +85,7 @@ function previewSummary(preview: WhatsAppPhoneImportPreviewResponse, t: TFunctio
 export function LoadPhonesPage() {
   const { t } = useTranslation(["whatsapp", "common"]);
   const { phone } = useAppChrome();
+  const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const navigate = useNavigate();
   const client = useQueryClient();
   const format = useFormat();
@@ -170,12 +172,28 @@ export function LoadPhonesPage() {
   const message = reviewed ? phoneImportErrorMessage(failure, t, format) : actionErrorMessage(failure, t);
 
   return <Page title={t(phone ? "whatsapp:phones.phoneTitle" : "whatsapp:phones.title")} backTo={{ to: usersPath, label: t("whatsapp:phones.back") }}
-    summary={reviewed ? previewSummary(reviewed, t, false) : t("whatsapp:phones.step")}
-    phoneSubtitle={reviewed ? previewSummary(reviewed, t, true) : t("whatsapp:phones.step")}
+    cover={{ leading: <Phone className="size-5" />, phoneAction: reviewed ? <Button type="button" variant="outline" className="min-h-11 shrink-0 bg-[var(--superficie)] px-2 text-xs text-[var(--marca-tx)]" disabled={confirm.isPending} onClick={back}>{t("whatsapp:phones.edit")}</Button> : undefined }}
+    phoneBody="gray" summary={reviewed ? previewSummary(reviewed, t, phone) : t("whatsapp:phones.step")}
     actions={phone ? primary : <><Button type="button" variant="outline" onClick={back}>{t("common:actions.cancel")}</Button>{primary}</>}>
-    <form id="load-phones" noValidate onSubmit={(event) => { void review(event); }} className="flex flex-col gap-3.5">
+    <form id="load-phones" noValidate onSubmit={(event) => { void review(event); }} className="flex flex-col gap-3.5 max-md:m-3">
       <FormError message={message} />
-      <Section title={t("whatsapp:phones.invitees")}>
+      {reviewed
+        ? <Section title={t("whatsapp:phones.preview")} headingIcon={<ListChecks className="size-4" />}>
+          <DataTable preferList={narrow} columns={createPhoneImportColumns(t, typed)} rows={reviewed.rows} rowKey={(row) => String(row.row)}
+            mobileRow={(row) => phoneImportPhoneRow(row, typed, t)} />
+        </Section>
+        : <Section title={t("whatsapp:phones.phones")} headingIcon={<Phone className="size-4" />}>
+          <SectionFields>
+            <FormField label={t("whatsapp:phones.form.phones", { max: maxPhones })} required error={form.formState.errors.text?.message}
+              aside={<button type="button" onClick={() => file.current?.click()} className="min-h-11 text-[0.78125rem] font-semibold text-[var(--marca-tx)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--foco)] max-md:text-[0.84375rem]">
+                {t("whatsapp:phones.form.upload")}
+              </button>}>
+              <Textarea className="min-h-47.5" {...form.register("text", { onChange: () => setFailure(undefined) })} />
+            </FormField>
+            <input ref={file} type="file" accept=".txt,.csv,text/plain,text/csv" className="hidden" aria-hidden="true" tabIndex={-1} onChange={(event) => { void upload(event); }} />
+          </SectionFields>
+        </Section>}
+      <Section title={t("whatsapp:phones.invitees")} headingIcon={<Building2 className="size-4" />}>
         <SectionFields className="grid gap-3.5 md:grid-cols-2 md:gap-x-5">
           {phone ? <ul className="m-0 list-none p-0">
             <SettingsItem title={t("whatsapp:phones.form.company")} label={t("whatsapp:phones.form.company")} detail={companyName ?? t("whatsapp:phones.form.noCompany")} onClick={() => setSheet("company")} />
@@ -207,22 +225,6 @@ export function LoadPhonesPage() {
           </div> : null}
         </SectionFields>
       </Section>
-      {reviewed
-        ? <Surface className="overflow-hidden" phoneFlush>
-          <DataTable columns={createPhoneImportColumns(t, typed)} rows={reviewed.rows} rowKey={(row) => String(row.row)}
-            mobileRow={(row) => phoneImportPhoneRow(row, typed)} />
-        </Surface>
-        : <Section title={t("whatsapp:phones.phones")}>
-          <SectionFields>
-            <FormField label={t("whatsapp:phones.form.phones", { max: maxPhones })} required error={form.formState.errors.text?.message}
-              aside={<button type="button" onClick={() => file.current?.click()} className="text-[0.78125rem] font-semibold text-[var(--marca-tx)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--foco)] max-md:text-[0.84375rem]">
-                {t("whatsapp:phones.form.upload")}
-              </button>}>
-              <Textarea className="min-h-47.5" {...form.register("text", { onChange: () => setFailure(undefined) })} />
-            </FormField>
-            <input ref={file} type="file" accept=".txt,.csv,text/plain,text/csv" className="hidden" aria-hidden="true" tabIndex={-1} onChange={(event) => { void upload(event); }} />
-          </SectionFields>
-        </Section>}
     </form>
     {/* Tablero M-WA-Telefonos: la empresa se elige y la hoja se cierra; los roles se marcan y «Listo» la cierra. */}
     <ChoiceSheet open={sheet === "company"} onOpenChange={(open) => { if (!open) setSheet(null); }} title={t("whatsapp:phones.form.company")}>

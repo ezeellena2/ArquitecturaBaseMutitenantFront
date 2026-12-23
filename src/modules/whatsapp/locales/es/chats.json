@@ -1,4 +1,6 @@
 {
+  "optionsFor": "Opciones de {{name}}",
+  "assignedToYou": "Vos",
   "title": "Chats",
   "back": "Volver a Chats",
   "conversations_one": "{{n}} conversación",

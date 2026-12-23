@@ -20,6 +20,7 @@ import { Picker } from "@/shared/ui/Picker";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
 import { Textarea } from "@/shared/ui/textarea";
 import { weekDays, type BotData, type BotSave } from "../lib/botModel";
+import { BotMessageFooter } from "./BotMessageFooter";
 import { useBotDialogSave } from "./useBotDialogSave";
 
 const textLimit = validationConstraints.UpdateWhatsAppBotHttpRequest.outOfHours.maxLength;
@@ -81,9 +82,6 @@ export function OutOfHoursDialog<TBot extends BotData>({ bot, onSave, onClose, r
       <DialogHeader><DialogTitle>{t("whatsapp:bot.outOfHours.title")}</DialogTitle></DialogHeader>
       <form noValidate onSubmit={(event) => { void send(event); }} className="flex min-h-0 flex-col">
         <DialogBody>
-          <FormField label={t("whatsapp:bot.text")} required error={errors.text?.message}>
-            <Textarea rows={3} maxLength={textLimit} {...form.register("text", { onChange: clear })} />
-          </FormField>
           <FormField label={t("whatsapp:bot.outOfHours.timeZone")} required error={errors.timeZoneId?.message}>
             <TimeZoneSelect value={zone.field.value} onChange={(value) => { zone.field.onChange(value); clear(); }} placeholder={t("whatsapp:bot.outOfHours.timeZone")} />
           </FormField>
@@ -118,12 +116,12 @@ export function OutOfHoursDialog<TBot extends BotData>({ bot, onSave, onClose, r
               </Table>
             </div>
           </div>
+          <FormField label={t("whatsapp:bot.text")} required error={errors.text?.message}>
+            <Textarea rows={3} maxLength={textLimit} {...form.register("text", { onChange: clear })} />
+          </FormField>
           <FormError message={actionErrorMessage(failure, t)} />
         </DialogBody>
-        <DialogFooter>
-          <Button type="button" variant="outline" onClick={close}>{t("common:actions.cancel")}</Button>
-          <Button type="submit" disabled={!form.formState.isDirty} pending={pending}>{t(phone ? "common:actions.save" : "whatsapp:bot.saveChanges")}</Button>
-        </DialogFooter>
+        <BotMessageFooter onCancel={close} isDirty={form.formState.isDirty} pending={pending} />
       </form>
       {editing !== null ? <DayDialog key={editing.index} name={dayName(editing.index)} value={days[editing.index]}
         inSentence={t(`whatsapp:bot.schedule.dayInText.${weekDays[editing.index]}`)}

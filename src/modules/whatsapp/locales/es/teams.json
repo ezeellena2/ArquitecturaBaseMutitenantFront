@@ -1,5 +1,9 @@
 {
   "title": "Equipos",
+  "detail": "Detalle del equipo",
+  "search": "Buscar equipo",
+  "noMatches": "No encontramos equipos con ese nombre.",
+  "deleteEffect": "El equipo se quita del bot. Las conversaciones se conservan y quedan sin equipo.",
   "summary_one": "{{count}} equipo",
   "summary_other": "{{count}} equipos",
   "create": "Crear equipo",

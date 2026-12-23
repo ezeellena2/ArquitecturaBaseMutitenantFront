@@ -19,10 +19,10 @@ import { MoreVerticalIcon, UnlinkIcon, WhatsAppIcon } from "@/shared/ui/icons";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
 import { LoadMore } from "@/shared/ui/LoadMore";
 import { Page } from "@/shared/ui/Page";
-import { Surface } from "@/shared/ui/Surface";
+import { RowActions } from "@/shared/ui/RowActions";
 import type { PersonalWhatsAppConversationResponse } from "../../api/types";
 import { OrganizationAvatar } from "../../chats/components/ChatAvatar";
-import { ChatColumns } from "../../chats/components/ConversationView";
+import { ChatColumns, ChatLayout } from "../../chats/components/ChatColumns";
 import { ConversationItem } from "../../chats/components/ConversationItem";
 import { MessageThread } from "../../chats/components/MessageThread";
 import { chatTime, chronological, phoneLabel, whatsappLink } from "../../chats/lib/conversation";
@@ -36,6 +36,10 @@ const basePath = "/mensajes";
 /// organizaciones, vinculadas a su cuenta y de solo lectura. En la compu, la lista y la conversación lado a lado; en el
 /// teléfono, la conversación es otra pantalla. «Seguir en WhatsApp» abre el chat y «Desvincular» (CC06) la saca de acá.
 export function MessagesPage() {
+  return <ChatLayout>{(single) => <PersonalInbox single={single} />}</ChatLayout>;
+}
+
+function PersonalInbox({ single }: { single: boolean }) {
   const { t } = useTranslation("whatsapp");
   const format = useFormat();
   const { phone } = useAppChrome();
@@ -43,13 +47,14 @@ export function MessagesPage() {
   const location = useLocation();
   const pagination = usePagination();
   const search = useDebouncedValue(pagination.search ?? "");
+  const listVisible = !(single && conversationId);
   const list = usePagedAccumulation({
     resetKey: search,
     queryKey: (page, pageSize) => personalConversationsQueryKey({ page, pageSize, search: search || undefined }),
     queryFn: (page, pageSize, signal) => fetchPersonalConversations({ page, pageSize, search: search || undefined }, signal),
     selectItems: (data) => data.items,
     hasNext: (data) => data.hasNext === true,
-    enabled: !(phone && conversationId),
+    enabled: listVisible,
     placeholderData: keepPreviousData,
     meta: { silent: true, blocksView: true },
   });
@@ -58,22 +63,23 @@ export function MessagesPage() {
   const back = { to: `${basePath}${location.search}`, label: t("personal.back") };
   if (phone && conversationId) return <PersonalConversation key={conversationId} id={conversationId} back={back} phone />;
   const data = list.firstPage;
-  if (!data && list.isError) return <LoadErrorPage screen={title} onRetry={() => { void list.refetchFirst(); }} />;
+  if (listVisible && !data && list.isError) return <LoadErrorPage screen={title} onRetry={() => { void list.refetchFirst(); }} />;
 
   const rows = list.items;
-  const selectedId = conversationId ?? (phone ? undefined : rows[0]?.id);
+  const selectedId = conversationId ?? (single ? undefined : rows[0]?.id);
   const none = data !== undefined && data.totalCount === 0 && !search;
   const loadMore = list.hasMore ? <LoadMore hasMore isLoading={list.isLoadingMore} onLoadMore={list.loadMore} /> : null;
   const listColumn = <>
     <FilterBar label={t("personal.filters")} searchLabel={t("personal.search")} searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch}
-      filters={[]} clearLabel={t("common:actions.clear")} onClear={() => pagination.setSearch("")}
+      filters={[]} phoneTools="inline" clearLabel={t("common:actions.clear")} onClear={() => pagination.setSearch("")}
       className="rounded-none border-0 border-b shadow-none! md:px-3 md:py-3 md:[&>div:first-child]:w-full" />
     {data && rows.length === 0 ? <EmptyState framed={false} title={t("personal.noMatches")} /> : <ul aria-label={t("personal.list")} className={phone ? undefined : "min-h-0 flex-1 overflow-y-auto"}>
       {rows.map((row) => {
         const lastFormName = row.lastForm?.formName.trim();
         const formPreview = row.lastForm ? (lastFormName ? t("personal.lastForm", { name: lastFormName }) : t("personal.lastFormUnnamed")) : null;
         return <ConversationItem key={row.id} to={`${basePath}/${encodeURIComponent(row.id)}${location.search}`} selected={row.id === selectedId} phone={phone}
-          avatar={<OrganizationAvatar name={row.organizationName} size={phone ? "row" : "default"} />} title={row.organizationName}
+          avatar={<OrganizationAvatar name={row.organizationName} size="default" />} title={row.organizationName}
+          actions={<PersonalActions id={row.id} name={row.organizationName} backTo={back.to} />}
           time={row.lastMessageAtUtc && !format.isLoading ? <time dateTime={row.lastMessageAtUtc}>{chatTime(format, row.lastMessageAtUtc)}</time> : null}
           preview={row.lastMessagePreview ?? formPreview} />;
       })}
@@ -83,16 +89,40 @@ export function MessagesPage() {
   </>;
   const empty = <p className="flex flex-1 items-center justify-center p-12 text-center text-[0.875rem] font-semibold text-[var(--t2)]">{t("personal.empty")}</p>;
 
-  if (phone) return <Page title={title} phoneBody="flush">{none ? empty : listColumn}</Page>;
   const summary = data ? data.totalCount === 0 ? t("personal.noOrganizations") : t("personal.organizations", countOf(format, data.totalCount)) : undefined;
-  return <div className="flex h-full min-h-0 flex-col">
-    <Page title={title} summary={summary} bodyClassName={none ? undefined : "flex min-h-0 flex-1 flex-col"}>
-      {none ? <Surface className="flex overflow-hidden">{empty}</Surface> : <ChatColumns>
-        <aside aria-label={t("personal.list")} className="flex w-95 shrink-0 flex-col border-r border-[var(--borde)]">{listColumn}</aside>
-        {selectedId ? <PersonalConversation key={selectedId} id={selectedId} back={back} phone={false} /> : <div className="flex-1 bg-[var(--s2)]" />}
-      </ChatColumns>}
-    </Page>
-  </div>;
+  return <ChatColumns title={title} summary={summary} label={t("personal.list")} list={none ? empty : listColumn} single={single} back={back}>
+    {selectedId ? <PersonalConversation key={selectedId} id={selectedId} back={back} phone={false} /> : null}
+  </ChatColumns>;
+}
+
+function PersonalActions({ id, name, backTo }: { id: string; name: string; backTo: string }) {
+  const { t } = useTranslation("whatsapp");
+  const [confirming, setConfirming] = useState<{ trigger: HTMLButtonElement | null } | null>(null);
+  const label = t("personal.unlink");
+  return <>
+    <RowActions label={t("chats.optionsFor", { name })} title={name} showMenuTitle
+      actions={[{ label, accessibleName: label, icon: UnlinkIcon, destructive: true, onSelect: (trigger) => setConfirming({ trigger }) }]} />
+    {confirming ? <UnlinkConfirmation id={id} name={name} backTo={backTo} trigger={confirming.trigger} close={() => setConfirming(null)} /> : null}
+  </>;
+}
+
+function UnlinkConfirmation({ id, name, backTo, trigger, close }: {
+  id: string; name: string; backTo: string; trigger: HTMLButtonElement | null; close: () => void;
+}) {
+  const { t } = useTranslation("whatsapp");
+  const navigate = useNavigate();
+  const client = useQueryClient();
+  const unlink = useMutation({
+    mutationFn: () => unlinkConversation(id),
+    onSuccess: async () => { await client.invalidateQueries({ queryKey: personalMessagesQueryRoot }); void navigate(backTo); },
+    onError: (error) => toastActionError(error, t),
+  });
+
+  return <ConfirmDialog open onOpenChange={(open) => { if (!open) close(); }} destructive returnFocusTo={trigger}
+    title={t("personal.unlinkTitle", { name })} description={t("personal.unlinkDescription", { name })} confirmLabel={t("personal.unlink")}
+    pending={unlink.isPending} pendingLabel={t("personal.unlinking")}
+    // La confirmación espera la respuesta y se cierra con ella, sea cual sea («Criterio · Diálogos»).
+    onConfirm={() => unlink.mutate(undefined, { onSettled: () => close() })} />;
 }
 
 /// La conversación con una organización, de solo lectura: lo que escribió la persona a la derecha y lo de la organización
@@ -100,8 +130,6 @@ export function MessagesPage() {
 function PersonalConversation({ id, back, phone }: { id: string; back: { to: string; label: string }; phone: boolean }) {
   const { t } = useTranslation("whatsapp");
   const format = useFormat();
-  const navigate = useNavigate();
-  const client = useQueryClient();
   const [confirming, setConfirming] = useState<{ trigger: HTMLButtonElement | null } | null>(null);
   const menuTrigger = useRef<HTMLButtonElement>(null);
   const threadQuery = usePagedAccumulation({
@@ -112,12 +140,6 @@ function PersonalConversation({ id, back, phone }: { id: string; back: { to: str
     hasNext: (data) => data.messages.hasNext === true,
     meta: { silent: true },
   });
-  const unlink = useMutation({
-    mutationFn: () => unlinkConversation(id),
-    onSuccess: async () => { await client.invalidateQueries({ queryKey: personalMessagesQueryRoot }); void navigate(back.to); },
-    onError: (error) => toastActionError(error, t),
-  });
-
   const data = threadQuery.firstPage;
   if (!data) {
     if (threadQuery.isError && phone && !isNotFoundError(threadQuery.error)) return <LoadErrorPage back={back} screen={t("personal.title")} onRetry={() => { void threadQuery.refetchFirst(); }} />;
@@ -135,11 +157,7 @@ function PersonalConversation({ id, back, phone }: { id: string; back: { to: str
   const follow = <Button asChild><a href={whatsappLink(conversation.displayNumber)} target="_blank" rel="noreferrer">
     <WhatsAppIcon aria-hidden="true" className="size-4" />{t("personal.continueOnWhatsApp")}
   </a></Button>;
-  const confirm = confirming ? <ConfirmDialog open onOpenChange={(open) => { if (!open) setConfirming(null); }} destructive returnFocusTo={confirming.trigger}
-    title={t("personal.unlinkTitle", { name })} description={t("personal.unlinkDescription", { name })} confirmLabel={t("personal.unlink")}
-    pending={unlink.isPending} pendingLabel={t("personal.unlinking")}
-    // La confirmación espera la respuesta y se cierra con ella, sea cual sea («Criterio · Diálogos»).
-    onConfirm={() => unlink.mutate(undefined, { onSettled: () => setConfirming(null) })} /> : null;
+  const confirm = confirming ? <UnlinkConfirmation id={id} name={name} backTo={back.to} trigger={confirming.trigger} close={() => setConfirming(null)} /> : null;
 
   if (phone) return <Page title={name} backTo={back} phoneBody="flush" phoneSubtitle={since || undefined}
     moreActions={{ label: t("personal.actionsOf", { name }), items: [{ label: t("personal.unlink"), destructive: true, onSelect: (trigger) => setConfirming({ trigger }) }] }}>

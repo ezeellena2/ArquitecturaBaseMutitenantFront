@@ -11,7 +11,7 @@ const central: WhatsAppNumberResponse = { id: "0a6f1c1e-5b8e-4c62-9d10-000000000
 const south: WhatsAppNumberResponse = { ...central, id: "0a6f1c1e-5b8e-4c62-9d10-000000000200", displayNumber: "+5493515550200", verifiedName: "Delta Sur",
   company: { id: "6d1a0c55-2f7e-4b2a-8c3d-0000000000c3", name: "Delta Sur S.R.L." }, status: "PaymentMissing", coexistence: false, serviceMessagesThisMonth: 310 };
 /** La píldora del número, con el teléfono como lo muestra `PhoneText` en es-AR. */
-const numberPill = "Número: 011 15-5555-0100 · Toda la organización";
+const numberPill = "Cambiar número";
 
 const team = (id: string, name: string, inbox: WhatsAppTeamResponse["inbox"] = "Customers"): WhatsAppTeamResponse =>
   ({ id: `7e2b3c44-0000-4000-8000-0000000000${id}`, name, inbox, memberCount: 3, memberPreview: [], version: 1 });

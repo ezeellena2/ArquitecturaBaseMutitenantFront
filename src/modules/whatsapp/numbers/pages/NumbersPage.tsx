@@ -1,11 +1,17 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Plus } from "lucide-react";
+import { Contact, MessageCircle, Plus } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
 import { toastInfo, toastSuccess } from "@/shared/ui/sonner";
 import { apiErrorMessage, toastActionError } from "@/shared/api/errorMessage";
 import { useFormat } from "@/shared/format/useFormat";
+import { repeatedNames } from "@/shared/lib/repeatedNames";
+import { maskPhone } from "@/shared/format/personalData";
+import { useQuickDetail } from "@/shared/hooks/useQuickDetail";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
+import { useAppChrome } from "@/shared/ui/app/AppChrome";
+import { QuickDetail } from "@/shared/ui/QuickDetail";
 import { usePagination } from "@/shared/hooks/usePagination";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
@@ -18,7 +24,7 @@ import { RowActions } from "@/shared/ui/RowActions";
 import { Surface } from "@/shared/ui/Surface";
 import type { WhatsAppNumberResponse } from "../../api/types";
 import { checkNumber, connectNumber, disconnectNumber, fetchNumber, fetchNumbers, numberQueryKey, numbersQueryKey, numbersQueryRoot } from "../api/numbers";
-import { createNumberColumns, numberPhoneRow } from "../columns";
+import { numberCompany, numberDetail, numberRows } from "../columns";
 import { ConnectNumberDialog } from "../components/ConnectNumberDialog";
 import { NumberCompanyDialog } from "../components/NumberCompanyDialog";
 import { PaymentMissingDialog } from "../components/PaymentMissingDialog";
@@ -108,6 +114,9 @@ export function NumbersPage() {
     onError: (error) => toastActionError(error, t),
   });
 
+  const { phone } = useAppChrome();
+  const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
+  const detail = useQuickDetail(JSON.stringify(["whatsapp-numbers", query]), list.isFetching);
   const data = list.data;
   if (!data && list.isError) return <LoadErrorPage screen={t("whatsapp:numbers.title")} onRetry={() => { void list.refetch(); }} />;
   const signup = data?.signup ?? null;
@@ -119,13 +128,16 @@ export function NumbersPage() {
     {data.paymentMissing > 0 ? <><SublineSeparator />{t("whatsapp:numbers.summary.paymentMissing", { count: data.paymentMissing, value: format.formatInteger(data.paymentMissing) })}</> : null}
   </> : undefined;
   const phoneLabel = (number: WhatsAppNumberResponse) => format.formatPhone(number.displayNumber);
+  const rows = data?.numbers.items ?? [];
+  const masked = (number: WhatsAppNumberResponse) => maskPhone(number.displayNumber) + " · " + numberCompany(number, t);
+  const ambiguous = repeatedNames(rows, masked);
+  const label = (number: WhatsAppNumberResponse) => ambiguous(number)
+    ? phoneLabel(number) + " · " + numberCompany(number, t) : masked(number);
+  const showDetail = (number: WhatsAppNumberResponse, trigger: HTMLElement | null) => detail.open(number.id, trigger, rows.indexOf(number));
   const showStatusInfo = (number: WhatsAppNumberResponse, trigger?: HTMLElement | null) => {
     const kind = infoKindForStatus(number.status);
     if (kind) setOpen({ kind, number, trigger });
   };
-  const showLowQuality = (number: WhatsAppNumberResponse, trigger?: HTMLElement | null) =>
-    setOpen({ kind: "qualityLow", number, trigger });
-
   const startConnect = () => {
     if (!signup) return;
     connection.prepare(signup);
@@ -141,29 +153,34 @@ export function NumbersPage() {
   const linked = focused.data && linkedKind && open === null ? { kind: linkedKind, number: focused.data, trigger: undefined } : null;
   const active = open ?? linked;
 
-  const rowActions = (number: WhatsAppNumberResponse) => <RowActions label={t("whatsapp:numbers.rowActions", { number: phoneLabel(number) })} title={phoneLabel(number)}
+  const rowActions = (number: WhatsAppNumberResponse) => number.status === "Disconnected" ? null : <RowActions label={t("whatsapp:numbers.rowActions", { number: label(number) })} title={label(number)} showMenuTitle={ambiguous(number)}
     pending={check.isPending && check.variables?.id === number.id}
     actions={[
+      { label: t("common:actions.viewDetail"), accessibleName: t("common:actions.viewDetail"), icon: Contact, onSelect: (trigger) => showDetail(number, trigger) },
       { label: t("whatsapp:numbers.actions.reconnect"), accessibleName: t("whatsapp:numbers.actions.reconnect"), icon: RotateIcon,
         onSelect: () => startReconnect(number), hidden: number.status !== "ReconnectRequired" || !signup },
       { label: t("whatsapp:numbers.actions.changeCompany"), accessibleName: t("whatsapp:numbers.actions.changeCompany"), icon: SwapIcon,
-        onSelect: (trigger) => setOpen({ kind: "company", number, trigger }), hidden: number.status === "Disconnected" },
+        onSelect: (trigger) => setOpen({ kind: "company", number, trigger }) },
       { label: t("whatsapp:numbers.actions.check"), accessibleName: t("whatsapp:numbers.actions.check"), icon: RotateIcon,
         onSelect: () => check.mutate(number), hidden: number.status !== "PaymentMissing" },
       { label: t("whatsapp:numbers.actions.disconnect"), accessibleName: t("whatsapp:numbers.actions.disconnect"), icon: UnlinkIcon, destructive: true,
-        onSelect: (trigger) => setOpen({ kind: "disconnect", number, trigger }), hidden: number.status === "Disconnected" },
+        onSelect: (trigger) => setOpen({ kind: "disconnect", number, trigger }) },
     ]} />;
-  const columns = createNumberColumns(t, showStatusInfo, showLowQuality, rowActions);
+  const { columns, mobileRow } = numberRows(t, label, showDetail, showStatusInfo, rowActions);
+  const connect = signup ? <Button type="button" variant={total ? "outline" : "default"}
+    className={total ? "min-h-11 shrink-0 bg-[var(--superficie)] px-3 text-[var(--marca-tx)] max-md:px-2 max-md:text-xs" : "min-h-11"}
+    onClick={startConnect} pending={connection.connecting} pendingLabel={t("whatsapp:numbers.actions.connecting")}>
+    {!phone ? <Plus aria-hidden="true" className="size-3.5" /> : null}{t("whatsapp:numbers.actions.connect")}
+  </Button> : undefined;
+  const selected = detail.selection;
 
   return <>
-    <Page title={t("whatsapp:numbers.title")} summary={summary} phoneBody="flush"
-      fab={signup ? { label: t("whatsapp:numbers.actions.connect"), onClick: startConnect } : undefined}
-      actions={signup ? <Button type="button" onClick={startConnect} pending={connection.connecting} pendingLabel={t("whatsapp:numbers.actions.connecting")}>
-        <Plus aria-hidden="true" className="size-3.5" strokeWidth={2.25} />{t("whatsapp:numbers.actions.connect")}
-      </Button> : undefined}>
-      <Surface className="overflow-hidden" phoneFlush>
-        <DataTable columns={columns} rows={data?.numbers.items ?? []} rowKey={(number) => number.id}
-          mobileRow={(number) => numberPhoneRow(number, t, showStatusInfo, showLowQuality, rowActions(number))}
+    <Page title={t("whatsapp:numbers.title")} summary={summary} phoneBody="gray"
+      cover={total ? { leading: <MessageCircle className="size-5" />, phoneAction: connect } : undefined}
+      actions={total && !phone ? connect : undefined}>
+      <Surface className="overflow-hidden rounded-2xl max-md:mx-3 max-md:mt-3 [&_tbody_tr]:h-14 [&_td]:shadow-none! [&_th]:shadow-none! [&_th]:bg-[var(--s2)]!">
+        <DataTable preferList={narrow} columns={columns} rows={rows} rowKey={(number) => number.id} mobileRow={mobileRow}
+          emptyAction={total ? undefined : connect} emptyDescription={!total && signup ? t("whatsapp:numbers.emptyHint") : undefined} failure={list.error}
           isLoading={list.isPending} isFetching={list.isFetching} error={list.error ? apiErrorMessage(list.error, t) : undefined}
           onRetry={() => { void list.refetch(); }} emptyTitle={t("whatsapp:numbers.empty")} />
         {data && data.numbers.totalCount > data.numbers.pageSize && data.numbers.totalPages !== undefined && data.numbers.hasPrevious !== undefined && data.numbers.hasNext !== undefined
@@ -171,6 +188,14 @@ export function NumbersPage() {
             hasPrevious={data.numbers.hasPrevious} hasNext={data.numbers.hasNext} onPageChange={pagination.setPage} onPageSizeChange={pagination.setPageSize} /> : null}
       </Surface>
     </Page>
+    {selected && rows.some((row) => row.id === selected.id) ? <QuickDetail selection={selected} title={t("whatsapp:numbers.detail")}
+      queryKey={numberQueryKey(selected.id)} load={(signal) => fetchNumber(selected.id, signal)}
+      matches={(number) => number.id === selected.id} onClose={detail.close} onMissing={refresh}>
+      {(number) => numberDetail(t, number, (current) => {
+        detail.close();
+        setOpen({ kind: "qualityLow", number: current, trigger: selected.trigger });
+      })}
+    </QuickDetail> : null}
     {open?.kind === "connect" && signup ? <ConnectNumberDialog onClose={() => setOpen(null)}
       onContinue={(companyId) => { setOpen(null); connection.begin(signup, companyId); }} /> : null}
     {open?.kind === "company" ? <NumberCompanyDialog number={open.number} returnFocusTo={open.trigger} onClose={() => setOpen(null)}
@@ -188,7 +213,7 @@ export function NumbersPage() {
       onClose={closeDialog}
       returnFocusTo={active.trigger} /> : null}
     {active?.kind === "restricted" ? <RestrictedNumberDialog number={active.number} onClose={closeDialog} returnFocusTo={active.trigger} /> : null}
-    {open?.kind === "qualityLow" ? <QualityLowDialog number={open.number} onClose={() => setOpen(null)} /> : null}
+    {open?.kind === "qualityLow" ? <QualityLowDialog number={open.number} returnFocusTo={open.trigger} onClose={() => setOpen(null)} /> : null}
     <ConfirmDialog open={open?.kind === "disconnect"} onOpenChange={(value) => { if (!value) setOpen(null); }} destructive
       returnFocusTo={open?.kind === "disconnect" ? open.trigger : undefined}
       title={open?.kind === "disconnect" ? t("whatsapp:numbers.disconnect.title", { number: phoneLabel(open.number) }) : ""}

@@ -4,8 +4,10 @@
   "breadcrumb": "Load phones",
   "back": "Back to Users",
   "step": "Step 1 of 2",
-  "invitees": "Who gets invited",
-  "phones": "Phones",
+  "invitees": "Access",
+  "phones": "Invite by WhatsApp",
+  "preview": "Review",
+  "edit": "Edit list",
   "review_zero": "Review phones",
   "review_one": "Review {{count}} phone",
   "review_other": "Review {{count}} phones",
@@ -32,7 +34,8 @@
   "columns": {
     "phone": "Phone",
     "person": "Person",
-    "outcome": "What will happen"
+    "outcome": "Result",
+    "action": "Action"
   },
   "outcome": {
     "AlreadyMember": "Gets linked",

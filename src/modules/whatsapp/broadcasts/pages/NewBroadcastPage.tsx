@@ -1,3 +1,5 @@
+import { CalendarClock, MessageSquare, Send } from "lucide-react";
+import { useListReturn } from "@/shared/hooks/useListReturn";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
@@ -115,7 +117,7 @@ export function NewBroadcastPage(_props: ModuleContentProps) {
   const sourceTemplate = useQuery({ queryKey: [...broadcastsQueryRoot, "template-lookup", original?.template.id ?? ""],
     queryFn: ({ signal }) => original ? findTemplateOption(original.template, signal) : null, enabled: Boolean(original), meta: { silent: true } });
   useBreadcrumbLeaf(t("whatsapp:broadcasts.form.title"));
-  const back = { to: broadcastsPath, label: t("whatsapp:broadcasts.back") };
+  const back = { ...useListReturn(broadcastsPath), label: t("whatsapp:broadcasts.back") };
 
   if (!sourceId) return <BroadcastEditor initial={emptyForm} />;
   if (source.isPending || (original && sourceTemplate.isPending)) return <Page title={t("whatsapp:broadcasts.form.title")} backTo={back}>
@@ -133,6 +135,7 @@ function BroadcastEditor({ initial, initialTemplate }: { initial: BroadcastForm;
   const format = useFormat();
   const { phone } = useAppChrome();
   const navigate = useNavigate();
+  const back = useListReturn(broadcastsPath);
   const queryClient = useQueryClient();
   const schema = useMemo(() => broadcastFormSchema(t), [t]);
   const form = useForm<BroadcastForm, unknown, BroadcastFormValues>({ defaultValues: initial, resolver: zodResolver(schema) });
@@ -202,7 +205,7 @@ function BroadcastEditor({ initial, initialTemplate }: { initial: BroadcastForm;
       onSuccess: async (created) => {
         toastSuccess(t(request.scheduledAtUtc ? "whatsapp:broadcasts.form.scheduled" : "whatsapp:broadcasts.form.sent", { name: created.name }));
         edit.allowNextNavigation();
-        void navigate(broadcastPath(created.id), { replace: true });
+        void navigate(broadcastPath(created.id), { replace: true, state: { listOrigin: back.state?.focusOrigin } });
         await queryClient.invalidateQueries({ queryKey: broadcastsQueryRoot });
       },
       onError: rejected,
@@ -239,6 +242,8 @@ function BroadcastEditor({ initial, initialTemplate }: { initial: BroadcastForm;
         options={tags.items.map((option) => ({ value: option, label: option }))} selectedOptions={tag ? [{ value: tag, label: tag }] : []}
         placeholder={t("whatsapp:broadcasts.form.chooseTag")} />
     </FormField> : null}
+  </SectionFields>;
+  const timing = <SectionFields className="grid gap-3.5 lg:grid-cols-2 lg:gap-x-5">
     <FormField label={t("whatsapp:broadcasts.form.when")}>
       <Picker value={whenField.field.value}
         onChange={(next) => { if (next !== whenField.field.value) whenField.field.onChange(next === "schedule" ? "schedule" : "now"); }}
@@ -256,16 +261,17 @@ function BroadcastEditor({ initial, initialTemplate }: { initial: BroadcastForm;
   </div> : null;
 
   return <>
-    <Page title={t("whatsapp:broadcasts.form.title")} backTo={{ to: broadcastsPath, label: t("whatsapp:broadcasts.back") }}
-      summary={t("whatsapp:broadcasts.form.draft")} phoneSubtitle={t("whatsapp:broadcasts.form.draft")} banner={edit.banner}
+    <Page title={t("whatsapp:broadcasts.form.title")} cover={{ leading: <Send className="size-5" /> }} phoneBody="gray" backTo={{ ...back, label: t("whatsapp:broadcasts.back") }}
+      summary={t("whatsapp:broadcasts.form.draft")} banner={edit.banner}
       actions={phone
         ? <><EstimateLine estimate={estimateData} /><Button type="submit" form="new-broadcast">{submitLabel}</Button></>
         : <>
-          <Button variant="outline" asChild><Link to={broadcastsPath}>{t("common:actions.cancel")}</Link></Button>
+          <Button variant="outline" asChild><Link {...back}>{t("common:actions.cancel")}</Link></Button>
           <Button type="submit" form="new-broadcast">{submitLabel}</Button>
         </>}>
-      <form id="new-broadcast" noValidate aria-label={t("whatsapp:broadcasts.form.title")} onSubmit={(event) => { void review(event); }} className="flex flex-col gap-3.5">
-        <Section title={t("whatsapp:broadcasts.form.section")} phone="untitled">{fields}</Section>
+      <form id="new-broadcast" noValidate aria-label={t("whatsapp:broadcasts.form.title")} onSubmit={(event) => { void review(event); }} className="flex flex-col gap-3.5 max-md:m-3">
+        <Section title={t("whatsapp:broadcasts.form.section")} headingIcon={<MessageSquare className="size-4" />}>{fields}</Section>
+        <Section title={t("whatsapp:broadcasts.form.when")} headingIcon={<CalendarClock className="size-4" />}>{timing}</Section>
         {/* M-WA-Difusion-Nueva (.ap-gtit): en el teléfono, «Vista previa» en gris y la burbuja suelta, sin caja. */}
         {preview ? phone
           ? <section aria-labelledby="new-broadcast-preview" className="flex flex-col gap-2 pt-1.5">

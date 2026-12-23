@@ -91,7 +91,8 @@ const review: GalleryAction[] = [...paste, click("Revisar 6 teléfonos")];
 /** M-WA-Telefonos: en el teléfono, la empresa y los roles se eligen en una hoja, desde su fila con ›. */
 const companySheet = { role: "dialog", name: "Empresa" } as const;
 const rolesSheet = { role: "dialog", name: "Roles en la empresa" } as const;
-const phonePaste: GalleryAction[] = [click("Empresa"), click("Delta S.A.", "radio", companySheet), click("Roles en la empresa"),
+// El radio está oculto visualmente. El espacio literal activa la opción por teclado en user-event y Playwright.
+const phonePaste: GalleryAction[] = [click("Empresa"), { ...press("Delta S.A.", "radio", " "), within: companySheet }, click("Roles en la empresa"),
   click("Solo lectura", "checkbox", rolesSheet), click("Listo", "button", rolesSheet), paste[paste.length - 1]];
 const phoneReview: GalleryAction[] = [...phonePaste, click("Revisar 6 teléfonos")];
 

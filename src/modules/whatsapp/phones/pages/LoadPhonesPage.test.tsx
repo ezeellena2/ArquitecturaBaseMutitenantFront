@@ -51,8 +51,8 @@ describe("Cargar teléfonos", () => {
     expect(screen.getByText("Ya es miembro")).toBeVisible();
     expect(screen.getByText("Tomás Acosta")).toBeVisible();
     expect(screen.getByText("Se invita")).toBeVisible();
-    // Tablero WA-Telefonos (base de la 12): qué va a pasar, en una palabra con su punto, sin otra línea.
-    expect(screen.queryByText("Le llega una invitación por WhatsApp")).not.toBeInTheDocument();
+    expect(screen.getByText("Le llega una invitación por WhatsApp")).toBeVisible();
+    expect(screen.getByText("•••• 8812")).toBeVisible();
     expect(screen.getByText("Número inválido")).toBeVisible();
     expect(screen.getByText("11 4444")).toBeVisible();
     expect(container).not.toHaveTextContent(/cuenta/i);
@@ -237,8 +237,10 @@ describe("Cargar teléfonos", () => {
     const list = screen.getByText("Tomás Acosta").closest("ul")!;
     expect(within(list).getByText("Tomás Acosta")).toBeVisible();
     expect(within(list).getByText("Número inválido")).toBeVisible();
-    // Tablero M-WA-Telefonos: debajo del teléfono, solo la persona si ya es miembro; sin una línea que lo explique.
-    expect(within(list).queryByText(/Queda vinculado|Le llega una invitación|No se carga/)).not.toBeInTheDocument();
+    expect(within(list).getByText("Queda vinculado")).toBeVisible();
+    expect(within(list).getByText("Le llega una invitación por WhatsApp")).toBeVisible();
+    expect(within(list).getByText("No se carga")).toBeVisible();
+    expect(within(list).getByText("•••• 8812")).toBeVisible();
     expect(screen.queryByRole("button", { name: "Cancelar" })).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });

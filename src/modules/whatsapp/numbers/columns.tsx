@@ -1,44 +1,52 @@
+import { MessageCircle } from "lucide-react";
 import type { ReactNode } from "react";
 import type { TFunction } from "i18next";
-import { ListCard } from "@/shared/ui/app/ListRow";
-import { EmptyValue } from "@/shared/ui/format/EmptyValue";
+import { CompactIdentity, CompactPhoneRow } from "@/shared/ui/app/ListRow";
 import type { Column } from "@/shared/ui/DataTable";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
+import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { PhoneText } from "@/shared/ui/format/PhoneText";
+import { StatusBadge } from "@/shared/ui/format/StatusBadge";
 import type { WhatsAppNumberResponse } from "../api/types";
 import { NumberStatus } from "./components/NumberStatus";
 import { NumberUsage } from "./components/NumberUsage";
 import { QualityBadge } from "./components/QualityBadge";
+import { numberStatusTones } from "./status";
 
-/** «Atiende a»: la empresa o toda la organización. */
 export const numberCompany = (number: WhatsAppNumberResponse, t: TFunction): string => number.company?.name ?? t("whatsapp:numbers.wholeOrganization");
 
-/// Tablero WA-Admin (base de la 12 + v190): Número, Nombre verificado, Atiende a, Estado, Calidad, Este mes y el ⋮.
-export function createNumberColumns(t: TFunction, onInfo: (number: WhatsAppNumberResponse) => void,
-  onLowQuality: (number: WhatsAppNumberResponse) => void,
-  actions: (number: WhatsAppNumberResponse) => ReactNode): Column<WhatsAppNumberResponse>[] {
+type NumberCell = (number: WhatsAppNumberResponse) => ReactNode;
+
+export function createNumberColumns(t: TFunction, identity: NumberCell, status: NumberCell, actions: NumberCell): Column<WhatsAppNumberResponse>[] {
   return [
-    { id: "number", header: t("whatsapp:numbers.columns.number"), type: "custom", mobile: "primary", className: "w-[16%]",
-      cell: (number) => <PhoneText value={number.displayNumber} className="font-medium text-[var(--t1)]" /> },
-    { id: "verifiedName", header: t("whatsapp:numbers.columns.verifiedName"), type: "text", value: (number) => number.verifiedName },
-    { id: "company", header: t("whatsapp:numbers.columns.company"), type: "text", value: (number) => numberCompany(number, t) },
-    { id: "status", header: t("whatsapp:numbers.columns.status"), type: "custom", mobile: "status", className: "w-[20%]",
-      cell: (number) => <NumberStatus number={number} onInfo={onInfo} /> },
-    { id: "quality", header: t("whatsapp:numbers.columns.quality"), type: "custom", className: "w-[13%]",
-      cell: (number) => <QualityBadge number={number} onLowInfo={onLowQuality} /> },
-    { id: "month", header: t("whatsapp:numbers.columns.month"), type: "custom", className: "w-[18%]", cell: (number) => <NumberUsage number={number} /> },
+    { id: "number", header: t("whatsapp:numbers.columns.number"), type: "custom", mobile: "primary", cell: identity },
+    { id: "status", header: t("whatsapp:numbers.columns.status"), type: "custom", mobile: "status", className: "w-56 text-right", cell: status },
     { id: "actions", header: t("whatsapp:numbers.columns.actions"), type: "actions", cell: actions },
   ];
 }
 
-/// M-Filas-Base2 (M-WA-Admin v190): una tarjeta con el estado, la calidad, a quién atiende, el nombre verificado y lo de
-/// este mes, cada dato con su nombre en el orden del tablero.
-export function numberPhoneRow(number: WhatsAppNumberResponse, t: TFunction, onInfo: (number: WhatsAppNumberResponse) => void,
-  onLowQuality: (number: WhatsAppNumberResponse) => void, trailing: ReactNode): ReactNode {
-  return <ListCard key={number.id} title={<PhoneText value={number.displayNumber} />} fields={[
-    { label: t("whatsapp:numbers.columns.status"), value: <NumberStatus number={number} onInfo={onInfo} /> },
-    { label: t("whatsapp:numbers.columns.quality"), value: <QualityBadge number={number} onLowInfo={onLowQuality} /> },
-    { label: t("whatsapp:numbers.columns.company"), value: numberCompany(number, t) },
-    { label: t("whatsapp:numbers.columns.verifiedName"), value: number.verifiedName ?? <EmptyValue /> },
-    { label: t("whatsapp:numbers.columns.month"), value: number.status === "Disconnected" ? <EmptyValue /> : <NumberUsage number={number} /> },
-  ]} trailing={trailing} />;
+/** H13. La terminación y el destino abren una consulta. Las acciones quedan fuera del botón. */
+export function numberRows(t: TFunction, label: (number: WhatsAppNumberResponse) => string,
+  open: (number: WhatsAppNumberResponse, trigger: HTMLElement | null) => void,
+  onInfo: (number: WhatsAppNumberResponse) => void, actions: (number: WhatsAppNumberResponse) => ReactNode) {
+  const identity = (number: WhatsAppNumberResponse) => <CompactIdentity id={number.id}
+    leading={<span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-[var(--s2)] text-[var(--marca-tx)]">
+      <MessageCircle aria-hidden="true" className="size-4" /></span>}
+    title={label(number)} onOpen={(trigger) => open(number, trigger)} />;
+  const status = (number: WhatsAppNumberResponse) => <NumberStatus number={number} onInfo={onInfo} />;
+  const columns = createNumberColumns(t, identity, status, actions);
+  const mobileRow = (number: WhatsAppNumberResponse) =>
+    <CompactPhoneRow key={number.id} identity={identity(number)} summary={status(number)} trailing={actions(number)} />;
+  return { columns, mobileRow };
+}
+
+export function numberDetail(t: TFunction, number: WhatsAppNumberResponse, onLowQuality: (number: WhatsAppNumberResponse) => void) {
+  return <DetailGrid layout="summary" items={[
+    { key: "number", label: t("whatsapp:numbers.columns.number"), value: <PhoneText value={number.displayNumber} /> },
+    { key: "status", label: t("whatsapp:numbers.columns.status"), value: <StatusBadge tones={numberStatusTones} value={number.status} /> },
+    { key: "company", label: t("whatsapp:numbers.columns.company"), value: numberCompany(number, t) },
+    { key: "name", label: t("whatsapp:numbers.columns.verifiedName"), value: number.verifiedName ?? <EmptyValue /> },
+    { key: "quality", label: t("whatsapp:numbers.columns.quality"), value: <QualityBadge number={number} onLowInfo={onLowQuality} /> },
+    { key: "usage", label: t("whatsapp:numbers.columns.month"), value: <NumberUsage number={number} /> },
+  ]} />;
 }

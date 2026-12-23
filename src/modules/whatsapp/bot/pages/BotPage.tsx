@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { maskPhone } from "@/shared/format/personalData";
 import { useFilters } from "@/shared/hooks/useFilters";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
 import type { WhatsAppBotResponse } from "../../api/types";
@@ -36,5 +37,7 @@ export function BotPage() {
 
   return <BotScreen variant="organization" bot={selected ? bot.data : undefined} teams={teams.data?.items ?? []} onSave={save}
     empty={numbers.data && !selected ? t("bot.noNumbers") : undefined}
-    picker={selected ? <NumberPicker numbers={choices} selected={selected} onSelect={(id) => filters.setFilter("numero", id)} /> : undefined} />;
+    numberId={selected?.id}
+    numberLabel={selected ? t("bot.number.option", { number: maskPhone(selected.displayNumber), company: selected.company?.name ?? t("numbers.wholeOrganization") }) : undefined}
+    picker={selected && choices.length > 1 ? <NumberPicker numbers={choices} selected={selected} onSelect={(id) => filters.setFilter("numero", id)} /> : undefined} />;
 }

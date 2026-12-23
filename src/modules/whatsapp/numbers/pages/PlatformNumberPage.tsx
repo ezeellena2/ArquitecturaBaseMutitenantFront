@@ -1,14 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Plus } from "lucide-react";
+import { ChartNoAxesColumn, Layers, Mail, MessagesSquare, Plus, Radio, Receipt, ShieldCheck, Smartphone } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toastInfo, toastSuccess } from "@/shared/ui/sonner";
 import { toastActionError } from "@/shared/api/errorMessage";
 import { useFormat } from "@/shared/format/useFormat";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
-import { SettingsItem } from "@/shared/ui/app/SettingsGroup";
+import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
 import { Button } from "@/shared/ui/button";
 import { EmptyState } from "@/shared/ui/EmptyState";
+import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { StatusBadge } from "@/shared/ui/format/StatusBadge";
 import { PhoneIcon, RotateIcon } from "@/shared/ui/icons";
 import { InfoButton } from "@/shared/ui/InfoButton";
@@ -28,7 +29,7 @@ import { RestrictedNumberDialog } from "../components/RestrictedNumberDialog";
 import { useConnectNumber } from "../signup/useConnectNumber";
 import { numberStatusTones } from "../status";
 
-type Notice = { kind: "payment" | "reconnect" | "restricted"; trigger?: HTMLElement | null };
+type Notice = { kind: "replace"; id: string; version: number; trigger?: HTMLElement | null } | { kind: "payment" | "reconnect" | "restricted"; trigger?: HTMLElement | null };
 
 /// Plataforma › Administración › WhatsApp › Número (Plat-WA-Numero, Plat-WA-Alta y sus M-*): el único número de la
 /// plataforma, qué hace (los códigos y avisos, siempre; las Consultas, con su interruptor) y su alta o reconexión embebida.
@@ -82,19 +83,23 @@ export function PlatformNumberPage() {
   if (!data && read.isError) return <LoadErrorPage screen={t("whatsapp:numbers.platform.title")} onRetry={() => { void read.refetch(); }} />;
   const number = data?.number ?? null;
   const signup = data?.signup ?? null;
-  const connect = () => { if (signup) connection.begin(signup); };
+  const connect = (trigger?: HTMLElement | null) => {
+    if (!signup) return;
+    if (!number) { connection.begin(signup); return; }
+    setNotice({ kind: "replace", id: number.id, version: number.version, trigger });
+  };
+  const replacing = notice?.kind === "replace" && number?.id === notice.id && number.version === notice.version && !!signup;
   const startReconnect = (current: WhatsAppNumberResponse) => {
     if (!signup) return;
     setNotice({ kind: "reconnect" });
     connection.reconnect(signup, current.id);
   };
 
-  const attention = number?.status === "PaymentMissing" || number?.status === "ReconnectRequired" || number?.status === "Restricted";
-  const summary = !data ? undefined : number
-    ? <span className={attention ? "text-[var(--peligro)]" : undefined}>{format.formatEnum("WhatsAppNumberStatus", number.status)}</span>
-    : t("whatsapp:numbers.summary.noNumber");
-  const connectButton = signup ? <Button type="button" onClick={connect} pending={connection.connecting} pendingLabel={t("whatsapp:numbers.actions.connecting")}>
-    <Plus aria-hidden="true" className="size-3.5" strokeWidth={2.25} />{t("whatsapp:numbers.actions.connect")}
+  const connectButton = signup ? <Button type="button" variant={number ? "outline" : "default"}
+    className={number ? "min-h-11 shrink-0 bg-[var(--superficie)] px-3 text-[var(--marca-tx)] max-md:px-2 max-md:text-xs" : "min-h-11"}
+    onClick={(event) => connect(event.currentTarget)} pending={connection.connecting} pendingLabel={t("whatsapp:numbers.actions.connecting")}>
+    {!phone ? <Plus aria-hidden="true" className="size-3.5" /> : null}
+    {t(number ? "whatsapp:numbers.platform.connectOther" : "whatsapp:numbers.actions.connect")}
   </Button> : undefined;
 
   function infoButtonFor(current: WhatsAppNumberResponse) {
@@ -131,39 +136,56 @@ export function PlatformNumberPage() {
     const systemDetail = t("whatsapp:numbers.platform.systemMessages", { count: response.systemMessagesThisMonth, value: format.formatInteger(response.systemMessagesThisMonth) });
     const consultationSwitch = <Switch aria-label={t("whatsapp:numbers.platform.consultationsSwitch")} checked={response.consultationsEnabled}
       disabled={consultations.isPending} onCheckedChange={(enabled) => consultations.mutate({ enabled, number: current })} />;
-    const always = <span className="text-[0.8125rem] text-[var(--t3)] max-md:text-[0.875rem]">{t("whatsapp:numbers.platform.always")}</span>;
-    const usage = <NumberUsage number={current} month />;
-    return <>
-      <Section title={t("whatsapp:numbers.platform.number")}>
-        {phone ? <ul className="m-0 list-none p-0">
-          <SettingsItem title={label} detail={<>{format.formatEnum("WhatsAppNumberStatus", current.status)}{" · "}{t("whatsapp:numbers.platform.sinceDate", { date: format.formatDate(current.connectedAtUtc) })}</>}
-            trailing={<span className="flex items-center gap-1">{infoButton}{actions}</span>} />
-        </ul> : <List label={t("whatsapp:numbers.platform.number")}>
-          <ListItem icon={<PhoneIcon />} title={<span className="text-[0.9375rem]">{label}</span>} detail={since}>
-            <span className="flex items-center gap-3">{status}{actions}</span>
+    const channels = t(current.status === "Connected" ? "whatsapp:numbers.platform.channels" : "whatsapp:numbers.platform.emailOnly");
+    const activity = t("whatsapp:numbers.platform.activity");
+    return <div className="flex flex-col gap-3 max-md:mx-3 max-md:mt-3 md:gap-4">
+      <Section title={t("whatsapp:numbers.platform.number")} headingIcon={<Radio className="size-4" />} tools={actions}>
+        <List label={t("whatsapp:numbers.platform.number")}>
+          <ListItem icon={<PhoneIcon />} title={label} detail={since}
+            className="min-h-16 flex-wrap gap-x-2 gap-y-1 [&>span:nth-last-child(2)]:min-w-32">
+            {status}
           </ListItem>
-        </List>}
+        </List>
       </Section>
-      <Section title={t("whatsapp:numbers.platform.whatItDoes")}>
-        {phone ? <ul className="m-0 list-none p-0">
-          <SettingsItem title={system} detail={systemDetail} trailing={always} />
-          <SettingsItem title={t("whatsapp:numbers.platform.consultations")} detail={usage} trailing={consultationSwitch} />
-        </ul> : <List label={t("whatsapp:numbers.platform.whatItDoes")}>
-          <ListItem title={system} detail={systemDetail}>{always}</ListItem>
-          <ListItem title={t("whatsapp:numbers.platform.consultations")} detail={usage}>{consultationSwitch}</ListItem>
-        </List>}
-      </Section>
-    </>;
+      <div className="grid min-w-0 gap-3 md:gap-4 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+        <Section title={t("whatsapp:numbers.platform.whatItDoes")} headingIcon={<Layers className="size-4" />}>
+          <List label={t("whatsapp:numbers.platform.whatItDoes")} className="[&_li]:min-h-16">
+            <ListItem icon={<ShieldCheck />} title={t("whatsapp:numbers.platform.codes")} detail={channels} />
+            <ListItem icon={<Mail />} title={t("whatsapp:numbers.platform.notices")} detail={channels} />
+            <ListItem icon={<MessagesSquare />} title={t("whatsapp:numbers.platform.consultationsSwitch")}
+              detail={t(response.consultationsEnabled ? "whatsapp:numbers.platform.enabled" : "whatsapp:numbers.platform.disabled")}>
+              {consultationSwitch}
+            </ListItem>
+          </List>
+        </Section>
+        <Section title={activity} headingIcon={<ChartNoAxesColumn className="size-4" />}>
+          <List label={activity} className="flex flex-col gap-2 p-3 [&_li]:min-h-14 [&_li]:rounded-xl [&_li]:border-0 [&_li]:bg-[var(--s2)] [&_li]:after:hidden">
+            <ListItem icon={<MessagesSquare />} title={t("whatsapp:numbers.platform.service")} detail={<NumberUsage number={current} month />} />
+            <ListItem icon={<Receipt />} title={t("whatsapp:numbers.platform.charged")}
+              detail={current.status === "Disconnected" ? <EmptyValue /> : format.formatInteger(current.chargedServiceMessagesThisMonth)} />
+            <ListItem icon={<Mail />} title={system} detail={systemDetail} />
+          </List>
+        </Section>
+      </div>
+    </div>;
   }
 
   return <>
-    <Page title={t("whatsapp:numbers.platform.title")} summary={summary} phoneBody={number ? "gray" : "padded"}
-      fab={!number && signup ? { label: t("whatsapp:numbers.actions.connect"), onClick: connect } : undefined}
-      actions={number ? undefined : connectButton}>
+    <Page title={t(number && !phone ? "whatsapp:numbers.platform.heading" : "whatsapp:numbers.platform.title")}
+      summary={data ? t(number ? "whatsapp:numbers.platform.summary" : "whatsapp:numbers.summary.noNumber") : undefined}
+      phoneBody={number ? "gray" : "padded"}
+      cover={number ? { leading: <Smartphone className="size-5" />, phoneAction: connectButton } : undefined}
+      actions={number && !phone ? connectButton : undefined}>
       {!data ? <p role="status" className="text-[0.8125rem] text-[var(--t2)]">{t("common:states.loading")}</p>
         : number ? body(number, data)
-          : <Surface phoneFlush><EmptyState framed={false} title={t("whatsapp:numbers.platform.empty")} /></Surface>}
+          : <Surface className="rounded-2xl"><EmptyState framed={false} title={t("whatsapp:numbers.platform.empty")} action={connectButton} /></Surface>}
     </Page>
+    <ConfirmDialog open={replacing} onOpenChange={(value) => { if (!value) setNotice(null); }}
+      returnFocusTo={notice?.kind === "replace" ? notice.trigger : undefined}
+      title={t("whatsapp:numbers.platform.replace")}
+      description={number ? t("whatsapp:numbers.platform.effect", { number: format.formatPhone(number.displayNumber) }) : undefined}
+      confirmLabel={t("whatsapp:numbers.connect.continue")}
+      onConfirm={() => { if (replacing && signup) { setNotice(null); connection.begin(signup); } }} />
     {notice?.kind === "payment" && number ? <PaymentMissingDialog title={t("whatsapp:numbers.platform.paymentTitle", { number: format.formatPhone(number.displayNumber) })}
       detail={data?.consultationsEnabled ? t("whatsapp:numbers.platform.paymentDetailConsultations", { free: format.formatInteger(number.freeServiceMessages) })
         : t("whatsapp:numbers.platform.paymentDetail")}

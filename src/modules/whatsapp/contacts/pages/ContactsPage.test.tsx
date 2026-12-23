@@ -3,7 +3,7 @@ import { http, HttpResponse } from "msw";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
-import { asPhone, cardData } from "@/test/utils/phone";
+import { asPhone } from "@/test/utils/phone";
 import { mountWhatsApp, whatsappMember, whatsappOwner } from "../../test/support";
 import { carla, frameHandlers, martina, paged, unnamed, useNativeForms } from "../test/fixtures";
 import { pickerName } from "@/test/picker";
@@ -23,11 +23,11 @@ describe("Contactos", () => {
     expect(await screen.findByRole("heading", { level: 1, name: "Contactos" })).toBeVisible();
     expect(await screen.findByText("486 contactos")).toBeVisible();
     expect(screen.getByText("312 aceptan promociones")).toBeVisible();
-    expect(screen.getByRole("link", { name: "Martina López" })).toHaveAttribute("href", "/org/whatsapp/contactos/contact-martina");
-    // Sin nombre, el número es el título. Tablero WA-Contactos (base de la 12): el número va en su columna y el
-    // consentimiento, en una palabra con su punto, sin la línea de dónde salió.
-    expect(screen.getByRole("link", { name: "0351 15-555-0192" })).toBeVisible();
-    expect(screen.getByRole("columnheader", { name: "Número" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Martina López" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "•••• 0192" })).toBeVisible();
+    expect(screen.getByText("•••• 6203")).toBeVisible();
+    expect(screen.queryByText(/5555/)).not.toBeInTheDocument();
+    expect(screen.getAllByRole("columnheader").map((header) => header.textContent?.replace(/[↑↓]/g, ""))).toEqual(["Contacto", "Promociones", "Número", "Acciones"]);
     expect(screen.getByText("Se dio de baja")).toBeVisible();
     expect(screen.queryByText(/Por el bot/)).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
@@ -44,10 +44,50 @@ describe("Contactos", () => {
     expect(requests.at(-1)?.searchParams.get("consent")).toBe("Accepted");
     // 264: el orden de siempre de la lista viaja, y el encabezado lo invierte y vuelve a la página 1.
     expect(requests.at(-1)?.searchParams.get("sort")).toBe("name");
-    await user.click(screen.getByRole("button", { name: "Última conversación" }));
+    await user.click(screen.getByRole("button", { name: /^Ordenar por:/ }));
+    await user.click(within(await screen.findByRole("dialog", { name: "Ordenar por" })).getByRole("button", { name: /^Columna/ }));
+    await user.click(await screen.findByRole("option", { name: "Última conversación" }));
     await waitFor(() => expect(requests.at(-1)?.searchParams.get("sort")).toBe("-lastConversationAtUtc"));
     expect(router.state.location.search).toContain("sort=-lastConversationAtUtc");
     expect(screen.getByRole("button", { name: "Ordenar por: Última conversación, más reciente primero" })).toBeInTheDocument();
+  });
+
+  it("H08 distingue homónimos, relee la baja y vuelve de la ficha con el filtro y el foco", async () => {
+    server.use(
+      http.get("/api/organization/whatsapp/contacts", () => HttpResponse.json(list([martina, { ...carla, name: martina.name }]))),
+      http.get("/api/organization/whatsapp/contacts/contact-martina", () => HttpResponse.json({ ...martina, consent: "Unsubscribed", consentSource: "Unsubscribe" })),
+      http.get("/api/organization/whatsapp/contacts/contact-martina/conversations", () => HttpResponse.json(paged([]))),
+      http.get("/api/organization/whatsapp/contacts/contact-martina/broadcasts", () => HttpResponse.json(paged([]))),
+    );
+    const { user, router } = mountWhatsApp(whatsappOwner, "/org/whatsapp/contactos?tag=Mayorista");
+    const identity = await screen.findByRole("button", { name: /^Martina López.*6203/ });
+    expect(screen.getByRole("button", { name: /^Acciones de Martina López.*1146/ })).toBeVisible();
+    identity.focus();
+    await user.keyboard("{Enter}");
+    const detail = await screen.findByRole("dialog", { name: "Contacto" });
+    expect(await within(detail).findByText("Se dio de baja")).toBeVisible();
+    expect(within(detail).getByText(/Por la baja/)).toHaveTextContent("12/09/2026");
+    expect(within(detail).getByText("Mayorista")).toBeVisible();
+    expect(await axe(detail)).toHaveNoViolations();
+    await user.click(within(detail).getByRole("link", { name: "Ver ficha" }));
+    expect(await screen.findByRole("heading", { name: "Martina López" })).toBeVisible();
+    await user.click(screen.getByRole("link", { name: "Volver a Contactos" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: /^Martina López.*6203/ })).toHaveFocus());
+    expect(router.state.location.search).toBe("?tag=Mayorista");
+  });
+
+  it("V7F al cerrar el detalle con una versión nueva se relee la lista antes de editar", async () => {
+    let read = false;
+    const updated = { ...martina, consent: "Unsubscribed" as const, version: 5 };
+    server.use(
+      http.get("/api/organization/whatsapp/contacts", () => HttpResponse.json(list([read ? updated : martina]))),
+      http.get("/api/organization/whatsapp/contacts/contact-martina", () => { read = true; return HttpResponse.json(updated); }),
+    );
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/contactos");
+    await user.click(await screen.findByRole("button", { name: "Martina López" }));
+    expect(await within(await screen.findByRole("dialog")).findByText("Se dio de baja")).toBeVisible();
+    await user.keyboard("{Escape}");
+    expect(await within(screen.getByRole("table")).findByText("Se dio de baja")).toBeVisible();
   });
 
   it("sin «Atender clientes» no se ve, y con el módulo apagado no existe", async () => {
@@ -67,12 +107,11 @@ describe("Contactos", () => {
     asPhone();
     server.use(http.get("/api/organization/whatsapp/contacts", () => HttpResponse.json(list())));
     const { container, user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/contactos");
-    const row = await screen.findByRole("link", { name: /Martina López/ });
-    expect(row).toHaveAttribute("href", "/org/whatsapp/contactos/contact-martina");
-    // M-Filas-Base2 (M-WA-Contactos, 263): una tarjeta con el número, las promociones, las etiquetas y la última conversación.
-    expect(cardData(row.closest("li")!).map(([label]) => label)).toEqual(["Número", "Promociones", "Etiquetas", "Última conversación"]);
-    expect(row.closest("li")!.textContent).not.toContain("·");
-    expect(screen.getByRole("button", { name: "Filtros" })).toBeVisible();
+    const row = (await screen.findByRole("button", { name: "Martina López" })).closest("li")!;
+    expect(within(row).getByText("•••• 6203")).toBeVisible();
+    expect(within(row).getByText("Acepta")).toBeVisible();
+    expect(within(row).getByRole("button", { name: "Acciones de Martina López" })).toBeVisible();
+    expect(within(row).queryByText("Mayorista")).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
     await user.click(screen.getByRole("button", { name: "Importar" }));
     expect(await screen.findByRole("dialog", { name: "Importar contactos" })).toBeVisible();
@@ -125,7 +164,7 @@ describe("Importar contactos", () => {
 
   // D10 (decisión del usuario): «Etiqueta para todos» también puede crear una etiqueta; si existe igual sin distinguir
   // mayúsculas, se elige la que existe.
-  it("al importar crea la etiqueta para todos; con «Mayorista» existente, «mayorista» no ofrece crear", async () => {
+  it("V7F al importar crea la etiqueta para todos; con «Mayorista» existente, «mayorista» no ofrece crear", async () => {
     await useNativeForms();
     const sentTags: (string | null)[] = [];
     server.use(
@@ -140,6 +179,7 @@ describe("Importar contactos", () => {
     await user.click(await screen.findByRole("button", { name: "Importar contactos" }));
     const dialog = await screen.findByRole("dialog", { name: "Importar contactos" });
     await user.upload(within(dialog).getByLabelText(/Archivo/), file());
+    expect(await within(dialog).findByText("2 contactos: 2 nuevos y 0 que ya estaban")).toBeVisible();
     const tag = within(dialog).getByRole("button", { name: pickerName("Etiqueta para todos") });
     await user.click(tag);
     const search = await screen.findByRole("combobox", { name: "Buscar en Etiqueta para todos" });

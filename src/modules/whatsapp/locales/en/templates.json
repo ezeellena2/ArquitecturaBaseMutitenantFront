@@ -1,5 +1,10 @@
 {
   "title": "Templates",
+  "detail": "Template details",
+  "search": "Search templates",
+  "noMatches": "No templates match that name.",
+  "protected": "System templates · Read only",
+  "review": "You can’t duplicate this template while Meta is reviewing it.",
   "summary_one": "{{count}} template",
   "summary_other": "{{count}} templates",
   "approved_one": "{{count}} approved",

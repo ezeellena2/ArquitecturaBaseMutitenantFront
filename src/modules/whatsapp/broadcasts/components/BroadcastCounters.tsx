@@ -1,3 +1,4 @@
+import { ListChecks } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
@@ -35,14 +36,16 @@ export function BroadcastCounters({ broadcast }: { broadcast: WhatsAppBroadcastR
     label: t(`broadcasts.counters.${counter.key}`),
     value: <NumberText value={counter.value} className="text-left" />,
   }));
-  if (expired) return <Section title={t("broadcasts.counters.title")}>
+  if (expired) return <Section title={t("broadcasts.counters.title")} headingIcon={<ListChecks className="size-4" />}>
     <DetailGrid phone={phone} items={toItems([...distribution, ...queue])} />
     {broadcast.uncertain > 0 && <p className="px-4 pb-3 text-sm text-[var(--t2)]">{t("broadcasts.window.uncertain")}</p>}
   </Section>;
-  if (phone) return <div className="px-4 pt-1 pb-3">
-    <DetailGrid phone aria-label={t("broadcasts.counters.title")} items={toItems([...counters, ...open, ...queue, { key: "failed", value: broadcast.failed }, ...uncertain])} />
+  if (phone) return <div className="mx-3 mt-3">
+    <Section title={t("broadcasts.counters.title")} headingIcon={<ListChecks className="size-4" />}>
+      <DetailGrid phone flush items={toItems([...counters, ...open, ...queue, { key: "failed", value: broadcast.failed }, ...uncertain])} />
+    </Section>
   </div>;
-  return <Section title={t("broadcasts.counters.title")}>
+  return <Section title={t("broadcasts.counters.title")} headingIcon={<ListChecks className="size-4" />}>
     <DetailGrid flush items={toItems([...counters, ...open, ...queue, ...uncertain])} />
   </Section>;
 }

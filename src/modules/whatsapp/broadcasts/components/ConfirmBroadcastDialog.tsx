@@ -1,3 +1,4 @@
+import { Banner } from "@/shared/ui/Banner";
 import { useTranslation } from "react-i18next";
 import { actionErrorMessage } from "@/shared/api/errorMessage";
 import { useFormat } from "@/shared/format/useFormat";
@@ -61,6 +62,7 @@ export function ConfirmBroadcastDialog({ request, template, estimate, pending, f
               : <EmptyValue />,
           },
         ]} />
+        <Banner tone="info">{t("whatsapp:broadcasts.confirm.consent")}</Banner>
         {failure ? <FormError message={actionErrorMessage(failure, t)} /> : null}
       </DialogBody>
       <DialogFooter>

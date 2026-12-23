@@ -1,5 +1,11 @@
 {
   "title": "Bot",
+  "organizationTitle": "WhatsApp bot",
+  "platformTitle": "Platform bot",
+  "changeNumber": "Change number",
+  "preview": "Preview",
+  "messages": "Messages",
+  "customerMenu": "Customer menu",
   "summary_one": "{{value}} option in the menu",
   "summary_other": "{{value}} options in the menu",
   "views": "View",
@@ -18,7 +24,7 @@
   "rowActions": "Actions for {{name}}",
   "automatic": "Automatic replies",
   "menu": "Menu",
-  "extra": "Also",
+  "extra": "Support",
   "welcome": {
     "title": "Welcome",
     "detail": "The first time someone writes"
@@ -107,6 +113,9 @@
     "merge": "Or merge two options into one"
   },
   "flow": {
+    "customers": "Customers",
+    "promotions": "Promotions",
+    "noPromotions": "The bot does not ask about promotions.",
     "title": "Flow",
     "arrives": "A message arrives",
     "employee": "Is it an employee?",

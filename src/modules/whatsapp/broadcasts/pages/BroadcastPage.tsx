@@ -1,3 +1,5 @@
+import { useListReturn } from "@/shared/hooks/useListReturn";
+import { Send } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router";
@@ -6,6 +8,7 @@ import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
 import type { ModuleContentProps } from "@/shared/modules/types";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { ListCard } from "@/shared/ui/app/ListRow";
 import { Banner } from "@/shared/ui/Banner";
@@ -51,6 +54,7 @@ export function BroadcastPage({ me }: ModuleContentProps) {
   const id = broadcastId ?? "";
   const format = useFormat();
   const { phone } = useAppChrome();
+  const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const navigate = useNavigate();
   const { filters, pagination, query, result: detail, paginationProps } = usePagedQuery({ defaultSort: "-changedAtUtc",
     filterKeys: recipientFilterKeys,
@@ -63,7 +67,7 @@ export function BroadcastPage({ me }: ModuleContentProps) {
   const [pauseOpen, setPauseOpen] = useState(false);
   const broadcast = detail.data?.broadcast;
   useBreadcrumbLeaf(broadcast?.name);
-  const back = { to: broadcastsPath, label: t("whatsapp:broadcasts.back") };
+  const back = { ...useListReturn(broadcastsPath), label: t("whatsapp:broadcasts.back") };
 
   if (detail.isPending) return <Page title={t("whatsapp:broadcasts.detail.loading")} backTo={back}><p role="status" className="p-4 text-[0.8125rem] text-[var(--t2)]">{t("common:states.loading")}</p></Page>;
   if (!broadcast) return isNotFoundError(detail.error)
@@ -95,9 +99,8 @@ export function BroadcastPage({ me }: ModuleContentProps) {
   const resumeReason = pauseDisabledReason(broadcast, format, t);
 
   return <>
-    <Page title={broadcast.name} backTo={back} phoneBody="flush"
+    <Page title={broadcast.name} backTo={back} phoneBody="flush" cover={{ leading: <Send className="size-5" /> }}
       summary={<BroadcastSummary broadcast={broadcast} onPauseInfo={() => setPauseOpen(true)} />}
-      phoneSubtitle={<BroadcastSummary broadcast={broadcast} short onPauseInfo={() => setPauseOpen(true)} />}
       actions={phone || expired ? undefined : <Button type="button" variant="outline" onClick={() => actions.duplicate(broadcast)}>{t("whatsapp:broadcasts.actions.duplicate")}</Button>}
       moreActions={{ label: t(phone ? "whatsapp:broadcasts.detail.actions" : "whatsapp:broadcasts.detail.more"), items: [
         { label: t("whatsapp:broadcasts.actions.resume"), hidden: !paused || expired, disabledReason: resumeReason, onSelect: () => actions.resume(broadcast) },
@@ -131,7 +134,7 @@ export function BroadcastPage({ me }: ModuleContentProps) {
             options: recipientStatuses.map((value) => ({ value: value ?? allValue, label: value ? format.formatEnum("WhatsAppRecipientStatus", value) : t("whatsapp:broadcasts.recipients.allStatuses") })) }]}
           clearLabel={t("common:actions.clearFilters")} onClear={filters.clear} />
         <Surface className="overflow-hidden" phoneFlush>
-          <DataTable columns={columns} rows={detail.data?.items ?? []} rowKey={(recipient) => recipient.contactId} sort={pagination.sort} onSortChange={pagination.setSort}
+          <DataTable preferList={narrow} columns={columns} rows={detail.data?.items ?? []} rowKey={(recipient) => recipient.contactId} sort={pagination.sort} onSortChange={pagination.setSort}
             // M-WA-Difusion-Resultados-Base2 (263): cada destinatario es una tarjeta con el número, el estado y el último cambio,
             // cada dato con el nombre de su columna. Sin nombre, el número es el título y no se repite.
             mobileRow={(recipient) => <ListCard key={recipient.contactId} title={name(recipient)} fields={[
@@ -158,16 +161,13 @@ export function BroadcastPage({ me }: ModuleContentProps) {
 
 /// «Enviada el 25/09/2026, 09:30 · Plantilla «Promo semanal» · Minorista» (WA-Difusion-Resultados-Base2); en el teléfono,
 /// «25/09/2026 · Promo semanal · Minorista».
-function BroadcastSummary({ broadcast, short = false, onPauseInfo }: {
+function BroadcastSummary({ broadcast, onPauseInfo }: {
   broadcast: WhatsAppBroadcastResponse;
-  short?: boolean;
   onPauseInfo?: () => void;
 }) {
   const { t } = useTranslation("whatsapp");
   const format = useFormat();
-  const when = broadcast.sentAtUtc ?? broadcast.scheduledAtUtc;
   const audience = audienceLabel(broadcast.audience, t);
-  if (short) return <>{when ? <><DateText value={when} kind={broadcast.sentAtUtc ? "date" : "dateTime"} />{" · "}</> : null}{broadcast.template.name}{" · "}{audience}</>;
   const status = broadcast.status === "Sent" && broadcast.sentAtUtc ? t("broadcasts.detail.sentOn", { date: format.formatDateTime(broadcast.sentAtUtc) })
     : broadcast.status === "Scheduled" && broadcast.scheduledAtUtc ? t("broadcasts.detail.scheduledFor", { date: format.formatDateTime(broadcast.scheduledAtUtc) })
       : format.formatEnum("WhatsAppBroadcastStatus", broadcast.status);

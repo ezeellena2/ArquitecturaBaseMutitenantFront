@@ -3,7 +3,7 @@ import { http, HttpResponse } from "msw";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
-import { asPhone, cardData } from "@/test/utils/phone";
+import { asPhone } from "@/test/utils/phone";
 import type { WhatsAppTeamResponse } from "../../api/types";
 import { mountWhatsApp, whatsappMember, whatsappOperator, whatsappOwner } from "../../test/support";
 import { pickerName } from "@/test/picker";
@@ -25,20 +25,39 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("Equipos de la organización", () => {
-  it("lista cada equipo con su bandeja, quiénes y cuántos son y el aviso, y «Sin aviso» si no avisa", async () => {
-    const { container } = mountWhatsApp(whatsappOwner, "/org/whatsapp/equipos");
+  it("en escritorio estrecho conserva las acciones y el orden en la lista", async () => {
+    const media = window.matchMedia;
+    vi.stubGlobal("matchMedia", (query: string) => query === "(max-width: 1279px)" ? { ...media(query), matches: true } : media(query));
+    mountWhatsApp(whatsappOwner, "/org/whatsapp/equipos");
+    const row = (await screen.findByRole("button", { name: "Ventas" })).closest("li");
+    expect(row).toHaveTextContent("Clientes");
+    expect(row).toHaveTextContent("A los 10 min");
+    expect(within(row!).getByRole("button", { name: "Acciones de Ventas" })).toBeVisible();
+    expect(screen.getByRole("button", { name: /^Ordenar por:/ })).toBeVisible();
+  });
+
+  it("H10 conserva bandeja y plazo, lee todas las personas desde el nombre y devuelve el foco", async () => {
+    server.use(http.get("/api/organization/whatsapp/teams/team-1", () => HttpResponse.json({ ...sales, members: members.items })));
+    const { user, container } = mountWhatsApp(whatsappOwner, "/org/whatsapp/equipos");
     expect(await screen.findByRole("heading", { name: "Equipos" })).toBeVisible();
-    expect(await screen.findByText("Ventas")).toBeVisible();
+    const identity = await screen.findByRole("button", { name: "Ventas" });
     expect(screen.getByText("2 equipos")).toBeVisible();
     expect(screen.getByText("Bandeja Clientes")).toBeVisible();
     expect(screen.getByText("A los 10 minutos")).toBeVisible();
     expect(screen.getByText("Sin aviso")).toBeVisible();
-    expect(screen.getByText("Lucía Fernández, Carolina Vega")).toBeVisible();
-    // Tablero WA-Equipos (base de la 12): la bandeja, quiénes y cuántos, cada uno en su columna.
+    expect(screen.queryByText(/Lucía Fernández/)).not.toBeInTheDocument();
     expect(screen.getByRole("columnheader", { name: "Bandeja" })).toBeVisible();
-    expect(screen.getByRole("columnheader", { name: "Cantidad" })).toBeVisible();
-    expect(screen.queryByText("1 persona")).not.toBeInTheDocument();
+    expect(screen.queryByRole("columnheader", { name: "Cantidad" })).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
+    identity.focus();
+    await user.keyboard("{Enter}");
+    const detail = await screen.findByRole("dialog", { name: "Detalle del equipo" });
+    expect(await within(detail).findByText("Paula Méndez")).toBeVisible();
+    expect(within(detail).getByText("Carolina Vega")).toBeVisible();
+    expect(within(detail).getByText("2")).toBeVisible();
+    expect(within(detail).queryByText("Guardar cambios")).not.toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(identity).toHaveFocus());
   });
 
   it("sin «Administrar WhatsApp» no se abre, y con el módulo apagado no existe", async () => {
@@ -227,14 +246,23 @@ describe("Equipos de la organización", () => {
   });
 
   // M-Filas-Base2 (M-WA-Equipos, 263): una tarjeta con la bandeja, el aviso y quiénes lo forman, cada dato con su nombre.
-  it("en el teléfono cada equipo es una tarjeta con sus datos nombrados y crear es el «+»", async () => {
+  it("en el teléfono muestra bandeja y aviso, busca por nombre y descarta un detalle ajeno", async () => {
     asPhone();
-    const { container } = mountWhatsApp(whatsappOwner, "/org/whatsapp/equipos");
-    const card = (await screen.findByText("Ventas")).closest("li")!;
-    expect(cardData(card)).toEqual([["Bandeja", "Clientes"], ["Aviso", "A los 10 min"], ["Personas", "Lucía Fernández, Carolina Vega"]]);
-    expect(card.textContent).not.toContain("·");
+    server.use(http.get("/api/organization/whatsapp/teams/team-1", () => HttpResponse.json({ ...orders, members: members.items })));
+    const { user, container, router } = mountWhatsApp(whatsappOwner, "/org/whatsapp/equipos");
+    const identity = await screen.findByRole("button", { name: "Ventas" });
+    const row = identity.closest("li")!;
+    expect(row).toHaveTextContent("Clientes");
+    expect(row).toHaveTextContent("A los 10 min");
+    expect(row).not.toHaveTextContent("Lucía Fernández");
     expect(screen.getByRole("button", { name: "Crear equipo" })).toBeVisible();
     expect(await axe(container)).toHaveNoViolations();
+    await user.type(screen.getByRole("searchbox"), "Ventas");
+    await waitFor(() => expect(router.state.location.search).toContain("Ventas"));
+    await user.click(identity);
+    await screen.findByText("Este registro ya no está disponible.");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.queryByText("Paula Méndez")).not.toBeInTheDocument();
   });
 });
 
@@ -277,8 +305,19 @@ describe("Equipos de Plataforma", () => {
     );
     const { user, container } = mountWhatsApp(whatsappOperator(), "/plataforma/whatsapp/equipos");
     expect(await screen.findByText("Soporte")).toBeVisible();
-    expect(screen.getByRole("columnheader", { name: "Operadores" })).toBeVisible();
-    expect(screen.getByRole("columnheader", { name: "Cantidad" })).toBeVisible();
+    expect(screen.queryByRole("columnheader", { name: "Operadores" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("columnheader", { name: "Cantidad" })).not.toBeInTheDocument();
+    server.use(http.get("/api/platform/whatsapp/teams/team-1", () => HttpResponse.json({ ...sales, name: "Soporte", inbox: null, members: [{ id: "operator-1", name: "Martín Sosa" }] })));
+    await user.click(screen.getByRole("button", { name: "Soporte" }));
+    const detail = await screen.findByRole("dialog");
+    expect(await within(detail).findByText("Martín Sosa")).toBeVisible();
+    expect(within(detail).getByText("Operadores")).toBeVisible();
+    expect(within(detail).queryByText("Bandeja")).not.toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    await user.click(screen.getByRole("button", { name: "Acciones de Soporte" }));
+    await user.click(await screen.findByRole("menuitem", { name: "Borrar" }));
+    expect(await screen.findByText(/conversaciones se conservan/)).toBeVisible();
+    await user.keyboard("{Escape}");
     expect(screen.queryByRole("columnheader", { name: "Bandeja" })).not.toBeInTheDocument();
     expect(screen.queryByText("Bandeja Clientes")).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();

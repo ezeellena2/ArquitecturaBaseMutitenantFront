@@ -14,7 +14,9 @@ import { EmptyState } from "@/shared/ui/EmptyState";
 import { FilterBar, type FilterBarFilter } from "@/shared/ui/FilterBar";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
 import { LoadMore } from "@/shared/ui/LoadMore";
-import { Page, SublineSeparator } from "@/shared/ui/Page";
+import { ArrowNextIcon, EyeIcon, UserIcon } from "@/shared/ui/icons";
+import { RowActions } from "@/shared/ui/RowActions";
+import { SublineSeparator } from "@/shared/ui/Page";
 import { SegmentedControl } from "@/shared/ui/SegmentedControl";
 import { inboxPermission } from "../../access";
 import type { WhatsAppConversationFilter, WhatsAppConversationRowResponse, WhatsAppUntakenResponse } from "../../api/types";
@@ -24,7 +26,10 @@ import { conversationsQueryKey, fetchConversations, inboxTeamOptions, type Chats
 import { chatTime, isUntaken, phoneLabel, rowAssignment } from "../lib/conversation";
 import { usePagedAccumulation } from "../lib/usePagedAccumulation";
 import { ChatAvatar } from "./ChatAvatar";
-import { ChatColumns, ConversationView, type ConversationLinks } from "./ConversationView";
+import { ChatColumns, ChatLayout } from "./ChatColumns";
+import { TransferSheet } from "./TransferMenu";
+import { useConversationManagement } from "./useConversationManagement";
+import { ConversationView, type ConversationLinks } from "./ConversationView";
 import { ConversationItem } from "./ConversationItem";
 import { NeedsPersonLabel } from "./ConversationAttention";
 
@@ -40,7 +45,11 @@ export type ChatsVariant = "organization" | "platform";
 /// la bandeja y la conversación abierta lado a lado; en el teléfono, la lista y, al tocar una, otra pantalla. Las bandejas
 /// «Clientes | Internos» van con el segmentado y solo las que la persona puede ver: con una sola, sin segmentado. La
 /// búsqueda, los filtros y la bandeja viven en la URL; la bandeja se relee cada 10 s (decisión técnica 12).
-export function ChatsWorkspace({ me, variant }: { me: MeResponse; variant: ChatsVariant }) {
+export function ChatsWorkspace(props: { me: MeResponse; variant: ChatsVariant }) {
+  return <ChatLayout>{(single) => <ChatsInbox {...props} single={single} />}</ChatLayout>;
+}
+
+function ChatsInbox({ me, variant, single }: { me: MeResponse; variant: ChatsVariant; single: boolean }) {
   const { t } = useTranslation("whatsapp");
   const format = useFormat();
   const { phone } = useAppChrome();
@@ -59,13 +68,14 @@ export function ChatsWorkspace({ me, variant }: { me: MeResponse; variant: Chats
   const inbox = inboxes.find((key) => key === filters.values.inbox) ?? inboxes[0] ?? "customers";
   const scope: ChatsScope = platform ? { kind: "platform" } : { kind: "organization", inbox };
   const listScopeKey = scope.kind === "platform" ? "platform" : scope.inbox;
+  const management = useConversationManagement(scope);
   const search = useDebouncedValue(pagination.search ?? "");
   const assistantEnabled = !platform && me.features.includes("assistant");
   const attentionStates: readonly NonNullable<WhatsAppConversationFilter>[] = assistantEnabled ? [...states, assistantState] : states;
   const state = attentionStates.find((value) => value === filters.values.state);
   const teamId = filters.values.teamId;
-  // En el teléfono, con un chat abierto, la bandeja no se ve: no se lee ni se sondea hasta volver.
-  const listVisible = !(phone && conversationId);
+  // Con un chat abierto en una sola columna no se lee ni se sondea la bandeja hasta volver.
+  const listVisible = !(single && conversationId);
   const listKey = JSON.stringify([listScopeKey, search, teamId ?? "", state ?? ""]);
   const list = usePagedAccumulation({
     resetKey: listKey,
@@ -113,7 +123,7 @@ export function ChatsWorkspace({ me, variant }: { me: MeResponse; variant: Chats
   const [autoSelection, setAutoSelection] = useState<{ scopeKey: string; listKey: string; id: string } | null>(null);
   const rows = list.items;
   // Sin conversación en la URL (escritorio), se fija la elegida inicialmente mientras siga en la bandeja (KAN-282).
-  const currentAuto = phone || conversationId || !data
+  const currentAuto = single || conversationId || !data
     ? null
     : list.isPlaceholderData
       ? (autoSelection?.scopeKey === listScopeKey ? autoSelection : null)
@@ -131,7 +141,7 @@ export function ChatsWorkspace({ me, variant }: { me: MeResponse; variant: Chats
 
   if (phone && conversationId) return <ConversationView key={conversationId} scope={scope} id={conversationId} links={links} back={back} phone />;
 
-  if (!data && list.isError) return <LoadErrorPage screen={title} onRetry={() => { void list.refetchFirst(); }} />;
+  if (listVisible && !data && list.isError) return <LoadErrorPage screen={title} onRetry={() => { void list.refetchFirst(); }} />;
   const selectedId = conversationId ?? nextAutoSelection?.id;
   // Los counts cuentan la bandeja entera, sin la búsqueda ni los filtros. Plataforma tiene una sola: todas las consultas
   // vienen en `customers` (`internal` llega en 0).
@@ -159,8 +169,9 @@ export function ChatsWorkspace({ me, variant }: { me: MeResponse; variant: Chats
   const conversationLink = (id: string) => `${conversationsPath}/${encodeURIComponent(id)}${location.search}`;
   const loadMore = list.hasMore ? <LoadMore hasMore isLoading={list.isLoadingMore} onLoadMore={list.loadMore} /> : null;
 
+  const heading = platform || format.isLoading ? title : format.formatEnum("WhatsAppInbox", inboxEnum[inbox]);
   const inboxColumn = <>
-    {inboxes.length > 1 ? <div className={phone ? "px-4 pt-1 pb-2" : "px-3 pt-3"}>
+    {inboxes.length > 1 ? <div className="px-3 pt-2">
       <SegmentedControl fullWidth aria-label={t("chats.inbox")} options={inboxes.map((key) => ({
         key, label: format.isLoading ? "" : format.formatEnum("WhatsAppInbox", inboxEnum[key]), pressed: key === inbox,
         detail: counts ? format.formatInteger(counts[key]) : undefined,
@@ -173,13 +184,13 @@ export function ChatsWorkspace({ me, variant }: { me: MeResponse; variant: Chats
       }))} />
     </div> : null}
     <FilterBar label={t("chats.filters.label")} searchLabel={t("chats.filters.search")} searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch}
-      filters={filterBar} clearLabel={t("common:actions.clearFilters")} onClear={filters.clear} singleRow
-      // WA-Chats (base de la 12): el buscador y los filtros, en una fila.
-      className="rounded-none border-0 border-b shadow-none! md:px-3 md:py-3" />
+      filters={filterBar} clearLabel={t("common:actions.clearFilters")} onClear={filters.clear} singleRow phoneTools="compact" screen={heading}
+      // Una fila mientras quepan el buscador, el equipo elegido y la acción de limpiar.
+      className="rounded-none border-0 border-b shadow-none! md:px-3 md:py-3 [&>div:first-child]:flex-wrap [&_[data-slot=filter-pills]]:max-w-full [&_[data-slot=filter-pills]]:flex-wrap [&_[data-slot=filter-pills]>button]:max-w-full" />
     {data && rows.length === 0
       ? <EmptyState framed={false} title={t(filtered ? "chats.list.noMatches" : "chats.list.empty")} />
       : <ul aria-label={t("chats.list.label")} aria-busy={list.isFetching || undefined} className={phone ? undefined : "min-h-0 flex-1 overflow-y-auto"}>
-        {rows.map((row) => <InboxRow key={row.id} row={row} to={conversationLink(row.id)} selected={row.id === selectedId} phone={phone}
+        {rows.map((row) => <InboxRow key={`${listScopeKey}:${row.id}`} scope={scope} links={links} management={management} row={row} to={conversationLink(row.id)} selected={row.id === selectedId} phone={phone}
           needsPerson={assistantEnabled && Boolean(row.needsPerson)}
           assistantName={assistantEnabled && row.attentionMode === "Assistant" ? row.assistantName : undefined} />)}
       </ul>}
@@ -188,28 +199,45 @@ export function ChatsWorkspace({ me, variant }: { me: MeResponse; variant: Chats
   </>;
 
   const summary = counts && total !== undefined ? <>{t("chats.conversations", countOf(format, total))}<SublineSeparator />{t("chats.untakenCount", countOf(format, counts.untaken))}</> : undefined;
-  if (phone) return <Page title={title} phoneBody="flush">{inboxColumn}</Page>;
-  return <div className="flex h-full min-h-0 flex-col">
-    <Page title={title} summary={summary} bodyClassName="flex min-h-0 flex-1 flex-col">
-      <ChatColumns>
-        <aside aria-label={t("chats.list.label")} className="flex w-95 shrink-0 flex-col border-r border-[var(--borde)]">{inboxColumn}</aside>
-        {selectedId ? <ConversationView key={selectedId} scope={scope} id={selectedId} links={links} back={back} phone={false} /> : <div className="flex-1 bg-[var(--s2)]" />}
-      </ChatColumns>
-    </Page>
-  </div>;
+  return <ChatColumns title={heading} summary={summary} label={t("chats.list.label")} list={inboxColumn} single={single} back={back}>
+    {selectedId ? <ConversationView key={selectedId} scope={scope} id={selectedId} links={links} back={back} phone={false} /> : null}
+  </ChatColumns>;
 }
 
 /** Una fila de la bandeja: quién es, cuándo escribió, qué dijo y quién lo atiende. */
-function InboxRow({ row, to, selected, phone, needsPerson, assistantName }: {
+function InboxRow({ scope, links, management, row, to, selected, phone, needsPerson, assistantName }: {
+  scope: ChatsScope; links: ConversationLinks; management: ReturnType<typeof useConversationManagement>;
   row: WhatsAppConversationRowResponse; to: string; selected: boolean; phone: boolean; needsPerson: boolean; assistantName?: string | null;
 }) {
   const { t } = useTranslation("whatsapp");
   const format = useFormat();
+  const navigate = useNavigate();
+  const [transfer, setTransfer] = useState<{ trigger: HTMLButtonElement | null } | null>(null);
   const untaken = isUntaken(row);
+  const readOnly = row.readOnly || row.channel.status === "Disconnected";
+  const name = row.contactName ?? phoneLabel(format, row.displayNumber);
+  const contact = row.contactId && links.contact?.(row.contactId);
+  const account = row.accountId && links.account?.(row.accountId);
+  const { take, transfer: move } = management;
+  const takeLabel = t(row.attentionMode === "Assistant" ? "chats.attention.takeManually" : "chats.header.take");
+  const transferLabel = t("chats.header.transfer");
+  const viewLabel = t(contact ? "chats.header.viewContact" : "chats.header.viewAccount");
+  const destination = contact || account;
+  const actions = <>
+    <RowActions label={t("chats.optionsFor", { name })} title={`${name} · ${rowAssignment(row, t("chats.list.untaken"))}`} showMenuTitle
+      pending={(take.isPending && take.variables === row.id) || (move.isPending && move.variables?.id === row.id)}
+      actions={[
+        { label: takeLabel, accessibleName: takeLabel, icon: UserIcon, hidden: readOnly || (!untaken && row.attentionMode !== "Assistant"), onSelect: () => take.mutate(row.id) },
+        { label: transferLabel, accessibleName: transferLabel, icon: ArrowNextIcon, hidden: readOnly, onSelect: (trigger) => setTransfer({ trigger }) },
+        { label: viewLabel, accessibleName: viewLabel, icon: EyeIcon, hidden: !destination, onSelect: () => { if (destination) void navigate(destination); } },
+      ]} />
+    {transfer && !readOnly ? <TransferSheet scope={scope} row={row} returnFocusTo={transfer.trigger} onClose={() => setTransfer(null)}
+      onTransfer={(target, version) => move.mutate({ id: row.id, target, version })} /> : null}
+  </>;
   return <ConversationItem to={to} selected={selected} phone={phone} unread={row.unread} unreadLabel={t("chats.list.unread")}
-    avatar={<ChatAvatar name={row.contactName} size={phone ? "row" : "default"} />}
-    title={row.contactName ?? phoneLabel(format, row.displayNumber)}
+    avatar={<ChatAvatar name={row.contactName} size="default" />}
+    title={name} actions={actions}
     time={format.isLoading ? null : <time dateTime={row.lastMessageAtUtc}>{chatTime(format, row.lastMessageAtUtc)}</time>}
-    preview={row.lastMessagePreview} lastForm={row.lastForm} assignment={assistantName ?? rowAssignment(row, t("chats.list.untaken"))} assignmentTone={untaken && !assistantName ? "untaken" : undefined}
+    preview={row.lastMessagePreview} lastForm={row.lastForm} assignment={assistantName ?? (row.assignedToMe ? t("chats.assignedToYou") : row.assignee?.name ?? t("chats.list.untaken"))} assignmentTone={untaken && !assistantName ? "untaken" : undefined}
     badge={needsPerson ? <NeedsPersonLabel /> : undefined} />;
 }

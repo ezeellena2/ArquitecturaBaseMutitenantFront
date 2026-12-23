@@ -1,5 +1,9 @@
 {
   "title": "Teams",
+  "detail": "Team details",
+  "search": "Search teams",
+  "noMatches": "No teams match that name.",
+  "deleteEffect": "The team will be removed from the bot. Conversations will be kept without an assigned team.",
   "summary_one": "{{count}} team",
   "summary_other": "{{count}} teams",
   "create": "Create team",

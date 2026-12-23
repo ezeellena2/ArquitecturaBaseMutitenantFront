@@ -168,6 +168,15 @@ describe("Configuración de WhatsApp de la organización (WA-Config-Base2)", () 
     expect(screen.queryByText("Otra persona cambió la configuración de WhatsApp. Revisá los valores actuales.")).toBeNull();
   });
 
+  it("en consulta muestra ambos máximos vigentes sin montar un formulario que se pueda enviar", async () => {
+    handlers({ chatRetentionDays: 30, maxOrganizationChatRetentionDays: 90, flowSessionHours: 12, maxFlowSessionHours: 72, version: 2 });
+    mountWhatsApp(reader, path);
+    expect(await field()).toBeDisabled();
+    expect(screen.queryByRole("form", { name: "Configuración" })).not.toBeInTheDocument();
+    expect(screen.getByText("Máximo de Plataforma · 90 días")).toBeVisible();
+    expect(screen.getByText("Máximo de Plataforma · 72 horas")).toBeVisible();
+  });
+
   it("solo con settings.read: el campo apagado con su motivo y sin botones", async () => {
     handlers();
     const page = mountWhatsApp(reader, path);

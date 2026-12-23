@@ -1,6 +1,7 @@
 {
   "title": "Settings",
   "summary": "WhatsApp",
+  "maximum": "Platform maximum · {{value}} {{unit}}",
   "chatsTitle": "Chats",
   "formsTitle": "Forms",
   "fields": {

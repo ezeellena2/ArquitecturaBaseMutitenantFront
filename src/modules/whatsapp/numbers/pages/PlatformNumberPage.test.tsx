@@ -44,12 +44,30 @@ describe("Número de Plataforma", () => {
     expect(await screen.findByText("ArquitecturaBase · desde el 12/01/2026")).toBeVisible();
     expect(screen.getByText("11.900 mensajes este mes")).toBeVisible();
     expect(screen.getByText("580 de 1.000 gratis este mes")).toBeVisible();
-    expect(screen.getByText("Siempre")).toBeVisible();
+    expect(screen.getAllByText("WhatsApp y correo")).toHaveLength(2);
+    expect(screen.getByText("Mensajes con cargo")).toBeVisible();
+    expect(screen.getByText("0")).toBeVisible();
     expect(await axe(page.container)).toHaveNoViolations();
     await page.user.click(screen.getByRole("switch", { name: "Atiende consultas" }));
     expect(await screen.findByText("Consultas apagadas")).toBeVisible();
     expect(sent).toEqual([{ consultationsEnabled: false, version: 4 }]);
     await waitFor(() => expect(screen.getByRole("switch", { name: "Atiende consultas" })).not.toBeChecked());
+  });
+
+  it("confirma el reemplazo antes de iniciar la autorización y permite cancelar", async () => {
+    handlers();
+    const login = vi.fn();
+    Object.assign(window, { FB: { init: vi.fn(), login } satisfies FacebookSdk });
+    const { user } = mountWhatsApp(operator, "/plataforma/whatsapp/numero");
+    const trigger = await screen.findByRole("button", { name: "Conectar otro número" });
+    await user.click(trigger);
+    const dialog = await screen.findByRole("dialog", { name: "¿Reemplazar el número?" });
+    expect(dialog).toHaveTextContent("011 15-4000-1000");
+    await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+    expect(login).not.toHaveBeenCalled();
+    await user.click(trigger);
+    await user.click(await screen.findByRole("button", { name: "Seguir en Meta" }));
+    await waitFor(() => expect(login).toHaveBeenCalledTimes(1));
   });
 
   it("sin número conecta por el alta de Meta, sin empresa", async () => {
@@ -72,6 +90,7 @@ describe("Número de Plataforma", () => {
   it("sin medio de pago, el aviso de Plataforma", async () => {
     handlers(platform({ number: { ...number, status: "PaymentMissing" } }));
     const page = mountWhatsApp(operator, "/plataforma/whatsapp/numero");
+    expect(await screen.findAllByText("Solo por correo")).toHaveLength(2);
     await page.user.click(await screen.findByRole("button", { name: "Por qué no puede mandar mensajes" }));
     const notice = await screen.findByRole("dialog", { name: /no puede mandar mensajes/ });
     expect(within(notice).getByText("Los códigos y los avisos salen solo por correo. Las consultas siguen hasta 1.000 por mes")).toBeVisible();
@@ -89,7 +108,8 @@ describe("Número de Plataforma", () => {
     try {
       handlers();
       const { container } = mountWhatsApp(operator, "/plataforma/whatsapp/numero");
-      expect(await screen.findByText("Conectado · desde el 12/01/2026")).toBeVisible();
+      expect(await screen.findByText("ArquitecturaBase · desde el 12/01/2026")).toBeVisible();
+      expect(screen.getByText("Actividad del mes")).toBeVisible();
       expect(screen.getByRole("switch", { name: "Atiende consultas" })).toBeChecked();
       expect(await axe(container)).toHaveNoViolations();
     } finally { restore(); }

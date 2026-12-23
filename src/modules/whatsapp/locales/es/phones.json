@@ -4,8 +4,10 @@
   "breadcrumb": "Cargar teléfonos",
   "back": "Volver a Usuarios",
   "step": "Paso 1 de 2",
-  "invitees": "A los que se invitan",
-  "phones": "Teléfonos",
+  "invitees": "Acceso",
+  "phones": "Invitar por WhatsApp",
+  "preview": "Revisión",
+  "edit": "Editar carga",
   "review_zero": "Revisar teléfonos",
   "review_one": "Revisar {{count}} teléfono",
   "review_other": "Revisar {{count}} teléfonos",
@@ -32,7 +34,8 @@
   "columns": {
     "phone": "Teléfono",
     "person": "Persona",
-    "outcome": "Qué va a pasar"
+    "outcome": "Resultado",
+    "action": "Acción"
   },
   "outcome": {
     "AlreadyMember": "Queda vinculado",

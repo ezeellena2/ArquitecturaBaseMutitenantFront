@@ -49,8 +49,8 @@ export async function fetchBroadcasts(query: BroadcastsQuery): Promise<Broadcast
 }
 
 // CC16: la búsqueda y el estado filtran los destinatarios.
-export async function fetchBroadcast(id: string, query: RecipientsQuery): Promise<BroadcastDetailPage> {
-  const detail = await api.get<WhatsAppBroadcastDetailResponse>(`${base}/${encodeURIComponent(id)}?${toSearch({ ...paged(query), sort: query.sort, status: query.status })}`);
+export async function fetchBroadcast(id: string, query: RecipientsQuery, signal?: AbortSignal): Promise<BroadcastDetailPage> {
+  const detail = await api.get<WhatsAppBroadcastDetailResponse>(`${base}/${encodeURIComponent(id)}?${toSearch({ ...paged(query), sort: query.sort, status: query.status })}`, { signal });
   return { ...detail.recipients, broadcast: detail.broadcast };
 }
 

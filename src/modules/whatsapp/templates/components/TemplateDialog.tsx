@@ -70,10 +70,10 @@ function sameTemplate(previous: CreateWhatsAppTemplateRequest, next: CreateWhats
 }
 
 /// Lo de empezar: vacío o, al duplicar (CC17 y CC23), lo de la original, con el nombre y el ejemplo de cada dato.
-function initialValues(original: WhatsAppTemplateResponse | undefined): TemplateForm {
+function initialValues(scope: TemplateScope, original: WhatsAppTemplateResponse | undefined): TemplateForm {
   if (!original) return { name: "", category: "Utility", headerFormat: "None", body: "", entries: {} };
   return {
-    name: duplicateName(original.name, limits.name.maxLength), category: original.category === "Marketing" ? "Marketing" : "Utility", body: original.body,
+    name: duplicateName(original.name, limits.name.maxLength), category: scope === "organization" && original.category === "Marketing" ? "Marketing" : "Utility", body: original.body,
     headerFormat: original.headerFormat ?? "None",
     entries: Object.fromEntries(original.variables.map((variable, index) => [String(index + 1), { label: variable.label, example: variable.example }])),
   };
@@ -97,7 +97,7 @@ export function TemplateDialog({ scope, original, onClose, returnFocusTo }: {
   const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo);
   const schema = useMemo(() => templateFormSchema(t), [t]);
   const [failure, setFailure] = useState<unknown>();
-  const form = useForm<TemplateForm, unknown, TemplateValues>({ resolver: zodResolver(schema), defaultValues: initialValues(original) });
+  const form = useForm<TemplateForm, unknown, TemplateValues>({ resolver: zodResolver(schema), defaultValues: initialValues(scope, original) });
   const category = useController({ control: form.control, name: "category" });
   const header = useController({ control: form.control, name: "headerFormat" });
   const bodyField = form.register("body", { onChange: () => setFailure(undefined) });
@@ -155,11 +155,15 @@ export function TemplateDialog({ scope, original, onClose, returnFocusTo }: {
             <FormField label={t("whatsapp:templates.form.name")} required error={errors.name?.message}>
               <Input autoComplete="off" maxLength={limits.name.maxLength} {...form.register("name", { onChange: () => setFailure(undefined) })} />
             </FormField>
-            <FormField label={t("whatsapp:templates.form.category")} required error={errors.category?.message}>
+            {scope === "platform" ? <div className="grid content-start gap-1.5 text-sm">
+              <span className="font-semibold">{t("whatsapp:templates.form.category")}</span>
+              <span>{t("enums:WhatsAppTemplateCategory.Utility")}</span>
+              <FormError message={errors.category?.message} />
+            </div> : <FormField label={t("whatsapp:templates.form.category")} required error={errors.category?.message}>
               <Picker value={category.field.value || null}
                 options={categories.map((value) => ({ value, label: t(`enums:WhatsAppTemplateCategory.${value}`) }))}
                 onChange={(value) => { if (value !== category.field.value) category.field.onChange(value); }} />
-            </FormField>
+            </FormField>}
             {scope === "organization" ? <div className="md:col-span-2">
               <FormField label={t("whatsapp:templates.form.header")}
                 help={t("whatsapp:templates.form.headerHelp")} error={errors.headerFormat?.message}>
@@ -195,7 +199,7 @@ export function TemplateDialog({ scope, original, onClose, returnFocusTo }: {
                 <Input autoComplete="off" maxLength={variableLimits.example.maxLength} {...form.register(`entries.${number}.example`)} />
               </FormField>
             </div>)}
-            {scope === "organization" && (body.trim() || withDocument) ? <section className="grid gap-1.5 md:col-span-2"
+            {body.trim() || withDocument ? <section className="grid gap-1.5 md:col-span-2"
               aria-label={t("whatsapp:templates.form.preview")}>
               <h3 className="text-[0.78125rem] font-semibold text-[var(--t2)] max-md:text-[0.84375rem]">{t("whatsapp:templates.form.preview")}</h3>
               <div className="flex min-w-0 max-w-105 flex-col gap-2 justify-self-start rounded-xl rounded-tl-[0.25rem] bg-[var(--marca-t)] px-3.5 py-2.5 text-[0.84375rem] leading-normal text-[var(--marca-tx)] max-md:text-[0.9375rem]">
@@ -206,6 +210,9 @@ export function TemplateDialog({ scope, original, onClose, returnFocusTo }: {
                 {body.trim() ? <p className="whitespace-pre-wrap wrap-anywhere">
                   {fillTemplate(body, (number) => entries?.[number]?.example)}
                 </p> : null}
+                {scope === "organization" && category.field.value === "Marketing"
+                  ? <span className="border-t border-[var(--borde)] pt-2 text-center font-semibold">{t("whatsapp:broadcasts.preview.unsubscribe")}</span>
+                  : null}
               </div>
             </section> : null}
           </div>

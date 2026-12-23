@@ -1,7 +1,9 @@
+import { ExternalLink, Smartphone } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
+import { List, ListItem } from "@/shared/ui/List";
 import { FormField } from "@/shared/ui/FormField";
 import { CompanySelect, wholeOrganization } from "./CompanySelect";
 
@@ -20,6 +22,10 @@ export function ConnectNumberDialog({ onContinue, onClose }: {
         <FormField label={t("whatsapp:numbers.connect.company")}>
           <CompanySelect value={company} onChange={setCompany} />
         </FormField>
+        <List label={t("whatsapp:numbers.connect.title")}>
+          <ListItem icon={<ExternalLink />} title={t("whatsapp:numbers.connect.standard")} detail={t("whatsapp:numbers.connect.standardHint")} />
+          <ListItem icon={<Smartphone />} title={t("whatsapp:numbers.connect.coexistence")} detail={t("whatsapp:numbers.connect.coexistenceHint")} />
+        </List>
       </DialogBody>
       <DialogFooter>
         <Button type="button" variant="outline" onClick={onClose}>{t("common:actions.cancel")}</Button>
