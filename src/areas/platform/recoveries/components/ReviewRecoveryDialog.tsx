@@ -3,6 +3,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
+import { Link } from "react-router";
+import { usePermissions } from "@/auth/usePermissions";
+import { DateText } from "@/shared/ui/format/DateText";
 import { RecoveryMethodText } from "./RecoveryMethodText";
 import { z } from "zod";
 import { invalidateNotifications } from "@/layouts/notifications/api";
@@ -47,17 +50,20 @@ function RecoveryMutationOwner({ operation, meta, execute }: {
   return null;
 }
 
-export function ReviewRecoveryDialog({ recovery, returnFocusTo, onClose, onResolved }: {
-  recovery: PlatformRecoveryResponse; returnFocusTo: HTMLElement | null; onClose: () => void; onResolved: (response: VersionResponse, operation: RecoveryOperation) => void;
+export function ReviewRecoveryDialog({ recovery, reviewing, onReview, returnFocusTo, onClose, onResolved }: {
+  recovery: PlatformRecoveryResponse; reviewing: boolean; onReview: () => void; returnFocusTo: HTMLElement | null; onClose: () => void; onResolved: (response: VersionResponse, operation: RecoveryOperation) => void;
 }) {
   const { t } = useTranslation(["platformRecoveries", "common"]); const format = useFormat(); const { phone } = useAppChrome();
+  const { canPlatform } = usePermissions();
+  const accountName = recovery.accountId ? recovery.accountName : null;
   const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo);
   const [submittedAction, setSubmittedAction] = useState<RecoveryAction | null>(null);
   // «Confirmá que sos vos» (Recuperaciones): «Para aprobar el pedido de Pablo Ortiz, …», o rechazarlo.
-  useRecentAuthenticationPurpose(t(`platformRecoveries:reauth.${submittedAction === "reject" ? "reject" : "approve"}${recovery.accountName ? "" : "Unnamed"}`, { name: recovery.accountName ?? "" }));
+  useRecentAuthenticationPurpose(t(`platformRecoveries:reauth.${submittedAction === "reject" ? "reject" : "approve"}${accountName ? "" : "Unnamed"}`, { name: accountName ?? "" }));
   const [operation, setOperation] = useState<RecoveryOperation | null>(null);
-  const pending = recovery.status === "Pending"; const hasAccount = Boolean(recovery.accountId); const base = useRef(recovery.version); const draft = useRef(0); const choice = useRef<RecoveryAction | null>(null);
+  const pending = reviewing && recovery.status === "Pending"; const hasAccount = Boolean(recovery.accountId); const base = useRef(recovery.version); const draft = useRef(0); const choice = useRef<RecoveryAction | null>(null);
   const cancel = useRef<HTMLButtonElement>(null);
+  useEffect(() => { if (pending) cancel.current?.focus(); }, [pending]);
   const schema = useMemo(() => z.object({ reason: z.string().trim().min(1, t("common:reasonDialog.reasonRequired")) }), [t]);
   const form = useForm<z.infer<typeof schema>>({ resolver: zodResolver(schema), defaultValues: { reason: "" }, reValidateMode: "onSubmit" });
   const { getValues, setError } = form; const { failure, fail, clear, close, closeSucceeded } = useDialogFailure(onClose, recoveriesQueryRoot, recoveryStateConflictCodes);
@@ -82,19 +88,22 @@ export function ReviewRecoveryDialog({ recovery, returnFocusTo, onClose, onResol
     if (choice.current && choice.current !== action) draft.current++;
     choice.current = action; clear(); setOperation({ id: recovery.id, action, version: base.current, reason: values.reason, draft: draft.current });
   });
+  const account = accountName || <EmptyValue />;
   const items = [
+    { key: "status", label: t("platformRecoveries:columns.status"), value: <StatusBadge tones={recoveryStatusTones} value={recovery.status} /> },
     { key: "previous", label: t("platformRecoveries:review.previous"), value: <RecoveryMethodText type={recovery.previousMethodType} value={recovery.previousMethod} /> },
     { key: "new", label: t("platformRecoveries:columns.new"), value: recovery.newMethodType === "Phone" && recovery.newMethod.startsWith("+") ? <Trans i18nKey="platformRecoveries:review.verifiedPhone" components={{ phone: <RecoveryMethodText type={recovery.newMethodType} value={recovery.newMethod} /> }} /> : t("platformRecoveries:review.verified", { method: recovery.newMethod }) },
-    { key: "account", label: t("platformRecoveries:review.account"), value: hasAccount ? recovery.accountName || <EmptyValue /> : t("platformRecoveries:review.none") },
-    ...(!pending ? [
-      { key: "status", label: t("platformRecoveries:columns.status"), value: <StatusBadge tones={recoveryStatusTones} value={recovery.status} /> },
+    { key: "account", label: t("platformRecoveries:review.account"), value: !recovery.accountId ? t("platformRecoveries:review.none") : !pending && canPlatform("platform.accounts.read")
+      ? <Link className="underline" to={`/plataforma/cuentas/${encodeURIComponent(recovery.accountId)}`}>{account}</Link> : account },
+    ...(recovery.status !== "Pending" ? [
+      { key: "decidedAt", label: t("platformRecoveries:decisionTime"), value: <DateText kind="dateTime" value={recovery.decidedAtUtc} /> },
       { key: "decidedBy", label: t("platformRecoveries:review.decidedBy"), value: recovery.decidedBy || <EmptyValue /> },
       { key: "reason", label: t("common:reasonDialog.reason"), value: recovery.reason || <EmptyValue /> },
     ] : []),
   ];
   // Tablero Recuperaciones («Criterio · Decisiones», 161): el título nombra el pedido (la cuenta o, si no hay, el método de
   // antes), «Aprobar» es la principal, «Rechazar» la secundaria y el foco arranca en «Cancelar».
-  const requester = recovery.accountName || (recovery.previousMethodType === "Phone" && /^\+[1-9]\d{1,14}$/u.test(recovery.previousMethod)
+  const requester = accountName || (recovery.previousMethodType === "Phone" && /^\+[1-9]\d{1,14}$/u.test(recovery.previousMethod)
     ? format.formatPhone(recovery.previousMethod) : recovery.previousMethod);
   return <Dialog open onOpenChange={(open) => { if (!open) close(); }}><DialogContent onCloseAutoFocus={restoreFocus}
     onOpenAutoFocus={(event) => { if (!pending) return; event.preventDefault(); cancel.current?.focus(); }}>
@@ -102,7 +111,7 @@ export function ReviewRecoveryDialog({ recovery, returnFocusTo, onClose, onResol
     <DialogHeader><DialogTitle>{t(pending ? "platformRecoveries:review.title" : "platformRecoveries:review.resolvedTitle", { name: requester })}</DialogTitle></DialogHeader>
     <form noValidate onSubmit={(event) => { event.preventDefault(); }} className="flex min-h-0 flex-col">
       <DialogBody><DialogDescription>{t("platformRecoveries:review.requested", { date: format.formatDateTime(recovery.createdAtUtc) })}</DialogDescription>
-        <DetailGrid items={items} phone={phone} />
+        <DetailGrid layout="summary" items={items} phone={phone} />
         {pending ? <><Banner tone={hasAccount ? "info" : "warning"}>{t(hasAccount ? "platformRecoveries:review.withAccount" : "platformRecoveries:review.withoutAccount")}</Banner>
           <FormField label={t("common:reasonDialog.reason")} required error={form.formState.errors.reason?.message}>
             <Textarea {...form.register("reason")} onChange={(event) => { void form.register("reason").onChange(event); draft.current++; setOperation(null); form.clearErrors("reason"); clear(); }} disabled={busy} />
@@ -111,7 +120,10 @@ export function ReviewRecoveryDialog({ recovery, returnFocusTo, onClose, onResol
         <Button ref={cancel} type="button" variant="outline" onClick={close}>{t("common:actions.cancel")}</Button>
         <Button type="button" variant="outline" disabled={busy} pending={busy && submittedAction === "reject"} pendingLabel={t("platformRecoveries:actions.rejecting")} onClick={() => { void submit("reject")(); }}>{t("platformRecoveries:actions.reject")}</Button>
         <Button type="button" disabled={busy || !hasAccount} pending={busy && submittedAction === "approve"} pendingLabel={t("platformRecoveries:actions.approving")} onClick={() => { void submit("approve")(); }}>{t("platformRecoveries:actions.approve")}</Button>
-      </> : <Button type="button" variant="outline" onClick={close}>{t("common:actions.close")}</Button>}</DialogFooter>
+      </> : <>
+        <Button type="button" variant="outline" onClick={close}>{t("common:actions.close")}</Button>
+        {recovery.status === "Pending" ? <Button type="button" onClick={() => { base.current = recovery.version; onReview(); }}>{t("platformRecoveries:actions.review")}</Button> : null}
+      </>}</DialogFooter>
     </form>
   </DialogContent></Dialog>;
 }

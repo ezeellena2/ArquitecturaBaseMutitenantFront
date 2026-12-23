@@ -10,6 +10,7 @@ import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { asPhone } from "@/test/utils/phone";
 import { server } from "@/test/mocks/server";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
+import { legalDocumentsQueryKey } from "../api/legalDocuments";
 beforeAll(async () => { await import("./PublishLegalVersionPage"); await import("./LegalDocumentsPage"); });
 
 beforeEach(async () => {
@@ -17,6 +18,24 @@ beforeEach(async () => {
   server.use(http.get("/api/platform/legal-documents", () => HttpResponse.json([{ kind: "Terms", currentVersion: 2, currentEffectiveAtUtc: "2026-06-01T03:00:00Z", versions: [{ id: "t2", version: 2, effectiveAtUtc: "2026-06-01T03:00:00Z", isCurrent: true }] }, { kind: "Privacy", currentVersion: 1, currentEffectiveAtUtc: "2026-01-12T03:00:00Z", versions: [{ id: "p8", version: 8, effectiveAtUtc: "2026-11-01T03:00:00Z", isCurrent: false }, { id: "p1", version: 1, effectiveAtUtc: "2026-01-12T03:00:00Z", isCurrent: true }] }])));
 });
 describe("Publicar documento legal", () => {
+  it("F6 si cambia el próximo número, retira la confirmación y conserva el borrador", async () => {
+    const user = userEvent.setup(); let posts = 0;
+    server.use(http.post("/api/platform/legal-documents", () => { posts++; return HttpResponse.json({}); }));
+    const page = renderRouteWithProviders("/plataforma/legales/nueva", { as: "platform-operator" });
+    fireEvent.change(await screen.findByRole("textbox", { name: "Vigente desde" }), { target: { value: "01/11/2026" } });
+    fireEvent.change(screen.getByRole("textbox", { name: "En español" }), { target: { value: "Texto" } });
+    fireEvent.change(screen.getByRole("textbox", { name: "En inglés" }), { target: { value: "Text" } });
+    await user.click(screen.getByRole("button", { name: "Publicar" }));
+    expect(await screen.findByRole("alertdialog")).toHaveTextContent("versión 3");
+    await act(async () => { page.queryClient.setQueryData(legalDocumentsQueryKey, [{ kind: "Terms", versions: [{ version: 3 }] }]); });
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument());
+    expect(screen.getByRole("textbox", { name: "En español" })).toHaveValue("Texto");
+    await user.click(screen.getByRole("button", { name: "Publicar" }));
+    const dialog = await screen.findByRole("alertdialog");
+    expect(dialog).toHaveTextContent("versión 4");
+    await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+    expect(posts).toBe(0);
+  });
   it.each(["Cancelar", "Volver a Documentos legales"])("%s pregunta con cambios, sin «Cambios sin guardar»; Seguir editando conserva todo", async (action) => {
     const user = userEvent.setup(); const { router } = renderRouteWithProviders("/plataforma/legales/nueva", { as: "platform-operator" });
     const content = await screen.findByRole("textbox", { name: "En español" }); fireEvent.change(content, { target: { value: "Borrador" } });
@@ -40,7 +59,7 @@ describe("Publicar documento legal", () => {
     fireEvent.change(await screen.findByRole("textbox", { name: "Vigente desde" }), { target: { value: "01/01/2026" } });
     fireEvent.change(screen.getByRole("textbox", { name: "En español" }), { target: { value: "Texto es" } }); fireEvent.change(screen.getByRole("textbox", { name: "En inglés" }), { target: { value: "Text en" } });
     await user.click(screen.getByRole("button", { name: "Publicar" })); await user.click(within(await screen.findByRole("alertdialog")).getByRole("button", { name: "Publicar" }));
-    const message = Object.values(errors)[0][0]; expect(await screen.findByText(message)).toBeVisible(); expect(screen.getByRole("textbox", { name: field })).toHaveAccessibleDescription(message);
+    const message = Object.values(errors)[0][0]; expect(await screen.findByText(message)).toBeVisible(); expect(screen.getByRole("textbox", { name: field })).toHaveAccessibleDescription(field === "Vigente desde" ? "La fecha se interpreta en tu zona horaria. " + message : message);
     expect(screen.getByRole("textbox", { name: "En español" })).toHaveValue("Texto es"); expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
   });
   it("EffectiveDatePast sin errors usa code para ubicar el detail en fecha", async () => {
@@ -49,7 +68,7 @@ describe("Publicar documento legal", () => {
     fireEvent.change(await screen.findByRole("textbox", { name: "Vigente desde" }), { target: { value: "01/01/2026" } });
     fireEvent.change(screen.getByRole("textbox", { name: "En español" }), { target: { value: "Texto es" } }); fireEvent.change(screen.getByRole("textbox", { name: "En inglés" }), { target: { value: "Text en" } });
     await user.click(screen.getByRole("button", { name: "Publicar" })); await user.click(within(await screen.findByRole("alertdialog")).getByRole("button", { name: "Publicar" }));
-    expect(await screen.findByText("Fecha anterior al día actual de tu zona.")).toBeVisible(); expect(screen.getByRole("textbox", { name: "Vigente desde" })).toHaveAccessibleDescription("Fecha anterior al día actual de tu zona.");
+    expect(await screen.findByText("Fecha anterior al día actual de tu zona.")).toBeVisible(); expect(screen.getByRole("textbox", { name: "Vigente desde" })).toHaveAccessibleDescription("La fecha se interpreta en tu zona horaria. Fecha anterior al día actual de tu zona.");
   });
   it.each(["Legal.Publication.CulturesMismatch", "Request.IdempotencyKeyReused", "Authorization.Forbidden"])("%s sin campo va en la franja, nunca por comparar texto", async (code) => {
     const user = userEvent.setup(); server.use(http.post("/api/platform/legal-documents", () => HttpResponse.json({ code, detail: "El servidor rechazó la publicación.", errors: code === "Legal.Publication.CulturesMismatch" ? { contents: ["Revisá los idiomas."] } : undefined }, { status: 400 })));
@@ -95,7 +114,7 @@ describe("Publicar documento legal", () => {
     const { container } = renderRouteWithProviders("/plataforma/legales/nueva?documento=Privacy", { as: "platform-operator" });
     expect(await screen.findByRole("heading", { name: "Publicar versión nueva", level: 1 })).toBeVisible();
     expect(await screen.findByText("Política de privacidad · versión 9")).toBeVisible();
-    expect(screen.getByText("Al publicarla, todas las cuentas tienen que aceptarla de nuevo para seguir usando el servicio. Una versión publicada no se edita.")).toBeVisible();
+    expect(screen.getByText("Cuando entre en vigencia, todas las cuentas tendrán que aceptarla para seguir usando el servicio. Una versión publicada no se edita.")).toBeVisible();
     expect(screen.getByRole("heading", { name: "Versión" })).toBeVisible(); expect(screen.getByRole("heading", { name: "Contenido" })).toBeVisible();
     expect(screen.getByRole("button", { name: /^Documento( |$)/ })).toHaveTextContent("Política de privacidad");
     expect(screen.getByRole("textbox", { name: "En español" })).toHaveAttribute("maxlength", "100000"); expect(screen.getByRole("textbox", { name: "En inglés" })).toBeVisible();

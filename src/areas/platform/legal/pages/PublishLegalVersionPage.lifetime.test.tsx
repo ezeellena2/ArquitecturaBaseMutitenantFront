@@ -26,6 +26,21 @@ async function ask(user: ReturnType<typeof userEvent.setup>) { await user.click(
 async function send(user: ReturnType<typeof userEvent.setup>) { await user.click(within(await ask(user)).getByRole("button", { name: "Publicar" })); }
 
 describe("vida y reintentos nativos de publicación", () => {
+  it("F6 cancelar la identidad conserva el borrador sin reenviar la publicación", async () => {
+    const user = userEvent.setup(); let writes = 0;
+    server.use(http.post("/api/platform/legal-documents", () => {
+      writes++;
+      return HttpResponse.json({ code: "Auth.Platform.ReauthenticationRequired" }, { status: 403 });
+    }));
+    renderRouteWithProviders("/plataforma/legales/nueva", { as: "platform-operator" });
+    await fill(); await send(user);
+    const proof = await screen.findByRole("dialog", { name: "Confirmá que sos vos" });
+    expect(proof).toHaveTextContent("Para publicar la versión 3 de Términos y condiciones");
+    await user.click(within(proof).getByRole("button", { name: "Cancelar" }));
+    await user.click(within(await screen.findByRole("alertdialog")).getByRole("button", { name: "Cancelar" }));
+    expect(screen.getByRole("textbox", { name: "En español" })).toHaveValue("Texto es");
+    expect(writes).toBe(1);
+  });
   it.each([false, true])("Retry conserva clave y recorrido de éxito sin depender del observer (%s)", async (detached) => {
     const user = userEvent.setup(); const keys: (string | null)[] = []; const succeedAt = detached ? 3 : 2;
     server.use(http.post("/api/platform/legal-documents", ({ request }) => { keys.push(request.headers.get("Idempotency-Key")); return keys.length < succeedAt ? HttpResponse.error() : HttpResponse.json({ id: "t37", version: 37 }, { status: 201 }); }));
