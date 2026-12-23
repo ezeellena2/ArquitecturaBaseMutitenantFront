@@ -218,6 +218,12 @@ describe("interfaz del asistente", () => {
     await act(async () => { await changeCulture(culture); });
     expect(await screen.findByText((_, element) => element?.tagName === "P" && element.textContent === text)).toBeVisible();
   });
+  it("V7F: las consultas rápidas tienen nombre e icono, sin ofrecer las de otro acceso", async () => {
+    setup({ ...state, quickQueries: [...state.quickQueries, { key: "today_security", labelKey: "unknown" }] }, true);
+    const action = await screen.findByRole("button", { name: "Usuarios activos" });
+    expect(action.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.queryByRole("button", { name: "Seguridad de hoy" })).not.toBeInTheDocument();
+  });
   it("el saldo de bienvenida queda debajo de la caja y antes de consultas fijas", async () => {
     setup({ ...state, remainingMessages: 1 });
     const remaining = await screen.findByText((_, element) => element?.tagName === "P" && element.textContent === "Te queda 1 consulta hoy.");
