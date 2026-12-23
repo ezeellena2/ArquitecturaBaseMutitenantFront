@@ -48,15 +48,17 @@ function markReadIn(list: NotificationListResponse, id: string): NotificationLis
  */
 export function useNotifications({ refetchOnMount = true }: { refetchOnMount?: boolean | "always" } = {}): Notifications {
   const auth = useContext(AuthContext);
-  const enabled = auth?.isAuthenticated === true;
   const { t } = useTranslation("notifications");
   const { data: me } = useCurrentUser();
+  const enabled = auth?.isAuthenticated === true && !!me;
+  // El prefijo sigue recibiendo los avisos en vivo. No compartir resultados ni lecturas entre accesos.
+  const queryKey = [...notificationsQueryKey, me?.id, me?.access, me?.activeTenantId] as const;
   const { formatDate } = useFormat();
   const newVersion = useNewVersion();
   const modules = useModuleRegistry();
   const queryClient = useQueryClient();
   const query = useQuery({
-    queryKey: notificationsQueryKey,
+    queryKey,
     queryFn: ({ signal }) => fetchNotifications(signal),
     enabled,
     refetchOnMount,
@@ -68,18 +70,21 @@ export function useNotifications({ refetchOnMount = true }: { refetchOnMount?: b
     mutationFn: markNotificationRead,
     // Lo que no se pudo marcar vuelve sin leer en la próxima lectura: no vale un aviso abajo.
     meta: { handlesError: true },
-    onMutate: async (id: string) => {
-      await queryClient.cancelQueries({ queryKey: notificationsQueryKey });
-      queryClient.setQueryData<NotificationListResponse>(notificationsQueryKey, (list) => list ? markReadIn(list, id) : list);
+    onMutate: (id: string) => {
+      queryClient.setQueryData<NotificationListResponse>(queryKey, (list) => list ? markReadIn(list, id) : list);
     },
-    onError: () => { void queryClient.invalidateQueries({ queryKey: notificationsQueryKey }); },
+    onError: () => { void queryClient.invalidateQueries({ queryKey }); },
   });
 
   const kinds = [...coreNotificationKinds, ...modules.flatMap((module) => module.notifications ?? [])];
+  const failed = query.isError;
+  // Hasta que termine la relectura, la lista anterior no acredita acceso al aviso ni a su destino.
+  const loading = enabled && (query.fetchStatus !== "idle" || query.isPending);
+  const items = enabled && !loading && !failed ? query.data?.items ?? [] : [];
   const rows: NotificationRow[] = [
     ...(newVersion ? [{ key: "new-version", text: t("newVersion"), tone: "version" as const, occurredAtUtc: newVersion.detectedAtUtc,
       unread: true, to: null, open: newVersion.reload }] : []),
-    ...(query.data?.items ?? []).flatMap((item): NotificationRow[] => {
+    ...items.flatMap((item): NotificationRow[] => {
       const kind = kinds.find((entry) => entry.kind === item.kind);
       if (!kind || kind.guard && (!me || kind.guard(me) !== "allowed")) return [];
       const { text, tone } = kind.describe(item, t, formatDate);
@@ -91,7 +96,7 @@ export function useNotifications({ refetchOnMount = true }: { refetchOnMount?: b
   return {
     rows,
     unread: rows.filter((row) => row.unread).length,
-    status: query.data ? "ready" : query.isError ? "error" : enabled ? "loading" : "ready",
+    status: loading ? "loading" : failed ? "error" : "ready",
     refresh: () => { if (enabled) void query.refetch(); },
   };
 }

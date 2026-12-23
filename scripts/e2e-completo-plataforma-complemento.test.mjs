@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { chromium } from "playwright";
 import { supplementPlatformDefinitions, supplementPlatformProofGroups, supplementPlatformLimitations, supplementPhoneFixtures, requireAuditOnlyActor, requirePendingOperator, requireRecoveryUnchanged, requireRejectedNotice, requireCreationProfileIsolation, requireInvitedOwnerBusinessOnly, requireIdenticalReplay, requireUniqueOrganizationNotice, requireOperatorDeletion } from "./e2e-completo-plataforma-complemento.mjs";
 import { backendUseCases } from "./e2e-completo-inventario-back.mjs";
 import { guidedCases, screens } from "./e2e-completo-inventario-front.mjs";
@@ -94,22 +95,31 @@ test("la reparación18 prepara sólo persona y organización propias por UI y co
   }
 });
 
-test("la fila móvil de Email usa los dos métodos combinados y no exige textos separados inexistentes", () => {
-  for (const sameMask of [false, true]) {
-    const item = { previousMethodType: "Email", newMethodType: "Email", previousMethod: "e2•••@example.test", newMethod: sameMask ? "e2•••@example.test" : "re•••@propia.example.test" };
-    const target = { text: `${item.previousMethod} → ${item.newMethod} Pendiente` };
-    const all = [target, { text: `${item.newMethod} → ${item.previousMethod} Resuelto` }];
-    const page = { viewportSize: () => ({ width: 390 }), getByRole: (role) => {
-      assert.equal(role, "listitem"); return { filter: ({ hasText, has }) => {
-        assert.equal(has, undefined, "Email se dibuja como un texto combinado, sin spans por máscara.");
-        assert.equal(hasText, `${item.previousMethod} → ${item.newMethod}`);
-        return all.filter((row) => row.text.includes(hasText));
-      } };
-    } };
-    const rows = platform.supplementRecoveryRow(page, item);
-    assert.ok(rows.includes(target));
-    if (!sameMask) assert.deepEqual(rows, [target]);
-  }
+test("las recuperaciones por correo se distinguen por pedido aun con iguales nombres y máscaras", async () => {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    for (const width of [1440, 390]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      page.setDefaultTimeout(2500);
+      const rows = ["otro", "pedido"].map((id) => `<button data-detail-id="${id}">Misma cuenta</button>
+        <button aria-label="Acciones de misma cuenta" onclick="document.body.dataset.selected='${id}';document.querySelector('[role=menuitem]').hidden=false">Acciones</button>`);
+      const list = width === 390 ? `<ul>${rows.map((row) => `<li>${row}</li>`).join("")}</ul>` : `<table><tbody>${rows.map((row) => `<tr><td>${row}</td></tr>`).join("")}</tbody></table>`;
+      for (const newMethod of ["e2•••@example.test", "re•••@propia.example.test"]) {
+        const item = { id: "pedido", status: "Pending", previousMethodType: "Email", newMethodType: "Email", previousMethod: "e2•••@example.test", newMethod };
+        await page.setContent(`${list}<button hidden role="menuitem" onclick="document.querySelector('dialog').showModal()">Revisar</button>
+          <dialog aria-label="Revisar el pedido de Misma cuenta"><dl>
+            <div><dt>Entraba con</dt><dd>${item.previousMethod}</dd></div>
+            <div><dt>Método nuevo</dt><dd>${newMethod} · verificado</dd></div>
+          </dl></dialog>`);
+        const { dialog } = await platform.reviewRecovery(page, item);
+        assert.equal(await page.locator("body").getAttribute("data-selected"), item.id);
+        assert.ok(await dialog.isVisible());
+        await dialog.evaluate((element) => element.close());
+        await assert.rejects(platform.reviewRecovery(page, { ...item, newMethod: "ot•••@example.test" }), /no corresponde al pedido/);
+      }
+      await page.close();
+    }
+  } finally { await browser.close(); }
 });
 
 test("los destinos propios se distinguen aun después de ocultar el correo y conservan example.test", () => {

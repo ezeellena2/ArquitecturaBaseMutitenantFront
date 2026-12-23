@@ -44,9 +44,9 @@ function BellMenu() {
   }}>
     <PopoverTrigger asChild>
       <button type="button" aria-label={label}
-        className="relative inline-flex size-9.5 shrink-0 items-center justify-center rounded-[0.25rem] text-[var(--t2)] hover:bg-[var(--lado-hover)] hover:text-[var(--t1)] focus-visible:outline-2 focus-visible:outline-[var(--foco)] data-[state=open]:bg-[var(--lado-hover)] data-[state=open]:text-[var(--t1)]">
+        className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-[var(--t2)] hover:bg-[var(--lado-hover)] hover:text-[var(--t1)] focus-visible:outline-2 focus-visible:outline-[var(--foco)] data-[state=open]:bg-[var(--lado-hover)] data-[state=open]:text-[var(--t1)]">
         <BellIcon className="size-5" />
-        {unread > 0 ? <span aria-hidden="true" className="absolute top-0.5 right-px inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-[0.25rem] border-2 border-[var(--lado)] bg-[var(--marca)] px-1.25 text-[0.6875rem] leading-none font-bold text-[var(--superficie)]">
+        {unread > 0 ? <span aria-hidden="true" className="absolute top-0.5 right-px inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full border-2 border-[var(--lado)] bg-[var(--marca)] px-1.25 text-[0.6875rem] leading-none font-bold text-[var(--superficie)]">
           <NumberText value={unread} />
         </span> : null}
       </button>

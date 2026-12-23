@@ -651,6 +651,7 @@ body,
   [class~="rounded-t-[1rem]"] { border-top-left-radius: 0.3571rem; border-top-right-radius: 0.3571rem; }
   [class~="md:rounded-[0.5rem]"] { border-radius: 0.3571rem; }
   [class~="md:rounded-[0.75rem]"] { border-radius: 0.3571rem; }
+  [class~="md:rounded-xl"] { border-radius: 0.3571rem; }
 }
 
 /* Dimensiones de las piezas de escritorio. La fila puede crecer con el contenido. */

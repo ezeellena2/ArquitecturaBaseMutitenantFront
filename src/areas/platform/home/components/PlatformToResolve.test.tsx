@@ -1,3 +1,4 @@
+import userEvent from "@testing-library/user-event";
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { http, HttpResponse } from "msw";
@@ -5,6 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 import { AppProviders } from "@/app/providers";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { createQueryClient } from "@/shared/api/queryClient";
+import { getAccessError } from "@/shared/api/accessErrorStore";
 import type { ApiSchemas, MeResponse } from "@/shared/api/types";
 import { server } from "@/test/mocks/server";
 import { fixtureAuth } from "@/test/mocks/authContext";
@@ -97,4 +99,93 @@ describe("Para resolver del núcleo de Plataforma", () => {
     expect(screen.queryByText("Gamma S.A.")).not.toBeInTheDocument();
     expect(requests).toBe(1);
   });
+});
+
+
+it("D50 conserva altas cuando falla Recuperaciones y reintenta solo esa fuente", async () => {
+  const user = userEvent.setup();
+  let reads = 0;
+  let retries = 0;
+  server.use(http.get("/api/platform/tenants/paged", () => {
+    reads++;
+    return HttpResponse.json(platformTenantsPage([platformTenantRows[0]!], 100));
+  }), http.get("/api/platform/recoveries/paged", () => ++retries === 1
+    ? new HttpResponse(null, { status: 500 }) : HttpResponse.json(recoveryPage([]))));
+  mount(["platform.tenants.read", "platform.recoveries.manage"]);
+  const retry = await screen.findByRole("button", { name: "Reintentar" });
+  expect(screen.getByText("Gamma S.A.")).toBeVisible();
+  await user.click(retry);
+  await waitFor(() => expect(retry).not.toBeInTheDocument());
+  expect(reads).toBe(1);
+  expect(retries).toBe(2);
+});
+
+it("D49 conserva el reintento en el detalle ante un 503", async () => {
+  const user = userEvent.setup();
+  let reads = 0;
+  server.use(http.get("/api/platform/tenants/paged", () => ++reads === 2
+    ? new HttpResponse(null, { status: 503 }) : HttpResponse.json(platformTenantsPage([platformTenantRows[0]!], 100))));
+  mount(["platform.tenants.read"]);
+  await user.click(await screen.findByRole("button", { name: /Gamma/ }));
+  const retry = await screen.findByRole("button", { name: "Reintentar" });
+  const dialog = screen.getByRole("dialog");
+  expect(dialog).toContainElement(retry);
+  await user.click(retry);
+  expect(await within(dialog).findByRole("link", { name: "Revisar" })).toBeVisible();
+  expect(reads).toBe(3);
+});
+
+it.each([true, false])("D49 un 403 al abrir el detalle retira solo la fuente revocada mientras se relee la sesión, recuperación %s", async (recovery) => {
+  const user = userEvent.setup();
+  const tenant = platformTenantRows[0]!;
+  const request = platformRecoveries[0]!;
+  const permissions = [recovery ? "platform.tenants.read" : "platform.recoveries.manage"];
+  const denied = recovery ? request.previousMethod : tenant.name;
+  const allowed = recovery ? tenant.name : request.previousMethod;
+  let refresh = false;
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => { release = resolve; });
+  server.use(
+    http.get("/api/platform/tenants/paged", () => HttpResponse.json(platformTenantsPage([tenant], 100))),
+    http.get("/api/platform/recoveries/paged", () => HttpResponse.json(recoveryPage([request]))),
+    http.get("/api/me", async () => {
+      refresh = true;
+      await gate;
+      return HttpResponse.json({ ...platformOperator, effectivePermissions: { organization: [], companies: {}, platform: permissions } });
+    }),
+  );
+  const { client } = mount(["platform.tenants.read", "platform.recoveries.manage"]);
+  await screen.findByRole("button", { name: allowed });
+  const trigger = await screen.findByRole("button", { name: denied });
+  server.use(http.get(recovery ? "/api/platform/recoveries/paged" : "/api/platform/tenants/paged",
+    () => HttpResponse.json({ code: "Authorization.Forbidden" }, { status: 403 })));
+  try {
+    await user.click(trigger);
+    await waitFor(() => expect(refresh).toBe(true));
+    expect(getAccessError()).toBeNull();
+    await waitFor(() => expect(trigger).not.toBeInTheDocument());
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: allowed })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Revisar" })).toHaveAttribute("href", recovery
+      ? "/plataforma/organizaciones/" + tenant.id : "/plataforma/recuperaciones?status=Pending");
+  } finally { release(); }
+  await waitFor(() => expect(client.getQueryData<MeResponse>(currentUserQueryKey)?.effectivePermissions.platform).toEqual(permissions));
+  expect(screen.queryByRole("button", { name: denied })).not.toBeInTheDocument();
+});
+
+it("D49 vuelve a leer el alta antes de ofrecer revisión y cierra al perder permiso", async () => {
+  const user = userEvent.setup();
+  let reads = 0;
+  server.use(http.get("/api/platform/tenants/paged", () => {
+    reads++;
+    return HttpResponse.json(platformTenantsPage([platformTenantRows[0]!], 100));
+  }));
+  const { client } = mount(["platform.tenants.read"]);
+  await user.click(await screen.findByRole("button", { name: /Gamma S\.A\./ }));
+  const dialog = await screen.findByRole("dialog");
+  expect(await within(dialog).findByRole("link", { name: "Revisar" })).toHaveAttribute("href", "/plataforma/organizaciones/" + platformTenantRows[0]!.id);
+  expect(reads).toBeGreaterThan(1);
+  act(() => { client.setQueryData(currentUserQueryKey, { ...platformOperator, effectivePermissions: { organization: [], companies: {}, platform: [] } }); });
+  await waitFor(() => expect(dialog).not.toBeInTheDocument());
 });
