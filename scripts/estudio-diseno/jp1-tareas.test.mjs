@@ -73,6 +73,34 @@ for (const prefix of ["", "M-"]) {
         assert.ok(await p.locator(".identity:focus").count());
     });
 
+    scenario("Antes de separar, volver conserva la protección", "Tareas", "Antes de separar", async (p, click) => {
+        const filter = p.getByRole("combobox", { name: "Estado" });
+        await filter.selectOption({ label: "Protegida" });
+        const ids = await p
+            .locator("[data-job]")
+            .evaluateAll((rows) => rows.map((r) => Number(r.dataset.job)));
+        // Solo cuotas (7) e idempotencia (8) ya admiten cambios en esta variante.
+        assert.deepEqual(ids.sort((a, b) => a - b), [
+            1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+        ]);
+
+        const task = p.locator('[data-job="16"]');
+        await task.locator("[data-act=menu]").click();
+        const dialog = p.getByRole("dialog");
+        const writes = "[data-act=edit], [data-act=run], [data-act=save]";
+        assert.equal(await dialog.locator(writes).count(), 0);
+        await dialog.locator("[data-act=detail]").click();
+        assert.match(await dialog.innerText(), /protección entre versiones/);
+        assert.equal(await dialog.locator(writes).count(), 0);
+        await click("history");
+        await click("schedule");
+        assert.equal(await p.locator("main h1").innerText(), "Mensajes de WhatsApp");
+        assert.equal(await p.locator("main").locator(writes).count(), 0);
+        await click("back");
+        assert.equal(await filter.inputValue(), "Protegida");
+        assert.ok(await task.locator(".identity:focus").count());
+    });
+
     for (const [profile, save, run] of [
         ["Solo consulta", 0, 0],
         ["Solo administrar", 1, 0],
