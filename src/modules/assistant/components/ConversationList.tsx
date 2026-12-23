@@ -1,9 +1,10 @@
 import { AssistantRuntimeProvider, ThreadListItemPrimitive, ThreadListPrimitive, useExternalStoreRuntime, type ThreadMessageLike } from "@assistant-ui/react";
 import type { ReactNode } from "react";
-import { MessagesSquare, Plus } from "lucide-react";
+import { MessagesSquare, Plus, Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { AssistantConversationSummaryResponse } from "@/modules/assistant/api/types";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
+import { DateText } from "@/shared/ui/format/DateText";
 import { Button } from "@/shared/ui/button";
 import { RowActions, type RowAction } from "@/shared/ui/RowActions";
 import { MoreVerticalIcon } from "@/shared/ui/icons";
@@ -36,18 +37,24 @@ function useConversationGroup(props: ConversationListProps, saved: boolean) {
 function Group({ saved, query, ...props }: ConversationListProps & { saved: boolean; query: ReturnType<typeof useConversationGroup> }) {
   const { t } = useTranslation("assistant");
   const format = useFormat();
-  return <section className="flex flex-col gap-1">
-    <h2 className="flex items-center gap-1.5 px-2.5 pt-3.5 pb-1.5 text-[0.78125rem] font-semibold text-[var(--t3)]">{t(saved ? "history.saved" : "history.recent")}
+  return <section className="flex flex-col">
+    <h2 className="flex items-center gap-1.5 border-y border-[var(--borde)] bg-[var(--s2)] px-3 py-2 text-[0.78125rem] font-semibold text-[var(--t3)]">{t(saved ? "history.saved" : "history.recent")}
       {!saved ? <InfoButton tone="inherit" label={t("history.retention", { days: format.formatInteger(props.retentionDays) })} onClick={props.onRetentionInfo} /> : null}
     </h2>
     <ThreadListPrimitive.Items>{({ threadListItem }) => {
       const conversation = query.items.find((item) => item.id === threadListItem.id);
       if (!conversation) return null;
       const title = assistantConversationTitle(conversation, t);
-      return <ThreadListItemPrimitive.Root className={`flex min-w-0 items-center rounded-lg ${props.selectedId === conversation.id ? "bg-[var(--marca-t)] shadow-[inset_3px_0_0_var(--marca)]" : "hover:bg-[var(--s2)]"}`}>
+      return <ThreadListItemPrimitive.Root className={`flex min-w-0 items-center gap-1 border-b border-[var(--borde)] pr-1 last:border-b-0 ${props.selectedId === conversation.id ? "bg-[var(--marca-t)] shadow-[inset_3px_0_0_var(--marca)]" : "hover:bg-[var(--s2)]"}`}>
       <ThreadListItemPrimitive.Trigger asChild><button type="button" aria-current={props.selectedId === conversation.id ? "true" : undefined}
-        className="min-w-0 flex-1 px-2.5 py-2 text-left text-sm [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-[var(--foco)]"><ThreadListItemPrimitive.Title /></button></ThreadListItemPrimitive.Trigger>
-      {props.onActions ? <button type="button" aria-label={t("history.actions", { title })} className="flex size-11 items-center justify-center" onClick={() => props.onActions?.(conversation)}><MoreVerticalIcon className="size-5" /></button>
+        className="flex min-h-13 min-w-0 flex-1 items-center gap-2 px-2 py-2 text-left text-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--foco)]">
+        <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-[var(--marca-t)] text-[var(--marca-tx)]">
+          <Sparkles aria-hidden="true" className="size-4" />
+        </span>
+        <span className="min-w-0 flex-1 font-medium wrap-anywhere"><ThreadListItemPrimitive.Title /></span>
+      </button></ThreadListItemPrimitive.Trigger>
+      {conversation.available ? <DateText value={conversation.lastActivityAtUtc} kind="dateTime" className="w-min text-right text-xs text-[var(--t3)]" /> : null}
+      {props.onActions ? <button type="button" aria-label={t("history.actions", { title })} className="flex size-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-[var(--foco)]" onClick={() => props.onActions?.(conversation)}><MoreVerticalIcon className="size-5" /></button>
         : <RowActions label={t("history.actions", { title })} title={title} actions={props.actions(conversation)} />}
     </ThreadListItemPrimitive.Root>;
     }}</ThreadListPrimitive.Items>
@@ -69,15 +76,16 @@ export function ConversationList(props: ConversationListProps) {
     onSwitchToNewThread: props.onNew, onSwitchToThread: props.onSelect,
   } } });
   return <AssistantRuntimeProvider runtime={runtime}><ThreadListPrimitive.Root className="flex min-h-0 flex-1 flex-col">
-    <div className="flex shrink-0 items-center gap-2 border-b border-[var(--borde)] px-2.5 py-3">
+    <div data-slot="page-cover" className="relative isolate mb-3 flex min-h-15 shrink-0 flex-wrap items-center gap-2 px-3 py-3 text-[var(--superficie)] lg:min-h-22">
+      <span className="min-w-0 flex-1 font-semibold wrap-anywhere md:max-xl:basis-full">{t(props.toggle ? "history.title" : "title")}</span>
       <ThreadListPrimitive.New asChild>
-        <Button type="button" variant="outline" className="h-auto min-h-9 min-w-0 flex-1 border-[var(--marca)] px-1.5 py-1.5 text-center text-[0.8125rem] whitespace-normal text-[var(--marca-tx)] hover:bg-[var(--marca-t)]">
+        <Button type="button" variant="outline" className="h-auto min-h-11 min-w-0 max-w-[55%] md:max-xl:max-w-none md:max-xl:flex-1 bg-[var(--superficie)] px-1.5 py-1.5 text-center text-[0.8125rem] whitespace-normal text-[var(--marca-tx)] hover:bg-[var(--marca-t)]">
           <Plus aria-hidden="true" className="size-4" strokeWidth={2.25} />{t("history.new")}
         </Button>
       </ThreadListPrimitive.New>
-      {props.toggle}
+      {props.toggle ? <span className="rounded-lg bg-[var(--superficie)] text-[var(--t1)]">{props.toggle}</span> : null}
     </div>
-    <div className="min-h-0 flex-1 overflow-auto px-3 pb-3">
+    <div className="min-h-0 flex-1 overflow-auto rounded-[var(--radius-card)] border border-[var(--borde)] bg-[var(--superficie)] pb-3">
       {saved.isSuccess && recent.isSuccess && conversations.length === 0
         ? <p className="flex flex-col items-center gap-2 px-2 py-6 text-center text-[0.84375rem] text-balance text-[var(--t3)]">
           <MessagesSquare className="size-5" aria-hidden="true" />{t("history.empty")}
