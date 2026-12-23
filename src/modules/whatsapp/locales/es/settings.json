@@ -1,6 +1,7 @@
 {
   "title": "Configuración",
   "summary": "WhatsApp",
+  "maximum": "Máximo de Plataforma · {{value}} {{unit}}",
   "chatsTitle": "Chats",
   "formsTitle": "Formularios",
   "fields": {

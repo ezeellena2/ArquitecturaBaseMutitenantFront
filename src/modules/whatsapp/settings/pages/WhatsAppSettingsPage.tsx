@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
+import { Files, History, MessageCircle } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useController } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -69,12 +70,12 @@ const valuesFromSettings = (settings: WhatsAppOrganizationSettingsResponse): Set
   flowSessionHours: settings.flowSessionHours,
 });
 
-/** Administración › WhatsApp › Configuración (WA-Config-Base2 y M-WA-Config-Base2, 272 y 270). */
+/** F105 y F128. Cada límite vigente se lee junto al valor de la organización. */
 export function WhatsAppSettingsPage() {
   const { t } = useTranslation("whatsapp");
   const settings = useQuery({ queryKey: organizationWhatsAppSettingsKey, queryFn: ({ signal }) => fetchOrganizationWhatsAppSettings(signal), meta: { silent: true, blocksView: true } });
   if (settings.isError && !settings.data) return <LoadErrorPage screen={t("settings.title")} onRetry={() => { void settings.refetch(); }} />;
-  if (!settings.data) return <Page title={t("settings.title")} summary={t("settings.summary")}><FormSkeleton zones={2} /></Page>;
+  if (!settings.data) return <Page title={t("settings.title")} cover={{ leading: <MessageCircle className="size-5" /> }} summary={t("settings.summary")}><FormSkeleton zones={2} /></Page>;
   return <SettingsEditor settings={settings.data} reload={async () => (await settings.refetch()).data} />;
 }
 
@@ -117,31 +118,39 @@ function SettingsEditor({ settings, reload }: { settings: WhatsAppOrganizationSe
 
   const value = days.field.value;
   const hoursValue = flowHours.field.value;
+  const layout = "flex flex-col gap-3.5 max-md:mx-3 max-md:mt-3";
+  const rowClass = "grid items-center gap-x-3 gap-y-1 min-[23rem]:grid-cols-[minmax(0,1fr)_auto] [&>div]:contents [&>div>p]:col-span-full [&_input]:w-20 [&_input]:text-right";
+  const limitClass = "col-start-1 text-xs text-[var(--t2)] wrap-anywhere";
+  const fields = <>
+    <Section headingIcon={<History className="size-4" />} title={t("settings.chatsTitle")} phone="inset"><SectionFields className={rowClass}>
+      <FormField label={t("settings.fields.chatRetentionDays")} error={form.formState.errors.chatRetentionDays?.message}
+        help={t("settings.help.chatRetentionDays", { min: format.formatInteger(bounds.minimum), max: format.formatInteger(bounds.maximum), platformMax: format.formatInteger(maximum) })}>
+        <NumberField name={days.field.name} value={value} unit={t("settings.units.days", { count: value ?? 2 })}
+          disabled={!canManage} disabledReason={canManage ? undefined : t("settings.readOnly")}
+          onChange={(next) => { form.clearErrors("chatRetentionDays"); setFailure(undefined); days.field.onChange(next); }} />
+      </FormField>
+      <span className={limitClass}>{t("settings.maximum", { value: format.formatInteger(maximum), unit: t("settings.units.days", { count: maximum }) })}</span>
+    </SectionFields></Section>
+    <Section headingIcon={<Files className="size-4" />} title={t("settings.formsTitle")} phone="inset"><SectionFields className={rowClass}>
+      <FormField label={t("settings.fields.flowSessionHours")} error={form.formState.errors.flowSessionHours?.message}
+        help={t("settings.help.flowSessionHours", { min: format.formatInteger(flowBounds.minimum), max: format.formatInteger(flowBounds.maximum), platformMax: format.formatInteger(maxFlowHours) })}>
+        <NumberField name={flowHours.field.name} value={hoursValue} unit={t("settings.units.hours", { count: hoursValue ?? 2 })}
+          disabled={!canManage} disabledReason={canManage ? undefined : t("settings.readOnly")}
+          onChange={(next) => { form.clearErrors("flowSessionHours"); setFailure(undefined); flowHours.field.onChange(next); }} />
+      </FormField>
+      <span className={limitClass}>{t("settings.maximum", { value: format.formatInteger(maxFlowHours), unit: t("settings.units.hours", { count: maxFlowHours }) })}</span>
+    </SectionFields></Section>
+  </>;
   return <>
     <Page title={t("settings.title")} summary={t("settings.summary")} banner={edit.banner}
+      cover={{ leading: <MessageCircle className="size-5" /> }} footerActions phoneBody="gray"
       actions={canManage ? <>
         <Button type="button" variant="outline" onClick={discard}>{t("settings.discard")}</Button>
         <Button type="submit" form="whatsapp-settings-editor" disabled={!isDirty} pending={save.isPending} pendingLabel={t("settings.saving")}>{t("settings.save")}</Button>
       </> : undefined}>
       {edit.formError}
-      <form key={resetEpoch} id="whatsapp-settings-editor" noValidate aria-label={t("settings.title")} className="flex flex-col gap-3.5" onSubmit={(event) => { void submit(event); }}>
-        <Section title={t("settings.chatsTitle")} phone="inset"><SectionFields className="grid gap-3.5 lg:grid-cols-2 lg:gap-x-5">
-          <FormField label={t("settings.fields.chatRetentionDays")} error={form.formState.errors.chatRetentionDays?.message}
-            help={t("settings.help.chatRetentionDays", { min: format.formatInteger(bounds.minimum), max: format.formatInteger(bounds.maximum), platformMax: format.formatInteger(maximum) })}>
-            <NumberField name={days.field.name} value={value} unit={t("settings.units.days", { count: value ?? 2 })}
-              disabled={!canManage} disabledReason={canManage ? undefined : t("settings.readOnly")}
-              onChange={(next) => { form.clearErrors("chatRetentionDays"); setFailure(undefined); days.field.onChange(next); }} />
-          </FormField>
-        </SectionFields></Section>
-        <Section title={t("settings.formsTitle")} phone="inset"><SectionFields className="grid gap-3.5 lg:grid-cols-2 lg:gap-x-5">
-          <FormField label={t("settings.fields.flowSessionHours")} error={form.formState.errors.flowSessionHours?.message}
-            help={t("settings.help.flowSessionHours", { min: format.formatInteger(flowBounds.minimum), max: format.formatInteger(flowBounds.maximum), platformMax: format.formatInteger(maxFlowHours) })}>
-            <NumberField name={flowHours.field.name} value={hoursValue} unit={t("settings.units.hours", { count: hoursValue ?? 2 })}
-              disabled={!canManage} disabledReason={canManage ? undefined : t("settings.readOnly")}
-              onChange={(next) => { form.clearErrors("flowSessionHours"); setFailure(undefined); flowHours.field.onChange(next); }} />
-          </FormField>
-        </SectionFields></Section>
-      </form>
+      {canManage ? <form key={resetEpoch} id="whatsapp-settings-editor" noValidate aria-label={t("settings.title")} className={layout}
+        onSubmit={(event) => { void submit(event); }}>{fields}</form> : <div className={layout}>{fields}</div>}
     </Page>
     {edit.leaveDialog}
   </>;

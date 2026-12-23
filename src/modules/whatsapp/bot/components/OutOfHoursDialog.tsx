@@ -81,9 +81,6 @@ export function OutOfHoursDialog<TBot extends BotData>({ bot, onSave, onClose, r
       <DialogHeader><DialogTitle>{t("whatsapp:bot.outOfHours.title")}</DialogTitle></DialogHeader>
       <form noValidate onSubmit={(event) => { void send(event); }} className="flex min-h-0 flex-col">
         <DialogBody>
-          <FormField label={t("whatsapp:bot.text")} required error={errors.text?.message}>
-            <Textarea rows={3} maxLength={textLimit} {...form.register("text", { onChange: clear })} />
-          </FormField>
           <FormField label={t("whatsapp:bot.outOfHours.timeZone")} required error={errors.timeZoneId?.message}>
             <TimeZoneSelect value={zone.field.value} onChange={(value) => { zone.field.onChange(value); clear(); }} placeholder={t("whatsapp:bot.outOfHours.timeZone")} />
           </FormField>
@@ -118,6 +115,9 @@ export function OutOfHoursDialog<TBot extends BotData>({ bot, onSave, onClose, r
               </Table>
             </div>
           </div>
+          <FormField label={t("whatsapp:bot.text")} required error={errors.text?.message}>
+            <Textarea rows={3} maxLength={textLimit} {...form.register("text", { onChange: clear })} />
+          </FormField>
           <FormError message={actionErrorMessage(failure, t)} />
         </DialogBody>
         <DialogFooter>

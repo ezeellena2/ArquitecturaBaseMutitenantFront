@@ -324,6 +324,19 @@ describe("Chats de la organización", () => {
     expect(post).not.toHaveBeenCalled();
   });
 
+  it("V7F: la fila ofrece acciones sin abrir el hilo y conserva el aviso sin vista previa", async () => {
+    asPhone();
+    inbox(row({ unread: true, lastMessagePreview: null, assignedToMe: false, assignee: null }));
+    const { user, router } = mountWhatsApp(whatsappOwner, "/org/whatsapp/chats");
+    const list = await screen.findByRole("list", { name: /conversaciones/i });
+    expect(await within(list).findByRole("img", { name: /sin leer/i })).toBeVisible();
+    await user.click(within(list).getByRole("button", { name: "Opciones de Martina López" }));
+    const menu = await screen.findByRole("dialog");
+    expect(within(menu).getByText("Tomar")).toBeVisible();
+    expect(within(menu).getByText("Pasar")).toBeVisible();
+    expect(router.state.location.pathname).toBe("/org/whatsapp/chats");
+  });
+
   it("la Dueña ve las dos bandejas con su cantidad y la conversación abierta al lado", async () => {
     const requested = inbox(row());
     const { container, user, router } = mountWhatsApp(whatsappOwner, "/org/whatsapp/chats");
@@ -808,17 +821,44 @@ describe("Chats de la organización", () => {
     expect(await screen.findByText("Otra persona cambió este chat.")).toBeVisible();
   });
 
+  it("V7F: en un panel angosto de escritorio espera la elección y vuelve a la búsqueda", async ({ onTestFinished }) => {
+    const width = vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(392);
+    onTestFinished(() => { width.mockRestore(); });
+    inbox(row());
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/chats?search=Martina");
+    const link = await screen.findByRole("link", { name: /Martina López/ });
+    expect(link).not.toHaveAttribute("aria-current");
+    expect(screen.queryByRole("log")).not.toBeInTheDocument();
+    await user.click(link);
+    expect(await screen.findByRole("log", { name: "Mensajes con Martina López" })).toBeVisible();
+    expect(screen.queryByRole("list", { name: "Conversaciones" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("link", { name: "Volver a Chats" }));
+    expect(await screen.findByRole("searchbox", { name: "Buscar por nombre o número" })).toHaveValue("Martina");
+    expect(screen.queryByRole("log")).not.toBeInTheDocument();
+  });
+
   it("en el teléfono la bandeja es una lista y la conversación, otra pantalla", async () => {
     asPhone();
     inbox(row());
     const { container, user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/chats");
     const link = await screen.findByRole("link", { name: /Martina López/ });
     expect(screen.queryByRole("log")).not.toBeInTheDocument();
+    const tools = screen.getByRole("search", { name: "Filtros de chats" });
+    const filter = within(tools).getByRole("button", { name: "Filtros de chats" });
+    await user.click(filter);
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(filter).toHaveFocus());
+    const search = within(tools).getByRole("searchbox", { name: "Buscar por nombre o número" });
+    await user.click(search);
+    await user.paste("Martina");
+    expect(link.querySelector("time")).toHaveTextContent(/12\/10\/2026.*10:42/);
     expect(await axe(container)).toHaveNoViolations();
     await user.click(link);
     expect(await screen.findByRole("log", { name: "Mensajes con Martina López" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Volver a Chats" })).toBeVisible();
     expect(screen.getByRole("textbox", { name: "Mensaje" })).toBeVisible();
+    await user.click(screen.getByRole("link", { name: "Volver a Chats" }));
+    expect(await screen.findByRole("searchbox", { name: "Buscar por nombre o número" })).toHaveValue("Martina");
   });
 
   // KAN-93: un 409 WindowClosed no deja la caja trabada si el contacto vuelve a escribir y abre una ventana futura nueva.
@@ -1095,6 +1135,18 @@ describe("Consultas de Plataforma", () => {
       http.get("/api/platform/whatsapp/inbox-teams", () => HttpResponse.json(paged([]))),
     );
   }
+
+  it("V7F: en un panel angosto la consulta de Plataforma regresa a Consultas", async ({ onTestFinished }) => {
+    const width = vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(392);
+    onTestFinished(() => { width.mockRestore(); });
+    consultations(row({ inbox: null, accountId: "account-lucia", contactName: "Lucía Fernández", tags: [], contactId: null }));
+    const { user } = mountWhatsApp(whatsappOperator(), "/plataforma/whatsapp?search=Luc");
+    const link = await screen.findByRole("link", { name: /Lucía Fernández/ });
+    expect(link).not.toHaveAttribute("aria-current");
+    await user.click(link);
+    expect(await screen.findByRole("link", { name: "Ver la cuenta" })).toHaveAttribute("href", "/plataforma/cuentas/account-lucia");
+    expect(screen.getByRole("link", { name: "Volver a Consultas" })).toHaveAttribute("href", "/plataforma/whatsapp?search=Luc");
+  });
 
   it("sin bandejas y con «Ver la cuenta» para quien lee cuentas", async () => {
     consultations(row({ inbox: null, accountId: "account-lucia", contactName: "Lucía Fernández", tags: [], contactId: null }));

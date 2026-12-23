@@ -9,7 +9,7 @@ import { asPhone } from "@/test/utils/phone";
 import type { UpdateWhatsAppBotRequest, WhatsAppBotMenuOption, WhatsAppBotResponse, WhatsAppNumberResponse, WhatsAppTeamResponse } from "../../api/types";
 import { mountWhatsApp, whatsappMember, whatsappOwner } from "../../test/support";
 import { choose, pickerName } from "@/test/picker";
-import { botQueryRoot } from "../api/bot";
+import { botNumbersQueryKey, botQueryRoot, numberBotQueryKey } from "../api/bot";
 
 const central: WhatsAppNumberResponse = { id: "11111111-1111-4111-8111-111111111111", displayNumber: "+5491155550100", verifiedName: "Grupo Delta",
   company: null, status: "Connected", coexistence: false, serviceMessagesThisMonth: 640, freeServiceMessages: 1000, chargedServiceMessagesThisMonth: 0,
@@ -84,6 +84,26 @@ describe("Bot de la organización", () => {
     expect(screen.getByRole("button", { name: "Recorrido" })).toHaveAttribute("aria-pressed", "true");
     expect(page.router.state.location.search).toBe("?vista=recorrido");
     expect(await axe(page.container)).toHaveNoViolations();
+  });
+
+  it("la vista previa usa el bot elegido, separa Internos y vuelve a la configuración sin guardar", async () => {
+    handlers([central, south], bot({ askPromotions: false }));
+    const sent = saving(() => HttpResponse.json(bot()));
+    const page = mountWhatsApp(whatsappOwner, `/org/whatsapp/bot?numero=${south.id}&vista=recorrido`);
+    const preview = await screen.findByRole("region", { name: "Vista previa" });
+    expect(within(preview).getByText(bot().welcome)).toBeVisible();
+    await choose(page.user, "Vista previa", "Fuera de horario");
+    expect(within(preview).getByText(bot().outOfHours)).toBeVisible();
+    expect(within(preview).getByText("Hacer un pedido")).toBeVisible();
+    await choose(page.user, "Vista previa", "Internos");
+    expect(within(preview).getByText("Pasan a Carga de pedidos, sin menú")).toBeVisible();
+    expect(screen.queryByText("Hacer un pedido")).not.toBeInTheDocument();
+    await choose(page.user, "Vista previa", "Promociones");
+    expect(within(preview).getByText("No se pregunta por promociones.")).toBeVisible();
+    await page.user.click(screen.getByRole("button", { name: "Configuración" }));
+    expect(await screen.findByText("Hacer un pedido")).toBeVisible();
+    expect(page.router.state.location.search).toBe(`?numero=${south.id}`);
+    expect(sent).toHaveLength(0);
   });
 
   it("edita la bienvenida con todo el bot y la versión leída", async () => {
@@ -217,14 +237,32 @@ describe("Bot de la organización", () => {
   it("con varios números se elige cuál; el desconectado no está", async () => {
     const reads = handlers([central, south, gone]);
     const page = mountWhatsApp(whatsappOwner, "/org/whatsapp/bot");
-    const pill = await screen.findByRole("button", { name: /Número: .*555-0100 · Toda la organización/ });
+    const pill = await screen.findByRole("button", { name: "Cambiar número" });
+    expect(screen.getByText("•••• 0100 · Toda la organización")).toBeVisible();
     pill.focus();
     await page.user.keyboard("{Enter}");
     const options = await screen.findAllByRole("option");
     expect(options).toHaveLength(2);
+    expect(options[0]).toHaveTextContent(/555-0100/);
+    expect(options[1]).toHaveTextContent("Delta Sur S.R.L.");
     await page.user.click(options[1]);
     await waitFor(() => expect(reads).toContain(south.id));
     expect(page.router.state.location.search).toBe(`?numero=${south.id}`);
+    expect(screen.getByText("•••• 0200 · Delta Sur S.R.L.")).toBeVisible();
+  });
+
+  it("si desconectan el número en otra sesión, cierra la edición anterior aunque el segundo bot esté en caché", async () => {
+    const numbers = [central, south];
+    handlers(numbers);
+    const page = mountWhatsApp(whatsappOwner, "/org/whatsapp/bot");
+    await page.user.click(within(await openMenu(page.user, "Bienvenida")).getByRole("menuitem", { name: "Editar" }));
+    const dialog = await screen.findByRole("dialog", { name: "Bienvenida" });
+    await page.user.type(within(dialog).getByRole("textbox"), " Antes");
+    page.client.setQueryData(numberBotQueryKey(south.id), bot({ numberId: south.id }));
+    numbers.shift();
+    await act(async () => { await page.client.refetchQueries({ queryKey: botNumbersQueryKey }); });
+    await waitFor(() => expect(dialog).not.toBeInTheDocument());
+    expect(screen.getByText(/Delta Sur S.R.L./)).toBeVisible();
   });
 
   it("sin números no hay bot que configurar", async () => {

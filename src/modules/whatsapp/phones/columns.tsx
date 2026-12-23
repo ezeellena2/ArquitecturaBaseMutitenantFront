@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
 import type { ReactNode } from "react";
-import { ListRow } from "@/shared/ui/app/ListRow";
+import { ListCard } from "@/shared/ui/app/ListRow";
 import type { Column } from "@/shared/ui/DataTable";
 import { StatusBadge } from "@/shared/ui/format/StatusBadge";
 import type { WhatsAppPhoneImportRowResponse } from "../api/types";
@@ -13,13 +13,15 @@ export function createPhoneImportColumns(t: TFunction, typed: TypedLine = (row) 
   return [
     { id: "phone", header: t("whatsapp:phones.columns.phone"), type: "custom", mobile: "primary", className: "w-[30%]", cell: (row) => <PhoneCell row={row} typed={typed} /> },
     { id: "memberName", header: t("whatsapp:phones.columns.person"), type: "text", value: (row) => row.memberName },
-    // Tablero WA-Telefonos (base de la 12): qué va a pasar, en una palabra con su punto.
     { id: "outcome", header: t("whatsapp:phones.columns.outcome"), type: "status", tones: phoneImportOutcomeTones, value: (row) => row.outcome },
+    { id: "action", header: t("whatsapp:phones.columns.action"), type: "text", value: (row) => t(`whatsapp:phones.outcome.${row.outcome}`) },
   ];
 }
 
-/// M-WA-Telefonos: el teléfono con qué va a pasar a la derecha y, debajo, la persona si ya es miembro.
-export function phoneImportPhoneRow(row: WhatsAppPhoneImportRowResponse, typed: TypedLine): ReactNode {
-  return <ListRow key={row.row} title={<PhoneCell row={row} typed={typed} />} meta={<StatusBadge tones={phoneImportOutcomeTones} value={row.outcome} />}
-    lines={row.memberName ? [row.memberName] : []} />;
+export function phoneImportPhoneRow(row: WhatsAppPhoneImportRowResponse, typed: TypedLine, t: TFunction): ReactNode {
+  return <ListCard key={row.row} title={<PhoneCell row={row} typed={typed} />} layout="stacked" fields={[
+    ...(row.memberName ? [{ label: t("whatsapp:phones.columns.person"), value: row.memberName, wide: true }] : []),
+    { label: t("whatsapp:phones.columns.outcome"), value: <StatusBadge tones={phoneImportOutcomeTones} value={row.outcome} /> },
+    { label: t("whatsapp:phones.columns.action"), value: t(`whatsapp:phones.outcome.${row.outcome}`) },
+  ]} />;
 }

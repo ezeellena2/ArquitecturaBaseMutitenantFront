@@ -3,7 +3,7 @@ import { http, HttpResponse } from "msw";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
-import { asPhone, cardData } from "@/test/utils/phone";
+import { asPhone } from "@/test/utils/phone";
 import { mountWhatsApp, whatsappMember, whatsappOwner } from "../../test/support";
 import type { WhatsAppBroadcastPauseReason, WhatsAppBroadcastResponse } from "../../api/types";
 import { frameHandlers, paged, scheduled, sent } from "../test/fixtures";
@@ -54,27 +54,38 @@ describe("Difusiones", () => {
     expect(within(menu).getByRole("menuitem", { name: "Cancelar difusión" })).toBeVisible();
   });
 
-  it("muestra cuántas hay y cuántas están programadas, con la plantilla, a quiénes y sus resultados", async () => {
-    server.use(http.get("/api/organization/whatsapp/broadcasts", () => HttpResponse.json(list())));
-    const { container } = mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones");
+  it("H09 separa fecha y estado, relee resultados y distingue cero de una difusión sin enviar", async () => {
+    server.use(
+      http.get("/api/organization/whatsapp/broadcasts", () => HttpResponse.json(list())),
+      http.get("/api/organization/whatsapp/broadcasts/broadcast-sent", () => HttpResponse.json({ broadcast: { ...sent, read: 0 }, recipients: paged([]) })),
+      http.get("/api/organization/whatsapp/broadcasts/broadcast-scheduled", () => HttpResponse.json({ broadcast: scheduled, recipients: paged([]) })),
+    );
+    const { container, user, router } = mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones?sort=-delivered");
     expect(await screen.findByRole("heading", { level: 1, name: "Difusiones" })).toBeVisible();
     expect(await screen.findByText("2 difusiones")).toBeVisible();
     expect(screen.getByText("1 programada")).toBeVisible();
-    expect(screen.getByRole("link", { name: "20 % en empanadas" })).toHaveAttribute("href", "/org/whatsapp/difusiones/broadcast-sent");
-    // Tablero WA-Difusiones (base de la 12): la plantilla y cuántos contactos, cada uno en su columna.
-    expect(screen.getByRole("cell", { name: "Promo semanal" })).toBeVisible();
-    expect(screen.getByRole("columnheader", { name: "Contactos" })).toBeVisible();
-    expect(screen.getByText("Todos los que aceptan")).toBeVisible();
-    // WA-Difusiones-Base2 (263): entregados y leídos, cada uno en su columna de números; la programada, con una raya.
-    const sentRow = screen.getByRole("link", { name: "20 % en empanadas" }).closest("tr")!;
-    const headers = screen.getAllByRole("columnheader").map((header) => header.textContent);
-    expect(within(sentRow).getAllByRole("cell")[headers.indexOf("Entregados")]).toHaveTextContent("118");
-    expect(within(sentRow).getAllByRole("cell")[headers.indexOf("Leídos")]).toHaveTextContent("86");
-    // WA-Difusiones-Base2: la fecha de la que ya salió lleva la hora, como la programada («25/09/2026, 09:00»).
-    expect(within(sentRow).getAllByRole("cell")[headers.findIndex((header) => header?.startsWith("Fecha"))]).toHaveTextContent("25/09/2026, 09:00");
-    expect(screen.queryByText(/entregados ·/)).not.toBeInTheDocument();
+    expect(screen.getAllByRole("columnheader").map((header) => header.textContent)).toEqual(["Difusión", "Estado", "Fecha", "Acciones"]);
+    const identity = screen.getByRole("button", { name: "20 % en empanadas" });
+    expect(within(identity.closest("tr")!).getAllByRole("cell")[2]).toHaveTextContent("25/09/2026, 09:00");
     expect(screen.getByRole("link", { name: "Nueva difusión" })).toHaveAttribute("href", "/org/whatsapp/difusiones/nueva");
     expect(await axe(container)).toHaveNoViolations();
+    identity.focus();
+    await user.keyboard("{Enter}");
+    const detail = await screen.findByRole("dialog", { name: "Difusión" });
+    expect(await within(detail).findByText("Promo semanal")).toBeVisible();
+    expect(within(detail).getByText("Entregados").nextElementSibling).toHaveTextContent("118");
+    expect(within(detail).getByText("Leídos").nextElementSibling).toHaveTextContent("0");
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(identity).toHaveFocus());
+    await user.click(screen.getByRole("button", { name: "Horario de fiestas" }));
+    const next = await screen.findByRole("dialog", { name: "Difusión" });
+    expect(await within(next).findByText("Todos los que aceptan")).toBeVisible();
+    expect(within(next).getByText("Entregados").nextElementSibling).toHaveTextContent("—");
+    await user.click(within(next).getByRole("link", { name: "Ver resultados" }));
+    expect(await screen.findByRole("heading", { name: "Horario de fiestas" })).toBeVisible();
+    await user.click(screen.getByRole("link", { name: "Volver a Difusiones" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Horario de fiestas" })).toHaveFocus());
+    expect(router.state.location.search).toBe("?sort=-delivered");
   });
 
   it("el filtro «Estado» va a la URL y a la consulta", async () => {
@@ -88,10 +99,32 @@ describe("Difusiones", () => {
     await waitFor(() => expect(requests.at(-1)?.searchParams.get("status")).toBe("Scheduled"));
     // 264: el orden de siempre viaja; «Entregados» ordena de mayor a menor al primer toque y conserva el filtro.
     expect(requests.at(-1)?.searchParams.get("sort")).toBe("-date");
-    await user.click(screen.getByRole("button", { name: "Entregados" }));
+    await user.click(screen.getByRole("button", { name: /^Ordenar por:/ }));
+    await user.click(within(await screen.findByRole("dialog", { name: "Ordenar por" })).getByRole("button", { name: /^Columna/ }));
+    await user.click(await screen.findByRole("option", { name: "Entregados" }));
     await waitFor(() => expect(requests.at(-1)?.searchParams.get("sort")).toBe("-delivered"));
     expect(requests.at(-1)?.searchParams.get("status")).toBe("Scheduled");
     expect(screen.getByRole("button", { name: "Ordenar por: Entregados, de mayor a menor" })).toBeInTheDocument();
+  });
+
+  it("V7F al cerrar el detalle actualiza las acciones de una difusión que ya salió", async () => {
+    let read = false;
+    const updated = { ...sent, id: scheduled.id, name: scheduled.name, version: scheduled.version + 1 };
+    server.use(
+      http.get("/api/organization/whatsapp/broadcasts", () => HttpResponse.json(list([read ? updated : scheduled]))),
+      http.get("/api/organization/whatsapp/broadcasts/broadcast-scheduled", () => {
+        read = true;
+        return HttpResponse.json({ broadcast: updated, recipients: paged([]) });
+      }),
+    );
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones");
+    await user.click(await screen.findByRole("button", { name: scheduled.name }));
+    expect(await within(await screen.findByRole("dialog")).findByText("Enviada")).toBeVisible();
+    await user.keyboard("{Escape}");
+    expect(await within(screen.getByRole("table")).findByText("Enviada")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Acciones de Horario de fiestas" }));
+    expect(await screen.findByRole("menuitem", { name: "Ver resultados" })).toBeVisible();
+    expect(screen.queryByRole("menuitem", { name: "Cancelar difusión" })).not.toBeInTheDocument();
   });
 
   it("sin «Mandar difusiones» no se ve", async () => {
@@ -130,16 +163,22 @@ describe("Difusiones", () => {
     expect(sentBodies).toEqual([{ version: 7 }]);
   });
 
-  it("a 390 px es la lista de la app con el «+» para crear", async () => {
+  it("a 390 px conserva fecha, estado y acciones junto a la consulta breve", async () => {
     asPhone();
-    server.use(http.get("/api/organization/whatsapp/broadcasts", () => HttpResponse.json(list([sent], 0))));
-    const { container } = mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones");
-    const row = await screen.findByRole("link", { name: /20 % en empanadas/ });
-    expect(row).toHaveAttribute("href", "/org/whatsapp/difusiones/broadcast-sent");
-    // M-Filas-Base2 (M-WA-Difusiones, 263): una tarjeta con su estado, la fecha, entregados y leídos, cada dato nombrado.
-    expect(cardData(row.closest("li")!).map(([label]) => label)).toEqual(["Estado", "Fecha", "Entregados", "Leídos"]);
-    expect(cardData(row.closest("li")!).slice(2)).toEqual([["Entregados", "118"], ["Leídos", "86"]]);
-    expect(row.closest("li")!.textContent).not.toContain("·");
+    server.use(
+      http.get("/api/organization/whatsapp/broadcasts", () => HttpResponse.json(list([sent], 0))),
+      http.get("/api/organization/whatsapp/broadcasts/broadcast-sent", () => HttpResponse.json({ broadcast: sent, recipients: paged([]) })),
+    );
+    const { container, user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones");
+    const row = await screen.findByRole("button", { name: "20 % en empanadas" });
+    expect(row.closest("li")!).toHaveTextContent("25/09/2026, 09:00");
+    expect(row.closest("li")!).toHaveTextContent("Enviada");
+    await user.click(row);
+    const detail = await screen.findByRole("dialog", { name: "Difusión" });
+    expect((await within(detail).findByText("Entregados")).nextElementSibling).toHaveTextContent("118");
+    expect(within(detail).getByText("Leídos").nextElementSibling).toHaveTextContent("86");
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(row).toHaveFocus());
     expect(screen.getByRole("link", { name: "Nueva difusión" })).toHaveAttribute("href", "/org/whatsapp/difusiones/nueva");
     await waitFor(() => expect(screen.queryByText(/programada/)).not.toBeInTheDocument());
     expect(await axe(container)).toHaveNoViolations();
@@ -160,10 +199,13 @@ describe("Difusiones", () => {
     }));
     const { container, router, user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones");
     expect(await screen.findByText("1 pausada")).toBeVisible();
-    const row = screen.getByRole("link", { name: "Promo de fin de año" }).closest("tr")!;
-    const headers = screen.getAllByRole("columnheader").map((header) => header.textContent);
-    expect(within(row).getAllByRole("cell")[headers.indexOf("Entregados")]).toHaveTextContent("40");
-    expect(within(row).getAllByRole("cell")[headers.indexOf("Leídos")]).toHaveTextContent("12");
+    const row = screen.getByRole("button", { name: "Promo de fin de año" }).closest("tr")!;
+    server.use(http.get("/api/organization/whatsapp/broadcasts/broadcast-paused", () => HttpResponse.json({ broadcast: item, recipients: paged([]) })));
+    await user.click(within(row).getByRole("button", { name: "Promo de fin de año" }));
+    const info = await screen.findByRole("dialog", { name: "Difusión" });
+    expect((await within(info).findByText("Entregados")).nextElementSibling).toHaveTextContent("40");
+    expect(within(info).getByText("Leídos").nextElementSibling).toHaveTextContent("12");
+    await user.keyboard("{Escape}");
 
     await user.click(within(row).getByRole("button", { name: "Por qué está pausada" }));
     const dialog = await screen.findByRole("dialog", { name: "«Promo de fin de año» está pausada" });
@@ -238,7 +280,7 @@ describe("Difusiones", () => {
     const item = pausedBroadcast("ChannelPaymentMissing", true);
     server.use(http.get("/api/organization/whatsapp/broadcasts", () => HttpResponse.json(list([item], 0, 1))));
     const { container, user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones");
-    const row = (await screen.findByRole("link", { name: /Promo de fin de año/ })).closest("li")!;
+    const row = (await screen.findByRole("button", { name: "Promo de fin de año" })).closest("li")!;
     expect(within(row).getByText("Pausada")).toBeVisible();
     expect(within(row).getByRole("button", { name: "Por qué está pausada" })).toBeVisible();
     await user.click(within(row).getByRole("button", { name: "Por qué está pausada" }));

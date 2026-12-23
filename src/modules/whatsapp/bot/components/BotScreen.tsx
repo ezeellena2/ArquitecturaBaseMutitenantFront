@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Bot } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useFormat } from "@/shared/format/useFormat";
 import { useFilters } from "@/shared/hooks/useFilters";
@@ -14,15 +15,15 @@ import { BotFlow } from "./BotFlow";
 
 const viewKeys = ["vista"] as const;
 
-/// La pantalla del bot (WA-Respuestas, WA-Bot-Recorrido, Plat-WA-Bot y sus M-*): «Configuración | Recorrido» con el
-/// segmentado arriba, en la compu y en el teléfono (F8); en la organización, además, el número elegido. La vista queda
-/// en la dirección (`?vista=recorrido`).
-export function BotScreen<TBot extends BotData>({ variant, bot, teams, picker, empty, onSave }: {
+/// F018 y F098. Mantener la vista al cambiar de número, nunca un editor del número anterior.
+export function BotScreen<TBot extends BotData>({ variant, bot, teams, picker, numberLabel, numberId, empty, onSave }: {
   variant: "organization" | "platform";
   bot: TBot | undefined;
   teams: readonly WhatsAppTeamResponse[];
   /** El número cuyo bot se ve (solo la organización). */
   picker?: ReactNode;
+  numberLabel?: string;
+  numberId?: string;
   /** Sin nada que configurar (una organización sin números). */
   empty?: string;
   onSave: BotSave<TBot>;
@@ -32,20 +33,27 @@ export function BotScreen<TBot extends BotData>({ variant, bot, teams, picker, e
   const { phone } = useAppChrome();
   const filters = useFilters(viewKeys);
   const flow = filters.values.vista === "recorrido";
-  const views = <div className={phone ? "mx-4 mt-1 mb-2" : undefined}>
+  const views = <div className="max-w-full">
     <SegmentedControl aria-label={t("whatsapp:bot.views")} options={[
       { key: "settings", label: t("whatsapp:bot.configuration"), pressed: !flow, onSelect: () => filters.setFilter("vista", undefined) },
       { key: "flow", label: t("whatsapp:bot.flow.title"), pressed: flow, onSelect: () => filters.setFilter("vista", "recorrido") },
     ]} />
   </div>;
-  const summary = bot ? t("whatsapp:bot.summary", { count: bot.menu.length, value: format.formatInteger(bot.menu.length) }) : undefined;
+  const title = t(variant === "organization" ? "whatsapp:bot.organizationTitle" : "whatsapp:bot.platformTitle");
+  const count = bot ? t("whatsapp:bot.summary", { count: bot.menu.length, value: format.formatInteger(bot.menu.length) }) : undefined;
+  const summary = <>{phone ? <strong className="block text-base">{title}</strong> : null}
+    {numberLabel ? <span className="block">{numberLabel}</span> : count}</>;
   const content = empty ? <Surface phoneFlush><EmptyState framed={false} title={empty} /></Surface>
     : !bot ? <p role="status" className="text-[0.8125rem] text-[var(--t2)] max-md:px-5">{t("common:states.loading")}</p>
-      : flow ? <BotFlow bot={bot} variant={variant} teams={teams} />
-        : <BotConfiguration bot={bot} variant={variant} teams={teams} onSave={onSave} />;
+      : flow ? <BotFlow key={numberId} bot={bot} variant={variant} teams={teams} />
+        : <BotConfiguration key={numberId} bot={bot} variant={variant} teams={teams} count={numberLabel ? count : undefined} onSave={onSave} />;
 
-  return <Page title={t("whatsapp:bot.title")} summary={summary} phoneBody="gray">
-    {/* WA-Respuestas: el segmentado arriba y, debajo, la caja del número; en el teléfono, el número va primero. */}
-    {phone ? <>{picker}{empty ? null : views}{content}</> : <>{empty ? null : views}{picker}{content}</>}
+  return <Page title={phone || variant === "platform" ? t("whatsapp:bot.title") : title} summary={summary} phoneBody="gray"
+    titleAside={!phone && variant === "platform" ? <span className="text-sm">{t("common:navigation.platform")}</span> : undefined}
+    cover={{ leading: <Bot className="size-5" />, phoneAction: picker }} actions={phone ? undefined : picker}>
+    <div className="flex min-w-0 flex-col gap-3.5 max-md:mx-3 max-md:mt-3">
+      {empty ? null : views}
+      {content}
+    </div>
   </Page>;
 }

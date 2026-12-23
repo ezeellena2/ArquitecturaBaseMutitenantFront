@@ -51,7 +51,11 @@
     "continue": "Continue in Meta",
     "connected": "Number connected",
     "reconnected": "{{number}} is connected again",
-    "cancelled": "The number was not connected"
+    "cancelled": "The number was not connected",
+    "standard": "Meta registration",
+    "standardHint": "Choose a new or registered number in Meta.",
+    "coexistence": "Coexistence",
+    "coexistenceHint": "To keep using the WhatsApp Business app, select that option in Meta if available."
   },
   "select": {
     "title": "Choose which number to connect",
@@ -150,11 +154,11 @@
   },
   "platform": {
     "title": "Number",
-    "number": "Number",
+    "number": "Connection",
     "since": "{{name}} · since {{date}}",
     "sinceNoName": "Since {{date}}",
     "sinceDate": "since {{date}}",
-    "whatItDoes": "What it does",
+    "whatItDoes": "Services",
     "system": "Codes, invitations and notices for accounts and organizations",
     "systemMessages_one": "{{value}} message this month",
     "systemMessages_other": "{{value}} messages this month",
@@ -169,6 +173,21 @@
     "paymentTitle": "{{number}} cannot send messages",
     "paymentDetail": "Codes and notices go out only by email",
     "paymentDetailConsultations": "Codes and notices go out only by email. Inquiries continue up to {{free}} a month",
-    "connectOther": "Connect another number"
-  }
+    "connectOther": "Connect another number",
+    "heading": "Platform number",
+    "summary": "WhatsApp · One number for the service",
+    "codes": "Sign-in codes",
+    "notices": "Invitations and notices",
+    "channels": "WhatsApp and email",
+    "emailOnly": "Email only",
+    "enabled": "On",
+    "disabled": "Off · The sign-in bot stays on",
+    "activity": "Monthly activity",
+    "service": "Service messages",
+    "charged": "Billable messages",
+    "replace": "Replace the number?",
+    "effect": "Once Meta confirms registration, codes, notices and inquiries will use the new number instead of {{number}}."
+  },
+  "detail": "Number details",
+  "emptyHint": "Connect your first number to start answering messages."
 }

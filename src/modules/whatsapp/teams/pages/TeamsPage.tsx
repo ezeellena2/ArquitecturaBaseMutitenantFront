@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Plus } from "lucide-react";
+import { Plus, Users } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
@@ -8,6 +8,11 @@ import { apiErrorMessage, toastActionError } from "@/shared/api/errorMessage";
 import { assistantActionKey, assistantProposalParam, useAssistantProposalQuery, useDropAssistantProposal } from "@/shared/assistant-actions";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
 import type { ModuleContentProps } from "@/shared/modules/types";
+import { useQuickDetail } from "@/shared/hooks/useQuickDetail";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
+import { useAppChrome } from "@/shared/ui/app/AppChrome";
+import { FilterBar } from "@/shared/ui/FilterBar";
+import { QuickDetail } from "@/shared/ui/QuickDetail";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
@@ -17,16 +22,15 @@ import { Pagination } from "@/shared/ui/Pagination";
 import { RowActions } from "@/shared/ui/RowActions";
 import { Surface } from "@/shared/ui/Surface";
 import type { WhatsAppTeamResponse } from "../../api/types";
-import { deleteTeam, fetchTeams, teamsQueryKey, teamsQueryRoot, type TeamScope, type TeamsQuery } from "../api/teams";
-import { createTeamColumns, teamPhoneRow } from "../columns";
+import { deleteTeam, fetchTeam, teamQueryKey, fetchTeams, teamsQueryKey, teamsQueryRoot, type TeamScope, type TeamsQuery } from "../api/teams";
+import { createTeamColumns, renderTeamDetail, teamPhoneRow } from "../columns";
 import { TeamDialog } from "../components/TeamDialog";
 
 const noFilters = [] as const;
 
 type Editing = { team?: WhatsAppTeamResponse; returnFocusTo?: HTMLElement | null };
 
-/// Tableros WA-Equipos y Plat-WA-Equipos (y sus M-*): la lista de equipos con cuántos son y el aviso por correo,
-/// «Crear equipo» en la banda (el «+» en el teléfono) y, en el ⋮ de cada uno, editarlo o borrarlo.
+// F022 y F102. La consulta abre desde el equipo. Editar y borrar conservan su propio menú.
 function TeamsPage({ scope, assistantTenantId }: { scope: TeamScope; assistantTenantId?: string }) {
   const { t } = useTranslation(["whatsapp", "common"]);
   const queryClient = useQueryClient();
@@ -38,11 +42,17 @@ function TeamsPage({ scope, assistantTenantId }: { scope: TeamScope; assistantTe
     && assistantActionKey(proposal.action, proposal.version) === "whatsappteams.assistant.edit@1"
     ? proposal.target?.id : undefined;
   const [deleting, setDeleting] = useState<{ team: WhatsAppTeamResponse; returnFocusTo: HTMLElement | null } | null>(null);
-  const { pagination, result: teams, paginationProps } = usePagedQuery({ defaultSort: "name",
+  const { filters, query, pagination, result: teams, paginationProps } = usePagedQuery({ defaultSort: "name",
     filterKeys: noFilters,
     toQuery: ({ page, pageSize, sort, search }): TeamsQuery => ({ page, pageSize, sort, search }),
     queryKey: (query) => teamsQueryKey(scope, query), queryFn: (query) => fetchTeams(scope, query), meta: { silent: true, blocksView: true },
   });
+  const { phone } = useAppChrome();
+  const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
+  const { selection, open, close } = useQuickDetail(JSON.stringify(["teams", scope, query]), teams.isFetching);
+  const visible = teams.data?.items.some((team) => team.id === selection?.id);
+  if (selection && !visible) close();
+  const showTeam = (team: WhatsAppTeamResponse, trigger: HTMLElement) => open(team.id, trigger, teams.data?.items.indexOf(team));
   const remove = useMutation({
     mutationFn: (team: WhatsAppTeamResponse) => deleteTeam(scope, team.id, team.version),
     onSuccess: async (_result, team) => {
@@ -59,29 +69,41 @@ function TeamsPage({ scope, assistantTenantId }: { scope: TeamScope; assistantTe
     { label: t("whatsapp:teams.delete"), accessibleName: t("whatsapp:teams.delete"), icon: DeleteIcon, destructive: true, onSelect: (trigger) => setDeleting({ team, returnFocusTo: trigger }) },
   ]} />;
   const columns: Column<WhatsAppTeamResponse>[] = [
-    ...createTeamColumns(t, scope),
+    ...createTeamColumns(t, scope, showTeam),
     { id: "actions", header: t("whatsapp:teams.columns.actions"), type: "actions", cell: rowActions },
   ];
-  const create = () => setEditing({});
+  const create = <Button type="button" variant="outline" className="min-h-11 shrink-0 bg-[var(--superficie)] px-3 text-[var(--marca-tx)] max-md:px-2 max-md:text-xs"
+    onClick={() => setEditing({})}>{!phone ? <Plus aria-hidden="true" className="size-3.5" /> : null}{t("whatsapp:teams.create")}</Button>;
 
   return <>
-    <Page title={t("whatsapp:teams.title")} phoneBody="flush"
+    <Page title={t("whatsapp:teams.title")} phoneBody="gray"
       summary={teams.data ? t("whatsapp:teams.summary", { count: teams.data.totalCount }) : undefined}
-      fab={{ label: t("whatsapp:teams.create"), onClick: create }}
-      actions={<Button type="button" onClick={create}><Plus aria-hidden="true" className="size-3.5" strokeWidth={2.25} />{t("whatsapp:teams.create")}</Button>}>
-      <Surface className="overflow-hidden" phoneFlush>
-        <DataTable columns={columns} rows={teams.data?.items ?? []} rowKey={(team) => team.id} sort={pagination.sort} onSortChange={pagination.setSort}
-          mobileRow={(team) => teamPhoneRow(team, scope, t, rowActions(team))}
+      cover={{ leading: <Users className="size-5" />, phoneAction: create }} actions={phone ? undefined : create}>
+      <Surface className="overflow-hidden rounded-2xl max-md:mx-3 max-md:mt-3">
+        <FilterBar phoneTools="compact" className="rounded-none border-0 md:p-4" screen={t("whatsapp:teams.title")}
+          label={t("common:filters.title")} searchLabel={t("whatsapp:teams.search")} filters={[]}
+          searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch}
+          sort={{ columns: [...columns, { id: "memberCount", header: t("whatsapp:teams.columns.count"), type: "integer", sortable: true }],
+            value: pagination.sort, onChange: pagination.setSort }} clearLabel={t("common:actions.clear")} onClear={filters.clear} />
+        <DataTable preferList={narrow} columns={columns} rows={teams.data?.items ?? []} rowKey={(team) => team.id} sort={pagination.sort} onSortChange={pagination.setSort}
+          mobileRow={(team) => teamPhoneRow(team, scope, t, rowActions(team), showTeam)}
           isLoading={teams.isPending} isFetching={teams.isFetching}
           error={teams.error ? apiErrorMessage(teams.error, t) : undefined} onRetry={() => { void teams.refetch(); }}
-          emptyTitle={t("whatsapp:teams.empty")} />
+          emptyTitle={t(pagination.search ? "whatsapp:teams.noMatches" : "whatsapp:teams.empty")} />
         {paginationProps ? <Pagination {...paginationProps} /> : null}
       </Surface>
     </Page>
+    {selection && visible ? <QuickDetail selection={selection} onClose={close}
+      title={t("whatsapp:teams.detail")} queryKey={teamQueryKey(scope, selection.id)} fullRecord
+      load={(signal) => fetchTeam(scope, selection.id, signal)} matches={(team) => team.id === selection.id}
+      onMissing={() => queryClient.invalidateQueries({ queryKey: teamsQueryRoot(scope) })}>
+      {(team) => renderTeamDetail({ team, scope, t })}
+    </QuickDetail> : null}
     {editing ? <TeamDialog scope={scope} assistantTenantId={assistantTenantId} team={editing.team} returnFocusTo={editing.returnFocusTo} onClose={() => setEditing(null)} /> : null}
     {!editing && proposedTeamId ? <TeamDialog key={proposedTeamId} scope={scope} assistantTenantId={assistantTenantId}
       proposedTeamId={proposedTeamId} onClose={closeProposal} /> : null}
     <ConfirmDialog open={deleting !== null} onOpenChange={(open) => { if (!open) setDeleting(null); }}
+      description={t("whatsapp:teams.deleteEffect")} wrapLongWords
       title={t("whatsapp:teams.confirmDelete", { name: deleting?.team.name ?? "" })} confirmLabel={t("whatsapp:teams.delete")} destructive
       returnFocusTo={deleting?.returnFocusTo} pending={remove.isPending} pendingLabel={t("whatsapp:teams.deleting")}
       onConfirm={() => { if (deleting) remove.mutate(deleting.team); }} />
@@ -89,9 +111,9 @@ function TeamsPage({ scope, assistantTenantId }: { scope: TeamScope; assistantTe
 }
 
 export function OrganizationTeamsPage({ me }: ModuleContentProps) {
-  return <TeamsPage scope="organization" assistantTenantId={me.features.includes("assistant") ? me.activeTenantId ?? undefined : undefined} />;
+  return <TeamsPage key={`${me.id}:${me.activeTenantId}`} scope="organization" assistantTenantId={me.features.includes("assistant") ? me.activeTenantId ?? undefined : undefined} />;
 }
 
-export function PlatformTeamsPage() {
-  return <TeamsPage scope="platform" />;
+export function PlatformTeamsPage({ me }: ModuleContentProps) {
+  return <TeamsPage key={me.id} scope="platform" />;
 }

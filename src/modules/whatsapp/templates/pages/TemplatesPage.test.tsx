@@ -33,6 +33,16 @@ async function openActions(user: ReturnType<typeof mountWhatsApp>["user"], name:
 }
 
 describe("Plantillas de la organización", () => {
+  it("en escritorio estrecho conserva las acciones y el orden en la lista", async () => {
+    const media = window.matchMedia;
+    vi.stubGlobal("matchMedia", (query: string) => query === "(max-width: 1279px)" ? { ...media(query), matches: true } : media(query));
+    mountWhatsApp(whatsappOwner, "/org/whatsapp/plantillas");
+    const row = (await screen.findByRole("button", { name: "Pedido listo" })).closest("li");
+    expect(row).toHaveTextContent("Español (Argentina)");
+    expect(within(row!).getByRole("button", { name: "Acciones de Pedido listo" })).toBeVisible();
+    expect(screen.getByRole("button", { name: /^Ordenar por:/ })).toBeVisible();
+  });
+
   it("lista el estado en Meta con el resumen del back, y el motivo del rechazo va detrás del ⓘ", async () => {
     const { user, container } = mountWhatsApp(whatsappOwner, "/org/whatsapp/plantillas");
     expect(await screen.findByText("Pedido listo")).toBeVisible();
@@ -79,6 +89,18 @@ describe("Plantillas de la organización", () => {
     const pending = await screen.findByRole("menu");
     expect(within(pending).queryByRole("menuitem", { name: "Duplicar" })).not.toBeInTheDocument();
     expect(within(pending).getByRole("menuitem", { name: "Borrar" })).toBeVisible();
+  });
+
+  it("vista previa de Marketing anticipa la baja solo para ese tipo", async () => {
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/plantillas");
+    await user.click(await screen.findByRole("button", { name: "Nueva plantilla" }));
+    const dialog = await screen.findByRole("dialog");
+    await user.type(within(dialog).getByRole("textbox", { name: "Texto" }), "Novedades");
+    const preview = within(dialog).getByRole("region", { name: "Así llega" });
+    expect(preview).not.toHaveTextContent("No recibir más");
+    await user.click(within(dialog).getByRole("button", { name: pickerName("Tipo") }));
+    await user.click(await screen.findByRole("option", { name: "Marketing" }));
+    expect(preview).toHaveTextContent("No recibir más");
   });
 
   it("«Nueva plantilla» numera los datos como Meta y, si Meta no la recibe, lo dice con su texto", async () => {
@@ -192,16 +214,54 @@ describe("Plantillas de la organización", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Plantillas" })).toBeVisible();
   });
 
-  it("en el teléfono cada plantilla es una fila con su tipo, su idioma y su estado", async () => {
+  it("H11 conserva idioma y estado en el teléfono y relee el tipo, el texto y la fecha en el detalle", async () => {
     asPhone();
-    const { container } = mountWhatsApp(whatsappOwner, "/org/whatsapp/plantillas");
-    expect(await screen.findByText("Pedido listo")).toBeVisible();
-    expect(screen.getAllByText("Utilidad")).not.toHaveLength(0);
-    // M-Filas-Base2: los nombres cortos de cada dato, «Estado», «Tipo», «Idioma» y «Fecha».
-    const card = screen.getByText("Pedido listo").closest("li")!;
-    expect([...card.querySelectorAll("dt")].map((term) => term.textContent)).toEqual(["Estado", "Tipo", "Idioma", "Fecha"]);
+    const { user, container } = mountWhatsApp(whatsappOwner, "/org/whatsapp/plantillas");
+    const identity = await screen.findByRole("button", { name: "Pedido listo" });
+    const row = identity.closest("li")!;
+    expect(row).toHaveTextContent("Aprobada");
+    expect(row).toHaveTextContent("Español (Argentina)");
+    expect(row).not.toHaveTextContent("Utilidad");
     expect(screen.getByRole("button", { name: "Nueva plantilla" })).toBeVisible();
     expect(await axe(container)).toHaveNoViolations();
+    server.use(http.get("/api/organization/whatsapp/templates/template-1", () => HttpResponse.json(
+      template({ body: "Nuevo texto", updatedAtUtc: "2026-09-28T15:00:00Z" }),
+    )));
+    await user.click(identity);
+    const detail = await screen.findByRole("dialog", { name: "Detalle de la plantilla" });
+    expect(await within(detail).findByText("Nuevo texto")).toBeVisible();
+    expect(within(detail).getByText("Utilidad")).toBeVisible();
+    expect(within(detail).getByText("28/09/2026")).toBeVisible();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(identity).toHaveFocus());
+  });
+
+  it("no ofrece duplicar una plantilla cuando la relectura ya la devuelve en revisión", async () => {
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/plantillas");
+    const identity = await screen.findByRole("button", { name: "Pedido listo" });
+    const pending = template({ status: "Pending", version: 3 });
+    server.use(
+      http.get("/api/organization/whatsapp/templates/template-1", () => HttpResponse.json(pending)),
+      http.get("/api/organization/whatsapp/templates", () => HttpResponse.json({ templates: page([pending, news, promo]), approved: 0 })),
+    );
+    await user.click(identity);
+    const detail = await screen.findByRole("dialog");
+    expect(await within(detail).findByText("En revisión")).toBeVisible();
+    await user.keyboard("{Escape}");
+    expect(await screen.findByText("3 plantillas · 0 aprobadas")).toBeVisible();
+    await openActions(user, "Pedido listo");
+    const menu = await screen.findByRole("menu");
+    expect(within(menu).queryByRole("menuitem", { name: "Duplicar" })).not.toBeInTheDocument();
+    expect(within(menu).getByRole("menuitem", { name: "Borrar" })).toBeVisible();
+  });
+
+  it("explica por qué una plantilla en revisión no se duplica", async () => {
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/plantillas");
+    server.use(http.get("/api/organization/whatsapp/templates/template-3", () => HttpResponse.json(news)));
+    await user.click(await screen.findByRole("button", { name: "Novedades" }));
+    const detail = await screen.findByRole("dialog");
+    expect(await within(detail).findByText(/Mientras Meta la revisa/)).toBeVisible();
+    expect(within(detail).queryByRole("button", { name: "Duplicar" })).not.toBeInTheDocument();
   });
 });
 
@@ -211,6 +271,25 @@ describe("Plantillas de Plataforma", () => {
     languages: [{ culture: "es-AR", category: "Marketing" }, { culture: "en-US", category: "Utility" }], isSystem: true });
   const code = template({ id: "s-2", name: "codigo_ingreso", title: "Código de ingreso", category: "Authentication",
     languages: [{ culture: "es-AR", category: "Authentication" }, { culture: "en-US", category: "Authentication" }], isSystem: true });
+
+  it("vista previa de Plataforma solo admite Utilidad, incluso al duplicar una reclasificada", async () => {
+    const bodies: unknown[] = [];
+    server.use(
+      http.get("/api/platform/whatsapp/templates", () => HttpResponse.json({ templates: page([{ ...consultation, category: "Marketing" }]), approved: 1 })),
+      http.post("/api/platform/whatsapp/templates", async ({ request }) => { bodies.push(await request.json()); return HttpResponse.json(consultation); }),
+    );
+    const { user } = mountWhatsApp(whatsappOperator(), "/plataforma/whatsapp/plantillas");
+    await openActions(user, consultation.name);
+    await user.click(await screen.findByRole("menuitem", { name: "Duplicar" }));
+    const dialog = await screen.findByRole("dialog", { name: "Nueva plantilla" });
+    expect(within(dialog).queryByRole("button", { name: pickerName("Tipo") })).not.toBeInTheDocument();
+    expect(within(dialog).getByText("Utilidad")).toBeVisible();
+    const preview = within(dialog).getByRole("region", { name: "Así llega" });
+    expect(preview).toHaveTextContent("Hola Ana");
+    expect(preview).not.toHaveTextContent("No recibir más");
+    await user.click(within(dialog).getByRole("button", { name: "Mandar a Meta" }));
+    await waitFor(() => expect(bodies).toEqual([expect.objectContaining({ category: "Utility", body: "Hola {{1}}" })]));
+  });
 
   it("«Para consultas | Del sistema» va en la URL, y las del sistema son de solo lectura con la categoría del back", async () => {
     const groups: (string | null)[] = [];
@@ -243,5 +322,16 @@ describe("Plantillas de Plataforma", () => {
     const login = screen.getByText("Código de ingreso").closest("tr") as HTMLElement;
     expect(within(login).queryByText(/ en /)).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Acciones de Invitación a una organización" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Nueva plantilla" })).not.toBeInTheDocument();
+    server.use(http.get("/api/platform/whatsapp/templates/s-1", () => HttpResponse.json(invitation)));
+    await user.click(screen.getByRole("button", { name: "Invitación a una organización" }));
+    const detail = await screen.findByRole("dialog");
+    expect(await within(detail).findByText("Marketing")).toBeVisible();
+    expect(within(detail).getByText(/Utilidad en Inglés/)).toBeVisible();
+    expect(within(detail).getByText(/solo lectura/i)).toBeVisible();
+    expect(within(detail).queryByRole("button", { name: /Duplicar|Borrar/ })).not.toBeInTheDocument();
+    expect(groups).toEqual(["Consultations", "System"]);
+    await user.keyboard("{Escape}");
+    expect(router.state.location.search).toBe("?grupo=sistema");
   });
 });

@@ -94,7 +94,7 @@ const fillDraft: GalleryAction[] = [
   pickIn("Plantilla"), click("Aviso de horario · Marketing", "option"),
   fill("Nombre del cliente", "Martina"),
   pickIn("Destinatarios"), click("Una etiqueta", "option"), pickIn("Etiqueta *", undefined, true), click("Mayorista", "option"),
-  pickIn("Cuándo"), click("Programar", "option"), fill("Fecha y hora", "20/12/2026, 09:00"),
+  click("Cuándo Ahora"), click("Programar", "option"), fill("Fecha y hora", "20/12/2026, 09:00"),
 ];
 const newPath = "/org/whatsapp/difusiones/nueva";
 

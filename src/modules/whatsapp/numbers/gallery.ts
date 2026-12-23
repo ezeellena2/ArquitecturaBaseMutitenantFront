@@ -12,8 +12,8 @@ const central: WhatsAppNumberResponse = { id: "0a6f1c1e-5b8e-4c62-9d10-000000000
 const south: WhatsAppNumberResponse = { ...central, id: "0a6f1c1e-5b8e-4c62-9d10-000000000200", displayNumber: "+5493515550200", verifiedName: "Delta Sur",
   company: { id: "6d1a0c55-2f7e-4b2a-8c3d-0000000000c3", name: "Delta Sur S.R.L." }, status: "PaymentMissing", coexistence: false, serviceMessagesThisMonth: 310,
   version: 7 };
-/** El nombre del ⋮ de Delta Sur, con el teléfono como lo muestra `PhoneText` en es-AR. */
-const southActions = "Acciones de 0351 15-555-0200";
+/** H13: la consulta y el menú identifican terminación y destino. */
+const southActions = "Acciones de •••• 0200 · Delta Sur S.R.L.";
 const companies = page([{ id: "6d1a0c55-2f7e-4b2a-8c3d-0000000000c1", name: "Delta S.A." }, { id: "6d1a0c55-2f7e-4b2a-8c3d-0000000000c2", name: "Delta Norte S.A." }, south.company!]);
 
 const list = (items: WhatsAppNumberResponse[], paymentMissing: number, reconnectRequired = 0, restricted = 0): WhatsAppNumberListResponse => ({
@@ -22,6 +22,7 @@ const list = (items: WhatsAppNumberResponse[], paymentMissing: number, reconnect
 const numbersApi = (items = [central, south], paymentMissing = 1): GalleryApiResponse[] => [
   api("GET", "/api/organization/whatsapp/numbers", list(items, paymentMissing)),
   api("GET", "/api/organization/whatsapp/numbers/company-options", companies),
+  ...items.map((number) => api("GET", `/api/organization/whatsapp/numbers/${number.id}`, number)),
 ];
 
 /** Los estados de WA-Admin y M-WA-Admin (control «estado»): la lista, su ⋮ y lo que abre, el desconectado y el tope. */
@@ -30,12 +31,12 @@ function adminCases(board: "WA-Admin" | "M-WA-Admin"): GalleryCase[] {
     galleryCase("numeros", board, state, galleryApp("business", route, responses, { actions, readyText, readySelector }));
   const menu = [press(southActions)];
   return [
-    at("Lista", numbersApi(), [], "310 de 1.000 gratis"),
+    at("Lista", numbersApi(), [], "•••• 0200 · Delta Sur S.R.L."),
     at("Menú del número", numbersApi(), menu, "Comprobar medio de pago", "[role=menu]"),
     at("Cambiar a quién atiende", numbersApi(), [...menu, click("Cambiar a quién atiende", "menuitem")], "A quién atiende", "[role=dialog]"),
     at("Desconectar", numbersApi(), [...menu, click("Desconectar", "menuitem")], "Sus chats quedan para leer", "[role=dialog]"),
     at("Desconectado", numbersApi([central, { ...south, status: "Disconnected", serviceMessagesThisMonth: 0 }], 0), [], "Desconectado"),
-    at("Pasado el tope", numbersApi([{ ...central, serviceMessagesThisMonth: 1240, chargedServiceMessagesThisMonth: 240 }, south]), [], "240 se cobran"),
+    at("Pasado el tope", numbersApi([{ ...central, serviceMessagesThisMonth: 1240, chargedServiceMessagesThisMonth: 240 }, south]), [click("•••• 0100 · Toda la organización")], "240 se cobran", "[role=dialog]"),
   ];
 }
 

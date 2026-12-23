@@ -51,7 +51,11 @@
     "continue": "Seguir en Meta",
     "connected": "Número conectado",
     "reconnected": "{{number}} está conectado de nuevo",
-    "cancelled": "No se conectó el número"
+    "cancelled": "No se conectó el número",
+    "standard": "Alta en Meta",
+    "standardHint": "Podés elegir un número nuevo o registrado en Meta.",
+    "coexistence": "Coexistencia",
+    "coexistenceHint": "Para seguir usando la aplicación WhatsApp Business, seleccioná esa opción en Meta si está disponible."
   },
   "select": {
     "title": "Elegí qué número conectar",
@@ -150,11 +154,11 @@
   },
   "platform": {
     "title": "Número",
-    "number": "Número",
+    "number": "Conexión",
     "since": "{{name}} · desde el {{date}}",
     "sinceNoName": "Desde el {{date}}",
     "sinceDate": "desde el {{date}}",
-    "whatItDoes": "Qué hace",
+    "whatItDoes": "Servicios",
     "system": "Códigos, invitaciones y avisos de la cuenta y de la organización",
     "systemMessages_one": "{{value}} mensaje este mes",
     "systemMessages_other": "{{value}} mensajes este mes",
@@ -169,6 +173,21 @@
     "paymentTitle": "{{number}} no puede mandar mensajes",
     "paymentDetail": "Los códigos y los avisos salen solo por correo",
     "paymentDetailConsultations": "Los códigos y los avisos salen solo por correo. Las consultas siguen hasta {{free}} por mes",
-    "connectOther": "Conectar otro número"
-  }
+    "connectOther": "Conectar otro número",
+    "heading": "Número de Plataforma",
+    "summary": "WhatsApp · Un único número para el servicio",
+    "codes": "Códigos de ingreso",
+    "notices": "Invitaciones y avisos",
+    "channels": "WhatsApp y correo",
+    "emailOnly": "Solo por correo",
+    "enabled": "Activado",
+    "disabled": "Apagado · Sigue el bot de ingreso",
+    "activity": "Actividad del mes",
+    "service": "Mensajes de servicio",
+    "charged": "Mensajes con cargo",
+    "replace": "¿Reemplazar el número?",
+    "effect": "Cuando Meta confirme el alta, los códigos, avisos y consultas usarán el nuevo número en lugar de {{number}}."
+  },
+  "detail": "Detalle del número",
+  "emptyHint": "Conectá el primer número para empezar a atender."
 }

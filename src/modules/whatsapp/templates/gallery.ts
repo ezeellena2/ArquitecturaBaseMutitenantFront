@@ -44,11 +44,13 @@ const platformCounts = { approved: 17, consultations: consultations.length, syst
 const secondPage = { items: systemTemplates.slice(10), page: 2, pageSize: 10, totalCount: systemTemplates.length, totalPages: 2, hasPrevious: true, hasNext: false };
 
 const organizationApp = (options: { actions?: GalleryAction[]; readySelector?: string; readyText: string }) => galleryApp("business", "/org/whatsapp/plantillas", [
+  ...organizationTemplates.map((template) => api("GET", `/api/organization/whatsapp/templates/${template.id}`, template)),
   api("GET", "/api/organization/whatsapp/templates", { templates: page(organizationTemplates), approved: 2, consultations: null, system: null }),
 ], options);
 
 const platformList = (group: "Consultations" | "System", pageNumber = 1) => galleryApp("platform",
   `/plataforma/whatsapp/plantillas${group === "System" ? `?grupo=sistema${pageNumber > 1 ? `&page=${pageNumber}` : ""}` : ""}`, [
+    ...(group === "System" ? systemTemplates : consultations).map((template) => api("GET", `/api/platform/whatsapp/templates/${template.id}`, template)),
     api("GET", "/api/platform/whatsapp/templates", {
       templates: group === "Consultations" ? page(consultations) : pageNumber > 1 ? secondPage : page(systemTemplates.slice(0, 10), systemTemplates.length), ...platformCounts,
     }, 200, { group, ...(pageNumber > 1 ? { page: String(pageNumber) } : {}) }),

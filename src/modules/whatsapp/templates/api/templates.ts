@@ -12,7 +12,7 @@ import type {
 /** Las plantillas de una organización o las de Plataforma («Para consultas» y «Del sistema»). */
 export type TemplateScope = "organization" | "platform";
 
-/** Página, tamaño, búsqueda y estado; en Plataforma, también el grupo. La API no ordena por columna. */
+/** Página, tamaño, búsqueda y estado; en Plataforma, también el grupo. */
 export type TemplatesQuery = Pick<PagedRequest, "page" | "pageSize" | "sort" | "search"> & {
   status?: WhatsAppTemplateStatus;
   group?: NonNullable<WhatsAppTemplateGroup>;
@@ -23,6 +23,10 @@ const one = (scope: TemplateScope, id: string) => `${base(scope)}/${encodeURICom
 
 export const templatesQueryRoot = (scope: TemplateScope) => ["whatsapp", scope, "templates"] as const;
 export const templatesQueryKey = (scope: TemplateScope, query: TemplatesQuery) => [...templatesQueryRoot(scope), "list", query] as const;
+
+export function fetchTemplate(scope: TemplateScope, id: string, signal: AbortSignal): Promise<WhatsAppTemplateResponse> {
+  return api.get(one(scope, id), { signal });
+}
 
 export function fetchTemplates(scope: TemplateScope, query: TemplatesQuery): Promise<WhatsAppTemplateListResponse> {
   return api.get(`${base(scope)}${toSearch(query, true)}`);

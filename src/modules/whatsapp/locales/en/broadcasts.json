@@ -27,6 +27,7 @@
     "contacts": "Contacts"
   },
   "actions": {
+    "results": "View results",
     "resume": "Resume",
     "duplicate": "Duplicate",
     "cancel": "Cancel broadcast"
@@ -214,6 +215,7 @@
     "noRateDetail": "There are no active WhatsApp rates to calculate the cost."
   },
   "confirm": {
+    "consent": "The recipient list is fixed when you confirm. Anyone who opts out later won’t receive the message.",
     "scheduleTitle": "Schedule “{{name}}”?",
     "sendTitle": "Send “{{name}}”?",
     "cost": "Estimated cost",

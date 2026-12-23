@@ -30,6 +30,21 @@ function contactApi(contact: () => WhatsAppContactResponse) {
 beforeEach(() => frameHandlers());
 
 describe("Ficha del contacto", () => {
+  it("en escritorio estrecho conserva las acciones y el orden en la lista", async () => {
+    const media = window.matchMedia;
+    vi.stubGlobal("matchMedia", (query: string) => query === "(max-width: 1279px)" ? { ...media(query), matches: true } : media(query));
+    contactApi(() => martina);
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/contactos/contact-martina");
+    const row = (await screen.findByText("Quiero hacer un pedido.")).closest("li");
+    expect(row).toHaveTextContent("Ventas");
+    expect(within(row!).getByRole("link")).toHaveAttribute("href", "/org/whatsapp/chats/conversation-2");
+    expect(within(row!).getByRole("button")).toBeVisible();
+    expect(screen.getByRole("button", { name: /^Ordenar por: Conversación/ })).toBeVisible();
+    await user.click(screen.getByRole("tab", { name: /Difusiones/ }));
+    expect((await screen.findByText("20 % en empanadas")).closest("li")).toBeVisible();
+    expect(screen.getByRole("button", { name: /^Ordenar por:/ })).toBeVisible();
+  });
+
   it("muestra el número, el vínculo y el consentimiento en la banda y sus dos grupos con la cantidad", async () => {
     contactApi(() => martina);
     const { container, user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/contactos/contact-martina");

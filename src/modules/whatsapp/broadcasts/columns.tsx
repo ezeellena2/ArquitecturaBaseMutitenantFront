@@ -1,8 +1,7 @@
 import type { TFunction } from "i18next";
 import type { ReactNode } from "react";
-import { Link } from "react-router";
 import { defineStatusTones } from "@/shared/format/statusTones";
-import { ListCard } from "@/shared/ui/app/ListRow";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { NumberText } from "@/shared/ui/format/NumberText";
 import type { Column } from "@/shared/ui/DataTable";
 import { DateText } from "@/shared/ui/format/DateText";
@@ -34,40 +33,43 @@ export const duplicateSource = "desde";
 export const duplicatePath = (id: string) => `${newBroadcastPath}?${duplicateSource}=${encodeURIComponent(id)}`;
 export const contactPath = (id: string) => `/org/whatsapp/contactos/${encodeURIComponent(id)}`;
 
-function dateCell(broadcast: WhatsAppBroadcastResponse): ReactNode {
+export function broadcastDateCell(broadcast: WhatsAppBroadcastResponse): ReactNode {
   return <DateText value={broadcastDate(broadcast)} kind="dateTime" />;
 }
 
-export function createBroadcastColumns(t: TFunction, onPauseInfo?: (broadcast: WhatsAppBroadcastResponse) => void): Column<WhatsAppBroadcastResponse>[] {
+export function createBroadcastColumns(t: TFunction, identity: (broadcast: WhatsAppBroadcastResponse) => ReactNode,
+  onPauseInfo: (broadcast: WhatsAppBroadcastResponse) => void): Column<WhatsAppBroadcastResponse>[] {
   return [
-    // Tablero WA-Difusiones (base de la 12): un dato por celda; la plantilla y cuántos contactos, en sus columnas.
-    {
-      id: "name", sortable: true, header: t("whatsapp:broadcasts.columns.broadcast"), type: "custom", mobile: "primary", className: "w-[20%]",
-      cell: (broadcast) => <Link className="font-medium text-[var(--t1)] hover:underline" to={broadcastPath(broadcast.id)}>{broadcast.name}</Link>,
-    },
-    { id: "template", sortable: true, header: t("whatsapp:broadcasts.columns.template"), type: "text", value: (broadcast) => broadcast.template.name },
-    { id: "audience", header: t("whatsapp:broadcasts.columns.recipients"), type: "custom", cell: (broadcast) => <span>{audienceLabel(broadcast.audience, t)}</span> },
-    { id: "recipients", sortable: true, header: t("whatsapp:broadcasts.columns.contacts"), type: "integer", className: "w-24", value: (broadcast) => broadcast.recipients },
-    { id: "status", sortable: true, header: t("whatsapp:broadcasts.columns.status"), type: "custom", mobile: "status",
+    { id: "name", sortable: true, header: t("whatsapp:broadcasts.columns.broadcast"), type: "custom", mobile: "primary", cell: identity },
+    { id: "status", sortable: true, sortAs: "status", header: t("whatsapp:broadcasts.columns.status"), type: "custom", mobile: "status", className: "w-[28%]",
       cell: (broadcast) => <BroadcastStatusBadge broadcast={broadcast} tones={broadcastStatusTones} t={t} onPauseInfo={onPauseInfo} /> },
-    // WA-Difusiones-Base2 (263): entregados y leídos, cada uno en su columna de números; antes de salir, una raya.
-    { id: "delivered", sortable: true, header: t("whatsapp:broadcasts.columns.delivered"), type: "integer", className: "w-28", value: (broadcast) => broadcastResults(broadcast)?.delivered },
-    { id: "read", sortable: true, header: t("whatsapp:broadcasts.columns.read"), type: "integer", className: "w-24", value: (broadcast) => broadcastResults(broadcast)?.read },
-    { id: "date", sortable: true, sortAs: "date", header: t("whatsapp:broadcasts.columns.date"), type: "custom", className: "w-37.5", cell: (broadcast) => dateCell(broadcast) },
+    { id: "date", sortable: true, sortAs: "date", header: t("whatsapp:broadcasts.columns.date"), type: "custom", className: "w-48", cell: broadcastDateCell },
   ];
 }
 
-/// M-Filas-Base2 (M-WA-Difusiones, 263): una tarjeta con su estado, la fecha y, si ya salió, entregados y leídos, cada dato
-/// con su nombre. La plantilla y a quiénes se leen en la difusión.
-export function broadcastPhoneRow(broadcast: WhatsAppBroadcastResponse, t: TFunction, trailing?: ReactNode,
-  onPauseInfo?: (broadcast: WhatsAppBroadcastResponse) => void): ReactNode {
+/** H09 conserva los órdenes de la tabla anterior en el selector. */
+export function broadcastSortColumns(columns: Column<WhatsAppBroadcastResponse>[], t: TFunction) {
+  return [...columns,
+    { id: "template", sortable: true, header: t("whatsapp:broadcasts.columns.template"), type: "text" as const },
+    { id: "recipients", sortable: true, header: t("whatsapp:broadcasts.columns.contacts"), type: "integer" as const },
+    { id: "delivered", sortable: true, header: t("whatsapp:broadcasts.columns.delivered"), type: "integer" as const },
+    { id: "read", sortable: true, header: t("whatsapp:broadcasts.columns.read"), type: "integer" as const },
+  ];
+}
+
+export function broadcastDetail(broadcast: WhatsAppBroadcastResponse, t: TFunction) {
   const results = broadcastResults(broadcast);
-  return <ListCard key={broadcast.id} to={broadcastPath(broadcast.id)} title={broadcast.name} fields={[
-    { label: t("whatsapp:broadcasts.columns.status"), value: <BroadcastStatusBadge broadcast={broadcast} tones={broadcastStatusTones} t={t} onPauseInfo={onPauseInfo} /> },
-    { label: t("whatsapp:broadcasts.columns.date"), value: dateCell(broadcast) },
-    { label: t("whatsapp:broadcasts.columns.delivered"), value: <NumberText value={results?.delivered} /> },
-    { label: t("whatsapp:broadcasts.columns.read"), value: <NumberText value={results?.read} /> },
-  ]} trailing={trailing} />;
+  return <DetailGrid layout="summary" items={[
+    { key: "name", label: t("whatsapp:broadcasts.columns.broadcast"), value: broadcast.name },
+    { key: "status", label: t("whatsapp:broadcasts.columns.status"), value: <BroadcastStatusBadge broadcast={broadcast} tones={broadcastStatusTones} t={t} /> },
+    { key: "date", label: t("whatsapp:broadcasts.columns.date"), value: broadcastDateCell(broadcast) },
+    { key: "template", label: t("whatsapp:broadcasts.columns.template"), value: broadcast.template.name },
+    { key: "audience", label: t("whatsapp:broadcasts.columns.recipients"), value: audienceLabel(broadcast.audience, t) },
+    { key: "recipients", label: t("whatsapp:broadcasts.columns.contacts"), value: <NumberText value={broadcast.recipients} /> },
+    { key: "delivered", label: t("whatsapp:broadcasts.columns.delivered"), value: <NumberText value={results?.delivered} /> },
+    { key: "read", label: t("whatsapp:broadcasts.columns.read"), value: <NumberText value={results?.read} /> },
+    ...(broadcast.uncertain > 0 ? [{ key: "uncertain", label: t("whatsapp:broadcasts.counters.uncertain"), value: <NumberText value={broadcast.uncertain} /> }] : []),
+  ]} />;
 }
 
 /** Tablero WA-Difusion-Resultados (base de la 12): el contacto y su número, cada uno en su columna. */

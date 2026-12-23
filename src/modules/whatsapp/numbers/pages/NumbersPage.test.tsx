@@ -5,7 +5,7 @@ import { axe } from "vitest-axe";
 import { changeCulture, configureI18n } from "@/shared/i18n";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
-import { asPhone, cardData } from "@/test/utils/phone";
+import { asPhone } from "@/test/utils/phone";
 import { pickerName } from "@/test/picker";
 import type { ConnectWhatsAppNumberRequest, WhatsAppNumberListResponse, WhatsAppNumberResponse, WhatsAppNumberSelectionResponse } from "../../api/types";
 import type { FacebookSdk } from "../signup/embeddedSignup";
@@ -29,6 +29,7 @@ function handlers(response = list()) {
     http.get("/api/organization/whatsapp/untaken", () => HttpResponse.json({ customers: 0, internal: 0 })),
     http.get("/api/organization/whatsapp/numbers", () => HttpResponse.json(response)),
     http.get("/api/organization/whatsapp/numbers/company-options", () => HttpResponse.json(companies)),
+    http.get("/api/organization/whatsapp/numbers/:id", ({ params }) => HttpResponse.json(response.numbers.items.find((item) => item.id === params.id))),
     http.get("/api/contact", () => HttpResponse.json({ supportEmail: "soporte@delta.ejemplo.com" })),
   );
 }
@@ -66,16 +67,27 @@ async function openMeta(me = whatsappOwner, company?: string) {
 }
 
 describe("Números", () => {
-  it("lista cada número con el contador del mes tal como llega del back (D1) y el resumen", async () => {
+  it("H13: consulta por identidad, relee el dato y conserva el resumen y el foco", async () => {
     handlers();
-    const { container } = mountWhatsApp(whatsappOwner, "/org/whatsapp/numeros");
-    expect(await screen.findByText("1.240 ·", { exact: false })).toBeVisible();
-    expect(screen.getByText("240 se cobran")).toBeVisible();
-    expect(screen.getByText("310 de 1.000 gratis")).toBeVisible();
-    // Tablero WA-Admin (base de la 12): el nombre verificado va en su columna.
-    expect(screen.getByRole("cell", { name: "Grupo Delta" })).toBeVisible();
-    expect(screen.queryByText(/también en la app/)).not.toBeInTheDocument();
-    expect(screen.getByText("Toda la organización")).toBeVisible();
+    const { container, user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/numeros");
+    const identity = await screen.findByRole("button", { name: /^•••• 0100 · Toda la organización/ });
+    expect(screen.queryByText("011 15-5555-0100")).not.toBeInTheDocument();
+    expect(screen.queryByText("240 se cobran")).not.toBeInTheDocument();
+    expect(screen.queryByRole("columnheader", { name: "Nombre verificado" })).not.toBeInTheDocument();
+    await user.click(identity);
+    const detail = within(await screen.findByRole("dialog", { name: "Detalle del número" }));
+    expect(await detail.findByText("1.240 ·", { exact: false })).toBeVisible();
+    expect(detail.getByText("240 se cobran")).toBeVisible();
+    expect(detail.getByText("011 15-5555-0100")).toBeVisible();
+    expect(detail.getByText("Grupo Delta")).toBeVisible();
+    expect(detail.getByText("Toda la organización")).toBeVisible();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(identity).toHaveFocus());
+    server.use(http.get("/api/organization/whatsapp/numbers/:id", () => HttpResponse.json({ ...central, verifiedName: "Nombre actualizado" })));
+    await user.click(identity);
+    expect(await screen.findByText("Nombre actualizado")).toBeVisible();
+    expect(screen.queryByText("Grupo Delta")).not.toBeInTheDocument();
+    await user.keyboard("{Escape}");
     expect(document.querySelector("[data-slot=page-subline]")).toHaveTextContent("2 números·1 sin medio de pago");
     // El SDK de Facebook no se pide al abrir la pantalla.
     expect(document.querySelector("script[src*='connect.facebook.net']")).toBeNull();
@@ -160,15 +172,36 @@ describe("Números", () => {
     expect(await screen.findByText("Ese número ya está conectado.")).toBeVisible();
   });
 
+  it("H13: dos terminaciones iguales del mismo destino se distinguen antes de cambiar la asignación", async () => {
+    const other = { ...central, id: south.id, displayNumber: "+5491155560100" };
+    handlers(list([central, other], 0));
+    const sent: unknown[] = [];
+    server.use(http.put("/api/organization/whatsapp/numbers/:id", async ({ params, request }) => {
+      sent.push([params.id, await request.json()]);
+      return HttpResponse.json({ ...other, company: south.company, version: 4 });
+    }));
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/numeros");
+    expect(await screen.findByRole("button", { name: /^011 15-5555-0100 ·/ })).toBeVisible();
+    screen.getByRole("button", { name: /Acciones de .*5556-0100/ }).focus();
+    await user.keyboard("{Enter}");
+    expect(await screen.findByText("011 15-5556-0100 · Toda la organización", { selector: "[data-slot=dropdown-menu-label]" })).toBeVisible();
+    await user.click(await screen.findByRole("menuitem", { name: "Cambiar a quién atiende" }));
+    const dialog = within(await screen.findByRole("dialog", { name: /A quién atiende .*5556-0100/ }));
+    await user.click(dialog.getByRole("button", { name: /^Atiende a / }));
+    await user.click(await screen.findByRole("option", { name: "Delta Sur S.R.L." }));
+    await user.click(dialog.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(sent).toEqual([[other.id, { companyId: "company-2", version: 3 }]]));
+  });
+
   it("desconectar confirma en rojo y manda la versión", async () => {
     handlers();
     const deleted: string[] = [];
     server.use(http.delete("/api/organization/whatsapp/numbers/:id", ({ request }) => { deleted.push(request.url); return new HttpResponse(null, { status: 204 }); }));
     const page = mountWhatsApp(whatsappOwner, "/org/whatsapp/numeros");
-    (await screen.findByRole("button", { name: /Acciones de .*555-0200/ })).focus();
+    (await screen.findByRole("button", { name: /Acciones de .*0200/ })).focus();
     await page.user.keyboard("{Enter}");
     const menu = await screen.findByRole("menu");
-    expect(within(menu).getAllByRole("menuitem").map((item) => item.textContent)).toEqual(["Cambiar a quién atiende", "Comprobar medio de pago", "Desconectar"]);
+    expect(within(menu).getAllByRole("menuitem").map((item) => item.textContent)).toEqual(["Ver detalle", "Cambiar a quién atiende", "Comprobar medio de pago", "Desconectar"]);
     await page.user.click(within(menu).getByRole("menuitem", { name: "Desconectar" }));
     const confirm = await screen.findByRole("dialog", { name: /¿Desconectar .*555-0200\?/ });
     expect(within(confirm).getByText("Sus chats quedan para leer, sin responder. Para volver a atender, conectalo de nuevo.")).toBeVisible();
@@ -196,12 +229,12 @@ describe("Números", () => {
     await waitFor(() => expect(page.router.state.location.search).toBe(""));
   });
 
-  it("en el teléfono cada número es una fila y conectar es el «+»", async () => {
+  it("en el teléfono la acción de conectar está en la banda", async () => {
     const restore = asPhone();
     try {
       handlers();
       const { container } = mountWhatsApp(whatsappOwner, "/org/whatsapp/numeros");
-      expect(await screen.findByText("310 de 1.000 gratis")).toBeVisible();
+      expect(await screen.findByRole("button", { name: /^•••• 0200 · Delta Sur/ })).toBeVisible();
       expect(screen.getByRole("button", { name: "Conectar número" })).toBeVisible();
       expect(await axe(container)).toHaveNoViolations();
     } finally { restore(); }
@@ -221,21 +254,31 @@ describe("Números", () => {
     const disconnected: WhatsAppNumberResponse = { ...central, id: "44444444-4444-4444-8444-444444444444", displayNumber: "+5491155550400", status: "Disconnected", qualityRating: "Red" };
     handlers(list([medium, low, unknown, disconnected], 0));
     const { container, user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/numeros");
-    expect(await screen.findByText("Media")).toBeVisible();
-    expect(screen.getByText("Baja")).toBeVisible();
-    const lowRow = screen.getByText("0351 15-555-0200").closest("tr")!;
-    await user.click(within(lowRow).getByRole("button", { name: "Qué significa la calidad" }));
+    const inspect = async (ending: string) => {
+      await user.click(await screen.findByRole("button", { name: new RegExp("^•••• " + ending + " ·") }));
+      const detail = within(await screen.findByRole("dialog", { name: "Detalle del número" }));
+      await detail.findByText("Calidad");
+      return detail;
+    };
+    expect((await inspect("0100")).getByText("Media")).toBeVisible();
+    await user.keyboard("{Escape}");
+    const lowDetail = await inspect("0200");
+    expect(lowDetail.getByText("Baja")).toBeVisible();
+    await user.click(lowDetail.getByRole("button", { name: "Qué significa la calidad" }));
     const dialog = await screen.findByRole("dialog", { name: "La calidad de 0351 15-555-0200 es baja" });
     expect(within(dialog).getByText("Muchas personas bloquearon o reportaron sus mensajes en los últimos 7 días")).toBeVisible();
     expect(within(dialog).getByText("Mandá difusiones solo a quienes aceptan promociones")).toBeVisible();
     expect(await axe(container)).toHaveNoViolations();
 
     await user.click(within(dialog).getByRole("button", { name: "Entendido" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: /^•••• 0200 ·/ })).toHaveFocus());
     // Desconectado y Unknown muestran raya (Sin dato), no Baja.
-    const unknownRow = screen.getByText("011 15-5555-0300").closest("tr")!;
-    const disconnectedRow = screen.getByText("011 15-5555-0400").closest("tr")!;
-    expect(within(unknownRow).getByLabelText("Sin dato")).toBeVisible();
-    expect(within(disconnectedRow).getAllByLabelText("Sin dato").length).toBeGreaterThanOrEqual(2);
+    expect((await inspect("0300")).getByLabelText("Sin dato")).toBeVisible();
+    await user.keyboard("{Escape}");
+    const disconnectedDetail = await inspect("0400");
+    expect(disconnectedDetail.getAllByLabelText("Sin dato").length).toBeGreaterThanOrEqual(2);
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("button", { name: /Acciones de .*0400/ })).not.toBeInTheDocument();
   });
 
   it("para reconectar: muestra diálogo, menú sin Comprobar, reconecta con expectedChannelId y toast", async () => {
@@ -256,12 +299,12 @@ describe("Números", () => {
     expect(within(notice).getByText("Meta dejó de aceptar el permiso de este número")).toBeVisible();
     expect(await axe(container)).toHaveNoViolations();
 
-    // En ⋮ no aparece «Comprobar medio de pago» y sí «Reconectar» primero.
+    // Tras la consulta, la primera acción es reconectar y no aparece «Comprobar medio de pago».
     await user.click(within(notice).getByRole("button", { name: "Cerrar" }));
-    screen.getByRole("button", { name: /Acciones de .*555-0200/ }).focus();
+    screen.getByRole("button", { name: /Acciones de .*0200/ }).focus();
     await user.keyboard("{Enter}");
     const menu = await screen.findByRole("menu");
-    expect(within(menu).getAllByRole("menuitem").map((item) => item.textContent)).toEqual(["Reconectar", "Cambiar a quién atiende", "Desconectar"]);
+    expect(within(menu).getAllByRole("menuitem").map((item) => item.textContent)).toEqual(["Ver detalle", "Reconectar", "Cambiar a quién atiende", "Desconectar"]);
     await user.click(within(menu).getByRole("menuitem", { name: "Reconectar" }));
 
     expect(await screen.findByText("Ventana de Meta abierta")).toBeVisible();
@@ -318,10 +361,11 @@ describe("Números", () => {
     };
     handlers(list([tempRestricted, permRestricted], 0, 0, 2));
     const { container, user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/numeros");
-    const rowTemp = (await screen.findByText("0351 15-555-0200")).closest("tr")!;
+    const rowTemp = (await screen.findByRole("button", { name: /^•••• 0200 ·/ })).closest("tr")!;
     expect(document.querySelector("[data-slot=page-subline]")).toHaveTextContent("2 números·2 restringidos");
-    // Restringido y con calidad baja: cada ⓘ dice de qué habla, sin dos «Qué significa» en la misma fila.
-    expect(within(rowTemp).getByRole("button", { name: "Qué significa la calidad" })).toBeVisible();
+    await user.click(within(rowTemp).getByRole("button", { name: /^•••• 0200 ·/ }));
+    expect(await screen.findByRole("button", { name: "Qué significa la calidad" })).toBeVisible();
+    await user.keyboard("{Escape}");
     await user.click(within(rowTemp).getByRole("button", { name: "Qué significa" }));
     const dialogTemp = await screen.findByRole("dialog", { name: "Meta restringió 0351 15-555-0200" });
     expect(within(dialogTemp).getByText("No puede mandar plantillas ni difusiones hasta el 05/12/2026")).toBeVisible();
@@ -332,7 +376,7 @@ describe("Números", () => {
     expect(await axe(container)).toHaveNoViolations();
 
     await user.click(within(dialogTemp).getByRole("button", { name: "Cerrar" }));
-    const rowPerm = screen.getByText("011 15-5555-0100").closest("tr")!;
+    const rowPerm = screen.getByRole("button", { name: /^•••• 0100 ·/ }).closest("tr")!;
     await user.click(within(rowPerm).getByRole("button", { name: "Qué significa" }));
     const dialogPerm = await screen.findByRole("dialog", { name: "Meta restringió 011 15-5555-0100" });
     expect(within(dialogPerm).getByText("No puede mandar plantillas ni difusiones")).toBeVisible();
@@ -406,7 +450,7 @@ describe("Números", () => {
 
   /** Abre «Reconectar» desde el ⋮ del número, sin pasar antes por su aviso. */
   async function reconnectFromMenu(user: ReturnType<typeof mountWhatsApp>["user"]) {
-    (await screen.findByRole("button", { name: /Acciones de .*555-0200/ })).focus();
+    (await screen.findByRole("button", { name: /Acciones de .*0200/ })).focus();
     await user.keyboard("{Enter}");
     await user.click(await screen.findByRole("menuitem", { name: "Reconectar" }));
     expect(await screen.findByText("Ventana de Meta abierta")).toBeVisible();
@@ -523,13 +567,20 @@ describe("Números", () => {
     await waitFor(() => expect(screen.queryAllByRole("dialog")).toEqual([]));
   });
 
-  it("390 px: cada tarjeta muestra Estado, Calidad, Atiende a, Nombre verificado y Este mes en orden", async () => {
+  it("390 px: menú y terminación llevan a la misma consulta autorizada", async () => {
     const restore = asPhone();
     try {
       handlers();
-      const { container } = mountWhatsApp(whatsappOwner, "/org/whatsapp/numeros");
-      const firstCard = (await screen.findByText("011 15-5555-0100")).closest("li")!;
-      expect(cardData(firstCard).map(([label]) => label)).toEqual(["Estado", "Calidad", "Atiende a", "Nombre verificado", "Este mes"]);
+      const { container, user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/numeros");
+      const row = (await screen.findByRole("button", { name: /^•••• 0200 · Delta Sur/ })).closest("li")!;
+      const trigger = within(row).getByRole("button", { name: /Acciones de .*0200/ });
+      await user.click(trigger);
+      await user.click(await screen.findByRole("menuitem", { name: "Ver detalle" }));
+      expect(await screen.findByText("310 de 1.000 gratis")).toBeVisible();
+      const detail = within(screen.getByRole("dialog", { name: "Detalle del número" }));
+      for (const field of ["Estado", "Calidad", "Atiende a", "Nombre verificado", "Este mes"]) expect(detail.getByText(field)).toBeVisible();
+      await user.keyboard("{Escape}");
+      await waitFor(() => expect(trigger).toHaveFocus());
       expect(await axe(container)).toHaveNoViolations();
     } finally { restore(); }
   });

@@ -1,3 +1,5 @@
+import { useListReturn } from "@/shared/hooks/useListReturn";
+import { ConsentOrigin } from "../components/ContactParts";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -8,6 +10,8 @@ import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
 import type { ModuleContentProps } from "@/shared/modules/types";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
+import { FilterBar } from "@/shared/ui/FilterBar";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
@@ -41,7 +45,7 @@ export function ContactPage(_props: ModuleContentProps) {
   const { contactId } = useParams();
   const id = contactId ?? "";
   const contact = useQuery({ queryKey: contactQueryKey(id), queryFn: ({ signal }) => fetchContact(id, signal), enabled: Boolean(id), meta: { silent: true, blocksView: true } });
-  const back = { to: contactsPath, label: t("whatsapp:contacts.back") };
+  const back = { ...useListReturn(contactsPath), label: t("whatsapp:contacts.back") };
   const format = useFormat();
   useBreadcrumbLeaf(contact.data ? contact.data.name ?? (format.isLoading ? undefined : format.formatPhone(contact.data.displayNumber)) : undefined);
 
@@ -55,6 +59,7 @@ export function ContactPage(_props: ModuleContentProps) {
 function ContactDetail({ contact, back }: { contact: WhatsAppContactResponse; back: { to: string; label: string } }) {
   const { t } = useTranslation(["whatsapp", "common"]);
   const { phone } = useAppChrome();
+  const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const navigate = useNavigate();
   const format = useFormat();
   const [tab, setTab] = useState<ContactTab>("conversations");
@@ -69,13 +74,14 @@ function ContactDetail({ contact, back }: { contact: WhatsAppContactResponse; ba
     contact.name ? <PhoneText key="number" value={contact.displayNumber} /> : null,
     contact.linkedToAccount ? t("whatsapp:contacts.linked") : null,
     contact.tags.length > 0 ? contact.tags.join(", ") : null,
-    t(`whatsapp:contacts.consentPhrase.${contact.consent}`),
+    <span key="consent">{t(`whatsapp:contacts.consentPhrase.${contact.consent}`)} <ConsentOrigin contact={contact} /></span>,
   ].filter((detail) => detail !== null);
   const summary = <>{details.map((detail, index) => <span key={index}>{index > 0 ? " · " : null}{detail}</span>)}</>;
 
   const conversationActions = (row: WhatsAppContactConversationResponse) => <RowActions
     label={t("whatsapp:contacts.conversations.rowActions", { date: format.isLoading ? "" : format.formatDate(row.startedAtUtc) })}
     actions={[{ label: t("whatsapp:contacts.openChat"), accessibleName: t("whatsapp:contacts.openChat"), icon: ChatsIcon, onSelect: () => { void navigate(chatPath(row.conversationId)); } }]} />;
+  const broadcastColumns = createContactBroadcastColumns(t);
   const conversationColumns: Column<WhatsAppContactConversationResponse>[] = [
     ...createContactConversationColumns(t),
     { id: "actions", header: t("whatsapp:contacts.columns.actions"), type: "actions", cell: conversationActions },
@@ -84,7 +90,7 @@ function ContactDetail({ contact, back }: { contact: WhatsAppContactResponse; ba
   const openChat = contact.latestConversationId ? <Button asChild><Link to={chatPath(contact.latestConversationId)}>{t("whatsapp:contacts.openChat")}</Link></Button> : null;
 
   return <>
-    <Page title={title} backTo={back} summary={summary} phoneSubtitle={summary} phoneBody="flush"
+    <Page title={title} backTo={back} summary={summary} phoneBody="flush" cover={{ leading: <ChatsIcon className="size-5" /> }}
       actions={phone ? openChat ?? undefined : <>
         <Button type="button" variant="outline" onClick={() => setEditing({})}>{t("whatsapp:contacts.actions.edit")}</Button>
         {openChat}
@@ -95,16 +101,20 @@ function ContactDetail({ contact, back }: { contact: WhatsAppContactResponse; ba
       ] }}
       tabs={{ label: t("whatsapp:contacts.detail.tabs"), value: tab, onValueChange: (value) => setTab(value === "broadcasts" ? "broadcasts" : "conversations"), items: [
         { value: "conversations", label: t("whatsapp:contacts.conversations.title"), count: conversations.result.data?.totalCount, content: <Surface className="overflow-hidden" phoneFlush>
-          <DataTable columns={conversationColumns} rows={conversations.result.data?.items ?? []} rowKey={(row) => row.conversationId}
+          {narrow && !phone ? <FilterBar label={t("whatsapp:contacts.conversations.title")} filters={[]} onClear={conversations.filters.clear}
+            className="rounded-none border-0 md:p-4" sort={{ columns: conversationColumns, value: conversations.pagination.sort, onChange: conversations.pagination.setSort }} /> : null}
+          <DataTable preferList={narrow} columns={conversationColumns} rows={conversations.result.data?.items ?? []} rowKey={(row) => row.conversationId}
             sort={conversations.pagination.sort} onSortChange={conversations.pagination.setSort}
-            mobileRow={(row) => contactConversationPhoneRow(row, t)}
+            mobileRow={(row) => contactConversationPhoneRow(row, t, phone ? undefined : conversationActions(row))}
             isLoading={conversations.result.isPending} isFetching={conversations.result.isFetching}
             error={conversations.result.error ? apiErrorMessage(conversations.result.error, t) : undefined} onRetry={() => { void conversations.result.refetch(); }}
             emptyTitle={t("whatsapp:contacts.conversations.empty")} />
           {conversations.paginationProps ? <Pagination {...conversations.paginationProps} /> : null}
         </Surface> },
         { value: "broadcasts", label: t("whatsapp:contacts.broadcasts.title"), count: broadcasts.result.data?.totalCount, content: <Surface className="overflow-hidden" phoneFlush>
-          <DataTable columns={createContactBroadcastColumns(t)} rows={broadcasts.result.data?.items ?? []} rowKey={(row) => row.broadcastId}
+          {narrow && !phone ? <FilterBar label={t("whatsapp:contacts.broadcasts.title")} filters={[]} onClear={broadcasts.filters.clear}
+            className="rounded-none border-0 md:p-4" sort={{ columns: broadcastColumns, value: broadcasts.pagination.sort, onChange: broadcasts.pagination.setSort }} /> : null}
+          <DataTable preferList={narrow} columns={broadcastColumns} rows={broadcasts.result.data?.items ?? []} rowKey={(row) => row.broadcastId}
             sort={broadcasts.pagination.sort} onSortChange={broadcasts.pagination.setSort}
             mobileRow={contactBroadcastPhoneRow}
             isLoading={broadcasts.result.isPending} isFetching={broadcasts.result.isFetching}

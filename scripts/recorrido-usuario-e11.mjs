@@ -171,9 +171,26 @@ export async function runE11Journey({ page, platformPage, width, env, base, reco
     const number = list.numbers.items.find((item) => item.id === numberId);
     assert.equal(number?.status, "Connected"); assert.equal(number.displayNumber, e11OrganizationNumber);
     const main = page.getByRole("main");
-    await main.getByText(/3456-7700/).first().waitFor(); await main.getByText(/\bConectado\b/).first().waitFor();
-    await page.reload(); await main.getByText(/3456-7700/).first().waitFor();
-    return "Número conectado por el control, sin Meta; la Dueña lo ve Conectado y F5 lo conserva.";
+    const identity = main.locator(`[data-detail-id="${numberId}"]`);
+    for (const reload of [false, true]) {
+      if (reload) {
+        const response = await reloadResponse(page, responseFor(`${organizationApi}/numbers`));
+        assert.equal(response.status(), 200);
+      }
+      await identity.getByText(/•••• 7700/).first().waitFor();
+      await main.getByText(/\bConectado\b/).first().waitFor();
+      const detail = await act(page, () => identity.click(), `${organizationApi}/numbers/${numberId}`, "GET");
+      const current = await detail.json();
+      assert.equal(current.id, numberId);
+      assert.equal(current.status, "Connected");
+      assert.equal(current.displayNumber, e11OrganizationNumber);
+      const dialog = page.getByRole("dialog", { name: "Detalle del número" });
+      await dialog.getByText(/3456-7700/).first().waitFor();
+      await dialog.getByText("Conectado", { exact: true }).waitFor();
+      await dialog.getByRole("button", { name: "Cerrar", exact: true }).last().click();
+      await dialog.waitFor({ state: "hidden" });
+    }
+    return "La Dueña ve la terminación y consulta el número conectado en su detalle, también tras F5. Sin Meta.";
   });
   await step("03", async () => {
     await page.goto(url("/org/whatsapp/equipos"));

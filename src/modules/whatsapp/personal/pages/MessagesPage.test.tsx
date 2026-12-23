@@ -49,6 +49,18 @@ describe("Mensajes de la persona", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
+  it("V7F: el menú de la lista permite cancelar la desvinculación sin salir de Mensajes", async () => {
+    asPhone();
+    messagesHandlers();
+    const { user, router } = mountWhatsApp(whatsappPerson, "/mensajes");
+    await user.click(await screen.findByRole("button", { name: "Opciones de La Clementina" }));
+    await user.click(await screen.findByText("Desvincular"));
+    const dialog = await screen.findByRole("dialog", { name: "¿Desvincular la conversación con La Clementina?" });
+    await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+    expect(screen.getByRole("link", { name: /La Clementina/ })).toBeVisible();
+    expect(router.state.location.pathname).toBe("/mensajes");
+  });
+
   it("sin conversaciones lo dice", async () => {
     messagesHandlers([]);
     mountWhatsApp(whatsappPerson, "/mensajes");
@@ -71,16 +83,36 @@ describe("Mensajes de la persona", () => {
     await waitFor(() => expect(router.state.location.pathname).toBe("/mensajes"));
   });
 
+  it("V7F: en un panel angosto Mensajes espera la elección y conserva el regreso desde el hilo", async ({ onTestFinished }) => {
+    const width = vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(392);
+    onTestFinished(() => { width.mockRestore(); });
+    messagesHandlers();
+    const { user } = mountWhatsApp(whatsappPerson, "/mensajes?search=Clementina");
+    const link = await screen.findByRole("link", { name: /La Clementina/ });
+    expect(link).not.toHaveAttribute("aria-current");
+    await user.click(link);
+    expect(await screen.findByRole("log", { name: "Mensajes con La Clementina" })).toBeVisible();
+    expect(screen.queryByRole("list", { name: "Conversaciones con organizaciones" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("link", { name: "Volver a Mensajes" }));
+    expect(await screen.findByRole("searchbox", { name: "Buscar por organización" })).toHaveValue("Clementina");
+  });
+
   it("en el teléfono la lista lleva a la conversación, con «Seguir en WhatsApp» abajo", async () => {
     asPhone();
     messagesHandlers();
     const { container, user } = mountWhatsApp(whatsappPerson, "/mensajes");
     const row = await screen.findByRole("link", { name: /La Clementina/ });
+    const tools = screen.getByRole("search", { name: "Buscar en Mensajes" });
+    expect(within(tools).queryByRole("button", { name: /filtros/i })).not.toBeInTheDocument();
+    await user.click(within(tools).getByRole("searchbox", { name: "Buscar por organización" }));
+    await user.paste("Clementina");
     expect(await axe(container)).toHaveNoViolations();
     await user.click(row);
     expect(await screen.findByRole("log", { name: "Mensajes con La Clementina" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Seguir en WhatsApp" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Volver a Mensajes" })).toBeVisible();
+    await user.click(screen.getByRole("link", { name: "Volver a Mensajes" }));
+    expect(await screen.findByRole("searchbox", { name: "Buscar por organización" })).toHaveValue("Clementina");
   });
 
   // KAN-28: «Cargar más» en Mensajes de la persona acumula páginas sin reemplazar las primeras 100.

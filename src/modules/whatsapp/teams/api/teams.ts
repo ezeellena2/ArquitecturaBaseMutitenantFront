@@ -16,7 +16,7 @@ import type {
 /** Los equipos de una organización (con su bandeja) o los de Plataforma (de operadores, sin bandeja). */
 export type TeamScope = "organization" | "platform";
 
-/** Página, tamaño y búsqueda: la API de equipos no ordena por columna. */
+/** Página, tamaño, orden y búsqueda por nombre del equipo. */
 export type TeamsQuery = Pick<PagedRequest, "page" | "pageSize" | "sort" | "search">;
 
 const base = (scope: TeamScope) => `/api/${scope}/whatsapp/teams`;

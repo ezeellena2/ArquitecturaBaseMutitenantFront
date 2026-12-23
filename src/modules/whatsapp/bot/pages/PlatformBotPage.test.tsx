@@ -6,6 +6,7 @@ import { changeCulture, configureI18n } from "@/shared/i18n";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
+import { pickerName } from "@/test/picker";
 import type { PlatformWhatsAppBotResponse, UpdatePlatformWhatsAppBotRequest } from "../../api/types";
 import { mountWhatsApp, whatsappOperator } from "../../test/support";
 import { botQueryRoot } from "../api/bot";
@@ -38,13 +39,14 @@ beforeEach(async () => {
 const operator = whatsappOperator("platform.whatsapp.manage");
 
 describe("Bot de Plataforma", () => {
-  it("la opción del sistema se ve y no se edita; sin «Además»; guardar no la manda", async () => {
+  it("la opción del sistema se ve y no se edita; sin Atención; guardar no la manda", async () => {
     const sent = handlers();
     const page = mountWhatsApp(operator, "/plataforma/whatsapp/bot");
     expect(await screen.findByText("Manda el botón para ir al ingreso")).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Bot" })).toBeVisible();
     expect(screen.getByText("Del sistema")).toBeVisible();
     expect(screen.queryByRole("button", { name: "Acciones de Entrar a mi cuenta" })).toBeNull();
-    expect(screen.queryByText("Además")).toBeNull();
+    expect(screen.queryByText("Atención")).toBeNull();
     expect(screen.queryAllByRole("switch")).toEqual([]);
     expect(await axe(page.container)).toHaveNoViolations();
 
@@ -61,6 +63,13 @@ describe("Bot de Plataforma", () => {
     expect(await screen.findByText("Botón para ir al ingreso")).toBeVisible();
     expect(screen.getByText("Soporte")).toBeVisible();
     expect(screen.queryByText("¿Es un empleado?")).toBeNull();
+    await page.user.click(screen.getByRole("button", { name: pickerName("Vista previa") }));
+    expect(screen.queryByRole("option", { name: "Internos" })).toBeNull();
+    expect(screen.queryByRole("option", { name: "Promociones" })).toBeNull();
+    await page.user.click(screen.getByRole("option", { name: "Fuera de horario" }));
+    expect(screen.getByText(bot.outOfHours)).toBeVisible();
+    expect(screen.getByText("Botón para ir al ingreso")).toBeVisible();
+    expect(screen.getByText("Soporte")).toBeVisible();
     expect(await axe(page.container)).toHaveNoViolations();
   });
 

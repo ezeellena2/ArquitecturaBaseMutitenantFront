@@ -1,5 +1,10 @@
 {
   "title": "Plantillas",
+  "detail": "Detalle de la plantilla",
+  "search": "Buscar plantilla",
+  "noMatches": "No encontramos plantillas con ese nombre.",
+  "protected": "Plantillas del sistema · Solo lectura",
+  "review": "Mientras Meta la revisa, no podés duplicar esta plantilla.",
   "summary_one": "{{count}} plantilla",
   "summary_other": "{{count}} plantillas",
   "approved_one": "{{count}} aprobada",

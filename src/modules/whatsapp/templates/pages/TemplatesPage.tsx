@@ -1,10 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Copy, Plus, Trash2 } from "lucide-react";
+import { Copy, FileText, Plus, ShieldCheck, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { apiErrorMessage, toastActionError } from "@/shared/api/errorMessage";
 import { useFormat } from "@/shared/format/useFormat";
+import type { ModuleContentProps } from "@/shared/modules/types";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
@@ -13,11 +14,15 @@ import { ImportantNotice } from "@/shared/ui/ImportantNotice";
 import { Page } from "@/shared/ui/Page";
 import { Pagination } from "@/shared/ui/Pagination";
 import { RowActions, type RowAction } from "@/shared/ui/RowActions";
-import { Picker } from "@/shared/ui/Picker";
+import { useQuickDetail } from "@/shared/hooks/useQuickDetail";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
+import { useAppChrome } from "@/shared/ui/app/AppChrome";
+import { FilterBar } from "@/shared/ui/FilterBar";
+import { QuickDetail } from "@/shared/ui/QuickDetail";
 import { Surface } from "@/shared/ui/Surface";
 import type { WhatsAppTemplateGroup, WhatsAppTemplateResponse } from "../../api/types";
-import { deleteTemplate, fetchTemplatePage, templatesQueryKey, templatesQueryRoot, type TemplateScope, type TemplatesQuery } from "../api/templates";
-import { createTemplateColumns, templatePhoneRow, templateTitle } from "../columns";
+import { deleteTemplate, fetchTemplate, fetchTemplatePage, templatesQueryKey, templatesQueryRoot, type TemplateScope, type TemplatesQuery } from "../api/templates";
+import { createTemplateColumns, renderTemplateDetail, templatePhoneRow, templateTitle } from "../columns";
 import { TemplateDialog } from "../components/TemplateDialog";
 
 type Group = NonNullable<WhatsAppTemplateGroup>;
@@ -28,10 +33,7 @@ const systemValue = "sistema";
 const groups: readonly Group[] = ["Consultations", "System"];
 const groupFrom = (value: string | undefined): Group => value === systemValue ? "System" : "Consultations";
 
-/// Tableros WA-Plantillas y Plat-WA-Plantillas (y sus M-*): la lista con el estado en Meta, «Nueva plantilla» en la
-/// banda (el «+» en el teléfono) y, en el ⋮, duplicar (una aprobada no se edita: se abre «Nueva plantilla» con sus datos,
-/// CC17) o borrar. Las del sistema de Plataforma son de solo lectura y van en su propia vista, con su filtro arriba
-/// de la lista (regla F8; sin cantidades, 262).
+// F026, F032 y F106. El grupo determina qué se puede hacer desde la banda y cada fila.
 function TemplatesPage({ scope }: { scope: TemplateScope }) {
   const { t } = useTranslation(["whatsapp", "common"]);
   const format = useFormat();
@@ -40,13 +42,17 @@ function TemplatesPage({ scope }: { scope: TemplateScope }) {
   const [creating, setCreating] = useState<{ original?: WhatsAppTemplateResponse; returnFocusTo?: HTMLElement | null } | null>(null);
   const [rejected, setRejected] = useState<WhatsAppTemplateResponse | null>(null);
   const [deleting, setDeleting] = useState<{ template: WhatsAppTemplateResponse; returnFocusTo: HTMLElement | null } | null>(null);
-  const { filters, pagination, result: list, paginationProps: listPagination } = usePagedQuery({ defaultSort: "name",
+  const { filters, query, pagination, result: list, paginationProps: listPagination } = usePagedQuery({ defaultSort: "name",
     filterKeys: groupKeys,
     toQuery: ({ page, pageSize, sort, search }, values): TemplatesQuery => ({ page, pageSize, sort, search, group: platform ? groupFrom(values.grupo) : undefined }),
     queryKey: (query) => templatesQueryKey(scope, query), queryFn: (query) => fetchTemplatePage(scope, query),
     meta: { silent: true, blocksView: true },
   });
-  const group = groupFrom(filters.values.grupo);
+  const group = platform ? groupFrom(filters.values.grupo) : "Consultations";
+  const system = group === "System";
+  const { phone } = useAppChrome();
+  const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
+  const { selection, open, close } = useQuickDetail(JSON.stringify(["templates", scope, query]), list.isFetching);
   // El resumen de la banda lo trae la lista (CC07 y CC19); en Plataforma, de los dos grupos.
   const shown = list.isPlaceholderData ? undefined : list.data;
   const total = platform && shown?.consultations != null && shown.system != null ? shown.consultations + shown.system : shown?.totalCount;
@@ -70,52 +76,75 @@ function TemplatesPage({ scope }: { scope: TemplateScope }) {
     { label: t("whatsapp:templates.duplicate"), accessibleName: t("whatsapp:templates.duplicate"), icon: Copy, hidden: template.status === "Pending", onSelect: (trigger) => setCreating({ original: template, returnFocusTo: trigger }) },
     { label: t("whatsapp:templates.delete"), accessibleName: t("whatsapp:templates.delete"), icon: Trash2, destructive: true, onSelect: (trigger) => setDeleting({ template, returnFocusTo: trigger }) },
   ];
-  const rowActions = (template: WhatsAppTemplateResponse) => <RowActions label={t("whatsapp:templates.rowActions", { name: templateTitle(template) })} title={templateTitle(template)} actions={actions(template)} />;
-  const columns: Column<WhatsAppTemplateResponse>[] = [
-    ...createTemplateColumns(t, setRejected),
-    { id: "actions", header: t("whatsapp:templates.columns.actions"), type: "actions", cell: rowActions },
-  ];
-  const create = () => setCreating({});
-  const groupLabel = (value: Group) => t(`enums:WhatsAppTemplateGroup.${value}`);
+  const rowActions = (template: WhatsAppTemplateResponse) => system || template.isSystem ? null : <RowActions label={t("whatsapp:templates.rowActions", { name: templateTitle(template) })} title={templateTitle(template)} actions={actions(template)} />;
+  const inspect = (template: WhatsAppTemplateResponse, trigger: HTMLElement) => open(template.id, trigger, shown?.items.indexOf(template));
+  const columns: Column<WhatsAppTemplateResponse>[] = createTemplateColumns(t, inspect, setRejected, system);
+  if (!system) columns.push({ id: "actions", header: t("whatsapp:templates.columns.actions"), type: "actions", cell: rowActions });
+  const create = system ? null : <Button type="button" variant="outline"
+    className="min-h-11 shrink-0 bg-[var(--superficie)] px-3 text-[var(--marca-tx)] max-md:px-2 max-md:text-xs"
+    onClick={() => setCreating({})}>
+    {!phone ? <Plus aria-hidden="true" className="size-3.5" /> : null}{t("whatsapp:templates.create")}
+  </Button>;
+  const Icon = system ? ShieldCheck : FileText;
+  const visible = shown?.items.find((template) => template.id === selection?.id);
+  if (selection && !visible) close();
+  // El estado vigente decide si se puede duplicar. Releer además los totales y el orden en el servidor.
+  const reconcile = (template: WhatsAppTemplateResponse, updatedAt: number) => {
+    if (!visible || !shown || (template.version === visible.version && template.status === visible.status)) return;
+    const key = templatesQueryKey(scope, query);
+    const page = queryClient.getQueryState(key);
+    if (page?.data !== shown || page.dataUpdatedAt > updatedAt) return;
+    queryClient.setQueryData(key, { ...shown, items: shown.items.map((item) => item.id === template.id ? template : item) }, { updatedAt });
+    void queryClient.invalidateQueries({ queryKey: key, exact: true });
+  };
 
   return <>
-    <Page title={t("whatsapp:templates.title")} phoneBody="flush" summary={summary}
-      fab={{ label: t("whatsapp:templates.create"), onClick: create }}
-      actions={<Button type="button" onClick={create}><Plus aria-hidden="true" className="size-3.5" strokeWidth={2.25} />{t("whatsapp:templates.create")}</Button>}>
-      <div className="flex flex-col gap-3 md:gap-3.5">
-        {platform ? <div className="max-md:px-4 max-md:pt-2">
-          {/* 262: el segmentado con cantidad pasa a un filtro con su botón, sin cantidades. */}
-          <Picker trigger="button" label={t("whatsapp:templates.view")} triggerLabel={groupLabel(group)} active={group === "System"} value={group}
-            options={groups.map((value) => ({ value, label: groupLabel(value) }))}
-            onChange={(value) => { if (value !== group) filters.setFilter("grupo", value === "System" ? systemValue : undefined); }} />
-        </div> : null}
-        <Surface className="overflow-hidden" phoneFlush>
-          <DataTable columns={columns} rows={list.data?.items ?? []} rowKey={(template) => template.id} sort={pagination.sort} onSortChange={pagination.setSort}
-            mobileRow={(template) => templatePhoneRow(template, t, setRejected, rowActions(template))}
-            isLoading={list.isPending} isFetching={list.isFetching}
-            error={list.error ? apiErrorMessage(list.error, t) : undefined} onRetry={() => { void list.refetch(); }}
-            emptyTitle={t("whatsapp:templates.empty")} />
-          {listPagination ? <Pagination {...listPagination} /> : null}
-        </Surface>
-      </div>
+    <Page title={t("whatsapp:templates.title")} phoneBody="gray" summary={system ? t("whatsapp:templates.protected") : summary}
+      cover={{ leading: <Icon className="size-5" />, phoneAction: create }} actions={phone ? undefined : create}>
+      <Surface className="overflow-hidden rounded-2xl max-md:mx-3 max-md:mt-3">
+        <FilterBar phoneTools="compact" className="rounded-none border-0 md:p-4" screen={t("whatsapp:templates.title")}
+          searchLabel={t("whatsapp:templates.search")} searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch}
+          label={t("common:filters.title")} clearLabel={t("common:actions.clear")} onClear={filters.clear}
+          filters={platform ? [{
+            key: "grupo", label: t("whatsapp:templates.view"), menuLabel: t("whatsapp:templates.view"), value: group, active: system,
+            options: groups.map((value) => ({ value, label: t(`enums:WhatsAppTemplateGroup.${value}`) })),
+            onChange: (value) => { if (value !== group) filters.setFilter("grupo", value === "System" ? systemValue : undefined); },
+          }] : []}
+          sort={{ columns: [...columns,
+            ...(!system ? [{ id: "category", header: t("whatsapp:templates.columns.category"), type: "enum", sortable: true }] : []),
+            { id: "updatedAtUtc", header: t("whatsapp:templates.columns.updated"), type: "date", sortable: true }],
+            value: pagination.sort, onChange: pagination.setSort }} />
+        <DataTable preferList={narrow} columns={columns} rows={shown?.items ?? []} rowKey={(template) => template.id} sort={pagination.sort} onSortChange={pagination.setSort}
+          mobileRow={(template) => templatePhoneRow(template, t, setRejected, rowActions(template), inspect)}
+          isLoading={list.isPending || list.isPlaceholderData} isFetching={list.isFetching}
+          error={list.error ? apiErrorMessage(list.error, t) : undefined} onRetry={() => { void list.refetch(); }}
+          emptyTitle={t(pagination.search ? "whatsapp:templates.noMatches" : "whatsapp:templates.empty")} />
+        {listPagination ? <Pagination {...listPagination} /> : null}
+      </Surface>
     </Page>
-    {creating ? <TemplateDialog scope={scope} original={creating.original} returnFocusTo={creating.returnFocusTo} onClose={() => setCreating(null)} /> : null}
+    {selection && visible ? <QuickDetail selection={selection} onClose={close} title={t("whatsapp:templates.detail")}
+      queryKey={[...templatesQueryRoot(scope), "detail", selection.id]} load={(signal) => fetchTemplate(scope, selection.id, signal)}
+      matches={(item) => item.id === selection.id && item.isSystem === visible.isSystem} onRead={reconcile}
+      onMissing={() => queryClient.invalidateQueries({ queryKey: templatesQueryRoot(scope) })}>
+      {(template) => renderTemplateDetail({ template, t })}
+    </QuickDetail> : null}
+    {creating && !system ? <TemplateDialog scope={scope} original={creating.original} returnFocusTo={creating.returnFocusTo} onClose={() => setCreating(null)} /> : null}
     <ImportantNotice open={rejected !== null} onOpenChange={(open) => { if (!open) setRejected(null); }}
       title={t("whatsapp:templates.rejected.title", { name: rejected ? templateTitle(rejected) : "" })}
       reason={rejected?.rejectionReason ?? t("whatsapp:templates.rejected.noReason")}
       detail={rejected ? t("whatsapp:templates.rejected.reviewed", { date: format.formatDate(rejected.updatedAtUtc) }) : undefined}
-      steps={[t("whatsapp:templates.rejected.duplicate"), t("whatsapp:templates.rejected.resend")]} />
-    <ConfirmDialog open={deleting !== null} onOpenChange={(open) => { if (!open) setDeleting(null); }}
+      steps={rejected?.isSystem ? [t("whatsapp:templates.protected")] : [t("whatsapp:templates.rejected.duplicate"), t("whatsapp:templates.rejected.resend")]} />
+    <ConfirmDialog open={!system && deleting !== null} onOpenChange={(open) => { if (!open) setDeleting(null); }}
       title={t("whatsapp:templates.confirmDelete", { name: deleting?.template.name ?? "" })} confirmLabel={t("whatsapp:templates.delete")} destructive
       returnFocusTo={deleting?.returnFocusTo} pending={remove.isPending} pendingLabel={t("whatsapp:templates.deleting")}
-      onConfirm={() => { if (deleting) remove.mutate(deleting.template); }} />
+      onConfirm={() => { if (deleting && !system && !deleting.template.isSystem) remove.mutate(deleting.template); }} />
   </>;
 }
 
-export function OrganizationTemplatesPage() {
-  return <TemplatesPage scope="organization" />;
+export function OrganizationTemplatesPage({ me }: ModuleContentProps) {
+  return <TemplatesPage key={`${me.id}:${me.activeTenantId}`} scope="organization" />;
 }
 
-export function PlatformTemplatesPage() {
-  return <TemplatesPage scope="platform" />;
+export function PlatformTemplatesPage({ me }: ModuleContentProps) {
+  return <TemplatesPage key={me.id} scope="platform" />;
 }

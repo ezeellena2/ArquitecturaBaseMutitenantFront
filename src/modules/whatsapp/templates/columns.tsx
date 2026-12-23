@@ -1,36 +1,66 @@
 import type { TFunction } from "i18next";
 import type { ReactNode } from "react";
-import { ListCard } from "@/shared/ui/app/ListRow";
+import { FileText, ShieldCheck } from "lucide-react";
+import { Avatar } from "@/shared/ui/Avatar";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
+import { StatusBadge } from "@/shared/ui/format/StatusBadge";
+import { templateStatusTones } from "./tones";
+import { CompactIdentity, CompactPhoneRow } from "@/shared/ui/app/ListRow";
 import type { Column } from "@/shared/ui/DataTable";
 import { DateText } from "@/shared/ui/format/DateText";
 import { EnumText } from "@/shared/ui/format/EnumText";
 import type { WhatsAppTemplateResponse } from "../api/types";
-import { TemplateLanguages } from "./components/TemplateLanguages";
+import { OtherCategories, TemplateLanguages } from "./components/TemplateLanguages";
 import { TemplateStatus } from "./components/TemplateStatus";
 
 /// El nombre visible: el `title` de una del sistema («Código de ingreso») o el nombre de las demás.
 export const templateTitle = (template: WhatsAppTemplateResponse) => template.title ?? template.name;
 
-/// Tableros WA-Plantillas y Plat-WA-Plantillas (base de la 12): el nombre, los idiomas, el tipo, el estado en Meta y la
-/// última modificación, un dato por celda. La categoría es la que manda el back (`invitacion_organizacion` es Marketing en
-/// español).
-export function createTemplateColumns(t: TFunction, onWhyRejected: (template: WhatsAppTemplateResponse) => void = () => undefined): Column<WhatsAppTemplateResponse>[] {
-  return [
-    { id: "name", sortable: true, header: t("whatsapp:templates.columns.name"), type: "text", mobile: "primary", className: "w-[24%]", value: templateTitle },
-    { id: "languages", header: t("whatsapp:templates.columns.languages"), type: "custom", cell: (template) => <TemplateLanguages languages={template.languages} /> },
-    { id: "category", sortable: true, header: t("whatsapp:templates.columns.category"), type: "enum", enum: "WhatsAppTemplateCategory", value: (template) => template.category },
-    { id: "status", sortable: true, sortAs: "status", header: t("whatsapp:templates.columns.status"), type: "custom", cell: (template) => <TemplateStatus template={template} t={t} onWhyRejected={onWhyRejected} /> },
-    { id: "updatedAtUtc", sortable: true, header: t("whatsapp:templates.columns.updated"), type: "date", value: (template) => template.updatedAtUtc },
-  ];
+type OpenTemplate = (template: WhatsAppTemplateResponse, trigger: HTMLElement) => void;
+type WhyRejected = (template: WhatsAppTemplateResponse) => void;
+
+function identity(template: WhatsAppTemplateResponse, open: OpenTemplate) {
+  const Icon = template.isSystem ? ShieldCheck : FileText;
+  return <CompactIdentity id={template.id} title={templateTitle(template)} onOpen={(trigger) => open(template, trigger)}
+    leading={<Avatar initials="" className="bg-[var(--marca-t)] text-[var(--marca-tx)]" icon={<Icon aria-hidden="true" className="size-4" />} />} />;
 }
 
-/// M-Filas-Base2 (M-WA-Plantillas, 263) y M-Plat-WA-Plantillas: una tarjeta con el estado en Meta, el tipo, los idiomas y la
-/// última modificación, cada dato con su nombre corto: «Estado», «Tipo», «Idioma» y «Fecha».
-export function templatePhoneRow(template: WhatsAppTemplateResponse, t: TFunction, onWhyRejected: (template: WhatsAppTemplateResponse) => void, trailing: ReactNode): ReactNode {
-  return <ListCard key={template.id} title={templateTitle(template)} fields={[
-    { label: t("whatsapp:templates.phone.status"), value: <TemplateStatus template={template} t={t} onWhyRejected={onWhyRejected} /> },
-    { label: t("whatsapp:templates.columns.category"), value: <EnumText enum="WhatsAppTemplateCategory" value={template.category} /> },
-    { label: t("whatsapp:templates.phone.languages"), value: <TemplateLanguages languages={template.languages} /> },
-    { label: t("whatsapp:templates.phone.updated"), value: <DateText value={template.updatedAtUtc} kind="date" /> },
-  ]} trailing={trailing} />;
+// H11. Las plantillas protegidas también distinguen la categoría principal en el inventario de Plataforma.
+export function createTemplateColumns(t: TFunction, open: OpenTemplate, rejected: WhyRejected, system: boolean): Column<WhatsAppTemplateResponse>[] {
+  const columns: Column<WhatsAppTemplateResponse>[] = [
+    { id: "name", sortable: true, sortAs: "text", header: t("whatsapp:templates.columns.name"), type: "custom", mobile: "primary", cell: (template) => identity(template, open) },
+    { id: "status", sortable: true, sortAs: "status", header: t("whatsapp:templates.columns.status"), type: "custom",
+      cell: (template) => <TemplateStatus template={template} t={t} onWhyRejected={rejected} /> },
+    { id: "languages", header: t("whatsapp:templates.columns.languages"), type: "custom", cell: (template) => <TemplateLanguages languages={template.languages} /> },
+  ];
+  if (system) columns.push({ id: "category", sortable: true, header: t("whatsapp:templates.columns.category"), type: "enum",
+    enum: "WhatsAppTemplateCategory", value: (template) => template.category });
+  return columns;
+}
+
+export function templatePhoneRow(template: WhatsAppTemplateResponse, t: TFunction, rejected: WhyRejected, trailing: ReactNode, open: OpenTemplate) {
+  return <CompactPhoneRow identity={identity(template, open)} summary={<>
+    <TemplateStatus template={template} t={t} onWhyRejected={rejected} />
+    <span className="block"><TemplateLanguages languages={template.languages} /></span>
+    {template.isSystem ? <EnumText enum="WhatsAppTemplateCategory" value={template.category} /> : null}
+  </>} trailing={trailing} />;
+}
+
+export function renderTemplateDetail({ template, t }: { template: WhatsAppTemplateResponse; t: TFunction }) {
+  return <>
+    <DetailGrid layout="summary" items={[
+      { key: "name", label: t("whatsapp:templates.columns.name"), value: templateTitle(template) },
+      { key: "status", label: t("whatsapp:templates.columns.status"), value: <StatusBadge tones={templateStatusTones} value={template.status} /> },
+      { key: "language", label: t("whatsapp:templates.columns.languages"), value: <TemplateLanguages languages={template.languages} /> },
+      { key: "type", label: t("whatsapp:templates.columns.category"), value: <div className="flex flex-col">
+        <EnumText enum="WhatsAppTemplateCategory" value={template.category} /><OtherCategories template={template} />
+      </div> },
+      { key: "updated", label: t("whatsapp:templates.columns.updated"), value: <DateText value={template.updatedAtUtc} kind="date" /> },
+      ...(template.headerFormat === "Document" ? [{ key: "header", label: t("whatsapp:templates.form.header"), value: t("whatsapp:templates.form.headers.Document") }] : []),
+      { key: "body", label: t("whatsapp:templates.form.body"), value: template.body, valueClassName: "text-left whitespace-pre-wrap" },
+    ]} />
+    {template.isSystem ? <p>{t("whatsapp:templates.protected")}</p> : null}
+    {!template.isSystem && template.status === "Pending" ? <p>{t("whatsapp:templates.review")}</p> : null}
+    {template.status === "Rejected" ? <p className="wrap-anywhere">{template.rejectionReason ?? t("whatsapp:templates.rejected.noReason")}</p> : null}
+  </>;
 }

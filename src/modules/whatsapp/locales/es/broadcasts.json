@@ -27,6 +27,7 @@
     "contacts": "Contactos"
   },
   "actions": {
+    "results": "Ver resultados",
     "resume": "Reanudar",
     "duplicate": "Duplicar",
     "cancel": "Cancelar difusión"
@@ -214,6 +215,7 @@
     "noRateDetail": "No hay tarifas activas de WhatsApp para calcular el costo."
   },
   "confirm": {
+    "consent": "La lista de destinatarios se fija al confirmar. Si alguien se da de baja después, no recibe el mensaje.",
     "scheduleTitle": "¿Programar «{{name}}»?",
     "sendTitle": "¿Mandar «{{name}}»?",
     "cost": "Costo estimado",

@@ -109,7 +109,7 @@ export function ImportContactsDialog({ onClose, returnFocusTo }: { onClose: () =
         <DialogBody>
           <FormField label={t("whatsapp:contacts.import.file")} required error={fileError}
             aside={<button type="button" onClick={() => sample.mutate()} disabled={sample.isPending}
-              className="inline-flex items-center gap-1.5 rounded-[0.375rem] text-[0.78125rem] font-semibold text-[var(--marca-tx)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--foco)] disabled:opacity-60 max-md:text-[0.84375rem]">
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-[0.375rem] text-[0.78125rem] font-semibold text-[var(--marca-tx)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--foco)] disabled:opacity-60 max-md:text-[0.84375rem]">
               <Download aria-hidden="true" className="size-3.5" />{t("whatsapp:contacts.import.sample")}
             </button>}>
             <FileInput accept={acceptedFiles} fileName={file?.name ?? null} placeholder={t("whatsapp:contacts.import.noFile")}
@@ -125,7 +125,7 @@ export function ImportContactsDialog({ onClose, returnFocusTo }: { onClose: () =
           </FormField>
           {consentLabel ? <CheckboxField label={consentLabel} checked={consentConfirmed}
             onCheckedChange={(checked) => { setConsentConfirmed(checked); clear(); }} /> : null}
-          {summary && summary.rejected.totalCount > 0 ? <ImportPreview preview={summary} phone={phone} /> : null}
+          {summary ? <ImportPreview preview={summary} phone={phone} /> : null}
           <FormError message={actionErrorMessage(failure, t)} />
         </DialogBody>
         <DialogFooter>
@@ -146,8 +146,8 @@ function ImportPreview({ preview, phone }: { preview: WhatsAppImportPreviewRespo
   const format = useFormat();
   const items: DetailGridItem[] = [
     { key: "rows", label: t("contacts.import.toImport"), value: t("contacts.import.toImportValue", { ...countOf(format, preview.rows), new: format.formatInteger(preview.new), updated: format.formatInteger(preview.updated) }) },
-    { key: "rejected", label: t("contacts.import.rejected"), value: <span className="font-semibold text-[var(--peligro)]">{t("contacts.import.rejectedRows", countOf(format, preview.rejected.totalCount))}</span> },
+    { key: "rejected", label: t("contacts.import.rejected"), value: <span className={preview.rejected.totalCount > 0 ? "font-semibold text-[var(--peligro)]" : undefined}>{t("contacts.import.rejectedRows", countOf(format, preview.rejected.totalCount))}</span> },
     ...preview.rejected.items.map((rejection) => ({ key: `row-${rejection.row}`, label: t("contacts.import.row", { row: rejection.row }), value: rejection.reason })),
   ];
-  return <DetailGrid items={items} phone={phone} />;
+  return <DetailGrid items={items} phone={phone} layout={phone ? "stacked" : "summary"} />;
 }

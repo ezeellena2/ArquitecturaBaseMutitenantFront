@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { toastActionError } from "@/shared/api/errorMessage";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
@@ -28,6 +28,7 @@ export function useBroadcastActions() {
   const { t } = useTranslation(["whatsapp", "common"]);
   const format = useFormat();
   const navigate = useNavigate();
+  const { state } = useLocation();
   const queryClient = useQueryClient();
   const [cancelling, setCancelling] = useState<Selection | null>(null);
   const [rescheduling, setRescheduling] = useState<Selection | null>(null);
@@ -62,7 +63,7 @@ export function useBroadcastActions() {
     : "";
 
   return {
-    duplicate: (broadcast: WhatsAppBroadcastResponse) => { void navigate(duplicatePath(broadcast.id)); },
+    duplicate: (broadcast: WhatsAppBroadcastResponse) => { void navigate(duplicatePath(broadcast.id), { state: { listOrigin: state?.listOrigin } }); },
     resume: handleResume,
     resumingId: resume.isPending ? resume.variables?.id ?? null : null,
     askCancel: (broadcast: WhatsAppBroadcastResponse, returnFocusTo?: HTMLElement | null) => setCancelling({ broadcast, returnFocusTo }),
