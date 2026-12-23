@@ -9,7 +9,7 @@ import { PlatformToResolve } from "../components/PlatformToResolve";
 
 /** El operador tiene sólo contexto Plataforma; los datos los aportan servicios reales. */
 export function PlatformHomePage() {
-  const { t } = useTranslation();
+  const { t } = useTranslation(["common", "home"]);
   const { phone } = useAppChrome();
   const { data: me } = useCurrentUser();
   const name = me?.firstName?.trim();
