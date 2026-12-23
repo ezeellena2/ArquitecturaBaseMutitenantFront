@@ -333,7 +333,10 @@ export function formOwnEntryPhoneRow(form: FormEntryListItem, t: TFunction, entr
 export function createCatalogColumns(
   t: TFunction,
   format: FormatState,
-  { canReadForms, identity }: { canReadForms: boolean; identity: (row: FormCatalogRow) => string },
+  { canReadForms, identity }: { canReadForms: boolean; identity: (row: FormCatalogRow) => string } = {
+    canReadForms: false,
+    identity: (row) => row.name,
+  },
 ): Column<FormCatalogRow>[] {
   return [
     { id: "name", header: t("forms:catalogs.columns.name"), type: "custom", mobile: "primary", sortable: true, className: "w-[26%]",
