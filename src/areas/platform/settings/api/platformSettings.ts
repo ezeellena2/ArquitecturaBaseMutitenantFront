@@ -3,4 +3,6 @@ import type { PlatformSettingsResponse, UpdatePlatformSettingsRequest, VersionRe
 
 export const platformSettingsKey = ["platform", "settings"] as const;
 export function fetchPlatformSettings() { return api.get<PlatformSettingsResponse>("/api/platform/settings"); }
-export function updatePlatformSettings(request: UpdatePlatformSettingsRequest) { return api.put<VersionResponse>("/api/platform/settings", request); }
+export function updatePlatformSettings(request: UpdatePlatformSettingsRequest, signal?: AbortSignal) {
+  return api.put<VersionResponse>("/api/platform/settings", request, { signal });
+}

@@ -49,7 +49,7 @@ export function useModuleUserDetailTabs() {
 export function useModulePlatformSettings() {
   const registry = useModuleRegistry();
   const { data: me } = useCurrentUser();
-  return me ? registry.flatMap((module) => (module.platformSettings ?? []).map((part, index) => ({ ...part, key: `${module.id}:${index}` })))
+  return me ? registry.flatMap((module) => (module.platformSettings ?? []).map((part, index) => ({ ...part, nameKey: module.nameKey, key: `${module.id}:${index}` })))
     .filter((part) => part.guard(me) === "allowed") : [];
 }
 

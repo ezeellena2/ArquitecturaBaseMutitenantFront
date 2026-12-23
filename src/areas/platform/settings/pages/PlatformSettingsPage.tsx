@@ -1,8 +1,10 @@
+import { Building2, Mail, MailOpen, Settings2, ShieldCheck } from "lucide-react";
+import { SettingsNavigation } from "../components/SettingsNavigation";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
-import { Suspense, useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useController, useWatch, type Control } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toastSuccess } from "@/shared/ui/sonner";
@@ -61,7 +63,7 @@ function settingsFormSchema(t: TFunction, format: FormatState) {
       assistantQuickQuery: quota, assistantConversation: quota, assistantNewKey: quota, whatsAppWebhook: quota, integrationCall: quota }) });
 }
 export type SettingsForm = z.infer<ReturnType<typeof settingsFormSchema>>;
-type SettingsConfirmation = { values: SettingsForm; version: number; draft: number; read: PlatformSettingsResponse; includesOutboxValidity: boolean };
+type SettingsConfirmation = { changes: string[]; values: SettingsForm; version: number; draft: number; read: PlatformSettingsResponse; includesOutboxValidity: boolean };
 type SettingsField = keyof SettingsForm | `outboxValidity.${OutboxValidityField}` | `rateLimits.${(typeof rateLimitProfiles)[number]["key"]}.${"permitLimit" | "amount"}`;
 const serverFields: Record<string, SettingsField> = { consumerSignup: "consumerSignup", businessSignup: "businessSignup", maxOwnedOrganizations: "maxOwnedOrganizations", salesEmail: "salesEmail", supportEmail: "supportEmail",
   appName: "appName", senderName: "senderName", emailLogoUrl: "emailLogoUrl", loginAuditRetentionMonths: "loginAuditRetentionMonths", loginCodeRetentionDays: "loginCodeRetentionDays", closedInvitationRetentionDays: "closedInvitationRetentionDays", integrationFeedbackRetentionDays: "integrationFeedbackRetentionDays",
@@ -89,10 +91,11 @@ function revealOutboxConflict(container: HTMLDivElement | null) {
 
 export function PlatformSettingsPage() {
   const { t } = useTranslation(["platformSettings", "common"]);
+  const { canPlatform } = usePermissions();
   const settings = useQuery({ queryKey: platformSettingsKey, queryFn: fetchPlatformSettings, meta: { silent: true, blocksView: true } });
   if (settings.isError && !settings.data) return <LoadErrorPage onRetry={() => { void settings.refetch(); }} />;
   if (!settings.data) return <Page title={t("platformSettings:title")}><FormSkeleton zones={3} /></Page>;
-  return <SettingsEditor settings={settings.data} loadError={settings.error} reload={async () => { const result = await settings.refetch(); return result.isSuccess ? result.data : undefined; }} />;
+  return <SettingsEditor key={String(canPlatform("platform.settings.manage"))} settings={settings.data} loadError={settings.error} reload={async () => { const result = await settings.refetch(); return result.isSuccess ? result.data : undefined; }} />;
 }
 
 function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSettingsResponse; loadError: unknown; reload: () => Promise<PlatformSettingsResponse | undefined> }) {
@@ -107,7 +110,11 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
   const count = useController({ control: form.control, name: "maxOwnedOrganizations" }); const sales = useController({ control: form.control, name: "salesEmail" }); const support = useController({ control: form.control, name: "supportEmail" });
   const [failure, setFailure] = useState<{ error: unknown; revealOutboxConflict?: boolean }>(); const [confirmation, setConfirmation] = useState<SettingsConfirmation | null>(null); const [busy, setBusy] = useState(false);
   // Mientras espera «Confirmá que sos vos», «Guardar cambios» se ve como antes (tablero Config-Plat).
-  const visiblyBusy = useVisiblePending(busy);
+  const [savingParts, setSavingParts] = useState(false);
+  const visiblyBusy = useVisiblePending(busy || savingParts);
+  const [partial, setPartial] = useState<{ coreSaved: boolean; pending: PlatformSettingsPartHandle[] }>();
+  const coreRequest = useRef<AbortController | null>(null);
+  useLayoutEffect(() => () => coreRequest.current?.abort(), []);
   const [outboxFieldsKey, setOutboxFieldsKey] = useState(0);
   const active = useMountedRef(); const draft = useRef(0); const choice = useRef<SettingsConfirmation | null>(null);
   const ownRead = useRef<{ previous: PlatformSettingsResponse; saved: PlatformSettingsResponse } | null>(null);
@@ -120,9 +127,17 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
   const registers = useMemo(() => new Map(partKeys.split(" ").map((key) => [key, (handle: PlatformSettingsPartHandle | null) =>
     setHandles((all) => { const next = { ...all }; delete next[key]; if (handle) next[key] = handle; return next; })] as const)), [partKeys]);
   const dirtyParts = () => Object.values(parts.current).filter((part) => part.isDirty);
-  function eligible(): boolean { return active.current && edit.canAct()
+  function authorized(): boolean { return active.current
     && (client.getQueryData<MeResponse>(currentUserQueryKey)?.effectivePermissions.platform.includes("platform.settings.manage") ?? false); }
-  const abandon = useCallback(() => { draft.current++; choice.current = null; setConfirmation(null); setBusy(false); }, []);
+  function eligible(): boolean { return authorized() && edit.canAct(); }
+  // Atrás retira la confirmación y los envíos siguientes. La respuesta ya en vuelo aún pertenece al
+  // borrador hasta que se edita, se descarta o se desmonta el editor (también al perder gestión).
+  const closeReason = useCallback(() => { draft.current++; choice.current = null; setConfirmation(null); setBusy(false); }, []);
+  const abandon = useCallback(() => {
+    coreRequest.current?.abort();
+    coreRequest.current = null;
+    closeReason();
+  }, [closeReason]);
   const serverSupportsOutbox = () => Boolean(client.getQueryData<PlatformSettingsResponse>(platformSettingsKey)?.outboxValidity);
   const current = (sent: SettingsConfirmation) => eligible() && choice.current === sent && draft.current === sent.draft && sameValues(sent.values, form.getValues())
     && (!sent.includesOutboxValidity || serverSupportsOutbox());
@@ -136,16 +151,16 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
     abandon(); const readingDraft = draft.current;
     const fresh = await reload();
     if (!eligible() || readingDraft !== draft.current || !fresh) return;
-    ownRead.current = null; resetSettings(fresh); setFailure(undefined);
+    ownRead.current = null; setPartial(undefined); resetSettings(fresh); setFailure(undefined);
     await Promise.all(Object.values(parts.current).map((part) => part.reload()));
   };
   const coreDirty = canManage && form.formState.isDirty;
   const isDirty = coreDirty || (canManage && Object.values(handles).some((part) => part.isDirty));
-  const edit = useEditPage({ isDirty, error: failure?.error, onNavigationAttempt: abandon, onSeeNew: () => { void seeNew(); }, onContinueEditing: () => { abandon(); setFailure(undefined); } });
+  const edit = useEditPage({ isDirty, error: failure?.error, onNavigationAttempt: closeReason, onSeeNew: () => { void seeNew(); }, onContinueEditing: () => { abandon(); setFailure(undefined); } });
 
   function changed(field: SettingsField) { abandon(); form.clearErrors(field); setFailure(undefined); }
   function discard() {
-    abandon(); const own = ownRead.current;
+    abandon(); setPartial(undefined); const own = ownRead.current;
     // La versión es un token opaco: sólo la misma instantánea previa requiere la respuesta propia.
     if (own && sameRead(settings, own.previous)) resetSettings(own.saved);
     else { ownRead.current = null; resetSettings(settings); }
@@ -153,17 +168,28 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
     setFailure(undefined);
   }
   /** Guarda las partes con cambios, una por una; la primera que falla frena y su falla la muestra la página (un 409, el cartel). */
-  async function saveParts() {
-    setBusy(true);
+  async function saveParts(coreSaved = false) {
+    const savingDraft = draft.current;
+    const pending = dirtyParts();
+    let saved = 0;
+    function reportPartial() {
+      if (authorized() && (coreSaved || saved)) setPartial({ coreSaved, pending: pending.slice(saved) });
+    }
+    setSavingParts(true);
     try {
-      for (const part of dirtyParts()) if (!(await part.save())) return;
-      if (active.current) toastSuccess(t("platformSettings:saved"));
-    } catch (error) { if (active.current) setFailure({ error }); }
-    finally { if (active.current) setBusy(false); }
+      for (const part of pending) {
+        if (!eligible() || draft.current !== savingDraft || !dirtyParts().includes(part)) { reportPartial(); return; }
+        if (!(await part.save())) { reportPartial(); return; }
+        saved++;
+      }
+      if (eligible() && draft.current === savingDraft) { setPartial(undefined); toastSuccess(t("platformSettings:saved")); }
+    } catch (error) { if (authorized()) { reportPartial(); setFailure({ error }); } }
+    finally { if (active.current) setSavingParts(false); }
   }
   const outboxChanges = form.formState.dirtyFields.outboxValidity;
   const outboxValidityEdited = typeof outboxChanges === "object" && outboxValidityFields.some((field) => outboxChanges[field]);
   function submit(event: React.FormEvent<HTMLFormElement>) {
+    if (!eligible() || !isDirty || busy || savingParts || confirmation) { event.preventDefault(); return; }
     const submittedDraft = draft.current; const coreChanged = coreDirty;
     // Se validan todas: el núcleo y cada parte con cambios marcan sus campos a la vez.
     const partsValid = Promise.all(dirtyParts().map((part) => part.validate())).then((results) => results.every(Boolean));
@@ -176,13 +202,25 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
         form.setError("outboxValidity", { type: "server", message: t("platformSettings:outboxValidity.unavailable") });
         return;
       }
-      const next = { values, version, draft: draft.current, read: { ...settings }, includesOutboxValidity: outboxValidityEdited };
+      const changes = (Object.keys(form.formState.dirtyFields) as (keyof SettingsForm)[]).map((key) => {
+        if (key === "rateLimits") return t("platformSettings:rateLimits.title");
+        if (key === "outboxValidity") return t("platformSettings:outboxValidity.title");
+        const field = t(`platformSettings:fields.${key}`);
+        const before = form.formState.defaultValues?.maxOwnedOrganizations;
+        return key === "maxOwnedOrganizations" && before != null && values.maxOwnedOrganizations != null
+          ? t("platformSettings:transition", { field, before: format.formatInteger(before), after: format.formatInteger(values.maxOwnedOrganizations) })
+          : field;
+      });
+      const next = { changes, values, version, draft: draft.current, read: { ...settings }, includesOutboxValidity: outboxValidityEdited };
       choice.current = next; setConfirmation(next);
     }, () => { void partsValid; })(event);
   }
   async function execute(sent: SettingsConfirmation, reason: ReasonDialogValues, reasonCurrent: () => boolean): Promise<VersionResponse> {
     const valid = () => current(sent) && reasonCurrent();
     if (!valid() || sent.values.maxOwnedOrganizations === null || retentionFields.some((field) => sent.values[field] === null)) throw new DOMException("", "AbortError");
+    const request = new AbortController();
+    coreRequest.current = request;
+    const interrupted = () => choice.current !== sent && coreRequest.current === request && !request.signal.aborted && authorized();
     setBusy(true);
     try {
       const { rateLimits, outboxValidity: periods, ...fields } = sent.values;
@@ -193,46 +231,75 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
       // El nombre, el remitente y el logo van sin espacios a los lados; el logo vacío lo quita (273).
       const rest = { ...fields, appName: fields.appName.trim(), senderName: fields.senderName.trim(), emailLogoUrl: fields.emailLogoUrl.trim() };
       // La pantalla envía todos los perfiles junto con la versión de configuración.
-      const response = await updatePlatformSettings({ ...rest, ...outboxUpdate, rateLimits: rateLimitsInput(rateLimits), version: sent.version, reason: reason.reason });
-      if (!valid()) throw new DOMException("", "AbortError");
+      const response = await updatePlatformSettings({ ...rest, ...outboxUpdate, rateLimits: rateLimitsInput(rateLimits), version: sent.version, reason: reason.reason }, request.signal);
+      const stopped = interrupted();
+      if (!stopped && !valid()) throw new DOMException("", "AbortError");
       // La escritura propia cambia la base antes de cualquier invalidación/GET; una lectura vieja nunca la reemplaza.
-      wrote(sent.version, response.version, undefined); form.reset(sent.values);
+      wrote(sent.version, response.version, undefined); form.reset(sent.values, { keepSubmitCount: true });
       ownRead.current = { previous: sent.read, saved: { ...sent.read, ...rest, ...outboxUpdate, maxOwnedOrganizations: sent.values.maxOwnedOrganizations, emailLogoUrl: rest.emailLogoUrl || null,
         loginAuditRetentionMonths: sent.values.loginAuditRetentionMonths!, loginCodeRetentionDays: sent.values.loginCodeRetentionDays!, closedInvitationRetentionDays: sent.values.closedInvitationRetentionDays!, integrationFeedbackRetentionDays: sent.values.integrationFeedbackRetentionDays!,
         rateLimits: rateLimitsInput(rateLimits), version: response.version } };
-      const pendingParts = dirtyParts().length > 0;
-      setFailure(undefined); if (!pendingParts) toastSuccess(t("platformSettings:saved")); abandon();
-      void client.invalidateQueries({ queryKey: platformSettingsKey });
+      const pending = dirtyParts();
+      setFailure(undefined);
+      if (stopped && pending.length) setPartial({ coreSaved: true, pending });
+      if (!stopped && !pending.length) toastSuccess(t("platformSettings:saved"));
+      closeReason();
+      void client.invalidateQueries({ queryKey: platformSettingsKey, refetchType: stopped ? "none" : "active" });
       // Después del núcleo, las partes con cambios, cada una con su versión.
-      if (pendingParts) void saveParts();
+      if (!stopped && pending.length) void saveParts(true);
       return response;
     } catch (error) {
-      if (!valid()) throw new DOMException("", "AbortError");
+      if (!interrupted() && !valid()) throw new DOMException("", "AbortError");
       setBusy(false);
       if (isConcurrencyConflict(error)) {
         abandon();
         setFailure({ error, revealOutboxConflict: sent.includesOutboxValidity });
       }
       else if (error instanceof ApiError && applyApiErrorToForm(error, form.setError, serverFields)) abandon();
+      else if (interrupted()) setFailure({ error });
       throw error;
+    } finally {
+      if (coreRequest.current === request) coreRequest.current = null;
     }
   }
   const errors = form.formState.errors;
+  const formRef = useRef<HTMLFormElement>(null);
+  const attempts = form.formState.submitCount;
+  useEffect(() => {
+    if (!attempts || confirmation || savingParts || edit.isBlocked || !active.current) return;
+    // Al cerrar el motivo, el diálogo primero le devuelve el foco a Guardar.
+    const timer = setTimeout(() => {
+      const field = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]:enabled');
+      field?.focus({ preventScroll: true });
+      field?.scrollIntoView({ block: "center" });
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [attempts, confirmation, savingParts, edit.isBlocked, active]);
   const [appName, senderName, logoUrl] = useWatch({ control: form.control, name: ["appName", "senderName", "emailLogoUrl"] });
-  const text = (field: "appName" | "senderName" | "emailLogoUrl") => form.register(field, { onChange: () => changed(field) });
   const partChanged = () => { abandon(); setFailure(undefined); };
+  const bounds = validationConstraints.UpdatePlatformSettingsHttpRequest.maxOwnedOrganizations;
+  const section = (key: string) => ({ id: "settings-" + key, "data-settings-section": key, tabIndex: -1 });
   const partsAt = (placement: "privacy" | "section") => moduleParts.filter((part) => part.placement === placement)
-    .map((part) => <Suspense key={part.key} fallback={null}><part.Part register={registers.get(part.key) ?? (() => {})} onChange={partChanged} /></Suspense>);
+    .map((part) => {
+      const content = <Suspense key={part.key} fallback={null}><part.Part register={registers.get(part.key) ?? (() => {})} onChange={partChanged} /></Suspense>;
+      return placement === "section" ? <div key={part.key} {...section(part.key)}>{content}</div> : content;
+    });
   return <>
-    <Page title={t("platformSettings:title")} phoneSubtitle={t("platformSettings:administration")}
+    <Page title={t("platformSettings:title")} cover={{ leading: <Settings2 className="size-5" /> }}
+      summary={<>{t("platformSettings:scope")}{isDirty ? <span className="ml-2 font-semibold">{t("platformSettings:unsaved")}</span> : null}</>}
+      phoneSubtitle={t("platformSettings:administration")}
       backTo={phone ? { to: "/plataforma/mas", label: t("platformSettings:back") } : undefined}
       banner={phone && failure?.revealOutboxConflict ? <div className="contents" ref={revealOutboxConflict}>{edit.banner}</div> : edit.banner}
-      actions={canManage ? <><Button type="button" variant="outline" onClick={discard}>{t("platformSettings:discard")}</Button><Button type="submit" form="platform-settings-editor" disabled={!isDirty} pending={visiblyBusy} pendingLabel={t("platformSettings:saving")}>{t("platformSettings:save")}</Button></> : undefined}>
+      actions={canManage ? <><Button type="button" variant="outline" disabled={savingParts} onClick={discard}>{t("platformSettings:discard")}</Button><Button type="submit" form="platform-settings-editor" disabled={!isDirty} pending={visiblyBusy} pendingLabel={t("platformSettings:saving")}>{t("platformSettings:save")}</Button></> : undefined}>
       {loadError ? <FormError message={apiErrorMessage(loadError, t)} /> : null}{edit.formError}
+      {partial && Object.values(handles).some((part) => partial.pending.includes(part)) ?
+        <p role="status">{partial.coreSaved ? t("platformSettings:partial") : t("platformSettings:partialModules")}</p> : null}
       {canManage ? null : <p role="status" className="text-sm text-[var(--t2)]">{t("platformSettings:readOnly")}</p>}
-      <form id="platform-settings-editor" noValidate aria-label={t("platformSettings:title")} onSubmit={(event) => { void submit(event); }} className="flex flex-col gap-3.5">
+      <form ref={formRef} id="platform-settings-editor" noValidate aria-label={t("platformSettings:title")} onSubmit={(event) => { void submit(event); }} className="flex flex-col gap-3.5 [&_[data-settings-section]]:scroll-mt-24 max-md:[&_[data-settings-section]]:scroll-mt-40">
+        <SettingsNavigation modules={moduleParts.filter((part) => part.placement === "section")} />
+        <fieldset disabled={savingParts} className="m-0 flex min-w-0 flex-col gap-3.5 border-0 p-0">
         <fieldset disabled={!canManage} className="m-0 flex min-w-0 flex-col gap-3.5 border-0 p-0">
-        <Section title={t("platformSettings:signupTitle")} phone="inset"><SectionFields className="grid gap-3.5 lg:grid-cols-2 lg:gap-x-5">
+        <div {...section("registration")}><Section headingIcon={<Building2 className="size-4" />} title={t("platformSettings:signupTitle")} phone="inset"><SectionFields className="grid gap-3.5 lg:grid-cols-2 lg:gap-x-5">
           <FormField label={t("platformSettings:fields.consumerSignup")} error={errors.consumerSignup?.message}>
             <Picker value={consumer.field.value} onChange={(value) => { if (value === consumer.field.value) return; changed("consumerSignup"); consumer.field.onChange(value); }}
               options={(["Open", "Closed"] as const).map((value) => ({ value, label: t(`platformSettings:consumer.${value}.label`), description: t(`platformSettings:consumer.${value}.description`) }))} />
@@ -241,42 +308,43 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
             <Picker value={business.field.value} onChange={(value) => { if (value === business.field.value) return; changed("businessSignup"); business.field.onChange(value); }}
               options={(["Open", "RequiresApproval", "Closed"] as const).map((value) => ({ value, label: t(`platformSettings:business.${value}.label`), description: t(`platformSettings:business.${value}.description`) }))} />
           </FormField>
-          <FormField label={t("platformSettings:fields.maxOwnedOrganizations")} error={errors.maxOwnedOrganizations?.message}>
+          <FormField label={t("platformSettings:fields.maxOwnedOrganizations")} help={t("platformSettings:capHelp", { min: format.formatInteger(bounds.minimum), max: format.formatInteger(bounds.maximum) })} error={errors.maxOwnedOrganizations?.message}>
             <NumberField name={count.field.name} value={count.field.value} onChange={(value) => { changed("maxOwnedOrganizations"); count.field.onChange(value); }} />
           </FormField>
-        </SectionFields></Section>
-        <Section title={t("platformSettings:contactTitle")} phone="inset"><SectionFields className="grid gap-3.5 lg:grid-cols-2 lg:gap-x-5">
-          <FormField label={t("platformSettings:fields.salesEmail")} error={errors.salesEmail?.message}>
+        </SectionFields></Section></div>
+        <div {...section("contact")}><Section headingIcon={<Mail className="size-4" />} title={t("platformSettings:contactTitle")} phone="inset"><SectionFields className="grid gap-3.5 lg:grid-cols-2 lg:gap-x-5">
+          <FormField required label={t("platformSettings:fields.salesEmail")} error={errors.salesEmail?.message}>
             <EmailField name={sales.field.name} value={sales.field.value} onChange={(value) => { changed("salesEmail"); sales.field.onChange(value); }} />
           </FormField>
-          <FormField label={t("platformSettings:fields.supportEmail")} error={errors.supportEmail?.message}>
+          <FormField required label={t("platformSettings:fields.supportEmail")} error={errors.supportEmail?.message}>
             <EmailField name={support.field.name} value={support.field.value} onChange={(value) => { changed("supportEmail"); support.field.onChange(value); }} />
           </FormField>
-        </SectionFields></Section>
+        </SectionFields></Section></div>
         {/* Tablero Config-Plat-Base2: «Nombre y correos» (273) con «Así llega», y «Privacidad y retención» (272). */}
-        <Section title={t("platformSettings:namesTitle")} phone="inset"><SectionFields className="grid gap-3.5 lg:grid-cols-2 lg:gap-x-5">
-          <FormField label={t("platformSettings:fields.appName")} help={t("platformSettings:help.appName", { max: format.formatInteger(emailNameMaxLength) })} error={errors.appName?.message}>
-            <Input {...text("appName")} maxLength={emailNameMaxLength} autoComplete="off" />
+        <div {...section("mail")}><Section headingIcon={<MailOpen className="size-4" />} title={t("platformSettings:namesTitle")} phone="inset"><SectionFields className="grid gap-3.5 lg:grid-cols-2 lg:gap-x-5">
+          <FormField required label={t("platformSettings:fields.appName")} help={t("platformSettings:help.appName", { max: format.formatInteger(emailNameMaxLength) })} error={errors.appName?.message}>
+            <Input {...form.register("appName")} onChangeCapture={() => changed("appName")} maxLength={emailNameMaxLength} autoComplete="off" />
           </FormField>
-          <FormField label={t("platformSettings:fields.senderName")} help={t("platformSettings:help.senderName", { max: format.formatInteger(emailNameMaxLength) })} error={errors.senderName?.message}>
-            <Input {...text("senderName")} maxLength={emailNameMaxLength} autoComplete="off" />
+          <FormField required label={t("platformSettings:fields.senderName")} help={t("platformSettings:help.senderName", { max: format.formatInteger(emailNameMaxLength) })} error={errors.senderName?.message}>
+            <Input {...form.register("senderName")} onChangeCapture={() => changed("senderName")} maxLength={emailNameMaxLength} autoComplete="off" />
           </FormField>
           <FormField label={t("platformSettings:fields.emailLogoUrl")} help={t("platformSettings:help.emailLogoUrl")} error={errors.emailLogoUrl?.message}>
-            <Input {...text("emailLogoUrl")} type="url" inputMode="url" placeholder="https://" autoComplete="off" />
+            <Input {...form.register("emailLogoUrl")} onChangeCapture={() => changed("emailLogoUrl")} type="url" inputMode="url" placeholder="https://" autoComplete="off" />
           </FormField>
           <EmailPreview appName={appName} senderName={senderName} senderAddress={settings.senderAddress} logoUrl={logoUrl} />
-        </SectionFields></Section>
-        <Section title={t("platformSettings:privacyTitle")} help={t("platformSettings:privacyHelp")} phone="inset"><SectionFields className="grid gap-3.5 lg:grid-cols-2 lg:gap-x-5">
+        </SectionFields></Section></div>
+        <div {...section("privacy")}><Section headingIcon={<ShieldCheck className="size-4" />} title={t("platformSettings:privacyTitle")} help={t("platformSettings:privacyHelp")} phone="inset"><SectionFields className="grid gap-3.5 lg:grid-cols-2 lg:gap-x-5">
           {retentionFields.map((field) => <RetentionInput key={field} field={field} control={form.control} error={errors[field]?.message} onChange={() => changed(field)} />)}
           {partsAt("privacy")}
-        </SectionFields></Section>
-        {partsAt("section")}
+        </SectionFields></Section></div>
         </fieldset>
-        <OutboxValiditySection key={outboxFieldsKey} control={form.control} canManage={canManage}
+        <div {...section("outbox")}><OutboxValiditySection key={outboxFieldsKey} control={form.control} canManage={canManage}
           serverSupportsOutbox={Boolean(settings.outboxValidity)} errors={errors.outboxValidity}
-          onChange={(field) => changed(`outboxValidity.${field}`)} />
-        <fieldset disabled={!canManage} className="m-0 min-w-0 border-0 p-0">
+          onChange={(field) => changed(`outboxValidity.${field}`)} /></div>
+        {partsAt("section")}
+        <fieldset {...section("limits")} disabled={!canManage} className="m-0 min-w-0 border-0 p-0">
         <RateLimitsSection control={form.control} errors={errors.rateLimits} onChange={(profile) => { abandon(); form.clearErrors(`rateLimits.${profile}`); setFailure(undefined); }} />
+        </fieldset>
         </fieldset>
       </form>
     </Page>
@@ -311,7 +379,9 @@ function SettingsReasonConfirmation({ confirmation, current, onClose, execute }:
   return <div onSubmitCapture={() => { submittedRevision.current = revision.current; submission.current++; }} onChangeCapture={(event) => {
     if (event.target instanceof HTMLTextAreaElement && event.target.name === "reason") { reasonValue.current = event.target.value.trim(); revision.current++; setReasonRevision(revision.current); }
   }}>
-    <ReasonDialog title={t("platformSettings:confirmTitle")} description={t(descriptionKey)} confirmLabel={t("platformSettings:confirm")} pendingLabel={t("platformSettings:saving")}
+    <ReasonDialog title={t("platformSettings:confirmTitle")} description={<><span className="mb-2 block font-semibold">{t("platformSettings:changes")}</span>
+      {confirmation.changes.map((label) => <span key={label} className="block">{label}</span>)}
+      <span className="mt-2 block">{t(descriptionKey)}</span></>} confirmLabel={t("platformSettings:confirm")} pendingLabel={t("platformSettings:saving")}
       queryRoot={platformSettingsKey} meta={resource.meta} onClose={onClose} mutationFn={async (values) => {
         const sentRevision = submittedRevision.current; const sentSubmission = submission.current;
         const valid = () => active.current && current() && reasonRevision === revision.current && sentRevision === revision.current && sentSubmission === submission.current && values.reason === reasonValue.current;
