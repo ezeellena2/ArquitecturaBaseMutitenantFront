@@ -41,8 +41,8 @@ export function PlatformToResolve() {
     queryFn: ({ signal }) => fetchPendingOrganizations(signal), meta: { silent: true } });
   const recoveries = useQuery({ queryKey: platformPendingQueryKey(me?.id, "recoveries"), enabled: canRecoveries, staleTime: 0,
     queryFn: ({ signal }) => fetchPendingRecoveries(signal), meta: { silent: true } });
-  const { selection, open, close } = useQuickDetail(JSON.stringify([me?.id, canOrganizations, canRecoveries]),
-    organizations.isFetching || recoveries.isFetching);
+  // El hook aísla la sesión. Solo las filas autorizadas sostienen el detalle, sin depender del permiso del otro grupo.
+  const { selection, open, close } = useQuickDetail("platform-home", organizations.isFetching || recoveries.isFetching);
   const rows: PendingRow[] = [
     ...(canOrganizations && !organizations.isError ? organizations.data?.items.map((data): PendingRow => ({ kind: "organization", data })) ?? [] : []),
     ...(canRecoveries && !recoveries.isError ? recoveries.data?.items.map((data): PendingRow => ({ kind: "recovery", data })) ?? [] : []),
