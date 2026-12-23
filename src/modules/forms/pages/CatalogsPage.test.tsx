@@ -2,9 +2,12 @@ import { screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { currentUserQueryKey } from "@/auth/useCurrentUser";
+import { meHandlerFor } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
 import { pickerName } from "@/test/picker";
 import { asPhone, cardData } from "@/test/utils/phone";
+import { catalogsQueryRoot } from "../api/catalogs";
 import type { FormCatalogRow } from "../api/types";
 import { formsMember, formsOwner, formsReader, mountForms } from "../test/support";
 
@@ -50,7 +53,228 @@ beforeEach(() => {
   server.use(http.get("/api/organization/whatsapp/untaken", () => HttpResponse.json({ customers: 0, internal: null })));
 });
 
+const catalogsUrl = "/api/organization/forms/catalogs";
+const sede = row("c-sedes", "Sedes");
+const deletionUrl = catalogsUrl + "/c-sedes/deletion";
+const allowed = { canDelete: true, version: 8, ownOptionCount: 4 };
+
+function serveDeletion(items = [sede]) {
+  serve(() => items);
+  server.use(
+    http.get(catalogsUrl + "/c-sedes", () => HttpResponse.json({ ...items[0], version: 8, canManage: true })),
+    http.get(deletionUrl, () => HttpResponse.json(allowed)),
+  );
+}
+
+async function openActions(user: ReturnType<typeof mountForms>["user"], name = "Sedes") {
+  (await screen.findByRole("button", { name: "Acciones de " + name })).focus();
+  await user.keyboard("{Enter}");
+  return screen.findByRole("menuitem", { name: "Borrar catálogo" });
+}
+
+async function confirmDeletion(user: ReturnType<typeof mountForms>["user"]) {
+  await user.click(await openActions(user));
+  await screen.findByText(/4 opciones propias/);
+  await user.click(screen.getByRole("button", { name: "Borrar catálogo" }));
+}
+
+describe("Borrado seguro de catálogos", () => {
+  it.each([false, true])("distingue homónimos en fila, menú y confirmación (teléfono %s)", async (phone) => {
+    const restore = phone ? asPhone() : undefined;
+    try {
+      serveDeletion([{ ...sede, description: "Zona norte" }, row("otra", "Sedes", { description: "Zona sur" })]);
+      const { user } = mountForms(formsOwner, listPath);
+      const label = "Sedes · Zona norte";
+      expect(await screen.findByRole("link", { name: label })).toHaveAttribute("href", listPath + "/c-sedes");
+      expect(screen.getByRole("link", { name: "Sedes · Zona sur" })).toBeVisible();
+      const item = await openActions(user, label);
+      expect(await screen.findByText(label, { selector: ":not(a)" })).toBeVisible();
+      await user.click(item);
+      await screen.findByText(/4 opciones propias/);
+      expect(screen.getByRole("dialog", { name: /Sedes · Zona norte/ })).toBeVisible();
+    } finally { restore?.(); }
+  });
+
+  it("si cambió la descripción que distinguía el catálogo, no permite confirmar", async () => {
+    serveDeletion([{ ...sede, description: "Norte" }, row("otra", "Sedes", { description: "Sur" })]);
+    server.use(http.get(catalogsUrl + "/c-sedes", () => HttpResponse.json({ ...sede, description: "Sur", version: 8, canManage: true })));
+    const { user } = mountForms(formsOwner, listPath);
+    await user.click(await openActions(user, "Sedes · Norte"));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Borrar catálogo" })).toHaveAccessibleDescription(/El catálogo cambió/));
+  });
+
+  it("una invalidación mientras se confirma no reemplaza la revisión vista", async () => {
+    serveDeletion();
+    const removed = vi.fn();
+    const { user, client } = mountForms(formsOwner, listPath);
+    await user.click(await openActions(user));
+    await screen.findByText(/4 opciones propias/);
+    server.use(
+      http.get(catalogsUrl + "/c-sedes", () => HttpResponse.json({ ...sede, version: 9, canManage: true })),
+      http.get(deletionUrl, () => HttpResponse.json({ ...allowed, version: 9 })),
+      http.delete(deletionUrl, ({ request }) => {
+        removed(new URL(request.url).searchParams.get("version"));
+        return HttpResponse.json({ code: "General.ConcurrencyConflict" }, { status: 409 });
+      }),
+    );
+    await client.invalidateQueries({ queryKey: catalogsQueryRoot });
+    await user.click(screen.getByRole("button", { name: "Borrar catálogo" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Borrar catálogo" })).toHaveAccessibleDescription(/El catálogo cambió/));
+    expect(removed).toHaveBeenCalledExactlyOnceWith("8");
+  });
+
+  it("si tampoco la descripción distingue los homónimos, remite al editor", async () => {
+    serveDeletion([sede, row("otra", "Sedes")]);
+    const { user } = mountForms(formsOwner, listPath);
+    (await screen.findAllByRole("button", { name: "Acciones de Sedes" }))[0]!.focus();
+    await user.keyboard("{Enter}");
+    const remove = await screen.findByRole("menuitem", { name: "Borrar catálogo" });
+    expect(remove).toHaveAttribute("aria-disabled", "true");
+    expect(remove).toHaveAccessibleDescription(/abrí el catálogo/i);
+    expect(screen.getByRole("menuitem", { name: "Ver catálogo" })).not.toHaveAttribute("aria-disabled");
+  });
+
+  it.each(["GET", "DELETE"])("relee permisos y pantalla ante el 403 de %s, sin repetir la operación", async (method) => {
+    serveDeletion();
+    const check = vi.fn();
+    const remove = vi.fn();
+    const denied = () => HttpResponse.json({ code: "Authorization.Forbidden" }, { status: 403 });
+    server.use(
+      http.get(deletionUrl, () => { check(); return method === "GET" ? denied() : HttpResponse.json(allowed); }),
+      http.delete(deletionUrl, () => { remove(); return denied(); }),
+    );
+    const { user } = mountForms(formsOwner, listPath);
+    const item = await openActions(user);
+    server.use(meHandlerFor(formsReader));
+    await user.click(item);
+    if (method === "DELETE") {
+      await screen.findByText(/4 opciones propias/);
+      await user.click(screen.getByRole("button", { name: "Borrar catálogo" }));
+    }
+    await waitFor(() => expect(requests).toHaveLength(2));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(screen.queryByRole("button", { name: "Acciones de Sedes" })).not.toBeInTheDocument();
+    expect(check).toHaveBeenCalledTimes(1);
+    expect(remove).toHaveBeenCalledTimes(method === "GET" ? 0 : 1);
+  });
+
+  it("invalida al llegar el 204 tardío sin anunciar el nombre tras perder el permiso", async () => {
+    serveDeletion();
+    let finish!: () => void;
+    const pending = new Promise<void>((resolve) => { finish = resolve; });
+    server.use(http.delete(deletionUrl, async () => { await pending; return new HttpResponse(null, { status: 204 }); }));
+    const { user, client } = mountForms(formsOwner, listPath);
+    await confirmDeletion(user);
+    await screen.findByRole("button", { name: /Borrando/ });
+    server.use(meHandlerFor(formsReader));
+    await client.invalidateQueries({ queryKey: currentUserQueryKey });
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    finish();
+    await waitFor(() => expect(requests).toHaveLength(2));
+    await waitFor(() => expect(client.isMutating()).toBe(0));
+    expect(screen.queryByText(/Se borró el catálogo «Sedes»/)).not.toBeInTheDocument();
+  });
+
+  it.each(["vecina", "otra elección", "sin coincidencias", "teléfono"])("recupera el foco tras la recarga lenta (%s)", async (scenario) => {
+    const restore = scenario === "teléfono" ? asPhone() : undefined;
+    const next = row("otra", "Salas");
+    const remaining = scenario === "sin coincidencias" ? [] : [next];
+    serveDeletion([sede, ...remaining]);
+    let finish!: () => void;
+    const pending = new Promise<void>((resolve) => { finish = resolve; });
+    server.use(http.delete(deletionUrl, () => {
+      server.use(http.get(catalogsUrl, async () => { await pending; return HttpResponse.json(paged(remaining)); }));
+      return new HttpResponse(null, { status: 204 });
+    }));
+    try {
+      const { user } = mountForms(formsOwner, remaining.length ? listPath : listPath + "?search=Sedes");
+      await confirmDeletion(user);
+      await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+      const move = scenario === "otra elección";
+      const search = () => screen.getByRole("searchbox", { name: "Buscar por nombre" });
+      if (move) await user.click(search());
+      finish();
+      await waitFor(() => expect(screen.queryByRole("link", { name: "Sedes" })).not.toBeInTheDocument());
+      await waitFor(() => expect(move || !remaining.length ? search() : screen.getByRole("link", { name: "Salas" })).toHaveFocus());
+    } finally { restore?.(); }
+  });
+
+  it("anuncia el resultado demorado y explica el bloqueo en el botón", async () => {
+    serveDeletion();
+    let finish!: () => void;
+    const pending = new Promise<void>((resolve) => { finish = resolve; });
+    server.use(http.get(deletionUrl, async () => {
+      await pending;
+      return HttpResponse.json({ ...allowed, canDelete: false, reason: "Used" });
+    }));
+    const { user } = mountForms(formsOwner, listPath);
+    await user.click(await openActions(user));
+    const dialog = within(await screen.findByRole("dialog"));
+    const status = dialog.getByRole("status");
+    expect(status).toHaveTextContent(/Comprobando/);
+    finish();
+    await waitFor(() => expect(status).toHaveTextContent(/ya se usó/));
+    const button = dialog.getByRole("button", { name: "Borrar catálogo" });
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    expect(button).toHaveAccessibleDescription(/ya se usó/);
+  });
+});
+
 describe("Catálogos", () => {
+  it.each([false, true])("confirma la revisión vigente y las opciones propias antes de borrar (teléfono %s)", async (phone) => {
+    const restore = phone ? asPhone() : undefined;
+    try {
+      serve(() => [row("c-sedes", "Sedes")]);
+      const path = "/api/organization/forms/catalogs/c-sedes";
+      const deleted = vi.fn();
+      server.use(
+        http.get(path, () => HttpResponse.json({ ...row("c-sedes", "Sedes"), version: 8, canManage: true })),
+        http.get(path + "/deletion", () => HttpResponse.json({ canDelete: true, version: 8, ownOptionCount: 5, reason: null })),
+        http.delete(path + "/deletion", ({ request }) => {
+          deleted(new URL(request.url).searchParams.get("version"));
+          return new HttpResponse(null, { status: 204 });
+        }),
+      );
+      const { user } = mountForms(formsOwner, listPath);
+      const open = async () => {
+        const trigger = await screen.findByRole("button", { name: "Acciones de Sedes" });
+        trigger.focus();
+        await user.keyboard("{Enter}");
+        await user.click(await screen.findByRole("menuitem", { name: "Borrar catálogo" }));
+        await screen.findByText(/5 opciones propias/);
+      };
+      await open();
+      await user.click(screen.getByRole("button", { name: "Cancelar" }));
+      expect(deleted).not.toHaveBeenCalled();
+      await open();
+      await user.click(screen.getByRole("button", { name: "Borrar catálogo" }));
+      await waitFor(() => expect(deleted).toHaveBeenCalledExactlyOnceWith("8"));
+    } finally { restore?.(); }
+  });
+
+  it("no permite borrar una propuesta ni confirmar después de un cambio de nombre", async () => {
+    serve(() => [row("c-sedes", "Sedes"), row("c-prop", "Propuesta", { isProposal: true })]);
+    const path = "/api/organization/forms/catalogs/c-sedes";
+    server.use(
+      http.get(path, () => HttpResponse.json({ ...row("c-sedes", "Nuevo nombre"), version: 8, canManage: true })),
+      http.get(path + "/deletion", () => HttpResponse.json({ canDelete: true, version: 8, ownOptionCount: 0 })),
+    );
+    const { user } = mountForms(formsOwner, listPath);
+    await screen.findByText("Propuesta");
+    expect(screen.queryByRole("button", { name: "Acciones de Propuesta" })).not.toBeInTheDocument();
+    screen.getByRole("button", { name: "Acciones de Sedes" }).focus();
+    await user.keyboard("{Enter}");
+    await user.click(await screen.findByRole("menuitem", { name: "Borrar catálogo" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Borrar catálogo" })).toHaveAccessibleDescription(/El catálogo cambió/));
+    expect(screen.getByRole("button", { name: "Borrar catálogo" })).toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("oculta el borrado para lectura", async () => {
+    serve(() => [row("c-sedes", "Sedes"), row("c-prop", "Propuesta", { isProposal: true })]);
+    mountForms(formsReader, listPath);
+    await screen.findByText("Sedes");
+    expect(screen.queryByRole("button", { name: /^Acciones de/ })).not.toBeInTheDocument();
+  });
   it("abre el chat del Asistente desde Armar con la IA en el teléfono", async () => {
     const restore = asPhone();
     try {
@@ -80,7 +304,7 @@ describe("Catálogos", () => {
     // Uno con filtros no tiene tipo de valor, y uno de contactos o que no se puede usar no cuenta opciones: «—».
     const clientes = screen.getByRole("link", { name: "Clientes" }).closest("tr")!;
     expect(within(clientes).getAllByRole("cell").map((cell) => cell.textContent)).toEqual([
-      "Clientes", "De los contactos de WhatsApp", "—", "—", "1 formulario", "Activo",
+      "Clientes", "De los contactos de WhatsApp", "—", "—", "1 formulario", "Activo", "",
     ]);
     expect(within(clientes).getByRole("link", { name: "Ver los formularios que usan Clientes" })).toHaveAttribute("href", `${listPath}/c-clientes#lo-usan`);
     const productos = screen.getByRole("link", { name: "Productos" }).closest("tr")!;

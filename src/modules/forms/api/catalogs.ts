@@ -5,6 +5,7 @@ import type { PagedRequest, VersionResponse } from "@/shared/api/types";
 import type {
   CreateFormCatalogRequest,
   FormCatalogCreatedResponse,
+  FormCatalogDeletionResponse,
   FormCatalogFilterCountsResponse,
   FormCatalogImportMode,
   FormCatalogImportPreviewResponse,
@@ -80,6 +81,16 @@ export function fetchCatalogFilterCounts(signal?: AbortSignal): Promise<FormCata
 /** «Crear catálogo»: 201 con el detalle y el mapa de ids de las opciones nuevas; uno a mano puede traer sus campos y su presentación (E13). */
 export function createCatalog(request: CreateFormCatalogRequest, idempotencyKey: string): Promise<FormCatalogCreatedResponse> {
   return api.post(base, request, { headers: { "Idempotency-Key": idempotencyKey } });
+}
+
+export const catalogDeletionKey = (id: string) => [...catalogsQueryRoot, "deletion", id] as const;
+
+export function checkCatalogDeletion(id: string, signal: AbortSignal): Promise<FormCatalogDeletionResponse> {
+  return api.get(`${catalogPath(id)}/deletion`, { signal });
+}
+
+export function deleteCatalog(id: string, version: number): Promise<void> {
+  return api.delete(`${catalogPath(id)}/deletion${toSearch({ version }, true)}`);
 }
 
 export function fetchCatalog(id: string, signal?: AbortSignal): Promise<FormCatalogResponse> {
