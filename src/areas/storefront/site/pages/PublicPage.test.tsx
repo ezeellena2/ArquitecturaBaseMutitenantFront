@@ -128,6 +128,7 @@ describe("PublicPage", () => {
       expect(await screen.findByRole("heading", { level: 1, name: delta.name })).toBeVisible();
       expect(await screen.findByRole("link", { name: "011 15-2345-6789" })).toHaveAttribute("href", `tel:${delta.phone}`);
       expect(within(screen.getByRole("main")).getAllByRole("listitem")).toHaveLength(4);
+      expect(screen.getByRole("heading", { name: "Contacto", level: 2 })).toBeVisible();
       expect(screen.getByRole("button", { name: "Ingresá para continuar" })).toBeVisible();
       expect(screen.queryByRole("button", { name: "Abrir el menú" })).not.toBeInTheDocument();
       expect(screen.queryByRole("navigation")).not.toBeInTheDocument();

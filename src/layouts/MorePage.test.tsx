@@ -94,6 +94,21 @@ describe("Más en el teléfono", () => {
     expect(bar?.parentElement).toHaveClass("min-h-full", "shrink-0");
   });
 
+  it("en Personal identifica la cuenta junto a Salir y no ofrece entrar a una empresa suspendida", async () => {
+    server.use(meHandlerFor({ ...consumerWithoutOrganizations, organizations: [
+      { id: "beta", name: "Beta", roleName: null, memberStatus: "Active", status: "Suspended", isSelectable: false },
+      { id: "delta", name: "Delta", roleName: "Dueño", memberStatus: "Active", status: "Active", isSelectable: true },
+    ] }));
+    const router = createMemoryRouter(routes, { initialEntries: ["/mas"] });
+    const client = createQueryClient({ queries: { retry: false } });
+    render(<AppProviders client={client} authContext={fixtureAuth("consumer-empty")}><RouterProvider router={router} /></AppProviders>);
+    const profiles = within(await screen.findByRole("list", { name: "Perfiles" }));
+    expect(profiles.getByText("Suspendida")).toBeVisible();
+    expect(profiles.queryByRole("button", { name: /Beta/ })).toBeNull();
+    expect(profiles.getByRole("button", { name: /Delta.*Dueño/ })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Salir" }).closest("[data-slot='page-cover']")).toHaveTextContent("Ana");
+  });
+
   it("en el perfil personal no hay Administración", async () => {
     renderRouteWithProviders("/mas", { as: "consumer-with-organizations" });
 

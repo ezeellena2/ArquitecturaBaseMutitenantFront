@@ -29,10 +29,9 @@ export interface AuthStatusProps {
   largeIcon?: boolean;
 }
 
-/// La pantalla de estado del ingreso, los dos registros y la invitación: lo que pasó, en un círculo de 52, el título de
-/// 24 y su bajada centrados, y lo que se puede hacer (tableros Ingreso, Registro, Registro-Empresa e Invitacion).
+/// El estado de ingreso, registro e invitación se alinea al encabezado del portal en el marco de V7E.
 export function AuthStatus({ icon: Icon, tone = "neutral", title, detail, children, actions, largeIcon = false }: AuthStatusProps) {
-  return <div className="flex flex-col gap-5.5">
+  return <div className="auth-status flex min-w-0 flex-col gap-5.5">
     <span aria-hidden="true" className={cn("flex size-13 items-center justify-center self-center rounded-full", tones[tone])}>
       <Icon className={largeIcon ? "size-5.5" : "size-5"} strokeWidth={largeIcon ? 2 : 1.75} />
     </span>

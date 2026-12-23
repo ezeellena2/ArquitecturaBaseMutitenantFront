@@ -1,6 +1,8 @@
 import { CircleAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { AuthLayout } from "@/layouts/AuthLayout";
+import { useBrand } from "@/layouts/brandContext";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { initials } from "@/shared/lib/initials";
 import { FixedActions } from "@/shared/ui/app/FixedActions";
@@ -13,6 +15,7 @@ export type SessionStatusPageProps =
 
 export function SessionStatusPage(props: SessionStatusPageProps) {
   const { t } = useTranslation("auth");
+  const brand = useBrand();
   const phone = useMediaQuery("(max-width: 767px)");
   const isError = props.status === "error";
   const title = props.status === "switching"
@@ -23,6 +26,25 @@ export function SessionStatusPage(props: SessionStatusPageProps) {
     : null;
 
   const backToLogin = t("session.error.backToLogin");
+
+  // E04 y E09. Solo el portal principal presenta una marca seleccionable.
+  // La transición no monta el marco privado ni reutiliza contenido de la sesión anterior.
+  if (brand) return <AuthLayout access="consumer">
+    <div role="status" className="flex min-w-0 flex-col gap-4">
+      <span aria-hidden="true" className={isError
+        ? "flex size-13 items-center justify-center rounded-2xl bg-[var(--peligro-t)] text-[var(--peligro)]"
+        : "flex size-13 items-center justify-center rounded-2xl bg-[var(--marca-t)] text-[var(--marca-tx)]"}>
+        {isError ? <CircleAlert className="size-6" /> :
+          <span className="size-6 rounded-full border-[0.1875rem] border-current border-r-transparent motion-safe:animate-spin" />}
+      </span>
+      <div>
+        <h1 className="font-bold">{title}</h1>
+        {detail && <p className="mt-2 text-[var(--t2)]">{detail}</p>}
+      </div>
+      {isError && (props.onRetry ? <Button type="button" size="lg" onClick={props.onRetry}>{backToLogin}</Button>
+        : <Button asChild size="lg"><Link to={props.loginPath ?? "/login"}>{backToLogin}</Link></Button>)}
+    </div>
+  </AuthLayout>;
 
   // Tablero M-Sesion: en el teléfono la pantalla es blanca y sin la marca arriba. Al entrar o salir, la marca grande y
   // un giro chico; al cambiar de lado, las iniciales con el giro alrededor; si falla, «Volver a ingresar» fijo abajo.

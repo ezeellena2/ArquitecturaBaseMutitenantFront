@@ -326,6 +326,8 @@ describe("LoginPage", () => {
 
     expect(await screen.findByRole("heading", { name: "Revisá tu correo" })).toBeVisible();
     expect(screen.queryByRole("heading", { name: "Ingresá a tu cuenta" })).not.toBeInTheDocument();
+    expect(screen.getByText("Ingreso personal")).toBeVisible();
+    expect(screen.getByRole("textbox", { name: "Código 1" })).toHaveFocus();
     expect(screen.getByText(/Te mandamos un código a/)).toHaveTextContent("ana@example.com");
     expect(screen.getByText("ana@example.com").tagName).toBe("STRONG");
     expect(screen.getByRole("heading", { name: "Revisá tu correo" })).toHaveClass("text-[1.5rem]", "tracking-[-0.02em]");
@@ -488,4 +490,3 @@ describe("LoginPage", () => {
     }
   });
 });
-

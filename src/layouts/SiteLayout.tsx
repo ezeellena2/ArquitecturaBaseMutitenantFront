@@ -2,7 +2,7 @@ import { BrandSelector } from "./components/BrandSelector";
 import { BrandLogo } from "./components/BrandLogo";
 import { useBrand } from "./brandContext";
 import { useRef, useState, type ReactNode } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
 import { MenuIcon } from "@/shared/ui/icons";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/shared/ui/Sheet";
@@ -83,6 +83,8 @@ export function SiteLayout({ children, variant = "landing", publicSiteName = nul
   const legal = variant === "legal";
   const storefront = variant === "storefront";
   const directory = variant === "directory";
+  const location = useLocation();
+  const legalState = legal ? location.state : { legalFrom: directory ? `/empresas${location.search}` : "/" };
   const portal = directory || variant === "landing";
   const menu = portal && (phone || narrow);
   const stackSelector = portal && phone && brand !== null;
@@ -124,11 +126,11 @@ export function SiteLayout({ children, variant = "landing", publicSiteName = nul
         <span>{storefront && publicSiteName ? t("storefront:footer.organization", { name: publicSiteName }) : t("footer.copyright")}</span>
         <span className="flex items-center gap-4 md:gap-5">
           {storefront ? <>
-            <a href={mainSiteUrl("/terminos")} className="text-[var(--t2)] hover:underline">{t("footer.terms")}</a>
-            <a href={mainSiteUrl("/privacidad")} className="text-[var(--t2)] hover:underline">{t("footer.privacy")}</a>
+            <a referrerPolicy="origin" href={mainSiteUrl("/terminos")} className="text-[var(--t2)] hover:underline">{t("footer.terms")}</a>
+            <a referrerPolicy="origin" href={mainSiteUrl("/privacidad")} className="text-[var(--t2)] hover:underline">{t("footer.privacy")}</a>
           </> : <>
-            <Link to="/terminos" className="text-[var(--t2)] hover:underline">{t("footer.terms")}</Link>
-            <Link to="/privacidad" className="text-[var(--t2)] hover:underline">{t("footer.privacy")}</Link>
+            <Link state={legalState} to="/terminos" className="text-[var(--t2)] hover:underline">{t("footer.terms")}</Link>
+            <Link state={legalState} to="/privacidad" className="text-[var(--t2)] hover:underline">{t("footer.privacy")}</Link>
           </>}
           {variant === "landing" ? <a href="#ayuda" className="text-[var(--t2)] hover:underline">{t("footer.help")}</a> : null}
         </span>

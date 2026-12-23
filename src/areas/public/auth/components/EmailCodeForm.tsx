@@ -72,7 +72,7 @@ export function EmailCodeForm({ onCodeRequested, notice, onSubmitStart, access =
   }
 
   return (
-    <form noValidate className="flex flex-col gap-5.5" onSubmit={(event) => {
+    <form noValidate className="flex min-w-0 flex-col gap-4" onSubmit={(event) => {
       onSubmitStart?.();
       void handleSubmit(submit)(event);
     }}>

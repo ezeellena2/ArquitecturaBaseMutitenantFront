@@ -26,6 +26,57 @@ const receivedMethods: AccountLoginMethodsResponse = {
   canLinkGoogle: false, needsPersonalLoginMethod: false, accountDeletionGraceDays: 30, soleOwnerOrganizations: [],
 };
 
+it.each([false, true])("consulta el método vigente sin ofrecer cambios y devuelve el foco al cerrarlo, teléfono %s", async (phone) => {
+  const restore = phone ? asPhone() : () => {};
+  const user = userEvent.setup();
+  let managed = false;
+  server.use(http.get("/api/me/login-methods", () => HttpResponse.json<AccountLoginMethodsResponse>({
+    ...receivedMethods, methods: receivedMethods.methods.map((item) => managed && item.id === "email"
+      ? { ...item, managedByTenantId: "delta", managedByOrganizationName: "Grupo Delta" } : item),
+  })));
+  try {
+    renderRouteWithProviders("/cuenta", { as: "consumer-empty" });
+    const identity = await screen.findByRole("button", { name: "ana@example.test" });
+    managed = true;
+    await user.click(identity);
+    const detail = await screen.findByRole("dialog", { name: "Método de ingreso" });
+    expect(await within(detail).findByText("Administrado por Grupo Delta")).toBeVisible();
+    expect(within(detail).getByText("Principal")).toBeVisible();
+    expect(within(detail).queryByText(/gmail|Hacer principal|Quitar/)).not.toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(identity).toHaveFocus());
+  } finally { restore(); }
+});
+
+it("si el método desaparece en otra sesión, actualiza la lista y enfoca la siguiente identidad", async () => {
+  let removed = false;
+  server.use(http.get("/api/me/login-methods", () => HttpResponse.json<AccountLoginMethodsResponse>({
+    ...receivedMethods, methods: receivedMethods.methods.filter((item) => !removed || item.id !== "email"),
+  })));
+  renderRouteWithProviders("/cuenta", { as: "consumer-empty" });
+  const identity = await screen.findByRole("button", { name: "ana@example.test" });
+  removed = true;
+  await userEvent.setup().click(identity);
+  await waitFor(() => expect(identity).not.toBeInTheDocument());
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  await waitFor(() => expect(screen.getByRole("button", { name: "Google" })).toHaveFocus());
+});
+
+it("cierra el detalle de teléfono si deja de estar disponible WhatsApp", async () => {
+  server.use(
+    http.get("/api/me/login-methods", () => HttpResponse.json<AccountLoginMethodsResponse>(receivedMethods)),
+    http.get("/api/auth/methods", () => HttpResponse.json<LoginMethodsResponse>({ channels: [{ key: "whatsapp", countries: ["AR"] }] })),
+  );
+  const { queryClient } = renderRouteWithProviders("/cuenta", { as: "consumer-empty" });
+  await userEvent.setup().click(await screen.findByRole("button", { name: "011 15-5555-4521" }));
+  const detail = await screen.findByRole("dialog", { name: "Método de ingreso" });
+  expect(await within(detail).findByText("Sin verificar")).toBeVisible();
+  act(() => { queryClient.setQueryData<LoginMethodsResponse>(loginMethodsQueryKey, { channels: [{ key: "email", countries: [] }] }); });
+  await waitFor(() => expect(detail).not.toBeInTheDocument());
+  expect(screen.queryByText("011 15-5555-4521")).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "ana@example.test" })).toBeVisible();
+});
+
 it.each(["pending", "error", "absent"] as const)("con capacidades %s conserva datos Phone pero presenta sólo Email y Google", async (capabilities) => {
   let release: (() => void) | undefined;
   let phoneCalls = 0;
@@ -60,7 +111,7 @@ it.each(["pending", "error", "absent"] as const)("con capacidades %s conserva da
     expect(queryClient.getQueryData(accountMethodsQueryKey)).toEqual(receivedMethods);
     const rows = within(list).getAllByRole("listitem");
     expect(rows[0]).toHaveTextContent("ana@example.testPrincipal");
-    expect(within(rows[0]!).queryByRole("button")).not.toBeInTheDocument();
+    expect(within(rows[0]!).getAllByRole("button")).toEqual([within(rows[0]!).getByRole("button", { name: "ana@example.test" })]);
     expect(rows[1]).toHaveTextContent("Googleana@gmail.com");
     expect(within(list).queryByRole("button", { name: "Verificar" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Agregar correo" })).toBeVisible();
@@ -137,7 +188,8 @@ describe("Mi cuenta", () => {
       })));
       renderRouteWithProviders("/cuenta", { as: "consumer-empty" });
 
-      expect(await screen.findByRole("heading", { level: 2, name: "Tus datos" })).toHaveClass("text-[0.84375rem]");
+      expect(await screen.findByRole("heading", { level: 2, name: "Tus datos" })).toBeVisible();
+      expect(screen.getByText("Tus datos, preferencias y métodos de ingreso")).toBeVisible();
       const signIn = screen.getByRole("region", { name: "Cómo entrás" });
       expect(within(signIn).getByRole("button", { name: "Agregar correo" })).toHaveClass("text-[var(--marca-tx)]");
       const privacy = screen.getByRole("region", { name: "Privacidad" });
@@ -182,6 +234,8 @@ describe("Mi cuenta", () => {
     renderRouteWithProviders("/cuenta", { as: "consumer-empty" });
 
     const details = await screen.findByRole("region", { name: "Tus datos" });
+    expect(screen.getByText("Tus datos, preferencias y métodos de ingreso")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Guardar cambios" }).closest("footer")).toHaveAttribute("data-slot", "page-actions");
     const signIn = screen.getByRole("region", { name: "Cómo entrás" });
     const privacy = screen.getByRole("region", { name: "Privacidad" });
     expect(details.compareDocumentPosition(signIn) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -259,6 +313,31 @@ describe("Mi cuenta", () => {
     await user.click(screen.getByRole("button", { name: /^Cancelar$/ }));
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
+  it("descarta la zona personal y después guarda el identificador de la nueva zona con versión", async () => {
+    const user = userEvent.setup();
+    const writes: unknown[] = [];
+    server.use(http.put("/api/me", async ({ request }) => {
+      writes.push(await request.json());
+      server.use(http.get("/api/me", () => HttpResponse.json({ ...consumerWithoutOrganizations, timeZoneId: "America/Argentina/Cordoba", version: 43 })));
+      return HttpResponse.json({ version: 43 });
+    }));
+    renderRouteWithProviders("/cuenta", { as: "consumer-empty" });
+    const zone = await screen.findByRole("button", { name: /^Zona horaria Buenos Aires/ });
+    async function choose() {
+      await user.click(zone);
+      await user.click(await screen.findByRole("option", { name: /^Córdoba/ }));
+    }
+    await choose();
+    await user.click(screen.getByRole("button", { name: "Descartar cambios" }));
+    expect(zone).toHaveAccessibleName(/^Zona horaria Buenos Aires/);
+    expect(writes).toHaveLength(0);
+    await choose();
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(writes).toEqual([expect.objectContaining({ timeZoneId: "America/Argentina/Cordoba", version: 42 })]));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled());
+    expect(zone).toHaveAccessibleName(/^Zona horaria Córdoba/);
+  });
+
   it("guarda el idioma con versión y actualiza los textos sin cambiar de acceso", async () => {
     const user = userEvent.setup();
     let submitted: unknown;
@@ -470,7 +549,7 @@ it("quitar Phone principal relee la transferencia autoritativa al método restan
   await waitFor(() => expect(screen.queryByText("011 15-5555-4521")).not.toBeInTheDocument());
   const row = within(screen.getByRole("list", { name: "Cómo entrás" })).getByRole("listitem");
   expect(row).toHaveTextContent("ana@example.testPrincipal");
-  expect(within(row).queryByRole("button")).not.toBeInTheDocument();
+  expect(within(row).getAllByRole("button")).toEqual([within(row).getByRole("button", { name: "ana@example.test" })]);
 });
 
 it.each(["remove", "primary"] as const)("reconcilia %s Phone si se cancela mientras la escritura sigue pendiente", async (action) => {
@@ -501,7 +580,7 @@ it.each(["remove", "primary"] as const)("reconcilia %s Phone si se cancela mient
   const list = screen.getByRole("list", { name: "Cómo entrás" });
   if (action === "remove") {
     expect(within(list).queryByText("011 15-5555-4521")).not.toBeInTheDocument();
-    expect(within(list).queryByRole("button")).not.toBeInTheDocument();
+    expect(within(list).getAllByRole("button")).toEqual([within(list).getByRole("button", { name: "ana@example.test" })]);
   } else {
     const row = within(list).getByText("011 15-5555-4521").closest("li"); expect(row).toHaveTextContent("Principal");
   }

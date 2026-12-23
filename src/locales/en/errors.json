@@ -21,10 +21,12 @@
     "unavailable": {
       "suspendedTitle": "{{organizationName}} is suspended",
       "suspendedDescription": "No one in this organization can sign in right now. Your other profiles still work.",
+      "suspendedWithoutAlternative": "No one in this organization can sign in right now.",
       "pendingTitle": "We're reviewing {{organizationName}}",
       "pendingDescription": "We'll email you once it's approved.",
       "closedTitle": "{{organizationName}} is closed",
       "closedDescription": "This organization is no longer available. Your other profiles still work.",
+      "closedWithoutAlternative": "This organization is no longer available.",
       "otherProfile": "Choose another profile"
     }
   },

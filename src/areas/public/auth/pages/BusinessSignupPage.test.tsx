@@ -98,6 +98,7 @@ describe("BusinessSignupPage", () => {
       for (const viewport of [390, 1440]) {
         const { unmount, container } = show("/registro/empresa", viewport);
         expect(screen.getByRole("heading", { name: "Registrá tu empresa" })).toBeVisible();
+        expect(screen.getByText("Empresa", { exact: true })).toBeVisible();
         expect(screen.getByRole("checkbox", { name: /Acepto los Términos y la Política de privacidad/ })).not.toBeChecked();
         expect(screen.getByRole("button", { name: "Continuar" })).toBeEnabled();
         expect(screen.queryByRole("alert")).not.toBeInTheDocument();

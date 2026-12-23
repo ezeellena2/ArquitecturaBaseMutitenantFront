@@ -1,4 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Globe } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { useController } from "react-hook-form";
@@ -103,20 +104,22 @@ export function AccountProfileForm({ account, children }: { account: MeResponse;
     <Button type="submit" form="account-profile" disabled={!isDirty} pending={update.isPending}>{t("save")}</Button>
   </>;
   return <>
-    <Page title={t("title")} actions={actions} phoneBody="gray" banner={edit.banner}>
+    <Page title={t("title")} actions={actions} footerActions phoneBody="gray" banner={edit.banner}
+      cover={{ leading: <Globe className="size-5" /> }} summary={t("preferences")}>
       {formError ? <div className="mb-3">{formError}</div> : null}
-      <form id="account-profile" noValidate aria-label={t("title")} onSubmit={(event) => { void submit(event); }}>
-        <Section title={t("data")}>
-          {/* Tablero Cuenta v112: nombre, apellido, idioma y zona en cuatro columnas iguales. */}
-          <SectionFields className="grid grid-cols-1 items-start gap-4 lg:grid-cols-4 max-md:gap-3.5">
+      <div className="grid min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-2 max-md:m-3 max-md:gap-3">
+      <form id="account-profile" className="min-w-0" noValidate aria-label={t("title")} onSubmit={(event) => { void submit(event); }}>
+        <Section title={t("data")} headingIcon={<Globe className="size-4" />}>
+          <SectionFields className="grid grid-cols-1 items-start gap-4 min-[22.5rem]:grid-cols-2 max-md:gap-3.5">
             <div className="min-w-0"><FormField label={t("name")} error={errors.firstName?.message}><Input {...form.register("firstName")} autoComplete="given-name" /></FormField></div>
             <div className="min-w-0"><FormField label={t("lastName")} error={errors.lastName?.message}><Input {...form.register("lastName")} autoComplete="family-name" /></FormField></div>
-            <div className="min-w-0"><FormField label={t("culture")} error={errors.culture?.message}><CultureSelect value={culture.field.value} onChange={culture.field.onChange} placeholder={t("culture")} /></FormField></div>
-            <div className="min-w-0"><FormField label={t("timeZone")} error={errors.timeZoneId?.message}><TimeZoneSelect value={timeZone.field.value} onChange={timeZone.field.onChange} placeholder={t("timeZone")} /></FormField></div>
+            <div className="col-span-full min-w-0"><FormField label={t("culture")} error={errors.culture?.message}><CultureSelect value={culture.field.value} onChange={culture.field.onChange} placeholder={t("culture")} /></FormField></div>
+            <div className="col-span-full min-w-0"><FormField label={t("timeZone")} error={errors.timeZoneId?.message}><TimeZoneSelect value={timeZone.field.value} onChange={timeZone.field.onChange} placeholder={t("timeZone")} /></FormField></div>
           </SectionFields>
         </Section>
       </form>
       {children}
+      </div>
     </Page>
     {edit.leaveDialog}
   </>;

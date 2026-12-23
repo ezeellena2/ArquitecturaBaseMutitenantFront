@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from "react";
 import { useSearchParams } from "react-router";
 import { useLoginChannels } from "@/shared/account/useLoginChannels";
+import { AuthSeparator } from "./AuthSeparator";
 import { AuthLink, AuthLinkRow } from "./AuthLink";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -91,7 +92,10 @@ export function GoogleButton(props: GoogleButtonProps) {
         }}><GoogleMark />{label}</Button>
     </>;
   }
-  return <Button asChild variant="outline" size="lg" className={className}>
-    <a href={loginGoogleUrl(props)}><GoogleMark />{label}</a>
-  </Button>;
+  return <>
+    <Button asChild variant="outline" size="lg" className={className}>
+      <a href={loginGoogleUrl(props)}><GoogleMark />{label}</a>
+    </Button>
+    <AuthSeparator />
+  </>;
 }

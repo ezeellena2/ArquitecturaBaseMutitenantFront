@@ -3,6 +3,7 @@ import { useId, useState, type ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import { OtpInput } from "@/shared/ui/OtpInput";
+import { AuthEyebrow } from "@/layouts/components/AuthEyebrow";
 import { AuthMessage, type AuthMessageContent } from "./AuthMessage";
 import type { PhoneDraft } from "@/shared/api/types";
 import { phoneE164FromDraft } from "@/shared/phone/phoneInput";
@@ -13,6 +14,7 @@ const codeLength = 6;
 export interface AuthCodeStepProps {
   /** El correo al que mandamos el código. */
   destination: string;
+  eyebrow?: string;
   phone?: PhoneDraft;
   code: string;
   onCodeChange: (code: string) => void;
@@ -47,7 +49,7 @@ export interface AuthCodeStepProps {
 /// la misma pantalla, sin ruta propia. «Verificar» no se apaga por un código incompleto («Criterio · Botones»): la franja
 /// dice qué falta y un dígito nuevo la saca. El código es el valor controlado de la pantalla, sin React Hook Form: es la
 /// excepción de formularios.md (la pantalla lo borra al pedir otro, al volver y cuando el back lo da por gastado).
-export function AuthCodeStep({ destination, phone, code, onCodeChange, onBack, onVerify, onResend, invalid = false, locked = false, message,
+export function AuthCodeStep({ destination, eyebrow, phone, code, onCodeChange, onBack, onVerify, onResend, invalid = false, locked = false, message,
   verifyLabel, verifyDisabled = false, verifyPending = false, resendSeconds, resendRetryLabel, resendDisabled = false, resendPending = false, footer }: AuthCodeStepProps) {
   const { t } = useTranslation("auth");
   const hintId = useId();
@@ -59,24 +61,25 @@ export function AuthCodeStep({ destination, phone, code, onCodeChange, onBack, o
     onVerify();
   }
 
-  return <div className="flex flex-col gap-5.5">
+  return <div className="flex min-w-0 flex-col gap-4">
     {/* .lnk del tablero: un enlace de texto con su flecha, a 4, con la altura normal de su letra. */}
-    <Button type="button" variant="link" onClick={onBack} className="gap-1 self-start leading-[normal]">
+    <Button type="button" variant="link" onClick={onBack} className="min-h-11 gap-1 self-start leading-[normal]">
       <ChevronLeft className="size-4" aria-hidden="true" strokeWidth={2} />{t(phone ? "common:code.otherPhone" : "common:code.otherEmail")}
     </Button>
     <div>
+      {eyebrow && <AuthEyebrow>{eyebrow}</AuthEyebrow>}
       <h1 className="text-[1.5rem] leading-[1.2] font-bold tracking-[-0.02em]">{t(phone ? "common:code.checkWhatsApp" : "common:code.checkEmail")}</h1>
       <p id={hintId} className="mt-1.5 text-sm leading-normal text-[var(--t2)] wrap-anywhere">
         {phone ? <Trans i18nKey="common:code.sentToPhone" components={{ phone: <strong className="font-semibold text-[var(--t1)]">{maskPhone(phoneE164FromDraft(phone) ?? phone.number)}</strong> }} />
           : <Trans i18nKey="common:code.sentToEmail" values={{ email: destination }} components={{ strong: <strong className="font-semibold text-[var(--t1)]" /> }} />}
       </p>
     </div>
-    <OtpInput length={codeLength} value={code} variant="auth" label={t("common:code.label")} invalid={invalid} disabled={locked} aria-describedby={hintId}
+    <OtpInput autoFocus length={codeLength} value={code} variant="auth" label={t("common:code.label")} invalid={invalid} disabled={locked} aria-describedby={hintId}
       onChange={(next) => { setIncomplete(false); onCodeChange(next); }} />
     <AuthMessage message={incomplete ? { text: t("common:code.incomplete") } : message} />
     <div className="flex flex-col gap-2.5">
       <Button type="button" size="lg" onClick={verify} disabled={verifyDisabled} pending={verifyPending} pendingLabel={t("common:code.verifying")}>{verifyLabel ?? t("common:code.verify")}</Button>
-      <Button type="button" size="lg" variant="outline" onClick={() => { setIncomplete(false); onResend(); }} disabled={waiting || resendDisabled}
+      <Button type="button" size="lg" variant="outline" className="border-transparent text-[var(--marca-tx)] shadow-none disabled:text-[var(--t2)]" onClick={() => { setIncomplete(false); onResend(); }} disabled={waiting || resendDisabled}
         pending={resendPending} pendingLabel={t("common:code.sending")}>
         {resendRetryLabel ?? (resendSeconds > 0 ? t("common:code.resendIn", { seconds: resendSeconds }) : t("common:code.resend"))}
       </Button>

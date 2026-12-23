@@ -21,10 +21,12 @@
     "unavailable": {
       "suspendedTitle": "{{organizationName}} está suspendida",
       "suspendedDescription": "Nadie de la organización puede entrar por ahora. Tus otros perfiles siguen funcionando.",
+      "suspendedWithoutAlternative": "Nadie de la organización puede entrar por ahora.",
       "pendingTitle": "Estamos revisando {{organizationName}}",
       "pendingDescription": "Te avisamos por correo cuando esté aprobada.",
       "closedTitle": "{{organizationName}} está cerrada",
       "closedDescription": "La organización ya no está disponible. Tus otros perfiles siguen funcionando.",
+      "closedWithoutAlternative": "La organización ya no está disponible.",
       "otherProfile": "Elegí otro perfil"
     }
   },

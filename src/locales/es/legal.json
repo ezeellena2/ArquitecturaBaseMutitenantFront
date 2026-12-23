@@ -5,9 +5,11 @@
   },
   "meta": "Versión <version></version> · vigente desde <date></date>",
   "accept": {
+    "eyebrow": "Tu cuenta",
+    "version": "Versión {{version}}",
     "termsChanged": "Cambiaron los <terms>Términos y condiciones</terms> (versión {{termsVersion}}).",
     "privacyChanged": "Cambió la <privacy>Política de privacidad</privacy> (versión {{privacyVersion}}).",
-    "bothChanged": "Cambiaron los <terms>Términos y condiciones</terms> (versión {{termsVersion}}) y la <privacy>Política de privacidad</privacy> (versión {{privacyVersion}}).",
+    "bothChanged": "Cambiaron los dos documentos.",
     "agreement": "Leí y acepto los <terms>Términos</terms> y la <privacy>Política de privacidad</privacy>",
     "continue": "Aceptar y seguir",
     "accepting": "Aceptando…",

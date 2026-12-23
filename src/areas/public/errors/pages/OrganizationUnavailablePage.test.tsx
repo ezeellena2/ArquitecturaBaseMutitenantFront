@@ -10,10 +10,11 @@ import { configureI18n } from "@/shared/i18n";
 import { asPhone } from "@/test/utils/phone";
 import { OrganizationUnavailablePage } from "./OrganizationUnavailablePage";
 
+let personal = true;
 const switchAccess = vi.fn(() => Promise.resolve());
 const signoutRedirect = vi.fn(() => new Promise<void>(() => {}));
 vi.mock("@/auth/useCurrentUser", () => ({ useCurrentUser: () => ({ data: {
-  displayName: "Ana", email: "ana@example.test", hasPersonalSpace: true, activeTenantId: "beta",
+  displayName: "Ana", email: "ana@example.test", hasPersonalSpace: personal, activeTenantId: "beta",
   organizations: [
     { id: "beta", name: "Beta S.R.L.", roleName: null, status: "Suspended", memberStatus: "Active", isSelectable: false },
     { id: "delta", name: "Grupo Delta", roleName: "Dueño", status: "Active", memberStatus: "Active", isSelectable: true },
@@ -24,7 +25,7 @@ vi.mock("@/tenancy/useSwitchAccess", () => ({ useSwitchAccess: () => ({ isSwitch
 vi.mock("react-oidc-context", async () => ({ ...await vi.importActual<typeof import("react-oidc-context")>("react-oidc-context"), useAuth: () => ({ signoutRedirect }) }));
 
 beforeAll(async () => { await configureI18n([{ code: "es-AR", languageCode: "es", fallbackCulture: null, isEnabled: true, isDefault: true }]); });
-afterEach(() => { switchAccess.mockClear(); signoutRedirect.mockClear(); cancelSignOut(); });
+afterEach(() => { personal = true; switchAccess.mockClear(); signoutRedirect.mockClear(); cancelSignOut(); });
 
 function setup(code: "Tenancy.Tenant.Suspended" | "Tenancy.Tenant.PendingApproval" | "Tenancy.Tenant.Closed", organizationName = "Beta S.R.L.", organizationId = "beta") {
   const client = new QueryClient();
@@ -94,4 +95,15 @@ describe("OrganizationUnavailablePage", () => {
       restore();
     }
   });
+});
+
+it.each([
+  ["Tenancy.Tenant.Closed", "La organización ya no está disponible."],
+  ["Tenancy.Tenant.Suspended", "Nadie de la organización puede entrar por ahora."],
+] as const)("V7E permite salir sin prometer otros perfiles para %s", (code, description) => {
+  personal = false;
+  setup(code, "Grupo Delta", "delta");
+  expect(screen.getByText(description)).toBeVisible();
+  expect(screen.queryByText("Elegí otro perfil")).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Salir" })).toBeEnabled();
 });

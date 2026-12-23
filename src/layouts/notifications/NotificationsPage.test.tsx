@@ -62,6 +62,8 @@ describe("la campana en el teléfono", () => {
 
     const title = await screen.findByRole("heading", { level: 1, name: "Avisos" });
     expect(router.state.location.pathname).toBe(to);
+    if (as === "consumer-empty") expect(screen.getByText(/Personal · Ana/)).toBeVisible();
+    else expect(screen.queryByText(/Personal ·/)).toBeNull();
     const bar = title.closest("header")!;
     expect(within(bar).getByText(profile)).toBeVisible();
     expect(within(bar).getByRole("link", { name: "Volver" })).toHaveAttribute("href", from);

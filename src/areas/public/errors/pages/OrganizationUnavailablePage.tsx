@@ -1,6 +1,7 @@
 import { initials } from "@/shared/lib/initials";
 import { useState } from "react";
-import { ChevronRight } from "lucide-react";
+import { useBrand } from "@/layouts/brandContext";
+import { BrandLogo } from "@/layouts/components/BrandLogo";
 import { AlertTriangleIcon, ClockIcon, LockIcon, LogOutIcon } from "@/shared/ui/icons";
 import { useTranslation } from "react-i18next";
 import { SessionStatusPage } from "@/auth/SessionStatusPage";
@@ -24,6 +25,7 @@ export function OrganizationUnavailablePage({ code, organizationName, organizati
   const signOut = useSignOut();
   const isSigningOut = useIsSigningOut();
   const [targetName, setTargetName] = useState("");
+  const brand = useBrand();
   const phone = useMediaQuery("(max-width: 767px)");
 
   if (isSigningOut) return <SessionStatusPage status="closing" />;
@@ -33,7 +35,6 @@ export function OrganizationUnavailablePage({ code, organizationName, organizati
   const pending = code === "Tenancy.Tenant.PendingApproval";
   const closed = code === "Tenancy.Tenant.Closed";
   const title = t(`errors:errorPage.unavailable.${pending ? "pendingTitle" : closed ? "closedTitle" : "suspendedTitle"}`, { organizationName });
-  const description = t(`errors:errorPage.unavailable.${pending ? "pendingDescription" : closed ? "closedDescription" : "suspendedDescription"}`);
   // Tableros Perfil-Suspendido y M-Perfil-Suspendido: el reloj, el candado y el triángulo del set (shared/ui/icons).
   const Icon = pending ? ClockIcon : closed ? LockIcon : AlertTriangleIcon;
   const iconTone = pending ? "bg-[var(--marca-t)] text-[var(--marca-tx)]" : closed ? "bg-[var(--s3)] text-[var(--t2)]" : "bg-[var(--alerta-t)] text-[var(--alerta)]";
@@ -44,61 +45,39 @@ export function OrganizationUnavailablePage({ code, organizationName, organizati
     void switching.switchAccess(target);
   }
 
-  // Tablero M-Perfil-Suspendido: en el teléfono el fondo es gris y sin la marca; arriba el aviso, después
-  // «Elegí otro perfil» como grupo de la app y «Salir» abajo.
-  if (phone) {
-    const otherProfile = t("errors:errorPage.unavailable.otherProfile");
-    const profileInitials = (text: string) => <span aria-hidden="true" className="inline-flex size-9 shrink-0 items-center justify-center rounded-[0.625rem] bg-[var(--s3)] text-[0.8125rem] font-bold text-[var(--t2)]">{text}</span>;
-    return <main className="flex min-h-dvh flex-col bg-[var(--s2)] text-[var(--t1)]">
-      <div className="flex flex-col items-center gap-2.5 px-8 pt-16 pb-5.5 text-center">
-        <span aria-hidden="true" className={`inline-flex size-16 items-center justify-center rounded-full ${iconTone}`}><Icon className="size-7" /></span>
-        <h1 className="mt-1.5 text-[1.375rem] font-bold leading-tight tracking-[-0.015em]">{title}</h1>
-        <p className="text-[0.9375rem] leading-normal text-[var(--t2)]">{description}</p>
-      </div>
-      <GroupTitle>{otherProfile}</GroupTitle>
-      <SettingsGroup label={otherProfile}>
-        {account?.hasPersonalSpace ? <SettingsItem leading={profileInitials(t("common:accessMenu.personal").slice(0, 1))} title={t("common:accessMenu.personal")}
-          detail={t("common:accessMenu.personalDetail")} onClick={() => changeProfile({ access: "consumer" }, t("common:accessMenu.personal"))} /> : null}
-        {organizations.map((organization) => <SettingsItem key={organization.id} leading={profileInitials(initials(organization.name))} title={organization.name}
-          detail={organization.roleName ?? undefined} onClick={() => changeProfile({ access: "business", tenantId: organization.id }, organization.name)} />)}
-      </SettingsGroup>
-      <button type="button" onClick={() => { void signOut(); }} className="mx-auto mt-auto mb-10 inline-flex h-11 items-center gap-2 rounded-[1.375rem] px-5 text-[0.96875rem] font-semibold text-[var(--t1)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]">
-        <LogOutIcon className="size-4.5" />{t("common:accessMenu.signOut")}
-      </button>
-    </main>;
-  }
+  const otherProfile = t("errors:errorPage.unavailable.otherProfile");
+  const personal = t("common:accessMenu.personal");
+  const hasAlternatives = account?.hasPersonalSpace || organizations.length > 0;
+  const description = pending ? t("errors:errorPage.unavailable.pendingDescription")
+    : hasAlternatives ? t(closed ? "errors:errorPage.unavailable.closedDescription" : "errors:errorPage.unavailable.suspendedDescription")
+    : t(closed ? "errors:errorPage.unavailable.closedWithoutAlternative" : "errors:errorPage.unavailable.suspendedWithoutAlternative");
+  const badge = (name: string) => <span aria-hidden="true" className="inline-flex size-9.5 shrink-0 items-center justify-center rounded-[0.625rem] bg-[var(--marca-t)] text-[0.8125rem] font-bold text-[var(--marca-tx)]">{initials(name)}</span>;
 
-  return <main className="relative min-h-dvh bg-[var(--fondo)] px-5 py-8 text-[var(--t1)]">
-    <div className="absolute left-6 top-6 flex items-center gap-2.5 text-[1.0625rem] font-bold md:left-12 md:top-8">
-      {t("auth:brand")}
-    </div>
-    {/* Tablero Perfil-Suspendido: el círculo, el texto, la tarjeta y «Salir» van a 22 uno del otro; el título y el
-        párrafo, con la altura normal de su letra. */}
-    <div className="mx-auto flex min-h-[calc(100dvh-4rem)] w-full max-w-115 flex-col justify-center gap-5.5">
-      <span aria-hidden="true" className={`inline-flex size-13 items-center justify-center self-center rounded-full ${iconTone}`}><Icon className="size-5" /></span>
+  return <main className="relative min-h-dvh bg-[var(--fondo)] px-4 pt-13.5 pb-8 text-[var(--t1)] md:pt-8">
+    {!phone ? <div className="absolute top-8 left-12 text-[1.0625rem] font-bold">
+      {brand ? <BrandLogo /> : t("auth:brand")}
+    </div> : null}
+    <div className="mx-auto flex w-full max-w-112 flex-col gap-5.5 wrap-anywhere md:min-h-[calc(100dvh-4rem)] md:justify-center">
+      <span aria-hidden="true" className={`inline-flex size-14 items-center justify-center self-center rounded-2xl ${iconTone}`}><Icon className="size-6" /></span>
       <div className="text-center">
-        <h1 className="text-xl leading-[normal] font-bold tracking-[-0.02em]">{title}</h1>
-        <p className="mt-1.5 text-sm leading-[normal] text-[var(--t2)]">{description}</p>
+        <h1 className="text-[1.375rem] leading-[normal] font-bold tracking-[-0.02em] md:text-2xl">{title}</h1>
+        <p className="mt-1.5 text-[0.9375rem] leading-[normal] text-[var(--t2)]">{description}</p>
       </div>
-      <div className="rounded-2xl border border-[var(--borde)] bg-[var(--superficie)] p-1.5">
-        {/* Tablero Perfil-Suspendido: la lista de perfiles como la de tu menú, con el nombre en 13 y 500, el rol en 12 y el
-            ícono del perfil de 28 con la sigla en 11,5 y negrita; arriba, el título de un menú (.menu-tit: 6 arriba y 2
-            abajo); a la derecha, la flecha gris clara de 15 (.menu-it svg). */}
-        <div className="px-3 pt-1.5 pb-0.5 text-[0.75rem] leading-[normal] font-semibold text-[var(--t3)]">{t("errors:errorPage.unavailable.otherProfile")}</div>
-        {account?.hasPersonalSpace ? <button type="button" onClick={() => changeProfile({ access: "consumer" }, t("common:accessMenu.personal"))} className="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 py-1 text-left hover:bg-[var(--s2)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]">
-          <span aria-hidden="true" className="inline-flex size-7 shrink-0 items-center justify-center rounded-[0.5rem] bg-[var(--s3)] text-[0.71875rem] font-bold text-[var(--t2)]">{t("common:accessMenu.personal").slice(0, 1)}</span>
-          <span className="flex flex-1 flex-col text-[0.8125rem] leading-[1.3]"><span className="font-medium">{t("common:accessMenu.personal")}</span><span className="text-[0.75rem] text-[var(--t3)]">{t("common:accessMenu.personalDetail")}</span></span>
-          <ChevronRight strokeWidth={1.75} aria-hidden="true" className="size-3.75 shrink-0 text-[var(--t3)]" />
-        </button> : null}
-        {organizations.map((organization) => <button key={organization.id} type="button" onClick={() => changeProfile({ access: "business", tenantId: organization.id }, organization.name)} className="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 py-1 text-left hover:bg-[var(--s2)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]">
-          <span aria-hidden="true" className="inline-flex size-7 shrink-0 items-center justify-center rounded-[0.5rem] bg-[var(--s3)] text-[0.71875rem] font-bold text-[var(--t2)]">{initials(organization.name)}</span>
-          <span className="flex flex-1 flex-col text-[0.8125rem] leading-[1.3]"><span className="font-medium">{organization.name}</span>{organization.roleName ? <span className="text-[0.75rem] text-[var(--t3)]">{organization.roleName}</span> : null}</span>
-          <ChevronRight strokeWidth={1.75} aria-hidden="true" className="size-3.75 shrink-0 text-[var(--t3)]" />
-        </button>)}
+      <div className="flex flex-col gap-3">
+        {hasAlternatives ? <>
+          {phone ? <div className="-mx-4"><GroupTitle>{otherProfile}</GroupTitle></div>
+            : <div className="pt-1.5 pb-0.5 text-sm leading-[normal] font-semibold text-[var(--t2)]">{otherProfile}</div>}
+          <SettingsGroup label={otherProfile} className="mx-0 [&_button]:min-h-19">
+            {account?.hasPersonalSpace ? <SettingsItem leading={badge(personal)} title={personal}
+              detail={t("common:accessMenu.personalDetail")} onClick={() => changeProfile({ access: "consumer" }, personal)} /> : null}
+            {organizations.map((organization) => <SettingsItem key={organization.id} leading={badge(organization.name)} title={organization.name}
+              detail={organization.roleName ?? undefined} onClick={() => changeProfile({ access: "business", tenantId: organization.id }, organization.name)} />)}
+          </SettingsGroup>
+        </> : null}
+        <button type="button" onClick={() => { void signOut(); }} className="mx-auto mt-auto inline-flex min-h-11 items-center gap-2 rounded-lg px-5 text-sm font-semibold hover:bg-[var(--s2)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]">
+          <LogOutIcon className="size-4.5" />{t("common:accessMenu.signOut")}
+        </button>
       </div>
-      <button type="button" onClick={() => { void signOut(); }} className="mx-auto inline-flex min-h-9 items-center gap-2 rounded-lg px-3.5 text-sm font-semibold text-[var(--t2)] hover:bg-[var(--s2)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]">
-        <LogOutIcon className="size-3.5" />{t("common:accessMenu.signOut")}
-      </button>
     </div>
   </main>;
 }

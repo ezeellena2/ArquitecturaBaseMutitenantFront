@@ -41,8 +41,9 @@ describe("rutas de ingreso 3a", () => {
   it("/ con persona autenticada muestra el inicio personal; /org muestra el de empresa", async () => {
     const personal = renderRouteWithProviders("/", { as: "consumer-empty" });
     expect(await screen.findByRole("link", { name: "Inicio" })).toHaveAttribute("aria-current", "page");
-    // Tablero Inicio-Personal: solo la banda «Inicio».
-    await waitFor(() => expect(screen.getByRole("main")).toHaveTextContent(/^Inicio$/));
+    const main = within(screen.getByRole("main"));
+    expect(await main.findByRole("heading", { level: 1, name: "Inicio" })).toBeVisible();
+    expect(main.getByRole("link", { name: /Mi cuenta/ })).toHaveAttribute("href", "/cuenta");
     personal.unmount();
 
     renderRouteWithProviders("/org", { as: "business-admin" });

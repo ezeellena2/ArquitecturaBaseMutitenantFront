@@ -226,13 +226,12 @@ export function LoginPage({ access, completeLogin = followAuthorize }: LoginPage
       : result === "noBusiness" ? <BusinessAccessResult status="noBusiness" />
         : result === "inactive" ? <BusinessAccessResult status="inactive" organizationName={organizationName} />
           : isUnavailableCode(result) ? <BusinessAccessResult status={result} organizationName={organizationName} />
-            : step === null ? <div className="flex flex-col gap-5.5">
+            : step === null ? <div className="flex min-w-0 flex-col gap-4">
       <h1 className="text-[1.5rem] leading-[1.2] font-bold tracking-[-0.02em]">{access === "business" ? t("login.businessTitle") : t("login.personalTitle")}</h1>
       <AccessTabs access={access} />
       {/* Tableros Ingreso y M-Ingreso («Tu sesión venció», .msj.info): la franja de los mensajes, en verde y con el reloj. */}
       {sessionExpired ? <FormError tone="info" icon={ClockIcon} message={t("login.sessionExpired")} /> : null}
       <GoogleButton mode="login" access={access} returnUrl={originalReturn ?? loginPathOf(access)} />
-      <div className="flex items-center gap-3 text-[0.8125rem] text-[var(--t3)]"><span className="h-px flex-1 bg-[var(--borde)]" /><span>{t("login.or")}</span><span className="h-px flex-1 bg-[var(--borde)]" /></div>
       <EmailCodeForm access={access} initialEmail={lastDestination?.type === "email" ? lastDestination.email : initialEmail} initialPhone={lastDestination?.type === "phone" ? lastDestination.phone : lastDestination ? null : initialPhone} signupHref={signupHref} onCodeRequested={startCode} onSubmitStart={dismissGoogleError} notice={googleNotice} />
       <div className="flex flex-col gap-2">
         {access === "consumer" ? <>
@@ -243,8 +242,10 @@ export function LoginPage({ access, completeLogin = followAuthorize }: LoginPage
           {!brand && <AuthLinkRow>{t("login.enterAsPersonQuestion")}<AuthLink to="/login">{t("login.enterHere")}</AuthLink></AuthLinkRow>}
         </>}
       </div>
-      <AuthLinkRow>{t("recovery.cannotSignIn")}<AuthLink to="/recuperar">{t("recovery.link")}</AuthLink></AuthLinkRow>
-    </div> : <AuthCodeStep destination={step.destination} phone={step.loginDestination?.type === "phone" ? step.loginDestination.phone : undefined} code={code} onBack={backToEmail}
+      <div className="-mt-2 border-t border-[var(--borde)] pt-1.5">
+        <AuthLinkRow>{t("recovery.cannotSignIn")}<AuthLink to="/recuperar">{t("recovery.link")}</AuthLink></AuthLinkRow>
+      </div>
+    </div> : <AuthCodeStep eyebrow={t(access === "business" ? "login.businessAccess" : "login.personalAccess")} destination={step.destination} phone={step.loginDestination?.type === "phone" ? step.loginDestination.phone : undefined} code={code} onBack={backToEmail}
       onCodeChange={(next) => { setCode(next); if (wrongCode) setError(null); }}
       onVerify={() => void submitCode()} onResend={() => void resendCode()}
       invalid={wrongCode} locked={verify.isPending || codeSpent || accountClosed}

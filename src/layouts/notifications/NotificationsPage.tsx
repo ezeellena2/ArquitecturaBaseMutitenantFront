@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Navigate, useLocation } from "react-router";
+import { accountIdentity } from "@/auth/accountIdentity";
+import { useCurrentUser } from "@/auth/useCurrentUser";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Page } from "@/shared/ui/Page";
 import { NotificationList } from "./NotificationList";
@@ -20,6 +22,8 @@ function returnPath(state: unknown): string | null {
  */
 export function NotificationsPage() {
   const { t } = useTranslation("notifications");
+  const { data: account } = useCurrentUser();
+  const personal = account?.access === "consumer" ? accountIdentity(account).name : null;
   const chrome = useAppChrome();
   const location = useLocation();
   const notifications = useNotifications({ refetchOnMount: "always" });
@@ -32,7 +36,8 @@ export function NotificationsPage() {
 
   const home = chrome.homePath ?? "/";
   if (!chrome.phone) return <Navigate to={home} replace />;
-  return <Page title={t("title")} backTo={{ to: returnPath(location.state) ?? home, label: t("back") }} phoneBody="flush">
+  return <Page title={t("title")} backTo={{ to: returnPath(location.state) ?? home, label: t("back") }} phoneBody="flush"
+    cover={personal ? { leading: null } : undefined} summary={personal ? `${t("common:accessMenu.personal")} · ${personal}` : undefined}>
     <NotificationList variant="page" notifications={notifications} />
   </Page>;
 }

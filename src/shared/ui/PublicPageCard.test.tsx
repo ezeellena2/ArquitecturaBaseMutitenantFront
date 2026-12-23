@@ -19,6 +19,17 @@ beforeEach(async () => {
 });
 
 describe("PublicPageCard (tableros Pagina-Publica y M-Pagina-Publica)", () => {
+  it("solo el sitio publicado agrega la sección de contacto cuando tiene datos", () => {
+    const { rerender } = renderWithProviders(<PublicPageCard page={delta} links />);
+    expect(screen.getByRole("heading", { level: 2, name: "Contacto" })).toBeVisible();
+    rerender(<PublicPageCard page={{ name: delta.name }} links />);
+    expect(screen.queryByRole("heading", { level: 2 })).not.toBeInTheDocument();
+    expect(screen.queryByRole("list")).not.toBeInTheDocument();
+    rerender(<PublicPageCard page={delta} />);
+    expect(screen.queryByRole("heading", { level: 2 })).not.toBeInTheDocument();
+    expect(screen.getByRole("list")).toBeVisible();
+  });
+
   it("permite iniciar OIDC y ocultar el CTA sin cambiar los datos ni la vista previa por defecto", () => {
     const onSignIn = vi.fn();
     const { rerender } = renderWithProviders(<PublicPageCard page={delta} onSignIn={onSignIn} />);

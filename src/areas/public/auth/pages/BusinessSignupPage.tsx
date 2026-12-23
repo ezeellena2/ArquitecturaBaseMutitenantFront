@@ -12,7 +12,9 @@ import { PlatformAccessResult } from "../components/PlatformAccessResult";
 import { Check } from "lucide-react";
 import { z } from "zod";
 import { ClockIcon, LockIcon } from "@/shared/ui/icons";
-import { AccessTabs } from "../components/AccessTabs";
+import { AuthEyebrow } from "@/layouts/components/AuthEyebrow";
+import { AuthSeparator } from "../components/AuthSeparator";
+import { useBrand } from "@/layouts/brandContext";
 import { AuthLayout } from "@/layouts/AuthLayout";
 import { ApiError } from "@/shared/api/ApiError";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
@@ -80,6 +82,7 @@ type OrganizationValues = z.output<ReturnType<typeof organizationFormSchema>>;
 /// Form y zod, como el editor de Roles; el código, con el paso común del ingreso (`AuthCodeStep`).
 export function BusinessSignupPage() {
   const { t } = useTranslation("auth");
+  const brand = useBrand();
   const auth = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
@@ -90,6 +93,7 @@ export function BusinessSignupPage() {
   const [destination, setDestination] = useState<LoginDestination>({ type: "email", email: "" });
   const email = destination.type === "email" ? destination.email : "";
   const hasWhatsApp = useHasLoginChannel("whatsapp");
+  const hasGoogle = useHasLoginChannel("google");
   const [notificationEmail, setNotificationEmail] = useState("");
   const [code, setCode] = useState("");
   const [requestError, setRequestError] = useState<ApiError | null>(null);
@@ -279,17 +283,17 @@ export function BusinessSignupPage() {
           detail={<Trans ns="auth" i18nKey={notificationEmail ? "businessSignup.approvalDetail" : "businessSignup.approvalDetailWithoutEmail"} values={{ organization: organizationName.trim(), email: notificationEmail }} components={{ strong: <strong className="font-semibold text-[var(--t1)]" /> }} />}
           actions={<Button asChild variant="outline" size="lg"><Link to="/">{t("businessSignup.backHome")}</Link></Button>} />
           : step === "email" ? <section className="flex flex-col gap-5.5">
-            <h1 className="text-[1.5rem] leading-[1.2] font-bold tracking-[-0.02em]">{t("businessSignup.title")}</h1>
-            <AccessTabs access="business" signup />
+            <div><AuthEyebrow>{t("common:branding.business")}</AuthEyebrow>
+              <h1 className="text-[1.5rem] leading-[1.2] font-bold tracking-[-0.02em]">{t("businessSignup.title")}</h1></div>
             <label className="flex items-center gap-2.5 text-[0.875rem] text-[var(--t1)]">
               <input type="checkbox" {...emailForm.register("acceptedTerms", { onChange: () => emailForm.clearErrors("acceptedTerms") })}
                 className="size-4.5 shrink-0 accent-[var(--marca)]" />
-              <span>{t("businessSignup.accept")} <AuthLink to="/terminos">{t("businessSignup.terms")}</AuthLink> {t("businessSignup.join")} <AuthLink to="/privacidad">{t("businessSignup.privacy")}</AuthLink></span>
+              <span>{t("businessSignup.accept")} <AuthLink to="/terminos" state={{ legalFrom: "/registro/empresa" }}>{t("businessSignup.terms")}</AuthLink> {t("businessSignup.join")} <AuthLink to="/privacidad" state={{ legalFrom: "/registro/empresa" }}>{t("businessSignup.privacy")}</AuthLink></span>
             </label>
             {termsError ? <p role="alert" className="-mt-4 text-[0.8125rem] text-[var(--peligro)]">{termsError}</p> : null}
             <GoogleButton mode="signup" access="business" acceptedTerms={acceptedTerms} onTermsRequired={requireTerms} returnTo="/registro/empresa" />
             <OtherSignupMethods>
-              <div className="flex items-center gap-3 text-[0.8125rem] text-[var(--t3)]"><span className="h-px flex-1 bg-[var(--borde)]" /><span>{t("businessSignup.or")}</span><span className="h-px flex-1 bg-[var(--borde)]" /></div>
+              {hasGoogle && <AuthSeparator />}
               <form noValidate className="flex flex-col gap-5.5" onSubmit={(event) => {
                 if (!acceptedTerms) { event.preventDefault(); requireTerms(); return; }
                 void sendCode(event);
@@ -304,13 +308,15 @@ export function BusinessSignupPage() {
               </form>
             </OtherSignupMethods>
             <AuthLinkRow>{t("businessSignup.alreadyRegistered")}<AuthLink to={loginPathOf("business")} state={channel === "phone" && phone ? destinationNavigationState({ type: "phone", phone }) : undefined}>{t("businessSignup.loginBusiness")}</AuthLink></AuthLinkRow>
+            {brand && <AuthLinkRow><AuthLink to="/registro">{t("signup.title")}</AuthLink></AuthLinkRow>}
           </section>
-            : step === "code" ? <AuthCodeStep destination={email} phone={destination.type === "phone" ? destination.phone : undefined} code={code} onBack={() => { setJourney((previous) => previous + 1); setStep("email"); setCode(""); setRequestError(null); }}
+            : step === "code" ? <AuthCodeStep eyebrow={t("businessSignup.eyebrow")} destination={email} phone={destination.type === "phone" ? destination.phone : undefined} code={code} onBack={() => { setJourney((previous) => previous + 1); setStep("email"); setCode(""); setRequestError(null); }}
               onCodeChange={(next) => { setCode(next); setRequestError(null); }} onVerify={confirmCode} onResend={resendCode}
               invalid={requestError?.code === "Auth.LoginCode.Invalid"} locked={verifyCode.isPending} message={codeMessage}
               verifyLabel={retry.label ?? undefined} verifyDisabled={retry.isRunning || requestError?.code === "Auth.LoginCode.TooManyAttempts" || requestError?.code === "Identity.Account.LockedOut"} verifyPending={verifyCode.isPending} resendSeconds={resend.seconds} resendRetryLabel={retry.label} resendPending={requestCode.isPending} />
               : <form noValidate className="flex flex-col gap-5.5" onSubmit={(event) => { void submitOrganization(event); }}>
-                <div><h1 className="text-[1.5rem] leading-[1.2] font-bold tracking-[-0.02em]">{t("businessSignup.organizationTitle")}</h1>
+                <div><AuthEyebrow>{t("businessSignup.eyebrow")}</AuthEyebrow>
+                  <h1 className="text-[1.5rem] leading-[1.2] font-bold tracking-[-0.02em]">{t("businessSignup.organizationTitle")}</h1>
                   <p className="mt-1.5 text-sm leading-normal text-[var(--t2)]">{t("businessSignup.ownerNote")}</p></div>
                 <AuthMessage message={limitReached ? { text: limitCount === null ? t("businessSignup.limitTitleNoCount") : t("businessSignup.limitTitle", { count: limitCount }),
                   details: [t("businessSignup.limitDetail")] } : null} />

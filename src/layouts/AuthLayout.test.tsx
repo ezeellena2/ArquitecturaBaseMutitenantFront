@@ -5,6 +5,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import { changeCulture, configureI18n } from "@/shared/i18n";
+import { BrandProvider } from "./BrandProvider";
 import { AuthLayout } from "./AuthLayout";
 
 beforeAll(async () => {
@@ -13,7 +14,10 @@ beforeAll(async () => {
     { code: "en-US", languageCode: "en", fallbackCulture: "es-AR", isEnabled: true, isDefault: false },
   ]);
 });
-afterEach(async () => { await act(async () => { await changeCulture("es-AR"); }); });
+afterEach(async () => {
+  sessionStorage.clear();
+  await act(async () => { await changeCulture("es-AR"); });
+});
 
 function show(access: "consumer" | "business") {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -38,6 +42,34 @@ describe("AuthLayout", () => {
     expect(screen.getByRole("link", { name: "Privacidad" })).toHaveAttribute("href", "/privacidad");
     expect(await screen.findByRole("button", { name: "Español" })).toHaveAttribute("aria-pressed", "true");
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("V7E mantiene el formulario al cambiar la marca desde la cabecera", async () => {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const user = userEvent.setup();
+    render(<QueryClientProvider client={client}><MemoryRouter initialEntries={["/login?marca=generico"]}><BrandProvider>
+      <AuthLayout access="consumer"><input aria-label="Correo" /></AuthLayout>
+    </BrandProvider></MemoryRouter></QueryClientProvider>);
+    const header = screen.getByRole("banner");
+    expect(header).toContainElement(screen.getByRole("link", { name: "Portal" }));
+    expect(header).toContainElement(screen.getByRole("group", { name: "Marca visual" }));
+    expect(screen.getByTestId("auth-brand-panel").querySelector("img")).toHaveAttribute("src", "/brands/generico-cover.svg");
+    const field = screen.getByRole("textbox", { name: "Correo" });
+    await user.type(field, "ana@example.test");
+    await user.click(screen.getByRole("button", { name: "Tower Travel" }));
+    expect(screen.getByTestId("auth-brand-panel").querySelector("img")).toHaveAttribute("src", "/brands/tower-travel-cover.svg");
+    expect(screen.getByRole("main")).toContainElement(field);
+    expect(field).toHaveValue("ana@example.test");
+  });
+
+  it("E21 usa la portada seleccionada sin lema al aceptar términos", () => {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(<QueryClientProvider client={client}><MemoryRouter><BrandProvider>
+      <AuthLayout access="consumer" brandPanel="blank"><h1>{"Términos"}</h1></AuthLayout>
+    </BrandProvider></MemoryRouter></QueryClientProvider>);
+    const panel = screen.getByTestId("auth-brand-panel");
+    expect(panel.querySelector("img")).toHaveAttribute("alt", "");
+    expect(panel).toHaveTextContent(/^$/);
   });
 
   it("el panel cambia al mensaje aprobado para la puerta de empresas", () => {

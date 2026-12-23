@@ -42,6 +42,19 @@ function verifyCode() {
 }
 
 describe("RecoverAccountPage", () => {
+  it("explica el avance de la recuperación sin dar por aprobado el pedido", async () => {
+    server.use(http.post("/api/account-recovery/code", () => HttpResponse.json({ resendAfterSeconds: 60 }, { status: 202 })));
+    renderRouteWithProviders("/recuperar");
+    expect(await screen.findByText("Recuperación · 1 de 3")).toBeVisible();
+    fireEvent.change(screen.getByRole("textbox", { name: "Correo electrónico" }), { target: { value: previousEmail } });
+    fireEvent.click(screen.getByRole("button", { name: "Seguir" }));
+    expect(await screen.findByText("Recuperación · 2 de 3")).toBeVisible();
+    fireEvent.change(screen.getByRole("textbox", { name: "Correo electrónico nuevo" }), { target: { value: email } });
+    fireEvent.click(screen.getByRole("button", { name: "Enviar código" }));
+    expect(await screen.findByText("Recuperación · 3 de 3")).toBeVisible();
+    expect(screen.queryByText("Recibimos tu pedido")).not.toBeInTheDocument();
+  });
+
   it.each(["", "correo-mal"])("no avanza con el correo anterior inválido (%s) y lo permite corregir", async (value) => {
     const { container } = renderRouteWithProviders("/recuperar");
     const input = await screen.findByRole("textbox", { name: "Correo electrónico" });

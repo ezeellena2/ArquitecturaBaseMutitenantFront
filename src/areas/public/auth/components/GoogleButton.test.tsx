@@ -29,6 +29,7 @@ describe("GoogleButton", () => {
     show(<GoogleButton mode="login" access="business" returnUrl="/connect/authorize?client_id=web&response_type=code" />);
     const link = await screen.findByRole("link", { name: "Ingresar con Google" });
     expect(link).toHaveAttribute("href", "/api/auth/external/google?returnUrl=%2Fconnect%2Fauthorize%3Fclient_id%3Dweb%26response_type%3Dcode&access=business");
+    expect(screen.getByText("o")).toBeVisible();
     expect(link).toHaveClass("bg-[var(--superficie)]");
     expect(link).not.toHaveClass("bg-background");
   });
@@ -39,6 +40,7 @@ describe("GoogleButton", () => {
     show(<GoogleButton mode="login" access="consumer" returnUrl="/connect/authorize?client_id=web" />);
     await waitFor(() => expect(requested).toHaveBeenCalledOnce());
     expect(screen.queryByRole("link", { name: /Google/ })).not.toBeInTheDocument();
+    expect(screen.queryByText("o")).not.toBeInTheDocument();
   });
 
   it("en Registro sin aceptar queda habilitado y al tocarlo pide la aceptación sin salir", async () => {

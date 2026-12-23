@@ -1,5 +1,5 @@
 import { initials } from "@/shared/lib/initials";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Check } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
@@ -10,6 +10,7 @@ import { invitationAntiforgeryQueryKey, invitationPaths, invitationPreviewQueryK
   getInvitationAntiforgery, previewInvitation, acceptInvitation } from "@/shared/api/invitationContract";
 import type { AcceptInvitationRequest, AcceptInvitationResponse } from "@/shared/api/types";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
+import { AuthEyebrow } from "@/layouts/components/AuthEyebrow";
 import { AuthLayout } from "@/layouts/AuthLayout";
 import { AuthStatus } from "../components/AuthStatus";
 import { Avatar } from "@/shared/ui/Avatar";
@@ -18,7 +19,7 @@ import { Button } from "@/shared/ui/button";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { DateText } from "@/shared/ui/format/DateText";
 import { FormError } from "@/shared/ui/FormError";
-import { ClockIcon } from "@/shared/ui/icons";
+import { CalendarIcon, ClockIcon } from "@/shared/ui/icons";
 import { useSignOut } from "@/auth/useSignOut";
 import { accountPagePaths } from "@/shared/api/accountContract";
 import { homeOf, loginPathOf, parseAccess } from "@/tenancy/access";
@@ -147,7 +148,9 @@ function InvitationFlow() {
     void antiforgery.refetch();
     if (antiforgery.data) void preview.refetch();
   };
-  const note = "text-center text-xs leading-normal text-[var(--t3)]";
+  const noteId = useId();
+  const note = "border-t border-[var(--borde)] pt-4 text-sm leading-normal text-[var(--t2)]";
+  const calendar = <CalendarIcon aria-hidden="true" className="mr-2 inline size-4 text-[var(--marca-tx)]" />;
 
   return <AuthLayout access="consumer">
     {loading ? <StatusText>{t("loading")}</StatusText>
@@ -171,30 +174,30 @@ function InvitationFlow() {
               detail={t(`states.${invitation.state}.description`, { organization: organizationName, inviter })}
               actions={<Button asChild variant="outline" size="lg"><Link to="/login">{t("backToSignIn")}</Link></Button>} />
             : <div className="flex flex-col gap-5">
-          <span aria-hidden="true" className="flex size-14 items-center justify-center rounded-[0.75rem] bg-[var(--marca)] text-xl font-bold text-[var(--superficie)]">{initials(organizationName, "O")}</span>
           <div>
-            <h1 className="text-[1.5rem] leading-[1.2] font-bold tracking-[-0.02em]">{t("join.title", { organization: organizationName })}</h1>
-            <p className="mt-1.5 break-all text-sm text-[var(--t2)]"><Trans ns="invitations" i18nKey="join.forEmail" values={{ email }} components={{ strong: <strong className="font-semibold text-[var(--t1)]" /> }} /></p>
+            <AuthEyebrow>{t("join.eyebrow")}</AuthEyebrow>
+            <h1 className="wrap-anywhere text-[1.5rem] leading-[1.2] font-bold tracking-[-0.02em]">{t("join.title", { organization: organizationName })}</h1>
+            <p className="mt-1.5 wrap-anywhere text-sm text-[var(--t2)]"><Trans ns="invitations" i18nKey="join.forEmail" values={{ email }} components={{ strong: <strong className="font-semibold text-[var(--t1)]" /> }} /></p>
           </div>
-          <div className="flex items-center gap-3.5 rounded-[0.625rem] border border-[var(--borde)] bg-[var(--s2)] px-3 py-2.5">
-            <Avatar size="large" initials={initials(inviter, "O").charAt(0)} />
+          <div className="flex items-center gap-3 border-t border-[var(--borde)] pt-4 wrap-anywhere">
+            <Avatar size="large" initials={initials(inviter, "O")} />
             <span className="flex min-w-0 flex-col leading-[1.3]">
               <span className="wrap-break-word text-[0.9375rem] font-semibold text-[var(--t1)]">{t("join.invitedBy", { inviter })}</span>
               {inviterRoles.length > 0 ? <span className="text-[0.8125rem] text-[var(--t3)]">{inviterRoles.join(", ")}</span> : null}
             </span>
           </div>
-          <DetailGrid items={[
+          <DetailGrid layout="summary" className="divide-none border-t-0 [&>div]:justify-start [&>div]:py-1 [&_dt]:min-w-23 [&_dd]:text-left [&>div:has(time)]:bg-[var(--s2)] [&>div:has(time)]:px-3 [&>div:has(time)]:rounded-xl" items={[
             ...(companies.length > 0 ? [{ key: "company", label: t("join.company"), value: companies.join(", "), valueClassName: "font-medium" }] : []),
             ...(roles.length > 0 ? [{ key: "roles", label: t("join.roles"), value: roles.join(", "), valueClassName: "font-medium" }] : []),
-            ...(invitation.issuedAtUtc ? [{ key: "sent", label: t("join.sent"), value: <DateText value={invitation.issuedAtUtc} kind="dateTime" />, valueClassName: "font-medium" }] : []),
-            { key: "expires", label: t("join.expires"), value: <DateText value={invitation.expiresAtUtc} kind="dateTime" />, valueClassName: "font-medium" },
+            ...(invitation.issuedAtUtc ? [{ key: "sent", label: <>{calendar}{t("join.sent")}</>, value: <DateText value={invitation.issuedAtUtc} kind="dateTime" />, valueClassName: "font-medium" }] : []),
+            { key: "expires", label: <>{calendar}{t("join.expires")}</>, value: <DateText value={invitation.expiresAtUtc} kind="dateTime" />, valueClassName: "font-semibold" },
           ]} />
           {invitation.state === "WrongSession" ? <>
             <FormError tone="warning" message={t("wrongSession", { currentEmail: invitation.currentAccountEmail ?? t("accountFallback"), email })} />
             <div className="flex flex-col gap-2.5">
-              <Button type="button" size="lg" onClick={() => void signOutAndContinue()}>{t("join.signOutAndContinue", { email })}</Button>
+              <Button type="button" size="lg" className="h-auto min-h-11 py-2.5 whitespace-normal wrap-anywhere" onClick={() => void signOutAndContinue()}>{t("join.signOutAndContinue", { email })}</Button>
               {/* Tablero Invitacion (sesión ajena): «Seguir como Lucía», con el nombre de pila de la cuenta abierta. */}
-              <Button type="button" size="lg" variant="outline" onClick={returnToOwnAccess}>{t("join.continueAs", { name: invitation.currentAccountName?.trim().split(/\s+/)[0]
+              <Button type="button" size="lg" variant="outline" className="h-auto min-h-11 py-2.5 whitespace-normal wrap-anywhere" onClick={returnToOwnAccess}>{t("join.continueAs", { name: invitation.currentAccountName?.trim().split(/\s+/)[0]
                 || (typeof auth.user?.profile.name === "string" ? auth.user.profile.name : invitation.currentAccountEmail ?? t("accountFallback")) })}</Button>
             </div>
           </> : invitedPhone && (invitation.state === "NoAccount" || invitation.state === "SignInRequired") ? <>
@@ -207,18 +210,18 @@ function InvitationFlow() {
               }}>{t("join.phoneCode")}</Button>
               : <FormError tone="warning" message={t("join.phoneCodeUnavailable")} />}
           </> : invitation.state === "SignInRequired" ? <>
-            <Button type="button" size="lg" onClick={() => {
+            <p id={noteId} className={note}>{t("join.signInDescription", { email })}</p>
+            <Button aria-describedby={noteId} type="button" size="lg" onClick={() => {
               setActionError(null);
               void navigate(`/login?${new URLSearchParams({ returnUrl: invitationPaths.page })}`);
             }}>{t("join.signIn")}</Button>
-            <p className={note}>{t("join.signInDescription", { email })}</p>
           </> : <>
+            <p id={noteId} className={note}>{invitation.state === "NoAccount" ? t("join.termsNotice")
+              : t("join.joinsProfiles", { organization: organizationName })}</p>
             {/* «Criterio · Botones», Guardando (tablero Invitacion, «Sin cuenta: aceptando»): «Aceptando…» con el aro del botón. */}
-            <Button type="button" size="lg" pending={accept.isPending} pendingLabel={t("join.accepting")} onClick={() => void acceptInvitationNow()}>
+            <Button aria-describedby={noteId} type="button" size="lg" pending={accept.isPending} pendingLabel={t("join.accepting")} onClick={() => void acceptInvitationNow()}>
               {t("join.accept")}
             </Button>
-            <p className={note}>{invitation.state === "NoAccount" ? t("join.termsNotice")
-              : t("join.joinsProfiles", { organization: organizationName })}</p>
           </>}
           <FormError message={actionError} />
         </div> : null}

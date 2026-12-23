@@ -1,9 +1,12 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { mainSiteUrl, publicSiteUrl } from "@/tenancy/publicSite";
+import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
 import { HttpResponse, http } from "msw";
 import type { ReactNode } from "react";
 import { MemoryRouter } from "react-router";
-import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { SiteLayout } from "@/layouts/SiteLayout";
 import { FormatProvider } from "@/shared/format/useFormat";
@@ -28,7 +31,7 @@ beforeAll(async () => {
     { code: "en-US", languageCode: "en", fallbackCulture: "es-AR", isEnabled: true, isDefault: false },
   ]);
 });
-afterEach(async () => { await changeCulture("es-AR"); });
+afterEach(async () => { vi.restoreAllMocks(); await changeCulture("es-AR"); });
 
 function show(kind: "terms" | "privacy") {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -37,6 +40,36 @@ function show(kind: "terms" | "privacy") {
 }
 
 describe("LegalDocumentPage", () => {
+  it("al alternar documentos conserva búsqueda y página pero descarta parámetros ajenos", async () => {
+    const user = userEvent.setup();
+    for (const kind of ["terms", "privacy"] as const) {
+      server.use(http.get(`/api/legal/${kind}`, () => HttpResponse.json({ id: kind, version: 1, effectiveAtUtc: "2026-09-01T15:00:00Z", text: demonstration["es-AR"][kind] })));
+    }
+    const { router } = renderRouteWithProviders("/empresas?search=a&page=2&next=otro");
+    await user.click(await screen.findByRole("link", { name: "Privacidad" }));
+    const main = within(screen.getByRole("main"));
+    expect(await main.findByRole("link", { name: "Política de privacidad" })).toHaveAttribute("aria-current", "page");
+    await user.click(main.getByRole("link", { name: "Términos y condiciones" }));
+    await screen.findByRole("article", { name: "Términos y condiciones" });
+    await user.click(screen.getByRole("link", { name: "Volver al directorio" }));
+    expect(router.state.location.pathname).toBe("/empresas");
+    expect(router.state.location.search).toBe("?search=a&page=2");
+  });
+
+  it.each([
+    [publicSiteUrl("albor"), "Volver al sitio", publicSiteUrl("albor")],
+    [publicSiteUrl("jacaranda"), "Volver al sitio", publicSiteUrl("jacaranda")],
+    [mainSiteUrl("/aceptar-terminos?next=otra"), "Volver a la aceptación", "/aceptar-terminos"],
+    ["https://otro.example/registro", "Volver al inicio", "/"],
+    ["https://localtest.me:5174@otro.example/privacidad", "Volver al inicio", "/"],
+  ])("solo vuelve al destino conocido desde %s", async (referrer, label, href) => {
+    vi.spyOn(document, "referrer", "get").mockReturnValue(referrer);
+    server.use(http.get("/api/legal/privacy", () => HttpResponse.json({ id: "privacy", version: 1, effectiveAtUtc: "2026-09-01T15:00:00Z", text: demonstration["es-AR"].privacy })));
+    show("privacy");
+    expect(await screen.findByRole("link", { name: label })).toHaveAttribute("href", href);
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+  });
+
   it("lee Términos vigentes y muestra la versión real, fecha y cuerpo a 1440", async () => {
     server.use(http.get("/api/legal/terms", () => HttpResponse.json({ id: "terms-id", kind: "Terms", version: 1, effectiveAtUtc: "2026-09-01T15:00:00Z", culture: "es-AR", text: demonstration["es-AR"].terms })));
     const { container } = show("terms");

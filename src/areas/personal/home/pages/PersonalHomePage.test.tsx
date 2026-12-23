@@ -7,10 +7,10 @@ import { asPhone } from "@/test/utils/phone";
 it("mantiene el inicio personal con su banda «Inicio», navegación propia y accesibilidad sin contenido de negocio", async () => {
   const { container } = renderRouteWithProviders("/", { as: "consumer-empty" });
   expect(await screen.findByRole("link", { name: "Inicio" })).toHaveAttribute("aria-current", "page");
-  // Tablero Inicio-Personal: la banda «Inicio» y nada más.
   const main = screen.getByRole("main");
   expect(within(main).getByRole("heading", { level: 1, name: "Inicio" })).toBeVisible();
-  expect(main).toHaveTextContent(/^Inicio$/);
+  expect(within(main).getByRole("link", { name: /Mi cuenta/ })).toHaveAttribute("href", "/cuenta");
+  expect(within(main).queryByRole("link", { name: /Avisos|Mensajes|Asistente/ })).not.toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Administración" })).not.toBeInTheDocument();
   expect(await axe(container)).toHaveNoViolations();
 });
@@ -26,6 +26,11 @@ it.each([["la compu", false], ["el teléfono", true]] as const)("en %s, sin mét
     expect(within(main).queryByText(/Agregá un correo personal o tu WhatsApp/)).not.toBeInTheDocument();
     expect(within(main).queryByRole("button", { name: "Agregar" })).not.toBeInTheDocument();
     expect(within(main).queryByRole("status")).not.toBeInTheDocument();
+    if (phone) {
+      const shortcuts = within(main).getByRole("list", { name: "Secciones" });
+      expect(within(shortcuts).getByRole("link", { name: /Avisos/ })).toHaveAttribute("href", "/avisos");
+      expect(within(main).getByRole("link", { name: /Más accesos/ })).toHaveAttribute("href", "/mas");
+    }
   } finally {
     restore();
   }

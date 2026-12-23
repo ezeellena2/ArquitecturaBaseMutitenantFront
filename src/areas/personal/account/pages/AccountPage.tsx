@@ -11,7 +11,7 @@ import { accountMethodsQueryKey, fetchLoginMethods } from "@/shared/account/api/
 import { LoginMethodsTable } from "../components/LoginMethodsTable";
 import { useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Trash2 } from "lucide-react";
+import { LockKeyhole, ShieldCheck, Trash2 } from "lucide-react";
 import { Section } from "@/shared/ui/Section";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { invalidateNotifications } from "@/layouts/notifications/api";
@@ -73,13 +73,13 @@ export function AccountPage() {
   return <><AccountProfileForm key={data.id} account={data}>
     {/* Tablero M-Cuenta: en el teléfono, «Agregar correo o teléfono» en texto a la derecha del título. Sin el módulo de
         WhatsApp (tablero Cuenta, «Sin el módulo de WhatsApp»), «Agregar correo». */}
-    <Section title={t("account:methods")} action={{ label: t(whatsApp ? "account:add" : "account:addEmail"), onClick: () => setAddOpen(true) }}>
+    <Section title={t("account:methods")} headingIcon={<ShieldCheck className="size-4" />} action={{ label: t(whatsApp ? "account:add" : "account:addEmail"), onClick: () => setAddOpen(true) }}>
       {methods.isPending ? <p className="p-4 text-[0.8125rem] text-[var(--t2)]" role="status">{t("states.loading")}</p> : null}
       {methods.error ? <div className="p-4"><FormError message={apiErrorMessage(methods.error, t)} /><Button type="button" onClick={() => { void methods.refetch(); }}>{t("actions.retry")}</Button></div> : null}
-      {methods.data ? <LoginMethodsTable methods={methods.data.methods.filter((method) => method.type !== "Phone" || whatsApp)} canLinkGoogle={methods.data.canLinkGoogle} onAction={(action, method, returnFocus) => { if (action === "verify") setVerifyMethod(method); else setChange({ action, method, returnFocus }); }} /> : null}
+      {methods.data ? <LoginMethodsTable refreshing={methods.isFetching} methods={methods.data.methods.filter((method) => method.type !== "Phone" || whatsApp)} canLinkGoogle={methods.data.canLinkGoogle} onAction={(action, method, returnFocus) => { if (action === "verify") setVerifyMethod(method); else setChange({ action, method, returnFocus }); }} /> : null}
     </Section>
     <ModuleAccount />
-    <Section title={t("account:privacy")}>
+    <Section title={t("account:privacy")} headingIcon={<LockKeyhole className="size-4" />}>
       <List label={t("account:privacy")}>
         <ListItem icon={<Trash2 aria-hidden="true" />} title={<span className="inline-flex items-center gap-1.5">{t("account:deletion")}
           {deletionBlocked ? <InfoButton label={t("account:deletionBlockedInfo")} onClick={() => setDeletionBlockedOpen(true)} /> : null}

@@ -6,6 +6,7 @@
   "organizationFallback": "the organization",
   "accountFallback": "your account",
   "join": {
+    "eyebrow": "Organization invitation",
     "title": "Join {{organization}}",
     "forEmail": "This invitation is for <strong>{{email}}</strong>.",
     "invitedBy": "{{inviter}} invited you",
