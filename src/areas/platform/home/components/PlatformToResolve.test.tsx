@@ -169,9 +169,18 @@ it.each([true, false])("D49 un 403 al abrir el detalle retira solo la fuente rev
     expect(screen.getByRole("button", { name: allowed })).toBeVisible();
     expect(screen.getByRole("link", { name: "Revisar" })).toHaveAttribute("href", recovery
       ? "/plataforma/organizaciones/" + tenant.id : "/plataforma/recuperaciones?status=Pending");
+    // La otra lista sigue siendo operable aunque la sesión aún no haya recibido los permisos.
+    await user.click(screen.getByRole("button", { name: allowed }));
+    expect(await within(await screen.findByRole("dialog")).findByRole("link", { name: "Revisar" })).toBeVisible();
   } finally { release(); }
   await waitFor(() => expect(client.getQueryData<MeResponse>(currentUserQueryKey)?.effectivePermissions.platform).toEqual(permissions));
   expect(screen.queryByRole("button", { name: denied })).not.toBeInTheDocument();
+  expect(trigger).not.toBeInTheDocument();
+  expect(within(screen.getByRole("dialog")).getByRole("link", { name: "Revisar" })).toHaveAttribute("href", recovery
+    ? "/plataforma/organizaciones/" + tenant.id : "/plataforma/recuperaciones?status=Pending");
+  act(() => { client.setQueryData(currentUserQueryKey, { ...platformOperator, effectivePermissions: { organization: [], companies: {}, platform: [] } }); });
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  expect(screen.queryByRole("link", { name: "Revisar" })).not.toBeInTheDocument();
 });
 
 it("D49 vuelve a leer el alta antes de ofrecer revisión y cierra al perder permiso", async () => {
