@@ -1,8 +1,8 @@
 # JP1 · Tareas automáticas de Plataforma
 
-**Aprobación visual del 23/12/2026.** Ezequiel aprobó el diseño de las 13 parejas del comparador de JP1 en Genérico, en escritorio y teléfono. La decisión abarca D57–D64 y las cinco variantes de D21, D23, G088 y F061. Las demás marcas, la implementación y la verificación de la etapa quedan fuera de esta aprobación. Se mantiene el alcance de la decisión 319.
+**Aprobación del 23/12/2026.** Ezequiel aprobó el diseño y la integración de la versión interactiva de las 13 parejas de JP1 solo en Genérico, en escritorio y teléfono. La decisión abarca D57–D64 y las cinco variantes de D21, D23, G088 y F061. Las demás marcas, la implementación y la verificación de la etapa quedan fuera de esta aprobación. Se mantiene el alcance de la decisión 319.
 
-El manifiesto identifica las dos revisiones de cada pareja. El seguimiento del navegador conserva sus propias decisiones. Abrí en el Estudio [escritorio](http://127.0.0.1:4179/?tablero=JP1-Tareas&marca=generico) o [teléfono](http://127.0.0.1:4179/?tablero=M-JP1-Tareas&marca=generico). Elegí Estados para cambiar el ejemplo y Probar para interactuar. Los recorridos [de escritorio](../../recorridos/jp1-escritorio.json) y [teléfono](../../recorridos/jp1-telefono.json) presentan casos independientes.
+El [manifiesto](canvas.json) identifica las dos revisiones aprobadas de cada pareja. El seguimiento del navegador conserva sus propias decisiones. Abrí en el Estudio [escritorio](http://127.0.0.1:4179/?tablero=JP1-Tareas&marca=generico) o [teléfono](http://127.0.0.1:4179/?tablero=M-JP1-Tareas&marca=generico). Elegí Estados para cambiar el ejemplo y Probar para interactuar. Los recorridos [de escritorio](../../recorridos/jp1-escritorio.json) y [teléfono](../../recorridos/jp1-telefono.json) presentan casos independientes.
 
 El [cotejo por tarea](../../../../../ArquitecturaBaseMutitenant/docs/plans/trabajos-de-fondo/10-tareas-de-plataforma/jp1-cotejo-de-tableros.md) y la [matriz K1](../../../../../ArquitecturaBaseMutitenant/docs/plans/despliegue/10-contrato/plan.md#matriz-por-tarea) fijan el alcance. Las 13 parejas son variantes separadas. Se mantienen los originales, sus decisiones y la navegación de la aplicación. Las referencias LC2 y V2E cubren la presentación de la lista y los estados de la programación respectivamente.
 
@@ -21,6 +21,10 @@ El [cotejo por tarea](../../../../../ArquitecturaBaseMutitenant/docs/plans/traba
 | D23 · [Retención de WhatsApp](JP1-Mensajes.dc.html) · [Móvil](M-JP1-Mensajes.dc.html) · `V2D-WhatsApp` | Separá los mensajes técnicos del chat y del máximo por organización. |
 | G088 · [Documentos de Formularios](JP1-Documentos.dc.html) · [Móvil](M-JP1-Documentos.dc.html) · `V4E-Maximos` | Elegí el corte y distinguí propuestas descartadas y documentos eliminables. |
 | F061 · [Conversaciones del Asistente](JP1-Conversaciones.dc.html) · [Móvil](M-JP1-Conversaciones.dc.html) · `V2G-Retencion` | Separá conversaciones guardadas, archivos y copias temporales. |
+
+## Recorrido interactivo aprobado
+
+Desde D57, elegí «Solo administrar» y guardá una programación semanal o un intervalo. Volvé a editar la tarea para comprobar los valores. En «Solo ejecutar», buscá «Conversaciones», confirmá un pedido con un motivo ficticio y consultá su estado. Abrí el mismo número en el historial para revisar origen, resultado y motivo. El historial y los cambios se conservan por tarea mientras dure el ejemplo.
 
 ## Alcance de la prueba
 

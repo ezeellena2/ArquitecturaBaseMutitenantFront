@@ -242,8 +242,11 @@ function abrirTareas() {
     let until = "2026-12-24T18:00",
         revision = state === "Revisión vencida",
         busy = state === "Guardando";
-    let weekly = state === "Semanal",
-        draft,
+    const schedules = new Map();
+    const requests = new Map();
+    const exampleJob = ["Historial", "Aceptada", "Incierta"].includes(view) ? job : null;
+    let nextRequest = exampleJob ? 482 : 481;
+    let draft,
         simulation = false,
         page = state === "Página anterior" ? 2 : 1;
     const two = (n) => String(n).padStart(2, "0");
@@ -254,7 +257,7 @@ function abrirTareas() {
         return local(date.toISOString());
     };
     const scheduleOf = (n) =>
-        calendar[n]?.[1] ?? (repo[n][1].includes("Cada") ? repo[n][1] : "Diaria · " + repo[n][1]);
+        schedules.get(n)?.description ?? (repo[n][1].includes("Cada") ? repo[n][1] : "Diaria · " + repo[n][1]);
     const times = [
         "",
         "00:30",
@@ -278,14 +281,14 @@ function abrirTareas() {
         "05:00",
         "11:07",
     ];
-    const next = (n) =>
-        calendar[n]?.[0] ??
-        (paused(n)
-            ? firstTurn(until, times[n])
-            : ["Desactivada", "Manual"].includes(mode(n))
-              ? "Sin turno"
-              : (times[n] > "10:30" ? "22/12" : "23/12") + " · " + times[n]);
-    const last = (n) =>
+    const next = (n) => {
+        if (["Desactivada", "Manual"].includes(mode(n))) return "Sin turno";
+        if (schedules.has(n)) return schedules.get(n).next;
+        if (paused(n)) return firstTurn(until, times[n]);
+        return (times[n] > "10:30" ? "22/12" : "23/12") + " · " + times[n];
+    };
+    const last = (n) => requests.get(n)?.[0]?.date ?? previous(n);
+    const previous = (n) =>
         n === 16
             ? "22/12 · 00:45"
             : n === 20
@@ -362,7 +365,10 @@ function abrirTareas() {
     }
     const empty = (title, desc, action = "") =>
         '<section class="empty"><h3>' + title + "</h3><p>" + desc + "</p>" + action + "</section>";
-    const result = (n) => (n === 16 ? status("Parcial", "warn") : status("Completada", "ok"));
+    const result = (n) => {
+        const label = requests.get(n)?.[0]?.result ?? (n === 16 ? "Parcial" : "Completada");
+        return status(label, label === "Completada" ? "ok" : "warn");
+    };
     const runButton = (n) => (canRun(n) ? btn("run", icon("play") + "Ejecutar ahora") : "");
     const infoRows = (n) => [
         ["Estado", mode(n)],
@@ -466,7 +472,7 @@ function abrirTareas() {
             ["schedule", "Programación", active],
             ["history", "Historial", !active],
         ]);
-    const calendar = {};
+    const fields = ["hour", "zone", "frequency", "interval", "minute"];
     const setting = ["Envios", "Bajas", "Mensajes", "Documentos", "Conversaciones"].includes(view);
     const scenarios = {
         Envios: [
@@ -575,6 +581,8 @@ function abrirTareas() {
         "</div></fieldset>";
     function schedule() {
         const n = job;
+        const saved = schedules.get(n);
+        const weekly = state === "Semanal" && n === 7;
         draft = mode(n);
         simulation = false;
         const data = infoRows(n);
@@ -677,6 +685,13 @@ function abrirTareas() {
             );
         screen(repo[n][0], body);
         if (q("#agree")) q("#agree").checked = paused(n);
+        if (saved) {
+            for (const id of fields) {
+                if (q("#" + id)) q("#" + id).value = saved.values[id];
+            }
+            for (const day of root.querySelectorAll("#days input"))
+                day.checked = saved.days.includes(day.value);
+        }
 
         if (busy)
             q("section")
@@ -1040,6 +1055,21 @@ function abrirTareas() {
             ),
         );
     }
+    function rememberSchedule() {
+        const days = Array.from(root.querySelectorAll("#days input:checked"), (d) => d.value);
+        const frequency =
+            val("frequency") === "Semanal" ? "Semanal · " + days.map((i) => week[i]).join(", ") : "Diaria";
+        const description =
+            job === 20
+                ? "Cada " + val("interval") + " h · minuto " + val("minute")
+                : frequency + " · " + val("hour");
+        schedules.set(job, {
+            next: nextTime(),
+            description: description + " · " + val("zone"),
+            values: Object.fromEntries(fields.map((id) => [id, val(id)])),
+            days,
+        });
+    }
     function commit() {
         if (setting) {
             dialog.close();
@@ -1055,19 +1085,7 @@ function abrirTareas() {
             draft = q("#agree")?.checked ? "En pausa" : "Automática";
         }
         modes[job] = draft;
-        if (val("hour")) {
-            repo[job][1] = val("hour") + (val("zone") === "UTC" ? " UTC" : "");
-            times[job] = nextTime().slice(8, 13);
-        }
-        const automatic = !["Manual", "Desactivada"].includes(draft);
-        calendar[job] = [
-            automatic ? nextTime() : "Sin turno",
-            job === 20
-                ? "Cada " + val("interval") + " h · minuto " + val("minute")
-                : val("frequency") === "Semanal"
-                  ? "Semanal · " + repo[job][1]
-                  : "Diaria · " + repo[job][1],
-        ];
+        if (draft === "Automática" || draft === "En pausa") rememberSchedule();
         screen(
             repo[job][0],
             tabBar(true) +
@@ -1094,7 +1112,7 @@ function abrirTareas() {
             repo[job][0],
             grid(
                 card(
-                    "Ejecución 481",
+                    "Ejecución " + (requests.get(job)?.[0]?.id ?? 481),
                     pad(
                         "<h3>" +
                             statusText +
@@ -1132,9 +1150,30 @@ function abrirTareas() {
         [478, "19/12 · 00:45", "Fallida", "El destino no estaba disponible."],
         [477, "18/12 · 00:45", "Completada", "Se completó el turno."],
     ];
+    function executions() {
+        const manual = (requests.get(job) ?? []).map(({ id, date, result, reason }) => [
+            id, date, result, reason, true,
+        ]);
+        // La escena del historial conserva sus ejemplos. En la lista cada tarea tiene su actividad.
+        if (job === exampleJob)
+            return manual.concat(historyRows);
+        const stamp = previous(job);
+        const id = 400 + job * 4;
+        const recent = job === 16 ? historyRows[0].slice(2) : ["Completada", "Se completó el turno."];
+        return manual.concat([
+            [id, stamp, ...recent],
+            ...[1, 2, 3].map((offset) => [
+                id - offset,
+                String(Number(stamp.slice(0, 2)) - offset) + stamp.slice(2),
+                "Completada",
+                "Se completó el turno.",
+            ]),
+        ]);
+    }
     function history() {
-        const rows = historyRows
-            .slice(page === 1 ? 0 : 3, page === 1 ? 3 : 5)
+        const records = executions();
+        const rows = records
+            .slice((page - 1) * 3, page * 3)
             .map(([id, date, r]) => {
                 const option = state === "Sin confirmar" && id === 481;
                 const label = option ? "Sin confirmar" : r;
@@ -1158,7 +1197,10 @@ function abrirTareas() {
                     ? empty("Sin ejecuciones", "Todavía no se registraron turnos.")
                     : card(
                           "Historial de ejecuciones",
-                          rows + pad(actions(btn("page", page === 1 ? "Más antiguas" : "Más recientes"))),
+                          rows + pad(actions(
+                              (page > 1 ? btn("newer", "Más recientes") : "") +
+                              (page * 3 < records.length ? btn("page", "Más antiguas") : ""),
+                          )),
                           "list",
                       )) +
                 (state === "Atraso por organización"
@@ -1167,25 +1209,28 @@ function abrirTareas() {
         );
     }
     function log(id) {
-        const [, date, r, note] = historyRows.find((row) => row[0] === id);
+        const [, date, r, note, manual] = executions().find((row) => row[0] === id);
         const uncertain = id === 481 && state === "Sin confirmar";
         modal(
             "Ejecución " + id,
             facts([
                 ["Turno", date],
-                ["Origen", uncertain ? "Martín Sosa" : "Automático"],
+                ["Origen", manual || uncertain ? "Martín Sosa" : "Automático"],
                 ["Resultado", uncertain ? "Sin confirmar" : r],
-                ["Atraso", id === 481 ? "15 minutos" : "Sin atraso"],
+                ["Atraso", !manual && id === 481 ? "15 minutos" : "Sin atraso"],
             ]) +
                 pad(
-                    uncertain
-                        ? btn("status", "Consultar estado", "primary")
-                        : hint(
-                              id === 481 && job !== 16 ? "Un destino quedó pendiente." : note,
-                              r !== "Completada",
-                          ),
+                    manual
+                        ? facts([["Motivo", '<span id="manual-reason"></span>']])
+                        : uncertain
+                          ? btn("status", "Consultar estado", "primary")
+                          : hint(
+                                id === 481 && job !== 16 ? "Un destino quedó pendiente." : note,
+                                r !== "Completada",
+                            ),
                 ),
         );
+        if (manual) q("#manual-reason").textContent = note;
     }
     function unavailable() {
         const messages = {
@@ -1237,6 +1282,7 @@ function abrirTareas() {
         const row = b.closest("[data-job]");
         if (row) {
             job = Number(row.dataset.job);
+            page = 1;
             selected = job;
             scroll = main.scrollTop;
         }
@@ -1289,7 +1335,17 @@ function abrirTareas() {
                 confirmRun();
                 break;
             case "accept":
-                if (canRun(job)) outcome("Aceptada");
+                if (canRun(job)) {
+                    const request = {
+                        id: nextRequest++,
+                        date: "22/12 · 10:30",
+                        result: "Aceptada",
+                        reason: val("why").trim(),
+                    };
+                    requests.set(job, [request, ...(requests.get(job) ?? [])]);
+                    page = 1;
+                    outcome("Aceptada");
+                }
                 break;
             case "save":
                 confirmPolicy();
@@ -1301,10 +1357,13 @@ function abrirTareas() {
                 modal("Ejecución 481", pad(btn("status", "Consultar estado")));
                 break;
             case "status":
+                if (requests.get(job)?.[0]?.result === "Aceptada")
+                    requests.get(job)[0].result = "Completada";
                 outcome("Resultado recuperado");
                 break;
             case "page":
-                page = 3 - page;
+            case "newer":
+                page += act === "page" ? 1 : -1;
                 history();
                 break;
         }
