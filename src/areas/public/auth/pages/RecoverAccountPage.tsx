@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, MailCheck } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
@@ -19,7 +19,7 @@ import { useCountdown } from "@/shared/hooks/useCountdown";
 import { phoneE164FromDraft } from "@/shared/phone/phoneInput";
 import { Button } from "@/shared/ui/button";
 import { PhoneText } from "@/shared/ui/format/PhoneText";
-import { CheckIcon } from "@/shared/ui/icons";
+import { AuthEyebrow } from "@/layouts/components/AuthEyebrow";
 import { previewAccountRecovery, requestRecoveryCode, submitAccountRecovery, verifyRecoveryCode } from "../api/recovery";
 import { AuthCodeStep } from "../components/AuthCodeStep";
 import { AuthDestinationField } from "../components/AuthDestinationField";
@@ -141,16 +141,17 @@ export function RecoverAccountPage() {
   const nextFields = useWatch({ control: form.control, name: "next" });
   const currentFields = step === "previous" ? previousFields : nextFields;
   return <AuthLayout access="consumer">
-    {step === "received" ? <AuthStatus icon={CheckIcon} tone="ok" largeIcon title={t("recovery.receivedTitle")}
+    {step === "received" ? <AuthStatus icon={MailCheck} tone="ok" largeIcon title={t("recovery.receivedTitle")}
       detail={<Trans i18nKey={destination.type === "phone" ? "auth:recovery.receivedPhoneDetail" : "auth:recovery.receivedDetail"} values={{ email: destination.type === "email" ? destination.email : "" }} components={{ strong: <strong className="font-semibold text-[var(--t1)]" />, phone: <PhoneText value={destination.type === "phone" ? phoneE164FromDraft(destination.phone) : null} className="font-semibold text-[var(--t1)]" /> }} />}
-      actions={<Button asChild size="lg" variant="outline"><Link to="/login">{t("recovery.backToLogin")}</Link></Button>} />
-      : step === "code" ? <AuthCodeStep destination={destination.type === "email" ? destination.email : ""} phone={destination.type === "phone" ? destination.phone : undefined} code={code} onBack={() => backTo("new")}
+      actions={<Button asChild size="lg"><Link to="/login">{t("recovery.backToLogin")}</Link></Button>} />
+      : step === "code" ? <AuthCodeStep eyebrow={t("recovery.progress", { step: 3 })} destination={destination.type === "email" ? destination.email : ""} phone={destination.type === "phone" ? destination.phone : undefined} code={code} onBack={() => backTo("new")}
         onCodeChange={(next) => { setCode(next); setError(null); }} onVerify={() => { void verifyAndSubmit(); }} onResend={() => { void sendCode(destination, true); }}
         invalid={wrongCode} locked={busy || request.isPending || codeSpent} message={message} verifyLabel={verifyRetry.label ?? undefined} verifyDisabled={verifyRetry.isRunning || codeSpent || request.isPending} verifyPending={busy}
         resendSeconds={resendTimer.seconds} resendRetryLabel={sendRetry.label} resendDisabled={busy} resendPending={request.isPending} />
       : <form noValidate className="flex flex-col gap-5.5" onSubmit={(event) => { void form.handleSubmit((values) => step === "previous" ? nextStep(destinationFromFields(values.previous)) : sendCode(destinationFromFields(values.next)))(event); }}>
         {step === "new" ? <Button type="button" variant="link" onClick={() => backTo("previous")} className="gap-1 self-start leading-[normal]"><ChevronLeft className="size-4" aria-hidden="true" strokeWidth={2} />{t("recovery.back")}</Button> : null}
-        <div><h1 className="text-[1.5rem] leading-[1.2] font-bold tracking-[-0.02em]">{t(step === "previous" ? "recovery.title" : "recovery.newEmailTitle")}</h1>
+        <div><AuthEyebrow>{t("recovery.progress", { step: step === "previous" ? 1 : 2 })}</AuthEyebrow>
+          <h1 className="text-[1.5rem] leading-[1.2] font-bold tracking-[-0.02em]">{t(step === "previous" ? "recovery.title" : "recovery.newEmailTitle")}</h1>
           <p className="mt-1.5 text-sm leading-normal text-[var(--t2)]">{t(step === "previous" ? (hasWhatsApp ? "recovery.previousPhoneDetail" : "recovery.previousDetail") : (hasWhatsApp ? "recovery.newPhoneDetail" : "recovery.newEmailDetail"))}</p></div>
         <AuthDestinationField key={step} channel={currentFields.channel} email={currentFields.email} phone={currentFields.phone} phoneUsage={step === "previous" ? "mobile" : "whatsapp"}
           onChannelChange={(next) => { revision.current++; form.setValue(`${field}.channel`, next); form.clearErrors(); setError(null); }}

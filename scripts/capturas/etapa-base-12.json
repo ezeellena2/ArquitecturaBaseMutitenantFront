@@ -1622,7 +1622,13 @@
         "site": "main",
         "userFixture": "visual-personal",
         "now": "2026-10-13T14:00:00Z",
-        "actions": [],
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Organización"
+          }
+        ],
         "readySelector": "[aria-label=\"Avisos: 1\"]",
         "readyText": "Este link es de una empresa",
         "readyTexts": [
@@ -1720,7 +1726,13 @@
         "site": "main",
         "userFixture": "visual-personal",
         "now": "2026-10-13T14:00:00Z",
-        "actions": [],
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Organización"
+          }
+        ],
         "readySelector": "main",
         "readyText": "Este link es de una empresa",
         "readyTexts": [
@@ -1819,7 +1831,13 @@
         "site": "main",
         "userFixture": "visual-personal",
         "now": "2026-10-13T14:00:00Z",
-        "actions": [],
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Organización"
+          }
+        ],
         "readySelector": "main",
         "readyText": "Este link es de una empresa",
         "readyTexts": [
@@ -19238,8 +19256,8 @@
         "readySelector": "main",
         "readyTexts": [
           "Actualizamos los términos",
-          "(versión 3)",
-          "(versión 2)"
+          "Versión 3",
+          "Versión 2"
         ],
         "responses": [
           {
@@ -19328,8 +19346,8 @@
         "readySelector": "main",
         "readyTexts": [
           "Actualizamos los términos",
-          "(versión 3)",
-          "(versión 2)"
+          "Versión 3",
+          "Versión 2"
         ],
         "responses": [
           {
@@ -19418,8 +19436,8 @@
         "readySelector": "main",
         "readyTexts": [
           "Actualizamos los términos",
-          "(versión 3)",
-          "(versión 2)"
+          "Versión 3",
+          "Versión 2"
         ],
         "responses": [
           {

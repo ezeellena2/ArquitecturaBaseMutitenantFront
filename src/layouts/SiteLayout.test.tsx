@@ -217,6 +217,7 @@ describe("navegación del marco público E7", () => {
     expect(await screen.findByText("© 2026 Public organization · on ArquitecturaBase")).toBeVisible();
     expect(screen.getByRole("link", { name: "Terms" })).toHaveAttribute("href", "https://localtest.me:5174/terminos");
     expect(screen.getByRole("link", { name: "Privacy" })).toHaveAttribute("href", "https://localtest.me:5174/privacidad");
+    expect(screen.getByRole("link", { name: "Privacy" })).toHaveAttribute("referrerpolicy", "origin");
     expect(await axe(container)).toHaveNoViolations();
   });
 });

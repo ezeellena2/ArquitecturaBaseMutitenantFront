@@ -36,20 +36,22 @@ export function AuthLayout({ access, children, brandPanel = "content", brandPane
       <><path d="M9 3.5h6v3H9z" /><path d="M15 5h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3" /><path d="M9 12h6" /><path d="M9 16h4" /></>,
     ];
 
-  return <div className="auth-layout grid min-h-screen grid-cols-1 bg-[var(--superficie)] text-[var(--t1)] md:grid-cols-2">
-    <div className="auth-column flex min-h-screen flex-col px-4 pb-4 pt-4.5 md:px-10 md:pb-5.5 md:pt-6">
-      <BrandSelector />
-      <main className="flex min-h-0 flex-1 items-start justify-center pt-7 md:items-center md:pt-0">
-        <div className="auth-content flex w-full max-w-95 flex-col gap-4">
-          <Link to="/" className="inline-flex items-center gap-2.5 self-start text-[0.9375rem] font-bold tracking-[-0.01em] text-[var(--t1)] no-underline">
-            {brand ? <BrandLogo /> : t("brand")}
-          </Link>
+  return <div className="auth-layout grid min-h-dvh grid-cols-1 bg-[var(--superficie)] text-[var(--t1)] md:grid-cols-2">
+    <div className="auth-column flex min-h-dvh min-w-0 flex-col">
+      <header className="flex flex-wrap items-center justify-between gap-y-1.5">
+        <Link to="/" className="inline-flex min-h-11 items-center text-[0.9375rem] font-bold tracking-[-0.01em] text-[var(--t1)] no-underline">
+          {brand ? <BrandLogo /> : t("brand")}
+        </Link>
+        <BrandSelector compact />
+      </header>
+      <main className="flex flex-1 items-start justify-center md:items-center">
+        <div className="auth-content flex w-full flex-col gap-4">
           {children}
         </div>
       </main>
-      <footer className="flex flex-col items-start gap-1.5 text-[0.8125rem] text-[var(--t3)] md:flex-row md:items-center md:justify-between md:gap-4">
+      <footer className="flex flex-wrap items-center justify-between gap-x-3 text-[0.8125rem] text-[var(--t2)]">
         <span className="inline-flex flex-wrap items-center gap-1">
-          {t("footer.language")}{":"}
+          <span className="sr-only">{t("footer.language")}{":"}</span>
           {cultures.map((culture, index) => <span key={culture.code} className="inline-flex items-center gap-1">
             {index > 0 ? <span aria-hidden="true">{"·"}</span> : null}
             <button type="button" onClick={() => void changeCulture(culture.code)} aria-pressed={effective === culture.code} className={`text-[0.8125rem] ${effective === culture.code ? "font-semibold text-[var(--t1)]" : "text-[var(--t2)] hover:underline"}`}>
@@ -57,20 +59,19 @@ export function AuthLayout({ access, children, brandPanel = "content", brandPane
             </button>
           </span>)}
         </span>
-        <span className="inline-flex items-center gap-1">
+        <span className="inline-flex flex-wrap items-center gap-4">
           <Link to="/terminos" className="text-[var(--t2)] hover:underline">{t("footer.terms")}</Link>
-          <span aria-hidden="true">{"·"}</span>
           <Link to="/privacidad" className="text-[var(--t2)] hover:underline">{t("footer.privacy")}</Link>
         </span>
       </footer>
     </div>
     <aside data-testid="auth-brand-panel" aria-hidden="true" className="auth-brand-panel relative hidden flex-col justify-center gap-5 overflow-hidden px-14 text-[var(--superficie)] md:flex">
-      {brandPanelContent ?? (brand && brandPanel === "content" ? <div className="brand-cover">
+      {brandPanelContent ?? (brand ? <div className="brand-cover">
         <img alt="" loading="lazy" src={`/brands/${brand}-cover.${brand === "tower-travel" || brand === "generico" ? "svg" : "png"}`} />
-        <div>
+        {brandPanel === "content" && <div>
           <span>{t(`common:branding.${brand}.tag`)}</span>
           <h2>{t(`common:branding.${brand}.title`)}</h2>
-        </div>
+        </div>}
       </div> : brandPanel === "content" ? <>
       {/* Tablero Registro-Empresa: el rótulo de arriba es texto plano, sin pastilla. */}
       <span className="self-start text-[0.8125rem] font-semibold">{t(`panel.${panelKey}.kicker`)}</span>

@@ -140,6 +140,7 @@ describe("InvitationPage", () => {
       const { container, client } = show();
       const heading = await screen.findByRole("heading", { name: "Te sumás a Grupo Delta" });
       expect(heading.parentElement).toHaveTextContent("La invitación es para invitada@example.test.");
+      expect(screen.getByRole("button", { name: "Aceptar invitación" })).toHaveAccessibleDescription(/Al aceptar creamos tu cuenta/);
       expect(screen.getByText("Lucía Fernández te invitó").parentElement).toHaveTextContent("Lucía Fernández te invitóDueño");
       expect(screen.getByText("Empresa").closest("dl")).toHaveTextContent("EmpresaDelta Norte S.A.RolesSolo lecturaEnviada30/09/2026, 09:00Vence07/10/2026, 09:00");
       expect(screen.getByTestId("auth-brand-panel")).toHaveTextContent("Entrás con un código por correo o por WhatsApp.");

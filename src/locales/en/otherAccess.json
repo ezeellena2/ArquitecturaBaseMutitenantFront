@@ -1,4 +1,5 @@
 {
+  "profiles": "Profile switch",
   "business": "This link belongs to {{name}}",
   "someBusiness": "This link belongs to a company",
   "personal": "This link belongs to your personal profile",

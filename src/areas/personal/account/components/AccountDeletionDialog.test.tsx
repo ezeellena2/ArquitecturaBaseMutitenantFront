@@ -21,6 +21,8 @@ it("exige motivo, confirma sin código y devuelve fecha", async () => {
     }),
   );
   renderWithProviders(<AccountDeletionDialog graceDays={30} onClose={() => {}} onComplete={complete} />);
+  expect(screen.getByText(/Cerramos todas tus sesiones/)).toHaveTextContent(/30 días/);
+  expect(screen.getByText(/^Después del plazo/)).toHaveTextContent(/métodos de ingreso/);
   // Tablero Cuenta-Baja: el diálogo lleva su ✕. En el teléfono (M-Cuenta-Baja) es la hoja de una confirmación, sin ✕.
   expect(screen.getByRole("button", { name: "Cerrar" })).toHaveClass("max-md:hidden");
   // M-Cuenta-Baja: en el teléfono, el motivo arranca con el alto de un campo de una línea y crece con lo escrito.

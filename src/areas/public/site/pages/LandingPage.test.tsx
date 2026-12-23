@@ -53,19 +53,17 @@ describe("LandingPage", () => {
     const main = screen.getByRole("main");
     const headings = within(main).getAllByRole("heading").map((heading) => heading.textContent);
     expect(headings).toEqual([
-      "Para vos y para tu empresa.", "Dos lados separados", "Para personas", "Para empresas",
+      "Para vos y para tu empresa.", "Una cuenta, dos espacios", "Para personas", "Para empresas",
       "Empresas en ArquitecturaBase", "Tu empresa, en tres pasos", "Registrá tu empresa", "Sumá las otras empresas", "Invitá a tu equipo", "Probalo hoy",
     ]);
-    expect(within(main).getByText("Como persona, creá tu cuenta con tu correo o tu WhatsApp. Si tenés una empresa o un grupo, registralo y sumá a tu equipo con sus roles.")).toBeVisible();
+    expect(within(main).getByText("Entrá con un código por correo o WhatsApp. Usá tu perfil personal o trabajá con tu equipo desde la misma cuenta.")).toBeVisible();
     expect(within(main).getByText("Lucía Fernández")).toBeVisible();
     expect(within(main).getByText("Grupo Delta")).toBeVisible();
-    // 173: el avatar de la vista previa es el cuadrado con la inicial de toda la app, sin círculo.
-    expect(container.querySelector("[data-slot=avatar]")).toHaveClass("rounded-[0.5rem]");
-    expect(container.querySelector("[data-slot=avatar]")).not.toHaveClass("rounded-full");
+    expect(container.querySelector("[data-slot=avatar]")).toHaveTextContent("LF");
     expect(within(main).getAllByRole("link", { name: "Crear mi cuenta" })).toHaveLength(3);
-    expect(within(main).getAllByRole("link", { name: "Crear mi cuenta" })[0]).toHaveClass("min-h-10");
+    expect(within(main).getAllByRole("link", { name: "Crear mi cuenta" })[0]).toHaveClass("min-h-11", "md:min-h-12");
     expect(within(main).getAllByRole("link", { name: "Crear mi cuenta" })[2]).toHaveClass("min-h-10");
-    expect(within(main).getAllByRole("link", { name: "Crear mi cuenta" })[0]).toHaveClass("after:-inset-y-0.5");
+    expect(within(main).getAllByRole("link", { name: "Registrá tu empresa" })[0]).toHaveClass("min-h-11", "md:min-h-12");
     expect(within(main).getByRole("heading", { name: "Registrá tu empresa" })).toBeVisible();
     // Como el tablero Landing: en la portada después de «Crear mi cuenta», en «Para empresas» antes de
     // «Ingresá como empresa» y en el cierre primero.

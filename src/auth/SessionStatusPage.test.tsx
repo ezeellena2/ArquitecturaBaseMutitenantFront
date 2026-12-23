@@ -1,8 +1,10 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import { asPhone } from "@/test/utils/phone";
+import { BrandProvider } from "@/layouts/BrandProvider";
+import { renderWithProviders } from "@/test/utils/renderWithProviders";
 import { SessionStatusPage } from "./SessionStatusPage";
 
 function renderStatus(status: Parameters<typeof SessionStatusPage>[0]) {
@@ -10,6 +12,16 @@ function renderStatus(status: Parameters<typeof SessionStatusPage>[0]) {
 }
 
 describe("SessionStatusPage", () => {
+  it("V7E conserva marca y destino al volver del proveedor sin mostrar información privada", () => {
+    renderWithProviders(<MemoryRouter initialEntries={["/auth/callback"]}><BrandProvider>
+      <SessionStatusPage status="error" loginPath="/login/empresa" />
+    </BrandProvider></MemoryRouter>);
+    expect(screen.getByRole("banner")).toContainElement(screen.getByRole("group", { name: "Marca visual" }));
+    expect(within(screen.getByRole("main")).getByRole("status")).toHaveTextContent("No pudimos iniciar tu sesión");
+    expect(screen.getByRole("link", { name: "Volver a ingresar" })).toHaveAttribute("href", "/login/empresa");
+    expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
+  });
+
   it("reproduce los cinco estados aprobados del tablero Sesion", () => {
     const starting = renderStatus({ status: "starting" });
     expect(screen.getByRole("heading", { name: "Iniciando sesión…" })).toBeInTheDocument();

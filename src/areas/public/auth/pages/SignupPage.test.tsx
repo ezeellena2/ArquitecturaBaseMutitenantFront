@@ -53,6 +53,7 @@ describe("SignupPage", () => {
     show("/registro?channel=google");
     expect(await screen.findByRole("textbox", { name: "Correo electrónico" })).toBeVisible();
     expect(screen.queryByRole("button", { name: "Registrarte con Google" })).not.toBeInTheDocument();
+    expect(screen.queryByText("o")).not.toBeInTheDocument();
   });
 
   it("tras verificar el registro continúa la autorización original, preservando callback, PKCE y state del subdominio", async () => {

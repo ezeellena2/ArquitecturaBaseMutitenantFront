@@ -1,4 +1,5 @@
 {
+  "profiles": "Cambio de perfil",
   "business": "Este link es de {{name}}",
   "someBusiness": "Este link es de una empresa",
   "personal": "Este link es de tu perfil personal",

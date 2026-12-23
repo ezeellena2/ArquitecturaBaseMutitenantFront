@@ -82,6 +82,7 @@ describe("Segundo factor del operador", () => {
     fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
 
     expect(await screen.findByRole("heading", { level: 1, name: "Verificación en dos pasos" })).toBeVisible();
+    expect(screen.getByText("Plataforma · Operador")).toBeVisible();
     expect(screen.getByText("Escribí el código de 6 números de tu app de autenticación.")).toBeVisible();
     expect(screen.getByTestId("location")).toHaveTextContent("factor=pending");
     expect(screen.getByTestId("location")).not.toHaveTextContent(/secret|otpauth/u);

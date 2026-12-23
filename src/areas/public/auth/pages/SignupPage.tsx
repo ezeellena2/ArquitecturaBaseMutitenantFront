@@ -7,8 +7,8 @@ import { Link, useLocation, useSearchParams } from "react-router";
 import { emailFromNavigation } from "../lib/loginEmail";
 import { z } from "zod";
 import { LockIcon } from "@/shared/ui/icons";
-import { useBrand } from "@/layouts/brandContext";
-import { AccessTabs } from "../components/AccessTabs";
+import { AuthEyebrow } from "@/layouts/components/AuthEyebrow";
+import { AuthSeparator } from "../components/AuthSeparator";
 import { AuthLayout } from "@/layouts/AuthLayout";
 import { ApiError } from "@/shared/api/ApiError";
 import { applyApiErrorToForm } from "@/shared/api/formErrors";
@@ -43,10 +43,10 @@ const followAuthorize = (url: string) => globalThis.location.assign(url);
 
 export function SignupPage({ completeAuthorization = followAuthorize }: { completeAuthorization?: (url: string) => void }) {
   const { t } = useTranslation("auth");
-  const brand = useBrand();
   const auth = useAuth();
   const schema = useMemo(() => signupSchema(t), [t]);
   const hasWhatsApp = useHasLoginChannel("whatsapp");
+  const hasGoogle = useHasLoginChannel("google");
   const [platformOnly, setPlatformOnly] = useState(false);
   const [searchParams] = useSearchParams();
   const location = useLocation();
@@ -158,16 +158,16 @@ export function SignupPage({ completeAuthorization = followAuthorize }: { comple
     {platformOnly ? <PlatformAccessResult access="consumer" onSignedOut={() => { setPlatformOnly(false); setStep(null); setCode(""); setError(null); setValue("channel", "email"); setValue("email", ""); setValue("phone", null); setValue("acceptedTerms", false); }} /> : closed ? <AuthStatus icon={LockIcon} title={t("signup.closedTitle")} detail={t("signup.closedDetail")}
       actions={<Button asChild size="lg"><Link to={loginHref}>{t("signup.backToLogin")}</Link></Button>} />
       : step === null ? <div className="flex flex-col gap-5.5">
-      <h1 className="text-[1.5rem] leading-[1.2] font-bold tracking-[-0.02em]">{t("signup.title")}</h1>
-      <AccessTabs access="consumer" signup />
+      <div><AuthEyebrow>{t("common:branding.consumer")}</AuthEyebrow>
+        <h1 className="text-[1.5rem] leading-[1.2] font-bold tracking-[-0.02em]">{t("signup.title")}</h1></div>
       <label className="flex items-center gap-2.5 text-[0.875rem] text-[var(--t1)]">
         <input type="checkbox" {...register("acceptedTerms", { onChange: () => clearErrors("acceptedTerms") })} className="size-4.5 shrink-0 accent-[var(--marca)]" />
-        <span>{t("signup.acceptPrefix")} <AuthLink to="/terminos">{t("signup.terms")}</AuthLink> {t("signup.acceptJoin")} <AuthLink to="/privacidad">{t("signup.privacy")}</AuthLink></span>
+        <span>{t("signup.acceptPrefix")} <AuthLink to="/terminos" state={{ legalFrom: "/registro" }}>{t("signup.terms")}</AuthLink> {t("signup.acceptJoin")} <AuthLink to="/privacidad" state={{ legalFrom: "/registro" }}>{t("signup.privacy")}</AuthLink></span>
       </label>
       {errors.acceptedTerms ? <p role="alert" className="text-[0.8125rem] text-[var(--peligro)]">{errors.acceptedTerms.message ?? t("signup.acceptRequired")}</p> : null}
       <GoogleButton mode="signup" acceptedTerms={acceptedTerms} onTermsRequired={requireTerms} returnTo={authorizeReturn ?? returnTo} />
       <OtherSignupMethods>
-        <div className="flex items-center gap-3 text-[0.8125rem] text-[var(--t3)]"><span className="h-px flex-1 bg-[var(--borde)]" /><span>{t("login.or")}</span><span className="h-px flex-1 bg-[var(--borde)]" /></div>
+        {hasGoogle && <AuthSeparator />}
         <form noValidate onSubmit={(event) => {
           if (!acceptedTerms) { event.preventDefault(); requireTerms(); return; }
           void handleSubmit(begin)(event);
@@ -187,9 +187,9 @@ export function SignupPage({ completeAuthorization = followAuthorize }: { comple
       {/* Tablero Registro: los dos enlaces a 22 entre sí, como el resto de la columna (en Ingreso van a 8). */}
       <div className="flex flex-col gap-5.5">
         <AuthLinkRow>{t("signup.haveAccount")}<AuthLink to={loginHref}>{t("signup.login")}</AuthLink></AuthLinkRow>
-        {!brand && <AuthLinkRow>{t("login.haveBusiness")}<AuthLink to="/registro/empresa">{t("login.registerIt")}</AuthLink></AuthLinkRow>}
+        <AuthLinkRow>{t("login.haveBusiness")}<AuthLink to="/registro/empresa">{t("login.registerIt")}</AuthLink></AuthLinkRow>
       </div>
-    </div> : <AuthCodeStep destination={step.type === "email" ? step.email : ""} phone={step.type === "phone" ? step.phone : undefined} code={code} onBack={() => { setJourney((previous) => previous + 1); setStep(null); setCode(""); setError(null); }}
+    </div> : <AuthCodeStep eyebrow={t("signup.eyebrow")} destination={step.type === "email" ? step.email : ""} phone={step.type === "phone" ? step.phone : undefined} code={code} onBack={() => { setJourney((previous) => previous + 1); setStep(null); setCode(""); setError(null); }}
       onCodeChange={(next) => { setCode(next); if (error?.code === "Auth.LoginCode.Invalid") setError(null); }}
       onVerify={() => void verifyCode()} onResend={() => void resendCode()}
       invalid={error?.code === "Auth.LoginCode.Invalid"} locked={verify.isPending} message={error ? loginCodeMessage(error, t) : null}

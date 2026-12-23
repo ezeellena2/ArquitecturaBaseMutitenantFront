@@ -32,7 +32,7 @@ export function AuthDestinationField({ channel, onChannelChange, email, onEmailC
   const Icon = showPhone ? MailIcon : WhatsAppIcon;
   const switchChannel = hasWhatsApp ? (
     <button type="button"
-      className="inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-md text-[0.8125rem] font-semibold text-[var(--marca)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)]"
+      className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md text-[0.8125rem] font-semibold text-[var(--marca)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)]"
       onClick={() => onChannelChange(showPhone ? "email" : "phone")}>
       <Icon className="size-4" aria-hidden="true" />
       {t(showPhone ? "login.useEmail" : "login.useWhatsApp")}

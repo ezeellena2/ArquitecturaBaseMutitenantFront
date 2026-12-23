@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CircleAlert } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -32,7 +33,12 @@ export function AccountDeletionDialog({ graceDays, onClose, onComplete }: { grac
     <form onSubmit={(event) => { void form.handleSubmit(confirm)(event); }}>
       <DialogHeader><DialogTitle>{t("deletionTitle")}</DialogTitle></DialogHeader>
       <DialogBody>
-      <DialogDescription>{t("deletionHint", { days: graceDays })}</DialogDescription>
+      <DialogDescription>
+        <span className="mb-3 flex items-start gap-2 rounded-xl bg-[var(--alerta-t)] p-3 text-[var(--alerta-tx)]">
+          <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />{t("deletionHint", { days: graceDays })}
+        </span>
+        <span>{t("deletionAfter")}</span>
+      </DialogDescription>
       {/* M-Cuenta-Baja: el motivo arranca con el alto de un campo de una línea y crece con lo escrito. */}
       <FormField label={t("reason")} required error={form.formState.errors.reason?.message}><Textarea {...form.register("reason")} disabled={busy} className="max-md:min-h-12" /></FormField>
       <FormError message={failure} />

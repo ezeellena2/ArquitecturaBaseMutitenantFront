@@ -12,7 +12,8 @@ import { saveBlobAs } from "@/shared/lib/saveFile";
 import { Button } from "@/shared/ui/button";
 import { CheckboxField } from "@/shared/ui/CheckboxField";
 import { Input } from "@/shared/ui/input";
-import { LockIcon } from "@/shared/ui/icons";
+import { Download, Copy } from "lucide-react";
+import { AuthEyebrow } from "@/layouts/components/AuthEyebrow";
 import { OtpInput } from "@/shared/ui/OtpInput";
 import { QrCode } from "@/shared/ui/QrCode";
 import { toastError, toastSuccess } from "@/shared/ui/sonner";
@@ -56,11 +57,11 @@ export function PlatformFactorStep({ onCompleted, onRestart }: { onCompleted: (r
   };
 
   const challengeExpired = expired || challenge.error instanceof ApiError && challenge.error.status === 401;
-  if (challengeExpired) return <div className="flex flex-col gap-5.5">
+  if (challengeExpired) return <div className="flex min-w-0 flex-col gap-4">
     <AuthMessage message={{ text: t("platformFactor.expired") }} />
     <Button type="button" size="lg" onClick={onRestart}>{t("login.backToLogin")}</Button>
   </div>;
-  if (challenge.isError) return <div className="flex flex-col gap-5.5">
+  if (challenge.isError) return <div className="flex min-w-0 flex-col gap-4">
     <AuthMessage message={{ text: apiErrorMessage(challenge.error, t) }} />
     <Button type="button" size="lg" variant="outline" onClick={() => { void challenge.refetch(); }}>{t("common:actions.retry")}</Button>
   </div>;
@@ -119,9 +120,9 @@ function FactorVerify({ onFailure, onVerified }: { onFailure: (error: ApiError) 
   }
 
   const blocked = verification.locked;
-  return <div className="flex flex-col gap-5.5">
-    <span aria-hidden="true" className="flex size-13 items-center justify-center self-center rounded-full bg-[var(--marca-t)] text-[var(--marca-tx)]"><LockIcon className="size-5" /></span>
-    <div className="text-center">
+  return <div className="flex min-w-0 flex-col gap-4">
+    <div>
+      <AuthEyebrow>{t("platformFactor.operatorLabel")}</AuthEyebrow>
       <h1 className="text-[1.5rem] leading-[1.2] font-bold tracking-[-0.02em]">{t("platformFactor.verifyTitle")}</h1>
       <p id={hintId} className="mt-1.5 text-sm leading-normal text-[var(--t2)]">{t(app ? "platformFactor.verifyApp" : "platformFactor.verifyRecovery")}</p>
     </div>
@@ -158,13 +159,14 @@ function FactorSetup({ secret, otpauthUri, onFailure, onVerified }: { secret: st
     void verification.submit({ method: "authenticator", code });
   }
 
-  return <div className="flex flex-col gap-5.5">
+  return <div className="flex min-w-0 flex-col gap-4">
     <div>
+      <AuthEyebrow>{t("platformFactor.securityLabel")}</AuthEyebrow>
       <h1 className="text-[1.5rem] leading-[1.2] font-bold tracking-[-0.02em]">{t("platformFactor.setupTitle")}</h1>
       <p className="mt-1.5 text-sm leading-normal text-[var(--t2)]">{t("platformFactor.setupDetail")}</p>
     </div>
-    <div className="flex items-center gap-5">
-      <QrCode value={otpauthUri} label={t("platformFactor.qrLabel")} className="size-42 max-md:size-35" />
+    <div className="flex items-center gap-3.5 rounded-xl bg-[var(--s2)] p-4 max-[23.125rem]:flex-col">
+      <QrCode value={otpauthUri} label={t("platformFactor.qrLabel")} className="size-32 shrink-0 max-md:size-28" />
       <div className="flex min-w-0 flex-col gap-2.5 text-sm text-[var(--t2)]">
         <span><strong className="text-[var(--t1)]">{"1."}</strong> {t("platformFactor.scan")}</span>
         <span>{t("platformFactor.manual")}</span>
@@ -206,19 +208,20 @@ function FactorRecoveryCodes({ codes, onFailure, onCompleted }: { codes: readonl
     else toastError(t("platformFactor.copyFailed"));
   }
 
-  return <div className="flex flex-col gap-5.5">
+  return <div className="flex min-w-0 flex-col gap-4">
     <div>
+      <AuthEyebrow>{t("platformFactor.securityLabel")}</AuthEyebrow>
       <h1 className="text-[1.5rem] leading-[1.2] font-bold tracking-[-0.02em]">{t("platformFactor.codesTitle")}</h1>
       <p className="mt-1.5 text-sm leading-normal text-[var(--t2)]">{t("platformFactor.codesDetail")}</p>
     </div>
-    <ul aria-label={t("platformFactor.codesLabel")} className="grid grid-cols-2 gap-x-6 gap-y-2 rounded-[0.875rem] border border-[var(--borde)] bg-[var(--s2)] px-5 py-4 font-mono text-[0.9375rem] tracking-[0.04em] max-md:rounded-[0.625rem] max-md:px-4 max-md:py-3 max-md:text-[0.875rem]">
-      {codes.map((code) => <li key={code}>{code}</li>)}
+    <ul aria-label={t("platformFactor.codesLabel")} className="grid grid-cols-2 gap-x-2 gap-y-2 rounded-xl bg-[var(--s2)] px-3 py-4 text-center font-mono text-[0.9375rem] max-[23.125rem]:text-[0.8125rem]">
+      {codes.map((code) => <li key={code} className="wrap-anywhere">{code}</li>)}
     </ul>
     <div className="flex gap-2.5">
-      <Button type="button" variant="outline" className="flex-1" onClick={() => { saveBlobAs(new Blob([text], { type: "text/plain;charset=utf-8" }), t("platformFactor.fileName")); toastSuccess(t("platformFactor.downloaded")); }}>
-        {t("platformFactor.download")}
+      <Button type="button" variant="outline" className="min-h-11 flex-1 gap-2 px-2" onClick={() => { saveBlobAs(new Blob([text], { type: "text/plain;charset=utf-8" }), t("platformFactor.fileName")); toastSuccess(t("platformFactor.downloaded")); }}>
+        <Download aria-hidden="true" className="size-4" />{t("platformFactor.download")}
       </Button>
-      <Button type="button" variant="outline" className="flex-1" onClick={() => { void copy(); }}>{t("platformFactor.copy")}</Button>
+      <Button type="button" variant="outline" className="min-h-11 flex-1 gap-2 px-2" onClick={() => { void copy(); }}><Copy aria-hidden="true" className="size-4" />{t("platformFactor.copy")}</Button>
     </div>
     <CheckboxField label={t("platformFactor.saved")} checked={saved} onCheckedChange={setSaved} />
     <AuthMessage message={error ? factorFailure(error, t) : null} />

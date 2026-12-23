@@ -1,4 +1,5 @@
-import { screen, waitFor } from "@testing-library/react";
+import { currentUserQueryKey } from "@/auth/useCurrentUser";
+import { act, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { HttpResponse, http } from "msw";
 import { beforeEach, expect, it } from "vitest";
@@ -38,4 +39,42 @@ it("bloquea versión nueva, exige casilla y acepta el documento exacto antes de 
   await user.click(screen.getByRole("button", { name: "Aceptar y seguir" }));
   await waitFor(() => expect(accepted).toEqual({ documents: [{ id: "terms-v2", version: 2 }] }));
   expect(await screen.findByRole("heading", { name: "Mi cuenta" })).toBeVisible();
+});
+
+it("V7E vuelve a pedir aceptación si cambian las versiones durante la lectura", async () => {
+  const user = userEvent.setup();
+  const { queryClient } = renderRouteWithProviders("/cuenta", { as: "consumer-new-terms" });
+  await user.click(await screen.findByRole("checkbox"));
+  expect(screen.getByRole("checkbox")).toBeChecked();
+  act(() => {
+    queryClient.setQueryData(currentUserQueryKey, { ...consumerWithoutOrganizations, pendingLegalDocuments: [
+      { id: "terms-v3", kind: "Terms", version: 3 }, { id: "privacy-v2", kind: "Privacy", version: 2 },
+    ] });
+  });
+  await waitFor(() => expect(screen.getByRole("checkbox")).not.toBeChecked());
+  expect(screen.getByRole("link", { name: /Términos y condiciones.*versión 3/i })).toHaveAttribute("href", "/terminos");
+  expect(screen.getByRole("link", { name: /Política de privacidad.*versión 2/i })).toHaveAttribute("href", "/privacidad");
+  await user.click(screen.getByRole("button", { name: "Aceptar y seguir" }));
+  expect(await screen.findByRole("alert")).toHaveTextContent("Aceptá los Términos");
+});
+
+it("V7E conserva el aviso de conflicto al recibir la nueva versión por 409", async () => {
+  const user = userEvent.setup();
+  let writes = 0;
+  server.use(http.post("/api/legal/accept", () => {
+    writes++;
+    server.use(http.get("/api/me", () => HttpResponse.json({
+      ...consumerWithoutOrganizations, pendingLegalDocuments: [{ id: "terms-v3", kind: "Terms", version: 3 }],
+    })));
+    return HttpResponse.json({ code: "Legal.Document.VersionChanged", detail: "Hay una nueva versión." }, { status: 409 });
+  }));
+  renderRouteWithProviders("/cuenta", { as: "consumer-new-terms" });
+  await user.click(await screen.findByRole("checkbox"));
+  await user.click(screen.getByRole("button", { name: "Aceptar y seguir" }));
+  expect(await screen.findByText(/versión 3/)).toBeVisible();
+  expect(screen.getByRole("checkbox")).not.toBeChecked();
+  expect(screen.getByRole("alert")).toHaveTextContent("Hay una nueva versión.");
+  await user.click(screen.getByRole("button", { name: "Aceptar y seguir" }));
+  expect(await screen.findByText("Aceptá los Términos y la Política de privacidad.")).toBeVisible();
+  expect(writes).toBe(1);
 });

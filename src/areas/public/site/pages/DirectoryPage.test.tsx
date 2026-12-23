@@ -33,7 +33,7 @@ function respond(items: readonly DirectoryEntryRow[] = companies) {
     const url = new URL(request.url);
     requests.push(url);
     const search = url.searchParams.get("search") ?? "";
-    const result = search === "Delta" ? [delta] : search ? [] : items;
+    const result = search === "Delta" ? [delta] : search === "a" ? items.slice(0, 12) : search ? [] : items;
     return HttpResponse.json(paged(result, url.searchParams));
   }));
 }
@@ -53,7 +53,7 @@ describe("DirectoryPage", () => {
     const { container } = renderRouteWithProviders("/empresas");
     const first = await screen.findByRole("link", { name: /^Empresa 1\b/ });
     const main = screen.getByRole("main");
-    expect(within(main).getByRole("heading", { level: 1, name: "Empresas" })).toBeVisible();
+    expect(within(main).getByRole("heading", { level: 1, name: "Directorio de empresas" })).toBeVisible();
     expect(within(main).getByRole("searchbox", { name: "Buscar por nombre" })).toBeVisible();
     const navigation = screen.getByRole("navigation", { name: "Secciones" });
     expect(within(navigation).getByRole("link", { name: "Personas" })).toHaveAttribute("href", "/#personas");
@@ -69,6 +69,21 @@ describe("DirectoryPage", () => {
     expect(screen.getByRole("button", { name: pickerName("Filas por página") })).toBeVisible();
     expect(screen.queryByRole("link", { name: "Ayuda" })).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("LC4 mantiene solo el nombre y el sitio, y conserva la búsqueda en la segunda página", async () => {
+    const user = userEvent.setup();
+    const { router } = renderRouteWithProviders("/empresas?search=a");
+    const first = await screen.findByRole("link", { name: /^Empresa 1\b/ });
+    expect(first).toHaveAccessibleName("Empresa 1 " + publicSiteHost(companies[0].slug));
+    expect(within(first).queryByText(companies[0].description!)).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Página siguiente" }));
+    expect(await screen.findByText("11–12 de 12")).toBeVisible();
+    expect(new URLSearchParams(router.state.location.search).get("search")).toBe("a");
+    expect(within(screen.getByRole("main")).getAllByRole("link")).toHaveLength(2);
+    await user.click(screen.getByRole("button", { name: "Página anterior" }));
+    expect(await screen.findByText("1–10 de 12")).toBeVisible();
+    expect(screen.getByRole("searchbox")).toHaveValue("a");
   });
 
   it("las flechas cambian la URL y piden otra página al backend sin acumular tarjetas", async () => {
@@ -175,7 +190,7 @@ describe("DirectoryPage", () => {
     await changeCulture("en-US");
     const { container } = renderRouteWithProviders("/empresas");
     await screen.findByRole("link", { name: /^Empresa 1\b/ });
-    expect(screen.getByRole("heading", { level: 1, name: "Businesses" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Business directory" })).toBeVisible();
     expect(screen.getByRole("searchbox", { name: "Search by name" })).toBeVisible();
     expect(screen.getByText("1–10 of 50")).toBeVisible();
     expect(screen.getByText("Page 1 of 5")).toBeVisible();
@@ -185,7 +200,7 @@ describe("DirectoryPage", () => {
   it("el directorio es público también con perfil personal y nunca monta en subdominio ni host desconocido", async () => {
     const main = renderRouteWithProviders("/empresas", { as: "consumer-with-organizations" });
     await screen.findByRole("link", { name: /^Empresa 1\b/ });
-    expect(screen.getByRole("heading", { name: "Empresas" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Directorio de empresas" })).toBeVisible();
     expect(screen.queryByRole("complementary", { name: "Navegación principal" })).not.toBeInTheDocument();
     main.unmount();
     requests = [];
