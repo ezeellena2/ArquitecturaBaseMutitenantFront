@@ -7,6 +7,7 @@ export type CreateFormCatalogRequest = ApiSchemas["CreateFormCatalogHttpRequest"
 export type FormCatalogColumnType = ApiSchemas["FormCatalogColumnType"];
 export type FormCatalogCondition = ApiSchemas["FormCatalogCondition"];
 export type FormCatalogConditionInput = ApiSchemas["FormCatalogConditionHttpInput"];
+export type FormCatalogDeletionResponse = ApiSchemas["FormCatalogDeletionResponse"];
 export type FormCatalogCreatedResponse = ApiSchemas["FormCatalogCreatedResponse"];
 export type FormCatalogFieldDetail = ApiSchemas["FormCatalogFieldDetail"];
 export type FormCatalogFieldIdentity = ApiSchemas["FormCatalogFieldIdentity"];

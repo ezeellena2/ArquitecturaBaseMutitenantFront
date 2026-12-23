@@ -333,11 +333,14 @@ export function formOwnEntryPhoneRow(form: FormEntryListItem, t: TFunction, entr
 export function createCatalogColumns(
   t: TFunction,
   format: FormatState,
-  { canReadForms = false }: { canReadForms?: boolean } = {},
+  { canReadForms, identity }: { canReadForms: boolean; identity: (row: FormCatalogRow) => string } = {
+    canReadForms: false,
+    identity: (row) => row.name,
+  },
 ): Column<FormCatalogRow>[] {
   return [
     { id: "name", header: t("forms:catalogs.columns.name"), type: "custom", mobile: "primary", sortable: true, className: "w-[26%]",
-      cell: (catalog) => <Link className="font-medium text-[var(--t1)] hover:underline" to={catalogPath(catalog.id)}>{catalog.name}</Link> },
+      cell: (catalog) => <Link className="font-medium text-[var(--t1)] hover:underline" to={catalogPath(catalog.id)}>{identity(catalog)}</Link> },
     { id: "source", header: t("forms:catalogs.columns.source"), type: "custom", sortable: true, sortAs: "status", cell: (catalog) => <SourceText catalog={catalog} /> },
     { id: "valueType", header: t("forms:catalogs.columns.valueType"), type: "custom", sortable: true, sortAs: "status", cell: (catalog) => <ValueTypeText catalog={catalog} /> },
     { id: "optionsCount", header: t("forms:catalogs.columns.options"), type: "integer", sortable: true, className: "w-24", value: (catalog) => catalog.optionsCount },
@@ -349,7 +352,7 @@ export function createCatalogColumns(
       sortAs: "number",
       cell: (catalog) => catalog.usedByCount
         ? <Link className="font-medium text-[var(--marca-tx)] hover:underline" to={`${catalogPath(catalog.id)}#lo-usan`}
-            aria-label={t("forms:catalogs.usedByLink", { name: catalog.name })}>
+            aria-label={t("forms:catalogs.usedByLink", { name: identity(catalog) })}>
             {t("forms:catalogs.usedBy", countOf(format, catalog.usedByCount))}
           </Link>
         : <EmptyValue />,
@@ -359,8 +362,8 @@ export function createCatalogColumns(
 }
 
 /// M-FRM-Catalogos-14 (263 y 285): en el teléfono cada catálogo es una tarjeta con de dónde salen, quién lo usa y el estado.
-export function catalogPhoneRow(catalog: FormCatalogRow, t: TFunction, format: FormatState): ReactNode {
-  return <ListCard key={catalog.id} to={catalogPath(catalog.id)} title={catalog.name} fields={[
+export function catalogPhoneRow(catalog: FormCatalogRow, t: TFunction, format: FormatState, actions: ReactNode, title: string): ReactNode {
+  return <ListCard key={catalog.id} to={catalogPath(catalog.id)} title={title} trailing={actions} fields={[
     { label: t("forms:catalogs.columns.source"), value: <SourceText catalog={catalog} /> },
     { label: t("forms:catalogs.columns.usedBy"), value: catalog.usedByCount ? t("forms:catalogs.usedBy", countOf(format, catalog.usedByCount)) : <EmptyValue /> },
     { label: t("forms:catalogs.columns.status"), value: <CatalogStatusText catalog={catalog} /> },

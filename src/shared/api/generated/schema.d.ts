@@ -18074,7 +18074,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Catálogos de Formularios (E12). La organización sale del token; un catálogo ajeno o con forms apagada es 404. Comprueba el bloqueo del borrado sin exponer las dependencias. Devuelve la versión y el total de opciones propias, incluidas las inactivas. Sin historial completo, canDelete siempre es false. */
+        /** @description Catálogos de Formularios (E12). La organización sale del token; un catálogo ajeno o con forms apagada es 404. Devuelve la versión, el total de opciones propias incluidas las inactivas y el motivo de bloqueo. Solo en Development puede autorizarse una lista sin uso con continuidad desde el alta. */
         get: {
             parameters: {
                 query?: never;
@@ -18146,7 +18146,142 @@ export interface paths {
         };
         put?: never;
         post?: never;
-        delete?: never;
+        /** @description Catálogos de Formularios (E12). La organización sale del token; un catálogo ajeno o con forms apagada es 404. Solo en Development. Revalida la versión y el uso bajo bloqueo. Elimina la lista y sus opciones con auditoría. Si está bloqueada, el 409 incluye reason con el motivo de la vista previa. */
+        delete: {
+            parameters: {
+                query: {
+                    version: number;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request; Request.Invalid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Catalog.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; General.ConcurrencyConflict; Forms.Catalog.DeletionBlocked */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": {
+                            type?: null | string;
+                            title?: null | string;
+                            /** Format: int32 */
+                            status?: null | number;
+                            detail?: null | string;
+                            instance?: null | string;
+                            code: string;
+                            traceId: string;
+                            errors?: {
+                                [key: string]: string[];
+                            };
+                            /** Format: int32 */
+                            retryAfter?: null | number;
+                            /** Format: int32 */
+                            attemptsLeft?: null | number;
+                            dailyLimit?: null | number;
+                            /** Format: date-time */
+                            dailyResetAtUtc?: null | string;
+                            /** Format: date-time */
+                            monthlyResetAtUtc?: null | string;
+                            /** Format: int32 */
+                            n?: null | number;
+                            uses?: null | string[];
+                            /** Format: int32 */
+                            invalidCount?: null | number;
+                            invalidRows?: null | {
+                                /** Format: int32 */
+                                position: number;
+                                /** Format: uuid */
+                                itemId: string;
+                                text: string;
+                                /** @enum {string} */
+                                reason: "required" | "range" | "length" | "invalid";
+                            }[];
+                            /** Format: int32 */
+                            limit?: number;
+                            /** Format: int32 */
+                            length?: number;
+                            /** Format: uuid */
+                            publicationId?: null | string;
+                            forms?: null | components["schemas"]["FormCatalogFieldUsage"][];
+                            issues?: null | components["schemas"]["FormPublicationIssueResponse"][];
+                            /** Format: int32 */
+                            count?: null | number;
+                            dataName?: null | string;
+                            /** @enum {string} */
+                            reason?: "PendingProposal" | "ExternalSource" | "Used" | "HistoryIncomplete";
+                        };
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
         options?: never;
         head?: never;
         patch?: never;

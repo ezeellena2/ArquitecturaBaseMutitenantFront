@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
-import { Ban, RotateCcw } from "lucide-react";
+import { Ban, RotateCcw, Trash2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate, useParams } from "react-router";
@@ -40,6 +40,7 @@ import type { CreateFormCatalogRequest, FormCatalogPresentationIssues, FormCatal
 import { catalogImportAt, withoutCatalogImportReference } from "../assistant/catalogImportLocation";
 import { CatalogBandStatus } from "../components/catalog/CatalogCells";
 import { CatalogConflictDialog } from "../components/catalog/CatalogConflictDialog";
+import { CatalogDeletionDialog, type CatalogDeletionTarget } from "../components/catalog/CatalogDeletionDialog";
 import { CatalogOriginFields, type CatalogOrigin } from "../components/catalog/CatalogOriginFields";
 import { CatalogPreviewPhone, PreviewOptionsCard, type PreviewOption } from "../components/catalog/CatalogPreviewPhone";
 import { CatalogUsedBySection } from "../components/catalog/CatalogUsedBySection";
@@ -199,6 +200,7 @@ function LoadedCatalogEditor({ id, targets }: { id: string; targets: CatalogProp
   const editor = useCatalogEditor(id, { extraRows: targets.rows });
   // Las migas terminan en el nombre del catálogo, como en Rol y Usuario.
   useBreadcrumbLeaf(editor.saved?.name);
+  const [deletion, setDeletion] = useState<CatalogDeletionTarget | null>(null);
   const [confirmDeactivate, setConfirmDeactivate] = useState(false);
   const [discardVersion, setDiscardVersion] = useState<number | null>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -315,7 +317,17 @@ function LoadedCatalogEditor({ id, targets }: { id: string; targets: CatalogProp
   const statusItem = saved.isActive
     ? { label: t(phone ? "forms:catalog.actions.deactivateCatalog" : "forms:catalog.actions.deactivate"), icon: Ban, disabledReason: statusDisabledReason, onSelect: () => setConfirmDeactivate(true) }
     : { label: t("forms:catalog.actions.reactivateCatalog"), icon: RotateCcw, disabledReason: statusDisabledReason, onSelect: () => { setActive(true); } };
-  const bandItems = [...(phone && manual ? optionsActions.bandItems : []), ...(saved.canManage && !pendingProposal ? [statusItem] : [])];
+  const canRemove = saved.canManage && !pendingProposal && me.data?.effectivePermissions.organization.includes("formcatalogs.manage");
+  if (deletion && (!canRemove || isDirty || savingAny)) setDeletion(null);
+  const removeItem = {
+    label: t("forms:catalog.deletion.action"), icon: Trash2, destructive: true,
+    disabledReason: savingAny ? t("forms:catalog.reasons.waitSaving") : isDirty ? t("forms:catalog.deletion.unsaved") : undefined,
+    onSelect: (trigger: HTMLButtonElement | null) => {
+      if (canRemove && !savingAny && !isDirty && edit.canAct()) setDeletion({ id, name: saved.name, version: saved.version, trigger });
+    },
+  };
+  const bandItems = [...(phone && manual ? optionsActions.bandItems : []),
+    ...(saved.canManage && !pendingProposal ? [statusItem] : []), ...(canRemove ? [removeItem] : [])];
   const activeCount = saved.itemCounts.active
     + editor.rows.filter((row) => row.isNew && row.draft.isActive).length
     - editor.rows.filter((row) => !row.isNew && row.pendingDelete && row.draft.isActive).length;
@@ -415,6 +427,13 @@ function LoadedCatalogEditor({ id, targets }: { id: string; targets: CatalogProp
           decision.mutate({ kind: "discard", version, reviewed: reviewedDiscard });
         }
       }} />
+    {deletion && deletion.id === id && canRemove && <CatalogDeletionDialog target={deletion}
+      onClose={() => setDeletion(null)}
+      onDeleted={() => {
+        if (!edit.canAct()) return;
+        edit.allowNextNavigation();
+        void navigate(catalogsPath, { replace: true });
+      }} />}
     <ConfirmDialog open={confirmDeactivate} onOpenChange={setConfirmDeactivate}
       title={t("forms:catalog.deactivateDialog.title", { name: saved.name })}
       description={(saved.usedByCount ?? 0) > 0 ? t("forms:catalog.deactivateDialog.usedDescription") : t("forms:catalog.deactivateDialog.description")}

@@ -1409,6 +1409,25 @@
     "loadError": "No pudimos cargar los catálogos."
   },
   "catalog": {
+    "deletion": {
+      "view": "Ver catálogo",
+      "action": "Borrar catálogo",
+      "title": "¿Borrar el catálogo «{{name}}»?",
+      "loading": "Comprobando si se puede borrar…",
+      "options_one": "Se borrarán el catálogo y {{n}} opción propia. No se puede deshacer.",
+      "options_other": "Se borrarán el catálogo y {{n}} opciones propias. No se puede deshacer.",
+      "empty": "Se borrará solo el catálogo. No se puede deshacer.",
+      "Used": "Este catálogo ya se usó. Podés darlo de baja para dejar de ofrecerlo.",
+      "ExternalSource": "Este catálogo tiene un origen externo y no se puede borrar.",
+      "PendingProposal": "Esta propuesta se puede descartar desde el editor.",
+      "HistoryIncomplete": "El historial no permite confirmar que este catálogo nunca se usó.",
+      "changed": "El catálogo cambió. Volvé a abrirlo antes de borrarlo.",
+      "blocked": "Este catálogo ya no se puede borrar. Volvé a consultar su estado.",
+      "unsaved": "Guardá o descartá los cambios antes de borrar el catálogo.",
+      "ambiguous": "Hay catálogos con el mismo nombre. Abrí el catálogo para revisar sus opciones antes de borrarlo.",
+      "pending": "Borrando…",
+      "success": "Se borró el catálogo «{{name}}»."
+    },
     "proposed": {
       "approve": "Aprobar y activar",
       "discard": "Descartar propuesta",

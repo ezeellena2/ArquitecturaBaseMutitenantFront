@@ -1409,6 +1409,25 @@
     "loadError": "We couldn't load the catalogs."
   },
   "catalog": {
+    "deletion": {
+      "view": "View catalog",
+      "action": "Delete catalog",
+      "title": "Delete the catalog “{{name}}”?",
+      "loading": "Checking whether this catalog can be deleted…",
+      "options_one": "The catalog and {{n}} option of its own will be deleted. This cannot be undone.",
+      "options_other": "The catalog and {{n}} of its own options will be deleted. This cannot be undone.",
+      "empty": "Only the catalog will be deleted. This cannot be undone.",
+      "Used": "This catalog has been used. You can deactivate it to stop offering it.",
+      "ExternalSource": "This catalog has an external source and cannot be deleted.",
+      "PendingProposal": "You can discard this proposal in the editor.",
+      "HistoryIncomplete": "The history cannot confirm that this catalog has never been used.",
+      "changed": "The catalog has changed. Reopen it before deleting it.",
+      "blocked": "This catalog can no longer be deleted. Check its status again.",
+      "unsaved": "Save or discard your changes before deleting the catalog.",
+      "ambiguous": "Some catalogs have the same name. Open the catalog to check its options before deleting it.",
+      "pending": "Deleting…",
+      "success": "Catalog “{{name}}” was deleted."
+    },
     "proposed": {
       "approve": "Approve and activate",
       "discard": "Discard proposal",
