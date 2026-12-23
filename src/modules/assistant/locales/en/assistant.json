@@ -559,6 +559,14 @@
           "noPermission": "You no longer have the View records permission.",
           "noTarget": "The document is no longer available."
         },
+        "reopen": {
+          "name": "Reopen a document",
+          "open": "Review and reopen",
+          "applied": "Document reopened",
+          "target": "Received document",
+          "noPermission": "You no longer have the View responses permission.",
+          "noTarget": "The document is no longer available."
+        },
         "record": {
           "name": "Submit a document to the form",
           "open": "Review and submit to the form",

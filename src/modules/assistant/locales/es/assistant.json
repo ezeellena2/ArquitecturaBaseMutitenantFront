@@ -559,6 +559,14 @@
           "noPermission": "Ya no tenés el permiso «Ver respuestas».",
           "noTarget": "El documento ya no está disponible."
         },
+        "reopen": {
+          "name": "Volver a abrir un documento",
+          "open": "Revisar y volver a abrir",
+          "applied": "Documento reabierto",
+          "target": "Documento recibido",
+          "noPermission": "Ya no tenés el permiso «Ver respuestas».",
+          "noTarget": "El documento ya no está disponible."
+        },
         "record": {
           "name": "Pasar un documento al formulario",
           "open": "Revisar y pasar al formulario",

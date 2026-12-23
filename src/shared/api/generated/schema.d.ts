@@ -21196,7 +21196,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; General.ConcurrencyConflict; Forms.Document.NotDiscarded */
+                /** @description Conflict; General.ConcurrencyConflict; Forms.Document.AlreadyResolved; Forms.Document.NotDiscarded */
                 409: {
                     headers: {
                         [name: string]: unknown;

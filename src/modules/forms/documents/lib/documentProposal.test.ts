@@ -22,6 +22,14 @@ const proposal: AssistantProposal<boolean> = {
 };
 
 describe("una propuesta para un documento", () => {
+  it("no propone confirmar una propuesta ya descartada y permite reabrir solo la conservada", () => {
+    const discarded = { ...document, state: "Discarded" as const };
+    expect(reviewedDocumentProposal(proposal, discarded)).toBeUndefined();
+    const reopen = { ...proposal, action: { ...proposal.action, id: "formdocuments.reopen" as const } };
+    expect(reviewedDocumentProposal(reopen, discarded)?.version).toBe(7);
+    expect(reviewedDocumentProposal(reopen, document)).toBeUndefined();
+    expect(reviewedDocumentProposal(reopen, { ...discarded, canReview: false })).toBeUndefined();
+  });
   it("usa la versión que la persona está revisando y no guarda por abrirla", () => {
     const reviewed = reviewedDocumentProposal(proposal, document);
     expect(reviewed).toEqual({ proposalId, version: 7, markApplied });

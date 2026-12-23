@@ -404,6 +404,25 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "fields": []
   },
   {
+    "id": "formdocuments.reopen",
+    "version": 1,
+    "kind": "other",
+    "requirement": {
+      "kind": "organization",
+      "permission": "formrecords.read"
+    },
+    "module": "forms",
+    "saveRoute": "POST api/organization/forms/documents/{id}/reopen",
+    "confirmation": "dialog",
+    "screen": "formDocuments",
+    "effect": "none",
+    "target": {
+      "readRoute": "GET api/organization/forms/documents/{id}"
+    },
+    "fieldsFromTarget": false,
+    "fields": []
+  },
+  {
     "id": "formpersondata.create",
     "version": 1,
     "kind": "create",
@@ -987,6 +1006,7 @@ export const assistantActionKeys = [
   "formcatalogs.discard@1",
   "formdocuments.discard@1",
   "formdocuments.record@1",
+  "formdocuments.reopen@1",
   "formpersondata.create@1",
   "formpersondata.edit@1",
   "formpersondata.values.edit@1",
