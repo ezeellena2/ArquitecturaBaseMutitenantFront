@@ -15,6 +15,16 @@ import { numberStatusTones } from "./status";
 
 export const numberCompany = (number: WhatsAppNumberResponse, t: TFunction): string => number.company?.name ?? t("whatsapp:numbers.wholeOrganization");
 
+type NumberCell = (number: WhatsAppNumberResponse) => ReactNode;
+
+export function createNumberColumns(t: TFunction, identity: NumberCell, status: NumberCell, actions: NumberCell): Column<WhatsAppNumberResponse>[] {
+  return [
+    { id: "number", header: t("whatsapp:numbers.columns.number"), type: "custom", mobile: "primary", cell: identity },
+    { id: "status", header: t("whatsapp:numbers.columns.status"), type: "custom", mobile: "status", className: "w-56 text-right", cell: status },
+    { id: "actions", header: t("whatsapp:numbers.columns.actions"), type: "actions", cell: actions },
+  ];
+}
+
 /** H13. La terminación y el destino abren una consulta. Las acciones quedan fuera del botón. */
 export function numberRows(t: TFunction, label: (number: WhatsAppNumberResponse) => string,
   open: (number: WhatsAppNumberResponse, trigger: HTMLElement | null) => void,
@@ -24,11 +34,7 @@ export function numberRows(t: TFunction, label: (number: WhatsAppNumberResponse)
       <MessageCircle aria-hidden="true" className="size-4" /></span>}
     title={label(number)} onOpen={(trigger) => open(number, trigger)} />;
   const status = (number: WhatsAppNumberResponse) => <NumberStatus number={number} onInfo={onInfo} />;
-  const columns: Column<WhatsAppNumberResponse>[] = [
-    { id: "number", header: t("whatsapp:numbers.columns.number"), type: "custom", mobile: "primary", cell: identity },
-    { id: "status", header: t("whatsapp:numbers.columns.status"), type: "custom", mobile: "status", className: "w-56 text-right", cell: status },
-    { id: "actions", header: t("whatsapp:numbers.columns.actions"), type: "actions", cell: actions },
-  ];
+  const columns = createNumberColumns(t, identity, status, actions);
   const mobileRow = (number: WhatsAppNumberResponse) =>
     <CompactPhoneRow key={number.id} identity={identity(number)} summary={status(number)} trailing={actions(number)} />;
   return { columns, mobileRow };
