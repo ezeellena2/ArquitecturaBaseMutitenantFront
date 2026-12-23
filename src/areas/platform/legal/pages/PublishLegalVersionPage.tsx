@@ -1,5 +1,6 @@
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { CalendarDays, Languages, FileText } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
 import { useCallback, useMemo, useRef, useState } from "react";
@@ -68,7 +69,7 @@ function LegalVersionEditor({ initialKind, cultures, documents }: { initialKind:
   const schema = useMemo(() => legalFormSchema(cultures, t), [cultures, t]);
   const { form } = useEditForm<undefined, LegalForm, LegalForm>({ read: undefined, toValues: () => ({ kind: initialKind, effectiveOn: null, dateValid: true, contents: cultures.map((culture) => ({ culture: culture.code, text: "" })) }), resolver: zodResolver(schema), reValidateMode: "onSubmit" });
   const kind = useController({ control: form.control, name: "kind" }); const date = useController({ control: form.control, name: "effectiveOn" });
-  const [failure, setFailure] = useState<unknown>(); const [confirmation, setConfirmation] = useState<LegalPublicationOperation | null>(null); const [operation, setOperation] = useState<LegalPublicationOperation | null>(null);
+  const [failure, setFailure] = useState<unknown>(); const [confirmation, setConfirmation] = useState<(LegalPublicationOperation & { number: number }) | null>(null); const [operation, setOperation] = useState<LegalPublicationOperation | null>(null);
   const active = useMountedRef(); const draft = useRef(0); const choice = useRef(false);
   const abandon = useCallback(() => { draft.current++; choice.current = false; setOperation(null); setConfirmation(null); setFailure(undefined); }, []);
   const edit = useEditPage({ isDirty: form.formState.isDirty, error: failure, onNavigationAttempt: abandon, onSeeNew: () => { setFailure(undefined); }, onContinueEditing: () => setFailure(undefined) });
@@ -92,6 +93,11 @@ function LegalVersionEditor({ initialKind, cultures, documents }: { initialKind:
   // Mientras espera «Confirmá que sos vos», el formulario y «Publicar» se ven como antes (tablero Legales).
   const busy = useVisiblePending(action.isPending);
   const number = nextVersion(documents.find((document) => document.kind === kind.field.value));
+  const [renumbered, setRenumbered] = useState(false);
+  if (confirmation && !operation && confirmation.number !== number) {
+    setConfirmation(null);
+    setRenumbered(true);
+  }
   const name = t(`enums:LegalDocumentKind.${kind.field.value}`);
   // «Confirmá que sos vos» (Legales): «Para publicar la versión 3 de Términos y condiciones, …».
   useRecentAuthenticationPurpose(t("platformLegal:reauthPurpose", { version: format.formatInteger(number), name }));
@@ -106,35 +112,36 @@ function LegalVersionEditor({ initialKind, cultures, documents }: { initialKind:
     const submittedDraft = draft.current;
     return form.handleSubmit((values) => {
       if (!active.current || !edit.canAct() || draft.current !== submittedDraft || !values.effectiveOn) return;
-      setFailure(undefined); setConfirmation({ kind: values.kind, effectiveOn: values.effectiveOn, contents: values.contents, draft: submittedDraft });
+      setFailure(undefined); setRenumbered(false); setConfirmation({ number, kind: values.kind, effectiveOn: values.effectiveOn, contents: values.contents, draft: submittedDraft });
     })(event);
   }
   const confirm = () => {
     const values = form.getValues();
-    if (!confirmation || action.isPending || !active.current || !edit.canAct() || !samePublication(confirmation, { kind: values.kind, effectiveOn: values.effectiveOn ?? "", contents: values.contents, draft: draft.current })) return;
+    if (!confirmation || confirmation.number !== number || action.isPending || !active.current || !edit.canAct() || !samePublication(confirmation, { kind: values.kind, effectiveOn: values.effectiveOn ?? "", contents: values.contents, draft: draft.current })) return;
     choice.current = true;
     setOperation(confirmation);
   };
   const title = t("platformLegal:newVersion");
   return <>
     {operation && !edit.isBlocked ? <LegalPublicationOwner key={operation.draft} operation={operation} meta={action.meta} execute={execute} /> : null}
-    <Page title={title} summary={t("platformLegal:draftSummary", { name, version: format.formatInteger(number) })} phoneSubtitle={name}
+    <Page title={title} cover={{ leading: <FileText className="size-5" /> }} summary={<><span className="mr-2 inline-block rounded-md border border-current px-1.5 font-semibold">{t("platformLegal:draft")}</span><span>{t("platformLegal:draftSummary", { name, version: format.formatInteger(number) })}</span></>} phoneSubtitle={name}
       backTo={{ to: "/plataforma/legales", label: t("platformLegal:backToList") }} banner={edit.banner}
       actions={<><Button type="button" variant="outline" onClick={() => { abandon(); void navigate("/plataforma/legales"); }}>{t("common:actions.cancel")}</Button><Button type="submit" form="legal-editor" pending={busy} pendingLabel={t("platformLegal:publishing")}>{t("platformLegal:publish")}</Button></>}>
+      {renumbered ? <Banner tone="info">{t("platformLegal:changed")}</Banner> : null}
       <Banner tone="warning">{t("platformLegal:warning")}</Banner>
       <form id="legal-editor" aria-label={title} noValidate onSubmit={(event) => { void submit(event); }} className="flex flex-col gap-3.5">
         {edit.formError}
-        <Section title={t("platformLegal:versionTitle")} phone="untitled"><SectionFields className="grid gap-3.5 lg:grid-cols-2 lg:gap-x-5">
+        <Section headingIcon={<CalendarDays className="size-4" />} title={t("platformLegal:versionTitle")} phone="inset"><SectionFields className="grid gap-3.5 lg:grid-cols-2 lg:gap-x-5">
           <FormField label={t("platformLegal:fields.document")} required error={form.formState.errors.kind?.message}>
             <Picker value={kind.field.value || null} disabled={busy} onChange={(value) => { if (value === kind.field.value) return; abandon(); kind.field.onChange(value); form.clearErrors("kind"); }}
               options={[{ value: "Terms", label: t("enums:LegalDocumentKind.Terms") }, { value: "Privacy", label: t("enums:LegalDocumentKind.Privacy") }]} />
           </FormField>
-          <FormField label={t("platformLegal:fields.effectiveOn")} required error={form.formState.errors.effectiveOn?.message}>
+          <FormField label={t("platformLegal:fields.effectiveOn")} help={t("platformLegal:dateHelp")} required error={form.formState.errors.effectiveOn?.message}>
             <DateField value={date.field.value} disabled={busy} placeholder={t("platformLegal:datePlaceholder")} invalidMessage={form.formState.errors.effectiveOn ? null : t("platformLegal:validation.dateInvalid")}
               onValidityChange={(valid) => { form.setValue("dateValid", valid, { shouldDirty: true }); }} onChange={(value) => { abandon(); date.field.onChange(value); form.clearErrors("effectiveOn"); }} />
           </FormField>
         </SectionFields></Section>
-        <Section title={t("platformLegal:contentTitle")} phone="inset"><SectionFields className="grid gap-3.5 lg:grid-cols-2 lg:gap-x-5">
+        <Section headingIcon={<Languages className="size-4" />} title={t("platformLegal:contentTitle")} phone="inset"><SectionFields className="grid gap-3.5 lg:grid-cols-2 lg:gap-x-5">
           {cultures.map((culture, index) => <FormField key={culture.code} label={contentLabel(culture, t)} required error={form.formState.errors.contents?.[index]?.text?.message}>
             <Textarea {...form.register(`contents.${index}.text`)} maxLength={legalDocumentMaxLength} disabled={busy} onChange={(event) => { abandon(); void form.register(`contents.${index}.text`).onChange(event); form.clearErrors(`contents.${index}.text`); }} />
           </FormField>)}
@@ -142,7 +149,7 @@ function LegalVersionEditor({ initialKind, cultures, documents }: { initialKind:
       </form>
     </Page>
     {confirmation && !edit.isBlocked ? <Dialog open onOpenChange={(open) => { if (!open) abandon(); }}><DialogContent role="alertdialog" size="sm" showCloseButton={false}>
-      <DialogHeader><DialogTitle>{t("platformLegal:confirmTitle", { version: format.formatInteger(number), name: t(`enums:LegalDocumentKind.${confirmation.kind}`) })}</DialogTitle></DialogHeader>
+      <DialogHeader><DialogTitle>{t("platformLegal:confirmTitle", { version: format.formatInteger(confirmation.number), name: t(`enums:LegalDocumentKind.${confirmation.kind}`) })}</DialogTitle></DialogHeader>
       <DialogBody><DialogDescription>{t("platformLegal:confirmDescription", { date: format.formatDate(confirmation.effectiveOn) })}</DialogDescription></DialogBody>
       <DialogFooter><Button type="button" variant="outline" onClick={abandon}>{t("common:actions.cancel")}</Button><Button type="button" pending={busy} pendingLabel={t("platformLegal:publishing")} onClick={confirm}>{t("platformLegal:publish")}</Button></DialogFooter>
     </DialogContent></Dialog> : null}

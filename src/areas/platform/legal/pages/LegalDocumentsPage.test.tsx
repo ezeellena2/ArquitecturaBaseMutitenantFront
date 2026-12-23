@@ -25,16 +25,30 @@ beforeEach(async () => {
 afterEach(() => vi.restoreAllMocks());
 
 describe("Documentos legales", () => {
-  // Legales-Base2 (263): un dato por columna; la versión programada y su fecha, en sus columnas, sin nada debajo del nombre.
-  it("muestra cada dato en su columna: la versión vigente, desde cuándo, la programada y desde cuándo; axe", async () => {
+  it("F6 consultar distingue vigencia y programación, permite cerrar y no publica", async () => {
+    const user = userEvent.setup(); let writes = 0;
+    server.use(http.post("/api/platform/legal-documents", () => { writes++; return HttpResponse.json({}); }));
+    renderRouteWithProviders("/plataforma/legales", { as: "platform-operator" });
+    const name = await screen.findByRole("button", { name: "Política de privacidad" });
+    await user.click(name);
+    const dialog = within(await screen.findByRole("dialog"));
+    expect(dialog.getByText("Versión 1")).toBeVisible();
+    expect(dialog.getByText("Versión 2")).toBeVisible();
+    expect(dialog.getByText("01/11/2026, 00:00")).toBeVisible();
+    expect(dialog.getByText(/Consultar el documento no implica aceptarlo/)).toBeVisible();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(name).toHaveFocus());
+    expect(writes).toBe(0);
+  });
+  it("lista compacta con vigencia y programación juntas por versión y axe", async () => {
     const { container } = renderRouteWithProviders("/plataforma/legales", { as: "platform-operator" });
     expect(await screen.findByText("2 documentos · 4 versiones publicadas")).toBeVisible();
     const table = screen.getByRole("table");
     expect(within(table).getAllByRole("columnheader").map((header) => header.textContent))
-      .toEqual(["Documento", "Versión vigente", "Vigente desde", "Versión programada", "Vigente desde", "Acciones"]);
+      .toEqual(["Documento", "Versión vigente", "Versión programada", "Acciones"]);
     const cells = (name: string) => within(within(table).getByText(name).closest("tr")!).getAllByRole("cell").map((cell) => cell.textContent);
-    expect(cells("Términos y condiciones").slice(0, 5)).toEqual(["Términos y condiciones", "Versión 2", "01/06/2026", "—", "—"]);
-    expect(cells("Política de privacidad").slice(0, 5)).toEqual(["Política de privacidad", "Versión 1", "12/01/2026", "Versión 2", "01/11/2026"]);
+    expect(cells("Términos y condiciones").slice(0, 3)).toEqual(["Términos y condiciones", "Versión 2 01/06/2026", "—"]);
+    expect(cells("Política de privacidad").slice(0, 3)).toEqual(["Política de privacidad", "Versión 1 12/01/2026", "Versión 2 01/11/2026"]);
     expect(screen.queryByText(/·/, { selector: "td *" })).not.toBeInTheDocument();
     expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
@@ -48,21 +62,20 @@ describe("Documentos legales", () => {
     await waitFor(() => expect(screen.queryByRole("table")).not.toBeInTheDocument());
     expect(await screen.findByRole("button", { name: /^Documento( |$)/ })).toHaveTextContent("Política de privacidad");
   });
-  // M-Filas-Base2 (M-Legales, 263): cada documento es una tarjeta con cada dato nombrado, sin datos unidos con «·».
-  it("390 muestra cada documento como una tarjeta con sus datos nombrados, y el FAB", async () => {
+  it("390 abre la consulta desde la fila compacta y conserva el FAB", async () => {
     const restore = asPhone(); const { container } = renderRouteWithProviders("/plataforma/legales", { as: "platform-operator" });
     const privacy = (await screen.findByText("Política de privacidad")).closest("li")!; expect(screen.getByText("Administración")).toBeVisible();
-    expect(within(privacy).getAllByRole("term").map((term) => term.textContent)).toEqual(["Vigente", "Vigente desde", "Programada", "Desde"]);
-    expect(within(privacy).getAllByRole("definition").map((value) => value.textContent)).toEqual(["Versión 1", "12/01/2026", "Versión 2", "01/11/2026"]);
-    expect(privacy.textContent).not.toContain("·");
+    expect(privacy).toHaveTextContent("v1 vigente");
+    expect(privacy).toHaveTextContent("v2 desde el 01/11/2026");
+    expect(within(privacy).getByRole("button", { name: "Política de privacidad" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Publicar versión nueva" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Volver" })).toHaveAttribute("href", "/plataforma/mas"); expect(await axe(container)).toHaveNoViolations(); restore();
   });
   it("sin versión vigente conserva el vacío común y el resumen de versiones real", async () => {
     server.use(http.get("/api/platform/legal-documents", () => HttpResponse.json([{ kind: "Terms", currentVersion: null, currentEffectiveAtUtc: null, versions: [] }])));
     renderRouteWithProviders("/plataforma/legales", { as: "platform-operator" });
-    expect(await screen.findByText("1 documentos · 0 versiones publicadas")).toBeVisible();
-    expect(within(screen.getByText("Términos y condiciones").closest("tr")!).getAllByRole("cell").slice(1, 5).map((cell) => cell.textContent)).toEqual(["—", "—", "—", "—"]);
+    expect(await screen.findByText("1 documento · 0 versiones publicadas")).toBeVisible();
+    expect(within(screen.getByText("Términos y condiciones").closest("tr")!).getAllByRole("cell").slice(1, 3).map((cell) => cell.textContent)).toEqual(["—", "—"]);
     expect(screen.queryByText(/Versión \d/)).not.toBeInTheDocument();
   });
   it("en-US formatea vigencias y futura con la cultura efectiva", async () => {
@@ -70,7 +83,7 @@ describe("Documentos legales", () => {
     await screen.findByText("2 documentos · 4 versiones publicadas");
     await act(async () => { page.queryClient.setQueryData(currentUserQueryKey, { ...platformOperator, culture: "en-US" }); });
     expect(await screen.findByText("2 documents · 4 published versions")).toBeVisible();
-    expect(within(screen.getByText("Privacy policy").closest("tr")!).getAllByRole("cell").slice(1, 5).map((cell) => cell.textContent))
-      .toEqual(["Version 1", "01/12/2026", "Version 2", "11/01/2026"]);
+    expect(within(screen.getByText("Privacy policy").closest("tr")!).getAllByRole("cell").slice(1, 3).map((cell) => cell.textContent))
+      .toEqual(["Version 1 01/12/2026", "Version 2 11/01/2026"]);
   });
 });

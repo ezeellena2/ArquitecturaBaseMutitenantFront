@@ -10,7 +10,7 @@ import type { ApiSchemas } from "@/shared/api/types";
 import { meHandlerFor, referenceDataFixture } from "@/test/mocks/handlers";
 import { platformOperator } from "@/test/mocks/currentUsers";
 import { server } from "@/test/mocks/server";
-import { asPhone, cardData } from "@/test/utils/phone";
+import { asPhone } from "@/test/utils/phone";
 import { renderRouteWithProviders, renderWithProviders } from "@/test/utils/renderWithProviders";
 import { routes } from "@/app/routes";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
@@ -24,6 +24,7 @@ const resolved: Recovery = { ...pending, id: "r3", accountId: "rosa", accountNam
 const counts = { total: 4, statuses: [{ status: "Pending", count: 2 }, { status: "Approved", count: 1 }, { status: "Rejected", count: 1 }] };
 function list(items: Recovery[] = [pending, noAccount, resolved], pageSize = 10) { return { items, page: 1, pageSize, totalCount: items.length, totalPages: items.length ? 1 : 0, hasPrevious: false, hasNext: false }; }
 async function open(user: ReturnType<typeof userEvent.setup>, label = "Revisar", name = "Pablo Ortiz") {
+  if (label === "Ver detalle") { await user.click(await screen.findByRole("button", { name })); return screen.getByRole("dialog"); }
   const trigger = await screen.findByRole("button", { name: `Acciones de ${name}` }); trigger.focus(); await user.keyboard("{ArrowDown}");
   await user.click(await screen.findByRole("menuitem", { name: label })); return screen.getByRole("dialog");
 }
@@ -38,18 +39,57 @@ beforeEach(async () => {
 });
 
 describe("Recuperaciones de Plataforma", () => {
+  it("F6 consultar no decide, revisar conserva el filtro y cancelar no escribe", async () => {
+    const user = userEvent.setup(); let writes = 0;
+    server.use(http.post("/api/platform/recoveries/r1/approve", () => { writes++; return HttpResponse.json({ version: 13 }); }));
+    const { router } = renderRouteWithProviders("/plataforma/recuperaciones?status=Pending", { as: "platform-operator" });
+    const name = await screen.findByRole("button", { name: "Pablo Ortiz" });
+    expect(screen.queryByText(pending.newMethod)).not.toBeInTheDocument();
+    await user.click(name);
+    const detail = within(await screen.findByRole("dialog"));
+    expect(detail.getByText("Pendiente")).toBeVisible();
+    expect(detail.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(detail.getByRole("link", { name: "Pablo Ortiz" })).toHaveAttribute("href", "/plataforma/cuentas/pablo");
+    await user.click(detail.getByRole("button", { name: "Revisar" }));
+    await user.type(screen.getByRole("textbox", { name: "Motivo" }), "Prueba");
+    await user.click(screen.getByRole("button", { name: "Cancelar" }));
+    await waitFor(() => expect(name).toHaveFocus());
+    expect(router.state.location.search).toContain("status=Pending");
+    expect(writes).toBe(0);
+  });
+  it("F6 cancelar identidad al rechazar conserva el motivo sin repetir la decisión", async () => {
+    const user = userEvent.setup(); let calls = 0;
+    server.use(http.post("/api/platform/recoveries/r1/reject", () => {
+      calls++;
+      return HttpResponse.json({ code: "Auth.Platform.ReauthenticationRequired" }, { status: 403 });
+    }));
+    renderRouteWithProviders("/plataforma/recuperaciones", { as: "platform-operator" });
+    await open(user); await send(user, "Rechazar");
+    const proof = await screen.findByRole("dialog", { name: "Confirmá que sos vos" });
+    expect(proof).toHaveTextContent("Para rechazar el pedido de Pablo Ortiz");
+    await user.click(within(proof).getByRole("button", { name: "Cancelar" }));
+    expect(await screen.findByRole("textbox", { name: "Motivo" })).toHaveValue("Revisión");
+    expect(calls).toBe(1);
+  });
+  it("F6 un pedido sin cuenta omite el nombre residual también en la revisión", async () => {
+    server.use(http.get("/api/platform/recoveries/paged", () => HttpResponse.json(list([{ ...noAccount, accountName: "Dato residual" }]))));
+    renderRouteWithProviders("/plataforma/recuperaciones", { as: "platform-operator" });
+    const dialog = await open(userEvent.setup(), "Revisar", "Sin cuenta");
+    expect(dialog).not.toHaveTextContent("Dato residual");
+    expect(within(dialog).getByRole("button", { name: "Aprobar" })).toBeDisabled();
+  });
   it("banda global, datos tapados, fecha UTC, vínculo por accountId y axe", async () => {
     const { container } = renderRouteWithProviders("/plataforma/recuperaciones", { as: "platform-operator" });
     expect(await screen.findByRole("heading", { name: "Recuperaciones", level: 1 })).toBeVisible();
     expect(await screen.findByText("4 pedidos · 2 pendientes")).toBeVisible();
-    expect(screen.getByRole("link", { name: "Pablo Ortiz" })).toHaveAttribute("href", "/plataforma/cuentas/pablo");
-    expect(screen.getByText("Sin cuenta")).toBeVisible(); expect(screen.getAllByText("pa•••@gmail.com").length).toBeGreaterThan(0);
+    expect(screen.getByRole("button", { name: "Pablo Ortiz" })).toBeVisible();
+    expect(screen.getByText("Sin cuenta")).toBeVisible(); expect(screen.queryByText("pa•••@gmail.com")).not.toBeInTheDocument();
     expect(screen.getAllByText("27/09/2026, 10:20").length).toBeGreaterThan(0); expect(await axe(container)).toHaveNoViolations();
   });
   it("accountId presente con nombre null conserva vacío y permite aprobar; nombre presente sin id no inventa cuenta", async () => {
     const user = userEvent.setup(); server.use(http.get("/api/platform/recoveries/paged", () => HttpResponse.json(list([{ ...pending, accountName: null }, { ...noAccount, accountName: "Nombre residual" }]))));
     renderRouteWithProviders("/plataforma/recuperaciones", { as: "platform-operator" });
-    expect(await screen.findByRole("link", { name: "Sin dato" })).toHaveAttribute("href", "/plataforma/cuentas/pablo");
+    expect(await screen.findByRole("button", { name: "Sin dato" })).toBeVisible();
     expect(screen.queryByText("Nombre residual")).not.toBeInTheDocument();
     await open(user, "Revisar", "27/09/2026, 10:20"); expect(within(screen.getByRole("dialog")).getByRole("button", { name: "Aprobar" })).toBeEnabled(); expect(within(screen.getByRole("dialog")).queryByText("Ninguna")).not.toBeInTheDocument();
   });
@@ -62,7 +102,7 @@ describe("Recuperaciones de Plataforma", () => {
     server.use(http.get("/api/platform/recoveries/paged", ({ request }) => HttpResponse.json(new URL(request.url).searchParams.has("search") ? list([]) : list())));
     const user = userEvent.setup(); const { router } = renderRouteWithProviders("/plataforma/recuperaciones?search=nada", { as: "platform-operator" });
     expect(await screen.findByText("Ningún pedido coincide con los filtros")).toBeVisible(); expect(screen.getByText("4 pedidos · 2 pendientes")).toBeVisible(); expect(screen.queryByRole("button", { name: pickerName("Filas por página") })).not.toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Limpiar filtros" })); await screen.findByRole("link", { name: "Pablo Ortiz" }); expect(router.state.location.search).toBe("");
+    await user.click(screen.getByRole("button", { name: "Limpiar filtros" })); await screen.findByRole("button", { name: "Pablo Ortiz" }); expect(router.state.location.search).toBe("");
   });
   it("Estado ofrece sus opciones sin cantidades y búsqueda llega a la API con el filtro, reiniciando página", async () => {
     const urls: URL[] = []; server.use(http.get("/api/platform/recoveries/paged", ({ request }) => { urls.push(new URL(request.url)); return HttpResponse.json(list()); }));
@@ -78,7 +118,7 @@ describe("Recuperaciones de Plataforma", () => {
     const rows = Array.from({ length: size }, (_, index) => ({ ...pending, id: `r${index}`, accountId: `p${index}`, accountName: `Persona ${index}` }));
     server.use(http.get("/api/platform/recoveries/paged", () => HttpResponse.json(list(rows, size === 50 ? 50 : 10))));
     renderRouteWithProviders(`/plataforma/recuperaciones${size === 50 ? "?pageSize=50" : ""}`, { as: "platform-operator" });
-    await screen.findByRole("link", { name: "Persona 0" }); expect(screen.getAllByRole("row")).toHaveLength(size + 1); expect(screen.getByText(size === 1 ? "1 de 1" : "1–50 de 50")).toBeVisible();
+    await screen.findByRole("button", { name: "Persona 0" }); expect(screen.getAllByRole("row")).toHaveLength(size + 1); expect(screen.getByText(size === 1 ? "1 de 1" : "1–50 de 50")).toBeVisible();
   });
   it("revisión: Pedido en cuerpo, grilla y motivo obligatorio para ambas acciones", async () => {
     const user = userEvent.setup(); const { container } = renderRouteWithProviders("/plataforma/recuperaciones", { as: "platform-operator" }); const dialog = await open(user);
@@ -153,7 +193,7 @@ describe("Recuperaciones de Plataforma", () => {
       server.use(http.get("/api/platform/recoveries/paged", () => HttpResponse.json(list([{ ...pending, newMethodType: method, newMethod: method === "Phone" ? "+54••••1234" : pending.newMethod }]))),
         http.post("/api/platform/recoveries/r1/approve", () => HttpResponse.json({ code: `Platform.AccountRecovery.${code}`, detail: "Dueño privado owner@example.invalid +5491112345678" }, { status: 409 })));
       const page = renderRouteWithProviders("/plataforma/recuperaciones", { as: "platform-operator" });
-      await screen.findByRole("link", { name: "Pablo Ortiz" });
+      await screen.findByRole("button", { name: "Pablo Ortiz" });
       const english = culture === "en-US";
       if (english) { await act(async () => { page.queryClient.setQueryData(currentUserQueryKey, { ...platformOperator, culture }); }); await screen.findByRole("heading", { name: "Recoveries", level: 1 }); }
       const trigger = screen.getByRole("button", { name: `${english ? "Actions for" : "Acciones de"} Pablo Ortiz` });
@@ -168,15 +208,15 @@ describe("Recuperaciones de Plataforma", () => {
     });
   it("resuelto muestra datos reales y Cerrar, sin formulario", async () => {
     const user = userEvent.setup(); renderRouteWithProviders("/plataforma/recuperaciones", { as: "platform-operator" }); const dialog = await open(user, "Ver detalle", "Rosa Luna");
-    expect(within(dialog).getByText("Laura Díaz")).toBeVisible(); expect(within(dialog).getByText(resolved.reason!)).toBeVisible(); expect(within(dialog).queryByRole("textbox")).not.toBeInTheDocument(); expect(within(dialog).getAllByRole("button", { name: "Cerrar" })).toHaveLength(2);
+    expect(within(dialog).getByText("28/09/2026, 10:00")).toBeVisible(); expect(within(dialog).getByText("Laura Díaz")).toBeVisible(); expect(within(dialog).getByText(resolved.reason!)).toBeVisible(); expect(within(dialog).queryByRole("textbox")).not.toBeInTheDocument(); expect(within(dialog).getAllByRole("button", { name: "Cerrar" })).toHaveLength(2);
   });
   it("403 principal bloquea; error de lista permite reintentar", async () => {
     server.use(http.get("/api/platform/recoveries/paged", () => HttpResponse.json({ code: "Authorization.Forbidden" }, { status: 403 })));
     renderRouteWithProviders("/plataforma/recuperaciones", { as: "platform-operator" }); expect(await screen.findByText("No tenés permiso.")).toBeVisible();
   });
-  it("390 tiene sólo Filtros, fecha corta y filas sin avatar; revisión con axe", async () => {
+  it("390 tiene búsqueda, filtro y fila compacta sin métodos; revisión con axe", async () => {
     asPhone(); const user = userEvent.setup(); const { container } = renderRouteWithProviders("/plataforma/recuperaciones", { as: "platform-operator" });
-    await screen.findByText("Pablo Ortiz"); expect(screen.queryByRole("table")).not.toBeInTheDocument(); expect(screen.getByRole("button", { name: "Filtros" })).toBeVisible(); expect(screen.queryByRole("button", { name: "Buscar por cuenta, correo o teléfono" })).not.toBeInTheDocument(); expect(screen.getAllByText("27/09/2026, 10:20").length).toBeGreaterThan(0); const card = screen.getByText("Pablo Ortiz").closest("li")!; expect(cardData(card)).toEqual([["Estado", "Pendiente"], ["Fecha y hora", "27/09/2026, 10:20"], ["Método de antes", "pa•••@kappa.ejemplo.com"], ["Método nuevo", "pa•••@gmail.com"]]); expect(card.textContent).not.toContain("→");
+    await screen.findByText("Pablo Ortiz"); expect(screen.queryByRole("table")).not.toBeInTheDocument(); expect(screen.getByRole("button", { name: "Filtros" })).toBeVisible(); expect(screen.queryByRole("button", { name: "Buscar por cuenta, correo o teléfono" })).not.toBeInTheDocument(); expect(screen.getAllByText("27/09/2026, 10:20").length).toBeGreaterThan(0); const card = screen.getByText("Pablo Ortiz").closest("li")!; expect(card).toHaveTextContent("Pendiente"); expect(card).not.toHaveTextContent(pending.newMethod); expect(screen.getByRole("searchbox", { name: "Buscar por cuenta, correo o teléfono" })).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Acciones de Pablo Ortiz" })); await user.click(await screen.findByRole("menuitem", { name: "Revisar" })); await screen.findByRole("textbox", { name: "Motivo" }); expect(await axe(container)).toHaveNoViolations();
   });
   it("cambiar accountId abandona motivo, aunque siga Pendiente; volver no revive el diálogo", async () => {
@@ -193,13 +233,13 @@ describe("Recuperaciones de Plataforma", () => {
     await act(async () => { await page.queryClient.invalidateQueries({ queryKey: recoveriesQueryRoot }); }); await open(user, "Ver detalle"); expect(within(screen.getByRole("dialog")).getByText("Operador real")).toBeVisible(); expect(within(screen.getByRole("dialog")).getByText("Motivo persistido")).toBeVisible();
   });
   it("en-US traduce banda, fechas y estado; busca con Accept-Language efectivo", async () => {
-    const page = renderRouteWithProviders("/plataforma/recuperaciones", { as: "platform-operator" }); await screen.findByRole("link", { name: "Pablo Ortiz" });
+    const page = renderRouteWithProviders("/plataforma/recuperaciones", { as: "platform-operator" }); await screen.findByRole("button", { name: "Pablo Ortiz" });
     await act(async () => { page.queryClient.setQueryData(currentUserQueryKey, { ...platformOperator, culture: "en-US" }); });
     expect(await screen.findByText("4 requests · 2 pending")).toBeVisible(); expect(screen.getAllByText("09/27/2026, 10:20 AM").length).toBeGreaterThan(0); expect(screen.getAllByText("Pending").length).toBeGreaterThan(0);
   });
   it("error de lista reintenta y 403 de conteo secundario no bloquea", async () => {
     let reads = 0; const user = userEvent.setup(); server.use(http.get("/api/platform/recoveries/paged", () => ++reads === 1 ? HttpResponse.json({ code: "Test.List", detail: "Lectura rechazada" }, { status: 400 }) : HttpResponse.json(list())), http.get("/api/platform/recoveries/filter-counts", () => HttpResponse.json({ code: "Authorization.Forbidden" }, { status: 403 })));
-    renderRouteWithProviders("/plataforma/recuperaciones", { as: "platform-operator" }); expect(await screen.findByText("Lectura rechazada")).toBeVisible(); await user.click(screen.getByRole("button", { name: "Reintentar" })); expect(await screen.findByRole("link", { name: "Pablo Ortiz" })).toBeVisible(); expect(screen.queryByText("No tenés permiso.")).not.toBeInTheDocument();
+    renderRouteWithProviders("/plataforma/recuperaciones", { as: "platform-operator" }); expect(await screen.findByText("Lectura rechazada")).toBeVisible(); await user.click(screen.getByRole("button", { name: "Reintentar" })); expect(await screen.findByRole("button", { name: "Pablo Ortiz" })).toBeVisible(); expect(screen.queryByText("No tenés permiso.")).not.toBeInTheDocument();
   });
   it.each(["success", "network", "server"] as const)("cancelar abandona respuesta tardía %s sin aviso ni cerrar un segundo diálogo", async (result) => {
     const user = userEvent.setup(); let release: (() => void) | undefined;
@@ -278,15 +318,17 @@ describe("Recuperaciones de Plataforma", () => {
   });
 });
 
-it.each([false, true])("Phone E.164 y máscaras se conservan en lista y revisión (móvil=%s)", async (phone) => {
+it.each([false, true])("Phone E.164 y máscaras se reservan para la revisión (móvil=%s)", async (phone) => {
   if (phone) asPhone();
   const recovery: Recovery = { ...pending, previousMethodType: "Phone", previousMethod: "•••• 2204", newMethodType: "Phone", newMethod: "+5491123456789" };
   server.use(http.get("/api/platform/recoveries/paged", () => HttpResponse.json(list([recovery]))));
   const user = userEvent.setup(); const { container } = renderRouteWithProviders("/plataforma/recuperaciones", { as: "platform-operator" });
-  expect(await screen.findByText("•••• 2204")).toBeVisible(); expect(await screen.findByText("011 15-2345-6789")).toBeVisible();
+  const name = await screen.findByRole("button", { name: "Pablo Ortiz" });
+  expect(screen.queryByText("•••• 2204")).not.toBeInTheDocument();
   expect(screen.queryByText("+5491123456789")).not.toBeInTheDocument();
-  if (phone) await user.click(screen.getByRole("button", { name: /Pablo Ortiz.*2204/u }));
-  const dialog = phone ? screen.getByRole("dialog") : await open(user);
+  await user.click(name);
+  const dialog = await screen.findByRole("dialog");
+  await user.click(within(dialog).getByRole("button", { name: "Revisar" }));
   expect(within(dialog).getByText("•••• 2204")).toBeVisible(); expect(within(dialog).getByText("011 15-2345-6789")).toBeVisible();
   expect(within(dialog).getByRole("button", { name: "Aprobar" })).toBeEnabled(); expect(await axe(container)).toHaveNoViolations();
 });

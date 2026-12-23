@@ -1,5 +1,6 @@
 import type { PagedResultOfPlatformRecoveryResponse } from "@/shared/api/types";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { KeyRound, ClipboardCheck, FileSearch } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
@@ -12,20 +13,20 @@ import { useFormat } from "@/shared/format/useFormat";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
-import { DataTable, type Column } from "@/shared/ui/DataTable";
+import { DataTable } from "@/shared/ui/DataTable";
 import { FilterBar } from "@/shared/ui/FilterBar";
-import { EyeIcon } from "@/shared/ui/icons";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
+import { useQuickDetail } from "@/shared/hooks/useQuickDetail";
 import { Page } from "@/shared/ui/Page";
 import { Pagination } from "@/shared/ui/Pagination";
 import { RowActions } from "@/shared/ui/RowActions";
 import { Surface } from "@/shared/ui/Surface";
 import { fetchRecoveries, fetchRecoveryCounts, recoveriesQueryKey, recoveriesQueryRoot, recoveryCountsQueryKey, type RecoveriesQuery } from "../api/recoveries";
-import { createRecoveryColumns, recoveryPhoneRow } from "../columns";
+import { recoveryList } from "../columns";
 import { ReviewRecoveryDialog } from "../components/ReviewRecoveryDialog";
 
 const filterKeys = ["status"] as const;
 const statuses: readonly (AccountRecoveryStatus | undefined)[] = [undefined, "Pending", "Approved", "Rejected"];
-interface Confirmation { recovery: PlatformRecoveryResponse; trigger: HTMLElement | null; route: string }
 type OwnWrite = Pick<PlatformRecoveryResponse, "version" | "status" | "reason">;
 
 export function RecoveriesPage() {
@@ -42,42 +43,53 @@ export function RecoveriesPage() {
     const written = ownWrites.get(recovery.id);
     return written && !(recovery.status !== "Pending" && recovery.version >= written.version) ? { ...recovery, ...written } : recovery;
   });
-  const route = location.pathname + location.search; const [dialogRoute, setDialogRoute] = useState(route); const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
-  if (dialogRoute !== route) { setDialogRoute(route); setConfirmation(null); }
-  const currentTarget = rows.find((row) => row.id === confirmation?.recovery.id);
-  const activeConfirmation = confirmation?.route === route && canManage && currentTarget && currentTarget.status === confirmation.recovery.status
-    && currentTarget.accountId === confirmation.recovery.accountId && currentTarget.previousMethod === confirmation.recovery.previousMethod && currentTarget.newMethod === confirmation.recovery.newMethod
-    && currentTarget.previousMethodType === confirmation.recovery.previousMethodType && currentTarget.newMethodType === confirmation.recovery.newMethodType ? confirmation : null;
-  if (confirmation && !activeConfirmation) setConfirmation(null);
-  const open = (recovery: PlatformRecoveryResponse, trigger: HTMLElement | null) => setConfirmation({ recovery, trigger, route });
+  const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
+  const route = location.pathname + location.search;
+  const { selection, open: select, close } = useQuickDetail(route, recoveries.isFetching);
+  const [review, setReview] = useState<PlatformRecoveryResponse | null>(null);
+  const target = selection && canManage && !recoveries.isPlaceholderData && !recoveries.error
+    ? rows.find((row) => row.id === selection.id) : undefined;
+  // Una decisión usa la versión que se abrió. Al cambiar la cuenta o los métodos se retira la revisión.
+  const valid = !review || (target?.status === review.status && target.accountId === review.accountId
+    && target.accountName === review.accountName && target.previousMethod === review.previousMethod && target.newMethod === review.newMethod
+    && target.previousMethodType === review.previousMethodType && target.newMethodType === review.newMethodType);
+  const selected = valid ? target : undefined;
+  if (selection && !selected) close(Promise.resolve());
+  function open(row: PlatformRecoveryResponse, trigger: HTMLElement | null, decide = false) {
+    if (!canManage || recoveries.isPlaceholderData || recoveries.error) return;
+    setReview(decide ? row : null);
+    select(row.id, trigger, rows.indexOf(row));
+  }
   const rowName = (recovery: PlatformRecoveryResponse) => recovery.accountId ? recovery.accountName || format.formatDateTime(recovery.createdAtUtc) : t("platformRecoveries:noAccount");
-  const rowActions = (recovery: PlatformRecoveryResponse) => canManage ? <RowActions label={t("platformRecoveries:rowActions", { name: rowName(recovery) })} title={rowName(recovery)} actions={[
-    { label: t(recovery.status === "Pending" ? "platformRecoveries:actions.review" : "platformRecoveries:actions.detail"), accessibleName: t(recovery.status === "Pending" ? "platformRecoveries:actions.review" : "platformRecoveries:actions.detail"), icon: EyeIcon, onSelect: (trigger) => open(recovery, trigger) },
+  const rowActions = (recovery: PlatformRecoveryResponse) => canManage && recovery.status === "Pending" ? <RowActions label={t("platformRecoveries:rowActions", { name: rowName(recovery) })} title={rowName(recovery)} actions={[
+    { label: t("platformRecoveries:actions.detail"), accessibleName: t("platformRecoveries:actions.detail"), icon: FileSearch, onSelect: (trigger) => open(recovery, trigger) },
+    { label: t("platformRecoveries:actions.review"), accessibleName: t("platformRecoveries:actions.review"), icon: ClipboardCheck, onSelect: (trigger) => open(recovery, trigger, true) },
   ]} /> : null;
-  const columns: Column<PlatformRecoveryResponse>[] = [...createRecoveryColumns(t), { id: "actions", header: t("platformRecoveries:columns.actions"), type: "actions", cell: rowActions }];
+  const { columns, mobileRow } = recoveryList(t, open, rowActions);
   const pending = globalCounts.data?.statuses.find((item) => item.status === "Pending")?.count ?? 0;
-  const summary = globalCounts.data ? globalCounts.data.total === 0 ? t("platformRecoveries:summaryEmpty") : t("platformRecoveries:summary", {
+  const summary = globalCounts.data && !globalCounts.isError ? globalCounts.data.total === 0 ? t("platformRecoveries:summaryEmpty") : t("platformRecoveries:summary", {
     requests: t("platformRecoveries:requests", { count: globalCounts.data.total, total: format.formatInteger(globalCounts.data.total) }),
     pending: t("platformRecoveries:pending", { count: pending, total: format.formatInteger(pending) }),
   }) : undefined;
   const filtered = Boolean(pagination.search || query.status);
   return <>
-    <Page title={t("platformRecoveries:title")} summary={summary} phoneBody="flush">
+    <Page title={t("platformRecoveries:title")} cover={{ leading: <KeyRound className="size-5" /> }} summary={summary} phoneBody="flush">
       <div className="flex flex-col gap-3 md:gap-3.5">
-        <FilterBar sort={{ columns: columns, value: pagination.sort, onChange: pagination.setSort }} phoneTools="filter" screen={t("platformRecoveries:title")} label={t(phone ? "platformRecoveries:filters.phone" : "platformRecoveries:filters.label")} searchLabel={t("platformRecoveries:filters.search")} searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch} clearLabel={t("common:actions.clear")} onClear={filters.clear}
+        <FilterBar className="md:max-lg:[&>div>div:first-child]:w-full" sort={{ columns: columns, value: pagination.sort, onChange: pagination.setSort }} phoneTools="compact" screen={t("platformRecoveries:title")} label={t(phone ? "platformRecoveries:filters.phone" : "platformRecoveries:filters.label")} searchLabel={t("platformRecoveries:filters.search")} searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch} clearLabel={t("common:actions.clear")} onClear={filters.clear}
           filters={[{ key: "status", label: t("platformRecoveries:filters.status"), menuLabel: t("platformRecoveries:filters.statusMenu"), value: query.status ?? "", active: query.status !== undefined,
             onChange: (value) => filters.setFilter("status", value === "all" ? undefined : value), options: statuses.map((value) => ({ value: value ?? "all", label: t(`platformRecoveries:filters.statuses.${value ?? "all"}`) })) }]} />
-        <Surface className="overflow-hidden" phoneFlush><DataTable columns={columns} rows={rows} rowKey={(recovery) => recovery.id} openRowKey={activeConfirmation?.recovery.id ?? null} mobileRow={(recovery) => recoveryPhoneRow(recovery, t, rowActions(recovery), () => open(recovery, null))}
+        <Surface className="overflow-hidden" phoneFlush><DataTable preferList={narrow} columns={columns} rows={rows} rowKey={(recovery) => recovery.id} openRowKey={selected?.id ?? null} mobileRow={mobileRow}
           isLoading={recoveries.isPending} isFetching={recoveries.isFetching} error={recoveries.error ? apiErrorMessage(recoveries.error, t) : undefined} onRetry={() => { void recoveries.refetch(); void globalCounts.refetch(); }}
           emptyTitle={t(filtered ? "platformRecoveries:empty.filtered" : "platformRecoveries:empty.all")} emptyAction={filtered ? <Button variant="outline" onClick={filters.clear}>{t("platformRecoveries:empty.clear")}</Button> : undefined} sort={pagination.sort} onSortChange={pagination.setSort} />
           {paginationProps && paginationProps.totalCount > 0 ? <Pagination {...paginationProps} /> : null}</Surface>
       </div>
     </Page>
-    {activeConfirmation ? <ReviewRecoveryDialog key={`${activeConfirmation.recovery.id}:${activeConfirmation.recovery.status}:${route}`} recovery={activeConfirmation.recovery} returnFocusTo={activeConfirmation.trigger} onClose={() => setConfirmation(null)} onResolved={(response, operation) => {
+    {selected && selection ? <ReviewRecoveryDialog key={selected.id} recovery={review ?? selected} reviewing={Boolean(review)}
+      onReview={() => setReview(selected)} returnFocusTo={selection.trigger} onClose={() => close(Promise.resolve())} onResolved={(response, operation) => {
       const written: OwnWrite = { version: response.version, status: operation.action === "approve" ? "Approved" : "Rejected", reason: operation.reason };
       setOwnWrites((previous) => new Map(previous).set(operation.id, written));
       client.setQueriesData<PagedResultOfPlatformRecoveryResponse>({ queryKey: [...recoveriesQueryRoot, "paged"] }, (data) => data ? { ...data, items: data.items.map((row) => row.id === operation.id ? { ...row, ...written } : row) } : data);
-      toastSuccess(t(operation.action === "approve" ? "platformRecoveries:messages.approved" : "platformRecoveries:messages.rejected", { method: activeConfirmation.recovery.newMethod, account: activeConfirmation.recovery.accountName || format.formatEmpty() }));
+      toastSuccess(t(operation.action === "approve" ? "platformRecoveries:messages.approved" : "platformRecoveries:messages.rejected", { method: selected.newMethod, account: selected.accountName || format.formatEmpty() }));
       void client.invalidateQueries({ queryKey: recoveriesQueryRoot }); void invalidateNotifications(client);
     }} /> : null}
   </>;
