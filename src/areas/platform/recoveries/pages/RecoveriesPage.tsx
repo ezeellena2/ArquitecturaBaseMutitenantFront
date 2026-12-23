@@ -22,7 +22,7 @@ import { Pagination } from "@/shared/ui/Pagination";
 import { RowActions } from "@/shared/ui/RowActions";
 import { Surface } from "@/shared/ui/Surface";
 import { fetchRecoveries, fetchRecoveryCounts, recoveriesQueryKey, recoveriesQueryRoot, recoveryCountsQueryKey, type RecoveriesQuery } from "../api/recoveries";
-import { recoveryList } from "../columns";
+import { createRecoveryColumns, recoveryPhoneRow } from "../columns";
 import { ReviewRecoveryDialog } from "../components/ReviewRecoveryDialog";
 
 const filterKeys = ["status"] as const;
@@ -65,7 +65,7 @@ export function RecoveriesPage() {
     { label: t("platformRecoveries:actions.detail"), accessibleName: t("platformRecoveries:actions.detail"), icon: FileSearch, onSelect: (trigger) => open(recovery, trigger) },
     { label: t("platformRecoveries:actions.review"), accessibleName: t("platformRecoveries:actions.review"), icon: ClipboardCheck, onSelect: (trigger) => open(recovery, trigger, true) },
   ]} /> : null;
-  const { columns, mobileRow } = recoveryList(t, open, rowActions);
+  const columns = createRecoveryColumns(t, open, rowActions);
   const pending = globalCounts.data?.statuses.find((item) => item.status === "Pending")?.count ?? 0;
   const summary = globalCounts.data && !globalCounts.isError ? globalCounts.data.total === 0 ? t("platformRecoveries:summaryEmpty") : t("platformRecoveries:summary", {
     requests: t("platformRecoveries:requests", { count: globalCounts.data.total, total: format.formatInteger(globalCounts.data.total) }),
@@ -78,7 +78,7 @@ export function RecoveriesPage() {
         <FilterBar className="md:max-lg:[&>div>div:first-child]:w-full" sort={{ columns: columns, value: pagination.sort, onChange: pagination.setSort }} phoneTools="compact" screen={t("platformRecoveries:title")} label={t(phone ? "platformRecoveries:filters.phone" : "platformRecoveries:filters.label")} searchLabel={t("platformRecoveries:filters.search")} searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch} clearLabel={t("common:actions.clear")} onClear={filters.clear}
           filters={[{ key: "status", label: t("platformRecoveries:filters.status"), menuLabel: t("platformRecoveries:filters.statusMenu"), value: query.status ?? "", active: query.status !== undefined,
             onChange: (value) => filters.setFilter("status", value === "all" ? undefined : value), options: statuses.map((value) => ({ value: value ?? "all", label: t(`platformRecoveries:filters.statuses.${value ?? "all"}`) })) }]} />
-        <Surface className="overflow-hidden" phoneFlush><DataTable preferList={narrow} columns={columns} rows={rows} rowKey={(recovery) => recovery.id} openRowKey={selected?.id ?? null} mobileRow={mobileRow}
+        <Surface className="overflow-hidden" phoneFlush><DataTable preferList={narrow} columns={columns} rows={rows} rowKey={(recovery) => recovery.id} openRowKey={selected?.id ?? null} mobileRow={(row) => recoveryPhoneRow(row, t, open, rowActions(row))}
           isLoading={recoveries.isPending} isFetching={recoveries.isFetching} error={recoveries.error ? apiErrorMessage(recoveries.error, t) : undefined} onRetry={() => { void recoveries.refetch(); void globalCounts.refetch(); }}
           emptyTitle={t(filtered ? "platformRecoveries:empty.filtered" : "platformRecoveries:empty.all")} emptyAction={filtered ? <Button variant="outline" onClick={filters.clear}>{t("platformRecoveries:empty.clear")}</Button> : undefined} sort={pagination.sort} onSortChange={pagination.setSort} />
           {paginationProps && paginationProps.totalCount > 0 ? <Pagination {...paginationProps} /> : null}</Surface>
