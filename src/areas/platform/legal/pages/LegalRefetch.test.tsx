@@ -46,7 +46,7 @@ async function retryRefetch(page: ReturnType<typeof renderRouteWithProviders>) {
 describe("relectura legal con datos en caché", () => {
   it("lista permanece visible tras falla de fondo y reintento de lectura", async () => {
     const page = renderRouteWithProviders("/plataforma/legales", { as: "platform-operator" });
-    await screen.findByText("2 documentos · 1 versiones publicadas");
+    await screen.findByText("2 documentos · 1 versión publicada");
     const list = screen.getByRole("table");
     await failedRefetch(page);
     expect(screen.getByRole("table")).toBe(list);
