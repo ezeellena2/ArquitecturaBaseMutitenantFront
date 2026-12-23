@@ -7,7 +7,7 @@ import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
 import { DialogDescription } from "@/shared/ui/dialog";
 import { TextWithEmails } from "@/shared/ui/format/EmailText";
 import { toastSuccess } from "@/shared/ui/sonner";
-import { catalogDeletionKey, catalogsQueryRoot, checkCatalogDeletion, deleteCatalog, fetchCatalog } from "../../api/catalogs";
+import { catalogDeletionKey, catalogQueryKey, catalogsQueryRoot, checkCatalogDeletion, deleteCatalog, fetchCatalog } from "../../api/catalogs";
 
 export interface CatalogDeletionTarget {
   id: string;
@@ -53,7 +53,14 @@ export function CatalogDeletionDialog({ target, onClose, onDeleted }: Props) {
     retry: false,
     onError: (error) => { if (isPermissionLossError(error)) void client.invalidateQueries(); },
     onSuccess: () => {
-      void client.invalidateQueries({ queryKey: catalogsQueryRoot });
+      // El editor sigue montado hasta volver a la lista. La ficha y sus páginas de opciones ya no existen.
+      const detail = catalogQueryKey(id);
+      client.removeQueries({ queryKey: detail, type: "inactive" });
+      void client.invalidateQueries({ queryKey: detail, refetchType: "none" });
+      void client.invalidateQueries({
+        queryKey: catalogsQueryRoot,
+        predicate: (query) => !detail.every((part, index) => query.queryKey[index] === part),
+      });
     },
   });
   const reviewed = check.data?.result;
