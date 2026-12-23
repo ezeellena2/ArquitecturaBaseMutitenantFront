@@ -2,7 +2,7 @@
   "id": "jp1-escritorio",
   "titulo": "JP1 · Tareas de Plataforma · escritorio",
   "orden": 984,
-  "resumen": "Propuesta local · Sin efectos ni aprobación.",
+  "resumen": "Diseño aprobado solo en Genérico el 23/12/2026. Simulación sin efectos reales.",
   "pasos": [
     {
       "tablero": "JP1-Tareas",

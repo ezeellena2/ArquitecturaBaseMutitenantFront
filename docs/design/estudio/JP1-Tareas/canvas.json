@@ -1,6 +1,6 @@
 {
   "v": 3,
-  "title": "JP1 · Trabajos automáticos · Para revisar",
+  "title": "JP1 · Trabajos automáticos · Diseño aprobado en Genérico",
   "launch": {
     "view": "canvas",
     "page": "tareas"
@@ -285,79 +285,131 @@
       "spec": "D57 · Tareas automáticas",
       "ruta": "Plataforma / Configuración / Tareas automáticas",
       "control": "Buscá Envíos y abrí su ficha. Revisá qué protege y dónde cambia el plazo.",
-      "limite": "Propuesta de JP1 sobre LC2-V2E-Tareas. Sin efectos ni aprobación. No ampliar permisos al volver."
+      "limite": "JP1 sobre LC2-V2E-Tareas. Diseño aprobado solo en Genérico el 23/12/2026. Sin efectos reales. No ampliar permisos al volver.",
+      "revisiones": {
+        "JP1-Tareas": "365025f670cce4cf26632c96b62d26838939c1d4f4bb992b3b4773d8b4785cd2",
+        "M-JP1-Tareas": "ce976c007c30424453a6bd904d7d10cbae1c6a24dc83a966cb6cd4e7b530afd6"
+      }
     },
     "JP1-Horario": {
       "spec": "D58 · Programación",
       "ruta": "Plataforma / Configuración / Tareas automáticas",
       "control": "Contrastá fin de pausa y primer turno. Probá el límite continuo de siete días.",
-      "limite": "Propuesta de JP1 sobre V2E-Horario. Sin efectos ni aprobación. No ampliar permisos al volver."
+      "limite": "JP1 sobre V2E-Horario. Diseño aprobado solo en Genérico el 23/12/2026. Sin efectos reales. No ampliar permisos al volver.",
+      "revisiones": {
+        "JP1-Horario": "f00ed24152863cd0003d5dd1b9affe71c1b19a5336c527293fc54a2bee95e4e9",
+        "M-JP1-Horario": "939bdb9923c12ab21e4529488fe7db1fe6d8c657d26acaaf251022fb3e42b3a4"
+      }
     },
     "JP1-Manual": {
       "spec": "D59 · Ejecución a pedido",
       "ruta": "Plataforma / Configuración / Tareas automáticas",
       "control": "Comprobá que no hay próximo turno. Ejecutá solo con confirmación.",
-      "limite": "Propuesta de JP1 sobre V2E-Manual. Sin efectos ni aprobación. No ampliar permisos al volver."
+      "limite": "JP1 sobre V2E-Manual. Diseño aprobado solo en Genérico el 23/12/2026. Sin efectos reales. No ampliar permisos al volver.",
+      "revisiones": {
+        "JP1-Manual": "382ccb7ef790e2571cf7cabda35d76a5d76d382cfa9595e5d48fb684b6b5b5dc",
+        "M-JP1-Manual": "97adaa489b23875c0ba0e1f89246b581dafbf4858785ef703041002946a98fd3"
+      }
     },
     "JP1-Desactivada": {
       "spec": "D60 · Limpieza detenida",
       "ruta": "Plataforma / Configuración / Tareas automáticas",
       "control": "Revisá el atraso y las garantías que se mantienen. Reactivar no ejecuta.",
-      "limite": "Propuesta de JP1 sobre V2E-Desactivada. Sin efectos ni aprobación. No ampliar permisos al volver."
+      "limite": "JP1 sobre V2E-Desactivada. Diseño aprobado solo en Genérico el 23/12/2026. Sin efectos reales. No ampliar permisos al volver.",
+      "revisiones": {
+        "JP1-Desactivada": "a95ee053c1799cbbaa8f11066d40f5eab18c1a27b1a9053aa751c69a787faae6",
+        "M-JP1-Desactivada": "3cae7ac9f896c09319b7f3f447d02a76856fa6b9c91b4e6b65d5d6b5c9249880"
+      }
     },
     "JP1-Ejecutar": {
       "spec": "D61 · Confirmar ejecución",
       "ruta": "Plataforma / Configuración / Tareas automáticas",
       "control": "Verificá que una ejecución no altera la pausa ni el horario.",
-      "limite": "Propuesta de JP1 sobre V2E-Ejecutar. Sin efectos ni aprobación. No ampliar permisos al volver."
+      "limite": "JP1 sobre V2E-Ejecutar. Diseño aprobado solo en Genérico el 23/12/2026. Sin efectos reales. No ampliar permisos al volver.",
+      "revisiones": {
+        "JP1-Ejecutar": "1ce6b04f92f6e25eae1a320daf10c39fdd75360e0a9be16bd1e585997b638b7f",
+        "M-JP1-Ejecutar": "959f4ce7f7e8236c3267a89a59dd39d0335a42047ad23a340907fddbbeea8605"
+      }
     },
     "JP1-Aceptada": {
       "spec": "D62 · Solicitud aceptada",
       "ruta": "Plataforma / Configuración / Tareas automáticas",
       "control": "Seguí el identificador 481 hasta obtener su resultado.",
-      "limite": "Propuesta de JP1 sobre V2E-Aceptada. Sin efectos ni aprobación. No ampliar permisos al volver."
+      "limite": "JP1 sobre V2E-Aceptada. Diseño aprobado solo en Genérico el 23/12/2026. Sin efectos reales. No ampliar permisos al volver.",
+      "revisiones": {
+        "JP1-Aceptada": "5384cef99ec80da4b1cfb13a7072a0c01b8121b8becf59e1944aefc50b4c26b4",
+        "M-JP1-Aceptada": "aafa21d7852b5032829277507bc8765004712a6e27d427c33ea92975d0fc9bbb"
+      }
     },
     "JP1-Historial": {
       "spec": "D63 · Historial",
       "ruta": "Plataforma / Configuración / Tareas automáticas",
       "control": "Compará parcial y omitida. Abrí la ejecución por su número.",
-      "limite": "Propuesta de JP1 sobre LC2-V2E-Historial. Sin efectos ni aprobación. No ampliar permisos al volver."
+      "limite": "JP1 sobre LC2-V2E-Historial. Diseño aprobado solo en Genérico el 23/12/2026. Sin efectos reales. No ampliar permisos al volver.",
+      "revisiones": {
+        "JP1-Historial": "4004042cebfeeca563ffbfc35190965d0fc872621dbc6c3a8ef311b713f8e3e8",
+        "M-JP1-Historial": "ffef3fe486eef6801692bef0a27e17c9ee753b63a8b64a5337f1390905d487ed"
+      }
     },
     "JP1-Incierta": {
       "spec": "D64 · Resultado incierto",
       "ruta": "Plataforma / Configuración / Tareas automáticas",
       "control": "Consultá la solicitud original sin repetir el efecto.",
-      "limite": "Propuesta de JP1 sobre V2E-Incierta. Sin efectos ni aprobación. No ampliar permisos al volver."
+      "limite": "JP1 sobre V2E-Incierta. Diseño aprobado solo en Genérico el 23/12/2026. Sin efectos reales. No ampliar permisos al volver.",
+      "revisiones": {
+        "JP1-Incierta": "e999cefe788c62762e64038b82d9b5c6507159b7112fe0af9f9346f9a1cf6065",
+        "M-JP1-Incierta": "a37e8dd8c0d3d03c0f746ba84c39c0c2200eebdf1a2a8351003210b4a99a8503"
+      }
     },
     "JP1-Envios": {
       "spec": "D21 · Retención de envíos",
       "ruta": "Plataforma / Configuración / Retención de envíos",
       "control": "Compará 30 y 7 días. El cierre justo al límite se conserva.",
-      "limite": "Propuesta de JP1 sobre V2D-Retencion. Sin efectos ni aprobación. No ampliar permisos al volver."
+      "limite": "JP1 sobre V2D-Retencion. Diseño aprobado solo en Genérico el 23/12/2026. Sin efectos reales. No ampliar permisos al volver.",
+      "revisiones": {
+        "JP1-Envios": "69cb65f9e78e50e44a45d9fa004ace11c2071ffbf07682718b5f6d1874b17d84",
+        "M-JP1-Envios": "54e1ae28f1a079818709cf963b57db1be5cbf276c09f447821b31a7383cae197"
+      }
     },
     "JP1-Bajas": {
       "spec": "D21 · Baja de cuentas",
       "ruta": "Plataforma / Configuración / Baja de cuentas",
       "control": "Compará solicitud, recordatorios, vencimiento y confirmación de cierre.",
-      "limite": "Propuesta de JP1 sobre V2D-Retencion. Sin efectos ni aprobación. No ampliar permisos al volver."
+      "limite": "JP1 sobre V2D-Retencion. Diseño aprobado solo en Genérico el 23/12/2026. Sin efectos reales. No ampliar permisos al volver.",
+      "revisiones": {
+        "JP1-Bajas": "9b4b6296b511d06500234489293551fd03c9242156db992dd761d38febd11e30",
+        "M-JP1-Bajas": "b3d7a3d33636282bebb41f1e67d8ce96b87e528253bed6d3344f10febce2b180"
+      }
     },
     "JP1-Mensajes": {
       "spec": "D23 · Retención de WhatsApp",
       "ruta": "Plataforma / Configuración / Retención de WhatsApp",
       "control": "Separá los mensajes técnicos del chat y del máximo por organización.",
-      "limite": "Propuesta de JP1 sobre V2D-WhatsApp. Sin efectos ni aprobación. No ampliar permisos al volver."
+      "limite": "JP1 sobre V2D-WhatsApp. Diseño aprobado solo en Genérico el 23/12/2026. Sin efectos reales. No ampliar permisos al volver.",
+      "revisiones": {
+        "JP1-Mensajes": "3f0251500b24063168bbb8e0e0bf6adf2fc8b252b29e534834baa33daf9db85f",
+        "M-JP1-Mensajes": "031fe5cf93403adc45cababb365ec5e955731948ff3fa45c8743ec7630fc878d"
+      }
     },
     "JP1-Documentos": {
       "spec": "G088 · Documentos de Formularios",
       "ruta": "Plataforma / Configuración / Documentos de Formularios",
       "control": "Elegí el corte y distinguí propuestas descartadas y documentos eliminables.",
-      "limite": "Propuesta de JP1 sobre V4E-Maximos. Sin efectos ni aprobación. No ampliar permisos al volver."
+      "limite": "JP1 sobre V4E-Maximos. Diseño aprobado solo en Genérico el 23/12/2026. Sin efectos reales. No ampliar permisos al volver.",
+      "revisiones": {
+        "JP1-Documentos": "b654aef0f8ae210cbdf938cc914d0c4bb548f807f32a7da1a24edecd45034485",
+        "M-JP1-Documentos": "9639e13ae53e9a52a91fe9e4e2586e66ee7b16cf5b1da6dec20ae2b7b16183a7"
+      }
     },
     "JP1-Conversaciones": {
       "spec": "F061 · Conversaciones del Asistente",
       "ruta": "Plataforma / Configuración / Conversaciones del Asistente",
       "control": "Separá conversaciones guardadas, archivos y copias temporales.",
-      "limite": "Propuesta de JP1 sobre V2G-Retencion. Sin efectos ni aprobación. No ampliar permisos al volver."
+      "limite": "JP1 sobre V2G-Retencion. Diseño aprobado solo en Genérico el 23/12/2026. Sin efectos reales. No ampliar permisos al volver.",
+      "revisiones": {
+        "JP1-Conversaciones": "2aa1500790a7d9f28bb9b4f552558ac78d043247b434b24c77ca3fe375c3232e",
+        "M-JP1-Conversaciones": "36607aca944530e81d1fc75ab64cfe9621699522c468f101ccb47c128f778fc1"
+      }
     }
   }
 }

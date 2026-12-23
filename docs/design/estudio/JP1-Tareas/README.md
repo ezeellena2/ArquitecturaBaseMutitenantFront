@@ -1,10 +1,12 @@
 # JP1 · Tareas automáticas de Plataforma
 
-**Propuesta para revisión.** Decisión 319. Abrí en el Estudio [escritorio](http://127.0.0.1:4179/?tablero=JP1-Tareas&marca=generico) o [teléfono](http://127.0.0.1:4179/?tablero=M-JP1-Tareas&marca=generico). Elegí Estados para cambiar el ejemplo y Probar para interactuar. Los recorridos [de escritorio](../../recorridos/jp1-escritorio.json) y [teléfono](../../recorridos/jp1-telefono.json) presentan casos independientes.
+**Aprobación visual del 23/12/2026.** Ezequiel aprobó el diseño de las 13 parejas del comparador de JP1 en Genérico, en escritorio y teléfono. La decisión abarca D57–D64 y las cinco variantes de D21, D23, G088 y F061. Las demás marcas, la implementación y la verificación de la etapa quedan fuera de esta aprobación. Se mantiene el alcance de la decisión 319.
+
+El manifiesto identifica las dos revisiones de cada pareja. El seguimiento del navegador conserva sus propias decisiones. Abrí en el Estudio [escritorio](http://127.0.0.1:4179/?tablero=JP1-Tareas&marca=generico) o [teléfono](http://127.0.0.1:4179/?tablero=M-JP1-Tareas&marca=generico). Elegí Estados para cambiar el ejemplo y Probar para interactuar. Los recorridos [de escritorio](../../recorridos/jp1-escritorio.json) y [teléfono](../../recorridos/jp1-telefono.json) presentan casos independientes.
 
 El [cotejo por tarea](../../../../../ArquitecturaBaseMutitenant/docs/plans/trabajos-de-fondo/10-tareas-de-plataforma/jp1-cotejo-de-tableros.md) y la [matriz K1](../../../../../ArquitecturaBaseMutitenant/docs/plans/despliegue/10-contrato/plan.md#matriz-por-tarea) fijan el alcance. Las 13 parejas son variantes separadas. Se mantienen los originales, sus decisiones y la navegación de la aplicación. Las referencias LC2 y V2E cubren la presentación de la lista y los estados de la programación respectivamente.
 
-| Pareja y antecedente | Qué validar en ambos anchos |
+| Pareja y antecedente | Qué observar en ambos anchos |
 |---|---|
 | D57 · [Tareas automáticas](JP1-Tareas.dc.html) · [Móvil](M-JP1-Tareas.dc.html) · `LC2-V2E-Tareas` | Buscá Envíos y abrí su ficha. Revisá qué protege y dónde cambia el plazo. |
 | D58 · [Programación](JP1-Horario.dc.html) · [Móvil](M-JP1-Horario.dc.html) · `V2E-Horario` | Contrastá fin de pausa y primer turno. Probá el límite continuo de siete días. |

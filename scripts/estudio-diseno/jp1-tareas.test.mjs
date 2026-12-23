@@ -2,6 +2,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { catalog, render } from "./catalogo.mjs";
+import { status } from "./seguimiento.mjs";
 
 const boards = catalog().boards.filter((b) => /^(M-)?JP1-/.test(b.id));
 let browser;
@@ -12,12 +13,22 @@ after(async () => {
     await browser?.close();
 });
 
-test("D57–64 y cinco cruces, en pares independientes sin aprobación", () => {
+test("D57–64 y cinco cruces conservan la aprobación visual de Genérico por pareja", () => {
     assert.equal(boards.length, 26);
-    for (const desk of boards.filter((b) => b.id.startsWith("JP1-"))) {
+    const pairs = boards.filter((b) => b.id.startsWith("JP1-"));
+    assert.equal(pairs.length, 13);
+    for (const desk of pairs) {
         const phone = boards.find((b) => b.id === "M-" + desk.id);
         assert.deepEqual(phone.props.estado, desk.props.estado);
-        assert.ok(!desk.check.lista && !phone.check.lista);
+        assert.match(desk.check.limite, /Diseño aprobado solo en Genérico el 23\/12\/2026/);
+        assert.deepEqual(Object.keys(desk.check.revisiones), [desk.id, phone.id]);
+        for (const board of [desk, phone]) {
+            const revision = board.check.revisiones[board.id];
+            assert.match(revision, /^[a-f0-9]{64}$/);
+            // La constancia visual no crea una decisión local en el navegador.
+            const expected = revision === board.revision ? "Lista para presentar" : "Diseñada";
+            assert.equal(status(board, {}, "generico"), expected);
+        }
     }
 });
 

@@ -2,7 +2,7 @@
   "id": "jp1-telefono",
   "titulo": "JP1 · Tareas de Plataforma · telefono",
   "orden": 985,
-  "resumen": "Propuesta local · Sin efectos ni aprobación.",
+  "resumen": "Diseño aprobado solo en Genérico el 23/12/2026. Simulación sin efectos reales.",
   "pasos": [
     {
       "tablero": "M-JP1-Tareas",
