@@ -5,7 +5,7 @@ import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
 import { choose, pickerName } from "@/test/picker";
 import { asPhone } from "@/test/utils/phone";
-import { catalogQueryKey } from "../api/catalogs";
+import { catalogFilterCountsQueryKey, catalogQueryKey } from "../api/catalogs";
 import type { FormCatalogFieldDetail, FormCatalogItemRow, FormCatalogResponse, UpdateFormCatalogRequest } from "../api/types";
 import { formsOwner, formsReader, mountForms, withoutFields } from "../test/support";
 
@@ -52,10 +52,10 @@ async function openMenu(user: { keyboard: (text: string) => Promise<void> }, nam
   await user.keyboard("{Enter}");
 }
 async function askForDeletion() {
-  const { user } = await openEditor();
+  const { user, client } = await openEditor();
   await openMenu(user, "Acciones de Motivos de visita");
   await user.click(await screen.findByRole("menuitem", { name: "Borrar catálogo" }));
-  return user;
+  return { user, client };
 }
 
 it.each([
@@ -68,6 +68,33 @@ it.each([
   expect(screen.getByRole("button", { name: "Borrar catálogo" })).toHaveAttribute("aria-disabled", "true");
 });
 
+it("al borrar desde el editor actualiza la lista, los totales y otros catálogos sin releer la ficha ni sus opciones", async () => {
+  const url = base + "/c-motivos";
+  server.use(http.get(url + "/deletion", () => HttpResponse.json({ canDelete: true, version: 7, ownOptionCount: 4 })));
+  const { user, client } = await askForDeletion();
+  await screen.findByText(/4 opciones propias/);
+  const other = catalogQueryKey("c-otro");
+  client.setQueryData(other, catalog({ id: "c-otro" }));
+  client.setQueryData(catalogFilterCountsQueryKey, { all: 1, active: 1 });
+  const reads: string[] = [];
+  const counts = vi.fn(() => HttpResponse.json({ all: 0, active: 0 }));
+  const list = vi.fn(() => HttpResponse.json(paged([])));
+  server.use(
+    http.delete(url + "/deletion", () => new HttpResponse(null, { status: 204 })),
+    http.get(url, () => { reads.push("detail"); return new HttpResponse(null, { status: 404 }); }),
+    http.get(url + "/items", () => { reads.push("items"); return new HttpResponse(null, { status: 404 }); }),
+    http.get(base, list),
+    http.get(base + "/filter-counts", counts),
+  );
+  await user.click(screen.getByRole("button", { name: "Borrar catálogo" }));
+  await screen.findByRole("heading", { level: 1, name: "Catálogos" });
+  await waitFor(() => expect(list).toHaveBeenCalled());
+  expect(counts).toHaveBeenCalled();
+  expect(client.getQueryState(other)?.isInvalidated).toBe(true);
+  expect(reads).toEqual([]);
+  expect(client.getQueryState(catalogQueryKey("c-motivos"))?.isInvalidated).toBe(true);
+});
+
 it("un primer uso concurrente bloquea el reintento y no revela el nombre de la dependencia", async () => {
   const deleted = vi.fn();
   const url = base + "/c-motivos/deletion";
@@ -78,13 +105,17 @@ it("un primer uso concurrente bloquea el reintento y no revela el nombre de la d
       return HttpResponse.json({ code: "Forms.Catalog.DeletionBlocked", detail: "Dependencia privada" }, { status: 409 });
     }),
   );
-  const user = await askForDeletion();
+  const { user } = await askForDeletion();
   await screen.findByText(/4 opciones propias/);
   await user.click(screen.getByRole("button", { name: "Borrar catálogo" }));
   await waitFor(() => expect(screen.getByRole("button", { name: "Borrar catálogo" })).toHaveAccessibleDescription(/ya no se puede borrar/i));
   expect(screen.queryByText(/Dependencia privada/)).not.toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Borrar catálogo" })).toHaveAttribute("aria-disabled", "true");
   expect(deleted).toHaveBeenCalledTimes(1);
+  const reread = vi.fn(() => HttpResponse.json(catalog()));
+  server.use(http.get(base + "/c-motivos", reread));
+  await user.click(screen.getByRole("button", { name: "Cancelar" }));
+  await waitFor(() => expect(reread).toHaveBeenCalled());
 });
 
 it("no ofrece borrar mientras hay cambios sin guardar", async () => {
