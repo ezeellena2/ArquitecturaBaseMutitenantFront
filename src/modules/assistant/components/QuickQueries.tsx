@@ -1,3 +1,4 @@
+import { Building2, ChartColumn, Fingerprint, History, KeyRound, Mail, MessagesSquare, ShieldCheck, Users, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { AssistantRuntimeProvider, MessageNotSentError, SuggestionPrimitive, ThreadPrimitive, useExternalStoreRuntime, type ThreadMessageLike } from "@assistant-ui/react";
 import type { AssistantStateResponse } from "@/modules/assistant/api/types";
@@ -8,6 +9,12 @@ const keys = {
   platform: ["pending_organizations", "pending_recoveries", "today_security", "assistant_usage"],
   consumer: ["my_organizations", "my_signin", "my_messages"],
 } as const;
+
+const queryIcons = new Map<string, LucideIcon>([
+  ["active_users", Users], ["expired_invitations", Mail], ["owners", KeyRound], ["recent_changes", History],
+  ["pending_organizations", Building2], ["pending_recoveries", ShieldCheck], ["today_security", Fingerprint],
+  ["assistant_usage", ChartColumn], ["my_organizations", Building2], ["my_signin", Fingerprint], ["my_messages", MessagesSquare],
+]);
 
 export function QuickQueries({ scope, queries, disabled, onSelect }: {
   scope: AssistantScope; queries: AssistantStateResponse["quickQueries"]; disabled: boolean; onSelect: (key: string) => void;
@@ -24,10 +31,14 @@ export function QuickQueries({ scope, queries, disabled, onSelect }: {
       onSelect(key);
     },
   });
-  return <AssistantRuntimeProvider runtime={runtime}><div className="flex flex-wrap justify-center gap-2 max-md:flex-col max-md:items-center">
-    <ThreadPrimitive.Suggestions>{() => <SuggestionPrimitive.Trigger send clearComposer={false} asChild><button type="button" disabled={disabled}
-        className="min-h-8.5 rounded-full border border-[var(--borde)] bg-[var(--superficie)] px-3.5 text-[0.84375rem] text-[var(--t1)] hover:border-[var(--marca)] focus-visible:outline-2 focus-visible:outline-[var(--foco)] max-md:min-h-11 disabled:opacity-50">
-        <SuggestionPrimitive.Title />
-      </button></SuggestionPrimitive.Trigger>}</ThreadPrimitive.Suggestions>
+  return <AssistantRuntimeProvider runtime={runtime}><div className="grid w-full min-w-0 grid-cols-1 gap-2 xl:grid-cols-2">
+    <ThreadPrimitive.Suggestions>{({ suggestion }) => {
+      const Icon = queryIcons.get(suggestion.prompt) ?? MessagesSquare;
+      return <SuggestionPrimitive.Trigger send clearComposer={false} asChild><button type="button" disabled={disabled}
+        className="flex min-h-11 min-w-0 items-center gap-2 rounded-xl border border-[var(--borde)] bg-[var(--superficie)] px-3.5 py-2 text-left text-sm font-medium text-[var(--t1)] hover:border-[var(--marca)] hover:bg-[var(--marca-t)] focus-visible:outline-2 focus-visible:outline-[var(--foco)] disabled:opacity-50">
+        <Icon aria-hidden="true" className="size-4 shrink-0 text-[var(--marca-tx)]" />
+        <span className="min-w-0 wrap-anywhere"><SuggestionPrimitive.Title /></span>
+      </button></SuggestionPrimitive.Trigger>;
+    }}</ThreadPrimitive.Suggestions>
   </div></AssistantRuntimeProvider>;
 }
