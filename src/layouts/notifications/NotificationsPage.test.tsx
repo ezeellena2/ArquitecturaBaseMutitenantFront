@@ -83,6 +83,25 @@ describe("la campana en el teléfono", () => {
     await waitFor(() => expect(marked).toEqual(["/api/notifications/personalLoginMethod/read"]));
   });
 
+  it("D66 al abrir un aviso vencido marca solo la lectura y muestra la ausencia del destino", async () => {
+    const marked = serveNotifications({ ...loginMethod, link: "/org/destino-que-ya-no-existe" });
+    const { router } = renderRouteWithProviders("/avisos", { as: "business-admin" });
+    await userEvent.setup().click(await screen.findByRole("link", { name: named(loginMethodText) }));
+    expect(await screen.findByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
+    expect(router.state.location.pathname).toBe("/org/destino-que-ya-no-existe");
+    await waitFor(() => expect(marked).toEqual(["/api/notifications/personalLoginMethod/read"]));
+  });
+
+  it("D68 reintenta en teléfono y muestra el contenido actualizado sin cambiar de acceso", async () => {
+    server.use(http.get("/api/notifications", () => new HttpResponse(null, { status: 503 })));
+    renderRouteWithProviders("/plataforma/avisos", { as: "platform-operator" });
+    const retry = await screen.findByRole("button", { name: "Reintentar" });
+    serveNotifications(recovery);
+    await userEvent.setup().click(retry);
+    expect(await screen.findByRole("link", { name: /Pablo Ortiz/ })).toHaveAttribute("href", recovery.link);
+    expect(screen.getByRole("link", { name: "Volver" })).toHaveAttribute("href", "/plataforma");
+  });
+
   it("sin avisos dice «No hay avisos.», y ‹ sin pantalla de origen vuelve al Inicio", async () => {
     const { container } = renderRouteWithProviders("/plataforma/avisos", { as: "platform-operator" });
 

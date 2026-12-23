@@ -1,17 +1,14 @@
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
-import { useFormat } from "@/shared/format/useFormat";
 import { Link } from "react-router";
 import type { HomeCompanyCard, HomeOrganizationSummary } from "@/shared/api/types";
-import { initials } from "@/shared/lib/initials";
 import { validationConstraints } from "@/shared/api/generated/validation";
-import { EmailText } from "@/shared/ui/format/EmailText";
 import { NumberText } from "@/shared/ui/format/NumberText";
 import { PhoneHomeSheet } from "@/shared/ui/app/PhoneHomeSheet";
 import { PhoneNotificationBell } from "@/layouts/notifications/NotificationBell";
-import { companyDetail } from "./companyDetail";
-import { areaIcons, areaPaths, pendingTotal, type HomeArea, type PendingRow, type PendingRowGroup } from "./pendingItems";
+import { CompanyCards } from "./HomeCards";
+import { areaIcons, areaPaths, pendingTotal, type HomeArea, type PendingRowGroup } from "./pendingItems";
 import type { ModuleCardRow } from "./HomeCards";
 import type { OpenPending } from "./pendingItems";
 import { PendingIdentity } from "./PendingIdentity";
@@ -20,14 +17,6 @@ import { DateText } from "@/shared/ui/format/DateText";
 
 const areas: readonly HomeArea[] = ["users", "roles", "companies", "publicPage", "settings", "audit"];
 
-const toneCircle = { danger: "bg-[var(--peligro-t)] text-[var(--peligro)]", warning: "bg-[var(--alerta-t)] text-[var(--alerta)]" } as const;
-const toneText = { danger: "text-[var(--peligro)]", warning: "text-[var(--alerta)]" } as const;
-const tone = (row: PendingRow) => (row.tone === "danger" ? "danger" : "warning");
-
-// Las filas de la billetera (.c-p): 10 arriba y abajo, 20 a la izquierda y 16 a la derecha, con el ícono de 40 y una
-// línea fina entre filas que arranca en el texto (72).
-const rowClass = "relative flex items-center gap-3 py-2.5 pl-5 pr-4";
-const rowLine = "before:absolute before:left-18 before:right-0 before:top-0 before:h-px before:bg-[var(--borde)] before:content-[''] first:before:hidden";
 const titleRow = "flex items-baseline gap-2 px-5 pb-1 pt-4";
 const titleClass = "text-[1.125rem] leading-[normal] font-bold tracking-[-0.01em] text-[var(--t1)]";
 
@@ -47,7 +36,8 @@ export function PhoneOrganizationHome({ organization, moduleCards, groups, onOpe
   </>;
 }
 
-export function PhoneMemberHome({ companies, groups, firstName, organizationName }: {
+export function PhoneMemberHome({ onOpen, companies, groups, firstName, organizationName }: {
+  onOpen: OpenPending;
   companies: readonly HomeCompanyCard[];
   groups: readonly PendingRowGroup[];
   firstName: string;
@@ -64,7 +54,7 @@ export function PhoneMemberHome({ companies, groups, firstName, organizationName
     {/* M-Inicio-Miembro («Administra su empresa»): la franja gris, 8 debajo de las empresas, y su «Para resolver». */}
     {groups.length > 0 ? <>
       <div className="mt-2 h-2 shrink-0 bg-[var(--s2)]" />
-      <ToResolveRows groups={groups} />
+      <ToResolveRows groups={groups} onOpen={onOpen} />
     </> : null}
   </PhoneHomeSheet>;
 }
@@ -93,31 +83,19 @@ function Shortcuts({ organization, moduleCards, groups }: { organization: HomeOr
   </nav>;
 }
 
-/** M-Inicio-Miembro: «Tus empresas», una fila por empresa con sus iniciales, «rol · miembros» y ›. */
+/** M-Inicio-Miembro: «Tus empresas», una fila por empresa con sus iniciales, rol y ›. */
 function YourCompanies({ companies }: { companies: readonly HomeCompanyCard[] }) {
   const { t } = useTranslation("home");
-  const format = useFormat();
   const titleId = useId();
 
   return <section aria-labelledby={titleId}>
     <div className={titleRow}><h2 id={titleId} className={titleClass}>{t("yourCompanies")}</h2></div>
-    <ul>
-      {companies.map((company) => <li key={company.companyId} className={`relative ${rowLine}`}>
-        <Link to={`/org/empresas/${company.companyId}`} className={`${rowClass} focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--foco)]`}>
-          <span aria-hidden="true" className="inline-flex size-10 shrink-0 items-center justify-center rounded-[0.625rem] bg-[var(--marca-t)] text-[0.875rem] font-bold text-[var(--marca-tx)]">{initials(company.name)}</span>
-          <span className="flex min-w-0 flex-1 flex-col gap-0.5 leading-[normal]">
-            <span className="text-[0.9375rem] font-semibold text-[var(--t1)] [overflow-wrap:anywhere]">{company.name}</span>
-            <span className="text-[0.8125rem] text-[var(--t3)] [overflow-wrap:anywhere]">{companyDetail(company, t, format)}</span>
-          </span>
-          <ChevronRight aria-hidden="true" className="size-4.5 shrink-0 text-[var(--t3)]" />
-        </Link>
-      </li>)}
-    </ul>
+    <CompanyCards companies={companies} />
   </section>;
 }
 
-/** M-Inicio-Org y M-Inicio-Miembro: «Para resolver», con la cantidad, en filas con ícono redondo y botón cápsula. */
-function ToResolveRows({ groups, onOpen }: { groups: readonly PendingRowGroup[]; onOpen?: OpenPending }) {
+/** M-Inicio-Org y M-Inicio-Miembro: «Para resolver», con la cantidad, en filas con consulta y acción separadas. */
+function ToResolveRows({ groups, onOpen }: { groups: readonly PendingRowGroup[]; onOpen: OpenPending }) {
   const { t } = useTranslation("home");
   const titleId = useId();
 
@@ -134,18 +112,9 @@ function ToResolveRows({ groups, onOpen }: { groups: readonly PendingRowGroup[];
           <span className="ml-auto font-semibold"><NumberText value={group.totalCount} /></span>
         </div>
         <ul>{group.rows.map((row) => {
-          if (onOpen) return <CompactPhoneRow key={row.key} identity={<PendingIdentity row={row} onOpen={onOpen} phone />}
+          return <CompactPhoneRow key={row.key} identity={<PendingIdentity row={row} onOpen={onOpen} phone />}
             summary={row.since ? <DateText value={row.since} /> : null}
             trailing={<Link to={row.to} className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-[var(--marca-tx)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]">{row.action}</Link>} />;
-          const Icon = row.icon;
-          return <li key={row.key} className={`${rowClass} ${rowLine}`}>
-            <span aria-hidden="true" className={`inline-flex size-10 shrink-0 items-center justify-center rounded-full ${toneCircle[tone(row)]}`}><Icon className="size-5" /></span>
-            <span className="flex min-w-0 flex-1 flex-col gap-0.5 leading-[normal]">
-              <span className="text-[0.9375rem] font-semibold text-[var(--t1)] [overflow-wrap:anywhere]"><EmailText value={row.title} /></span>
-              <span className={`text-[0.8125rem] font-medium [overflow-wrap:anywhere] ${toneText[tone(row)]}`}>{row.phoneState}</span>
-            </span>
-            <Link to={row.to} className="inline-flex h-8.5 shrink-0 items-center rounded-[1.0625rem] bg-[var(--marca-t)] px-3.5 text-[0.875rem] font-semibold text-[var(--marca-tx)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)]">{row.action}</Link>
-          </li>;
         })}
         </ul>
         {group.totalCount > validationConstraints.PendingGroup.items.maxItems ? <Link to={group.to} className="ml-18 mb-1.5 mt-0.5 inline-flex items-center gap-1.5 py-2 text-[0.9375rem] font-semibold text-[var(--marca-tx)]">{t("toResolve.viewAll")}<ArrowRight aria-hidden="true" className="size-3.5" /></Link> : null}

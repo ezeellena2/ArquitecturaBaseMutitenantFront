@@ -26,11 +26,11 @@ export function selectRecovery(items, previous, next) {
   return matches[0];
 }
 
-/** Usa la tarjeta real del teléfono o la fila del escritorio, sin cambiar el viewport. */
+/** Los métodos se ven en el detalle. El ID del pedido distingue cuentas y máscaras iguales. */
 export function recoveryRow(page, item) {
-  return page.getByRole(page.viewportSize().width === 390 ? "listitem" : "row")
-    .filter({ has: page.getByText(item.previousMethod, { exact: true }) })
-    .filter({ has: page.getByText(item.newMethod, { exact: true }) });
+  assert.match(item.id, /^[a-z0-9-]+$/iu);
+  return page.getByRole("row").or(page.getByRole("listitem"))
+    .filter({ has: page.locator(`button[data-detail-id="${item.id}"]`) });
 }
 
 /** /plataforma también es la ruta del ingreso; sólo su interfaz privada demuestra que terminó OIDC. */

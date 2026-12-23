@@ -150,13 +150,6 @@ export function rejectionRecoveryDestination(tag) {
   const email = `rechazo-${tag}@${tag}.example.test`; requireSyntheticEmail(email); return email;
 }
 
-/** En móvil Email→Email es un único texto; los otros métodos y el escritorio conservan sus spans. */
-export function supplementRecoveryRow(page, item) {
-  if (page.viewportSize().width === 390 && item.previousMethodType === "Email" && item.newMethodType === "Email") {
-    return page.getByRole("listitem").filter({ hasText: `${item.previousMethod} → ${item.newMethod}` });
-  }
-  return recoveryRow(page, item);
-}
 
 const endpoint = (route, method = "POST") => (response) => new URL(response.url()).pathname === route && response.request().method() === method;
 const operatorByPage = new WeakMap();
@@ -292,10 +285,18 @@ async function openRecovery(h, page, next, previous) {
   const [response] = await responsesForAction(page, [endpoint("/api/platform/recoveries/paged", "GET")], () => page.goto(new URL(`/plataforma/recuperaciones?search=${encodeURIComponent(next)}`, h.base).href));
   assert.equal(response.status(), 200); const items = (await response.json()).items;
   const pending = previous?.startsWith("+") ? selectRecovery(items, previous, next) : (() => { assert.equal(items.length, 1); return items[0]; })();
+  return reviewRecovery(page, pending);
+}
+export async function reviewRecovery(page, pending) {
   assert.equal(pending.status, "Pending");
-  await supplementRecoveryRow(page, pending).getByRole("button", { name: /^Acciones de/ }).click();
+  await recoveryRow(page, pending).getByRole("button", { name: /^Acciones de/ }).click();
   await page.getByRole("menuitem", { name: "Revisar", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: /^Revisar el pedido de / }); await dialog.waitFor();
+  // Los métodos enmascarados se comprueban al revisar, nunca en la fila del listado.
+  for (const [label, method] of [["Entraba con", pending.previousMethod], ["Método nuevo", pending.newMethod]]) {
+    const value = dialog.getByText(label, { exact: true }).locator("..").locator("dd");
+    assert.ok((await value.innerText()).includes(method), "El método no corresponde al pedido en revisión.");
+  }
   return { pending, dialog };
 }
 

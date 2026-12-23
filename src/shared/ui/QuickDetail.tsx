@@ -16,6 +16,8 @@ interface QuickDetailProps<T> {
   onClose: (reload?: Promise<unknown>) => void;
   title: string;
   queryKey: QueryKey;
+  /** Una fuente secundaria gestiona su propio 403 y deja visibles las demás. */
+  onForbidden?: () => Promise<unknown>;
   /** Solo si se leyó el mismo recurso completo que usa la ficha, nunca un elemento de una página. */
   fullRecord?: boolean;
   load: (signal: AbortSignal) => Promise<T | undefined>;
@@ -27,7 +29,7 @@ interface QuickDetailProps<T> {
 }
 
 /** Una apertura exige su propia lectura. La respuesta de la lista nunca llena la ficha. */
-export function QuickDetail<T>({ selection, onClose, title, queryKey, fullRecord, load, matches, children, onMissing, onRead, footer }: QuickDetailProps<T>) {
+export function QuickDetail<T>({ selection, onClose, title, queryKey, onForbidden, fullRecord, load, matches, children, onMissing, onRead, footer }: QuickDetailProps<T>) {
   const { t } = useTranslation("common");
   const { trigger, id, index, scope } = selection;
   const restore = useRestoreFocusOnClose(true, trigger);
@@ -36,7 +38,7 @@ export function QuickDetail<T>({ selection, onClose, title, queryKey, fullRecord
     queryKey: ["quickDetail", scope, id, ...queryKey],
     queryFn: async ({ signal }) => (await load(signal)) ?? null,
     gcTime: 0, refetchOnMount: "always", retry: false,
-    meta: { silent: true, blocksView: true, refreshesScreenOnForbidden: true },
+    meta: { silent: true, blocksView: !onForbidden, refreshesScreenOnForbidden: true },
   });
   const denied = detail.error instanceof ApiError && (detail.error.status === 401 || detail.error.status === 403);
   const fresh = detail.isFetchedAfterMount && !detail.isFetching && detail.isSuccess;
@@ -53,8 +55,9 @@ export function QuickDetail<T>({ selection, onClose, title, queryKey, fullRecord
   useEffect(() => {
     if (!missing && !denied) return;
     if (missing) toastError(t("states.recordUnavailable"));
-    onClose(missing ? onMissing() : undefined);
-  }, [missing, denied, onClose, onMissing, t]);
+    const forbidden = detail.error instanceof ApiError && detail.error.status === 403;
+    onClose(missing ? onMissing() : forbidden ? onForbidden?.() : undefined);
+  }, [missing, denied, detail.error, onClose, onMissing, onForbidden, t]);
 
   return <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
     <DialogContent size="sm" aria-describedby={undefined} onCloseAutoFocus={(event) => {

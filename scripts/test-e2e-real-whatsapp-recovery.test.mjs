@@ -49,12 +49,23 @@ for (const width of [1440, 390]) test(`elige sólo la fila de recuperación corr
   const context = await browser.newContext({ viewport: { width, height: 900 } });
   try {
     const page = await context.newPage();
-    const values = [other, request].map((item) => `<span>${item.previousMethod}</span><span>${item.newMethod}</span><button aria-label="Acciones de mismo nombre" onclick="document.body.dataset.selected='${item.id}'">Acciones</button>`);
-    await page.setContent(width === 390 ? `<ul>${values.map((value) => `<li>${value}</li>`).join("")}</ul>` : `<table><tbody>${values.map((value) => `<tr><td>${value}</td></tr>`).join("")}</tbody></table>`);
+    const render = async (resolved) => {
+      const values = [other, request].map(({ id }) => `<button data-detail-id="${id}">Mismo nombre</button>` + (resolved
+        ? `<span>${id === request.id ? "Aprobado" : "Rechazado"}</span>`
+        : `<button aria-label="Acciones de mismo nombre" onclick="document.body.dataset.selected='${id}'">Acciones</button>`));
+      await page.setContent(width === 390 ? `<ul>${values.map((value) => `<li>${value}</li>`).join("")}</ul>` : `<table><tbody>${values.map((value) => `<tr><td>${value}</td></tr>`).join("")}</tbody></table>`);
+    };
+    await render(false);
     const row = recoveryRow(page, selectRecovery([other, request], previous, next));
     assert.equal(await row.count(), 1);
     await row.getByRole("button", { name: /^Acciones de/ }).click();
     assert.equal(await page.locator("body").getAttribute("data-selected"), request.id);
+    assert.equal(await recoveryRow(page, { ...request, id: "ausente" }).count(), 0);
+    await render(true);
+    const resolved = recoveryRow(page, { ...request, status: "Approved" });
+    assert.equal(await resolved.getByText("Aprobado", { exact: true }).count(), 1);
+    assert.equal(await resolved.getByText("Rechazado", { exact: true }).count(), 0);
+    assert.equal(await resolved.getByRole("button", { name: /^Acciones de/ }).count(), 0);
   } finally { await context.close(); }
 });
 

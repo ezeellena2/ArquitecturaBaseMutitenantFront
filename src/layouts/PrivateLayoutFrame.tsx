@@ -143,7 +143,7 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
   const coverBell = useMemo(() => <PhoneNotificationBell tone="cover" />, []);
   const chrome = useMemo<AppChrome>(() => ({
     phone: isMobile,
-    homeMenu: scope !== "business" || !onHome ? undefined
+    homeMenu: (scope !== "business" && scope !== "platform") || !onHome ? undefined
       : isMobile ? navigation.moreTo ? { to: navigation.moreTo } : undefined
       : shownNavigation.administration ? { open: openAdministration } : undefined,
     parent: isMobile && navigation.moreTo && !onHome && !onMore && !bottomSection ? { to: navigation.moreTo, label: t("layout.app.backToMore") } : null,

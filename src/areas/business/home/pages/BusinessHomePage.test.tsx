@@ -336,6 +336,53 @@ describe("BusinessHomePage", () => {
     await waitFor(async () => expect(await usersCard()).toHaveTextContent("12 usuarios"));
   });
 
+  it.each([false, true])("D44 consulta de pendiente por empresa, teléfono %s", async (mobile) => {
+    phone(mobile);
+    serveHome({ organization: null, companies: [{ companyId: "company-dn", name: "Delta Norte S.A.", roles: ["Administrador"], memberCount: 3 }], pending: [expiredInCompany] });
+    renderRouteWithProviders("/org", { as: "visual-error-org" });
+    const pending = await screen.findByRole("region", { name: "Para resolver" });
+    const user = userEvent.setup();
+    await user.click(within(pending).getByRole("button", { name: /martin.paz/ }));
+    const dialog = await screen.findByRole("dialog");
+    expect(await within(dialog).findByText("Delta Norte S.A.")).toBeVisible();
+    expect(within(dialog).getByRole("link", { name: "Reenviar" })).toHaveAttribute("href", "/org/empresas/company-dn");
+  });
+
+  it.each([true, false])("D44 revalida los roles sin inferir el tamaño del equipo, teléfono %s", async (mobile) => {
+    phone(mobile);
+    const company = { companyId: "company-dn", name: "Delta Norte S.A.", roles: ["Compras"], memberCount: 3 };
+    serveHome({ organization: null, companies: [company], pending: [expiredInCompany] });
+    renderRouteWithProviders("/org", { as: "visual-error-org" });
+    const identity = await screen.findByRole("button", { name: /Delta Norte/ });
+    expect(screen.getByRole("link", { name: "Reenviar" })).toBeVisible();
+    serveHome({ organization: null, companies: [{ ...company, roles: ["Ventas"], memberCount: null }], pending: [] });
+    const user = userEvent.setup();
+    await user.click(identity);
+    const dialog = await screen.findByRole("dialog");
+    expect(await within(dialog).findByText("Ventas")).toBeVisible();
+    expect(dialog).not.toHaveTextContent(/Compras|miembros/i);
+    expect(within(dialog).getByRole("link", { name: /Ir a empresa.*Delta Norte/ })).toHaveAttribute("href", "/org/empresas/company-dn");
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(dialog).not.toBeInTheDocument());
+    expect(screen.queryByText("Compras")).not.toBeInTheDocument();
+    expect(screen.getByText("Ventas")).toBeVisible();
+    expect(screen.queryByText("martin.paz@delta.ejemplo.com")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Reenviar" })).not.toBeInTheDocument();
+  });
+
+  it.each([true, false])("D44 distingue por rol la consulta y el enlace de empresas homónimas, teléfono %s", async (mobile) => {
+    phone(mobile);
+    const company = { companyId: "company-dn", name: "Delta Norte S.A.", roles: ["Compras"], memberCount: null };
+    serveHome({ organization: null, companies: [company, { ...company, companyId: "company-ds", roles: ["Ventas"] }], pending: [] });
+    renderRouteWithProviders("/org", { as: "visual-error-org" });
+    await screen.findByText("Ventas");
+    for (const [role, id] of [["Compras", "company-dn"], ["Ventas", "company-ds"]] as const) {
+      const name = new RegExp("Delta Norte.*" + role);
+      expect(screen.getByRole("button", { name })).toBeVisible();
+      expect(screen.getByRole("link", { name })).toHaveAttribute("href", "/org/empresas/" + id);
+    }
+  });
+
   it("tablero Inicio-Miembro: «Tus empresas» y, si no puede resolver nada, sin tabla", async () => {
     serveHome({ organization: null, companies: [{ companyId: "company-dn", name: "Delta Norte S.A.", roles: ["Solo lectura"], memberCount: 3 }], pending: [] });
     const { container } = renderRouteWithProviders("/org", { as: "visual-error-org" });
@@ -345,8 +392,15 @@ describe("BusinessHomePage", () => {
     expect(container.querySelector('[data-slot="page-cover"]')).toBeNull();
     const company = screen.getByRole("link", { name: /Delta Norte S\.A\./ });
     expect(company).toHaveAttribute("href", "/org/empresas/company-dn");
-    expect(company).toHaveTextContent("DN");
-    expect(company).toHaveTextContent("Solo lectura · 3 miembros");
+    const row = company.closest("li")!;
+    expect(row).toHaveTextContent("DN");
+    expect(row).toHaveTextContent("Solo lectura");
+    expect(row).not.toHaveTextContent("3 miembros");
+    await userEvent.setup().click(within(row).getByRole("button", { name: "Delta Norte S.A." }));
+    const dialog = await screen.findByRole("dialog");
+    expect(await within(dialog).findByText("Solo lectura · 3 miembros")).toBeVisible();
+    await userEvent.setup().keyboard("{Escape}");
+    await waitFor(() => expect(dialog).not.toBeInTheDocument());
     expect(screen.queryByRole("region", { name: "Para resolver" })).not.toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "Áreas de la organización" })).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
@@ -420,11 +474,15 @@ describe("BusinessHomePage", () => {
     expect(within(companies).getByRole("heading", { level: 2, name: "Tus empresas" })).toHaveClass("text-[1.125rem]", "font-bold");
     const company = within(companies).getByRole("link", { name: /Delta Norte S\.A\./ });
     expect(company).toHaveAttribute("href", "/org/empresas/company-dn");
-    expect(company).toHaveClass("py-2.5", "pl-5", "pr-4");
-    expect(company.closest("li")).not.toBeNull();
-    expect(within(company).getByText("DN")).toHaveClass("size-10", "rounded-[0.625rem]", "text-[0.875rem]", "font-bold");
-    expect(within(company).getByText("Delta Norte S.A.")).toHaveClass("text-[0.9375rem]", "font-semibold");
-    expect(within(company).getByText("Solo lectura · 3 miembros")).toHaveClass("text-[0.8125rem]", "text-[var(--t3)]");
+    expect(company).toHaveClass("size-11");
+    const row = company.closest("li")!;
+    expect(within(row).getByText("DN")).toHaveClass("size-9", "font-bold");
+    expect(within(row).getByRole("button", { name: "Delta Norte S.A." })).toHaveAttribute("aria-haspopup", "dialog");
+    expect(within(row).getByText("Solo lectura")).toBeVisible();
+    await userEvent.setup().click(within(row).getByRole("button"));
+    expect(await within(await screen.findByRole("dialog")).findByText("Solo lectura · 3 miembros")).toBeVisible();
+    await userEvent.setup().keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(screen.queryByRole("region", { name: "Para resolver" })).not.toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "Áreas de la organización" })).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
@@ -440,7 +498,7 @@ describe("BusinessHomePage", () => {
     renderRouteWithProviders("/org", { as: "visual-error-org" });
 
     const companies = await screen.findByRole("region", { name: "Tus empresas" });
-    expect(within(companies).getByRole("link", { name: /Delta Norte S\.A\./ })).toHaveTextContent("Administrador · 3 miembros");
+    expect(within(companies).getByRole("link", { name: /Delta Norte S\.A\./ }).closest("li")).toHaveTextContent("Administrador");
     const toResolve = screen.getByRole("region", { name: "Para resolver" });
     expect(within(toResolve).getAllByText("1")).toHaveLength(2);
     const invitation = within(toResolve).getByText("martin.paz@delta.ejemplo.com").closest("li")!;

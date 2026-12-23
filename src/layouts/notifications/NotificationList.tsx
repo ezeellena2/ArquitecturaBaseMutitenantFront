@@ -32,16 +32,16 @@ function NotificationEntry({ row, variant, onOpen }: { row: NotificationRow; var
     row.open();
     onOpen?.();
   };
-  const className = cn("flex w-full items-start gap-3 text-left text-[var(--t1)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--foco)]",
-    page ? "border-b border-[var(--borde)] px-4 py-3.5" : "px-4 py-3 hover:bg-[var(--s2)]");
+  const className = cn("flex min-h-14 w-full items-center gap-2.5 text-left text-[var(--t1)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--foco)]",
+    page ? "border-b border-[var(--borde)] px-3 py-2.5" : "px-4 py-2.5 hover:bg-[var(--s2)]");
   const body = <>
-    <span aria-hidden="true" className={cn("inline-flex size-8 shrink-0 items-center justify-center", page ? "rounded-[0.5625rem]" : "rounded-[0.25rem]", toneColors[row.tone])}>
+    <span aria-hidden="true" className={cn("inline-flex size-8 shrink-0 items-center justify-center", "rounded-xl", toneColors[row.tone])}>
       <Icon className="size-4.5" />
     </span>
-    <span className={cn("flex min-w-0 flex-1 flex-col leading-[1.35]", page ? "gap-0.75 text-[0.96875rem]" : "gap-0.5 text-[0.875rem]", row.unread ? "font-semibold" : null)}>
+    <span className={cn("flex min-w-0 flex-1 flex-wrap items-center gap-x-2 leading-[1.35] wrap-anywhere", page ? "gap-y-0.5 text-[0.9375rem]" : "gap-y-0.5 text-[0.875rem]", row.unread ? "font-semibold" : null)}>
       {/* Sin leer no es solo el punto: el lector lo dice después del texto. */}
-      <span>{row.text}{row.unread ? <span className="sr-only">{t("unreadMark")}</span> : null}</span>
-      <DateText value={row.occurredAtUtc} kind="dateTime" className={cn("font-normal text-[var(--t3)]", page ? "text-[0.8125rem]" : "text-[0.78125rem]")} />
+      <span className="min-w-0 flex-[1_1_11rem]">{row.text}{row.unread ? <span className="sr-only">{t("unreadMark")}</span> : null}</span>
+      <DateText value={row.occurredAtUtc} kind="dateTime" className={cn("ml-auto font-normal text-[var(--t3)]", page ? "text-[0.8125rem]" : "text-[0.78125rem]")} />
     </span>
     {row.unread ? <span aria-hidden="true" className={cn("shrink-0 self-center rounded-full bg-[var(--marca)]", page ? "size-2.25" : "size-2")} />
       : page ? <ChevronRightIcon strokeWidth={2} className="size-4.5 shrink-0 self-center text-[var(--t3)]" /> : null}
@@ -73,20 +73,21 @@ export function NotificationList({ notifications, variant, onOpen }: {
   const retrying = retries > 0 && status === "loading";
   const failedAgain = retrying ? retries > 1 : retries > 0;
 
-  if (rows.length > 0) return <ul className={page ? undefined : "min-h-0 overflow-y-auto"}>
+  const entries = rows.length > 0 && <ul className={page ? undefined : "min-h-0 overflow-y-auto"}>
     {rows.map((row) => <li key={row.key} className={page ? undefined : "border-t border-[var(--borde)] first:border-t-0"}>
       <NotificationEntry row={row} variant={variant} onOpen={onOpen} />
     </li>)}
   </ul>;
 
+  if (status === "ready" && entries) return entries;
   const state = page ? "px-6 py-12 text-[1rem] font-semibold text-[var(--t1)]" : "px-4 py-7 text-[0.875rem] text-[var(--t2)]";
-  if (status === "loading" && !retrying) return <div className={cn("flex justify-center", state)}><Spinner /></div>;
-  if (status === "error" || retrying) return <div className={cn("flex flex-col items-center gap-3 text-center", state)}>
+  if (status === "loading" && !retrying) return entries || <div className={cn("flex justify-center", state)}><Spinner /></div>;
+  if (status === "error" || retrying) return <>{entries}<div className={cn("flex flex-col items-center gap-3 text-center", state)}>
     <p aria-live="polite">{t(failedAgain ? "loadErrorAgain" : "loadError")}</p>
     <Button type="button" variant="outline" size="sm" pending={retrying} pendingLabel={t("retrying")}
       onClick={() => { setRetries((count) => count + 1); notifications.refresh(); }} className={page ? "h-11 px-5 text-[0.9375rem]" : undefined}>
       {t("common:actions.retry")}
     </Button>
-  </div>;
+  </div></>;
   return <p className={cn("text-center", state)}>{t("empty")}</p>;
 }

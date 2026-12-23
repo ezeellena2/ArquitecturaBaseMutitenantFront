@@ -4,6 +4,7 @@ import { http, HttpResponse } from "msw";
 import { createMemoryRouter, MemoryRouter, RouterProvider, useLocation } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { AppProviders } from "@/app/providers";
 import { createQueryClient } from "@/shared/api/queryClient";
 import type { NotificationItem } from "@/shared/api/types";
@@ -17,7 +18,7 @@ import { AppShell } from "../AppShell";
 import { BusinessLayout } from "../BusinessLayout";
 import { PersonalLayout } from "../PersonalLayout";
 import { PlatformLayout } from "../PlatformLayout";
-import { PhoneNotificationBell } from "./NotificationBell";
+import { NotificationBell, PhoneNotificationBell } from "./NotificationBell";
 
 const loginMethod: NotificationItem = { id: "personalLoginMethod", kind: "personalLoginMethod", params: {}, occurredAtUtc: "2026-09-20T13:12:00Z", link: "/cuenta", read: false };
 const recovery: NotificationItem = { id: "recoveryRequested:pablo", kind: "recoveryRequested", params: { name: "Pablo Ortiz" }, occurredAtUtc: "2026-09-27T13:20:00Z", link: "/plataforma/recuperaciones", read: false };
@@ -199,6 +200,68 @@ describe("la campana en la compu", () => {
     expect(await within(list).findByText("No hay avisos.")).toBeVisible();
     expect(within(list).queryByRole("link")).not.toBeInTheDocument();
     expect(await axe(document.body)).toHaveNoViolations();
+  });
+
+  it("D68 si falla la actualización descarta el destino anterior y conserva la versión y el reintento", async () => {
+    serveNotifications(loginMethod);
+    const user = userEvent.setup();
+    renderFrame("business-admin", "/org");
+    await screen.findByRole("button", { name: "Avisos: 1" });
+    server.use(http.get("/api/notifications", () => new HttpResponse(null, { status: 503 })));
+    act(() => { window.dispatchEvent(new CustomEvent("vite:preloadError", { detail: new Error("chunk") })); });
+    await user.click(await screen.findByRole("button", { name: "Avisos: 2" }));
+    const list = within(await screen.findByRole("dialog", { name: "Avisos" }));
+    const retry = await list.findByRole("button", { name: "Reintentar" });
+    expect(list.queryByRole("link")).not.toBeInTheDocument();
+    expect(list.getByRole("button", { name: /versión nueva/ })).toBeVisible();
+    serveNotifications();
+    await user.click(retry);
+    await waitFor(() => expect(retry).not.toBeInTheDocument());
+    expect(list.getAllByRole("listitem")).toHaveLength(1);
+  });
+
+  it("D67 no expone destinos en caché durante la relectura y permite abrir el aviso que sigue autorizado", async () => {
+    const marked = serveNotifications(recovery, organization);
+    const user = userEvent.setup();
+    const router = renderFrame("platform-operator", "/plataforma");
+    const bell = await screen.findByRole("button", { name: "Avisos: 2" });
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    let reading = false;
+    server.use(http.get("/api/notifications", async () => {
+      reading = true;
+      await gate;
+      return HttpResponse.json({ items: [organization], unread: 1 });
+    }));
+    await user.click(bell);
+    const list = within(await screen.findByRole("dialog", { name: "Avisos" }));
+    try {
+      await waitFor(() => expect(reading).toBe(true));
+      expect(list.queryByText(/Pablo/)).not.toBeInTheDocument();
+      expect(list.queryByRole("link")).not.toBeInTheDocument();
+      expect(marked).toEqual([]);
+    } finally { release(); }
+    await user.click(await list.findByRole("link", { name: /Gamma/ }));
+    await waitFor(() => expect(marked).toEqual(["/api/notifications/organizationPending%3Agamma/read"]));
+    expect(router.state.location.pathname).toBe(organization.link);
+  });
+
+  it("D67 al retirar la gestión no deja datos ni acciones de recuperación en la campana abierta", async () => {
+    serveNotifications(organization, recovery);
+    const client = createQueryClient({ queries: { retry: false } });
+    const me = currentUsers["platform-operator"];
+    server.use(meHandlerFor(me));
+    render(<AppProviders client={client} authContext={fixtureAuth("platform-operator")}>
+      <MemoryRouter><NotificationBell /></MemoryRouter>
+    </AppProviders>);
+    await userEvent.setup().click(await screen.findByRole("button", { name: "Avisos: 2" }));
+    const list = within(await screen.findByRole("dialog", { name: "Avisos" }));
+    expect(await list.findByRole("link", { name: /Pablo/ })).toBeVisible();
+    act(() => { client.setQueryData(currentUserQueryKey, { ...me, effectivePermissions: {
+      ...me.effectivePermissions, platform: ["platform.tenants.read"] } }); });
+    await waitFor(() => expect(list.queryByText(/Pablo/)).not.toBeInTheDocument());
+    expect(await list.findByRole("link", { name: /Gamma/ })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Avisos: 1" })).toBeVisible();
   });
 
   it("si la campana no se pudo leer, lo dice en su lista y ofrece «Reintentar»", async () => {

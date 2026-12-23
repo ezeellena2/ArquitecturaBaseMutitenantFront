@@ -53,6 +53,16 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("composición real de accesos e inicios", () => {
+  it.each([true, false])("D49 sin módulo conserva Organizaciones como entrada habilitada, teléfono %s", async (mobile) => {
+    if (mobile) asPhone();
+    server.use(http.get("/api/platform/tenants/paged", () => HttpResponse.json(platformTenantsPage([platformTenantRows[0]!], 100))));
+    mount("/plataforma", platform, []);
+    expect(await screen.findByRole("heading", { name: "Organizaciones" })).toBeVisible();
+    expect(await screen.findByText("Gamma S.A.")).toBeVisible();
+    expect(screen.queryByRole("region", { name: "Para resolver" })).not.toBeInTheDocument();
+    expect(assistantRequests).toEqual([]);
+  });
+
   it.each([true, false])("Plataforma conserva Para resolver en bienvenida y Sin configurar (configured=%s)", async (configured) => {
     const organizations = platformTenantRows.filter((item) => item.status === "PendingApproval");
     const recoveries = platformRecoveries.filter((item) => item.status === "Pending");
@@ -89,6 +99,10 @@ describe("composición real de accesos e inicios", () => {
       await act(async () => { await app.client.invalidateQueries({ queryKey: ["assistant", account.access, account.activeTenantId ?? null, account.id, "state"] }); });
       await waitFor(() => expect(reads).toBe(1));
       expect(screen.getAllByRole("heading", { name: "Inicio" })).toHaveLength(1);
+      if (path === "/plataforma") {
+        expect(screen.getByRole("region", { name: "Para resolver" })).toBeVisible();
+        expect(screen.getByRole("button", { name: "Ver menú" })).toBeVisible();
+      }
       expect(screen.queryByRole("textbox", { name: "Tu consulta" })).not.toBeInTheDocument();
       expect(screen.queryByRole("heading", { name: /No encontramos esta página|No tenés permiso/u })).not.toBeInTheDocument();
     } finally { await act(async () => { release(); await gate; }); }
@@ -311,7 +325,3 @@ describe("composición real de accesos e inicios", () => {
     expect(await screen.findByRole("link", { name: "Ver uso del asistente" })).toHaveAttribute("href", "/plataforma/asistente/uso");
   });
 });
-
-
-
-

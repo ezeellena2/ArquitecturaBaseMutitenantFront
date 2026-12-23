@@ -1,3 +1,4 @@
+import { permissionsOf } from "@/auth/usePermissions";
 import type { TFunction } from "i18next";
 import type { NotificationItem } from "@/shared/api/types";
 import type { ModuleNotificationKind } from "@/shared/modules/types";
@@ -20,7 +21,12 @@ function named(item: NotificationItem, t: TFunction, kind: NamedKind): string {
  * - `recoveryRequested`: `name`, la persona que pidió recuperar su cuenta («Pablo Ortiz pidió recuperar su cuenta»).
  */
 export const coreNotificationKinds: readonly ModuleNotificationKind[] = [
-  { kind: "personalLoginMethod", describe: (_item, t) => ({ text: t("notifications:kinds.personalLoginMethod"), tone: "waiting" }) },
-  { kind: "organizationPending", describe: (item, t) => ({ text: named(item, t, "organizationPending"), tone: "waiting" }) },
-  { kind: "recoveryRequested", describe: (item, t) => ({ text: named(item, t, "recoveryRequested"), tone: "waiting" }) },
+  { kind: "personalLoginMethod", guard: (me) => me.access === "platform" ? "forbidden" : "allowed",
+    describe: (_item, t) => ({ text: t("notifications:kinds.personalLoginMethod"), tone: "waiting" }) },
+  { kind: "organizationPending",
+    guard: (me) => me.access === "platform" && permissionsOf(me).canPlatform("platform.tenants.read") ? "allowed" : "forbidden",
+    describe: (item, t) => ({ text: named(item, t, "organizationPending"), tone: "waiting" }) },
+  { kind: "recoveryRequested",
+    guard: (me) => me.access === "platform" && permissionsOf(me).canPlatform("platform.recoveries.manage") ? "allowed" : "forbidden",
+    describe: (item, t) => ({ text: named(item, t, "recoveryRequested"), tone: "waiting" }) },
 ];
