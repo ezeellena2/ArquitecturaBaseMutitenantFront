@@ -19,6 +19,8 @@ import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import type { AcceptLegalRequest } from "@/shared/api/types";
 import { Button } from "@/shared/ui/button";
 import { FormError } from "@/shared/ui/FormError";
+import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
+import { PageLoading } from "@/shared/ui/PageLoading";
 import { acceptLegalDocuments } from "../api/acceptance";
 import { homeOf } from "@/tenancy/access";
 
@@ -74,8 +76,10 @@ export function AcceptTermsPage() {
   async function leave() {
     if (!(await signOut())) setFailure(t("errors:server"));
   }
-  if (!isPending && data && documents.length === 0) { clearAccessError(); return <Navigate to={returnTo} replace />; }
-  return <AuthLayout access={data?.access === "business" ? "business" : "consumer"} brandPanel="blank">
+  if (isPending) return <PageLoading />;
+  if (!data) return <LoadErrorPage standalone onRetry={() => { void refetch(); }} />;
+  if (documents.length === 0) { clearAccessError(); return <Navigate to={returnTo} replace />; }
+  return <AuthLayout access={data.access === "business" ? "business" : "consumer"} brandPanel="blank">
     <form noValidate className="flex flex-col gap-5.5" onSubmit={(event) => { void submit(event); }}>
       <div>
         <AuthEyebrow>{t("legal:accept.eyebrow")}</AuthEyebrow>
@@ -103,7 +107,7 @@ export function AcceptTermsPage() {
       <label className="flex items-start gap-2.5 text-[0.875rem] leading-normal"><input type="checkbox" {...form.register("accepted", { onChange: () => form.clearErrors("accepted") })} className="mt-0.5 size-4.5 shrink-0 accent-[var(--marca)]" /><span><Trans ns="legal" i18nKey="accept.agreement" components={{ terms: <Link to="/terminos" target="_blank" rel="noopener" className="font-semibold text-[var(--marca-tx)] hover:underline" />, privacy: <Link to="/privacidad" target="_blank" rel="noopener" className="font-semibold text-[var(--marca-tx)] hover:underline" /> }} /></span></label>
       {acceptError ? <p role="alert" className="-mt-4 text-[0.8125rem] text-[var(--peligro)]">{acceptError}</p> : null}
       <FormError message={failure} />
-      <div className="flex flex-col gap-2.5"><Button type="submit" size="lg" disabled={isPending || !documents.length} pending={request.isPending} pendingLabel={t("legal:accept.accepting")}>{t("legal:accept.continue")}</Button><Button type="button" size="lg" variant="outline" onClick={() => { void leave(); }}><LogOutIcon className="size-4.5" />{t("legal:accept.signOut")}</Button></div>
+      <div className="flex flex-col gap-2.5"><Button type="submit" size="lg" pending={request.isPending} pendingLabel={t("legal:accept.accepting")}>{t("legal:accept.continue")}</Button><Button type="button" size="lg" variant="outline" onClick={() => { void leave(); }}><LogOutIcon className="size-4.5" />{t("legal:accept.signOut")}</Button></div>
     </form>
   </AuthLayout>;
 }
