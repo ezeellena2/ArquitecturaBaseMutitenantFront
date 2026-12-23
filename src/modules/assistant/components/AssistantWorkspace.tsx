@@ -154,7 +154,7 @@ export function AssistantWorkspace({ props, session, state }: { props: Assistant
     </div> : null}
   </>;
   return <AssistantRuntimeProvider runtime={runtime.runtime}><div className="relative flex min-h-0 flex-1 overflow-hidden text-[var(--t1)]">
-    {!phone ? <aside aria-label={t("history.title")} className={`flex min-h-0 shrink-0 flex-col border-r border-[var(--borde)] bg-[var(--superficie)] ${collapsed ? "w-15" : "w-66"}`}>
+    {!phone ? <aside aria-label={t("history.title")} className={`flex min-h-0 shrink-0 flex-col border-r border-[var(--borde)] bg-[var(--superficie)] ${collapsed ? "w-15" : "w-66 lg:w-80 xl:w-[36%] xl:max-w-[30rem] lg:border-r-0 lg:bg-[var(--s2)] lg:p-4"}`}>
       {collapsed ? <div className="flex flex-col items-center gap-2 py-3">
         {historyToggle}
         <Button variant="icon" size="icon" className="size-9" aria-label={t("history.new")} title={t("history.new")} onClick={() => select(null)}><Plus className="size-4.5" /></Button>

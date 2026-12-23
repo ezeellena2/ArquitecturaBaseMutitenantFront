@@ -26,6 +26,21 @@ function OwnedList({ enabled, onSelect, onOwner }: { enabled: boolean; onSelect:
 }
 beforeEach(async () => { await configureI18n(referenceDataFixture().cultures); });
 
+it("V7F: la actividad de cada grupo se lee junto al título, sin exponer metadatos de un hilo no disponible", async () => {
+  server.use(http.get("/api/organization/assistant/conversations", ({ request }) => {
+    const saved = new URL(request.url).searchParams.get("saved") === "true";
+    return HttpResponse.json({ items: saved
+      ? [{ ...row("saved", "Presupuesto"), isSaved: true, lastActivityAtUtc: "2026-11-12T15:15:00Z" }]
+      : [{ ...row("closed", "Reservado"), available: false }], hasMore: false });
+  }));
+  const { container } = renderWithProviders(<MemoryRouter><OwnedList enabled onSelect={vi.fn()} /></MemoryRouter>);
+  await screen.findByRole("button", { name: "Conversación no disponible" });
+  const title = await screen.findByRole("button", { name: "Presupuesto" });
+  await waitFor(() => expect(title.parentElement?.querySelector("time")).toHaveAttribute("datetime", "2026-11-12T15:15:00Z"));
+  expect(container.querySelectorAll("time")).toHaveLength(1);
+  expect(screen.queryByText("Reservado")).not.toBeInTheDocument();
+});
+
 it("el SDK conserva selección y carga la tanda siguiente con el cursor opaco del grupo", async () => {
   const requests: Array<{ saved: string | null; cursor: string | null }> = [];
   const cursor = "opaque /+?=";
