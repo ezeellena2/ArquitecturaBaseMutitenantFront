@@ -9214,12 +9214,6 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Continuar",
-            "exact": true
-          },
-          {
-            "type": "click",
-            "role": "button",
             "name": "Editar Productos",
             "exact": true
           }
@@ -9811,8 +9805,15 @@
         "now": "2026-12-02T15:15:00Z",
         "actions": [
           {
-            "type": "click",
+            "type": "press",
             "role": "button",
+            "name": "Más para agregar",
+            "exact": true,
+            "key": "Enter"
+          },
+          {
+            "type": "click",
+            "role": "menuitem",
             "name": "Agregar bloque",
             "exact": true
           }
@@ -10296,9 +10297,16 @@
           {
             "type": "press",
             "role": "button",
+            "name": "Más para agregar",
+            "exact": true,
+            "key": "Enter"
+          },
+          {
+            "type": "press",
+            "role": "menuitem",
             "name": "Agregar bloque",
             "exact": true,
-            "key": "Shift"
+            "key": "Enter"
           }
         ],
         "readySelector": "[role=tooltip]",
@@ -10887,12 +10895,6 @@
         "userFixture": "visual-owner",
         "now": "2026-12-02T15:15:00Z",
         "actions": [
-          {
-            "type": "click",
-            "role": "button",
-            "name": "Continuar",
-            "exact": true
-          },
           {
             "type": "click",
             "role": "button",
@@ -11492,6 +11494,12 @@
         "userFixture": "visual-owner",
         "now": "2026-12-02T15:15:00Z",
         "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Editar ¿Se concretó la venta?",
+            "exact": true
+          },
           {
             "type": "click",
             "role": "button",
@@ -13889,12 +13897,6 @@
             "name": "Cancelar",
             "exact": true,
             "waitFor": "Pasan al bloque"
-          },
-          {
-            "type": "click",
-            "role": "button",
-            "name": "Editar Productos",
-            "exact": true
           }
         ],
         "readySelector": "main",
@@ -14593,6 +14595,12 @@
         "userFixture": "visual-owner",
         "now": "2026-12-02T15:15:00Z",
         "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Editar Productos",
+            "exact": true
+          },
           {
             "type": "click",
             "role": "button",
@@ -15778,9 +15786,16 @@
           {
             "type": "press",
             "role": "button",
+            "name": "Más para agregar",
+            "exact": true,
+            "key": "Enter"
+          },
+          {
+            "type": "press",
+            "role": "menuitem",
             "name": "Agregar bloque",
             "exact": true,
-            "key": "Shift"
+            "key": "Enter"
           }
         ],
         "readySelector": "[role=tooltip]",
@@ -16376,7 +16391,7 @@
             "exact": true
           }
         ],
-        "readySelector": "[role=dialog][aria-labelledby]",
+        "readySelector": "[data-slot=question-panel]",
         "readyTexts": [
           "Mínimo",
           "Máximo",
@@ -17574,6 +17589,12 @@
         "userFixture": "visual-owner",
         "now": "2026-12-02T15:15:00Z",
         "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Editar Productos",
+            "exact": true
+          },
           {
             "type": "click",
             "role": "button",

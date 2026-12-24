@@ -203,10 +203,10 @@ export function buildGallery() {
   add("temas", "Campana-23", "Con avisos", app("/org", [...notifications, home], ["3 preguntas sin respuesta del asistente"], [click("Avisos: 1")], owner, "body"), { stateKey: "campana" });
   add("temas", "M-Campana-23", "Con avisos", app("/avisos", notifications, ["3 preguntas sin respuesta del asistente"]));
 
-  add("formularios", "FRM-Editor-Asistente", "Con «Cuándo lo ofrece»", formEditor("", ["Cuándo lo ofrece el asistente"]));
-  add("formularios", "FRM-Editor-Asistente", "Sin «Cuándo lo ofrece»", formEditor("", ["Cuándo lo ofrece el asistente"], [], [get(formApi, { ...baseForm, offerWhen: null })]));
-  add("formularios", "FRM-Editor-Asistente", "Sin el asistente", formEditor("", [baseForm.name], [], [], withoutAssistant));
-  add("formularios", "FRM-Editor-Asistente", "Solo en la app", formEditor("", ["Cuándo lo ofrece el asistente"], [], [get(formApi, { ...baseForm, appOnly: true })]));
+  add("formularios", "FRM-Editor-Asistente", "Con «Cuándo lo ofrece»", formEditor("", ["Cuándo lo ofrece el asistente"], [click("Canales")]));
+  add("formularios", "FRM-Editor-Asistente", "Sin «Cuándo lo ofrece»", formEditor("", ["Cuándo lo ofrece el asistente"], [click("Canales")], [get(formApi, { ...baseForm, offerWhen: null })]));
+  add("formularios", "FRM-Editor-Asistente", "Sin el asistente", formEditor("", ["Para quién es"], [click("Canales")], [], withoutAssistant));
+  add("formularios", "FRM-Editor-Asistente", "Solo en la app", formEditor("", ["Cuándo lo ofrece el asistente"], [click("Canales")], [get(formApi, { ...baseForm, appOnly: true })]));
   add("formularios", "FRM-Editor-Sugerencias", "Sugerencias", formEditor("/sugerencias", ["Qué sugerir después", "Pedido de service"]));
   add("formularios", "FRM-Editor-Sugerencias", "Editar una sugerencia", formEditor(`/sugerencias?idea=${id(5)}`, ["Cómo se ofrece", "Formulario a sugerir"]));
   add("formularios", "FRM-Editor-Sugerencias", "Historial", formEditor("/sugerencias?historial=1", ["Historial de las sugerencias"]));
@@ -215,13 +215,14 @@ export function buildGallery() {
   add("formularios", "FRM-Editor-Sugerencias", "Sin el asistente", formEditor("/sugerencias", ["Preguntar siempre"], [], [], withoutAssistant));
   add("formularios", "FRM-Editor-Sugerencias", "Solo en la app", formEditor("/sugerencias", ["Qué sugerir después"], [],
     [get(`${formApi}/suggestions`, { ...suggestions, source: { ...suggestions.source, appOnly: true } })]));
-  const draftRule = formEditor("/reglas", ["Qué tiene que pasar"], [click("Armar desde un texto")]);
+  const draftRule = formEditor("/reglas", ["Qué tiene que pasar"], [click("Desde texto")]);
   pair("formularios", "FRM-Editor-Reglas-23", "M-FRM-Reglas-23", "Armar desde un texto", draftRule);
-  for (const [state, quota] of [["Tope de IA agotado", { ...working, monthlyExhausted: true }], ["Cupo del día agotado", { ...working, used: 50 }]]) {
-    pair("formularios", "FRM-Editor-Reglas-23", "M-FRM-Reglas-23", state, formEditor("/reglas", ["Reglas"], [], [get(`${formApi}/rules`, { ...decisions, conversationQuota: quota })]));
+  for (const [state, quota, reason] of [["Tope de IA agotado", { ...working, monthlyExhausted: true }, "Se agotó el tope de IA del mes."],
+    ["Cupo del día agotado", { ...working, used: 50 }, "Usaste tus"]]) {
+    pair("formularios", "FRM-Editor-Reglas-23", "M-FRM-Reglas-23", state, formEditor("/reglas", [reason], [click("Desde texto")], [get(`${formApi}/rules`, { ...decisions, conversationQuota: quota })]));
   }
   add("formularios", "FRM-Editor-Reglas-23", "La regla propuesta", formEditor("/reglas", ["Regla 1"],
-    [click("Armar desde un texto"), fill("Qué tiene que pasar", "Al recibir la visita, generá un PDF."), click("Armar")]));
+    [click("Desde texto"), fill("Qué tiene que pasar", "Al recibir la visita, generá un PDF."), click("Armar")]));
   add("formularios", "FRM-Respuesta-Cadena", "La mandó el asistente", recordApp(["Cómo empezó", "El asistente"]));
   add("formularios", "FRM-Respuesta-Cadena", "Los datos que propuso", recordApp(["Corregido al completar"], [click("Ver los datos propuestos")]));
   add("formularios", "FRM-Respuesta-Cadena", "La cadena", recordApp(["SER-000003"]));

@@ -252,7 +252,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Estado: todos",
+            "name": "Estado",
             "exact": true
           }
         ],
@@ -3703,7 +3703,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Ordenar por: Formulario, de la A a la Z",
+            "name": "Filtros de formularios",
             "exact": true
           }
         ],
@@ -3922,7 +3922,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Ordenar por: Formulario, de la A a la Z",
+            "name": "Filtros de formularios",
             "exact": true
           }
         ],
@@ -4549,6 +4549,12 @@
         "userFixture": "visual-owner",
         "now": "2026-10-15T14:00:00Z",
         "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "General",
+            "exact": true
+          },
           {
             "type": "fill",
             "role": "textbox",
@@ -14943,15 +14949,8 @@
         "now": "2026-10-15T14:00:00Z",
         "actions": [
           {
-            "type": "press",
-            "role": "button",
-            "name": "Acciones de Visita a cliente",
-            "exact": true,
-            "key": "Enter"
-          },
-          {
             "type": "click",
-            "role": "menuitem",
+            "role": "button",
             "name": "Ver vista oficial",
             "exact": true
           }
@@ -15358,15 +15357,8 @@
         "now": "2026-10-15T14:00:00Z",
         "actions": [
           {
-            "type": "press",
-            "role": "button",
-            "name": "Acciones de Visita a cliente",
-            "exact": true,
-            "key": "Enter"
-          },
-          {
             "type": "click",
-            "role": "menuitem",
+            "role": "button",
             "name": "Ver vista oficial",
             "exact": true
           }
@@ -15773,15 +15765,8 @@
         "now": "2026-10-15T14:00:00Z",
         "actions": [
           {
-            "type": "press",
-            "role": "button",
-            "name": "Acciones de Visita a cliente",
-            "exact": true,
-            "key": "Enter"
-          },
-          {
             "type": "click",
-            "role": "menuitem",
+            "role": "button",
             "name": "Ver vista oficial",
             "exact": true
           }
@@ -16196,15 +16181,8 @@
         "now": "2026-10-15T14:00:00Z",
         "actions": [
           {
-            "type": "press",
-            "role": "button",
-            "name": "Acciones de Visita a cliente",
-            "exact": true,
-            "key": "Enter"
-          },
-          {
             "type": "click",
-            "role": "menuitem",
+            "role": "button",
             "name": "Ver vista oficial",
             "exact": true
           }
@@ -16619,15 +16597,8 @@
         "now": "2026-10-15T14:00:00Z",
         "actions": [
           {
-            "type": "press",
-            "role": "button",
-            "name": "Acciones de Visita a cliente",
-            "exact": true,
-            "key": "Enter"
-          },
-          {
             "type": "click",
-            "role": "menuitem",
+            "role": "button",
             "name": "Ver vista oficial",
             "exact": true
           }
@@ -17046,15 +17017,8 @@
         "now": "2026-10-15T14:00:00Z",
         "actions": [
           {
-            "type": "press",
-            "role": "button",
-            "name": "Acciones de Visita a cliente",
-            "exact": true,
-            "key": "Enter"
-          },
-          {
             "type": "click",
-            "role": "menuitem",
+            "role": "button",
             "name": "Ver vista oficial",
             "exact": true
           }
@@ -17473,7 +17437,7 @@
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "Lo usan",
+        "readyText": "Motivos de visita",
         "responses": [
           {
             "method": "GET",
@@ -18267,7 +18231,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Ordenar por: Catálogo, de la A a la Z",
+            "name": "Filtros de catálogos",
             "exact": true
           }
         ],
@@ -18472,7 +18436,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Ordenar por: Catálogo, de la A a la Z",
+            "name": "Filtros de catálogos",
             "exact": true
           }
         ],

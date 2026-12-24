@@ -106,7 +106,7 @@ test("«Datos de las personas»: seis personas y dos sin «Zona», el orden por 
   const wide = byState("FRM-Datos-Personas", "20 datos: la tabla a lo ancho");
   assert.equal(responseOf(wide, "GET", personDataApi).body.items.length, 20);
   const sorted = byState("FRM-Datos-Personas", "Ordenado por Zona");
-  assert.equal(routeOf(sorted), `/org/datos-de-las-personas?sort=${zona.id}`);
+  assert.equal(routeOf(sorted), `/org/datos-de-las-personas?tab=people&sort=${zona.id}`);
   assert.deepEqual(sorted.app.responses.find((response) => response.path === `${personDataApi}/values`).query, { sortAttributeId: zona.id });
 });
 

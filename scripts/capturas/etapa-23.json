@@ -17868,7 +17868,14 @@
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-16T14:00:00Z",
-        "actions": [],
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Canales",
+            "exact": true
+          }
+        ],
         "readySelector": "main",
         "readyTexts": [
           "Cuándo lo ofrece el asistente"
@@ -18370,7 +18377,14 @@
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-16T14:00:00Z",
-        "actions": [],
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Canales",
+            "exact": true
+          }
+        ],
         "readySelector": "main",
         "readyTexts": [
           "Cuándo lo ofrece el asistente"
@@ -19014,10 +19028,17 @@
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-16T14:00:00Z",
-        "actions": [],
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Canales",
+            "exact": true
+          }
+        ],
         "readySelector": "main",
         "readyTexts": [
-          "Visita a cliente"
+          "Para quién es"
         ],
         "responses": [
           {
@@ -19493,7 +19514,14 @@
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-16T14:00:00Z",
-        "actions": [],
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Canales",
+            "exact": true
+          }
+        ],
         "readySelector": "main",
         "readyTexts": [
           "Cuándo lo ofrece el asistente"
@@ -23196,7 +23224,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Armar desde un texto",
+            "name": "Desde texto",
             "exact": true
           }
         ],
@@ -23705,7 +23733,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Armar desde un texto",
+            "name": "Desde texto",
             "exact": true
           }
         ],
@@ -24210,10 +24238,17 @@
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-16T14:00:00Z",
-        "actions": [],
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Desde texto",
+            "exact": true
+          }
+        ],
         "readySelector": "main",
         "readyTexts": [
-          "Reglas"
+          "Se agotó el tope de IA del mes."
         ],
         "responses": [
           {
@@ -24737,10 +24772,17 @@
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-16T14:00:00Z",
-        "actions": [],
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Desde texto",
+            "exact": true
+          }
+        ],
         "readySelector": "main",
         "readyTexts": [
-          "Reglas"
+          "Se agotó el tope de IA del mes."
         ],
         "responses": [
           {
@@ -25264,10 +25306,17 @@
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-16T14:00:00Z",
-        "actions": [],
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Desde texto",
+            "exact": true
+          }
+        ],
         "readySelector": "main",
         "readyTexts": [
-          "Reglas"
+          "Usaste tus"
         ],
         "responses": [
           {
@@ -25791,10 +25840,17 @@
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-16T14:00:00Z",
-        "actions": [],
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Desde texto",
+            "exact": true
+          }
+        ],
         "readySelector": "main",
         "readyTexts": [
-          "Reglas"
+          "Usaste tus"
         ],
         "responses": [
           {
@@ -26322,7 +26378,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Armar desde un texto",
+            "name": "Desde texto",
             "exact": true
           },
           {
@@ -31502,7 +31558,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Armar desde un texto",
+            "name": "Desde texto",
             "exact": true
           }
         ],

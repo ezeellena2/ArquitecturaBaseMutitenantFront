@@ -7,7 +7,7 @@ import { cargarWebApi } from "./recorrido-usuario-cargar-web.mjs";
 import { askAssistant, startConversation } from "./recorrido-usuario-acciones.mjs";
 import { readWhen } from "./recorrido-usuario-casos-asistente.mjs";
 import { act, apiResponse, enableModule, formsModuleName, openCatalogs, pick, sessionOf } from "./recorrido-usuario-forms.mjs";
-import { chatsApiOf, createForm, draftForm, publishForm, saveForm, signOutOwnerFromHome } from "./recorrido-usuario-formularios.mjs";
+import { chatsApiOf, createForm, draftForm, openDesignView, publishForm, saveForm, signOutOwnerFromHome } from "./recorrido-usuario-formularios.mjs";
 import { recorridoCatalogUpload } from "./recorrido-usuario-e25-planilla.mjs";
 
 const forms = "/api/organization/forms";
@@ -143,12 +143,13 @@ function documentButton(page, name) {
   return page.getByRole("button").filter({ has: page.getByText(name, { exact: true }), visible: true }).first();
 }
 
-async function setupReceiptForm(page, base, phone, width) {
+async function setupReceiptForm(page, base, width) {
   await draftForm(page, base, {
     name: `${formLabel} ${width}`, prefix: width === 390 ? "PDFM" : "PDFD", audience: "Customers", submitLabel: "Enviar comprobante",
     questions: [{ label: question, type: "ShortText", required: true }, { label: attachment, type: "Document", min: "1" }],
-  }, { phone });
+  });
   let form = await createForm(page);
+  await openDesignView(page, "Lectura");
   const section = page.getByRole("region", { name: "Lectura de documentos", exact: true });
   await visible(section, "switch", "Lectura de documentos").click();
   await visible(section, "textbox", /^Cómo reconocerlo/u).fill("Un comprobante bancario de una transferencia con su código.");
@@ -202,7 +203,7 @@ export async function runDocumentosJourney(ctx) {
       }
       await control("prepare", { email: owner, access: "business", tenantId });
       const { cursor, number, numberId } = await customer(0);
-      const form = await setupReceiptForm(page, base, phone, width);
+      const form = await setupReceiptForm(page, base, width);
       const attention = await cargarWebApi(page, attentionPath);
       const saved = await cargarWebApi(page, attentionPath, { method: "PUT", body: { ...attention,
         customers: { ...attention.customers, mode: "Assistant", returnRule: "Never", idleMinutes: null },

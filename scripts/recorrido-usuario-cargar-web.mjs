@@ -348,9 +348,7 @@ export function cargarWebSteps(ctx, { customer = cargarWebPhones[ctx.width], sce
       const own = (await listing.json()).items.find(({ id }) => id === state.form.id);
       assert.equal(own?.ownCount, 0);
       await visible(state.member.getByRole("link", { name: state.form.name, exact: true })).waitFor();
-      if (!phone) for (const name of ["Mis cargas", "Mi última carga", "Recibida"]) {
-        await visible(state.member.getByRole("columnheader", { name })).waitFor();
-      }
+      if (!phone) await visible(state.member.getByRole("columnheader", { name: "Mi última carga" })).waitFor();
       return "La cuenta invitada tiene Cargar y el listado propio empieza con cero respuestas.";
     },
     preguntas: async () => {

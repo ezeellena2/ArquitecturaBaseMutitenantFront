@@ -138,7 +138,7 @@ function readingApp(overrides = {}, actions = [], ready = ["Lectura de documento
     get(endpoint + "/reading/examples", page([{ documentId, fieldId: formQuestions[2].fieldId,
       proposed: { kind: "text", text: "Corralón El Puente" }, confirmed: { kind: "text", text: "Corralón El Puente S.R.L." },
       correctedBy: "Lucía Fernández", correctedAtUtc: earlier }])),
-  ], ready, [scroll("Cómo reconocerlo"), ...actions], { permissions });
+  ], ready, [click("Lectura"), scroll("Cómo reconocerlo"), ...actions], { permissions });
 }
 
 const catalogId = id(264);
@@ -332,7 +332,7 @@ export function buildGallery() {
     hang: { method: "POST", path: approval }, readySelector: "main button[aria-busy=true]",
   });
   add("catalogos", "FRM-Catalogo-Propuesta-25", "Con un Excel: importar", {
-    ...catalogDetailApp({}, [click("Importar")], ["Importar opciones a «" + catalogName + "»"]),
+    ...catalogDetailApp({}, [click("Opciones", "tab"), click("Importar")], ["Importar opciones a «" + catalogName + "»"]),
     readySelector: "[role=dialog]",
   });
   add("catalogos", "FRM-Catalogo-Propuesta-25", "Aprobado", catalogDetailApp({}, [click("Aprobar y activar")],

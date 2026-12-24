@@ -256,7 +256,7 @@ export function cicloDeVidaSteps(ctx, { scenario = `walkthrough-e17-${ctx.width}
 
     "01": async () => {
       await prepared();
-      await draftForm(page, base, surveyForm, { phone });
+      await draftForm(page, base, surveyForm);
       state.survey = await createForm(page);
       await publishForm(page, state.survey, 1);
       await customerWrites(org, "Hola, quedo atento al relevamiento.");
@@ -347,13 +347,13 @@ export function cicloDeVidaSteps(ctx, { scenario = `walkthrough-e17-${ctx.width}
       const reason = await disabledReasonOf(page, await rowMenuItem(page, surveyForm.name, "Borrar"));
       assert.equal(reason, hasRecordsReason, "Con respuestas, «Borrar» dice por qué no.");
 
-      await draftForm(page, base, draftToRemove, { phone });
+      await draftForm(page, base, draftToRemove);
       const [created] = await Promise.all([page.waitForResponse(apiResponse("POST", formsApi)), createForm(page)]);
       state.draft = await created.json();
       state.draftBody = created.request().postDataJSON();
       await removeFromList(page, base, state.draft, { published: false });
 
-      await draftForm(page, base, publishedToRemove, { phone });
+      await draftForm(page, base, publishedToRemove);
       state.published = await createForm(page);
       await publishForm(page, state.published, 1);
       await removeFromList(page, base, state.published, { published: true });
@@ -372,9 +372,9 @@ export function cicloDeVidaSteps(ctx, { scenario = `walkthrough-e17-${ctx.width}
       for (const client of channelClients) await setOptionFields(page, client.text, { [channelField]: client.channel }, { phone });
       await saveCatalog(page, state.catalog.id);
 
-      await draftForm(page, base, commercialForm, { phone });
+      await draftForm(page, base, commercialForm);
       state.original = await createForm(page);
-      await editQuestion(page, "Cliente", {}, { phone, then: (scope) => addFixedFilter(page, scope, { field: channelField, value: fixedChannel }) });
+      await editQuestion(page, "Cliente", {}, { then: (scope) => addFixedFilter(page, scope, { field: channelField, value: fixedChannel }) });
       await saveForm(page, state.original);
       const original = await formDetail(page, state.original.id);
       const { Cliente } = questionsByLabel(original);

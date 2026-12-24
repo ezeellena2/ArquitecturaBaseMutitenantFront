@@ -16,13 +16,13 @@ test("Catálogos tiene sus tres pasos, uno por recorrido del lienzo, y nada para
   assert.deepEqual(formsDefinitions.map((step) => step.id), ["FRM-01", "FRM-02", "FRM-03"]);
   for (const step of formsDefinitions) assert.ok(step.title.startsWith("Catálogos · ") && step.expected.length > 80, step.id);
   const [manual, filtered, fields] = formsDefinitions.map((step) => step.expected);
-  // armar-un-catalogo: el módulo prendido, la pieza, el modal, crear, la vista previa e importar solo en la compu.
+  // armar-un-catalogo: el módulo prendido, la pieza, el modal, crear, la vista previa e importar.
   for (const text of ["prende Formularios", "Escritas a mano", "Agregar opción", "Crear catálogo", "Así lo ve quien lo recibe", "Importar", "teléfono"])
     assert.ok(manual.includes(text), text);
   // catalogo-con-filtros: el origen, la persona de ejemplo, sin «Probar», la casilla y lo guardado.
   for (const text of ["De los miembros", "persona de ejemplo", "sin «Probar»", "Sin incluir a quien lo recibe", "Crear catálogo"]) assert.ok(filtered.includes(text), text);
   // campos-de-un-catalogo (E13): abre el catálogo, elige el tipo, carga los valores, qué se ve en WhatsApp y un título que no entra.
-  for (const text of ["Agregar campos · 0", "Campos de …", "De un catálogo", "combo", newFieldsNotice, "grisada", "En WhatsApp", "Por ejemplo",
+  for (const text of ["Agregar campos", "Campos de …", "De un catálogo", "combo", newFieldsNotice, "grisada", "En WhatsApp", "Por ejemplo",
     "30-71234567-1 · Capital", "Aislantes Norte · Gran Buenos Aires", titleTooLongNotice(1)]) assert.ok(fields.includes(text), text);
   assert.equal(formsDefinitions[2].title, "Catálogos · Sumarle campos a un catálogo");
   assert.deepEqual(formsManualChecks, []);
@@ -40,7 +40,10 @@ test("los textos de los campos que espera el recorrido son los de la app, en esp
   assert.equal(titleTooLongNotice(3), issue(3));
   assert.equal(forms.presentation.title.replace("{{n}}", String(titleLimit)), "Título · hasta 30 caracteres");
   assert.equal(forms.presentation.description.replace("{{n}}", "300"), "Descripción · hasta 300");
-  assert.equal(forms.fieldsButton.addLabel.replace("{{n}}", "0"), "Agregar campos · 0");
+  assert.deepEqual([forms.fieldsButton.add, forms.fieldsButton.edit], ["Agregar campos", "Editar campos"]);
+  assert.deepEqual([forms.tabs.summary, forms.fieldsDialog.list, forms.options, forms.tabs.recipient, forms.tabs.whatsapp],
+    ["Resumen", "Campos", "Opciones", "Destinatario", "WhatsApp"], "Las pestañas de un catálogo guardado.");
+  assert.equal(forms.import.pasted, "Filas pegadas");
 });
 
 test("«Zonas» y «Proveedores» como los tableros: con la zona en el título, solo «Aislantes Norte» no entra en 30", () => {

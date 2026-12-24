@@ -124,6 +124,7 @@ const state = (name, route, responses, actions, readySelector, extra = {}) => ({
 const rereadPending = (where) => `${where} El arnés cuelga todos los pedidos a una ruta (\`hang\`) o ninguno: la primera carga quedaría en «Cargando». Se ve en el recorrido y en los tests de la pantalla.`;
 
 const personDataRoute = "/org/datos-de-las-personas";
+const peopleRoute = `${personDataRoute}?tab=people`;
 const addData = dialog("Agregar dato");
 const editData = dialog("Editar dato");
 const openEdit = (name) => [menu(`Acciones de ${name}`), click("Editar", "menuitem")];
@@ -133,15 +134,17 @@ const newDataHelp = "No cambia después de guardar.";
 
 /** FRM-Datos-Personas: «Datos» y «Personas» en la compu, con el diálogo del dato, los órdenes, la búsqueda y los permisos. */
 function personDataStates() {
-  const base = (name, actions, readySelector, extra = {}) => state(name, personDataRoute, personDataScreen(extra.screen), actions, readySelector,
+  const at = (route) => (name, actions, readySelector, extra = {}) => state(name, route, personDataScreen(extra.screen), actions, readySelector,
     { ...extra, screen: undefined });
+  const base = at(personDataRoute);
+  const inPeople = at(peopleRoute);
   const newZone = [click("Agregar dato"), fill("Nombre", "Zona", { within: addData })];
   return [
-    base("Los datos", [], ready.main, { readyTexts: ["Visita a cliente", "6 personas · 2 sin Zona", "Casa central"] }),
+    base("Los datos", [], ready.main, { readyTexts: ["Zona", "Sucursal", "2 datos activos"] }),
     base("Acciones de un dato", [menu("Acciones de Zona")], ready.menu, { readyText: "Editar" }),
-    base("Acciones de una persona", [menu("Acciones de Juan Gómez")], ready.menu, { readyText: "Editar" }),
-    base("Ordenar por abierto", [click(peopleSortName)], ready.dialog, { readyText: "Columna" }),
-    state("Ordenado por Zona", `${personDataRoute}?sort=${zona.id}`,
+    inPeople("Acciones de una persona", [menu("Acciones de Juan Gómez")], ready.menu, { readyText: "Editar" }),
+    inPeople("Ordenar por abierto", [click(peopleSortName)], ready.dialog, { readyText: "Columna" }),
+    state("Ordenado por Zona", `${peopleRoute}&sort=${zona.id}`,
       personDataScreen({ extra: [api("GET", `${personDataApi}/values`, paged(peopleByZone), 200, { query: { sortAttributeId: zona.id } })] }), [], ready.main,
       { readyText: "Ordenar por: Zona, de la A a la Z" }),
     base("Agregar un dato", [click("Agregar dato")], ready.dialog, { readyText: newDataHelp }),
@@ -160,14 +163,14 @@ function personDataStates() {
     // apartarlo antes de la captura.
     base("20 datos", [menu("Agregar dato")], ready.tooltip, { readyText: "Llegó a 20 datos, el máximo de una organización.",
       screen: { activeTotal: 20 } }),
-    base("20 datos: la tabla a lo ancho", [], ready.main, { readyTexts: ["Línea de producto", "CC-101"],
+    inPeople("20 datos: la tabla a lo ancho", [], ready.main, { readyTexts: ["Línea de producto", "CC-101"],
       screen: { active: twentyData, values: widePeople } }),
-    base("Buscar personas", [{ type: "fill", role: "searchbox", name: "Buscar personas", value: "lucía", exact: true }], ready.main,
+    inPeople("Buscar personas", [{ type: "fill", role: "searchbox", name: "Buscar personas", value: "lucía", exact: true }], ready.main,
       { readyText: "1 persona", screen: { extra: [searchPeople("lucía", people.filter((row) => row.memberId === "m-lucia"))] } }),
-    base("Ninguna persona coincide", [{ type: "fill", role: "searchbox", name: "Buscar personas", value: "zzz", exact: true }], ready.main,
+    inPeople("Ninguna persona coincide", [{ type: "fill", role: "searchbox", name: "Buscar personas", value: "zzz", exact: true }], ready.main,
       { readyText: "No hay personas para mostrar.", screen: { extra: [searchPeople("zzz", [])] } }),
-    base("Sin ver usuarios", [], ready.main, { readyText: "Para ver las personas necesitás «Ver usuarios».", me: mePersonData([]) }),
-    base("Sin editar los valores", [], ready.main, { readyTexts: ["6 personas · 2 sin Zona", "Casa central"], me: mePersonData(["users.read"]) }),
+    inPeople("Sin ver usuarios", [], ready.main, { readyText: "Para ver las personas necesitás «Ver usuarios».", me: mePersonData([]) }),
+    inPeople("Sin editar los valores", [], ready.main, { readyTexts: ["6 personas · 2 sin Zona", "Casa central"], me: mePersonData(["users.read"]) }),
     { name: "Vuelve a leer", pending: rereadPending("«Personas» atenuada mientras relee al cambiar el orden o la búsqueda.") },
     base("Cargando", [], ready.status, { hang: { path: `${personDataApi}?**`, method: "GET" } }),
     base("Todavía no hay datos", [], ready.main, { readyText: "Todavía no hay datos.", screen: { data: [] } }),
@@ -186,7 +189,7 @@ function phonePersonDataStates() {
     base("Un dato dado de baja", [], ready.main, { readyText: "De baja", screen: { data: [zona, sucursal, legajo] } }),
     base("Acciones de un dato", [menu("Acciones de Zona")], ready.dialog, { readyText: "Editar" }),
     base("Personas", [peopleTab], ready.main, { readyTexts: ["Juan Gómez", "Planta Norte"] }),
-    base("Ordenar por", [peopleTab, click(peopleSortName)], ready.dialog, { readyText: "Columna" }),
+    base("Ordenar por", [peopleTab, click("Buscar y ordenar personas")], ready.dialog, { readyText: "Columna" }),
     base("Sin editar los valores", [peopleTab], ready.main, { readyTexts: ["Juan Gómez", "Planta Norte"], me: mePersonData(["users.read"]) }),
     base("Agregar un dato", [add], ready.dialog, { readyText: newDataHelp }),
     base("Elegir el tipo", [add, piece("Tipo", { within: addData })], ready.listbox, { readyText: "Texto" }),
@@ -349,17 +352,16 @@ const addFilter = { type: "click", role: "button", name: "Agregar filtro", exact
 function editorStates(phone) {
   const base = (name, actions, readySelector, extra = {}) => state(name, editorRoute, editorScreen(extra.screen), actions, readySelector,
     { me: meEditor(), ...extra, screen: undefined });
-  const opened = phone ? ready.dialog : ready.main;
   const juan = [...openQuestion, expand, ...sampleAs("Juan Gómez")];
   // Sin «forms.manage» ni «forms.publish», el back devuelve el formulario sin poder cambiarlo ni publicarlo: el editor va en solo lectura.
-  const readOnly = base("Solo lectura", [click(`Ver pregunta ${providersLabel}`), expand, ...sampleAs("Juan Gómez")], opened,
+  const readOnly = base("Solo lectura", [click(`Ver pregunta ${providersLabel}`), expand, ...sampleAs("Juan Gómez")], ready.main,
     { readyText: "14 opciones", me: meEditor({ forms: ["forms.read"] }), screen: { form: { ...visitForm(), canManage: false, canPublish: false } } });
-  const noLoad = base("Sin permiso para cargar los datos", juan, opened, { readyTexts: ["14 opciones", "2 personas sin Zona"], me: meEditor({ users: ["users.read"] }) });
+  const noLoad = base("Sin permiso para cargar los datos", juan, ready.main, { readyTexts: ["14 opciones", "2 personas sin Zona"], me: meEditor({ users: ["users.read"] }) });
   const shared = {
-    folded: base("Zonas plegadas", openQuestion, opened, { readyText: "Zona según quien lo recibe" }),
-    open: base("Qué opciones ve cada persona", juan, opened, { readyTexts: ["14 opciones", "Como mucho 18 por persona (Centro, la más grande)"] }),
+    folded: base("Zonas plegadas", openQuestion, ready.main, { readyText: "Zona según quien lo recibe" }),
+    open: base("Qué opciones ve cada persona", juan, ready.main, { readyTexts: ["14 opciones", "Como mucho 18 por persona (Centro, la más grande)"] }),
     add: base("Agregar filtro", [...juan, addFilter], ready.menu, { readyText: "Filtro fijo" }),
-    missing: base("Le falta el dato", [...openQuestion, expand, ...sampleAs("Sofía Herrera")], opened,
+    missing: base("Le falta el dato", [...openQuestion, expand, ...sampleAs("Sofía Herrera")], ready.main,
       { readyText: "La persona no tiene el dato necesario", screen: { sample: preview("RecipientDataMissing") } }),
     person: base("Elegir la persona", [...juan, piece("Como si lo recibiera")], ready.listbox, { readyText: "Tomás Acosta" }),
   };

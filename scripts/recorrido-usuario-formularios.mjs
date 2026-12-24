@@ -155,12 +155,29 @@ export async function startForm(page, base, { name, submitLabel, prefix, audienc
 
 const questionsSection = (page) => page.getByRole("region", { name: "Preguntas", exact: true });
 
-// En la compu una pregunta se abre en el lugar, adentro de «Preguntas»; en el teléfono, en la hoja «Editar pregunta».
-async function closeItem(scope, phone, label) {
-  await scope.getByRole("button", { name: "Listo", exact: true }).click();
-  if (phone) await scope.waitFor({ state: "hidden" });
-  else await scope.getByRole("textbox", { name: fieldName(label) }).waitFor({ state: "detached" });
+/** Una parte de «Diseño» en un formulario guardado: «Diseño», «General», «Preguntas», «Canales» o «Lectura». */
+export async function openDesignView(page, view) {
+  await page.getByRole("group", { name: "Partes del diseño", exact: true }).getByRole("button", { name: view, exact: true }).click();
 }
+
+/** La pregunta o el título que se está editando: ocupa el lugar de la lista, en la compu y en el teléfono. */
+export const questionPanel = (page) => page.locator("[data-slot=question-panel]");
+
+/** «Editar <pregunta>», que es toda su fila. Devuelve la pregunta abierta. */
+export async function openQuestion(page, label) {
+  await visibleFirst(questionsSection(page).getByRole("button", { name: `Editar ${label}`, exact: true })).click();
+  await questionPanel(page).waitFor();
+  return questionPanel(page);
+}
+
+/** «Listo»: vuelve a la lista, con lo cargado en el borrador y sin guardar. */
+export async function closeQuestion(page) {
+  await questionPanel(page).getByRole("button", { name: "Listo", exact: true }).click();
+  await questionPanel(page).waitFor({ state: "detached" });
+}
+
+/** Lo que dice la fila de una pregunta a la derecha: su tipo y, para el lector, si es obligatoria. */
+export const questionSummary = (page, text) => visibleFirst(questionsSection(page).getByText(new RegExp(`^${escapeRegExp(text)}(?:, Obligatoria)?$`, "u")));
 
 /** Carga lo que pide cada tipo: largo, decimales, opciones, catálogo, cuántas y si es obligatoria. */
 async function fillQuestion(page, scope, question) {
@@ -189,43 +206,39 @@ async function fillQuestion(page, scope, question) {
 }
 
 /** «Agregar pregunta» con su texto, su tipo y lo que el tipo pide; «Listo» la deja en el borrador, sin guardar. */
-export async function addQuestion(page, question, { phone = false } = {}) {
+export async function addQuestion(page, question) {
   assert.ok(question?.label && question.type in editorQuestionTypeLabels, "Una pregunta con su texto y un tipo de la pantalla.");
-  const section = questionsSection(page);
-  await visibleFirst(section.getByRole("button", { name: "Agregar pregunta", exact: true })).click();
-  const scope = phone ? page.getByRole("dialog", { name: "Editar pregunta", exact: true }) : section;
+  await visibleFirst(questionsSection(page).getByRole("button", { name: "Agregar pregunta", exact: true })).click();
+  const scope = questionPanel(page);
   await scope.getByRole("textbox", { name: fieldName("Pregunta") }).fill(question.label);
   if (question.type !== "ShortText") await pick(page, scope, "Tipo de respuesta", editorQuestionTypeLabels[question.type]);
   await fillQuestion(page, scope, question);
-  await closeItem(scope, phone, "Pregunta");
+  await closeQuestion(page);
 }
 
-/** «Agregar título» con su texto. */
-export async function addTitle(page, text, { phone = false } = {}) {
-  const section = questionsSection(page);
-  await visibleFirst(section.getByRole("button", { name: "Agregar título", exact: true })).click();
-  const scope = phone ? page.getByRole("dialog", { name: "Editar título", exact: true }) : section;
-  await scope.getByRole("textbox", { name: fieldName("Título") }).fill(text);
-  await closeItem(scope, phone, "Título");
+/** «Agregar título», del ⋮ «Más para agregar», con su texto. */
+export async function addTitle(page, text) {
+  await questionsSection(page).getByRole("button", { name: "Más para agregar", exact: true }).click();
+  await page.getByRole("menuitem", { name: "Agregar título", exact: true }).click();
+  await questionPanel(page).getByRole("textbox", { name: fieldName("Título") }).fill(text);
+  await closeQuestion(page);
 }
 
 /** «Editar <pregunta>» y los cambios pedidos; «Listo», sin guardar. */
-export async function editQuestion(page, label, changes, { phone = false, then } = {}) {
-  const section = questionsSection(page);
-  await visibleFirst(section.getByRole("button", { name: `Editar ${label}`, exact: true })).click();
-  const scope = phone ? page.getByRole("dialog", { name: "Editar pregunta", exact: true }) : section;
+export async function editQuestion(page, label, changes, { then } = {}) {
+  const scope = await openQuestion(page, label);
   await fillQuestion(page, scope, changes);
   // `then` sigue en la pregunta abierta (los filtros de la E16), antes de «Listo»; lo que devuelve, vuelve.
   const result = then ? await then(scope) : undefined;
-  await closeItem(scope, phone, "Pregunta");
+  await closeQuestion(page);
   return result;
 }
 
 /** Arma un formulario nuevo por la pantalla: sus datos, un título si lo trae y sus preguntas. No lo crea. */
-export async function draftForm(page, base, form, { phone = false, title } = {}) {
+export async function draftForm(page, base, form, { title } = {}) {
   await startForm(page, base, form);
-  if (title) await addTitle(page, title, { phone });
-  for (const question of form.questions) await addQuestion(page, question, { phone });
+  if (title) await addTitle(page, title);
+  for (const question of form.questions) await addQuestion(page, question);
 }
 
 /** «Guardar borrador»: el `POST` con su Idempotency-Key, 201, y la ficha del formulario creado. Devuelve la ficha. */
@@ -290,7 +303,7 @@ export async function publishForm(page, form, version, { observePublishing = fal
 const metaHost = (url) => url.hostname === "facebook.com" || url.hostname.endsWith(".facebook.com");
 
 /**
- * «Ver vista oficial» (en el teléfono, en el ⋮ «Acciones de …»): la URL de la versión, el marco con la vista y «Abrir en otra
+ * «Ver vista oficial», en la banda en los dos anchos: la URL de la versión, el marco con la vista y «Abrir en otra
  * pestaña» a esa misma URL. El marco carga una página simulada: nada va a Meta. Cierra el diálogo y devuelve la URL.
  */
 export async function openOfficialPreview(page, form, version, { phone = false } = {}) {
@@ -303,12 +316,7 @@ export async function openOfficialPreview(page, form, version, { phone = false }
   await page.route(metaHost, stub);
   try {
     const preview = new RegExp(`^${escapeRegExp(formsApi)}/${form.id}/versions/[0-9a-f-]{36}/preview$`, "u");
-    const open = phone
-      ? async () => {
-        await visibleFirst(page.getByRole("button", { name: `Acciones de ${form.name}`, exact: true })).click();
-        await page.getByRole("menuitem", { name: "Ver vista oficial", exact: true }).click();
-      }
-      : () => visibleFirst(page.getByRole("button", { name: "Ver vista oficial", exact: true })).click();
+    const open = () => visibleFirst(page.getByRole("button", { name: "Ver vista oficial", exact: true })).click();
     const response = await act(page, (reply) => reply.request().method() === "GET" && preview.test(new URL(reply.url()).pathname), open, { status: 200 });
     const { url } = await response.json();
     assert.match(url, /^https:\/\/business\.facebook\.com\/wa\/manage\/flows\/flow-sim-/u, "La vista oficial es la de Meta (la del cliente de prueba).");
@@ -514,16 +522,16 @@ export function formulariosSteps(ctx) {
   return {
     "01": async () => {
       await prepared();
-      await draftForm(page, base, visitForm, { phone });
+      await draftForm(page, base, visitForm);
       form = await createForm(page);
       assert.deepEqual(form.questions.map((question) => question.type), ["ShortText", "MultiChoice", "Number", "Date", "YesNo", "LongText"]);
       await publishForm(page, form, 1);
       // El recorrido del lienzo: desde «Formularios», «Fallas» pasa a hasta 3, se guarda y sale la versión 2.
       await openForms(page, base);
-      await visibleFirst(page.getByText("Publicado · versión 1", { exact: true })).waitFor();
+      await visibleFirst(page.getByText("Versión 1", { exact: true })).waitFor();
       await openForm(page, base, form);
-      await editQuestion(page, "Fallas", { max: "3" }, { phone });
-      await visibleFirst(page.getByText("Elegir varias, hasta 3", { exact: true })).waitFor();
+      await editQuestion(page, "Fallas", { max: "3" });
+      await questionSummary(page, "Elegir varias, hasta 3").waitFor();
       await saveForm(page, form);
       await publishForm(page, form, 2, { observePublishing: true });
       await openOfficialPreview(page, form, 2, { phone });
@@ -563,8 +571,8 @@ export function formulariosSteps(ctx) {
       const id = chat();
       const catalog = await visitReasonsCatalog(page, base, { phone });
       await openForm(page, base, current);
-      await addQuestion(page, { label: "Motivo", type: "Catalog", catalog: catalog.name, multiple: true, max: "2" }, { phone });
-      await visibleFirst(page.getByText("Elegir de un catálogo, varias, hasta 2", { exact: true })).waitFor();
+      await addQuestion(page, { label: "Motivo", type: "Catalog", catalog: catalog.name, multiple: true, max: "2" });
+      await questionSummary(page, "Elegir de un catálogo, varias, hasta 2").waitFor();
       await saveForm(page, current);
       await publishForm(page, current, 3);
       await openChat(page, base, id);

@@ -378,26 +378,26 @@ function listStates(phone) {
   const loading = base("Cargando", [api("GET", `${formsApi}/filter-counts`, { all: 4 })], [], '[role="status"]', { hang: { path: `${formsApi}?**`, method: "GET" } });
   const failed = base("No se pudo cargar", [api("GET", `${formsApi}/filter-counts`, { all: 4 }), api("GET", formsApi, problem(500, "Errors.Unexpected", "Algo salió mal."), 500)], [],
     ready.main, { readyText: "No pudimos cargar los formularios." });
-  const sortOpen = (name) => base(name, list(), [click("Ordenar por: Formulario, de la A a la Z")], ready.dialog, { readyText: "Columna" });
+  const sortOpen = (name) => base(name, list(), [click(phone ? "Filtros de formularios" : "Ordenar por: Formulario, de la A a la Z")], ready.dialog, { readyText: "Columna" });
   if (phone) {
     return [
-      base("Lista", list(), [], ready.main, { readyTexts: ["Visita a cliente", "24"] }),
+      base("Lista", list(), [], ready.main, { readyTexts: ["Visita a cliente", "Versión 4"] }),
       base("Filtros", list(), [click("Filtros de formularios")], ready.dialog, { readyText: "Estado" }),
       loading, failed, sortOpen("Ordenar por"),
     ];
   }
   const publishing = listRows.map((row) => row.id === "f-visita" ? { ...row, activeVersionNumber: 3, publication: { state: "Publishing", versionNumber: 4 } } : row);
   return [
-    base("Lista", list(), [], ready.main, { readyTexts: ["Visita a cliente", "VIS-000130"] }),
-    base("Estado: menú", list(), [click("Estado: todos")], ready.listbox, { readyText: "Publicados" }),
+    base("Lista", list(), [], ready.main, { readyTexts: ["Visita a cliente", "Versión 4"] }),
+    base("Estado: menú", list(), [click("Estado")], ready.listbox, { readyText: "Publicados" }),
     state("Publicados", `${formsPath}?status=Published`, list(listRows.filter((row) => row.status === "Published")), [], ready.main, { readyText: "Entrega de pedido" }),
     state("Borradores", `${formsPath}?status=Drafts`, list(listRows.filter((row) => row.status === "Draft")), [], ready.main, { readyText: "Reclamo" }),
     sortOpen("Ordenar por abierto"),
     state("Ordenado por Respuestas", `${formsPath}?sort=-recordCount`, list([...listRows].sort((left, right) => right.recordCount - left.recordCount)), [], ready.main,
       { readyText: "Ordenar por: Respuestas" }),
     base("Publicando", list(publishing), [], ready.main, { readyText: "Publicando la versión 4" }),
-    base("Solo lectura", list(), [], ready.main, { readyText: "VIS-000130", me: readOnly }),
-    base("Quien solo ve respuestas", overview(listRows.filter((row) => row.status === "Published")), [], ready.main, { readyText: "VIS-000130", me: recordsOnly }),
+    base("Solo lectura", list(), [], ready.main, { readyText: "Visita a cliente", me: readOnly }),
+    base("Quien solo ve respuestas", overview(listRows.filter((row) => row.status === "Published")), [], ready.main, { readyText: "Visita a cliente", me: recordsOnly }),
     state("Sin coincidencias", `${formsPath}?search=inspeccion`, list([]), [], ready.main, { readyText: "Ningún formulario coincide" }),
     loading,
     base("Todavía no hay formularios", list([], 0), [], ready.main, { readyText: "Todavía no hay formularios." }),
@@ -410,7 +410,8 @@ function listStates(phone) {
 function recordsStates() {
   const base = (name, responses, actions, readySelector, extra = {}) => state(name, recordsPath(visit), responses, actions, readySelector, extra);
   return [
-    base("Planilla", sheet(visit), [], ready.main, { readyTexts: ["VIS-000130", "Marta Gil", "Sin respuesta"] }),
+    base("Planilla", [...sheet(visit), api("POST", `${formsApi}/documents/facets`, { total: 0, states: [], forms: [], companies: [] })], [], ready.main,
+      { readyTexts: ["VIS-000130", "Marta Gil", "Sin respuesta"] }),
     base("Columnas", sheet(visit), [click("Columnas")], ready.listbox, { readyText: "Contacto en el local" }),
     base("Empresa: menú", sheet(visit), [click("Empresa")], ready.listbox, { readyText: "Todas las empresas" }),
     base("Ordenar por abierto", sheet(visit), [click(recordSort)], ready.dialog, { readyText: "Columna" }),
