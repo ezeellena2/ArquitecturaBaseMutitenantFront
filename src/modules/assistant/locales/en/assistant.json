@@ -18,20 +18,12 @@
   },
   "usage": {
     "summary": "Usage summary",
-    "queriesNoun_one": "query",
-    "queriesNoun_other": "queries",
-    "peopleNoun_one": "person",
-    "peopleNoun_other": "people",
     "title": "Usage",
     "month": "Month",
     "progress": "Monthly budget usage",
-    "platformCost": "Cost with the platform key",
-    "organizations": "Organizations using it",
+    "platformCost": "Cost · Platform key",
+    "organizations": "Organizations",
     "queries": "Queries",
-    "monthlyBudget": "Monthly budget",
-    "of": "of",
-    "queriesNoun": "queries",
-    "peopleNoun": "people",
     "grouping": "Usage by day or person",
     "byDay": "By day",
     "byPerson": "By person",
@@ -41,14 +33,45 @@
     "day": "Day",
     "people": "People",
     "person": "Person",
-    "todayQueries": "Queries today",
     "monthQueries": "Queries this month",
     "monthCost": "Cost this month",
     "today": "Today",
-    "inMonth": "this month",
-    "ownBudget": "Its budget,",
     "limitReached": "Limit reached",
-    "empty": "No usage this month"
+    "empty": "No usage this month",
+    "heading": "Assistant usage",
+    "scope": "{{name}} · Usage summary",
+    "readOnly": "Usage view only. No chat or settings.",
+    "monthColumn": "Month",
+    "budget": "Budget",
+    "budgetTitle": "Monthly budget",
+    "ratio": "<value/> of <limit/>",
+    "dayTitle": "Usage by day",
+    "personTitle": "Usage by person",
+    "organizationTitle": "Usage by organization and key",
+    "keys": {
+      "PlatformKey": "Platform",
+      "OwnKey": "Own"
+    },
+    "notice": {
+      "title": "Usage alert",
+      "near": "You're close to the monthly budget.",
+      "reached": "You've reached the monthly budget. Quick queries are still available.",
+      "recipient": "Recipient",
+      "recipients": {
+        "PlatformKey": "Platform support",
+        "OwnKey": "Owners with a verified email"
+      },
+      "once": "One alert per key, month and threshold."
+    },
+    "payer": {
+      "platform": "The platform pays for <cost/> of this organization's usage.",
+      "own": "<cost/> with its own key. Not included in the Platform cost.",
+      "personal": "Combined cost for People. The budget covers all personal access.",
+      "operators": "Operator totals only. No users or conversations are shown."
+    },
+    "emptyHint": "Completed queries will show up here.",
+    "backToCurrent": "Back to the current month",
+    "noPeople": "No people to show"
   },
   "title": "Assistant",
   "policy": {
@@ -226,7 +249,7 @@
       "organization": "View {{name}}"
     }
   },
-"settings": {
+  "settings": {
   "retentionPart": { "label": "Home conversations", "help": "From {{min}} to {{max}} days. The conversations with the assistant.", "days_one": "day", "days_other": "days", "validation": "It has to be from {{min}} to {{max}}." },
   "title": "Settings",
   "keyAndModel": "Key and model",

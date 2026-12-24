@@ -18,20 +18,12 @@
   },
   "usage": {
     "summary": "Resumen de uso",
-    "queriesNoun_one": "consulta",
-    "queriesNoun_other": "consultas",
-    "peopleNoun_one": "persona",
-    "peopleNoun_other": "personas",
     "title": "Uso",
     "month": "Mes",
     "progress": "Uso del tope mensual",
-    "platformCost": "Costo con la clave de la plataforma",
-    "organizations": "Organizaciones que lo usan",
+    "platformCost": "Costo · clave de Plataforma",
+    "organizations": "Organizaciones",
     "queries": "Consultas",
-    "monthlyBudget": "Tope del mes",
-    "of": "de",
-    "queriesNoun": "consultas",
-    "peopleNoun": "personas",
     "grouping": "Uso por día o persona",
     "byDay": "Por día",
     "byPerson": "Por persona",
@@ -41,14 +33,45 @@
     "day": "Día",
     "people": "Personas",
     "person": "Persona",
-    "todayQueries": "Consultas hoy",
     "monthQueries": "Consultas del mes",
     "monthCost": "Costo del mes",
     "today": "Hoy",
-    "inMonth": "en el mes",
-    "ownBudget": "Su tope,",
     "limitReached": "Llegó al tope",
-    "empty": "Sin uso este mes"
+    "empty": "Sin uso este mes",
+    "heading": "Uso del Asistente",
+    "scope": "{{name}} · Resumen de uso",
+    "readOnly": "Solo consulta de uso. Sin chat ni configuración.",
+    "monthColumn": "Mes",
+    "budget": "Tope",
+    "budgetTitle": "Tope mensual",
+    "ratio": "<value/> de <limit/>",
+    "dayTitle": "Uso por día",
+    "personTitle": "Uso por persona",
+    "organizationTitle": "Uso por organización y clave",
+    "keys": {
+      "PlatformKey": "Plataforma",
+      "OwnKey": "Propia"
+    },
+    "notice": {
+      "title": "Aviso de consumo",
+      "near": "Estás cerca del tope mensual.",
+      "reached": "Llegaste al tope mensual. Las consultas rápidas siguen disponibles.",
+      "recipient": "Destinatario",
+      "recipients": {
+        "PlatformKey": "Soporte de Plataforma",
+        "OwnKey": "Dueños con correo verificado"
+      },
+      "once": "Un aviso por clave, mes y umbral."
+    },
+    "payer": {
+      "platform": "La plataforma financia <cost/> de esta organización.",
+      "own": "<cost/> con clave propia. Se excluyen del costo de Plataforma.",
+      "personal": "Costo agregado de Personas. El tope corresponde a todo el acceso personal.",
+      "operators": "Solo totales de operadores. No se exponen usuarios ni conversaciones."
+    },
+    "emptyHint": "Cuando haya consultas completadas vas a verlas acá.",
+    "backToCurrent": "Volver al mes actual",
+    "noPeople": "No hay personas para mostrar"
   },
   "title": "Asistente",
   "policy": {
@@ -226,7 +249,7 @@
       "organization": "Ver {{name}}"
     }
   },
-"settings": {
+  "settings": {
   "retentionPart": { "label": "Conversaciones del Inicio", "help": "De {{min}} a {{max}} días. Las conversaciones con el asistente.", "days_one": "día", "days_other": "días", "validation": "Tiene que ser de {{min}} a {{max}}." },
   "title": "Configuración",
   "keyAndModel": "Clave y modelo",
