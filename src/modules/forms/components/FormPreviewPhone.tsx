@@ -11,7 +11,7 @@ import { FormField } from "@/shared/ui/FormField";
 import { Input } from "@/shared/ui/input";
 import { Textarea } from "@/shared/ui/textarea";
 import { evaluateVisibility, shareConditions, type ConditionAnswer } from "../lib/conditions";
-import { apiTypeOfQuestion, isFileQuestion, toQuestionInput, type FormDraftState, type FormEditorItem, type FormQuestionDraft } from "../lib/formDraft";
+import { apiTypeOfQuestion, editorItemKey, isFileQuestion, toQuestionInput, type FormDraftState, type FormEditorItem, type FormQuestionDraft } from "../lib/formDraft";
 import { questionReferenceId } from "../lib/formDraftLogic";
 import { formLimits } from "../lib/formLimits";
 import { rowsBlock } from "../lib/rows";
@@ -239,10 +239,10 @@ function makePreviewPages(items: readonly FormEditorItem[], block: FormQuestionD
   });
 }
 
-export function FormPreviewSheet({ draft, framed = false, focusRows = false }: {
+export function FormPreviewSheet({ draft, framed = false, focusKey = null }: {
   draft: FormDraftState;
   framed?: boolean;
-  focusRows?: boolean;
+  focusKey?: string | null;
 }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
@@ -254,11 +254,13 @@ export function FormPreviewSheet({ draft, framed = false, focusRows = false }: {
   const interactive = new Set(questions.flatMap((question) => (question.visibleIf ?? []).map((condition) => condition.fieldId)));
   const visible = evaluateVisibility(questions, answers);
   const pages = makePreviewPages(draft.items, rowsBlock(draft.items), visible);
-  // Al abrir el bloque en el editor, el teléfono pasa a la pantalla de un ítem (y vuelve al principio al cerrarlo).
-  const [seenFocus, setSeenFocus] = useState(focusRows);
-  if (focusRows !== seenFocus) {
-    setSeenFocus(focusRows);
-    setPage(focusRows ? Math.max(0, pages.findIndex((next) => next.kind === "row")) : 0);
+  // Al abrir una pregunta en el editor, el teléfono pasa a la pantalla donde aparece (la de un ítem, si es del bloque), y
+  // vuelve al principio al cerrarla o si hoy no se muestra.
+  const [seenFocus, setSeenFocus] = useState<string | null>(null);
+  if (focusKey !== seenFocus) {
+    const onBlock = focusKey !== null && rowsBlock(draft.items)?.localKey === focusKey;
+    setSeenFocus(focusKey);
+    setPage(Math.max(0, pages.findIndex((next) => onBlock ? next.kind === "row" : next.items.some((item) => editorItemKey(item) === focusKey))));
     setTrail([]);
   }
   const current = Math.min(page, pages.length - 1);
@@ -352,10 +354,10 @@ export function FormPreviewSheet({ draft, framed = false, focusRows = false }: {
  * «Así lo ve quien lo recibe» al costado del editor (`FRM-Editor`, `.pv .tel`): dibuja en vivo el nombre del formulario, los
  * subtítulos de sección, cada pregunta con su tipo y ayuda, «(opcional)» y el texto del botón final.
  */
-export function FormPreviewPhone({ draft, expanded = false, focusRows = false }: { draft: FormDraftState; expanded?: boolean; focusRows?: boolean }) {
+export function FormPreviewPhone({ draft, expanded = false, focusKey = null }: { draft: FormDraftState; expanded?: boolean; focusKey?: string | null }) {
   return (
     <PreviewPhoneFrame slot="form-preview-phone" expanded={expanded}>
-      <FormPreviewSheet draft={draft} framed focusRows={focusRows} />
+      <FormPreviewSheet draft={draft} framed focusKey={focusKey} />
     </PreviewPhoneFrame>
   );
 }

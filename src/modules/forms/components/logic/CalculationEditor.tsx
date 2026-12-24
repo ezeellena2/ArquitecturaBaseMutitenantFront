@@ -14,11 +14,12 @@ import { Picker } from "@/shared/ui/Picker";
 import { ReadOnlyField } from "@/shared/ui/ReadOnlyField";
 import { catalogQueryKey, fetchCatalog } from "../../api/catalogs";
 import type { FormCalculation, FormFormulaToken } from "../../api/types";
-import { editorItemKey, parseDecimalPlaces, type FormEditorItem, type FormQuestionDraft } from "../../lib/formDraft";
+import { parseDecimalPlaces, type FormEditorItem, type FormQuestionDraft } from "../../lib/formDraft";
 import { questionReferenceId } from "../../lib/formDraftLogic";
 import { formLimits } from "../../lib/formLimits";
 import { brokenFormulaTokens, compileFormula, formulaSources, operatorSymbols, type FormulaOperator } from "../../lib/formula";
-import { indexAfterBlock, rowsBlock } from "../../lib/rows";
+import { CalculationTrial } from "./CalculationTrial";
+import { useCatalogDatumLabel } from "./useCatalogDatumLabel";
 import { LogicNumberInput } from "./LogicNumberInput";
 
 type Datum = "number" | "question" | "catalogField" | "rowSum";
@@ -42,14 +43,7 @@ export function CalculationEditor({ question, items, inRows, editable, error, on
   const [catalogQuestion, setCatalogQuestion] = useState<string | null>(null);
   const calculation = question.calculation ?? emptyCalculation;
   const wantsCurrency = question.calculationAmount ?? Boolean(calculation.currency);
-  // Mientras la hoja móvil está abierta, el borrador todavía tiene la posición y el bloque originales.
-  const changingBlock = inRows !== Boolean(question.rowsOf);
-  const block = changingBlock ? rowsBlock(items) : undefined;
-  const rowsOf = inRows ? (block ? questionReferenceId(block) : question.rowsOf) : undefined;
-  const sourceItems = block
-    ? items.slice(0, indexAfterBlock(items, block)).filter((item) => editorItemKey(item) !== question.localKey)
-    : items;
-  const sources = formulaSources(inRows && !rowsOf ? [] : sourceItems, { ...question, rowsOf });
+  const sources = formulaSources(items, question);
   const syntax = compileFormula(calculation.tokens);
   const broken = brokenFormulaTokens(calculation.tokens, sources);
   const questionLabel = (source: FormQuestionDraft | undefined) =>
@@ -108,7 +102,7 @@ export function CalculationEditor({ question, items, inRows, editable, error, on
             <span className="min-w-0 wrap-break-word">{token.kind === "catalogField"
               ? <CatalogTokenLabel source={sources.catalogs.find((source) => questionReferenceId(source) === token.fieldId)} fieldId={token.catalogFieldId} />
               : label}</span>
-            {editable ? <IconButton label={t("formEditor.calculation.removeDatum", { n: format.formatInteger(index + 1) })}
+            {editable ? <IconButton className="max-md:size-11" label={t("formEditor.calculation.removeDatum", { n: format.formatInteger(index + 1) })}
               onClick={() => onChange({ ...calculation, tokens: calculation.tokens.filter((_, i) => i !== index) })}>
               <CloseIcon aria-hidden="true" />
             </IconButton> : null}
@@ -126,12 +120,12 @@ export function CalculationEditor({ question, items, inRows, editable, error, on
             ...(!inRows ? [{ value: "rowSum", label: t("formEditor.calculation.rowSum"), disabledReason: sources.rowSums.length ? undefined : t("formEditor.calculation.noRows") }] : []),
           ]}
           onChange={(next) => { stopAdding(); setDatum(next as Datum); }} />
-        {operators.map((operator: FormulaOperator) => <Button key={operator} type="button" variant="outline" size="sm"
+        {operators.map((operator: FormulaOperator) => <Button key={operator} type="button" variant="outline" size="sm" className="max-md:size-11"
           aria-label={t(`formEditor.calculation.operation.${operator}`)} disabled={canAddDatum || syntax.state === "invalid"}
           onClick={() => append({ kind: "op", op: operator })}>{operatorSymbols[operator]}</Button>)}
-        <Button type="button" variant="outline" size="sm" aria-label={t("formEditor.calculation.open")} disabled={!canAddDatum}
+        <Button type="button" variant="outline" size="sm" className="max-md:size-11" aria-label={t("formEditor.calculation.open")} disabled={!canAddDatum}
           onClick={() => append({ kind: "open" })}>{"("}</Button>
-        <Button type="button" variant="outline" size="sm" aria-label={t("formEditor.calculation.close")} disabled={syntax.state !== "close"}
+        <Button type="button" variant="outline" size="sm" className="max-md:size-11" aria-label={t("formEditor.calculation.close")} disabled={syntax.state !== "close"}
           onClick={() => append({ kind: "close" })}>{")"}</Button>
       </div> : null}
       {datum && canAddDatum ? <div className="mt-2 flex flex-wrap items-end gap-2">
@@ -162,7 +156,7 @@ export function CalculationEditor({ question, items, inRows, editable, error, on
       onCheckedChange={(checked) => {
         onChange(checked ? calculation : { ...calculation, currency: undefined, decimals: Math.min(calculation.decimals, formLimits.maxDecimals) }, checked, null);
       }} />
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <div className="grid grid-cols-1 gap-3 @lg:grid-cols-2">
       {wantsCurrency ? <FormField label={t("formEditor.calculation.currency")} required={editable}>
         <Picker value={currency ?? null} placeholder={t("formEditor.calculation.chooseCurrency")} disabled={!editable || format.isLoading}
           options={currencies.map((option) => ({ value: option.code, label: currencyLabel(option) }))} onChange={(code) => {
@@ -181,18 +175,12 @@ export function CalculationEditor({ question, items, inRows, editable, error, on
         {format.formatInteger(calculation.decimals)}
       </ReadOnlyField>}
     </div>
+    <CalculationTrial calculation={calculation} ready={syntax.state === "complete" && broken.size === 0 && !invalidScale}
+      label={(token) => tokenLabel(token) ?? ""}
+      catalogSource={(fieldId) => sources.catalogs.find((source) => questionReferenceId(source) === fieldId)} />
   </div>;
 }
 
 function CatalogTokenLabel({ source, fieldId }: { source: FormQuestionDraft | undefined; fieldId: string }) {
-  const { t } = useTranslation("forms");
-  const catalogId = source?.catalogId ?? "";
-  const detail = useQuery({
-    queryKey: catalogQueryKey(catalogId),
-    queryFn: ({ signal }) => fetchCatalog(catalogId, signal),
-    enabled: Boolean(catalogId),
-    meta: { silent: true },
-  });
-  const field = detail.data?.fields?.find((candidate) => candidate.id === fieldId);
-  return source ? `${source.label} · ${field?.name ?? t("formEditor.calculation.missingDatum")}` : t("formEditor.calculation.missingDatum");
+  return useCatalogDatumLabel(source, fieldId);
 }

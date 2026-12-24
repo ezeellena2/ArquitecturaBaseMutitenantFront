@@ -167,13 +167,11 @@ function TemplateEditor({ read, catalogRef, pdf, reload }: {
             maxLength={validationConstraints.FormTemplateDraft.description.maxLength} onChange={(event) => update({ description: event.target.value })} /></FormField>
         </SectionFields>
       </Section>
-      <Section title={t("forms:formEditor.questions.section")}>
-        <SectionFields>{pendingFilters ? <FormError message={t("formsLibrary:finishFilters")} /> : null}
-          <QuestionEditor items={items} editable={!readonly} includeCatalogKind filesAvailable dependentListsAllowed withoutAnswers
-          serverErrors={formFieldErrors(save.error)}
-          onChange={(next) => form.form.setValue("items", fillTemplateIds(next), { shouldDirty: true })}
-          renderCatalogFields={(slot) => <TemplateCatalogQuestion {...slot} catalogs={draft.catalogs} />} /></SectionFields>
-      </Section>
+      {pendingFilters ? <FormError message={t("formsLibrary:finishFilters")} /> : null}
+      <QuestionEditor items={items} editable={!readonly} includeCatalogKind filesAvailable dependentListsAllowed withoutAnswers
+        serverErrors={formFieldErrors(save.error)}
+        onChange={(next) => form.form.setValue("items", fillTemplateIds(next), { shouldDirty: true })}
+        renderCatalogFields={(slot) => <TemplateCatalogQuestion {...slot} catalogs={draft.catalogs} />} />
       <DocumentReadingSection reading={draft.reading} lockAll={readonly}
         questions={questions.filter((question) => !question.rowsOf && !question.visibleIf?.length
           && !["Calculation", "Rows", "Document", "Photo", "Location", "MultiChoice"].includes(question.type)).map((question) => {

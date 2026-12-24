@@ -327,7 +327,7 @@ function FilterBox({ filter, field, fieldChoices, answerSources, personData, sou
     <fieldset className={cn("relative flex min-w-0 flex-col gap-2.5 rounded-[0.5rem] border p-3", serverError ? "border-[var(--peligro)]" : "border-[var(--borde)]")}>
       <legend className="float-left mb-0.5 min-h-8 pr-10 text-[0.8125rem] leading-8 font-semibold text-[var(--t2)] md:min-h-0 md:leading-normal">{legend}</legend>
       {phone && removeButton ? <span className="absolute top-3 right-3">{removeButton}</span> : null}
-      <div className="grid grid-cols-1 items-start gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_2rem]">
+      <div className="grid grid-cols-1 items-start gap-3 @lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_2rem]">
         <FormField label={t("forms:formEditor.catalogQuestion.filters.field")} error={errors?.field}>
           <Picker
             value={filter.fieldId}
@@ -482,7 +482,7 @@ function OfferPreview({ question, catalogId, complete, inputs, maximums, canPick
   return (
     <div className="flex flex-col gap-2.5">
       {canPickSample ? (
-        <div className="grid grid-cols-1 items-end gap-3 md:grid-cols-2">
+        <div className="grid grid-cols-1 items-end gap-3 @lg:grid-cols-2">
           <FormField label={t("forms:formEditor.catalogQuestion.filters.sample")}>
             <Picker
               value={sample?.id ?? null}

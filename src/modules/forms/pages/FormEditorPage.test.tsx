@@ -108,6 +108,7 @@ describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
       }),
     );
     const { user } = mountForms({ ...formDesigner, features: [...formDesigner.features, "assistant"] }, "/org/formularios/f-visita");
+    await user.click(await screen.findByRole("button", { name: "Canales" }));
     const field = await screen.findByRole("textbox", { name: "Cuándo lo ofrece el asistente" });
     expect(field).toHaveValue(saved.offerWhen);
     await user.clear(field);
@@ -136,6 +137,7 @@ describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
     const { user } = mountForms(formDesigner, "/org/formularios/f-visita");
     await screen.findByRole("heading", { level: 1, name: saved.name });
     expect(screen.queryByRole("combobox", { name: /Dónde se completa/ })).not.toBeInTheDocument();
+    await user.click(await screen.findByRole("button", { name: "General" }));
     await choose(user, "Para quién es", "Clientes");
     await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
     await waitFor(() => expect(writes).toHaveLength(1));
@@ -211,12 +213,11 @@ describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
     expect(await screen.findByRole("heading", { level: 1, name: "Relevamiento comercial" })).toBeVisible();
   });
 
-  it("el alta dice «Borrador» bajo el título, con su punto, y en el teléfono es el subtítulo de la barra (FRM-Editor s7, M-FRM-Editor s25)", async () => {
+  it("el alta dice «Borrador» en su banda, también en el teléfono", async () => {
     const desktop = mountForms(formDesigner, "/org/formularios/nuevo");
     await screen.findByRole("heading", { level: 1, name: "Nuevo formulario" });
     const subline = desktop.container.querySelector('[data-slot="page-subline"]');
     expect(subline).toHaveTextContent("Borrador");
-    expect(subline!.querySelector('[data-slot="status-dot"]')).toBeInTheDocument();
     desktop.unmount();
 
     const restore = asPhone();
@@ -224,7 +225,6 @@ describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
       mountForms(formDesigner, "/org/formularios/nuevo");
       await screen.findByRole("heading", { level: 1, name: "Nuevo formulario" });
       expect(screen.getByText("Borrador")).toBeVisible();
-      expect(screen.queryByText("Gestión de formularios")).not.toBeInTheDocument();
     } finally {
       restore();
     }
@@ -272,6 +272,7 @@ describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
     );
 
     const { user, container, unmount } = mountForms(formDesigner, "/org/formularios/f-visita");
+    await user.click(await screen.findByRole("button", { name: "General" }));
     const prefixInput = await screen.findByRole("textbox", { name: /^Prefijo de numeración/ });
     expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled();
     expect(await axe(container)).toHaveNoViolations();
@@ -385,6 +386,7 @@ describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
     );
 
     const { user } = mountForms(formDesigner, "/org/formularios/f-visita");
+    await user.click(await screen.findByRole("button", { name: "General" }));
     const nameInput = await screen.findByRole("textbox", { name: /^Nombre/ });
     await user.clear(nameInput);
     await user.type(nameInput, "Visita comercial");
@@ -441,9 +443,11 @@ describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
     );
 
     const { user } = mountForms(formDesigner, "/org/formularios/f-visita");
+    await user.click(await screen.findByRole("button", { name: "General" }));
     const nameInput = await screen.findByRole("textbox", { name: /^Nombre/ });
     await user.clear(nameInput);
     await user.type(nameInput, "Visita con pregunta nueva");
+    await user.click(screen.getByRole("button", { name: "Preguntas" }));
     await user.click(screen.getByRole("button", { name: "Agregar pregunta" }));
     await user.type(screen.getByRole("textbox", { name: /^Pregunta/ }), "Comentarios");
     await user.click(screen.getByRole("button", { name: "Listo" }));
@@ -451,7 +455,9 @@ describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
     await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
     expect(await screen.findByText("No pudimos guardar los cambios. Lo escrito se conserva.")).toBeVisible();
     expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeEnabled();
-    expect(nameInput).toHaveValue("Visita con pregunta nueva");
+    // Cambiar de vista no pierde lo escrito, tampoco después de un guardado que falló.
+    await user.click(screen.getByRole("button", { name: "General" }));
+    expect(screen.getByRole("textbox", { name: /^Nombre/ })).toHaveValue("Visita con pregunta nueva");
 
     cutMode = "already-saved";
     await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
@@ -477,6 +483,7 @@ describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
     );
 
     const saving = mountForms(formDesigner, "/org/formularios/f-visita");
+    await saving.user.click(await screen.findByRole("button", { name: "General" }));
     const nameInput = await screen.findByRole("textbox", { name: /^Nombre/ });
     await saving.user.clear(nameInput);
     await saving.user.type(nameInput, "Visita comercial");
@@ -533,6 +540,7 @@ describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
     );
 
     const page = mountForms(formDesigner, "/org/formularios/f-visita");
+    await page.user.click(await screen.findByRole("button", { name: "General" }));
     const nameInput = await screen.findByRole("textbox", { name: /^Nombre/ });
     await page.user.clear(nameInput);
     await page.user.type(nameInput, "Visita comercial");
@@ -553,6 +561,105 @@ describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
     await page.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
     await waitFor(() => expect(bodies).toHaveLength(2));
     expect(bodies[1]).toMatchObject({ name: "Visita comercial y técnica", submitLabel: "Enviar", version: 4 });
+  });
+
+  it("en el alta, un error en los datos cierra la pregunta abierta y lleva al campo, también si lo rechaza el servidor", async () => {
+    server.use(http.post("/api/organization/forms", () => HttpResponse.json(
+      { status: 409, code: "Forms.Definition.PrefixTaken", title: "Prefijo ocupado", detail: "Otro formulario ya usa ese prefijo." }, { status: 409 })));
+    const { user } = mountForms(formDesigner, "/org/formularios/nuevo");
+    const addAndWrite = async (label: string) => {
+      await user.click(await screen.findByRole("button", { name: "Agregar pregunta" }));
+      await user.type(screen.getByRole("textbox", { name: /^Pregunta/ }), label);
+    };
+    await addAndWrite("Cliente");
+    await user.click(screen.getByRole("button", { name: "Guardar borrador" }));
+    expect(screen.getByText("Escribí el nombre del formulario.")).toBeVisible();
+    await waitFor(() => expect(screen.getByRole("textbox", { name: /^Nombre/ })).toHaveFocus());
+
+    await user.keyboard("Visita");
+    await user.type(screen.getByRole("textbox", { name: /^Prefijo de numeración/ }), "USO");
+    await addAndWrite("Motivo");
+    await user.click(screen.getByRole("button", { name: "Guardar borrador" }));
+    expect(await screen.findByText("Otro formulario ya usa ese prefijo.")).toBeVisible();
+    await waitFor(() => expect(screen.getByRole("textbox", { name: /^Prefijo de numeración/ })).toHaveFocus());
+    expect(screen.getByRole("button", { name: "Editar Motivo" })).toBeVisible();
+
+    // Si rechaza una pregunta con otra abierta, se abre la rechazada con su error.
+    server.use(http.post("/api/organization/forms", () => HttpResponse.json(
+      { status: 400, code: "Forms.Definition.QuestionInvalid", title: "Pregunta", errors: { "questions.0": ["Revisá esta pregunta."] } }, { status: 400 })));
+    await user.click(screen.getByRole("button", { name: "Editar Motivo" }));
+    await user.click(screen.getByRole("button", { name: "Guardar borrador" }));
+    expect(await screen.findByRole("group", { name: "Cliente" })).toBeVisible();
+    expect(screen.getByText("Revisá esta pregunta.")).toBeVisible();
+  });
+
+  it.each([false, true])("«Más acciones» copia y da de baja desde el editor, apagadas con cambios sin guardar, y la vista «Diseño» cuenta preguntas y obligatorias (escribe mientras relee: %s)", async (writes) => {
+    let current = makeForm({ activeVersion: { id: "v3", number: 3, publishedAtUtc: "2026-10-08T17:00:00Z" } });
+    let releaseReads: Promise<void> | undefined;
+    let release!: () => void;
+    server.use(
+      http.get("/api/organization/forms/f-visita", async () => {
+        await releaseReads;
+        return HttpResponse.json(current);
+      }),
+      http.get("/api/organization/forms/f-visita/lifecycle", () => HttpResponse.json({ appOnly: false, loadsInApp: true, openSends: 0, recordCount: 2 })),
+      http.post("/api/organization/forms/f-visita/deactivation", () => {
+        current = { ...current, version: 9, deactivated: { atUtc: "2026-10-09T12:00:00Z", byName: "Lucía Fernández" } };
+        releaseReads = new Promise((resolve) => { release = resolve; });
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+    const { user } = mountForms(formDesigner, "/org/formularios/f-visita");
+    expect((await screen.findByText("Obligatorias")).nextElementSibling).toHaveTextContent("1");
+
+    await user.click(screen.getByRole("button", { name: "Copiar" }));
+    const copy = await screen.findByRole("dialog");
+    expect(copy).toHaveAccessibleName(/Copiar/);
+    await user.click(within(copy).getByRole("button", { name: "Cancelar" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Copiar" })).toHaveFocus());
+
+    await user.click(screen.getByRole("button", { name: "Editar Cliente" }));
+    await user.type(screen.getByRole("textbox", { name: /^Pregunta/ }), " final");
+    await user.click(screen.getByRole("button", { name: "Listo" }));
+    for (const name of ["Copiar", "Dar de baja"]) {
+      expect(screen.getByRole("button", { name })).toHaveAttribute("aria-disabled", "true");
+      expect(screen.getByRole("button", { name })).toHaveAccessibleDescription(/Primero guardá los cambios\.$/);
+    }
+    await user.click(screen.getByRole("button", { name: "Descartar" }));
+    await user.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Descartar cambios" }));
+
+    await user.click(screen.getByRole("button", { name: "Dar de baja" }));
+    const dialog = await screen.findByRole("dialog", { name: /Dar de baja/ });
+    await waitFor(() => expect(within(dialog).getByRole("button", { name: "Dar de baja" })).toBeEnabled());
+    await user.click(within(dialog).getByRole("button", { name: "Dar de baja" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    if (writes) {
+      // Lo que se escribe mientras se relee la ficha no se pierde, ni se le saca el foco.
+      await user.click(screen.getByRole("button", { name: "Editar Cliente" }));
+      await user.type(screen.getByRole("textbox", { name: /^Pregunta/ }), " nuevo");
+    }
+    release();
+    expect(await screen.findByText("De baja · versión 3")).toBeVisible();
+    if (writes) {
+      expect(screen.getByRole("textbox", { name: /^Pregunta/ })).toHaveValue("Cliente nuevo");
+      expect(screen.getByRole("textbox", { name: /^Pregunta/ })).toHaveFocus();
+      await user.click(screen.getByRole("button", { name: "Listo" }));
+    } else await waitFor(() => expect(screen.getByRole("button", { name: "Reactivar" })).toHaveFocus());
+    expect(screen.queryByRole("heading", { name: "Más acciones" })).not.toBeInTheDocument();
+  });
+
+  it("quien solo mira no ve Copiar ni Dar de baja, y puede recorrer las vistas sin tocar nada", async () => {
+    server.use(http.get("/api/organization/forms/f-visita", () => HttpResponse.json(makeForm({
+      canManage: false, canPublish: false, activeVersion: { id: "v3", number: 3, publishedAtUtc: "2026-10-08T17:00:00Z" },
+    }))));
+    const { user } = mountForms(formReader, "/org/formularios/f-visita");
+    await user.click(await screen.findByRole("button", { name: "Ver pregunta Motivo" }));
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Listo" }));
+    expect(screen.queryByRole("button", { name: "Copiar" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Dar de baja" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "General" }));
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
   });
 
   it("valida entradas hostiles (prefijo inválido y decimales fuera de rango), permite cerrar con «Listo» la pregunta autoabierta y bloquea al llegar a 40 preguntas", async () => {
@@ -576,10 +683,12 @@ describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
     const addBtn = await screen.findByRole("button", { name: "Agregar pregunta" });
     expect(addBtn).toHaveAttribute("aria-disabled", "true");
 
+    await user.click(await screen.findByRole("button", { name: "General" }));
     const prefixInput = screen.getByRole("textbox", { name: /^Prefijo de numeración/ });
     await user.clear(prefixInput);
     await user.type(prefixInput, "123");
 
+    await user.click(screen.getByRole("button", { name: "Preguntas" }));
     await user.click(screen.getByRole("button", { name: "Editar Pregunta 1" }));
     const decimalsInput = screen.getByRole("textbox", { name: /^Decimales/ });
     await user.clear(decimalsInput);
@@ -588,11 +697,18 @@ describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
     expect(screen.queryByRole("textbox", { name: /^Decimales/ })).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
-    expect(await screen.findByText(/Empezá con una letra mayúscula/)).toBeVisible();
+    // Primero se abre la pregunta; «General» avisa que también tiene algo para corregir.
     expect(await screen.findByText("Escribí un entero de 0 a 6.")).toBeVisible();
-
+    await user.clear(screen.getByRole("textbox", { name: /^Decimales/ }));
+    await user.type(screen.getByRole("textbox", { name: /^Decimales/ }), "2");
     await user.click(screen.getByRole("button", { name: "Listo" }));
     expect(screen.queryByRole("textbox", { name: /^Decimales/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^General/ })).toHaveTextContent("Hay algo para corregir");
+
+    // Sin preguntas con errores, guardar lleva a donde está el campo.
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    expect(await screen.findByText(/Empezá con una letra mayúscula/)).toBeVisible();
+    expect(screen.getByRole("button", { name: /^General/ })).toHaveAttribute("aria-pressed", "true");
   });
 
   it("permite configurar una pregunta «Elegir de un catálogo» con varias opciones (columna Tipo «Elegir de un catálogo, varias, hasta N») y la apaga sin formcatalogs.read", async () => {
@@ -810,6 +926,7 @@ describe("El formulario dado de baja (E17 · F5)", { timeout: 20_000 }, () => {
     await user.keyboard("{Escape}");
 
     // Editar apaga «Reactivar» y «Copiar», que copia lo guardado, con su motivo; guardar los vuelve a prender.
+    await user.click(await screen.findByRole("button", { name: "General" }));
     const name = screen.getByRole("textbox", { name: /^Nombre/ });
     await user.clear(name);
     await user.type(name, "Visita a cliente 2");
@@ -832,7 +949,7 @@ describe("El formulario dado de baja (E17 · F5)", { timeout: 20_000 }, () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it("en el teléfono la ⓘ de la barra abre «De baja» con el nombre y la versión, y el ⋮ lleva Reactivar, Copiar y Borrar, que dice su motivo con un toque (211)", async () => {
+  it("en el teléfono la ⓘ de la barra abre «De baja» con el nombre y la versión, «Reactivar» está en la banda y el ⋮ lleva Copiar y Borrar, que dice su motivo con un toque (211)", async () => {
     serveDeactivated(() => deactivatedForm({ hasRecords: true, retirement: { state: "Deprecated", deprecatedAtUtc: "2026-10-12T21:45:00Z" } }));
     const restore = asPhone();
     try {
@@ -845,11 +962,11 @@ describe("El formulario dado de baja (E17 · F5)", { timeout: 20_000 }, () => {
       expect(within(dialog).getByRole("definition")).toHaveTextContent("Deprecados el 12/10/2026, 18:45.");
       await user.keyboard("{Escape}");
       await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+      expect(screen.getByRole("button", { name: "Reactivar" })).not.toHaveAttribute("aria-disabled");
 
       await user.click(screen.getByRole("button", { name: "Acciones de Visita a cliente" }));
       const sheet = await screen.findByRole("dialog", { name: "Visita a cliente" });
-      expect(within(sheet).getAllByRole("menuitem")).toHaveLength(3);
-      expect(within(sheet).getByRole("menuitem", { name: "Reactivar" })).not.toHaveAttribute("aria-disabled");
+      expect(within(sheet).getAllByRole("menuitem")).toHaveLength(2);
       expect(within(sheet).getByRole("menuitem", { name: "Copiar" })).not.toHaveAttribute("aria-disabled");
       const remove = within(sheet).getByRole("menuitem", { name: "Borrar" });
       expect(remove).toHaveAttribute("aria-disabled", "true");

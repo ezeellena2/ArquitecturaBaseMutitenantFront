@@ -81,19 +81,30 @@ function readValue(token: ValueToken, data: FormulaData): ExactDecimal | null {
   return raw == null ? null : exactDecimal(raw);
 }
 
-/** Solo para simular la carga. Las respuestas guardadas se leen tal como las selló el servidor. */
-export function evaluateFormula(calculation: FormCalculation, data: FormulaData): string | null {
+export type FormulaTrial =
+  | { readonly value: string; /** El resultado exacto tenía más decimales. */ readonly rounded: boolean }
+  | { readonly value: null; readonly reason: "incomplete" | "missing" | "zeroDivisor" | "outOfRange" };
+
+/** La cuenta de la vista previa con el motivo cuando no da resultado, para «Probar cálculo». */
+export function tryFormula(calculation: FormCalculation, data: FormulaData): FormulaTrial {
   const compiled = compileFormula(calculation.tokens);
-  if (compiled.state !== "complete") return null;
+  if (compiled.state !== "complete") return { value: null, reason: "incomplete" };
   const stack: ExactDecimal[] = [];
   for (const token of compiled.output) {
     const right = token.kind === "op" ? stack.pop()! : null;
+    if (token.kind === "op" && token.op === "/" && right!.units === 0n) return { value: null, reason: "zeroDivisor" };
     const next = token.kind === "op" ? decimalOperation(stack.pop()!, token.op, right!) : readValue(token, data);
-    if (!next) return null;
+    if (!next) return { value: null, reason: token.kind === "op" ? "outOfRange" : "missing" };
     stack.push(next);
   }
-  return roundDecimal(stack[0]!, calculation.decimals, calculation.currency ? 13 : 15);
+  const exact = stack[0]!;
+  const value = roundDecimal(exact, calculation.decimals, calculation.currency ? 13 : 15);
+  return value === null ? { value, reason: "outOfRange" }
+    : { value, rounded: exact.scale > calculation.decimals && exact.units % 10n ** BigInt(exact.scale - calculation.decimals) !== 0n };
 }
+
+/** Solo para simular la carga. Las respuestas guardadas se leen tal como las selló el servidor. */
+export const evaluateFormula = (calculation: FormCalculation, data: FormulaData): string | null => tryFormula(calculation, data).value;
 
 /** Las piezas de la fórmula que ya no apuntan a un dato que pueda usar: una pregunta quitada, movida o que cambió de tipo. */
 export function brokenFormulaTokens(tokens: readonly FormFormulaToken[], sources: ReturnType<typeof formulaSources>): Set<number> {

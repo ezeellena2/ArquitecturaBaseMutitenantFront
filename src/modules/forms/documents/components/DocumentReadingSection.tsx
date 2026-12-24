@@ -3,7 +3,9 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { useFormat } from "@/shared/format/useFormat";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
+import { ListCard } from "@/shared/ui/app/ListRow";
 import { Button } from "@/shared/ui/button";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
 import { Dialog, DialogBody, DialogContent, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
@@ -16,6 +18,7 @@ import { Switch } from "@/shared/ui/switch";
 import { sortRows } from "@/shared/ui/tableSort";
 import { Textarea } from "@/shared/ui/textarea";
 import { Pagination } from "@/shared/ui/Pagination";
+import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { DateText } from "@/shared/ui/format/DateText";
 import { emptyDocumentReading } from "../lib/documentReading";
 import { fetchReadingExamples, fetchReadingStats, readingQueryRoot } from "../api";
@@ -91,6 +94,7 @@ function ReadingPrecision({ form, questions }: { form: FormReference; questions:
   const format = useFormat();
   const [examples, setExamples] = useState(false);
   const [sort, setSort] = useState("-precision");
+  const narrow = useMediaQuery("(max-width: 1023px)", { ignorePrint: true });
   const query = useQuery({
     queryKey: [...readingQueryRoot(form.scope, form.id), "stats"],
     queryFn: ({ signal }) => fetchReadingStats(form.id, signal), meta: { silent: true },
@@ -108,6 +112,12 @@ function ReadingPrecision({ form, questions }: { form: FormReference; questions:
     <h3 className="text-sm font-bold">{t("forms:documents.performance")}</h3>
     {query.data && <p>{t("forms:documents.confirmedRun", { n: format.formatInteger(query.data.confirmedRun) })}</p>}
     <DataTable columns={columns} rows={sortRows(query.data?.precision ?? [], columns, sort)} rowKey={(row) => row.fieldId}
+      preferList={narrow} mobileRow={(row) => <ListCard title={row.label} fields={[
+        { label: t("forms:documents.readCount"), value: format.formatInteger(row.read) },
+        { label: t("forms:documents.confirmed"), value: format.formatInteger(row.confirmed) },
+        { label: t("forms:documents.corrected"), value: format.formatInteger(row.corrected) },
+        { label: t("forms:documents.precision"), value: row.read > 0 ? format.formatPercent(row.confirmed / row.read) : <EmptyValue /> },
+      ]} />}
       isLoading={query.isPending} error={query.isError ? apiErrorMessage(query.error, t) : undefined}
       onRetry={() => void query.refetch()} sort={sort} onSortChange={setSort} emptyTitle={t("forms:documents.noExamples")} />
     {form.canReadExamples && <Button type="button" variant="outline" onClick={() => setExamples(true)} className="justify-self-start">
