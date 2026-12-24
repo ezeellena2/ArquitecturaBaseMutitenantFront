@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
-import { Archive, PanelsTopLeft } from "lucide-react";
 import type { ReactNode } from "react";
 import type { MeResponse } from "@/shared/api/types";
 import { useFormat } from "@/shared/format/useFormat";
 import { fetchForm, formQueryKey } from "../api/forms";
 import { FormWhatsAppStatus } from "../components/FormWhatsAppStatus";
+import { formCoverOf } from "../lib/formTabs";
 import { canReadForms } from "../registration";
 
 /**
@@ -23,5 +23,5 @@ export function useFormBand(id: string, me: MeResponse, published: boolean): { c
     publication: saved.publication ? { state: saved.publication.state, versionNumber: saved.publication.versionNumber } : null,
     deactivatedAtUtc: saved.deactivated?.atUtc ?? null,
   }} /> : readable && form.isPending ? undefined : format.formatEnum("FormStatus", published ? "Published" : "Draft");
-  return { cover: { leading: saved?.deactivated ? <Archive className="size-5" /> : <PanelsTopLeft className="size-5" /> }, summary };
+  return { cover: formCoverOf(saved?.deactivated != null), summary };
 }

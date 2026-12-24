@@ -3,7 +3,7 @@ import { canAttachOriginal, canReadQuestion, readingQuestionId, unavailableAutoL
 import { recordScopeKey } from "../lib/recordFilters";
 import { apiTypeOfQuestion } from "../lib/formDraft";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Archive, Ban, CirclePlay, Copy, GitBranch, ListChecks, MoreHorizontal, PanelsTopLeft, ScanText, SlidersHorizontal, Sparkles, Trash2, Workflow } from "lucide-react";
+import { Ban, CirclePlay, Copy, GitBranch, ListChecks, MoreHorizontal, ScanText, SlidersHorizontal, Sparkles, Trash2, Workflow } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams, useSearchParams } from "react-router";
@@ -74,7 +74,7 @@ import { rejectedQuestionKey, serverErrorView, type FormDesignView } from "../li
 import { formLimits } from "../lib/formLimits";
 import { openPublicationReason, removeDisabledReason } from "../lib/formLifecycle";
 import { formPublishDisabledReason, groupChannelIssuesByItemKey } from "../lib/formPublication";
-import { cachedFormSummary, createFormTabs, formTabPath, type FormTabKey } from "../lib/formTabs";
+import { cachedFormSummary, createFormTabs, formCover, formCoverOf, formTabPath, type FormTabKey } from "../lib/formTabs";
 import { canManageFormRules, canManageFormSuggestions, canReadFormRecords, canReadForms, formsPath } from "../registration";
 
 const audiences: readonly FormAudience[] = ["Employees", "Customers", "Both"];
@@ -410,7 +410,7 @@ export function NewFormEditor({ catalogIntegration }: { catalogIntegration?: Cat
     <>
       <Page
         title={t("forms:form.newTitle")}
-        cover={{ leading: <PanelsTopLeft className="size-5" /> }}
+        cover={formCover}
         phoneBody="gray"
         backTo={back}
         // FRM-Editor s7 y M-FRM-Editor s25: el alta ya es un borrador, y lo dice su banda.
@@ -882,7 +882,7 @@ function LoadedFormEditor({
     <>
       <Page
         title={saved.name}
-        cover={{ leading: deactivated ? <Archive className="size-5" /> : <PanelsTopLeft className="size-5" />, actions: publicationActions }}
+        cover={{ ...formCoverOf(deactivated), actions: publicationActions }}
         phoneBody="gray"
         footerActions
         backTo={back}

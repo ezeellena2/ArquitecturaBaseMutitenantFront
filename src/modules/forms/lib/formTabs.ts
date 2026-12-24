@@ -46,6 +46,7 @@ export interface FormTabSlots {
 /** La portada que comparten las pestañas de un formulario y cada una de sus respuestas. */
 export const formCover = { leading: createElement(PanelsTopLeft, { className: "size-5" }) };
 const deactivatedCover = { leading: createElement(Archive, { className: "size-5" }) };
+export const formCoverOf = (deactivated: boolean) => deactivated ? deactivatedCover : formCover;
 
 /** Todo en el resumen, y no el estado aparte: el estado no se achica y a 768 dejaba la cantidad de a una letra por renglón. */
 function RecordBandSummary({ status, deactivated, count }: { status?: string; deactivated: boolean; count?: string }) {
@@ -71,7 +72,7 @@ export function formRecordHeader(
     : t(columns?.deactivatedAtUtc ? "forms:forms.status.deactivatedVersion" : "forms:records.bandStatus", { n });
   const deactivated = Boolean(columns?.deactivatedAtUtc);
   return {
-    cover: deactivated ? deactivatedCover : formCover,
+    cover: formCoverOf(deactivated),
     summary: status || count ? createElement(RecordBandSummary, { status, deactivated, count }) : undefined,
   };
 }
