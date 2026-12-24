@@ -28953,7 +28953,7 @@
       "label": "Configurada",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fasistente%2Fconfiguracion",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fasistente%2Fconfiguracion%3Ftab%3Dretention",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-operator",
@@ -29217,7 +29217,7 @@
       "label": "Configurada",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fasistente%2Fconfiguracion",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fasistente%2Fconfiguracion%3Ftab%3Dretention",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-operator",
@@ -32002,7 +32002,7 @@
       "label": "Configurada",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fasistente%2Fconfiguracion",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fasistente%2Fconfiguracion%3Ftab%3Dretention",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-operator",

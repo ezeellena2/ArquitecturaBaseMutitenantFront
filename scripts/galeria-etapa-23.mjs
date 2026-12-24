@@ -117,7 +117,7 @@ const settings = { unsupportedProvider: false, defaultModelId: model.id, allowed
 const reference = referenceDataFixture();
 const platformReference = { ...reference, currencies: [...reference.currencies,
   { code: "USD", name: "Dólar estadounidense", displaySymbol: "USD", symbol: "$", minorUnits: 2 }] };
-const platformSettings = app("/plataforma/asistente/configuracion", [get(`${platforms}/settings`, settings),
+const platformSettings = app("/plataforma/asistente/configuracion?tab=retention", [get(`${platforms}/settings`, settings),
   get(`${platforms}/models`, paged([model])), get("/api/reference-data", platformReference)],
   ["Máximos del asistente de WhatsApp"], [], operator);
 

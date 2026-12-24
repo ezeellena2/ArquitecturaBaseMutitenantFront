@@ -1,60 +1,39 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
-import { ChevronRight } from "lucide-react";
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Controller, useWatch, type FieldErrors, type FieldPath } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { ApiError } from "@/shared/api/ApiError";
-import { actionErrorMessage, isConcurrencyConflict } from "@/shared/api/errorMessage";
+import { actionErrorMessage } from "@/shared/api/errorMessage";
 import { applyApiErrorToForm } from "@/shared/api/formErrors";
 import type { AssistantModelPriceResponse, CreateAssistantModelRequest, UpdateAssistantModelRequest } from "@/modules/assistant/api/types";
 import { useFormat } from "@/shared/format/useFormat";
 import { useDialogFailure } from "@/shared/hooks/useDialogFailure";
 import { useEditForm } from "@/shared/hooks/useEditForm";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
-import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
-import { CheckboxField } from "@/shared/ui/CheckboxField";
-import { DetailGrid, type DetailGridItem } from "@/shared/ui/DetailGrid";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import { MoneyField } from "@/shared/ui/fields/MoneyField";
 import { FormError } from "@/shared/ui/FormError";
 import { FormField } from "@/shared/ui/FormField";
 import { Input } from "@/shared/ui/input";
+import { Picker } from "@/shared/ui/Picker";
 import { ReadOnlyField } from "@/shared/ui/ReadOnlyField";
+import { SegmentedControl } from "@/shared/ui/SegmentedControl";
 import { assistantStateQueryKey, type AssistantScope } from "../api/assistant";
 import { assistantModelsRoot, createAssistantModel, updateAssistantModel } from "../api/models";
-import { modelErrorFields, modelFormSchema, modelFormValues, type ModelFormOutput, type ModelFormValues } from "./modelForm";
-import { ModelTechnicalFields, type ModelTechnicalPart } from "./ModelTechnicalFields";
+import { firstModelPart, isLongContextField, modelErrorFields, modelFormSchema, modelFormValues, modelPartOf, modelParts, type ModelFormOutput, type ModelFormValues, type ModelPart } from "./modelForm";
+import { ModelCapabilityFields, ModelLimitFields } from "./ModelTechnicalFields";
 import { assistantModelNameMaxLength, assistantProviderModelIdMaxLength } from "./settingsForm";
 import { usePrivateSettingsOperation } from "./usePrivateSettingsOperation";
 
-/// El diálogo de un modelo, en pasos (254, Plat-Asistente-Config y su M-): nada se pliega ni se desplaza adentro. Agregar
-/// va de los datos a los técnicos; en el teléfono, los técnicos van en tres zonas que entran en la hoja. Al editar, lo
-/// técnico se lee en una grilla y «Cambiar datos técnicos» abre su paso. Los pasos que no se ven quedan montados y
-/// ocultos: un texto a medio escribir no se pierde al ir y volver.
-type Step = "data" | "technical" | "reading" | "capabilities" | "limits" | "longContext";
-const technicalParts: Readonly<Partial<Record<Step, ModelTechnicalPart>>> = { technical: "all", capabilities: "capabilities", limits: "limits", longContext: "longContext" };
-const stepFields: Readonly<Record<Step, readonly FieldPath<ModelFormValues>[]>> = {
-  data: ["name", "providerModelId", "inputPricePerMillion", "outputPricePerMillion"],
-  technical: ["technical"],
-  reading: [],
-  capabilities: ["technical.supportsText", "technical.supportsTools", "technical.supportsImages", "technical.supportsPdf", "technical.supportsAdaptiveThinking", "technical.efforts"],
-  limits: ["technical.maxInputTokens", "technical.maxOutputTokens", "technical.cacheReadPricePerMillion", "technical.cacheWrite5MinutesPricePerMillion", "technical.cacheWrite1HourPricePerMillion"],
-  longContext: ["technical.longContext"],
+/// Lo que comprueba «Siguiente» antes de pasar de parte, en un alta.
+const partFields: Readonly<Record<Exclude<ModelPart, "limits">, readonly FieldPath<ModelFormValues>[]>> = {
+  model: ["name", "providerModelId", "inputPricePerMillion", "outputPricePerMillion"],
+  capabilities: ["technical.efforts"],
 };
-function stepsFor(phone: boolean, editing: boolean): readonly Step[] {
-  if (!phone) return ["data", "technical"];
-  return editing ? ["data", "reading", "capabilities", "limits", "longContext"] : ["data", "capabilities", "limits", "longContext"];
-}
-/// El paso donde se carga un campo: un error lleva a la persona hasta ahí.
-function stepOf(field: string, phone: boolean): Step {
-  if (!field.startsWith("technical")) return "data";
-  if (!phone) return "technical";
-  if (field.startsWith("technical.longContext")) return "longContext";
-  return /^technical\.(max|cache)/u.test(field) ? "limits" : "capabilities";
-}
+const partLabels = { model: "assistant:settings.model", capabilities: "assistant:settings.technical.capabilities", limits: "assistant:settings.technical.limits" } as const;
 function errorPaths(errors: FieldErrors | undefined, prefix = ""): string[] {
   if (!errors) return [];
   return Object.entries(errors).flatMap(([key, value]) => {
@@ -63,26 +42,41 @@ function errorPaths(errors: FieldErrors | undefined, prefix = ""): string[] {
     return "message" in value ? [path] : errorPaths(value as FieldErrors, path);
   });
 }
+const anyDirty = (dirty: unknown): boolean => dirty === true || (typeof dirty === "object" && dirty !== null && Object.values(dirty).some(anyDirty));
 
+/// El diálogo de un modelo en tres partes, el mismo para agregar y editar (F063 a F065; V2G-Editor, V2G-Capacidades y
+/// V2G-Tokens, con sus M-). Las partes que no se ven quedan montadas y ocultas: un texto a medio escribir no se pierde al ir
+/// y volver. Un error lleva a su parte y a su campo.
 export function ModelEditorDialog({ scope, cancellationSignal, model, currency, trigger, onClose }: {
   scope: AssistantScope; cancellationSignal: AbortSignal; model?: AssistantModelPriceResponse; currency: string; trigger: HTMLElement | null; onClose: () => void;
 }) {
-  const { t } = useTranslation(["assistant", "common", "enums"]); const client = useQueryClient(); const format = useFormat(); const { phone } = useAppChrome();
+  const { t } = useTranslation(["assistant", "common", "enums"]); const client = useQueryClient(); const format = useFormat();
   const restoreFocus = useRestoreFocusOnClose(true, trigger);
   const provider = model?.provider ?? "Anthropic";
   const { failure, clear: clearFailure, fail, close: closeDialog, closeSucceeded } = useDialogFailure(onClose, assistantModelsRoot(scope));
-  const steps = stepsFor(phone, Boolean(model));
-  const [requested, setStep] = useState<Step>("data");
-  const step = steps.includes(requested) ? requested : "data";
-  const index = steps.indexOf(step);
+  const [part, setPart] = useState<ModelPart>("model");
+  const content = useRef<HTMLFormElement>(null);
+  /// Qué enfocar cuando la parte nueva ya se ve: el primer campo con error o la parte elegida.
+  const [focusRequest, setFocusRequest] = useState<{ to: "error" | "part" } | null>(null);
+  const focused = useRef<typeof focusRequest>(null);
   const [invalidFields, setInvalidFields] = useState<ReadonlySet<FieldPath<ModelFormValues>>>(new Set());
   const schema = useMemo(() => modelFormSchema(t), [t]);
   const { form, version, wrote } = useEditForm<AssistantModelPriceResponse | undefined, ModelFormValues, ModelFormOutput>({
-    read: model, resolver: zodResolver(schema), toValues: modelFormValues });
-  const technical = useWatch({ control: form.control, name: "technical" });
+    read: model, resolver: zodResolver(schema), toValues: modelFormValues, shouldFocusError: false });
+  const longContext = useWatch({ control: form.control, name: "technical.longContext.enabled" });
+  // Lo que quedó escrito con «Contexto largo» apagado no se valida, no viaja y no cuenta como cambio.
+  const unreadable = [...invalidFields].filter((field) => longContext || !isLongContextField(field));
+  useEffect(() => {
+    if (!focusRequest || focused.current === focusRequest) return;
+    const target = content.current?.querySelector<HTMLElement>(focusRequest.to === "part" ? '[data-slot="segmented"] [aria-pressed="true"]'
+      : '[data-part]:not([hidden]) :is([aria-invalid="true"], [data-invalid] [role="checkbox"])');
+    if (!target) return;
+    focused.current = focusRequest; target.focus();
+  });
+  function goTo(next: ModelPart, to: "error" | "part") { setPart(next); setFocusRequest({ to }); }
   function goToFirst(fields: readonly string[]) {
-    const first = steps.find((item) => fields.some((field) => stepOf(field, phone) === item));
-    if (first) setStep(first);
+    const first = firstModelPart(fields);
+    if (first) goTo(first, "error");
   }
   const operation = usePrivateSettingsOperation<CreateAssistantModelRequest | UpdateAssistantModelRequest>({ scope, cancellationSignal, queryRoot: assistantModelsRoot(scope), allowed: () => true,
     execute: (body, key, signal) => model ? updateAssistantModel(model.id, body, signal) : createAssistantModel(body, key, signal),
@@ -93,14 +87,17 @@ export function ModelEditorDialog({ scope, cancellationSignal, model, currency, 
       void client.invalidateQueries({ queryKey: assistantStateQueryKey(scope) });
     },
     failure: (error) => {
-      if (isConcurrencyConflict(error)) setStep("data");
-      if (error instanceof ApiError) goToFirst(Object.keys(error.errors ?? {}));
-      if (error instanceof ApiError && applyApiErrorToForm<FieldPath<ModelFormValues>>(error, form.setError, modelErrorFields())) return;
+      if (error instanceof ApiError) {
+        const fields = modelErrorFields();
+        const placed = applyApiErrorToForm<FieldPath<ModelFormValues>>(error, form.setError, fields);
+        goToFirst(Object.keys(error.errors ?? {}).filter((field) => Object.hasOwn(fields, field)));
+        if (placed) return;
+      }
       fail(error);
     },
   });
   function close() { operation.abandon(); closeDialog(); }
-  function changed() { operation.abandon(); clearFailure(); form.clearErrors(); }
+  function changed() { setFocusRequest(null); operation.abandon(); clearFailure(); form.clearErrors(); }
   function validity(name: FieldPath<ModelFormValues>, valid: boolean) {
     setInvalidFields((previous) => {
       const next = new Set(previous);
@@ -114,99 +111,57 @@ export function ModelEditorDialog({ scope, cancellationSignal, model, currency, 
       ? "assistant:settings.validation.limit" : "assistant:settings.validation.technicalPrice") });
   }
   async function next() {
-    const unreadable = [...invalidFields].filter((field) => stepOf(field, phone) === step);
-    if (unreadable.length) { markInvalid(unreadable); return; }
-    if (stepFields[step].length && !await form.trigger(stepFields[step])) return;
-    setStep(steps[index + 1]!);
+    if (part === "limits") return;
+    const here = unreadable.filter((field) => modelPartOf(field) === part);
+    if (here.length) { markInvalid(here); goToFirst(here); return; }
+    if (!await form.trigger(partFields[part])) { goToFirst(partFields[part]); return; }
+    goTo(modelParts[modelParts.indexOf(part) + 1]!, "part");
   }
   const submit = form.handleSubmit((values) => {
-    if (invalidFields.size) { markInvalid([...invalidFields]); goToFirst([...invalidFields]); return; }
+    if (unreadable.length) { markInvalid(unreadable); goToFirst(unreadable); return; }
     for (const field of ["inputPricePerMillion", "outputPricePerMillion"] as const) {
       const price = values[field];
       if (!price || price.currency !== currency || format.isLoading || !format.referenceData.currencies.some((row) => row.isEnabled && row.code === price.currency)) {
-        form.setError(field, { type: "validate", message: t("assistant:settings.validation.money") }); setStep("data"); return;
+        form.setError(field, { type: "validate", message: t("assistant:settings.validation.money") }); goToFirst([field]); return;
       }
     }
     operation.submit({ ...values, provider, ...(model ? { version } : {}) });
   }, (errors) => goToFirst(errorPaths(errors)));
   const errors = form.formState.errors;
-  // Un texto inválido en un campo opcional sigue siendo una edición, aunque su valor parseado sea null.
-  const isDirty = form.formState.isDirty || invalidFields.size > 0;
-  // Al editar, los datos guardan sin pasar por lo técnico; la lectura del teléfono abre su primer paso.
-  const primary: "next" | "change" | "save" = step === "reading" ? "change" : index === steps.length - 1 || (model && step === "data") ? "save" : "next";
-  const stepText = model ? null : t("assistant:settings.steps.step", { current: format.formatInteger(index + 1), total: format.formatInteger(steps.length) });
-  const reading = <ModelTechnicalReading technical={technical} phone={phone} />;
-  return <Dialog open onOpenChange={(open) => { if (!open) close(); }}><DialogContent className="md:max-w-160" onCloseAutoFocus={restoreFocus}>
-    <DialogHeader><DialogTitle>{step === "data" ? t(model ? "assistant:settings.editModel" : "assistant:settings.addModel") : t("assistant:settings.technical.title")}</DialogTitle>
-      {phone && stepText ? <p className="text-[0.8125rem] text-[var(--t2)]">{stepText}</p> : null}</DialogHeader>
-    <form noValidate onSubmit={(event) => {
-      if (primary === "save") { void submit(event); return; }
-      event.preventDefault();
-      if (primary === "next") void next(); else setStep(steps[index + 1]!);
-    }} onChangeCapture={changed} className="flex min-h-0 flex-col">
+  const { technical: { longContext: dirtyTier, ...dirtyTechnical } = {}, ...dirtyModel } = form.formState.dirtyFields;
+  // Un texto ilegible sigue siendo una edición, aunque su valor parseado sea null.
+  const isDirty = unreadable.length > 0 || (form.formState.isDirty && (longContext || anyDirty(dirtyModel) || anyDirty(dirtyTechnical) || dirtyTier?.enabled === true));
+  // Un alta recorre las tres partes; una edición guarda desde cualquiera.
+  const advances = !model && part !== "limits";
+  const state = (active: boolean) => t(active ? "assistant:settings.active" : "assistant:settings.inactive");
+  return <Dialog open onOpenChange={(open) => { if (!open) close(); }}><DialogContent className="md:max-w-160" aria-describedby={undefined} onCloseAutoFocus={restoreFocus}>
+    <DialogHeader><DialogTitle className="wrap-anywhere">{model ? t("assistant:settings.editNamedModel", { name: model.name }) : t("assistant:settings.addModel")}</DialogTitle></DialogHeader>
+    <form ref={content} noValidate onSubmit={(event) => { if (advances) { event.preventDefault(); void next(); } else void submit(event); }} onChangeCapture={changed} className="flex min-h-0 flex-col">
       <DialogBody>
-        <div hidden={step !== "data"} className="grid gap-3.5 md:grid-cols-2 md:gap-x-5">
+        {/* En el teléfono de 320, «Capacidades» entra entera en su tercio. */}
+        <div className="max-[22.5rem]:[&_button]:px-0.5 max-[22.5rem]:[&_button]:text-xs"><SegmentedControl fullWidth aria-label={t("assistant:settings.modelParts")}
+          options={modelParts.map((key) => ({ key, label: t(partLabels[key]), pressed: part === key, onSelect: () => setPart(key) }))} /></div>
+        <div data-part="model" hidden={part !== "model"} className="grid gap-3.5 md:grid-cols-2 md:gap-x-5">
           <FormField label={t("assistant:settings.name")} required error={errors.name?.message}><Input {...form.register("name")} maxLength={assistantModelNameMaxLength} /></FormField>
-          <ReadOnlyField label={t("assistant:settings.provider")}>{format.formatEnum("AssistantProvider", provider)}</ReadOnlyField>
-          <div className="md:col-span-2"><FormField label={t("assistant:settings.providerModelId")} required error={errors.providerModelId?.message}><Input {...form.register("providerModelId")} maxLength={assistantProviderModelIdMaxLength} /></FormField></div>
+          <FormField label={t("assistant:settings.providerModelId")} required error={errors.providerModelId?.message}><Input {...form.register("providerModelId")} maxLength={assistantProviderModelIdMaxLength} /></FormField>
           {(["inputPricePerMillion", "outputPricePerMillion"] as const).map((name) => <Controller key={name} control={form.control} name={name} render={({ field }) => <FormField label={t(name === "inputPricePerMillion" ? "assistant:settings.inputPrice" : "assistant:settings.outputPrice")} required error={errors[name]?.message}>
             <MoneyField fixedCurrency precision="technical-tariff" currencyCode={currency} value={field.value} onChange={(value) => { changed(); field.onChange(value); }} />
           </FormField>} />)}
-          <Controller control={form.control} name="isActive" render={({ field }) => <CheckboxField label={t("assistant:settings.active")} checked={field.value} onCheckedChange={(value) => { changed(); field.onChange(value); }} />} />
-          {model ? phone
-            ? <button type="button" className="flex min-h-12 items-center justify-between gap-2 border-t border-[var(--borde)] pt-1 text-left text-[1rem] font-medium text-[var(--t1)]" onClick={() => setStep("reading")}>
-              {t("assistant:settings.technical.title")}<ChevronRight className="size-4.5 text-[var(--t3)]" aria-hidden="true" /></button>
-            : <div role="group" aria-label={t("assistant:settings.technical.title")} className="flex flex-col gap-2 border-t border-[var(--borde)] pt-3.5 md:col-span-2">
-              <div className="flex items-center justify-between gap-3"><span className="font-semibold">{t("assistant:settings.technical.title")}</span>
-                <Button type="button" variant="outline" size="sm" onClick={() => setStep("technical")}>{t("assistant:settings.technical.change")}</Button></div>
-              {reading}
-            </div> : null}
+          <Controller control={form.control} name="isActive" render={({ field }) => <FormField label={t("assistant:settings.state")} error={errors.isActive?.message}>
+            <Picker value={String(field.value)} options={[true, false].map((active) => ({ value: String(active), label: state(active) }))}
+              onChange={(value) => { changed(); field.onChange(value === "true"); }} />
+          </FormField>} />
+          <ReadOnlyField label={t("assistant:settings.provider")}>{format.formatEnum("AssistantProvider", provider)}</ReadOnlyField>
         </div>
-        {step === "reading" ? reading : null}
-        {steps.filter((item) => technicalParts[item]).map((item) => <div key={item} hidden={step !== item}>
-          <ModelTechnicalFields form={form} currency={currency} changed={changed} validity={validity} part={technicalParts[item]} />
-        </div>)}
+        <div data-part="capabilities" hidden={part !== "capabilities"}><ModelCapabilityFields form={form} changed={changed} /></div>
+        <div data-part="limits" hidden={part !== "limits"}><ModelLimitFields form={form} currency={currency} changed={changed} validity={validity} /></div>
         <FormError message={actionErrorMessage(failure, t)} />
       </DialogBody>
-      <DialogFooter className="max-md:flex-col-reverse max-md:[&_button]:flex-none">
-        {!phone && stepText ? <span className="mr-auto self-center text-[0.8125rem] text-[var(--t2)]">{stepText}</span> : null}
-        <Button type="button" variant="outline" onClick={() => { if (step === "data") close(); else setStep(steps[index - 1]!); }}>{t(step === "data" ? "common:actions.cancel" : "assistant:settings.steps.back")}</Button>
-        {primary === "save" ? <Button type="submit" disabled={Boolean(model) && !isDirty} pending={operation.pending}>{t(model ? "assistant:settings.save" : "assistant:settings.addModel")}</Button>
-          : <Button type="submit">{t(primary === "change" ? "assistant:settings.technical.change" : "assistant:settings.steps.next")}</Button>}
+      <DialogFooter>
+        <Button type="button" variant="outline" onClick={close}>{t("common:actions.cancel")}</Button>
+        {advances ? <Button type="submit">{t("assistant:settings.nextPart")}</Button>
+          : <Button type="submit" disabled={Boolean(model) && !isDirty} pending={operation.pending}>{t(model ? "assistant:settings.save" : "assistant:settings.addModel")}</Button>}
       </DialogFooter>
     </form>
   </DialogContent></Dialog>;
-}
-
-/// Lo técnico de un modelo, para leer (254): en la compu, en grillas dentro de los datos; en el teléfono, su propio paso.
-function ModelTechnicalReading({ technical, phone }: { technical: ModelFormValues["technical"]; phone: boolean }) {
-  const { t } = useTranslation(["assistant", "enums"]); const format = useFormat();
-  const empty = format.formatEmpty();
-  const tokens = (value: number | null) => value === null ? empty : format.formatInteger(value);
-  // La tarifa con el símbolo y los decimales que hagan falta, hasta seis (Plat-Asistente-Config: «US$ 0,01», «US$ 0,125»).
-  const money = (value: { amount: number; currency: string } | null) => value === null ? empty : format.formatTariff(value);
-  const list = (items: readonly string[]) => items.length === 0 ? empty : items.length === 1 ? items[0]!
-    : t("assistant:settings.technical.list", { items: items.slice(0, -1).join(", "), last: items.at(-1) });
-  const capabilities = (["supportsText", "supportsTools", "supportsImages", "supportsPdf", "supportsAdaptiveThinking"] as const).filter((name) => technical[name]).map((name) => t(`assistant:settings.technical.${name}`));
-  const efforts = (["low", "medium", "high"] as const).filter((effort) => technical.efforts.includes(effort)).map((effort) => t(`enums:AssistantEffort.${effort}`));
-  const long = technical.longContext;
-  const group = (title: string | null, items: DetailGridItem[]): ReactNode => <div className="flex flex-col gap-1">
-    {title ? <span className="text-[0.8125rem] font-semibold text-[var(--t2)]">{title}</span> : null}
-    <DetailGrid phone={phone} items={items} />
-  </div>;
-  return <div className="flex flex-col gap-3">
-    {group(null, [
-      { key: "capabilities", label: t("assistant:settings.technical.capabilities"), value: list(capabilities) },
-      { key: "efforts", label: t("assistant:settings.technical.efforts"), value: list(efforts) },
-      { key: "maxInputTokens", label: t("assistant:settings.technical.maxInputTokens"), value: tokens(technical.maxInputTokens) },
-      { key: "maxOutputTokens", label: t("assistant:settings.technical.maxOutputTokens"), value: tokens(technical.maxOutputTokens) },
-    ])}
-    {group(t("assistant:settings.technical.cache"), (["cacheReadPricePerMillion", "cacheWrite5MinutesPricePerMillion", "cacheWrite1HourPricePerMillion"] as const)
-      .map((name) => ({ key: name, label: t(`assistant:settings.technical.${name}`), value: money(technical[name]) })))}
-    {group(t("assistant:settings.technical.longContext"), [
-      { key: "inputTokensThreshold", label: t("assistant:settings.technical.inputTokensThreshold"), value: tokens(long.inputTokensThreshold) },
-      ...(["inputPricePerMillion", "outputPricePerMillion", "cacheReadPricePerMillion", "cacheWrite5MinutesPricePerMillion", "cacheWrite1HourPricePerMillion"] as const)
-        .map((name) => ({ key: `long-${name}`, label: t(`assistant:settings.technical.${name}`), value: money(long[name]) })),
-    ])}
-  </div>;
 }

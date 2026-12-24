@@ -334,17 +334,23 @@ async function runAssistantCases(h, selected) {
     const values = platformSettingsValues(desired); const currentValues = platformSettingsValues(current); delete values.version; delete currentValues.version;
     if (JSON.stringify(values) === JSON.stringify(currentValues)) return current;
     const models = (await read(h, platformPage, `${platformRoot}/models?pageSize=100`)).items;
-    await platformPage.goto(url("/plataforma/asistente/configuracion"));
+    await platformPage.goto(url("/plataforma/asistente/configuracion?tab=allowed"));
     const selected = models.find((model) => model.id === desired.defaultModelId); assert.ok(selected);
     await pickerButton(platformPage, "Modelo por defecto").click(); await platformPage.getByRole("option", { name: new RegExp(`^${escaped(selected.name)}(?:\\s|$)`, "u") }).click();
     const effort = { low: "Bajo", medium: "Medio", high: "Alto" }[desired.effort]; await pickerButton(platformPage, "Esfuerzo").click(); await platformPage.getByRole("option", { name: effort, exact: true }).click();
-    const picker = platformPage.getByRole("button", { name: "Modelos que pueden elegir las organizaciones", exact: true }); await picker.focus(); await picker.press("ArrowDown");
+    await pickerButton(platformPage, "Modelos").click();
     for (const model of models.filter((item) => item.isActive || current.allowedModelIds.includes(item.id))) {
-      const option = platformPage.getByRole("menuitemcheckbox", { name: model.name, exact: true }); const wanted = desired.allowedModelIds.includes(model.id);
-      if (await option.getAttribute("aria-checked") !== String(wanted)) await option.click();
+      const option = platformPage.getByRole("option", { name: new RegExp(`^${escaped(model.name)}(?: ·|$)`, "u") }); const wanted = desired.allowedModelIds.includes(model.id);
+      if (await option.getAttribute("aria-selected") !== String(wanted)) await option.click();
     }
-    await platformPage.keyboard.press("Escape");
-    for (const [label, value] of [["Consultas por persona por día", desired.dailyMessageLimit], ["Tope del mes por organización", desired.monthlyOrganizationBudget.amount], ["Días sin actividad para borrar una conversación", desired.retentionDays]]) await platformPage.getByRole("textbox", { name: label, exact: true }).fill(decimal(value));
+    // En el teléfono la lista de varias confirma con «Listo»; en la compu cada opción ya quedó aplicada.
+    const done = platformPage.getByRole("button", { name: /^Listo \(\d+\)$/u });
+    if (await done.isVisible()) await done.click(); else await platformPage.keyboard.press("Escape");
+    // Las secciones son un solo formulario: cambiar de pestaña no pierde lo escrito.
+    await platformPage.getByRole("tab", { name: "Topes", exact: true }).click();
+    for (const [label, value] of [["Consultas por persona por día", desired.dailyMessageLimit], ["Tope del mes por organización", desired.monthlyOrganizationBudget.amount]]) await platformPage.getByRole("textbox", { name: label, exact: true }).fill(decimal(value));
+    await platformPage.getByRole("tab", { name: "WhatsApp y retención", exact: true }).click();
+    await platformPage.getByRole("textbox", { name: "Días sin actividad para borrar una conversación", exact: true }).fill(decimal(desired.retentionDays));
     await mark(platformPage, "Las personas pueden usar el asistente", desired.personalEnabled);
     await operatorClick(platformPage.getByRole("button", { name: "Guardar cambios", exact: true }), `${platformRoot}/settings`);
     const after = await read(h, platformPage, `${platformRoot}/settings`); assertGlobalSettingsRestored(desired, after); return after;
@@ -352,9 +358,9 @@ async function runAssistantCases(h, selected) {
   const ownKey = async () => {
     await prepareOwner(); await allowOwnKey(owner.me.activeTenantId); await business(); await page.goto(url("/org/asistente/configuracion"));
     const before = await read(h, page, `${root}/settings`); if (before.mode === "OwnKey" && before.hasKey) return;
-    await pickerButton(page, "Qué clave usa").click(); await page.getByRole("option", { name: "La nuestra", exact: true }).click();
+    await pickerButton(page, "Qué clave usa").click(); await page.getByRole("option", { name: /^La nuestra/u }).click();
     await page.getByRole("textbox", { name: "Consultas por persona por día", exact: true }).fill("50"); await page.getByRole("textbox", { name: "Tope del mes", exact: true }).fill("1000");
-    await page.getByRole("textbox", { name: "Clave de Anthropic", exact: true }).fill("e2e-own-assistant-supplement");
+    await page.getByRole("button", { name: /^(?:Cambiar|Agregar|Reemplazar clave)$/u }).click(); await page.getByRole("textbox", { name: "Clave de Anthropic", exact: true }).fill("e2e-own-assistant-supplement");
     await clickForResponse(page, page.getByRole("button", { name: "Guardar cambios", exact: true }), `${root}/settings`, "PUT", 200);
     const saved = await read(h, page, `${root}/settings`); assert.equal(saved.mode, "OwnKey"); assert.equal(saved.hasKey, true); noPrivateContent(saved);
   };
@@ -386,9 +392,9 @@ async function runAssistantCases(h, selected) {
       await page.getByRole("button", { name: `Acciones de ${phoneOwner.email}`, exact: true }).click(); await page.getByRole("menuitem", { name: "Quitar", exact: true }).click(); dialog = page.getByRole("dialog"); await clickForResponse(page, dialog.getByRole("button", { name: "Quitar", exact: true }), `/api/me/login-methods/${email.id}`, "DELETE", 204); await dialog.waitFor({ state: "hidden" });
       const afterMethods = (await read(h, page, "/api/me/login-methods")).methods; assert.equal(afterMethods.some((item) => item.type === "Email" && item.isVerified), false); assert.ok(afterMethods.some((item) => item.type === "Phone" && item.isVerified));
       await page.goto(url("/org/asistente/configuracion")); const settings = await read(h, page, `${root}/settings`); assert.equal(settings.hasAlertRecipient, false); assert.equal(settings.allowOwnKey, true);
-      await pickerButton(page, "Qué clave usa").click(); await page.getByRole("option", { name: "La nuestra", exact: true }).click(); await page.getByRole("textbox", { name: "Clave de Anthropic", exact: true }).fill("e2e-rejected-before-key-validation");
+      await pickerButton(page, "Qué clave usa").click(); await page.getByRole("option", { name: /^La nuestra/u }).click(); await page.getByRole("button", { name: /^(?:Cambiar|Agregar|Reemplazar clave)$/u }).click(); await page.getByRole("textbox", { name: "Clave de Anthropic", exact: true }).fill("e2e-rejected-before-key-validation");
       const writes = []; const watched = (request) => { if (endpoint(`${root}/settings`, "PUT")({ url: () => request.url(), request: () => request })) writes.push(request); }; page.on("request", watched);
-      try { await page.getByRole("button", { name: "Guardar cambios", exact: true }).click(); await page.locator('[role="radiogroup"][aria-label="Qué clave usa"][aria-invalid="true"]').waitFor(); await page.getByRole("button", { name: "Agregar un correo", exact: true }).waitFor(); assert.equal(writes.length, 0); } finally { page.off("request", watched); }
+      try { await page.getByRole("button", { name: "Guardar cambios", exact: true }).click(); await pickerButton(page, "Qué clave usa").and(page.locator('[aria-invalid="true"]')).waitFor(); await page.getByRole("button", { name: "Agregar un correo", exact: true }).waitFor(); assert.equal(writes.length, 0); } finally { page.off("request", watched); }
       await requirePrivateProblem(await h.api(page, `${root}/settings`, { method: "PUT", data: { mode: "OwnKey", modelId: settings.modelId, effort: settings.effort, dailyMessageLimit: 50, monthlyBudget: settings.monthlyBudget, keyAction: "keep", apiKey: null, version: settings.version } }), 400, "Assistant.Settings.AlertRecipientRequired");
       const preserved = await read(h, page, `${root}/settings`); assert.equal(preserved.mode, settings.mode); assert.equal(preserved.version, settings.version); assert.equal(preserved.hasKey, settings.hasKey);
       await page.getByRole("button", { name: "Agregar un correo", exact: true }).click(); dialog = page.getByRole("dialog", { name: /Agregar correo/u }); await dialog.getByRole("textbox", { name: "Correo", exact: true }).waitFor(); assert.equal(new URL(page.url()).pathname, "/org/asistente/configuracion");
@@ -396,28 +402,30 @@ async function runAssistantCases(h, selected) {
     });
     await run(3, async () => {
       await prepareOwner(); await admin(); capturePage = platformPage;
-      const before = await read(h, platformPage, `${platformRoot}/settings`); noPrivateContent(before); stalePage = await h.newPage(); await stalePage.goto(url("/plataforma/asistente/configuracion")); await stalePage.getByRole("textbox", { name: "Consultas por persona por día", exact: true }).waitFor();
-      await platformPage.goto(url("/plataforma/asistente/configuracion")); await platformPage.getByRole("textbox", { name: "Consultas por persona por día", exact: true }).fill(String(before.dailyMessageLimit + 1));
+      const before = await read(h, platformPage, `${platformRoot}/settings`); noPrivateContent(before); stalePage = await h.newPage(); await stalePage.goto(url("/plataforma/asistente/configuracion?tab=limits")); await stalePage.getByRole("textbox", { name: "Consultas por persona por día", exact: true }).waitFor();
+      await platformPage.goto(url("/plataforma/asistente/configuracion?tab=limits")); await platformPage.getByRole("textbox", { name: "Consultas por persona por día", exact: true }).fill(String(before.dailyMessageLimit + 1));
       await stopConfirmingRecentAuthentication(platformPage); assert.ok((await h.env.command("recent-proof", { kind: "expire", email: operatorEmail })).expired >= 1);
       const refused = await clickForResponse(platformPage, platformPage.getByRole("button", { name: "Guardar cambios", exact: true }), `${platformRoot}/settings`, "PUT", 403); await requirePrivateProblem(refused, 403, "Auth.Platform.ReauthenticationRequired");
       const saved = platformPage.waitForResponse((reply) => endpoint(`${platformRoot}/settings`, "PUT")(reply) && reply.status() !== 403); void saved.catch(() => {}); await confirmRecentAuthentication(platformPage, operatorEmail); assert.equal((await saved).status(), 200);
       const current = await read(h, platformPage, `${platformRoot}/settings`); assert.notEqual(current.version, before.version); assert.equal(current.dailyMessageLimit, before.dailyMessageLimit + 1); noPrivateContent(current);
+      await stalePage.getByRole("tab", { name: "WhatsApp y retención", exact: true }).click();
       await stalePage.getByRole("textbox", { name: "Días sin actividad para borrar una conversación", exact: true }).fill(String(before.retentionDays + 1));
       const conflict = await clickForResponse(stalePage, stalePage.getByRole("button", { name: "Guardar cambios", exact: true }), `${platformRoot}/settings`, "PUT", 409); await requirePrivateProblem(conflict, 409, "General.ConcurrencyConflict"); assert.equal(await stalePage.getByRole("textbox", { name: "Días sin actividad para borrar una conversación", exact: true }).inputValue(), String(before.retentionDays + 1));
-      await platformPage.getByRole("button", { name: "Cambiar", exact: true }).click(); assert.equal(await platformPage.getByRole("textbox", { name: "Clave de la plataforma", exact: true }).inputValue(), ""); await platformPage.getByRole("button", { name: "Descartar cambios", exact: true }).click();
-      await platformPage.getByRole("tab", { name: /^Catálogo de modelos/u }).click(); await platformPage.getByRole("button", { name: "Agregar modelo", exact: true }).click(); const dialog = platformPage.getByRole("dialog", { name: "Agregar modelo", exact: true });
+      await platformPage.getByRole("tab", { name: "General", exact: true }).click(); await platformPage.getByRole("button", { name: "Cambiar", exact: true }).click(); assert.equal(await platformPage.getByRole("textbox", { name: "Clave de la plataforma", exact: true }).inputValue(), ""); await platformPage.getByRole("dialog", { name: "Reemplazar clave", exact: true }).getByRole("button", { name: "Cancelar", exact: true }).click();
+      await platformPage.getByRole("tab", { name: "Catálogo", exact: true }).click(); await platformPage.getByRole("button", { name: "Agregar modelo", exact: true }).click(); const dialog = platformPage.getByRole("dialog", { name: "Agregar modelo", exact: true });
       await dialog.getByRole("textbox", { name: "Nombre", exact: true }).fill(`Modelo propio ${tag}`); await dialog.getByRole("textbox", { name: "ID", exact: true }).fill(`e2e-${tag}`);
-      for (const label of ["Precio de entrada por millón", "Precio de salida por millón"]) await dialog.getByRole("textbox", { name: label, exact: true }).fill("1"); await mark(dialog, "Activo", false);
-      // 254: los datos técnicos son el segundo paso del diálogo, después de «Siguiente», y el diálogo pasa a llamarse así.
-      await dialog.getByRole("button", { name: "Siguiente", exact: true }).click(); const technical = platformPage.getByRole("dialog", { name: "Datos técnicos", exact: true });
-      for (const label of ["Texto", "Herramientas", "Imágenes en los adjuntos", "PDF en los adjuntos", "Bajo"]) await mark(technical, label, true);
-      await fillAssistantModelTechnicalValues(technical);
-      const created = await operatorClick(technical.getByRole("button", { name: "Agregar modelo", exact: true }), `${platformRoot}/models`, "POST", 201); const payload = created.request().postDataJSON(); const issued = await created.json(); assert.ok(issued.id); await technical.waitFor({ state: "hidden" });
+      for (const label of ["Precio de entrada por millón", "Precio de salida por millón"]) await dialog.getByRole("textbox", { name: label, exact: true }).fill("1"); await pickerButton(dialog, "Estado").click(); await platformPage.getByRole("option", { name: "De baja", exact: true }).click();
+      // El alta recorre Modelo, Capacidades y Límites con «Siguiente»; el título del diálogo no cambia.
+      await dialog.getByRole("button", { name: "Siguiente", exact: true }).click();
+      for (const label of ["Texto", "Herramientas", "Imágenes en los adjuntos", "PDF en los adjuntos", "Bajo"]) await mark(dialog, label, true);
+      await dialog.getByRole("button", { name: "Siguiente", exact: true }).click();
+      await fillAssistantModelTechnicalValues(dialog);
+      const created = await operatorClick(dialog.getByRole("button", { name: "Agregar modelo", exact: true }), `${platformRoot}/models`, "POST", 201); const payload = created.request().postDataJSON(); const issued = await created.json(); assert.ok(issued.id); await dialog.waitFor({ state: "hidden" });
       await requirePrivateProblem(await h.api(platformPage, `${platformRoot}/models`, { method: "POST", data: payload, headers: { "Idempotency-Key": randomUUID() } }), 409, "Assistant.Model.AlreadyExists");
       const reference = await read(h, platformPage, "/api/reference-data"); const currency = reference.currencies.find((item) => item.isEnabled && item.code !== payload.inputPricePerMillion.currency)?.code; assert.ok(currency);
       for (const changed of [{ inputPricePerMillion: { ...payload.inputPricePerMillion, amount: -1 } }, { inputPricePerMillion: { ...payload.inputPricePerMillion, currency }, outputPricePerMillion: { ...payload.outputPricePerMillion, currency } }]) await requirePrivateProblem(await h.api(platformPage, `${platformRoot}/models`, { method: "POST", data: { ...payload, providerModelId: `invalid-${randomUUID()}`, ...changed }, headers: { "Idempotency-Key": randomUUID() } }), 400, "Validation.Failed");
       const now = await read(h, platformPage, `${platformRoot}/settings`); await requirePrivateProblem(await h.api(platformPage, `${platformRoot}/settings`, { method: "PUT", data: { ...platformSettingsValues(now), defaultModelId: randomUUID() }, headers: { "Idempotency-Key": randomUUID() } }), 400, "Assistant.Model.NotAllowed");
-      await platformPage.getByRole("button", { name: `Acciones de Modelo propio ${tag}`, exact: true }).click(); await platformPage.getByRole("menuitem", { name: `Editar Modelo propio ${tag}`, exact: true }).click(); const edit = platformPage.getByRole("dialog", { name: "Editar modelo", exact: true }); await edit.getByRole("textbox", { name: "Nombre", exact: true }).fill(`Modelo editado ${tag}`);
+      await platformPage.getByRole("button", { name: `Editar Modelo propio ${tag}`, exact: true }).click(); const edit = platformPage.getByRole("dialog", { name: `Editar Modelo propio ${tag}`, exact: true }); await edit.getByRole("textbox", { name: "Nombre", exact: true }).fill(`Modelo editado ${tag}`);
       await operatorClick(edit.getByRole("button", { name: "Guardar cambios", exact: true }), `${platformRoot}/models/${issued.id}`); await edit.waitFor({ state: "hidden" }); const model = (await read(h, platformPage, `${platformRoot}/models?pageSize=100`)).items.find((item) => item.id === issued.id); assert.equal(model.name, `Modelo editado ${tag}`); assert.equal(model.isActive, false); noPrivateContent(await read(h, platformPage, `${platformRoot}/settings`));
       return "Configuración global exigió prueba reciente, guardó200 y rechazó409 la versión anterior con borrador conservado. Catálogo UI creó/editó modelo propio inactivo y rechazó duplicado409, tarifa/moneda400 y modelo no permitido400; GET y Cambiar no revelaron la clave.";
     }, platformPage);
@@ -427,7 +435,7 @@ async function runAssistantCases(h, selected) {
       await leavePublic(); await h.login(page, owner.email, "consumer"); publicSession = true; publicEmail = owner.email; publicAccess = "consumer";
       await control("prepare", { email: owner.email, access: "consumer" }); await chatHome(h, page, "consumer"); const personalChat = await sendUi(h, page, "[E2E:answer] Consumo Personal privado.", "/api/me/assistant");
       await admin(); await control("prepare", { email: operatorEmail, access: "platform" }); await chatHome(h, platformPage, "platform"); const operatorChat = await sendUi(h, platformPage, "[E2E:answer] Consumo privado de Operador.", platformRoot);
-      await platformPage.goto(url("/plataforma/asistente/uso")); await platformPage.getByRole("heading", { name: "Uso", exact: true }).waitFor(); const month = new Date().toISOString().slice(0, 7);
+      await platformPage.goto(url("/plataforma/asistente/uso")); await platformPage.getByRole("heading", { name: "Uso del Asistente", exact: true }).waitFor(); const month = new Date().toISOString().slice(0, 7);
       const first = await read(h, platformPage, `${platformRoot}/usage?month=${month}&page=1&pageSize=100`); const items = [...first.rows.items];
       for (let index = 2; items.length < first.rows.totalCount; index++) items.push(...(await read(h, platformPage, `${platformRoot}/usage?month=${month}&page=${index}&pageSize=100`)).rows.items);
       const usage = { ...first, rows: { ...first.rows, items } }; requireGlobalUsage(usage, owner.me.activeTenantId, [businessChat.id, platformKeyChat.id, personalChat.id, operatorChat.id, "Consumo Business con clave propia.", "Consumo Personal privado."]);

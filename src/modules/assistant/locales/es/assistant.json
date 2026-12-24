@@ -262,8 +262,7 @@
   "recipientRequired": "Para usar la clave de {{organization}}, algún Dueño tiene que tener un correo verificado.",
   "ownKeyUnavailable": "La plataforma no habilitó una clave propia para {{organization}}.",
   "addEmail": "Agregar un correo",
-  "platformLimits": "Los fija la plataforma.",
-  "platformBudget": "Lo fija la plataforma.",
+  "platformLimits": "Los topes los fija Plataforma.",
   "catalogId": "ID",
   "catalogInputPrice": "Entrada por millón",
   "catalogOutputPrice": "Salida por millón",
@@ -286,11 +285,11 @@
   "limits": "Topes",
   "turnPlaces": {
     "title": "Consultas a la vez",
-    "help": "Cuántas consultas al asistente responde a la vez. Las que pasan el tope esperan su turno y la persona ve cuántas tiene antes.",
     "perOrganization": "Por organización",
     "platformKey": "Con la clave de Plataforma, entre todas",
     "range": "De {{minimum}} a {{maximum}}.",
-    "queries": "consultas"
+    "queries": "consultas",
+    "waiting": "Cuando se ocupan los lugares, las demás consultas esperan su turno."
   },
   "whatsappLimits": {
     "title": "Máximos del asistente de WhatsApp",
@@ -316,10 +315,8 @@
   "saving": "Guardando…",
   "saved": "Se guardó la configuración.",
   "back": "Volver a Más",
-  "general": "General",
   "catalog": "Catálogo de modelos",
   "addModel": "Agregar modelo",
-  "editModel": "Editar modelo",
   "editNamedModel": "Editar {{name}}",
   "modelSaved": "Se guardó el modelo.",
   "name": "Nombre",
@@ -329,19 +326,11 @@
   "state": "Estado",
   "active": "Activo",
   "inactive": "De baja",
-  "modelActions": "Acciones de {{name}}",
-  "actions": "Acciones",
   "filterModels": "Filtrar modelos",
-  "searchModels": "Buscar modelos",
+  "searchModels": "Buscar por nombre o ID",
   "clearFilters": "Limpiar filtros",
   "allModels": "Todos",
   "emptyModels": "No hay modelos",
-  "perMillion": "por millón",
-  "steps": {
-    "step": "Paso {{current}} de {{total}}",
-    "next": "Siguiente",
-    "back": "Atrás"
-  },
   "issues": {
     "credentialRejected": "El proveedor rechazó la clave. Reemplazala.",
     "keyUnreadable": "No pudimos leer la clave guardada: reemplazala.",
@@ -352,9 +341,6 @@
     "unsupportedProvider": "La conexión quedó en pausa: esta versión no reconoce el proveedor guardado. Guardá para elegir uno y cargar la clave."
   },
   "technical": {
-    "title": "Datos técnicos",
-    "change": "Cambiar datos técnicos",
-    "list": "{{items}} y {{last}}",
     "capabilities": "Capacidades",
     "supportsText": "Texto",
     "supportsTools": "Herramientas",
@@ -370,10 +356,11 @@
     "cacheWrite5MinutesPricePerMillion": "Escritura de 5 minutos",
     "cacheWrite1HourPricePerMillion": "Escritura de 1 hora",
     "longContext": "Contexto largo",
-    "optional": "Opcional",
     "inputTokensThreshold": "Desde (tokens)",
     "inputPricePerMillion": "Entrada por millón",
-    "outputPricePerMillion": "Salida por millón"
+    "outputPricePerMillion": "Salida por millón",
+    "noTools": "Sin herramientas, el modelo no se ofrece para el chat.",
+    "noPdf": "Este modelo no puede procesar archivos PDF."
   },
   "validation": {
     "technicalPrice": "Ingresá una tarifa mayor que cero en USD.",
@@ -387,8 +374,48 @@
     "keyRejected": "Anthropic rechazó la clave.",
     "name": "Escribí el nombre.",
     "providerId": "Escribí el ID del modelo.",
-    "textLength": "Escribí un texto más corto."
-  }
+    "textLength": "Escribí un texto más corto.",
+    "keyNotSaved": "La clave no se guardó. Volvé a cargarla."
+  },
+  "models": "Modelos",
+  "modelStateFilter": "Estado: todos",
+  "modelStateMenu": "Filtrar por estado",
+  "emptyModelsHint": "Agregá el primero para comenzar.",
+  "noModelMatches": "Sin coincidencias",
+  "noModelMatchesHint": "Revisá el nombre o el ID del modelo.",
+  "catalogError": "No se pudo cargar el catálogo",
+  "catalogErrorHint": "La configuración vigente no cambió.",
+  "modelParts": "Partes del modelo",
+  "nextPart": "Siguiente",
+  "pageTitle": "Configuración del Asistente",
+  "platformScope": "Plataforma · Configuración general",
+  "organizationScope": "{{organization}} · Organización",
+  "viewUsage": "Ver uso",
+  "sections": {
+    "general": "General",
+    "allowed": "Modelos permitidos",
+    "limits": "Topes",
+    "retention": "WhatsApp y retención",
+    "operations": "Funcionamiento",
+    "catalog": "Catálogo"
+  },
+  "modeHelp": {
+    "PlatformKey": "Plataforma paga y fija los topes.",
+    "OwnKey": "La organización paga al proveedor y fija sus topes."
+  },
+  "backToShared": "Al volver a la clave compartida se aplican los topes de Plataforma.",
+  "sharedKeyLimits": "Desde que guardes, rigen los topes de Plataforma.",
+  "noBudget": "Sin tope",
+  "modelCost": "Costo del modelo",
+  "inForce": "Modelo y topes",
+  "defaults": "Modelo por defecto y esfuerzo",
+  "budgets": "Presupuestos",
+  "effortHelp": "Cuánto piensa el modelo antes de responder. Con más esfuerzo tarda y gasta más.",
+  "effortUnavailable": "El modelo elegido no admite este esfuerzo.",
+  "addKey": "Agregar clave",
+  "addKeyShort": "Agregar",
+  "keyDialogHelp": "Se guarda junto con los demás cambios de esta pantalla. Después solo se ve el final de la clave.",
+  "keyReused": "Si ya habías cargado una, se vuelve a usar."
 },
   "tools": {
     "running": "Consultando información…",
@@ -900,5 +927,51 @@
       }
     }
   },
-  "rateLimited": "Hiciste muchas consultas seguidas. Probá de nuevo en {{time}}."
+  "rateLimited": "Hiciste muchas consultas seguidas. Probá de nuevo en {{time}}.",
+  "operations": {
+    "inherit": "Usar el modelo configurado",
+    "inheritanceHelp": "Por defecto se usa el modelo configurado en Plataforma o en la organización, según corresponda. Elegí otro solo si esta tarea lo necesita. El modelo debe admitir la tarea.",
+    "range": "Entre {{minimum}} y {{maximum}}.",
+    "invalid": "Ingresá un entero dentro del rango permitido. La espera del proveedor no puede superar el turno ni los lugares por organización superar la cola.",
+    "title": "Funcionamiento",
+    "help": "Los cambios valen sin reiniciar, para lo que empiece después de guardar.",
+    "models": "Modelos por tarea",
+    "authoringModelId": "Preparar formularios y catálogos",
+    "channelModelId": "Conversaciones de WhatsApp",
+    "documentModelId": "Leer documentos",
+    "unselected": "Sin seleccionar",
+    "speech": "Transcripción de audios · OpenAI",
+    "speechModel": "Modelo de transcripción",
+    "keyPresent": "Clave guardada",
+    "keyAbsent": "Sin clave de transcripción",
+    "speechKeyAction": "Clave de OpenAI",
+    "Keep": "Conservar",
+    "Replace": "Reemplazar",
+    "Remove": "Quitar",
+    "speechApiKey": "Nueva clave",
+    "advanced": "Ajustes avanzados",
+    "turnTimeoutSeconds": "Duración máxima de un turno (segundos)",
+    "providerTimeoutSeconds": "Espera del proveedor (segundos)",
+    "uploadConcurrencyLimit": "Subidas a la vez, por servidor",
+    "uploadQueueLimit": "Subidas en espera, por servidor",
+    "uploadQueuePerOrganization": "Subidas en espera, por organización",
+    "uploadBodyTimeoutSeconds": "Plazo para subir un archivo (segundos)",
+    "reason": "Motivo del cambio",
+    "saved": "Funcionamiento actualizado",
+    "firstSave": "Todavía nadie guardó esta sección. Hasta el primer guardado, WhatsApp, la lectura de documentos y el armado de formularios siguen como venían. Desde ese guardado, cada tarea sin un modelo propio usa el modelo configurado, y eso puede sumar gasto.",
+    "keyUnreadable": "No pudimos leer la clave guardada. Reemplazala para volver a transcribir audios.",
+    "keyNotTested": "Al guardar no se prueba con OpenAI: se usa por primera vez con el próximo audio.",
+    "speechModelHelp": "Si lo cambiás, los audios que ya estaban esperando no se transcriben: hay que grabarlos de nuevo.",
+    "turnTimeoutHelp": "Es también el tiempo máximo para transcribir un audio. En WhatsApp, cada respuesta o audio espera como mucho 5 minutos.",
+    "showAdvanced": "Mostrar",
+    "hideAdvanced": "Ocultar",
+    "advancedHelp": "Duración de los turnos, espera del proveedor y subidas de archivos.",
+    "reasonHelp": "Queda en la auditoría de Plataforma.",
+    "modelUnavailable": "Este modelo ya no está activo o no admite la tarea. Elegí otro.",
+    "channelHelp": "También arma formularios por WhatsApp, para quien tiene permiso.",
+    "keyInvalid": "Pegá la clave completa, sin espacios.",
+    "reasonRequired": "Escribí el motivo.",
+    "noKeyChange": "Sin cambios",
+    "addKey": "Agregar"
+  }
 }

@@ -123446,7 +123446,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -124059,7 +124059,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -124672,7 +124672,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "input[data-1p-ignore=\"true\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -125286,7 +125286,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -126534,7 +126534,7 @@
             "exact": false
           }
         ],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -127776,8 +127776,10 @@
           },
           {
             "type": "fill",
-            "label": "Clave de Anthropic",
-            "value": "e8b-fictitious-write-only-key"
+            "role": "textbox",
+            "name": "Clave de Anthropic",
+            "value": "e8b-fictitious-write-only-key",
+            "exact": true
           },
           {
             "type": "click",
@@ -127786,7 +127788,7 @@
             "exact": true
           }
         ],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -128412,7 +128414,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -129026,7 +129028,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -129640,7 +129642,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -130254,7 +130256,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -130868,7 +130870,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -131482,7 +131484,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -132096,7 +132098,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -132710,7 +132712,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -133323,7 +133325,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -133936,7 +133938,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -134549,7 +134551,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -135162,7 +135164,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "input[data-1p-ignore=\"true\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -135776,7 +135778,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "input[data-1p-ignore=\"true\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -136390,7 +136392,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -137004,7 +137006,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -137618,7 +137620,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -138232,7 +138234,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -138846,7 +138848,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -139460,7 +139462,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -140074,7 +140076,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -140688,7 +140690,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -141302,7 +141304,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -141916,7 +141918,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -142530,7 +142532,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -143144,7 +143146,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -143758,7 +143760,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -144372,7 +144374,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -144986,7 +144988,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -145600,7 +145602,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -146214,7 +146216,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -146752,7 +146754,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "input[data-1p-ignore=\"true\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -147265,7 +147267,8 @@
               "hasNext": false
             }
           }
-        ]
+        ],
+        "readyText": "Sin configurar"
       }
     },
     {
@@ -148382,15 +148385,8 @@
         "now": "2026-10-10T12:00:00Z",
         "actions": [
           {
-            "type": "press",
-            "role": "button",
-            "name": "Acciones de Claude Haiku 5.5",
-            "exact": true,
-            "key": "Enter"
-          },
-          {
             "type": "click",
-            "role": "menuitem",
+            "role": "button",
             "name": "Editar Claude Haiku 5.5",
             "exact": true
           }
@@ -148938,22 +148934,15 @@
         "now": "2026-10-10T12:00:00Z",
         "actions": [
           {
-            "type": "press",
-            "role": "button",
-            "name": "Acciones de Claude Sonnet 5.5",
-            "exact": true,
-            "key": "Enter"
-          },
-          {
             "type": "click",
-            "role": "menuitem",
+            "role": "button",
             "name": "Editar Claude Sonnet 5.5",
             "exact": true
           },
           {
             "type": "click",
             "role": "button",
-            "name": "Cambiar datos técnicos",
+            "name": "Límites",
             "exact": true
           },
           {
@@ -148970,7 +148959,7 @@
             "exact": true
           }
         ],
-        "readySelector": "[role=\"dialog\"] input",
+        "readySelector": "[data-part=\"limits\"] input",
         "responses": [
           {
             "method": "GET",
@@ -149485,17 +149474,18 @@
       "label": "Elegir los modelos permitidos",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fasistente%2Fconfiguracion",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fasistente%2Fconfiguracion%3Ftab%3Dallowed",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [
           {
-            "type": "click",
+            "type": "press",
             "role": "button",
-            "name": "Modelos que pueden elegir las organizaciones ",
-            "exact": false
+            "name": "Modelos Modelo de prueba A",
+            "exact": true,
+            "key": "Enter"
           }
         ],
         "readySelector": "[role=\"listbox\"]",
@@ -150030,7 +150020,7 @@
       "label": "Con cambios",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fasistente%2Fconfiguracion",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fasistente%2Fconfiguracion%3Ftab%3Dlimits",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-operator",
@@ -150044,7 +150034,7 @@
             "exact": true
           }
         ],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Topes\"]",
         "responses": [
           {
             "method": "GET",
@@ -150590,8 +150580,10 @@
           },
           {
             "type": "fill",
-            "label": "Clave de la plataforma",
-            "value": "e8b-fictitious-write-only-key"
+            "role": "textbox",
+            "name": "Clave de la plataforma",
+            "value": "e8b-fictitious-write-only-key",
+            "exact": true
           },
           {
             "type": "click",
@@ -150600,7 +150592,7 @@
             "exact": true
           }
         ],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -151151,7 +151143,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -151690,7 +151682,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -152229,7 +152221,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -152768,7 +152760,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -153307,7 +153299,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -153846,7 +153838,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -155530,7 +155522,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -156068,7 +156060,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -156606,7 +156598,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "input[data-1p-ignore=\"true\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -157119,7 +157111,8 @@
               "hasNext": false
             }
           }
-        ]
+        ],
+        "readyText": "Sin configurar"
       }
     },
     {
@@ -157144,7 +157137,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "input[data-1p-ignore=\"true\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -157657,7 +157650,8 @@
               "hasNext": false
             }
           }
-        ]
+        ],
+        "readyText": "Sin configurar"
       }
     },
     {
@@ -159865,15 +159859,8 @@
         "now": "2026-10-10T12:00:00Z",
         "actions": [
           {
-            "type": "press",
-            "role": "button",
-            "name": "Acciones de Claude Haiku 5.5",
-            "exact": true,
-            "key": "Enter"
-          },
-          {
             "type": "click",
-            "role": "menuitem",
+            "role": "button",
             "name": "Editar Claude Haiku 5.5",
             "exact": true
           }
@@ -160421,15 +160408,8 @@
         "now": "2026-10-10T12:00:00Z",
         "actions": [
           {
-            "type": "press",
-            "role": "button",
-            "name": "Acciones de Claude Haiku 5.5",
-            "exact": true,
-            "key": "Enter"
-          },
-          {
             "type": "click",
-            "role": "menuitem",
+            "role": "button",
             "name": "Editar Claude Haiku 5.5",
             "exact": true
           }
@@ -160977,34 +160957,15 @@
         "now": "2026-10-10T12:00:00Z",
         "actions": [
           {
-            "type": "press",
-            "role": "button",
-            "name": "Acciones de Claude Sonnet 5.5",
-            "exact": true,
-            "key": "Enter"
-          },
-          {
             "type": "click",
-            "role": "menuitem",
+            "role": "button",
             "name": "Editar Claude Sonnet 5.5",
             "exact": true
           },
           {
             "type": "click",
             "role": "button",
-            "name": "Datos técnicos",
-            "exact": true
-          },
-          {
-            "type": "click",
-            "role": "button",
-            "name": "Cambiar datos técnicos",
-            "exact": true
-          },
-          {
-            "type": "click",
-            "role": "button",
-            "name": "Siguiente",
+            "name": "Límites",
             "exact": true
           },
           {
@@ -161017,11 +160978,11 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Siguiente",
+            "name": "Guardar cambios",
             "exact": true
           }
         ],
-        "readySelector": "[role=\"dialog\"] input",
+        "readySelector": "[data-part=\"limits\"] input",
         "responses": [
           {
             "method": "GET",
@@ -161543,34 +161504,15 @@
         "now": "2026-10-10T12:00:00Z",
         "actions": [
           {
-            "type": "press",
-            "role": "button",
-            "name": "Acciones de Claude Sonnet 5.5",
-            "exact": true,
-            "key": "Enter"
-          },
-          {
             "type": "click",
-            "role": "menuitem",
+            "role": "button",
             "name": "Editar Claude Sonnet 5.5",
             "exact": true
           },
           {
             "type": "click",
             "role": "button",
-            "name": "Datos técnicos",
-            "exact": true
-          },
-          {
-            "type": "click",
-            "role": "button",
-            "name": "Cambiar datos técnicos",
-            "exact": true
-          },
-          {
-            "type": "click",
-            "role": "button",
-            "name": "Siguiente",
+            "name": "Límites",
             "exact": true
           },
           {
@@ -161583,11 +161525,11 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Siguiente",
+            "name": "Guardar cambios",
             "exact": true
           }
         ],
-        "readySelector": "[role=\"dialog\"] input",
+        "readySelector": "[data-part=\"limits\"] input",
         "responses": [
           {
             "method": "GET",
@@ -162108,7 +162050,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -162647,7 +162589,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -163186,7 +163128,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -163725,7 +163667,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -164264,7 +164206,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -164803,7 +164745,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -165342,7 +165284,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -165881,7 +165823,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -166420,7 +166362,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -166959,7 +166901,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -167498,7 +167440,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -168037,7 +167979,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",

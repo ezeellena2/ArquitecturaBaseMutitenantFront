@@ -39022,6 +39022,189 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/platform/assistant/operations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Asistente privado con consultas fijas, turnos durables por SSE, archivos privados y exportación. Identidad, acceso y organización se derivan del contexto firmado. JSON estricto; UTC con Z; versiones uint/xmin. Estado efectivo: apagado404; habilitado sin clave configured=false. remainingMessages=null si >10. Retención30 días salvo guardados, maxAttachmentBytes10485760/maxAttachments5. monthlyBudgetProgress siempre presente: Platform siempre null; Consumer oculta montos (monthlyBudget/usedCost/monthlyBudgetProgress null) y expone monthlyLimitReached + monthlyResetAtUtc del tope mensual global; Business usa costo registrado y presupuesto snapshot de la misma financiación efectiva y mes civil, sin reservas, suma de financiaciones ni recorte. NearLimit desde 80%; LimitReached desde 1. Presupuesto no aplicable/cero/null devuelve null. Sin configurar conserva precedencia y las consultas fijas siguen disponibles; State no garantiza admisión. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AssistantOperationsResponse"];
+                    };
+                };
+                /** @description Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        /** @description Asistente privado con consultas fijas, turnos durables por SSE, archivos privados y exportación. Identidad, acceso y organización se derivan del contexto firmado. JSON estricto; UTC con Z; versiones uint/xmin. Estado efectivo: apagado404; habilitado sin clave configured=false. remainingMessages=null si >10. Retención30 días salvo guardados, maxAttachmentBytes10485760/maxAttachments5. monthlyBudgetProgress siempre presente: Platform siempre null; Consumer oculta montos (monthlyBudget/usedCost/monthlyBudgetProgress null) y expone monthlyLimitReached + monthlyResetAtUtc del tope mensual global; Business usa costo registrado y presupuesto snapshot de la misma financiación efectiva y mes civil, sin reservas, suma de financiaciones ni recorte. NearLimit desde 80%; LimitReached desde 1. Presupuesto no aplicable/cero/null devuelve null. Sin configurar conserva precedencia y las consultas fijas siguen disponibles; State no garantiza admisión. */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateAssistantOperationsHttpRequest"];
+                    "text/json": components["schemas"]["UpdateAssistantOperationsHttpRequest"];
+                    "application/*+json": components["schemas"]["UpdateAssistantOperationsHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AssistantOperationsResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed; Assistant.Notice.AcceptanceRequired; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired; Auth.Platform.ReauthenticationRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; General.ConcurrencyConflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/platform/tenants/{tenantId}/assistant/policy": {
         parameters: {
             query?: never;
@@ -53236,6 +53419,36 @@ export interface components {
         AssistantNoticeHttpRequest: {
             noticeVersion?: null | string;
         };
+        /** @description Lectura inmutable de la política vigente; nunca incluye una clave. */
+        AssistantOperationsResponse: {
+            /** Format: uint32 */
+            version?: number;
+            /** Format: uuid */
+            authoringModelId?: null | string;
+            /** @description Alguien guardó Funcionamiento. Hasta entonces, una tarea sin modelo de arranque sigue apagada; desde ahí, null toma el modelo general. */
+            hasStoredPolicy?: boolean;
+            /** Format: uuid */
+            channelModelId?: null | string;
+            /** Format: uuid */
+            documentModelId?: null | string;
+            speechModel?: string;
+            hasSpeechKey?: boolean;
+            maskedSpeechKeySuffix?: null | string;
+            /** @description La clave guardada no se puede descifrar en esta copia: hay que reemplazarla. Solo lo mira la pantalla. */
+            isSpeechKeyUnreadable?: boolean;
+            /** Format: int32 */
+            turnTimeoutSeconds?: number;
+            /** Format: int32 */
+            providerTimeoutSeconds?: number;
+            /** Format: int32 */
+            uploadConcurrencyLimit?: number;
+            /** Format: int32 */
+            uploadQueueLimit?: number;
+            /** Format: int32 */
+            uploadQueuePerOrganization?: number;
+            /** Format: int32 */
+            uploadBodyTimeoutSeconds?: number;
+        };
         AssistantOrganizationRowResponse: {
             /** Format: uuid */
             id: string;
@@ -60221,6 +60434,32 @@ export interface components {
             /** Format: uint32 */
             version?: null | number;
             technical: components["schemas"]["AssistantModelTechnicalHttpRequest"];
+        };
+        UpdateAssistantOperationsHttpRequest: {
+            /** Format: uint32 */
+            version?: null | number;
+            /** Format: uuid */
+            authoringModelId?: null | string;
+            /** Format: uuid */
+            channelModelId?: null | string;
+            /** Format: uuid */
+            documentModelId?: null | string;
+            speechModel?: null | string;
+            /** Format: int32 */
+            turnTimeoutSeconds?: number;
+            /** Format: int32 */
+            providerTimeoutSeconds?: number;
+            /** Format: int32 */
+            uploadConcurrencyLimit?: number;
+            /** Format: int32 */
+            uploadQueueLimit?: number;
+            /** Format: int32 */
+            uploadQueuePerOrganization?: number;
+            /** Format: int32 */
+            uploadBodyTimeoutSeconds?: number;
+            speechKeyAction?: null | components["schemas"]["AssistantKeyAction"];
+            speechApiKey?: null | string;
+            reason?: null | string;
         };
         UpdateAssistantPolicyHttpRequest: {
             allowOwnKey?: null | boolean;

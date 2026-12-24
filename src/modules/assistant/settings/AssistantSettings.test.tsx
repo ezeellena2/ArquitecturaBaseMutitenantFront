@@ -8,7 +8,7 @@ import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
 import { assistantStateQueryKey } from "../api/assistant";
 import { assistantSettingsKey } from "../api/settings";
-import { businessManager, firstModel, mountSettings, organizationSettings, platformManager, platformSettings, secondModel, settingsHandlers } from "./settingsTestSupport";
+import { businessManager, defaultModelPicker, firstModel, mountSettings, organizationSettings, platformManager, platformSettings, secondModel, settingsHandlers } from "./settingsTestSupport";
 import { choose, pickerName } from "@/test/picker";
 
 beforeAll(async () => { await import("./OrganizationAssistantSettingsPage"); await import("./PlatformAssistantSettingsPage"); });
@@ -17,10 +17,13 @@ afterEach(() => vi.unstubAllGlobals());
 const scope = { access: "business" as const, tenantId: businessManager.activeTenantId ?? null, userId: businessManager.id };
 const secret = "test-private-key-never-cache";
 async function ownKey(app: ReturnType<typeof mountSettings>) {
-  await choose(app.user, "Qué clave usa", "La nuestra");
-  const change = screen.queryByRole("button", { name: "Cambiar" });
-  if (change) await app.user.click(change);
-  fireEvent.change(await screen.findByLabelText(/Clave de Anthropic/), { target: { value: secret } });
+  await choose(app.user, "Qué clave usa", /^La nuestra/u);
+  await typeKey(app, secret);
+}
+/** F048: la clave se escribe en su diálogo, que guarda junto con lo demás. */
+async function typeKey(app: ReturnType<typeof mountSettings>, value: string) {
+  await app.user.click(await screen.findByRole("button", { name: /^(Cambiar|Agregar|Reemplazar clave)$/u }));
+  fireEvent.change(await screen.findByRole("textbox", { name: /Clave de/u }), { target: { value } });
 }
 function publicCaches(app: ReturnType<typeof mountSettings>) {
   return JSON.stringify({ queries: app.client.getQueryCache().getAll().map((q) => q.state), mutations: app.client.getMutationCache().getAll().map((m) => ({ state: m.state, meta: m.meta })) });
@@ -31,24 +34,21 @@ async function savedMutation(app: ReturnType<typeof mountSettings>) {
 }
 
 describe("configuración real de gestión", () => {
-  // A11 (Asistente-Config-Org): con la clave de la plataforma, lo que no se puede cambiar va en su campo apagado; los topes,
-  // con su ⓘ en el rótulo, y el tope del mes con la moneda adelante.
-  it("con la clave de la plataforma, el modo, el proveedor y los topes van en campos apagados", async () => {
+  // F046 (V2G-Configuracion): con la clave de la plataforma, los topes y el costo del modelo se leen.
+  it("con la clave de la plataforma, el modo y el proveedor van apagados, y los topes y el costo se leen", async () => {
     server.use(http.get("/api/organization/assistant/settings", () => HttpResponse.json({ ...organizationSettings(), allowOwnKey: false })));
     const app = mountSettings();
     const mode = await screen.findByRole("group", { name: "Qué clave usa" });
     expect(mode).toHaveTextContent("La de la plataforma");
-    expect(within(mode).getByRole("button", { name: /no habilitó una clave propia/u })).toBeVisible();
+    expect(screen.getByText(/no habilitó una clave propia/u)).toBeVisible();
     expect(screen.getByRole("group", { name: "Proveedor" })).toHaveTextContent("Anthropic");
-    const daily = screen.getByRole("group", { name: "Consultas por persona por día" });
-    expect(daily).toHaveTextContent("50");
-    expect(within(daily).getByRole("button", { name: "Los fija la plataforma." })).toBeVisible();
-    const budget = screen.getByRole("group", { name: "Tope del mes" });
-    expect(budget.querySelector("[data-slot=read-only-field]")).toHaveTextContent(/^USD100,00$/u);
-    expect(within(budget).getByRole("button", { name: "Lo fija la plataforma." })).toBeVisible();
-    // Asistente-Config-Org: las (i) de lo que fija la plataforma son grises, como su rótulo; el rojo es de un problema.
-    for (const info of [within(mode).getByRole("button", { name: /no habilitó una clave propia/u }), within(daily).getByRole("button", { name: "Los fija la plataforma." }),
-      within(budget).getByRole("button", { name: "Lo fija la plataforma." })]) expect(info.className).not.toContain("--peligro");
+    const limits = screen.getByRole("region", { name: "Topes" });
+    expect(limits).toHaveTextContent(/Consultas por persona por día\s*50/u);
+    expect(limits).toHaveTextContent(/Tope del mes\s*USD\s*100,00/u);
+    expect(limits).toHaveTextContent("Los topes los fija Plataforma.");
+    const cost = screen.getByRole("region", { name: "Costo del modelo" });
+    expect(cost).toHaveTextContent(/Precio de entrada por millón\s*USD\s*0,13/u);
+    expect(cost).toHaveTextContent(/Precio de salida por millón\s*USD\s*1,00/u);
     expect(screen.queryByRole("textbox", { name: "Tope del mes" })).not.toBeInTheDocument();
     expect(await axe(app.container)).toHaveNoViolations();
   });
@@ -63,11 +63,10 @@ describe("configuración real de gestión", () => {
         return HttpResponse.json({ version: 11 });
       }));
     const app = mountSettings();
-    await choose(app.user, "Qué clave usa", "La nuestra");
-    const key = await screen.findByRole("textbox", { name: "Clave de Anthropic" });
-    expect(key).toHaveValue("");
+    await choose(app.user, "Qué clave usa", /^La nuestra/u);
+    expect(screen.getByRole("group", { name: "Clave de Anthropic" })).toHaveTextContent("Si ya habías cargado una, se vuelve a usar.");
     expect(screen.queryByText(/plat$/)).not.toBeInTheDocument();
-    if (writing) fireEvent.change(key, { target: { value: secret } });
+    if (writing) await typeKey(app, secret);
     await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
     await waitFor(() => expect(sent[0]).toMatchObject({ mode: "OwnKey", keyAction: writing ? "replace" : "keep", version: 10 }));
     expect(sent[0]?.apiKey ?? null).toBe(writing ? secret : null);
@@ -76,9 +75,9 @@ describe("configuración real de gestión", () => {
   });
   it.each([businessManager, platformManager])("$access: la clave no es un campo de contraseña ni ofrece autocompletar", async (me) => {
     const app = mountSettings(me, me.access === "platform" ? "/plataforma/asistente/configuracion" : "/org/asistente/configuracion");
-    if (me.access === "business") await choose(app.user, "Qué clave usa", "La nuestra");
-    if (me.access === "platform") await app.user.click(await screen.findByRole("button", { name: "Cambiar" }));
-    const input = screen.getByLabelText(me.access === "platform" ? /Clave de la plataforma/ : /Clave de Anthropic/);
+    if (me.access === "business") await choose(app.user, "Qué clave usa", /^La nuestra/u);
+    await app.user.click(await screen.findByRole("button", { name: me.access === "platform" ? "Cambiar" : "Agregar" }));
+    const input = await screen.findByRole("textbox", { name: me.access === "platform" ? /Clave de la plataforma/ : /Clave de Anthropic/ });
     expect(input).toHaveAttribute("type", "text");
     expect(input).toHaveClass("[-webkit-text-security:disc]");
     expect(input).toHaveAttribute("autocomplete", "off");
@@ -89,10 +88,10 @@ describe("configuración real de gestión", () => {
     server.use(http.put("/api/organization/assistant/settings", () => HttpResponse.json({ version: 11 })));
     const app = mountSettings();
     await ownKey(app);
-    const form = screen.getByRole("form", { name: "Configuración" });
+    const form = screen.getByRole("form", { name: "Configuración del Asistente", hidden: true });
     await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
     await waitFor(() => expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled());
-    expect(screen.getByRole("form", { name: "Configuración" })).toBe(form);
+    expect(screen.getByRole("form", { name: "Configuración del Asistente" })).toBe(form);
     // Guardada, la clave ya no es un campo editable: queda apagada (A11), con la máscara y «Cambiar» adentro.
     expect(screen.queryByRole("textbox", { name: /Clave de Anthropic/ })).not.toBeInTheDocument();
     expect(screen.getByRole("group", { name: "Clave de Anthropic" })).toHaveTextContent("•••• ");
@@ -106,7 +105,7 @@ describe("configuración real de gestión", () => {
     expect(screen.getByRole("option", { name: firstModel.name })).toBeVisible();
     expect(screen.queryByRole("option", { name: secondModel.name })).not.toBeInTheDocument();
     await app.user.keyboard("{Escape}");
-    await choose(app.user, "Qué clave usa", "La nuestra");
+    await choose(app.user, "Qué clave usa", /^La nuestra/u);
     screen.getByRole("button", { name: pickerName("Modelo") }).focus(); await app.user.keyboard("{Enter}");
     expect(screen.getByRole("option", { name: secondModel.name })).toBeVisible();
     expect(stateRequests).toBe(0);
@@ -133,15 +132,14 @@ describe("configuración real de gestión", () => {
     expect(sent[0]).toMatchObject({ monthlyBudget: null, version: 10 });
     if (editingAgain) {
       fireEvent.change(screen.getByRole("textbox", { name: "Tope del mes" }), { target: { value: "150" } });
-      await app.user.click(screen.getByRole("button", { name: "Cambiar" }));
-      fireEvent.change(screen.getByLabelText(/Clave de Anthropic/), { target: { value: secret } });
+      await typeKey(app, secret);
     }
     await act(async () => { releaseRead(); });
     await waitFor(() => expect(app.client.getQueryData<{ version: number }>(assistantSettingsKey(scope))?.version).toBe(11));
-    await waitFor(() => expect(screen.getByRole("textbox", { name: "Tope del mes" })).toHaveValue(editingAgain ? "150" : "100,00"));
+    await waitFor(() => expect(screen.getByRole("textbox", { name: "Tope del mes", hidden: true })).toHaveValue(editingAgain ? "150" : "100,00"));
     expect(publicCaches(app)).not.toContain(secret);
     if (editingAgain) {
-      expect(screen.getByLabelText(/Clave de Anthropic/)).toHaveValue(secret);
+      expect(screen.getByRole("textbox", { name: /Clave de Anthropic/ })).toHaveValue(secret);
       await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
       await waitFor(() => expect(sent).toHaveLength(2));
       expect(sent[1]).toMatchObject({ version: 11, monthlyBudget: { amount: 150, currency: "USD" }, keyAction: "replace", apiKey: secret });
@@ -216,7 +214,9 @@ describe("configuración real de gestión", () => {
     await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
     const mutation = await savedMutation(app);
     expect(mutation.state.variables).toEqual({ id: expect.any(String) }); expect(publicCaches(app)).not.toContain(secret);
-    expect(screen.getByLabelText(/Clave de Anthropic/)).toHaveValue("");
+    // La clave no se conserva: la pantalla avisa que no se guardó.
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Clave de Anthropic" }).parentElement).toHaveTextContent("La clave no se guardó. Volvé a cargarla.");
     act(() => { app.client.setQueryData(["unrelated-list"], { value: true }); app.client.removeQueries({ queryKey: ["unrelated-list"] }); });
     await act(() => mutation.execute(mutation.state.variables));
     expect(wire).toHaveLength(2); expect(wire[1]).toEqual(wire[0]);
@@ -244,8 +244,8 @@ describe("configuración real de gestión", () => {
     expect(await screen.findByRole("button", { name: pickerName("Qué clave usa") })).toHaveAccessibleName("Qué clave usa La nuestra");
     expect(screen.getByRole("button", { name: pickerName("Modelo") })).toHaveTextContent(secondModel.id);
     await app.user.click(screen.getByRole("button", { name: pickerName("Qué clave usa") }));
-    expect(screen.getByRole("option", { name: "La nuestra" })).toHaveAttribute("aria-disabled", "true");
-    await app.user.click(screen.getByRole("option", { name: "La de la plataforma" }));
+    expect(screen.getByRole("option", { name: /^La nuestra/u })).toHaveAttribute("aria-disabled", "true");
+    await app.user.click(screen.getByRole("option", { name: /^La de la plataforma/u }));
     screen.getByRole("button", { name: pickerName("Modelo") }).focus(); await app.user.keyboard("{Enter}"); await app.user.click(await screen.findByRole("option", { name: firstModel.name }));
     await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
     await waitFor(() => expect(body).toBeDefined()); expect(body).toMatchObject({ mode: "PlatformKey", modelId: firstModel.id, keyAction: "keep" });
@@ -254,7 +254,7 @@ describe("configuración real de gestión", () => {
   it("una política revocada borra también una clave todavía no enviada", async () => {
     const app = mountSettings(); await ownKey(app);
     act(() => app.client.setQueryData(assistantSettingsKey(scope), { ...organizationSettings(), hasAlertRecipient: false }));
-    expect(screen.getByLabelText(/Clave de Anthropic/)).toHaveValue(""); expect(publicCaches(app)).not.toContain(secret);
+    expect(screen.getByRole("textbox", { name: /Clave de Anthropic/ })).toHaveValue(""); expect(publicCaches(app)).not.toContain(secret);
   });
   it("presupuesto opcional inválido no se convierte en null y descartar limpia el borrador del campo", async () => {
     settingsHandlers({ ...organizationSettings(), mode: "OwnKey" });
@@ -298,7 +298,7 @@ describe("configuración real de gestión", () => {
     if (action === "leave") {
       await act(() => app.router.navigate("/cuenta"));
       await app.user.click(within(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" })).getByRole("button", { name: "Salir sin guardar" }));
-      await waitFor(() => expect(screen.queryByRole("form", { name: "Configuración" })).not.toBeInTheDocument());
+      await waitFor(() => expect(screen.queryByRole("form", { name: "Configuración del Asistente" })).not.toBeInTheDocument());
       expect(app.router.state.location.pathname).toBe("/cuenta");
     }
     await act(async () => { await expect(mutation.execute(mutation.state.variables)).rejects.toMatchObject({ name: "AbortError" }); });
@@ -323,9 +323,8 @@ describe("configuración real de gestión", () => {
     await waitFor(() => expect(app.client.getMutationCache().getAll().at(-1)?.state.status).toBe("error"));
     expect(invalidate).not.toHaveBeenCalled();
     expect(screen.queryByText("private-provider-detail")).not.toBeInTheDocument();
-    expect(screen.getByLabelText(/Clave de Anthropic/)).toHaveValue("");
     await app.user.click(screen.getByRole("button", { name: "Seguir editando" }));
-    fireEvent.change(screen.getByLabelText(/Clave de Anthropic/), { target: { value: "fresh-private-key" } });
+    await typeKey(app, "fresh-private-key");
     await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
     await waitFor(() => expect(sent).toHaveLength(2));
     expect(sent[1].body).toMatchObject({ version: 10, apiKey: "fresh-private-key" });
@@ -337,9 +336,9 @@ describe("configuración real de gestión", () => {
     const requests: UpdateOrganizationAssistantSettingsRequest[] = [];
     server.use(http.put("/api/organization/assistant/settings", async ({ request }) => { requests.push(await request.json() as UpdateOrganizationAssistantSettingsRequest); return requests.length === 1 ? HttpResponse.json({ code: "Assistant.Settings.KeyRejected" }, { status: 400 }) : HttpResponse.json({ version: 11 }); }));
     const app = mountSettings(); await ownKey(app); await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
-    expect(await screen.findByText("Anthropic rechazó la clave.")).toBeVisible(); expect(screen.getByLabelText(/Clave de Anthropic/)).toHaveValue("");
+    expect(await screen.findByText("Anthropic rechazó la clave.")).toBeVisible(); expect(screen.getByRole("textbox", { name: /Clave de Anthropic/ })).toHaveValue("");
     expect(publicCaches(app)).not.toContain(secret);
-    fireEvent.change(screen.getByLabelText(/Clave de Anthropic/), { target: { value: "another-private-key" } }); await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    fireEvent.change(screen.getByRole("textbox", { name: /Clave de Anthropic/ }), { target: { value: "another-private-key" } }); await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
     await waitFor(() => expect(requests).toHaveLength(2)); expect(requests[1].apiKey).toBe("another-private-key");
   });
   it.each([
@@ -351,7 +350,7 @@ describe("configuración real de gestión", () => {
     server.use(http.put("/api/organization/assistant/settings", () => { calls++; return HttpResponse.json({ code, ...(code === "Validation.Failed" ? { errors: { dailyMessageLimit: [message] } } : {}) }, { status: 400 }); }));
     const app = mountSettings(); await ownKey(app); await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
     const mutation = await savedMutation(app);
-    expect(screen.getByRole("alert")).toHaveTextContent(message);
+    expect(screen.getAllByRole("alert").map((alert) => alert.textContent).join(" ")).toContain(message);
     if (label === "Clave") expect(screen.getByRole("button", { name: "Agregar un correo" })).toBeVisible();
     if (label !== "Clave") expect(label === "Modelo" ? screen.getByRole("button", { name: pickerName(label) }) : screen.getByRole("textbox", { name: label })).toHaveAttribute("aria-invalid", "true");
     expect(publicCaches(app)).not.toContain(secret);
@@ -359,7 +358,7 @@ describe("configuración real de gestión", () => {
   });
   it("sin destinatario bloquea OwnKey y abre Agregar correo sin abandonar el editor", async () => {
     const settings = organizationSettings(); settings.hasAlertRecipient = false; settingsHandlers(settings);
-    const app = mountSettings(); await choose(app.user, "Qué clave usa", "La nuestra");
+    const app = mountSettings(); await choose(app.user, "Qué clave usa", /^La nuestra/u);
     const addEmail = screen.getByRole("button", { name: "Agregar un correo" });
     expect(screen.getByRole("alert")).toHaveTextContent(businessManager.organizations.find((row) => row.id === businessManager.activeTenantId)!.name);
     await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
@@ -373,27 +372,100 @@ describe("configuración real de gestión", () => {
     expect(screen.getByRole("button", { name: pickerName("Qué clave usa") })).toHaveAccessibleName("Qué clave usa La nuestra");
     await waitFor(() => expect(addEmail).toHaveFocus());
   });
-  it.each([false, true])("información de modo y topes se abre por teclado sin superponer hojas; teléfono %s", async (phone) => {
-    if (phone) asPhone();
-    const settings = { ...organizationSettings(), allowOwnKey: false };
-    settingsHandlers(settings);
+  it("F047: cada opción dice quién paga y quién fija los topes, y volver a la compartida avisa", async () => {
+    settingsHandlers({ ...organizationSettings(), mode: "OwnKey", dailyMessageLimit: 7 });
     const app = mountSettings();
-    const name = businessManager.organizations.find((row) => row.id === businessManager.activeTenantId)!.name;
-    const reason = `La plataforma no habilitó una clave propia para ${name}.`;
-    const mode = await screen.findByRole("button", { name: reason });
-    mode.focus(); await app.user.keyboard("{Enter}");
-    expect(screen.getAllByRole("dialog")).toHaveLength(1);
-    expect(within(screen.getByRole("dialog")).getByText(reason)).toBeVisible();
-    await app.user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Entendido" }));
-    await waitFor(() => expect(mode).toHaveFocus());
-    await app.user.click(screen.getByRole("button", { name: "Los fija la plataforma." }));
-    expect(screen.getAllByRole("dialog")).toHaveLength(1);
-    expect(within(screen.getByRole("dialog")).getByText("Los fija la plataforma.")).toBeVisible();
-    expect(await axe(app.container)).toHaveNoViolations();
+    await app.user.click(await screen.findByRole("button", { name: pickerName("Qué clave usa") }));
+    expect(screen.getByRole("option", { name: /^La de la plataforma/u })).toHaveTextContent("Plataforma paga y fija los topes.");
+    expect(screen.getByRole("option", { name: /^La nuestra/u })).toHaveTextContent("La organización paga al proveedor y fija sus topes.");
+    await app.user.click(screen.getByRole("option", { name: /^La de la plataforma/u }));
+    expect(screen.getByText("Al volver a la clave compartida se aplican los topes de Plataforma.")).toBeVisible();
+    // Los topes propios ya no rigen: no se muestran como si fueran los de Plataforma.
+    const limits = screen.getByRole("region", { name: "Topes" });
+    expect(limits).toHaveTextContent("Desde que guardes, rigen los topes de Plataforma."); expect(limits).not.toHaveTextContent("7");
+  });
+  it("F049: la organización elige el esfuerzo que admite su modelo", async () => {
+    const limited = { ...firstModel, technical: { ...firstModel.technical!, efforts: ["low" as const, "medium" as const] } };
+    settingsHandlers({ ...organizationSettings(), platformKeyModels: [limited] });
+    const sent: UpdateOrganizationAssistantSettingsRequest[] = [];
+    server.use(http.put("/api/organization/assistant/settings", async ({ request }) => { sent.push(await request.json() as UpdateOrganizationAssistantSettingsRequest); return HttpResponse.json({ version: 11 }); }));
+    const app = mountSettings();
+    await app.user.click(await screen.findByRole("button", { name: pickerName("Esfuerzo") }));
+    expect(screen.getByRole("option", { name: /^Alto/u })).toHaveAttribute("aria-disabled", "true");
+    await app.user.click(screen.getByRole("option", { name: "Bajo" }));
+    await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(sent[0]).toMatchObject({ effort: "low", mode: "PlatformKey", keyAction: "keep" }));
+  });
+  it("F048: cancelar el diálogo descarta la clave escrita sin guardar nada", async () => {
+    settingsHandlers({ ...organizationSettings(), mode: "OwnKey" });
+    const app = mountSettings(); await screen.findByRole("group", { name: "Clave de Anthropic" });
+    await typeKey(app, secret);
+    await app.user.click(within(screen.getByRole("dialog", { name: "Reemplazar clave" })).getByRole("button", { name: "Cancelar" }));
+    expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled();
+    await app.user.click(screen.getByRole("button", { name: "Cambiar" }));
+    expect(await screen.findByRole("textbox", { name: /Clave de Anthropic/u })).toHaveValue("");
+    await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    expect(await screen.findByText("Pegá una clave válida.")).toBeVisible();
+    expect(app.client.getMutationCache().getAll()).toHaveLength(0);
+  });
+  it("sin clave guardada, guardar pide la clave y manda todo junto", async () => {
+    settingsHandlers(undefined, { ...platformSettings(), hasKey: false, maskedKeySuffix: null });
+    const sent: UpdatePlatformAssistantSettingsRequest[] = [];
+    server.use(http.put("/api/platform/assistant/settings", async ({ request }) => { sent.push(await request.json() as UpdatePlatformAssistantSettingsRequest); return HttpResponse.json({ version: 21 }); }));
+    const app = mountSettings(platformManager, "/plataforma/asistente/configuracion?tab=limits");
+    fireEvent.change(await screen.findByRole("textbox", { name: "Consultas por persona por día" }), { target: { value: "60" } });
+    await waitFor(() => expect(app.client.isFetching()).toBe(0));
+    await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    const dialog = await screen.findByRole("dialog", { name: "Agregar clave" });
+    fireEvent.change(within(dialog).getByRole("textbox", { name: /Clave de la plataforma/u }), { target: { value: secret } });
+    await app.user.click(within(dialog).getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(sent[0]).toMatchObject({ dailyMessageLimit: 60, keyAction: "replace", apiKey: secret }));
+    expect(publicCaches(app)).not.toContain(secret);
+  });
+  // Una clave escrita y no guardada nunca queda como guardada: al volver a guardar se pide otra vez.
+  it.each(["modelo dado de baja", "editar mientras guarda", "rechazo del servidor"] as const)("%s: la clave escrita no se pierde en silencio", async (path) => {
+    settingsHandlers({ ...organizationSettings(), mode: "OwnKey" });
+    const sent: UpdateOrganizationAssistantSettingsRequest[] = []; let release!: () => void; const held = new Promise<void>((resolve) => { release = resolve; });
+    server.use(http.put("/api/organization/assistant/settings", async ({ request }) => {
+      sent.push(await request.json() as UpdateOrganizationAssistantSettingsRequest);
+      if (sent.length > 1) return HttpResponse.json({ version: 11 });
+      if (path === "editar mientras guarda") await held;
+      return HttpResponse.json({ code: "Assistant.Model.NotAllowed" }, { status: 400 });
+    }));
+    const app = mountSettings(); await screen.findByRole("group", { name: "Clave de Anthropic" });
+    await typeKey(app, secret);
+    if (path === "modelo dado de baja") act(() => app.client.setQueryData(assistantSettingsKey(scope), { ...organizationSettings(), mode: "OwnKey", ownKeyModels: [{ ...firstModel, isActive: false }, secondModel] }));
+    await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    if (path === "editar mientras guarda") { await waitFor(() => expect(sent).toHaveLength(1)); fireEvent.change(screen.getByRole("textbox", { name: "Consultas por persona por día" }), { target: { value: "60" } }); release(); }
+    else expect(await screen.findByText("Elegí un modelo activo permitido.")).toBeVisible();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    if (path !== "editar mientras guarda") await waitFor(() => expect(screen.getByRole("button", { name: pickerName("Modelo") })).toHaveFocus());
+    expect(await screen.findByText("La clave no se guardó. Volvé a cargarla.")).toBeVisible();
+    const before = sent.length;
+    await choose(app.user, "Modelo", secondModel.name);
+    await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    const dialog = await screen.findByRole("dialog", { name: "Reemplazar clave" });
+    expect(within(dialog).getByRole("alert")).toHaveTextContent("La clave no se guardó. Volvé a cargarla."); expect(sent).toHaveLength(before);
+    fireEvent.change(within(dialog).getByRole("textbox", { name: /Clave de/u }), { target: { value: "otra-clave-de-prueba" } });
+    if (before === 0) { sent.push({} as UpdateOrganizationAssistantSettingsRequest); }
+    await app.user.click(within(dialog).getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(sent.at(-1)).toMatchObject({ keyAction: "replace", apiKey: "otra-clave-de-prueba" }));
+    expect(publicCaches(app)).not.toContain(secret);
+  });
+  it("si el modelo elegido no admite el esfuerzo, el error va en el esfuerzo y antes de guardar", async () => {
+    const limited = { ...secondModel, technical: { ...secondModel.technical!, efforts: ["low" as const] } };
+    settingsHandlers({ ...organizationSettings(), platformKeyModels: [firstModel, limited] });
+    const app = mountSettings();
+    await choose(app.user, "Modelo", limited.name);
+    const effort = screen.getByRole("button", { name: pickerName("Esfuerzo") });
+    expect(screen.getByText("El modelo elegido no admite este esfuerzo.")).toBeVisible(); expect(effort).toHaveAttribute("aria-invalid", "true");
+    await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    expect(screen.getByRole("button", { name: pickerName("Modelo") })).not.toHaveAttribute("aria-invalid", "true");
+    expect(app.client.getMutationCache().getAll()).toHaveLength(0);
   });
   it("390: configuración accesible con guardas de gestión independientes", async () => {
     asPhone(); const app = mountSettings(platformManager);
-    await screen.findByRole("button", { name: pickerName("Modelo por defecto") });
+    await screen.findByRole("button", { name: /^Modelo por defecto/u });
     expect(await axe(app.container)).toHaveNoViolations();
   });
   it.each(["off", "forbidden", "unregistered"] as const)("%s no carga ConfigAPI", async (kind) => {
@@ -407,15 +479,15 @@ describe("configuración real de gestión", () => {
 // KAN-134: cada intento de salir (otra ruta o `?tab`) cancela las operaciones del editor, aunque la guarda lo frene. El dueño
 // nuevo rige recién al quedarse o al terminar el cambio; mientras tanto no se envía nada.
 describe("el editor al intentar salir", () => {
-  const platformPath = "/plataforma/asistente/configuracion";
+  const platformPath = "/plataforma/asistente/configuracion"; const limitsPath = `${platformPath}?tab=limits`;
   function platformSaves() {
     const bodies: UpdatePlatformAssistantSettingsRequest[] = [];
     server.use(http.put("/api/platform/assistant/settings", async ({ request }) => { bodies.push(await request.json() as UpdatePlatformAssistantSettingsRequest); return HttpResponse.json({ version: 21 }); }));
     return bodies;
   }
-  async function mountPlatform(path = platformPath) {
+  async function mountPlatform(path = limitsPath) {
     const app = mountSettings(platformManager, path);
-    await waitFor(() => expect(screen.getByRole("button", { name: pickerName("Modelo por defecto") })).toHaveTextContent(firstModel.name));
+    await waitFor(() => expect(defaultModelPicker()).toHaveTextContent(firstModel.name));
     return app;
   }
 
@@ -428,6 +500,7 @@ describe("el editor al intentar salir", () => {
     const app = await mountPlatform(from);
     await act(() => app.router.navigate(to));
     expect(app.router.state.location.pathname + app.router.state.location.search).toBe(to);
+    await app.user.click(screen.getByRole("tab", { name: "Topes" }));
     fireEvent.change(screen.getByRole("textbox", { name: "Consultas por persona por día" }), { target: { value: "75" } });
     await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
     await waitFor(() => expect(bodies).toHaveLength(1));
@@ -439,7 +512,7 @@ describe("el editor al intentar salir", () => {
     fireEvent.change(screen.getByRole("textbox", { name: "Consultas por persona por día" }), { target: { value: "75" } });
     await act(() => app.router.navigate("/plataforma/mas"));
     const dialog = await screen.findByRole("dialog", { name: "¿Salir sin guardar?" });
-    fireEvent.submit(screen.getByRole("form", { name: "Configuración", hidden: true }));
+    fireEvent.submit(screen.getByRole("form", { name: "Topes", hidden: true }));
     await act(async () => { await new Promise((resolve) => setTimeout(resolve, 20)); });
     expect(app.client.getMutationCache().getAll()).toHaveLength(0); expect(bodies).toHaveLength(0);
     await app.user.click(within(dialog).getByRole("button", { name: "Seguir editando" }));
@@ -461,7 +534,7 @@ describe("el editor al intentar salir", () => {
       // Las microtareas pintan lo urgente; la transición del router queda para la próxima tarea.
       for (let step = 0; step < 5; step++) await Promise.resolve();
       expect(screen.queryByRole("dialog", { name: "¿Salir sin guardar?" })).not.toBeInTheDocument();
-      screen.getByRole("form", { name: "Configuración" }).dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+      screen.getByRole("form", { name: "Topes" }).dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
       for (let step = 0; step < 100; step++) await Promise.resolve();
     } finally { environment.IS_REACT_ACT_ENVIRONMENT = true; }
     expect(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" })).toBeVisible();
@@ -476,9 +549,49 @@ describe("el editor al intentar salir", () => {
     await act(() => app.router.navigate("/plataforma/organizaciones"));
     fireEvent.click(within(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" })).getByRole("button", { name: "Salir sin guardar" }));
     expect(app.router.state.navigation.state).toBe("loading");
-    fireEvent.submit(screen.getByRole("form", { name: "Configuración", hidden: true }));
+    fireEvent.submit(screen.getByRole("form", { name: "Topes", hidden: true }));
     await waitFor(() => expect(app.router.state.location.pathname).toBe("/plataforma/organizaciones"));
     expect(app.client.getMutationCache().getAll()).toHaveLength(0); expect(bodies).toHaveLength(0);
+  });
+  it("pasar de una sección a otra no pregunta ni pierde lo escrito, y se guarda todo junto", async () => {
+    const bodies = platformSaves();
+    const app = await mountPlatform();
+    fireEvent.change(screen.getByRole("textbox", { name: "Consultas por persona por día" }), { target: { value: "75" } });
+    await app.user.click(screen.getByRole("tab", { name: "WhatsApp y retención" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await app.user.click(screen.getByRole("checkbox", { name: "Las personas pueden usar el asistente" }));
+    await app.user.click(screen.getByRole("tab", { name: "General" }));
+    expect(app.router.state.location.search).toBe("");
+    await app.user.click(screen.getByRole("button", { name: /^Consultas por persona por día\s*75/u }));
+    expect(screen.getByRole("textbox", { name: "Consultas por persona por día" })).toHaveValue("75");
+    await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(bodies).toHaveLength(1));
+    expect(bodies[0]).toMatchObject({ dailyMessageLimit: 75, personalEnabled: true, version: 20 });
+  });
+  it("guardar con un campo inválido de otra sección lleva a ella y le da el foco", async () => {
+    const bodies = platformSaves();
+    const app = await mountPlatform();
+    // Un monto a medio escribir sigue ahí al volver, no se convierte en otro valor.
+    fireEvent.change(screen.getByRole("textbox", { name: "Tope del mes por organización" }), { target: { value: "0,123" } });
+    await app.user.click(screen.getByRole("tab", { name: "WhatsApp y retención" }));
+    fireEvent.change(screen.getByRole("textbox", { name: /Días sin actividad/u }), { target: { value: "20" } });
+    await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(app.router.state.location.search).toBe("?tab=limits"));
+    const budget = await screen.findByRole("textbox", { name: "Tope del mes por organización" });
+    await waitFor(() => expect(budget).toHaveFocus());
+    expect(budget).toHaveValue("0,123"); expect(budget).toHaveAttribute("aria-invalid", "true");
+    expect(bodies).toHaveLength(0);
+    fireEvent.change(budget, { target: { value: "90" } });
+    await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(bodies[0]).toMatchObject({ monthlyOrganizationBudget: { amount: 90, currency: "USD" }, retentionDays: 20 }));
+  });
+  it("hacia Funcionamiento sí pregunta antes de descartar", async () => {
+    const app = await mountPlatform();
+    fireEvent.change(screen.getByRole("textbox", { name: "Consultas por persona por día" }), { target: { value: "75" } });
+    await app.user.click(screen.getByRole("tab", { name: "Funcionamiento" }));
+    const dialog = await screen.findByRole("dialog", { name: "¿Salir sin guardar?" });
+    await app.user.click(within(dialog).getByRole("button", { name: "Seguir editando" }));
+    expect(screen.getByRole("textbox", { name: "Consultas por persona por día" })).toHaveValue("75");
   });
   it("resuelve el modelo guardado fuera de la primera página y conserva ambos IDs al guardar", async () => {
     const requests: URLSearchParams[] = [];
@@ -492,30 +605,30 @@ describe("el editor al intentar salir", () => {
       return HttpResponse.json({ items: search === secondModel.id ? [secondModel] : page === 1 ? [firstModel] : [],
         page, pageSize: 10, totalCount: search ? 1 : 101, hasNext: !search && page === 1 });
     }));
-    const app = mountSettings(platformManager, platformPath);
+    const app = mountSettings(platformManager, `${platformPath}?tab=allowed`);
     await waitFor(() => expect(screen.getByRole("button", { name: pickerName("Modelo por defecto") })).toHaveTextContent(secondModel.name));
+    await app.user.click(screen.getByRole("tab", { name: "Topes" }));
     expect(requests.map((params) => [params.get("page"), params.get("search")])).toEqual([["1", null], ["1", secondModel.id]]);
     fireEvent.change(screen.getByRole("textbox", { name: "Consultas por persona por día" }), { target: { value: "77" } });
     await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
     await waitFor(() => expect(bodies[0]).toMatchObject({ defaultModelId: secondModel.id, allowedModelIds: [firstModel.id, secondModel.id] }));
   });
 
-  it("«Salir sin guardar» hacia el catálogo deja guardar un modelo y, de vuelta en General, la configuración", async () => {
+  it("«Salir sin guardar» hacia el catálogo deja guardar un modelo y, de vuelta en Topes, la configuración", async () => {
     const bodies = platformSaves(); const models: UpdateAssistantModelRequest[] = [];
     server.use(http.put(`/api/platform/assistant/models/${firstModel.id}`, async ({ request }) => { models.push(await request.json() as UpdateAssistantModelRequest); return HttpResponse.json({ version: 4 }); }));
     const app = await mountPlatform();
     fireEvent.change(screen.getByRole("textbox", { name: "Consultas por persona por día" }), { target: { value: "77" } });
-    await app.user.click(screen.getByRole("tab", { name: /^Catálogo de modelos/ }));
+    await app.user.click(screen.getByRole("tab", { name: "Catálogo" }));
     await app.user.click(within(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" })).getByRole("button", { name: "Salir sin guardar" }));
     await waitFor(() => expect(app.router.state.location.search).toBe("?tab=catalog"));
-    (await screen.findByRole("button", { name: `Acciones de ${firstModel.name}` })).focus(); await app.user.keyboard("{Enter}");
-    await app.user.click(await screen.findByRole("menuitem", { name: `Editar ${firstModel.name}` }));
-    const editor = await screen.findByRole("dialog", { name: "Editar modelo" });
+    await app.user.click(await screen.findByRole("button", { name: `Editar ${firstModel.name}` }));
+    const editor = await screen.findByRole("dialog", { name: `Editar ${firstModel.name}` });
     fireEvent.change(within(editor).getByRole("textbox", { name: "Nombre" }), { target: { value: "Nombre nuevo" } });
     await app.user.click(within(editor).getByRole("button", { name: "Guardar cambios" }));
     await waitFor(() => expect(models).toHaveLength(1));
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
-    await app.user.click(screen.getByRole("tab", { name: "General" }));
+    await app.user.click(screen.getByRole("tab", { name: "Topes" }));
     const daily = await screen.findByRole("textbox", { name: "Consultas por persona por día" });
     expect(daily).toHaveValue("50");
     fireEvent.change(daily, { target: { value: "80" } });
@@ -532,10 +645,9 @@ describe("el editor al intentar salir", () => {
       http.get("/api/platform/assistant/models", () => HttpResponse.json({ items: [model], page: 1, pageSize: 10, totalCount: 1 })),
       http.put(`/api/platform/assistant/models/${model.id}`, async ({ request }) => { writes.push(await request.json() as UpdateAssistantModelRequest); return HttpResponse.json({ version: 4 }); }),
     );
-    await app.user.click(screen.getByRole("tab", { name: /^Catálogo de modelos/ }));
-    (await screen.findByRole("button", { name: `Acciones de ${model.name}` })).focus(); await app.user.keyboard("{Enter}");
-    await app.user.click(await screen.findByRole("menuitem", { name: `Editar ${model.name}` }));
-    const dialog = await screen.findByRole("dialog", { name: "Editar modelo" });
+    await app.user.click(screen.getByRole("tab", { name: "Catálogo" }));
+    await app.user.click(await screen.findByRole("button", { name: `Editar ${model.name}` }));
+    const dialog = await screen.findByRole("dialog", { name: `Editar ${model.name}` });
     expect(within(dialog).getByRole("group", { name: "Proveedor" })).toHaveTextContent("OpenAI");
     fireEvent.change(within(dialog).getByRole("textbox", { name: "Nombre" }), { target: { value: "Transcripción de voz" } });
     await app.user.click(within(dialog).getByRole("button", { name: "Guardar cambios" }));
@@ -548,7 +660,7 @@ describe("el editor al intentar salir", () => {
       sent.push(await request.json() as UpdatePlatformAssistantSettingsRequest);
       return HttpResponse.json({ version: 21 });
     }));
-    const app = mountSettings(platformManager);
+    const app = mountSettings(platformManager, "/plataforma/asistente/configuracion?tab=limits");
     const personalBudget = await screen.findByRole("textbox", { name: "Tope del mes de todas las personas" });
     expect(personalBudget).toHaveValue("50,00");
     // Same "Topes" grid section as organization budget
