@@ -85,20 +85,21 @@ describe("Page", () => {
     expect(band).toContainElement(screen.getByRole("button", { name: "Invitar usuario" }));
   });
 
-  it("on the phone moves the actions to a second line instead of cutting the title", () => {
+  it("moves the actions to a second line instead of squeezing the title", () => {
     renderWithProviders(
       <Page title="Configuración" actions={<><button type="button">{"Descartar cambios"}</button><button type="button">{"Guardar cambios"}</button></>}>
         <p>{"contenido"}</p>
       </Page>,
     );
 
-    // A 390 px el título quedaba en «C..». El título se reserva 12rem y los botones bajan si no entran;
-    // en la compu sigue todo en una fila mientras los botones entren al lado del título.
+    // El título se reserva 12rem en todos los anchos y los botones bajan si no entran al lado. Con `md:flex-1` la
+    // base era 0: a 768, o a 1024 con el menú abierto, quedaba una letra por renglón.
     const band = screen.getByRole("heading", { level: 1 }).closest("header");
     const titleBlock = band?.firstElementChild;
     expect(band).toHaveClass("flex-wrap");
     expect(band).not.toHaveClass("lg:flex-nowrap");
-    expect(titleBlock).toHaveClass("flex-[1_1_12rem]", "md:flex-1");
+    expect(titleBlock).toHaveClass("flex-[1_1_12rem]");
+    expect(titleBlock).not.toHaveClass("md:flex-1");
   });
 
   // Editor de Formularios a 768 con el menú abierto: los botones piden 597 px y hay 392.
