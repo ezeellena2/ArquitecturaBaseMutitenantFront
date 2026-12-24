@@ -4,7 +4,7 @@ import { http, HttpResponse } from "msw";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
-import { asPhone } from "@/test/utils/phone";
+import { asPhone, cardData } from "@/test/utils/phone";
 import { mountWhatsApp, whatsappMember } from "../../test/support";
 import type { WhatsAppAgentListItem } from "../api/agent";
 import { assistantsPath } from "../paths";
@@ -37,11 +37,44 @@ describe("Lista de asistentes de WhatsApp", () => {
 
   it("protege de bajas al principal", async () => {
     const { container, user } = mountWhatsApp(me(), assistantsPath);
-    const delta = await screen.findByRole("link", { name: "Delta" });
-    expect(delta).toHaveAttribute("href", assistantsPath + "/" + primary.id);
+    const row = await screen.findByRole("row", { name: /Delta Soporte/ });
+    expect(within(row).getByText("Activo")).toBeInTheDocument();
+    expect(within(row).getByRole("cell", { name: "Soporte" })).toBeVisible();
+    expect(within(screen.getByRole("row", { name: /^Delta\b(?! Soporte)/ })).getByRole("cell", { name: "Principal" })).toBeVisible();
     expect(await axe(container)).toHaveNoViolations();
     await user.click(screen.getByRole("button", { name: "Acciones de Delta" }));
     expect(await screen.findByRole("menuitem", { name: "Dar de baja" })).toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("el nombre abre la consulta con lo que atiende y su ficha, y lo de baja se distingue en la fila", async () => {
+    const retired = { ...support, isActive: false };
+    server.use(http.get(agents, () => HttpResponse.json(page([primary, retired]))),
+      http.get(agents + "/" + retired.id, () => HttpResponse.json({ ...retired, version: 4,
+        profile: { name: retired.name, presentation: "Atiende reclamos", tone: "", scope: "", boundaries: "", unknownResponse: "", handoffMessage: "" },
+        cases: [{ id: "c-1", isFallback: false }, { id: "c-2", isFallback: true }] })));
+    const { container, router, user } = mountWhatsApp(me(), assistantsPath);
+    const name = await screen.findByRole("button", { name: retired.name });
+    expect(within(screen.getByRole("row", { name: /Delta Soporte/ })).getByText("De baja")).toBeVisible();
+    await user.click(name);
+    const dialog = await screen.findByRole("dialog", { name: "Detalle del asistente" });
+    const link = await within(dialog).findByRole("link", { name: "Editar" });
+    expect(Object.fromEntries(cardData(dialog))).toMatchObject({ Estado: "De baja", Principal: "No", Equipos: "Soporte", "Cómo se presenta": "Atiende reclamos", Casos: "1" });
+    expect(await axe(container)).toHaveNoViolations();
+    server.use(http.get(agents + "/" + retired.id, () => new Promise<never>(() => undefined)));
+    await user.click(link);
+    await waitFor(() => expect(router.state.location.pathname).toBe(assistantsPath + "/" + retired.id));
+  });
+
+  it("si el asistente ya no está, cierra la consulta y relee la lista", async () => {
+    let gone = false;
+    server.use(http.get(agents, () => HttpResponse.json(page(gone ? [primary] : [primary, support]))),
+      http.get(agents + "/" + support.id, () => HttpResponse.json({ ...support, version: 4, cases: [] })));
+    const { user } = mountWhatsApp(me(), assistantsPath);
+    const name = await screen.findByRole("button", { name: support.name });
+    gone = true;
+    await user.click(name);
+    await waitFor(() => expect(screen.queryByRole("button", { name: support.name })).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
 
   it("conserva la elección al confirmar una baja con la versión de su detalle", async () => {

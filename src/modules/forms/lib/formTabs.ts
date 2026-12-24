@@ -1,6 +1,8 @@
 import type { QueryClient } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
-import { createElement, type ReactNode } from "react";
+import { Archive, PanelsTopLeft } from "lucide-react";
+import { createElement, Fragment, useContext, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import type { FormatState } from "@/shared/format/useFormat";
 import { NumberText } from "@/shared/ui/format/NumberText";
 import type { PageTab, PageTabs } from "@/shared/ui/Page";
@@ -17,6 +19,7 @@ import type {
   PagedFormEntries,
   PagedResultOfFormRecordRowResponse,
 } from "../api/types";
+import { FormRecordScopeContext } from "../hooks/formRecordScope";
 import { formDashboardPath, formRecordsPath, formRulesPath, formsPath, formSuggestionsPath } from "../registration";
 
 export type FormTabKey = "records" | "dashboard" | "design" | "rules" | "suggestions";
@@ -40,18 +43,37 @@ export interface FormTabSlots {
   readonly suggestions?: ReactNode;
 }
 
-/** La baja conserva la versión del historial. En teléfono el recuento reemplaza el estado solo si sigue activo. */
+/** La portada que comparten las pestañas de un formulario y cada una de sus respuestas. */
+export const formCover = { leading: createElement(PanelsTopLeft, { className: "size-5" }) };
+const deactivatedCover = { leading: createElement(Archive, { className: "size-5" }) };
+
+/** Todo en el resumen, y no el estado aparte: el estado no se achica y a 768 dejaba la cantidad de a una letra por renglón. */
+function RecordBandSummary({ status, deactivated, count }: { status?: string; deactivated: boolean; count?: string }) {
+  const { t } = useTranslation("forms");
+  const own = useContext(FormRecordScopeContext) === "own";
+  const parts = [own ? t("records.ownResponses") : null, own && !deactivated ? null : status, count].filter(Boolean);
+  return createElement(Fragment, null, ...parts.map((part, index) => createElement(Fragment, { key: index }, index > 0 ? " · " : null,
+    createElement("span", part === count ? { className: "whitespace-nowrap" } : null, part))));
+}
+
+/**
+ * La banda de «Respuestas», «Por aprobar» y «Tablero»: la versión publicada, o la baja con la versión del historial, y cuántas
+ * respuestas hay. Quien lee solo lo suyo ve «Mis respuestas» en lugar de la versión publicada.
+ */
 export function formRecordHeader(
   t: TFunction,
   format: FormatState,
   columns: FormRecordColumnsResponse | undefined,
-  phoneSummary: string | undefined,
+  count: string | undefined,
 ) {
-  if (columns?.activeVersionNumber == null) return { status: undefined, phoneSubtitle: phoneSummary };
-  const n = format.formatInteger(columns.activeVersionNumber);
-  if (!columns.deactivatedAtUtc) return { status: t("forms:records.bandStatus", { n }), phoneSubtitle: phoneSummary };
-  const status = t("forms:forms.status.deactivatedVersion", { n });
-  return { status, phoneSubtitle: phoneSummary ? `${status} · ${phoneSummary}` : status };
+  const n = columns?.activeVersionNumber == null ? undefined : format.formatInteger(columns.activeVersionNumber);
+  const status = n === undefined ? undefined
+    : t(columns?.deactivatedAtUtc ? "forms:forms.status.deactivatedVersion" : "forms:records.bandStatus", { n });
+  const deactivated = Boolean(columns?.deactivatedAtUtc);
+  return {
+    cover: deactivated ? deactivatedCover : formCover,
+    summary: status || count ? createElement(RecordBandSummary, { status, deactivated, count }) : undefined,
+  };
 }
 
 /** Ruta de cada pestaña de un formulario guardado (E15 F2). */

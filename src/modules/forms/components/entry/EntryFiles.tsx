@@ -8,6 +8,7 @@ import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { Button } from "@/shared/ui/button";
 import { FileThumbnail } from "@/shared/ui/FileThumbnail";
 import { FormField } from "@/shared/ui/FormField";
+import { FileSizeText } from "@/shared/ui/format/FileSizeText";
 import { IconButton } from "@/shared/ui/IconButton";
 import { CloseIcon } from "@/shared/ui/icons";
 import { PhotoViewer } from "@/shared/ui/PhotoViewer";
@@ -126,6 +127,8 @@ export function EntryFiles(props: EntryFilesProps) {
             <FileText aria-hidden="true" className="size-5 shrink-0 text-[var(--t2)]" />
             <span className="break-all">{file.name}</span>
           </div>}
+          {/* Fuera del botón de la foto: su nombre accesible no lo diría. */}
+          <FileSizeText value={file.size} className="shrink-0 px-1 text-xs whitespace-nowrap text-[var(--t2)]" />
           {!readOnly && <IconButton label={t("forms:recordEntry.files.remove", { name: file.name })} disabled={disabled}
             onClick={() => { setLocalIssue(undefined); onChange(files.filter((_, position) => position !== index)); }}>
             <CloseIcon aria-hidden="true" />

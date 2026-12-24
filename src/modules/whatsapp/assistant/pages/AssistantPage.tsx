@@ -1,5 +1,5 @@
 import { hashKey, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { FlaskConical } from "lucide-react";
+import { FlaskConical, Sparkles } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useParams, useSearchParams } from "react-router";
@@ -7,6 +7,7 @@ import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { isPermissionLossError } from "@/shared/api/errorMessage";
 import { AssistantProposalMark, useAssistantProposal, useDropAssistantProposal, useLoadAssistantProposalOnce, type AssistantProposal } from "@/shared/assistant-actions";
 import { useEditPage } from "@/shared/hooks/useEditPage";
+import { useListReturn } from "@/shared/hooks/useListReturn";
 import { useMountedRef } from "@/shared/hooks/useMountedRef";
 import { useQueryUpdate } from "@/shared/hooks/useQueryUpdate";
 import type { ModuleContentProps } from "@/shared/modules/types";
@@ -81,6 +82,7 @@ function AssistantEditor({ me, latestAgent, latestAttention, agentKey, attention
   const [params] = useSearchParams();
   const { pathname } = useLocation();
   const updateQuery = useQueryUpdate();
+  const listReturn = useListReturn(assistantsPath);
   const { phone } = useAppChrome();
   const testing = params.get("probar") === "1";
   const testPane = useRef<HTMLElement | null>(null);
@@ -206,7 +208,7 @@ function AssistantEditor({ me, latestAgent, latestAttention, agentKey, attention
   const openTest = () => updateQuery({ probar: "1" });
   const testIcon = <AppIconButton label={testLabel} aria-disabled={testReason ? true : undefined} aria-describedby={testReason ? testReasonId : undefined}
     onClick={testReason ? undefined : openTest}><FlaskConical aria-hidden="true" className="size-4.5" /></AppIconButton>;
-  const tabContent = (content: React.ReactNode) => <div className={!phone && testing ? "grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(19rem,29rem)]" : undefined}>
+  const tabContent = (content: React.ReactNode) => <div className={!phone && testing ? "grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(19rem,29rem)]" : "max-md:mx-3 max-md:mt-3"}>
     <fieldset disabled={save.isPending} className="grid min-w-0 gap-4">
       {phone ? <AppBarTools>{testReason ? <><InformativeTooltip text={testReason}>{testIcon}</InformativeTooltip>
         <span id={testReasonId} hidden>{testReason}</span></> : testIcon}</AppBarTools> : null}
@@ -240,7 +242,10 @@ function AssistantEditor({ me, latestAgent, latestAttention, agentKey, attention
     </Page>;
   }
   return <>
-    <Page title={latestAgent.name} backTo={{ to: assistantsPath, label: t("whatsapp:agents.title") }} titleAside={activeProposal ? <AssistantProposalMark /> : undefined} actions={<>
+    <Page title={latestAgent.name} footerActions phoneBody="gray" cover={{ leading: <Sparkles className="size-5" /> }}
+      summary={[t(latestAgent.isActive ? "whatsapp:agents.activeState" : "whatsapp:agents.inactiveState"),
+        ...(latestAgent.isPrimary ? [t("whatsapp:agents.primary")] : [])].join(" · ")}
+      backTo={{ ...listReturn, label: t("whatsapp:agents.title") }} titleAside={activeProposal ? <AssistantProposalMark /> : undefined} actions={<>
       {phone ? null : <Button type="button" variant="outline" aria-expanded={testing} disabledReason={!testing ? testReason : undefined}
         onClick={() => testing ? updateQuery({ probar: undefined }) : openTest()}><FlaskConical aria-hidden="true" />
         {testing ? t("whatsapp:assistant.test.close") : testLabel}</Button>}

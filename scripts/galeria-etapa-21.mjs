@@ -295,7 +295,8 @@ export function buildGallery() {
   for (const board of ["FRM-Editor-Reglas", "M-FRM-Reglas"]) focused(board, "Una opción que ya no está", retiredOptionApp, "Esa opción ya no está: elegí otra.");
   focused("FRM-Editor-Reglas", "Sin «Ver respuestas»", withoutRecordsApp);
   focused("M-FRM-Reglas", "Sin «Ver respuestas»", phoneWithoutRecordsApp);
-  pair("respuestas", "FRM-Respuestas-21", "M-FRM-Respuestas-21", "Por aprobar", queueBoardApp);
+  add("respuestas", "FRM-Respuestas-21", "Por aprobar", queueBoardApp);
+  add("respuestas", "M-FRM-Respuestas-21", "Por aprobar", boardSheet(allRows, 24, [], ["VIS-000123", "Tomás Acosta"], "por-aprobar"));
   pair("respuestas", "FRM-Respuestas-21", "M-FRM-Respuestas-21", "Por resolver", unresolvedBoardApp);
   pair("respuestas", "FRM-Respuestas-21", "M-FRM-Respuestas-21", "Todas", allBoardApp);
   add("respuestas", "FRM-Respuestas-21", "Estado: Anulada", voidedBoardApp);

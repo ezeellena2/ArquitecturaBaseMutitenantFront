@@ -19,9 +19,9 @@ const section = { labelKey: "forms:nav.forms", icon: FormsIcon };
 
 export const platformTemplateRoutes: readonly ModuleRoute[] = [
   { access: "platform", guard, path: platformTemplateListPath, Page: Library,
-    navigation: { placement: "administration", section, labelKey: "formsLibrary:library", icon: FormsIcon } },
+    navigation: { placement: "administration", section, labelKey: "forms:nav.templateLibrary", icon: FormsIcon } },
   { access: "platform", guard, path: platformTemplateCategoriesPath, Page: Categories,
-    navigation: { placement: "administration", section, labelKey: "formsLibrary:categories", icon: FormsIcon } },
+    navigation: { placement: "administration", section, labelKey: "forms:nav.templateCategories", icon: FormsIcon } },
   { access: "platform", guard, path: platformTemplateListPath + "/:id", Page: Template },
   { access: "platform", guard, path: platformTemplateListPath + "/:id/catalogos/:catalogRef", Page: Template },
   { access: "platform", guard, path: platformTemplateListPath + "/:id/pdf", Page: Template },

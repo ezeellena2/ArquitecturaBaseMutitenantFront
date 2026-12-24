@@ -48,6 +48,7 @@
     "totalDismissed_one": "dismissed topic",
     "totalDismissed_other": "dismissed topics",
     "empty": "No topics",
+    "detail": "Topic details",
     "rowActions": "Actions for {{topic}}",
     "review": "Mark as reviewed",
     "reviewed": "Topic reviewed.",
