@@ -10,7 +10,7 @@ import { referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
 import { userQueryKey, usersQueryKey } from "../api/users";
-import { asPhone } from "@/test/utils/phone";
+import { asPhone, cardData } from "@/test/utils/phone";
 
 const ownerRole = { id: "role-owner", name: "Dueño", isSystemRole: true, scope: "Organization" as const, companyId: null };
 const member = {
@@ -407,6 +407,12 @@ describe("UserDetailPage (tablero Usuario)", () => {
     await user.click(await screen.findByRole("menuitem", { name: "Quitar de la organización" }));
     const dialog = await screen.findByRole("dialog", { name: "¿Quitar a Lucía Fernández de Empresa A?" });
     expect(dialog).toHaveTextContent("Deja de entrar a Empresa A y a sus empresas, y pierde sus roles. Sus correos de delta.ejemplo.com dejan de servirle para ingresar; se lo avisamos por sus otros métodos de ingreso. Su cuenta y su perfil personal siguen funcionando.");
+    // De quién se trata, en su ficha, y qué pierde, en el aviso. Sin propuesta no hay a qué Asistente volver.
+    expect(cardData(dialog)).toEqual([["Organización", "Empresa A"], ["Usuario", "Lucía Fernández"]]);
+    expect(within(dialog).getByRole("status")).toHaveTextContent(/^Deja de entrar a Empresa A/);
+    expect(dialog).toHaveAccessibleDescription(/^Deja de entrar a Empresa A/);
+    expect(within(dialog).queryByRole("link", { name: "Volver al Asistente" })).not.toBeInTheDocument();
+    expect(await axe(dialog)).toHaveNoViolations();
     await user.click(within(dialog).getByRole("button", { name: "Quitar" }));
     await waitFor(() => expect(deleted).toEqual(["?version=2"]));
     expect(await screen.findByText("Quitamos a Lucía Fernández de Empresa A.")).toBeVisible();
@@ -1171,7 +1177,46 @@ describe("UserDetailPage con una propuesta del asistente", () => {
     await screen.findByRole("button", { name: "Roles de la organización Soporte" });
     expect(screen.queryByText("Propuesta del asistente")).not.toBeInTheDocument();
     expect(screen.queryByRole("table", { name: "Lo que cambia" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Volver al Asistente" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled();
+  });
+
+  it("«Volver al Asistente» pregunta antes de salir; «Seguir editando» conserva lo propuesto y salir lleva al Asistente", async () => {
+    const user = userEvent.setup();
+    const writes = proposalApi(editProposal(salesForSupport));
+    const { router } = renderRouteWithProviders("/org/usuarios/member-1?proposal=p-1", { as: "business-e6-admin" });
+
+    await user.click(await screen.findByRole("link", { name: "Volver al Asistente" }));
+    await user.click(within(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" })).getByRole("button", { name: "Seguir editando" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(router.state.location.pathname).toBe("/org/usuarios/member-1");
+    expect(screen.getByRole("button", { name: "Roles de la organización Ventas" })).toBeVisible();
+
+    await user.click(screen.getByRole("link", { name: "Volver al Asistente" }));
+    await user.click(within(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" })).getByRole("button", { name: "Salir sin guardar" }));
+    await waitFor(() => expect(router.state.location.pathname).toBe("/org"));
+    expect(router.state.location.search).toBe("");
+    expect(writes.put).toEqual([]);
+  });
+
+  it("con la propuesta ya guardada, «Volver al Asistente» sigue y sale sin preguntar", async () => {
+    const user = userEvent.setup();
+    proposalApi(editProposal(salesForSupport, { state: "applied" }));
+    const { router } = renderRouteWithProviders("/org/usuarios/member-1?proposal=p-1", { as: "business-e6-admin" });
+
+    await user.click(await screen.findByRole("link", { name: "Volver al Asistente" }));
+    await waitFor(() => expect(router.state.location.pathname).toBe("/org"));
+  });
+
+  it("una propuesta que ya no está disponible no ofrece volver al Asistente", async () => {
+    let reads = 0;
+    proposalApi({});
+    server.use(http.get(proposalPath, () => { reads += 1; return HttpResponse.json(editProposal(salesForSupport, { state: "unavailable", unavailableReason: "target" })); }));
+    renderRouteWithProviders("/org/usuarios/member-1?proposal=p-1", { as: "business-e6-admin" });
+
+    await screen.findByRole("button", { name: "Roles de la organización Soporte" });
+    await waitFor(() => expect(reads).toBeGreaterThan(0));
+    expect(screen.queryByRole("link", { name: "Volver al Asistente" })).not.toBeInTheDocument();
   });
 
   it("quitar abre la confirmación desde la tarjeta y, al confirmar, quita con la versión leída y la marca aplicada", async () => {
@@ -1189,6 +1234,53 @@ describe("UserDetailPage con una propuesta del asistente", () => {
     await waitFor(() => expect(writes.applied).toEqual([{}]));
   });
 
+  const removeProposal = { id: "p-1", conversationId: "c-1", kind: "action", action: "users.remove", version: 1, state: "new", values: [],
+    target: { id: "member-1", label: "Lucía Fernández", version: 2 }, baseVersion: 2 };
+
+  it("en el teléfono, la confirmación de quitar vuelve a la pantalla del Asistente sin quitar", async () => {
+    const restore = asPhone();
+    try {
+      const user = userEvent.setup();
+      const writes = proposalApi(removeProposal);
+      const { router } = renderRouteWithProviders("/org/usuarios/member-1?proposal=p-1", { as: "business-e6-admin" });
+
+      const confirm = await screen.findByRole("dialog", { name: /^¿Quitar a Lucía Fernández de / });
+      expect(cardData(confirm)).toEqual([["Organización", "Empresa A"], ["Usuario", "Lucía Fernández"]]);
+      await user.click(within(confirm).getByRole("link", { name: "Volver al Asistente" }));
+      await waitFor(() => expect(router.state.location.pathname).toBe("/org/asistente"));
+      expect(writes.deleted).toEqual([]);
+    } finally { restore(); }
+  });
+
+  it("con cambios en la ficha, volver desde la confirmación pregunta una vez, sin un diálogo sobre otro, y quedarse la repone", async () => {
+    const user = userEvent.setup();
+    proposalApi(removeProposal);
+    const { router } = renderRouteWithProviders("/org/usuarios/member-1", { as: "business-e6-admin" });
+    await open(user, await screen.findByRole("button", { name: /^Estado( |$)/ }));
+    await user.click(await screen.findByRole("option", { name: /De baja/ }));
+    await act(() => router.navigate("/org/usuarios/member-1?proposal=p-1"));
+
+    const confirm = await screen.findByRole("dialog", { name: /^¿Quitar a Lucía Fernández de / });
+    await user.click(within(confirm).getByRole("link", { name: "Volver al Asistente" }));
+    const leave = await screen.findByRole("dialog", { name: "¿Salir sin guardar?" });
+    await waitFor(() => expect(screen.getAllByRole("dialog", { hidden: true })).toEqual([leave]));
+    await user.click(within(leave).getByRole("button", { name: "Seguir editando" }));
+
+    expect(await screen.findByRole("dialog", { name: /^¿Quitar a Lucía Fernández de / })).toBeVisible();
+    expect(router.state.location.pathname).toBe("/org/usuarios/member-1");
+  });
+
+  it("mientras quita, «Volver al Asistente» queda apagado", async () => {
+    const user = userEvent.setup();
+    proposalApi(removeProposal);
+    server.use(http.delete("/api/users/member-1", async () => { await delay("infinite"); return new HttpResponse(null, { status: 204 }); }));
+    renderRouteWithProviders("/org/usuarios/member-1?proposal=p-1", { as: "business-e6-admin" });
+
+    const confirm = await screen.findByRole("dialog", { name: /^¿Quitar a Lucía Fernández de / });
+    await user.click(within(confirm).getByRole("button", { name: "Quitar" }));
+    expect(await within(confirm).findByRole("button", { name: "Volver al Asistente" })).toBeDisabled();
+  });
+
   it("cerrar la confirmación de quitar no quita y deja la ficha de siempre", async () => {
     const user = userEvent.setup();
     const writes = proposalApi({ id: "p-1", conversationId: "c-1", kind: "action", action: "users.remove", version: 1, state: "new", values: [],
@@ -1203,6 +1295,24 @@ describe("UserDetailPage con una propuesta del asistente", () => {
     expect(writes.deleted).toEqual([]);
     expect(writes.applied).toEqual([]);
   });
+});
+
+// G022: la portada es de la persona, no de «Acceso»: sigue al pasar a la pestaña que suma un módulo.
+it.each([false, true])("la ficha conserva la banda al entrar en «Datos» (teléfono: %s)", async (onPhone) => {
+  const restore = onPhone ? asPhone() : undefined;
+  try {
+    const user = userEvent.setup();
+    api(member);
+    server.use(http.get("/api/organization/forms/person-data/members/member-1", () => HttpResponse.json({ definitions: [], values: {}, version: null })));
+    const me = currentUsers["business-e6-admin"];
+    const { container } = renderRouteWithProviders("/org/usuarios/member-1", { as: "business-e6-admin", me: { ...me, features: [...me.features, "forms"] } });
+    await user.click(await screen.findByRole("tab", { name: "Datos" }));
+
+    expect(screen.getByRole("tab", { name: "Datos" })).toHaveAttribute("aria-selected", "true");
+    const cover = container.querySelector("[data-slot=page-cover]");
+    expect(cover).toHaveTextContent("Activo");
+    expect(cover).toHaveTextContent("lucia@example.com");
+  } finally { restore?.(); }
 });
 
 it("V7C vigencia de Miembros al quitar una empresa desde la ficha de usuario", async () => {

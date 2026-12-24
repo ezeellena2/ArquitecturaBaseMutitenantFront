@@ -21,7 +21,6 @@
   "viewPermissions": "Ver permisos",
   "confirmDeactivate": "¿Dar de baja el rol {{name}}?",
   "confirmDeactivateDescription": "Deja de aparecer para asignar. Nadie lo tiene, así que no le cambia nada a ningún usuario.",
-  "confirmDeactivateInUse": "Deja de aparecer para asignar.",
   "rowActions": "Acciones para {{name}}",
   "noDescription": "Sin descripción",
   "empty": "No hay roles que coincidan",

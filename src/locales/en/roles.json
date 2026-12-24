@@ -21,7 +21,6 @@
   "viewPermissions": "View permissions",
   "confirmDeactivate": "Deactivate the role {{name}}?",
   "confirmDeactivateDescription": "It is no longer offered for assignment. Nobody has it, so no user is affected.",
-  "confirmDeactivateInUse": "It is no longer offered for assignment.",
   "rowActions": "Actions for {{name}}",
   "noDescription": "No description",
   "empty": "No matching roles",

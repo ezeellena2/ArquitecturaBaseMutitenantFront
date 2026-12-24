@@ -20,9 +20,9 @@ import { useRetryAfterCountdown } from "@/shared/api/useRetryAfterCountdown";
 import { applyApiErrorToForm } from "@/shared/api/formErrors";
 import type { CreateRoleRequest, PermissionGroupResponse, RoleResponse, RoleScope, UpdateRoleRequest } from "@/shared/api/types";
 import {
-  AssistantProposalChangesSection, AssistantProposalMark, AssistantProposalReviewMark, assistantProposalAlreadySaved, useAssistantProposal,
-  useAssistantProposalFieldReview, useDropAssistantProposal, useLoadAssistantProposalOnce, type AssistantProposalChangeItem, type AssistantProposalOption,
-  type AssistantProposalValues,
+  AssistantProposalChangesSection, AssistantProposalMark, AssistantProposalReturn, AssistantProposalReviewMark, assistantProposalAlreadySaved,
+  useAssistantProposal, useAssistantProposalFieldReview, useDropAssistantProposal, useLoadAssistantProposalOnce, type AssistantProposalChangeItem,
+  type AssistantProposalOption, type AssistantProposalValues,
 } from "@/shared/assistant-actions";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useResourceAction } from "@/shared/hooks/useResourceAction";
@@ -42,7 +42,8 @@ import { Page } from "@/shared/ui/Page";
 import { ReadOnlyField } from "@/shared/ui/ReadOnlyField";
 import { Section, SectionFields } from "@/shared/ui/Section";
 import { Textarea } from "@/shared/ui/textarea";
-import { homeOf } from "@/tenancy/access";
+import { useCurrentUser } from "@/auth/useCurrentUser";
+import { activeOrganization, homeOf } from "@/tenancy/access";
 import {
   createRole,
   fetchPermissionGroups,
@@ -243,6 +244,8 @@ function RoleEditor({ role, groups, reload, back }: { back: { to: string; state?
       : editProposal.status === "ready" && editProposal.proposal.target?.id === role.id
         && fitsCatalog(role.scope, editProposal.formValues.permissions.map((permission) => permission.id).filter((code) => !savedPermissions.includes(code)))
         ? editProposal : undefined;
+  // Ya guardado el cambio, la propuesta sigue siendo la que trajo a la persona hasta acá: todavía puede volver al Asistente.
+  const fromProposal = Boolean(proposing) || (editable && Boolean(role) && editProposal.status === "applied" && editProposal.proposal.target?.id === role?.id);
   // Lo propuesto entra una vez en lo que se edita, sin guardar; desde ahí, la persona lo cambia como siempre.
   const proposalLoaded = useLoadAssistantProposalOnce(catalog ? proposing : undefined, ({ formValues: proposed }) => {
     if (!catalog) return;
@@ -385,7 +388,8 @@ function RoleEditor({ role, groups, reload, back }: { back: { to: string; state?
   const scopeInSentence = (current: RoleResponse) => current.scope === "SpecificCompany"
     ? current.companyName ?? companyName(current.companyId) ?? t("roles:scopeInSentence.specificCompany")
     : t(current.scope === "Organization" ? "roles:scopeInSentence.organization" : "roles:scopeInSentence.company");
-  const summary = role ? t("roles:scopeAndUsers", { scope: scopeInSentence(role), ...countOf(format, role.userCount) }) : undefined;
+  const { data: currentUser } = useCurrentUser();
+  const summary = role ? t("roles:scopeAndUsers", { scope: scopeInSentence(role), ...countOf(format, role.userCount) }) : activeOrganization(currentUser)?.name;
   const title = role ? role.name : t("roles:createTitle");
   const saving = create.isPending || update.isPending || createProposed.isPending;
   // «Revisá» en lo que sigue como lo propuso el asistente con duda: dónde vale y la empresa, y cada permiso.
@@ -421,7 +425,7 @@ function RoleEditor({ role, groups, reload, back }: { back: { to: string; state?
     readOnly={!editable} openWhenRead={role?.isSystemRole !== true}>{permissionsNotice}</PermissionPicker>;
 
   return <>
-    <Page banner={edit.banner} footerActions phoneBody="gray" cover={role ? { leading: <ShieldCheck className="size-5" /> } : undefined}
+    <Page banner={edit.banner} footerActions phoneBody="gray" cover={{ leading: <ShieldCheck className="size-5" /> }}
       title={title}
       titleAside={proposing ? <AssistantProposalMark /> : undefined}
       backTo={back}
@@ -447,6 +451,7 @@ function RoleEditor({ role, groups, reload, back }: { back: { to: string; state?
             cambia» ya va sobre lo de ahora. */}
         {changedSinceProposal ? <Banner tone="warning" className="max-md:mx-4 max-md:mt-4">{t("roles:proposal.changedSince", { name: role.name })}</Banner> : null}
         {changeRows.length ? <AssistantProposalChangesSection rows={changeRows} /> : null}
+        {fromProposal ? <AssistantProposalReturn disabled={saving} /> : null}
         <Section title={t("roles:dataTitle")} headingIcon={<FileText className="size-4" />}>
           <SectionFields className="grid gap-3.5 lg:grid-cols-2 lg:gap-x-5">
             <div className="min-w-0">

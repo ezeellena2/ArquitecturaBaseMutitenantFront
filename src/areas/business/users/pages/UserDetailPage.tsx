@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueries, useQueryClient } from "@tanstack/react-query";
 import { Building2, Contact } from "lucide-react";
 import { CloseIcon, ShieldIcon, UserMinusIcon } from "@/shared/ui/icons";
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useController } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
 import { useLocation, useNavigate, useParams, useSearchParams } from "react-router";
@@ -24,8 +24,8 @@ import { useEditPage } from "@/shared/hooks/useEditPage";
 import { orderLike } from "@/shared/lib/orderLike";
 import { InfoTip } from "@/shared/ui/InfoTip";
 import {
-  AssistantProposalChangesSection, AssistantProposalMark, assistantActionKey, assistantProposalParam, useAssistantProposal, useAssistantProposalConfirmation,
-  useAssistantProposalFieldReview, useAssistantProposalQuery, useDropAssistantProposal, useLoadAssistantProposalOnce,
+  AssistantProposalChangesSection, AssistantProposalMark, AssistantProposalReturn, assistantActionKey, assistantProposalParam, useAssistantProposal,
+  useAssistantProposalConfirmation, useAssistantProposalFieldReview, useAssistantProposalQuery, useDropAssistantProposal, useLoadAssistantProposalOnce,
 } from "@/shared/assistant-actions";
 import { Banner } from "@/shared/ui/Banner";
 import { invitationPerson, useResendInvitation } from "@/shared/hooks/useResendInvitation";
@@ -50,7 +50,7 @@ import { DateText } from "@/shared/ui/format/DateText";
 import { StatusBadge } from "@/shared/ui/format/StatusBadge";
 import { activeOrganization, homeOf } from "@/tenancy/access";
 import { fetchUser, removeUser, resendUserInvitation, revokeUserInvitation, updateUser, userQueryKey, usersQueryRoot } from "../api/users";
-import { removalDescription, userContact, userContactText, userInvitationChannel, userStateTones } from "../columns";
+import { removalConfirmation, userContact, userContactText, userInvitationChannel, userStateTones } from "../columns";
 import { useFormat } from "@/shared/format/useFormat";
 import { ChoiceSheet, RadioRow } from "@/shared/ui/app/ChoiceSheet";
 import { RolesField } from "../components/RolesField";
@@ -221,6 +221,8 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
     ? removeProposal : undefined;
   // Lo propuesto entra una vez en lo que se edita, sin guardar; desde ahí, la persona lo cambia como siempre.
   const proposing = editReady;
+  // Ya guardada, la propuesta sigue siendo la que trajo a la persona hasta acá: todavía puede volver al Asistente.
+  const fromProposal = Boolean(proposing) || (editProposal.status === "applied" && proposalFor(editProposal.proposal));
   useLoadAssistantProposalOnce(editReady, ({ formValues }) =>
     form.setValue("roleIds", orderLike(form.formState.defaultValues?.roleIds, formValues.roles.map((role) => role.value)), { shouldDirty: true }));
   // La empresa que nombra, con sus roles: se manda con «Guardar cambios» y no antes, como lo demás de la propuesta.
@@ -387,12 +389,15 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
     });
   }
 
-  const removeDescription = removalDescription(member, organizationName, t);
+  const returnToAssistant = (pending: boolean) => <AssistantProposalReturn disabled={pending} />;
+  const removeParts = removalConfirmation(member, { name: displayName, organizationName, phone, t });
   // La confirmación espera la respuesta y se cierra con ella, sea cual sea («Criterio · Diálogos»).
   const settled = () => setConfirmAction(null);
-  const confirmations = {
+  const confirmations: Record<"disable" | "remove" | "revoke", { title: string; description?: string; banner?: ReactNode; notice?: ReactNode;
+    label: string; pending: boolean; pendingLabel: string; run: () => void }> = {
     disable: { title: t("users:detail.confirm.disableTitle", { name: displayName }), description: t("users:detail.confirm.disableDescription", { organization: organizationName }), label: t("users:detail.confirm.disableConfirm"), pending: save.isPending, pendingLabel: t("users:detail.confirm.disabling"), run: () => saveAccess(form.getValues(), settled) },
-    remove: { title: t("users:detail.confirm.removeTitle", { name: displayName, organization: organizationName }), description: removeDescription, label: t("users:detail.confirm.removeConfirm"), pending: remove.isPending, pendingLabel: t("users:detail.confirm.removing"), run: () => {
+    remove: { title: t("users:detail.confirm.removeTitle", { name: displayName, organization: organizationName }), banner: removeParts.banner,
+      notice: removing ? <>{removeParts.notice}{returnToAssistant(remove.isPending)}</> : removeParts.notice, label: t("users:detail.confirm.removeConfirm"), pending: remove.isPending, pendingLabel: t("users:detail.confirm.removing"), run: () => {
       setFailure(undefined);
       const applied = removing;
       remove.mutate({ message: t("users:detail.messages.removed", { name: displayName, organization: organizationName }),
@@ -414,7 +419,7 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
   // «Lo que cambia», sobre lo guardado y con lo que se va a mandar: lo propuesto y lo que la persona cambie después.
   const changeRows = proposing ? userProposalChangeRows({ member, roleIds: current.roleIds, roleOptions: selectedRoleOptions,
     company: proposing.formValues.company, companyChange, doubtOf: proposing.doubtOf,
-    organization: { where: t("users:detail.proposal.organization"), whereIn: t("users:detail.proposal.inOrganization") } }) : [];
+    organization: { where: t("common:assistantProposal.organization"), whereIn: t("users:detail.proposal.inOrganization") } }) : [];
   const changedSinceProposal = proposing && proposing.proposal.baseVersion != null && proposing.proposal.baseVersion !== member.version;
 
   const detail = isInvitation
@@ -449,6 +454,7 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
         que cambia» ya va sobre lo de ahora. */}
     {changedSinceProposal ? <Banner tone="warning" className="max-md:mx-4 max-md:mt-4">{t("users:detail.proposal.changedSince", { name: displayName })}</Banner> : null}
     {proposing ? <AssistantProposalChangesSection rows={changeRows} /> : null}
+    {fromProposal ? returnToAssistant(save.isPending) : null}
 
     {/* Entrega incierta: antes de reenviar se lee la advertencia y se conserva la confirmación. */}
     {isInvitation ? <InvitationSection stacked warning={member.invitationDelivery === "Uncertain" && canActOnInvitation ? t("users:checkBeforeResend") : undefined} details={[
@@ -520,10 +526,9 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
     </Suspense> : null }));
 
   return <>
-    <Page footerActions={!pendingDeletion} cover={inModuleTab ? undefined : { leading: initials(member.displayName, "@") }} banner={edit.banner} backTo={back} title={displayName || t("users:detail.title")} summary={summary}
+    <Page footerActions={!pendingDeletion} cover={{ leading: initials(member.displayName, "@") }} banner={edit.banner} backTo={back} title={displayName || t("users:detail.title")} summary={summary}
       titleAside={proposing ? <AssistantProposalMark /> : undefined}
-      // El módulo conserva el subtítulo cuando ocupa el lugar de la banda.
-      phoneSubtitle={!inModuleTab ? organizationName : isInvitation ? <><StatusBadge tones={userStateTones} value={shownState} />{" · "}{detail}</> : userContact(member) ?? undefined} phoneBody={inModuleTab ? "flush" : "gray"}
+      phoneSubtitle={organizationName} phoneBody={inModuleTab ? "flush" : "gray"}
       // Usuario-Base2: «Reenviar invitación» va a la vista, en la caja «Invitación»; el ⋮ queda con revocarla o quitar (209).
       moreActions={canActOnInvitation || (canManage && isMember) ? { label: t("users:detail.moreActions"), items: [
         { label: t("users:actions.revoke"), icon: CloseIcon, onSelect: () => setConfirmAction("revoke"), destructive: true, hidden: !canActOnInvitation },
@@ -564,13 +569,14 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
         saveCompanies(changeableAssignments.filter((item) => item.companyId !== removal.companyId),
           t("users:detail.messages.companyRemoved", { name: displayName, company: removingCompany.companyName }), "page", removal.version);
       }} /> : null}
-    <ConfirmDialog open={confirmation !== null} onOpenChange={(open) => {
+    {/* Si «Volver al Asistente» sale con cambios, «¿Salir sin guardar?» va sola: nunca diálogo sobre diálogo. Quedarse la repone. */}
+    <ConfirmDialog open={confirmation !== null && !edit.isBlocked} onOpenChange={(open) => {
       if (open) return;
       setConfirmAction(null);
       if (removing) closeRemoveProposal(removing.proposalId);
     }} destructive={shownConfirm !== "disable"}
       title={confirmation?.title ?? ""} titleAside={removing ? <AssistantProposalMark /> : undefined}
-      description={confirmation?.description} confirmLabel={confirmation?.label ?? ""}
+      description={confirmation?.description} banner={confirmation?.banner} notice={confirmation?.notice} confirmLabel={confirmation?.label ?? ""}
       pending={confirmation?.pending ?? false} pendingLabel={confirmation?.pendingLabel}
       onConfirm={() => confirmation?.run()} />
     {canActOnInvitation ? <ResendInvitationDialog resend={confirmResend} name={displayName} person={invitationPerson(member.displayName)} channel={channel} pending={resend.isPending} /> : null}

@@ -375,6 +375,8 @@
   },
   "assistantProposal": {
     "mark": "Assistant proposal",
+    "back": "Back to the Assistant",
+    "organization": "Organization",
     "review": "Review",
     "doubts": {
       "similar": "There's more than one similar option."
