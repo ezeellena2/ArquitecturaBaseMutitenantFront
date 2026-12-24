@@ -7,6 +7,14 @@ export const actionLabels: Record<AgentActionKind, string> = {
   ProposeAuthoring: "assistant.cases.authoring.title",
 };
 
+/** Lo mismo, en corto: el segundo dato de la fila de un caso. */
+export const actionShortLabels: Record<AgentActionKind, string> = {
+  OfferForm: "assistant.cases.short.OfferForm", ExactReply: "assistant.cases.short.ExactReply",
+  AnswerFromKnowledge: "assistant.cases.short.AnswerFromKnowledge", AskButtons: "assistant.cases.short.AskButtons",
+  Handoff: "assistant.cases.short.Handoff", Ignore: "assistant.actions.Ignore",
+  ProposeAuthoring: "assistant.cases.authoring.title",
+};
+
 export const audienceLabels: Record<AgentCase["audience"], string> = {
   Customers: "assistant.customers", Internal: "assistant.internal", Both: "assistant.both",
 };

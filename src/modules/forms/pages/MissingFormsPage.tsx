@@ -1,4 +1,4 @@
-import { Sparkles } from "lucide-react";
+import { FileQuestion, Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { countOf } from "@/shared/format/countOf";
@@ -15,9 +15,10 @@ export function MissingFormsPage({ me }: ModuleContentProps) {
   const navigate = useNavigate();
   const format = useFormat();
   const { phone } = useAppChrome();
-  return <ConversationTopicsPage key={me.activeTenantId} api={missingFormTopics} scope={me.activeTenantId ?? null} title={t("title")}
+  return <ConversationTopicsPage key={me.activeTenantId} api={missingFormTopics} scope={me.activeTenantId ?? null} title={t("title")} icon={FileQuestion}
+    tabs={[{ status: "unreviewed", label: t("unreviewed") }, { status: "open", label: t("reviewed") }]}
     help={t("help")} empty={t("empty")}
-    requestsLabel={t("requests")} lastLabel={t("lastRequest")}
+    requestsLabel={t("requests")} lastLabel={t("lastRequest")} openLabel={t("reviewedState")}
     nextAction={t("createForm")} nextPath={`${formsPath}/nuevo`}
     additionalActions={canStartAuthoring(me, "forms.manage") ? ({ topic }) => [{
       label: t("forms:authoring.start"), accessibleName: t("forms:authoring.start"), icon: Sparkles,

@@ -48,6 +48,7 @@
     "totalDismissed_one": "tema descartado",
     "totalDismissed_other": "temas descartados",
     "empty": "No hay temas",
+    "detail": "Detalle del tema",
     "rowActions": "Acciones de {{topic}}",
     "review": "Marcar como revisado",
     "reviewed": "Tema revisado.",

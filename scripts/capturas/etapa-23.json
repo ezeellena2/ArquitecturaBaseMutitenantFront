@@ -735,7 +735,7 @@
         "actions": [],
         "readySelector": "main",
         "readyTexts": [
-          "Pregunta por los envíos",
+          "Envíos",
           "Pedido de service"
         ],
         "responses": [
@@ -1089,7 +1089,7 @@
         "actions": [],
         "readySelector": "main",
         "readyTexts": [
-          "Pregunta por los envíos",
+          "Envíos",
           "Pedido de service"
         ],
         "responses": [
@@ -1876,7 +1876,7 @@
         "actions": [],
         "readySelector": "main",
         "readyTexts": [
-          "Pregunta por los envíos",
+          "Envíos",
           "Pedido de service"
         ],
         "responses": [
