@@ -972,6 +972,9 @@
     "keyInvalid": "Pegá la clave completa, sin espacios.",
     "reasonRequired": "Escribí el motivo.",
     "noKeyChange": "Sin cambios",
-    "addKey": "Agregar"
+    "addKey": "Agregar",
+    "unevaluated": "Sin evaluar",
+    "unevaluatedNotice": "Sin evaluar: todavía no pasó nuestras pruebas para esta tarea. Podés usarlo igual.",
+    "inheritNotice": "El de la organización o el de Plataforma. Puede no estar evaluado para esta tarea."
   }
 }

@@ -3,12 +3,12 @@ import { http, HttpResponse } from "msw";
 import { expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
-import { firstModel, mountSettings, platformManager, platformSettings, settingsHandlers } from "./settingsTestSupport";
+import { firstModel, mountSettings, platformManager, platformSettings, secondModel, settingsHandlers } from "./settingsTestSupport";
 import type { AssistantOperationsResponse } from "../api/operations";
 import { assistantSettingsKey } from "../api/settings";
 import type { PlatformAssistantSettingsResponse } from "../api/types";
 const initial: AssistantOperationsResponse = { version: 4, authoringModelId: null, channelModelId: null, documentModelId: null,
-  hasStoredPolicy: true, speechModel: "test-transcribe", hasSpeechKey: false, isSpeechKeyUnreadable: false, maskedSpeechKeySuffix: null, turnTimeoutSeconds: 180, providerTimeoutSeconds: 30,
+  hasStoredPolicy: true, evaluatedAuthoringModelId: null, evaluatedChannelModelId: null, evaluatedDocumentModelId: null, speechModel: "test-transcribe", hasSpeechKey: false, isSpeechKeyUnreadable: false, maskedSpeechKeySuffix: null, turnTimeoutSeconds: 180, providerTimeoutSeconds: 30,
   uploadConcurrencyLimit: 4, uploadQueueLimit: 8, uploadQueuePerOrganization: 2, uploadBodyTimeoutSeconds: 120 };
 const path = "/api/platform/assistant/operations";
 it("guarda con revisión y motivo sin retener secretos en las cachés", async () => {
@@ -68,7 +68,7 @@ it("hereda el modelo configurado y permite quitar una excepción sin exigir otro
   const reason = await screen.findByRole("textbox", { name: "Motivo del cambio" });
   expect(screen.getAllByText("Usar el modelo configurado").length).toBeGreaterThanOrEqual(2);
   await app.user.click(screen.getByRole("button", { name: /Preparar formularios y catálogos/u }));
-  await app.user.click(await screen.findByRole("option", { name: "Usar el modelo configurado" }));
+  await app.user.click(await screen.findByRole("option", { name: /^Usar el modelo configurado/u }));
   fireEvent.change(reason, { target: { value: "Volver a heredar el modelo" } });
   await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
   await waitFor(() => expect(received).toMatchObject({ authoringModelId: null, channelModelId: null, documentModelId: null }));
@@ -154,4 +154,20 @@ it("un modelo dado de baja en una tarea se marca y no se guarda", async () => {
   await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
   await waitFor(() => expect(screen.getByRole("button", { name: /^Conversaciones de WhatsApp/u })).toHaveFocus());
   expect(app.client.getMutationCache().getAll()).toHaveLength(0);
+});
+it("un modelo sin evaluar para la tarea lo avisa y se puede guardar igual", async () => {
+  settingsHandlers(); let received: unknown;
+  server.use(http.get(path, () => HttpResponse.json({ ...initial, evaluatedChannelModelId: firstModel.id })), http.put(path, async ({ request }) => { received = await request.json(); return HttpResponse.json({ ...initial, version: 5 }); }));
+  const app = mountSettings(platformManager, page); const reason = await reasonField();
+  await app.user.click(screen.getByRole("button", { name: /^Conversaciones de WhatsApp/u }));
+  expect(await screen.findByRole("option", { name: new RegExp(`^${secondModel.name}`, "u") })).toHaveTextContent("Sin evaluar");
+  await app.user.click(screen.getByRole("option", { name: new RegExp(`^${firstModel.name}`, "u") }));
+  const notice = "Sin evaluar: todavía no pasó nuestras pruebas para esta tarea. Podés usarlo igual.";
+  expect(screen.queryByText(notice)).not.toBeInTheDocument();
+  await app.user.click(screen.getByRole("button", { name: /^Conversaciones de WhatsApp/u }));
+  await app.user.click(await screen.findByRole("option", { name: new RegExp(`^${secondModel.name}`, "u") }));
+  expect(screen.getByText(notice)).toBeVisible();
+  fireEvent.change(reason, { target: { value: "Probar otro modelo" } });
+  await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+  await waitFor(() => expect(received).toMatchObject({ channelModelId: secondModel.id }));
 });

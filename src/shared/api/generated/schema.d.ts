@@ -39029,7 +39029,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Asistente privado con consultas fijas, turnos durables por SSE, archivos privados y exportación. Identidad, acceso y organización se derivan del contexto firmado. JSON estricto; UTC con Z; versiones uint/xmin. Estado efectivo: apagado404; habilitado sin clave configured=false. remainingMessages=null si >10. Retención30 días salvo guardados, maxAttachmentBytes10485760/maxAttachments5. monthlyBudgetProgress siempre presente: Platform siempre null; Consumer oculta montos (monthlyBudget/usedCost/monthlyBudgetProgress null) y expone monthlyLimitReached + monthlyResetAtUtc del tope mensual global; Business usa costo registrado y presupuesto snapshot de la misma financiación efectiva y mes civil, sin reservas, suma de financiaciones ni recorte. NearLimit desde 80%; LimitReached desde 1. Presupuesto no aplicable/cero/null devuelve null. Sin configurar conserva precedencia y las consultas fijas siguen disponibles; State no garantiza admisión. */
+        /** @description Asistente privado con consultas fijas, turnos durables por SSE, archivos privados y exportación. Identidad, acceso y organización se derivan del contexto firmado. JSON estricto; UTC con Z; versiones uint/xmin. Modelo por tarea, transcripción de audios, tiempos y subidas. Se lee de la base sin reiniciar; hasStoredPolicy=false indica que rigen los valores de arranque y que una tarea sin modelo sigue apagada. Desde el primer PUT, null toma el modelo general. evaluated*ModelId es el modelo que pasó los casos de evaluación de esa tarea; elegir otro se permite y la pantalla lo avisa. speechApiKey solo en replace: nunca sale en respuestas, auditoría ni logs. PUT exige motivo, versión y confirmación de identidad reciente. */
         get: {
             parameters: {
                 query?: never;
@@ -39106,7 +39106,7 @@ export interface paths {
                 };
             };
         };
-        /** @description Asistente privado con consultas fijas, turnos durables por SSE, archivos privados y exportación. Identidad, acceso y organización se derivan del contexto firmado. JSON estricto; UTC con Z; versiones uint/xmin. Estado efectivo: apagado404; habilitado sin clave configured=false. remainingMessages=null si >10. Retención30 días salvo guardados, maxAttachmentBytes10485760/maxAttachments5. monthlyBudgetProgress siempre presente: Platform siempre null; Consumer oculta montos (monthlyBudget/usedCost/monthlyBudgetProgress null) y expone monthlyLimitReached + monthlyResetAtUtc del tope mensual global; Business usa costo registrado y presupuesto snapshot de la misma financiación efectiva y mes civil, sin reservas, suma de financiaciones ni recorte. NearLimit desde 80%; LimitReached desde 1. Presupuesto no aplicable/cero/null devuelve null. Sin configurar conserva precedencia y las consultas fijas siguen disponibles; State no garantiza admisión. */
+        /** @description Asistente privado con consultas fijas, turnos durables por SSE, archivos privados y exportación. Identidad, acceso y organización se derivan del contexto firmado. JSON estricto; UTC con Z; versiones uint/xmin. Modelo por tarea, transcripción de audios, tiempos y subidas. Se lee de la base sin reiniciar; hasStoredPolicy=false indica que rigen los valores de arranque y que una tarea sin modelo sigue apagada. Desde el primer PUT, null toma el modelo general. evaluated*ModelId es el modelo que pasó los casos de evaluación de esa tarea; elegir otro se permite y la pantalla lo avisa. speechApiKey solo en replace: nunca sale en respuestas, auditoría ni logs. PUT exige motivo, versión y confirmación de identidad reciente. */
         put: {
             parameters: {
                 query?: never;
@@ -39131,7 +39131,7 @@ export interface paths {
                         "application/json": components["schemas"]["AssistantOperationsResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed; Assistant.Notice.AcceptanceRequired; Validation.Failed */
+                /** @description Bad Request; Validation.Failed; Assistant.Model.NotAllowed; Validation.Failed; Validation.Failed; Validation.Failed; Validation.Failed; Validation.Failed; Validation.Failed; Validation.Failed; Validation.Failed; Validation.Failed; Validation.Failed; Validation.Failed; Validation.Failed; Validation.Failed; Validation.Failed; Validation.Failed; Validation.Failed; Validation.Failed */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -53436,6 +53436,15 @@ export interface components {
             maskedSpeechKeySuffix?: null | string;
             /** @description La clave guardada no se puede descifrar en esta copia: hay que reemplazarla. Solo lo mira la pantalla. */
             isSpeechKeyUnreadable?: boolean;
+            /**
+             * Format: uuid
+             * @description El modelo que pasó los casos de evaluación de cada tarea, según el arranque. Elegir otro se permite; la pantalla lo avisa.
+             */
+            evaluatedAuthoringModelId?: null | string;
+            /** Format: uuid */
+            evaluatedChannelModelId?: null | string;
+            /** Format: uuid */
+            evaluatedDocumentModelId?: null | string;
             /** Format: int32 */
             turnTimeoutSeconds?: number;
             /** Format: int32 */

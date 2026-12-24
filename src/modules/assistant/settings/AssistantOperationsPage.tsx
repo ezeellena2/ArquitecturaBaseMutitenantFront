@@ -37,6 +37,7 @@ const constraints = validationConstraints.UpdateAssistantOperationsHttpRequest;
 const boundsOf = (name: (typeof numericFields)[number]) => constraints[name];
 const fieldHelp = { turnTimeoutSeconds: "operations.turnTimeoutHelp" } as const;
 const modelFields = ["authoringModelId", "channelModelId", "documentModelId"] as const;
+const evaluatedFields = { authoringModelId: "evaluatedAuthoringModelId", channelModelId: "evaluatedChannelModelId", documentModelId: "evaluatedDocumentModelId" } as const;
 /** Preparar formularios escribe respuestas largas: el back exige esta salida mínima (AuthoringMaxOutputTokens). */
 const authoringOutputTokens = 8192;
 /** Lo que viaja en el encabezado: visible y sin espacios. */
@@ -118,7 +119,10 @@ function OperationsEditor({ me, read, queryKey }: { me: MeResponse; read: Assist
       uploadConcurrencyLimit: values.uploadConcurrencyLimit, uploadQueueLimit: values.uploadQueueLimit,
       uploadQueuePerOrganization: values.uploadQueuePerOrganization, uploadBodyTimeoutSeconds: values.uploadBodyTimeoutSeconds });
   }, (invalid) => reveal(Object.keys(invalid)))(event);
-  const optionsFor = (name: (typeof modelFields)[number]) => knownModels.filter((model) => supports(name, model)).map((model) => ({ value: model.id, label: model.name }));
+  /// Se puede elegir cualquier modelo compatible: el que no pasó los casos de evaluación de la tarea lo dice (enmienda de las ADR 0054 y 0057).
+  const isEvaluated = (name: (typeof modelFields)[number], id: string) => read[evaluatedFields[name]] === id;
+  const optionsFor = (name: (typeof modelFields)[number]) => knownModels.filter((model) => supports(name, model))
+    .map((model) => ({ value: model.id, label: model.name, description: isEvaluated(name, model.id) ? undefined : t("operations.unevaluated") }));
   const errors = form.formState.errors;
   const speechOptions = knownModels.filter((model) => model.isActive && model.provider === "OpenAI" && model.technical && !model.technical.supportsText)
     .map((model) => ({ value: model.providerModelId, label: model.name }));
@@ -130,10 +134,11 @@ function OperationsEditor({ me, read, queryKey }: { me: MeResponse; read: Assist
       <Section headingIcon={<Boxes className="size-4" />} title={t("operations.models")} help={t("operations.inheritanceHelp")} phone="inset"><SectionFields className="flex flex-col gap-3.5">
         {modelFields.map((name) => <Controller key={name} name={name} control={form.control} rules={{ validate: (value) => !unavailable(name, value) || t("operations.modelUnavailable") }}
           render={({ field, fieldState }) => <FormField label={t(`operations.${name}`)} help={name === "channelModelId" ? t("operations.channelHelp") : undefined}
-            error={fieldState.error?.message ?? (unavailable(name, field.value) ? t("operations.modelUnavailable") : undefined)}>
+            error={fieldState.error?.message ?? (unavailable(name, field.value) ? t("operations.modelUnavailable") : undefined)}
+            warning={field.value && !isEvaluated(name, field.value) ? t("operations.unevaluatedNotice") : undefined}>
           <Picker value={field.value ?? "none"} placeholder={t("operations.inherit")} remote={models.remote}
             selectedOptions={field.value ? [{ value: field.value, label: knownModels.find((model) => model.id === field.value)?.name ?? field.value }] : undefined}
-            options={[{ value: "none", label: t("operations.inherit") }, ...optionsFor(name)]} onChange={(next) => field.onChange(next === "none" ? null : next)} />
+            options={[{ value: "none", label: t("operations.inherit"), description: t("operations.inheritNotice") }, ...optionsFor(name)]} onChange={(next) => field.onChange(next === "none" ? null : next)} />
         </FormField>} />)}
       </SectionFields></Section>
       <Section headingIcon={<AudioLines className="size-4" />} title={t("operations.speech")} phone="inset"><SectionFields className="flex flex-col gap-3.5">

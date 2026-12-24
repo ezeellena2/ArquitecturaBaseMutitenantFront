@@ -972,6 +972,9 @@
     "keyInvalid": "Paste the full key, without spaces.",
     "reasonRequired": "Enter the reason.",
     "noKeyChange": "No change",
-    "addKey": "Add"
+    "addKey": "Add",
+    "unevaluated": "Not evaluated",
+    "unevaluatedNotice": "Not evaluated: it hasn't passed our tests for this task yet. You can still use it.",
+    "inheritNotice": "The organization's or the platform's. It may not be evaluated for this task."
   }
 }
