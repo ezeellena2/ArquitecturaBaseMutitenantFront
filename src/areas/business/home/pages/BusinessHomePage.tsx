@@ -1,16 +1,16 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Sun } from "lucide-react";
 import { Link } from "react-router";
+import { HomeDate } from "@/shared/ui/app/HomeDate";
 import { HomeMenuButton } from "@/shared/ui/app/HomeMenuButton";
 import { Button } from "@/shared/ui/button";
 import { QuickDetail } from "@/shared/ui/QuickDetail";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { useQuickDetail } from "@/shared/hooks/useQuickDetail";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { useFormat } from "@/shared/format/useFormat";
-import { nowUtc } from "@/shared/time/serverClock";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { DateText } from "@/shared/ui/format/DateText";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
@@ -72,7 +72,7 @@ export function BusinessHomePage() {
   </div> : null;
   const cards = organization ? <AreaCards organization={organization} moduleCards={moduleCards} /> : null;
   const pending = <ToResolve groups={groups} onOpen={showPending} />;
-  // D41: la portada pertenece al inicio de Organización. El módulo conserva su propio encabezado.
+  // D41: la portada pertenece al inicio de Organización. Con el Asistente, la misma portada la arma el módulo (V7F).
   const name = currentUser?.firstName?.trim();
   const greeting = name ? t("home:organizationGreeting", { name }) : t("home:organizationGreetingUnnamed");
   const menu = <HomeMenuButton />;
@@ -110,14 +110,4 @@ export function BusinessHomePage() {
       ]} />}
     </QuickDetail> : null}
   </>;
-}
-
-/** Si el Inicio sigue abierto a medianoche, cambia solo la fecha, sin volver a pedir los datos. */
-function HomeDate() {
-  const [instant, setInstant] = useState(nowUtc);
-  useEffect(() => {
-    const timer = setInterval(() => setInstant(nowUtc()), 60_000);
-    return () => clearInterval(timer);
-  }, []);
-  return <DateText value={instant} className="whitespace-nowrap" />;
 }
