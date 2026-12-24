@@ -8,12 +8,13 @@ import { ConcurrencyBanner, type ConcurrencyTexts } from "@/shared/ui/Concurrenc
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
 import { ErrorIcon } from "@/shared/ui/icons";
 import { useAbandonOnLeave } from "./useAbandonOnLeave";
+import type { SearchGroup } from "./useUnsavedChangesGuard";
 
 export interface EditPageOptions {
   /** Retira operaciones del editor al intentar salir, aunque la guarda frene la navegación. */
   readonly onNavigationAttempt?: () => void;
   /** Grupos cuyo cambio en URL abandona el editor (por defecto sólo cambia de ruta). */
-  readonly searchKeys?: readonly string[];
+  readonly searchKeys?: readonly SearchGroup[];
   /** Lo escrito difiere de lo guardado. */
   readonly isDirty: boolean;
   /** El error del último guardado de la pantalla (no el de sus diálogos: esos van arriba de sus botones). */

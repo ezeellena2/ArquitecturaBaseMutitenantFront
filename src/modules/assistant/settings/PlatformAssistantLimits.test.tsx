@@ -6,6 +6,7 @@ import type { UpdatePlatformAssistantSettingsRequest } from "../api/types";
 import { server } from "@/test/mocks/server";
 import { mountSettings, platformManager, platformSettings, settingsHandlers } from "./settingsTestSupport";
 
+const page = "/plataforma/asistente/configuracion";
 const settingsPath = "/api/platform/assistant/settings";
 const initial = () => ({
   ...platformSettings(), maxReplyLength: 600, maxRepliesPerDay: 30, maxFormOffersPerDay: 50,
@@ -25,7 +26,7 @@ it("muestra los tres máximos y guarda juntos los valores dentro de sus rangos",
     updates.push(await request.json() as UpdatePlatformAssistantSettingsRequest);
     return HttpResponse.json({ version: 21 });
   }));
-  const app = mountSettings(platformManager);
+  const app = mountSettings(platformManager, `${page}?tab=retention`);
   const section = await screen.findByRole("region", { name: "Máximos del asistente de WhatsApp" });
   const length = within(section).getByRole("textbox", { name: fields.length });
   const replies = within(section).getByRole("textbox", { name: fields.replies });
@@ -62,7 +63,7 @@ it("conserva los valores editados tras el 409 y adopta los tres máximos al eleg
     }
     return HttpResponse.json({ version: 32 });
   }));
-  const app = mountSettings(platformManager);
+  const app = mountSettings(platformManager, `${page}?tab=retention`);
   const offers = await screen.findByRole("textbox", { name: fields.offers });
   await waitFor(() => expect(offers).toHaveValue("50"));
   fireEvent.change(offers, { target: { value: "45" } });
@@ -89,7 +90,7 @@ it("muestra las consultas a la vez y las guarda dentro de sus rangos (KAN-708)",
     updates.push(await request.json() as UpdatePlatformAssistantSettingsRequest);
     return HttpResponse.json({ version: 21 });
   }));
-  const app = mountSettings(platformManager);
+  const app = mountSettings(platformManager, `${page}?tab=limits`);
   const section = await screen.findByRole("region", { name: "Consultas a la vez" });
   const perOrganization = within(section).getByRole("textbox", { name: "Por organización" });
   const platformKey = within(section).getByRole("textbox", { name: "Con la clave de Plataforma, entre todas" });
@@ -110,7 +111,7 @@ it("muestra las consultas a la vez y las guarda dentro de sus rangos (KAN-708)",
 
 it("sin los topes en la respuesta (un back anterior) no muestra la sección ni los manda", async () => {
   settingsHandlers(undefined, initial());
-  mountSettings(platformManager);
-  await screen.findByRole("region", { name: "Máximos del asistente de WhatsApp" });
+  mountSettings(platformManager, `${page}?tab=limits`);
+  await screen.findByRole("region", { name: "Presupuestos" });
   expect(screen.queryByRole("region", { name: "Consultas a la vez" })).not.toBeInTheDocument();
 });

@@ -23,11 +23,13 @@ export function modelFormSchema(t: TFunction) {
     inputPricePerMillion: tariff, outputPricePerMillion: tariff,
     cacheReadPricePerMillion: tariff, cacheWrite5MinutesPricePerMillion: tariff,
     cacheWrite1HourPricePerMillion: tariff });
-  const optionalTier = z.object({ inputTokensThreshold: z.number().nullable(),
+  // «Contexto largo» (V2G-Tokens) es una casilla: apagada, lo escrito queda en el formulario pero ni se valida ni viaja;
+  // encendida, pide el tramo completo.
+  const optionalTier = z.object({ enabled: z.boolean(), inputTokensThreshold: z.number().nullable(),
     inputPricePerMillion: moneyValue.nullable(), outputPricePerMillion: moneyValue.nullable(),
     cacheReadPricePerMillion: moneyValue.nullable(), cacheWrite5MinutesPricePerMillion: moneyValue.nullable(),
     cacheWrite1HourPricePerMillion: moneyValue.nullable() }).transform((value, ctx) => {
-      if (Object.values(value).every((field) => field === null)) return null;
+      if (!value.enabled) return null;
       const parsed = longTier.safeParse(value);
       if (parsed.success) return parsed.data;
       for (const issue of parsed.error.issues) ctx.addIssue({ code: "custom", path: issue.path, message: issue.message });
@@ -51,6 +53,20 @@ export function modelFormSchema(t: TFunction) {
 }
 export type ModelFormValues = z.input<ReturnType<typeof modelFormSchema>>;
 export type ModelFormOutput = z.output<ReturnType<typeof modelFormSchema>>;
+/// Las tres partes del diálogo de un modelo (V2G-Editor, V2G-Capacidades y V2G-Tokens).
+export const modelParts = ["model", "capabilities", "limits"] as const;
+export type ModelPart = (typeof modelParts)[number];
+/// La parte donde se carga un campo: un error lleva a la persona hasta ahí.
+export function modelPartOf(field: string): ModelPart {
+  if (!field.startsWith("technical.")) return "model";
+  return /^technical\.(max|cache|longContext)/u.test(field) ? "limits" : "capabilities";
+}
+/// La primera parte que tiene alguno de esos campos.
+export function firstModelPart(fields: readonly string[]): ModelPart | undefined {
+  return modelParts.find((part) => fields.some((field) => modelPartOf(field) === part));
+}
+export const isLongContextField = (field: string) => field.startsWith("technical.longContext.");
+
 export function modelErrorFields(): Record<string, FieldPath<ModelFormValues>> {
   const map: Record<string, FieldPath<ModelFormValues>> = {};
   const fields: readonly FieldPath<ModelFormValues>[] = ["name", "providerModelId", "isActive",
@@ -77,7 +93,7 @@ export function modelFormValues(read: AssistantModelPriceResponse | undefined): 
       maxOutputTokens: technical?.maxOutputTokens ?? null, cacheReadPricePerMillion: technical?.cacheReadPricePerMillion ?? null,
       cacheWrite5MinutesPricePerMillion: technical?.cacheWrite5MinutesPricePerMillion ?? null,
       cacheWrite1HourPricePerMillion: technical?.cacheWrite1HourPricePerMillion ?? null,
-      longContext: { inputTokensThreshold: longContext?.inputTokensThreshold ?? null,
+      longContext: { enabled: Boolean(longContext), inputTokensThreshold: longContext?.inputTokensThreshold ?? null,
         inputPricePerMillion: longContext?.inputPricePerMillion ?? null, outputPricePerMillion: longContext?.outputPricePerMillion ?? null,
         cacheReadPricePerMillion: longContext?.cacheReadPricePerMillion ?? null,
         cacheWrite5MinutesPricePerMillion: longContext?.cacheWrite5MinutesPricePerMillion ?? null,

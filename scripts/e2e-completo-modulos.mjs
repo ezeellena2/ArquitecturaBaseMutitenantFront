@@ -257,7 +257,7 @@ async function turnOnWhatsApp(h, page, tenantId) {
 }
 
 async function savePersonalEnabled(h, page, enabled) {
-  await page.goto(new URL("/plataforma/asistente/configuracion", h.base).href);
+  await page.goto(new URL("/plataforma/asistente/configuracion?tab=retention", h.base).href);
   const field = page.getByRole("checkbox", { name: "Las personas pueden usar el asistente", exact: true });
   await field.waitFor();
   if (await field.isChecked() !== enabled) {
@@ -380,7 +380,7 @@ export async function runModuleCases(h) {
       const preserved = await read(h, page, "/api/organization/assistant/settings");
       assert.equal(preserved.version, settings.version); assert.equal(preserved.mode, settings.mode);
       await page.goto(new URL("/org/asistente/configuracion", h.base).href);
-      await heading(page, "Configuración"); await assertViewport(page);
+      await heading(page, "Configuración del Asistente"); await assertViewport(page);
       return "La política impidió OwnKey con el modo y la versión intactos, sin enviar una clave real.";
     });
     for (const [id, route] of [["23", "/api/me/assistant"], ["24", "/api/platform/assistant/models"], ["25", "/api/me/whatsapp/conversations"]]) await run(id, ["22"], async () => {
@@ -448,7 +448,7 @@ export async function runModuleCases(h) {
       await control("quotas", { ...actor, remainingMessages: 10, monthlyFraction: 0.8 });
       try {
         const dayResponse = page.waitForResponse(responseFor("day"));
-        await page.goto(new URL("/org/asistente/uso", h.base).href); await heading(page, "Uso");
+        await page.goto(new URL("/org/asistente/uso", h.base).href); await heading(page, "Uso del Asistente");
         const dayReply = await dayResponse; assert.equal(dayReply.status(), 200);
         const daily = await dayReply.json(); requirePrivateUsage(daily, "day", privateValues);
         assert.ok(daily.rows.items.every((row) => /^\d{4}-\d{2}-\d{2}$/u.test(row.day)));

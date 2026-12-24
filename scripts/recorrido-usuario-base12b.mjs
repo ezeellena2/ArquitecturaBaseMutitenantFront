@@ -20,7 +20,7 @@ export const base12bDefinitions = [
   definition("02", "Un permiso ajeno da 403 con su texto", "Quien administra roles abre un rol nuevo con un permiso que tiene; mientras lo edita, la Dueña le saca ese permiso. Al guardar, el servidor responde 403 y la pantalla dice por qué, sin guardar el rol."),
   definition("03", "El chat del Inicio sin cupo", "Sin consultas del día, el Inicio de la organización muestra el cartel de atención (blanco, con el filo y el triángulo) que dice cuándo vuelven, a las 00:00, en la hora de la organización y nombrándola, con la (i) del cupo de cada organización."),
   definition("04", "Dos subidas a la vez", "Elegir dos archivos a la vez en el chat del Inicio sube uno por vez: el segundo espera, y los dos quedan adjuntos."),
-  definition("05", "Un modelo nuevo en dos pasos", "En la configuración del asistente de Plataforma, agregar un modelo pide primero el proveedor y el modelo, y después los datos técnicos; al guardar, el modelo nuevo está en la lista."),
+  definition("05", "Un modelo nuevo en tres partes", "En la configuración del asistente de Plataforma, agregar un modelo pide primero el modelo, después sus capacidades y por último sus límites; al guardar, el modelo nuevo está en la lista."),
   definition("06", "Una fecha, un porcentaje y un mes como rango", "Uso del asistente de la organización dice el mes como rango («01/11/2026 – 30/11/2026») y el porcentaje pegado («80%»); Auditoría dice cada fecha con la hora después de una coma."),
   definition("07", "Un aviso de cada tipo", "Guardar dice que salió bien (verde, con tilde); un plazo fuera de rango marca el error en su campo (rojo); el tope del día es un cartel de atención (ámbar, con triángulo), y la (i) abre la información (gris)."),
   definition("08", "Elegir con la pieza", "La pieza elige una opción y varias, la zona horaria se busca por su ciudad y dice la hora de su país, y el filtro de Estado de Usuarios, que era un segmentado, es un filtro sin cantidad."),
@@ -477,18 +477,13 @@ export function base12bSteps(ctx) {
         return "Dos imágenes elegidas juntas subieron de a una al mandar la consulta, y las dos quedaron adjuntas.";
       } finally { page.off("request", started); page.off("requestfinished", finished); page.off("requestfailed", finished); }
     },
-    // 254 (F8): agregar un modelo va en dos pasos (en el teléfono, uno por grupo de datos técnicos) y queda en el catálogo.
+    // Agregar un modelo recorre las tres partes del diálogo (Modelo, Capacidades, Límites) y queda en el catálogo.
     "05": async () => {
       await ensureOperator();
       await createAssistantControl(env.command)("prepare", { email: ctx.operator, access: "platform" });
-      await platformPage.goto(url("/plataforma/asistente/configuracion"));
-      await heading(platformPage, "Configuración");
-      // El título llega antes que las pestañas: se espera la pestaña o el botón antes de ver si hay que cambiar de pestaña.
-      const catalog = platformPage.getByRole("tab", { name: /^Catálogo de modelos/u });
-      const addModel = platformPage.getByRole("button", { name: /^Agregar modelo$/u }).filter({ visible: true }).first();
-      await catalog.or(addModel).first().waitFor();
-      if (await catalog.count()) await catalog.click();
-      await addModel.click();
+      await platformPage.goto(url("/plataforma/asistente/configuracion?tab=catalog"));
+      await heading(platformPage, "Configuración del Asistente");
+      await platformPage.getByRole("button", { name: /^Agregar modelo$/u }).filter({ visible: true }).first().click();
       const dialog = platformPage.getByRole("dialog", { name: "Agregar modelo", exact: true });
       await dialog.waitFor();
       const model = `Recorrido ${width} ${tag}`;
@@ -496,33 +491,21 @@ export function base12bSteps(ctx) {
       await dialog.getByRole("textbox", { name: "ID", exact: true }).fill(`recorrido-${width}-${tag}`);
       await dialog.getByRole("textbox", { name: "Precio de entrada por millón", exact: true }).fill("3");
       await dialog.getByRole("textbox", { name: "Precio de salida por millón", exact: true }).fill("15");
-      const steps = [];
-      steps.push((await platformPage.getByText(/^Paso 1 de \d+$/u).filter({ visible: true }).first().innerText()).trim());
-      // Los datos técnicos obligatorios, en la pantalla en que estén (en el teléfono, cada grupo en su paso).
-      const technical = async () => {
-        const current = platformPage.getByRole("dialog");
-        // El contexto largo es opcional y sus tarifas se llaman como las de caché: en el teléfono, su paso queda vacío.
-        if (await current.getByText("Desde (tokens)", { exact: true }).isVisible()
-          && !await current.getByText(/^Contexto \(tokens\)/u).first().isVisible()) return;
-        // La casilla se toca por su rótulo, que cubre la fila (CheckboxField).
-        if (await current.getByRole("checkbox", { name: "Medio", exact: true }).isVisible()) await checkByLabel(platformPage, "Medio");
-        for (const [name, value] of [["Contexto (tokens)", "200000"], ["Salida máxima (tokens)", "64000"], ["Lectura de caché", "0,3"],
-          ["Escritura de 5 minutos", "3,75"], ["Escritura de 1 hora", "6"]]) {
-          const input = current.getByRole("textbox", { name, exact: true }).first();
-          if (await input.isVisible() && !await input.inputValue()) await input.fill(value);
-        }
-      };
-      // Hasta el último paso: «Siguiente»; el último dice «Agregar modelo».
-      for (let guard = 0; guard < 6; guard++) {
-        const next = platformPage.getByRole("dialog").getByRole("button", { name: "Siguiente", exact: true });
-        if (!await next.count()) break;
-        await next.click();
-        await platformPage.getByRole("dialog", { name: "Datos técnicos", exact: true }).waitFor();
-        steps.push((await platformPage.getByText(/^Paso \d+ de \d+$/u).filter({ visible: true }).first().innerText()).trim());
-        await technical();
-      }
-      assert.ok(steps.length >= 2, "Agregar un modelo va en dos pasos o más.");
-      await platformPage.getByRole("dialog").getByRole("button", { name: "Agregar modelo", exact: true }).click();
+      const part = async () => (await dialog.locator('button[aria-pressed="true"]').innerText()).trim();
+      const steps = [await part()];
+      const next = () => dialog.getByRole("button", { name: "Siguiente", exact: true }).click();
+      await next();
+      // La casilla se toca por su rótulo, que cubre la fila (CheckboxField).
+      await dialog.getByRole("checkbox", { name: "Medio", exact: true }).waitFor();
+      steps.push(await part());
+      await checkByLabel(platformPage, "Medio");
+      await next();
+      await dialog.getByRole("textbox", { name: "Contexto (tokens)", exact: true }).waitFor();
+      steps.push(await part());
+      for (const [name, value] of [["Contexto (tokens)", "200000"], ["Salida máxima (tokens)", "64000"], ["Lectura de caché", "0,3"],
+        ["Escritura de 5 minutos", "3,75"], ["Escritura de 1 hora", "6"]]) await dialog.getByRole("textbox", { name, exact: true }).fill(value);
+      assert.deepEqual(steps, ["Modelo", "Capacidades", "Límites"], "Agregar un modelo recorre sus tres partes.");
+      await dialog.getByRole("button", { name: "Agregar modelo", exact: true }).click();
       // Si venció la prueba reciente, la pestaña confirma «Confirmá que sos vos» sola y el código de la app puede esperar al
       // intervalo siguiente: hasta 90 s.
       await platformPage.getByText("Se guardó el modelo.", { exact: true }).first().waitFor({ timeout: 90_000 });
@@ -534,7 +517,7 @@ export function base12bSteps(ctx) {
       const assistant = createAssistantControl(env.command);
       await assistant("quotas", { email: owner, access: "business", remainingMessages: 50, monthlyFraction: 0.8 });
       await asOwner("/org/asistente/uso");
-      await heading(page, "Uso");
+      await heading(page, "Uso del Asistente");
       const month = page.getByRole("combobox", { name: "Mes", exact: true }).filter({ visible: true }).first();
       const range = (await month.innerText()).replace(/\s+/gu, " ").trim();
       assert.ok(isMonthRange(range), `El mes se dice como rango, y dice «${range}».`);
@@ -829,7 +812,7 @@ export function base12bSteps(ctx) {
       const assistant = createAssistantControl(env.command);
       const unreadable = async (target, route) => {
         await target.goto(url(route));
-        await heading(target, "Configuración");
+        await heading(target, "Configuración del Asistente");
         const notice = target.getByRole("dialog", { name: "Antes de tu primera consulta", exact: true });
         const issue = target.getByRole("alert").filter({ hasText: keyUnreadableText }).first();
         await issue.or(notice).first().waitFor();

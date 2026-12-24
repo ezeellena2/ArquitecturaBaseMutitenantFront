@@ -20,20 +20,12 @@
   },
   "usage": {
     "summary": "Usage summary",
-    "queriesNoun_one": "query",
-    "queriesNoun_other": "queries",
-    "peopleNoun_one": "person",
-    "peopleNoun_other": "people",
     "title": "Usage",
     "month": "Month",
     "progress": "Monthly budget usage",
-    "platformCost": "Cost with the platform key",
-    "organizations": "Organizations using it",
+    "platformCost": "Cost · Platform key",
+    "organizations": "Organizations",
     "queries": "Queries",
-    "monthlyBudget": "Monthly budget",
-    "of": "of",
-    "queriesNoun": "queries",
-    "peopleNoun": "people",
     "grouping": "Usage by day or person",
     "byDay": "By day",
     "byPerson": "By person",
@@ -43,14 +35,45 @@
     "day": "Day",
     "people": "People",
     "person": "Person",
-    "todayQueries": "Queries today",
     "monthQueries": "Queries this month",
     "monthCost": "Cost this month",
     "today": "Today",
-    "inMonth": "this month",
-    "ownBudget": "Its budget,",
     "limitReached": "Limit reached",
-    "empty": "No usage this month"
+    "empty": "No usage this month",
+    "heading": "Assistant usage",
+    "scope": "{{name}} · Usage summary",
+    "readOnly": "Usage view only. No chat or settings.",
+    "monthColumn": "Month",
+    "budget": "Budget",
+    "budgetTitle": "Monthly budget",
+    "ratio": "<value/> of <limit/>",
+    "dayTitle": "Usage by day",
+    "personTitle": "Usage by person",
+    "organizationTitle": "Usage by organization and key",
+    "keys": {
+      "PlatformKey": "Platform",
+      "OwnKey": "Own"
+    },
+    "notice": {
+      "title": "Usage alert",
+      "near": "You're close to the monthly budget.",
+      "reached": "You've reached the monthly budget. Quick queries are still available.",
+      "recipient": "Recipient",
+      "recipients": {
+        "PlatformKey": "Platform support",
+        "OwnKey": "Owners with a verified email"
+      },
+      "once": "One alert per key, month and threshold."
+    },
+    "payer": {
+      "platform": "The platform pays for <cost/> of this organization's usage.",
+      "own": "<cost/> with its own key. Not included in the Platform cost.",
+      "personal": "Combined cost for People. The budget covers all personal access.",
+      "operators": "Operator totals only. No users or conversations are shown."
+    },
+    "emptyHint": "Completed queries will show up here.",
+    "backToCurrent": "Back to the current month",
+    "noPeople": "No people to show"
   },
   "title": "Assistant",
   "policy": {
@@ -235,7 +258,7 @@
       "organization": "View {{name}}"
     }
   },
-"settings": {
+  "settings": {
   "retentionPart": { "label": "Home conversations", "help": "From {{min}} to {{max}} days. The conversations with the assistant.", "days_one": "day", "days_other": "days", "validation": "It has to be from {{min}} to {{max}}." },
   "title": "Settings",
   "keyAndModel": "Key and model",
@@ -248,8 +271,7 @@
   "recipientRequired": "To use {{organization}}’s key, an Owner must have a verified email address.",
   "ownKeyUnavailable": "The platform has not enabled an own key for {{organization}}.",
   "addEmail": "Add an email address",
-  "platformLimits": "The platform sets them.",
-  "platformBudget": "Set by the platform.",
+  "platformLimits": "The platform sets the limits.",
   "catalogId": "ID",
   "catalogInputPrice": "Input per million",
   "catalogOutputPrice": "Output per million",
@@ -271,12 +293,12 @@
   "noModels": "None",
   "limits": "Limits",
   "turnPlaces": {
-    "title": "Questions at a time",
-    "help": "How many assistant questions are answered at the same time. The ones over the limit wait their turn and the person sees how many are ahead.",
+    "title": "Queries at a time",
     "perOrganization": "Per organization",
     "platformKey": "With the Platform key, across all",
     "range": "From {{minimum}} to {{maximum}}.",
-    "queries": "questions"
+    "queries": "queries",
+    "waiting": "When every place is taken, the other queries wait their turn."
   },
   "whatsappLimits": {
     "title": "WhatsApp assistant limits",
@@ -302,10 +324,8 @@
   "saving": "Saving…",
   "saved": "Settings saved.",
   "back": "Back to More",
-  "general": "General",
   "catalog": "Model catalog",
   "addModel": "Add model",
-  "editModel": "Edit model",
   "editNamedModel": "Edit {{name}}",
   "modelSaved": "Model saved.",
   "name": "Name",
@@ -315,19 +335,11 @@
   "state": "Status",
   "active": "Active",
   "inactive": "Deactivated",
-  "modelActions": "Actions for {{name}}",
-  "actions": "Actions",
   "filterModels": "Filter models",
-  "searchModels": "Search models",
+  "searchModels": "Search by name or ID",
   "clearFilters": "Clear filters",
   "allModels": "All",
   "emptyModels": "No models",
-  "perMillion": "per million",
-  "steps": {
-    "step": "Step {{current}} of {{total}}",
-    "next": "Next",
-    "back": "Back"
-  },
   "issues": {
     "credentialRejected": "The provider rejected the key. Replace it.",
     "keyUnreadable": "We couldn't read the saved key: replace it.",
@@ -338,9 +350,6 @@
     "unsupportedProvider": "The connection is paused: this version doesn't recognize the saved provider. Save to choose one and load the key."
   },
   "technical": {
-    "title": "Technical data",
-    "change": "Change technical data",
-    "list": "{{items}} and {{last}}",
     "capabilities": "Capabilities",
     "supportsText": "Text",
     "supportsTools": "Tools",
@@ -356,10 +365,11 @@
     "cacheWrite5MinutesPricePerMillion": "5-minute writes",
     "cacheWrite1HourPricePerMillion": "1-hour writes",
     "longContext": "Long context",
-    "optional": "Optional",
     "inputTokensThreshold": "From (tokens)",
     "inputPricePerMillion": "Input per million",
-    "outputPricePerMillion": "Output per million"
+    "outputPricePerMillion": "Output per million",
+    "noTools": "Without tools, the model isn't offered for chat.",
+    "noPdf": "This model can't process PDF files."
   },
   "validation": {
     "technicalPrice": "Enter a rate greater than zero in USD.",
@@ -373,8 +383,48 @@
     "keyRejected": "Anthropic rejected the key.",
     "name": "Enter the name.",
     "providerId": "Enter the model ID.",
-    "textLength": "Enter a shorter text."
-  }
+    "textLength": "Enter a shorter text.",
+    "keyNotSaved": "The key was not saved. Enter it again."
+  },
+  "models": "Models",
+  "modelStateFilter": "Status: all",
+  "modelStateMenu": "Filter by status",
+  "emptyModelsHint": "Add the first one to get started.",
+  "noModelMatches": "No matches",
+  "noModelMatchesHint": "Check the model name or ID.",
+  "catalogError": "Couldn't load the catalog",
+  "catalogErrorHint": "The current settings haven't changed.",
+  "modelParts": "Model sections",
+  "nextPart": "Next",
+  "pageTitle": "Assistant settings",
+  "platformScope": "Platform · General settings",
+  "organizationScope": "{{organization}} · Organization",
+  "viewUsage": "View usage",
+  "sections": {
+    "general": "General",
+    "allowed": "Allowed models",
+    "limits": "Limits",
+    "retention": "WhatsApp and retention",
+    "operations": "Operation",
+    "catalog": "Catalog"
+  },
+  "modeHelp": {
+    "PlatformKey": "The platform pays and sets the limits.",
+    "OwnKey": "The organization pays the provider and sets its own limits."
+  },
+  "backToShared": "When you go back to the shared key, the platform limits apply.",
+  "sharedKeyLimits": "Once you save, the platform limits apply.",
+  "noBudget": "No limit",
+  "modelCost": "Model cost",
+  "inForce": "Model and limits",
+  "defaults": "Default model and effort",
+  "budgets": "Budgets",
+  "effortHelp": "How much the model thinks before answering. More effort takes longer and costs more.",
+  "effortUnavailable": "The selected model doesn't support this effort.",
+  "addKey": "Add key",
+  "addKeyShort": "Add",
+  "keyDialogHelp": "It is saved along with the other changes on this screen. Afterwards only the end of the key is shown.",
+  "keyReused": "If you had already added one, it is used again."
 },
   "tools": {
     "running": "Checking information…",
@@ -890,5 +940,54 @@
       }
     }
   },
-  "rateLimited": "You made many queries in a row. Try again in {{time}}."
+  "rateLimited": "You made many queries in a row. Try again in {{time}}.",
+  "operations": {
+    "inherit": "Use the configured model",
+    "inheritanceHelp": "By default, use the model configured in Platform or in the organization, as applicable. Choose a different model only if this task needs it. The model must support the task.",
+    "range": "Between {{minimum}} and {{maximum}}.",
+    "invalid": "Enter an integer within the allowed range. Provider timeout cannot exceed the turn timeout and organization places cannot exceed the queue.",
+    "title": "Operation",
+    "help": "Changes apply without a restart, to anything that starts after you save.",
+    "models": "Models by task",
+    "authoringModelId": "Prepare forms and catalogs",
+    "channelModelId": "WhatsApp conversations",
+    "documentModelId": "Read documents",
+    "unselected": "Not selected",
+    "speech": "Audio transcription · OpenAI",
+    "speechModel": "Transcription model",
+    "keyPresent": "Key stored",
+    "keyAbsent": "No transcription key",
+    "speechKeyAction": "OpenAI key",
+    "Keep": "Keep",
+    "Replace": "Replace",
+    "Remove": "Remove",
+    "speechApiKey": "New key",
+    "advanced": "Advanced settings",
+    "turnTimeoutSeconds": "Maximum turn duration (seconds)",
+    "providerTimeoutSeconds": "Provider timeout (seconds)",
+    "uploadConcurrencyLimit": "Uploads at once, per server",
+    "uploadQueueLimit": "Uploads waiting, per server",
+    "uploadQueuePerOrganization": "Uploads waiting, per organization",
+    "uploadBodyTimeoutSeconds": "Time limit to upload a file (seconds)",
+    "reason": "Reason for change",
+    "saved": "Operation settings updated",
+    "firstSave": "Nobody has saved this section yet. Until the first save, WhatsApp, document reading and form building keep working as before. From that save on, each task without its own model uses the configured model, which can add cost.",
+    "keyUnreadable": "We couldn't read the saved key. Replace it to transcribe audio again.",
+    "keyNotTested": "Saving doesn't test it with OpenAI: it is first used with the next audio.",
+    "speechModelHelp": "If you change it, audio that was already waiting is not transcribed and has to be recorded again.",
+    "turnTimeoutHelp": "It is also the maximum time to transcribe an audio. On WhatsApp, each reply or audio waits 5 minutes at most.",
+    "showAdvanced": "Show",
+    "hideAdvanced": "Hide",
+    "advancedHelp": "Turn duration, provider wait and file uploads.",
+    "reasonHelp": "It is kept in the platform audit log.",
+    "modelUnavailable": "This model is no longer active or doesn't support the task. Choose another one.",
+    "channelHelp": "It also builds forms on WhatsApp, for people with permission.",
+    "keyInvalid": "Paste the full key, without spaces.",
+    "reasonRequired": "Enter the reason.",
+    "noKeyChange": "No change",
+    "addKey": "Add",
+    "unevaluated": "Not evaluated",
+    "unevaluatedNotice": "Not evaluated: it hasn't passed our tests for this task yet. You can still use it.",
+    "inheritNotice": "The organization's or the platform's. It may not be evaluated for this task."
+  }
 }
