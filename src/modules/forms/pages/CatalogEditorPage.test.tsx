@@ -10,7 +10,8 @@ import type { FormCatalogFieldDetail, FormCatalogItemRow, FormCatalogResponse, U
 import { formsOwner, formsReader, mountForms, withoutFields } from "../test/support";
 
 const base = "/api/organization/forms/catalogs";
-const path = "/org/formularios/catalogos/c-motivos";
+const url = "/org/formularios/catalogos/c-motivos";
+const path = `${url}?tab=options`;
 const catalog = (extra: Partial<FormCatalogResponse> = {}): FormCatalogResponse => ({
   id: "c-motivos", name: "Motivos de visita", description: "Por qué se visita a un cliente.", source: "Manual", valueType: "Text",
   isActive: true, usable: true, canManage: true, itemCounts: { total: 4, active: 3 }, modifiedAtUtc: "2026-11-20T13:00:00Z", version: 7, ...withoutFields(), ...extra,
@@ -45,6 +46,8 @@ async function openEditor(me = formsOwner) {
   return mounted;
 }
 
+/** Las pestañas del catálogo (V4A-Manual): lo que no está abierto sigue montado, escondido. */
+const openTab = (user: { click: (element: Element) => Promise<void> }, name: string) => user.click(screen.getByRole("tab", { name }));
 const textbox = (name: string) => screen.getByRole("textbox", { name });
 /** Los ⋮ (Radix) se abren con el teclado en jsdom, como en RowActions.test. */
 async function openMenu(user: { keyboard: (text: string) => Promise<void> }, name: string) {
@@ -157,6 +160,7 @@ describe("CatalogEditorPage (FRM-Catalogo)", () => {
     const { user, router } = await openEditor();
     expect(screen.getByText("Por aprobar")).toBeVisible();
     expect(screen.getByText(/La pidió Lucía en el chat del Inicio/)).toBeVisible();
+    await openTab(user, "Resumen");
     const name = textbox("Nombre");
     await user.clear(name);
     await user.type(name, "Motivos corregidos");
@@ -170,7 +174,7 @@ describe("CatalogEditorPage (FRM-Catalogo)", () => {
     await user.click(screen.getByRole("button", { name: "Aprobar y activar" }));
     await waitFor(() => expect(approved).toHaveBeenCalledExactlyOnceWith({ version: 8 }));
     await waitFor(() => expect(screen.queryByText("Por aprobar")).not.toBeInTheDocument());
-    expect(router.state.location.pathname).toBe(path);
+    expect(router.state.location.pathname).toBe(url);
   });
 
   it("confirma el descarte con la versión leída y lo oculta a quien no puede administrar", async () => {
@@ -196,12 +200,14 @@ describe("CatalogEditorPage (FRM-Catalogo)", () => {
     await waitFor(() => expect(router.state.location.pathname).toBe("/org/formularios/catalogos"));
   });
 
-  it("abre con «El catálogo», la vista previa y la tabla editable, sin cambios para guardar y sin problemas de accesibilidad", async () => {
-    const { container } = await openEditor();
-    const catalogSection = screen.getByRole("region", { name: "El catálogo" });
-    expect(within(catalogSection).getAllByRole("term").map((term) => term.textContent)).toEqual(["De dónde salen", "Tipo de valor"]);
-    expect(within(catalogSection).getAllByRole("definition").map((value) => value.textContent)).toEqual(["Escritas a mano", "Texto"]);
+  it("«Resumen» lleva «El catálogo» y la vista previa, y «Opciones», la tabla editable, sin cambios para guardar y sin problemas de accesibilidad", async () => {
+    const { container, user } = await openEditor();
     expect(textbox("Texto de Seguimiento")).toHaveValue("Seguimiento");
+    expect(await axe(container)).toHaveNoViolations();
+    await openTab(user, "Resumen");
+    const catalogSection = screen.getByRole("region", { name: "El catálogo" });
+    expect(within(catalogSection).getAllByRole("term").map((term) => term.textContent)).toEqual(["Tipo de valor", "Opciones", "Campos"]);
+    expect(within(catalogSection).getAllByRole("definition").map((value) => value.textContent)).toEqual(["Texto", "4", "0"]);
     expect(screen.getByRole("group", { name: "Cómo se elige" })).toBeInTheDocument();
     expect(saveButton()).toBeDisabled();
     expect(await axe(container)).toHaveNoViolations();
@@ -263,6 +269,7 @@ describe("CatalogEditorPage (FRM-Catalogo)", () => {
 
   it("en la vista previa, las opciones se marcan también con el teclado (accesibilidad)", async () => {
     const { user } = await openEditor();
+    await openTab(user, "Resumen");
     const preview = screen.getByRole("group", { name: "Así lo ve quien lo recibe" });
     await user.click(within(preview).getByRole("button", { name: /Elegí una opción/ }));
     within(preview).getByRole("button", { name: "Pregunta" }).focus();
@@ -605,7 +612,7 @@ describe("CatalogEditorPage: crear (idempotencia)", () => {
     await user.click(screen.getByRole("button", { name: "Crear catálogo" }));
     expect(await screen.findByText("No pudimos conectarnos. Revisá tu conexión.")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Crear catálogo" }));
-    await waitFor(() => expect(router.state.location.pathname).toBe(path));
+    await waitFor(() => expect(router.state.location.pathname).toBe(url));
     expect(keys).toHaveLength(2);
     expect(keys[0]).toMatch(/^[0-9a-f-]{36}$/);
     expect(keys[1]).toBe(keys[0]);
@@ -627,7 +634,7 @@ describe("CatalogEditorPage: crear (idempotencia)", () => {
     await user.click(screen.getByRole("textbox", { name: /^Nombre/ }));
     await user.paste(" de visita");
     await user.click(screen.getByRole("button", { name: "Crear catálogo" }));
-    await waitFor(() => expect(router.state.location.pathname).toBe(path));
+    await waitFor(() => expect(router.state.location.pathname).toBe(url));
     expect(keys).toHaveLength(2);
     expect(keys[1]).not.toBe(keys[0]);
   });
@@ -721,9 +728,10 @@ describe("CatalogEditorPage: los errores (errores.md)", () => {
   });
 
   it("«Descartar» queda habilitado sin cambios y el nombre y la descripción llevan el tope del contrato", async () => {
-    await openEditor();
+    const { user } = await openEditor();
     expect(screen.getByRole("button", { name: "Descartar" })).toBeEnabled();
     expect(saveButton()).toBeDisabled();
+    await openTab(user, "Resumen");
     expect(screen.getByRole("textbox", { name: /^Nombre/ })).toHaveAttribute("maxLength", "60");
     expect(screen.getByRole("textbox", { name: /^Descripción/ })).toHaveAttribute("maxLength", "300");
     expect(screen.getByRole("textbox", { name: /^Descripción/ })).not.toHaveAttribute("placeholder");
@@ -738,11 +746,11 @@ describe("CatalogEditorPage, la banda y lo que la rodea (FRM-Catalogo y M-FRM-Ca
     expect(status.parentElement?.querySelector("[data-slot=status-dot]")).toHaveClass("bg-[var(--punto-ok)]");
   });
 
-  it("«No se puede usar» va en rojo, con su punto y su motivo en la (i)", async () => {
+  it("«No se puede usar» va en blanco sobre la banda, con su punto rojo y su motivo en la (i)", async () => {
     serve({ detail: catalog({ usable: false, unusableReason: "NoActiveOptions" }) });
     await openEditor();
     const status = screen.getByText("No se puede usar").closest("span.inline-flex");
-    expect(status).toHaveClass("text-[var(--peligro)]");
+    expect(status?.parentElement).toHaveClass("[&_*]:text-[var(--superficie)]");
     expect(status?.querySelector("[data-slot=status-dot]")).toHaveClass("bg-[var(--peligro)]");
     expect(within(status as HTMLElement).getByRole("button", { name: "Más información sobre No se puede usar" })).toBeInTheDocument();
   });
@@ -774,13 +782,17 @@ describe("CatalogEditorPage, la banda y lo que la rodea (FRM-Catalogo y M-FRM-Ca
     expect(screen.queryByText("Nombre del catálogo", { selector: "label, label *" })).not.toBeInTheDocument();
   });
 
-  it("en el teléfono, «Así lo ve quien lo recibe» es el ojo de la barra y «El catálogo» tiene su título a la vista", async () => {
+  it("en el teléfono, un catálogo nuevo abre «Así lo ve quien lo recibe» desde el ojo de la barra; uno guardado la lleva en «Resumen», debajo de «El catálogo»", async () => {
     const restore = asPhone();
     try {
-      mountForms(formsOwner, path);
+      const nuevo = mountForms(formsOwner, "/org/formularios/catalogos/nuevo");
       const eye = await screen.findByRole("button", { name: "Así lo ve quien lo recibe" });
       expect(eye.querySelector("svg")).not.toBeNull();
       expect(eye).not.toHaveTextContent("Así lo ve quien lo recibe");
+      nuevo.unmount();
+      mountForms(formsOwner, url);
+      expect(await screen.findByRole("region", { name: "Así lo ve quien lo recibe" })).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Así lo ve quien lo recibe" })).not.toBeInTheDocument();
       expect(screen.getByRole("heading", { name: "El catálogo" })).not.toHaveClass("sr-only");
       expect(screen.getByText("Activo").parentElement?.querySelector("[data-slot=status-dot]")).toBeNull();
     } finally { restore(); }
@@ -897,7 +909,7 @@ describe("CatalogEditorPage, «Opciones» (FRM-Catalogo y M-FRM-Catalogo, verifi
       const code = within(item).getByText("Código");
       expect(code.tagName).toBe("DT");
       expect(code.nextElementSibling).toHaveTextContent("SEG");
-      expect(item.closest("ul")).toHaveClass("rounded-[0.875rem]");
+      expect(item.closest("section")).toHaveClass("max-md:rounded-2xl");
       const cobranza = screen.getByText("Cobranza");
       expect(cobranza).toHaveClass("text-[var(--t3)]");
       expect(within(cobranza.closest("li") as HTMLElement).getByText("De baja").parentElement?.querySelector("[data-slot=status-dot]")).not.toBeNull();
@@ -905,7 +917,7 @@ describe("CatalogEditorPage, «Opciones» (FRM-Catalogo y M-FRM-Catalogo, verifi
       await user.click(screen.getByRole("button", { name: "Acciones de Motivos de visita" }));
       const menu = await screen.findByRole("menu", { name: "Acciones de Motivos de visita" });
       expect(within(menu).getAllByRole("menuitem").map((entry) => entry.textContent)).toEqual(
-        ["Exportar", "Descargar la plantilla", "Ordenar por…", "Generar los códigos que faltan", "Dar de baja el catálogo", "Borrar catálogo"]);
+        ["Importar", "Exportar", "Descargar la plantilla", "Ordenar por…", "Generar los códigos que faltan", "Dar de baja el catálogo", "Borrar catálogo"]);
     } finally { restore(); }
   });
 
@@ -927,7 +939,8 @@ describe("CatalogEditorPage, «Opciones» (FRM-Catalogo y M-FRM-Catalogo, verifi
     const restore = asPhone();
     try {
       mountForms(formsOwner, "/org/formularios/catalogos/nuevo");
-      expect(await screen.findByText("Todavía no hay opciones.")).toHaveClass("font-semibold");
+      await screen.findByText("Todavía no hay opciones.");
+      expect(within(options()).getByText("Todavía no hay opciones.")).toBeVisible();
     } finally { restore(); }
   });
 });
@@ -935,6 +948,7 @@ describe("CatalogEditorPage, «Opciones» (FRM-Catalogo y M-FRM-Catalogo, verifi
 describe("CatalogEditorPage, «Así lo ve quien lo recibe» (FRM-Catalogo y M-FRM-Catalogo, verificación de la E12)", () => {
   it("en la compu va suelto: el segmentado chico y centrado, y el teléfono con su franja, «⌄» y «Enviar» apagado hasta elegir", async () => {
     const { user } = await openEditor();
+    await openTab(user, "Resumen");
     const aside = screen.getByRole("region", { name: "Así lo ve quien lo recibe" });
     expect(aside).not.toHaveClass("border");
     expect(within(aside).getByRole("group", { name: "Cómo se elige" }).parentElement).toHaveClass("justify-center");
@@ -953,6 +967,7 @@ describe("CatalogEditorPage, «Así lo ve quien lo recibe» (FRM-Catalogo y M-FR
 
   it("con «Varias», «Elegí hasta 3» va debajo de «× Formulario», con las casillas en la hoja", async () => {
     const { user } = await openEditor();
+    await openTab(user, "Resumen");
     const aside = screen.getByRole("region", { name: "Así lo ve quien lo recibe" });
     await user.click(within(aside).getByRole("button", { name: "Varias" }));
     const phone = within(aside).getByRole("group", { name: "Así lo ve quien lo recibe" });
@@ -961,17 +976,17 @@ describe("CatalogEditorPage, «Así lo ve quien lo recibe» (FRM-Catalogo y M-FR
     expect(within(phone).getAllByRole("checkbox").length).toBe(3);
   });
 
-  it("en el teléfono, el ojo abre la lista de opciones en una tarjeta, sin el marco del teléfono", async () => {
+  it("en el teléfono, «Resumen» lleva la lista de opciones en una tarjeta, sin el marco del teléfono", async () => {
     const restore = asPhone();
     try {
-      const { user } = mountForms(formsOwner, path);
-      await user.click(await screen.findByRole("button", { name: "Así lo ve quien lo recibe" }));
-      const dialog = await screen.findByRole("dialog", { name: "Así lo ve quien lo recibe" });
-      expect(dialog.querySelector("[data-slot=preview-phone]")).toBeNull();
-      expect(dialog.querySelector("[data-slot=preview-card]")).not.toBeNull();
-      expect(within(dialog).getByText("Seguimiento")).toBeInTheDocument();
-      expect(within(dialog).getByText("Visita programada a un cliente actual")).toBeInTheDocument();
-      expect(within(dialog).queryByRole("group", { name: "Cómo se elige" })).not.toBeInTheDocument();
+      mountForms(formsOwner, url);
+      const preview = await screen.findByRole("region", { name: "Así lo ve quien lo recibe" });
+      await within(preview).findByText("Seguimiento");
+      expect(preview.querySelector("[data-slot=preview-phone]")).toBeNull();
+      expect(preview.querySelector("[data-slot=preview-card]")).not.toBeNull();
+      expect(within(preview).getByText("Seguimiento")).toBeInTheDocument();
+      expect(within(preview).getByText("Visita programada a un cliente actual")).toBeInTheDocument();
+      expect(within(preview).queryByRole("group", { name: "Cómo se elige" })).not.toBeInTheDocument();
     } finally { restore(); }
   });
 });
@@ -982,9 +997,10 @@ describe("CatalogEditorPage, los campos (E13)", () => {
   const conPlazo = (extra: Partial<FormCatalogResponse> = {}) => catalog({ fields: [plazo], ...extra });
   const conValor = (value: string) => motivos.map((row) => row.id === "i-seg" ? { ...row, fields: { "f-plazo": value } } : row);
 
-  it("«En WhatsApp» va debajo de «El catálogo»; elegir la descripción la arma en la vista previa y viaja sola en el PUT", async () => {
+  it("en «WhatsApp», elegir la descripción la arma en la vista previa y viaja sola en el PUT", async () => {
     serve({ detail: conPlazo(), items: conValor("1500") });
     const { user } = await openEditor();
+    await openTab(user, "WhatsApp");
     await user.click(await screen.findByRole("button", { name: pickerName("Descripción · hasta 300") }));
     await user.click(await screen.findByRole("option", { name: /^Plazo/ }));
     await user.keyboard("{Escape}");
@@ -1002,7 +1018,8 @@ describe("CatalogEditorPage, los campos (E13)", () => {
     server.use(http.get(`${base}/c-motivos`, () => HttpResponse.json(puts.length ? catalog({ version: 8, fields: [cuit] }) : catalog())));
     const { user } = await openEditor();
     // Sin campos, «Agregar campos» abre en uno nuevo.
-    await user.click(screen.getByRole("button", { name: /^Agregar campos/ }));
+    await openTab(user, "Campos");
+    await user.click(screen.getByRole("button", { name: "Agregar campos" }));
     const dialog = await screen.findByRole("dialog", { name: "Campos de «Motivos de visita»" });
     await user.paste("CUIT");
     await user.click(within(dialog).getByRole("button", { name: "Listo" }));
@@ -1011,6 +1028,7 @@ describe("CatalogEditorPage, los campos (E13)", () => {
     expect(puts[0].fields).toEqual([{ localId: expect.stringMatching(/^local-/) as string, key: "cuit", name: "CUIT", type: "Text", sourceCatalogId: null,
       required: false, unique: false, maxLength: null, min: null, max: null, role: "Data" }]);
     expect(puts[0].confirmedFieldRemovals).toBeUndefined();
+    await openTab(user, "Opciones");
     expect(await screen.findByRole("textbox", { name: "CUIT de Seguimiento" })).toBeEnabled();
   });
 
@@ -1019,7 +1037,8 @@ describe("CatalogEditorPage, los campos (E13)", () => {
     const { user } = await openEditor();
     await user.clear(textbox("Plazo de Seguimiento"));
     await user.paste("30");
-    await user.click(screen.getByRole("button", { name: /^Agregar campos/ }));
+    await openTab(user, "Campos");
+    await user.click(screen.getByRole("button", { name: "Editar campos" }));
     const dialog = await screen.findByRole("dialog", { name: "Campos de «Motivos de visita»" });
     await user.click(within(dialog).getByRole("button", { name: "Quitar campo" }));
     const question = await screen.findByRole("alertdialog", { name: "Quitar «Plazo»" });
@@ -1037,7 +1056,8 @@ describe("CatalogEditorPage, los campos (E13)", () => {
     const { user } = await openEditor();
     await user.clear(textbox("Plazo de Seguimiento"));
     await user.paste("30");
-    await user.click(screen.getByRole("button", { name: /^Agregar campos/ }));
+    await openTab(user, "Campos");
+    await user.click(screen.getByRole("button", { name: "Editar campos" }));
     const dialog = await screen.findByRole("dialog", { name: "Campos de «Motivos de visita»" });
     await user.click(within(dialog).getByRole("button", { name: pickerName("Tipo") }));
     await user.click(await screen.findByRole("option", { name: "Texto" }));
@@ -1101,14 +1121,19 @@ describe("CatalogEditorPage, los campos (E13)", () => {
 
   it("con solo formcatalogs.read: «Campos», la columna de cada campo en la tabla de lectura y «En WhatsApp» apagado", async () => {
     serve({ detail: conPlazo({ canManage: false }), items: conValor("1500") });
-    mountForms(formsReader, path);
+    const { user } = mountForms(formsReader, path);
     // «Seguimiento» también es «Por ejemplo» de «En WhatsApp» (E13).
     expect((await screen.findAllByText("Seguimiento")).length).toBeGreaterThan(0);
-    expect(screen.getByRole("button", { name: "Campos · 1" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /^Agregar campos/ })).not.toBeInTheDocument();
     expect(screen.getByRole("columnheader", { name: "Plazo" })).toBeInTheDocument();
     expect(screen.getByText("1.500")).toBeInTheDocument();
     expect(screen.queryByRole("textbox", { name: "Plazo de Seguimiento" })).not.toBeInTheDocument();
+    await openTab(user, "Campos");
+    expect(screen.queryByRole("button", { name: /^(Agregar|Editar) campos/ })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Plazo" }));
+    const fields = await screen.findByRole("dialog", { name: "Campos de «Motivos de visita»" });
+    expect(within(fields).queryByRole("button", { name: "Listo" })).not.toBeInTheDocument();
+    await user.click(within(fields).getAllByRole("button", { name: "Cerrar" })[0]!);
+    await openTab(user, "WhatsApp");
     expect(screen.getByRole("button", { name: pickerName("Título · hasta 30 caracteres") })).toBeDisabled();
     expect(screen.getByRole("button", { name: pickerName("Descripción · hasta 300") })).toBeDisabled();
   });
@@ -1304,16 +1329,19 @@ describe("CatalogEditorPage, editar mientras se guarda (KAN-152)", () => {
     const second = textbox("Texto de Venta nueva");
     await user.clear(second);
     await user.paste("Venta capital");
+    await openTab(user, "Resumen");
     const nameInput = screen.getByRole("textbox", { name: /^Nombre/ });
     await user.clear(nameInput);
     await user.paste("Motivos 2027");
 
+    await openTab(user, "Opciones");
     releaseFirst();
     expect(await screen.findByText("Guardamos el catálogo.")).toBeVisible();
 
     // Lo guardado quedó; lo escrito durante el guardado sigue pendiente con «Guardar cambios» habilitado.
     await waitFor(() => expect(textbox("Texto de Seguimiento centro")).toHaveValue("Seguimiento centro"));
     expect(textbox("Texto de Venta capital")).toHaveValue("Venta capital");
+    await openTab(user, "Resumen");
     expect(screen.getByRole("textbox", { name: /^Nombre/ })).toHaveValue("Motivos 2027");
     expect(saveButton()).toBeEnabled();
 
@@ -1577,12 +1605,14 @@ describe("CatalogEditorPage, Tanda 12 (KAN-171, KAN-172, KAN-173, KAN-175, KAN-1
       }, { status: 400 }),
     });
     const { user } = await openEditor();
-    await user.click(screen.getByRole("button", { name: /^Agregar campos/ }));
+    await openTab(user, "Campos");
+    await user.click(screen.getByRole("button", { name: "Editar campos" }));
     const fieldsDialog = await screen.findByRole("dialog", { name: "Campos de «Motivos de visita»" });
     await user.click(within(fieldsDialog).getByRole("button", { name: pickerName("Tipo") }));
     await user.click(await screen.findByRole("option", { name: "Número entero" }));
     await user.click(within(fieldsDialog).getByRole("button", { name: "Listo" }));
 
+    await openTab(user, "Opciones");
     await openMenu(user, "Más acciones de las opciones");
     await user.click(await screen.findByRole("menuitem", { name: /Ordenar por…/ }));
     const sortDialog = await screen.findByRole("dialog", { name: "Ordenar las opciones" });
@@ -1686,12 +1716,14 @@ describe("CatalogEditorPage, Tanda 12 (KAN-171, KAN-172, KAN-173, KAN-175, KAN-1
     const plazo: FormCatalogFieldDetail = { id: "f-plazo", key: "plazo", name: "Plazo de pago", type: "WholeNumber", required: false, unique: false, isActive: true, valuesCount: 0, inUse: false };
     serve({ detail: catalog({ fields: [zona, plazo] }) });
     const { user } = await openEditor();
-    await user.click(screen.getByRole("button", { name: /^Agregar campos/ }));
+    await openTab(user, "Campos");
+    await user.click(screen.getByRole("button", { name: "Editar campos" }));
     const fieldsDialog = await screen.findByRole("dialog", { name: "Campos de «Motivos de visita»" });
     await user.click(within(fieldsDialog).getByRole("button", { name: "Quitar campo" }));
     await user.click(within(screen.getByRole("alertdialog", { name: "Quitar «Zona»" })).getByRole("button", { name: "Quitar el campo" }));
     await user.click(within(fieldsDialog).getByRole("button", { name: "Listo" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    await openTab(user, "Opciones");
     await openMenu(user, "Más acciones de las opciones");
     await user.click(await screen.findByRole("menuitem", { name: /Ordenar por…/ }));
     const sortDialog = await screen.findByRole("dialog", { name: "Ordenar las opciones" });

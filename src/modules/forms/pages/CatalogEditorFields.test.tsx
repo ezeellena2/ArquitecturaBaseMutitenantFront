@@ -1,6 +1,7 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
 import { pickerName } from "@/test/picker";
 import { asPhone, cardData } from "@/test/utils/phone";
@@ -11,7 +12,12 @@ import { formsOwner, formsReader, mountForms, withoutFields } from "../test/supp
 // ejemplo» reciben el borrador, que ya viene con la región del idioma («12/03/2021», «2500,5») y en el tipo guardado, y lo leen
 // así antes de formatearlo.
 const base = "/api/organization/forms/catalogs";
-const path = "/org/formularios/catalogos/c-motivos";
+const url = "/org/formularios/catalogos/c-motivos";
+const path = `${url}?tab=options`;
+const fieldsPath = `${url}?tab=fields`;
+/** Las pestañas del catálogo (V4A-Manual): lo que no está abierto sigue montado, escondido. */
+const openTab = (user: { click: (element: Element) => Promise<void> }, name: string) => user.click(screen.getByRole("tab", { name }));
+
 const alta: FormCatalogFieldDetail = { id: "f-alta", key: "alta", name: "Alta", type: "Date", required: false, unique: false, isActive: true, valuesCount: 1, inUse: false };
 const tasa: FormCatalogFieldDetail = { id: "f-tasa", key: "tasa", name: "Tasa", type: "DecimalNumber", required: false, unique: false, isActive: true, valuesCount: 1, inUse: false };
 const catalog: FormCatalogResponse = {
@@ -79,15 +85,17 @@ describe("los valores de los campos fuera de su celda (E13)", () => {
         page: 1, pageSize: 10, totalCount: 1, totalPages: 1, hasPrevious: false, hasNext: false })),
       http.get(`${base}/c-zonas/items`, () => HttpResponse.json({ items: [capital], page: 1, pageSize: 100, totalCount: 1, totalPages: 1, hasPrevious: false, hasNext: false })),
     );
-    const { user } = mountForms(formsOwner, path);
+    const { user } = mountForms(formsOwner, `${url}?tab=whatsapp`);
     const example = () => screen.getByRole("group", { name: "Por ejemplo" });
     await waitFor(() => expect(example()).toHaveTextContent("SeguimientoCapital"));
-    await user.click(screen.getByRole("button", { name: /^Agregar campos/ }));
+    await openTab(user, "Campos");
+    await user.click(screen.getByRole("button", { name: "Editar campos" }));
     const dialog = await screen.findByRole("dialog", { name: "Campos de «Motivos de visita»" });
     await user.click(within(dialog).getByRole("button", { name: pickerName("Tipo") }));
     await user.click(await screen.findByRole("option", { name: "Número entero" }));
     await user.click(within(dialog).getByRole("button", { name: "Listo" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    await openTab(user, "WhatsApp");
     expect(example()).toHaveTextContent("SeguimientoCapital");
     expect(example()).not.toHaveTextContent("z-cap");
   });
@@ -103,8 +111,8 @@ describe("los valores de los campos fuera de su celda (E13)", () => {
   });
 });
 
-describe("el encabezado de Opciones con campos (FRM-Catalogo-13 y M-FRM-Catalogo-13)", () => {
-  it("en la compu, «+ Agregar campos · 2» como «+ Agregar opción»; con un campo rechazado, solo el número va en rojo", async () => {
+describe("la pestaña «Campos» (V4A-Manual) y el encabezado de Opciones con campos", () => {
+  it("lista cada campo con su tipo y su papel; uno rechazado se dice arriba, queda marcado y «Revisar» toma el foco", async () => {
     let puts = 0;
     server.use(http.put(`${base}/c-motivos`, () => {
       puts++;
@@ -112,21 +120,22 @@ describe("el encabezado de Opciones con campos (FRM-Catalogo-13 y M-FRM-Catalogo
         errors: { "fields.0.type": ["1 opción tiene un valor que no es un número entero."] }, invalidCount: 1,
         invalidRows: [{ position: 1, itemId: "i-seg", text: "Seguimiento", reason: "invalid" }] }, { status: 400 });
     }));
-    const { user } = mountForms(formsOwner, path);
-    const fieldsButton = await screen.findByRole("button", { name: "Agregar campos · 2" });
-    expect(fieldsButton.querySelector("svg")).not.toBeNull();
-    expect(screen.getByRole("button", { name: "Agregar opción" }).querySelector("svg")).not.toBeNull();
-    await user.click(fieldsButton);
+    const { user, container } = mountForms(formsOwner, fieldsPath);
+    const row = async (name: string) => (await screen.findByRole("button", { name })).closest("tr")!;
+    expect([...(await row("Tasa")).cells].map((cell) => cell.textContent)).toEqual(["Tasa", "Número con decimales", "Dato"]);
+    expect(await axe(container)).toHaveNoViolations();
+    // El nombre abre «Campos de …» en ese campo.
+    await user.click(screen.getByRole("button", { name: "Alta" }));
     const dialog = await screen.findByRole("dialog", { name: "Campos de «Motivos de visita»" });
     await user.click(within(dialog).getByRole("button", { name: pickerName("Tipo") }));
     await user.click(await screen.findByRole("option", { name: "Número entero" }));
     await user.click(within(dialog).getByRole("button", { name: "Listo" }));
     await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
     await waitFor(() => expect(puts).toBe(1));
-    expect(await screen.findByText("«Alta» · Tipo: 1 opción tiene un valor que no es un número entero.")).toBeInTheDocument();
-    const rejected = screen.getByRole("button", { name: "Agregar campos · 2" });
-    expect(rejected).not.toHaveClass("text-[var(--peligro)]");
-    expect(rejected.querySelector("[data-rejected]")).toHaveClass("text-[var(--peligro)]", "bg-[var(--peligro-t)]");
+    expect((await screen.findByRole("button", { name: "Revisar" })).closest("[role=alert]")).toHaveTextContent("«Alta» · Tipo: 1 opción tiene un valor que no es un número entero.");
+    expect((await row("Alta")).cells[0]).toHaveTextContent("Tiene un error");
+    expect((await row("Tasa")).cells[0]).not.toHaveTextContent("Tiene un error");
+    await waitFor(() => expect(screen.getByRole("button", { name: "Revisar" })).toHaveFocus());
   });
 
   // KAN-290: quitar un campo sin confirmar muestra el aviso con el nombre real del campo quitado, sea el último o el primero.
@@ -144,8 +153,8 @@ describe("el encabezado de Opciones con campos (FRM-Catalogo-13 y M-FRM-Catalogo
       }),
     );
 
-    const { user } = mountForms(formsOwner, path);
-    await user.click(await screen.findByRole("button", { name: "Agregar campos · 2" }));
+    const { user } = mountForms(formsOwner, fieldsPath);
+    await user.click(await screen.findByRole("button", { name: "Editar campos" }));
     let dialog = await screen.findByRole("dialog", { name: "Campos de «Motivos de visita»" });
     await user.click(within(dialog).getByRole("button", { name: /Tasa/ }));
     await user.click(within(dialog).getByRole("button", { name: "Quitar campo" }));
@@ -155,7 +164,7 @@ describe("el encabezado de Opciones con campos (FRM-Catalogo-13 y M-FRM-Catalogo
     expect(await screen.findByText("«Tasa»: Confirmá que quitás sus valores.")).toBeVisible();
 
     await user.click(screen.getByRole("button", { name: "Descartar" }));
-    await user.click(await screen.findByRole("button", { name: "Agregar campos · 2" }));
+    await user.click(await screen.findByRole("button", { name: "Editar campos" }));
     dialog = await screen.findByRole("dialog", { name: "Campos de «Motivos de visita»" });
     await user.click(within(dialog).getByRole("button", { name: "Quitar campo" }));
     await user.click(within(dialog).getByRole("button", { name: "Quitar el campo" }));
@@ -189,8 +198,8 @@ describe("el encabezado de Opciones con campos (FRM-Catalogo-13 y M-FRM-Catalogo
       }),
     );
 
-    const { user } = mountForms(formsOwner, path);
-    await user.click(await screen.findByRole("button", { name: "Agregar campos · 1" }));
+    const { user } = mountForms(formsOwner, fieldsPath);
+    await user.click(await screen.findByRole("button", { name: "Editar campos" }));
     let dialog = await screen.findByRole("dialog", { name: "Campos de «Motivos de visita»" });
     await user.click(within(dialog).getByRole("button", { name: "Agregar campo" }));
     await user.type(within(dialog).getByRole("textbox", { name: "Nombre" }), "Zona");
@@ -199,7 +208,7 @@ describe("el encabezado de Opciones con campos (FRM-Catalogo-13 y M-FRM-Catalogo
     await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
     await waitFor(() => expect(sentBodies).toHaveLength(1));
 
-    await user.click(screen.getByRole("button", { name: "Agregar campos · 2" }));
+    await user.click(screen.getByRole("button", { name: "Editar campos" }));
     dialog = await screen.findByRole("dialog", { name: "Campos de «Motivos de visita»" });
     await user.click(within(dialog).getByRole("button", { name: /Zona/ }));
     expect(within(dialog).getByRole("textbox", { name: "Clave" })).toHaveValue("zona");
@@ -212,7 +221,7 @@ describe("el encabezado de Opciones con campos (FRM-Catalogo-13 y M-FRM-Catalogo
     expect(screen.queryByText("Ya la usó un campo quitado.")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled();
 
-    await user.click(screen.getByRole("button", { name: "Agregar campos · 2" }));
+    await user.click(screen.getByRole("button", { name: "Editar campos" }));
     dialog = await screen.findByRole("dialog", { name: "Campos de «Motivos de visita»" });
     await user.click(within(dialog).getByRole("button", { name: /Zona/ }));
     expect(within(dialog).getByRole("img", { name: "No cambia: el campo ya está guardado" })).toBeVisible();
@@ -223,16 +232,18 @@ describe("el encabezado de Opciones con campos (FRM-Catalogo-13 y M-FRM-Catalogo
     beforeEach(() => { restore = asPhone(); });
     afterEach(() => restore());
 
-    it("debajo del título, «Agregar opción» y «Agregar campos · 2», dos botones iguales y sin «+», y «Columnas» a todo el ancho antes de la búsqueda", async () => {
-      mountForms(formsOwner, path);
-      const fieldsButton = await screen.findByRole("button", { name: "Agregar campos · 2" });
+    it("en uno nuevo, «Agregar opción» y «Agregar campos» son dos botones iguales y sin «+»; en uno guardado, «Columnas» va a todo el ancho antes de la búsqueda", async () => {
+      const nuevo = mountForms(formsOwner, "/org/formularios/catalogos/nuevo");
+      const fieldsButton = await screen.findByRole("button", { name: "Agregar campos · 0" });
       const add = screen.getByRole("button", { name: "Agregar opción" });
       expect(add.parentElement).toBe(fieldsButton.parentElement);
       for (const button of [add, fieldsButton]) {
         expect(button).toHaveClass("h-11", "border-[var(--borde2)]");
         expect(button.querySelector("svg")).toBeNull();
       }
-      const columns = screen.getByRole("button", { name: /Columnas/ });
+      nuevo.unmount();
+      mountForms(formsOwner, path);
+      const columns = await screen.findByRole("button", { name: /Columnas/ });
       expect(columns).toHaveClass("w-full", "h-11");
       const search = screen.getByRole("searchbox", { name: "Buscar opción" });
       expect(columns.compareDocumentPosition(search) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

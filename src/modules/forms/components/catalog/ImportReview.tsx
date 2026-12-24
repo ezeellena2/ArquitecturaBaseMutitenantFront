@@ -3,13 +3,14 @@ import { useTranslation } from "react-i18next";
 import { pageSizes } from "@/shared/api/pageSizes";
 import { useFormat } from "@/shared/format/useFormat";
 import { cn } from "@/shared/lib/utils";
+import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Banner } from "@/shared/ui/Banner";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { loadingBlock } from "@/shared/ui/PageLoading";
 import { Pagination } from "@/shared/ui/Pagination";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
 import { TabCount, Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/ui/tabs";
-import type { FormCatalogFieldDetail, FormCatalogImportErrorRow, FormCatalogValueType } from "../../api/types";
+import type { FormCatalogFieldDetail, FormCatalogImportErrorRow, FormCatalogImportPreviewResponse, FormCatalogValueType } from "../../api/types";
 import { importListOf, importListTabs, type CatalogImport, type ImportListTab } from "../../hooks/useCatalogImport";
 import { catalogFieldLimits } from "../../lib/catalogFields";
 import { ambiguousReadings, importColumnOf, normalizeHeader } from "../../lib/catalogImport";
@@ -33,6 +34,17 @@ function ReviewTable({ label, refreshing, children }: { label: string; refreshin
 }
 
 /**
+ * Los errores y los cambios en el teléfono (M-V4A-Importar): una fila del archivo por renglón, porque sus tres y cinco columnas
+ * no entran. Mientras se vuelve a leer, queda atenuada y fuera de alcance, como la tabla.
+ */
+function ReviewCards({ label, refreshing, children }: { label: string; refreshing: boolean; children: ReactNode }) {
+  return <ul aria-label={label} aria-busy={refreshing || undefined} inert={refreshing || undefined}
+    className={cn("divide-y divide-[var(--borde)] overflow-hidden rounded-[0.625rem] border border-[var(--borde)]", refreshing && "opacity-55")}>{children}</ul>;
+}
+
+const cardRow = "block text-[0.8125rem] text-[var(--t2)]";
+
+/**
  * La «Revisión» de importar opciones (FRM-Catalogo-Importar, 120), sin guardar: el archivo, la hoja, las filas leídas y las
  * que no cambian, y Errores, Altas, Cambios (lado a lado, 138) y Bajas por fila y columna, de a páginas. Las cuatro listas
  * son los grupos de datos de lo leído, en pestañas como dibuja el tablero (pantallas-y-ui, la excepción de la E12).
@@ -40,6 +52,7 @@ function ReviewTable({ label, refreshing, children }: { label: string; refreshin
 export function ImportReview({ imp, valueType, fields = [] }: { imp: CatalogImport; valueType: FormCatalogValueType; fields?: readonly FormCatalogFieldDetail[] }) {
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
+  const { phone } = useAppChrome();
   const id = useId();
   const { review, subject, refreshing, reviewing, failureText } = imp;
   if (!subject || !(reviewing || review || failureText)) return null;
@@ -103,8 +116,32 @@ export function ImportReview({ imp, valueType, fields = [] }: { imp: CatalogImpo
   };
 
   const empty = (key: ImportListTab, span: number) => <TableRow><TableCell colSpan={span} className={cn(cell, "text-[var(--t3)]")}>{t(`forms:catalog.import.empty.${key}`)}</TableCell></TableRow>;
+  const rowLabel = (row: number) => t("forms:catalog.import.rowNumber", { row: format.formatInteger(row) });
+  const emptyCard = (key: ImportListTab) => <li className="px-3 py-3 text-[var(--t3)]">{t(`forms:catalog.import.empty.${key}`)}</li>;
+  const errorCards = (items: readonly FormCatalogImportErrorRow[]) => <ReviewCards label={t("forms:catalog.import.tabs.errors")} refreshing={refreshing}>
+    {items.length ? items.map((row, index) => <li key={`${row.row}-${row.column ?? ""}-${index}`} className="px-3 py-2.5">
+      <span className={cardRow}>{rowLabel(row.row)}</span>
+      <span className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-3 leading-snug">
+        <b className="font-semibold wrap-anywhere">{columnText(row.column)}</b><span className="wrap-anywhere">{issueText(row)}</span>
+      </span>
+    </li>) : emptyCard("errors")}
+  </ReviewCards>;
+  // Lado a lado (138) no entra: de cada columna que cambió, lo de antes y, debajo, lo de después.
+  const changedCards = (items: FormCatalogImportPreviewResponse["changed"]["items"]) => <ReviewCards label={t("forms:catalog.import.tabs.changed")} refreshing={refreshing}>
+    {items.length ? items.map((row, index) => {
+      const starts = index === 0 || items[index - 1].row !== row.row || items[index - 1].code !== row.code;
+      return <li key={`${row.row}-${row.code}-${row.column}-${index}`} className="px-3 pt-2.5">
+        {starts ? <span className={cn(cardRow, "flex flex-wrap justify-between gap-x-3")}><span>{rowLabel(row.row)}</span><span className={cn(codeText, "wrap-anywhere")}>{row.code}</span></span> : null}
+        <b className="block font-semibold wrap-anywhere">{columnText(row.column)}</b>
+        <DetailGrid flush phone className="-mx-3 mt-1.5 border-t border-[var(--borde)]" items={[
+          { key: "before", label: t("forms:catalog.import.before"), value: changeText(row.column, row.before) },
+          { key: "after", label: t("forms:catalog.import.after"), value: changeText(row.column, row.after) },
+        ]} />
+      </li>;
+    }) : emptyCard("changed")}
+  </ReviewCards>;
   const lists = review ? {
-    errors: <ReviewTable label={t("forms:catalog.import.tabs.errors")} refreshing={refreshing}>
+    errors: phone ? errorCards(review.errors.items) : <ReviewTable label={t("forms:catalog.import.tabs.errors")} refreshing={refreshing}>
       <TableHeader><TableRow className="border-b-[var(--borde-cab)]">
         <TableHead className={numberHead}>{t("forms:catalog.import.row")}</TableHead>
         <TableHead className={cn(head, "w-32")}>{t("forms:catalog.import.column")}</TableHead>
@@ -120,7 +157,7 @@ export function ImportReview({ imp, valueType, fields = [] }: { imp: CatalogImpo
     </ReviewTable>,
     added: <ReviewTable label={t("forms:catalog.import.tabs.added")} refreshing={refreshing}>
       <TableHeader><TableRow className="border-b-[var(--borde-cab)]">
-        <TableHead className={cn(head, "w-40")}>{t("forms:catalog.columns.code")}</TableHead>
+        <TableHead className={cn(head, "w-40 max-md:w-29")}>{t("forms:catalog.columns.code")}</TableHead>
         <TableHead className={head}>{t("forms:catalog.columns.text")}</TableHead>
       </TableRow></TableHeader>
       <TableBody refreshing={refreshing}>
@@ -131,7 +168,7 @@ export function ImportReview({ imp, valueType, fields = [] }: { imp: CatalogImpo
       </TableBody>
     </ReviewTable>,
     // Lado a lado (138): la fila y el código una vez, y de cada columna que cambió, lo de antes y lo de después.
-    changed: <ReviewTable label={t("forms:catalog.import.tabs.changed")} refreshing={refreshing}>
+    changed: phone ? changedCards(review.changed.items) : <ReviewTable label={t("forms:catalog.import.tabs.changed")} refreshing={refreshing}>
       <TableHeader><TableRow className="border-b-[var(--borde-cab)]">
         <TableHead className={numberHead}>{t("forms:catalog.import.row")}</TableHead>
         <TableHead className={cn(head, "w-28")}>{t("forms:catalog.columns.code")}</TableHead>
@@ -158,7 +195,7 @@ export function ImportReview({ imp, valueType, fields = [] }: { imp: CatalogImpo
     </ReviewTable>,
     deactivated: <ReviewTable label={t("forms:catalog.import.tabs.deactivated")} refreshing={refreshing}>
       <TableHeader><TableRow className="border-b-[var(--borde-cab)]">
-        <TableHead className={cn(head, "w-40")}>{t("forms:catalog.columns.code")}</TableHead>
+        <TableHead className={cn(head, "w-40 max-md:w-29")}>{t("forms:catalog.columns.code")}</TableHead>
         <TableHead className={head}>{t("forms:catalog.columns.text")}</TableHead>
       </TableRow></TableHeader>
       <TableBody refreshing={refreshing}>
@@ -200,8 +237,9 @@ export function ImportReview({ imp, valueType, fields = [] }: { imp: CatalogImpo
           { key: "unchanged", label: t("forms:catalog.import.unchanged"), value: format.formatInteger(review.unchanged) },
         ]} />
         <Tabs value={imp.tab} onValueChange={(next) => imp.chooseTab(next as ImportListTab)} className="gap-2.5">
-          <TabsList aria-label={t("forms:catalog.import.lists")} className="h-9 gap-1 border-b border-[var(--borde)]">
-            {importListTabs.map((key) => <TabsTrigger key={key} value={key} disabled={refreshing} className="h-9 px-3 text-[0.8125rem]">
+          <TabsList aria-label={t("forms:catalog.import.lists")} // En el teléfono, de a dos: con miles de filas, en un renglón «Bajas» queda escondida.
+            className="h-9 gap-1 border-b border-[var(--borde)] max-md:h-auto max-md:grid-flow-row max-md:auto-cols-auto max-md:grid-cols-2 max-md:pb-2">
+            {importListTabs.map((key) => <TabsTrigger key={key} value={key} disabled={refreshing} className="h-9 px-3 text-[0.8125rem] max-md:px-2">
               {t(`forms:catalog.import.tabs.${key}`)}<TabCount>{importListOf(review, key).totalCount}</TabCount>
             </TabsTrigger>)}
           </TabsList>

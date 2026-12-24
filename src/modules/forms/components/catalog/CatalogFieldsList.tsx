@@ -21,7 +21,7 @@ function FieldNameText({ field }: { field: CatalogFieldDraft }) {
 }
 
 /** El triángulo de un campo que rechazó el servidor. */
-function ErrorMark({ field }: { field: CatalogFieldDraft }) {
+export function ErrorMark({ field }: { field: CatalogFieldDraft }) {
   const { t } = useTranslation("forms");
   if (!Object.values(field.errors ?? {}).some(Boolean)) return null;
   return <span title={t("forms:catalog.optionsDialog.hasError")} className="inline-flex shrink-0 text-[var(--peligro)]">
@@ -30,7 +30,7 @@ function ErrorMark({ field }: { field: CatalogFieldDraft }) {
   </span>;
 }
 
-function NewBadge({ field }: { field: CatalogFieldDraft }) {
+export function NewBadge({ field }: { field: CatalogFieldDraft }) {
   const { t } = useTranslation("forms");
   if (field.id !== null) return null;
   return <span className="rounded-[0.375rem] bg-[var(--alerta-t)] px-1.5 text-[0.71875rem] font-semibold text-[var(--alerta-tx)]">{t("forms:catalog.fieldsDialog.newBadge")}</span>;
@@ -80,14 +80,15 @@ export function DesktopFieldsList({ list, selectedKey, readOnly, labelledBy, onS
  * La lista del teléfono (M-FRM-Catalogo-Campos, 291, y M-FRM-Catalogo-16): cada campo con su número y su nombre, y su tipo y su
  * papel en `DetailGrid`, cada uno en su renglón (263); tocarlo abre el campo.
  */
-export function PhoneFieldsList({ list, labelledBy, onSelect }: {
+export function PhoneFieldsList({ list, labelledBy, label, onSelect }: {
   list: readonly CatalogFieldDraft[];
-  labelledBy: string;
+  labelledBy?: string;
+  label?: string;
   onSelect: (key: string) => void;
 }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
-  return <ul aria-labelledby={labelledBy} className="border-t border-[var(--borde)]">
+  return <ul aria-labelledby={labelledBy} aria-label={label} className="border-t border-[var(--borde)]">
     {list.map((field) => <li key={field.localKey} className="relative flex flex-col gap-2 border-b border-[var(--borde)] px-4 py-3">
       <button type="button" onClick={() => onSelect(field.localKey)} className="flex w-full items-center gap-2 text-left text-[0.90625rem] after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-[var(--foco)]">
         <span className="w-6 shrink-0 text-[var(--t3)] tabular-nums"><FieldNumber field={field} list={list} /></span>

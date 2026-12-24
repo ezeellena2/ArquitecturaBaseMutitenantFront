@@ -78,7 +78,7 @@ export function CatalogPreviewPhone({ options, withSwitch = true }: { options: r
       picked.length ? "bg-[var(--ok)]" : "bg-[color-mix(in_oklch,var(--ok)_50%,transparent)]")}>{t("forms:catalog.preview.send")}</p>;
   const close = <span aria-hidden="true" className="text-[1.125rem] leading-none font-normal text-[var(--t2)]">{"×"}</span>;
   return <div className="flex flex-col gap-2.5">
-    {withSwitch ? <div className="flex justify-center [&>[data-slot=segmented]]:w-40 [&>[data-slot=segmented]]:self-auto">
+    {withSwitch ? <div className="flex justify-center [&>[data-slot=segmented]]:w-56 [&>[data-slot=segmented]]:self-auto">
       <SegmentedControl aria-label={t("forms:catalog.preview.howToChoose")} options={[
         { key: "one", label: t("forms:catalog.preview.one"), pressed: !multiple, onSelect: () => switchTo(false) },
         { key: "many", label: t("forms:catalog.preview.many"), pressed: multiple, onSelect: () => switchTo(true) },

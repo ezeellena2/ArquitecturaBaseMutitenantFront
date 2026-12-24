@@ -5,6 +5,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vite
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
 import { choose, pickerName } from "@/test/picker";
+import { asPhone } from "@/test/utils/phone";
 import { saveBlobAs } from "@/shared/lib/saveFile";
 import type { FormCatalogFieldDetail, FormCatalogImportErrorRow, FormCatalogImportPreviewResponse, FormCatalogItemRow, FormCatalogResponse } from "../../api/types";
 import { formsOwner, mountForms, withoutFields } from "../../test/support";
@@ -89,7 +90,7 @@ function serve({ preview = (page: number) => HttpResponse.json(previewOf(page)),
 }
 
 async function openImport() {
-  const mounted = mountForms(formsOwner, "/org/formularios/catalogos/c-prov");
+  const mounted = mountForms(formsOwner, "/org/formularios/catalogos/c-prov?tab=options");
   await screen.findByRole("textbox", { name: "Texto de Abrasivos del Sur" });
   await mounted.user.click(screen.getByRole("button", { name: "Importar" }));
   const dialog = await screen.findByRole("dialog", { name: "Importar opciones a «Proveedores»" });
@@ -116,6 +117,67 @@ beforeEach(async () => {
   serve();
 });
 afterEach(() => { vi.unstubAllGlobals(); });
+
+describe("Importar opciones en el teléfono (M-V4A-Importar)", () => {
+  async function openFromMenu() {
+    asPhone();
+    const mounted = mountForms(formsOwner, "/org/formularios/catalogos/c-prov?tab=options");
+    await screen.findByText("Abrasivos del Sur", { selector: "li *" });
+    const trigger = screen.getByRole("button", { name: "Acciones de Proveedores" });
+    await mounted.user.click(trigger);
+    return { ...mounted, trigger };
+  }
+
+  it("se abre desde el ⋮ de «Opciones», se pega en un cuadro de texto que se puede corregir y, al cerrar, el foco vuelve al ⋮", async () => {
+    const { user, trigger } = await openFromMenu();
+    await user.click(await screen.findByRole("menuitem", { name: "Importar" }));
+    const dialog = await screen.findByRole("dialog", { name: "Importar opciones a «Proveedores»" });
+    await waitFor(() => expect(screen.getAllByRole("dialog")).toHaveLength(1));
+    await choose(user, "Desde", "Pegar desde Excel");
+    const box = within(dialog).getByRole("textbox", { name: "Filas pegadas" });
+    expect(box).toHaveAttribute("placeholder", "Código, Texto, Detalle");
+    await user.click(within(dialog).getByRole("button", { name: "Revisar" }));
+    expect(box).toHaveAccessibleDescription("Pegá las filas.");
+    await user.click(box);
+    await user.paste("PRV-1098\tBulones Mar del Plat");
+    await user.keyboard("a");
+    expect(box).toHaveValue("PRV-1098\tBulones Mar del Plata");
+    expect(within(within(dialog).getByRole("table", { name: "Filas pegadas" })).getByText("Bulones Mar del Plata")).toBeVisible();
+    expect(await axe(dialog)).toHaveNoViolations();
+    await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+    await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
+  it("la revisión lista cada fila con su problema y cada cambio con su antes y su después, sin tablas de cinco columnas", async () => {
+    const { user } = await openFromMenu();
+    await user.click(await screen.findByRole("menuitem", { name: "Importar" }));
+    const dialog = await screen.findByRole("dialog", { name: "Importar opciones a «Proveedores»" });
+    fireEvent.change(within(dialog).getByLabelText("Archivo"), { target: { files: [new FetchFile(["xlsx"], "proveedores.xlsx")] } });
+    await user.click(within(dialog).getByRole("button", { name: "Revisar" }));
+    const errors = await within(dialog).findByRole("list", { name: "Errores" });
+    expect(within(errors).getAllByRole("listitem")[0]).toHaveTextContent("Fila 37CódigoEstá repetido en la fila 52.");
+    expect(await axe(dialog)).toHaveNoViolations();
+    await user.click(within(dialog).getByRole("tab", { name: /^Cambios/ }));
+    const changes = within(within(dialog).getByRole("list", { name: "Cambios" })).getAllByRole("listitem");
+    expect(changes[0]).toHaveTextContent("Fila 11PRV-0010TextoAntesCementos del PlataDespuésCementos del Plata S.A.");
+    // La misma fila no se repite en su segundo cambio.
+    expect(changes[1]).not.toHaveTextContent("Fila 11");
+    await user.click(within(dialog).getByRole("button", { name: /^Aplicar sin/ }));
+    await waitFor(() => expect(applies).toHaveLength(1));
+  });
+
+  it("con cambios sin guardar queda apagado, con su motivo", async () => {
+    asPhone();
+    const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-prov?tab=options");
+    await screen.findByText("Abrasivos del Sur", { selector: "li *" });
+    await user.click(screen.getByRole("button", { name: "Borrar Abrasivos del Sur" }));
+    await user.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Borrar opción" }));
+    await user.click(screen.getByRole("button", { name: "Acciones de Proveedores" }));
+    const action = await screen.findByRole("menuitem", { name: "Importar" });
+    expect(action).toHaveAttribute("aria-disabled", "true");
+    expect(action).toHaveAccessibleDescription("Guardá o descartá los cambios antes de importar.");
+  });
+});
 
 describe("ImportDialog (FRM-Catalogo-Importar)", () => {
   it("«Desde» va en la pieza (262): pegar arma la grilla del catálogo, marca «Pegá las filas.», deja afuera una columna ajena y revisa lo pegado como un CSV que agrega", async () => {
