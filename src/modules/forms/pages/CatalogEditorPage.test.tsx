@@ -1707,7 +1707,12 @@ describe("CatalogEditorPage, Tanda 12 (KAN-171, KAN-172, KAN-173, KAN-175, KAN-1
     expect(screen.queryByText("El título queda vacío.")).not.toBeInTheDocument();
     await user.click(saveButton());
     await waitFor(() => expect(puts).toHaveLength(1));
-    expect(await screen.findByText("El título queda vacío.")).toBeInTheDocument();
+    // El rechazo es de qué va en el título: abre WhatsApp y marca ese campo. En Opciones, la opción que lo causa queda en rojo.
+    await waitFor(() => expect(screen.getByRole("tab", { name: "WhatsApp" })).toHaveAttribute("aria-selected", "true"));
+    expect(screen.getByText("Revisá qué va en el título y en la descripción.")).toBeVisible();
+    await waitFor(() => expect(screen.getByRole("button", { name: /^Título/ })).toHaveFocus());
+    await openTab(user, "Opciones");
+    expect(screen.getByText("El título queda vacío.")).toBeVisible();
     expect(textbox("Código de Garantía")).toHaveAttribute("aria-invalid", "true");
   });
 
