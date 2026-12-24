@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -79,5 +79,23 @@ describe("Integraciones de Plataforma", () => {
     await user.click(await screen.findByRole("tab", { name: "Integraciones" }));
     expect(await screen.findByText("Todavía no hay integraciones.")).toBeVisible();
     expect(screen.queryByRole("button", { name: "Crear a pedido" })).not.toBeInTheDocument();
+  });
+
+  it("consulta una credencial releyendo la lista y filtra por estado", async () => {
+    const user = userEvent.setup();
+    const asked: string[] = [];
+    const row = { id: "erp", name: "ERP central", status: "active", prefix: "abcd", last4: "1234", version: 1, lastUsedAtUtc: null,
+      expiresAtUtc: "2027-03-31T15:00:00Z", roles: [{ roleId: "read", roleName: "Auditor" }] };
+    server.use(http.get(base, ({ request }) => { asked.push(new URL(request.url).search); return HttpResponse.json(page([row])); }));
+    mount(false);
+    await user.click(await screen.findByRole("tab", { name: "Integraciones" }));
+    await user.click(await screen.findByRole("button", { name: "ERP central" }));
+    const quick = within(await screen.findByRole("dialog", { name: "Integración" }));
+    expect(await quick.findByText("Auditor")).toBeVisible();
+    await user.click(quick.getAllByRole("button", { name: "Cerrar" }).at(-1)!);
+    expect(screen.queryByRole("button", { name: "Acciones de ERP central" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /^Estado/ }));
+    await user.click(await screen.findByRole("option", { name: "Vencidas" }));
+    await waitFor(() => expect(asked.at(-1)).toContain("status=expired"));
   });
 });

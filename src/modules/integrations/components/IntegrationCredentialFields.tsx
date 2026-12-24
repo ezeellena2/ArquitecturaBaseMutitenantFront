@@ -1,3 +1,4 @@
+import { Monitor, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { useController, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -10,6 +11,7 @@ import { Section, SectionFields } from "@/shared/ui/Section";
 import { Textarea } from "@/shared/ui/textarea";
 import { integrationCompanyOptions, integrationRoleOptions, type IntegrationCredentialDetail, type IntegrationScope } from "../api/credentials";
 import { credentialDescriptionLength, credentialNameLength, credentialReasonLength, type CredentialFormValues } from "../lib/credentialForm";
+import { credentialRolesText } from "../lib/credentialRoles";
 import { IntegrationExpiryPicker } from "./IntegrationExpiryPicker";
 
 const noCompany = "none";
@@ -26,7 +28,7 @@ export function IntegrationCredentialFields({ form, credential, scope, pending }
   const expiration = useController({ control: form.control, name: "expiresInDays" });
   const { errors } = form.formState;
   return <>
-    <Section title={t("form.integration")} phone={scope ? "loose" : "inset"}>
+    <Section title={t("form.system")} phone={scope ? "loose" : "card"} headingIcon={scope ? undefined : <Monitor className="size-4" />}>
       <SectionFields className="grid gap-3.5 md:grid-cols-2">
         {readOnly ? <ReadOnlyField label={t("columns.name")}>{credential.name}</ReadOnlyField>
           : <FormField label={t("columns.name")} required error={errors.name?.message}>
@@ -69,12 +71,20 @@ function IntegrationRoleFields({ form, credential, scope, pending }: {
     .map((role) => ({ value: role.roleId, label: role.roleName }));
   const chosen = (company: string | null) => roles.field.value.filter((role) => role.companyId === company).map((role) => role.roleId);
   function assign(company: string | null, roleIds: string[]) {
-    roles.field.onChange([...roles.field.value.filter((role) => role.companyId !== company), ...roleIds.map((roleId) => ({ roleId, companyId: company }))]);
+    // Un nombre ya elegido se conserva: las opciones que lo trajeron pueden haber salido de la caché.
+    const current = roles.field.value.filter((role) => role.companyId === company);
+    const known = [...(company ? companyRoles : organizationRoles).knownItems, ...(company ? companyRoles : organizationRoles).items];
+    const companyName = company === null ? null : current[0]?.companyName ?? [...companies.knownItems, ...companies.items].find(({ id }) => id === company)?.name
+      ?? selectedCompanies.find(({ value }) => value === company)?.label ?? null;
+    roles.field.onChange([...roles.field.value.filter((role) => role.companyId !== company), ...roleIds.map((roleId) => ({
+      roleId, companyId: company, companyName,
+      roleName: current.find((role) => role.roleId === roleId)?.roleName ?? savedRoles(company).find(({ value }) => value === roleId)?.label ?? known.find(({ id }) => id === roleId)?.name ?? "",
+    }))]);
   }
-  return <Section title={t("columns.roles")} help={t("form.rolesHelp")} phone={scope ? "loose" : "inset"}>
+  return <Section title={t("form.ownRoles")} help={t("form.rolesHelp")} phone={scope ? "loose" : "card"} headingIcon={scope ? undefined : <ShieldCheck className="size-4" />}>
     <SectionFields className="grid gap-3.5 md:grid-cols-2">
       {credential?.status === "revoked" ? <ReadOnlyField label={t("columns.roles")}>
-        {assignments.length ? assignments.map((role) => role.companyName ? t("roleInCompany", { role: role.roleName, company: role.companyName }) : role.roleName).join(", ") : t("form.noRoles")}
+        {credentialRolesText(assignments, t)}
       </ReadOnlyField> : <>
         <div className="md:col-span-2"><FormField label={t("form.organizationRoles")} error={roles.fieldState.error?.message}>
           <Picker multiple disabled={pending} value={chosen(null)} onChange={(ids) => assign(null, ids)}
