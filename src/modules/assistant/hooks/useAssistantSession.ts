@@ -2,17 +2,20 @@ import { useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo
 import { flushSync } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
+import { useLocation, useNavigate } from "react-router";
 import { MessageNotSentError } from "@assistant-ui/react";
+import { Bookmark, BookmarkMinus, FileDown, FileText } from "lucide-react";
 import type { AssistantAuthoringKind, AssistantAttachmentSummaryResponse, AssistantConversationSummaryResponse, AssistantMessageResponse, SendAssistantMessageRequest } from "@/modules/assistant/api/types";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage, isConcurrencyConflict } from "@/shared/api/errorMessage";
-import { toastError } from "@/shared/ui/sonner";
+import { takeAssistantConversation } from "@/shared/assistant-actions";
+import { toastError, toastSuccess } from "@/shared/ui/sonner";
 import type { RowAction } from "@/shared/ui/RowActions";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { useFormat } from "@/shared/format/useFormat";
 import { useModuleAssistantProposal } from "@/shared/modules/useModules";
-import { CopyIcon, PencilIcon, TrashIcon } from "@/shared/ui/icons";
+import { PencilIcon, TrashIcon } from "@/shared/ui/icons";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { acceptAssistantNotice, assistantConversationQueryKey, assistantQueryKeyRoot, createAssistantConversation, deleteAssistantConversation, fetchAssistantConversation, runAssistantQuick, setAssistantFeedback, updateAssistantConversation } from "../api/assistant";
 import { deleteAssistantAttachment, downloadAssistantAttachment, uploadAssistantAttachment } from "../api/attachments";
@@ -38,7 +41,16 @@ export function useAssistantSession(props: AssistantHomeProps) {
   const canAuthor = access === "business" && allowAuthoring;
   const client = useQueryClient();
   const { phone } = useAppChrome();
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  // «Volver al Asistente» trae la conversación de la propuesta. Se toma una vez y sale del historial, así recargar, volver
+  // atrás o elegir otra no la repone. Si ya no existe o es ajena, su 404 sigue el camino de siempre (`recoverConversation`).
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [selectedId, setSelectedId] = useState<string | null>(() => takeAssistantConversation(location.state).conversationId);
+  const forgetReturn = useEffectEvent(() => {
+    const { conversationId, rest } = takeAssistantConversation(location.state);
+    if (conversationId) void navigate(location, { replace: true, state: rest });
+  });
+  useEffect(() => { forgetReturn(); }, []);
   const [generation, setGeneration] = useState(0);
   const narrow = useMediaQuery("(max-width: 1023px)", { ignorePrint: true });
   const [historyPreference, setCollapsed] = useState<boolean>();
@@ -323,26 +335,30 @@ export function useAssistantSession(props: AssistantHomeProps) {
     const edit = (kind: "rename" | "delete", trigger: HTMLButtonElement | null) => {
       setHistoryOpen(false);
       // Una conversación que no se puede leer (0064 §6) se borra con la versión de su fila: su GET responde 409.
-      if (kind === "rename" || !conversation.available) { setDialog({ kind, conversation, trigger }); return; }
+      if (!conversation.available) { setDialog({ kind, conversation, trigger }); return; }
       // Un envío propio ya puede haber cambiado la versión aunque su fila de
       // historial todavía no se haya invalidado. La base se captura al abrir;
       // confirmar conserva esa versión y no reintenta un conflicto posterior.
       fire(async (context) => {
         const current = await read(conversation.id, context);
-        setDialog({ kind, conversation: current.conversation, trigger });
+        setDialog({ kind, conversation: current.conversation, trigger, activeTurn: current.activeTurnId !== null });
       }, conversation.id);
     };
     const remove = { label: t("history.delete"), accessibleName: t("history.delete"), icon: TrashIcon, destructive: true, onSelect: (trigger: HTMLButtonElement | null) => edit("delete", trigger) };
     // Lo único que se puede hacer con una conversación no disponible es borrarla (Asistente-Org, «Conversación no disponible»).
     if (!conversation.available) return [{ ...remove, accessibleName: `${remove.accessibleName}: ${title}` }];
     return [
-      ...(conversation.hasDeletedAccount ? [] : [{ label: t(conversation.isSaved ? "history.unsave" : "history.save"), accessibleName: t(conversation.isSaved ? "history.unsave" : "history.save"), icon: CopyIcon, onSelect: () => fire(async (context) => {
-        await updateAssistantConversation(scope, conversation.id, { isSaved: !conversation.isSaved, version: conversation.version }, context.signal);
-        context.assertActive(); await invalidateHistory(context);
+      ...(conversation.hasDeletedAccount ? [] : [{ label: t(conversation.isSaved ? "history.unsave" : "history.save"), accessibleName: t(conversation.isSaved ? "history.unsave" : "history.save"), icon: conversation.isSaved ? BookmarkMinus : Bookmark, onSelect: () => fire(async (context) => {
+        // Con la respuesta en curso, el envío propio ya cambió la versión.
+        const { conversation: current } = await read(conversation.id, context);
+        await updateAssistantConversation(scope, conversation.id, { isSaved: !conversation.isSaved, version: current.version }, context.signal);
+        context.assertActive();
+        toastSuccess(t(conversation.isSaved ? "history.unsaveDone" : "history.saveDone"));
+        await invalidateHistory(context);
         if (selectedId === conversation.id) { await latest.current.detail.refetch(); context.assertActive(); }
       }, conversation.id) }]),
       { label: t("history.rename"), accessibleName: t("history.rename"), icon: PencilIcon, onSelect: (trigger: HTMLButtonElement | null) => edit("rename", trigger) },
-      ...(["markdown", "pdf"] as const).map((format) => ({ label: t(`history.export.${format}`), accessibleName: t(`history.export.${format}`), icon: CopyIcon, onSelect: () => exportConversation(conversation, format) })),
+      ...(["markdown", "pdf"] as const).map((format) => ({ label: t(`history.export.${format}`), accessibleName: t(`history.export.${format}`), icon: format === "pdf" ? FileDown : FileText, onSelect: () => exportConversation(conversation, format) })),
       remove,
     ].map((action) => ({ ...action, accessibleName: `${action.accessibleName}: ${title}` }));
   }
@@ -358,6 +374,7 @@ export function useAssistantSession(props: AssistantHomeProps) {
       if (original.kind === "delete") {
         await deleteAssistantConversation(scope, original.conversation.id, original.conversation.version, context.signal);
         assertDialog();
+        toastSuccess(t("history.deleteDone"));
         operations.retireConversation(original.conversation.id);
         client.removeQueries({ queryKey: [...root, "detail", original.conversation.id] });
         if (selectedId === original.conversation.id) {

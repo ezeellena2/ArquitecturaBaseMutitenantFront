@@ -183,12 +183,11 @@ export async function inviteFromProposalInTwoTabs({ page, base, width, names }) 
     `La tarjeta dice ${JSON.stringify(rows)}.`);
   const open = card.getByRole("link", { name: "Revisar e invitar", exact: true });
   if (phone) {
-    // Decisión 291 y M-Asistente-Org-Acciones: en el teléfono el botón va en la banda de arriba, alineado al inicio, a su
-    // ancho y con alto de 44, antes de los datos.
+    // F045 (M-V2G-Propuesta): el botón va al pie de la tarjeta, a todo el ancho y con alto de 44, después de los datos.
     const [box, cardBox, dataBox] = await Promise.all([open.boundingBox(), card.boundingBox(), card.locator("dl").boundingBox()]);
     assert.ok(box && cardBox && dataBox, "La tarjeta, sus datos y el botón están a la vista.");
-    assert.ok(box.y + box.height <= dataBox.y, "En el teléfono el botón va en la banda, arriba de los datos.");
-    assert.ok(box.x - cardBox.x <= 16 && box.width < cardBox.width * 0.8, "En el teléfono el botón va al inicio de la banda, a su ancho.");
+    assert.ok(box.y >= dataBox.y + dataBox.height, "En el teléfono el botón va al pie, debajo de los datos.");
+    assert.ok(box.x - cardBox.x <= 20 && box.width > cardBox.width * 0.8, "En el teléfono el botón ocupa el ancho de la tarjeta.");
     assert.ok(box.height >= 43.5, `En el teléfono el botón tiene alto de 44 y tiene ${box.height}.`);
   }
   const href = await open.getAttribute("href");

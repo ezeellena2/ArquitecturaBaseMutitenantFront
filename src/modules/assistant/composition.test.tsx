@@ -81,7 +81,7 @@ describe("composición real de accesos e inicios", () => {
     expect(within(pending).queryByText("Pablo Ortiz")).not.toBeInTheDocument();
     expect(within(pending).getByText("4")).toBeVisible();
     expect(within(pending).getAllByRole("link", { name: "Revisar" }).map((link) => link.getAttribute("href"))).toEqual(["/plataforma/organizaciones/tenant-3", "/plataforma/organizaciones/tenant-4", "/plataforma/recuperaciones?status=Pending", "/plataforma/recuperaciones?status=Pending"]);
-    expect(screen.getAllByRole("heading", { name: "Inicio" })).toHaveLength(1);
+    expect(screen.getAllByRole("heading", { level: 1, name: /^Buen día/ })).toHaveLength(1);
     if (!configured) expect(screen.getByRole("heading", { name: "El asistente todavía no está configurado" })).toBeVisible();
     expect(await axe(app.container)).toHaveNoViolations();
   });
@@ -110,12 +110,13 @@ describe("composición real de accesos e inicios", () => {
     expect(reads).toBe(1);
     expect(app.client.getQueryCache().findAll({ queryKey: ["assistant"] })).toHaveLength(0);
   });
-  it.each([["/", personal, null], ["/org", business, "Empresa A"], ["/plataforma", platform, "Plataforma"]] as const)("%s con módulo conserva la banda de Inicio en escritorio", async (path, me, summary) => {
+  // F034 y F054: la portada saluda y dice dónde está; Personal conserva «Inicio» con el saludo debajo.
+  it.each([["/", personal, "Inicio", /^Hola/], ["/org", business, /^Buen día/, /^Empresa A · /], ["/plataforma", platform, /^Buen día/, /^Plataforma · /]] as const)("%s con módulo muestra la portada de Inicio en escritorio", async (path, me, title, summary) => {
     const app = mount(path, me);
     await screen.findByRole("textbox", { name: "Tu consulta" });
-    const band = screen.getByRole("heading", { name: "Inicio" }).closest("header")!;
-    expect(band).toBeVisible();
-    if (summary) expect(within(band).getByText(summary)).toBeVisible();
+    const band = screen.getByRole("heading", { level: 1, name: title }).closest("header")!;
+    expect(band).toHaveAttribute("data-slot", "page-cover");
+    expect(band.querySelector("[data-slot=page-subline]")).toHaveTextContent(summary);
     expect(await axe(app.container)).toHaveNoViolations();
   });
   it.each([["/asistente", personal], ["/org/asistente", business], ["/plataforma/asistente", platform]] as const)("%s apagado y desinstalado no consulta Assistant", async (path, me) => {
@@ -149,7 +150,7 @@ describe("composición real de accesos e inicios", () => {
     expect(screen.getByRole("heading", { name: "Inicio" })).toBeVisible();
     expect(app.client.getQueryCache().findAll({ queryKey: ["assistant"] })).toHaveLength(0);
   });
-  it("390: conserva billetera, Asistente segundo y herramientas de barra izquierda/derecha", async () => {
+  it("390: conserva billetera, Asistente segundo y la barra de la conversación debajo del título", async () => {
     asPhone();
     const app = mount("/org", business);
     await screen.findByText("Tus empresas");
@@ -158,12 +159,11 @@ describe("composición real de accesos e inicios", () => {
     expect(within(nav).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(["/org", "/org/asistente", "/mas"]);
     await app.user.click(within(nav).getByRole("link", { name: "Asistente" }));
     await screen.findByRole("textbox", { name: "Tu consulta" });
-    const bar = screen.getByRole("heading", { name: "Asistente" }).closest("header")!;
-    const history = within(bar).getByRole("button", { name: "Conversaciones" });
-    const title = within(bar).getByRole("heading", { name: "Asistente" });
-    const next = within(bar).getByRole("button", { name: "Nueva conversación" });
-    expect(history.compareDocumentPosition(title) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(title.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const title = screen.getByRole("heading", { level: 1, name: "Asistente" });
+    const history = screen.getByRole("button", { name: "Conversaciones" });
+    const next = screen.getByRole("button", { name: "Nueva conversación" });
+    expect(title.compareDocumentPosition(history) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(history.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     await app.user.click(history);
     expect(screen.getAllByRole("dialog")).toHaveLength(1);
     await app.user.keyboard("{Escape}");

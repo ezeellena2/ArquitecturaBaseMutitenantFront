@@ -1,6 +1,6 @@
 import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { MemoryRouter } from "react-router";
+import { MemoryRouter, useLocation } from "react-router";
 import { HttpResponse, http } from "msw";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
@@ -33,7 +33,12 @@ const message = (id: string, role: AssistantMessageResponse["role"], text: strin
 });
 const detail = (): AssistantConversationResponse => ({ conversation: { id: "chat", title: "Mi consulta", version: 1, isSaved: false, createdAtUtc: "2026-10-10T12:00:00Z", lastActivityAtUtc: "2026-10-10T12:00:00Z", available: true, hasDeletedAccount: false }, messages: { items: [], hasMore: false }, activeTurnId: null });
 const props: AssistantHomeProps = { scope: { access: "business", userId: "user", tenantId: "org" }, enabled: true, hasPermission: () => true, onPrivacy: () => {} };
-function setup(initial = state, phone = false) {
+/// La dirección y el `state` con que quedó la pantalla.
+function Where() {
+  const location = useLocation();
+  return <output aria-label="ruta">{JSON.stringify([location.pathname, location.search, location.state])}</output>;
+}
+function setup(initial = state, phone = false, entry: { pathname: string; search?: string; state?: unknown } = { pathname: "/" }) {
   let currentState = initial;
   let current = detail();
   const requests: SendAssistantMessageRequest[] = [];
@@ -49,7 +54,7 @@ function setup(initial = state, phone = false) {
       const result: AssistantTurnResultResponse = { turnId: "turn", message: response, conversationVersion: 2, usage: { inputTokens: 1, outputTokens: 1, cacheReadTokens: 0, cacheWriteTokens: 0, cost: { amount: 0, currency: "USD" }, remainingMessages: 39 } };
       return HttpResponse.json(result);
     }));
-  const view = (nextProps = props) => <MemoryRouter><AppChromeProvider value={{ phone, parent: null, subtitle: null, hideBottomNav: () => {} }}>{phone ? <AssistantPhonePage {...nextProps} /> : <AssistantHome {...nextProps} />}</AppChromeProvider></MemoryRouter>;
+  const view = (nextProps = props) => <MemoryRouter initialEntries={[entry]}><AppChromeProvider value={{ phone, parent: null, subtitle: null, hideBottomNav: () => {} }}>{phone ? <AssistantPhonePage {...nextProps} /> : <AssistantHome {...nextProps} />}</AppChromeProvider><Where /></MemoryRouter>;
   const result = renderWithProviders(view());
   return { ...result, user: userEvent.setup(), requests, created: () => created, changeState: (next: AssistantStateResponse) => { currentState = next; }, changeDetail: (next: AssistantConversationResponse) => { current = next; created = 1; }, rerenderAssistant: (next: AssistantHomeProps) => result.rerender(view(next)) };
 }
@@ -224,7 +229,7 @@ describe("interfaz del asistente", () => {
     expect(action.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
     expect(screen.queryByRole("button", { name: "Seguridad de hoy" })).not.toBeInTheDocument();
   });
-  it("el saldo de bienvenida queda debajo de la caja y antes de consultas fijas", async () => {
+  it("el saldo de bienvenida queda debajo del saludo y antes de consultas fijas", async () => {
     setup({ ...state, remainingMessages: 1 });
     const remaining = await screen.findByText((_, element) => element?.tagName === "P" && element.textContent === "Te queda 1 consulta hoy.");
     const quick = screen.getByRole("button", { name: "Usuarios activos" });
@@ -267,7 +272,7 @@ describe("interfaz del asistente", () => {
     const assistant = within(screen.getByRole("region", { name: "Asistente" }));
     expect(assistant.getAllByText(text)).toHaveLength(1);
     expect(assistant.queryByRole("button", { name: "Reintentar" }) !== null).toBe(retry);
-    if (retry) expect(assistant.getByRole("button", { name: "Reintentar" }).parentElement).toBe(assistant.getByText(text).parentElement);
+    if (retry) expect(assistant.getByRole("button", { name: "Reintentar" }).closest("[role=alert]")).toBe(assistant.getByText(text).closest("[role=alert]"));
     expect(assistant.queryByText("private-report")).not.toBeInTheDocument();
     expect(assistant.queryByText(code)).not.toBeInTheDocument();
     if (code !== "Assistant.Provider.Unavailable") expect(assistant.queryByText("El asistente no responde ahora.")).not.toBeInTheDocument();
@@ -900,7 +905,7 @@ it.each([false, true])("Borrar se confirma durante el SSE abierto sin esperar do
     if (phone) await app.user.click(screen.getByRole("button", { name: "Conversaciones" }));
     (await screen.findByRole("button", { name: "Acciones de Mi consulta" })).focus(); await app.user.keyboard("{Enter}");
     await app.user.click(await screen.findByRole("menuitem", { name: "Borrar: Mi consulta" }));
-    const dialog = await screen.findByRole("dialog", { name: "¿Borrar «Mi consulta»?" });
+    const dialog = await screen.findByRole("dialog", { name: "¿Borrar la conversación?" });
     const remove = within(dialog).getByRole("button", { name: /^Borr(?:ar|ando)/u });
     await waitFor(() => expect(remove).toBeEnabled()); expect(streamOpen).toBe(true);
     await app.user.click(remove); await waitFor(() => expect(versions).toEqual(["23"]));
@@ -1145,5 +1150,101 @@ describe("KAN-49 y KAN-51 en el workspace del asistente", () => {
     await user.click(screen.getByRole("menuitem", { name: "Exportar en Markdown: Guardada con baja" }));
     await waitFor(() => expect(exportedFormat).toBe("markdown"));
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe("volver a la conversación de una propuesta", () => {
+  const back = { pathname: "/org", search: "?vista=1", state: { assistantConversationId: "chat", otro: "queda" } };
+  const place = () => JSON.parse(screen.getByRole("status", { name: "ruta" }).textContent ?? "null") as unknown;
+
+  it.each([false, true])("abre la conversación, la saca del historial y otra elección no la repone; teléfono %s", async (phone) => {
+    const app = setup(state, phone, back);
+    app.changeDetail({ ...detail(), messages: { items: [message("u", "user", "Invitá a Ana"), message("a", "assistant", "Te preparé la invitación.")], hasMore: false } });
+    expect(await screen.findByText("Te preparé la invitación.")).toBeVisible();
+    expect(place()).toEqual(["/org", "?vista=1", { otro: "queda" }]);
+    await app.user.click(screen.getByRole("button", { name: "Nueva conversación" }));
+    expect(await screen.findByRole("heading", { name: "¿Qué querés consultar?" })).toBeVisible();
+    expect(screen.queryByText("Te preparé la invitación.")).not.toBeInTheDocument();
+  });
+
+  it("con la respuesta todavía en curso, un solo «Asistente» dice que está consultando", async () => {
+    const app = setup(state, false, back);
+    app.changeDetail({ ...detail(), activeTurnId: "turn", messages: { items: [message("u", "user", "Invitá a Ana"), message("a", "assistant", "", "Generating")], hasMore: false } });
+    expect(await screen.findByText("Consultando…")).toBeVisible();
+    const thread = within(screen.getByRole("group", { name: "Asistente" }));
+    expect(thread.getAllByText("Asistente")).toHaveLength(1);
+    app.unmount();
+  });
+
+  it("borrada o ajena (404): avisa y queda la bienvenida", async () => {
+    const app = setup(state, false, back);
+    server.use(http.get("/api/organization/assistant/conversations/chat", () => HttpResponse.json({ code: "Assistant.Conversation.NotFound", detail: "No encontramos esa conversación." }, { status: 404 })));
+    expect(await screen.findByText("No encontramos esa conversación.")).toBeVisible();
+    expect(await screen.findByRole("heading", { name: "¿Qué querés consultar?" })).toBeVisible();
+    expect(screen.getByRole("textbox", { name: "Tu consulta" })).toBeEnabled();
+    expect(app.requests).toHaveLength(0);
+  });
+
+  it("al cambiar de organización no la vuelve a abrir", async () => {
+    const app = setup(state, false, back);
+    app.changeDetail({ ...detail(), messages: { items: [message("a", "assistant", "Te preparé la invitación.")], hasMore: false } });
+    await screen.findByText("Te preparé la invitación.");
+    app.rerenderAssistant({ ...props, scope: { ...props.scope, tenantId: "otra" } });
+    expect(await screen.findByRole("heading", { name: "¿Qué querés consultar?" })).toBeVisible();
+    expect(screen.queryByText("Te preparé la invitación.")).not.toBeInTheDocument();
+  });
+
+  it.each([null, "chat", { assistantConversationId: 7 }, { assistantConversationId: "" }])("sin una conversación válida en el state (%j) abre la bienvenida", async (value) => {
+    setup(state, false, { pathname: "/org", state: value });
+    expect(await screen.findByRole("heading", { name: "¿Qué querés consultar?" })).toBeVisible();
+  });
+});
+
+describe("guardar y borrar avisan al terminar", () => {
+  async function choose(app: ReturnType<typeof setup>, option: string) {
+    const actions = await screen.findByRole("button", { name: "Acciones de Mi consulta" });
+    actions.focus();
+    await app.user.keyboard("{Enter}");
+    await app.user.click(await screen.findByRole("menuitem", { name: `${option}: Mi consulta` }));
+  }
+  it.each([
+    [false, "Guardar", "Guardaste la conversación."],
+    [true, "Dejar de guardar", "Dejaste de guardar la conversación."],
+  ])("guardada %s: «%s» dice «%s»", async (isSaved, option, notice) => {
+    const app = setup();
+    app.changeDetail({ ...detail(), conversation: { ...detail().conversation, isSaved } });
+    const saved: unknown[] = [];
+    server.use(http.put("/api/organization/assistant/conversations/chat", async ({ request }) => { saved.push(await request.json()); return HttpResponse.json({ version: 2 }); }));
+    await choose(app, option);
+    expect(await screen.findByText(notice)).toBeVisible();
+    expect(saved).toEqual([{ isSaved: !isSaved, version: 1 }]);
+  });
+  it("si no se pudo guardar, dice el error y no avisa que guardó", async () => {
+    const app = setup();
+    app.changeDetail(detail());
+    server.use(http.put("/api/organization/assistant/conversations/chat", () => HttpResponse.json({ code: "General.ConcurrencyConflict", detail: "Otra persona cambió esto." }, { status: 409 })));
+    await choose(app, "Guardar");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Otra persona cambió esto.");
+    expect(screen.queryByText("Guardaste la conversación.")).not.toBeInTheDocument();
+  });
+  it("borrar confirma cuando el servidor respondió", async () => {
+    const app = setup();
+    app.changeDetail(detail());
+    server.use(http.delete("/api/organization/assistant/conversations/chat", () => new HttpResponse(null, { status: 204 })));
+    await choose(app, "Borrar");
+    const dialog = await screen.findByRole("dialog", { name: "¿Borrar la conversación?" });
+    expect(screen.queryByText("Borraste la conversación.")).not.toBeInTheDocument();
+    await app.user.click(within(dialog).getByRole("button", { name: "Borrar" }));
+    expect(await screen.findByText("Borraste la conversación.")).toBeVisible();
+  });
+  it("el ⋮ de la barra ofrece las acciones de la conversación abierta", async () => {
+    const app = setup();
+    app.changeDetail(detail());
+    await screen.findByRole("textbox", { name: "Tu consulta" });
+    expect(screen.queryByRole("button", { name: "Más acciones de la conversación" })).not.toBeInTheDocument();
+    await app.user.click(await screen.findByRole("button", { name: "Mi consulta" }));
+    (await screen.findByRole("button", { name: "Más acciones de la conversación" })).focus();
+    await app.user.keyboard("{Enter}");
+    expect((await screen.findAllByRole("menuitem")).map((item) => item.textContent)).toEqual(["Guardar", "Renombrar", "Exportar en Markdown", "Exportar en PDF", "Borrar"]);
   });
 });

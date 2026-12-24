@@ -251,7 +251,7 @@ function createChatScenario(board: string, state: string): GalleryApp | undefine
       if (state === "Renombrar" || state === "Borrar") {
         app.actions.push(click(`${state}: Mi consulta`, "menuitem"));
         app.readySelector = state === "Renombrar" ? '[role="dialog"] input' : '[role="dialog"]';
-        app.readyText = state === "Renombrar" ? "Renombrar la conversación" : "Se borra para siempre, con sus adjuntos.";
+        app.readyText = state === "Renombrar" ? "Renombrar la conversación" : "Se borran para siempre los mensajes";
       }
       break;
     case "Detenida": case "Falló la respuesta": {

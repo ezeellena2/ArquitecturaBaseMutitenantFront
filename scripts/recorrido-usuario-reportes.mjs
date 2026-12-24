@@ -15,7 +15,7 @@ import { customerWrites, signOutOwnerFromHome } from "./recorrido-usuario-formul
 
 const definition = (id, title, expected) => ({ id: `REP-${id}`, title: `Reportes · ${title}`, expected });
 export const reportesDefinitions = [
-  definition("01", "Pedir un reporte y descargarlo", "Plataforma prende WhatsApp, el control conecta un número sin Meta y un cliente escribe. En el asistente de la organización, la Dueña pide los chats de WhatsApp por equipo: la IA contesta «Armé el reporte.» y en el hilo queda la tarjeta «Reporte» con el nombre del reporte, la tabla con «Equipo» y «Cantidad», «N filas en total» y los botones «Descargar Excel» y «Descargar CSV». El Excel baja como whatsapp_chats-<fecha>.xlsx y el CSV, con BOM y «;», empieza con «Equipo;Cantidad»."),
+  definition("01", "Pedir un reporte y descargarlo", "Plataforma prende WhatsApp, el control conecta un número sin Meta y un cliente escribe. En el asistente de la organización, la Dueña pide los chats de WhatsApp por equipo: la IA contesta «Armé el reporte.» y en el hilo queda la tarjeta «Reporte» con el nombre del reporte, la tabla con «Equipo» y «Cantidad», «N de M filas» y los botones «Excel» y «CSV». El Excel baja como whatsapp_chats-<fecha>.xlsx y el CSV, con BOM y «;», empieza con «Equipo;Cantidad»."),
 ];
 
 // La corrida con un modelo real no entra en el recorrido: la pide el usuario, con su visto bueno y la máquina sin suites del back.
@@ -63,9 +63,9 @@ export function reportIdOf(url) {
   return match && uuid.test(match[1]) ? match[1] : null;
 }
 
-/** «N filas en total» de la tarjeta, como número. */
+/** El total de «N filas» o «7 de 128 filas» de la tarjeta, como número. */
 export function totalOf(text) {
-  const match = String(text ?? "").match(/(\d[\d.]*) filas? en total/u);
+  const match = String(text ?? "").match(/^(?:\d[\d.]* de )?(\d[\d.]*) filas?$/u);
   assert.ok(match, "La tarjeta dice cuántas filas tiene el reporte.");
   return Number(match[1].replaceAll(".", ""));
 }
@@ -107,12 +107,18 @@ export async function askChatsReport(page) {
   assert.equal(body.dataset, "whatsapp_chats", "El reporte es de chats de WhatsApp.");
   assert.ok(!body.unavailable, "El reporte está disponible para la Dueña.");
   const card = await actionCard(page, "Reporte");
-  const footer = card.getByText(/filas? en total$/u).first();
+  const footer = card.getByText(/^(?:\d[\d.]* de )?\d[\d.]* filas?$/u).first();
   await footer.waitFor();
   const total = totalOf(await footer.textContent());
   assert.equal(total, body.totalRows, "La tarjeta dice el total que lee el servidor.");
-  const headers = await card.getByRole("columnheader").allTextContents();
-  assert.deepEqual(headers.map((text) => text.trim()), [...chatsByTeamColumns], "La tabla tiene el equipo y la cantidad.");
+  if (page.viewportSize().width < 768) {
+    // En el teléfono cada fila es un renglón de la lista, con el nombre de cada columna en su dato.
+    const rows = await card.getByRole("list", { name: "Primeras filas del reporte", exact: true }).textContent();
+    for (const column of chatsByTeamColumns) assert.ok(rows.includes(column), `La lista nombra «${column}».`);
+  } else {
+    const headers = await card.getByRole("columnheader").allTextContents();
+    assert.deepEqual(headers.map((text) => text.trim()), [...chatsByTeamColumns], "La tabla tiene el equipo y la cantidad.");
+  }
   return { card, reportId: reportIdOf(response.url()), total, title: body.title };
 }
 
