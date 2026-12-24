@@ -34,6 +34,9 @@ export function WorkflowStatus({ approval }: { readonly approval?: Approval | nu
   </div>;
 }
 
+/** En el teléfono, los dos a lo ancho y de 50, como los de un pie fijo (M-V4D-Aprobacion). */
+const decisionClass = "max-md:h-12.5 max-md:flex-1 max-md:rounded-[0.75rem] max-md:text-[1rem]";
+
 /** La tarea autoriza decidir y da la versión que se confirma. Un conflicto obliga a abrir la decisión de nuevo. */
 export function Workflow({ formId, task, canRead, onDecided }: {
   readonly formId: string;
@@ -109,9 +112,9 @@ export function Workflow({ formId, task, canRead, onDecided }: {
   const number = attempt?.task.displayNumber;
   const person = canRead ? attempt?.task.respondent?.name : undefined;
   return <>
-    <div className="flex flex-wrap justify-end gap-2 max-md:w-full">
-      <Button type="button" variant="outline" className="max-md:flex-1" disabled={pending} onClick={(event) => begin("Reject", event.currentTarget)}>{t("forms:workflow.reject")}</Button>
-      <Button type="button" className="max-md:flex-1" disabled={pending} onClick={(event) => begin("Approve", event.currentTarget)}>{t("forms:workflow.approve")}</Button>
+    <div className="flex flex-wrap justify-end gap-2 max-md:w-full max-md:px-0!">
+      <Button type="button" variant="outline" className={decisionClass} disabled={pending} onClick={(event) => begin("Reject", event.currentTarget)}>{t("forms:workflow.reject")}</Button>
+      <Button type="button" className={decisionClass} disabled={pending} onClick={(event) => begin("Approve", event.currentTarget)}>{t("forms:workflow.approve")}</Button>
     </div>
     {attempt ? <Dialog open onOpenChange={(open) => { if (!open && !pending) setAttempt(null); }}>
       <DialogContent aria-describedby={undefined} showCloseButton={reject && !pending}

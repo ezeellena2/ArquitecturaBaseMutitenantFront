@@ -56,6 +56,7 @@
     "forms": "Formularios",
     "catalogs": "Catálogos",
     "templateLibrary": "Biblioteca",
+    "templateCategories": "Categorías",
     "missing": "Formularios que faltan",
     "personData": "Datos de las personas"
   },
@@ -326,7 +327,8 @@
   },
   "records": {
     "addResponse": "Agregar respuesta",
-    "bandStatus": "Respuestas · versión {{n}} publicada",
+    "bandStatus": "Versión {{n}} publicada",
+    "ownResponses": "Mis respuestas",
     "loadError": "No pudimos cargar las respuestas.",
     "refreshError": "No pudimos actualizar las respuestas. Siguen las de antes.",
     "unanswered": "Sin respuesta",
@@ -631,7 +633,9 @@
     "subtitle": "Diseño del PDF · {{name}}",
     "document": "El comprobante",
     "help": "El diseño se guarda aparte del formulario y se aplica sin volver a publicarlo.",
+    "edit": "Editar",
     "discard": "Descartar",
+    "nothingToDiscard": "No hay cambios para descartar.",
     "save": "Guardar diseño",
     "saved": "Guardamos el diseño del PDF.",
     "name": "Nombre del PDF",
@@ -780,6 +784,8 @@
     "nextTooltip": "Siguiente (↓)",
     "closeTooltip": "Cerrar (Esc)",
     "version": "Versión {{n}}",
+    "companies": "Empresas: {{names}}",
+    "ownCompany": "Empresa: {{names}}",
     "position": "{{position}} de {{total}}",
     "notFound": "No encontramos esta respuesta.",
     "loadError": "No pudimos cargar la respuesta.",
@@ -2061,7 +2067,6 @@
   },
   "settings": {
     "documents": {
-      "title": "Documentos recibidos",
       "range": "De {{min}} a {{max}}.",
       "organizationRange": "De {{min}} a {{hardMax}}. Plataforma permite hasta {{max}}.",
       "invalid": "Elegí un valor entre {{min}} y {{max}}.",
@@ -2071,37 +2076,67 @@
         "loadsPerSpreadsheet": {
           "label": "Formularios por planilla",
           "help": "Cantidad máxima de respuestas que se pueden cargar desde una misma planilla. {{details}}",
-          "unit": "formularios"
+          "unit_one": "formulario",
+          "unit_other": "formularios"
         },
         "pdfPages": {
           "label": "Páginas de un PDF",
           "help": "Cantidad máxima de páginas que se leen de un PDF. {{details}}",
-          "unit": "páginas"
+          "unit_one": "página",
+          "unit_other": "páginas"
         },
         "rereadsPerPersonPerDay": {
           "label": "Relecturas por persona y día",
           "help": "Cantidad de veces que una persona puede pedir una nueva lectura en el día. {{details}}",
-          "unit": "relecturas"
+          "unit_one": "relectura",
+          "unit_other": "relecturas"
         },
         "similarDocumentsToSuggest": {
           "label": "Parecidos para sugerir un formulario",
           "help": "Cantidad de documentos parecidos a partir de la cual se sugiere armar un formulario. {{details}}",
-          "unit": "documentos"
+          "unit_one": "documento",
+          "unit_other": "documentos"
         },
         "proposedExpiryDays": {
           "label": "Vencer los propuestos sin revisar",
           "help": "Pasado este plazo, los documentos propuestos que sigan sin revisar vencen. Indicá el mismo plazo en la política de privacidad. {{details}}",
-          "unit": "días"
+          "unit_one": "día",
+          "unit_other": "días"
         },
         "discardedRetentionDays": {
           "label": "Borrar los descartados",
           "help": "Pasado este plazo, se borran los archivos de los documentos descartados. Indicá el mismo plazo en la política de privacidad. {{details}}",
-          "unit": "días"
+          "unit_one": "día",
+          "unit_other": "días"
         }
       }
     },
     "title": "Configuración de Formularios",
     "answerFiles": "Archivos de las respuestas",
+    "platformSummary": "Máximos para todas las organizaciones",
+    "organizationSummary": "Límites de la organización",
+    "limits": "Límites",
+    "parameter": "Parámetro",
+    "organizationValue": "Organización",
+    "maximumShort": "Máximo",
+    "effective": "Efectivo",
+    "withUnit": "{{value}} {{unit}}",
+    "periodsTitle": "Plazos de los documentos",
+    "platformNote": "En cada organización rige el menor entre su valor y este máximo. Las versiones publicadas conservan su límite.",
+    "tabs": {
+      "label": "Límites de Formularios",
+      "all": "Todos",
+      "files": "Archivos",
+      "documents": "Documentos",
+      "reading": "Lectura",
+      "periods": "Plazos"
+    },
+    "review": {
+      "open": "Revisar cambios",
+      "title": "¿Guardar estos máximos?",
+      "description": "Valen para todo el servicio. Lo que eligió cada organización se conserva.",
+      "change": "De {{before}} a {{after}}"
+    },
     "maximumFile": "Tamaño máximo de un archivo",
     "platformMaximum": "Máximo de la plataforma",
     "platformMaximumHelp": "Lo fija la plataforma. Si lo baja, vale el menor de los dos, sin cambiar lo que guardaste.",
@@ -2121,6 +2156,9 @@
   },
   "documents": {
     "title": "Documentos recibidos",
+    "count_one": "{{n}} documento",
+    "count_other": "{{n}} documentos",
+    "readState": "Lectura",
     "decisionChanged": "El documento cambió. Cerrá esta confirmación y volvé a revisarlo.",
     "previous": "Documento anterior",
     "previousTooltip": "Anterior (↑)",
@@ -2130,7 +2168,6 @@
     "form": "Formulario",
     "sender": "Quién lo mandó",
     "received": "Llegó",
-    "state": "Estado",
     "company": "Empresa",
     "summary": "Lo leído",
     "deleteAt": "Se borra",
@@ -2138,7 +2175,7 @@
     "review": "Revisar",
     "rowActions": "Acciones de {{file}}",
     "allForms": "Todos los formularios",
-    "allStates": "Todos los estados",
+    "allReadStates": "Todas las lecturas",
     "allCompanies": "Todas las empresas",
     "allSenders": "Todas las personas",
     "allDates": "Cualquier fecha",

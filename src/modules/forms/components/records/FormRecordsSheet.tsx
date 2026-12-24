@@ -14,10 +14,10 @@ import { Surface } from "@/shared/ui/Surface";
 import { FormRecordScopeContext } from "../../hooks/formRecordScope";
 import type { FormRecordsData } from "../../hooks/useFormRecordsData";
 import type { FormRecordViewState } from "../../hooks/useFormRecordViewState";
-import { isFileQuestion } from "../../lib/values";
 import { formRecordFullPath } from "../../registration";
-import { createFormRecordColumns, formRecordPhoneRow, formRecordSortColumns, recordWorkflowColumns, visibleRecordQuestionColumns } from "./columns";
+import { createFormRecordColumns, formRecordSortColumns, recordWorkflowColumns, visibleRecordQuestionColumns } from "./columns";
 import { QuickView } from "./QuickView";
+import { RecordPhoneRow } from "./RecordPhoneRow";
 
 export interface FormRecordsSheetProps {
   readonly formId: string;
@@ -35,10 +35,10 @@ export interface FormRecordsSheetProps {
 
 /**
  * La pestaña «Respuestas» (FRM-Respuestas y M-FRM-Respuestas): la barra de filtros con «Columnas» y «Ordenar por», la tabla
- * con su paginador (en el teléfono, tarjetas que abren la pantalla completa) y la vista rápida.
+ * con su paginador (en el teléfono, filas de dos líneas que abren la pantalla completa) y la vista rápida.
  * - Mientras relee, la tabla queda atenuada; si falla una página nueva, siguen las filas de antes con el paginador quieto.
  * - «Volver» desde la pantalla completa enfoca la fila de la respuesta que se estaba leyendo cuando llega su página y la
- *   tabla deja de releer (mientras relee, la tabla queda inerte y no toma el foco). En el teléfono, la tarjeta que la abre.
+ *   tabla deja de releer (mientras relee, la tabla queda inerte y no toma el foco). En el teléfono, la fila que la abre.
  */
 export function FormRecordsSheet({ formId, scopeKey, view, data, columnChoices, emptyForm, suppressQuickView, filterBar, children }: FormRecordsSheetProps) {
   const { t } = useTranslation(["forms", "common"]);
@@ -75,13 +75,7 @@ export function FormRecordsSheet({ formId, scopeKey, view, data, columnChoices, 
     t,
   });
   const sortColumns = formRecordSortColumns({ tableColumns, columns: dynamicColumns, sort: view.sort, workflow, t });
-  const showChannel = tableColumns.some(({ id }) => id === "channel");
-  const visibleQuestions = visibleRecordQuestionColumns(dynamicColumns, view.columnDiff)
-    .filter((col) => !col.catalogField && !col.retired && !isFileQuestion(col.type));
-  const hasLogicColumns = dynamicColumns.some((column) => column.type === "Rows" || column.type === "Calculation");
-  const phoneQuestions = hasLogicColumns
-    ? visibleQuestions.filter((column) => column.type !== "LongText")
-    : visibleQuestions.slice(0, 1);
+  const visibleQuestions = visibleRecordQuestionColumns(dynamicColumns, view.columnDiff);
 
   const searchOnlyActive = view.search.trim().length > 0 && !view.hasActiveNonSearchFilters;
   const unresolvedWithoutFilters = view.unresolvedOnly && !view.hasActiveUserFilters;
@@ -116,17 +110,19 @@ export function FormRecordsSheet({ formId, scopeKey, view, data, columnChoices, 
 
   const initialError = searchQuery.isError && !shownPage ? searchQuery.error : null;
 
+  const filters = !emptyForm ? filterBar({
+    trailing: !phone ? <ColumnsMenu columns={columnChoices} hidden={view.columnDiff} onHiddenChange={view.setColumnDiff} /> : undefined,
+    sort: { columns: sortColumns, value: view.sort, onChange: view.setSort },
+  }) : null;
+
   return (
     <div className="flex flex-col gap-3 md:gap-3.5">
-      {!emptyForm ? filterBar({
-        trailing: !phone ? <ColumnsMenu columns={columnChoices} hidden={view.columnDiff} onHiddenChange={view.setColumnDiff} /> : undefined,
-        sort: { columns: sortColumns, value: view.sort, onChange: view.setSort },
-      }) : null}
-      <Surface className="overflow-hidden" phoneFlush>
+      {phone ? null : filters}
+      <Surface className="overflow-hidden max-md:mx-3 max-md:mt-3 max-md:rounded-2xl">
+        {phone ? <div className="border-b border-[var(--borde)] pt-2 pb-1 empty:hidden [&_[data-slot=sort-by]]:-mx-1 [&_[data-slot=sort-by]]:w-[calc(100%+0.5rem)] [&_[data-slot=sort-by]]:text-[0.8125rem]">{filters}</div> : null}
         <DataTable
           columns={tableColumns}
-          mobileRow={(row) => formRecordPhoneRow(row, { formId, scope, currentSearch: location.search, questions: phoneQuestions, showChannel,
-            workflow, columnDiff: view.columnDiff, format, t })}
+          mobileRow={(row) => <RecordPhoneRow row={row} formId={formId} scope={scope} currentSearch={location.search} questions={visibleQuestions} />}
           rows={rows}
           rowKey={(row) => row.id}
           openRowKey={view.quickViewRecordId}

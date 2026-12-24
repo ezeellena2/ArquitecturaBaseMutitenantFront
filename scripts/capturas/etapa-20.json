@@ -8338,8 +8338,7 @@
         "actions": [],
         "readySelector": "main",
         "readyTexts": [
-          "VIS-000042",
-          "App"
+          "VIS-000042"
         ],
         "responses": [
           {

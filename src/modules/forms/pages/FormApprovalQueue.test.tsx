@@ -3,6 +3,7 @@ import { http, HttpResponse } from "msw";
 import { expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
+import { asPhone } from "@/test/utils/phone";
 import { formRecordsByFormQueryRoot } from "../api/records";
 import type { FormApprovalDecisionRequest, FormApprovalDetail, FormApprovalItem, FormRecordColumnsResponse, FormRecordDetailResponse, FormRecordWorkflow, SearchFormRecordsRequest } from "../api/types";
 import { formsMember, mountForms } from "../test/support";
@@ -336,7 +337,7 @@ it("muestra la baja también en Por aprobar cuando se pueden leer las respuestas
   );
   mountForms(formsMember(["formapprovals.decide", "formrecords.read"], ["forms"]), `${planilla}?vista=por-aprobar`);
   await waitFor(() => expect(screen.queryByText("De baja · versión 2")).not.toBeNull());
-  expect(screen.queryByText("Respuestas · versión 2 publicada")).not.toBeInTheDocument();
+  expect(screen.queryByText("Versión 2 publicada")).not.toBeInTheDocument();
 });
 
 it("conserva la misma posición y el id de tarea al pasar de la vista rápida a la completa", async () => {
@@ -362,6 +363,9 @@ it("conserva la misma posición y el id de tarea al pasar de la vista rápida a 
     expect(screen.getByText("1 de 2 por aprobar")).toBeVisible();
   });
   expect(await screen.findByText("Versión 2")).toBeVisible();
+  // Las decisiones van en el pie; la banda queda para recorrer.
+  const footer = document.querySelector<HTMLElement>("[data-slot=page-actions]")!;
+  expect(within(footer).getAllByRole("button").map((button) => button.textContent)).toEqual(["Rechazar", "Aprobar"]);
   expect(router.state.location.search).toBe("?vista=por-aprobar&respuesta=task-1");
   const nextButton = () => screen.getByRole("button", { name: "Respuesta siguiente" });
   await waitFor(() => expect(nextButton()).not.toHaveAttribute("aria-disabled"));
@@ -371,4 +375,28 @@ it("conserva la misma posición y el id de tarea al pasar de la vista rápida a 
     expect(screen.getByText("2 de 2 por aprobar")).toBeVisible();
   });
   expect(router.state.location.search).toBe("?vista=por-aprobar&respuesta=task-2");
+});
+
+it.each([true, false])("en el teléfono cada tarea nombra quién la cargó y cuándo llegó, con quién solo si puede leer respuestas (%s)", async (canRead) => {
+  const restore = asPhone();
+  try {
+    serveQueue(canRead);
+    server.use(
+      http.get(`${root}/records/columns`, () => HttpResponse.json(columns)),
+      http.post(`${root}/records/facets`, () => HttpResponse.json({ dimensions: [], total: 2 })),
+    );
+    const permissions = canRead ? ["formapprovals.decide", "formrecords.read"] as const : ["formapprovals.decide"] as const;
+    const { user, container } = mountForms(formsMember([...permissions], ["forms"]), `${planilla}?vista=por-aprobar`);
+    const row = (await screen.findByText("VIS-000130")).closest("button")!;
+    expect(row).toHaveTextContent(canRead ? /^VIS-000130Cargó Paula Méndez\s?Recibida 11\/12\/2026, 16:15$/u : /^VIS-000130Recibida 11\/12\/2026, 16:15$/u);
+    expect(await axe(container)).toHaveNoViolations();
+    if (canRead) return;
+    // Sin lectura abre el panel de la tarea, que dice el rol; al cerrarlo, el foco vuelve a la fila.
+    await user.click(row);
+    expect(await within(await screen.findByRole("dialog", { name: /VIS-000130/u })).findByText("Supervisión")).toBeVisible();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.getByText("VIS-000130").closest("button")).toHaveFocus());
+  } finally {
+    restore();
+  }
 });
