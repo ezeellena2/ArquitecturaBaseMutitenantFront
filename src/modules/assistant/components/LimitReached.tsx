@@ -16,7 +16,7 @@ import { Button } from "@/shared/ui/button";
 export function LimitReached({ monthly, state, organizationName, inOrganization = false, personal = false, onUsage }: LimitReachedTextProps & { state: AssistantStateResponse; onUsage?: () => void }) {
   const { t } = useTranslation("assistant");
   const sentence = <LimitReachedText monthly={monthly} state={state} organizationName={organizationName} inOrganization={inOrganization} personal={personal} />;
-  return <Banner tone="warning" action={monthly && !personal && onUsage ? <Button variant="link" onClick={onUsage}>{t("limit.usage")}</Button> : undefined}>
+  return <Banner tone="warning" action={monthly && !personal && onUsage ? <Button variant="link" className="max-md:min-h-11" onClick={onUsage}>{t("limit.usage")}</Button> : undefined}>
     {sentence}
     {!monthly && inOrganization ? <InfoTip className="ml-1 align-middle" text={t("limit.dailyOrganizationHelp")} title={t("limit.dailyTitle")} /> : null}
   </Banner>;

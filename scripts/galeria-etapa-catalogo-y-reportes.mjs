@@ -54,7 +54,7 @@ function conversationResponses() {
     api("GET", `${assistantApi}/conversations/${conversationId}`, {
       conversation: conversation(conversationId, conversationTitle),
       messages: { items: [message(`${conversationId}-u0`, "user", question),
-        message(`${conversationId}-a0`, "assistant", answer, { report: { id: reportId, dataset: "whatsapp_chats", version: 1 } })], hasMore: false },
+        message(`${conversationId}-a0`, "assistant", answer, { report: { id: reportId, dataset: "whatsapp_chats", version: 1, title } })], hasMore: false },
       activeTurnId: null,
     }),
     api("GET", `${assistantApi}/conversations`, { items: [conversation("conv-auditor", "Permisos del rol Auditor", true)], hasMore: false }, 200, { query: { saved: "true" } }),
@@ -84,7 +84,7 @@ export function report(unavailable = null) {
 
 /** Los textos de la tarjeta (locales/es/assistant.json, reportCard) que dicen que la captura está lista. */
 export const texts = {
-  total: "128 filas en total", loading: "Cargando el reporte…", unavailable: "Este reporte ya no está disponible", failed: "No se pudo cargar el reporte.",
+  total: "7 de 128 filas", loading: "Cargando el reporte…", unavailable: "Este reporte ya no está disponible", failed: "No se pudo cargar el reporte.",
   permission: "Ya no tenés el permiso para ver los chats de WhatsApp.", module: "El módulo WhatsApp está apagado en la organización.",
   subject: "Incluye a una persona que se dio de baja.",
 };
@@ -98,7 +98,7 @@ function reportStates(phone) {
   const on = (name, options) => ({ name, route: phone ? "/org/asistente" : "/org", actions, readySelector: ready.card, ...options });
   const with_ = (response) => [...conversationResponses(), response];
   return [
-    on("Reporte listo", { responses: with_(api("GET", reportApi, report())), readyTexts: [texts.total, "Descargar Excel", "Descargar CSV"] }),
+    on("Reporte listo", { responses: with_(api("GET", reportApi, report())), readyTexts: [texts.total, "Excel", "CSV"] }),
     on("Cargando", { responses: conversationResponses(), readyText: texts.loading, hang: { path: reportApi, method: "GET" } }),
     on("Ya no disponible: sin el permiso", { responses: with_(api("GET", reportApi, report("permission"))), readyTexts: [texts.unavailable, texts.permission] }),
     on("Ya no disponible: módulo apagado", { responses: with_(api("GET", reportApi, report("module"))), readyTexts: [texts.unavailable, texts.module] }),

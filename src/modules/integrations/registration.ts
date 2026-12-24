@@ -15,8 +15,8 @@ const platformAccess: ModuleGuard = (me) => me.access === "platform"
 
 const SettingsSection = lazy(() => import("./pages/OrganizationIntegrationSettings").then((module) => ({ default: module.OrganizationIntegrationSettings })));
 const ListPage = lazy(() => import("./pages/OrganizationIntegrationSettings").then((module) => ({ default: module.OrganizationIntegrationListPage })));
-const CreatePage = lazy(() => import("./pages/OrganizationIntegrationPages").then((module) => ({ default: module.IntegrationCreatePage })));
-const DetailPage = lazy(() => import("./pages/OrganizationIntegrationPages").then((module) => ({ default: module.IntegrationDetailPage })));
+const CreatePage = lazy(() => import("./pages/IntegrationCreatePage").then((module) => ({ default: module.IntegrationCreatePage })));
+const DetailPage = lazy(() => import("./pages/IntegrationDetailPage").then((module) => ({ default: module.IntegrationDetailPage })));
 
 export const integrationsRegistration: ModuleRegistration = {
   id: "integrations",

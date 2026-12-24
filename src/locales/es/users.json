@@ -173,7 +173,6 @@
     },
     "proposal": {
       "changedSince": "{{name}} cambió desde la propuesta.",
-      "organization": "Organización",
       "inOrganization": "la organización"
     }
   },

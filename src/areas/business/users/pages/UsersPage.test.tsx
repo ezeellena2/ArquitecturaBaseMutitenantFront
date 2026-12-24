@@ -891,6 +891,8 @@ describe.each([false, true])("Usuarios · identidad y permisos · teléfono %s",
     expect(Array.from(sheet.querySelectorAll("wbr"), (breakpoint) => breakpoint.nextSibling?.textContent)).toEqual(["example", ".com"]);
     await user.click(within(options).getByRole("menuitem", { name: "Quitar de la organización" }));
     const dialog = await screen.findByRole("dialog", { name: /¿Quitar a Lucía Fernández.*ana@example/ });
+    expect(within(dialog).getByText("Organización", { selector: "dt" })).toBeInTheDocument();
+    expect(within(dialog).getByRole("status")).toHaveTextContent(/^Deja de entrar a /);
     await user.click(within(dialog).getByRole("button", { name: "Quitar" }));
     await waitFor(() => expect(removed).toEqual([neighbor.memberId]));
   });

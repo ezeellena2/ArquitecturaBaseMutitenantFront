@@ -218,12 +218,9 @@ export async function waitForOrganizationHome(page, phone, organization) {
     await bar.getByRole("heading", { level: 1, name: "Inicio", exact: true }).waitFor();
     await bar.getByText(organization, { exact: true }).waitFor();
     await main.locator('[data-slot="page-cover"]').getByText(greeting).waitFor();
-  } else if (await main.getByRole("region", { name: "Asistente", exact: true }).isVisible()) {
-    // D48 conserva el título de Inicio y su propio resumen.
-    await main.getByRole("heading", { level: 1, name: "Inicio", exact: true }).waitFor();
-    await main.locator('[data-slot="page-subline"]').getByText(organization, { exact: true }).waitFor();
   } else {
-    const cover = main.locator('[data-slot="page-cover"]');
+    // Con el Asistente o sin él, la misma portada; las conversaciones tienen su propia banda, adentro de la pantalla.
+    const cover = main.locator('header[data-slot="page-cover"]');
     await cover.getByRole("heading", { level: 1, name: greeting }).waitFor();
     await cover.locator('[data-slot="page-subline"]').filter({ hasText: new RegExp(`^${escapeRegExp(organization)} · `, "u") }).waitFor();
   }

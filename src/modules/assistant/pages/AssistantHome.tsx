@@ -4,6 +4,8 @@ import { ApiError } from "@/shared/api/ApiError";
 import { ForbiddenPage } from "@/shared/ui/ForbiddenPage";
 import { NotFoundPage } from "@/shared/ui/NotFoundPage";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
+import { Spinner } from "@/shared/ui/Spinner";
+import { Surface } from "@/shared/ui/Surface";
 import { homeOf } from "@/tenancy/access";
 import { AssistantWorkspace } from "../components/AssistantWorkspace";
 import { useAssistantSession } from "../hooks/useAssistantSession";
@@ -26,12 +28,14 @@ function AssistantSession(props: AssistantHomeProps) {
   if (error instanceof ApiError && error.status === 403) return <ForbiddenPage homePath={homeOf(scope.access)} />;
   if (error instanceof ApiError && error.status === 404) return <NotFoundPage homePath={homeOf(scope.access)} />;
   if (error) return <AssistantCoreStatus {...props} title={t("title")} status={<LoadErrorPage screen={t("title")} onRetry={() => { void runtime.state.refetch(); if (selectedId) void runtime.detail.refetch(); }} />} />;
-  if (!state) return <AssistantCoreStatus {...props} title={t("title")} status={<p role="status">{t("loading")}</p>} />;
+  if (!state) return <AssistantCoreStatus {...props} title={t("title")} status={<p role="status" className="flex items-center gap-2 px-5 py-6 text-[0.875rem] text-[var(--t2)]"><Spinner decorative className="inline-flex shrink-0 [&>span]:size-4" />{t("loading")}</p>} />;
   return <AssistantWorkspace props={props} session={session} state={state} />;
 }
 
 function AssistantCoreStatus({ title, banner, welcome, children: core, status }: { title: string; banner?: ReactNode; welcome?: ReactNode; children?: ReactNode; status?: ReactNode }) {
   // El núcleo conserva su bienvenida y pendientes mientras State espera o falla.
   if (!core && !welcome && !banner) return status;
-  return <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-auto">{banner}{welcome}<section aria-label={title}>{status}</section>{core}</div>;
+  return <div className="flex min-h-0 flex-1 flex-col gap-3.5 overflow-auto pb-4 lg:pb-5">{banner}{welcome}<Surface className="shrink-0 overflow-hidden"><section aria-label={title}>
+    <h2 className="flex min-h-13 items-center border-b border-[var(--borde)] px-5 text-[0.9375rem] font-semibold">{title}</h2>{status}
+  </section></Surface>{core}</div>;
 }

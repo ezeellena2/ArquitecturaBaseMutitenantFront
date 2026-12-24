@@ -30,7 +30,7 @@ import { useResourceAction } from "@/shared/hooks/useResourceAction";
 import { Surface } from "@/shared/ui/Surface";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { changeUserStatus, fetchUser, fetchUserCounts, fetchUsers, removeUser, resendUserInvitation, revokeUserInvitation, userQueryKey, userCountsQueryKey, usersQueryKey, usersQueryRoot, type UsersQuery } from "../api/users";
-import { createUserColumns, repeatedNames, personAvatar, userStateTones, removalDescription, userDetails, userSortColumns, userContactText, userInvitationChannel, userPhoneRow } from "../columns";
+import { createUserColumns, repeatedNames, personAvatar, userStateTones, removalConfirmation, userDetails, userSortColumns, userContactText, userInvitationChannel, userPhoneRow } from "../columns";
 import { InviteUserDialog } from "../components/InviteUserDialog";
 import { activeOrganization } from "@/tenancy/access";
 import { useModulePageActions } from "@/shared/modules/useModules";
@@ -269,7 +269,8 @@ function UserList() {
 
     <ConfirmDialog returnFocusTo={confirmTrigger} open={confirmAction !== null && Boolean(allowed)} onOpenChange={(open) => { if (!open) { setConfirmAction(null); setTarget(null); } }} destructive={confirmAction === "remove" || confirmAction === "revoke"}
       title={target ? t(`users:confirm.${confirmAction}`, { name: personName(target), email: userContactText(target, format), organization: organizationName }) : ""}
-      description={confirmAction === "remove" && target ? removalDescription(target, organizationName, t) : confirmAction ? t(`users:confirm.${confirmAction}Description`, { organization: organizationName }) : undefined}
+      {...(confirmAction === "remove" && target ? removalConfirmation(target, { name: personName(target), organizationName, phone, t })
+        : { description: confirmAction ? t(`users:confirm.${confirmAction}Description`, { organization: organizationName }) : undefined })}
       confirmLabel={confirmAction ? t(`users:confirm.${confirmAction}Confirm`) : ""}
       pending={confirmAction === "revoke" ? revoke.isPending : confirmAction === "disable" ? changeStatus.isPending : confirmAction === "remove" ? remove.isPending : false}
       pendingLabel={confirmAction === "revoke" ? t("users:confirm.revoking") : confirmAction === "disable" ? t("users:confirm.disabling") : t("users:confirm.removing")}

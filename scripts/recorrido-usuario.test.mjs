@@ -530,10 +530,10 @@ for (const width of [1440, 390]) {
       const visits = [];
       const routePath = width === 390 ? "/plataforma/organizaciones" : "/plataforma";
       const content = width === 390 ? '<h1>Organizaciones</h1><nav aria-label="Secciones"><a href="/plataforma/mas">Más</a></nav>'
-        : '<h1>Inicio</h1><button aria-label="Operador, Plataforma">Cuenta</button><div role="alert">No pudimos abrir esta pantalla</div><h2>Para resolver</h2>';
+        : '<h1>Buen día, Operador</h1><button aria-label="Operador, Plataforma">Cuenta</button><div role="alert">No pudimos abrir esta pantalla</div><h2>Para resolver</h2>';
       await page.route(`${baseUrl.origin}/**`, (route) => {
         visits.push(new URL(route.request().url()).pathname);
-        return route.fulfill({ contentType: "text/html", body: content });
+        return route.fulfill({ contentType: "text/html; charset=utf-8", body: content });
       });
       await page.goto(new URL(routePath, baseUrl).href);
       await waitForPlatformHome(page);
@@ -1037,7 +1037,7 @@ test("D41 · B12B-11 espera el Inicio de la organización con los datos cargados
     const phone = `${bar}<div data-slot="page-cover"><strong>Buen día</strong>${summary}</div>`;
     const desktop = `${profile}<header data-slot="page-cover"><h1>Buen día, Ana</h1>${summary}</header>`;
     const data = '<nav aria-label="Áreas de la organización">Usuarios</nav><section aria-labelledby="pending"><h2 id="pending">Para resolver</h2><span>0</span></section>';
-    const assistant = `${profile}<header><h1>Inicio</h1><p data-slot="page-subline"><span>${organization}</span></p></header><section aria-label="Asistente">${data}</section>`;
+    const assistant = `${desktop}<section aria-label="Asistente">${data}</section>`;
     let home;
     await page.context().route(`${baseUrl.origin}/**`, route => {
       const path = new URL(route.request().url()).pathname;

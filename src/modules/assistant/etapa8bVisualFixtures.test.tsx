@@ -295,7 +295,7 @@ it("Sin configurar de otro rol conserva use y no ofrece configuración", async (
   const app = chatScenario("Asistente-Org", "Sin configurar (otro rol)")!; const mounted = mount(app);
   await actions(app, mounted.user);
   expect(screen.queryByRole("button", { name: "Revisar configuración" })).not.toBeInTheDocument();
-  expect(await screen.findByRole("heading", { name: "Inicio" })).toBeVisible();
+  expect(await screen.findByRole("heading", { level: 1, name: /^Buen día/ })).toBeVisible();
   expect(await screen.findByRole("heading", { name: "Para resolver" })).toBeVisible();
   expect(mounted.calls).toContain("GET /api/home");
 });
@@ -471,7 +471,7 @@ it.each(["Asistente-Org", "M-Asistente-Personal"])("%s abre acciones, renombrar 
     await mounted.user.click(screen.getByRole("button", { name: "Acciones de Mi consulta" }));
     await mounted.user.click(await screen.findByRole("menuitem", { name: "Borrar: Mi consulta" }));
     expect(screen.getAllByRole("dialog")).toHaveLength(1);
-    expect(screen.getByRole("dialog", { name: "¿Borrar «Mi consulta»?" })).toBeVisible();
+    expect(screen.getByRole("dialog", { name: "¿Borrar la conversación?" })).toBeVisible();
   } finally { restore(); }
 });
 

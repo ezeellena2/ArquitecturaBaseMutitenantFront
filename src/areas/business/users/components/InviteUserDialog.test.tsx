@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
-import { MemoryRouter } from "react-router";
+import { MemoryRouter, useLocation } from "react-router";
 import { beforeEach, describe, expect, it } from "vitest";
 import type { AssistantProposalResponse } from "@/shared/api/types";
 import { AssistantProposalDialog } from "@/shared/assistant-actions";
@@ -92,6 +92,21 @@ describe("InviteUserDialog con una propuesta del asistente (Usuarios-Invitar-Pro
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "Invitar usuario" })).not.toBeInTheDocument());
   });
 
+  it("«Volver al Asistente» cierra el diálogo sobre el Asistente mismo, sin invitar ni cambiar de pantalla", async () => {
+    const user = userEvent.setup();
+    const writes = { invitations: [] as Sent[], attempts: 0, applied: [] as unknown[] };
+    api(() => proposal(), writes);
+    const Here = () => { const { pathname, search } = useLocation(); return <output>{pathname + search}</output>; };
+    renderWithProviders(<MemoryRouter initialEntries={["/org/asistente?proposal=p-1"]}><Here /><AssistantProposalDialog /></MemoryRouter>, { as: "business-e6-admin" });
+
+    const dialog = await screen.findByRole("dialog", { name: "Invitar usuario" });
+    await user.click(within(dialog).getByRole("button", { name: "Volver al Asistente" }));
+
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(screen.getByRole("status")).toHaveTextContent(/^\/org\/asistente$/);
+    expect(writes).toEqual({ invitations: [], attempts: 0, applied: [] });
+  });
+
   it("lo que la persona cambia antes de invitar también es lo que se manda", async () => {
     const user = userEvent.setup();
     const writes = { invitations: [] as Sent[], attempts: 0, applied: [] as unknown[] };
@@ -134,6 +149,7 @@ describe("InviteUserDialog con una propuesta del asistente (Usuarios-Invitar-Pro
 
     const dialog = await screen.findByRole("dialog", { name: "Invitar usuario" });
     expect(within(dialog).queryByText("Propuesta del asistente")).not.toBeInTheDocument();
+    expect(within(dialog).queryByRole("button", { name: "Volver al Asistente" })).not.toBeInTheDocument();
     expect(within(dialog).getByRole("textbox", { name: /Correo/ })).toHaveValue("");
     expect(within(dialog).queryByText("Se le manda la invitación por correo.")).not.toBeInTheDocument();
   });

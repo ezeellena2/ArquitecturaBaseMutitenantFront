@@ -1,4 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
+import { BookOpen, FileText } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
@@ -79,22 +80,17 @@ export function ProposalCard({ proposal }: ModuleAssistantProposalProps) {
   };
 
   if (proposal.kind === "action") return null;
-  return <Surface className="flex w-full min-w-0 max-w-lg flex-col gap-3 p-3">
+  const Icon = form ? FileText : BookOpen;
+  return <Surface className="flex w-full min-w-0 flex-col gap-3 rounded-2xl p-4">
     <div className="flex flex-wrap items-start justify-between gap-2">
-      <div className="flex min-w-0 flex-col"><strong>{title}</strong>{preview?.name ? <span className="break-words">{preview.name}</span> : null}</div>
+      <div className="flex min-w-0 items-center gap-3">
+        <Icon aria-hidden="true" className="size-5 shrink-0 text-[var(--marca-tx)]" />
+        <div className="flex min-w-0 flex-col"><strong>{title}</strong>{preview?.name ? <span className="break-words">{preview.name}</span> : null}</div>
+      </div>
       {!ready ? <span className="text-sm text-[var(--t2)]">{label}</span> : null}
     </div>
     {unavailable && !applied && !replaced ? <p className="text-sm">{t(`forms:authoring.reasons.${reason}`)}</p> : null}
     {create.error && !replaced ? <FormError message={apiErrorMessage(create.error, t)} /> : null}
-    {importLink ? <div className="flex flex-wrap items-center gap-2">
-      <Button asChild size="sm"><Link to={importLink.href} state={importLink.state}>{t("forms:authoring.reviewImport")}</Link></Button>
-      <InfoTip title={t("forms:authoring.reviewImport")} text={t("forms:authoring.importHelp")} />
-    </div> : ready ? <div className="flex flex-wrap gap-2">
-      <Button type="button" variant="outline" size="sm" disabled={openTemplate} onClick={() => setOpen(true)}>{t("forms:authoring.preview")}</Button>
-      <Button type="button" size="sm" disabled={waits.isRunning || openTemplate} pending={create.isPending} onClick={apply}>
-        {waits.label ?? t(form ? "forms:authoring.createDraft" : "forms:authoring.createCatalog")}
-      </Button>
-    </div> : null}
     {ready && preview ? <ProposalPreviewBody preview={preview} changedQuestionIds={changedQuestionIds} /> : null}
     {similar && <div className="flex flex-wrap items-center gap-2">
       <span className="min-w-0 break-words">{t("forms:authoring.similarTemplate", { name: similar.name })}</span>
@@ -102,7 +98,16 @@ export function ProposalCard({ proposal }: ModuleAssistantProposalProps) {
         onClick={() => setOpenTemplate(true)}>{t("forms:documents.build.useTemplate")}</Button>
     </div>}
     {similar && openTemplate && <UseTemplateByIdDialog templateId={similar.id} onClose={() => setOpenTemplate(false)} />}
-    {destination ? <Button asChild variant="link" className="self-start"><Link to={destination}>
+    {importLink ? <div className="flex flex-wrap items-center gap-2">
+      <Button asChild size="sm" className="max-md:min-h-11"><Link to={importLink.href} state={importLink.state}>{t("forms:authoring.reviewImport")}</Link></Button>
+      <InfoTip title={t("forms:authoring.reviewImport")} text={t("forms:authoring.importHelp")} />
+    </div> : ready ? <div className="flex flex-wrap gap-2">
+      <Button type="button" variant="outline" size="sm" className="max-md:min-h-11" disabled={openTemplate} onClick={() => setOpen(true)}>{t("forms:authoring.preview")}</Button>
+      <Button type="button" size="sm" className="max-md:min-h-11" disabled={waits.isRunning || openTemplate} pending={create.isPending} onClick={apply}>
+        {waits.label ?? t(form ? "forms:authoring.createDraft" : "forms:authoring.createCatalog")}
+      </Button>
+    </div> : null}
+    {destination ? <Button asChild variant="link" className="self-start max-md:min-h-11"><Link to={destination}>
       {t(form ? "forms:authoring.openDraft" : "forms:authoring.openCatalog")}
     </Link></Button> : null}
     {open && ready && preview ? <ProposalPreviewDialog preview={preview} form={form}

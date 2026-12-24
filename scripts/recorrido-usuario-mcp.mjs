@@ -3,10 +3,11 @@ import { act, apiResponse, enableModule, pick, sessionOf } from "./recorrido-usu
 import { signOutOwnerFromHome } from "./recorrido-usuario-formularios.mjs";
 
 const settingsPath = "/org/configuracion";
+const listPath = settingsPath + "/integraciones";
 const integrationsApi = "/api/organization/integrations";
 export const mcpDefinitions = [
   { id: "MCP-01", title: "Integraciones · Habilitar y preparar el rol", expected: "Plataforma habilita Integraciones en Módulos con motivo. La Dueña ve el área Integraciones en Roles y guarda un rol de lectura que se puede asignar." },
-  { id: "MCP-02", title: "Integraciones · Administrar una credencial de la organización", expected: "La Dueña crea una credencial, ve el secreto una vez, abre su ficha y ve los comentarios. Puede rotar el secreto y dar de baja la credencial." },
+  { id: "MCP-02", title: "Integraciones · Administrar una credencial de la organización", expected: "La Dueña entra desde Configuración, carga los datos, los revisa y crea una credencial. Ve el secreto una vez, abre su ficha desde el listado y ve los comentarios. Puede rotar el secreto y dar de baja la credencial." },
   { id: "MCP-03", title: "Integraciones · Crear a pedido en Plataforma", expected: "El operador ve las integraciones de la organización, completa el motivo obligatorio, recibe el secreto una sola vez y vuelve al listado." },
 ];
 
@@ -29,12 +30,14 @@ async function chooseRole(page, form, role, width) {
   await page.getByRole("listbox").waitFor({ state: "hidden" });
 }
 
-async function dismissSecret(page, rotated = false) {
-  const secret = page.getByRole("dialog", { name: rotated ? /^Secreto nuevo de/u : /^Creamos «/u });
-  await secret.waitFor();
+/** Al crear en la organización, la entrega es el último paso de la página. Al rotar y en Plataforma, un diálogo. */
+async function dismissSecret(page, dialogName) {
+  const secret = dialogName ? page.getByRole("dialog", { name: dialogName }) : page.getByRole("main");
+  await secret.locator("code").first().waitFor();
   assert.ok(await secret.locator("code").first().evaluate((node) => node.textContent.startsWith("abmi_")), "La respuesta presenta el secreto una sola vez.");
   await secret.getByRole("button", { name: "Listo", exact: true }).click();
-  await secret.waitFor({ state: "hidden" });
+  if (dialogName) await secret.waitFor({ state: "hidden" });
+  else await page.waitForURL((url) => url.pathname === listPath);
   assert.equal(await page.locator("code").filter({ hasText: /abmi_/u }).count(), 0, "El secreto deja de estar visible al cerrar.");
 }
 
@@ -42,13 +45,20 @@ async function createCredential(page, form, api, { role, name, width }) {
   await form.getByRole("textbox", { name: "Nombre", exact: true }).fill(name);
   await chooseRole(page, form, role, width);
   const create = form.getByRole("button", { name: "Crear integración", exact: true }).filter({ visible: true }).last();
-  if (api !== integrationsApi) {
+  const platform = api !== integrationsApi;
+  if (!platform) {
+    await form.getByRole("button", { name: "Revisar", exact: true }).click();
+    await form.getByRole("heading", { name: "Revisá el acceso", exact: true }).waitFor();
+    await form.getByRole("button", { name: "Volver", exact: true }).click();
+    assert.equal(await form.getByRole("textbox", { name: "Nombre", exact: true }).inputValue(), name, "Volver conserva los datos.");
+    await form.getByRole("button", { name: "Revisar", exact: true }).click();
+  } else {
     await create.click();
     await form.getByText("Escribí el motivo.", { exact: true }).waitFor();
     await form.getByRole("textbox", { name: "Motivo", exact: true }).fill("La Dueña lo solicitó durante el recorrido.");
   }
   await act(page, apiResponse("POST", api), () => create.click(), { status: 201 });
-  await dismissSecret(page);
+  await dismissSecret(page, platform ? /^Creamos «/u : undefined);
 }
 
 async function credentialAction(page, id, name, action, responseStatus) {
@@ -59,7 +69,7 @@ async function credentialAction(page, id, name, action, responseStatus) {
   await act(page, apiResponse("POST", integrationsApi + "/" + id + "/" + action), () =>
     dialog.getByRole("button", { name: rotate ? "Rotar secreto" : "Dar de baja", exact: true }).click(), { status: responseStatus });
   await dialog.waitFor({ state: "hidden" });
-  if (rotate) await dismissSecret(page, true);
+  if (rotate) await dismissSecret(page, /^Secreto nuevo de/u);
 }
 
 export async function runMcpJourney(ctx) {
@@ -79,10 +89,11 @@ export async function runMcpJourney(ctx) {
     }, diagnostic(page));
     await record("MCP-02", width, () => page, async () => {
       await page.goto(new URL(settingsPath, base).href);
-      if (width === 390) await page.getByRole("link", { name: "Integraciones", exact: true }).click();
-      await page.getByRole("button", { name: "Nueva integración", exact: true }).click();
+      await page.getByRole("link", { name: "Integraciones", exact: true }).click();
+      await page.getByRole("link", { name: "Nueva integración", exact: true }).click();
       await createCredential(page, page, integrationsApi, { role, name: orgName, width });
-      await page.getByRole("link", { name: orgName, exact: true }).click();
+      await page.getByRole("button", { name: orgName, exact: true }).click();
+      await page.getByRole("link", { name: "Abrir la ficha", exact: true }).click();
       await page.getByRole("heading", { name: "Comentarios del agente", exact: true }).waitFor();
       await page.getByText("Todavía no hay comentarios.", { exact: true }).waitFor();
       const id = new URL(page.url()).pathname.split("/").at(-1);

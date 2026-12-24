@@ -35,9 +35,9 @@
         ],
         "readySelector": "[role=\"group\"][aria-label^=\"Reporte\"]",
         "readyTexts": [
-          "128 filas en total",
-          "Descargar Excel",
-          "Descargar CSV"
+          "7 de 128 filas",
+          "Excel",
+          "CSV"
         ],
         "responses": [
           {
@@ -4620,9 +4620,9 @@
         ],
         "readySelector": "[role=\"group\"][aria-label^=\"Reporte\"]",
         "readyTexts": [
-          "128 filas en total",
-          "Descargar Excel",
-          "Descargar CSV"
+          "7 de 128 filas",
+          "Excel",
+          "CSV"
         ],
         "responses": [
           {
@@ -5446,9 +5446,9 @@
         ],
         "readySelector": "[role=\"group\"][aria-label^=\"Reporte\"]",
         "readyTexts": [
-          "128 filas en total",
-          "Descargar Excel",
-          "Descargar CSV"
+          "7 de 128 filas",
+          "Excel",
+          "CSV"
         ],
         "responses": [
           {
