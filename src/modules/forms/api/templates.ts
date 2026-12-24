@@ -1,4 +1,5 @@
 import { api } from "@/shared/api/httpClient";
+import type { ResourceOptions } from "@/shared/api/resourceOptions";
 import { toSearch } from "@/shared/api/toSearch";
 import type { ApiPaths, ApiSchemas } from "@/shared/api/types";
 import { formsQueryRoot } from "./catalogs";
@@ -21,7 +22,6 @@ const path = (id: string) => base + "/templates/" + encodeURIComponent(id);
 
 export const templatesQueryRoot = [...formsQueryRoot, "templates"] as const;
 export const templatesQueryKey = (query: TemplateListQuery) => [...templatesQueryRoot, "list", query] as const;
-export const templateCategoriesQueryKey = (query: TemplateCategoryQuery) => [...templatesQueryRoot, "categories", query] as const;
 export const templateQueryKey = (id: string) => [...templatesQueryRoot, "detail", id] as const;
 export const templateUseProposalQueryKey = (id: string) => [...templateQueryKey(id), "use-proposal"] as const;
 
@@ -31,6 +31,11 @@ export function fetchTemplates(query: TemplateListQuery, signal?: AbortSignal) {
 export function fetchTemplateCategories(query: TemplateCategoryQuery, signal?: AbortSignal) {
   return api.get<ApiSchemas["PagedResultOfFormLibraryCategoryResponse"]>(base + "/template-categories" + toSearch(query, true), { signal });
 }
+/** Las categorías con alguna plantilla publicada, para el filtro: la misma llave que la biblioteca (`forms.manage`). */
+export const templateCategoryOptions: ResourceOptions<FormLibraryCategory> = {
+  queryKeyRoot: [...templatesQueryRoot, "categories"], id: (category) => category.id,
+  queryFn: ({ page, pageSize, search }, signal) => fetchTemplateCategories({ page, pageSize, search: search ?? undefined }, signal),
+};
 export function fetchTemplate(id: string, signal?: AbortSignal) {
   return api.get<FormLibraryDetail>(path(id), { signal });
 }

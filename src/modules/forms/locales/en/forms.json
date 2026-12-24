@@ -114,7 +114,20 @@
     "create": "Create the form",
     "creating": "Creating…",
     "fromScratch": "From scratch",
-    "fromTemplate": "From a template"
+    "fromTemplate": "From a template",
+    "template": "Template",
+    "view": "View template",
+    "categoryMenu": "Filter by category",
+    "allCategories": "All categories",
+    "noFiltered": "No templates match the filters.",
+    "suggestedPrefix": "Suggested prefix",
+    "tabsLabel": "Template sections",
+    "tabs": {
+      "summary": "Summary",
+      "questions": "Questions",
+      "rules": "Rules",
+      "preview": "Form view"
+    }
   },
   "forms": {
     "new": "New form",
@@ -126,13 +139,14 @@
     "columns": {
       "name": "Form",
       "questionCount": "Questions",
-      "status": "On WhatsApp",
+      "status": "Status",
       "appOnly": "Where it's completed",
       "updatedAtUtc": "Last change",
       "recordCount": "Responses",
       "lastRecordNumber": "Last response",
       "lastRecordAtUtc": "Received",
-      "actions": "Actions"
+      "actions": "Actions",
+      "summary": "Version or status"
     },
     "completion": {
       "appOnly": "Only in the app",
@@ -155,9 +169,8 @@
     },
     "actions": {
       "entry": "Fill in",
-      "entryForm": "Fill in {{name}}",
       "edit": "Edit",
-      "view": "View",
+      "view": "View form",
       "copy": "Copy",
       "deactivate": "Deactivate",
       "reactivate": "Reactivate",
@@ -187,7 +200,8 @@
         "deprecatedAt": "Deprecated on WhatsApp on {{at}}.",
         "uncertain": "Unconfirmed on WhatsApp. We keep checking without asking again.",
         "needsAttention": "Couldn't deprecate on WhatsApp: it was rejected after four attempts. Nothing about the form is blocked."
-      }
+      },
+      "published": "Published"
     },
     "empty": {
       "all": "There are no forms yet.",
@@ -513,8 +527,6 @@
     "save": "Save suggestions",
     "saved": "We saved the suggestions.",
     "add": "Add suggestion",
-    "edit": "Edit suggestion {{n}}",
-    "remove": "Remove suggestion {{n}}",
     "empty": "You haven't added any suggestions yet.",
     "unnamed": "New suggestion",
     "limit": "You can add up to {{n}} suggestions.",
@@ -551,10 +563,10 @@
       "help": "AI drafts a regular rule for you to review before saving. The saved rule runs without AI. Drafting counts toward your daily quota and monthly AI limit.",
       "make": "Draft",
       "monthly": "You've reached the monthly AI limit. Draft the rule manually.",
-      "daily": "You've used your {{queries}} requests for today in {{organization}}. They reset on {{date}} at {{time}}, {{organization}} time."
+      "daily": "You've used your {{queries}} requests for today in {{organization}}. They reset on {{date}} at {{time}}, {{organization}} time.",
+      "open": "From text"
     },
     "edit": "Edit rule {{n}}",
-    "remove": "Remove rule {{n}}",
     "name": "Rule {{n}}",
     "save": "Save rules",
     "history": "History",
@@ -624,7 +636,27 @@
       "pdfBeforeAttachment": "To attach it, “Build the PDF” has to come before this message.",
       "pdfOnApproval": "The PDF exists only once the response is approved.",
       "pdfOnReceived": "The PDF is built when the response is received."
-    }
+    },
+    "columns": {
+      "when": "When the response",
+      "action": "Action",
+      "actions": "Actions"
+    },
+    "eventShort": {
+      "Received": "Is received",
+      "Approved": "Is approved",
+      "Rejected": "Is rejected"
+    },
+    "rowActions": "Actions for rule {{n}}",
+    "menu": {
+      "edit": "Edit",
+      "up": "Move up",
+      "down": "Move down",
+      "remove": "Remove"
+    },
+    "moved": "The rule moved to position {{n}}.",
+    "conditional": "With conditions",
+    "needsReview": "Needs review"
   },
   "pdf": {
     "title": "PDF design",
@@ -852,8 +884,7 @@
       "columns": {
         "question": "Question",
         "type": "Type",
-        "required": "Required",
-        "actions": "Actions"
+        "required": "Required"
       },
       "types": {
         "multiUpTo": "Choose several, up to {{n}}"
@@ -864,12 +895,8 @@
         "edit": "Edit {{name}}",
         "view": "View question {{name}}",
         "remove": "Remove {{name}}",
-        "done": "Done"
-      },
-      "sheet": {
-        "editQuestion": "Edit question",
-        "viewQuestion": "Question",
-        "editTitle": "Edit title"
+        "done": "Done",
+        "removeShort": "Remove"
       },
       "fields": {
         "label": "Question",
@@ -917,7 +944,13 @@
         "photoSize": "Up to {{size}} MB per photo, as set in Form settings. {{total}}",
         "documentSize": "Up to {{size}} MB per document, as set in Form settings. {{total}}",
         "summary": "{{label}}, up to {{max}}"
-      }
+      },
+      "emptyHint": "Add a question to get started.",
+      "reorder": "Change the order",
+      "reorderTitle": "Question order",
+      "more": "More to add",
+      "conditional": "With “Show if”",
+      "moved": "It's now in place {{n}} of {{total}}."
     },
     "catalogQuestion": {
       "typeSingle": "Choose from a catalog",
@@ -1041,7 +1074,18 @@
       },
       "isMoney": "It's an amount",
       "currency": "Currency",
-      "chooseCurrency": "Choose a currency."
+      "chooseCurrency": "Choose a currency.",
+      "trial": {
+        "title": "Try the calculation",
+        "incomplete": "Complete the formula to try it.",
+        "result": "Result",
+        "none": "No answer",
+        "missing": "A value is missing. The form can still be sent.",
+        "zeroDivisor": "The divisor is zero. The form can still be sent.",
+        "outOfRange": "The number is too large. The form can still be sent.",
+        "rounded_one": "Rounded to {{n}} decimal; a tie goes to the even number.",
+        "rounded_other": "Rounded to {{n}} decimals; a tie goes to the even number."
+      }
     },
     "logic": {
       "title": "Show if",
@@ -1126,6 +1170,36 @@
       "minRange": "Enter a whole number from 0 to {{max}}.",
       "maxRange": "Enter a whole number from 1 to {{max}}.",
       "minGreaterThanMax": "The minimum can't be greater than the maximum."
+    },
+    "views": {
+      "label": "Design parts",
+      "design": "Design",
+      "general": "General",
+      "questions": "Questions",
+      "channels": "Channels",
+      "reading": "Reading",
+      "withErrors": "Something needs fixing"
+    },
+    "overview": {
+      "questions": "Questions",
+      "required": "Required",
+      "prefix": "Prefix",
+      "settings": "Settings",
+      "showIf": "Show if",
+      "showIfNone": "No question depends on another",
+      "showIfCount": "{{n}} questions depend on another",
+      "assistant": "Assistant",
+      "assistantNone": "It doesn't say when to offer it yet",
+      "assistantSet": "It says when to offer it",
+      "reading": "Document reading",
+      "after": "After answering",
+      "rules": "Rules",
+      "rulesDetail": "What happens with each response",
+      "suggestions": "Suggestions",
+      "suggestionsDetail": "What to offer at the end",
+      "more": "More actions",
+      "copyDetail": "A new draft with the same design",
+      "deactivateDetail": "It stops being used and keeps the responses"
     }
   },
   "publishDialog": {
@@ -1381,14 +1455,14 @@
     "summaryEmpty": "No catalogs",
     "usedBy_one": "{{n}} form",
     "usedBy_other": "{{n}} forms",
-    "usedByLink": "View forms using {{name}}",
     "columns": {
       "name": "Catalog",
       "source": "Where they come from",
       "valueType": "Value type",
       "options": "Options",
       "usedBy": "Used by",
-      "status": "Status"
+      "status": "Status",
+      "summary": "Source or status"
     },
     "filters": {
       "label": "Catalog filters",
@@ -1406,7 +1480,12 @@
       "all": "There are no catalogs yet.",
       "filtered": "No catalog matches the filters."
     },
-    "loadError": "We couldn't load the catalogs."
+    "loadError": "We couldn't load the catalogs.",
+    "origins": {
+      "Manual": "Manual",
+      "Members": "Members",
+      "Contacts": "Contacts"
+    }
   },
   "catalog": {
     "deletion": {
@@ -1496,7 +1575,11 @@
       "edit": "Edit {{option}}",
       "removeNew": "Remove {{option}}",
       "delete": "Delete {{option}}",
-      "rowMore": "{{option}} actions"
+      "rowMore": "{{option}} actions",
+      "viewOptions": "View options",
+      "usedBy": "View uses",
+      "editCatalog": "Edit catalog",
+      "reviewProposal": "Review proposal"
     },
     "deactivateDialog": {
       "title": "Deactivate “{{name}}”?",
@@ -1806,7 +1889,8 @@
       "applying": "Applying…",
       "waitApplying": "Wait until it finishes applying.",
       "conflict": "Someone else saved the catalog. Review it again.",
-      "imported": "We imported the options."
+      "imported": "We imported the options.",
+      "rowNumber": "Row {{row}}"
     },
     "filters": {
       "title": {
@@ -1975,8 +2059,7 @@
     "fieldsButton": {
       "add": "Add fields",
       "addLabel": "Add fields · {{n}}",
-      "read": "Fields",
-      "readLabel": "Fields · {{n}}"
+      "edit": "Edit fields"
     },
     "fieldValues": {
       "saveFirst": "Save the catalog to load this field's values.",
@@ -1987,13 +2070,24 @@
       "withPart": "“{{field}}” · {{part}}: {{message}}",
       "plain": "“{{field}}”: {{message}}",
       "review": "Review"
+    },
+    "tabs": {
+      "label": "Catalog sections",
+      "summary": "Summary",
+      "recipient": "Recipient",
+      "whatsapp": "WhatsApp"
+    },
+    "noFields": "There are no fields yet.",
+    "activation": {
+      "loading": "Checking the catalog…",
+      "changed": "The catalog changed. Review it and try again."
     }
   },
   "personData": {
     "title": "People data",
     "data": "Data",
     "dataHelp": "Each person's data is picked from a catalog or is a text. The values are entered on the user's page.",
-    "dataFilters": "Sort the data",
+    "dataFilters": "Search and sort data",
     "add": "Add data item",
     "full": "You reached {{max}} data items, the limit for an organization.",
     "empty": "There are no data items yet.",
@@ -2046,7 +2140,15 @@
       "inUseUnnamed_one": "It's used in {{n}} form. While it's used, its type or catalog can't change and it can't be deactivated.",
       "inUseUnnamed_other": "It's used in {{n}} forms. While it's used, its type or catalog can't change and it can't be deactivated.",
       "save": "Save"
-    }
+    },
+    "search": "Search data",
+    "noMatches": "No data matches the search.",
+    "activeCount_one": "{{n}} active data item",
+    "activeCount_other": "{{n}} active data items",
+    "detailTitle": "Data item detail",
+    "deactivateDescription": "It's no longer shown on people. Its values are kept and it can be reactivated.",
+    "deactivated": "We deactivated \"{{name}}\".",
+    "reactivated": "We reactivated \"{{name}}\"."
   },
   "memberData": {
     "tab": "Data",
