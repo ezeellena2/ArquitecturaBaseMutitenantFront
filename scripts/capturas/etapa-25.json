@@ -8827,6 +8827,12 @@
         "now": "2026-11-03T15:00:00Z",
         "actions": [
           {
+            "type": "click",
+            "role": "button",
+            "name": "Lectura",
+            "exact": true
+          },
+          {
             "type": "scroll",
             "role": "textbox",
             "name": "Cómo reconocerlo",
@@ -9218,6 +9224,12 @@
         "userFixture": "visual-owner",
         "now": "2026-11-03T15:00:00Z",
         "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Lectura",
+            "exact": true
+          },
           {
             "type": "scroll",
             "role": "textbox",
@@ -9611,6 +9623,12 @@
         "now": "2026-11-03T15:00:00Z",
         "actions": [
           {
+            "type": "click",
+            "role": "button",
+            "name": "Lectura",
+            "exact": true
+          },
+          {
             "type": "scroll",
             "role": "textbox",
             "name": "Cómo reconocerlo",
@@ -10002,6 +10020,12 @@
         "userFixture": "visual-owner",
         "now": "2026-11-03T15:00:00Z",
         "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Lectura",
+            "exact": true
+          },
           {
             "type": "scroll",
             "role": "textbox",
@@ -10395,6 +10419,12 @@
         "now": "2026-11-03T15:00:00Z",
         "actions": [
           {
+            "type": "click",
+            "role": "button",
+            "name": "Lectura",
+            "exact": true
+          },
+          {
             "type": "scroll",
             "role": "textbox",
             "name": "Cómo reconocerlo",
@@ -10786,6 +10816,12 @@
         "userFixture": "visual-owner",
         "now": "2026-11-03T15:00:00Z",
         "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Lectura",
+            "exact": true
+          },
           {
             "type": "scroll",
             "role": "textbox",
@@ -23451,6 +23487,12 @@
         "actions": [
           {
             "type": "click",
+            "role": "tab",
+            "name": "Opciones",
+            "exact": true
+          },
+          {
+            "type": "click",
             "role": "button",
             "name": "Importar",
             "exact": true
@@ -27284,6 +27326,12 @@
         "now": "2026-11-30T15:00:00Z",
         "actions": [
           {
+            "type": "click",
+            "role": "tab",
+            "name": "Preguntas",
+            "exact": true
+          },
+          {
             "type": "scroll",
             "role": "heading",
             "name": "Lectura de documentos",
@@ -27769,6 +27817,12 @@
         "now": "2026-11-30T15:00:00Z",
         "actions": [
           {
+            "type": "click",
+            "role": "tab",
+            "name": "Preguntas",
+            "exact": true
+          },
+          {
             "type": "scroll",
             "role": "heading",
             "name": "Lectura de documentos",
@@ -28251,6 +28305,12 @@
         "userFixture": "visual-owner",
         "now": "2026-11-30T15:00:00Z",
         "actions": [
+          {
+            "type": "click",
+            "role": "tab",
+            "name": "Preguntas",
+            "exact": true
+          },
           {
             "type": "scroll",
             "role": "heading",

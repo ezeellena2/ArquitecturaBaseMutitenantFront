@@ -117,9 +117,9 @@ const visibleFirst = (locator) => locator.filter({ visible: true }).first();
 const pause = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
 // ── Datos de las personas ───────────────────────────────────────────────────────────────────────────────────────────────
-/** «Datos de las personas» por su dirección: los datos y, con «Ver usuarios», las personas. Devuelve los datos. */
-export async function openPersonData(page, base) {
-  const [list] = await Promise.all([page.waitForResponse(apiResponse("GET", personDataApi)), page.goto(new URL(personDataRoute, base).href)]);
+/** «Datos de las personas» por su dirección, en «Datos» o, con `people`, en «Personas». Devuelve los datos. */
+export async function openPersonData(page, base, { people = false } = {}) {
+  const [list] = await Promise.all([page.waitForResponse(apiResponse("GET", personDataApi)), page.goto(new URL(people ? `${personDataRoute}?tab=people` : personDataRoute, base).href)]);
   assert.equal(list.status(), 200, `Los datos de las personas respondieron ${list.status()}.`);
   await visibleFirst(page.getByRole("heading", { name: "Datos de las personas", exact: true })).waitFor();
   return list.json();
@@ -413,12 +413,12 @@ export function datosPersonasSteps(ctx, { scenario = `walkthrough-e16-${ctx.widt
       assert.deepEqual({ name: row.name, key: row.key, type: row.type, catalogName: row.catalogName, isActive: row.isActive },
         { name: zoneData.name, key: zoneData.key, type: "Catalog", catalogName: zonesCatalogName, isActive: true });
       state.zone = row;
-      if (phone) await visibleFirst(page.getByText(zoneData.name, { exact: true })).waitFor();
-      else {
-        const shown = visibleFirst(page.getByRole("row").filter({ hasText: zonesCatalogName }));
-        for (const text of [zoneData.name, zoneData.key, "De un catálogo", "Activo"]) await shown.getByText(text, { exact: true }).first().waitFor();
-      }
-      return `Plataforma prendió los módulos y el control conectó dos números. «${zoneData.name}» quedó en la tabla con la clave «${key}», que nació del nombre, «De un catálogo» y «${zonesCatalogName}», activo.`;
+      await visibleFirst(page.getByRole("button", { name: zoneData.name, exact: true })).click();
+      const shown = page.getByRole("dialog", { name: "Detalle del dato", exact: true });
+      for (const text of [zoneData.name, zoneData.key, "De un catálogo", zonesCatalogName, "Activo"]) await shown.getByText(text, { exact: true }).first().waitFor();
+      await page.keyboard.press("Escape");
+      await shown.waitFor({ state: "hidden" });
+      return `Plataforma prendió los módulos y el control conectó dos números. «${zoneData.name}» quedó en la lista, y su ficha dice la clave «${key}», que nació del nombre, «De un catálogo» y «${zonesCatalogName}», activo.`;
     },
     "02": async () => {
       need(state.zone, "Este paso sigue a «Define «Zona»», que arma el dato.");
@@ -437,7 +437,7 @@ export function datosPersonasSteps(ctx, { scenario = `walkthrough-e16-${ctx.widt
       assert.equal(zone.valueCount, 2, "«Zona» tiene dos valores.");
       const missing = peopleTotal - zone.valueCount;
       if (!phone) {
-        await openPersonData(page, base);
+        await openPersonData(page, base, { people: true });
         await visibleFirst(page.getByText(peopleSummary(peopleTotal, missing, zoneData.name))).waitFor();
       }
       return `Juan aceptó su invitación y sumó su WhatsApp; Ana quedó invitada. La pestaña «Datos» guardó «${zoneData.name}: ${zoneOf.juan}» a Juan y «${zoneOf.ana}» a Ana, aparte del acceso y por la identidad del dato, y «Personas» contó ${peopleText(peopleTotal)}, ${missing} sin «${zoneData.name}».`;
@@ -461,10 +461,10 @@ export function datosPersonasSteps(ctx, { scenario = `walkthrough-e16-${ctx.widt
     "04": async () => {
       need(state.members.juan && state.clients, "Este paso sigue a «Se la carga a cada persona» y a «La marca como filtro».");
       await entered();
-      await draftForm(page, base, deliveryForm, { phone });
+      await draftForm(page, base, deliveryForm);
       state.form = await createForm(page);
       const largest = largestZone();
-      const seen = await editQuestion(page, "Cliente", {}, { phone, then: async (scope) => {
+      const seen = await editQuestion(page, "Cliente", {}, { then: async (scope) => {
         const max = await addRecipientFilter(page, scope, state.clients.id, { field: zoneData.name, data: zoneData.name });
         assert.deepEqual({ max: max.max, label: max.maxLabel, limit: max.limit }, { max: largest.max, label: largest.label, limit: 200 }, "El máximo es la zona más grande.");
         const without = max.peopleWithoutData.find((row) => row.name === zoneData.name)?.count ?? 0;
@@ -544,7 +544,7 @@ export function datosPersonasSteps(ctx, { scenario = `walkthrough-e16-${ctx.widt
       assert.equal(data.find((item) => item.id === state.zone.id)?.valueCount, 0, "«Zona» quedó sin valores.");
       for (const who of ["juan", "ana"]) assert.ok(!rows.some((row) => row.memberId === state.members[who]), "«Personas» ya no la muestra.");
       if (!phone) {
-        await openPersonData(page, base);
+        await openPersonData(page, base, { people: true });
         await visibleFirst(page.getByText(peopleSummary(peopleTotal, peopleTotal, zoneData.name))).waitFor();
       }
       return `Juan salió de la organización y la invitación de Ana quedó revocada: «${zoneData.name}» quedó sin valores, la auditoría sumó dos «${valuesDeletedText}» y «Personas» ya no los muestra (${peopleText(peopleTotal)}).`;

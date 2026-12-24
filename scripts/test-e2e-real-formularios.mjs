@@ -8,8 +8,8 @@ import {
 } from "./recorrido-usuario-forms.mjs";
 import {
   addQuestion, answerForm, chatLog, choiceIds, conversationOf, createForm, customerWrites, deliverForm, draftForm, fieldName, flowKey, formDetail,
-  formsApi, formulariosPhones, inboundForms, offeredIds, openAnswers, openChat, openForm, openOfficialPreview, publishForm, questionsByLabel,
-  recordNumber, saveForm, savedForm, sendFormFromChat, takeChat,
+  formsApi, formulariosPhones, inboundForms, offeredIds, openAnswers, openChat, openDesignView, openForm, openOfficialPreview, publishForm, questionsByLabel,
+  questionSummary, recordNumber, saveForm, savedForm, sendFormFromChat, takeChat,
 } from "./recorrido-usuario-formularios.mjs";
 import { sendWithCooldown } from "./recorrido-usuario-whatsapp.mjs";
 import { fillOtp } from "./test-e2e-real-ui.mjs";
@@ -220,7 +220,7 @@ export function formulariosE2ESteps({ page, browser, env, org, tag }) {
       catalog = await createCatalog(page);
       await openForm(page, base, current);
       await addQuestion(page, { label: "Motivo", type: "Catalog", catalog: catalog.name, multiple: true, max: "2" });
-      await page.getByText("Elegir de un catálogo, varias, hasta 2", { exact: true }).filter({ visible: true }).first().waitFor();
+      await questionSummary(page, "Elegir de un catálogo, varias, hasta 2").waitFor();
       await saveForm(page, current);
       await publishForm(page, current, 2);
       const flow = await sendAgain({ optionsText: `${visitReasons.length} opciones` });
@@ -273,6 +273,7 @@ export function formulariosE2ESteps({ page, browser, env, org, tag }) {
     "FOR-06": async () => {
       const current = created();
       await openForm(page, base, current);
+      await openDesignView(page, "General");
       const submit = page.getByRole("textbox", { name: fieldName("Texto del botón final") });
       // El pedido no llega: la pantalla relee, no encuentra la publicación y ofrece repetir con la misma clave.
       await submit.fill("Mandar visita");

@@ -4,8 +4,8 @@ import { readFile } from "node:fs/promises";
 import { assistantApi } from "./assistant-real-ui.mjs";
 import { act, apiResponse, enableModule, formsModuleName, pick, sessionOf } from "./recorrido-usuario-forms.mjs";
 import {
-  chatLog, conversationOf, createForm, customerChatsApi, customerWrites, deliverForm, draftForm, fieldName, formDetail,
-  formsApi, openChat, publishForm, questionsByLabel, recordNumber, savedForm, sendFormFromChat, signOutOwnerFromHome, takeChat,
+  chatLog, closeQuestion, conversationOf, createForm, customerChatsApi, customerWrites, deliverForm, draftForm, fieldName, formDetail,
+  formsApi, openChat, openQuestion, publishForm, questionsByLabel, recordNumber, savedForm, sendFormFromChat, signOutOwnerFromHome, takeChat,
 } from "./recorrido-usuario-formularios.mjs";
 import { expectRows, openRecord, openRecords, recordsRoute, rowsByNumber } from "./recorrido-usuario-respuestas.mjs";
 
@@ -165,10 +165,8 @@ export function fotosYDocumentosSteps(ctx, { scenario = `walkthrough-e18-${ctx.w
 
     editor: async () => {
       assert.ok(state.org, "Este paso requiere la Configuración de Formularios.");
-      await draftForm(page, base, e18FileForm, { phone });
-      const questions = page.getByRole("region", { name: "Preguntas", exact: true });
-      await questions.getByRole("button", { name: `Editar ${photoLabel}`, exact: true }).click();
-      photoEditor = phone ? page.getByRole("dialog", { name: "Editar pregunta", exact: true }) : questions;
+      await draftForm(page, base, e18FileForm);
+      photoEditor = await openQuestion(page, photoLabel);
       await pick(page, photoEditor, "De dónde sale la foto", "Solo cámara");
       const info = photoEditor.getByRole("button", { name: "Más información sobre Cuántas fotos", exact: true });
       await info.click();
@@ -181,7 +179,7 @@ export function fotosYDocumentosSteps(ctx, { scenario = `walkthrough-e18-${ctx.w
     publicarYEnviar: async () => {
       assert.ok(state.org, "Este paso requiere preparar el número y la Configuración de Formularios.");
       if (!photoEditor) await steps.editor();
-      await photoEditor.getByRole("button", { name: "Listo", exact: true }).click();
+      await closeQuestion(page);
       state.form = await createForm(page);
       await publishForm(page, state.form, 1);
       const detail = await formDetail(page, state.form.id);

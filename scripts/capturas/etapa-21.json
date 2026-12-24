@@ -151,6 +151,23 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002101",
+              "name": "Visita a cliente",
+              "prefix": "VIS",
+              "activeVersion": {
+                "id": "v3",
+                "number": 3,
+                "publishedAtUtc": "2026-10-16T12:00:00Z"
+              },
+              "publication": null,
+              "deactivated": null
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/rules",
             "status": 200,
             "body": {
@@ -381,6 +398,23 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002101",
+              "name": "Visita a cliente",
+              "prefix": "VIS",
+              "activeVersion": {
+                "id": "v3",
+                "number": 3,
+                "publishedAtUtc": "2026-10-16T12:00:00Z"
+              },
+              "publication": null,
+              "deactivated": null
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/rules",
             "status": 200,
             "body": {
@@ -484,10 +518,24 @@
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-16T12:00:00Z",
-        "actions": [],
-        "readySelector": "main",
+        "actions": [
+          {
+            "type": "press",
+            "role": "button",
+            "name": "Acciones de la regla 1",
+            "exact": true,
+            "key": "Enter"
+          },
+          {
+            "type": "click",
+            "role": "menuitem",
+            "name": "Ver detalle",
+            "exact": true
+          }
+        ],
+        "readySelector": "[role=\"dialog\"]",
         "readyTexts": [
-          "Guardar reglas",
+          "Regla 1",
           "¿Urgente?"
         ],
         "responses": [
@@ -607,6 +655,23 @@
             "body": {
               "customers": 0,
               "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002101",
+              "name": "Pedido de materiales",
+              "prefix": "VIS",
+              "activeVersion": {
+                "id": "v3",
+                "number": 3,
+                "publishedAtUtc": "2026-10-16T12:00:00Z"
+              },
+              "publication": null,
+              "deactivated": null
             }
           },
           {
@@ -693,10 +758,24 @@
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-16T12:00:00Z",
-        "actions": [],
-        "readySelector": "main",
+        "actions": [
+          {
+            "type": "press",
+            "role": "button",
+            "name": "Acciones de la regla 1",
+            "exact": true,
+            "key": "Enter"
+          },
+          {
+            "type": "click",
+            "role": "menuitem",
+            "name": "Ver detalle",
+            "exact": true
+          }
+        ],
+        "readySelector": "[role=\"dialog\"]",
         "readyTexts": [
-          "Guardar reglas",
+          "Regla 1",
           "¿Urgente?"
         ],
         "responses": [
@@ -816,6 +895,23 @@
             "body": {
               "customers": 0,
               "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002101",
+              "name": "Pedido de materiales",
+              "prefix": "VIS",
+              "activeVersion": {
+                "id": "v3",
+                "number": 3,
+                "publishedAtUtc": "2026-10-16T12:00:00Z"
+              },
+              "publication": null,
+              "deactivated": null
             }
           },
           {
@@ -1042,6 +1138,23 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002101",
+              "name": "Visita a cliente",
+              "prefix": "VIS",
+              "activeVersion": {
+                "id": "v3",
+                "number": 3,
+                "publishedAtUtc": "2026-10-16T12:00:00Z"
+              },
+              "publication": null,
+              "deactivated": null
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/rules",
             "status": 200,
             "body": {
@@ -1176,7 +1289,7 @@
         "readySelector": "main",
         "readyTexts": [
           "Visita a cliente",
-          "Por aprobar"
+          "3 por aprobar"
         ],
         "responses": [
           {
@@ -1316,7 +1429,7 @@
                   "openSends": 2,
                   "canLoad": true,
                   "whatsAppConnected": true,
-                  "pendingApprovals": 3
+                  "pending": 3
                 }
               ],
               "page": 1,
@@ -1578,7 +1691,7 @@
         "readySelector": "main",
         "readyTexts": [
           "Visita a cliente",
-          "Por aprobar"
+          "3 por aprobar"
         ],
         "responses": [
           {
@@ -1718,7 +1831,7 @@
                   "openSends": 2,
                   "canLoad": true,
                   "whatsAppConnected": true,
-                  "pendingApprovals": 3
+                  "pending": 3
                 }
               ],
               "page": 1,
@@ -1978,9 +2091,16 @@
         "now": "2026-10-16T12:00:00Z",
         "actions": [
           {
-            "type": "click",
+            "type": "press",
             "role": "button",
-            "name": "Editar la regla 1",
+            "name": "Acciones de la regla 1",
+            "exact": true,
+            "key": "Enter"
+          },
+          {
+            "type": "click",
+            "role": "menuitem",
+            "name": "Editar",
             "exact": true
           },
           {
@@ -2113,6 +2233,23 @@
             "body": {
               "customers": 0,
               "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002101",
+              "name": "Visita a cliente",
+              "prefix": "VIS",
+              "activeVersion": {
+                "id": "v3",
+                "number": 3,
+                "publishedAtUtc": "2026-10-16T12:00:00Z"
+              },
+              "publication": null,
+              "deactivated": null
             }
           },
           {
@@ -2385,9 +2522,16 @@
         "now": "2026-10-16T12:00:00Z",
         "actions": [
           {
-            "type": "click",
+            "type": "press",
             "role": "button",
-            "name": "Editar la regla 1",
+            "name": "Acciones de la regla 1",
+            "exact": true,
+            "key": "Enter"
+          },
+          {
+            "type": "click",
+            "role": "menuitem",
+            "name": "Editar",
             "exact": true
           },
           {
@@ -2520,6 +2664,23 @@
             "body": {
               "customers": 0,
               "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002101",
+              "name": "Visita a cliente",
+              "prefix": "VIS",
+              "activeVersion": {
+                "id": "v3",
+                "number": 3,
+                "publishedAtUtc": "2026-10-16T12:00:00Z"
+              },
+              "publication": null,
+              "deactivated": null
             }
           },
           {
@@ -2781,9 +2942,16 @@
         "now": "2026-10-16T12:00:00Z",
         "actions": [
           {
-            "type": "click",
+            "type": "press",
             "role": "button",
-            "name": "Editar la regla 3",
+            "name": "Acciones de la regla 3",
+            "exact": true,
+            "key": "Enter"
+          },
+          {
+            "type": "click",
+            "role": "menuitem",
+            "name": "Editar",
             "exact": true
           }
         ],
@@ -2908,6 +3076,23 @@
             "body": {
               "customers": 0,
               "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002101",
+              "name": "Visita a cliente",
+              "prefix": "VIS",
+              "activeVersion": {
+                "id": "v3",
+                "number": 3,
+                "publishedAtUtc": "2026-10-16T12:00:00Z"
+              },
+              "publication": null,
+              "deactivated": null
             }
           },
           {
@@ -3183,9 +3368,16 @@
         "now": "2026-10-16T12:00:00Z",
         "actions": [
           {
-            "type": "click",
+            "type": "press",
             "role": "button",
-            "name": "Editar la regla 3",
+            "name": "Acciones de la regla 3",
+            "exact": true,
+            "key": "Enter"
+          },
+          {
+            "type": "click",
+            "role": "menuitem",
+            "name": "Editar",
             "exact": true
           }
         ],
@@ -3310,6 +3502,23 @@
             "body": {
               "customers": 0,
               "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002101",
+              "name": "Visita a cliente",
+              "prefix": "VIS",
+              "activeVersion": {
+                "id": "v3",
+                "number": 3,
+                "publishedAtUtc": "2026-10-16T12:00:00Z"
+              },
+              "publication": null,
+              "deactivated": null
             }
           },
           {
@@ -3585,9 +3794,16 @@
         "now": "2026-10-16T12:00:00Z",
         "actions": [
           {
-            "type": "click",
+            "type": "press",
             "role": "button",
-            "name": "Editar la regla 2",
+            "name": "Acciones de la regla 2",
+            "exact": true,
+            "key": "Enter"
+          },
+          {
+            "type": "click",
+            "role": "menuitem",
+            "name": "Editar",
             "exact": true
           },
           {
@@ -3602,6 +3818,9 @@
             "role": "button",
             "name": "Guardar reglas",
             "exact": true
+          },
+          {
+            "type": "scroll"
           }
         ],
         "readySelector": "main",
@@ -3725,6 +3944,23 @@
             "body": {
               "customers": 0,
               "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002101",
+              "name": "Visita a cliente",
+              "prefix": "VIS",
+              "activeVersion": {
+                "id": "v3",
+                "number": 3,
+                "publishedAtUtc": "2026-10-16T12:00:00Z"
+              },
+              "publication": null,
+              "deactivated": null
             }
           },
           {
@@ -3990,9 +4226,16 @@
         "now": "2026-10-16T12:00:00Z",
         "actions": [
           {
-            "type": "click",
+            "type": "press",
             "role": "button",
-            "name": "Editar la regla 2",
+            "name": "Acciones de la regla 2",
+            "exact": true,
+            "key": "Enter"
+          },
+          {
+            "type": "click",
+            "role": "menuitem",
+            "name": "Editar",
             "exact": true
           },
           {
@@ -4136,6 +4379,23 @@
             "body": {
               "customers": 0,
               "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002101",
+              "name": "Visita a cliente",
+              "prefix": "VIS",
+              "activeVersion": {
+                "id": "v3",
+                "number": 3,
+                "publishedAtUtc": "2026-10-16T12:00:00Z"
+              },
+              "publication": null,
+              "deactivated": null
             }
           },
           {
@@ -13782,7 +14042,7 @@
                   "openSends": 2,
                   "canLoad": true,
                   "whatsAppConnected": true,
-                  "pendingApprovals": 3
+                  "pending": 3
                 }
               ],
               "page": 1,

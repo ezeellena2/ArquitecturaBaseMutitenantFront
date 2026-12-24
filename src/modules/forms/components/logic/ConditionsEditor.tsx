@@ -59,7 +59,7 @@ export function ConditionsEditor({ sources, conditions, editable, appOnly, onUse
           value: operator, label: t(`formEditor.logic.operator.${operator}`),
         }));
         const changeValues = (values: string[]) => edit(index, { ...condition, values });
-        return <div key={`${condition.fieldId}:${condition.operator}:${index}`} className="grid items-end gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
+        return <div key={`${condition.fieldId}:${condition.operator}:${index}`} className="grid items-end gap-2 @lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
           <FormField label={t("formEditor.logic.question")} error={problem === "question" ? t("formEditor.logic.brokenReference") : undefined}>
             <Picker value={condition.fieldId} disabled={!editable} options={questions} onChange={(id) => {
               const next = sources.find((question) => questionReferenceId(question) === id);
@@ -79,9 +79,9 @@ export function ConditionsEditor({ sources, conditions, editable, appOnly, onUse
                 error={problem === "option" ? t("formEditor.logic.brokenOption") : undefined} onChange={changeValues} />
               : null}
           </div>
-          {editable ? <IconButton label={t("formEditor.logic.remove")}
+          {editable ? <IconButton className="max-md:size-11" label={t("formEditor.logic.remove")}
             onClick={() => onChange(conditions.filter((_, i) => i !== index))}><TrashIcon aria-hidden="true" /></IconButton> : null}
-          {reason ? <div className="flex flex-wrap items-center gap-2 text-[0.8125rem] text-[var(--alerta-tx)] sm:col-span-full">
+          {reason ? <div className="flex flex-wrap items-center gap-2 text-[0.8125rem] text-[var(--alerta-tx)] @lg:col-span-full">
             <p>{t(`formEditor.logic.whatsapp.${reason}`)}</p>
             {editable && onUseAppOnly ? <Button type="button" size="sm" variant="link" onClick={onUseAppOnly}>
               {t("publication.destination.switchToApp")}
@@ -90,7 +90,7 @@ export function ConditionsEditor({ sources, conditions, editable, appOnly, onUse
         </div>;
       })}
       {error ? <p role="alert" className="text-[0.8125rem] text-[var(--peligro)]">{error}</p> : null}
-      {editable ? <div><Button type="button" variant="outline" size="sm" disabled={Boolean(disabledReason)} disabledReason={disabledReason}
+      {editable ? <div><Button type="button" variant="outline" size="sm" className="max-md:min-h-11" disabled={Boolean(disabledReason)} disabledReason={disabledReason}
         onClick={() => { if (!disabledReason && sources[0]) onChange([...conditions, firstCondition(sources[0])]); }}>
         <Plus aria-hidden="true" />{t("formEditor.logic.add")}
       </Button></div> : null}

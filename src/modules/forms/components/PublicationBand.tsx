@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+import { Rocket, RotateCcw } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
@@ -6,11 +7,11 @@ import { isNotFoundError, toastActionError } from "@/shared/api/errorMessage";
 import { useFormat } from "@/shared/format/useFormat";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
+import { EyeIcon } from "@/shared/ui/icons";
 import { ImportantNotice } from "@/shared/ui/ImportantNotice";
 import { InfoButton } from "@/shared/ui/InfoButton";
 import { InfoTip } from "@/shared/ui/InfoTip";
 import { toastSuccess } from "@/shared/ui/sonner";
-import { StatusDot } from "@/shared/ui/StatusDot";
 import {
   discardFormPublication,
   refreshFormPublication,
@@ -53,7 +54,7 @@ function DeactivationStatusAside({ form, reactivating, onOpen }: {
     const help = t(`forms:form.deactivation.${key}Help`);
     return (
       <span className="ml-2 inline-flex items-center gap-1.5">
-        <StatusDot tone={retirementState === "Uncertain" ? "warning" : "danger"} label={t(`forms:form.deactivation.${key}`)} />
+        <span>{t(`forms:form.deactivation.${key}`)}</span>
         <InfoTip standalone text={help} title={help} />
       </span>
     );
@@ -109,12 +110,15 @@ export function PublicationStatusHeader({ form, phone, onOpenDeactivation }: Pub
 
   return (
     <>
-      <FormWhatsAppStatus
-        form={statusSummary}
-        phone={phone}
-        editor
-        action={statusAction || deactivationAside ? <>{statusAction}{deactivationAside}</> : undefined}
-      />
+      {/* En texto también en la compu, con el color de la banda: el del punto de estado no se lee sobre ella. */}
+      <span className="[&_button]:text-inherit [&_button:hover]:bg-current/15">
+        <FormWhatsAppStatus
+          form={statusSummary}
+          phone
+          editor
+          action={statusAction || deactivationAside ? <>{statusAction}{deactivationAside}</> : undefined}
+        />
+      </span>
       {pub && isAccountUnavailable ? (
         <ImportantNotice
           open={noticeKind === "account"}
@@ -163,36 +167,30 @@ export function PublicationStatusHeader({ form, phone, onOpenDeactivation }: Pub
 
 export interface PublicationBandProps {
   readonly form: FormDetailResponse;
-  readonly phone: boolean;
   readonly isDirty: boolean;
   readonly saving: boolean;
   readonly pollingCut: boolean;
   readonly unansweredAttempt: UnansweredPublicationAttempt | null;
   readonly repeatingAttempt: boolean;
-  readonly onDiscardDraft: () => void;
-  readonly onSaveDraft: () => void;
   readonly onOpenPublish: () => void;
-  readonly onOpenOfficialPreview: () => void;
+  readonly onOpenOfficialPreview: (trigger: HTMLButtonElement) => void;
   readonly showOfficialPreview?: boolean;
   readonly onRepeatAttempt: () => void;
   readonly onPublicationChecked: (next: FormPublicationResponse) => Promise<void>;
   readonly onReloadForm: () => Promise<void>;
 }
 
-const phoneRowClass =
-  "flex items-center gap-3 [&>[data-slot=button]]:h-12.5 [&>[data-slot=button]]:min-w-0 [&>[data-slot=button]]:flex-1 [&>[data-slot=button]]:rounded-[0.75rem] [&>[data-slot=button]]:px-2 [&>[data-slot=button]]:text-[1rem] [&>[data-slot=button]]:leading-tight [&>[data-slot=button]]:whitespace-normal";
+// Lienzo V4B-Editor: sobre la banda, publicar va en blanco y lo demás, transparente con su borde.
+const secondaryClass = "border-current/40 bg-current/10 text-[var(--superficie)] hover:bg-current/20";
 
-/** Acciones de borrador y de publicación en la banda del editor y en el pie fijo del teléfono (`FRM-Publicando`, `M-FRM-Editor`, 175, 186, 211 y 225). */
+/** Las acciones de publicación, en la banda del editor, en la compu y en el teléfono (`FRM-Publicando`, `M-FRM-Editor`, 175, 186, 211 y 225). */
 export function PublicationBand({
   form,
-  phone,
   isDirty,
   saving,
   pollingCut,
   unansweredAttempt,
   repeatingAttempt,
-  onDiscardDraft,
-  onSaveDraft,
   onOpenPublish,
   onOpenOfficialPreview,
   showOfficialPreview = true,
@@ -205,7 +203,6 @@ export function PublicationBand({
 
   const [confirmKind, setConfirmKind] = useState<"discard" | "published" | "notPublished" | null>(null);
 
-  const editable = form.canManage;
   const canPublish = form.canPublish;
   const pub = form.publication ?? null;
 
@@ -267,14 +264,13 @@ export function PublicationBand({
 
   // FRM-Editor-Baja: un dado de baja no ofrece la vista oficial, porque sus Flows se retiran de WhatsApp.
   const officialPreviewButton = showOfficialPreview && hasActiveVersion && !deactivated && !form.activeVersion?.appOnly && !form.appOnly ? (
-    <Button type="button" variant="outline" onClick={onOpenOfficialPreview}>
-      {t("forms:officialPreview.open")}
+    <Button type="button" variant="outline" className={secondaryClass} onClick={(event) => onOpenOfficialPreview(event.currentTarget)}>
+      <EyeIcon className="size-4" />{t("forms:officialPreview.open")}
     </Button>
   ) : null;
 
-  if (!editable && !canPublish) {
-    return !phone && officialPreviewButton ? officialPreviewButton : undefined;
-  }
+  // Quien administra sin poder publicar ve «Publicar» apagado, con el permiso que le falta.
+  if (!form.canManage && !canPublish) return officialPreviewButton ? <span className="max-md:[&>button]:min-h-11">{officialPreviewButton}</span> : null;
 
   const showCheck = Boolean(
     canPublish
@@ -295,9 +291,11 @@ export function PublicationBand({
   const publishButton = (
     <Button
       type="button"
+      variant="outline"
       disabledReason={disabledReason}
       onClick={onOpenPublish}
     >
+      {deactivated ? <RotateCcw aria-hidden="true" className="size-4" /> : <Rocket aria-hidden="true" className="size-4" />}
       {deactivated ? t("forms:forms.actions.reactivate") : t(form.appOnly || form.whatsAppConnected === false
         ? "forms:publication.destination.publishApp" : "forms:publication.publish")}
     </Button>
@@ -307,6 +305,7 @@ export function PublicationBand({
     <Button
       type="button"
       variant="outline"
+      className={secondaryClass}
       pending={checkMutation.isPending}
       pendingLabel={t("forms:publication.checking")}
       disabled={discardMutation.isPending || resolveMutation.isPending}
@@ -320,6 +319,7 @@ export function PublicationBand({
     <Button
       type="button"
       variant="outline"
+      className={secondaryClass}
       disabledReason={checkMutation.isPending ? t("forms:publication.reasons.waitCheck") : undefined}
       disabled={discardMutation.isPending}
       onClick={() => setConfirmKind("discard")}
@@ -332,6 +332,7 @@ export function PublicationBand({
     <Button
       type="button"
       variant="outline"
+      className={secondaryClass}
       pending={repeatingAttempt}
       pendingLabel={t("forms:publication.repeating")}
       onClick={onRepeatAttempt}
@@ -344,6 +345,7 @@ export function PublicationBand({
     <Button
       type="button"
       variant="outline"
+      className={secondaryClass}
       disabled={checkMutation.isPending || resolveMutation.isPending}
       onClick={() => setConfirmKind("notPublished")}
     >
@@ -355,6 +357,7 @@ export function PublicationBand({
     <Button
       type="button"
       variant="outline"
+      className={secondaryClass}
       disabled={checkMutation.isPending || resolveMutation.isPending}
       onClick={() => setConfirmKind("published")}
     >
@@ -413,129 +416,32 @@ export function PublicationBand({
     </>
   ) : null;
 
-  if (phone) {
-    if (editable && (isDirty || saving)) {
-      return (
-        <>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={!isDirty || saving}
-            onClick={onDiscardDraft}
-          >
-            {t("forms:formEditor.discard")}
-          </Button>
-          <Button
-            type="button"
-            disabled={!isDirty}
-            pending={saving}
-            pendingLabel={t("common:states.saving")}
-            onClick={onSaveDraft}
-          >
-            {t("forms:formEditor.save")}
-          </Button>
-          {confirmDialogs}
-        </>
-      );
-    }
-
-    if (showResolve) {
-      return (
-        <>
-          <div data-slot="phone-publication-rows" className="flex h-auto! min-w-0 flex-1 flex-col gap-2.5 px-0!">
-            <div className={phoneRowClass}>
-              {didNotComeOutButton}
-              {cameOutButton}
-            </div>
-            <div className={phoneRowClass}>{checkButton}</div>
-            <div className={phoneRowClass}>{publishButton}</div>
-          </div>
-          {confirmDialogs}
-        </>
-      );
-    }
-
-    if (showDiscardPublication) {
-      return (
-        <>
-          <div data-slot="phone-publication-rows" className="flex h-auto! min-w-0 flex-1 flex-col gap-2.5 px-0!">
-            <div className={phoneRowClass}>{checkButton}</div>
-            <div className={phoneRowClass}>{discardPublicationButton}</div>
-            <div className={phoneRowClass}>{publishButton}</div>
-          </div>
-          {confirmDialogs}
-        </>
-      );
-    }
-
-    if (showRepeatAttempt) {
-      return (
-        <>
-          <div data-slot="phone-publication-rows" className="flex h-auto! min-w-0 flex-1 flex-col gap-2.5 px-0!">
-            <div className={phoneRowClass}>{repeatAttemptButton}</div>
-            <div className={phoneRowClass}>{publishButton}</div>
-          </div>
-          {confirmDialogs}
-        </>
-      );
-    }
-
-    if (showCheck) {
-      return (
-        <>
-          <div data-slot="phone-publication-rows" className="flex h-auto! min-w-0 flex-1 flex-col gap-2.5 px-0!">
-            <div className={phoneRowClass}>{checkButton}</div>
-            <div className={phoneRowClass}>{publishButton}</div>
-          </div>
-          {confirmDialogs}
-        </>
-      );
-    }
-
-    return (
-      <>
-        {publishButton}
-        {confirmDialogs}
-      </>
-    );
-  }
-
   return (
-    <>
-      {editable && !showDiscardPublication ? (
-        <Button
-          type="button"
-          variant="outline"
-          disabled={!isDirty || saving}
-          onClick={onDiscardDraft}
-        >
-          {t("forms:formEditor.discard")}
-        </Button>
-      ) : null}
-      {editable ? (
-        <Button
-          type="button"
-          variant="outline"
-          disabled={!isDirty}
-          pending={saving}
-          pendingLabel={t("common:states.saving")}
-          onClick={onSaveDraft}
-        >
-          {t("forms:formEditor.save")}
-        </Button>
-      ) : null}
+    <div data-slot="publication-actions" className="flex max-w-full flex-wrap items-center gap-2 max-md:[&>[data-slot=button]]:min-h-11">
       {showRepeatAttempt ? repeatAttemptButton : null}
       {showCheck ? checkButton : null}
       {showDiscardPublication ? discardPublicationButton : null}
-      {showResolve ? (
-        <>
-          {didNotComeOutButton}
-          {cameOutButton}
-        </>
-      ) : null}
-      {publishButton}
+      {showResolve ? <>{didNotComeOutButton}{cameOutButton}</> : null}
       {officialPreviewButton}
+      {publishButton}
       {confirmDialogs}
-    </>
+    </div>
   );
+}
+
+/** «Descartar» y «Guardar cambios», en el pie fijo del editor. */
+export function DraftActions({ isDirty, saving, onDiscard, onSave }: {
+  readonly isDirty: boolean;
+  readonly saving: boolean;
+  /** Sin esto no hay «Descartar»: «Sin confirmar» ofrece «Descartar esta publicación» y no se confunden (225). */
+  readonly onDiscard?: () => void;
+  readonly onSave: () => void;
+}): ReactNode {
+  const { t } = useTranslation(["forms", "common"]);
+  return <>
+    {onDiscard ? <Button type="button" variant="outline" disabled={!isDirty || saving} onClick={onDiscard}>{t("forms:formEditor.discard")}</Button> : null}
+    <Button type="button" disabled={!isDirty} pending={saving} pendingLabel={t("common:states.saving")} onClick={onSave}>
+      {t("forms:formEditor.save")}
+    </Button>
+  </>;
 }

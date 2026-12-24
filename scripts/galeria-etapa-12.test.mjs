@@ -41,7 +41,7 @@ test("cada estado de cada tablero está una vez por ancho, como caso o como pend
   assert.equal(new Set(entries.map((entry) => entry.id)).size, entries.length, "Los ids no se repiten.");
 });
 
-test("a 320 va lo mismo que a 390, también abrir la vista previa, que es el ojo de la barra en los dos anchos", () => {
+test("a 320 va lo mismo que a 390", () => {
   for (const narrow of gallery.cases.filter((entry) => entry.viewport.width === 320)) {
     const phone = gallery.cases.find((entry) => entry.id === narrow.id.replace(/-320$/u, ""));
     assert.ok(phone && phone.viewport.width === 390, narrow.id);

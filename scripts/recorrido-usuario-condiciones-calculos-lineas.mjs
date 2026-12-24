@@ -4,8 +4,8 @@ import formsTexts from "../src/modules/forms/locales/es/forms.json" with { type:
 import { assistantApi } from "./assistant-real-ui.mjs";
 import { catalogsApi, enableModule, formsModuleName, pick, sessionOf } from "./recorrido-usuario-forms.mjs";
 import {
-  answerForm, chatLog, conversationOf, customerWrites, deliverForm, flowKey, formDetail,
-  formsApi, offeredIds, openChat, openForm, publishForm, questionsByLabel, recordNumber, saveForm, savedForm,
+  answerForm, chatLog, closeQuestion, conversationOf, customerWrites, deliverForm, flowKey, formDetail,
+  formsApi, offeredIds, openChat, openForm, openQuestion, publishForm, questionsByLabel, recordNumber, saveForm, savedForm,
   sendFormFromChat, signOutOwnerFromHome, takeChat,
 } from "./recorrido-usuario-formularios.mjs";
 import { expectRows, openDashboard, openRecord, openRecords, rowsByNumber } from "./recorrido-usuario-respuestas.mjs";
@@ -140,11 +140,6 @@ async function preview(page, phone) {
   await section.waitFor();
   return section;
 }
-async function finishQuestion(page, form, phone) {
-  if (phone) await page.getByRole("dialog", { name: "Editar pregunta", exact: true }).getByRole("button", { name: "Listo", exact: true }).click();
-  await saveForm(page, form);
-}
-const edit = (page, label) => page.getByRole("button", { name: "Editar " + label, exact: true }).click();
 
 export function condicionesCalculosLineasSteps(ctx, {
   scenario = "walkthrough-e19-" + ctx.width, customer = e19Phones[ctx.width],
@@ -189,11 +184,11 @@ export function condicionesCalculosLineasSteps(ctx, {
       state.identity = await seedCatalog(page);
       state.form = await seedOrder(page, { identity: state.identity, assembleInEditor: true });
       await openForm(page, base, state.form);
-      await edit(page, order.amount);
-      const editor = phone ? page.getByRole("dialog", { name: "Editar pregunta", exact: true }) : page;
+      // La pregunta sigue abierta al guardar: en la compu, la vista previa está a su lado.
+      const editor = await openQuestion(page, order.amount);
       await editor.getByRole("button", { name: "Agregar condición", exact: true }).click();
       await pick(page, editor, "Valor", "Sí");
-      await finishQuestion(page, state.form, phone);
+      await saveForm(page, state.form);
       const read = questionsByLabel(await formDetail(page, state.form.id));
       assert.deepEqual(read[order.amount].visibleIf, [{ fieldId: read[order.gate].fieldId, operator: "in", values: ["true"] }]);
       const view = await preview(page, phone);
@@ -215,8 +210,8 @@ export function condicionesCalculosLineasSteps(ctx, {
       await view.getByRole("button", { name: "Continuar", exact: true }).click();
       await view.getByText(order.remarks, { exact: false }).first().waitFor();
       if (phone) await page.keyboard.press("Escape");
-      await edit(page, order.block);
-      const editor = phone ? page.getByRole("dialog", { name: order.block, exact: true }) : page;
+      await closeQuestion(page);
+      const editor = await openQuestion(page, order.block);
       const items = editor.getByRole("group", { name: "Ítems", exact: true });
       await items.waitFor();
       assert.equal(await items.getByRole("textbox", { name: "Mínimo" }).inputValue(), "1");
@@ -224,15 +219,14 @@ export function condicionesCalculosLineasSteps(ctx, {
       return "Productos permite tres ítems. Con No, la vista previa continúa después del bloque.";
     },
     formula: async () => {
-      if (phone) await page.keyboard.press("Escape");
-      await edit(page, order.total);
-      const editor = phone ? page.getByRole("dialog", { name: "Editar pregunta", exact: true }) : page;
+      await closeQuestion(page);
+      const editor = await openQuestion(page, order.total);
       await editor.getByRole("button", { name: "Quitar pieza 1", exact: true }).click();
       await pick(page, editor, "Agregar dato", formsTexts.formEditor.calculation.rowSum);
       await pick(page, editor, formsTexts.formEditor.calculation.rowSum, "Suma de Productos · Importe");
       await editor.getByRole("checkbox", { name: "Es un monto", exact: true }).check();
       await pick(page, editor, "Moneda", /peso argentino|\bARS\b/iu);
-      await finishQuestion(page, state.form, phone);
+      await saveForm(page, state.form);
       const questions = questionsByLabel(await formDetail(page, state.form.id));
       assert.deepEqual(questions[order.total].calculation, {
         tokens: [{ kind: "rowSum", fieldId: questions[order.subtotal].fieldId }], currency: "ARS", decimals: 2,

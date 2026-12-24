@@ -18,10 +18,12 @@ import { ImportReview } from "./ImportReview";
  * «Importar opciones» de un catálogo a mano (FRM-Catalogo-Importar, 120): un solo diálogo, de arriba abajo, con sus tres
  * partes: el «Origen» (`ImportOrigin`), la «Revisión» sin guardar (`ImportReview`) y «Antes de aplicar»
  * (`ImportConfirmations`); lo que hace cada botón está en `useCatalogImport`. Si otra persona guardó, «Revisar de nuevo», y
- * con otra importación en curso, solo «Cerrar». No va en el teléfono.
+ * con otra importación en curso, solo «Cerrar». En el teléfono, la hoja entera se desplaza.
  */
-export function ImportDialog({ catalog, onClose, onCatalogChanged, authoring }: {
+export function ImportDialog({ catalog, onClose, onCatalogChanged, authoring, returnFocusTo }: {
   catalog: FormCatalogResponse;
+  /** El ⋮ del teléfono: la opción que lo abrió se va con el menú. */
+  returnFocusTo?: HTMLElement | null;
   authoring?: CatalogImportProposalSource;
   onClose: () => void;
   /** El catálogo cambió (se importó, u otra persona lo guardó): el editor vuelve a leerlo, con su versión. */
@@ -29,7 +31,7 @@ export function ImportDialog({ catalog, onClose, onCatalogChanged, authoring }: 
 }) {
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
-  const restoreFocus = useRestoreFocusOnClose();
+  const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo);
   const imp = useCatalogImport(catalog, { onClose, onCatalogChanged, authoring });
   const { review, applying } = imp;
   const columnLabel = (column: CatalogImportColumn) => column === "value" && catalog.valueType !== "Text"
@@ -44,7 +46,7 @@ export function ImportDialog({ catalog, onClose, onCatalogChanged, authoring }: 
       <Button type="button" variant="outline" disabledReason={waitReason} onClick={imp.close}>{t("common:actions.cancel")}</Button>
       {imp.conflict ? <Button type="button" pending={imp.previewPending} pendingLabel={t("forms:catalog.import.reviewing")} onClick={() => { void imp.reviewAgain(); }}>{t("forms:catalog.import.reviewAgain")}</Button>
         : review ? <Button type="button" pending={applying} pendingLabel={t("forms:catalog.import.applying")} disabledReason={imp.refreshing ? undefined : applyReason}
-          disabled={imp.refreshing} onClick={imp.submitApply}>
+          disabled={imp.refreshing} onClick={imp.submitApply} className={imp.errorRows > 0 ? "max-md:basis-full! max-md:leading-tight max-md:whitespace-normal" : undefined}>
           {imp.errorRows > 0 ? t("forms:catalog.import.applySkipping", countOf(format, imp.errorRows)) : t("forms:catalog.import.apply")}
         </Button>
           : <Button type="button" pending={imp.previewPending} pendingLabel={t("forms:catalog.import.reviewing")} onClick={imp.submitReview}>{t("forms:catalog.import.review")}</Button>}
@@ -55,7 +57,7 @@ export function ImportDialog({ catalog, onClose, onCatalogChanged, authoring }: 
       onEscapeKeyDown={(event) => { if (applying) event.preventDefault(); }}>
       <DialogHeader><DialogTitle>{t("forms:catalog.import.title", { name: catalog.name })}</DialogTitle></DialogHeader>
       {applying ? <IconButton label={t("common:actions.close")} disabledReason={waitReason} className="absolute top-2 right-2"><CloseIcon strokeWidth={2} className="size-4" /></IconButton> : null}
-      <div className="max-h-[37.5rem] min-h-0 overflow-y-auto">
+      <div className="min-h-0 md:max-h-[37.5rem] md:overflow-y-auto">
         <ImportOrigin imp={imp} valueType={catalog.valueType} columnLabel={columnLabel} />
         <ImportReview imp={imp} valueType={catalog.valueType} fields={catalog.fields} />
         <ImportConfirmations imp={imp} />

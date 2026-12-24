@@ -12,9 +12,9 @@ import { confirmRecentAuthentication, confirmRecentAuthenticationWhenAsked, stop
 
 const definition = (id, title, expected) => ({ id: `FRM-${id}`, title: `Catálogos · ${title}`, expected });
 export const formsDefinitions = [
-  definition("01", "Armar un catálogo escrito a mano", "Plataforma prende Formularios y «Gestión de formularios» trae «Catálogos», vacío. «Nuevo catálogo» abre el editor con «Escritas a mano» y «Texto» en la pieza; «Agregar opción» abre el modal, donde se cargan tres opciones con su código generado desde el texto, y «Crear catálogo» lo crea y abre su editor. «Así lo ve quien lo recibe» muestra las tres en el teléfono. En la compu, «Importar» pega tres filas desde Excel, la revisión dice tres altas y «Aplicar» las suma; en el teléfono, Importar no está."),
+  definition("01", "Armar un catálogo escrito a mano", "Plataforma prende Formularios y «Gestión de formularios» trae «Catálogos», vacío. «Nuevo catálogo» abre el editor con «Escritas a mano» y «Texto» en la pieza; «Agregar opción» abre el modal, donde se cargan tres opciones con su código generado desde el texto, y «Crear catálogo» lo crea y abre su editor. «Así lo ve quien lo recibe» muestra las tres en el teléfono. «Importar» (en el teléfono, en el ⋮) pega tres filas desde Excel, la revisión dice tres altas y «Aplicar» las suma."),
   definition("02", "Un catálogo que se arma solo, con filtros", "«De los miembros» en la pieza deja de pedir el tipo de valor y trae «Qué miembros entran». La condición «Activo es Sí» y la Dueña como persona de ejemplo piden la vista previa sola, sin «Probar»; con «Sin incluir a quien lo recibe», la Dueña no está entre las opciones y, sin la casilla, sí: una opción más. «Crear catálogo» lo guarda y, al volver a abrirlo, la condición, la persona y la casilla siguen."),
-  definition("03", "Sumarle campos a un catálogo", "La Dueña arma «Zonas» y «Proveedores», escritos a mano. «Agregar campos · 0» abre «Campos de …» en un campo nuevo: el CUIT (texto de hasta 13, único) y la Zona, «De un catálogo», con «Zonas» elegido en el combo buscando adentro de la lista. «Listo» avisa «Guardá el catálogo para cargar los valores de los campos nuevos.» y, en la compu, la columna nueva queda grisada; guardado, cada opción carga su CUIT y su zona (en la tabla o, en el teléfono, en el modal de la opción). En «En WhatsApp», la descripción pasa a «CUIT, Zona»: «Por ejemplo» y el teléfono de al lado (en el teléfono, el ojo de la barra) muestran «30-71234567-1 · Capital». Con la zona en el título, «Aislantes Norte · Gran Buenos Aires» no entra: se guarda igual y se avisa «1 opción supera los 30 caracteres del título.»; con el título otra vez en el texto, el aviso se va."),
+  definition("03", "Sumarle campos a un catálogo", "La Dueña arma «Zonas» y «Proveedores», escritos a mano. En «Campos», «Agregar campos» abre «Campos de …» en un campo nuevo: el CUIT (texto de hasta 13, único) y la Zona, «De un catálogo», con «Zonas» elegido en el combo buscando adentro de la lista. «Listo» avisa «Guardá el catálogo para cargar los valores de los campos nuevos.» y, en la compu, la columna nueva queda grisada; guardado, cada opción carga su CUIT y su zona (en la tabla o, en el teléfono, en el modal de la opción). En «En WhatsApp», la descripción pasa a «CUIT, Zona»: «Por ejemplo» y la vista previa de al lado (en el teléfono, debajo) muestran «30-71234567-1 · Capital». Con la zona en el título, «Aislantes Norte · Gran Buenos Aires» no entra: se guarda igual y se avisa «1 opción supera los 30 caracteres del título.»; con el título otra vez en el texto, el aviso se va."),
 ];
 
 // Nada de la E12 ni de la E13 depende de Meta, de un teléfono ni de un proveedor real: no queda nada para probar a mano.
@@ -195,44 +195,46 @@ export async function saveCatalog(page, catalogId) {
 }
 
 /**
- * «Así lo ve quien lo recibe» de un catálogo a mano: en la compu, al costado; en el teléfono, desde la barra. Abre la lista
- * como la dibuja WhatsApp y devuelve los textos de las opciones.
+ * Una pestaña de un catálogo guardado: «Resumen», «Campos», «Opciones», «Destinatario», «Lo usan» o «WhatsApp». El alta no
+ * tiene pestañas.
  */
-export async function previewOptions(page, { phone = false } = {}) {
-  let scope = page;
-  if (phone) {
-    await page.getByRole("button", { name: "Así lo ve quien lo recibe", exact: true }).click();
-    scope = page.getByRole("dialog", { name: "Así lo ve quien lo recibe", exact: true });
-  }
-  const preview = scope.getByRole("group", { name: "Así lo ve quien lo recibe", exact: true }).first();
-  let options;
-  if (phone) {
-    // M-FRM-Catalogo: en el teléfono, las opciones van en una tarjeta, sin el marco del teléfono ni los radios.
-    await preview.getByRole("listitem").first().waitFor();
-    options = await preview.getByRole("listitem").evaluateAll((items) => items.map((item) => item.innerText.split("\n")[0].trim()));
-  } else {
-    await preview.getByRole("button", { name: /Elegí una opción/u }).click();
-    options = await preview.getByRole("radio").evaluateAll((radios) => radios.map((radio) => radio.closest("label")?.innerText.split("\n")[0].trim() ?? ""));
-  }
-  if (phone) {
-    await page.keyboard.press("Escape");
-    await scope.waitFor({ state: "hidden" });
-  }
-  return options;
+export async function openCatalogTab(page, name) {
+  await page.getByRole("tab", { name, exact: true }).filter({ visible: true }).first().click();
 }
 
 /**
- * «Importar» de la compu (no va en el teléfono): «Desde» en la pieza y lo pegado desde Excel (agrega) o un archivo (reemplaza);
- * «Revisar» devuelve la revisión sin guardar. Deja el diálogo abierto para aplicar o cancelar.
+ * «Así lo ve quien lo recibe» de un catálogo a mano, en «Resumen»: en la compu, al costado; en el teléfono, debajo. Abre la
+ * lista como la dibuja WhatsApp y devuelve los textos de las opciones.
  */
-export async function reviewImport(page, catalog, { paste, file, timeout = 120_000 }) {
+export async function previewOptions(page, { phone = false } = {}) {
+  await openCatalogTab(page, "Resumen");
+  const preview = page.getByRole("group", { name: "Así lo ve quien lo recibe", exact: true }).first();
+  if (phone) {
+    // M-FRM-Catalogo: en el teléfono, las opciones van en una tarjeta, sin el marco del teléfono ni los radios.
+    await preview.getByRole("listitem").first().waitFor();
+    return preview.getByRole("listitem").evaluateAll((items) => items.map((item) => item.innerText.split("\n")[0].trim()));
+  }
+  await preview.getByRole("button", { name: /Elegí una opción/u }).click();
+  return preview.getByRole("radio").evaluateAll((radios) => radios.map((radio) => radio.closest("label")?.innerText.split("\n")[0].trim() ?? ""));
+}
+
+/**
+ * «Importar» de «Opciones» (en el teléfono, en el ⋮ del catálogo): «Desde» en la pieza y lo pegado desde Excel (agrega) o un
+ * archivo (reemplaza); «Revisar» devuelve la revisión sin guardar. Deja el diálogo abierto para aplicar o cancelar.
+ */
+export async function reviewImport(page, catalog, { paste, file, phone = false, timeout = 120_000 }) {
   assert.ok((paste === undefined) !== (file === undefined), "Se importa lo pegado o un archivo, nunca los dos.");
-  await page.getByRole("button", { name: "Importar", exact: true }).click();
+  await openCatalogTab(page, "Opciones");
+  if (phone) {
+    await page.getByRole("button", { name: `Acciones de ${catalog.name}`, exact: true }).filter({ visible: true }).first().click();
+    await page.getByRole("menuitem", { name: "Importar", exact: true }).click();
+  } else await page.getByRole("button", { name: "Importar", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: `Importar opciones a «${catalog.name}»`, exact: true });
   await dialog.waitFor();
   if (paste !== undefined) {
     await pick(page, dialog, "Desde", "Pegar desde Excel");
-    await dialog.getByRole("textbox", { name: "Pegá acá las filas", exact: true }).fill(paste);
+    // En el teléfono se pega en un cuadro de texto (M-V4A-Importar), y la grilla muestra debajo cómo se leyó.
+    await dialog.getByRole("textbox", { name: phone ? "Filas pegadas" : "Pegá acá las filas", exact: true }).fill(paste);
     await dialog.getByRole("table", { name: "Filas pegadas", exact: true }).waitFor();
   } else {
     await dialog.locator('input[type="file"]').setInputFiles(file);
@@ -334,17 +336,18 @@ export const fieldProviders = [
 /** Los campos de «Proveedores»: el CUIT, de hasta 13 caracteres y único, y la zona, que toma los valores de `zonesName`. */
 export const providerFields = (zonesName) => [{ name: "CUIT", length: "13", unique: true }, { name: "Zona", type: "Catalog", catalog: zonesName }];
 
-/** El catálogo por su dirección, con su nombre en la banda y, si se pide, su primera opción a la vista. */
+/** El catálogo por su dirección, con su nombre en la banda y, si se pide, «Opciones» con su primera opción a la vista. */
 export async function openCatalog(page, base, catalog, firstOption) {
-  const [detail] = await Promise.all([page.waitForResponse(apiResponse("GET", `${catalogsApi}/${catalog.id}`)), page.goto(new URL(`${catalogsRoute}/${catalog.id}`, base).href)]);
+  const [detail] = await Promise.all([page.waitForResponse(apiResponse("GET", `${catalogsApi}/${catalog.id}`)), page.goto(new URL(`${catalogsRoute}/${catalog.id}${firstOption ? "?tab=options" : ""}`, base).href)]);
   assert.equal(detail.status(), 200, `El catálogo respondió ${detail.status()}.`);
   await page.getByRole("heading", { name: catalog.name, exact: true }).filter({ visible: true }).first().waitFor();
   if (firstOption) await page.getByText(firstOption, { exact: true }).or(page.getByRole("textbox", { name: `Texto de ${firstOption}`, exact: true })).filter({ visible: true }).first().waitFor();
 }
 
-/** «Agregar campos · N» (o «Campos · N» para quien solo lee): abre «Campos de …», el último diálogo de la página. */
+/** «Agregar campos» (o «Editar campos», si ya hay) de la pestaña «Campos»: abre «Campos de …», el último diálogo de la página. */
 export async function openFieldsDialog(page) {
-  await page.getByRole("button", { name: /^(Agregar campos|Campos) · \d+$/u }).filter({ visible: true }).first().click();
+  await openCatalogTab(page, "Campos");
+  await page.getByRole("button", { name: /^(?:Agregar|Editar) campos$/u }).filter({ visible: true }).first().click();
   const dialog = page.locator('[role="dialog"]').last();
   await dialog.waitFor();
   return dialog;
@@ -396,12 +399,13 @@ export async function addFields(page, fields, { phone = false } = {}) {
 }
 
 /**
- * Carga los valores de los campos de una opción guardada: en la compu, en su fila de la tabla («CUIT de Abrasivos del Sur»);
+ * Carga los valores de los campos de una opción guardada, en «Opciones»: en la compu, en su fila de la tabla («CUIT de Abrasivos del Sur»);
  * en el teléfono, en el modal de la opción. `values` va del nombre del campo a un texto o a `{ pick }`, la opción de la pieza.
  */
 export async function setOptionFields(page, option, values, { phone = false } = {}) {
   const entries = Object.entries(values);
   assert.ok(entries.length > 0, "Al menos un valor.");
+  await openCatalogTab(page, "Opciones");
   if (!phone) {
     for (const [field, value] of entries) {
       const name = `${field} de ${option}`;
@@ -428,6 +432,7 @@ export async function setOptionFields(page, option, values, { phone = false } = 
  */
 export async function choosePlaces(page, label, toggles, { phone = false } = {}) {
   assert.ok(Array.isArray(toggles) && toggles.length > 0, "Al menos un lugar.");
+  await openCatalogTab(page, "WhatsApp");
   await pickerButton(page, label).click();
   for (const place of toggles) await page.getByRole("option", { name: new RegExp(`^${escapeRegExp(place)}(?:\\s|$)`, "u") }).first().click();
   if (phone) await page.getByRole("button", { name: /^Listo \(\d+\)$/u }).click();
@@ -441,22 +446,18 @@ export async function exampleText(page) {
 }
 
 /**
- * Cómo ve las opciones quien recibe el catálogo, con el título y la descripción de cada una: en la compu, el teléfono de al
- * lado, con la lista abierta y otra vez cerrada; en el teléfono, el ojo de la barra, que se cierra al terminar.
+ * Cómo ve las opciones quien recibe el catálogo, con el título y la descripción de cada una, en «WhatsApp»: en la compu, el
+ * teléfono de al lado, con la lista abierta y otra vez cerrada; en el teléfono, la tarjeta de abajo.
  */
 export async function previewRows(page, { phone = false } = {}) {
+  await openCatalogTab(page, "WhatsApp");
   if (phone) {
-    await page.getByRole("button", { name: "Así lo ve quien lo recibe", exact: true }).click();
-    const sheet = page.getByRole("dialog", { name: "Así lo ve quien lo recibe", exact: true });
-    const cards = sheet.getByRole("group", { name: "Así lo ve quien lo recibe", exact: true }).getByRole("listitem");
+    const cards = page.getByRole("group", { name: "Así lo ve quien lo recibe", exact: true }).getByRole("listitem");
     await cards.first().waitFor();
-    const rows = await cards.evaluateAll((items) => items.map((item) => {
+    return cards.evaluateAll((items) => items.map((item) => {
       const [title = "", detail = ""] = [...item.children].map((child) => child.textContent.trim());
       return { title, detail };
     }));
-    await page.keyboard.press("Escape");
-    await sheet.waitFor({ state: "hidden" });
-    return rows;
   }
   const phoneFrame = page.getByRole("group", { name: "Así lo ve quien lo recibe", exact: true }).first();
   const closed = phoneFrame.getByRole("button", { name: /Elegí una opción/u });
@@ -536,14 +537,11 @@ export function formsSteps(ctx) {
       manual = await createCatalog(page);
       const shown = await previewOptions(page, { phone });
       assert.deepEqual(shown, visitReasons, `La vista previa muestra ${JSON.stringify(shown)}.`);
-      if (phone) {
-        assert.equal(await page.getByRole("button", { name: "Importar", exact: true }).count(), 0, "Importar no va en el teléfono.");
-        return `«Motivos de visita» se creó con sus tres opciones y códigos generados; la vista previa del teléfono las muestra y no hay Importar.`;
-      }
-      const { dialog, review } = await reviewImport(page, manual, { paste: tsv(["Código", "Texto", "Detalle"], pastedReasons) });
+      const { dialog, review } = await reviewImport(page, manual, { paste: tsv(["Código", "Texto", "Detalle"], pastedReasons), phone });
       assert.deepEqual(reviewCounts(review), { rowsRead: 3, unchanged: 0, errors: 0, added: 3, changed: 0, deactivated: 0 });
       await applyImport(page, manual, dialog);
-      await page.getByRole("textbox", { name: "Texto de Instalación", exact: true }).waitFor();
+      if (phone) await page.getByText("Instalación", { exact: true }).filter({ visible: true }).first().waitFor();
+      else await page.getByRole("textbox", { name: "Texto de Instalación", exact: true }).waitFor();
       return "«Motivos de visita» se creó con sus tres opciones y códigos generados; la vista previa las muestra, y pegar tres filas dio tres altas que «Aplicar» sumó.";
     },
     "02": async () => {
@@ -578,6 +576,7 @@ export function formsSteps(ctx) {
       await page.getByRole("checkbox", { name: "Sin incluir a quien lo recibe", exact: true }).click();
       const created = await createCatalog(page);
       assert.equal(created.source, "Members");
+      await openCatalogTab(page, "Destinatario");
       await page.reload();
       await page.getByRole("heading", { name: "Qué miembros entran", exact: true }).first().waitFor();
       const detail = await assistantApi(page, { route: `${catalogsApi}/${created.id}` });
@@ -606,6 +605,7 @@ export function formsSteps(ctx) {
       await addFields(page, providerFields(zones.name), { phone });
       if (!phone) {
         // La columna de un campo nuevo queda grisada hasta guardar el catálogo, con su motivo.
+        await openCatalogTab(page, "Opciones");
         const header = page.getByRole("columnheader").getByText("Zona", { exact: true });
         assert.equal(await header.getAttribute("aria-disabled"), "true", "La columna de la Zona nueva está grisada hasta guardar.");
       }

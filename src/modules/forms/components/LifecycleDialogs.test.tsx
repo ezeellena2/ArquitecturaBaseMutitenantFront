@@ -80,7 +80,7 @@ function serveList() {
 }
 
 async function openFromMenu(user: ReturnType<typeof mountForms>["user"], name: string, option: "Dar de baja" | "Borrar") {
-  await screen.findByRole("link", { name });
+  await screen.findByRole("button", { name: `Acciones de ${name}` });
   screen.getByRole("button", { name: `Acciones de ${name}` }).focus();
   await user.keyboard("{Enter}");
   await user.click(await screen.findByRole("menuitem", { name: option }));
@@ -455,7 +455,7 @@ describe("Las propuestas del asistente (B13)", () => {
 
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(router.state.location.search).toBe("");
-    expect(await screen.findByRole("link", { name: "Pedido de herramientas" })).toBeVisible();
+    expect(await screen.findByRole("button", { name: "Acciones de Pedido de herramientas" })).toBeVisible();
     expect(deletes).toBe(0);
     expect(writes.applied).toEqual([]);
   });
@@ -464,7 +464,7 @@ describe("Las propuestas del asistente (B13)", () => {
     proposalApi("forms.remove", { id: "f-herramientas", label: "Pedido de herramientas", version: 5 }, { state: "unavailable", unavailableReason: "target" });
     mountForms(formDesigner, `${listPath}?proposal=p-1`);
 
-    await screen.findByRole("link", { name: "Pedido de herramientas" });
+    await screen.findByRole("button", { name: "Acciones de Pedido de herramientas" });
     expect(screen.queryByRole("dialog", { name: /¿Borrar/ })).not.toBeInTheDocument();
   });
 });

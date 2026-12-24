@@ -28,9 +28,9 @@
         "actions": [],
         "readySelector": "main",
         "readyTexts": [
-          "Visita a cliente",
-          "6 personas · 2 sin Zona",
-          "Casa central"
+          "Zona",
+          "Sucursal",
+          "2 datos activos"
         ],
         "responses": [
           {
@@ -772,7 +772,7 @@
       "label": "Acciones de una persona",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fdatos-de-las-personas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fdatos-de-las-personas%3Ftab%3Dpeople",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -1150,7 +1150,7 @@
       "label": "Ordenar por abierto",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fdatos-de-las-personas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fdatos-de-las-personas%3Ftab%3Dpeople",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -1527,7 +1527,7 @@
       "label": "Ordenado por Zona",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fdatos-de-las-personas%3Fsort%3Dpd-zona",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fdatos-de-las-personas%3Ftab%3Dpeople%26sort%3Dpd-zona",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -5921,7 +5921,7 @@
       "label": "20 datos: la tabla a lo ancho",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fdatos-de-las-personas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fdatos-de-las-personas%3Ftab%3Dpeople",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -6653,7 +6653,7 @@
       "label": "Buscar personas",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fdatos-de-las-personas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fdatos-de-las-personas%3Ftab%3Dpeople",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -7068,7 +7068,7 @@
       "label": "Ninguna persona coincide",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fdatos-de-las-personas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fdatos-de-las-personas%3Ftab%3Dpeople",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -7463,7 +7463,7 @@
       "label": "Sin ver usuarios",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fdatos-de-las-personas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fdatos-de-las-personas%3Ftab%3Dpeople",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -7829,7 +7829,7 @@
       "label": "Sin editar los valores",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fdatos-de-las-personas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fdatos-de-las-personas%3Ftab%3Dpeople",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -12069,7 +12069,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Ordenar por: Persona, de la A a la Z",
+            "name": "Buscar y ordenar personas",
             "exact": true
           }
         ],
@@ -12452,7 +12452,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Ordenar por: Persona, de la A a la Z",
+            "name": "Buscar y ordenar personas",
             "exact": true
           }
         ],
@@ -22080,7 +22080,7 @@
       "label": "Un campo de filtro",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -22089,7 +22089,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -22772,7 +22772,7 @@
       "label": "Elegir el papel",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -22781,7 +22781,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -23474,7 +23474,7 @@
       "label": "Un campo de dato",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -23483,7 +23483,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           }
         ],
@@ -24156,7 +24156,7 @@
       "label": "Un campo en uso",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -24165,7 +24165,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -24916,7 +24916,7 @@
       "label": "Solo lectura",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -24925,7 +24925,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Campos · 2",
+            "name": "CUIT",
             "exact": true
           },
           {
@@ -25606,7 +25606,7 @@
       "label": "La lista",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -25615,7 +25615,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           }
         ],
@@ -26288,7 +26288,7 @@
       "label": "La lista",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -26297,7 +26297,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           }
         ],
@@ -26970,7 +26970,7 @@
       "label": "Un campo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -26979,7 +26979,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -27662,7 +27662,7 @@
       "label": "Un campo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -27671,7 +27671,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -28354,7 +28354,7 @@
       "label": "Un campo de un catálogo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -28363,7 +28363,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -29046,7 +29046,7 @@
       "label": "Un campo de un catálogo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -29055,7 +29055,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -29738,7 +29738,7 @@
       "label": "Elegir el papel",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -29747,7 +29747,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -30440,7 +30440,7 @@
       "label": "Elegir el papel",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -30449,7 +30449,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -31142,7 +31142,7 @@
       "label": "Elegir el catálogo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -31151,7 +31151,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -31844,7 +31844,7 @@
       "label": "Elegir el catálogo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -31853,7 +31853,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -32546,7 +32546,7 @@
       "label": "Un campo nuevo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -32555,7 +32555,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -33238,7 +33238,7 @@
       "label": "Un campo nuevo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -33247,7 +33247,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -33930,7 +33930,7 @@
       "label": "Elegir el tipo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -33939,7 +33939,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -34632,7 +34632,7 @@
       "label": "Elegir el tipo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -34641,7 +34641,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -35334,7 +35334,7 @@
       "label": "Quitar un campo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -35343,7 +35343,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -36036,7 +36036,7 @@
       "label": "Quitar un campo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -36045,7 +36045,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -49207,7 +49207,7 @@
             "exact": true
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "Zona según quien lo recibe",
         "responses": [
           {
@@ -50159,7 +50159,7 @@
             "exact": true
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "Zona según quien lo recibe",
         "responses": [
           {
@@ -51129,7 +51129,7 @@
             "exact": false
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyTexts": [
           "14 opciones",
           "Como mucho 18 por persona (Centro, la más grande)"
@@ -52102,7 +52102,7 @@
             "exact": false
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyTexts": [
           "14 opciones",
           "Como mucho 18 por persona (Centro, la más grande)"
@@ -55027,7 +55027,7 @@
             "exact": false
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "La persona no tiene el dato necesario",
         "responses": [
           {
@@ -55940,7 +55940,7 @@
             "exact": false
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "La persona no tiene el dato necesario",
         "responses": [
           {
@@ -58805,7 +58805,7 @@
             "exact": false
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "14 opciones",
         "responses": [
           {
@@ -59771,7 +59771,7 @@
             "exact": false
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "14 opciones",
         "responses": [
           {
@@ -60737,7 +60737,7 @@
             "exact": false
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyTexts": [
           "14 opciones",
           "2 personas sin Zona"
@@ -61708,7 +61708,7 @@
             "exact": false
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyTexts": [
           "14 opciones",
           "2 personas sin Zona"

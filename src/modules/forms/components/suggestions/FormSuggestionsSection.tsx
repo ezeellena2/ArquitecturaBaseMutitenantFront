@@ -1,7 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
+import { History, ListTree, MessageSquare, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useSearchParams } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { ApiError } from "@/shared/api/ApiError";
 import { createRequestUuid } from "@/shared/api/requestUuid";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
@@ -11,15 +12,20 @@ import { useFormat } from "@/shared/format/useFormat";
 import { useEditForm } from "@/shared/hooks/useEditForm";
 import { useEditPage } from "@/shared/hooks/useEditPage";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
+import { Avatar } from "@/shared/ui/Avatar";
 import { Button } from "@/shared/ui/button";
+import { EmptyState } from "@/shared/ui/EmptyState";
 import { FormError } from "@/shared/ui/FormError";
-import { IconButton } from "@/shared/ui/IconButton";
 import { PencilIcon, TrashIcon } from "@/shared/ui/icons";
 import { Page } from "@/shared/ui/Page";
-import { Section, SectionFields } from "@/shared/ui/Section";
+import { RowActions } from "@/shared/ui/RowActions";
+import { Section } from "@/shared/ui/Section";
 import { SidePanel } from "@/shared/ui/SidePanel";
+import { Surface } from "@/shared/ui/Surface";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { type FormSuggestion, type FormSuggestionDestination, type FormSuggestions, updateFormSuggestions } from "../../api/suggestions";
+import { useFormBand } from "../../hooks/useFormBand";
+import { useOpenItemFocus } from "../../hooks/useOpenItemFocus";
 import { createFormTabs, formTabPath } from "../../lib/formTabs";
 import { prepareRuleConditions } from "../../lib/rules";
 import { canManageFormRules, canReadFormRecords, canReadForms, formsPath, formSuggestionsPath } from "../../registration";
@@ -48,6 +54,8 @@ export function FormSuggestionsSection({ id, me, data, recordCount, reload }: {
   const selectedId = params.get("idea");
   const history = params.get("historial") === "1";
   const selected = suggestions.find((suggestion) => suggestion.id === selectedId);
+  const editorRef = useOpenItemFocus(selected?.id, selected ? suggestions.indexOf(selected) : 0);
+  const band = useFormBand(id, me, data.source.hasPublishedVersion === true);
   const select = (id?: string) => setParams(id ? { idea: id } : {}, { replace: true });
   const save = useMutation({ mutationFn: (items: FormSuggestion[]) => updateFormSuggestions(id, { suggestions: items, revision: editor.version }),
     meta: { handlesError: true } });
@@ -111,47 +119,62 @@ export function FormSuggestionsSection({ id, me, data, recordCount, reload }: {
   const saveButton = <Button type="button" disabled={!dirty} disabledReason={appOnlyReason} pending={save.isPending}
     onClick={persist}>{t("forms:suggestions.save")}</Button>;
   if (phone && history) return <Page title={historyTitle} backTo={ownBack}><FormSuggestionsHistory id={id} />{edit.leaveDialog}</Page>;
-  if (phone && selected) return <Page title={nameOf(selected)} backTo={ownBack} actions={saveButton} banner={edit.banner}>
-    {edit.formError}{editSuggestion(selected, suggestions.indexOf(selected))}{edit.leaveDialog}
-  </Page>;
-  const list = <Section title={title} help={appOnlyReason ?? t("forms:suggestions.help")}>
-    <SectionFields className="flex flex-col gap-3">
-      {edit.formError}
-      {save.error instanceof ApiError && save.error.errors?.suggestions?.[0] ? <FormError message={save.error.errors.suggestions[0]} /> : null}
-      <div className="flex flex-wrap gap-2">
-        <Button type="button" variant="outline" disabled={save.isPending} disabledReason={appOnlyReason ?? (suggestions.length >= limit
-          ? t("forms:suggestions.limit", { n: format.formatInteger(limit) }) : undefined)} onClick={add}>{t("forms:suggestions.add")}</Button>
-        <Button type="button" variant="outline" disabledReason={editor.version > 0 ? undefined : t("forms:suggestions.noHistory")}
-          onClick={() => setParams({ historial: "1" }, { replace: true })}>{t("forms:rules.history")}</Button>
+  const footer = (to: string) => <>
+    <Button variant="outline" asChild><Link to={to} replace={to === ownBack.to}>{t("common:actions.back")}</Link></Button>{saveButton}
+  </>;
+  if (selected) {
+    const fields = <div ref={editorRef} tabIndex={-1} className="outline-none">{editSuggestion(selected, suggestions.indexOf(selected))}</div>;
+    return <Page title={nameOf(selected)} backTo={ownBack} cover={phone ? undefined : { leading: <Sparkles className="size-5" /> }}
+      summary={phone ? undefined : data.source.name} phoneSubtitle={data.source.name}
+      footerActions actions={phone ? saveButton : footer(ownBack.to)} banner={edit.banner}>
+      {phone ? <>{edit.formError}{fields}</> : <div className="flex flex-col gap-3.5">
+        {edit.formError}
+        <Surface className="rounded-2xl p-5">{fields}</Surface>
+      </div>}
+      {edit.leaveDialog}
+    </Page>;
+  }
+  const row = (item: FormSuggestion) => {
+    const name = nameOf(item);
+    const mode = assistant ? item.mode : "Always";
+    const Icon = mode === "Assistant" ? Sparkles : MessageSquare;
+    const destination = data.selectedDestinations.find(({ id }) => id === item.destinationId);
+    return <li key={item.id} className="flex min-h-15 items-center gap-3 border-b border-[var(--borde)] py-2 pr-2 pl-3 last:border-b-0 md:pl-5">
+      <Avatar initials="" size="medium" className="bg-[var(--marca-t)] text-[var(--marca-tx)]" icon={<Icon className="size-4.5" aria-hidden="true" />} />
+      <div className="min-w-0 flex-1 text-sm">
+        <h3 className="font-semibold wrap-anywhere">{appOnly ? name : <button type="button" data-detail-id={item.id} disabled={save.isPending} onClick={() => select(item.id)}
+          className="min-h-6 rounded-md text-left max-md:min-h-11 hover:underline focus-visible:outline-2 focus-visible:outline-[var(--foco)]">{name}</button>}</h3>
+        <p className="text-[0.8125rem] text-[var(--t2)]">{t(`forms:suggestions.modes.${mode}.label`)}</p>
+        {destination && destination.state !== "Available"
+          ? <p className="text-[0.8125rem] text-[var(--t2)]">{t(`forms:suggestions.destinationState.${destination.state}`)}</p> : null}
       </div>
-      {suggestions.length === 0 ? <p>{t("forms:suggestions.empty")}</p> : null}
-      {suggestions.map((item, index) => {
-        const n = format.formatInteger(index + 1);
-        const destination = data.selectedDestinations.find(({ id }) => id === item.destinationId);
-        return <section key={item.id} className="flex flex-col gap-2 rounded-lg border border-[var(--borde)] p-3">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="text-sm font-semibold">{nameOf(item)}</h3>
-            <div className="flex items-center gap-1">
-              <IconButton label={t("forms:suggestions.edit", { n })} aria-expanded={item.id === selectedId} disabled={appOnly || save.isPending}
-                onClick={() => select(item.id === selectedId ? undefined : item.id)}><PencilIcon /></IconButton>
-              <IconButton label={t("forms:suggestions.remove", { n })} disabled={appOnly || save.isPending}
-                onClick={() => { update(suggestions.filter(({ id }) => id !== item.id)); select(); }}><TrashIcon /></IconButton>
-            </div>
-          </div>
-          {item.id === selectedId ? editSuggestion(item, index) : <p className="text-sm text-[var(--t2)]">
-            {t(`forms:suggestions.modes.${assistant ? item.mode : "Always"}.label`)}
-          </p>}
-          {destination && destination.state !== "Available" && item.id !== selectedId
-            ? <p className="text-sm text-[var(--t2)]">{t(`forms:suggestions.destinationState.${destination.state}`)}</p> : null}
-        </section>;
-      })}
-      <SidePanel open={history} label={historyTitle} title={historyTitle} onClose={() => setParams({}, { replace: true })}>
-        {history ? <FormSuggestionsHistory id={id} /> : null}
-      </SidePanel>
-    </SectionFields>
-  </Section>;
+      <RowActions label={t("forms:form.moreActions", { name })} title={name} pending={save.isPending} actions={[
+        { label: t("forms:rules.menu.edit"), accessibleName: t("forms:rules.menu.edit"), icon: PencilIcon, disabledReason: appOnlyReason, onSelect: () => select(item.id) },
+        { label: t("forms:rules.menu.remove"), accessibleName: t("forms:rules.menu.remove"), icon: TrashIcon, destructive: true, disabledReason: appOnlyReason,
+          onSelect: () => update(suggestions.filter(({ id }) => id !== item.id)) },
+      ]} />
+    </li>;
+  };
+  // V4B-Oferta, «Después de responder»: una tarjeta con ícono por sugerencia y «Volver» y «Guardar sugerencias» en el pie.
+  const list = <div className="flex flex-col gap-3.5 max-md:m-3">
+    {edit.formError}
+    {save.error instanceof ApiError && save.error.errors?.suggestions?.[0] ? <FormError message={save.error.errors.suggestions[0]} /> : null}
+    <Section title={title} headingIcon={<ListTree className="size-4" />} help={appOnlyReason ?? t("forms:suggestions.help")}
+      action={{ label: t("forms:suggestions.add"), disabled: save.isPending, onClick: add, disabledReason: appOnlyReason ?? (suggestions.length >= limit
+        ? t("forms:suggestions.limit", { n: format.formatInteger(limit) }) : undefined) }}>
+      {suggestions.length === 0 ? <EmptyState framed={false} title={t("forms:suggestions.empty")} /> : <ul className="m-0 list-none p-0">{suggestions.map(row)}</ul>}
+    </Section>
+    <SidePanel open={history} label={historyTitle} title={historyTitle} onClose={() => setParams({}, { replace: true })}>
+      {history ? <FormSuggestionsHistory id={id} /> : null}
+    </SidePanel>
+  </div>;
   return <>
-    <Page title={data.source.name} backTo={listBack} actions={saveButton} banner={edit.banner}
+    <Page title={data.source.name} backTo={listBack} phoneBody="gray" cover={band.cover} summary={band.summary}
+      footerActions actions={footer(formsPath)} banner={edit.banner}
+      moreActions={{ label: t("forms:form.moreActions", { name: data.source.name }), items: [
+        { label: t("forms:rules.history"), icon: History, disabledReason: editor.version > 0 ? undefined : t("forms:suggestions.noHistory"),
+          onSelect: () => setParams({ historial: "1" }, { replace: true }) },
+      ] }}
       tabs={createFormTabs(t, "suggestions", (tab) => { if (tab !== "suggestions") void navigate(formTabPath(id, tab)); }, { suggestions: list }, {
         canReadForms: canReadForms(me), canReadRecords: canReadFormRecords(me), canManageRules: canManageFormRules(me),
         canManageSuggestions: true, hasPublishedVersion: data.source.hasPublishedVersion === true, recordCount,

@@ -191,16 +191,14 @@ describe("OfficialPreviewDialog + «Ver vista oficial» (E14 · F6)", () => {
       restore1440();
     }
 
-    // 2) Teléfono a 390 × 844 (`M-FRM-Editor` s3 -> `M-FRM-Vista-Oficial` s1) y devolución de foco al ⋮.
+    // 2) Teléfono a 390 × 844 (`M-FRM-Editor` s3 -> `M-FRM-Vista-Oficial` s1) y devolución de foco al botón de la banda.
     const restore390 = withViewport(390, 844, true);
     try {
       const mobile390 = mountForms(formPublisher, "/org/formularios/f-visita");
       await screen.findByRole("heading", { level: 1, name: "Visita a cliente" });
 
-      const moreBtn = screen.getByRole("button", { name: "Acciones de Visita a cliente" });
-      await mobile390.user.click(moreBtn);
-      const actionMenu = await screen.findByRole("menu", { name: "Acciones de Visita a cliente" });
-      await mobile390.user.click(within(actionMenu).getByRole("menuitem", { name: "Ver vista oficial" }));
+      const previewBtn = screen.getByRole("button", { name: "Ver vista oficial" });
+      await mobile390.user.click(previewBtn);
 
       const dlg390 = await screen.findByRole("dialog", { name: "Vista oficial" });
       expect(within(dlg390).getByText("Versión 4")).toBeVisible();
@@ -212,7 +210,7 @@ describe("OfficialPreviewDialog + «Ver vista oficial» (E14 · F6)", () => {
 
       await mobile390.user.click(within(dlg390).getByRole("button", { name: "Cerrar" }));
       await waitFor(() => expect(screen.queryByRole("dialog", { name: "Vista oficial" })).not.toBeInTheDocument());
-      expect(document.activeElement).toBe(moreBtn);
+      expect(document.activeElement).toBe(previewBtn);
       mobile390.unmount();
     } finally {
       restore390();
@@ -223,9 +221,7 @@ describe("OfficialPreviewDialog + «Ver vista oficial» (E14 · F6)", () => {
     try {
       const mobile320 = mountForms(formPublisher, "/org/formularios/f-visita");
       await screen.findByRole("heading", { level: 1, name: "Visita a cliente" });
-      await mobile320.user.click(screen.getByRole("button", { name: "Acciones de Visita a cliente" }));
-      const menu320 = await screen.findByRole("menu", { name: "Acciones de Visita a cliente" });
-      await mobile320.user.click(within(menu320).getByRole("menuitem", { name: "Ver vista oficial" }));
+      await mobile320.user.click(screen.getByRole("button", { name: "Ver vista oficial" }));
 
       const dlg320 = await screen.findByRole("dialog", { name: "Vista oficial" });
       await within(dlg320).findByTitle("Vista oficial de WhatsApp · versión 4");

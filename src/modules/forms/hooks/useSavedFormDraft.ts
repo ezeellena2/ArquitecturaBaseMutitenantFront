@@ -16,11 +16,11 @@ import {
   keepEditsMadeWhileSaving,
   matchesSavedContentIgnoringIds,
   reconcileDraftWithFresh,
-  splitEditorItems,
   toUpdateDraftRequest,
   validateFormDraft,
   type FormDraftState,
 } from "../lib/formDraft";
+import { rejectedQuestionKey } from "../lib/formDesignViews";
 import { putFormInCache, putSavedFormInCache } from "../lib/formDetailCache";
 
 /** La pregunta o el título que el editor abre (y lleva a la vista): `round` lo vuelve a abrir aunque sea el mismo. */
@@ -121,14 +121,15 @@ export function useSavedFormDraft(saved: FormDetailResponse, initialQuestionId: 
     setDraft(next);
   };
 
-  const save = () => {
-    if (saving) return;
+  /** Guarda. Si algo del formulario (y no de una pregunta) está mal, devuelve `false` para que la pantalla lo muestre. */
+  const save = (): boolean => {
+    if (saving) return true;
     const check = validateFormDraft(draft, { isNew: false, prefixLocked: saved.prefixLocked }, t, format.formatInteger);
     setSubmitted(true);
     if (!check.valid) {
       const firstKey = Object.keys(check.errors.byItemKey)[0];
       if (firstKey) requestOpen(firstKey);
-      return;
+      return firstKey !== undefined;
     }
     setSaveError(null);
 
@@ -195,13 +196,11 @@ export function useSavedFormDraft(saved: FormDetailResponse, initialQuestionId: 
         }
 
         setSaveError(err);
-        const firstServerErr = formFieldErrors(err).find((fe) => fe.list === "questions" && fe.index !== null);
-        if (firstServerErr && firstServerErr.index !== null) {
-          const offending = splitEditorItems(draft.items).questions[firstServerErr.index];
-          if (offending) requestOpen(offending.localKey);
-        }
+        const rejected = rejectedQuestionKey(err, draft.items);
+        if (rejected) requestOpen(rejected);
       },
     });
+    return true;
   };
 
   /** «Usar lo guardado» del conflicto: el borrador pasa a ser lo que guardó la otra persona. */
@@ -218,6 +217,16 @@ export function useSavedFormDraft(saved: FormDetailResponse, initialQuestionId: 
     setDraft(reconcileDraftWithFresh(merged, conflictFresh));
     clearSaveState();
     putFormInCache(queryClient, conflictFresh);
+  };
+
+  /**
+   * Lo guardado cambió de versión por una acción propia que no toca el diseño (la baja): el borrador sigue sobre la nueva, con
+   * lo que se haya escrito mientras se releía. Si el contenido cambió, lo guardó otra persona, y de eso avisa el 409.
+   */
+  const rebase = (fresh: FormDetailResponse) => {
+    if (isDraftDirty(draftFromFormDetail(origin), fresh)) return;
+    setOrigin(fresh);
+    putFormInCache(queryClient, fresh);
   };
 
   const discard = () => {
@@ -244,6 +253,7 @@ export function useSavedFormDraft(saved: FormDetailResponse, initialQuestionId: 
     takeSaved,
     keepMine,
     discard,
+    rebase,
     resetTo,
   };
 }

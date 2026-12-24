@@ -115,7 +115,20 @@
     "create": "Crear el formulario",
     "creating": "Creando…",
     "fromScratch": "Desde cero",
-    "fromTemplate": "Desde una plantilla"
+    "fromTemplate": "Desde una plantilla",
+    "template": "Plantilla",
+    "view": "Ver plantilla",
+    "categoryMenu": "Filtrar por categoría",
+    "allCategories": "Todas las categorías",
+    "noFiltered": "Ninguna plantilla coincide con los filtros.",
+    "suggestedPrefix": "Prefijo sugerido",
+    "tabsLabel": "Partes de la plantilla",
+    "tabs": {
+      "summary": "Ficha",
+      "questions": "Preguntas",
+      "rules": "Reglas",
+      "preview": "Vista de carga"
+    }
   },
   "forms": {
     "new": "Nuevo formulario",
@@ -127,13 +140,14 @@
     "columns": {
       "name": "Formulario",
       "questionCount": "Preguntas",
-      "status": "En WhatsApp",
+      "status": "Estado",
       "appOnly": "Dónde se completa",
       "updatedAtUtc": "Último cambio",
       "recordCount": "Respuestas",
       "lastRecordNumber": "Última respuesta",
       "lastRecordAtUtc": "Recibida",
-      "actions": "Acciones"
+      "actions": "Acciones",
+      "summary": "Versión o estado"
     },
     "completion": {
       "appOnly": "Solo en la app",
@@ -156,9 +170,8 @@
     },
     "actions": {
       "entry": "Cargar",
-      "entryForm": "Cargar {{name}}",
       "edit": "Editar",
-      "view": "Ver",
+      "view": "Ver formulario",
       "copy": "Copiar",
       "deactivate": "Dar de baja",
       "reactivate": "Reactivar",
@@ -188,7 +201,8 @@
         "deprecatedAt": "Deprecados en WhatsApp el {{at}}.",
         "uncertain": "Sin confirmar en WhatsApp. Lo seguimos consultando, sin pedirlo de nuevo.",
         "needsAttention": "No se pudo deprecar en WhatsApp: lo rechazó después de cuatro intentos. No frena nada del formulario."
-      }
+      },
+      "published": "Publicado"
     },
     "empty": {
       "all": "Todavía no hay formularios.",
@@ -515,8 +529,6 @@
     "save": "Guardar sugerencias",
     "saved": "Guardamos las sugerencias.",
     "add": "Agregar sugerencia",
-    "edit": "Editar sugerencia {{n}}",
-    "remove": "Quitar sugerencia {{n}}",
     "empty": "Todavía no agregaste sugerencias.",
     "unnamed": "Nueva sugerencia",
     "limit": "Podés agregar hasta {{n}} sugerencias.",
@@ -553,10 +565,10 @@
       "help": "La IA la convierte en una regla normal, que revisás antes de guardar. Después corre sin IA. Cuenta en el tope de IA del mes y en tu cupo del día.",
       "make": "Armar",
       "monthly": "Se agotó el tope de IA del mes. Armá la regla a mano.",
-      "daily": "Usaste tus {{queries}} consultas de hoy en {{organization}}. Vuelven el {{date}}, a las {{time}}, hora de {{organization}}."
+      "daily": "Usaste tus {{queries}} consultas de hoy en {{organization}}. Vuelven el {{date}}, a las {{time}}, hora de {{organization}}.",
+      "open": "Desde texto"
     },
     "edit": "Editar la regla {{n}}",
-    "remove": "Quitar la regla {{n}}",
     "name": "Regla {{n}}",
     "save": "Guardar reglas",
     "history": "Historial",
@@ -626,7 +638,27 @@
       "pdfBeforeAttachment": "Para adjuntarlo, «Armar el PDF» tiene que ir antes de este mensaje.",
       "pdfOnApproval": "El PDF existe solo al aprobar la respuesta.",
       "pdfOnReceived": "El PDF se arma al recibir la respuesta."
-    }
+    },
+    "columns": {
+      "when": "Cuando la respuesta",
+      "action": "Acción",
+      "actions": "Acciones"
+    },
+    "eventShort": {
+      "Received": "Se recibe",
+      "Approved": "Se aprueba",
+      "Rejected": "Se rechaza"
+    },
+    "rowActions": "Acciones de la regla {{n}}",
+    "menu": {
+      "edit": "Editar",
+      "up": "Subir",
+      "down": "Bajar",
+      "remove": "Quitar"
+    },
+    "moved": "La regla pasó al lugar {{n}}.",
+    "conditional": "Con condiciones",
+    "needsReview": "Para revisar"
   },
   "pdf": {
     "title": "Diseño del PDF",
@@ -858,8 +890,7 @@
       "columns": {
         "question": "Pregunta",
         "type": "Tipo",
-        "required": "Obligatoria",
-        "actions": "Acciones"
+        "required": "Obligatoria"
       },
       "types": {
         "multiUpTo": "Elegir varias, hasta {{n}}"
@@ -870,12 +901,8 @@
         "edit": "Editar {{name}}",
         "view": "Ver pregunta {{name}}",
         "remove": "Quitar {{name}}",
-        "done": "Listo"
-      },
-      "sheet": {
-        "editQuestion": "Editar pregunta",
-        "viewQuestion": "Pregunta",
-        "editTitle": "Editar título"
+        "done": "Listo",
+        "removeShort": "Quitar"
       },
       "fields": {
         "label": "Pregunta",
@@ -923,7 +950,13 @@
         "photoSize": "Cada foto, hasta {{size}} MB. Lo fija la Configuración de Formularios. {{total}}",
         "documentSize": "Cada documento, hasta {{size}} MB. Lo fija la Configuración de Formularios. {{total}}",
         "summary": "{{label}}, hasta {{max}}"
-      }
+      },
+      "emptyHint": "Agregá una pregunta para empezar.",
+      "reorder": "Cambiar el orden",
+      "reorderTitle": "Orden de preguntas",
+      "more": "Más para agregar",
+      "conditional": "Con «Mostrar si»",
+      "moved": "Ahora está en el lugar {{n}} de {{total}}."
     },
     "catalogQuestion": {
       "typeSingle": "Elegir de un catálogo",
@@ -1047,7 +1080,18 @@
       },
       "isMoney": "Es un monto",
       "currency": "Moneda",
-      "chooseCurrency": "Elegí la moneda."
+      "chooseCurrency": "Elegí la moneda.",
+      "trial": {
+        "title": "Probar cálculo",
+        "incomplete": "Completá la fórmula para probarla.",
+        "result": "Resultado",
+        "none": "Sin respuesta",
+        "missing": "Falta un dato. La carga puede continuar.",
+        "zeroDivisor": "El divisor es cero. La carga puede continuar.",
+        "outOfRange": "El número es demasiado grande. La carga puede continuar.",
+        "rounded_one": "Se redondea a {{n}} decimal; un empate va al número par.",
+        "rounded_other": "Se redondea a {{n}} decimales; un empate va al número par."
+      }
     },
     "logic": {
       "title": "Mostrar si",
@@ -1132,6 +1176,36 @@
       "minRange": "Escribí un entero de 0 a {{max}}.",
       "maxRange": "Escribí un entero de 1 a {{max}}.",
       "minGreaterThanMax": "El mínimo no puede ser mayor que el máximo."
+    },
+    "views": {
+      "label": "Partes del diseño",
+      "design": "Diseño",
+      "general": "General",
+      "questions": "Preguntas",
+      "channels": "Canales",
+      "reading": "Lectura",
+      "withErrors": "Hay algo para corregir"
+    },
+    "overview": {
+      "questions": "Preguntas",
+      "required": "Obligatorias",
+      "prefix": "Prefijo",
+      "settings": "Configuración",
+      "showIf": "Mostrar si",
+      "showIfNone": "Ninguna pregunta depende de otra",
+      "showIfCount": "{{n}} preguntas dependen de otra",
+      "assistant": "Asistente",
+      "assistantNone": "Todavía no dice cuándo ofrecerlo",
+      "assistantSet": "Dice cuándo ofrecerlo",
+      "reading": "Lectura de documentos",
+      "after": "Después de responder",
+      "rules": "Reglas",
+      "rulesDetail": "Qué pasa con cada respuesta",
+      "suggestions": "Sugerencias",
+      "suggestionsDetail": "Qué ofrecer al terminar",
+      "more": "Más acciones",
+      "copyDetail": "Un borrador nuevo con el mismo diseño",
+      "deactivateDetail": "Deja de usarse y conserva las respuestas"
     }
   },
   "publishDialog": {
@@ -1387,14 +1461,14 @@
     "summaryEmpty": "Sin catálogos",
     "usedBy_one": "{{n}} formulario",
     "usedBy_other": "{{n}} formularios",
-    "usedByLink": "Ver los formularios que usan {{name}}",
     "columns": {
       "name": "Catálogo",
       "source": "De dónde salen",
       "valueType": "Tipo de valor",
       "options": "Opciones",
       "usedBy": "Lo usan",
-      "status": "Estado"
+      "status": "Estado",
+      "summary": "Origen o estado"
     },
     "filters": {
       "label": "Filtros de catálogos",
@@ -1412,7 +1486,12 @@
       "all": "Todavía no hay catálogos.",
       "filtered": "Ningún catálogo coincide con los filtros."
     },
-    "loadError": "No pudimos cargar los catálogos."
+    "loadError": "No pudimos cargar los catálogos.",
+    "origins": {
+      "Manual": "A mano",
+      "Members": "Miembros",
+      "Contacts": "Contactos"
+    }
   },
   "catalog": {
     "deletion": {
@@ -1502,7 +1581,11 @@
       "edit": "Editar {{option}}",
       "removeNew": "Quitar {{option}}",
       "delete": "Borrar {{option}}",
-      "rowMore": "Acciones de {{option}}"
+      "rowMore": "Acciones de {{option}}",
+      "viewOptions": "Ver opciones",
+      "usedBy": "Ver usos",
+      "editCatalog": "Editar catálogo",
+      "reviewProposal": "Revisar propuesta"
     },
     "deactivateDialog": {
       "title": "¿Dar de baja «{{name}}»?",
@@ -1812,7 +1895,8 @@
       "applying": "Aplicando…",
       "waitApplying": "Esperá a que termine de aplicar.",
       "conflict": "Otra persona guardó el catálogo. Revisá de nuevo.",
-      "imported": "Importamos las opciones."
+      "imported": "Importamos las opciones.",
+      "rowNumber": "Fila {{row}}"
     },
     "filters": {
       "title": {
@@ -1981,8 +2065,7 @@
     "fieldsButton": {
       "add": "Agregar campos",
       "addLabel": "Agregar campos · {{n}}",
-      "read": "Campos",
-      "readLabel": "Campos · {{n}}"
+      "edit": "Editar campos"
     },
     "fieldValues": {
       "saveFirst": "Guardá el catálogo para cargar los valores de este campo.",
@@ -1993,13 +2076,24 @@
       "withPart": "«{{field}}» · {{part}}: {{message}}",
       "plain": "«{{field}}»: {{message}}",
       "review": "Revisar"
+    },
+    "tabs": {
+      "label": "Secciones del catálogo",
+      "summary": "Resumen",
+      "recipient": "Destinatario",
+      "whatsapp": "WhatsApp"
+    },
+    "noFields": "Todavía no hay campos.",
+    "activation": {
+      "loading": "Comprobando el catálogo…",
+      "changed": "El catálogo cambió. Revisalo y volvé a intentarlo."
     }
   },
   "personData": {
     "title": "Datos de las personas",
     "data": "Datos",
     "dataHelp": "Los datos que tiene cada persona eligen de un catálogo o son un texto. Los valores se cargan en la ficha del usuario.",
-    "dataFilters": "Ordenar los datos",
+    "dataFilters": "Buscar y ordenar datos",
     "add": "Agregar dato",
     "full": "Llegó a {{max}} datos, el máximo de una organización.",
     "empty": "Todavía no hay datos.",
@@ -2052,7 +2146,15 @@
       "inUseUnnamed_one": "Se usa en {{n}} formulario. Mientras se use, no se puede cambiar su tipo o catálogo ni darlo de baja.",
       "inUseUnnamed_other": "Se usa en {{n}} formularios. Mientras se use, no se puede cambiar su tipo o catálogo ni darlo de baja.",
       "save": "Guardar"
-    }
+    },
+    "search": "Buscar dato",
+    "noMatches": "Ningún dato coincide con la búsqueda.",
+    "activeCount_one": "{{n}} dato activo",
+    "activeCount_other": "{{n}} datos activos",
+    "detailTitle": "Detalle del dato",
+    "deactivateDescription": "Deja de verse en las personas. Sus valores se conservan y se puede reactivar.",
+    "deactivated": "Dimos de baja «{{name}}».",
+    "reactivated": "Reactivamos «{{name}}»."
   },
   "memberData": {
     "tab": "Datos",

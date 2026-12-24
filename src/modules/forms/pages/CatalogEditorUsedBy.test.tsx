@@ -15,7 +15,12 @@ import type {
 import { formsMember, formsOwner, mountForms, withoutFields } from "../test/support";
 
 const base = "/api/organization/forms/catalogs";
-const path = "/org/formularios/catalogos/c-productos";
+const url = "/org/formularios/catalogos/c-productos";
+const path = `${url}?tab=options`;
+const usedByPath = `${url}?tab=usedBy`;
+/** Las pestañas del catálogo (V4A-Manual): lo que no está abierto sigue montado, escondido. */
+const openTab = (user: { click: (element: Element) => Promise<void> }, name: string) => user.click(screen.getByRole("tab", { name }));
+
 const ownerWithForms = formsMember(["formcatalogs.read", "formcatalogs.manage", "forms.read", "forms.manage"]);
 
 const fieldPrecio: FormCatalogFieldDetail = {
@@ -128,7 +133,7 @@ beforeEach(() => serve());
 
 describe("CatalogEditorPage · «Lo usan» y usos en catálogos (E14 F7)", () => {
   it("con `forms.read` muestra «Usado en 2 formularios · Activo» en la banda y la sección paginada «Lo usan» sin cantidad en el encabezado", async () => {
-    const { container, router, user } = mountForms(ownerWithForms, path);
+    const { container, router, user } = mountForms(ownerWithForms, usedByPath);
 
     expect(await screen.findByText("Usado en 2 formularios")).toBeVisible();
     const section = await screen.findByRole("region", { name: "Lo usan" });
@@ -155,11 +160,12 @@ describe("CatalogEditorPage · «Lo usan» y usos en catálogos (E14 F7)", () =>
         return HttpResponse.json(pagedUsedBy(slice, page, 10, 12));
       },
     });
-    const first = mountForms(ownerWithForms, path);
+    const first = mountForms(ownerWithForms, usedByPath);
     const section = await screen.findByRole("region", { name: "Lo usan" });
     expect(await within(section).findByRole("link", { name: "Formulario 1" })).toBeVisible();
     await first.user.click(within(section).getByRole("button", { name: "Página siguiente" }));
     expect(await within(section).findByRole("link", { name: "Formulario 11" })).toBeVisible();
+    await openTab(first.user, "Opciones");
     expect(screen.getByRole("textbox", { name: "Texto de Arena fina" })).toBeVisible();
     first.unmount();
 
@@ -168,6 +174,7 @@ describe("CatalogEditorPage · «Lo usan» y usos en catálogos (E14 F7)", () =>
     const empty = mountForms(ownerWithForms, path);
     expect(await screen.findByRole("textbox", { name: "Texto de Arena fina" })).toBeVisible();
     expect(screen.queryByText(/Usado en/)).not.toBeInTheDocument();
+    await openTab(empty.user, "Lo usan");
     const emptySection = screen.getByRole("region", { name: "Lo usan" });
     expect(await within(emptySection).findByText("Ningún formulario lo usa.")).toBeVisible();
     expect(within(emptySection).queryByRole("navigation", { name: "Paginado" })).not.toBeInTheDocument();
@@ -180,7 +187,7 @@ describe("CatalogEditorPage · «Lo usan» y usos en catálogos (E14 F7)", () =>
         ? HttpResponse.json({ status: 500, title: "Error" }, { status: 500 })
         : HttpResponse.json(pagedUsedBy(usedByForms)),
     });
-    const failed = mountForms(ownerWithForms, path);
+    const failed = mountForms(ownerWithForms, usedByPath);
     const failedSection = await screen.findByRole("region", { name: "Lo usan" });
     expect(await within(failedSection).findByText("No pudimos cargar los formularios que lo usan.")).toBeVisible();
     fail = false;
@@ -193,14 +200,14 @@ describe("CatalogEditorPage · «Lo usan» y usos en catálogos (E14 F7)", () =>
     mountForms(formsOwner, path);
     expect(await screen.findByRole("textbox", { name: "Texto de Arena fina" })).toBeVisible();
     expect(screen.queryByText(/Usado en/)).not.toBeInTheDocument();
-    expect(screen.queryByRole("region", { name: "Lo usan" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: "Lo usan" })).not.toBeInTheDocument();
     expect(usedByRequests).toHaveLength(0);
   });
 
   it("en el teléfono (390 px y 320 px) muestra «Usado en 2 formularios · Activo» en la barra y las filas de «Lo usan» sin violaciones axe", async () => {
     const restore = asPhone();
     try {
-      const { container, unmount } = mountForms(ownerWithForms, path);
+      const { container, unmount } = mountForms(ownerWithForms, usedByPath);
       expect(await screen.findByText(/Usado en 2 formularios/)).toBeVisible();
       const section = await screen.findByRole("region", { name: "Lo usan" });
       expect(await within(section).findByRole("link", { name: "Entrega de pedido" })).toHaveAttribute("href", "/org/formularios/f-entrega");
@@ -212,7 +219,7 @@ describe("CatalogEditorPage · «Lo usan» y usos en catálogos (E14 F7)", () =>
         addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {}, dispatchEvent: () => false,
       }));
       serve({ detail: catalog({ usedByCount: 0 }), usedBy: () => HttpResponse.json(pagedUsedBy([])) });
-      const narrow = mountForms(ownerWithForms, path);
+      const narrow = mountForms(ownerWithForms, usedByPath);
       const narrowSection = await screen.findByRole("region", { name: "Lo usan" });
       expect(await within(narrowSection).findByText("Ningún formulario lo usa.")).toBeVisible();
       expect(await axe(narrow.container)).toHaveNoViolations();
@@ -317,7 +324,8 @@ describe("CatalogEditorPage · «Lo usan» y usos en catálogos (E14 F7)", () =>
     await screen.findByRole("textbox", { name: "Texto de Arena fina" });
 
     // Quitamos el campo «Precio» en «Campos de …» y guardamos: el servidor responde 409 FieldInUse.
-    await user.click(screen.getByRole("button", { name: "Agregar campos · 1" }));
+    await openTab(user, "Campos");
+    await user.click(screen.getByRole("button", { name: "Editar campos" }));
     const fieldsModal = await screen.findByRole("dialog", { name: "Campos de «Productos»" });
     await user.click(within(fieldsModal).getByRole("button", { name: "Quitar campo" }));
     await user.click(within(await screen.findByRole("alertdialog", { name: "Quitar «Precio»" })).getByRole("button", { name: "Quitar el campo" }));
@@ -327,8 +335,8 @@ describe("CatalogEditorPage · «Lo usan» y usos en catálogos (E14 F7)", () =>
     const inUseDialog = await screen.findByRole("alertdialog", { name: "Quitar «Precio»" });
     expect(within(inUseDialog).getByText("El campo está en uso. Sacá esos usos para poder quitarlo.")).toBeVisible();
     expect(within(inUseDialog).getByText("«Producto» en Entrega de pedido, en la versión activa")).toBeVisible();
-    // El campo no quedó quitado: el botón vuelve a contar 1 campo activo.
-    expect(screen.getByRole("button", { name: "Agregar campos · 1", hidden: true })).toBeInTheDocument();
+    // El campo no quedó quitado: vuelve a la lista.
+    expect(screen.getByRole("button", { name: "Precio", hidden: true })).toBeInTheDocument();
 
     // «Ir a la pregunta» navega al formulario y abre directamente la pregunta «Producto».
     await user.click(within(inUseDialog).getByRole("link", { name: "Ir a la pregunta" }));
@@ -352,7 +360,8 @@ describe("CatalogEditorPage · «Lo usan» y usos en catálogos (E14 F7)", () =>
     });
     const noRead = mountForms(formsOwner, path);
     await screen.findByRole("textbox", { name: "Texto de Arena fina" });
-    await noRead.user.click(screen.getByRole("button", { name: "Agregar campos · 1" }));
+    await openTab(noRead.user, "Campos");
+    await noRead.user.click(screen.getByRole("button", { name: "Editar campos" }));
     const modal2 = await screen.findByRole("dialog", { name: "Campos de «Productos»" });
     await noRead.user.click(within(modal2).getByRole("button", { name: "Quitar campo" }));
     await noRead.user.click(within(await screen.findByRole("alertdialog", { name: "Quitar «Precio»" })).getByRole("button", { name: "Quitar el campo" }));
@@ -364,6 +373,6 @@ describe("CatalogEditorPage · «Lo usan» y usos en catálogos (E14 F7)", () =>
     expect(within(noReadDialog).queryByRole("link", { name: "Ir a la pregunta" })).not.toBeInTheDocument();
     expect(within(noReadDialog).queryByText(/Entrega de pedido/)).not.toBeInTheDocument();
     await noRead.user.click(within(noReadDialog).getAllByRole("button", { name: "Cerrar" }).at(-1)!);
-    expect(screen.getByRole("button", { name: "Agregar campos · 1" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Precio" })).toBeVisible();
   });
 });

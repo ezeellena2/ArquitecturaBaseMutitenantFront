@@ -2,6 +2,7 @@ import { writeFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { api, at320, click, fill, galleryApp, galleryCase, scroll } from "../src/test/gallery.ts";
 import { visualOperator } from "../src/test/mocks/currentUsers.ts";
+import { platformPermissionsFixture } from "../src/test/mocks/platformPermissions.ts";
 import { platformAccountDetailFixture } from "../src/test/mocks/platformAccountDetail.ts";
 import { meOwner } from "./galeria-etapa-17.mjs";
 
@@ -89,6 +90,8 @@ const formListItem = { id: id(21), name: visit, prefix: "VIS", audience: "Employ
 const libraryRoute = `${orgLibrary}/${id(1)}`;
 const orgCopy = `${formsRoute}/${id(21)}`;
 const orgDefinition = `${organizationForms}/${id(21)}`;
+/** La ficha de la copia, de donde «Reglas» lee el estado de su banda. */
+const copyDefinition = { id: id(21), name: visit, prefix: "VIS2", activeVersion: null, publication: null, deactivated: null };
 const copyRules = { name: visit, revision: 0, rules: [], hasPublishedVersion: false,
   questions: questions.map(({ fieldId, label, type }) => ({ fieldId, label, type })),
   selectedOptions: { roles: [], members: [], templates: [], questionOptions: [] },
@@ -129,13 +132,15 @@ function orgDetail(texts = [visit, "Reglas de ejemplo"], actions = [], user = ow
   ], texts, actions, user);
 }
 function rulesApp(texts, actions = []) {
-  return app(`${orgCopy}/reglas`, [get(orgDefinition + "/rules", copyRules),
+  return app(`${orgCopy}/reglas`, [get(orgDefinition, copyDefinition), get(orgDefinition + "/rules", copyRules),
     get(orgDefinition + "/rules/options/roles", paged([{ id: id(22), name: "Supervisor" }]))], texts, actions, owner);
 }
 function permissionsApp() {
   const detail = platformAccountDetailFixture({ kind: "Operador" });
   return app(`/plataforma/cuentas/${detail.id}`, [get(`/api/platform/accounts/${detail.id}`,
-    { ...detail, operatorPermissions: [...(detail.operatorPermissions ?? []), permission] })],
+    { ...detail, operatorPermissions: [...(detail.operatorPermissions ?? []), permission] }), get("/api/platform/permissions", platformPermissionsFixture([
+      "platform.whatsapp.manage", "platform.whatsapp.attend", "platform.assistant.use", "platform.assistant.configure", "platform.assistant.read",
+      "platform.integrations.read", "platform.integrations.manage"]))],
     ["Administrar la biblioteca de formularios"], [scroll("Más información sobre Formularios", "button")]);
 }
 

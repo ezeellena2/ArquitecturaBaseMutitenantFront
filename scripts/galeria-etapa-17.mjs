@@ -196,13 +196,13 @@ function listStates(phone) {
   const deactivated = on("Dados de baja", { route: deactivatedPath, readyTexts: ["Relevamiento de obra", "De baja · versión 2"] });
   // En el teléfono, `Page` no muestra el resumen «4 activos», y M-FRM-Formularios-17 tampoco lo tiene.
   const recordsOnly = on("Quien solo ve respuestas", { responses: overviewScreen(), me: meRecordsOnly,
-    readyTexts: phone ? ["VIS-000130"] : ["VIS-000130", "4 activos"] });
+    readyTexts: phone ? ["Visita a cliente"] : ["Visita a cliente", "4 activos"] });
   if (phone) {
     const sheet = (name, form, extra = {}) => on(name, { actions: [rowMenu(true, form)], readySelector: ready.dialog, ...extra });
     return [
-      on("Activos", { readyTexts: ["Visita a cliente", "VIS-000130"] }),
+      on("Activos", { readyTexts: ["Visita a cliente", "1 dado de baja"] }),
       on("Filtros", { actions: [click("Filtros de formularios")], readySelector: ready.dialog, readyText: "Estado" }),
-      on("Ordenar por", { actions: [click(sortName)], readySelector: ready.dialog, readyText: "Columna" }),
+      on("Ordenar por", { actions: [click("Filtros de formularios")], readySelector: ready.dialog, readyText: "Columna" }),
       deactivated,
       sheet("Acciones de un publicado", "Visita a cliente", { readyText: "Dar de baja" }),
       sheet("El motivo de Borrar apagado", "Visita a cliente", { actions: [rowMenu(true, "Visita a cliente"), reasonOf("Borrar")], readySelector: ready.tooltip,
@@ -243,9 +243,9 @@ function listStates(phone) {
     reasonIn("Acciones de un dado de baja", "Relevamiento de obra", "Borrar", texts.hasRecords, { route: deactivatedPath }),
     reasonIn("Acciones mientras se publica", "Visita a cliente", "Dar de baja", texts.publishing, { responses: listScreen({ active: publishing }) }),
     actionsOf("Solo puede publicar", "Visita a cliente", { me: mePublishOnly, readyText: "Dar de baja" }),
-    on("Solo lectura", { me: meReadOnly, readyTexts: ["Visita a cliente", "Último cambio"] }),
+    on("Solo lectura", { me: meReadOnly, readyTexts: ["Visita a cliente", "Versión 3"] }),
     recordsOnly,
-    on("Quien solo ve respuestas: dados de baja", { route: deactivatedPath, responses: overviewScreen(), me: meRecordsOnly, readyTexts: ["REL-000012", "1 dado de baja"] }),
+    on("Quien solo ve respuestas: dados de baja", { route: deactivatedPath, responses: overviewScreen(), me: meRecordsOnly, readyTexts: ["Relevamiento de obra", "1 dado de baja"] }),
     on("Sin coincidencias", { route: `${formsPath}?search=mantenimiento`,
       responses: listScreen({ extra: [api("GET", formsApi, paged([]), 200, { query: { search: "mantenimiento" } })] }),
       readyText: "Ningún formulario coincide con los filtros." }),
@@ -279,7 +279,7 @@ function editorStates(phone) {
   if (phone) {
     return [
       shared.off, shared.deprecated, shared.details,
-      on("Acciones del formulario", { actions: [click("Acciones de Relevamiento de obra")], readySelector: ready.dialog, readyText: "Reactivar" }),
+      on("Acciones del formulario", { actions: [click("Acciones de Relevamiento de obra")], readySelector: ready.dialog, readyText: "Copiar" }),
       on("El motivo de Borrar apagado", { actions: [click("Acciones de Relevamiento de obra"), reasonOf("Borrar")], readySelector: ready.tooltip,
         readyText: texts.hasRecords }),
       on("Reactivar", { responses: editorScreen({ extra: [api("POST", checkApi, reactivateCheck())] }), actions: [click("Reactivar")], readySelector: ready.dialog,
@@ -304,7 +304,7 @@ function editorStates(phone) {
     on("No se pudo deprecar", { responses: editorScreen({ form: surveyDetail({ retirement: retirements.needsAttention }) }), readyText: "No se pudo deprecar en WhatsApp" }),
     shared.details,
     on("Acciones del formulario", { actions: [menu("Acciones de Relevamiento de obra"), reasonOf("Borrar")], readySelector: ready.tooltip, readyText: texts.hasRecords }),
-    on("Con cambios", { actions: [fill("Texto del botón final", "Enviar relevamiento"), reasonOf("Reactivar", "button")], readySelector: ready.tooltip,
+    on("Con cambios", { actions: [click("General"), fill("Texto del botón final", "Enviar relevamiento"), reasonOf("Reactivar", "button")], readySelector: ready.tooltip,
       readyText: texts.unsavedChanges }),
     reactivateReason("Reactivando: publicando", "Publishing", texts.inProgress),
     reactivateReason("Reactivando: sin confirmar", "Unconfirmed", texts.unconfirmed),

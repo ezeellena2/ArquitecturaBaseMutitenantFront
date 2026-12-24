@@ -278,9 +278,9 @@ export function buildGallery() {
   pair("detalle", "FRM-Respuesta-20", "Respuesta", record(position, false), record(position, true));
   pair("detalle", "FRM-Respuesta-20", "Actividad", record(position, false, true), record(position, true, true));
   pair("detalle", "FRM-Respuesta-20", "Por WhatsApp, con la ubicación", record(whatsAppPosition, false), record(whatsAppPosition, true));
-  pair("editor", "FRM-Editor-20", "En la app y por WhatsApp", editorApp(editorForm, [], ["Dónde se completa", "En la app y por WhatsApp"]));
+  pair("editor", "FRM-Editor-20", "En la app y por WhatsApp", editorApp(editorForm, [click("Canales")], ["Dónde se completa", "En la app y por WhatsApp"]));
   pair("editor", "FRM-Editor-20", "Uno solo para clientes", editorApp({ ...editorForm, audience: "Customers" },
-    [picker("Dónde se completa")], ["Solo en la app"]));
+    [click("Canales"), picker("Dónde se completa")], ["Solo en la app"]));
   pair("editor", "FRM-Editor-Ubicacion", "El tipo «Ubicación»", editorApp(editorForm, [click(`Editar ${location.label}`)], ["Ubicación", "Obligatoria"]));
   pair("editor", "FRM-Editor-Listas", "Según otra respuesta", dependentEditor);
   pair("publicacion", "FRM-Publicar-20", "Sin número conectado", publishApp({ ...publishForm, hasConnectedNumber: false, whatsAppConnected: false },

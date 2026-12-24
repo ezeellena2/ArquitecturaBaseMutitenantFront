@@ -63,7 +63,7 @@ export function templateApp({ platform = false, withoutCatalogs = false, actions
   });
   return { ...app, responses,
     readyTexts: [templateName, "Lectura de documentos", ...readyTexts],
-    actions: [scroll("Lectura de documentos", "heading", "start"), ...actions],
+    actions: [...(platform ? [] : [click("Preguntas", "tab")]), scroll("Lectura de documentos", "heading", "start"), ...actions],
   };
 }
 

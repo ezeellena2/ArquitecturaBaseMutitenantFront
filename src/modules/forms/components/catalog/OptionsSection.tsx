@@ -6,9 +6,9 @@ import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
 import { useFormat } from "@/shared/format/useFormat";
 import type { AssistantProposalFieldReview } from "@/shared/assistant-actions";
 import { cn } from "@/shared/lib/utils";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { useHiddenColumns } from "@/shared/hooks/useHiddenColumns";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
-import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
 import { Checkbox } from "@/shared/ui/checkbox";
 import { ColumnsMenu } from "@/shared/ui/ColumnsMenu";
@@ -24,6 +24,7 @@ import { Input } from "@/shared/ui/input";
 import { Pagination } from "@/shared/ui/Pagination";
 import { RowActions, type RowAction } from "@/shared/ui/RowActions";
 import { StatusDot } from "@/shared/ui/StatusDot";
+import { useCatalogFieldsEntry } from "../../hooks/useCatalogFieldsEntry";
 import { useCatalogFieldSources } from "../../hooks/useCatalogFieldSources";
 import { rowHasErrors, type CatalogEditor, type CatalogRowView, type ItemField, type RowError } from "../../hooks/useCatalogEditor";
 import type { OptionsActions } from "../../hooks/useOptionsActions";
@@ -31,7 +32,6 @@ import { fieldErrorKey } from "../../lib/catalogDraft";
 import { fieldColumnsOf, isFixedSortColumn, sortableFieldsOf, sortKindOf, sortOrderKey, type CatalogFieldColumn } from "../../lib/catalogFields";
 import { catalogLimits } from "../../lib/catalogLimits";
 import { presentationMarkOf, type PresentationMark, type PresentationMarkInput } from "../../lib/catalogPresentation";
-import { CatalogFieldsDialog, FieldInUseDialog } from "./CatalogFieldsDialog";
 import { FieldValueControl, FieldValueText, LockedFieldValue } from "./CatalogCells";
 import { OptionsDialog, type OptionsDialogOpening } from "./OptionsDialog";
 
@@ -39,35 +39,33 @@ import { OptionsDialog, type OptionsDialogOpening } from "./OptionsDialog";
  * «Opciones» de un catálogo a mano (FRM-Catalogo y M-FRM-Catalogo). En la compu, la caja con el encabezado arena: «+ Agregar
  * opción», «Importar» y «Exportar» de contorno y el ⋮ con la plantilla, «Ordenar por…» y los códigos que faltan; debajo,
  * «Buscar opción», la franja de las elegidas y la tabla editable, con la selección, el Estado como casilla y ↑ ↓ ✎ 🗑 a la
- * vista; «Restaurar» y «Reactivar», en el ⋮ de la fila (261). En el teléfono, el título gris con «Agregar opción» y «Agregar
- * campos · N» debajo, dos botones iguales, y la lista en una tarjeta; lo demás va en el ⋮ de la banda (`useOptionsActions`). Con solo `formcatalogs.read` o dado de
+ * vista; «Restaurar» y «Reactivar», en el ⋮ de la fila (261). En el teléfono, el título gris con «Agregar opción» debajo, y la lista en una tarjeta; lo demás va en el ⋮ de la banda (`useOptionsActions`). Con solo `formcatalogs.read` o dado de
  * baja, la tabla de lectura. Un movimiento o un orden pendiente es una franja suelta, arriba de la caja. Lo apagado dice por
  * qué (116). «Agregar opción» y ✎ abren el modal de opciones; si guardar encuentra un error, se abre en la primera con
  * problemas (117). Con una propuesta del asistente, `rowReview` marca «Revisá» adentro del texto de cada opción dudosa, con su
  * motivo debajo (FRM-Catalogo-Opciones-Propuesta).
  *
- * Desde la E13 (FRM-Catalogo-13 y M-FRM-Catalogo-13): «Agregar campos · N» abre «Campos de …» (quien solo lee ve «Campos»,
- * si hay), y cada campo es una columna después del código y antes del detalle, con el control de su tipo; «Columnas», la
+ * Desde la E13 (FRM-Catalogo-13 y M-FRM-Catalogo-13), cada campo es una columna después del código y antes del detalle, con el control de su tipo; «Columnas», la
  * pieza múltiple (262), las oculta, con lo elegido en la URL. La de un campo nuevo queda grisada hasta guardar, con su motivo.
- * Lo que el servidor rechazó de un campo (cambiar el tipo, una regla) se dice arriba de la tabla, con «Revisar», y cada opción
- * que no entra, en su celda: la pantalla no frena antes de mandar (lección 4).
+ * Lo que el servidor rechazó de una opción va en su celda: la pantalla no frena antes de mandar (lección 4). En uno nuevo, que
+ * no tiene pestañas, «Agregar campos · N» y lo que se rechazó de un campo van acá; en uno guardado, en «Campos».
  */
-export function OptionsSection({ editor, editable, isNew, actions, onImport, rowReview }: {
+export function OptionsSection({ editor, editable, isNew, actions, rowReview }: {
   editor: CatalogEditor;
   editable: boolean;
   isNew: boolean;
   actions: OptionsActions;
-  onImport?: () => void;
   rowReview?: (row: CatalogRowView) => AssistantProposalFieldReview | undefined;
 }) {
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
   const { phone } = useAppChrome();
+  // Con el menú y el panel abiertos, en una pantalla mediana la tabla deja a la vista un pedazo del texto: van las tarjetas del teléfono.
+  const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const titleId = useId();
   const [deleting, setDeleting] = useState<CatalogRowView | null>(null);
   const [dialog, setDialog] = useState<OptionsDialogOpening | null>(null);
-  // «Campos de …», con el campo que se ve al abrir («Revisar» abre el que rechazó el servidor).
-  const [fieldsDialog, setFieldsDialog] = useState<{ initialKey: string | null } | null>(null);
+  const fieldsEntry = useCatalogFieldsEntry(editor, editable);
   const [errorRound, setErrorRound] = useState(editor.errorRound);
   const { saved, valueType, rows } = editor;
   const retryLimit = useRetryAfterOf(editor.items.error);
@@ -90,9 +88,6 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
   };
   const openEdit = (key: string) => setDialog({ mode: "edit", key, snapshot: editor.takeSnapshot() });
 
-  const importReason = isNew ? t("forms:catalog.reasons.saveFirst")
-    : editor.full ? t("forms:catalog.reasons.full")
-      : editor.isDirty ? t("forms:catalog.reasons.saveBeforeImport") : undefined;
   const deleteReason = editor.moves.length || editor.sort ? t("forms:catalog.reasons.orderPending") : undefined;
   // «Ordenar por…» un campo (224 y KAN-171): «Texto», «Código» o el nombre del campo en el borrador, con el sentido de su tipo.
   const savedFields = editor.saved?.fields ?? [];
@@ -104,27 +99,16 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
   const moveReason = editor.deletes.size ? t("forms:catalog.reasons.deletePending") : editor.sort ? t("forms:catalog.reasons.sortPending") : undefined;
   const fullReason = editor.full ? t("forms:catalog.reasons.full") : undefined;
 
-  // «+ Agregar campos · N» (FRM-Catalogo-13, .k-cont) cuenta los activos, y si el servidor rechazó uno, el número va en rojo;
-  // quien solo lee ve «Campos», si hay. En el teléfono, sin el «+», como «Agregar opción» a su lado (M-FRM-Catalogo-13).
-  const fieldCount = editor.fields.fields.length;
-  // También lo que frenó el respaldo de «Guardar cambios», que se dice arriba de la tabla aunque no quede en el campo (KAN-181).
-  const fieldsRejected = editor.fieldIssue !== null || editor.fields.fields.some((field) => Object.values(field.errors ?? {}).some(Boolean));
   const phoneButton = "h-11 px-3.5 text-[0.875rem] font-semibold";
-  const fieldsButton = editable || fieldCount > 0
-    ? <Button type="button" size="sm" variant="outline" onClick={() => setFieldsDialog({ initialKey: null })} className={cn(phone && phoneButton)}
-      aria-label={t(editable ? "forms:catalog.fieldsButton.addLabel" : "forms:catalog.fieldsButton.readLabel", { n: format.formatInteger(fieldCount) })}>
-      {editable && !phone ? <Plus aria-hidden="true" className="size-4" /> : null}
-      {t(editable ? "forms:catalog.fieldsButton.add" : "forms:catalog.fieldsButton.read")}
-      {fieldCount ? <span aria-hidden="true" data-rejected={fieldsRejected || undefined}
-        className={cn("rounded-full px-1.5 text-[0.71875rem] font-semibold tabular-nums", fieldsRejected ? "bg-[var(--peligro-t)] text-[var(--peligro)]" : "bg-[var(--s3)] text-[var(--t2)]")}>
-        {format.formatInteger(fieldCount)}</span> : null}
-    </Button> : null;
+  // También en uno guardado si hay valores para corregir acá: cada opción que no entra va marcada en su celda.
+  const fieldIssue = isNew || editor.fieldIssue?.invalid ? fieldsEntry.issue : null;
+  const fieldsButton = isNew ? fieldsEntry.button(cn(phone && phoneButton)) : null;
 
   const header = phone
-    // M-FRM-Catalogo-13: el título gris y, debajo, «Agregar opción» y «Agregar campos · N», dos botones iguales; lo demás va
+    // La tarjeta de las demás pestañas (V4A-Manual): el título y «Agregar opción» en el encabezado; lo demás va
     // en el ⋮ de la banda.
-    ? <div className="mt-1.5 mb-2.5 flex flex-col gap-2 leading-[normal]">
-      <h2 id={titleId} className="px-1 text-[0.84375rem] font-semibold text-[var(--t2)]">{t("forms:catalog.options")}</h2>
+    ? <div className="flex min-h-13 flex-wrap items-center justify-between gap-2 border-b border-[var(--borde)] px-3 py-1.5 text-sm font-semibold">
+      <h2 id={titleId}>{t("forms:catalog.options")}</h2>
       {editable || fieldsButton ? <div className="flex flex-wrap gap-2">
         {editable ? <Button type="button" size="sm" variant="outline" onClick={openAdd} disabledReason={fullReason} className={phoneButton}>{t("forms:catalog.actions.add")}</Button> : null}
         {fieldsButton}
@@ -138,25 +122,11 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
           <Plus aria-hidden="true" className="size-4" />{t("forms:catalog.actions.add")}
         </Button>
         {fieldsButton}
-        <Button type="button" size="sm" variant="outline" onClick={onImport} disabledReason={importReason}>{t("forms:catalog.actions.import")}</Button>
+        <Button type="button" size="sm" variant="outline" onClick={() => actions.importAction.onSelect(null)} disabledReason={actions.importAction.disabledReason}>{t("forms:catalog.actions.import")}</Button>
       </> : fieldsButton}
       <Button type="button" size="sm" variant="outline" onClick={actions.exportCatalog} disabledReason={actions.exportAction.disabledReason}>{t("forms:catalog.actions.export")}</Button>
       <RowActions label={t("forms:catalog.actions.more")} title={t("forms:catalog.options")} actions={actions.more} />
     </header>;
-
-  // Lo que el servidor rechazó de un campo: «Zona» · Tipo: 1.097 opciones tienen un valor que no es un número entero.
-  // «Revisar» abre «Campos de …» en ese campo (FRM-Catalogo-13, «Cambiar el tipo con errores»). Desde la E16, también el papel
-  // que no se puede cambiar porque lo usa un filtro: «Zona» · Papel: Lo usa un filtro de «…», de … (FRM-Catalogo-16).
-  const issue = editor.fieldIssue;
-  const issueField = issue ? editor.fields.fields.find((field) => field.localKey === issue.localKey) : undefined;
-  const issueName = issueField?.name ?? issue?.fieldName;
-  const issuePart = issue?.part && ["name", "key", "type", "length", "range", "catalog", "role"].includes(issue.part) ? t(`forms:catalog.fieldsDialog.labels.${issue.part}`)
-    : issue?.part === "required" ? t("forms:catalog.fieldsDialog.labels.rules") : null;
-  const fieldIssue = issue && issueName
-    ? <Banner tone="danger" className="mx-4 mt-3" action={issueField ? <Button type="button" size="sm" variant="outline" onClick={() => setFieldsDialog({ initialKey: issue.localKey })}>{t("forms:catalog.fieldIssue.review")}</Button> : undefined}>
-      {issuePart ? t("forms:catalog.fieldIssue.withPart", { field: issueName, part: issuePart, message: issue.message })
-        : t("forms:catalog.fieldIssue.plain", { field: issueName, message: issue.message })}
-    </Banner> : null;
 
   // Un movimiento o un orden pendiente (FRM-Catalogo y FRM-Catalogo-Ordenar, .k-aviso-f): una franja suelta, blanca y sin
   // ícono, entre «El catálogo» y «Opciones», con su acción a la derecha; si el servidor rechazó el orden, lo dice ahí (KAN-171).
@@ -198,7 +168,7 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
     className={phone ? "h-11 w-full justify-between rounded-[0.625rem] border-[var(--borde2)] px-3.5 text-[0.875rem] text-[var(--t1)]" : undefined}
     columns={fieldColumns.map((column) => ({ id: column.field.localKey, label: column.field.name || t("forms:catalog.fieldsDialog.noName") }))} /> : null;
   const toolbar = !searchBox && !columnsMenu ? null : phone
-    ? <div className="mb-3 flex flex-col gap-2.5">{columnsMenu}{searchBox}</div>
+    ? <div className="m-3 flex flex-col gap-2.5">{columnsMenu}{searchBox}</div>
     : <div className="mx-4 my-3 flex flex-wrap items-center gap-2">{searchBox}{columnsMenu}</div>;
 
   const label = (row: CatalogRowView) => row.draft.text.trim() || t("forms:catalog.newOption");
@@ -271,8 +241,8 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
       </span>;
     }
     const moveDisabled = row.isNew ? t("forms:catalog.reasons.saveToMove") : moveReason;
-    const size = compact ? "size-7" : undefined;
-    return <span className="inline-flex items-center justify-end gap-0.5">
+    const size = compact ? "size-7 max-md:size-11" : undefined;
+    return <span className="inline-flex items-center justify-end gap-0.5 max-md:gap-0">
       <IconButton label={t("forms:catalog.actions.up", { option: label(row) })} onClick={() => editor.move(row.key, "Up")} className={size}
         disabledReason={moveDisabled} disabled={!moveDisabled && !row.canMoveUp}><ArrowUp aria-hidden="true" className="size-4" /></IconButton>
       <IconButton label={t("forms:catalog.actions.down", { option: label(row) })} onClick={() => editor.move(row.key, "Down")} className={size}
@@ -354,10 +324,12 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
     return titleCounterNode(length);
   };
 
+  const choosePage = <Checkbox checked={allChosen ? true : someChosen ? "indeterminate" : false} aria-label={t("forms:catalog.selection.page")} onCheckedChange={(checked) => editor.selectPage(checked === true)} />;
+  const chooseRow = (row: CatalogRowView) => <Checkbox checked={!row.pendingDelete && editor.selected.has(row.key)} disabled={row.pendingDelete}
+    aria-label={t("forms:catalog.selection.one", { option: label(row) })} onCheckedChange={() => editor.toggleSelected(row.key)} />;
   const editableColumns: EditableColumn<CatalogRowView>[] = [
     { id: "select", width: "2.75rem", pinned: "left",
-      header: <Checkbox checked={allChosen ? true : someChosen ? "indeterminate" : false} aria-label={t("forms:catalog.selection.page")} onCheckedChange={(checked) => editor.selectPage(checked === true)} />,
-      cell: (row) => <Checkbox checked={!row.pendingDelete && editor.selected.has(row.key)} disabled={row.pendingDelete} aria-label={t("forms:catalog.selection.one", { option: label(row) })} onCheckedChange={() => editor.toggleSelected(row.key)} /> },
+      header: choosePage, cell: chooseRow },
     { id: "number", width: "3.25rem", pinned: "left", type: "number", header: "#", cell: number },
     { id: "text", minWidth: "12rem", pinned: "left", header: t("forms:catalog.columns.text"),
       cell: (row) => {
@@ -391,17 +363,21 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
 
   // M-FRM-Catalogo (291): cada opción con su número en un círculo y, debajo, «Código», los campos, «Detalle» (KAN-180) y el Estado
   // de una de baja o por borrar en `DetailGrid` borde a borde; si no entra en WhatsApp, en rojo con su aviso (KAN-173).
-  const phoneList = <ul className="overflow-hidden rounded-[0.875rem] bg-[var(--superficie)] shadow-[0_0_0_1px_var(--borde)]">
+  const chooses = editable && !phone;
+  const cards = <ul className="border-t border-[var(--borde)]">
+    {chooses ? <li className="flex min-h-10 items-center gap-3 pl-3.5 text-[0.8125rem] text-[var(--t2)]">{choosePage}<span aria-hidden="true">{t("forms:catalog.selection.page")}</span></li> : null}
     {rows.map((row) => {
       const doubt = rowReview?.(row);
       const pres = presentationByRow.get(row.key);
       const rowError = fieldError(row, "row");
       const hasFooter = Boolean(pres || rowError);
       return <li key={row.key} className={cn("flex flex-col gap-1.5 border-t border-[var(--borde)] py-3 pr-2 pl-3.5 first:border-t-0", pres && "bg-[var(--peligro-t)]")}>
-        <div className="flex items-center gap-3">
+        {/* A 320, con los cuatro botones y el ⋮, el nombre no entra al lado: los botones bajan de renglón. */}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          {chooses ? chooseRow(row) : null}
           <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--s3)] text-[0.75rem] font-semibold text-[var(--t2)] tabular-nums">{number(row)}</span>
-          <span className={cn("min-w-0 flex-1 text-[0.9375rem] font-medium", muted(row) && "text-[var(--t3)]")}>{row.draft.text || t("forms:catalog.newOption")}{doubt ? <span className="ml-2 align-[1px]">{doubt.adornment}</span> : null}</span>
-          {editable ? actionsOf(row, true) : null}
+          <span className={cn("min-w-0 flex-1 basis-24 text-[0.9375rem] font-medium wrap-anywhere", muted(row) && "text-[var(--t3)]")}>{row.draft.text || t("forms:catalog.newOption")}{doubt ? <span className="ml-2 align-[1px]">{doubt.adornment}</span> : null}</span>
+          {editable ? <span className="ml-auto">{actionsOf(row, true)}</span> : null}
         </div>
         {doubt?.warning ? <span role="status" className="ml-9 text-[0.8125rem] text-[var(--alerta)]">{doubt.warning}</span> : null}
         <DetailGrid flush phone className={cn("-mr-2 -ml-3.5 border-t border-[var(--borde)]", hasFooter ? "border-b border-[var(--borde)]" : "-mb-3")} items={[
@@ -429,40 +405,24 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
   // `isLoading` y no `isPending`: la consulta de un catálogo nuevo está apagada y nunca deja de estar pendiente.
   const emptyText = editor.searching ? t("forms:catalog.noMatches") : t("forms:catalog.noOptions");
   const body = loadError ?? (empty && !editor.items.isLoading
-    ? phone
-      ? <p className="rounded-[0.875rem] bg-[var(--superficie)] px-4 py-6 text-center text-[0.9375rem] font-semibold text-[var(--t1)] shadow-[0_0_0_1px_var(--borde)]">{emptyText}</p>
-      : <p className="px-4 py-6 text-center text-[0.8125rem] text-[var(--t2)]">{emptyText}</p>
-    : phone ? phoneList
+    ? <p className="px-4 py-6 text-center text-[0.8125rem] text-[var(--t2)]">{emptyText}</p>
+    : phone || narrow ? cards
       : <EditableTable columns={editable ? editableColumns : readColumns} rows={rows} rowKey={(row) => row.key} />);
   const pagination = pageData && shownTotal > 0 ? <Pagination page={pageData.page} pageSize={pageData.pageSize} totalCount={shownTotal} totalPages={pageData.totalPages ?? 1}
     hasPrevious={pageData.hasPrevious ?? false} hasNext={pageData.hasNext ?? false} onPageChange={editor.setPage} onPageSizeChange={editor.setPageSize} /> : null;
   const dialogs = <>
     {dialog ? <OptionsDialog editor={editor} opening={dialog} sourceItem={sourceItem} onClose={() => setDialog(null)} /> : null}
-    {fieldsDialog ? <CatalogFieldsDialog catalogId={saved?.id ?? null} catalogName={editor.name} value={editor.fields} removedKeys={editor.removedFieldKeys}
-      savedSync={editor.savedFieldsSync} presentation={editor.presentation} readOnly={!editable} initialKey={fieldsDialog.initialKey} onDone={editor.setFields} onClose={() => setFieldsDialog(null)} /> : null}
-    {editor.fieldInUse ? <FieldInUseDialog name={editor.fieldInUse.name} usedIn={editor.fieldInUse.forms} onClose={editor.clearFieldInUse} /> : null}
+    {fieldsEntry.fieldsDialog}
+    {isNew ? fieldsEntry.inUseDialog : null}
     {actions.sortDialog}
     <ConfirmDialog open={deleting !== null} onOpenChange={(open) => { if (!open) setDeleting(null); }}
       title={t("forms:catalog.deleteDialog.title", { option: deleting ? label(deleting) : "" })} description={t("forms:catalog.deleteDialog.description")}
       confirmLabel={t("forms:catalog.deleteDialog.confirm")} destructive onConfirm={() => { if (deleting) editor.remove(deleting.key); setDeleting(null); }} />
   </>;
 
-  if (phone) {
-    return <>
-      {pending}
-      <section aria-labelledby={titleId} className="flex flex-col">
-        {header}
-        {fieldIssue}
-        {toolbar}
-        {body}
-        {pagination}
-      </section>
-      {dialogs}
-    </>;
-  }
   return <>
     {pending}
-    <section aria-labelledby={titleId} className="overflow-hidden rounded-[0.75rem] border border-[var(--borde)] bg-[var(--superficie)]">
+    <section aria-labelledby={titleId} className="overflow-hidden rounded-[0.75rem] border border-[var(--borde)] bg-[var(--superficie)] max-md:rounded-2xl">
       {header}
       {fieldIssue}
       {toolbar}

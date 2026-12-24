@@ -101,7 +101,7 @@ async function main(args) {
       );
       // El editor consulta la publicación en segundo plano; el caso de la galería no la trae.
       if (name.startsWith("formularios/condiciones-y-calculos")) entry.app.responses.push({ method: "POST",
-        path: "/api/organization/forms/00000000-0000-4000-8000-000000000066/publication-checks", status: 200, body: {
+        path: `/api/organization/forms/${new URL(entry.app.path, origin).searchParams.get("route").split("/").at(-1)}/publication-checks`, status: 200, body: {
           contentHash: "b".repeat(64), canPublish: true, nextVersionNumber: 3, hasConnectedNumber: true, hasAccountWithoutFlow: false,
           issues: [], changes: [], warnings: [], nextRecordNumber: "PED-000046", reactivates: false, componentCount: 9 } });
       if (name === "organizacion/index") entry.app.readyTexts = ["Para resolver", "Invitaciones vencidas"];

@@ -26,7 +26,7 @@
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [],
-        "readySelector": "a[href$=\"/c-prov\"]",
+        "readySelector": "[data-detail-id=\"c-prov\"]",
         "responses": [
           {
             "method": "GET",
@@ -490,7 +490,7 @@
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [],
-        "readySelector": "a[href$=\"/c-depositos\"]",
+        "readySelector": "[data-detail-id=\"c-depositos\"]",
         "responses": [
           {
             "method": "GET",
@@ -685,7 +685,7 @@
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [],
-        "readySelector": "a[href$=\"/c-resp\"]",
+        "readySelector": "[data-detail-id=\"c-resp\"]",
         "responses": [
           {
             "method": "GET",
@@ -858,7 +858,7 @@
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [],
-        "readySelector": "a[href$=\"/c-clientes\"]",
+        "readySelector": "[data-detail-id=\"c-clientes\"]",
         "responses": [
           {
             "method": "GET",
@@ -2176,7 +2176,7 @@
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [],
-        "readySelector": "a[href$=\"/c-prov\"]",
+        "readySelector": "[data-detail-id=\"c-prov\"]",
         "readyText": "Ordenar por: Opciones, de mayor a menor",
         "responses": [
           {
@@ -2405,7 +2405,7 @@
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [],
-        "readySelector": "a[href$=\"/c-prov\"]",
+        "readySelector": "[data-detail-id=\"c-prov\"]",
         "responses": [
           {
             "method": "GET",
@@ -2633,7 +2633,7 @@
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [],
-        "readySelector": "a[href$=\"/c-prov\"]",
+        "readySelector": "[data-detail-id=\"c-prov\"]",
         "responses": [
           {
             "method": "GET",
@@ -4704,7 +4704,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Ordenar por: Catálogo, de la A a la Z",
+            "name": "Filtros de catálogos",
             "exact": true
           }
         ],
@@ -4940,7 +4940,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Ordenar por: Catálogo, de la A a la Z",
+            "name": "Filtros de catálogos",
             "exact": true
           }
         ],
@@ -5167,13 +5167,13 @@
       "label": "Sin cambios",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [],
-        "readySelector": "input[aria-label=\"Texto de Seguimiento\"]",
+        "readySelector": ":is(input[aria-label=\"Texto de Seguimiento\"], button[aria-label=\"Editar Seguimiento\"])",
         "responses": [
           {
             "method": "GET",
@@ -5376,7 +5376,7 @@
       "label": "Con cambios",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -5593,7 +5593,7 @@
       "label": "Código repetido",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -5824,7 +5824,7 @@
       "label": "Texto repetido",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -6042,7 +6042,7 @@
       "label": "Texto de más de 30",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -6273,7 +6273,7 @@
       "label": "Una opción nueva",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -6520,7 +6520,7 @@
       "label": "Borrar una opción",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -6737,7 +6737,7 @@
       "label": "Se borra al guardar",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -6964,7 +6964,7 @@
       "label": "Restaurar una opción",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -7198,7 +7198,7 @@
       "label": "Reactivar una opción",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -7416,7 +7416,7 @@
       "label": "Movimientos pendientes",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -7633,7 +7633,7 @@
       "label": "Orden pendiente",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -7867,7 +7867,7 @@
       "label": "Más acciones",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -8085,7 +8085,7 @@
       "label": "Acciones del catálogo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -8303,7 +8303,7 @@
       "label": "Varias elegidas",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -8528,7 +8528,7 @@
       "label": "Vista previa abierta",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Dsummary",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -8744,7 +8744,7 @@
       "label": "Vista previa con varias",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Dsummary",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -8961,7 +8961,7 @@
       "label": "Guardando",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -9189,7 +9189,7 @@
       "label": "Guardado",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -9422,7 +9422,7 @@
       "label": "No se guardó",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -9659,7 +9659,7 @@
       "label": "Otra persona guardó",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -9927,7 +9927,7 @@
       "label": "Dar de baja el catálogo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -10151,7 +10151,7 @@
       "label": "De baja",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -10364,7 +10364,7 @@
       "label": "De baja: acciones",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -10582,7 +10582,7 @@
       "label": "Sin opciones",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -10751,7 +10751,7 @@
       "label": "1.097 opciones",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -11020,7 +11020,7 @@
       "label": "10.000 opciones",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-articulos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-articulos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -11289,7 +11289,7 @@
       "label": "Con tipo de valor",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-recargo",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-recargo%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -11518,7 +11518,7 @@
       "label": "Valor de otro tipo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-recargo",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-recargo%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -11769,7 +11769,7 @@
       "label": "Agregar una opción con valor",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-recargo",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-recargo%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -12006,7 +12006,7 @@
       "label": "Falta el valor",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-recargo",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-recargo%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -14041,7 +14041,7 @@
       "label": "Solo lectura",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -14252,7 +14252,7 @@
       "label": "Cargando",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -14465,7 +14465,7 @@
       "label": "No existe",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -14619,7 +14619,7 @@
       "label": "Sin cambios",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -14832,7 +14832,7 @@
       "label": "Sin cambios",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -15045,7 +15045,7 @@
       "label": "Con cambios",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -15293,7 +15293,7 @@
       "label": "Con cambios",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -15541,7 +15541,7 @@
       "label": "Borrar una opción",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -15758,7 +15758,7 @@
       "label": "Borrar una opción",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -15975,7 +15975,7 @@
       "label": "Se borra al guardar",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -16202,7 +16202,7 @@
       "label": "Se borra al guardar",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -16429,7 +16429,7 @@
       "label": "Restaurar una opción",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -16663,7 +16663,7 @@
       "label": "Restaurar una opción",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -16897,7 +16897,7 @@
       "label": "Reactivar una opción",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -17115,7 +17115,7 @@
       "label": "Reactivar una opción",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -17333,7 +17333,7 @@
       "label": "Más acciones",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -17551,7 +17551,7 @@
       "label": "Más acciones",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -17769,20 +17769,21 @@
       "label": "Así lo ve quien lo recibe",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Dsummary",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "Visita programada a un cliente actual",
         "responses": [
           {
@@ -17986,20 +17987,21 @@
       "label": "Así lo ve quien lo recibe",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Dsummary",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "Visita programada a un cliente actual",
         "responses": [
           {
@@ -18203,7 +18205,7 @@
       "label": "Dar de baja el catálogo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -18427,7 +18429,7 @@
       "label": "Dar de baja el catálogo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -18651,7 +18653,7 @@
       "label": "Guardado",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -18914,7 +18916,7 @@
       "label": "Guardado",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -19177,7 +19179,7 @@
       "label": "Sin opciones",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -19346,7 +19348,7 @@
       "label": "Sin opciones",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -20925,7 +20927,7 @@
       "label": "Solo lectura",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -21136,7 +21138,7 @@
       "label": "Solo lectura",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -21347,7 +21349,7 @@
       "label": "Agregar una opción",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -21564,7 +21566,7 @@
       "label": "Agregar otra",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -21815,7 +21817,7 @@
       "label": "Editar una opción",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -22032,7 +22034,7 @@
       "label": "Una opción dada de baja",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -22249,7 +22251,7 @@
       "label": "Elegir el estado",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -22476,7 +22478,7 @@
       "label": "Una opción por borrar",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -22713,7 +22715,7 @@
       "label": "Código repetido",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -22937,7 +22939,7 @@
       "label": "Texto repetido",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -23162,7 +23164,7 @@
       "label": "Texto de más de 30",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -23386,7 +23388,7 @@
       "label": "Con un valor",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-recargo",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-recargo%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -23623,7 +23625,7 @@
       "label": "La lista",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -23853,7 +23855,7 @@
       "label": "La lista",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -24083,7 +24085,7 @@
       "label": "La lista con errores",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -24337,7 +24339,7 @@
       "label": "La lista con errores",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -24591,7 +24593,7 @@
       "label": "Una opción nueva",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -24808,7 +24810,7 @@
       "label": "Una opción nueva",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -25025,7 +25027,7 @@
       "label": "Una opción guardada",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -25242,7 +25244,7 @@
       "label": "Una opción guardada",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -25459,7 +25461,7 @@
       "label": "Elegir el estado",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -25686,7 +25688,7 @@
       "label": "Elegir el estado",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -25913,7 +25915,7 @@
       "label": "Código repetido",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -26177,7 +26179,7 @@
       "label": "Código repetido",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -26441,7 +26443,7 @@
       "label": "Ordenar las opciones",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -26665,7 +26667,7 @@
       "label": "Elegir la columna",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -26899,7 +26901,7 @@
       "label": "Por código, de la Z a la A",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -27155,7 +27157,7 @@
       "label": "Orden pendiente",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -27389,7 +27391,7 @@
       "label": "Cambiar el orden pendiente",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -27652,7 +27654,7 @@
       "label": "Guardado: ordenadas",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -28317,7 +28319,7 @@
       "label": "Con movimientos: apagado",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -28541,7 +28543,7 @@
       "label": "Ordenar las opciones",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -28765,7 +28767,7 @@
       "label": "Ordenar las opciones",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -28989,7 +28991,7 @@
       "label": "Elegir la columna",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -29223,7 +29225,7 @@
       "label": "Elegir la columna",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -29457,7 +29459,7 @@
       "label": "Por código, de la Z a la A",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -29713,7 +29715,7 @@
       "label": "Por código, de la Z a la A",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -29969,7 +29971,7 @@
       "label": "Orden pendiente",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -30203,7 +30205,7 @@
       "label": "Orden pendiente",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -30437,7 +30439,7 @@
       "label": "Con movimientos: apagado",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -30661,7 +30663,7 @@
       "label": "Con movimientos: apagado",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-motivos%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -30885,7 +30887,7 @@
       "label": "Elegir un archivo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -31162,7 +31164,7 @@
       "label": "Elegir desde dónde",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -31449,7 +31451,7 @@
       "label": "Revisar sin archivo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -31736,7 +31738,7 @@
       "label": "Archivo elegido",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -32026,7 +32028,7 @@
       "label": "Archivo que no sirve",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -32344,7 +32346,7 @@
       "label": "Pegar: la grilla vacía",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -32636,7 +32638,7 @@
       "label": "Revisar sin filas",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -32939,7 +32941,7 @@
       "label": "Pegar: con filas",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -33243,7 +33245,7 @@
       "label": "Pegar: una columna ajena",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -33547,7 +33549,7 @@
       "label": "Revisando",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -33851,7 +33853,7 @@
       "label": "Revisión: errores",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -34003,6 +34005,7 @@
               "sheetName": "Hoja 1",
               "rowsRead": 1106,
               "unchanged": 1084,
+              "errorRows": 12,
               "deactivationShare": 0.003,
               "errorShare": 0.011,
               "confirmDeactivations": false,
@@ -34254,7 +34257,7 @@
       "label": "Revisión: altas",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -34413,6 +34416,7 @@
               "sheetName": "Hoja 1",
               "rowsRead": 1106,
               "unchanged": 1084,
+              "errorRows": 12,
               "deactivationShare": 0.003,
               "errorShare": 0.011,
               "confirmDeactivations": false,
@@ -34664,7 +34668,7 @@
       "label": "Revisión: cambios",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -34823,6 +34827,7 @@
               "sheetName": "Hoja 1",
               "rowsRead": 1106,
               "unchanged": 1084,
+              "errorRows": 12,
               "deactivationShare": 0.003,
               "errorShare": 0.011,
               "confirmDeactivations": false,
@@ -35074,7 +35079,7 @@
       "label": "Revisión: bajas",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -35233,6 +35238,7 @@
               "sheetName": "Hoja 1",
               "rowsRead": 1106,
               "unchanged": 1084,
+              "errorRows": 12,
               "deactivationShare": 0.003,
               "errorShare": 0.011,
               "confirmDeactivations": false,
@@ -35484,7 +35490,7 @@
       "label": "Muchas bajas",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -35633,6 +35639,7 @@
               "sheetName": "Hoja 1",
               "rowsRead": 1106,
               "unchanged": 1084,
+              "errorRows": 12,
               "deactivationShare": 0.38,
               "errorShare": 0.011,
               "confirmDeactivations": true,
@@ -35888,7 +35895,7 @@
       "label": "Muchas filas con error",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -36037,6 +36044,7 @@
               "sheetName": "Hoja 1",
               "rowsRead": 1106,
               "unchanged": 1084,
+              "errorRows": 140,
               "deactivationShare": 0.003,
               "errorShare": 0.13,
               "confirmDeactivations": false,
@@ -36288,7 +36296,7 @@
       "label": "Un valor ambiguo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-recargo",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-recargo%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -36437,6 +36445,7 @@
               "sheetName": "Hoja 1",
               "rowsRead": 7,
               "unchanged": 5,
+              "errorRows": 1,
               "deactivationShare": 0.003,
               "errorShare": 0.1429,
               "confirmDeactivations": false,
@@ -36608,7 +36617,7 @@
       "label": "Aplicando",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -36771,6 +36780,7 @@
               "sheetName": "Hoja 1",
               "rowsRead": 1106,
               "unchanged": 1084,
+              "errorRows": 12,
               "deactivationShare": 0.003,
               "errorShare": 0.011,
               "confirmDeactivations": false,
@@ -37022,7 +37032,7 @@
       "label": "Otra persona guardó",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -37181,6 +37191,7 @@
               "sheetName": "Hoja 1",
               "rowsRead": 1106,
               "unchanged": 1084,
+              "errorRows": 12,
               "deactivationShare": 0.003,
               "errorShare": 0.011,
               "confirmDeactivations": false,
@@ -37445,7 +37456,7 @@
       "label": "Otra importación en curso",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -37604,6 +37615,7 @@
               "sheetName": "Hoja 1",
               "rowsRead": 1106,
               "unchanged": 1084,
+              "errorRows": 12,
               "deactivationShare": 0.003,
               "errorShare": 0.011,
               "confirmDeactivations": false,
@@ -37868,7 +37880,7 @@
       "label": "Sin cambios",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -38282,7 +38294,7 @@
       "label": "Con cambios",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -38710,7 +38722,7 @@
       "label": "Elegir a quién",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -39131,7 +39143,7 @@
       "label": "Actualizando",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -39548,7 +39560,7 @@
       "label": "Ninguna opción",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -39949,7 +39961,7 @@
       "label": "Más de 200",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -40363,7 +40375,7 @@
       "label": "Rol que ya no existe",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-resp",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-resp%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -41522,7 +41534,7 @@
       "label": "Guardado",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -41965,7 +41977,7 @@
       "label": "Elegir los roles",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -42386,7 +42398,7 @@
       "label": "Sin cambios",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -42800,7 +42812,7 @@
       "label": "Sin cambios",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -43214,7 +43226,7 @@
       "label": "Con cambios",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -43661,7 +43673,7 @@
       "label": "Con cambios",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -44108,7 +44120,7 @@
       "label": "Acciones de una condición",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -44530,7 +44542,7 @@
       "label": "Acciones de una condición",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -44952,7 +44964,7 @@
       "label": "Editar una condición",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -45373,7 +45385,7 @@
       "label": "Editar una condición",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -45794,20 +45806,21 @@
       "label": "Así lo ve quien lo recibe",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "Martín Paz",
         "responses": [
           {
@@ -46215,20 +46228,21 @@
       "label": "Así lo ve quien lo recibe",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "Martín Paz",
         "responses": [
           {
@@ -46636,27 +46650,24 @@
       "label": "Elegir a quién",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           },
           {
             "type": "click",
             "role": "button",
             "name": "Persona",
-            "exact": false,
-            "within": {
-              "role": "dialog",
-              "name": "Así lo ve quien lo recibe"
-            }
+            "exact": false
           }
         ],
         "readySelector": "[role=\"listbox\"]",
@@ -47067,27 +47078,24 @@
       "label": "Elegir a quién",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           },
           {
             "type": "click",
             "role": "button",
             "name": "Persona",
-            "exact": false,
-            "within": {
-              "role": "dialog",
-              "name": "Así lo ve quien lo recibe"
-            }
+            "exact": false
           }
         ],
         "readySelector": "[role=\"listbox\"]",
@@ -47498,17 +47506,18 @@
       "label": "Actualizando",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           }
         ],
         "readySelector": "[aria-label=\"Actualizando la vista previa\"]",
@@ -47922,17 +47931,18 @@
       "label": "Actualizando",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           }
         ],
         "readySelector": "[aria-label=\"Actualizando la vista previa\"]",
@@ -48346,20 +48356,21 @@
       "label": "Ninguna opción",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "Ninguna opción",
         "responses": [
           {
@@ -48754,20 +48765,21 @@
       "label": "Ninguna opción",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "Ninguna opción",
         "responses": [
           {
@@ -49162,20 +49174,21 @@
       "label": "Más de 200",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "y 212 opciones más",
         "responses": [
           {
@@ -49583,20 +49596,21 @@
       "label": "Más de 200",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "y 212 opciones más",
         "responses": [
           {
@@ -50004,7 +50018,7 @@
       "label": "Rol que ya no existe",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-resp",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-resp%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -50401,7 +50415,7 @@
       "label": "Rol que ya no existe",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-resp",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-resp%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -50798,7 +50812,7 @@
       "label": "Elegir los roles",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -51229,7 +51243,7 @@
       "label": "Elegir los roles",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-sup%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -51660,7 +51674,7 @@
       "label": "Sin cambios",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -52053,7 +52067,7 @@
       "label": "Con cambios",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -52466,7 +52480,7 @@
       "label": "Elegir etiquetas",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -52866,7 +52880,7 @@
       "label": "Elegir a quién",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -53266,7 +53280,7 @@
       "label": "Actualizando",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -53662,7 +53676,7 @@
       "label": "Ninguna opción",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -54042,7 +54056,7 @@
       "label": "Más de 200",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -54435,7 +54449,7 @@
       "label": "Sin WhatsApp",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -55181,7 +55195,7 @@
       "label": "Guardado",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -55609,7 +55623,7 @@
       "label": "Sin cambios",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -56002,7 +56016,7 @@
       "label": "Sin cambios",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -56395,7 +56409,7 @@
       "label": "Con cambios",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -56832,7 +56846,7 @@
       "label": "Con cambios",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -57269,7 +57283,7 @@
       "label": "Acciones de una condición",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -57670,7 +57684,7 @@
       "label": "Acciones de una condición",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -58071,7 +58085,7 @@
       "label": "Editar una condición",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -58472,7 +58486,7 @@
       "label": "Editar una condición",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -58873,7 +58887,7 @@
       "label": "Elegir etiquetas",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -59284,7 +59298,7 @@
       "label": "Elegir etiquetas",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -59695,20 +59709,21 @@
       "label": "Así lo ve quien lo recibe",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "Almacén Don Pepe",
         "responses": [
           {
@@ -60095,20 +60110,21 @@
       "label": "Así lo ve quien lo recibe",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "Almacén Don Pepe",
         "responses": [
           {
@@ -60495,27 +60511,24 @@
       "label": "Elegir a quién",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           },
           {
             "type": "click",
             "role": "button",
-            "name": "Cliente",
-            "exact": false,
-            "within": {
-              "role": "dialog",
-              "name": "Así lo ve quien lo recibe"
-            }
+            "name": "Cliente Sin cliente",
+            "exact": true
           }
         ],
         "readySelector": "[role=\"listbox\"]",
@@ -60905,27 +60918,24 @@
       "label": "Elegir a quién",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           },
           {
             "type": "click",
             "role": "button",
-            "name": "Cliente",
-            "exact": false,
-            "within": {
-              "role": "dialog",
-              "name": "Así lo ve quien lo recibe"
-            }
+            "name": "Cliente Sin cliente",
+            "exact": true
           }
         ],
         "readySelector": "[role=\"listbox\"]",
@@ -61315,17 +61325,18 @@
       "label": "Actualizando",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           }
         ],
         "readySelector": "[aria-label=\"Actualizando la vista previa\"]",
@@ -61718,17 +61729,18 @@
       "label": "Actualizando",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           }
         ],
         "readySelector": "[aria-label=\"Actualizando la vista previa\"]",
@@ -62121,20 +62133,21 @@
       "label": "Ninguna opción",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "Ninguna opción",
         "responses": [
           {
@@ -62508,20 +62521,21 @@
       "label": "Ninguna opción",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "Ninguna opción",
         "responses": [
           {
@@ -62895,20 +62909,21 @@
       "label": "Más de 200",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "y 212 opciones más",
         "responses": [
           {
@@ -63295,20 +63310,21 @@
       "label": "Más de 200",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-24T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "y 212 opciones más",
         "responses": [
           {
@@ -63695,7 +63711,7 @@
       "label": "Sin WhatsApp",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -64079,7 +64095,7 @@
       "label": "Sin WhatsApp",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-clientes%3Ftab%3Drecipient",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",

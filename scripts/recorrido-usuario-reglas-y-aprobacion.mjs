@@ -10,6 +10,11 @@ import { acceptInvitation, decide, makeForm, send, verifyPdf, waitForPendingAppr
 
 const visible = (locator) => locator.filter({ visible: true }).first();
 const button = (scope, name) => visible(scope.getByRole("button", { name, exact: typeof name === "string" }));
+/** Una opción del ⋮ de una regla o del de la banda («Acciones de …»). */
+const menuItem = async (page, trigger, name) => {
+  await button(page, trigger).click();
+  await visible(page.getByRole("menuitem", { name, exact: true })).click();
+};
 const definition = (id, recorrido, title, expected) => Object.freeze({ id: `E21-${id}`, recorrido, title, expected });
 const rulesJourney = "armar-las-reglas";
 const approvalJourney = "aprobar-o-rechazar";
@@ -66,7 +71,7 @@ export async function runReglasYAprobacionJourney(ctx) {
       return "Las reglas activas se ven en su propia pestaña.";
     },
     async () => {
-      await button(page, "Editar la regla 2").click();
+      await menuItem(page, "Acciones de la regla 2", "Editar");
       await visible(page.getByRole("checkbox", { name: "Adjuntar el PDF", exact: true })).check();
       await button(page, "Agregar «Armar el PDF» antes").click();
       const saved = await act(page, apiResponse("PUT", `${api()}/rules`), () => button(page, "Guardar reglas").click(), { status: 200 });
@@ -75,7 +80,7 @@ export async function runReglasYAprobacionJourney(ctx) {
       assert.equal(current.revision, revision);
       assert.deepEqual(current.rules[1].actions.map(({ kind }) => kind), ["BuildPdf", "NotifySubmitter"]);
       assert.equal(current.rules[1].actions[1].attachPdf, true);
-      await button(page, "Historial").click();
+      await menuItem(page, `Acciones de ${form.name}`, "Historial");
       await visible(page.getByRole("button", { name: new RegExp(`^Revisión ${revision}(?:$| )`, "u") })).waitFor();
       return `La revisión ${revision} deja el PDF antes del aviso, y el aviso conserva el adjunto.`;
     },
@@ -108,8 +113,9 @@ export async function runReglasYAprobacionJourney(ctx) {
       await read(blockPath, { method: "PUT", body: { revision: rules.revision, rules: [{ event: "Received",
         conditions: [{ fieldId: urgent.fieldId, operator: "in", values: ["true"] }], actions: [{ kind: "NotifyRole", roleId: authorRoleId, text: "Revisá {number}." }] }] } });
       await page.goto(new URL(`/org/formularios/${blockForm.id}/reglas`, base).href);
-      await visible(page.getByText(/Algún ítem de Productos/u)).waitFor();
-      return "La condición de urgencia pertenece al ítem de Productos y aparece en el resumen guardado.";
+      await menuItem(page, "Acciones de la regla 1", "Ver detalle");
+      await visible(page.getByRole("dialog", { name: "Regla 1", exact: true }).getByText(/Algún ítem de Productos/u)).waitFor();
+      return "La condición de urgencia pertenece al ítem de Productos y aparece en el detalle de la regla guardada.";
     },
     async () => {
       target = approver;

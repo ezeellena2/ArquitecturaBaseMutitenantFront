@@ -3347,7 +3347,8 @@
                       "kind": "rows",
                       "count": 2
                     }
-                  }
+                  },
+                  "state": "Received"
                 }
               ],
               "page": 1,
@@ -7631,7 +7632,8 @@
                       "kind": "rows",
                       "count": 2
                     }
-                  }
+                  },
+                  "state": "Received"
                 }
               ],
               "page": 1,
@@ -7871,7 +7873,8 @@
                       "kind": "rows",
                       "count": 2
                     }
-                  }
+                  },
+                  "state": "Received"
                 }
               ],
               "page": 1,
@@ -8124,7 +8127,11 @@
                   "enteredBy": {
                     "name": "Tomás Acosta",
                     "atUtc": "2026-11-27T12:00:00Z"
-                  }
+                  },
+                  "state": "Received",
+                  "canCorrect": true,
+                  "canVoid": true,
+                  "version": 35
                 },
                 {
                   "id": "00000000-0000-4000-8000-000000200008",
@@ -8161,6 +8168,10 @@
                   "sentBy": null,
                   "conversationId": null,
                   "conversationInbox": null,
+                  "state": "Received",
+                  "canCorrect": true,
+                  "canVoid": true,
+                  "version": 35,
                   "locationRequested": "2026-11-27T11:57:00Z",
                   "locationReceived": "2026-11-27T11:59:00Z"
                 }
@@ -8243,7 +8254,11 @@
               "enteredBy": {
                 "name": "Tomás Acosta",
                 "atUtc": "2026-11-27T12:00:00Z"
-              }
+              },
+              "state": "Received",
+              "canCorrect": true,
+              "canVoid": true,
+              "version": 35
             }
           },
           {
@@ -8285,6 +8300,10 @@
               "sentBy": null,
               "conversationId": null,
               "conversationInbox": null,
+              "state": "Received",
+              "canCorrect": true,
+              "canVoid": true,
+              "version": 35,
               "locationRequested": "2026-11-27T11:57:00Z",
               "locationReceived": "2026-11-27T11:59:00Z"
             }
@@ -8524,7 +8543,11 @@
                   "enteredBy": {
                     "name": "Tomás Acosta",
                     "atUtc": "2026-11-27T12:00:00Z"
-                  }
+                  },
+                  "state": "Received",
+                  "canCorrect": true,
+                  "canVoid": true,
+                  "version": 35
                 },
                 {
                   "id": "00000000-0000-4000-8000-000000200008",
@@ -8561,6 +8584,10 @@
                   "sentBy": null,
                   "conversationId": null,
                   "conversationInbox": null,
+                  "state": "Received",
+                  "canCorrect": true,
+                  "canVoid": true,
+                  "version": 35,
                   "locationRequested": "2026-11-27T11:57:00Z",
                   "locationReceived": "2026-11-27T11:59:00Z"
                 }
@@ -8643,7 +8670,11 @@
               "enteredBy": {
                 "name": "Tomás Acosta",
                 "atUtc": "2026-11-27T12:00:00Z"
-              }
+              },
+              "state": "Received",
+              "canCorrect": true,
+              "canVoid": true,
+              "version": 35
             }
           },
           {
@@ -8685,6 +8716,10 @@
               "sentBy": null,
               "conversationId": null,
               "conversationInbox": null,
+              "state": "Received",
+              "canCorrect": true,
+              "canVoid": true,
+              "version": 35,
               "locationRequested": "2026-11-27T11:57:00Z",
               "locationReceived": "2026-11-27T11:59:00Z"
             }
@@ -8931,7 +8966,11 @@
                   "enteredBy": {
                     "name": "Tomás Acosta",
                     "atUtc": "2026-11-27T12:00:00Z"
-                  }
+                  },
+                  "state": "Received",
+                  "canCorrect": true,
+                  "canVoid": true,
+                  "version": 35
                 },
                 {
                   "id": "00000000-0000-4000-8000-000000200008",
@@ -8968,6 +9007,10 @@
                   "sentBy": null,
                   "conversationId": null,
                   "conversationInbox": null,
+                  "state": "Received",
+                  "canCorrect": true,
+                  "canVoid": true,
+                  "version": 35,
                   "locationRequested": "2026-11-27T11:57:00Z",
                   "locationReceived": "2026-11-27T11:59:00Z"
                 }
@@ -9050,7 +9093,11 @@
               "enteredBy": {
                 "name": "Tomás Acosta",
                 "atUtc": "2026-11-27T12:00:00Z"
-              }
+              },
+              "state": "Received",
+              "canCorrect": true,
+              "canVoid": true,
+              "version": 35
             }
           },
           {
@@ -9092,6 +9139,10 @@
               "sentBy": null,
               "conversationId": null,
               "conversationInbox": null,
+              "state": "Received",
+              "canCorrect": true,
+              "canVoid": true,
+              "version": 35,
               "locationRequested": "2026-11-27T11:57:00Z",
               "locationReceived": "2026-11-27T11:59:00Z"
             }
@@ -9332,7 +9383,11 @@
                   "enteredBy": {
                     "name": "Tomás Acosta",
                     "atUtc": "2026-11-27T12:00:00Z"
-                  }
+                  },
+                  "state": "Received",
+                  "canCorrect": true,
+                  "canVoid": true,
+                  "version": 35
                 },
                 {
                   "id": "00000000-0000-4000-8000-000000200008",
@@ -9369,6 +9424,10 @@
                   "sentBy": null,
                   "conversationId": null,
                   "conversationInbox": null,
+                  "state": "Received",
+                  "canCorrect": true,
+                  "canVoid": true,
+                  "version": 35,
                   "locationRequested": "2026-11-27T11:57:00Z",
                   "locationReceived": "2026-11-27T11:59:00Z"
                 }
@@ -9451,7 +9510,11 @@
               "enteredBy": {
                 "name": "Tomás Acosta",
                 "atUtc": "2026-11-27T12:00:00Z"
-              }
+              },
+              "state": "Received",
+              "canCorrect": true,
+              "canVoid": true,
+              "version": 35
             }
           },
           {
@@ -9493,6 +9556,10 @@
               "sentBy": null,
               "conversationId": null,
               "conversationInbox": null,
+              "state": "Received",
+              "canCorrect": true,
+              "canVoid": true,
+              "version": 35,
               "locationRequested": "2026-11-27T11:57:00Z",
               "locationReceived": "2026-11-27T11:59:00Z"
             }
@@ -9733,7 +9800,11 @@
                   "enteredBy": {
                     "name": "Tomás Acosta",
                     "atUtc": "2026-11-27T12:00:00Z"
-                  }
+                  },
+                  "state": "Received",
+                  "canCorrect": true,
+                  "canVoid": true,
+                  "version": 35
                 },
                 {
                   "id": "00000000-0000-4000-8000-000000200008",
@@ -9770,6 +9841,10 @@
                   "sentBy": null,
                   "conversationId": null,
                   "conversationInbox": null,
+                  "state": "Received",
+                  "canCorrect": true,
+                  "canVoid": true,
+                  "version": 35,
                   "locationRequested": "2026-11-27T11:57:00Z",
                   "locationReceived": "2026-11-27T11:59:00Z"
                 }
@@ -9852,7 +9927,11 @@
               "enteredBy": {
                 "name": "Tomás Acosta",
                 "atUtc": "2026-11-27T12:00:00Z"
-              }
+              },
+              "state": "Received",
+              "canCorrect": true,
+              "canVoid": true,
+              "version": 35
             }
           },
           {
@@ -9894,6 +9973,10 @@
               "sentBy": null,
               "conversationId": null,
               "conversationInbox": null,
+              "state": "Received",
+              "canCorrect": true,
+              "canVoid": true,
+              "version": 35,
               "locationRequested": "2026-11-27T11:57:00Z",
               "locationReceived": "2026-11-27T11:59:00Z"
             }
@@ -10141,7 +10224,11 @@
                   "enteredBy": {
                     "name": "Tomás Acosta",
                     "atUtc": "2026-11-27T12:00:00Z"
-                  }
+                  },
+                  "state": "Received",
+                  "canCorrect": true,
+                  "canVoid": true,
+                  "version": 35
                 },
                 {
                   "id": "00000000-0000-4000-8000-000000200008",
@@ -10178,6 +10265,10 @@
                   "sentBy": null,
                   "conversationId": null,
                   "conversationInbox": null,
+                  "state": "Received",
+                  "canCorrect": true,
+                  "canVoid": true,
+                  "version": 35,
                   "locationRequested": "2026-11-27T11:57:00Z",
                   "locationReceived": "2026-11-27T11:59:00Z"
                 }
@@ -10260,7 +10351,11 @@
               "enteredBy": {
                 "name": "Tomás Acosta",
                 "atUtc": "2026-11-27T12:00:00Z"
-              }
+              },
+              "state": "Received",
+              "canCorrect": true,
+              "canVoid": true,
+              "version": 35
             }
           },
           {
@@ -10302,6 +10397,10 @@
               "sentBy": null,
               "conversationId": null,
               "conversationInbox": null,
+              "state": "Received",
+              "canCorrect": true,
+              "canVoid": true,
+              "version": 35,
               "locationRequested": "2026-11-27T11:57:00Z",
               "locationReceived": "2026-11-27T11:59:00Z"
             }
@@ -10550,7 +10649,11 @@
                   "enteredBy": {
                     "name": "Tomás Acosta",
                     "atUtc": "2026-11-27T12:00:00Z"
-                  }
+                  },
+                  "state": "Received",
+                  "canCorrect": true,
+                  "canVoid": true,
+                  "version": 35
                 },
                 {
                   "id": "00000000-0000-4000-8000-000000200008",
@@ -10587,6 +10690,10 @@
                   "sentBy": null,
                   "conversationId": null,
                   "conversationInbox": null,
+                  "state": "Received",
+                  "canCorrect": true,
+                  "canVoid": true,
+                  "version": 35,
                   "locationRequested": "2026-11-27T11:57:00Z",
                   "locationReceived": "2026-11-27T11:59:00Z"
                 }
@@ -10669,7 +10776,11 @@
               "enteredBy": {
                 "name": "Tomás Acosta",
                 "atUtc": "2026-11-27T12:00:00Z"
-              }
+              },
+              "state": "Received",
+              "canCorrect": true,
+              "canVoid": true,
+              "version": 35
             }
           },
           {
@@ -10711,6 +10822,10 @@
               "sentBy": null,
               "conversationId": null,
               "conversationInbox": null,
+              "state": "Received",
+              "canCorrect": true,
+              "canVoid": true,
+              "version": 35,
               "locationRequested": "2026-11-27T11:57:00Z",
               "locationReceived": "2026-11-27T11:59:00Z"
             }
@@ -10951,7 +11066,11 @@
                   "enteredBy": {
                     "name": "Tomás Acosta",
                     "atUtc": "2026-11-27T12:00:00Z"
-                  }
+                  },
+                  "state": "Received",
+                  "canCorrect": true,
+                  "canVoid": true,
+                  "version": 35
                 },
                 {
                   "id": "00000000-0000-4000-8000-000000200008",
@@ -10988,6 +11107,10 @@
                   "sentBy": null,
                   "conversationId": null,
                   "conversationInbox": null,
+                  "state": "Received",
+                  "canCorrect": true,
+                  "canVoid": true,
+                  "version": 35,
                   "locationRequested": "2026-11-27T11:57:00Z",
                   "locationReceived": "2026-11-27T11:59:00Z"
                 }
@@ -11070,7 +11193,11 @@
               "enteredBy": {
                 "name": "Tomás Acosta",
                 "atUtc": "2026-11-27T12:00:00Z"
-              }
+              },
+              "state": "Received",
+              "canCorrect": true,
+              "canVoid": true,
+              "version": 35
             }
           },
           {
@@ -11112,6 +11239,10 @@
               "sentBy": null,
               "conversationId": null,
               "conversationInbox": null,
+              "state": "Received",
+              "canCorrect": true,
+              "canVoid": true,
+              "version": 35,
               "locationRequested": "2026-11-27T11:57:00Z",
               "locationReceived": "2026-11-27T11:59:00Z"
             }
@@ -11352,7 +11483,11 @@
                   "enteredBy": {
                     "name": "Tomás Acosta",
                     "atUtc": "2026-11-27T12:00:00Z"
-                  }
+                  },
+                  "state": "Received",
+                  "canCorrect": true,
+                  "canVoid": true,
+                  "version": 35
                 },
                 {
                   "id": "00000000-0000-4000-8000-000000200008",
@@ -11389,6 +11524,10 @@
                   "sentBy": null,
                   "conversationId": null,
                   "conversationInbox": null,
+                  "state": "Received",
+                  "canCorrect": true,
+                  "canVoid": true,
+                  "version": 35,
                   "locationRequested": "2026-11-27T11:57:00Z",
                   "locationReceived": "2026-11-27T11:59:00Z"
                 }
@@ -11471,7 +11610,11 @@
               "enteredBy": {
                 "name": "Tomás Acosta",
                 "atUtc": "2026-11-27T12:00:00Z"
-              }
+              },
+              "state": "Received",
+              "canCorrect": true,
+              "canVoid": true,
+              "version": 35
             }
           },
           {
@@ -11513,6 +11656,10 @@
               "sentBy": null,
               "conversationId": null,
               "conversationInbox": null,
+              "state": "Received",
+              "canCorrect": true,
+              "canVoid": true,
+              "version": 35,
               "locationRequested": "2026-11-27T11:57:00Z",
               "locationReceived": "2026-11-27T11:59:00Z"
             }
@@ -11563,7 +11710,14 @@
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-27T15:00:00Z",
-        "actions": [],
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Canales",
+            "exact": true
+          }
+        ],
         "readySelector": "main",
         "readyTexts": [
           "Dónde se completa",
@@ -11882,11 +12036,12 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-11-27T12:00:00Z",
               "modifiedBy": null,
-              "version": 27,
+              "version": 29,
               "deactivated": null,
               "hasRecords": false,
               "retirement": null,
               "maxFileMiB": 7,
+              "readingTemplate": null,
               "whatsAppConnected": true,
               "appOnly": false
             }
@@ -11976,7 +12131,14 @@
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-27T15:00:00Z",
-        "actions": [],
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Canales",
+            "exact": true
+          }
+        ],
         "readySelector": "main",
         "readyTexts": [
           "Dónde se completa",
@@ -12295,11 +12457,12 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-11-27T12:00:00Z",
               "modifiedBy": null,
-              "version": 27,
+              "version": 29,
               "deactivated": null,
               "hasRecords": false,
               "retirement": null,
               "maxFileMiB": 7,
+              "readingTemplate": null,
               "whatsAppConnected": true,
               "appOnly": false
             }
@@ -12393,422 +12556,9 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Dónde se completa",
-            "exact": false
-          }
-        ],
-        "readySelector": "main",
-        "readyTexts": [
-          "Solo en la app"
-        ],
-        "responses": [
-          {
-            "method": "GET",
-            "path": "/api/me",
-            "status": 200,
-            "body": {
-              "id": "lucia",
-              "displayName": "Lucía Fernández",
-              "firstName": "Lucía",
-              "lastName": "Fernández",
-              "email": "lucia.fernandez@delta.ejemplo.com",
-              "access": "business",
-              "activeTenantId": "grupo-delta",
-              "hasPersonalSpace": true,
-              "organizations": [
-                {
-                  "id": "grupo-delta",
-                  "name": "Grupo Delta",
-                  "roleName": "Dueño",
-                  "status": "Active",
-                  "memberStatus": "Active",
-                  "isSelectable": true
-                },
-                {
-                  "id": "beta",
-                  "name": "Beta S.R.L.",
-                  "roleName": "Miembro",
-                  "status": "Suspended",
-                  "memberStatus": "Active",
-                  "isSelectable": false
-                }
-              ],
-              "effectivePermissions": {
-                "platform": [],
-                "organization": [
-                  "users.read",
-                  "users.invite",
-                  "users.manage",
-                  "roles.read",
-                  "roles.manage",
-                  "companies.read",
-                  "companies.manage",
-                  "company.members.read",
-                  "company.members.manage",
-                  "settings.read",
-                  "settings.manage",
-                  "publicpage.manage",
-                  "audit.read",
-                  "whatsapp.customers",
-                  "whatsapp.internal",
-                  "whatsapp.broadcasts",
-                  "whatsapp.manage",
-                  "formcatalogs.read",
-                  "formcatalogs.manage",
-                  "forms.read",
-                  "forms.manage",
-                  "forms.publish",
-                  "formrecords.create",
-                  "formrecords.read",
-                  "formrecords.export"
-                ],
-                "companies": {}
-              },
-              "features": [
-                "whatsapp",
-                "forms"
-              ],
-              "permissions": [
-                "users.read",
-                "users.invite",
-                "users.manage",
-                "roles.read",
-                "roles.manage",
-                "companies.read",
-                "companies.manage",
-                "company.members.read",
-                "company.members.manage",
-                "settings.read",
-                "settings.manage",
-                "publicpage.manage",
-                "audit.read",
-                "whatsapp.customers",
-                "whatsapp.internal",
-                "whatsapp.broadcasts",
-                "whatsapp.manage",
-                "formcatalogs.read",
-                "formcatalogs.manage",
-                "forms.read",
-                "forms.manage",
-                "forms.publish",
-                "formrecords.create",
-                "formrecords.read",
-                "formrecords.export"
-              ],
-              "culture": "es-AR",
-              "timeZoneId": "America/Argentina/Buenos_Aires",
-              "currencyCode": "ARS",
-              "organizationCountryCode": "AR",
-              "version": 42,
-              "needsPersonalLoginMethod": false,
-              "pendingLegalDocuments": [],
-              "moduleCapabilities": []
-            }
+            "name": "Canales",
+            "exact": true
           },
-          {
-            "method": "GET",
-            "path": "/api/organization/whatsapp/untaken",
-            "status": 200,
-            "body": {
-              "customers": 0,
-              "internal": 0
-            }
-          },
-          {
-            "method": "GET",
-            "path": "/api/organization/forms/00000000-0000-4000-8000-000000000135",
-            "status": 200,
-            "body": {
-              "id": "00000000-0000-4000-8000-000000000135",
-              "name": "Pedido de materiales",
-              "prefix": "PED",
-              "prefixLocked": true,
-              "audience": "Customers",
-              "submitLabel": "Enviar",
-              "questions": [
-                {
-                  "fieldId": "00000000-0000-4000-8000-000000000070",
-                  "type": "Choice",
-                  "label": "Estado",
-                  "help": null,
-                  "required": true,
-                  "maxLength": null,
-                  "decimals": null,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "options": [
-                    {
-                      "choiceId": "00000000-0000-4000-8000-000000000071",
-                      "label": "Mostrar"
-                    },
-                    {
-                      "choiceId": "00000000-0000-4000-8000-000000000072",
-                      "label": "Omitir"
-                    }
-                  ],
-                  "recipientFilters": null
-                },
-                {
-                  "fieldId": "00000000-0000-4000-8000-000000000073",
-                  "type": "ShortText",
-                  "label": "Nota",
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": null,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "options": [],
-                  "recipientFilters": null,
-                  "visibleIf": [
-                    {
-                      "fieldId": "00000000-0000-4000-8000-000000000070",
-                      "operator": "in",
-                      "values": [
-                        "00000000-0000-4000-8000-000000000071"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "fieldId": "00000000-0000-4000-8000-000000000074",
-                  "type": "Rows",
-                  "label": "Productos",
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": null,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "options": [],
-                  "recipientFilters": null,
-                  "rows": {
-                    "minRows": 0,
-                    "maxRows": 3
-                  }
-                },
-                {
-                  "fieldId": "00000000-0000-4000-8000-000000000075",
-                  "type": "Number",
-                  "label": "Cantidad",
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": 3,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "options": [],
-                  "recipientFilters": null,
-                  "rowsOf": "00000000-0000-4000-8000-000000000074"
-                },
-                {
-                  "fieldId": "00000000-0000-4000-8000-000000000076",
-                  "type": "ShortText",
-                  "label": "Producto",
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": null,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "options": [],
-                  "recipientFilters": null,
-                  "rowsOf": "00000000-0000-4000-8000-000000000074"
-                },
-                {
-                  "fieldId": "00000000-0000-4000-8000-000000000077",
-                  "type": "Calculation",
-                  "label": "Importe",
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": null,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "options": [],
-                  "recipientFilters": null,
-                  "calculation": {
-                    "tokens": [
-                      {
-                        "kind": "question",
-                        "fieldId": "00000000-0000-4000-8000-000000000075"
-                      }
-                    ],
-                    "currency": "ARS",
-                    "decimals": 2
-                  },
-                  "rowsOf": "00000000-0000-4000-8000-000000000074"
-                },
-                {
-                  "fieldId": "00000000-0000-4000-8000-000000000078",
-                  "type": "Calculation",
-                  "label": "Total",
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": null,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "options": [],
-                  "recipientFilters": null,
-                  "calculation": {
-                    "tokens": [
-                      {
-                        "kind": "rowSum",
-                        "fieldId": "00000000-0000-4000-8000-000000000077"
-                      }
-                    ],
-                    "currency": "ARS",
-                    "decimals": 2
-                  }
-                },
-                {
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": null,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "photoSource": null,
-                  "minFiles": null,
-                  "maxFiles": null,
-                  "fieldId": "00000000-0000-4000-8000-000000200006",
-                  "type": "Location",
-                  "label": "Ubicación de la visita",
-                  "options": []
-                }
-              ],
-              "titles": [],
-              "activeVersion": {
-                "id": "00000000-0000-4000-8000-000000000081",
-                "number": 2,
-                "publishedAtUtc": "2026-11-27T12:00:00Z"
-              },
-              "publication": {
-                "id": "00000000-0000-4000-8000-000000000080",
-                "state": "Published",
-                "versionNumber": 2,
-                "flowName": "Pedido de materiales · v2 · 00000000",
-                "errorCode": null,
-                "issues": null,
-                "requestedBy": null
-              },
-              "canManage": true,
-              "canPublish": true,
-              "hasConnectedNumber": true,
-              "modifiedAtUtc": "2026-11-27T12:00:00Z",
-              "modifiedBy": null,
-              "version": 27,
-              "deactivated": null,
-              "hasRecords": false,
-              "retirement": null,
-              "maxFileMiB": 7,
-              "whatsAppConnected": true,
-              "appOnly": false
-            }
-          },
-          {
-            "method": "GET",
-            "path": "/api/organization/forms/settings",
-            "status": 200,
-            "body": {
-              "maxFileMiB": 7,
-              "platformMaxFileMiB": 20,
-              "version": 1
-            }
-          },
-          {
-            "method": "GET",
-            "path": "/api/organization/forms/catalogs",
-            "status": 200,
-            "body": {
-              "items": [],
-              "page": 1,
-              "pageSize": 10,
-              "totalCount": 0,
-              "totalPages": 1,
-              "hasPrevious": false,
-              "hasNext": false
-            }
-          },
-          {
-            "method": "GET",
-            "path": "/api/organization/forms/catalogs/filter-counts",
-            "status": 200,
-            "body": {
-              "all": 0,
-              "active": 0
-            }
-          },
-          {
-            "method": "POST",
-            "path": "/api/organization/forms/00000000-0000-4000-8000-000000000135/records/facets",
-            "status": 200,
-            "body": {
-              "total": 0,
-              "dimensions": [
-                {
-                  "key": "channel",
-                  "hasMore": false,
-                  "options": [
-                    {
-                      "value": "web",
-                      "label": "App",
-                      "count": 1,
-                      "retired": false
-                    },
-                    {
-                      "value": "whatsapp",
-                      "label": "WhatsApp",
-                      "count": 1,
-                      "retired": false
-                    }
-                  ]
-                }
-              ]
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "m-frm-editor-20-uno-solo-para-clientes",
-      "group": "editor",
-      "board": "M-FRM-Editor-20",
-      "state": "Uno solo para clientes",
-      "stateKey": "estado",
-      "props": {
-        "estado": "Uno solo para clientes"
-      },
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "label": "Uno solo para clientes",
-      "captureExtent": "viewport",
-      "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2F00000000-0000-4000-8000-000000000135",
-        "captureMode": "harness",
-        "site": "main",
-        "userFixture": "visual-owner",
-        "now": "2026-11-27T15:00:00Z",
-        "actions": [
           {
             "type": "click",
             "role": "button",
@@ -13133,11 +12883,438 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-11-27T12:00:00Z",
               "modifiedBy": null,
-              "version": 27,
+              "version": 29,
               "deactivated": null,
               "hasRecords": false,
               "retirement": null,
               "maxFileMiB": 7,
+              "readingTemplate": null,
+              "whatsAppConnected": true,
+              "appOnly": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/settings",
+            "status": 200,
+            "body": {
+              "maxFileMiB": 7,
+              "platformMaxFileMiB": 20,
+              "version": 1
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/catalogs",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/catalogs/filter-counts",
+            "status": 200,
+            "body": {
+              "all": 0,
+              "active": 0
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000000135/records/facets",
+            "status": 200,
+            "body": {
+              "total": 0,
+              "dimensions": [
+                {
+                  "key": "channel",
+                  "hasMore": false,
+                  "options": [
+                    {
+                      "value": "web",
+                      "label": "App",
+                      "count": 1,
+                      "retired": false
+                    },
+                    {
+                      "value": "whatsapp",
+                      "label": "WhatsApp",
+                      "count": 1,
+                      "retired": false
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "m-frm-editor-20-uno-solo-para-clientes",
+      "group": "editor",
+      "board": "M-FRM-Editor-20",
+      "state": "Uno solo para clientes",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Uno solo para clientes"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "Uno solo para clientes",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2F00000000-0000-4000-8000-000000000135",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-11-27T15:00:00Z",
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Canales",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Dónde se completa",
+            "exact": false
+          }
+        ],
+        "readySelector": "main",
+        "readyTexts": [
+          "Solo en la app"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 0,
+              "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000000135",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000000135",
+              "name": "Pedido de materiales",
+              "prefix": "PED",
+              "prefixLocked": true,
+              "audience": "Customers",
+              "submitLabel": "Enviar",
+              "questions": [
+                {
+                  "fieldId": "00000000-0000-4000-8000-000000000070",
+                  "type": "Choice",
+                  "label": "Estado",
+                  "help": null,
+                  "required": true,
+                  "maxLength": null,
+                  "decimals": null,
+                  "minSelections": null,
+                  "maxSelections": null,
+                  "catalogId": null,
+                  "presentation": null,
+                  "options": [
+                    {
+                      "choiceId": "00000000-0000-4000-8000-000000000071",
+                      "label": "Mostrar"
+                    },
+                    {
+                      "choiceId": "00000000-0000-4000-8000-000000000072",
+                      "label": "Omitir"
+                    }
+                  ],
+                  "recipientFilters": null
+                },
+                {
+                  "fieldId": "00000000-0000-4000-8000-000000000073",
+                  "type": "ShortText",
+                  "label": "Nota",
+                  "help": null,
+                  "required": false,
+                  "maxLength": null,
+                  "decimals": null,
+                  "minSelections": null,
+                  "maxSelections": null,
+                  "catalogId": null,
+                  "presentation": null,
+                  "options": [],
+                  "recipientFilters": null,
+                  "visibleIf": [
+                    {
+                      "fieldId": "00000000-0000-4000-8000-000000000070",
+                      "operator": "in",
+                      "values": [
+                        "00000000-0000-4000-8000-000000000071"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "fieldId": "00000000-0000-4000-8000-000000000074",
+                  "type": "Rows",
+                  "label": "Productos",
+                  "help": null,
+                  "required": false,
+                  "maxLength": null,
+                  "decimals": null,
+                  "minSelections": null,
+                  "maxSelections": null,
+                  "catalogId": null,
+                  "presentation": null,
+                  "options": [],
+                  "recipientFilters": null,
+                  "rows": {
+                    "minRows": 0,
+                    "maxRows": 3
+                  }
+                },
+                {
+                  "fieldId": "00000000-0000-4000-8000-000000000075",
+                  "type": "Number",
+                  "label": "Cantidad",
+                  "help": null,
+                  "required": false,
+                  "maxLength": null,
+                  "decimals": 3,
+                  "minSelections": null,
+                  "maxSelections": null,
+                  "catalogId": null,
+                  "presentation": null,
+                  "options": [],
+                  "recipientFilters": null,
+                  "rowsOf": "00000000-0000-4000-8000-000000000074"
+                },
+                {
+                  "fieldId": "00000000-0000-4000-8000-000000000076",
+                  "type": "ShortText",
+                  "label": "Producto",
+                  "help": null,
+                  "required": false,
+                  "maxLength": null,
+                  "decimals": null,
+                  "minSelections": null,
+                  "maxSelections": null,
+                  "catalogId": null,
+                  "presentation": null,
+                  "options": [],
+                  "recipientFilters": null,
+                  "rowsOf": "00000000-0000-4000-8000-000000000074"
+                },
+                {
+                  "fieldId": "00000000-0000-4000-8000-000000000077",
+                  "type": "Calculation",
+                  "label": "Importe",
+                  "help": null,
+                  "required": false,
+                  "maxLength": null,
+                  "decimals": null,
+                  "minSelections": null,
+                  "maxSelections": null,
+                  "catalogId": null,
+                  "presentation": null,
+                  "options": [],
+                  "recipientFilters": null,
+                  "calculation": {
+                    "tokens": [
+                      {
+                        "kind": "question",
+                        "fieldId": "00000000-0000-4000-8000-000000000075"
+                      }
+                    ],
+                    "currency": "ARS",
+                    "decimals": 2
+                  },
+                  "rowsOf": "00000000-0000-4000-8000-000000000074"
+                },
+                {
+                  "fieldId": "00000000-0000-4000-8000-000000000078",
+                  "type": "Calculation",
+                  "label": "Total",
+                  "help": null,
+                  "required": false,
+                  "maxLength": null,
+                  "decimals": null,
+                  "minSelections": null,
+                  "maxSelections": null,
+                  "catalogId": null,
+                  "presentation": null,
+                  "options": [],
+                  "recipientFilters": null,
+                  "calculation": {
+                    "tokens": [
+                      {
+                        "kind": "rowSum",
+                        "fieldId": "00000000-0000-4000-8000-000000000077"
+                      }
+                    ],
+                    "currency": "ARS",
+                    "decimals": 2
+                  }
+                },
+                {
+                  "help": null,
+                  "required": false,
+                  "maxLength": null,
+                  "decimals": null,
+                  "minSelections": null,
+                  "maxSelections": null,
+                  "catalogId": null,
+                  "presentation": null,
+                  "photoSource": null,
+                  "minFiles": null,
+                  "maxFiles": null,
+                  "fieldId": "00000000-0000-4000-8000-000000200006",
+                  "type": "Location",
+                  "label": "Ubicación de la visita",
+                  "options": []
+                }
+              ],
+              "titles": [],
+              "activeVersion": {
+                "id": "00000000-0000-4000-8000-000000000081",
+                "number": 2,
+                "publishedAtUtc": "2026-11-27T12:00:00Z"
+              },
+              "publication": {
+                "id": "00000000-0000-4000-8000-000000000080",
+                "state": "Published",
+                "versionNumber": 2,
+                "flowName": "Pedido de materiales · v2 · 00000000",
+                "errorCode": null,
+                "issues": null,
+                "requestedBy": null
+              },
+              "canManage": true,
+              "canPublish": true,
+              "hasConnectedNumber": true,
+              "modifiedAtUtc": "2026-11-27T12:00:00Z",
+              "modifiedBy": null,
+              "version": 29,
+              "deactivated": null,
+              "hasRecords": false,
+              "retirement": null,
+              "maxFileMiB": 7,
+              "readingTemplate": null,
               "whatsAppConnected": true,
               "appOnly": false
             }
@@ -13553,11 +13730,12 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-11-27T12:00:00Z",
               "modifiedBy": null,
-              "version": 27,
+              "version": 29,
               "deactivated": null,
               "hasRecords": false,
               "retirement": null,
               "maxFileMiB": 7,
+              "readingTemplate": null,
               "whatsAppConnected": true,
               "appOnly": false
             }
@@ -13973,11 +14151,12 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-11-27T12:00:00Z",
               "modifiedBy": null,
-              "version": 27,
+              "version": 29,
               "deactivated": null,
               "hasRecords": false,
               "retirement": null,
               "maxFileMiB": 7,
+              "readingTemplate": null,
               "whatsAppConnected": true,
               "appOnly": false
             }
@@ -14516,11 +14695,12 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-11-27T12:00:00Z",
               "modifiedBy": null,
-              "version": 27,
+              "version": 29,
               "deactivated": null,
               "hasRecords": false,
               "retirement": null,
               "maxFileMiB": 7,
+              "readingTemplate": null,
               "whatsAppConnected": true,
               "appOnly": true
             }
@@ -15059,11 +15239,12 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-11-27T12:00:00Z",
               "modifiedBy": null,
-              "version": 27,
+              "version": 29,
               "deactivated": null,
               "hasRecords": false,
               "retirement": null,
               "maxFileMiB": 7,
+              "readingTemplate": null,
               "whatsAppConnected": true,
               "appOnly": true
             }
@@ -15316,11 +15497,12 @@
               "hasConnectedNumber": false,
               "modifiedAtUtc": "2026-11-27T12:00:00Z",
               "modifiedBy": null,
-              "version": 27,
+              "version": 29,
               "deactivated": null,
               "hasRecords": false,
               "retirement": null,
               "maxFileMiB": 7,
+              "readingTemplate": null,
               "whatsAppConnected": false,
               "appOnly": false
             }
@@ -15607,11 +15789,12 @@
               "hasConnectedNumber": false,
               "modifiedAtUtc": "2026-11-27T12:00:00Z",
               "modifiedBy": null,
-              "version": 27,
+              "version": 29,
               "deactivated": null,
               "hasRecords": false,
               "retirement": null,
               "maxFileMiB": 7,
+              "readingTemplate": null,
               "whatsAppConnected": false,
               "appOnly": false
             }
@@ -15899,11 +16082,12 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-11-27T12:00:00Z",
               "modifiedBy": null,
-              "version": 27,
+              "version": 29,
               "deactivated": null,
               "hasRecords": false,
               "retirement": null,
               "maxFileMiB": 7,
+              "readingTemplate": null,
               "whatsAppConnected": true,
               "appOnly": false
             }
@@ -16192,11 +16376,12 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-11-27T12:00:00Z",
               "modifiedBy": null,
-              "version": 27,
+              "version": 29,
               "deactivated": null,
               "hasRecords": false,
               "retirement": null,
               "maxFileMiB": 7,
+              "readingTemplate": null,
               "whatsAppConnected": true,
               "appOnly": false
             }
@@ -16484,11 +16669,12 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-11-27T12:00:00Z",
               "modifiedBy": null,
-              "version": 27,
+              "version": 29,
               "deactivated": null,
               "hasRecords": false,
               "retirement": null,
               "maxFileMiB": 7,
+              "readingTemplate": null,
               "whatsAppConnected": true,
               "appOnly": true
             }
@@ -16768,11 +16954,12 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-11-27T12:00:00Z",
               "modifiedBy": null,
-              "version": 27,
+              "version": 29,
               "deactivated": null,
               "hasRecords": false,
               "retirement": null,
               "maxFileMiB": 7,
+              "readingTemplate": null,
               "whatsAppConnected": true,
               "appOnly": true
             }
@@ -17057,7 +17244,9 @@
                     "lastForm": {
                       "formName": "Pedido de prueba",
                       "state": "Saved"
-                    }
+                    },
+                    "attentionMode": "Person",
+                    "pinned": false
                   }
                 ],
                 "page": 1,
@@ -17108,7 +17297,9 @@
                 "lastForm": {
                   "formName": "Pedido de prueba",
                   "state": "Saved"
-                }
+                },
+                "attentionMode": "Person",
+                "pinned": false
               },
               "messages": {
                 "items": [
@@ -17537,7 +17728,9 @@
                     "lastForm": {
                       "formName": "Pedido de prueba",
                       "state": "Saved"
-                    }
+                    },
+                    "attentionMode": "Person",
+                    "pinned": false
                   }
                 ],
                 "page": 1,
@@ -17588,7 +17781,9 @@
                 "lastForm": {
                   "formName": "Pedido de prueba",
                   "state": "Saved"
-                }
+                },
+                "attentionMode": "Person",
+                "pinned": false
               },
               "messages": {
                 "items": [
@@ -17997,7 +18192,9 @@
                     "lastForm": {
                       "formName": "Pedido de prueba",
                       "state": "Saved"
-                    }
+                    },
+                    "attentionMode": "Person",
+                    "pinned": false
                   }
                 ],
                 "page": 1,
@@ -18048,7 +18245,9 @@
                 "lastForm": {
                   "formName": "Pedido de prueba",
                   "state": "Saved"
-                }
+                },
+                "attentionMode": "Person",
+                "pinned": false
               },
               "messages": {
                 "items": [
@@ -18311,7 +18510,9 @@
                     "lastForm": {
                       "formName": "Pedido de prueba",
                       "state": "Saved"
-                    }
+                    },
+                    "attentionMode": "Person",
+                    "pinned": false
                   }
                 ],
                 "page": 1,
@@ -18362,7 +18563,9 @@
                 "lastForm": {
                   "formName": "Pedido de prueba",
                   "state": "Saved"
-                }
+                },
+                "attentionMode": "Person",
+                "pinned": false
               },
               "messages": {
                 "items": [

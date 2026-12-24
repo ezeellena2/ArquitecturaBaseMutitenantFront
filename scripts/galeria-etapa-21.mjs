@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { api, at320, click, fill, galleryApp, galleryCase, scroll } from "../src/test/gallery.ts";
+import { api, at320, click, fill, galleryApp, galleryCase, press, scroll } from "../src/test/gallery.ts";
 import { consumerWithoutOrganizations } from "../src/test/mocks/currentUsers.ts";
 import { meOwner } from "./galeria-etapa-17.mjs";
 
@@ -45,11 +45,16 @@ const rules = { name, revision: 3, hasPublishedVersion: true,
   rules: [{ event: "Received", conditions: [], actions: [{ kind: "RequestApproval", roleId }] },
     { event: "Approved", conditions: [], actions: [{ kind: "NotifySubmitter", text: "Aprobaron {number}.", attachPdf: false }] }],
 };
-const rulesCalls = [get(`${form}/rules`, rules), get(`${form}/rules/options/roles`, paged([{ id: roleId, name: "Supervisión" }]))];
+/** La ficha, de donde «Reglas» lee el estado de su banda. */
+const definition = { id, name, prefix: "VIS", activeVersion: { id: "v3", number: 3, publishedAtUtc: now }, publication: null, deactivated: null };
+const rulesCalls = [get(form, definition), get(`${form}/rules`, rules), get(`${form}/rules/options/roles`, paged([{ id: roleId, name: "Supervisión" }]))];
 const rulesApp = app(`${route}/reglas`, rulesCalls, ["Guardar reglas", "Pedir aprobación"]);
 const blockRules = { ...rules, name: "Pedido de materiales", rules: [{ event: "Received",
   conditions: [{ fieldId: freeTextId, operator: "in", values: ["true"] }], actions: [{ kind: "NotifyRole", roleId, text: "Nuevo pedido {number}." }] }] };
-const blockApp = app(`${route}/reglas`, [get(`${form}/rules`, blockRules)], ["Guardar reglas", "¿Urgente?"]);
+/** Una opción del ⋮ de una regla de la lista. */
+const ruleAction = (number, option) => [press(`Acciones de la regla ${number}`), click(option, "menuitem")];
+const blockApp = app(`${route}/reglas`, [get(form, { ...definition, name: blockRules.name }), get(`${form}/rules`, blockRules)], ["Regla 1", "¿Urgente?"],
+  ruleAction(1, "Ver detalle"), owner, '[role="dialog"]');
 const design = { revision: 3, organization: { name: "Grupo Delta" }, design: { name: "Comprobante de visita", style: "Classic", includeOrganizationHeader: true,
   sections: [{ title: "La visita", fieldIds: [fieldId] }], includePhotos: true, includeApprover: true, signatures: [] } };
 const pdfApp = app(`${route}/pdf`, [...rulesCalls, get(`${form}/pdf-design`, design)], ["Guardar diseño", "Comprobante de visita"],
@@ -77,9 +82,9 @@ const correctionApp = app(full, [...sheetCalls, get(`${record}/correction`, corr
   [`Corregir ${number}`, "Motivo de la corrección", "Guardar corrección"], [click("Corregir")]);
 const voidApp = app(full, sheetCalls, [`¿Anular ${number}?`, "Motivo"], [click("Más acciones"), click("Anular", "menuitem")]);
 const list = { id, name, prefix: "VIS", audience: "Employees", status: "Published", activeVersionNumber: 3, updatedAtUtc: now,
-  questionCount: 1, hasRecords: true, openSends: 2, canLoad: true, whatsAppConnected: true, pendingApprovals: 3 };
+  questionCount: 1, hasRecords: true, openSends: 2, canLoad: true, whatsAppConnected: true, pending: 3 };
 const listingCalls = [get(forms, paged([list])), get(`${forms}/filter-counts`, { all: 1, deactivated: 0 }), ...queueCalls];
-const listingApp = app("/org/formularios", listingCalls, [name, "Por aprobar"]);
+const listingApp = app("/org/formularios", listingCalls, [name, "3 por aprobar"]);
 const dashboard = { period: "Day", total: 24, buckets: [{ start: "2026-10-13", count: 8 }, { start: "2026-10-14", count: 7 },
   { start: "2026-10-15", count: 9 }], numbers: [], choices: [], respondents: [], states: [
   { state: "Received", count: 6 }, { state: "PendingApproval", count: 3 }, { state: "Approved", count: 12 },
@@ -256,22 +261,22 @@ function boardRules(rules, questionOptions = []) {
     members: [], templates: [noticeTemplate, receiptTemplate], questionOptions } };
 }
 function rulesBoardApp(rules, actions, readyTexts, extra = [], questionOptions = []) {
-  return app(`${route}/reglas`, [get(`${form}/rules`, boardRules(rules, questionOptions)), get(`${form}/rules/options/roles`, paged([supervisor, ownerRole])),
+  return app(`${route}/reglas`, [get(form, definition), get(`${form}/rules`, boardRules(rules, questionOptions)), get(`${form}/rules/options/roles`, paged([supervisor, ownerRole])),
     get(`${form}/rules/options/templates`, paged([noticeTemplate, receiptTemplate])), ...extra], readyTexts, actions);
 }
-const approvalRulesApp = rulesBoardApp([receivedRule(true), approvedRule, bigSaleRule([fromAmount]), rejectedRule], [click("Editar la regla 1")],
+const approvalRulesApp = rulesBoardApp([receivedRule(true), approvedRule, bigSaleRule([fromAmount]), rejectedRule], ruleAction(1, "Editar"),
   ["Puede decidir quien cargó", "Exigir motivo al rechazar"]);
-const phoneApprovalRulesApp = rulesBoardApp([receivedRule(false), approvedRule, bigSaleRule([fromAmount]), rejectedRule], [click("Editar la regla 1")],
+const phoneApprovalRulesApp = rulesBoardApp([receivedRule(false), approvedRule, bigSaleRule([fromAmount]), rejectedRule], ruleAction(1, "Editar"),
   ["Puede decidir quien cargó", "Exigir motivo al rechazar"]);
 const retiredOptionApp = rulesBoardApp([receivedRule(false), approvedRule,
-  bigSaleRule([fromAmount, { fieldId: reasonField, operator: "in", values: [warranty] }]), rejectedRule], [click("Editar la regla 3")],
+  bigSaleRule([fromAmount, { fieldId: reasonField, operator: "in", values: [warranty] }]), rejectedRule], ruleAction(3, "Editar"),
 ["«Garantía» ya no está disponible."], [], [{ fieldId: reasonField, id: warranty, label: "Garantía", available: false }]);
 const unattachedEmail = { ...approvedRule, actions: approvedRule.actions.map((action) => action.kind === "SendEmail" ? { ...action, attachPdf: false } : action) };
 const recordsRequired = api("PUT", `${form}/rules`, { code: "Forms.Rules.RecordsReadRequired",
   detail: "No se guardaron las reglas: un aviso que cita preguntas o adjunta el PDF pide también «Ver respuestas».", traceId: "galeria-21" }, 403);
 // En el teléfono la regla se edita en su pantalla y «Reglas» vuelve a la lista sin perder lo editado.
 const withoutRecords = (done = []) => rulesBoardApp([receivedRule(false), unattachedEmail, bigSaleRule([fromAmount]), rejectedRule],
-  [click("Editar la regla 2"), { ...click("Adjuntar el PDF", "checkbox"), nth: 1 }, ...done, click("Guardar reglas")], ["Ver respuestas"], [recordsRequired]);
+  [...ruleAction(2, "Editar"), { ...click("Adjuntar el PDF", "checkbox"), nth: 1 }, ...done, click("Guardar reglas")], ["Ver respuestas"], [recordsRequired]);
 const withoutRecordsApp = withoutRecords();
 const phoneWithoutRecordsApp = withoutRecords([click("Reglas", "link")]);
 
@@ -293,7 +298,7 @@ export function buildGallery() {
   focused("FRM-Editor-Reglas", "Pedir aprobación", approvalRulesApp, "Puede decidir quien cargó", toApproval);
   focused("M-FRM-Reglas", "Pedir aprobación", phoneApprovalRulesApp, "Puede decidir quien cargó", toApproval);
   for (const board of ["FRM-Editor-Reglas", "M-FRM-Reglas"]) focused(board, "Una opción que ya no está", retiredOptionApp, "Esa opción ya no está: elegí otra.");
-  focused("FRM-Editor-Reglas", "Sin «Ver respuestas»", withoutRecordsApp);
+  focused("FRM-Editor-Reglas", "Sin «Ver respuestas»", withoutRecordsApp, undefined, [scroll()]);
   focused("M-FRM-Reglas", "Sin «Ver respuestas»", phoneWithoutRecordsApp);
   add("respuestas", "FRM-Respuestas-21", "Por aprobar", queueBoardApp);
   add("respuestas", "M-FRM-Respuestas-21", "Por aprobar", boardSheet(allRows, 24, [], ["VIS-000123", "Tomás Acosta"], "por-aprobar"));
