@@ -1,12 +1,16 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { Eye, FileText, Pencil } from "lucide-react";
 import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router";
+import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import { useEditForm } from "@/shared/hooks/useEditForm";
 import { useEditPage } from "@/shared/hooks/useEditPage";
 import type { ModuleContentProps } from "@/shared/modules/types";
+import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
 import { CheckboxField } from "@/shared/ui/CheckboxField";
 import { FormError } from "@/shared/ui/FormError";
@@ -25,6 +29,7 @@ import type { FormPdfDesign, FormPdfDesignResponse, FormRuleQuestion } from "../
 import { fetchFormPdfDesign, fetchFormRules, formPdfDesignQueryKey, formRulesQueryKey, previewFormPdf, updateFormPdfDesign } from "../api/workflow";
 import { PdfPage } from "../components/pdf/PdfPage";
 import { PdfDocumentStructure } from "../components/pdf/PdfDocumentStructure";
+import { formCover } from "../lib/formTabs";
 import { formRulesPath } from "../registration";
 
 const styles = ["Classic", "Modern", "Compact"] as const satisfies readonly FormPdfDesign["style"][];
@@ -50,6 +55,9 @@ interface PdfEditorProps {
 
 function PdfEditor({ id, formName, current, questions, canEditPublicPage, reload }: PdfEditorProps) {
   const { t } = useTranslation(["forms", "common", "errors"]);
+  const { phone } = useAppChrome();
+  // En el teléfono se ve de a uno; los dos siguen montados y en la compu van lado a lado.
+  const [view, setView] = useState<"edit" | "preview">("edit");
   const read = { ...current, version: current.revision };
   const editor = useEditForm({ read, toValues: (value) => ({ design: value.design }) });
   const { isDirty } = editor.form.formState;
@@ -71,6 +79,7 @@ function PdfEditor({ id, formName, current, questions, canEditPublicPage, reload
     save.reset();
     setAttempted(false);
     setSample(null);
+    setView("edit");
   }); };
   const edit = useEditPage({ isDirty, error: save.error, onSeeNew: reset, onContinueEditing: save.reset });
   const logo = current.organization.logoDataUri;
@@ -84,13 +93,23 @@ function PdfEditor({ id, formName, current, questions, canEditPublicPage, reload
     if (save.error) save.reset();
   }
   function validDesign() {
+    if (!validName) {
+      // El campo tiene que estar a la vista antes de recibir el foco.
+      flushSync(() => { setAttempted(true); setView("edit"); });
+      nameField.current?.focus();
+      return null;
+    }
     setAttempted(true);
-    if (!validName) { nameField.current?.focus(); return null; }
     return { ...draft, name: draft.name.trim() };
   }
   function requestPreview() {
     const design = validDesign();
     if (design) setSample({ id: ++requestNumber.current, design });
+    return design !== null;
+  }
+  function toggleView() {
+    if (view === "preview") setView("edit");
+    else if ((sample && !preview.isError) || requestPreview()) setView("preview");
   }
   function persist() {
     const design = validDesign();
@@ -100,18 +119,26 @@ function PdfEditor({ id, formName, current, questions, canEditPublicPage, reload
       setAttempted(false);
       toastSuccess(t("forms:pdf.saved"));
       void reload();
-    } });
+    }, onError: (error) => { if (error instanceof ApiError && error.errors) setView("edit"); } });
   }
 
   return <>
-    <Page title={draft.name || t("forms:pdf.title")} status={t("forms:pdf.subtitle", { name: formName })}
-      backTo={{ to: formRulesPath(id), label: t("forms:rules.title") }} banner={edit.banner} actions={<>
-        <Button type="button" variant="outline" disabled={!canDiscard} onClick={reset}>{t("forms:pdf.discard")}</Button>
+    <Page title={draft.name || t("forms:pdf.title")} summary={t("forms:pdf.subtitle", { name: formName })} cover={formCover}
+      backTo={{ to: formRulesPath(id), label: t("forms:rules.title") }} banner={edit.banner} phoneBody="gray" footerActions
+      moreActions={phone ? { label: t("forms:form.moreActions", { name: formName }), items: [{
+        label: t("forms:pdf.discard"), disabledReason: canDiscard ? undefined : t("forms:pdf.nothingToDiscard"), onSelect: reset,
+      }] } : undefined}
+      actions={<>
+        {phone
+          ? <Button type="button" variant="outline" onClick={toggleView}>
+            {view === "edit" ? <><Eye aria-hidden="true" />{t("forms:pdf.preview")}</> : <><Pencil aria-hidden="true" />{t("forms:pdf.edit")}</>}
+          </Button>
+          : <Button type="button" variant="outline" disabled={!canDiscard} onClick={reset}>{t("forms:pdf.discard")}</Button>}
         <Button type="button" disabled={!isDirty} pending={save.isPending} onClick={persist}>{t("forms:pdf.save")}</Button>
       </>}>
       {edit.formError}
-      <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(20rem,2fr)_minmax(15rem,3fr)]">
-        <Section title={t("forms:pdf.document")} help={t("forms:pdf.help")} phone="inset">
+      <div className="grid min-w-0 gap-4 max-md:mx-3 max-md:mt-3 lg:grid-cols-[minmax(20rem,2fr)_minmax(15rem,3fr)]">
+        <div className="min-w-0" hidden={phone && view !== "edit"}><Section title={t("forms:pdf.document")} help={t("forms:pdf.help")} headingIcon={<FileText className="size-4" />}>
           <SectionFields className="flex flex-col gap-4">
             <FormField label={t("forms:pdf.name")} required error={attempted && !validName ? t("forms:pdf.nameRequired") : undefined}>
               <Input ref={nameField} value={draft.name} disabled={save.isPending} onChange={(event) => change({ name: event.target.value })} />
@@ -144,14 +171,16 @@ function PdfEditor({ id, formName, current, questions, canEditPublicPage, reload
             <FormField label={t("forms:pdf.footer")}><Textarea value={draft.footer ?? ""} disabled={save.isPending}
               onChange={(event) => change({ footer: event.target.value })} /></FormField>
           </SectionFields>
-        </Section>
-        <Section title={t("forms:pdf.preview")} phone="inset">
+        </Section></div>
+        <div className="min-w-0" hidden={phone && view !== "preview"}><Section title={t("forms:pdf.preview")} headingIcon={<Eye className="size-4" />}>
           <SectionFields className="flex min-w-0 flex-col gap-3">
-            <Button type="button" variant="outline" className="self-start" pending={preview.isFetching} onClick={requestPreview}>{t("forms:pdf.preview")}</Button>
+            {phone && preview.isFetching ? <p role="status" className="text-[var(--t2)]">{t("common:states.loading")}</p>
+              : phone && preview.data ? null
+                : <Button type="button" variant="outline" className="self-start" pending={preview.isFetching} onClick={requestPreview}>{t("forms:pdf.preview")}</Button>}
             {preview.isError ? <FormError message={apiErrorMessage(preview.error, t)} /> : null}
             {preview.data ? <PdfPage blob={preview.data} name={sample?.design.name ?? draft.name} /> : null}
           </SectionFields>
-        </Section>
+        </Section></div>
       </div>
     </Page>
     {edit.leaveDialog}

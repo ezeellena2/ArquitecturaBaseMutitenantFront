@@ -2,6 +2,8 @@
   "title": "Unanswered questions",
   "help": "Questions the assistant's knowledge did not cover, grouped by topic without names or messages.",
   "empty": "There are no unanswered questions.",
+  "all": "All",
+  "unreviewed": "Unreviewed",
   "questions": "Questions",
   "lastQuestion": "Last question",
   "completeKnowledge": "Complete the knowledge",

@@ -3,9 +3,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 import type { FormatState } from "@/shared/format/useFormat";
 import { isColumnVisible, type ColumnChoice } from "@/shared/hooks/useHiddenColumns";
-import { ListCard, type ListCardField } from "@/shared/ui/app/ListRow";
 import type { Column } from "@/shared/ui/DataTable";
-import { DateText } from "@/shared/ui/format/DateText";
 import { BooleanText } from "@/shared/ui/format/BooleanText";
 import { DocumentIcon } from "@/shared/ui/icons";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
@@ -14,7 +12,7 @@ import type { SortableColumn } from "@/shared/ui/tableSort";
 import type { FormRecordScope } from "../../api/records";
 import type { FormRecordColumnResponse, FormRecordRowResponse, FormRecordState } from "../../api/types";
 import { RecordPhotos } from "./RecordFiles";
-import { isRecordColumnSortable, quickViewHref, recordFullHref, recordLinkState } from "../../lib/recordFilters";
+import { isRecordColumnSortable, quickViewHref } from "../../lib/recordFilters";
 import {
   columnHeaderLabel,
   columnSortKind,
@@ -42,7 +40,7 @@ export function recordWorkflowColumns(
 }
 
 type WorkflowColumns = ReturnType<typeof recordWorkflowColumns>;
-const recordStateTones: Record<FormRecordState, StatusTone> = {
+export const recordStateTones: Record<FormRecordState, StatusTone> = {
   Received: "neutral", PendingApproval: "pending", Approved: "success", Rejected: "danger", Voided: "neutral", Superseded: "neutral",
 };
 
@@ -170,7 +168,8 @@ export function createFormRecordColumns(input: {
       : []),
     ...workflowColumnChoices(t, workflow).filter((choice) => isFixedVisible(choice.id)).map((choice): Column<FormRecordRowResponse> => ({
       id: choice.id, header: choice.label, type: "custom", sortable: choice.id !== "pdf",
-      sortAs: choice.id === "state" ? "status" : "boolean", minWidth: "6.5rem",
+      // Con el ancho de las demás, «Aprobada» y «Rechazada» se partían dentro de la palabra: lo que gana Estado lo cede PDF.
+      sortAs: choice.id === "state" ? "status" : "boolean", minWidth: choice.id === "state" ? "8rem" : choice.id === "pdf" ? "5rem" : "6.5rem",
       cell: (row) => recordWorkflowField(row, choice.id, t),
     })),
     ...(isFixedVisible("companies")
@@ -235,41 +234,4 @@ export function formRecordSortColumns(input: {
       .map((col) => ({ id: col.key, header: columnHeaderLabel(col), type: "custom", sortable: true, sortAs: columnSortKind(col) })),
   ];
   return [...tableColumns, ...hidden.filter((col) => !tableColumns.some((shown) => shown.id === col.id))];
-}
-
-/**
- * La tarjeta de una respuesta en el teléfono (M-FRM-Respuestas), que abre su pantalla completa: Recibida, Cargó, «Es
- * cliente» o Empresas, y las preguntas visibles que corresponden al tipo de planilla.
- */
-export function formRecordPhoneRow(row: FormRecordRowResponse, input: {
-  readonly formId: string;
-  readonly scope?: FormRecordScope;
-  readonly currentSearch: string;
-  readonly questions: readonly FormRecordColumnResponse[];
-  readonly showChannel: boolean;
-  readonly workflow?: WorkflowColumns;
-  readonly columnDiff?: readonly string[];
-  readonly format: FormatState;
-  readonly t: TFunction;
-}): ReactNode {
-  const { formId, scope, currentSearch, questions, showChannel, workflow, columnDiff = [], format, t } = input;
-  const fields: ListCardField[] = [
-    { label: t("forms:records.columns.submittedAtUtc"), value: <DateText value={row.submittedAtUtc} kind="dateTime" /> },
-    ...(scope === "own" ? [] : [{ label: t("forms:records.columns.respondent"), value: formatRespondentCell(row.respondent, t) }]),
-    row.respondent.kind === "Contact" && scope !== "own"
-      ? { label: t("forms:records.columns.respondentKind"), value: formatCustomerCell("Contact") }
-      : { label: t(scope === "own" ? "forms:records.filters.company" : "forms:records.columns.companies"), value: formatCompaniesCell(row.companies) },
-    ...(showChannel ? [{ label: t("forms:records.columns.channel"), value: formatChannel(row.channel, t) }] : []),
-    ...workflowColumnChoices(t, workflow).filter((choice) => isColumnVisible(choice, columnDiff))
-      .map((choice) => ({ label: choice.label, value: recordWorkflowField(row, choice.id, t) })),
-    ...questions.map((column) => ({ label: columnHeaderLabel(column), value: formatRecordCell(row, column, format, t) })),
-  ];
-  return (
-    <ListCard
-      to={recordFullHref(formId, row.id, currentSearch)}
-      state={recordLinkState(row.displayNumber)}
-      title={row.displayNumber}
-      fields={fields}
-    />
-  );
 }

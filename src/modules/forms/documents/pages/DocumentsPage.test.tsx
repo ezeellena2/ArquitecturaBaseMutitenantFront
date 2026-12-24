@@ -196,6 +196,92 @@ describe("Documentos recibidos", () => {
     }
   });
 
+  it("deja en la fila el documento y su lectura, ordena por lo demás y lo muestra en la consulta", async () => {
+    const full = { ...row, formName: "Recibos", summary: "Transferencia por revisar",
+      company: { id: formId, name: "Delta Norte" } };
+    const sorts: unknown[] = [];
+    server.use(
+      http.post(base + "/search", async ({ request }) => {
+        sorts.push((await request.json() as { sort: string }).sort);
+        return HttpResponse.json({ items: [full], totalCount: 1, page: 1, pageSize: 10, totalPages: 1, hasPrevious: false, hasNext: false });
+      }),
+      http.post(base + "/facets", () => HttpResponse.json({ total: 1, states: [], forms: [], companies: [] })),
+      http.get(base + "/" + id, () => HttpResponse.json({ ...detail, document: full })),
+      http.get(base + "/" + id + "/content", () => new HttpResponse("documento de prueba")),
+    );
+    const operator = userEvent.setup();
+    renderRouteWithProviders("/org/formularios/documentos", { as: "business-admin", me: user() });
+    const trigger = await screen.findByRole("button", { name: row.fileName });
+    expect(screen.getAllByRole("columnheader").map((header) => header.textContent)).toEqual(["Documento", "Lectura", "Acciones"]);
+    expect(screen.getByRole("button", { name: "Todas las lecturas" })).toBeVisible();
+    expect(screen.queryByText("Delta Norte")).toBeNull();
+
+    await operator.click(screen.getByRole("button", { name: /^Ordenar por/ }));
+    await operator.click(screen.getByRole("button", { name: /^Columna/ }));
+    expect(screen.getAllByRole("option").map((option) => option.textContent)).toEqual(
+      ["Lectura", "Llegó", "Mandó", "Es cliente", "Formulario", "Empresa", "Respuesta", "Se borra"]);
+    await operator.click(screen.getByRole("option", { name: "Empresa" }));
+    await waitFor(() => expect(sorts).toContain("company"));
+    await operator.keyboard("{Escape}");
+
+    await operator.click(trigger);
+    const panel = await screen.findByRole("dialog", { name: row.fileName });
+    for (const [label, value] of [["Lectura", "Propuesto"], ["Es cliente", "Sí"], ["Formulario", "Recibos"], ["Empresa", "Delta Norte"],
+      ["Lo leído", "Transferencia por revisar"]]) {
+      expect(await within(panel).findByRole("group", { name: label })).toHaveTextContent(value);
+    }
+  });
+
+  it("al volver de la consulta en el teléfono, el foco queda en la fila que la abrió", async () => {
+    const restore = asPhone();
+    server.use(
+      http.post(base + "/search", () => HttpResponse.json({ items: [row], totalCount: 1, page: 1, pageSize: 10 })),
+      http.post(base + "/facets", () => HttpResponse.json({ total: 1, states: [], forms: [], companies: [] })),
+      http.get(base + "/" + id, () => HttpResponse.json(detail)),
+      http.get(base + "/" + id + "/content", () => new HttpResponse("documento de prueba")),
+    );
+    try {
+      const operator = userEvent.setup();
+      renderRouteWithProviders("/org/formularios/documentos", { as: "business-admin", me: user() });
+      await operator.click(await screen.findByRole("button", { name: row.fileName }));
+      await screen.findByRole("heading", { name: row.fileName });
+      await operator.click(screen.getByRole("link", { name: "Documentos recibidos" }));
+      await waitFor(() => expect(screen.getByRole("button", { name: row.fileName })).toHaveFocus());
+    } finally {
+      restore();
+    }
+  });
+
+  it("si la lista se está releyendo al volver, espera y no deja el foco en una fila que se va", async () => {
+    const restore = asPhone();
+    const other = { ...row, id: "00000000-0000-4000-8000-000000000999", fileName: "otro.pdf" };
+    let release = () => {};
+    let items = [row, other];
+    server.use(
+      http.post(base + "/search", async () => {
+        if (items.length === 1) await new Promise<void>((done) => { release = done; });
+        return HttpResponse.json({ items, totalCount: items.length, page: 1, pageSize: 10 });
+      }),
+      http.post(base + "/facets", () => HttpResponse.json({ total: 1, states: [], forms: [], companies: [] })),
+      http.get(base + "/" + id, () => HttpResponse.json(detail)),
+      http.get(base + "/" + id + "/content", () => new HttpResponse("documento de prueba")),
+    );
+    try {
+      const operator = userEvent.setup();
+      const { queryClient } = renderRouteWithProviders("/org/formularios/documentos", { as: "business-admin", me: user() });
+      await operator.click(await screen.findByRole("button", { name: row.fileName }));
+      await screen.findByRole("heading", { name: row.fileName });
+      items = [other];
+      act(() => { void queryClient.invalidateQueries(); });
+      await operator.click(await screen.findByRole("link", { name: "Documentos recibidos" }));
+      expect(await screen.findByRole("button", { name: row.fileName })).not.toHaveFocus();
+      release();
+      await waitFor(() => expect(screen.getByRole("button", { name: other.fileName })).toHaveFocus());
+    } finally {
+      restore();
+    }
+  });
+
   it("muestra la respuesta repetida y requiere una segunda decisión explícita", async () => {
     const sends: unknown[] = [];
     server.use(

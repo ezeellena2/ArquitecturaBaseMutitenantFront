@@ -30,15 +30,15 @@ export function AgentLimitFields({ value, maximums, onChange }: {
   const reoffer = selected.reofferDeclinedAfterDays;
   return <>
     <div className="max-w-xs"><AgentInboxPicker inbox={inbox} onChange={setInbox} /></div>
-    <Section title={t("assistant.limits.restrictions")} phone="inset"><SectionFields className="grid gap-4 md:grid-cols-2">
+    <Section title={t("assistant.limits.restrictions")} phone="inset"><div className="@container"><SectionFields className="grid grid-cols-1 gap-4 @xl:grid-cols-2">
       <FormField label={t("assistant.limits.restrictedTopics")}>
         <Textarea value={selected.restrictedTopics ?? ""} onChange={(event) => change({ restrictedTopics: event.target.value || null })} />
       </FormField>
       <FormField label={t("assistant.limits.forbiddenPromises")}>
         <Textarea value={selected.forbiddenPromises ?? ""} onChange={(event) => change({ forbiddenPromises: event.target.value || null })} />
       </FormField>
-    </SectionFields></Section>
-    <Section title={t("assistant.limits.title")} phone="inset"><SectionFields className="grid gap-4 md:grid-cols-2">
+    </SectionFields></div></Section>
+    <Section title={t("assistant.limits.title")} phone="inset"><div className="@container"><SectionFields className="grid grid-cols-1 gap-4 @xl:grid-cols-2">
       {limits.map(({ name, maximum, label, unit }) => {
         const max = maximums?.[maximum] ?? platform[maximum].maximum;
         const current = selected[name];
@@ -56,10 +56,10 @@ export function AgentLimitFields({ value, maximums, onChange }: {
       {reoffer != null ? <FormField label={t("assistant.limits.days")} required>
         <NumberField key={inbox} value={reoffer || null} onChange={(next) => change({ reofferDeclinedAfterDays: next ?? 0 })} />
       </FormField> : null}
-      <div className="md:col-span-2"><FormField label={t("assistant.limits.actions")}>
+      <div className="@xl:col-span-2"><FormField label={t("assistant.limits.actions")}>
         <Picker multiple value={selected.allowedActions ?? actionKinds} options={actionKinds.map((kind) => ({ value: kind, label: t(actionLabels[kind]) }))}
           onChange={(actions) => change({ allowedActions: actionKinds.filter((kind) => actions.includes(kind)) })} />
       </FormField></div>
-    </SectionFields></Section>
+    </SectionFields></div></Section>
   </>;
 }

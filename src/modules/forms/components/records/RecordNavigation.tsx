@@ -64,7 +64,7 @@ export function RecordNavButtons({ previousId, nextId, onSelect, keyboardHint = 
             <button type="button" aria-label={label} aria-disabled={target ? undefined : true}
               onClick={() => { if (target) onSelect(target); }}
               className={cn("inline-flex shrink-0 items-center justify-center border border-[var(--borde2)] bg-[var(--superficie)] text-[var(--t1)] hover:bg-[var(--s2)] aria-disabled:cursor-default aria-disabled:opacity-40 aria-disabled:hover:bg-[var(--superficie)]",
-                touch ? "size-10 rounded-[0.625rem]" : "size-8 rounded-[0.5rem]", focusRing)}>
+                touch ? "size-11 rounded-[0.625rem]" : "size-8 rounded-[0.5rem]", focusRing)}>
               <Icon strokeWidth={2} className="size-4" />
             </button>
           </TooltipTrigger>

@@ -1,32 +1,41 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Plus, RotateCcw } from "lucide-react";
+import { FileSearch, RotateCcw, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router";
 import { apiErrorMessage, toastActionError } from "@/shared/api/errorMessage";
 import { AssistantProposalMark, useAssistantProposal, useAssistantProposalConfirmation } from "@/shared/assistant-actions";
 import { useFormat } from "@/shared/format/useFormat";
+import { useListOrigin } from "@/shared/hooks/useListReturn";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
+import { useQuickDetail } from "@/shared/hooks/useQuickDetail";
 import type { ModuleContentProps } from "@/shared/modules/types";
-import { ListCard } from "@/shared/ui/app/ListRow";
+import { useAppChrome } from "@/shared/ui/app/AppChrome";
+import { CompactIdentity, CompactPhoneRow } from "@/shared/ui/app/ListRow";
+import { Avatar } from "@/shared/ui/Avatar";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { FilterBar } from "@/shared/ui/FilterBar";
+import { BooleanText } from "@/shared/ui/format/BooleanText";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { NumberText } from "@/shared/ui/format/NumberText";
 import { DeleteIcon, EditIcon } from "@/shared/ui/icons";
 import { Page, SublineSeparator } from "@/shared/ui/Page";
 import { Pagination } from "@/shared/ui/Pagination";
+import { QuickDetail } from "@/shared/ui/QuickDetail";
 import { RowActions } from "@/shared/ui/RowActions";
-import { StatusDot } from "@/shared/ui/StatusDot";
+import { StatusDot, StatusDotMark } from "@/shared/ui/StatusDot";
 import { Surface } from "@/shared/ui/Surface";
 import { toastError, toastSuccess } from "@/shared/ui/sonner";
 import {
   fetchWhatsAppAgent, fetchWhatsAppAgentCounts, fetchWhatsAppAgents, setWhatsAppAgentActive,
   whatsAppAgentCountKey, whatsAppAgentDirectoryKey, whatsAppAgentQueryKey, whatsAppAgentQueryRoot, type WhatsAppAgentListItem, type WhatsAppAgentListQuery,
 } from "../api/agent";
+import { activeOrganization } from "@/tenancy/access";
 import { teamsQueryRoot } from "../../teams/api/teams";
 import { NewAssistantDialog } from "../components/NewAssistantDialog";
 import { assistantDetailPath, primaryAssistantParam, principalPath } from "../paths";
@@ -45,6 +54,8 @@ export function AssistantsPage({ me }: ModuleContentProps) {
   const { formatList } = useFormat();
   const client = useQueryClient();
   const navigate = useNavigate();
+  const { phone } = useAppChrome();
+  const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const [params] = useSearchParams();
   const [creation, setCreation] = useState<{ trigger: HTMLElement | null }>();
   const [deactivation, setDeactivation] = useState<SelectedAgent>();
@@ -105,63 +116,98 @@ export function AssistantsPage({ me }: ModuleContentProps) {
   // Como en TeamDialog: la propuesta se armó sobre otra versión que la que se acaba de leer; confirmarla daría un 409.
   const staleProposal = !deactivation && Boolean(reviewed) && detail.data !== undefined && !detail.isFetching
     && target?.version !== detail.data.version;
+  const rows = result.data?.items ?? [];
+  const origin = useListOrigin(result.isSuccess && !result.isPlaceholderData && !result.isFetching);
+  const { selection, open, close } = useQuickDetail(JSON.stringify(["agents", query]), result.isFetching);
+  const visible = rows.some((item) => item.id === selection?.id);
+  if (selection && !visible) close(Promise.resolve());
+  const show = (item: WhatsAppAgentListItem, trigger: HTMLElement | null) => open(item.id, trigger, rows.indexOf(item));
   const labels = {
-    name: t("whatsapp:agents.name"), principal: t("whatsapp:agents.primary"), teams: t("whatsapp:teams.title"), status: t("whatsapp:agents.status"),
+    name: t("whatsapp:agents.name"), principal: t("whatsapp:agents.primary"), status: t("whatsapp:agents.status"),
   };
   const rowActions = (item: WhatsAppAgentListItem) => <RowActions label={t("whatsapp:agents.actionsFor", { name: item.name })} title={item.name}
     pending={result.isPlaceholderData || changeActive.isPending && changeActive.variables?.item.id === item.id} actions={[
+      { label: t("common:actions.viewDetail"), accessibleName: t("common:actions.viewDetail"), icon: FileSearch, onSelect: (trigger) => show(item, trigger) },
       { label: t("whatsapp:agents.edit"), accessibleName: t("whatsapp:agents.edit"), icon: EditIcon,
-        onSelect: () => { void navigate(assistantDetailPath(item.id)); } },
+        onSelect: () => { void navigate(assistantDetailPath(item.id), { state: origin(item.id) }); } },
       item.isActive ? { label: t("whatsapp:agents.deactivate"), accessibleName: t("whatsapp:agents.deactivate"), destructive: true, icon: DeleteIcon,
         disabledReason: item.isPrimary ? t("whatsapp:agents.primaryCannotDeactivate") : undefined,
         onSelect: (trigger) => setDeactivation({ item, trigger }) }
         : { label: t("whatsapp:agents.reactivate"), accessibleName: t("whatsapp:agents.reactivate"), icon: RotateCcw,
           onSelect: () => changeActive.mutate({ item, active: true }) },
     ]} />;
-  const stateMark = (item: WhatsAppAgentListItem) => <StatusDot tone={item.isActive ? "success" : "neutral"}
-    label={t(item.isActive ? "whatsapp:agents.activeState" : "whatsapp:agents.inactiveState")} />;
-  const primaryMark = (item: WhatsAppAgentListItem) => item.isPrimary ? t("whatsapp:agents.primaryYes") : <EmptyValue />;
+  const stateLabel = (active: boolean) => t(active ? "whatsapp:agents.activeState" : "whatsapp:agents.inactiveState");
+  // Activo es lo habitual y va con el punto solo; la baja, escrita.
+  const identity = (item: WhatsAppAgentListItem) => <CompactIdentity id={item.id} title={item.name} onOpen={(trigger) => show(item, trigger)}
+    leading={<Avatar initials="" className="bg-[var(--marca-t)] text-[var(--marca-tx)]" icon={<Sparkles aria-hidden="true" className="size-4" />} />}
+    status={item.isActive ? <><StatusDotMark tone="success" /><span className="sr-only">{stateLabel(true)}</span></>
+      : <StatusDot tone="neutral" label={stateLabel(false)} />} />;
   const teamsLabel = (item: WhatsAppAgentListItem) => {
     const list = formatList(item.teams.map(({ name }) => name));
     return list ? <>{list}{item.teamCount > item.teams.length ? <>{" +"}<NumberText value={item.teamCount - item.teams.length} /></> : null}</> : <EmptyValue />;
   };
+  const attends = (item: WhatsAppAgentListItem) => item.isPrimary ? labels.principal : teamsLabel(item);
   const columns: Column<WhatsAppAgentListItem>[] = [
-    { id: "name", header: labels.name, type: "custom", mobile: "primary", sortable: true,
-      cell: (item) => <Link className="font-medium hover:underline focus-visible:underline" to={assistantDetailPath(item.id)}>{item.name}</Link> },
-    { id: "isPrimary", header: labels.principal, type: "custom", sortable: true, cell: primaryMark },
-    { id: "teams", header: labels.teams, type: "custom", cell: teamsLabel },
-    { id: "status", header: labels.status, type: "custom", sortable: true, cell: stateMark },
+    { id: "name", header: labels.name, type: "custom", mobile: "primary", sortable: true, cell: identity },
+    { id: "attends", header: t("whatsapp:agents.attends"), type: "custom", cell: attends },
     { id: "actions", header: t("whatsapp:agents.actions"), type: "actions", cell: rowActions },
   ];
+  const sortColumns = [...columns, { id: "isPrimary", header: labels.principal, type: "custom" as const, sortable: true },
+    { id: "status", header: labels.status, type: "custom" as const, sortable: true }];
   const status = query.status ?? "all";
   const summary = counts ? <><span><NumberText value={counts.all} /> {t("whatsapp:agents.total", { count: counts.all })}</span>
-    {counts.inactive > 0 ? <><SublineSeparator /><span><NumberText value={counts.inactive} /> {t("whatsapp:agents.inactiveCount")}</span></> : null}</> : undefined;
+    {counts.inactive > 0 ? <><SublineSeparator /><span><NumberText value={counts.inactive} /> {t("whatsapp:agents.inactiveCount")}</span></> : null}</> : activeOrganization(me)?.name;
   const tab = params.get("tab") ?? params.get(primaryAssistantParam);
   const principal = tab && !query.search && !query.status && !query.sort && query.page === 1
     ? result.data?.items.find(({ isPrimary }) => isPrimary) : undefined;
   if (principal && !result.isPlaceholderData) return <Navigate to={principalPath(principal.id, params)} replace />;
 
   const title = t("whatsapp:agents.title");
+  const create = <Button type="button" variant="outline" className="min-h-11 shrink-0 bg-[var(--superficie)] text-[var(--marca-tx)] max-md:px-2 max-md:text-xs"
+    onClick={(event) => setCreation({ trigger: event.currentTarget })}>{t("whatsapp:agents.create")}</Button>;
   return <>
-    <Page title={title} phoneBody="flush" summary={summary} phoneSubtitle={summary}
-      fab={{ label: t("whatsapp:agents.create"), onClick: () => setCreation({ trigger: document.activeElement instanceof HTMLElement ? document.activeElement : null }) }}
-      actions={<Button type="button" onClick={(event) => setCreation({ trigger: event.currentTarget })}>
-        <Plus aria-hidden="true" />{t("whatsapp:agents.create")}</Button>}>
-      <FilterBar label={title} screen={title} searchLabel={t("whatsapp:agents.search")} searchValue={pagination.search ?? ""}
-        onSearchChange={pagination.setSearch} onClear={filters.clear} filters={[{
+    <Page title={title} phoneBody="gray" summary={summary}
+      cover={{ leading: <Sparkles className="size-5" />, phoneAction: create }} actions={phone ? undefined : create}>
+      <Surface className="overflow-hidden rounded-2xl max-md:mx-3 max-md:mt-3">
+        <FilterBar phoneTools="compact" className="rounded-none border-0 md:p-4" label={title} screen={title}
+          searchLabel={t("whatsapp:agents.search")} searchValue={pagination.search ?? ""}
+          onSearchChange={pagination.setSearch} clearLabel={t("common:actions.clearFilters")} onClear={filters.clear} filters={[{
           key: "status", label: labels.status, menuLabel: labels.status, value: status, active: status !== "all",
           options: statuses.map((value) => ({ value, label: t(`whatsapp:agents.filter.${value}`) })),
           onChange: (value) => filters.setFilter("status", value === "all" ? undefined : value),
-        }]} sort={{ columns, value: query.sort, onChange: pagination.setSort }} />
-      <Surface className="overflow-hidden" phoneFlush>
-        <DataTable columns={columns} rows={result.data?.items ?? []} rowKey={(item) => item.id} sort={query.sort} onSortChange={pagination.setSort}
-          mobileRow={(item) => <ListCard title={item.name} to={assistantDetailPath(item.id)} trailing={rowActions(item)}
-            fields={[{ label: labels.principal, value: primaryMark(item) }, { label: labels.teams, value: teamsLabel(item) }, { label: labels.status, value: stateMark(item) }]} />}
+        }]} sort={{ columns: sortColumns, value: query.sort, onChange: pagination.setSort }} />
+        <DataTable preferList={narrow} columns={columns} rows={rows} rowKey={(item) => item.id} sort={query.sort} onSortChange={pagination.setSort}
+          mobileRow={(item) => <CompactPhoneRow identity={identity(item)} summary={attends(item)} trailing={rowActions(item)} />}
           isLoading={result.isPending} isFetching={result.isFetching} error={result.error ? t("whatsapp:agents.loadFailed") : undefined}
           onRetry={() => { void result.refetch(); }} emptyTitle={t("whatsapp:agents.empty")} />
         {paginationProps ? <Pagination {...paginationProps} /> : null}
       </Surface>
     </Page>
+    {selection && visible ? <QuickDetail selection={selection} onClose={close}
+      title={t("whatsapp:agents.detail")} queryKey={whatsAppAgentDirectoryKey(tenantId, query)}
+      // La ficha del contrato no trae los equipos: salen de una lectura nueva de esta misma página de la lista.
+      load={async (signal) => {
+        const [agent, directory] = await Promise.all([fetchWhatsAppAgent(selection.id, signal), fetchWhatsAppAgents(query, signal)]);
+        const listed = directory.items.find(({ id }) => id === selection.id);
+        return listed && { agent, listed };
+      }}
+      matches={({ agent }) => agent.id === selection.id} onMissing={() => result.refetch()}
+      onRead={({ listed }, at) => {
+        if (at > Math.max(result.dataUpdatedAt, result.errorUpdatedAt) && !result.isFetching
+          && JSON.stringify(rows.find(({ id }) => id === listed.id)) !== JSON.stringify(listed)) void result.refetch();
+      }}
+      footer={({ agent }) => <Button variant="outline" asChild className="min-h-11 max-md:w-full">
+        <Link to={assistantDetailPath(agent.id)} state={origin(agent.id)}>{t("whatsapp:agents.edit")}</Link>
+      </Button>}>
+      {({ agent, listed }) => <DetailGrid layout="summary" items={[
+        { key: "name", label: labels.name, value: agent.name },
+        { key: "status", label: labels.status, value: <StatusDot tone={agent.isActive ? "success" : "neutral"} label={stateLabel(agent.isActive)} /> },
+        { key: "primary", label: labels.principal, value: <BooleanText value={agent.isPrimary} /> },
+        { key: "teams", label: t("whatsapp:teams.title"), value: teamsLabel(listed) },
+        ...(agent.profile?.presentation ? [{ key: "presentation", label: t("whatsapp:assistant.profile.presentation"), value: agent.profile.presentation, valueClassName: "w-full text-left" }] : []),
+        { key: "cases", label: t("whatsapp:assistant.tabs.cases"), value: <NumberText value={agent.cases.filter(({ isFallback }) => !isFallback).length} /> },
+      ]} />}
+    </QuickDetail> : null}
     {creation ? <NewAssistantDialog onClose={() => setCreation(undefined)} returnFocusTo={creation.trigger} /> : null}
     <ConfirmDialog open={Boolean(selected)} onOpenChange={(open) => { if (!open) closeDeactivation(); }}
       title={t("whatsapp:agents.confirmDeactivate", { name: selected?.item.name })}

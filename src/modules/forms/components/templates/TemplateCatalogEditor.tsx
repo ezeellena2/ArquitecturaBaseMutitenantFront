@@ -1,6 +1,6 @@
 import { useState, type ComponentProps } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { createRequestUuid } from "@/shared/api/requestUuid";
 import type { ApiSchemas } from "@/shared/api/types";
 import { validationConstraints } from "@/shared/api/generated/validation";
@@ -40,6 +40,7 @@ export function TemplateCatalogTable({ templateId, catalogs, questions, editable
   const { t } = useTranslation("formsLibrary");
   const format = useFormat();
   const [sort, setSort] = useState("name");
+  const { state: listState } = useLocation();
   const labels = new Map<string, string[]>();
   for (const question of questions) {
     if (!question.catalogRef) continue;
@@ -56,7 +57,7 @@ export function TemplateCatalogTable({ templateId, catalogs, questions, editable
   const columns: Column<FormTemplateCatalog>[] = [
     { type: "custom", id: "name", header: t("name"), sortable: true, sortValue: (catalog) => catalog.name, mobile: "primary",
       cell: (catalog) => <Link className="font-semibold text-[var(--marca-tx)] hover:underline"
-        to={platformTemplateCatalogPath(templateId, catalog.catalogRef)}>{catalog.name || t("editCatalog")}</Link> },
+        to={platformTemplateCatalogPath(templateId, catalog.catalogRef)} state={listState}>{catalog.name || t("editCatalog")}</Link> },
     { type: "text", id: "source", header: t("catalogOrigin"), sortable: true, value: (catalog) => format.formatEnum("FormCatalogSource", catalog.source) },
     { type: "text", id: "question", header: t("usedQuestion"), sortable: true, value: used },
     { type: "integer", id: "options", header: t("catalogOptions"), sortable: true, value: optionsCount },
@@ -138,7 +139,7 @@ export function TemplateCatalogEditor({ catalog, catalogs, editable, onChange, o
       </SectionFields>
     </Section>
     {catalog.source === "Manual" ? <>
-      <Section title={t("forms:catalog.fieldsDialog.title")}>
+      <Section title={t("forms:catalog.fieldsDialog.list")}>
         <SectionFields className="flex flex-col gap-3">
           {catalog.fields.length ? catalog.fields.map((field) => <CatalogFieldEditor key={field.id} field={field} sources={sourcesForField}
             editable={editable} onChange={incomingField} onRemove={() => removeField(field.id)} />) : <p>{t("formsLibrary:noFields")}</p>}

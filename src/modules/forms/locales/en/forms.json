@@ -56,6 +56,7 @@
     "forms": "Forms",
     "catalogs": "Catalogs",
     "templateLibrary": "Library",
+    "templateCategories": "Categories",
     "missing": "Missing forms",
     "personData": "People data"
   },
@@ -326,7 +327,8 @@
   },
   "records": {
     "addResponse": "Add response",
-    "bandStatus": "Responses · version {{n}} published",
+    "bandStatus": "Version {{n}} published",
+    "ownResponses": "My responses",
     "loadError": "We couldn't load the responses.",
     "refreshError": "We couldn't refresh the responses. Showing the previous ones.",
     "unanswered": "No answer",
@@ -631,7 +633,9 @@
     "subtitle": "PDF design · {{name}}",
     "document": "The document",
     "help": "The design is saved separately from the form and applies without publishing it again.",
+    "edit": "Edit",
     "discard": "Discard",
+    "nothingToDiscard": "There are no changes to discard.",
     "save": "Save design",
     "saved": "PDF design saved.",
     "name": "PDF name",
@@ -780,6 +784,8 @@
     "nextTooltip": "Next (↓)",
     "closeTooltip": "Close (Esc)",
     "version": "Version {{n}}",
+    "companies": "Companies: {{names}}",
+    "ownCompany": "Company: {{names}}",
     "position": "{{position}} of {{total}}",
     "notFound": "We couldn't find this response.",
     "loadError": "We couldn't load the response.",
@@ -2061,7 +2067,6 @@
   },
   "settings": {
     "documents": {
-      "title": "Received documents",
       "range": "From {{min}} to {{max}}.",
       "organizationRange": "From {{min}} to {{hardMax}}. The platform allows up to {{max}}.",
       "invalid": "Choose a value between {{min}} and {{max}}.",
@@ -2071,37 +2076,67 @@
         "loadsPerSpreadsheet": {
           "label": "Forms per spreadsheet",
           "help": "Maximum number of entries that can be created from one spreadsheet. {{details}}",
-          "unit": "forms"
+          "unit_one": "form",
+          "unit_other": "forms"
         },
         "pdfPages": {
           "label": "Pages per PDF",
           "help": "Maximum number of pages read from a PDF. {{details}}",
-          "unit": "pages"
+          "unit_one": "page",
+          "unit_other": "pages"
         },
         "rereadsPerPersonPerDay": {
           "label": "Re-reads per person per day",
           "help": "How many times a person can request a new reading each day. {{details}}",
-          "unit": "re-reads"
+          "unit_one": "re-read",
+          "unit_other": "re-reads"
         },
         "similarDocumentsToSuggest": {
           "label": "Similar documents before suggesting a form",
           "help": "How many similar documents trigger a suggestion to build a form. {{details}}",
-          "unit": "documents"
+          "unit_one": "document",
+          "unit_other": "documents"
         },
         "proposedExpiryDays": {
           "label": "Expire unreviewed proposals",
           "help": "Time before unreviewed document proposals expire. State the same period in the privacy policy. {{details}}",
-          "unit": "days"
+          "unit_one": "day",
+          "unit_other": "days"
         },
         "discardedRetentionDays": {
           "label": "Delete discarded documents",
           "help": "Time before files on discarded documents are deleted. State the same period in the privacy policy. {{details}}",
-          "unit": "days"
+          "unit_one": "day",
+          "unit_other": "days"
         }
       }
     },
     "title": "Form settings",
     "answerFiles": "Response files",
+    "platformSummary": "Limits for all organizations",
+    "organizationSummary": "Organization limits",
+    "limits": "Limits",
+    "parameter": "Setting",
+    "organizationValue": "Organization",
+    "maximumShort": "Maximum",
+    "effective": "In effect",
+    "withUnit": "{{value}} {{unit}}",
+    "periodsTitle": "Document periods",
+    "platformNote": "Each organization uses the lower of its own value and this limit. Published versions keep their limit.",
+    "tabs": {
+      "label": "Form limits",
+      "all": "All",
+      "files": "Files",
+      "documents": "Documents",
+      "reading": "Reading",
+      "periods": "Periods"
+    },
+    "review": {
+      "open": "Review changes",
+      "title": "Save these limits?",
+      "description": "They apply to the whole service. Each organization keeps the value it chose.",
+      "change": "From {{before}} to {{after}}"
+    },
     "maximumFile": "Maximum file size",
     "platformMaximum": "Platform limit",
     "platformMaximumHelp": "The platform sets this limit. If it lowers it, the lower value applies and your saved setting stays the same.",
@@ -2121,6 +2156,9 @@
   },
   "documents": {
     "title": "Received documents",
+    "count_one": "{{n}} document",
+    "count_other": "{{n}} documents",
+    "readState": "Reading",
     "decisionChanged": "The document changed. Close this confirmation and review it again.",
     "previous": "Previous document",
     "previousTooltip": "Previous (↑)",
@@ -2130,7 +2168,6 @@
     "form": "Form",
     "sender": "Sender",
     "received": "Received",
-    "state": "Status",
     "company": "Company",
     "summary": "Read data",
     "deleteAt": "Deletes on",
@@ -2138,7 +2175,7 @@
     "review": "Review",
     "rowActions": "Actions for {{file}}",
     "allForms": "All forms",
-    "allStates": "All statuses",
+    "allReadStates": "All readings",
     "allCompanies": "All companies",
     "allSenders": "All senders",
     "allDates": "Any date",
