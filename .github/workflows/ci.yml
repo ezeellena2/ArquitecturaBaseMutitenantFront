@@ -2,7 +2,12 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -17,8 +22,34 @@ defaults:
     working-directory: ArquitecturaBaseMutitenantFront
 
 jobs:
-  build-and-test:
+  # Una sola resolución por corrida para que los tres grupos usen el mismo contrato.
+  base:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      sha: ${{ steps.backend.outputs.sha }}
+    steps:
+      - name: Elegir la revisión del back
+        id: backend
+        working-directory: .
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          refs=$(git ls-remote --heads "https://github.com/$BACKEND_REPOSITORY.git" refs/heads/main "refs/heads/$BRANCH")
+          sha=$(awk -v rama="refs/heads/$BRANCH" '$2 == rama { elegido=$1 } $2 == "refs/heads/main" { main=$1 } END { print elegido ? elegido : main }' <<< "$refs")
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Back: $sha" >> "$GITHUB_STEP_SUMMARY"
+
+  pruebas:
+    if: github.event_name == 'pull_request'
+    needs: base
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [1, 2, 3]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -26,24 +57,53 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
 
-      # Un cambio que toca los dos repos lleva la misma rama en cada uno: si el back la tiene, se prueba contra ella.
-      - name: Elegir la rama del back
-        id: backend
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: ${{ env.BACKEND_REPOSITORY }}
+          ref: ${{ needs.base.outputs.sha }}
+          path: ArquitecturaBaseMutitenant
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: ArquitecturaBaseMutitenantFront/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Probar la parte ${{ matrix.parte }} de 3
+        run: npm test -- --shard=${{ matrix.parte }}/3
+
+  build-and-test:
+    needs: [base, pruebas]
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Exigir todas las partes del PR
+        working-directory: .
         env:
-          BRANCH: ${{ github.head_ref || github.ref_name }}
+          BASE_CI: ${{ needs.base.result }}
+          RESULTADO: ${{ needs.pruebas.result }}
         run: |
-          if git ls-remote --exit-code --heads "https://github.com/$BACKEND_REPOSITORY.git" "refs/heads/$BRANCH" > /dev/null; then
-            ref="$BRANCH"
-          else
-            ref=main
-          fi
-          echo "ref=$ref" >> "$GITHUB_OUTPUT"
-          echo "Back: $BACKEND_REPOSITORY@$ref" >> "$GITHUB_STEP_SUMMARY"
+          test "$BASE_CI" = success
+          case "$GITHUB_EVENT_NAME:$RESULTADO" in
+            pull_request:success|push:skipped) ;;
+            *) exit 1 ;;
+          esac
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          path: ArquitecturaBaseMutitenantFront
+          fetch-depth: 2
+          persist-credentials: false
 
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: ${{ env.BACKEND_REPOSITORY }}
-          ref: ${{ steps.backend.outputs.ref }}
+          ref: ${{ needs.base.outputs.sha }}
           path: ArquitecturaBaseMutitenant
           persist-credentials: false
 
@@ -68,7 +128,7 @@ jobs:
           fi
 
       - name: Probar el arnés del cambio
-        run: node --test scripts/reglas/cambio.test.mjs scripts/reglas/comportamiento.test.mjs
+        run: node --test scripts/reglas/ci.test.mjs scripts/reglas/cambio.test.mjs scripts/reglas/comportamiento.test.mjs
 
       - name: Verificar contratos generados
         run: npm run contracts:check
@@ -80,6 +140,7 @@ jobs:
         run: npm run lint
 
       - name: Probar
+        if: github.event_name == 'push'
         run: npm test
 
       # KAN-683: una falla alta o crítica conocida frena. Va al final: un aviso nuevo no tapa el resultado de los tests.
@@ -93,6 +154,7 @@ jobs:
   cobertura:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    needs: base
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -103,7 +165,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: ${{ env.BACKEND_REPOSITORY }}
-          ref: main
+          ref: ${{ needs.base.outputs.sha }}
           path: ArquitecturaBaseMutitenant
           persist-credentials: false
 
