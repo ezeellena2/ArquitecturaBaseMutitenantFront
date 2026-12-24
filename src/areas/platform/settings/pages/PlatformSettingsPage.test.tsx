@@ -255,7 +255,7 @@ describe("Configuración de Plataforma", { timeout: 15_000 }, () => {
       http.put("/api/platform/settings", async ({ request }) => { requests.push(await request.json() as Record<string, unknown>); expect(request.headers.get("Idempotency-Key")).toBeNull(); return HttpResponse.json({ version: requests.length + 16 }); }));
     const user = userEvent.setup(); const page = renderRouteWithProviders("/plataforma/configuracion", { as: "platform-operator" }); await screen.findByRole("textbox", { name: "Correo de ventas" });
     change("Organizaciones propias por persona", value); change("Correo de ventas", " NUEVO@EJEMPLO.COM ");
-    const dialog = await confirmation(user); expect(dialog).toHaveTextContent("Cambia cómo entran las personas y las organizaciones nuevas, y los límites de uso. Lo que ya existe no cambia.");
+    const dialog = await confirmation(user); expect(dialog).toHaveTextContent("Estos cambios valen para todo el servicio.");
     await user.click(within(dialog).getByRole("button", { name: "Guardar" })); expect(await screen.findByText("Escribí el motivo.")).toBeVisible(); expect(requests).toHaveLength(0);
     fireEvent.change(within(dialog).getByRole("textbox", { name: "Motivo" }), { target: { value: " Revisamos el registro. " } }); await user.click(within(dialog).getByRole("button", { name: "Guardar" }));
     expect(await screen.findByText("Guardamos la configuración.")).toBeVisible(); expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -267,6 +267,15 @@ describe("Configuración de Plataforma", { timeout: 15_000 }, () => {
     await act(async () => { getRelease?.(); }); await waitFor(() => expect(page.queryClient.isFetching({ queryKey: key })).toBe(0));
     change("Correo de soporte", "otro@ejemplo.com"); await send(user); await waitFor(() => expect(requests).toHaveLength(3)); expect(requests[2].version).toBe(18);
     await act(async () => { getRelease?.(); });
+  });
+  // KAN-588: el alcance vale para todo lo que se guarda; el efecto en la cola se suma, no lo reemplaza.
+  it("con un correo y un plazo de la cola de salida, la confirmación dice el alcance y el efecto en la cola", async () => {
+    const user = userEvent.setup(); renderRouteWithProviders("/plataforma/configuracion", { as: "platform-operator" }); await screen.findByRole("textbox", { name: "Correo de ventas" });
+    change("Correo de ventas", "nuevo@ejemplo.com");
+    const mailOnly = await confirmation(user); expect(mailOnly).not.toHaveTextContent("cola de salida");
+    await user.click(within(mailOnly).getByRole("button", { name: "Cancelar" }));
+    change("Respuestas automáticas del bot", "10"); const dialog = await confirmation(user);
+    expect(dialog).toHaveAccessibleDescription(/Correo de ventas.*Vigencia máxima de la cola de salida.*Estos cambios valen para todo el servicio\..*Cambia cuánto espera la cola de salida.*Lo que ya salió no cambia\./);
   });
   it("409 cierra motivo, ambas acciones, continuar conserva borrador y Ver lo nuevo resetea con lectura válida", async () => {
     let conflict = true; let fresh = false; const requests: Record<string, unknown>[] = [];

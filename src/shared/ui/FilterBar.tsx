@@ -270,12 +270,15 @@ export function FilterBar({
               maxLength={searchMaxLength}
               onChange={(event) => onSearchChange!(event.target.value)}
               aria-label={searchLabel}
-              placeholder={searchLabel}
-              className="h-9 rounded-[0.5rem] border-[var(--borde2)] bg-[var(--s2)] pl-10 text-[0.8125rem]"
+              // En una columna angosta (Chats) entra «Buscar»; el nombre completo queda para el lector de pantalla.
+              placeholder={singleRow ? t("actions.search") : searchLabel}
+              // Sin nada escrito, la × propia del navegador igual ocupa lugar y corta «Buscar».
+              className={cn("h-9 rounded-[0.5rem] border-[var(--borde2)] bg-[var(--s2)] pl-10 text-[0.8125rem]",
+                singleRow && "pl-9 placeholder-shown:[&::-webkit-search-cancel-button]:hidden")}
             />
           </div>
         ) : null}
-        <div data-slot="filter-pills" className={cn("flex items-center gap-2", singleRow ? "shrink-0 flex-nowrap" : "flex-wrap", (sort || trailing) && !singleRow && "md:flex-1")}>
+        <div data-slot="filter-pills" className={cn("flex max-w-full items-center gap-2", singleRow ? "shrink-0 flex-nowrap" : "flex-wrap", (sort || trailing) && !singleRow && "md:flex-1")}>
           {shown.map((filter) => <FilterMenu key={filter.key} filter={filter} />)}
           {more.length > 0 ? <MoreFilters filters={more} applied={applied.length} /> : null}
           {extraFilters}
@@ -429,11 +432,12 @@ function SortBy({ sort, phone, withAutoMargin = true }: { sort: FilterBarSort; p
       </DialogContent>
     </Dialog>
   </>;
+  // Un orden largo que no entra en la barra baja de renglón entero, sin cortarse contra el borde.
   return (
     <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
       <PopoverPrimitive.Trigger asChild>
-        <Button type="button" variant="outline" data-slot="sort-by" className={cn(filterButtonClass(false), withAutoMargin && "ml-auto", "whitespace-nowrap", open && "border-[var(--marca)]")}>
-          {label}
+        <Button type="button" variant="outline" data-slot="sort-by" className={cn(filterButtonClass(false), withAutoMargin && "ml-auto", "h-auto min-h-8 w-max max-w-full py-1 text-left whitespace-normal", open && "border-[var(--marca)]")}>
+          <span className="min-w-0">{label}</span>
           <ChevronDownIcon aria-hidden="true" className="size-3.5" />
         </Button>
       </PopoverPrimitive.Trigger>

@@ -372,7 +372,6 @@ function SettingsReasonConfirmation({ confirmation, current, onClose, execute }:
   const outboxDescriptionKey = phone
     ? "platformSettings:outboxValidity.confirmDescriptionPhone"
     : "platformSettings:outboxValidity.confirmDescription";
-  const descriptionKey = confirmation.includesOutboxValidity ? outboxDescriptionKey : "platformSettings:confirmDescription";
   const active = useMountedRef(); const revision = useRef(0); const [reasonRevision, setReasonRevision] = useState(0);
   const reasonValue = useRef(""); const submittedRevision = useRef<number | null>(null); const submission = useRef(0);
   const resource = useResourceAction<ReasonDialogValues>();
@@ -381,7 +380,8 @@ function SettingsReasonConfirmation({ confirmation, current, onClose, execute }:
   }}>
     <ReasonDialog title={t("platformSettings:confirmTitle")} description={<><span className="mb-2 block font-semibold">{t("platformSettings:changes")}</span>
       {confirmation.changes.map((label) => <span key={label} className="block">{label}</span>)}
-      <span className="mt-2 block">{t(descriptionKey)}</span></>} confirmLabel={t("platformSettings:confirm")} pendingLabel={t("platformSettings:saving")}
+      <span className="mt-2 block">{t("platformSettings:confirmDescription")}</span>
+      {confirmation.includesOutboxValidity ? <span className="mt-2 block">{t(outboxDescriptionKey)}</span> : null}</>} confirmLabel={t("platformSettings:confirm")} pendingLabel={t("platformSettings:saving")}
       queryRoot={platformSettingsKey} meta={resource.meta} onClose={onClose} mutationFn={async (values) => {
         const sentRevision = submittedRevision.current; const sentSubmission = submission.current;
         const valid = () => active.current && current() && reasonRevision === revision.current && sentRevision === revision.current && sentSubmission === submission.current && values.reason === reasonValue.current;

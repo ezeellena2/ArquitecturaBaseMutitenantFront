@@ -23,7 +23,7 @@ import {
 } from "../api/records";
 import { fetchFormApprovals, formApprovalsQueryKey, formApprovalsQueryRoot } from "../api/workflow";
 import type { PagedPendingFormApprovals } from "../api/types";
-import { formRecordColumnChoices, recordWorkflowColumns } from "../columns";
+import { formRecordColumnChoices, recordWorkflowColumns } from "../components/records/columns";
 import { ExportDialog } from "../components/records/ExportDialog";
 import { ApprovalQueue } from "../components/records/ApprovalQueue";
 import { FormDashboard } from "../components/records/FormDashboard";

@@ -86,7 +86,7 @@
   },
   "validation": { "range": "Usá un número de 1 a 50.", "email": "Ingresá un correo válido.", "between": "Tiene que ser de {{min}} a {{max}}.", "name": "Escribí un nombre de hasta {{max}} caracteres.", "logo": "Usá una dirección que empiece con https://." },
   "confirmTitle": "¿Guardar la configuración?",
-  "confirmDescription": "Cambia cómo entran las personas y las organizaciones nuevas, y los límites de uso. Lo que ya existe no cambia.",
+  "confirmDescription": "Estos cambios valen para todo el servicio.",
   "confirm": "Guardar",
   "reauthPurpose": "Para guardar la configuración",
   "readOnly": "Solo lectura",

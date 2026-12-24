@@ -712,6 +712,7 @@ body,
   h1.titulo-pagina { font-size: 1.5714rem; }
   [data-slot="button"].h-9, [data-slot="input"].h-9, button[aria-haspopup].h-9,
   [data-slot="filter-pills"] > button.h-8 { height: 2.4286rem; }
+  [data-slot="filter-pills"] > button.min-h-8 { min-height: 2.4286rem; }
   [data-slot="table-body"] > .h-10 { height: 2.4286rem; }
   [data-slot="table-head"].h-10 { height: 2.5714rem; }
   [data-slot="table-cell"].py-2 { padding-block: 0.4286rem; }

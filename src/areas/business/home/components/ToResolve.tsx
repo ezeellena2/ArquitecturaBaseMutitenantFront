@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
 import { StatusDot } from "@/shared/ui/StatusDot";
 import { Surface } from "@/shared/ui/Surface";
@@ -8,7 +9,7 @@ import { NumberText } from "@/shared/ui/format/NumberText";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { ArrowRight } from "lucide-react";
 import { pendingTotal, type OpenPending, type PendingRow, type PendingRowGroup } from "./pendingItems";
-import { PendingIdentity } from "./PendingIdentity";
+import { PendingCompactRow, PendingIdentity } from "./PendingIdentity";
 
 /**
  * Lienzo v120: cada tipo tiene su grupo, área y total real; el listado completo se abre sólo si excede la vista previa.
@@ -16,6 +17,7 @@ import { PendingIdentity } from "./PendingIdentity";
 export function ToResolve({ groups, onOpen }: { groups: readonly PendingRowGroup[]; onOpen: OpenPending }) {
   const { t } = useTranslation("home");
   const titleId = useId();
+  const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const rows = groups.flatMap((group) => group.rows);
   const columns: Column<PendingRow>[] = [
     { id: "title", header: t("toResolve.pending"), type: "custom", mobile: "primary", className: "w-[48%]",
@@ -38,9 +40,10 @@ export function ToResolve({ groups, onOpen }: { groups: readonly PendingRowGroup
       </div>
       {rows.length === 0
         ? <div className="border-t border-[var(--borde)] px-4 py-5 text-center"><strong className="text-[0.875rem] font-semibold text-[var(--t1)]">{t("toResolve.empty")}</strong></div>
-        : <DataTable columns={columns} rows={rows} rowKey={(row) => row.key} rowGroups={groups.map((group) => ({
+        : <DataTable preferList={narrow} columns={columns} rows={rows} rowKey={(row) => row.key}
+          mobileRow={(row) => <PendingCompactRow row={row} onOpen={onOpen} />} rowGroups={groups.map((group) => ({
           key: group.key, rows: group.rows,
-          header: <div className="flex items-center gap-2 text-[0.84375rem]"><strong className="font-semibold text-[var(--t1)]">{group.title}</strong>
+          header: <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.84375rem]"><strong className="font-semibold text-[var(--t1)]">{group.title}</strong>
             <span className="text-[var(--t3)]">{group.areaLabel}</span><span className="font-semibold text-[var(--t3)]"><NumberText value={group.totalCount} /></span></div>,
           footer: group.totalCount > validationConstraints.PendingGroup.items.maxItems ? <Link to={group.to} className="inline-flex items-center gap-1.5 text-[0.875rem] font-semibold text-[var(--marca-tx)] hover:underline">{t("toResolve.viewAll")}<ArrowRight aria-hidden="true" className="size-3.5" /></Link> : undefined,
         }))} />}

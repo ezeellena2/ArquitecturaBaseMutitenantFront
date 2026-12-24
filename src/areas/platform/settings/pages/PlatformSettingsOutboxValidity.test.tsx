@@ -65,7 +65,7 @@ describe("Vigencia máxima de la cola de salida (KAN-475)", { timeout: 15_000 },
       edit(bot, "10");
       await userEvent.setup().click(screen.getByRole("button", { name: "Guardar cambios" }));
       const dialog = await screen.findByRole("dialog", { name: "¿Guardar la configuración?" });
-      expect(dialog).toHaveAccessibleDescription(/Vigencia máxima de la cola de salida.*Cambia cuánto espera la cola de salida antes de descartar un mensaje.*Lo que ya salió no cambia/);
+      expect(dialog).toHaveAccessibleDescription(/Vigencia máxima de la cola de salida.*Estos cambios valen para todo el servicio\..*Cambia cuánto espera la cola de salida antes de descartar un mensaje.*Lo que ya salió no cambia/);
     } finally { restore(); }
   });
 

@@ -267,7 +267,7 @@ describe("Enviar formulario y lastForm en Chats (E14 · F8)", () => {
     await openPicker(user, "Formulario", dialog);
     expect(await screen.findByRole("button", { name: "Mostrar 20 más" })).toBeVisible();
     expect(requestedPages).toContain("1:20:");
-    await user.type(screen.getByPlaceholderText("Buscar"), "Visita");
+    await user.type(screen.getByRole("combobox", { name: "Buscar en Formulario" }), "Visita");
     await user.click(await screen.findByRole("option", { name: "Visita a cliente" }));
     expect(within(dialog).queryByText("Completá este dato.")).not.toBeInTheDocument();
 
@@ -706,7 +706,7 @@ describe("Enviar formulario y lastForm en Chats (E14 · F8)", () => {
     await user.click(await screen.findByRole("button", { name: "Enviar formulario" }));
     const dialog = await screen.findByRole("dialog", { name: "Enviar un formulario a Tomás Acosta" });
     await openPicker(user, "Formulario", dialog);
-    await user.type(screen.getByPlaceholderText("Buscar"), "Visita");
+    await user.type(screen.getByRole("combobox", { name: "Buscar en Formulario" }), "Visita");
     await waitFor(() => expect(searched).toBe(true));
     await user.click(await screen.findByRole("option", { name: "Visita a cliente" }));
     // Al cerrarse, el selector vuelve a la lista sin buscar, que trae la versión vigente.
