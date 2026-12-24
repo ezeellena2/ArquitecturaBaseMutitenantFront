@@ -336,15 +336,15 @@ describe("Formularios (FRM-Formularios y M-FRM-Formularios)", () => {
     serve();
     server.use(http.get("/api/organization/forms/f-entrega", () => HttpResponse.json(detail)));
 
-    const { client, router, user } = mountForms(formDesigner, listPath);
+    const { router, user } = mountForms(formDesigner, listPath);
     const { card } = await openCard(user, "Entrega de pedido");
     await user.click(card.getByRole("link", { name: "Editar" }));
 
     expect(router.state.location.pathname).toBe(`${listPath}/f-entrega`);
     // Mientras lee la ficha, el esqueleto ya lleva el encabezado con el nombre del listado; con la ficha leída, el editor
-    // dibuja el suyo y el del esqueleto sale del documento: se busca de nuevo cuando ya no queda nada por leer.
-    await waitFor(() => expect(client.isFetching()).toBe(0));
-    expect(await screen.findByRole("heading", { level: 1, name: "Entrega de pedido" })).toBeVisible();
+    // dibuja el suyo y el del esqueleto sale del documento: se busca de nuevo en cada intento, con el editor ya a la vista.
+    expect(await screen.findByRole("group", { name: "Partes del diseño" })).toBeVisible();
+    await waitFor(() => expect(screen.getByRole("heading", { level: 1, name: "Entrega de pedido" })).toBeVisible());
     expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
   });
 

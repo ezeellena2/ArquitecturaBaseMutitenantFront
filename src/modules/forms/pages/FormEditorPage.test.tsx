@@ -79,6 +79,18 @@ beforeEach(() => {
 });
 
 describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
+  it("mientras lee el formulario ya lleva la banda: la cabecera no cambia de forma al llegar", async () => {
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    server.use(http.get("/api/organization/forms/f-visita", async () => { await gate; return HttpResponse.json(makeForm()); }));
+    const { container } = mountForms(formDesigner, "/org/formularios/f-visita");
+    await screen.findByRole("heading", { level: 1, name: "Formulario" });
+    expect(container.querySelector("[data-slot=page-cover]")).toBeInTheDocument();
+    release();
+    await screen.findByRole("group", { name: "Partes del diseño" });
+    expect(container.querySelector("[data-slot=page-cover]")).toBeInTheDocument();
+  });
+
   it("en el teléfono deja de ofrecer la vista oficial de una versión previa cuando se apaga WhatsApp", async () => {
     const saved = makeForm({
       activeVersion: { id: "v3", number: 3, publishedAtUtc: "2026-10-08T17:00:00Z" },

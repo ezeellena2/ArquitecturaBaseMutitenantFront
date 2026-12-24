@@ -26,7 +26,6 @@ import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { FormField } from "@/shared/ui/FormField";
-import { FormSkeleton } from "@/shared/ui/FormSkeleton";
 import { AlertTriangleIcon, EyeIcon, InfoIcon } from "@/shared/ui/icons";
 import { InfoTip } from "@/shared/ui/InfoTip";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
@@ -49,6 +48,7 @@ import { CopyFormDialog } from "../components/CopyFormDialog";
 import { DeactivationDetailsDialog } from "../components/DeactivationDetailsDialog";
 import { DesignCard, type DesignCardRow } from "../components/design/DesignCards";
 import { DesignViewSwitch } from "../components/design/DesignViewSwitch";
+import { FormBandLoading } from "../components/FormBandLoading";
 import { FormConflictDialog } from "../components/FormConflictDialog";
 import { FormPreviewDialog, FormPreviewPhone } from "../components/FormPreviewPhone";
 import { FormWhatsAppStatus } from "../components/FormWhatsAppStatus";
@@ -527,7 +527,6 @@ export function SavedFormEditor({
   catalogIntegration?: CatalogEditorIntegration;
 }) {
   const { t } = useTranslation(["forms", "common", "errors"]);
-  const queryClient = useQueryClient();
   const back = { ...useListReturn(formsPath), label: t("forms:form.backToList") };
 
   const form = useQuery({
@@ -537,11 +536,7 @@ export function SavedFormEditor({
   });
 
   if (form.isPending) {
-    return (
-      <Page title={cachedFormSummary(queryClient, id).name ?? t("forms:form.screen")} backTo={back}>
-        <FormSkeleton zones={2} />
-      </Page>
-    );
+    return <FormBandLoading id={id} title={t("forms:form.screen")} back={back} />;
   }
 
   if (!form.data) {
