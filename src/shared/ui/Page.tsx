@@ -76,10 +76,12 @@ interface PageProps {
   help?: string;
   summary?: ReactNode;
   backTo?: { to: string; label: string; state?: unknown };
-  /** Estable entre pestañas aunque una extensión gestione sus propios botones. */
+  /** `actions` va en un pie fijo. Estable entre pestañas aunque una extensión gestione sus propios botones. */
   footerActions?: boolean;
-  /** V7B. La banda mantiene título, navegación y controles. En móvil el título ya está en AppBar. */
-  cover?: { leading: ReactNode; phoneAction?: ReactNode };
+  /** V7B. La banda mantiene título, navegación y controles. En móvil el título ya está en AppBar.
+   * `actions` son las acciones propias de la banda («Vista oficial», «Publicar») en la compu y en el teléfono, mientras las
+   * de la pantalla van en el pie con `footerActions`. `phoneAction` las reemplaza en el teléfono. */
+  cover?: { leading: ReactNode; actions?: ReactNode; phoneAction?: ReactNode };
   status?: ReactNode;
   actions?: ReactNode;
   /** En el teléfono, un aviso pegado a la acción fija de abajo (M-Rol, el límite de uso). En la compu lo pone la pantalla. */
@@ -233,6 +235,7 @@ export function Page({
   // llega desde «Más») con el título y el camino; el ⋮ en la barra; crear es un «+» flotante y guardar va fijo abajo.
   if (chrome.phone) {
     const back = backTo ?? chrome.parent ?? undefined;
+    const bandActions = cover?.phoneAction ? undefined : cover?.actions;
     // La caja mide al menos el alto del marco y crece con lo que lleva: es hija flex del `main` que se desplaza y, si se
     // encogiera a su alto, la barra (`sticky`, que no sale de su caja) se iría con el scroll en una pantalla larga. Un
     // chat mide justo el alto del marco: el `main` no se desplaza, la barra queda arriba y la caja de escribir, abajo.
@@ -259,9 +262,9 @@ export function Page({
       {/* M-Avisos (.ap-cuerpo): debajo de un cartel, el cuerpo con margen arranca a 14 y no a 4. Lo decide el cartel que se
           ve: el de useEditPage es siempre un fragmento, vacío si no hay nada que avisar. */}
       <div data-slot="page-banner" className="contents">{banner}</div>
-      {cover ? <div data-slot="page-cover" className={cn(coverClass, "mx-3 mt-3")}>
-        <div className="min-w-0 text-[0.8125rem] wrap-anywhere">{summary}</div>
-        {cover.phoneAction}
+      {cover ? <div data-slot="page-cover" className={cn(coverClass, "mx-3 mt-3", bandActions && "flex-wrap")}>
+        <div className={cn("min-w-0 text-[0.8125rem] wrap-anywhere", bandActions && "flex-[1_1_8rem]")}>{summary}</div>
+        {bandActions ? <div className="flex max-w-full flex-wrap items-center gap-2">{bandActions}</div> : cover.phoneAction}
       </div> : null}
       <AppBarLeadingToolsProvider value={leadingTools}><AppBarToolsProvider value={tools}><div className={cn(phoneBodyClasses[phoneBody], phoneBody === "padded" ? "[[data-slot=page-banner]:not(:empty)+&]:pt-3.5" : null)}>{content}</div></AppBarToolsProvider></AppBarLeadingToolsProvider>
       {fab ? <Fab label={fab.label} onClick={fab.onClick} to={fab.to} /> : actions ? <FixedActions notice={actionsNotice}>{actions}</FixedActions> : null}
@@ -271,8 +274,9 @@ export function Page({
   const desktop = <>
       {/* «Criterio · Marco», La banda de la página (.bnd): el título crece con el contenido. */}
       <header data-slot={cover ? "page-cover" : undefined}
-        className={cover ? cn(coverClass, "mx-4 mt-4 flex-wrap lg:mx-6 lg:mt-5 [&_h1]:text-2xl [&_h1]:text-[var(--superficie)] [&_[data-slot=page-subline]]:mt-1 [&_[data-slot=page-subline]]:text-[var(--superficie)]") : "flex min-h-[4.71rem] flex-wrap items-center justify-between gap-4 border-b border-[var(--borde)] bg-[var(--superficie)] px-4 py-3 lg:flex-nowrap lg:px-6"}>
-        <div className={cn("flex min-w-0 flex-[1_1_12rem] items-center gap-3", !cover && "md:flex-1")}>
+        className={cover ? cn(coverClass, "mx-4 mt-4 flex-wrap lg:mx-6 lg:mt-5 [&_h1]:text-2xl [&_h1]:text-[var(--superficie)] [&_[data-slot=page-subline]]:mt-1 [&_[data-slot=page-subline]]:text-[var(--superficie)]") : "flex min-h-[4.71rem] flex-wrap items-center justify-between gap-4 border-b border-[var(--borde)] bg-[var(--superficie)] px-4 py-3 lg:px-6"}>
+        {/* La base de 12rem hace bajar los botones antes de que le quiten el lugar al título. */}
+        <div className="flex min-w-0 flex-[1_1_12rem] items-center gap-3">
           {backTo ? (
             <Link
               to={backTo.to} state={backTo.state}
@@ -306,8 +310,9 @@ export function Page({
             )}
           </div>
         </div>
-        {visibleMoreActions.length > 0 || (actions && !footerActions) || barAction ? (
-          <div className={cn("flex items-center gap-2", cover ? "max-w-full flex-wrap" : "shrink-0")}>
+        {visibleMoreActions.length > 0 || (actions && !footerActions) || barAction || cover?.actions ? (
+          // Los botones bajan de renglón cuando no entran a lo ancho: con el menú abierto, una ventana de 768 deja 392.
+          <div className={cn("flex max-w-full flex-wrap items-center gap-2", !cover && "shrink-0")}>
             {visibleMoreActions.length > 0 && moreActions ? (
               <DropdownMenu open={moreMenuOpen && !morePending} onOpenChange={(open) => setMoreMenuOpen(open && !morePending)}>
                 <DropdownMenuTrigger asChild>
@@ -328,7 +333,8 @@ export function Page({
             {barAction ? barAction.href
               ? <Button type="button" variant="outline" asChild><a href={barAction.href} target="_blank" rel="noreferrer">{barAction.label}</a></Button>
               : <Button type="button" variant="outline" onClick={barAction.onClick}>{barAction.label}</Button> : null}
-            {actions && !footerActions ? <span className="flex items-center gap-2">{actions}</span> : null}
+            {cover?.actions}
+            {actions && !footerActions ? actions : null}
           </div>
         ) : null}
       </header>

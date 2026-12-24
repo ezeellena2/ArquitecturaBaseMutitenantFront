@@ -11,9 +11,7 @@ import { CompanyCards } from "./HomeCards";
 import { areaIcons, areaPaths, pendingTotal, type HomeArea, type PendingRowGroup } from "./pendingItems";
 import type { ModuleCardRow } from "./HomeCards";
 import type { OpenPending } from "./pendingItems";
-import { PendingIdentity } from "./PendingIdentity";
-import { CompactPhoneRow } from "@/shared/ui/app/ListRow";
-import { DateText } from "@/shared/ui/format/DateText";
+import { PendingCompactRow } from "./PendingIdentity";
 
 const areas: readonly HomeArea[] = ["users", "roles", "companies", "publicPage", "settings", "audit"];
 
@@ -111,12 +109,7 @@ function ToResolveRows({ groups, onOpen }: { groups: readonly PendingRowGroup[];
           <strong className="font-semibold text-[var(--t2)]">{group.title}</strong><span>{`· ${group.areaLabel}`}</span>
           <span className="ml-auto font-semibold"><NumberText value={group.totalCount} /></span>
         </div>
-        <ul>{group.rows.map((row) => {
-          return <CompactPhoneRow key={row.key} identity={<PendingIdentity row={row} onOpen={onOpen} phone />}
-            summary={row.since ? <DateText value={row.since} /> : null}
-            trailing={<Link to={row.to} className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-[var(--marca-tx)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]">{row.action}</Link>} />;
-        })}
-        </ul>
+        <ul>{group.rows.map((row) => <PendingCompactRow key={row.key} row={row} onOpen={onOpen} />)}</ul>
         {group.totalCount > validationConstraints.PendingGroup.items.maxItems ? <Link to={group.to} className="ml-18 mb-1.5 mt-0.5 inline-flex items-center gap-1.5 py-2 text-[0.9375rem] font-semibold text-[var(--marca-tx)]">{t("toResolve.viewAll")}<ArrowRight aria-hidden="true" className="size-3.5" /></Link> : null}
       </div>)}
   </section>;

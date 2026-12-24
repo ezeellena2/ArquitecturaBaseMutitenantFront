@@ -11,12 +11,12 @@ import { DataTable } from "@/shared/ui/DataTable";
 import type { FilterBarSort } from "@/shared/ui/FilterBar";
 import { Pagination, type PaginationProps } from "@/shared/ui/Pagination";
 import { Surface } from "@/shared/ui/Surface";
-import { createFormRecordColumns, formRecordPhoneRow, formRecordSortColumns, recordWorkflowColumns, visibleRecordQuestionColumns } from "../../columns";
 import { FormRecordScopeContext } from "../../hooks/formRecordScope";
 import type { FormRecordsData } from "../../hooks/useFormRecordsData";
 import type { FormRecordViewState } from "../../hooks/useFormRecordViewState";
 import { isFileQuestion } from "../../lib/values";
 import { formRecordFullPath } from "../../registration";
+import { createFormRecordColumns, formRecordPhoneRow, formRecordSortColumns, recordWorkflowColumns, visibleRecordQuestionColumns } from "./columns";
 import { QuickView } from "./QuickView";
 
 export interface FormRecordsSheetProps {
