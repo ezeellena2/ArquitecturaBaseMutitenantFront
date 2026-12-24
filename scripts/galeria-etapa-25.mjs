@@ -226,8 +226,8 @@ function settingsApp({ platform = false, actions = [], overrides = {}, permissio
   const scope = platform ? "/api/platform" : org;
   return app((platform ? "/plataforma/formularios" : formRoute) + "/configuracion",
     [get(scope + "/forms/settings", { ...(platform ? platformSettings : organizationSettings), ...overrides }), ...extra],
-    ["Documentos recibidos", "Formularios por planilla", ...ready],
-    [scroll("Formularios por planilla", "textbox", "start"), ...actions], { platform, permissions });
+    [platform ? "Lectura" : "Límites", "Formularios por planilla", ...ready],
+    [...(platform ? [click("Lectura", "tab")] : []), scroll("Formularios por planilla", "textbox", "start"), ...actions], { platform, permissions });
 }
 
 export function buildGallery() {

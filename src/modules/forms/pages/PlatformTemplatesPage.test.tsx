@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { expect, it } from "vitest";
 import { axe } from "vitest-axe";
@@ -39,10 +39,11 @@ it("abre la Biblioteca desde los permisos de Plataforma y filtra sin pedir opcio
   );
   const { user, container } = mountForms(operator, "/plataforma/formularios");
   expect(await screen.findByRole("heading", { name: "Biblioteca de formularios" })).toBeVisible();
-  expect(await screen.findByRole("link", { name: "Visita" })).toBeVisible();
+  expect(await screen.findByRole("button", { name: "Visita" })).toBeVisible();
+  expect(screen.getAllByRole("columnheader").map((header) => header.textContent)).toEqual(["Plantilla↑", "Estado", "Acciones"]);
   expect(requests[0].searchParams.get("sort")).toBe("name");
   expect(categories).toEqual([]);
-  const state = screen.getByRole("button", { name: "Estado", expanded: false });
+  const state = within(screen.getByRole("search")).getByRole("button", { name: "Estado", expanded: false });
   await user.click(state);
   const option = await screen.findByText("Borradores", { exact: true });
   await user.click(option);
@@ -76,6 +77,56 @@ it("crea el borrador con la categoría elegida y una clave de idempotencia", asy
   expect(writes).toEqual([{ key: expect.stringMatching(/^[0-9a-f-]{36}$/iu), body: { name: "Visita", categoryId: category.id } }]);
 });
 
+it("si al renombrarla la categoría deja de cumplir la búsqueda, el foco queda en la pantalla", async () => {
+  let name = "Ventas";
+  server.use(
+    http.get(root + "/template-categories", ({ request }) => HttpResponse.json(
+      page([{ ...category, name }].filter((item) => item.name.includes(new URL(request.url).searchParams.get("search") ?? ""))))),
+    http.put(root + "/template-categories/:id", async ({ request }) => {
+      name = (await request.json() as { name: string }).name;
+      return HttpResponse.json({ version: 2 });
+    }),
+  );
+  const { user } = mountForms(operator, "/plataforma/formularios/categorias?search=Ven");
+  const row = await screen.findByRole("button", { name: "Ventas" });
+  await user.click(row);
+  await screen.findByRole("dialog", { name: "Detalle de la categoría" });
+  await user.keyboard("{Escape}");
+  await waitFor(() => expect(row).toHaveFocus());
+  await user.click(screen.getByRole("button", { name: "Acciones de Ventas" }));
+  await user.click(await screen.findByRole("menuitem", { name: "Editar Ventas" }));
+  const dialog = await screen.findByRole("dialog", { name: "Editar Ventas" });
+  const input = within(dialog).getByRole("textbox", { name: "Nombre" });
+  await user.clear(input);
+  await user.type(input, "Compras");
+  await user.type(within(dialog).getByRole("textbox", { name: "Motivo" }), "Nombre nuevo");
+  await user.click(within(dialog).getByRole("button", { name: "Guardar" }));
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  await waitFor(() => expect(screen.getByRole("searchbox")).toHaveFocus());
+});
+
+it("un catálogo de la plantilla titula sus campos y vuelve a la biblioteca con lo buscado", async () => {
+  const catalogRef = "30000000-0000-4000-8000-000000000001";
+  server.use(
+    http.get(root + "/templates", () => HttpResponse.json(page([{ id, name: "Visita", category, state: "Draft", usedByCount: 0, lastPublishedAtUtc: null }]))),
+    http.get(root + "/templates/filter-counts", () => HttpResponse.json({ all: 1, draft: 1, published: 0, retired: 0 })),
+    http.get(path, () => HttpResponse.json({ ...draft, draft: { ...draft.draft, catalogs: [
+      { catalogRef, name: "Zonas", source: "Manual", valueType: "Text", fields: [], items: [] }] } })),
+  );
+  const { user, router } = mountForms(operator, "/plataforma/formularios?sort=-name");
+  await user.click(await screen.findByRole("button", { name: "Visita" }));
+  await user.click(await within(await screen.findByRole("dialog", { name: "Detalle de la plantilla" })).findByRole("link", { name: "Abrir plantilla" }));
+  await user.click(await screen.findByRole("tab", { name: "Catálogos" }));
+  await user.click(await screen.findByRole("link", { name: "Zonas" }));
+  expect(await screen.findByRole("heading", { name: "Campos" })).toBeVisible();
+  expect(document.body).not.toHaveTextContent("{{name}}");
+  await user.click(screen.getByTitle("Volver a la plantilla"));
+  await waitFor(() => expect(router.state.location.pathname).toBe(platformTemplatePath(id)));
+  await user.click(await screen.findByTitle("Biblioteca"));
+  await waitFor(() => expect(router.state.location.search).toBe("?sort=-name"));
+  await waitFor(() => expect(screen.getByRole("button", { name: "Visita" })).toHaveFocus());
+});
+
 it("mantiene deshabilitado publicar cuando la comprobación del borrador devuelve problemas", async () => {
   let writes = 0;
   server.use(
@@ -96,16 +147,221 @@ it("mantiene deshabilitado publicar cuando la comprobación del borrador devuelv
   expect(publish).toHaveAttribute("aria-disabled", "true");
   await user.click(publish);
   expect(writes).toBe(0);
+  await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+  await waitFor(() => expect(screen.getByRole("button", { name: "Publicar" })).toHaveFocus());
 });
 
-it("puede consultar las categorías en el teléfono y reserva la edición para escritorio", async () => {
+it("la consulta de una plantilla muestra lo que salió de la fila y lleva a la ficha", async () => {
+  server.use(
+    http.get(root + "/templates", () => HttpResponse.json(page([
+      { id, name: "Visita", category, state: "Draft", usedByCount: 0, lastPublishedAtUtc: null },
+    ]))),
+    http.get(root + "/templates/filter-counts", () => HttpResponse.json({ all: 1, draft: 1, published: 0, retired: 0 })),
+    http.get(path, () => HttpResponse.json(draft)),
+  );
+  const { user, router } = mountForms(operator, "/plataforma/formularios?sort=-name");
+  const row = await screen.findByRole("button", { name: "Visita" });
+  await user.click(row);
+  const detail = await screen.findByRole("dialog", { name: "Detalle de la plantilla" });
+  expect(await within(detail).findByText("Ventas")).toBeVisible();
+  expect(within(detail).getByText("La usaron").nextElementSibling).toHaveTextContent("0");
+  expect(within(detail).getByText("Todavía no se publicó.")).toBeVisible();
+  await user.keyboard("{Escape}");
+  await waitFor(() => expect(row).toHaveFocus());
+  await user.click(screen.getByRole("button", { name: "Acciones de Visita" }));
+  await user.click(await screen.findByRole("menuitem", { name: "Abrir plantilla" }));
+  await waitFor(() => expect(router.state.location.pathname).toBe(platformTemplatePath(id)));
+  await user.click(await screen.findByTitle("Biblioteca"));
+  await waitFor(() => expect(router.state.location.search).toBe("?sort=-name"));
+  await waitFor(() => expect(screen.getByRole("button", { name: "Visita" })).toHaveFocus());
+});
+
+it("pasa de Plantillas a Categorías con el foco en la pestaña", async () => {
+  server.use(
+    http.get(root + "/templates", () => HttpResponse.json(page([]))),
+    http.get(root + "/templates/filter-counts", () => HttpResponse.json({ all: 0, draft: 0, published: 0, retired: 0 })),
+    http.get(root + "/template-categories", () => HttpResponse.json(page([category]))),
+  );
+  const { user, router } = mountForms(operator, "/plataforma/formularios");
+  await user.click(await screen.findByRole("tab", { name: "Categorías" }));
+  expect(await screen.findByRole("button", { name: "Ventas" })).toBeVisible();
+  expect(router.state.location.pathname).toBe("/plataforma/formularios/categorias");
+  expect(screen.getByRole("tab", { name: "Categorías" })).toHaveFocus();
+});
+
+async function mountPhoneCategories() {
+  const writes: { method: string; path: string; body: unknown }[] = [];
+  const second = { ...category, id: "10000000-0000-4000-8000-000000000002", name: "Soporte", position: 2, templateCount: 0, version: 3 };
+  const record = async (request: Request) => { writes.push({ method: request.method, path: new URL(request.url).pathname, body: await request.json() }); };
+  server.use(
+    http.get(root + "/template-categories", ({ request }) => HttpResponse.json(
+      page([category, second].filter((item) => item !== second || !writes.some(({ method }) => method === "DELETE")).filter(({ name }) => name.includes(new URL(request.url).searchParams.get("search") ?? ""))))),
+    http.post(root + "/template-categories", async ({ request }) => { await record(request); return HttpResponse.json(second, { status: 201 }); }),
+    http.all(root + "/template-categories/:id", async ({ request }) => { await record(request); return new HttpResponse(null, { status: 204 }); }),
+    http.all(root + "/template-categories/:id/:action", async ({ request }) => { await record(request); return new HttpResponse(null, { status: 204 }); }),
+  );
+  const view = mountForms(operator, "/plataforma/formularios/categorias");
+  expect(await screen.findByText("Sin plantillas")).toBeVisible();
+  const choose = async (name: string, action: string) => {
+    await view.user.click(screen.getByRole("button", { name: "Acciones de " + name }));
+    return within(await screen.findByRole("dialog")).findByRole("menuitem", { name: action });
+  };
+  return { ...view, writes, choose };
+}
+
+it("en el teléfono ordena las categorías con el mismo motivo que en escritorio", async () => {
   const restore = asPhone();
-  server.use(http.get(root + "/template-categories", () => HttpResponse.json(page([category]))));
   try {
-    mountForms(operator, "/plataforma/formularios/categorias");
-    expect(await screen.findByText("Ventas")).toBeVisible();
-    expect(screen.queryByRole("button", { name: "Nueva categoría" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Borrar Ventas" })).not.toBeInTheDocument();
+    const { user, container, writes, choose } = await mountPhoneCategories();
+    expect(screen.getByText("2 plantillas")).toBeVisible();
+    expect(await axe(container)).toHaveNoViolations();
+    expect(await choose("Ventas", "Borrar Ventas")).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByRole("menuitem", { name: "Subir Ventas" })).toHaveAttribute("aria-disabled", "true");
+    await user.keyboard("{Escape}");
+
+    await user.click(await choose("Soporte", "Subir Soporte"));
+    const move = await screen.findByRole("dialog", { name: "Subir Soporte" });
+    await user.click(within(move).getByRole("button", { name: "Guardar" }));
+    expect(writes).toEqual([]);
+    await user.type(within(move).getByRole("textbox", { name: "Motivo" }), "Va primero");
+    await user.click(within(move).getByRole("button", { name: "Guardar" }));
+    await waitFor(() => expect(writes).toHaveLength(1));
+    expect(writes[0].body).toEqual({ version: 3, reason: "Va primero", direction: "Up" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  } finally {
+    restore();
+  }
+});
+
+it("en el teléfono borra y crea categorías con el mismo motivo que en escritorio", async () => {
+  const restore = asPhone();
+  try {
+    const { user, writes, choose } = await mountPhoneCategories();
+    await user.click(await choose("Soporte", "Borrar Soporte"));
+    const remove = await screen.findByRole("dialog", { name: "¿Borrar Soporte?" });
+    await user.type(within(remove).getByRole("textbox", { name: "Motivo" }), "No se usa");
+    await user.click(within(remove).getByRole("button", { name: "Borrar Soporte" }));
+    await waitFor(() => expect(writes).toHaveLength(1));
+    expect(writes[0]).toMatchObject({ method: "DELETE", body: { version: 3, reason: "No se usa" } });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await waitFor(() => expect(screen.getByRole("button", { name: "Ventas" })).toHaveFocus());
+
+    await user.click(screen.getByRole("button", { name: "Nueva categoría" }));
+    const create = await screen.findByRole("dialog", { name: "Nueva categoría" });
+    await user.type(within(create).getByRole("textbox", { name: "Nombre" }), "Compras");
+    await user.type(within(create).getByRole("textbox", { name: "Motivo" }), "Área nueva");
+    await user.click(within(create).getByRole("button", { name: "Guardar" }));
+    await waitFor(() => expect(writes).toHaveLength(2));
+    expect(writes[1]).toMatchObject({ method: "POST", body: { name: "Compras", reason: "Área nueva" } });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  } finally {
+    restore();
+  }
+});
+
+it("la consulta relee la categoría y, con una búsqueda, el menú explica por qué no se cambia el orden", async () => {
+  let templateCount = 2;
+  server.use(http.get(root + "/template-categories", () => HttpResponse.json(page([{ ...category, templateCount }]))));
+  const { user } = mountForms(operator, "/plataforma/formularios/categorias?search=Ven");
+  const row = await screen.findByRole("button", { name: "Ventas" });
+  templateCount = 5;
+  await user.click(row);
+  const detail = await screen.findByRole("dialog", { name: "Detalle de la categoría" });
+  expect((await within(detail).findByText("Plantillas")).nextElementSibling).toHaveTextContent("5");
+  expect(within(detail).queryByText("Orden")).toBeNull();
+  await user.keyboard("{Escape}");
+  await waitFor(() => expect(row).toHaveFocus());
+  await user.click(screen.getByRole("button", { name: "Acciones de Ventas" }));
+  const down = await screen.findByRole("menuitem", { name: "Bajar Ventas" });
+  expect(down).toHaveAttribute("aria-disabled", "true");
+  expect(down).toHaveAccessibleDescription("Limpiá la búsqueda para cambiar el orden.");
+});
+
+it("V7G-05: en el teléfono publica una sola vez, conserva el motivo si se cancela la identidad y no edita el borrador", async () => {
+  const restore = asPhone();
+  const reasons: unknown[] = [];
+  let published = 0;
+  let current = draft;
+  server.use(
+    http.get(path, () => HttpResponse.json(current)),
+    http.get(path + "/versions", () => HttpResponse.json({ items: [], hasMore: false })),
+    http.post(path + "/publication-checks", () => HttpResponse.json({
+      canPublish: true, nextVersionNumber: 1, draftSavedAtUtc: "2026-12-12T13:10:00Z", changes: [], issues: [],
+    } satisfies ApiSchemas["FormTemplatePublicationCheckResponse"])),
+    http.post(path + "/publish", async ({ request }) => {
+      reasons.push(await request.json());
+      if (reasons.length < 3) return HttpResponse.json({ code: "Auth.Platform.ReauthenticationRequired", detail: "Confirmá que sos vos para continuar." }, { status: 403 });
+      published += 1;
+      current = { ...draft, state: "Published", hasUnpublishedChanges: false, version: 8,
+        publishedVersion: { number: 1, publishedAtUtc: "2026-12-12T13:10:00Z", publishedBy: "Operadora" } };
+      return HttpResponse.json({ versionNumber: 1, version: 8 });
+    }),
+    http.post("/api/platform/reauthentication", () => HttpResponse.json({ verifiedAtUtc: "2026-12-12T13:10:00Z", recentUntilUtc: "2026-12-12T13:20:00Z" })),
+  );
+  try {
+    const { user } = mountForms(operator, platformTemplatePath(id));
+    await user.click(await screen.findByRole("button", { name: "Publicar" }));
+    const dialog = await screen.findByRole("dialog", { name: "Publicar" });
+    await user.type(within(dialog).getByRole("textbox", { name: "Motivo" }), "Aprobado");
+    await user.click(await within(dialog).findByRole("button", { name: "Publicar versión 1" }));
+    const identity = await screen.findByRole("dialog", { name: "Confirmá que sos vos" });
+    expect(screen.getAllByRole("dialog")).toHaveLength(1);
+    await user.click(within(identity).getByRole("button", { name: "Cancelar" }));
+    const again = await screen.findByRole("dialog", { name: "Publicar" });
+    expect(within(again).getByRole("textbox", { name: "Motivo" })).toHaveValue("Aprobado");
+    expect(published).toBe(0);
+    await user.click(within(again).getByRole("button", { name: "Publicar versión 1" }));
+    const proof = await screen.findByRole("dialog", { name: "Confirmá que sos vos" });
+    fireEvent.change(within(proof).getByRole("textbox", { name: "Código 1" }), { target: { value: "123456" } });
+    await user.click(within(proof).getByRole("button", { name: "Confirmar" }));
+    await waitFor(() => expect(published).toBe(1));
+    expect(reasons).toEqual(Array.from({ length: 3 }, () => ({ version: 7, reason: "Aprobado" })));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(screen.queryByRole("button", { name: "Publicar" })).toBeNull();
+    await user.click(screen.getByRole("tab", { name: "Plantilla" }));
+    expect(screen.getByRole("textbox", { name: "Nombre" })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Guardar borrador" })).toBeNull();
+  } finally {
+    restore();
+  }
+});
+
+it("retira una plantilla desde el teléfono con su motivo", async () => {
+  const restore = asPhone();
+  const writes: unknown[] = [];
+  const version = { number: 1, publishedAtUtc: "2026-12-12T13:10:00Z", publishedBy: "Operadora" };
+  server.use(
+    http.get(path, () => HttpResponse.json({ ...draft, state: "Published", hasUnpublishedChanges: false, publishedVersion: version })),
+    http.get(path + "/versions", () => HttpResponse.json({ items: [], hasMore: false })),
+    http.post(path + "/retire", async ({ request }) => { writes.push(await request.json()); return HttpResponse.json({ version: 8 }); }),
+  );
+  try {
+    const { user } = mountForms(operator, platformTemplatePath(id));
+    await user.click(await screen.findByRole("button", { name: "Más acciones" }));
+    await user.click(within(await screen.findByRole("dialog")).getByRole("menuitem", { name: "Retirar" }));
+    const dialog = await screen.findByRole("dialog", { name: "¿Retirar «Visita»?" });
+    await user.type(within(dialog).getByRole("textbox", { name: "Motivo" }), "Quedó vieja");
+    await user.click(within(dialog).getByRole("button", { name: "Retirar" }));
+    await waitFor(() => expect(writes).toEqual([{ version: 7, reason: "Quedó vieja" }]));
+  } finally {
+    restore();
+  }
+});
+
+it("en el teléfono la Biblioteca se consulta y no ofrece crear una plantilla", async () => {
+  const restore = asPhone();
+  server.use(
+    http.get(root + "/templates", () => HttpResponse.json(page([
+      { id, name: "Visita", category, state: "Published", usedByCount: 2, lastPublishedAtUtc: "2026-12-12T13:10:00Z" },
+    ]))),
+    http.get(root + "/templates/filter-counts", () => HttpResponse.json({ all: 1, draft: 0, published: 1, retired: 0 })),
+  );
+  try {
+    mountForms(operator, "/plataforma/formularios");
+    const row = (await screen.findByRole("button", { name: "Visita" })).closest("li")!;
+    expect(within(row).getByText("Publicada")).toBeVisible();
+    expect(within(row).queryByText("Ventas")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Nueva plantilla" })).not.toBeInTheDocument();
   } finally {
     restore();
   }
@@ -269,7 +525,7 @@ it("edita reglas de texto y Sí o No sin perder los valores o mensajes al volver
   expect(writes[0].draft?.rules[0].actions[0]).toEqual({ kind: "NotifySubmitter", text: "Hay una visita pendiente." });
 });
 
-it("ordena el listado por categoría y por última publicación desde el encabezado", async () => {
+it("ordena el listado por categoría y por última publicación aunque ya no sean columnas", async () => {
   const requests: URL[] = [];
   server.use(
     http.get(root + "/templates", ({ request }) => {
@@ -281,10 +537,13 @@ it("ordena el listado por categoría y por última publicación desde el encabez
     http.get(root + "/templates/filter-counts", () => HttpResponse.json({ all: 1, draft: 0, published: 1, retired: 0 })),
   );
   const { user } = mountForms(operator, "/plataforma/formularios");
-  await screen.findByRole("link", { name: "Visita" });
-  await user.click(within(screen.getByRole("columnheader", { name: /Categoría/u })).getByRole("button"));
+  await screen.findByRole("button", { name: "Visita" });
+  await user.click(screen.getByRole("button", { name: /^Ordenar por:?/u }));
+  await user.click(screen.getByRole("button", { name: /^Columna/u }));
+  await user.click(within(screen.getByRole("listbox")).getByRole("option", { name: "Categoría" }));
   await waitFor(() => expect(requests.at(-1)?.searchParams.get("sort")).toBe("category"));
-  await user.click(within(screen.getByRole("columnheader", { name: /Última publicación/u })).getByRole("button"));
+  await user.click(screen.getByRole("button", { name: /^Columna/u }));
+  await user.click(within(screen.getByRole("listbox")).getByRole("option", { name: "Última publicación" }));
   await waitFor(() => expect(requests.at(-1)?.searchParams.get("sort")).toBe("-lastPublishedAtUtc"));
 });
 
