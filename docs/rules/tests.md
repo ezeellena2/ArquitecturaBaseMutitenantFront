@@ -1,10 +1,12 @@
 # Tests
 
-**Regla:** las pantallas con interacción, hooks y formateadores con lógica tienen tests junto al código (`X.test.tsx`); un DTO, texto o delegado simple no necesita un test que refleje su implementación. Por cada cambio coherente con lógica, escribir primero un test focal que falle, hacerlo pasar y verificar el build y lint del alcance afectado antes del commit. Al cerrar una etapa y en CI, ejecutar `npm run build`, `npm run lint`, `npm test` y `npm run contracts:check` completos y limpios.
+**Regla:** las pantallas con interacción, hooks y formateadores con lógica tienen tests junto al código (`X.test.tsx`); un DTO, texto o delegado simple no necesita un test que refleje su implementación. Por cada cambio coherente con lógica, escribir primero un test focal que falle, hacerlo pasar y verificar el build y lint del alcance afectado antes del commit. Antes de subir, `node scripts/tocado.mjs`. Al cerrar una etapa, `npm run build`, `npm run lint`, `npm test` y `npm run contracts:check` completos y limpios.
 
 ## Cómo se hace
 **Al crear o modificar una regla**, revisá qué test fallaría si se incumple. Reutilizalo o completá la cobertura que falte. En el mismo cambio, creá o actualizá el arnés y sus pruebas para que actúe solo sobre lo tocado. En «Lo verifica» indicá qué se comprueba y qué requiere revisión manual.
 
+- **Qué corre al subir** (`scripts/tocado/seleccion.mjs`, el mismo criterio en la PC y en el PR): siempre, las pruebas que leen archivos o el back y las de ingreso, permisos y accesos, más tipos, lint, contratos y reglas; y las que llegan a lo tocado por sus imports. Si no entran en el tiempo, van las directas, una de cada área, las galerías y las más cercanas; el resumen dice cuántas suma GitHub y cuántas quedan para la noche. Las dependencias, `vite.config.ts` y `src/test/setup.ts` corren todo en el PR. Si ninguna prueba mira un archivo, lo dice. En `main` no se repite un contenido que ya pasó en su PR; si `main` está en rojo, se compara contra el último verde.
+- Una `.test.ts` que solo importa `node:`, `vitest`, `typescript` o `scripts/` corre sin jsdom ni el setup (`vite.config.ts`).
 - `renderRouteWithProviders(path, { as: "business-admin" })` usa las rutas principales y providers reales. Para un host público, montar `routesForHost(host)` con `createMemoryRouter` y el provider de `PublicSiteHostContext`; el host incluye el puerto del issuer, sin cambiar `location` ni inventar un access/tenant. Los usuarios de prueba están en `test/mocks/currentUsers.ts`: persona sin organizaciones, persona con organizaciones, empresa admin, empresa sin permisos y operador.
 - MSW con `onUnhandledRequest: "error"`: toda llamada tiene su handler.
 - **Cada test entra en 5 s, también con la máquina cargada:** una prueba lenta primero se aliviana: la pantalla que la ruta carga con `lazyPage` se importa en un `beforeAll`, un texto largo se pega (`user.paste`) en vez de tipearse letra por letra y un recorrido largo se parte en dos; para salir de una pantalla con cambios se usa un enlace a una pantalla ya cargada («Inicio»). Si igual no entra, el límite se sube en ese test con un comentario que dice por qué.
@@ -27,7 +29,7 @@
 - **Público/Personal:** probar la lógica importante, sin un caso por estado visual: clasificación exacta de hosts/puertos, rutas privadas ausentes, scope exacto del 404 público, API/URL/paginado del directorio, retorno OIDC propio, recuperación Consumer sin creación silenciosa, sesión/CTA/menú y gates Personal. La galería y el recorrido real comprueban los tableros aprobados; una prueba visual no sustituye aislamiento backend ni OIDC real.
 
 - Galería: `node scripts/capturar-etapa.mjs --casos scripts/capturas/etapa-8b.json --app-url http://localtest.me:5192`. La app se fotografía en el tamaño de su tablero (1440, 390, o 320 al lado del de 390) con escala 1: desde la v166 el lienzo dibuja la compu en la escala que se ve en pantalla (decisión 180), la misma que da la app. Casos y pendientes van en datos; PNG e index.html en docs/design/capturas/etapa-<n>/. No lleva tests propios ni recibos/hashes; sólo capturar lo nuevo o cambiado.
-- **Cobertura y mutantes:** en cada push a `main`, el trabajo `cobertura` del CI deja la tabla por carpeta en su resumen y el artefacto `cobertura-front` (en local, `npm test -- --coverage`, a `.local/cobertura/`); sin umbral. Instrumentar tarda el doble y hace vencer tests: ese trabajo no frena nada y la cifra es un piso. `npm run mutantes` (Stryker sobre `src/shared/lib`, solo con los tests de esa carpeta; en CI, semanal o a pedido) deja `.local/mutantes/mutantes.html`: un mutante que sobrevive es un cambio de conducta que ningún test notó, y `no coverage`, código que ninguno ejecuta.
+- **Cobertura y mutantes:** con cada pasada completa sobre `main`, el trabajo `cobertura` del CI deja la tabla por carpeta en su resumen y el artefacto `cobertura-front` (en local, `npm test -- --coverage`, a `.local/cobertura/`); sin umbral. Instrumentar tarda el doble y hace vencer tests: ese trabajo no frena nada y la cifra es un piso. `npm run mutantes` (Stryker sobre `src/shared/lib`, solo con los tests de esa carpeta; en CI, semanal o a pedido) deja `.local/mutantes/mutantes.html`: un mutante que sobrevive es un cambio de conducta que ningún test notó, y `no coverage`, código que ninguno ejecuta.
 
 ## Prohibido
 - `getByTestId` para interactuar con un control que podés localizar por rol y nombre accesibles. El arnés avisa en interacciones directas. Un identificador puede servir para observar el estado de prueba sin rol propio.
@@ -42,7 +44,7 @@
 
 ## Lo verifica
 - El arnés del cambio recuerda revisar la cobertura cuando se agrega una ficha o cambian sus criterios. Quien hace el cambio comprueba que el test y el arnés detecten el incumplimiento.
-- `harness.test.ts` (E0): formato y referencias de la ficha.
+- `harness.test.ts` (E0): formato y referencias de la ficha. `scripts/tocado/*.test.mjs`: la selección, el reparto y la constancia.
 
 ## Detalle
 [frontend.md §4, "Tests"](../architecture/frontend.md#tests)

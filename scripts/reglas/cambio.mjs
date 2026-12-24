@@ -185,7 +185,9 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   const base = desde ? process.argv[3] : "HEAD^";
   if (!base || base.startsWith("-")) throw new Error("Indicá la revisión de base después de --desde.");
   const ultimo = desde || process.argv[2] === "--ultimo";
-  const salida = controlar(process.cwd(),ultimo ? "HEAD" : "",base);
+  // `--hasta` permite revisar un árbol que todavía no es un commit (scripts/tocado.mjs).
+  const hasta = desde && process.argv[4] === "--hasta" ? process.argv[5] : "HEAD";
+  const salida = controlar(process.cwd(),ultimo ? hasta : "",base);
   const mensajes = salida.map(describir);
   for (const mensaje of mensajes) console.error(mensaje);
   if (ultimo && process.env.GITHUB_STEP_SUMMARY) {
