@@ -196,10 +196,16 @@ describe("carga de una respuesta · F8", () => {
     expect(submit).toHaveClass("w-full");
     expect(screen.getByRole("checkbox", { name: "Mantener las respuestas para la siguiente" })).toBeVisible();
     expect(screen.queryByRole("button", { name: "Cancelar" })).not.toBeInTheDocument();
+    // Chromium devuelve una promesa: el efecto no puede tomarla como su limpieza.
+    const scrolled = vi.spyOn(Element.prototype, "scrollIntoView").mockImplementation(() => Promise.resolve() as unknown as void);
     await user.click(submit);
     expect(await screen.findByRole("heading", { level: 1, name: "PED-000003" })).toBeVisible();
+    // Se envía desde el final del formulario: la confirmación tiene que quedar a la vista.
+    expect(scrolled.mock.contexts.some((element) => (element as Element).textContent?.startsWith("Enviada"))).toBe(true);
+    scrolled.mockRestore();
     const confirmation = screen.getByRole("region", { name: "Enviada" });
     expect(within(confirmation).getByText(/Se guardó el 11\/12\/2026,/)).toBeVisible();
+    expect(document.querySelector("[data-slot='page-cover']")).toHaveTextContent("Pedido de materiales · Versión 4");
     const actions = screen.getByRole("button", { name: "Cargar otra" }).parentElement!;
     expect(actions).toHaveClass("grid");
     expect(Array.from(actions.children, (button) => button.textContent)).toEqual(["Cargar otra", "Volver a Formularios", "Ver en la planilla"]);
@@ -397,6 +403,11 @@ describe("carga de una respuesta · F8", () => {
     const input = await screen.findByRole("textbox", { name: /Observaciones/ });
     await user.type(input, "Retira");
     const keep = screen.getByRole("checkbox", { name: /Mantener las respuestas/ });
+    // La banda dice qué se carga y las acciones van al pie, que baja de renglón si no entran.
+    expect(document.querySelector("[data-slot='page-cover']")).toHaveTextContent("Nueva respuestaPedido de materiales · Versión 4");
+    const footer = document.querySelector<HTMLElement>("[data-slot='page-actions']")!;
+    expect(footer).toContainElement(keep);
+    expect(within(footer).getAllByRole("button").map((button) => button.textContent)).toEqual(["Cancelar", "Enviar"]);
     await user.click(keep);
     await user.click(screen.getByRole("button", { name: "Enviar" }));
     await waitFor(() => expect(input).toHaveFocus());

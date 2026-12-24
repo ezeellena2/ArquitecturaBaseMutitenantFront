@@ -190,8 +190,8 @@ describe("El tablero de respuestas (E15 · F8)", () => {
       server.use(http.get(`/api/organization/forms/${formId}/records/columns`, () =>
         HttpResponse.json({ ...columnsResponse, deactivatedAtUtc: "2026-10-09T13:12:00Z" })));
       mountForms(reader, dashboardPath);
-      await waitFor(() => expect(screen.queryByText("De baja · versión 4 · 24 respuestas")).not.toBeNull());
-      expect(screen.queryByText("Respuestas · versión 4 publicada")).not.toBeInTheDocument();
+      await waitFor(() => expect(document.querySelector("[data-slot='page-cover']")).toHaveTextContent("De baja · versión 4 · 24 respuestas"));
+      expect(screen.queryByText(/Versión 4 publicada/)).not.toBeInTheDocument();
     } finally {
       restore();
     }
@@ -216,6 +216,8 @@ describe("El tablero de respuestas (E15 · F8)", () => {
     }));
     const { user } = mountForms(reader, dashboardPath);
     const kpi = await screen.findByRole("group", { name: "Total del pedido" });
+    // Un importe largo nunca comparte un renglón de cuatro.
+    expect(kpi.querySelector("[data-slot='dashboard-kpi-cell']")!.parentElement).not.toHaveClass("@3xl:grid-cols-4");
     expect(kpi).toHaveTextContent(/Total\$\s*1\.234\.567\.890\.123\.456,78/);
     const totalCard = card("Total del pedido, por día");
     expect(within(totalCard).getByRole("listitem", { name: /15\/10\/2026/ })).toHaveAccessibleName(/\$\s*1\.234\.567\.890\.123\.456,78/);
@@ -237,7 +239,11 @@ describe("El tablero de respuestas (E15 · F8)", () => {
     const cells = [...group.querySelectorAll("[data-slot='dashboard-kpi-cell']")];
     expect(cells.map((cell) => cell.textContent)).toEqual(["Total1.217.381,00", "Promedio50.724,21", "Mínimo0,00", "Máximo212.000,00"]);
     expect(new Set(cells.map((cell) => cell.parentElement))).toHaveProperty("size", 1);
-    expect(cells[0]!.parentElement).toHaveClass("grid-cols-4");
+    expect(cells[0]!.parentElement).toHaveClass("grid-cols-2", "@3xl:grid-cols-4");
+    // Los cortes miran el ancho disponible: a 768, con el menú y el panel abiertos, el contenido mide menos que un teléfono.
+    expect(group).toHaveClass("@container");
+    expect(received.parentElement).toHaveClass("grid-cols-1", "@3xl:grid-cols-2");
+    expect(received.parentElement!.parentElement).toHaveClass("@container");
     expect(container.querySelector("[data-slot='dashboard-kpi']")).toHaveTextContent("Respuestas24");
 
     // Por día: la fecha completa en el cartel de cada barra y una marca por semana, en los lunes (205).
@@ -277,10 +283,11 @@ describe("El tablero de respuestas (E15 · F8)", () => {
     const respondentsCard = card("Quién cargó");
     expect(breakdown(respondentsCard)).toEqual(["Rosa Díaz15 · 65,22%", "Martín Paz128 · 34,78%", "Otras2 · 8%"]);
 
-    // La columna de la cifra es de la lista, no de cada fila: mide lo que pide la más ancha y nunca menos que la del tablero.
-    const list = respondentsCard.querySelector("[data-slot='dashboard-breakdown']")!;
-    expect(list).toHaveClass("grid", "grid-cols-[minmax(7.5rem,0.9fr)_minmax(0,1.4fr)_minmax(5.25rem,max-content)]");
-    for (const item of within(respondentsCard).getAllByRole("listitem")) expect(item).toHaveClass("col-span-full", "grid-cols-subgrid");
+    // La barra va debajo del nombre y la cifra, a todo el ancho de la fila (V4D-Tablero).
+    for (const item of within(respondentsCard).getAllByRole("listitem")) {
+      expect(item).toHaveClass("flex-col");
+      expect(item.lastElementChild?.querySelector("i")).not.toBeNull();
+    }
     const figure = within(respondentsCard).getAllByRole("listitem")[0]!.querySelector("[data-slot='dashboard-breakdown-figure']")!;
     expect([...figure.children].map((part) => [part.textContent, part.className])).toEqual([["15", "whitespace-nowrap"], ["65,22%", "whitespace-nowrap"]]);
 
@@ -428,6 +435,41 @@ describe("El tablero de respuestas (E15 · F8)", () => {
     expect(within(card("Quién cargó")).queryByRole("table")).not.toBeInTheDocument();
   });
 
+  it("en una tarjeta angosta la tabla deja solo la cifra y vuelve a su orden, y «Por estado» dibuja su parte del total", async () => {
+    const width = vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(600);
+    // El navegador avisa el ancho nuevo de la tarjeta; jsdom no mide.
+    const resized = new Set<(width: number) => void>();
+    vi.stubGlobal("ResizeObserver", class {
+      private readonly notify: (width: number) => void;
+      constructor(callback: ResizeObserverCallback) {
+        this.notify = (next) => callback([{ contentRect: { width: next } } as ResizeObserverEntry], this as unknown as ResizeObserver);
+      }
+      observe() { resized.add(this.notify); }
+      unobserve() { resized.delete(this.notify); }
+      disconnect() { resized.delete(this.notify); }
+    });
+    try {
+      server.use(http.post(`/api/organization/forms/${formId}/records/dashboard`, () => HttpResponse.json({
+        ...dashboard("Day"), states: [{ state: "Received", count: 18 }, { state: "Approved", count: 6 }],
+      } satisfies FormDashboardResponse)));
+      const { user } = mountForms(reader, dashboardPath);
+      await screen.findByRole("region", { name: "Por estado" });
+      expect([...card("Por estado").querySelectorAll("i")].map((bar) => bar.style.width)).toEqual(["75%", "25%"]);
+
+      await cardAction(user, "Quién cargó", "Ver como tabla");
+      const table = within(card("Quién cargó")).getByRole("table");
+      await user.click(within(table).getByRole("button", { name: /%/ }));
+      expect(within(table).getByRole("columnheader", { name: /%/ })).toHaveAttribute("aria-sort");
+      act(() => { for (const notify of resized) notify(260); });
+      expect(within(table).getAllByRole("columnheader")).toHaveLength(2);
+      expect(within(table).getByRole("columnheader", { name: /Respuestas/ })).toHaveAttribute("aria-sort", "descending");
+      expect(within(within(table).getAllByRole("row")[1]!).getAllByRole("cell").map((cell) => cell.textContent)).toEqual(["Paula Méndez", "7"]);
+    } finally {
+      vi.unstubAllGlobals();
+      width.mockRestore();
+    }
+  });
+
   it("usa los filtros de la planilla, lo privado solo en el cuerpo del pedido", async () => {
     const { router, user } = mountForms(reader, `${dashboardPath}?versions=3`);
     await screen.findByRole("region", { name: "Cuántas llegaron, por día" });
@@ -492,7 +534,7 @@ describe("El tablero de respuestas (E15 · F8)", () => {
       settings = { hiddenCards: [`choice:${fieldFaults}`], countBy: {} };
       const { container, user } = mountForms(reader, dashboardPath);
       const received = await screen.findByRole("region", { name: "Cuántas llegaron, por día" });
-      expect(screen.getByText("24 respuestas")).toBeVisible();
+      expect(container.querySelector("[data-slot='page-cover']")).toHaveTextContent("24 respuestas");
       expect(screen.getByRole("group", { name: "Agrupar por" })).toBeVisible();
       expect(screen.queryByRole("region", { name: "Fallas" })).not.toBeInTheDocument();
       const shown = marks(received);
