@@ -265,38 +265,35 @@ function BarChart({ label, period, bars, wide, kind }: {
 }
 
 /**
- * El reparto de una tarjeta (FRM-Tablero, .tb-hor): el nombre, la barra con la parte del back y «14 · 64%». Las filas comparten
- * las columnas de la lista (subgrid): la de la cifra mide lo que pide la más ancha, nunca menos que la del tablero, así «14 ·
- * 65,22%» queda en un renglón y las barras de todas las filas miden lo mismo; cada parte de la cifra no se corta por dentro.
+ * El reparto de una tarjeta (V4D-Tablero): el nombre a la izquierda, «14 · 64%» a la derecha y la barra debajo, a todo el
+ * ancho, así entra en cualquier tarjeta y las barras de todas las filas miden lo mismo. Cada parte de la cifra no se corta
+ * por dentro.
  */
 function BreakdownBars({ rows, counted }: { rows: readonly BreakdownRow[]; counted: FormDashboardNumberCardResponse | null }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   // Una pregunta opcional que nadie contestó con estos filtros no tiene filas.
   if (rows.length === 0) return <p className="text-[0.8125rem] text-[var(--t3)]">{t("forms:records.unanswered")}</p>;
+  // «Por estado» trae solo cantidades: su barra es la parte del total, sin sumar un porcentaje que la API no manda.
+  const total = rows.reduce((sum, row) => sum + row.count, 0);
+  const part = (row: BreakdownRow) => row.share ?? (counted || total === 0 ? 0 : row.count / total);
   return (
-    <ul
-      data-slot="dashboard-breakdown"
-      className={cn(
-        "grid gap-x-3 gap-y-2.5 text-[0.8125rem]",
-        counted
-          ? "grid-cols-[minmax(7.5rem,0.9fr)_minmax(0,1.4fr)_minmax(9rem,max-content)]"
-          : "grid-cols-[minmax(7.5rem,0.9fr)_minmax(0,1.4fr)_minmax(5.25rem,max-content)]",
-      )}
-    >
+    <ul data-slot="dashboard-breakdown" className="flex flex-col gap-3 text-[0.8125rem]">
       {rows.map((row) => (
-        <li key={row.key} className="col-span-full grid grid-cols-subgrid items-center">
-          <span className={cn("min-w-0 [overflow-wrap:anywhere]", row.others ? "text-[var(--t2)]" : "text-[var(--t1)]")}>{row.label}</span>
-          <span aria-hidden="true" className="h-2.5 overflow-hidden rounded-[0.3125rem] bg-[var(--s3)]">
-            <i className="block h-full rounded-[0.3125rem] bg-[var(--marca)]" style={{ width: `${Math.min(1, row.share ?? 0) * 100}%` }} />
-          </span>
-          <span data-slot="dashboard-breakdown-figure" className="text-right text-[var(--t2)] tabular-nums">
-            <span className="whitespace-nowrap">
-              {counted
-                ? row.sum !== null ? formatDashboardNumber(format, row.sum, counted) : <EmptyValue />
-                : <NumberText value={row.count} />}
+        <li key={row.key} className="flex flex-col gap-1.5">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+            <span className={cn("min-w-0 [overflow-wrap:anywhere]", row.others ? "text-[var(--t2)]" : "text-[var(--t1)]")}>{row.label}</span>
+            <span data-slot="dashboard-breakdown-figure" className="ml-auto text-right text-[var(--t2)] tabular-nums">
+              <span className="whitespace-nowrap">
+                {counted
+                  ? row.sum !== null ? formatDashboardNumber(format, row.sum, counted) : <EmptyValue />
+                  : <NumberText value={row.count} />}
+              </span>
+              {row.share != null ? <>{" · "}<span className="whitespace-nowrap"><PercentText value={row.share} /></span></> : null}
             </span>
-            {row.share != null ? <>{" · "}<span className="whitespace-nowrap"><PercentText value={row.share} /></span></> : null}
+          </div>
+          <span aria-hidden="true" className="h-2 overflow-hidden rounded-[0.3125rem] bg-[var(--s3)]">
+            <i className="block h-full rounded-[0.3125rem] bg-[var(--marca)]" style={{ width: `${Math.min(1, part(row)) * 100}%` }} />
           </span>
         </li>
       ))}
@@ -313,6 +310,12 @@ function BreakdownTable({ rows, counted, person }: {
   const { t } = useTranslation("forms");
   const format = useFormat();
   const [sort, setSort] = useState("-value");
+  const ref = useRef<HTMLDivElement>(null);
+  const box = useChartBox(ref);
+  const longest = Math.max(0, ...rows.map((row) => counted && row.sum !== null ? formatDashboardNumber(format, row.sum, counted).length : 0));
+  const valueRem = counted ? Math.max(9, longest * 0.5 + 2.25) : 7;
+  // Si a la opción le quedan menos de 6rem, va solo la cifra: el porcentaje se lee en el gráfico.
+  const narrow = box !== null && box.width / box.rem < valueRem + 12;
   const columns: Column<BreakdownRow>[] = [
     {
       id: "label",
@@ -330,21 +333,27 @@ function BreakdownTable({ rows, counted, person }: {
       mobile: "status",
       sortable: true,
       sortAs: "number",
-      width: counted ? "9rem" : "7rem",
+      width: `${valueRem}rem`,
       className: "text-right tabular-nums",
-      cell: (row) => counted
-        ? row.sum !== null ? formatDashboardNumber(format, row.sum, counted) : <EmptyValue />
-        : <NumberText value={row.count} />,
+      cell: (row) => <>
+        <span className="whitespace-nowrap">
+          {counted
+            ? row.sum !== null ? formatDashboardNumber(format, row.sum, counted) : <EmptyValue />
+            : <NumberText value={row.count} />}
+        </span>
+      </>,
       sortValue: (row) => counted ? row.sum : row.count,
       compareSortText: compareCanonicalDecimals,
     },
     // A 6rem, «100,00%» entra en un renglón con el margen de la última columna; a 4.5rem se partía por la coma.
-    { id: "share", header: t("forms:dashboard.table.share"), type: "percent", mobile: "status", sortable: true, width: "6rem", value: (row) => row.share },
+    ...(narrow ? [] : [{ id: "share", header: t("forms:dashboard.table.share"), type: "percent", mobile: "status", sortable: true, width: "6rem", value: (row) => row.share } satisfies Column<BreakdownRow>]),
   ];
-  const sorted = [...sortRows(rows.filter((row) => !row.others), columns, sort), ...rows.filter((row) => row.others)];
+  // Sin la columna del porcentaje, su orden no se ve: rige el de la cifra.
+  const shownSort = columns.some(({ id }) => id === sort.replace(/^-/, "")) ? sort : "-value";
+  const sorted = [...sortRows(rows.filter((row) => !row.others), columns, shownSort), ...rows.filter((row) => row.others)];
   return (
-    <div className="overflow-hidden rounded-[0.5rem] border border-[var(--borde)]">
-      <DataTable columns={columns} rows={sorted} rowKey={(row) => row.key} sort={sort} onSortChange={setSort} />
+    <div ref={ref} className="overflow-hidden rounded-[0.5rem] border border-[var(--borde)]">
+      <DataTable columns={columns} rows={sorted} rowKey={(row) => row.key} sort={shownSort} onSortChange={setSort} />
     </div>
   );
 }
@@ -374,7 +383,7 @@ function PeriodTable({ period, bars, valueHeader }: { period: FormDashboardPerio
       sortAs: "number",
       width: "9rem",
       className: "text-right tabular-nums",
-      cell: (bar) => bar.detail,
+      cell: (bar) => <span className="whitespace-nowrap">{bar.detail}</span>,
       sortValue: (bar) => bar.decimal ?? bar.value,
       compareSortText: compareCanonicalDecimals,
     },
@@ -386,39 +395,51 @@ function PeriodTable({ period, bars, valueHeader }: { period: FormDashboardPerio
   );
 }
 
-/** Arriba (263): «Respuestas» y, de cada una de las tres primeras preguntas de número, sus cuatro cifras en un renglón. */
+/**
+ * Las cuatro cifras van en un renglón, de a dos o de a una según el ancho de su tarjeta y el largo de la más larga, para que
+ * un importe no se parta. Los cortes son los de `@container`: el ancho disponible y no el de la pantalla.
+ */
+function kpiGridClass(texts: readonly string[]): string {
+  const longest = Math.max(...texts.map((text) => text.length));
+  if (longest > 15) return "@2xl:grid-cols-2";
+  return cn("@3xl:grid-cols-4 @3xl:gap-x-0 @3xl:[&>*]:px-4 @3xl:[&>*]:shadow-[inset_1px_0_0_var(--borde)] @3xl:[&>*:first-child]:pl-0 @3xl:[&>*:first-child]:shadow-none",
+    longest > 12 ? "@2xs:grid-cols-2" : "grid-cols-2");
+}
+
+/** Arriba (263): «Respuestas» y, de cada una de las tres primeras preguntas de número, sus cuatro cifras. */
 function DashboardKpis({ data }: { data: FormDashboardResponse }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
-  const { phone } = useAppChrome();
   return (
-    <div data-slot="dashboard-kpis" className={phone ? "grid grid-cols-1 gap-2.5" : "flex flex-wrap gap-4"}>
-      <Surface data-slot="dashboard-kpi" className={cn("flex flex-col gap-1 px-4 py-3.5", !phone && "flex-[0_0_12.5rem]")}>
+    <div data-slot="dashboard-kpis" className="flex flex-col gap-2.5 @3xl:flex-row @3xl:flex-wrap @3xl:gap-4">
+      <Surface data-slot="dashboard-kpi" className="flex items-center justify-between gap-3 px-4 py-2.5 @3xl:flex-[0_0_12.5rem] @3xl:flex-col @3xl:items-start @3xl:justify-start @3xl:gap-1 @3xl:py-3.5">
         <span className="text-[0.8125rem] text-[var(--t2)]">{t("forms:dashboard.kpi.received")}</span>
-        <NumberText value={data.total} className="text-left text-[1.625rem] font-bold tracking-[-0.02em] text-[var(--t1)]" />
+        <NumberText value={data.total} className="text-left text-[1.25rem] font-bold tracking-[-0.02em] text-[var(--t1)] @3xl:text-[1.375rem]" />
       </Surface>
-      {data.numbers.slice(0, maxKpiNumbers).map((number) => (
-        <Surface key={number.fieldId} role="group" aria-label={number.label} data-slot="dashboard-kpi-group"
-          className={cn("flex flex-col px-4 py-3.5", !phone && "min-w-0 flex-[1_1_35rem]")}>
-          <span className="text-[0.8125rem] font-semibold [overflow-wrap:anywhere] text-[var(--t1)] max-md:text-[0.875rem]">{number.label}</span>
-          <div className={cn("mt-1 grid", phone ? "mt-1.5 grid-cols-2 gap-x-3.5 gap-y-3" : "grid-cols-4")}>
-            {([
-              ["sum", number.sum],
-              ["average", number.average],
-              ["min", number.min],
-              ["max", number.max],
-            ] as const).map(([key, value]) => (
-              <div key={key} data-slot="dashboard-kpi-cell"
-                className={cn("flex min-w-0 flex-col gap-1", !phone && "px-4 shadow-[inset_1px_0_0_var(--borde)] first:pl-0 first:shadow-none")}>
-                <span className="text-[0.8125rem] text-[var(--t2)]">{t(`forms:dashboard.kpi.${key}`)}</span>
-                <b className="text-[1.625rem] font-bold tracking-[-0.02em] [overflow-wrap:anywhere] text-[var(--t1)] tabular-nums max-md:text-[1.25rem]">
-                  {value != null ? formatDashboardNumber(format, value, number) : <EmptyValue />}
-                </b>
-              </div>
-            ))}
-          </div>
-        </Surface>
-      ))}
+      {data.numbers.slice(0, maxKpiNumbers).map((number) => {
+        const figures = ([
+          ["sum", number.sum],
+          ["average", number.average],
+          ["min", number.min],
+          ["max", number.max],
+        ] as const).map(([key, value]) => ({ key, text: value != null ? formatDashboardNumber(format, value, number) : null }));
+        return (
+          <Surface key={number.fieldId} role="group" aria-label={number.label} data-slot="dashboard-kpi-group"
+            className="@container flex min-w-0 flex-col px-4 py-2.5 @3xl:flex-[1_1_35rem] @3xl:py-3.5">
+            <span className="text-[0.8125rem] font-semibold [overflow-wrap:anywhere] text-[var(--t1)]">{number.label}</span>
+            <div className={cn("mt-1 grid gap-x-3.5 gap-y-2", kpiGridClass(figures.map(({ text }) => text ?? "")))}>
+              {figures.map(({ key, text }) => (
+                <div key={key} data-slot="dashboard-kpi-cell" className="flex min-w-0 flex-col gap-0.5">
+                  <span className="text-[0.8125rem] text-[var(--t2)]">{t(`forms:dashboard.kpi.${key}`)}</span>
+                  <b className="text-[1.125rem] font-bold tracking-[-0.02em] [overflow-wrap:anywhere] text-[var(--t1)] tabular-nums @3xl:text-[1.375rem]">
+                    {text ?? <EmptyValue />}
+                  </b>
+                </div>
+              ))}
+            </div>
+          </Surface>
+        );
+      })}
     </div>
   );
 }
@@ -612,9 +633,9 @@ export function FormDashboard({ formId, filters, filtered, onClearFilters, toolb
   } else {
     body = (
       <div aria-busy={dashboardQuery.isPlaceholderData || undefined}
-        className={cn("flex flex-col gap-2.5 transition-opacity md:gap-4", dashboardQuery.isPlaceholderData && "opacity-60")}>
+        className={cn("@container flex flex-col gap-2.5 transition-opacity md:gap-4", dashboardQuery.isPlaceholderData && "opacity-60")}>
         <DashboardKpis data={data} />
-        <div data-slot="dashboard-grid" className="grid grid-cols-1 gap-2.5 md:grid-cols-2 md:gap-4">
+        <div data-slot="dashboard-grid" className="grid grid-cols-1 gap-2.5 @3xl:grid-cols-2 @3xl:gap-4">
           {visible.map((card) => (
             <DashboardCardView
               key={card.key}
@@ -638,7 +659,7 @@ export function FormDashboard({ formId, filters, filtered, onClearFilters, toolb
   }
 
   const content = (
-    <div className="flex flex-col gap-3 md:gap-3.5">
+    <div className="flex flex-col gap-3 max-md:mx-3 max-md:mt-3 md:gap-3.5">
       {phone && ready && !emptyForm && !noMatch ? groupBy : null}
       {/* En la barra no se encoge (`.tb-seg` del tablero: 192 y flex-shrink 0) y crece a lo que pide «Semana», que con el margen
           de cada botón no entra en un tercio de 192: las tres partes iguales y cada nombre en un renglón. */}
@@ -740,7 +761,7 @@ function DashboardCardView({ card, data, period, settings, table, onToggleTable,
 
   return (
     <Surface role="region" aria-labelledby={titleId} data-slot="dashboard-card" data-card={card.key}
-      className={cn("flex min-w-0 flex-col", card.kind === "received" && "md:col-span-2")}>
+      className={cn("flex min-w-0 flex-col", card.kind === "received" && "@3xl:col-span-2")}>
       <div className="flex items-start justify-between gap-2 pt-3 pr-2 pb-1 pl-4">
         <div className="flex min-w-0 flex-col gap-0.5">
           <h2 id={titleId} className="text-[0.875rem] font-semibold [overflow-wrap:anywhere] text-[var(--t1)]">{title}</h2>

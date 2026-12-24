@@ -25,8 +25,28 @@ export function toValues(settings: Settings): Values {
   return values;
 }
 
-export function getDocumentLimitRange(settings: Settings, key: DocumentLimitKey) {
+const platformFields = { maxFileMiB: "platformMaxFileMiB", ...documentLimitFields } as const;
+
+export type SettingsTab = "all" | "files" | "documents" | "reading" | "periods";
+const files: readonly SettingsKey[] = ["maxFileMiB"];
+const periods: readonly SettingsKey[] = ["proposedExpiryDays", "discardedRetentionDays"];
+
+/** Cómo se reparten los límites en pestañas. Un límite que la API todavía no manda no se muestra. */
+export function getSettingsTabs(settings: Settings, platform: boolean): { value: SettingsTab; keys: SettingsKey[] }[] {
+  const groups: [SettingsTab, readonly SettingsKey[]][] = platform
+    ? [["files", files], ["reading", documentLimitKeys.filter((key) => !periods.includes(key))], ["periods", periods]]
+    : [["all", settingsKeys], ["files", files], ["documents", documentLimitKeys]];
+  return groups.map(([value, keys]) => ({ value, keys: keys.filter((key) => typeof settings[key] === "number") }))
+    .filter(({ value, keys }) => keys.length > (value === "all" ? 1 : 0));
+}
+
+/** Rige el menor entre lo que eligió la organización y el máximo de Plataforma. */
+export function effectiveLimit(value: number | null | undefined, configured: number, maximum: number) {
+  return Math.min(value ?? configured, maximum);
+}
+
+export function getLimitRange(settings: Settings, key: SettingsKey) {
   const { minimum, maximum } = validationConstraints.UpdateFormSettingsHttpRequest[key];
-  const platformMaximum = "platformMaxFileMiB" in settings ? settings[documentLimitFields[key]] : undefined;
+  const platformMaximum = "platformMaxFileMiB" in settings ? (settings as Partial<Record<(typeof platformFields)[SettingsKey], number>>)[platformFields[key]] : undefined;
   return { minimum, maximum: Math.min(maximum, platformMaximum ?? maximum), hardMaximum: maximum };
 }

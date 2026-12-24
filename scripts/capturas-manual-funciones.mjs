@@ -49,7 +49,7 @@ export const cases = [
   ["formularios/biblioteca", "22", "frm-biblioteca-con-plantillas"],
   ["formularios/corregir-y-anular", "21", "frm-respuesta-corregir-corregir"],
   ["formularios/sugerencias", "23", "frm-editor-sugerencias-sugerencias"],
-  ["formularios/configuracion", "18", "frm-config-org-sin-cambios"],
+  ["formularios/configuracion", "25", "frm-config-org-e25-documentos-recibidos"],
   ["whatsapp/conectar-un-numero", "11", "wa-admin-menu-del-numero"],
   ["whatsapp/bot-y-equipos", "11", "wa-equipos-lista"],
   ["whatsapp/contactos", "11", "wa-contactos-lista"],

@@ -273,7 +273,7 @@ export function buildGallery() {
   add("resultado", "FRM-Cargar-Enviada", "Una opción dada de baja", withdrawn);
   pair("propias", "FRM-Respuestas-Propias", "Lo suyo", makeApp(sheetPath, { responses: ownSheet, readyTexts: [receipt.displayNumber, "Agregar respuesta"] }),
     makeApp(sheetPath, { responses: ownSheet, readyTexts: [receipt.displayNumber] }));
-  pair("planilla", "FRM-Respuestas-20", "Planilla", sheet(), sheet(), "Respuestas");
+  pair("planilla", "FRM-Respuestas-20", "Planilla", sheet(), sheet([], { readyTexts: [position.displayNumber] }), "Respuestas");
   add("planilla", "M-FRM-Respuestas-20", "Filtros", sheet([click("Filtros de respuestas")], { readySelector: dialog, readyTexts: ["Canal"] }));
   pair("detalle", "FRM-Respuesta-20", "Respuesta", record(position, false), record(position, true));
   pair("detalle", "FRM-Respuesta-20", "Actividad", record(position, false, true), record(position, true, true));

@@ -52,13 +52,14 @@ function formSettings(platform, phone) {
   const endpoint = platform ? platformSettingsApi : orgSettingsApi;
   const initial = platform ? { maxFileMiB: 25, version: 3 } : initialSettings;
   const changed = fill(settingLabel, platform ? "15" : "12");
-  const save = click("Guardar cambios");
+  const save = click(platform ? "Revisar cambios" : "Guardar cambios");
+  const confirm = platform ? [click("Guardar cambios")] : [];
   const base = (name, overrides) => viewed(name, {
     route: platform ? "/plataforma/formularios/configuracion" : settingsRoute,
     fixture: platform ? "visual-operator" : "visual-owner",
     me: platform ? visualOperator : formFilesOwner,
     responses: [get(endpoint, initial)],
-    readyTexts: [settingsHeading, "Archivos de las respuestas"],
+    readyTexts: [settingsHeading, platform ? "Archivos de las respuestas" : "Límites"],
     ...overrides,
   });
   return [
@@ -66,14 +67,14 @@ function formSettings(platform, phone) {
     base(platform ? "La (i) del máximo" : "La (i) del tamaño", {
       actions: [info(settingLabel)], readySelector: tooltip, readyTexts: ["De 1 a 25 MB"],
     }),
-    ...(!phone ? [base("Con cambios", { actions: [changed], readyTexts: ["Guardar cambios"] })] : []),
+    ...(!phone ? [base("Con cambios", { actions: [changed], readyTexts: [platform ? "Revisar cambios" : "Guardar cambios"] })] : []),
     base("Fuera de rango", { actions: [fill(settingLabel, "26"), save], readyTexts: ["Elegí un tamaño entre 1 y 25 MB."] }),
     ...(!platform && !phone ? [base("La plataforma bajó su máximo", {
       responses: [get(endpoint, { maxFileMiB: 18, platformMaxFileMiB: 15, version: 3 })],
       readyTexts: ["Hoy vale 15 MB"],
     })] : []),
     base("Otra persona cambió la configuración", {
-      actions: [changed, save], responses: [get(endpoint, initial), problem("PUT", endpoint, 409, "General.ConcurrencyConflict")],
+      actions: [changed, save, ...confirm], responses: [get(endpoint, initial), problem("PUT", endpoint, 409, "General.ConcurrencyConflict")],
       readyTexts: [settingsConflict],
     }),
     ...(!platform ? [base("Solo lectura", { me: meReadOnly })] : []),

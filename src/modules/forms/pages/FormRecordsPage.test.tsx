@@ -2,7 +2,7 @@ import { act, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
-import { asPhone, cardData } from "@/test/utils/phone";
+import { asPhone } from "@/test/utils/phone";
 import { clearAccessError } from "@/shared/api/accessErrorStore";
 import { createQueryClient } from "@/shared/api/queryClient";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
@@ -176,7 +176,7 @@ describe("FormRecordsPage (E15 · F3)", () => {
     );
     const { client } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
     expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
-    expect(screen.queryByText("Respuestas · versión 4 publicada")).toBeNull();
+    expect(screen.queryByText("Versión 4 publicada")).toBeNull();
     expect(screen.getByText("De baja · versión 4")).toBeVisible();
     try {
       // Al releer el catálogo, la cultura de la cuenta tiene prioridad sobre la del navegador.
@@ -204,6 +204,7 @@ describe("FormRecordsPage (E15 · F3)", () => {
     const { user } = mountForms(formsMember(["formrecords.create"]), `/org/formularios/${formId}/respuestas`);
     expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
     expect(screen.getByRole("columnheader", { name: "Empresa" })).toBeInTheDocument();
+    expect(document.querySelector("[data-slot=page-cover]")).toHaveTextContent("Mis respuestas · 2 respuestas");
     expect(screen.queryByRole("columnheader", { name: "Cargó" })).not.toBeInTheDocument();
     expect(screen.queryByRole("tab", { name: "Tablero" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Exportar a Excel" })).not.toBeInTheDocument();
@@ -246,14 +247,16 @@ describe("FormRecordsPage (E15 · F3)", () => {
     try {
       const { user } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
       const row = await screen.findByRole("link", { name: "VIS-000130" });
-      expect(within(row.closest(phone ? "li" : "tr")!).getByText("No se mostró")).toBeVisible();
-      expect(within(row.closest(phone ? "li" : "tr")!).getByText("3 ítems")).toBeVisible();
-      expect(within(row.closest(phone ? "li" : "tr")!).getByText("Sin respuesta")).toBeVisible();
       expect(screen.getByText(/\$\s*2\.506,50/)).toBeVisible();
       if (phone) {
-        const other = screen.getByRole("link", { name: "VIS-000127" });
-        expect(cardData(other.closest("li")!)).toContainEqual(["Productos", "—"]);
+        // El importe es el primer cálculo; sin él no va nada, ni «Sin respuesta» ni un guion. El bloque se ve adentro.
+        expect(row.closest("li")).toHaveTextContent(/^VIS-000130Recibida\s*Cliente Corralón El Puente$/u);
+        expect(screen.getByRole("link", { name: "VIS-000127" }).closest("li")).toHaveTextContent(/Total \$\s*2\.506,50$/u);
+        expect(screen.queryByText("3 ítems")).not.toBeInTheDocument();
       } else {
+        for (const text of ["No se mostró", "3 ítems", "Sin respuesta"]) {
+          expect(within(row.closest("tr")!).getByText(text)).toBeVisible();
+        }
         expect(within(screen.getByRole("columnheader", { name: "Productos" })).queryByRole("button")).not.toBeInTheDocument();
         await user.click(within(screen.getByRole("columnheader", { name: "Total" })).getByRole("button", { name: "Total" }));
         await waitFor(() => expect(requests.at(-1)).toMatchObject({ sort: "-field", sortFieldId: totalId }));
@@ -338,7 +341,7 @@ describe("FormRecordsPage (E15 · F3)", () => {
 
     const { container, router, user } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
 
-    expect(await screen.findByText("Respuestas · versión 4 publicada")).toBeVisible();
+    expect(await screen.findByText("Versión 4 publicada")).toBeVisible();
     expect(await screen.findByRole("link", { name: "VIS-000130" })).toHaveAttribute(
       "href",
       `/org/formularios/${formId}/respuestas?respuesta=${rec1}`,
@@ -511,7 +514,7 @@ describe("FormRecordsPage (E15 · F3)", () => {
     expect(screen.queryByText("Paula Méndez")).not.toBeInTheDocument();
   });
 
-  it("en el teléfono renderiza tarjetas hacia pantalla completa y pasa vitest-axe", async () => {
+  it("en el teléfono cada respuesta va en dos líneas, abre su pantalla completa y pasa vitest-axe", async () => {
     const restore = asPhone();
     try {
       server.use(
@@ -523,21 +526,10 @@ describe("FormRecordsPage (E15 · F3)", () => {
       // En el teléfono, «Exportar a Excel» va en «Acciones» (F7).
       expect(screen.getByRole("button", { name: "Acciones de Visita a cliente" })).toBeVisible();
       expect(cardLink).toHaveAttribute("href", `/org/formularios/${formId}/respuestas/${rec1}/completa`);
-      expect(cardData(cardLink.closest("li")!)).toEqual([
-        ["Recibida", "15/10/2026, 16:20"],
-        ["Cargó", "Paula Méndez"],
-        ["Empresas", "Delta S.A."],
-        ["Canal", "WhatsApp"],
-        ["Cliente", "Corralón El Puente"],
-      ]);
-      const customerCard = screen.getByRole("link", { name: "VIS-000127" });
-      expect(cardData(customerCard.closest("li")!)).toEqual([
-        ["Recibida", "14/10/2026, 09:30"],
-        ["Cargó", "Marta Gil"],
-        ["Es cliente", "Sí"],
-        ["Canal", "WhatsApp"],
-        ["Cliente", "Ferretería Sur"],
-      ]);
+      expect(cardLink.closest("li")).toHaveTextContent(/^VIS-000130Recibida\s*Cliente Corralón El Puente$/u);
+      // Si la respondió un cliente, es él.
+      expect(screen.getByRole("link", { name: "VIS-000127" }).closest("li")).toHaveTextContent(/^VIS-000127Recibida\s*Cliente Marta Gil$/u);
+      expect(document.querySelector("[data-slot=page-cover]")).toHaveTextContent("Versión 4 publicada · 24 respuestas");
       expect(await axe(container)).toHaveNoViolations();
     } finally {
       restore();
@@ -771,13 +763,13 @@ describe("FormRecordsPage (E16 · F6)", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it("en el teléfono no hay «Columnas» y la tarjeta no trae la subcolumna del filtro", async () => {
+  it("en el teléfono no hay «Columnas» y la fila no trae la subcolumna del filtro", async () => {
     const restore = asPhone();
     try {
       mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
       const cardLink = await screen.findByRole("link", { name: "VIS-000130" });
       expect(screen.queryByRole("button", { name: "Columnas" })).not.toBeInTheDocument();
-      expect(cardData(cardLink.closest("li")!).map(([label]) => label)).not.toContain("Cliente · Zona");
+      expect(cardLink.closest("li")).not.toHaveTextContent("Cliente · Zona");
       expect(screen.queryByText("Centro")).not.toBeInTheDocument();
     } finally {
       restore();

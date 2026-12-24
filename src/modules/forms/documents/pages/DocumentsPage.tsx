@@ -1,30 +1,29 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { ArrowRight, Eye, FileImage, FileSpreadsheet, FileText, FileType, RotateCcw, Trash2, type LucideIcon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { defaultPageSize, isPageSize, type PageSize } from "@/shared/api/pageSizes";
+import { countOf } from "@/shared/format/countOf";
+import { useFormat } from "@/shared/format/useFormat";
 import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
+import { focusIdentity } from "@/shared/hooks/useListReturn";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import type { ModuleContentProps } from "@/shared/modules/types";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
-import { ListCard } from "@/shared/ui/app/ListRow";
-import { Button } from "@/shared/ui/button";
+import { CompactIdentity, CompactPhoneRow } from "@/shared/ui/app/ListRow";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
 import { FilterBar, type FilterBarFilter } from "@/shared/ui/FilterBar";
-import { DateText } from "@/shared/ui/format/DateText";
-import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { Page } from "@/shared/ui/Page";
 import { Pagination } from "@/shared/ui/Pagination";
 import { RowActions } from "@/shared/ui/RowActions";
 import { Surface } from "@/shared/ui/Surface";
-import { Link, useLocation, useSearchParams } from "react-router";
+import { useLocation, useSearchParams } from "react-router";
 import { z } from "zod";
 import { assistantProposalParam } from "@/shared/assistant-actions";
 import { schemaEnums } from "@/shared/api/generated/validation";
 import type { FormRecordReceivedPreset } from "../../api/types";
 import { ALL_FILTER_OPTION, recordScopeKey } from "../../lib/recordFilters";
-import { formatRespondentName } from "../../lib/values";
-import { formRecordQuickViewPath } from "../../registration";
 import { documentSenderOptions, documentsQueryKey, fetchDocumentFacets, searchDocuments } from "../api";
 import { DocumentPanel, type DocumentPanelIntent } from "../components/DocumentPanel";
 import { DocumentStatus } from "../components/DocumentStatus";
@@ -53,7 +52,9 @@ export function DocumentsPage({ me }: ModuleContentProps) {
 
 function DocumentsWorkspace({ scope, allowReading, allowBuilding }: { scope: string; allowReading: boolean; allowBuilding: boolean }) {
   const { t } = useTranslation(["forms", "common"]);
+  const format = useFormat();
   const { phone } = useAppChrome();
+  const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const location = useLocation();
   const [params, setParams] = useSearchParams();
   const id = z.guid().safeParse(params.get(documentSelectionKey)).data ?? null;
@@ -89,6 +90,17 @@ function DocumentsWorkspace({ scope, allowReading, allowBuilding }: { scope: str
   }, [id, location.state, params, proposalId, setParams, sort]);
   const totalPages = query.isPlaceholderData ? undefined : query.data?.totalPages;
   if (totalPages !== undefined && page > Math.max(1, totalPages)) setPage(Math.max(1, totalPages));
+
+  // En el teléfono la consulta reemplaza a la lista: al volver, el foco va a la fila que la abrió, ya con la lista releída.
+  const consulted = useRef<string | null>(null);
+  const listed = query.isSuccess && !query.isFetching;
+  useEffect(() => {
+    if (id) consulted.current = phone ? id : null;
+    else if (consulted.current && listed) {
+      focusIdentity(consulted.current);
+      consulted.current = null;
+    }
+  }, [id, listed, phone]);
 
   // Mientras cambian filtros, página u orden, la respuesta anterior no ubica el documento en la nueva lista.
   const settled = !query.isPlaceholderData && !query.isError && query.data?.page === page ? query.data : undefined;
@@ -139,7 +151,7 @@ function DocumentsWorkspace({ scope, allowReading, allowBuilding }: { scope: str
   const filtersOfPage: FilterBarFilter[] = [
     makeFilter("form", t("forms:documents.form"), t("forms:documents.allForms"), filters.form, filterOptions(fields?.forms),
       (next) => setFilter("form", next)),
-    makeFilter("state", t("forms:documents.state"), t("forms:documents.allStates"), filters.state,
+    makeFilter("state", t("forms:documents.readState"), t("forms:documents.allReadStates"), filters.state,
       schemaEnums.FormDocumentState.map((state) => ({ value: state, label: stateLabel(state) })),
       (next) => setFilter("state", schemaEnums.FormDocumentState.find((state) => state === next))),
     makeFilter("company", t("forms:documents.company"), t("forms:documents.allCompanies"), filters.company,
@@ -168,27 +180,22 @@ function DocumentsWorkspace({ scope, allowReading, allowBuilding }: { scope: str
       ]} />;
   }
 
+  const identity = (row: FormDocumentRow) => <CompactIdentity id={row.id} leading={<DocumentTypeIcon mediaType={row.mediaType} />}
+    title={row.fileName} onOpen={() => open(row.id)} />;
   const columns: Column<FormDocumentRow>[] = [
-    { id: "fileName", header: t("forms:documents.file"), type: "custom", mobile: "primary", width: "14.5rem",
-      cell: (row) => <Button type="button" variant="link" size="sm" className="w-full justify-start text-left whitespace-normal"
-        data-document-link={row.id} onClick={() => open(row.id)}>
-        <DocumentTypeIcon mediaType={row.mediaType} /><span className="min-w-0 [overflow-wrap:anywhere]">{row.fileName}</span>
-      </Button> },
-    { id: "state", header: t("forms:documents.state"), sortable: true, sortAs: "status", type: "custom", minWidth: "12rem", cell: stateCell },
-    { id: "receivedAtUtc", header: t("forms:documents.received"), sortable: true, type: "dateTime",
-      minWidth: "8.25rem", value: (row) => row.receivedAtUtc },
-    { id: "sender", header: t("forms:documents.sentBy"), sortable: true, type: "text",
-      minWidth: "10rem", value: (row) => formatRespondentName(row.sender, t) },
-    { id: "senderKind", header: t("forms:documents.customer"), sortable: true, type: "boolean",
-      minWidth: "6rem", value: (row) => row.sender.kind === "Contact" },
-    { id: "formName", header: t("forms:documents.form"), sortable: true, type: "text", minWidth: "9rem", value: (row) => row.formName },
-    { id: "company", header: t("forms:documents.company"), sortable: true, type: "text", minWidth: "9rem", value: (row) => row.company?.name },
-    { id: "summary", header: t("forms:documents.summary"), type: "text", minWidth: "10rem", value: (row) => row.summary },
-    { id: "record", header: t("forms:documents.record"), sortable: true, type: "custom", minWidth: "8rem",
-      cell: (row) => row.record ? <Link to={formRecordQuickViewPath(row.record.definitionId, row.record.id)}>{row.record.displayNumber}</Link> : <EmptyValue /> },
-    { id: "deleteAtUtc", header: t("forms:documents.deleteAt"), sortable: true, type: "dateTime",
-      minWidth: "8.25rem", value: (row) => row.deleteAtUtc },
-    { id: "actions", header: t("forms:forms.columns.actions"), type: "actions", pinned: "right", width: "3.125rem", cell: rowActions },
+    { id: "fileName", header: t("forms:documents.file"), type: "custom", mobile: "primary", cell: identity },
+    { id: "state", header: t("forms:documents.readState"), sortable: true, sortAs: "status", type: "custom", cell: stateCell },
+    { id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: rowActions },
+  ];
+  // Lo que salió de la fila se ve en la consulta y sigue ordenando la lista.
+  const sortColumns = [...columns,
+    { id: "receivedAtUtc", header: t("forms:documents.received"), sortable: true, type: "dateTime" as const },
+    { id: "sender", header: t("forms:documents.sentBy"), sortable: true, type: "text" as const },
+    { id: "senderKind", header: t("forms:documents.customer"), sortable: true, type: "boolean" as const },
+    { id: "formName", header: t("forms:documents.form"), sortable: true, type: "text" as const },
+    { id: "company", header: t("forms:documents.company"), sortable: true, type: "text" as const },
+    { id: "record", header: t("forms:documents.record"), sortable: true, type: "text" as const },
+    { id: "deleteAtUtc", header: t("forms:documents.deleteAt"), sortable: true, type: "dateTime" as const },
   ];
   const chosen = query.data?.items.find((row) => row.id === id);
   const closeSearch = publicDocumentParams(null, sort).toString();
@@ -200,23 +207,18 @@ function DocumentsWorkspace({ scope, allowReading, allowBuilding }: { scope: str
   if (phone && panel) return panel;
   const items = query.data?.items ?? [];
   const result = query.data;
-  return <Page title={title}>
-    <FilterBar label={title} searchLabel={t("forms:documents.search")} searchValue={privateSearch}
-      onSearchChange={(text) => { setPrivateSearch(text); setPage(1); }} filters={filtersOfPage} onClear={clear}
-      clearLabel={t("common:filters.clearAll")} phoneTools="search-and-filter" screen={title}
-      sort={{ columns, value: sort, onChange: setSort }} />
-    <Surface phoneFlush>
-      <DataTable columns={columns} rows={items} rowKey={(row) => row.id} openRowKey={id}
+  return <Page title={title} phoneBody="gray" cover={{ leading: <FileText className="size-5" /> }}
+    summary={result ? t("forms:documents.count", countOf(format, result.totalCount)) : t("forms:documents.readingTitle")}>
+    <Surface className="overflow-hidden rounded-2xl max-md:mx-3 max-md:mt-3">
+      <FilterBar label={title} searchLabel={t("forms:documents.search")} searchValue={privateSearch}
+        onSearchChange={(text) => { setPrivateSearch(text); setPage(1); }} filters={filtersOfPage} onClear={clear}
+        clearLabel={t("common:filters.clearAll")} phoneTools="compact" className="rounded-none border-0 md:p-4" screen={title}
+        sort={{ columns: sortColumns, value: sort, onChange: setSort }} />
+      <DataTable preferList={narrow} columns={columns} rows={items} rowKey={(row) => row.id} openRowKey={id}
         isLoading={query.isPending} isFetching={query.isFetching} failure={query.error}
         error={query.isError ? t("forms:documents.loadError") : undefined} onRetry={() => void query.refetch()}
         emptyTitle={t(privateSearch || Object.values(filters).some(Boolean) ? "forms:documents.noMatches" : "forms:documents.empty")} sort={sort} onSortChange={setSort}
-        mobileRow={(row) => <ListCard leading={<DocumentTypeIcon mediaType={row.mediaType} />} title={row.fileName} onClick={() => open(row.id)}
-          fields={[
-            { label: t("forms:documents.form"), value: row.formName ?? <EmptyValue /> },
-            { label: t("forms:documents.sentBy"), value: formatRespondentName(row.sender, t) },
-            { label: t("forms:documents.received"), value: <DateText value={row.receivedAtUtc} kind="dateTime" /> },
-            { label: t("forms:documents.state"), value: stateCell(row) },
-          ]} trailing={rowActions(row)} />} />
+        mobileRow={(row) => <CompactPhoneRow identity={identity(row)} summary={stateCell(row)} trailing={rowActions(row)} />} />
       {!query.isError && result && result.totalCount > 0 && result.totalPages !== undefined && result.hasNext !== undefined
         && result.hasPrevious !== undefined && <Pagination page={page} pageSize={pageSize} totalCount={result.totalCount}
           totalPages={result.totalPages} hasNext={result.hasNext} hasPrevious={result.hasPrevious}
@@ -228,7 +230,9 @@ function DocumentsWorkspace({ scope, allowReading, allowBuilding }: { scope: str
 
 function DocumentTypeIcon({ mediaType }: { mediaType: string }) {
   const Icon = documentIcons[mediaType] ?? FileText;
-  return <Icon aria-hidden="true" className="size-5 shrink-0" />;
+  return <span aria-hidden="true" className="inline-flex size-8 shrink-0 items-center justify-center rounded-[0.5rem] bg-[var(--marca-t)] text-[var(--marca-tx)]">
+    <Icon className="size-4" />
+  </span>;
 }
 
 function publicDocumentParams(id: string | null, sort: string, proposalId?: string) {

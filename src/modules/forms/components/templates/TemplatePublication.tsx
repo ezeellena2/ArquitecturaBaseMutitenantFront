@@ -8,6 +8,7 @@ import { isReauthenticationCancelled, useRecentAuthenticationPurpose } from "@/s
 import { useFormat } from "@/shared/format/useFormat";
 import { useCursorList } from "@/shared/hooks/useCursorList";
 import { useDialogFailure } from "@/shared/hooks/useDialogFailure";
+import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { Button } from "@/shared/ui/button";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
 import { ListCard } from "@/shared/ui/app/ListRow";
@@ -41,7 +42,7 @@ export function TemplatePublication({ template }: { readonly template: PlatformT
   ];
   return <div className="space-y-3">
     <Section title={t("formsLibrary:publication")}>
-      <DetailGrid items={[
+      <DetailGrid flush items={[
         { key: "used", label: t("formsLibrary:usedBy"), value: format.formatInteger(template.usedByCount) },
         { key: "date", label: t("formsLibrary:lastPublished"), value: lastPublishedAt ? <DateText value={lastPublishedAt} kind="dateTime" /> : t("formsLibrary:noPublication") },
         ...(retired ? [
@@ -74,6 +75,7 @@ export function TemplatePublishDialog({ template, onClose, onPublished }: {
   const { t } = useTranslation(["formsLibrary", "forms", "common", "errors"]);
   const format = useFormat();
   const form = useId();
+  const restoreFocus = useRestoreFocusOnClose();
   const cancel = useRef<HTMLButtonElement>(null);
   const [reason, setReason] = useState("");
   const [attempted, setAttempted] = useState(false);
@@ -114,7 +116,7 @@ export function TemplatePublishDialog({ template, onClose, onPublished }: {
     return issue.path.toLowerCase().startsWith("pdfdesign") ? t("formsLibrary:templatePdf") : t("formsLibrary:template");
   };
   return <Dialog open onOpenChange={(open) => { if (!open && !publish.isPending) close(); }}>
-    <DialogContent aria-describedby={undefined} showCloseButton={false} onOpenAutoFocus={(event) => { event.preventDefault(); cancel.current?.focus(); }}>
+    <DialogContent aria-describedby={undefined} showCloseButton={false} onCloseAutoFocus={restoreFocus} onOpenAutoFocus={(event) => { event.preventDefault(); cancel.current?.focus(); }}>
       <DialogHeader><DialogTitle>{title}</DialogTitle></DialogHeader>
       <DialogBody className="space-y-3">
         {check.isPending ? <p role="status" className="flex items-center gap-2"><Spinner decorative />{t("formsLibrary:checkPublication")}</p>

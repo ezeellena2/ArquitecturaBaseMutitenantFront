@@ -5266,7 +5266,7 @@
         "readySelector": "main",
         "readyTexts": [
           "Configuración de Formularios",
-          "Archivos de las respuestas"
+          "Límites"
         ],
         "responses": [
           {
@@ -6264,7 +6264,7 @@
         "readySelector": "main",
         "readyTexts": [
           "Configuración de Formularios",
-          "Archivos de las respuestas"
+          "Límites"
         ],
         "responses": [
           {
@@ -6407,7 +6407,7 @@
         "readySelector": "main",
         "readyTexts": [
           "Configuración de Formularios",
-          "Archivos de las respuestas"
+          "Límites"
         ],
         "responses": [
           {
@@ -6565,7 +6565,7 @@
         "readySelector": "main",
         "readyTexts": [
           "Configuración de Formularios",
-          "Archivos de las respuestas"
+          "Límites"
         ],
         "responses": [
           {
@@ -7759,7 +7759,7 @@
         "readySelector": "main",
         "readyTexts": [
           "Configuración de Formularios",
-          "Archivos de las respuestas"
+          "Límites"
         ],
         "responses": [
           {
@@ -7902,7 +7902,7 @@
         "readySelector": "main",
         "readyTexts": [
           "Configuración de Formularios",
-          "Archivos de las respuestas"
+          "Límites"
         ],
         "responses": [
           {
@@ -8239,7 +8239,7 @@
         ],
         "readySelector": "main",
         "readyTexts": [
-          "Guardar cambios"
+          "Revisar cambios"
         ],
         "responses": [
           {
@@ -8336,7 +8336,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Guardar cambios",
+            "name": "Revisar cambios",
             "exact": true
           }
         ],
@@ -8434,6 +8434,12 @@
             "role": "textbox",
             "name": "Tamaño máximo de un archivo",
             "value": "15",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Revisar cambios",
             "exact": true
           },
           {

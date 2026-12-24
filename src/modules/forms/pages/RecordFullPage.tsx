@@ -7,6 +7,7 @@ import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import { cn } from "@/shared/lib/utils";
 import type { ModuleContentProps } from "@/shared/modules/types";
+import { AppBarTools } from "@/shared/ui/app/AppBarTools";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
 import { EmptyState } from "@/shared/ui/EmptyState";
@@ -27,7 +28,7 @@ import { FormRecordScopeContext } from "../hooks/formRecordScope";
 import { approvalPosition, useFormApprovalReading } from "../hooks/useFormApprovalReading";
 import { useRecordReading } from "../hooks/useRecordReading";
 import { useRecordWorkflow } from "../hooks/useRecordWorkflow";
-import { cachedFormSummary } from "../lib/formTabs";
+import { cachedFormSummary, formCover } from "../lib/formTabs";
 import {
   buildFormRecordFilters,
   approvalFullHref,
@@ -53,8 +54,9 @@ export function RecordFullPage({ me }: ModuleContentProps) {
 /**
  * Una respuesta en su pantalla (163, 263 y 267; tableros FRM-Respuesta-Completa y M-FRM-Respuesta), la de un enlace
  * compartido y la del teléfono, que no tiene vista rápida:
- * - En la banda, el número con su versión, la línea gris de quién y cuándo y, a la derecha, «Abrir conversación» (solo con
- *   la conversación, en su bandeja), la posición y ↑ ↓; en el teléfono, ese renglón queda fijo debajo de la barra.
+ * - En la banda, el número con su versión, quién y cuándo, si es cliente y sus empresas y, a la derecha, «Abrir conversación»
+ *   (solo con la conversación, en su bandeja), la posición y ↑ ↓; en el teléfono, ese renglón queda fijo debajo de la barra y
+ *   el ⋮ va en ella. «Rechazar» y «Aprobar» van en el pie (V4D-Aprobacion).
  * - Debajo, las zonas a todo el ancho y «Actividad», abierta: en la compu, la tabla de ocho columnas; en el teléfono, recuadros.
  * - Desde la planilla (la marca va en la navegación, no en la dirección) usa sus filtros y su orden; una entrada directa
  *   usa solo lo público de la dirección y deja la planilla sin filtros privados.
@@ -154,11 +156,12 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
       void navigate(recordFullHref(formId, result.recordId, currentView), { replace: true, state: recordLinkState(result.displayNumber) });
     }}
     shell={({ title, versionNumber, actions, content }) => {
-      const editedVersion = <span className="text-xs font-medium text-[var(--t2)]">
+      const editedVersion = <span className={cn("text-xs font-medium", phone && "text-[var(--t2)]")}>
         {t("forms:recordDetail.version", { n: format.formatInteger(versionNumber) })}
       </span>;
-      return <Page title={title} titleAside={phone ? undefined : editedVersion} phoneTitleAside={editedVersion} backTo={back}
-        status={recordAnsweredLine(detail, t, format)} actions={actions}>{content}</Page>;
+      return <Page title={title} titleAside={phone ? undefined : editedVersion} phoneTitleAside={editedVersion} phoneSubtitle={false}
+        backTo={back} cover={formCover} summary={recordAnsweredLine(detail, t, format)}
+        phoneBody="gray" footerActions actions={actions}>{phone ? <div className="mx-3 mt-3">{content}</div> : content}</Page>;
     }} />;
 
   if (reading.notFound || isNotFoundError(columnsQuery.error)) {
@@ -177,12 +180,18 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
 
   const number = detail?.displayNumber ?? linkState.number;
   const version = detail
-    ? <span className={cn("shrink-0 font-medium whitespace-nowrap text-[var(--t2)]", phone ? "text-[0.84375rem]" : "text-[0.8125rem]")}>
+    ? <span className={cn("shrink-0 font-medium whitespace-nowrap", phone ? "text-[0.84375rem] text-[var(--t2)]" : "text-[0.8125rem]")}>
       {t("forms:recordDetail.version", { n: format.formatInteger(detail.versionNumber) })}
     </span>
     : null;
-  const answeredLine = detail ? <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-    {recordAnsweredLine(detail, t, format)}<RecordRevisionStatus detail={detail} />
+  // La fila del teléfono no dice si es cliente ni sus empresas: van acá, con la tinta clara de la banda.
+  const answeredLine = detail ? <span className="flex flex-wrap items-center gap-x-3 gap-y-1 [&_span]:text-current">
+    <span>{recordAnsweredLine(detail, t, format)}</span>
+    {detail.respondent.kind === "Contact" ? <span>{t("forms:records.columns.respondentKind")}</span> : null}
+    {detail.companies.length > 0 ? <span>
+      {t(scope === "own" ? "forms:recordDetail.ownCompany" : "forms:recordDetail.companies", { names: detail.companies.map(({ name }) => name).join(", ") })}
+    </span> : null}
+    <RecordRevisionStatus detail={detail} />
   </span> : null;
   const chatHref = detail && !superseded && detail.channel !== "web" ? recordConversationHref(detail.conversationId, detail.conversationInbox) : null;
   const correctButton = detail?.canCorrect && !retired
@@ -192,7 +201,7 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
     ? t("forms:recordDetail.position", { position: format.formatInteger(navigation.position), total: format.formatInteger(navigation.total) })
     : null;
   const conversation = chatHref
-    ? <Button variant="outline" asChild className={phone ? "ml-auto h-10" : undefined}><Link to={chatHref}>{t("forms:recordDetail.openConversation")}</Link></Button>
+    ? <Button variant="outline" asChild><Link to={chatHref}>{t("forms:recordDetail.openConversation")}</Link></Button>
     : null;
   const documentFiles = detail?.questions.flatMap((question) => {
     const value = detail.values[question.fieldId];
@@ -207,12 +216,14 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   const columnsError = detail && columnsQuery.data === undefined ? columnsQuery.error : null;
   const queueError = approvals.error ?? approvals.detail.error;
   const navigationError = taskId ? isNotFoundError(queueError) ? null : queueError : reading.navigationError;
+  const navError = columnsError ? <RecordNavError error={columnsError} onRetry={() => { void columnsQuery.refetch(); }} />
+    : navigationError ? <RecordNavError error={navigationError} onRetry={taskId ? () => {
+      approvals.retry();
+      if (approvals.detail.error) void approvals.detail.refetch();
+    } : reading.retryNavigation} /> : null;
+  // Sobre la banda, el aviso rojo y el ⋮ gris no se leen: ahí van sobre fondo claro.
   const arrows = !superseded && <>
-    {columnsError ? <RecordNavError error={columnsError} onRetry={() => { void columnsQuery.refetch(); }} />
-      : navigationError ? <RecordNavError error={navigationError} onRetry={taskId ? () => {
-        approvals.retry();
-        if (approvals.detail.error) void approvals.detail.refetch();
-      } : reading.retryNavigation} /> : null}
+    {navError && !phone ? <span className="rounded-[0.5rem] bg-[var(--superficie)] px-2 py-1">{navError}</span> : navError}
     <RecordNavButtons previousId={taskId ? taskMatches ? approvals.previousItem?.taskId ?? null : null : reading.previousId}
       nextId={taskId ? taskMatches ? approvals.nextItem?.taskId ?? null : null : reading.nextId}
       onSelect={taskId ? goToApproval : goTo} touch={phone} />
@@ -224,11 +235,11 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
     const proposedVoid = !taskId && writeScope === "all" && me.effectivePermissions.organization.includes("formrecords.read")
       ? <RecordVoidProposal formId={formId} detail={detail} /> : null;
     body = phone ? <>
-      <div className="flex flex-col gap-2.5 px-4 pt-3">
+      <div className="flex flex-col gap-2.5 px-3 pt-3">
         {notice}{!retired && <WorkflowStatus approval={workflow?.approval} />}<RecordForm detail={detail} formId={formId} scopeKey={scopeKey} />
         <RecordOrigin key={detail.id} detail={detail} />
       </div>
-      <div className="px-4 pt-5 pb-6"><RecordActivitySection key={detail.id} detail={detail} formId={formId} workflow={workflow} deliveryHistory={deliveryHistory} /></div>
+      <div className="px-3 pt-5"><RecordActivitySection key={detail.id} detail={detail} formId={formId} workflow={workflow} deliveryHistory={deliveryHistory} /></div>
       {proposedVoid}
     </> : <>
       {notice}
@@ -242,28 +253,28 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
     body = <EmptyState framed={!phone} title={t("forms:recordDetail.loadError")} description={apiErrorMessage(reading.loadError, t)}
       action={<Button type="button" variant="outline" onClick={reading.retry}>{t("common:actions.retry")}</Button>} />;
   } else {
-    body = phone
-      ? <RecordLoadingBars className="px-5 py-5" />
-      : <div className="rounded-[0.75rem] border border-[var(--borde)] bg-[var(--superficie)] p-4"><RecordLoadingBars /></div>;
+    body = <div className="rounded-[0.75rem] border border-[var(--borde)] bg-[var(--superficie)] p-4 max-md:mx-3 max-md:mt-3"><RecordLoadingBars /></div>;
   }
 
   if (phone) {
     return (
-      <Page title={number ?? t("forms:recordDetail.screen")} phoneTitleAside={version} phoneSubtitle={false} backTo={back} phoneBody="flush" actions={decisions}>
-        {/* M-FRM-Respuesta (.tr-sub y .tr-nav): debajo de la barra, quién y cuándo, y el renglón de la posición, ↑ ↓ y la
-            conversación, fijos mientras se lee. A 320 no entran en un renglón: «Abrir conversación» baja, entero y a la derecha,
-            en vez de desplazar la pantalla de costado. */}
-        <div className="sticky top-[calc(3.75rem+env(safe-area-inset-top))] z-10 border-b border-[var(--borde)] bg-[var(--superficie)]">
-          {answeredLine ? <div className="pr-4 pb-2.5 pl-13 text-[0.84375rem] text-[var(--t2)]">{answeredLine}</div> : null}
+      <Page title={number ?? t("forms:recordDetail.screen")} phoneTitleAside={version} phoneSubtitle={false} backTo={back} phoneBody="gray"
+        cover={formCover} summary={answeredLine} actions={decisions}>
+        {/* M-FRM-Respuesta (.tr-sub y .tr-nav): el renglón de la posición, ↑ ↓ y la conversación, fijo debajo
+            de la barra mientras se lee; quién y cuándo van en la banda. La posición cede lugar («1 de 1 por aprobar» en dos
+            renglones); si tampoco alcanza, las acciones bajan juntas y a la derecha, en vez de desplazar la pantalla de costado. */}
+        <div className="sticky top-[calc(3.75rem+env(safe-area-inset-top))] z-10 mt-3 border-y border-[var(--borde)] bg-[var(--superficie)]">
           <div className="flex min-h-14 flex-wrap items-center gap-2 px-4 py-2">
-            {positionText ? <span className="mr-1 text-[0.875rem] whitespace-nowrap text-[var(--t2)] tabular-nums">{positionText}</span> : null}
-            {arrows}
-            {conversation}
-            {download}
-            {correctButton}
-            {voidMenu}
+            {positionText || !navError ? <span className="min-w-0 flex-1 basis-19 text-[0.875rem] leading-tight text-[var(--t2)] tabular-nums">{positionText}</span> : null}
+            <span className="flex flex-wrap items-center gap-2 empty:hidden [&>button]:size-11">{arrows}</span>
+            <span className="ml-auto flex flex-wrap items-center justify-end gap-2 empty:hidden [&>*]:h-11">
+              {correctButton}
+              {conversation}
+              {download}
+            </span>
           </div>
         </div>
+        <AppBarTools>{voidMenu}</AppBarTools>
         {body}
       </Page>
     );
@@ -273,17 +284,21 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
     <Page
       title={number ?? t("forms:recordDetail.screen")}
       titleAside={version}
-      status={answeredLine}
-      backTo={back}
-      actions={<>
-        {decisions}
+      cover={{ ...formCover, actions: <span className="flex flex-wrap items-center justify-end gap-2">
         {correctButton}
         {conversation}
         {download}
-        {positionText ? <span className="px-1 text-[0.8125rem] whitespace-nowrap text-[var(--t2)] tabular-nums">{positionText}</span> : null}
-        <span className="flex items-center gap-1">{arrows}</span>
-        {voidMenu}
-      </>}
+        {/* Juntos: a 768 bajan enteros, sin dejar el ⋮ solo en otro renglón. */}
+        <span className="flex flex-wrap items-center justify-end gap-1">
+          {positionText ? <span className="px-1 text-[0.8125rem] whitespace-nowrap tabular-nums">{positionText}</span> : null}
+          {arrows}
+          <span className="ml-1 inline-flex rounded-[0.5rem] bg-[var(--superficie)] empty:hidden">{voidMenu}</span>
+        </span>
+      </span> }}
+      summary={answeredLine}
+      backTo={back}
+      footerActions
+      actions={decisions}
     >
       {body}
     </Page>

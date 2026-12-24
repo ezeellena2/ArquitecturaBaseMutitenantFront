@@ -5,7 +5,8 @@ import { axe } from "vitest-axe";
 import type { ConversationTopic } from "@/shared/api/conversationTopics";
 import type { NotificationItem } from "@/shared/api/types";
 import { server } from "@/test/mocks/server";
-import { asPhone } from "@/test/utils/phone";
+import { asPhone, cardData } from "@/test/utils/phone";
+import { choose as choosePicker } from "@/test/picker";
 import { whatsappRegistration } from "../../registration";
 import { mountWhatsApp, whatsappMember } from "../../test/support";
 
@@ -25,16 +26,58 @@ beforeEach(() => {
   server.use(http.get("/api/organization/whatsapp/untaken", () => HttpResponse.json({ customers: 0, internal: null })));
 });
 
-it("ordena las columnas y expone la autoría del descarte solo en los descartados, con versiones y recarga ante 409", async () => {
+/// Abre la consulta desde el nombre, lee sus datos y la cierra; el foco vuelve al nombre.
+async function consult(user: ReturnType<typeof mountWhatsApp>["user"]) {
+  await user.click(await screen.findByRole("button", { name: "Envíos al interior" }));
+  const dialog = await screen.findByRole("dialog", { name: "Detalle del tema" });
+  await waitFor(() => expect(dialog.querySelector("dl")).not.toBeNull());
+  const data = Object.fromEntries(cardData(dialog));
+  await user.click(within(dialog).getByText("Cerrar", { selector: "button" }));
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  expect(screen.getByRole("button", { name: "Envíos al interior" })).toHaveFocus();
+  return data;
+}
+
+it("muestra tema y cantidad, abre lo demás en la consulta y sigue ordenando por lo que ya no es columna", async () => {
   const calls: URLSearchParams[] = [];
+  const totals = { topics: 1, questions: 4 }, zero = { topics: 0, questions: 0 };
+  server.use(
+    http.get(endpoint, ({ request }) => {
+      calls.push(new URL(request.url).searchParams);
+      return HttpResponse.json({ items: [beforeReview], page: 1, pageSize: 10, totalCount: 1, totalPages: 1, hasPrevious: false, hasNext: false });
+    }),
+    http.get(`${endpoint}/filter-counts`, () => HttpResponse.json({ pending: totals, unreviewed: totals, open: zero, dismissed: zero })),
+  );
+  const { container, user } = mountWhatsApp(me(), path);
+  const row = await screen.findByRole("row", { name: /Envíos al interior/ });
+  expect(within(row).getByText("4 preguntas")).toBeVisible();
+  // En «Todos» conviven sin revisar y abiertos: el estado va en la fila, con su punto.
+  expect(within(row).getByText("Sin revisar")).toBeInTheDocument();
+  expect(screen.queryByText(beforeReview.description)).not.toBeInTheDocument();
+  expect(calls[0].get("sort")).toBe("-lastAtUtc");
+  expect(calls[0].get("status")).toBe("pending");
+  expect(await axe(container)).toHaveNoViolations();
+  expect(await consult(user)).toMatchObject({ Tema: "Envíos al interior", Descripción: beforeReview.description, Preguntas: "4", Personas: "3", Estado: "Sin revisar" });
+
+  await user.click(screen.getByRole("button", { name: /^Ordenar por/ }));
+  await choosePicker(user, "Columna", "Descripción");
+  await waitFor(() => expect(calls.at(-1)?.get("sort")).toBe("description"));
+  await user.keyboard("{Escape}");
+  await user.click(screen.getByRole("tab", { name: "Sin revisar" }));
+  await waitFor(() => expect(calls.at(-1)?.get("status")).toBe("unreviewed"));
+});
+
+const updatedDescription = "Descripción actualizada en otra sesión.";
+const opened: ConversationTopic = { ...beforeReview, state: "Open", reviewedBy: "Operadora reservada", version: 8 };
+
+/// Un solo tema con memoria: la primera revisión choca con otra sesión (409) y la segunda lo deja abierto.
+function serveTopic(initial: ConversationTopic) {
   const reviewed: number[] = [];
   const dismissed: number[] = [];
-  const updatedDescription = "Descripción actualizada en otra sesión.";
-  let topic = beforeReview;
+  let topic = initial;
   server.use(
     http.get(endpoint, ({ request }) => {
       const params = new URL(request.url).searchParams;
-      calls.push(params);
       const show = params.get("status") === "dismissed" ? topic.state === "Dismissed" : topic.state !== "Dismissed";
       return HttpResponse.json({ items: show ? [topic] : [], page: 1, pageSize: 10, totalCount: Number(show),
         totalPages: Number(show), hasPrevious: false, hasNext: false });
@@ -52,7 +95,7 @@ it("ordena las columnas y expone la autoría del descarte solo en los descartado
         topic = { ...topic, description: updatedDescription, version: 7 };
         return HttpResponse.json({ code: "General.ConcurrencyConflict" }, { status: 409 });
       }
-      topic = { ...topic, state: "Open", reviewedBy: "Operadora reservada", version: 8 };
+      topic = { ...opened, description: updatedDescription };
       return HttpResponse.json({ version: 8 });
     }),
     http.post(`${endpoint}/${topic.id}/dismiss`, async ({ request }) => {
@@ -61,40 +104,59 @@ it("ordena las columnas y expone la autoría del descarte solo en los descartado
       return HttpResponse.json({ version: 9 });
     }),
   );
-  const app = mountWhatsApp(me(), path);
-  const row = () => screen.getByRole("row", { name: /Envíos al interior/ });
-  expect(await screen.findByText(beforeReview.description)).toBeVisible();
-  expect(calls[0].get("sort")).toBe("-lastAtUtc");
-  expect(calls[0].get("status")).toBe("pending");
-  await app.user.click(within(screen.getByRole("columnheader", { name: "Descripción" })).getByRole("button"));
-  await waitFor(() => expect(calls.at(-1)?.get("sort")).toBe("description"));
+  return { reviewed, dismissed };
+}
 
+function openTopics() {
+  const app = mountWhatsApp(me(), path);
   const choose = async (label: string) => {
-    within(row()).getByRole("button", { name: "Acciones de Envíos al interior" }).focus();
+    (await screen.findByRole("button", { name: "Acciones de Envíos al interior" })).focus();
     await app.user.keyboard("{Enter}");
     await app.user.click(await screen.findByRole("menuitem", { name: label }));
   };
+  return { ...app, choose, row: () => screen.getByRole("row", { name: /Envíos al interior/ }) };
+}
+
+it("revisa con la versión leída y, ante un 409, avisa y muestra lo nuevo", async () => {
+  const { reviewed } = serveTopic(beforeReview);
+  const { choose, row, user } = openTopics();
   await choose("Marcar como revisado");
   expect(await screen.findByText("Otra persona cambió este tema. Revisá los datos actuales.")).toBeVisible();
-  await app.user.click(screen.getByRole("button", { name: "Ver lo nuevo" }));
-  expect(await screen.findByText(updatedDescription)).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Ver lo nuevo" }));
+  expect((await consult(user)).Descripción).toBe(updatedDescription);
   await choose("Marcar como revisado");
-  expect(await within(row()).findByText("Abierto")).toBeVisible();
+  expect(await within(row()).findByText("Abierto")).toBeInTheDocument();
   expect(reviewed).toEqual([4, 7]);
-  expect(screen.queryByText("Operadora reservada")).not.toBeInTheDocument();
+});
+
+it("descarta con la versión leída y expone la autoría del descarte solo en los descartados", async () => {
+  const { dismissed } = serveTopic(opened);
+  const { choose, row, ...app } = openTopics();
+  const before = await consult(app.user);
+  expect(before.Estado).toBe("Abierto");
+  expect(Object.values(before)).not.toContain("Operadora reservada");
+  expect(before).not.toHaveProperty("Lo descartó");
   await choose("Descartar");
   const dialog = await screen.findByRole("dialog", { name: "¿Descartar «Envíos al interior»?" });
   await app.user.click(within(dialog).getByRole("button", { name: "Descartar" }));
-  await waitFor(() => expect(screen.queryByText(updatedDescription)).not.toBeInTheDocument());
+  await waitFor(() => expect(screen.queryByRole("row", { name: /Envíos al interior/ })).not.toBeInTheDocument());
   expect(dismissed).toEqual([8]);
   expect(screen.queryByText("Mariana Álvarez")).not.toBeInTheDocument();
 
   await app.user.click(screen.getByRole("button", { name: "Pendientes" }));
   await app.user.click(await screen.findByRole("option", { name: "Descartados" }));
-  expect(await within(await screen.findByRole("row", { name: /Envíos al interior/ })).findByText("Descartado")).toBeVisible();
-  expect(await within(row()).findByText("Mariana Álvarez")).toBeVisible();
-  expect(screen.getByRole("columnheader", { name: "Descartado el" })).toBeVisible();
+  expect(await consult(app.user)).toMatchObject({ Estado: "Descartado", "Lo descartó": "Mariana Álvarez", "Descartado el": "12/12/2026, 09:34" });
+  // Lo descartado se mira en su pestaña, que está solo mientras el filtro lo elige, y solo se consulta.
+  expect(screen.getByRole("tab", { name: "Descartados" })).toHaveAttribute("aria-selected", "true");
+  expect(screen.getByRole("tab", { name: "Todos" })).toHaveAttribute("aria-selected", "false");
+  within(row()).getByRole("button", { name: /^Acciones de/ }).focus();
+  await app.user.keyboard("{Enter}");
+  expect((await screen.findAllByRole("menuitem")).map((item) => item.textContent)).toEqual(["Ver detalle"]);
+  await app.user.keyboard("{Escape}");
   expect(await axe(app.container)).toHaveNoViolations();
+  await app.user.click(screen.getByRole("button", { name: "Limpiar filtros" }));
+  expect(await screen.findByRole("tab", { name: "Todos" })).toHaveAttribute("aria-selected", "true");
+  expect(screen.queryByRole("tab", { name: "Descartados" })).not.toBeInTheDocument();
 });
 
 it("la campana muestra el aviso agregado y enlaza a las preguntas de la organización", async () => {

@@ -3,7 +3,7 @@ import { http, HttpResponse } from "msw";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
-import { asPhone } from "@/test/utils/phone";
+import { asPhone, cardData } from "@/test/utils/phone";
 import { pickerName } from "@/test/picker";
 import { whatsappRegistration } from "../../registration";
 import { mountWhatsApp, whatsappMember } from "../../test/support";
@@ -65,6 +65,55 @@ describe("Asistente de WhatsApp", () => {
     expect(within(fixed).queryByRole("button", { name: /editar|borrar|agregar/i })).not.toBeInTheDocument();
     const cases = screen.getByRole("region", { name: "Casos" });
     expect(fixed.compareDocumentPosition(cases)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
+  it("consulta un caso sin guardar con lo que está en pantalla y lo mueve de lugar, sin volver al servidor", async () => {
+    const [first, second] = ["Envíos", "Presupuesto"].map((name, position) => ({
+      id: `00000000-0000-4000-8000-00000000030${position}`, name, when: `Pregunta por ${name}`, audience: "Customers" as const, input: "Any" as const,
+      action: { kind: "ExactReply" as const, text: `Texto de ${name}` }, position, active: position === 0, isFallback: false }));
+    let reads = 0;
+    server.use(http.get(agentPath, () => { reads++; return HttpResponse.json({ ...defaultAgent(), cases: [first, second] }); }),
+      http.get(attentionPath, () => HttpResponse.json(defaultAttention())));
+    const { user, container } = mountWhatsApp(me(), location + "?tab=casos");
+    const cases = within(await screen.findByRole("region", { name: "Casos" }));
+    // Cada fila empieza con su número de orden y el nombre.
+    const names = () => cases.getAllByRole("row").slice(1).map((row) => within(row).getAllByRole("cell")[0].textContent);
+    expect(names()).toEqual(["1Envíos", "2PresupuestoNo activo"]);
+    expect(within(cases.getByRole("row", { name: /Presupuesto/ })).getByText("No activo")).toBeVisible();
+    cases.getByRole("button", { name: "Acciones de Presupuesto" }).focus();
+    await user.keyboard("{Enter}");
+    await user.click(await screen.findByRole("menuitem", { name: "Subir" }));
+    await waitFor(() => expect(names()).toEqual(["1PresupuestoNo activo", "2Envíos"]));
+    const before = reads;
+    await user.click(cases.getByRole("button", { name: "Presupuesto" }));
+    const detail = await screen.findByRole("dialog", { name: "Detalle del caso" });
+    expect(Object.fromEntries(cardData(detail))).toMatchObject({ Orden: "1 de 2", Cuándo: "Pregunta por Presupuesto",
+      "Para quién": "Clientes", "Qué hacer": "Responder con un texto exacto", Activo: "No" });
+    expect(within(detail).getByText("Texto de Presupuesto")).toBeVisible();
+    expect(await axe(container)).toHaveNoViolations();
+    await user.click(within(detail).getByText("Cerrar", { selector: "button" }));
+    await waitFor(() => expect(cases.getByRole("button", { name: "Presupuesto" })).toHaveFocus());
+    expect(reads).toBe(before);
+    expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeEnabled();
+  });
+
+  it("consulta un caso con botones: cada uno con su número y su formulario, y dice si no pudo leer un nombre", async () => {
+    const item = { id: "00000000-0000-4000-8000-000000000310", name: "Turnos", when: "Pide un turno", audience: "Customers" as const, input: "Any" as const,
+      action: { kind: "AskButtons" as const, text: "¿Qué necesitás?", buttons: [
+        { id: "b-1", text: "Quiero un turno", formId: "form-1" }, { id: "b-2", text: "Hablar con alguien" }, { id: "b-3", text: "Cancelar", formId: "form-99" },
+      ] }, position: 0, active: true, isFallback: false };
+    server.use(http.get(agentPath, () => HttpResponse.json({ ...defaultAgent(), cases: [item] })),
+      http.get(attentionPath, () => HttpResponse.json(defaultAttention())),
+      http.get(`${basePath}/assistant/agent/form-options`, () => HttpResponse.json({
+        items: [{ id: "form-1", name: "Pedido de turno", audience: "Customers" }], page: 1, pageSize: 10, totalCount: 11, totalPages: 2, hasPrevious: false, hasNext: true })));
+    const { user } = mountWhatsApp(me(), location + "?tab=casos");
+    await screen.findByText("Pedido de turno");
+    await user.click(await screen.findByRole("button", { name: "Turnos" }));
+    const data = cardData(await screen.findByRole("dialog", { name: "Detalle del caso" }));
+    expect(data.filter(([label]) => /botón/i.test(label))).toEqual([
+      ["Botón 1", "Quiero un turno"], ["Formulario del botón 1", "Pedido de turno"], ["Botón 2", "Hablar con alguien"],
+      ["Botón 3", "Cancelar"], ["Formulario del botón 3", "No se pudo leer el nombre"],
+    ]);
   });
 
   it("abre la propuesta del agente con un formulario resuelto y guarda ambos cambios con las versiones leídas", async () => {

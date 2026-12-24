@@ -144,7 +144,7 @@ export function buildGallery() {
     add(group, mobile, phoneState, fixture);
   };
   const agentProfile = assistant("perfil", ["Nombre", "Cómo se presenta"]);
-  const agentCases = assistant("casos", ["Pregunta por los envíos", "Pedido de service"]);
+  const agentCases = assistant("casos", ["Envíos", "Pedido de service"]);
   pair("asistente", "WA-Asistente", "M-WA-Asistente", "Perfil", agentProfile);
   pair("asistente", "WA-Asistente", "M-WA-Asistente", "Casos", agentCases);
   add("asistente", "WA-Asistente", "Sin perfil", assistant("perfil", ["Cómo se presenta"], [], [get(agentApi, { ...agent, profile: null, cases: [] })]));

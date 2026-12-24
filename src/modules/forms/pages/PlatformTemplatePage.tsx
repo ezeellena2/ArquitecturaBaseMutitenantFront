@@ -11,6 +11,7 @@ import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import { useEditForm } from "@/shared/hooks/useEditForm";
 import { useEditPage } from "@/shared/hooks/useEditPage";
+import { useListReturn } from "@/shared/hooks/useListReturn";
 import { ReasonDialog } from "@/shared/platform/ReasonDialog";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
@@ -32,6 +33,7 @@ import {
   fetchPlatformTemplate, platformTemplateQueryKey, platformTemplatesQueryRoot, retirePlatformTemplate,
   savePlatformTemplateDraft, type FormTemplateCatalog, type PlatformTemplate,
 } from "../api/platformTemplates";
+import { FormsIcon } from "../components/icons";
 import { FormPreviewPhone } from "../components/FormPreviewPhone";
 import { QuestionEditor } from "../components/QuestionEditor";
 import { TemplateCatalogEditor, TemplateCatalogTable } from "../components/templates/TemplateCatalogEditor";
@@ -45,17 +47,19 @@ import { normalizePrefixInput } from "../lib/formDraft";
 import { fillTemplateIds, hasIncompleteTemplateFilters, templateDraftBody, templateEditorValues, type TemplateEditorValues } from "../lib/templateDraft";
 import { platformTemplateListPath, platformTemplatePath, platformTemplatePdfPath } from "../platformTemplateRegistration";
 
+const cover = { leading: <FormsIcon className="size-5" /> };
+
 export function PlatformTemplatePage() {
   const { id = "", catalogRef } = useParams();
   const { pathname } = useLocation();
   const { t } = useTranslation("formsLibrary");
   const query = useQuery({ queryKey: platformTemplateQueryKey(id), queryFn: ({ signal }) => fetchPlatformTemplate(id, signal),
     enabled: Boolean(id), meta: { silent: true, blocksView: true } });
-  const back = { to: platformTemplateListPath, label: t("library") };
+  const back = { ...useListReturn(platformTemplateListPath), label: t("library") };
   useBreadcrumbLeaf(query.data?.draft.name ?? undefined);
   if (!id || isNotFoundError(query.error)) return <NotFoundPage homePath="/plataforma" screen={t("template")} back={back} />;
   if (query.error && !query.data) return <LoadErrorPage screen={t("template")} back={back} onRetry={() => void query.refetch()} />;
-  if (!query.data) return <Page title={t("template")} backTo={back}><FormSkeleton zones={2} /></Page>;
+  if (!query.data) return <Page title={t("template")} backTo={back} cover={cover} phoneBody="gray"><FormSkeleton zones={2} /></Page>;
   return <TemplateEditor key={id} read={query.data} catalogRef={catalogRef} pdf={pathname.endsWith("/pdf")}
     reload={async () => {
       const reloaded = await query.refetch();
@@ -75,9 +79,11 @@ function TemplateEditor({ read, catalogRef, pdf, reload }: {
   const format = useFormat();
   const client = useQueryClient();
   const { phone } = useAppChrome();
+  const { state: listState } = useLocation();
+  const library = { ...useListReturn(platformTemplateListPath), label: t("formsLibrary:library") };
   const [tab, setTab] = useState("template");
   const [localCatalog, setLocalCatalog] = useState<string | null>(null);
-  const [dialog, setDialog] = useState<"publish" | "retire" | null>(null);
+  const [dialog, setDialog] = useState<{ kind: "publish" } | { kind: "retire"; trigger: HTMLElement | null } | null>(null);
   const [attemptedSave, setAttemptedSave] = useState(false);
   const [discardOpen, setDiscardOpen] = useState(false);
   const form = useEditForm({ read, toValues: templateEditorValues });
@@ -125,8 +131,7 @@ function TemplateEditor({ read, catalogRef, pdf, reload }: {
 
   const activeCatalog = catalogRef ?? localCatalog;
   const catalog = draft.catalogs.find((item) => item.catalogRef === activeCatalog);
-  const back = catalogRef || pdf ? { to: platformTemplatePath(read.id), label: t("formsLibrary:closeEditor") }
-    : { to: platformTemplateListPath, label: t("formsLibrary:library") };
+  const back = catalogRef || pdf ? { to: platformTemplatePath(read.id), state: listState, label: t("formsLibrary:closeEditor") } : library;
   if (catalogRef && !catalog) return <NotFoundPage homePath="/plataforma" screen={t("formsLibrary:editCatalog")} back={back} />;
 
   function addCatalog() {
@@ -140,6 +145,7 @@ function TemplateEditor({ read, catalogRef, pdf, reload }: {
       ? { ...item, question: { ...item.question, catalogName: next.name } } : item), { shouldDirty: true });
   }
 
+  // En el teléfono el borrador se consulta. Publicar y retirar no lo editan, así que siguen disponibles.
   const readonly = phone || save.isPending;
   const questions = templateDraftBody(values).questions;
   const pendingFilters = attemptedSave && hasIncompleteTemplateFilters(values);
@@ -185,7 +191,7 @@ function TemplateEditor({ read, catalogRef, pdf, reload }: {
         onChange={readonly ? undefined : (reading) => update({ reading })} />
       <Section title={t("formsLibrary:rules")}>
         <SectionFields className="flex flex-col gap-3">
-          <Button variant="outline" className="self-start" asChild><Link to={platformTemplatePdfPath(read.id)}>{t("formsLibrary:viewPdfDesign")}</Link></Button>
+          <Button variant="outline" className="self-start" asChild><Link to={platformTemplatePdfPath(read.id)} state={listState}>{t("formsLibrary:viewPdfDesign")}</Link></Button>
           <TemplateRulesEditor rules={draft.rules} questions={questions} catalogs={draft.catalogs}
             editable={!readonly} onChange={(rules) => update({ rules })} />
         </SectionFields>
@@ -200,21 +206,25 @@ function TemplateEditor({ read, catalogRef, pdf, reload }: {
     : pdf ? <TemplatePdfEditor design={draft.pdfDesign} title={draft.name ?? ""}
       questions={questions} editable={!readonly} onChange={(pdfDesign) => update({ pdfDesign })} />
     : undefined;
-  const canPublish = !dirty && (read.hasUnpublishedChanges || read.state !== "Published");
+  const pendingPublication = read.hasUnpublishedChanges || read.state !== "Published";
+  const publish = subpage || (phone && !pendingPublication) ? null : <Button type="button" disabled={!dirty && !pendingPublication}
+    disabledReason={dirty ? t("formsLibrary:publishUnsaved") : undefined} onClick={() => { setTab("publication"); setDialog({ kind: "publish" }); }}>
+    {t(read.state === "Retired" ? "formsLibrary:republish" : "formsLibrary:publish")}
+  </Button>;
+  const summary = [categoryName, read.publishedVersion
+    ? t("formsLibrary:versionNumber", { number: format.formatInteger(read.publishedVersion.number) }) : null].filter(Boolean).join(" · ");
   return <>
     <Page title={catalog?.name || (pdf ? t("formsLibrary:templatePdf") : draft.name) || t("formsLibrary:template")}
-      backTo={back} banner={edit.banner}
-      status={<StatusDot tone={read.state === "Published" ? "success" : "neutral"} label={t(`formsLibrary:states.${read.state}`)} />}
-      actions={phone ? undefined : <>
+      backTo={back} banner={edit.banner} cover={cover} summary={summary} footerActions phoneBody="gray"
+      status={<StatusDot className={phone ? undefined : "text-inherit"} tone={read.state === "Published" ? "success" : "neutral"} label={t(`formsLibrary:states.${read.state}`)} />}
+      actions={phone ? publish ?? undefined : <>
         <Button type="button" variant="outline" disabled={!dirty || save.isPending} onClick={() => setDiscardOpen(true)}>{t("formsLibrary:discard")}</Button>
         <Button type="button" variant={subpage ? "default" : "outline"} disabled={!dirty} pending={save.isPending} pendingLabel={t("formsLibrary:saving")}
           onClick={saveDraft}>{t("formsLibrary:saveDraft")}</Button>
-        {subpage ? null : <Button type="button" disabled={!canPublish} onClick={() => { setTab("publication"); setDialog("publish"); }}>
-          {t(read.state === "Retired" ? "formsLibrary:republish" : "formsLibrary:publish")}
-        </Button>}
+        {publish}
       </>}
-      moreActions={!readonly && !subpage && read.state === "Published" ? { label: t("forms:correction.more"), items: [
-        { label: t("formsLibrary:retire"), destructive: true, icon: TrashIcon, disabledReason: dirty ? t("formsLibrary:retireUnsaved") : undefined, onSelect: () => { setTab("publication"); setDialog("retire"); } },
+      moreActions={!subpage && read.state === "Published" ? { label: t("forms:correction.more"), items: [
+        { label: t("formsLibrary:retire"), destructive: true, icon: TrashIcon, disabledReason: dirty ? t("formsLibrary:retireUnsaved") : undefined, onSelect: (trigger) => { setTab("publication"); setDialog({ kind: "retire", trigger }); } },
       ] } : undefined}
       tabs={view ? undefined : { label: t("formsLibrary:template"), value: tab, onValueChange: setTab, items: [
         { value: "template", label: t("formsLibrary:template"), content: <>{edit.formError}{template}</> },
@@ -230,11 +240,11 @@ function TemplateEditor({ read, catalogRef, pdf, reload }: {
       title={t("forms:formEditor.discardDialog.title")} description={t("forms:formEditor.discardDialog.description")}
       confirmLabel={t("forms:formEditor.discardDialog.confirm")}
       onConfirm={() => { setDiscardOpen(false); void reset(); }} />
-    {dialog === "publish" ? <TemplatePublishDialog template={read} onClose={closePublication}
+    {dialog?.kind === "publish" ? <TemplatePublishDialog template={read} onClose={closePublication}
       onPublished={() => finishPublication(t("formsLibrary:publishedToast"))} /> : null}
-    {dialog === "retire" ? <ReasonDialog title={t("formsLibrary:retireQuestion", { name: read.draft.name })}
+    {dialog?.kind === "retire" ? <ReasonDialog title={t("formsLibrary:retireQuestion", { name: read.draft.name })}
       description={t("formsLibrary:retireExplanation")} confirmLabel={t("formsLibrary:retire")} pendingLabel={t("formsLibrary:saving")} destructive
-      queryRoot={platformTemplatesQueryRoot} onClose={closePublication}
+      queryRoot={platformTemplatesQueryRoot} onClose={closePublication} returnFocusTo={dialog.trigger}
       mutationFn={({ reason }) => retirePlatformTemplate(read.id, { reason, version: read.version })}
       onSuccess={() => finishPublication(t("formsLibrary:retired"))} /> : null}
   </>;

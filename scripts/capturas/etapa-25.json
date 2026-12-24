@@ -25062,7 +25062,7 @@
         ],
         "readySelector": "main",
         "readyTexts": [
-          "Documentos recibidos",
+          "Límites",
           "Formularios por planilla"
         ],
         "responses": [
@@ -25271,7 +25271,7 @@
         ],
         "readySelector": "main",
         "readyTexts": [
-          "Documentos recibidos",
+          "Límites",
           "Formularios por planilla"
         ],
         "responses": [
@@ -25480,7 +25480,7 @@
         ],
         "readySelector": "main",
         "readyTexts": [
-          "Documentos recibidos",
+          "Límites",
           "Formularios por planilla"
         ],
         "responses": [
@@ -25702,7 +25702,7 @@
         ],
         "readySelector": "main",
         "readyTexts": [
-          "Documentos recibidos",
+          "Límites",
           "Formularios por planilla",
           "Elegí un valor entre 1 y 5."
         ],
@@ -25925,7 +25925,7 @@
         ],
         "readySelector": "main",
         "readyTexts": [
-          "Documentos recibidos",
+          "Límites",
           "Formularios por planilla",
           "Elegí un valor entre 1 y 5."
         ],
@@ -26135,7 +26135,7 @@
         ],
         "readySelector": "main",
         "readyTexts": [
-          "Documentos recibidos",
+          "Límites",
           "Formularios por planilla",
           "Hoy vale 5, el máximo que puso Plataforma."
         ],
@@ -26336,6 +26336,12 @@
         "now": "2026-11-03T15:00:00Z",
         "actions": [
           {
+            "type": "click",
+            "role": "tab",
+            "name": "Lectura",
+            "exact": true
+          },
+          {
             "type": "scroll",
             "role": "textbox",
             "name": "Formularios por planilla",
@@ -26345,7 +26351,7 @@
         ],
         "readySelector": "main",
         "readyTexts": [
-          "Documentos recibidos",
+          "Lectura",
           "Formularios por planilla"
         ],
         "responses": [

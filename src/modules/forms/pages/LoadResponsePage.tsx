@@ -11,6 +11,7 @@ import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import { useEditForm } from "@/shared/hooks/useEditForm";
 import { useUnsavedChangesGuard } from "@/shared/hooks/useUnsavedChangesGuard";
+import { cn } from "@/shared/lib/utils";
 import type { ModuleContentProps } from "@/shared/modules/types";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
@@ -39,6 +40,7 @@ import { duplicateDocumentRecord } from "../documents/lib/duplicateDocument";
 import { documentEntryAvailable, documentEntryDraft, retainedDocumentFile } from "../documents/lib/documentEntry";
 import type { FormDocumentDetail, FormDocumentRecorded } from "../documents/types";
 import { noDocumentProposalFields, recordDocumentAction, reviewedDocumentProposal, type ReadyDocumentProposal } from "../documents/lib/documentProposal";
+import { formCover } from "../lib/formTabs";
 import { recordScopeKey, recordsReturnHref } from "../lib/recordFilters";
 import { canCreateFormRecords, formDocumentsPath, formEntryPath, formsPath } from "../registration";
 import { FormRecordsPage } from "./FormRecordsPage";
@@ -344,7 +346,9 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
   if (sent) return <EntrySent entry={entry} formId={formId} response={sent.response} draft={sent.draft} retained={retained} documentEntry={!!documentSource}
     onNext={() => { setSent(null); clearFeedback(); setFocusRequest({ kind: "first" }); }} />;
 
-  const keepAnswers = !blocked && !documentSource && <label className="flex min-w-0 items-center gap-2.5 text-sm">
+  // En el teléfono va pegado al pie fijo, de borde a borde: la línea de arriba lo separa de lo que se desplaza.
+  const keepAnswers = !blocked && !documentSource && <label className={cn("flex min-w-0 items-center gap-2.5 text-sm",
+    phone && "-mx-4 min-h-11 border-t border-[var(--borde)] px-4 pt-2.5")}>
     <input className="size-4 shrink-0 accent-[var(--marca)]" type="checkbox" checked={keep} disabled={busy}
       onChange={(event) => setKeep(event.target.checked)} />
     {t("forms:recordEntry.keepAnswers")}
@@ -353,7 +357,7 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
     pendingLabel={t("forms:recordEntry.submitting")} disabledReason={saveDisabledReason} className={phone ? "w-full" : undefined}>
     {documentSource ? t("forms:documents.pass") : entry.submitLabel}
   </Button>;
-  const actions = <div className="flex items-center justify-end gap-2.5">
+  const actions = <div className="flex min-w-0 flex-wrap items-center justify-end gap-2.5">
     {keepAnswers}
     <Button type="button" variant="outline" onClick={close}>{t("common:actions.cancel")}</Button>
     {sendButton}
@@ -382,7 +386,7 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
       <Button type="button" variant="outline" onClick={dependentOptions.retry}>{t("common:actions.retry")}</Button>
     </>} />;
   }
-  const content = <form id={formIdAttr} className="flex min-w-0 flex-col gap-3" noValidate ref={element}
+  const content = <form id={formIdAttr} className={cn("flex min-w-0 flex-col gap-3", page && "max-md:mx-3 max-md:mt-3")} noValidate ref={element}
     onSubmit={(event) => { event.preventDefault(); void submit(); }}>
     {banner}
     <RecordForm mode="entry" formId={formId} entry={entry} compact={!page || phone} values={values} files={files} rowDrafts={rows} retained={retained}
@@ -397,7 +401,8 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
       })} disabled={busy || blocked} upload={upload.isUploading ? { progress: upload.progress } : undefined} />
   </form>;
   return <>
-    {page ? <Page title={heading} titleAside={reviewedProposal ? <AssistantProposalMark /> : undefined} status={subtitle} actions={phone ? sendButton : actions} actionsNotice={phone ? keepAnswers : undefined}
+    {page ? <Page title={heading} titleAside={reviewedProposal ? <AssistantProposalMark /> : undefined} cover={formCover} summary={subtitle}
+      phoneBody="gray" footerActions actions={phone ? sendButton : actions} actionsNotice={phone ? keepAnswers : undefined}
       backTo={{ to: returnHref, label: documentSource ? t("forms:documents.back") : t("forms:recordEntry.backToForms") }}>
       {content}
     </Page> : <EntryPanel subtitle={subtitle} busy={busy} onClose={close} actions={actions}

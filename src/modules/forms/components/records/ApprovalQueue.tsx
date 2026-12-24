@@ -6,8 +6,9 @@ import { Navigate, useLocation } from "react-router";
 import { apiErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
 import { countOf } from "@/shared/format/countOf";
 import { useFormat } from "@/shared/format/useFormat";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
-import { ListCard, type ListCardField } from "@/shared/ui/app/ListRow";
+import { ListRow } from "@/shared/ui/app/ListRow";
 import { Button } from "@/shared/ui/button";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
 import { EmptyState } from "@/shared/ui/EmptyState";
@@ -28,6 +29,7 @@ import { formsPath } from "../../registration";
 import { QuickView } from "./QuickView";
 import { RecordLoadingBars } from "./RecordForm";
 import { RecordNavButtons, RecordNavError } from "./RecordNavigation";
+import { Datum } from "./RecordPhoneRow";
 import { Workflow } from "./Workflow";
 
 interface ApprovalQueueProps {
@@ -49,6 +51,7 @@ interface ApprovalQueueProps {
 export function ApprovalQueue({ formId, formName, recordCount, recordColumns, canRead, scopeKey, taskId, openFirst, query, pagination, onSelect, views, tabs }: ApprovalQueueProps) {
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
+  const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const reading = useFormApprovalReading(formId, taskId);
   const selectFirst = useEffectEvent(() => onSelect(query.data?.items[0]?.taskId ?? null));
   useEffect(() => {
@@ -79,22 +82,18 @@ export function ApprovalQueue({ formId, formName, recordCount, recordColumns, ca
     { id: "role", header: t("forms:approval.role"), type: "text", value: (row) => row.roleName },
     { id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: review },
   ];
-  const mobileRow = (row: FormApprovalItem) => {
-    const people: ListCardField[] = canRead ? [
-      { label: t("forms:records.columns.respondent"), value: who(row) },
-      { label: t("forms:records.columns.respondentKind"), value: customer(row) },
-    ] : [];
-    return <ListCard title={row.displayNumber} onClick={() => onSelect(row.taskId)} fields={[
-      { label: t("forms:records.columns.submittedAtUtc"), value: <DateText value={row.submittedAtUtc} kind="dateTime" /> },
-      ...people,
-      { label: t("forms:approval.role"), value: row.roleName },
-    ]} />;
-  };
+  // G075: el número y, abajo, quién y cuándo, cada uno con el nombre de su columna. El rol y si es cliente se ven al abrirla.
+  const mobileRow = (row: FormApprovalItem) => <ListRow onClick={() => onSelect(row.taskId)}
+    title={<span data-approval-row={row.taskId} className="font-semibold tabular-nums">{row.displayNumber}</span>}
+    lines={[<span key="data" className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+      {canRead && row.respondent ? <Datum label={t("forms:records.columns.respondent")}>{formatRespondentName(row.respondent, t)}</Datum> : null}
+      <Datum label={t("forms:records.columns.submittedAtUtc")}><DateText value={row.submittedAtUtc} kind="dateTime" /></Datum>
+    </span>]} />;
 
   const content = <div className="flex flex-col gap-3">
-    {views}
-    <Surface phoneFlush>
-      <DataTable columns={columns} rows={query.data?.items ?? []} rowKey={(row) => row.taskId} mobileRow={mobileRow}
+    {views ? <div className="px-3 pt-3 md:w-105 md:max-w-full md:p-0">{views}</div> : null}
+    <Surface className="max-md:mx-3 max-md:overflow-hidden max-md:rounded-2xl first:max-md:mt-3 max-md:[&_li:last-child]:after:hidden">
+      <DataTable preferList={narrow} columns={columns} rows={query.data?.items ?? []} rowKey={(row) => row.taskId} mobileRow={mobileRow}
         isLoading={query.isPending} isFetching={query.isFetching}
         error={query.error ? t("forms:records.loadError") : undefined}
         errorDescription={query.error ? apiErrorMessage(query.error, t) : undefined} failure={query.error}
@@ -104,12 +103,12 @@ export function ApprovalQueue({ formId, formName, recordCount, recordColumns, ca
   </div>;
   const task = reading.detail.error ? undefined : reading.detail.data;
   const pageTabs = tabs(content);
-  const subtitle = canRead
+  const count = canRead
     ? recordCount == null ? undefined : t("forms:records.phoneSummaryTotal", countOf(format, recordCount))
     : query.data ? t("forms:approval.queueSubtitle", { n: format.formatInteger(query.data.totalCount) }) : undefined;
   return <>
-    <Page title={task?.formName ?? formName ?? t("forms:approval.pending")} phoneBody="flush" tabs={pageTabs}
-      {...formRecordHeader(t, format, recordColumns, subtitle)}
+    <Page title={task?.formName ?? formName ?? t("forms:approval.pending")} phoneBody="gray" tabs={pageTabs}
+      {...formRecordHeader(t, format, recordColumns, count)}
       backTo={{ to: formsPath, label: t("forms:form.backToList") }}>
       {pageTabs ? null : content}
     </Page>
@@ -152,7 +151,8 @@ function ApprovalReview({ formId, taskId, canRead, scopeKey, reading, onSelect }
       {reading.error && task ? <RecordNavError error={reading.error} onRetry={reading.retry} /> : null}
       <RecordNavButtons previousId={previousId} nextId={nextId} onSelect={onSelect} keyboardHint={!phone} touch={phone} />
     </>} closeTooltip={t("forms:recordDetail.closeTooltip")} footer={task ? positionText : undefined}
-    returnFocusTo={() => document.querySelector<HTMLElement>(`[data-approval-link="${CSS.escape(taskId)}"] button`)}>
+    returnFocusTo={() => document.querySelector<HTMLElement>(`[data-approval-link="${CSS.escape(taskId)}"] button`)
+      ?? document.querySelector(`[data-approval-row="${CSS.escape(taskId)}"]`)?.closest("button") ?? null}>
     {task ? <div className="space-y-3 py-3">
       <p className="text-sm font-medium">{task.roleName}</p>
       <DateText value={task.submittedAtUtc} kind="dateTime" />

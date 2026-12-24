@@ -416,7 +416,7 @@ export const boardStates = {
     planilla("Ordenado por Total", { actions: [openSort, ...sortableTotal, press("Columna Total", "button", "Escape")], ...sortedByTotal }),
   ]],
   "M-FRM-Respuestas-19": ["planilla", [
-    planilla("Respuestas"),
+    planilla("Respuestas", { readyTexts: [recordNumber] }),
     planilla("Filtros", { actions: [click("Filtros de respuestas")], readySelector: dialog, readyTexts: ["Todas las fechas"] }),
     planilla("Filtros: una pregunta del bloque", { actions: [openFilters(true), click("Producto Todas")],
       readySelector: listbox, readyTexts: [productNames[0]] }),
