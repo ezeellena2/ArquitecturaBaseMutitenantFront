@@ -198,7 +198,7 @@ export function RuleActions({ id, rule, references, allowedPdfEvent, errors, dis
   }
 
   return <div ref={root} className="flex min-w-0 flex-col gap-3">
-    <h3 className="text-sm font-semibold">{t("rules.actions")}</h3>
+    <h2 className="text-sm font-semibold">{t("rules.actions")}</h2>
     {rule.actions.map((action, index) => {
       const n = format.formatInteger(index + 1);
       const issue = rulePdfIssue(rule, index, allowedPdfEvent);
@@ -219,9 +219,9 @@ export function RuleActions({ id, rule, references, allowedPdfEvent, errors, dis
                 if (kind) set({ ...action, kind });
               }} />
           </FormField></div>
-          <IconButton label={t("rules.up", { n })} disabled={disabled || index === 0} onClick={() => move(index, -1)}><ArrowUp aria-hidden="true" /></IconButton>
-          <IconButton label={t("rules.down", { n })} disabled={disabled || index === rule.actions.length - 1} onClick={() => move(index, 1)}><ArrowDown aria-hidden="true" /></IconButton>
-          <IconButton label={t("rules.removeAction", { n })} disabled={disabled}
+          <IconButton className="max-md:size-11" label={t("rules.up", { n })} disabled={disabled || index === 0} onClick={() => move(index, -1)}><ArrowUp aria-hidden="true" /></IconButton>
+          <IconButton className="max-md:size-11" label={t("rules.down", { n })} disabled={disabled || index === rule.actions.length - 1} onClick={() => move(index, 1)}><ArrowDown aria-hidden="true" /></IconButton>
+          <IconButton className="max-md:size-11" label={t("rules.removeAction", { n })} disabled={disabled}
             onClick={() => onChange({ ...rule, actions: rule.actions.filter((_, position) => position !== index) })}><TrashIcon /></IconButton>
         </div>
         <RuleActionFields id={id} action={action} references={references} tokens={tokens} disabled={disabled} fromTemplate={fromTemplate}

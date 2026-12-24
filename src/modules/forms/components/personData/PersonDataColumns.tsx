@@ -1,17 +1,21 @@
 import type { TFunction } from "i18next";
+import { User } from "lucide-react";
 import type { ReactNode } from "react";
 import { countOf } from "@/shared/format/countOf";
 import type { StatusTones } from "@/shared/format/statusTones";
 import type { FormatState } from "@/shared/format/useFormat";
-import { ListCard } from "@/shared/ui/app/ListRow";
+import { Avatar } from "@/shared/ui/Avatar";
+import { CompactIdentity, CompactPhoneRow, ListCard } from "@/shared/ui/app/ListRow";
 import type { Column } from "@/shared/ui/DataTable";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { EnumText } from "@/shared/ui/format/EnumText";
-import { StatusBadge } from "@/shared/ui/format/StatusBadge";
+import { StatusBadge, StatusMark } from "@/shared/ui/format/StatusBadge";
+import type { SortableColumn } from "@/shared/ui/tableSort";
 import type { FormPersonDataRow, FormPersonDataValuesRow } from "../../api/types";
 import { peopleNameSort } from "../../lib/personData";
 
-/** «Activo» o «De baja», con su punto, en su columna y nunca debajo del nombre (206): las palabras de siempre. */
+/** «Activo» o «De baja»: las palabras de siempre. */
 const personDataStatusTones: StatusTones<"Active" | "Inactive"> = { enum: "FormCatalogStatus", tones: { Active: "success", Inactive: "neutral" } };
 const statusOf = (item: FormPersonDataRow) => (item.isActive ? "Active" : "Inactive");
 
@@ -24,29 +28,50 @@ function usedByText(item: FormPersonDataRow, t: TFunction, format: FormatState):
   return more > 0 ? t("forms:personData.usedByMore", { names, ...countOf(format, more) }) : names;
 }
 
-/**
- * «Datos» (FRM-Datos-Personas): cada dato en su columna, el tipo y el catálogo separados, nunca «De un catálogo · Zonas» (263).
- * Ordenan todas en el servidor salvo «Lo usan», que tiene varios valores (264); el ⋮ de la fila en lugar del ✎ (261).
- */
-export function createPersonDataColumns(t: TFunction, format: FormatState, actions: (item: FormPersonDataRow) => ReactNode): Column<FormPersonDataRow>[] {
+type OpenDetail = (item: FormPersonDataRow, trigger: HTMLElement) => void;
+
+/** El estado habitual es un punto que el lector nombra; «De baja» se escribe. */
+function dataIdentity(item: FormPersonDataRow, format: FormatState, open: OpenDetail): ReactNode {
+  return <CompactIdentity id={item.id} title={item.name} onOpen={(trigger) => open(item, trigger)}
+    leading={<Avatar initials="" className="bg-[var(--marca-t)] text-[var(--marca-tx)]" icon={<User className="size-4" aria-hidden="true" />} />}
+    status={item.isActive
+      ? <><StatusMark tones={personDataStatusTones} value="Active" /><span className="sr-only">{format.formatEnum(personDataStatusTones.enum, "Active")}</span></>
+      : <StatusBadge tones={personDataStatusTones} value="Inactive" />} />;
+}
+
+/** «Datos» (LC4-V4A-Datos): el dato y su tipo; la clave, el catálogo y quién lo usa quedan en la ficha. */
+export function createPersonDataColumns(t: TFunction, format: FormatState, open: OpenDetail, actions: (item: FormPersonDataRow) => ReactNode): Column<FormPersonDataRow>[] {
   return [
-    { id: "name", header: t("forms:personData.columns.name"), type: "text", mobile: "primary", sortable: true, value: (item) => item.name },
-    { id: "key", header: t("forms:personData.columns.key"), type: "custom", sortable: true, cell: (item) => <span className="font-mono">{item.key}</span> },
-    { id: "type", header: t("forms:personData.columns.type"), type: "enum", enum: "FormPersonDataType", sortable: true, value: (item) => item.type },
-    { id: "catalogName", header: t("forms:personData.columns.catalog"), type: "text", sortable: true, value: (item) => (item.type === "Catalog" ? item.catalogName : null) },
-    { id: "usedBy", header: t("forms:personData.columns.usedBy"), type: "custom", cell: (item) => usedByText(item, t, format) },
-    { id: "status", header: t("forms:personData.columns.status"), type: "status", tones: personDataStatusTones, sortable: true, value: statusOf },
+    { id: "name", header: t("forms:personData.columns.name"), type: "custom", mobile: "primary", sortable: true, cell: (item) => dataIdentity(item, format, open) },
+    { id: "type", header: t("forms:personData.columns.type"), type: "enum", enum: "FormPersonDataType", sortable: true, className: "w-[30%]", value: (item) => item.type },
     { id: "actions", header: t("forms:personData.columns.actions"), type: "actions", cell: actions },
   ];
 }
 
-/** M-FRM-Datos-Personas: en el teléfono, cada dato es una tarjeta con su clave, su tipo, su catálogo y su estado nombrados (263). */
-export function personDataPhoneRow(item: FormPersonDataRow, t: TFunction, actions: ReactNode): ReactNode {
-  return <ListCard key={item.id} title={item.name} trailing={actions} fields={[
-    { label: t("forms:personData.columns.key"), value: <span className="font-mono">{item.key}</span> },
-    { label: t("forms:personData.columns.type"), value: <EnumText enum="FormPersonDataType" value={item.type} /> },
-    { label: t("forms:personData.columns.catalog"), value: item.type === "Catalog" && item.catalogName ? item.catalogName : <EmptyValue /> },
-    { label: t("forms:personData.columns.status"), value: <StatusBadge tones={personDataStatusTones} value={statusOf(item)} /> },
+/** Lo que el servidor ordena aunque se lea en la ficha (264), para «Ordenar por». */
+export function personDataSortColumns(t: TFunction): SortableColumn[] {
+  return [
+    { id: "name", header: t("forms:personData.columns.name"), type: "text", sortable: true },
+    { id: "key", header: t("forms:personData.columns.key"), type: "custom", sortable: true },
+    { id: "type", header: t("forms:personData.columns.type"), type: "enum", sortable: true },
+    { id: "catalogName", header: t("forms:personData.columns.catalog"), type: "text", sortable: true },
+    { id: "status", header: t("forms:personData.columns.status"), type: "status", sortable: true },
+  ];
+}
+
+export function personDataPhoneRow(item: FormPersonDataRow, format: FormatState, open: OpenDetail, actions: ReactNode): ReactNode {
+  return <CompactPhoneRow identity={dataIdentity(item, format, open)} summary={<EnumText enum="FormPersonDataType" value={item.type} />} trailing={actions} />;
+}
+
+/** La ficha breve de un dato: todo lo que la lista ya no muestra. */
+export function personDataDetail(item: FormPersonDataRow, t: TFunction, format: FormatState): ReactNode {
+  return <DetailGrid layout="summary" items={[
+    { key: "name", label: t("forms:personData.columns.name"), value: item.name },
+    { key: "key", label: t("forms:personData.columns.key"), value: <span className="font-mono">{item.key}</span> },
+    { key: "type", label: t("forms:personData.columns.type"), value: <EnumText enum="FormPersonDataType" value={item.type} /> },
+    ...(item.type === "Catalog" ? [{ key: "catalog", label: t("forms:personData.columns.catalog"), value: item.catalogName || <EmptyValue /> }] : []),
+    { key: "usedBy", label: t("forms:personData.columns.usedBy"), value: usedByText(item, t, format) },
+    { key: "status", label: t("forms:personData.columns.status"), value: <StatusBadge tones={personDataStatusTones} value={statusOf(item)} /> },
   ]} />;
 }
 
