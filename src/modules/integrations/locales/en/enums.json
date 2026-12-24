@@ -2,6 +2,7 @@
   "IntegrationCredentialStatus": {
     "active": "Active",
     "expired": "Expired",
-    "revoked": "Revoked"
+    "revoked": "Revoked",
+    "expiring": "Expiring soon"
   }
 }

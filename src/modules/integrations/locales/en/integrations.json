@@ -13,7 +13,10 @@
     "status": "Status",
     "expires": "Expires",
     "lastUsed": "Last used",
-    "actions": "Actions"
+    "actions": "Actions",
+    "client": "External client",
+    "credential": "Credential",
+    "expiration": "Expiration"
   },
   "form": {
     "integration": "Integration",
@@ -41,7 +44,11 @@
     "nameTaken": "An active integration already has this name.",
     "ownerNotAllowed": "An integration cannot have the Owner role.",
     "reason": "Reason",
-    "reasonRequired": "Enter a reason."
+    "reasonRequired": "Enter a reason.",
+    "system": "External system",
+    "ownRoles": "Its own roles",
+    "check": "Review",
+    "seeIntegrations": "View integrations"
   },
   "secret": {
     "createdTitle": "“{{name}}” is ready: copy the secret",
@@ -60,7 +67,9 @@
     "urlCopied": "Address copied.",
     "headerCopied": "Header copied.",
     "inDays_one": ", in {{n}} day",
-    "inDays_other": ", in {{n}} days"
+    "inDays_other": ", in {{n}} days",
+    "deliveryTitle": "Secret handover",
+    "once": "Shown only once"
   },
   "rotate": {
     "action": "Rotate secret",
@@ -68,25 +77,25 @@
     "title": "Rotate the secret for “{{name}}”?",
     "notice": "The current secret stops working immediately. The system using it must switch to the new secret.",
     "confirm": "Rotate secret",
-    "conflict": "Someone else changed “{{name}}” while you were rotating it. Review it and try again."
+    "conflict": "Someone else changed “{{name}}” while you were rotating it. Review it and try again.",
+    "expired": "Expired on"
   },
   "revoke": {
     "action": "Revoke",
     "onRequest": "Revoke on request",
     "title": "Revoke “{{name}}”?",
-    "notice": "The integration stops working immediately and cannot be reactivated. Create another integration to reconnect the system. Its comments remain until they expire.",
+    "notice": "The integration stops working immediately and cannot be reactivated. Create another integration to reconnect the system.",
     "confirm": "Revoke",
     "conflict": "Someone else changed “{{name}}”. Review it and try again.",
     "alreadyRevoked": "Someone else already revoked “{{name}}”.",
-    "removed": "“{{name}}” was revoked."
+    "removed": "“{{name}}” was revoked.",
+    "comments": "The agent feedback remains until it expires."
   },
   "metadata": {
-    "title": "Credential details",
+    "title": "Access",
     "creator": "Created by",
     "created": "Created on",
     "revoked": "Revoked on",
-    "expired": "This credential expired. Rotate the secret to use it again.",
-    "expiring": "This credential expires soon. Rotate the secret before it expires to keep using it.",
     "expiredWithDate": "Expired on {{date}}. Rotate the secret to use it again.",
     "revokedHelp": "This credential was revoked. Create another integration to reconnect.",
     "expiringWithDate_one": "Expires in {{n}} day. Rotate the secret before {{date}}.",
@@ -96,7 +105,6 @@
     "title": "Agent feedback",
     "kind": "Type",
     "tool": "Tool",
-    "detail": "Details",
     "date": "Date",
     "empty": "There is no feedback yet.",
     "pagination": "Feedback pages",
@@ -107,7 +115,8 @@
       "unclear": "Unclear description",
       "other": "Other"
     },
-    "help": "The external agent sent these comments using this credential. They expire after the retention period."
+    "help": "The external agent sent these comments using this credential. They expire after the retention period.",
+    "notice": "This comment does not run actions or change permissions."
   },
   "platformPermissionArea": "Integrations",
   "platformPermissions": {
@@ -124,7 +133,9 @@
     "create": "Create on request",
     "createTitle": "Create integration on request",
     "description": "External systems use these credentials to access {{organization}} data via MCP. Every action requires a reason and is recorded in its history. Only the organization can read its agents' feedback.",
-    "moduleDisabled": "The Integrations module is off in {{organization}}. Its integrations cannot authenticate and you cannot create, rotate, or revoke them. Turn it on under Modules."
+    "moduleDisabled": "The Integrations module is off in {{organization}}. Its integrations cannot authenticate and you cannot create, rotate, or revoke them. Turn it on under Modules.",
+    "filters": "Filter integrations",
+    "anyStatus": "Status: all"
   },
   "notifications": {
     "expiring": "The “{{name}}” integration expires on {{date}}. Rotate its secret to keep it working.",
@@ -133,5 +144,32 @@
   "mobileCount_one": "{{n}} integration",
   "mobileCount_other": "{{n}} integrations",
   "mobileExpiredCount_one": "{{n}} expired",
-  "mobileExpiredCount_other": "{{n}} expired"
+  "mobileExpiredCount_other": "{{n}} expired",
+  "createShort": "New",
+  "incoming": "Inbound access",
+  "serviceAccess": "Service access",
+  "search": "Search integrations",
+  "edit": "Edit",
+  "openRecord": "Open record",
+  "emptyFiltered": "No integrations match the filters.",
+  "tabs": {
+    "all": "All",
+    "active": "Active",
+    "expired": "Expired",
+    "revoked": "Revoked"
+  },
+  "steps": {
+    "label": "Setup steps",
+    "data": "Details and roles",
+    "review": "Review",
+    "delivery": "Handover",
+    "done": ", done"
+  },
+  "review": {
+    "title": "Review the access",
+    "system": "System",
+    "purpose": "Purpose",
+    "companyRoles": "Roles in {{company}}",
+    "notice": "The credential uses its own roles. It cannot manage integrations."
+  }
 }

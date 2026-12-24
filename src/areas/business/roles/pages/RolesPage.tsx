@@ -12,13 +12,17 @@ import { Contact, ShieldCheck, Pencil, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
+import { useCurrentUser } from "@/auth/useCurrentUser";
 import { usePermissions } from "@/auth/usePermissions";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
 import { apiErrorMessage, toastActionError } from "@/shared/api/errorMessage";
 import type { Column } from "@/shared/ui/DataTable";
+import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
 import { DataTable } from "@/shared/ui/DataTable";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
+import { DialogDescription } from "@/shared/ui/dialog";
 import { FilterBar } from "@/shared/ui/FilterBar";
 import { Page } from "@/shared/ui/Page";
 import { Pagination } from "@/shared/ui/Pagination";
@@ -26,7 +30,8 @@ import { RowActions } from "@/shared/ui/RowActions";
 import { Surface } from "@/shared/ui/Surface";
 import { toastSuccess } from "@/shared/ui/sonner";
 import type { RoleResponse } from "@/shared/api/types";
-import { AssistantProposalMark, useAssistantProposal, useAssistantProposalConfirmation } from "@/shared/assistant-actions";
+import { AssistantProposalMark, AssistantProposalReturn, useAssistantProposal, useAssistantProposalConfirmation } from "@/shared/assistant-actions";
+import { activeOrganization } from "@/tenancy/access";
 import {
   deleteRole,
   fetchRole,
@@ -60,6 +65,7 @@ export function RolesPage() {
   const format = useFormat();
   const { can } = usePermissions();
   const canManage = can("roles.manage");
+  const { data: currentUser } = useCurrentUser();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const { filters, pagination, query, result: roles, paginationProps } = usePagedQuery({
@@ -212,8 +218,17 @@ export function RolesPage() {
       }}
       title={t("roles:confirmDeactivate", { name: confirmRole ? label(confirmRole) : "" })}
       titleAside={removing ? <AssistantProposalMark /> : undefined}
+      banner={<DetailGrid phone={phone} items={[
+        { key: "organization", label: t("common:assistantProposal.organization"), value: activeOrganization(currentUser)?.name },
+        { key: "role", label: t("roles:columns.name"), value: confirmRole ? label(confirmRole) : null },
+      ]} />}
       // Desde la propuesta puede abrir sobre un rol que alguien tiene: lo que la ruta frena lo dice la confirmación.
-      description={confirmInUse ? t("roles:confirmDeactivateInUse") : t("roles:confirmDeactivateDescription")}
+      notice={<>
+        <Banner tone="warning"><DialogDescription asChild><span>
+          {confirmInUse ? t("roles:inUse", countOf(format, confirmInUse)) : t("roles:confirmDeactivateDescription")}
+        </span></DialogDescription></Banner>
+        {removing ? <AssistantProposalReturn disabled={remove.isPending} /> : null}
+      </>}
       confirmDisabledReason={confirmInUse ? t("roles:inUse", countOf(format, confirmInUse)) : undefined}
       confirmLabel={t("roles:deactivate")}
       destructive

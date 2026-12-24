@@ -3,10 +3,12 @@ export type { AssistantActionContract, AssistantActionContractField, AssistantAc
 export { assistantActions } from "@/shared/api/generated/assistant-actions";
 export { AssistantProposalDialog } from "./AssistantProposalDialog";
 export {
-  AssistantProposalChangesSection, AssistantProposalMark, AssistantProposalReviewMark, type AssistantProposalChangeItem, type AssistantProposalChangeRow,
+  AssistantProposalChangesSection, AssistantProposalMark, AssistantProposalReturn, AssistantProposalReviewMark, type AssistantProposalChangeItem,
+  type AssistantProposalChangeRow,
 } from "./AssistantProposalParts";
 export { useAssistantProposalDoubtReasons, useAssistantProposalFieldReview, type AssistantProposalFieldReview } from "./useAssistantProposalFieldReview";
 export { assistantProposalQueryKey } from "./api";
+export { takeAssistantConversation } from "./conversationReturn";
 export type {
   AssistantProposalChanges, AssistantProposalFieldValue, AssistantProposalOption, AssistantProposalRow, AssistantProposalValues,
 } from "./operations";

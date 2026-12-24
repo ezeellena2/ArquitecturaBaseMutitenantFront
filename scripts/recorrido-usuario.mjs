@@ -127,7 +127,8 @@ export async function waitForPlatformHome(page) {
   const phone = page.viewportSize().width === 390;
   const route = phone ? "/plataforma/organizaciones" : "/plataforma";
   await page.waitForURL((url) => url.origin === baseUrl.origin && url.pathname === route);
-  const heading = page.getByRole("heading", { name: phone ? "Organizaciones" : "Inicio", exact: true });
+  // Con el Asistente, la portada saluda; sin él, el título es «Inicio».
+  const heading = page.getByRole("heading", { name: phone ? /^Organizaciones$/u : /^(?:Inicio|Buen día(?:, .+)?)$/u, level: 1 });
   const profile = phone ? page.getByRole("navigation", { name: "Secciones", exact: true }) : page.getByRole("button", { name: /, Plataforma$/ });
   if (!phone) {
     // El aviso modal deja fuera del árbol accesible tanto el título como la cuenta.
@@ -856,8 +857,9 @@ export async function main({ build = true, widths: selectedWidths = widths, stag
           const image = `${id}-${width}.png`;
           await page.screenshot({ path: path.join(output, image), fullPage: true,
             animations: "disabled",
-            // E9: tampoco salen el QR del alta, la clave del autenticador ni los códigos de recuperación.
-            maskColor: "#d9d4ca", mask: [page.locator('input[autocomplete="one-time-code"], [role="group"][aria-label="Código"] input'), ...factorSecretMasks(page), page.locator('[role="dialog"] code').filter({ hasText: /abmi_/u })] });
+            // E9: tampoco salen el QR del alta, la clave del autenticador ni los códigos de recuperación. El secreto de una
+            // integración se entrega en un diálogo o en la página.
+            maskColor: "#d9d4ca", mask: [page.locator('input[autocomplete="one-time-code"], [role="group"][aria-label="Código"] input'), ...factorSecretMasks(page), page.locator("code").filter({ hasText: /abmi_/u })] });
           if (id === "12" && result.status === "passed") result.extraImage = `${id}-plataforma-${width}.png`;
           return image;
         } });

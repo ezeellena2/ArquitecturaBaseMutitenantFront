@@ -7,6 +7,7 @@ import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { formatCountdown } from "@/shared/format/countdown";
 import { monotonicNow } from "@/shared/time/serverClock";
 import { Button } from "@/shared/ui/button";
+import { Spinner } from "@/shared/ui/Spinner";
 import { fetchAssistantAudio, uploadAssistantAudio } from "../api/audio";
 import type { DraftAudio } from "../lib/audioRecording";
 
@@ -139,14 +140,15 @@ export function AudioRecorder({ mimeType, maxBytes, disabled, onReady, onError, 
     }
   }
 
-  if (phase === "recording") return <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-    <span role="timer" className="flex flex-1 items-center gap-2 tabular-nums text-sm">
+  if (phase === "recording") return <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2 rounded-xl bg-[var(--marca-t)] py-1.5 pr-1.5 pl-3">
+    <span role="timer" className="flex min-h-8 flex-1 items-center gap-2 text-sm font-medium whitespace-nowrap tabular-nums">
+      <Mic aria-hidden="true" className="size-4.5 shrink-0 text-[var(--marca-tx)] max-md:hidden" />
       <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[var(--peligro)]" />
       {t("assistant:audio.recording", { duration: formatCountdown(elapsed) })}
     </span>
     <div className="ml-auto flex gap-2">
-      <Button type="button" variant="outline" size="sm" onClick={cancel}>{t("assistant:audio.discard")}</Button>
-      <Button ref={focusedButton} type="button" size="sm" onClick={() => {
+      <Button type="button" variant="outline" size="sm" className="max-md:min-h-11" onClick={cancel}>{t("assistant:audio.discard")}</Button>
+      <Button ref={focusedButton} type="button" size="sm" className="max-md:min-h-11" onClick={() => {
         changePhase("finishing");
         if (recorder.current?.state === "recording") recorder.current.stop();
       }}>{t("assistant:audio.stop")}</Button>
@@ -154,10 +156,14 @@ export function AudioRecorder({ mimeType, maxBytes, disabled, onReady, onError, 
   </div>;
   if (phase !== "idle") {
     const label = t(phase === "transcribing" ? "assistant:audio.cancelTranscription" : "assistant:audio.cancelRecording");
-    return <Button ref={focusedButton} type="button" variant="icon" size="icon" aria-label={label} title={label} onClick={cancel}>
-      <X className="size-4" aria-hidden="true" />
-    </Button>;
+    return <div className="flex min-w-0 flex-1 items-center gap-2">
+      <span role="status" className="flex min-w-0 flex-1 items-center gap-2 pl-3 text-sm text-[var(--t2)]">{phase === "permission" ? null
+        : <><Spinner decorative className="inline-flex shrink-0 [&>span]:size-3.5" />{t("assistant:audio.transcribing")}</>}</span>
+      <Button ref={focusedButton} type="button" variant="icon" size="icon" className="size-10 max-md:size-11" aria-label={label} title={label} onClick={cancel}>
+        <X className="size-4" aria-hidden="true" />
+      </Button>
+    </div>;
   }
-  return <Button ref={focusedButton} type="button" variant="icon" size="icon" disabled={disabled} aria-label={t("assistant:audio.record")}
+  return <Button ref={focusedButton} type="button" variant="icon" size="icon" className="size-10 shrink-0 max-md:size-11" disabled={disabled} aria-label={t("assistant:audio.record")}
     onClick={() => void start()}><Mic className="size-5" aria-hidden="true" /></Button>;
 }

@@ -11,11 +11,11 @@ import { Banner } from "@/shared/ui/Banner";
 import { FormError } from "@/shared/ui/FormError";
 import { Button } from "@/shared/ui/button";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
-import { AppBarTools } from "@/shared/ui/app/AppBarTools";
+import { cn } from "@/shared/lib/utils";
 import { AppIconButton } from "@/shared/ui/app/AppBar";
-import { Menu, Plus, Sparkles, SquarePen } from "lucide-react";
+import { RowActions } from "@/shared/ui/RowActions";
+import { Mic, PanelLeft, PanelLeftClose, Sparkles, SquarePen } from "lucide-react";
 import { NumberText } from "@/shared/ui/format/NumberText";
-import { ChevronLeftIcon } from "@/shared/ui/icons";
 import { AssistantNotice } from "./AssistantNotice";
 import { AssistantThread } from "./AssistantThread";
 import { AttachmentComposer } from "./AttachmentComposer";
@@ -27,10 +27,9 @@ import { ConversationList } from "./ConversationList";
 import { ConversationDialog } from "./ConversationDialog";
 import { LimitReached, LimitReachedText } from "./LimitReached";
 import { NotConfigured } from "./NotConfigured";
-import { QuickQueries } from "./QuickQueries";
+import { QuickQueries, QuickQuery } from "./QuickQueries";
 import { assistantStreamErrorMessage, canRetryAssistantFailure, isUnavailableConversation } from "../errors";
 import { assistantConversationTitle } from "../lib/conversationTitle";
-import { Surface } from "@/shared/ui/Surface";
 import type { AssistantHomeProps } from "../pages/assistantHomeProps";
 import type { AssistantStateResponse } from "../api/types";
 import type { useAssistantSession } from "../hooks/useAssistantSession";
@@ -93,7 +92,7 @@ export function AssistantWorkspace({ props, session, state }: { props: Assistant
     }}
     aria-label={toggleLabel} title={toggleLabel} aria-expanded={!collapsed}
     onClick={() => { restoreToggle.current = true; setCollapsed(!collapsed); }}>
-    <ChevronLeftIcon className={collapsed ? "size-4.5 rotate-180" : "size-4.5"} />
+    {collapsed ? <PanelLeft className="size-4.5" aria-hidden="true" /> : <PanelLeftClose className="size-4.5" aria-hidden="true" />}
   </Button>;
   const history = <ConversationList toggle={phone ? undefined : historyToggle} scope={scope} lifetime={operations.lifetime} enabled={operations.active && state.noticeAccepted && code !== "Assistant.Notice.AcceptanceRequired"} selectedId={selectedId} retentionDays={state.retentionDays} onNew={() => select(null)} onSelect={select} actions={actions}
     onRetentionInfo={() => { setHistoryOpen(false); setRetentionOpen(true); }}
@@ -103,7 +102,7 @@ export function AssistantWorkspace({ props, session, state }: { props: Assistant
   const placeholder = editingProposal ? t("composer.proposalPlaceholder") : phone ? t("composer.phonePlaceholder")
     : t(`composer.${scope.access}Placeholder`, { organization: props.organizationName ?? t("composer.organization") });
   const unavailable = !configured || limited || notice || !!selectedId && !runtime.canSend && !runtime.isPending;
-  const composer = <><AttachmentComposer key={generation} limits={state} files={files} errorId={hasAttachmentError ? fileErrorId : undefined}
+  const composer = <AttachmentComposer key={generation} limits={state} files={files} errorId={hasAttachmentError ? fileErrorId : undefined}
     placeholder={placeholder} unavailable={unavailable} sendBlocked={limit.isRunning || recordingBusy} pending={busy} canStop={runtime.canStop}
     uploadingId={uploadingId} allowAuthoring={session.canAuthor}
     audioControls={!audio && recordingType && state.audioRecording ? <AudioRecorder
@@ -115,9 +114,13 @@ export function AssistantWorkspace({ props, session, state }: { props: Assistant
         setRecorded({ generation, audio: recording, authoringKind: kind });
       }} onError={setFileError} /> : undefined}
     blockAttachments={recordingBusy}
-    audioDraft={audio ? <div className="flex flex-wrap items-start gap-2 rounded-lg border border-[var(--borde)] p-2">
-      <div className="min-w-0 flex-1"><AssistantAudioMessage key={audio.requestId} audio={audio} focusOnPlay /></div>
-      <Button type="button" variant="outline" size="sm" disabled={busy} onClick={() => setRecorded(undefined)}>{t("audio.remove")}</Button>
+    audioDraft={audio ? <div className="flex flex-wrap items-start gap-x-3 gap-y-2 rounded-xl bg-[var(--marca-t)] p-3">
+      <Mic aria-hidden="true" className="size-4.5 shrink-0 text-[var(--marca-tx)]" />
+      <div className="flex min-w-48 flex-1 flex-col gap-1">
+        <span className="text-[0.8125rem] font-medium text-[var(--t2)]">{t("audio.transcript")}</span>
+        <AssistantAudioMessage key={audio.requestId} audio={audio} focusOnPlay />
+      </div>
+      <Button type="button" variant="outline" size="sm" className="max-md:min-h-11" disabled={busy} onClick={() => setRecorded(undefined)}>{t("audio.remove")}</Button>
     </div> : undefined}
     onClearDraft={clearAuthoring}
     onSendAudio={audio ? () => { void session.sendAudio(audio.requestId, recorded?.authoringKind).then((sent) => {
@@ -133,50 +136,81 @@ export function AssistantWorkspace({ props, session, state }: { props: Assistant
       if (!issue || retainOversized) for (const file of chosen) void runtime.runtime.thread.composer.addAttachment(file).catch(() => undefined);
     }}
     onStop={() => { void runtime.stop().catch(() => undefined); }} />
-      {state.remainingMessages != null && state.remainingMessages > 0 && state.remainingMessages <= 10 ? <p className="pb-3 text-center text-sm text-[var(--t2)]"><Trans ns="assistant" i18nKey="limit.remaining" count={state.remainingMessages} components={{ remaining: <NumberText value={state.remainingMessages} /> }} /></p> : null}
-      {hasAttachmentError ? <p id={fileErrorId} role="alert" className="px-5 pb-3 text-[var(--peligro)]">{fileError ? <span className="block">{typeof fileError === "string" ? fileError
-        : <LimitReachedText monthly={fileError.limit === "monthly"} organizationName={props.organizationName} inOrganization={scope.access === "business"} personal={personal}
-          state={fileError.limit === "daily" ? { ...state, dailyLimit: fileError.dailyLimit ?? state.dailyLimit, dailyResetAtUtc: fileError.dailyResetAtUtc ?? state.dailyResetAtUtc }
-            : fileError.monthlyResetAtUtc !== undefined ? { ...state, monthlyResetAtUtc: fileError.monthlyResetAtUtc } : state} />}</span> : null}{invalidFiles.map(({ id, file }) =>
-        <span key={id} id={`${fileErrorId}-${id}`} className="block">{t("attachments.tooLargeNamed", { name: file.name, size: format.formatFileSize(state.maxAttachmentBytes) })}</span>)}</p> : null}
-    </>;
+  const attachmentError = hasAttachmentError ? <FormError id={fileErrorId} message={<>{fileError ? <span className="block">{typeof fileError === "string" ? fileError
+    : <LimitReachedText monthly={fileError.limit === "monthly"} organizationName={props.organizationName} inOrganization={scope.access === "business"} personal={personal}
+      state={fileError.limit === "daily" ? { ...state, dailyLimit: fileError.dailyLimit ?? state.dailyLimit, dailyResetAtUtc: fileError.dailyResetAtUtc ?? state.dailyResetAtUtc }
+        : fileError.monthlyResetAtUtc !== undefined ? { ...state, monthlyResetAtUtc: fileError.monthlyResetAtUtc } : state} />}</span> : null}{invalidFiles.map(({ id, file }) =>
+    <span key={id} id={`${fileErrorId}-${id}`} className="block">{t("attachments.tooLargeNamed", { name: file.name, size: format.formatFileSize(state.maxAttachmentBytes) })}</span>)}</>} /> : null;
+  const remaining = state.remainingMessages != null && state.remainingMessages > 0 && state.remainingMessages <= 10
+    ? <Trans ns="assistant" i18nKey="limit.remaining" count={state.remainingMessages} components={{ remaining: <NumberText value={state.remainingMessages} /> }} /> : null;
   // «Conversación no disponible» (0064 §6): esta versión no la puede leer; se dice en el hilo, sin la caja, y se borra desde su ⋮.
   const unreadable = !!selectedId && isUnavailableConversation(runtime.detail.error);
   const prompts: { label: string; kind: AssistantAuthoringKind }[] = session.canAuthor ? [
     ...(props.hasPermission("forms.manage") ? [{ label: t("authoring.formPrompt"), kind: "Form" as const }] : []),
     ...(props.hasPermission("formcatalogs.manage") ? [{ label: t("authoring.catalogPrompt"), kind: "Catalog" as const }] : []),
   ] : [];
-  const queries = <>
-    <QuickQueries scope={scope} queries={state.quickQueries} disabled={busy || notice} onSelect={quick} />
-    {prompts.length > 0 && !notice && !limited ? <div className="flex flex-wrap gap-2 justify-center">
-      {prompts.map(({ label, kind }) => <Button key={kind} type="button" variant="outline" size="sm" disabled={busy}
-        onClick={() => prepareAuthoring(label, kind)}>{label}</Button>)}
-    </div> : null}
-  </>;
-  return <AssistantRuntimeProvider runtime={runtime.runtime}><div className="relative flex min-h-0 flex-1 overflow-hidden text-[var(--t1)]">
-    {!phone ? <aside aria-label={t("history.title")} className={`flex min-h-0 shrink-0 flex-col border-r border-[var(--borde)] bg-[var(--superficie)] ${collapsed ? "w-15" : "w-66 lg:w-80 xl:w-[36%] xl:max-w-[30rem] lg:border-r-0 lg:bg-[var(--s2)] lg:p-4"}`}>
-      {collapsed ? <div className="flex flex-col items-center gap-2 py-3">
-        {historyToggle}
-        <Button variant="icon" size="icon" className="size-9" aria-label={t("history.new")} title={t("history.new")} onClick={() => select(null)}><Plus className="size-4.5" /></Button>
-      </div> : history}
-    </aside> : null}
-    <section aria-label={t("title")} className="flex min-h-0 min-w-0 flex-1 flex-col">
+  const limitReached = limited ? <LimitReached organizationName={props.organizationName} inOrganization={scope.access === "business"} personal={personal}
+    monthly={monthly} state={limitState} onUsage={canViewUsage ? props.onUsage : undefined} /> : null;
+  // V7F: sin una conversación abierta, el Inicio es la tarjeta del Asistente con lo demás debajo; con una, la tarjeta toma
+  // todo el alto y el hilo se desplaza adentro. La caja de escribir vive en el pie de la tarjeta en los dos casos.
+  const conversing = configured && !!selectedId;
+  const current = conversing && !unreadable && runtime.detail.data?.conversation.id === selectedId ? runtime.detail.data?.conversation : undefined;
+  const bar = <div className="flex min-h-13 shrink-0 items-center gap-1 border-b border-[var(--borde)] px-2 md:px-3">
+    {phone ? <button ref={historyTrigger} type="button" onClick={() => setHistoryOpen(true)}
+      className="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-lg px-2 text-left text-[0.9375rem] font-semibold text-[var(--t2)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]">
+      <PanelLeft className="size-5 shrink-0 text-[var(--marca-tx)]" aria-hidden="true" />{t("history.title")}
+    </button> : <>
+      {collapsed ? historyToggle : null}
+      <h2 className="min-w-0 flex-1 px-2 text-[0.9375rem] font-semibold">{t("title")}</h2>
+    </>}
+    {phone || collapsed ? <AppIconButton label={t("history.new")} className="text-[var(--marca-tx)] md:size-9" onClick={() => select(null)}><SquarePen className="size-5" aria-hidden="true" /></AppIconButton> : null}
+    {current ? <RowActions label={t("history.currentActions")} title={assistantConversationTitle(current, t)} actions={actions(current)} /> : null}
+  </div>;
+  const welcomeContext = scope.access === "platform" ? t("common:navigation.platform") : props.organizationName;
+  const welcome = <div className={cn("flex min-w-0 flex-col gap-4 px-4 pt-8 md:px-5", phone && "min-h-0 flex-1 overflow-auto pb-4", limited && !phone && "pb-5")}>
+    <div className="flex items-center justify-center gap-3.5 max-md:flex-col max-md:text-center">
+      <span className="flex size-13 shrink-0 items-center justify-center rounded-2xl bg-[var(--marca-t)] text-[var(--marca-tx)]"><Sparkles className="size-6" aria-hidden="true" /></span>
+      <div className="min-w-0">
+        {welcomeContext ? <p className="text-[0.8125rem] text-[var(--t2)] [overflow-wrap:anywhere]">{welcomeContext}</p> : null}
+        <h2 className="text-[1.5rem] leading-tight font-bold tracking-[-0.02em]">{t("welcome")}</h2>
+      </div>
+    </div>
+    {props.welcome}
+    {limitReached ?? (remaining ? <Banner tone="info">{remaining}</Banner> : null)}
+    <QuickQueries scope={scope} queries={state.quickQueries} disabled={busy || notice} onSelect={quick}>
+      {!notice && !limited ? prompts.map(({ label, kind }) => <QuickQuery key={kind} icon={Sparkles} disabled={busy} onClick={() => prepareAuthoring(label, kind)}>{label}</QuickQuery>) : null}
+    </QuickQueries>
+    {phone ? props.children : null}
+  </div>;
+  const body = !configured ? <div className={phone ? "min-h-0 flex-1 overflow-auto" : undefined}><NotConfigured canConfigure={state.canConfigure} onConfigure={props.onConfigure} />{phone ? props.children : null}</div>
+    : unreadable ? <div role="alert" className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 overflow-auto p-7 text-center">
+      <span className="flex size-13 items-center justify-center rounded-2xl bg-[var(--s2)] text-[var(--t3)]"><Sparkles className="size-6" aria-hidden="true" /></span>
+      <strong className="max-w-100 text-[1.0625rem] font-semibold text-balance">{t("history.unavailableBody")}</strong>
+    </div>
+    : selectedId ? <>
+      {readOnlyDeleted ? <div className="w-full min-w-0 shrink-0 px-4 pt-4 md:px-5"><Banner tone="info">{t("history.deletedAccountNotice")}</Banner></div> : null}
+      <AssistantThread turn={runtime.turn} turnPending={runtime.isPending} messages={runtime.messages} links={{ scope, hasPermission: props.hasPermission, organizationIds: props.organizationIds, organizationNames: props.organizationNames, onOpenOrganization: props.onOpenOrganization }} canOpenLink={props.canOpenLink} pending={busy} canConfigure={state.canConfigure}
+        onDownload={download} retry={runtime.messages.at(-1)?.status === "Failed" && runtime.canSend && canRetryAssistantFailure(runtime.turn?.error) ? { messageId: runtime.messages.at(-1)!.id, retryAfter: runtime.turn?.error?.retryAfter, onRetry: retryFailed } : undefined} />
+    </>
+    : welcome;
+  const writable = configured && !unreadable && !readOnlyDeleted;
+  return <AssistantRuntimeProvider runtime={runtime.runtime}><div className="relative flex min-h-0 flex-1 overflow-hidden text-[var(--t1)] md:gap-3.5">
+    {!phone && !collapsed ? <aside aria-label={t("history.title")} className="flex min-h-0 w-66 shrink-0 flex-col md:pb-4 lg:w-80 lg:pb-5 xl:w-104">{history}</aside> : null}
+    <section aria-label={t("title")} className={cn("flex min-h-0 min-w-0 flex-1 flex-col md:gap-3.5 md:pb-4 lg:pb-5", !phone && !conversing && "overflow-auto")}>
       {props.banner}
-      {phone ? <><AppBarTools placement="leading"><AppIconButton ref={historyTrigger} label={t("history.title")} onClick={() => setHistoryOpen(true)}><Menu className="size-5.5" /></AppIconButton></AppBarTools><AppBarTools><AppIconButton label={t("history.new")} onClick={() => select(null)}><SquarePen className="size-5.5" /></AppIconButton></AppBarTools></> : null}
-      {!configured ? <div className="min-h-0 flex-1 overflow-auto px-5 py-7 md:px-8"><div className="flex w-full min-w-0 flex-col gap-3.5 max-md:min-h-full max-md:justify-center"><NotConfigured canConfigure={state.canConfigure} onConfigure={props.onConfigure} />{props.children}</div></div> : <>
-        {unreadable ? <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto px-5 py-7 md:px-8"><Surface role="alert" className="flex max-w-120 flex-col items-center gap-3 p-7 text-center">
-          <span className="flex size-9 items-center justify-center rounded-full bg-[var(--s2)] text-[var(--t3)]"><Sparkles className="size-5" aria-hidden="true" /></span>
-          <strong className="text-[1.0625rem] font-semibold text-balance">{t("history.unavailableBody")}</strong>
-        </Surface></div> : selectedId ? <>
-          {readOnlyDeleted ? <div className="w-full min-w-0 shrink-0 px-5 pt-4 md:px-8"><Banner tone="info">{t("history.deletedAccountNotice")}</Banner></div> : null}
-          <AssistantThread turn={runtime.turn} turnPending={runtime.isPending} messages={runtime.messages} links={{ scope, hasPermission: props.hasPermission, organizationIds: props.organizationIds, organizationNames: props.organizationNames, onOpenOrganization: props.onOpenOrganization }} canOpenLink={props.canOpenLink} pending={busy} canConfigure={state.canConfigure}
-            onDownload={download} retry={runtime.messages.at(-1)?.status === "Failed" && runtime.canSend && canRetryAssistantFailure(runtime.turn?.error) ? { messageId: runtime.messages.at(-1)!.id, retryAfter: runtime.turn?.error?.retryAfter, onRetry: retryFailed } : undefined} />
-        </> : <div className="min-h-0 flex-1 overflow-auto px-5 py-7 md:px-8"><div className="flex w-full min-w-0 flex-col gap-3.5 max-md:min-h-full max-md:justify-center"><div className="mb-1 flex items-center justify-center gap-3 max-md:flex-col"><span className="flex size-9 items-center justify-center rounded-full bg-[var(--marca-t)] text-[var(--marca-tx)]"><Sparkles className="size-5" aria-hidden="true" /></span><h2 className="text-center text-[1.625rem] font-semibold">{t("welcome")}</h2></div>{props.welcome}{!phone ? limited ? <LimitReached organizationName={props.organizationName} inOrganization={scope.access === "business"} personal={personal} monthly={monthly} state={limitState} onUsage={canViewUsage ? props.onUsage : undefined} /> : <>{limitNotice}{composer}</> : null}{queries}{props.children}</div></div>}
-        {(selectedId || phone) && !unreadable && !readOnlyDeleted ? <div className="flex w-full min-w-0 shrink-0 flex-col gap-3 px-5 pb-4 md:px-8">{limited ? <LimitReached organizationName={props.organizationName} inOrganization={scope.access === "business"} personal={personal} monthly={monthly} state={limitState} onUsage={canViewUsage ? props.onUsage : undefined} /> : <>{limitNotice}{composer}</>}</div> : null}
-      </>}
-      {actionError && !dialog && !notice ? <p role="alert" className="px-5 pb-3 text-[var(--peligro)]">{actionError}</p> : null}
-      {runtimeError ? <p role="alert" className="px-5 pb-3 text-[var(--peligro)]">{runtimeError}</p> : null}
-      {runtime.error instanceof ApiError && runtime.error.isNetworkError ? <Button variant="link" onClick={() => { void runtime.retryNetwork().catch(() => undefined); }}>{t("retry")}</Button> : null}
+      <div data-slot={conversing ? "assistant-conversation" : undefined}
+        className={cn("flex min-w-0 flex-col", phone ? "min-h-0 flex-1" : "overflow-hidden rounded-[var(--radius-card)] border border-[var(--borde)] bg-[var(--superficie)]", !phone && (conversing ? "min-h-0 flex-1" : "shrink-0"))}>
+        {bar}
+        {body}
+        <div className="flex w-full min-w-0 shrink-0 flex-col gap-2.5 px-4 pt-4 pb-4 empty:hidden md:px-5">
+          {actionError && !dialog && !notice ? <FormError message={actionError} /> : null}
+          {runtimeError ? <FormError message={runtimeError} /> : null}
+          {runtime.error instanceof ApiError && runtime.error.isNetworkError ? <Button variant="link" className="self-start" onClick={() => { void runtime.retryNetwork().catch(() => undefined); }}>{t("retry")}</Button> : null}
+          {writable && !limited ? <>{limitNotice}{composer}{attachmentError}{selectedId && remaining ? <p className="text-center text-sm text-[var(--t2)]">{remaining}</p> : null}</> : null}
+          {writable && selectedId ? limitReached : null}
+        </div>
+      </div>
+      {!phone && !conversing ? props.children : null}
     </section>
     {phone && historyOpen && !notice ? <Dialog open onOpenChange={setHistoryOpen}><DialogContent aria-describedby={undefined} onCloseAutoFocus={restoreHistory}><DialogHeader><DialogTitle>{t("history.title")}</DialogTitle></DialogHeader><DialogBody>{history}</DialogBody></DialogContent></Dialog> : null}
     {phone && phoneActions && !notice ? <Dialog open onOpenChange={(open) => { if (!open) setPhoneActions(null); }}><DialogContent size="sm" aria-describedby={undefined} onCloseAutoFocus={restoreActions}>
@@ -191,6 +225,6 @@ export function AssistantWorkspace({ props, session, state }: { props: Assistant
       <DialogFooter><Button onClick={() => setRetentionOpen(false)}>{t("common:notice.understood")}</Button></DialogFooter>
     </DialogContent></Dialog> : null}
     {notice ? <AssistantNotice pending={operations.pending} error={actionError} onAccept={acceptNotice} onPrivacy={props.onPrivacy} /> : null}
-    {dialog && !notice ? <ConversationDialog value={dialog} pending={dialogPending} error={actionError} onClose={closeDialog} onConfirm={confirmDialog} /> : null}
+    {dialog && !notice ? <ConversationDialog value={dialog} pending={dialogPending} error={actionError} audio={scope.access === "business"} onClose={closeDialog} onConfirm={confirmDialog} /> : null}
   </div></AssistantRuntimeProvider>;
 }

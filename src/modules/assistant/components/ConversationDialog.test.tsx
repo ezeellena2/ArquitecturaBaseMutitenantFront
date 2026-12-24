@@ -3,6 +3,8 @@ import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
+import { axe } from "vitest-axe";
+import { cardData } from "@/test/utils/phone";
 import { renderWithProviders } from "@/test/utils/renderWithProviders";
 import { ConversationDialog, type ConversationDialogState } from "./ConversationDialog";
 import { AssistantNotice } from "./AssistantNotice";
@@ -63,6 +65,20 @@ describe("confirmación de conversaciones", () => {
     expect(saving.querySelector('[data-slot="button-ring"]')).not.toBeNull();
     await user.click(saving);
     expect(accept).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    [{ audio: true, activeTurn: true }, "Se borran para siempre los mensajes, los archivos y los audios. Se cancela la respuesta en curso."],
+    [{ audio: false, activeTurn: false }, "Se borran para siempre los mensajes y los archivos."],
+  ])("borrar nombra la conversación y solo lo que se pierde: %o", async ({ audio, activeTurn }, notice) => {
+    renderWithProviders(<ConversationDialog value={{ kind: "delete", conversation, trigger: null, activeTurn }} audio={audio} pending={false} error="No pudimos borrarla." onClose={() => {}} onConfirm={() => {}} />);
+    const dialog = screen.getByRole("dialog", { name: "¿Borrar la conversación?" });
+    expect(cardData(dialog)).toEqual([["Conversación", "Mi consulta"]]);
+    expect(dialog).toHaveAccessibleDescription(notice);
+    expect(within(dialog).getByRole("alert")).toHaveTextContent("No pudimos borrarla.");
+    // Lo que destruye no arranca confirmando: Enter cancela.
+    expect(within(dialog).getByRole("button", { name: "Cancelar" })).toHaveFocus();
+    expect(await axe(dialog)).toHaveNoViolations();
   });
 
   it("Cancelar cierra y devuelve foco al disparador", async () => {

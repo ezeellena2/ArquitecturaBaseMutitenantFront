@@ -8,7 +8,7 @@ export function AssistantMessageActions({ message, pending }: {
   message?: AssistantMessageResponse; pending: boolean;
 }) {
   const { t } = useTranslation("assistant");
-  return <ActionBarPrimitive.Root className="flex gap-1">
+  return <ActionBarPrimitive.Root className="-ml-2 flex gap-1 max-md:[&>button]:size-11">
     <ActionBarPrimitive.Copy asChild><Button variant="icon" size="icon" disabled={pending} aria-label={t("message.copy")}><Copy className="size-4" /></Button></ActionBarPrimitive.Copy>
     {message ? <>
       <ActionBarPrimitive.FeedbackPositive asChild><Button variant="icon" size="icon" disabled={pending} aria-label={t("message.up")} aria-pressed={message.rating === "up"}><ThumbsUp className="size-4" /></Button></ActionBarPrimitive.FeedbackPositive>

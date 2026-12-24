@@ -19,7 +19,7 @@ import { sameList } from "@/shared/lib/sameList";
 import { useFormat } from "@/shared/format/useFormat";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import {
-  AssistantProposalMark, assistantProposalAlreadySaved, useAssistantProposal, useAssistantProposalFieldReview, type AssistantProposalValues,
+  AssistantProposalMark, AssistantProposalReturn, assistantProposalAlreadySaved, useAssistantProposal, useAssistantProposalFieldReview, type AssistantProposalValues,
 } from "@/shared/assistant-actions";
 import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
@@ -210,6 +210,7 @@ export function InviteUserDialog({ onClose, onInvited }: {
           {proposed && !alreadySaved ? <Banner>{t("users:invite.sendsInvitation")}</Banner> : null}
           {/* «Criterio · Diálogos»: el error general, en la franja arriba de los botones. */}
           <FormError message={rateLimitedActionMessage(failure, t)} />
+          {proposed ? <AssistantProposalReturn disabled={pending} /> : null}
         </DialogBody>
         {/* «Ya se guardó»: ya no se invita; «Ver en Usuarios» lleva a la lista, donde está la invitación. */}
         {alreadySaved ? <DialogFooter>

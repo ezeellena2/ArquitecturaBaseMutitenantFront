@@ -13,7 +13,10 @@
     "status": "Estado",
     "expires": "Vence",
     "lastUsed": "Último uso",
-    "actions": "Acciones"
+    "actions": "Acciones",
+    "client": "Cliente externo",
+    "credential": "Credencial",
+    "expiration": "Vencimiento"
   },
   "form": {
     "integration": "Integración",
@@ -41,7 +44,11 @@
     "nameTaken": "Ya hay una integración activa con ese nombre.",
     "ownerNotAllowed": "Una integración no puede tener el rol Dueño.",
     "reason": "Motivo",
-    "reasonRequired": "Escribí el motivo."
+    "reasonRequired": "Escribí el motivo.",
+    "system": "Sistema externo",
+    "ownRoles": "Roles propios",
+    "check": "Revisar",
+    "seeIntegrations": "Ver integraciones"
   },
   "secret": {
     "createdTitle": "Creamos «{{name}}»: copiá el secreto",
@@ -60,33 +67,35 @@
     "urlCopied": "Copiamos la dirección.",
     "headerCopied": "Copiamos el encabezado.",
     "inDays_one": ", en {{n}} día",
-    "inDays_other": ", en {{n}} días"
+    "inDays_other": ", en {{n}} días",
+    "deliveryTitle": "Entrega del secreto",
+    "once": "Entrega única"
   },
   "rotate": {
     "action": "Rotar el secreto",
     "onRequest": "Rotar el secreto a pedido",
     "title": "¿Rotar el secreto de «{{name}}»?",
-    "notice": "El secreto de ahora deja de andar en el acto: el sistema que la usa tiene que cargar el nuevo.",
+    "notice": "El secreto de ahora deja de andar en el acto: el sistema que lo usa tiene que cargar el nuevo.",
     "confirm": "Rotar secreto",
-    "conflict": "Otra persona cambió «{{name}}» mientras la rotabas. Revisala y probá de nuevo."
+    "conflict": "Otra persona cambió «{{name}}» mientras la rotabas. Revisala y probá de nuevo.",
+    "expired": "Venció"
   },
   "revoke": {
     "action": "Dar de baja",
     "onRequest": "Dar de baja a pedido",
     "title": "¿Dar de baja «{{name}}»?",
-    "notice": "Deja de andar en el acto y no se puede reactivar: para volver a conectar ese sistema, creá otra integración. Sus comentarios quedan hasta que se borren solos.",
+    "notice": "Deja de andar en el acto y no se puede reactivar. Para volver a conectar ese sistema, creá otra integración.",
     "confirm": "Dar de baja",
     "conflict": "Otra persona cambió «{{name}}». Revisala y probá de nuevo.",
     "alreadyRevoked": "Otra persona ya dio de baja «{{name}}».",
-    "removed": "Dimos de baja «{{name}}»."
+    "removed": "Dimos de baja «{{name}}».",
+    "comments": "Los comentarios del agente quedan hasta que se borren solos."
   },
   "metadata": {
-    "title": "Datos de la credencial",
+    "title": "Acceso",
     "creator": "La creó",
     "created": "Creada",
     "revoked": "Dada de baja",
-    "expired": "Venció. Rotá el secreto para volver a usarla.",
-    "expiring": "Vence pronto. Rotá el secreto antes de que venza para que siga andando.",
     "expiredWithDate": "Venció el {{date}}. Rotá el secreto para volver a usarla.",
     "revokedHelp": "La credencial fue dada de baja. Para volver a conectar, creá otra integración.",
     "expiringWithDate_one": "Vence en {{n}} día. Rotá el secreto antes del {{date}}.",
@@ -96,7 +105,6 @@
     "title": "Comentarios del agente",
     "kind": "Tipo",
     "tool": "Herramienta",
-    "detail": "Detalle",
     "date": "Fecha",
     "empty": "Todavía no hay comentarios.",
     "pagination": "Paginación de comentarios",
@@ -107,7 +115,8 @@
       "unclear": "Descripción confusa",
       "other": "Otro"
     },
-    "help": "Son comentarios que el agente externo envió con esta credencial. Se borran cuando termina el plazo de retención."
+    "help": "Son comentarios que el agente externo envió con esta credencial. Se borran cuando termina el plazo de retención.",
+    "notice": "El comentario no ejecuta acciones ni modifica permisos."
   },
   "platformPermissionArea": "Integraciones",
   "platformPermissions": {
@@ -124,7 +133,9 @@
     "create": "Crear a pedido",
     "createTitle": "Crear integración a pedido",
     "description": "Los sistemas externos usan estas credenciales para acceder a los datos de {{organization}} por MCP. Cada acción pide un motivo y queda en su historial. Solo la organización puede leer los comentarios de sus agentes.",
-    "moduleDisabled": "El módulo Integraciones está apagado en {{organization}}. Sus integraciones no autentican y no se pueden crear, rotar ni dar de baja. Prendelo en Módulos."
+    "moduleDisabled": "El módulo Integraciones está apagado en {{organization}}. Sus integraciones no autentican y no se pueden crear, rotar ni dar de baja. Prendelo en Módulos.",
+    "filters": "Filtrar integraciones",
+    "anyStatus": "Estado: todas"
   },
   "notifications": {
     "expiring": "La integración «{{name}}» vence el {{date}}. Rotá su secreto para que siga andando.",
@@ -133,5 +144,32 @@
   "mobileCount_one": "{{n}} integración",
   "mobileCount_other": "{{n}} integraciones",
   "mobileExpiredCount_one": "{{n}} vencida",
-  "mobileExpiredCount_other": "{{n}} vencidas"
+  "mobileExpiredCount_other": "{{n}} vencidas",
+  "createShort": "Nueva",
+  "incoming": "Acceso entrante",
+  "serviceAccess": "Acceso de servicio",
+  "search": "Buscar integración",
+  "edit": "Editar",
+  "openRecord": "Abrir la ficha",
+  "emptyFiltered": "Ninguna integración coincide con los filtros.",
+  "tabs": {
+    "all": "Todas",
+    "active": "Activas",
+    "expired": "Vencidas",
+    "revoked": "De baja"
+  },
+  "steps": {
+    "label": "Pasos del alta",
+    "data": "Datos y roles",
+    "review": "Revisión",
+    "delivery": "Entrega",
+    "done": ", listo"
+  },
+  "review": {
+    "title": "Revisá el acceso",
+    "system": "Sistema",
+    "purpose": "Finalidad",
+    "companyRoles": "Roles en {{company}}",
+    "notice": "La credencial usa roles propios. No puede administrar integraciones."
+  }
 }

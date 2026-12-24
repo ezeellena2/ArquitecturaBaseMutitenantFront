@@ -2,6 +2,7 @@ import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { HttpResponse, delay, http } from "msw";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { axe } from "vitest-axe";
 import es from "@/modules/assistant/locales/es/assistant.json";
 import en from "@/modules/assistant/locales/en/assistant.json";
 import type { AssistantScope } from "@/modules/assistant/api/assistant";
@@ -86,7 +87,7 @@ describe("AssistantReportCard", () => {
     expect(first[2]).toMatch(/2026/u);
     expect(first[3]).toMatch(/^1\.?280$/u);
     expect(within(rows[2]).getAllByRole("cell")[2].textContent).not.toBe("");
-    expect(within(found).getByText(/^1\.?280 filas en total$/u)).toBeInTheDocument();
+    expect(within(found).getByText(/^2 de 1\.?280 filas$/u)).toBeInTheDocument();
     expect(within(found).getByRole("button", { name: "Descargar Excel" })).toBeEnabled();
     expect(within(found).getByRole("button", { name: "Descargar CSV" })).toBeEnabled();
   });
@@ -95,7 +96,7 @@ describe("AssistantReportCard", () => {
     mount(() => HttpResponse.json({ ...ready(), canExport: false }));
     const found = await card();
     expect(within(found).getByRole("table")).toBeInTheDocument();
-    expect(within(found).getByText(/^1\.?280 filas en total$/u)).toBeInTheDocument();
+    expect(within(found).getByText(/^2 de 1\.?280 filas$/u)).toBeInTheDocument();
     expect(within(found).queryByRole("button", { name: "Descargar Excel" })).not.toBeInTheDocument();
     expect(within(found).queryByRole("button", { name: "Descargar CSV" })).not.toBeInTheDocument();
   });
@@ -193,7 +194,7 @@ describe("AssistantReportCard", () => {
     expect(toastErrorWithCode).not.toHaveBeenCalled();
   });
 
-  it("en el teléfono, las descargas y «Reintentar» van apiladas y a todo el ancho (M-Asistente-Org-Reporte)", async () => {
+  it("en el teléfono, cada fila se lee entera con el nombre de cada columna y las descargas tienen alto de 44 (M-V2G-Reporte)", async () => {
     const restore = asPhone();
     try {
       let calls = 0;
@@ -201,15 +202,18 @@ describe("AssistantReportCard", () => {
       const failed = await screen.findByRole("group", { name: `Reporte: ${title}` });
       await within(failed).findByRole("alert");
       const retry = within(failed).getByRole("button", { name: "Reintentar" });
-      expect(retry).toHaveClass("w-full");
-      expect(retry.parentElement).toHaveClass("flex-col");
+      expect(retry).toHaveAttribute("data-size", "lg");
       await userEvent.click(retry);
       const found = await card();
       for (const label of ["Descargar Excel", "Descargar CSV"]) {
-        const button = within(found).getByRole("button", { name: label });
-        expect(button).toHaveClass("w-full");
-        expect(button.parentElement).toHaveClass("flex-col");
+        expect(within(found).getByRole("button", { name: label })).toHaveAttribute("data-size", "lg");
       }
+      expect(within(found).queryByRole("table")).toBeNull();
+      const rows = within(within(found).getByRole("list", { name: "Primeras filas del reporte" })).getAllByRole("listitem");
+      expect(rows).toHaveLength(2);
+      expect(rows[1]).toHaveTextContent(/^Bandeja: Internos/);
+      expect([...rows[1].querySelectorAll("dt")].map((term) => term.textContent)).toEqual(["Esperando respuesta", "Inicio", "Cantidad"]);
+      expect(await axe(found)).toHaveNoViolations();
     } finally {
       restore();
     }

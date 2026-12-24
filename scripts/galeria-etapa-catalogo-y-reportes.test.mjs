@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { boardChoices, canvas, validateManifest } from "./capturar-etapa.mjs";
 import { boardWidths } from "./galeria-etapa-12.mjs";
 import {
-  buildGallery, columns, conversationTitle, galleryBoards, galleryFile, galleryNow, galleryText, reportApi, reportId, rows, texts,
+  buildGallery, columns, conversationTitle, galleryBoards, galleryFile, galleryNow, galleryText, reportApi, reportId, rows, texts, title,
 } from "./galeria-etapa-catalogo-y-reportes.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -58,7 +58,7 @@ test("cada caso abre la conversación del reporte con la sesión de las acciones
     const route = new URLSearchParams(entry.app.path.split("?")[1]).get("route");
     assert.equal(route, entry.viewport.width === 1440 ? "/org" : "/org/asistente", entry.id);
     const thread = entry.app.responses.find((response) => response.path.endsWith("/conversations/conv-chats")).body;
-    assert.deepEqual(thread.messages.items.at(-1).report, { id: reportId, dataset: "whatsapp_chats", version: 1 }, entry.id);
+    assert.deepEqual(thread.messages.items.at(-1).report, { id: reportId, dataset: "whatsapp_chats", version: 1, title }, entry.id);
     for (const response of entry.app.responses.filter((item) => item.status >= 400))
       assert.ok(response.body.code && response.body.traceId && response.body.status === response.status, entry.id);
   }
@@ -69,8 +69,9 @@ test("cada estado tiene la respuesta del reporte y el texto de la tarjeta que lo
   const ready = byState("Reporte listo");
   assert.deepEqual(reportOf(ready).body.columns.map((column) => column.label), ["Equipo", "Bandeja", "Esperando respuesta", "Cantidad"]);
   assert.equal(reportOf(ready).body.totalRows, 128);
-  assert.ok(ready.app.readyTexts.includes(assistant.total_other.replace("{{total}}", "128")));
-  assert.equal(texts.total, assistant.total_other.replace("{{total}}", "128"));
+  const total = assistant.partial_other.replace("{{shown}}", String(reportOf(ready).body.rows.length)).replace("{{total}}", "128");
+  assert.deepEqual(ready.app.readyTexts, [total, assistant.xlsx, assistant.csv]);
+  assert.equal(texts.total, total);
   assert.deepEqual(byState("Cargando").app.hang, { path: reportApi, method: "GET" });
   assert.equal(reportOf(byState("Cargando")), undefined);
   assert.equal(texts.loading, assistant.loading);

@@ -48,6 +48,9 @@ it("permite revisar antes de que crear envíe el turno sellado y muestre el borr
   renderProposal(revised);
   expect(await screen.findByText("REM")).toBeVisible();
   const questions = await screen.findByRole("table", { name: "3 preguntas" });
+  // Las columnas miden lo que llevan y ninguna parte sus palabras: ni anchos fijos ni el corte en cualquier letra.
+  expect(questions).not.toHaveClass("table-fixed");
+  for (const cell of within(questions).getAllByRole("cell")) expect(cell).not.toHaveClass("[overflow-wrap:anywhere]");
   const receiver = within(questions).getByRole("row", { name: /1 Quién lo recibió/ });
   expect(within(receiver).getByText("Nueva")).toBeVisible();
   expect(within(receiver).getByText("Texto corto")).toBeVisible();

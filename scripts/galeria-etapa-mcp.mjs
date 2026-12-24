@@ -46,6 +46,7 @@ const comments = [
 const chooseRole = (width) => [click("button", "Roles de la organización", false), click("option", "Auditor"),
   width === 1440 ? { type: "press", role: "option", name: "Auditor", key: "Escape" } : click("button", "Listo (1)")];
 const filled = (width) => [fill("Nombre", "BI de ventas"), fill("Descripción", "El tablero de inteligencia comercial."), ...chooseRole(width)];
+const reviewed = (width) => [...filled(width), click("button", "Revisar")];
 const orgShell = [
   api("GET", "/api/me", { ...owner, features: [...owner.features, "integrations"],
     effectivePermissions: { ...owner.effectivePermissions, organization: [...owner.effectivePermissions.organization, "integrations.manage"] } }),
@@ -69,7 +70,6 @@ const inventory = (items = rows) => [
 ];
 const platformInventory = (enabled = true) => [api("GET", tenantApi + "/features", [feature(enabled)]), api("GET", platApi, paged(rows))];
 const tenantSection = [click("tab", "Integraciones")];
-const listUrl = (width) => width === 1440 ? settings : listPath;
 const fixturePath = (fixture, route) => "/src/test/etapa8VisualApp.html?" + new URLSearchParams({ as: fixture, route });
 const asApp = (width, data) => {
   const fixture = data.platform ? "visual-operator" : "visual-owner";
@@ -94,19 +94,19 @@ export const gallery = {
   evidence: "KAN-341. Tableros aprobados de Integraciones MCP con datos ficticios, en tres anchos. Los tableros compartidos muestran también zonas de KAN-475 y KAN-476.",
   pending: [],
   cases: [
-    ...pair("MCP-Integraciones-Org", "listado", "Con integraciones", { route: listUrl, responses: inventory(), readyText: "Agente de compras" }),
-    ...pair("MCP-Integraciones-Org", "listado", "Sin integraciones", { route: listUrl, responses: inventory([]), readyText: "Todavía no hay integraciones." }),
+    ...pair("MCP-Integraciones-Org", "listado", "Con integraciones", { route: listPath, responses: inventory(), readyText: "Agente de compras" }),
+    ...pair("MCP-Integraciones-Org", "listado", "Sin integraciones", { route: listPath, responses: inventory([]), readyText: "Todavía no hay integraciones." }),
     ...caseOf("M-MCP-Integraciones-Org", "listado", "Configuración: la entrada", { route: settings, responses: inventory(), readyText: "5 integraciones" }),
     ...caseOf("MCP-Integracion-Alta", "alta", "Nueva: vacía", { route: newPath, responses: [], readyText: "Roles de la organización" }),
     ...pair("MCP-Integracion-Alta", "alta", "Nueva: llena", { route: newPath, responses: [], actions: filled, readyText: "Auditor" }),
     ...pair("MCP-Integracion-Secreto", "secreto", "Recién creada", { route: newPath, responses: [...inventory(), api("POST", orgApi, { ...sales, secret: sampleSecret }, 201)],
-      actions: (width) => [...filled(width), click("button", "Crear integración")], readySelector: '[role="dialog"]', readyText: "Dirección del servidor MCP" }),
-    ...pair("MCP-Integracion-Secreto", "secreto", "Después de rotar", { route: listUrl,
+      actions: (width) => [...reviewed(width), click("button", "Crear integración")], readyText: "Dirección del servidor MCP" }),
+    ...pair("MCP-Integracion-Secreto", "secreto", "Después de rotar", { route: listPath,
       responses: [...inventory(), api("POST", orgApi + "/erp/rotate", { ...expired, status: "active", expiresAtUtc: "2027-03-08T15:00:00Z", secret: sampleSecret })],
       actions: [...menu("ERP contable", "Rotar el secreto"), click("button", "Rotar secreto")], readySelector: '[role="dialog"]', readyText: "El secreto anterior ya no anda." }),
-    ...pair("MCP-Integracion-Rotar", "rotacion", "Confirmación", { route: listUrl, responses: inventory(), actions: menu("ERP contable", "Rotar el secreto"),
+    ...pair("MCP-Integracion-Rotar", "rotacion", "Confirmación", { route: listPath, responses: inventory(), actions: menu("ERP contable", "Rotar el secreto"),
       readySelector: '[role="dialog"]', readyText: "Vence en" }),
-    ...pair("MCP-Integracion-Baja", "baja", "Confirmación", { route: listUrl, responses: inventory(), actions: menu("BI de ventas", "Dar de baja"),
+    ...pair("MCP-Integracion-Baja", "baja", "Confirmación", { route: listPath, responses: inventory(), actions: menu("BI de ventas", "Dar de baja"),
       readySelector: '[role="dialog"]', readyText: "Deja de andar en el acto" }),
     ...["Con comentarios", "Sin comentarios", "Dada de baja"].flatMap((state) => {
       const row = state === "Dada de baja" ? revoked : sales;

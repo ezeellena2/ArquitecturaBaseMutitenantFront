@@ -21,7 +21,7 @@
       "label": "Con integraciones",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fconfiguracion",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fconfiguracion%2Fintegraciones",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -1146,7 +1146,7 @@
       "label": "Sin integraciones",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fconfiguracion",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fconfiguracion%2Fintegraciones",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -3398,7 +3398,7 @@
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-12-08T16:00:00Z",
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "Dirección del servidor MCP",
         "actions": [
           {
@@ -3432,6 +3432,12 @@
             "role": "option",
             "name": "Auditor",
             "key": "Escape"
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Revisar",
+            "exact": true
           },
           {
             "type": "click",
@@ -3844,7 +3850,7 @@
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-12-08T16:00:00Z",
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "Dirección del servidor MCP",
         "actions": [
           {
@@ -3877,6 +3883,12 @@
             "type": "click",
             "role": "button",
             "name": "Listo (1)",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Revisar",
             "exact": true
           },
           {
@@ -4290,7 +4302,7 @@
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-12-08T16:00:00Z",
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "Dirección del servidor MCP",
         "actions": [
           {
@@ -4323,6 +4335,12 @@
             "type": "click",
             "role": "button",
             "name": "Listo (1)",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Revisar",
             "exact": true
           },
           {
@@ -4731,7 +4749,7 @@
       "label": "Después de rotar",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fconfiguracion",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fconfiguracion%2Fintegraciones",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -6009,7 +6027,7 @@
       "label": "Confirmación",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fconfiguracion",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fconfiguracion%2Fintegraciones",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -7176,7 +7194,7 @@
       "label": "Confirmación",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fconfiguracion",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fconfiguracion%2Fintegraciones",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -17856,6 +17874,11 @@
                 "grantable": true
               },
               {
+                "code": "platform.formtemplates.manage",
+                "includes": [],
+                "grantable": true
+              },
+              {
                 "code": "platform.assistant.use",
                 "includes": [],
                 "grantable": true
@@ -18149,6 +18172,11 @@
                 "grantable": true
               },
               {
+                "code": "platform.formtemplates.manage",
+                "includes": [],
+                "grantable": true
+              },
+              {
                 "code": "platform.assistant.use",
                 "includes": [],
                 "grantable": true
@@ -18438,6 +18466,11 @@
               },
               {
                 "code": "platform.whatsapp.attend",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.formtemplates.manage",
                 "includes": [],
                 "grantable": true
               },

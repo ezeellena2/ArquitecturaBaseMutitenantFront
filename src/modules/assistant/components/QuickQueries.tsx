@@ -1,4 +1,5 @@
 import { Building2, ChartColumn, Fingerprint, History, KeyRound, Mail, MessagesSquare, ShieldCheck, Users, type LucideIcon } from "lucide-react";
+import type { ComponentProps, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { AssistantRuntimeProvider, MessageNotSentError, SuggestionPrimitive, ThreadPrimitive, useExternalStoreRuntime, type ThreadMessageLike } from "@assistant-ui/react";
 import type { AssistantStateResponse } from "@/modules/assistant/api/types";
@@ -16,8 +17,17 @@ const queryIcons = new Map<string, LucideIcon>([
   ["assistant_usage", ChartColumn], ["my_organizations", Building2], ["my_signin", Fingerprint], ["my_messages", MessagesSquare],
 ]);
 
-export function QuickQueries({ scope, queries, disabled, onSelect }: {
-  scope: AssistantScope; queries: AssistantStateResponse["quickQueries"]; disabled: boolean; onSelect: (key: string) => void;
+/** Una consulta para tocar: en la compu, una al lado de la otra; en el teléfono, un renglón entero. */
+export function QuickQuery({ icon: Icon, children, ...props }: ComponentProps<"button"> & { icon: LucideIcon }) {
+  return <button type="button" className="flex min-h-11 min-w-0 items-center gap-2 rounded-full border border-[var(--borde)] bg-[var(--superficie)] px-3.5 py-2 text-left text-sm font-medium text-[var(--t1)] hover:border-[var(--marca)] hover:bg-[var(--marca-t)] focus-visible:outline-2 focus-visible:outline-[var(--foco)] disabled:opacity-50 max-md:w-full max-md:rounded-xl" {...props}>
+    <Icon aria-hidden="true" className="size-4 shrink-0 text-[var(--marca-tx)]" />
+    <span className="min-w-0 wrap-anywhere">{children}</span>
+  </button>;
+}
+
+/** Las consultas fijas en fila, con `children` (los pedidos de armado) al final de la misma fila. */
+export function QuickQueries({ scope, queries, disabled, onSelect, children }: {
+  scope: AssistantScope; queries: AssistantStateResponse["quickQueries"]; disabled: boolean; onSelect: (key: string) => void; children?: ReactNode;
 }) {
   const { t } = useTranslation("assistant");
   const allowed = queries.filter(({ key }) => (keys[scope.access] as readonly string[]).includes(key));
@@ -31,14 +41,11 @@ export function QuickQueries({ scope, queries, disabled, onSelect }: {
       onSelect(key);
     },
   });
-  return <AssistantRuntimeProvider runtime={runtime}><div className="grid w-full min-w-0 grid-cols-1 gap-2 xl:grid-cols-2">
+  return <AssistantRuntimeProvider runtime={runtime}><div className="flex w-full min-w-0 flex-wrap justify-center gap-2 empty:hidden max-md:flex-col">
     <ThreadPrimitive.Suggestions>{({ suggestion }) => {
       const Icon = queryIcons.get(suggestion.prompt) ?? MessagesSquare;
-      return <SuggestionPrimitive.Trigger send clearComposer={false} asChild><button type="button" disabled={disabled}
-        className="flex min-h-11 min-w-0 items-center gap-2 rounded-xl border border-[var(--borde)] bg-[var(--superficie)] px-3.5 py-2 text-left text-sm font-medium text-[var(--t1)] hover:border-[var(--marca)] hover:bg-[var(--marca-t)] focus-visible:outline-2 focus-visible:outline-[var(--foco)] disabled:opacity-50">
-        <Icon aria-hidden="true" className="size-4 shrink-0 text-[var(--marca-tx)]" />
-        <span className="min-w-0 wrap-anywhere"><SuggestionPrimitive.Title /></span>
-      </button></SuggestionPrimitive.Trigger>;
+      return <SuggestionPrimitive.Trigger send clearComposer={false} asChild><QuickQuery icon={Icon} disabled={disabled}><SuggestionPrimitive.Title /></QuickQuery></SuggestionPrimitive.Trigger>;
     }}</ThreadPrimitive.Suggestions>
+    {children}
   </div></AssistantRuntimeProvider>;
 }

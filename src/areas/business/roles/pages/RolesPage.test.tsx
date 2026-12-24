@@ -10,7 +10,7 @@ import type { RoleResponse } from "@/shared/api/types";
 import { server } from "@/test/mocks/server";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
-import { asPhone } from "@/test/utils/phone";
+import { asPhone, cardData } from "@/test/utils/phone";
 
 const owner: RoleResponse = {
   id: "role-owner",
@@ -354,6 +354,8 @@ describe("RolesPage con una propuesta del asistente", () => {
     const confirm = await screen.findByRole("dialog", { name: "¿Dar de baja el rol Ventas mayoristas?" });
     expect(within(confirm).getByText("Propuesta del asistente")).toBeInTheDocument();
     expect(confirm).toHaveTextContent("Deja de aparecer para asignar. Nadie lo tiene, así que no le cambia nada a ningún usuario.");
+    expect(cardData(confirm)).toEqual([["Organización", "Empresa A"], ["Rol", "Ventas mayoristas"]]);
+    expect(within(confirm).getByRole("status")).toHaveTextContent(/^Deja de aparecer para asignar\./);
     expect(await axe(confirm)).toHaveNoViolations();
     await user.click(within(confirm).getByRole("button", { name: "Dar de baja" }));
 
@@ -369,7 +371,7 @@ describe("RolesPage con una propuesta del asistente", () => {
     renderRouteWithProviders("/org/roles?proposal=p-1", { as: "business-role-manager" });
 
     const confirm = await screen.findByRole("dialog", { name: "¿Dar de baja el rol Ventas mayoristas?" });
-    expect(confirm).toHaveTextContent("Deja de aparecer para asignar.");
+    expect(within(confirm).getByText("Lo tienen 2 usuarios. Quitáselo primero.", { selector: "[data-slot=dialog-description]" })).toBeVisible();
     expect(confirm).not.toHaveTextContent("Nadie lo tiene");
     const remove = within(confirm).getByRole("button", { name: "Dar de baja" });
     expect(remove).toHaveAttribute("aria-disabled", "true");
@@ -378,6 +380,17 @@ describe("RolesPage con una propuesta del asistente", () => {
 
     expect(writes.deleted).toEqual([]);
     expect(screen.getByRole("dialog", { name: "¿Dar de baja el rol Ventas mayoristas?" })).toBeVisible();
+  });
+
+  it("«Volver al Asistente» sale de la confirmación sin dar de baja", async () => {
+    const user = userEvent.setup();
+    const writes = proposalApi(wholesale);
+    const { router } = renderRouteWithProviders("/org/roles?proposal=p-1", { as: "business-role-manager" });
+
+    const confirm = await screen.findByRole("dialog", { name: "¿Dar de baja el rol Ventas mayoristas?" });
+    await user.click(within(confirm).getByRole("link", { name: "Volver al Asistente" }));
+    await waitFor(() => expect(router.state.location.pathname).toBe("/org"));
+    expect(writes.deleted).toEqual([]);
   });
 
   it("cerrar la confirmación no da de baja y deja la lista de siempre", async () => {
@@ -432,7 +445,7 @@ it("V7C vigencia al perder gestión de roles con la baja abierta", async () => {
   (await screen.findByRole("button", { name: "Acciones para Solo lectura" })).focus();
   await user.keyboard("{Enter}");
   await user.click(await screen.findByRole("menuitem", { name: "Dar de baja" }));
-  await screen.findByRole("dialog", { name: /¿Dar de baja/ });
+  expect(within(await screen.findByRole("dialog", { name: /¿Dar de baja/ })).queryByRole("link", { name: "Volver al Asistente" })).not.toBeInTheDocument();
   act(() => { queryClient.setQueryData(currentUserQueryKey, { ...currentUsers["business-e6-admin"],
     effectivePermissions: { organization: ["roles.read"], companies: {}, platform: [] } }); });
   await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());

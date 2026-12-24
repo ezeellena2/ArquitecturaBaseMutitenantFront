@@ -375,6 +375,8 @@
   },
   "assistantProposal": {
     "mark": "Propuesta del asistente",
+    "back": "Volver al Asistente",
+    "organization": "Organización",
     "review": "Revisá",
     "doubts": {
       "similar": "Hay más de una opción parecida."
