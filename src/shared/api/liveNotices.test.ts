@@ -134,6 +134,24 @@ describe("avisos en vivo", () => {
     }
   });
 
+  it("en Plataforma, después de un 401 vuelve a abrir cuando se confirma otra vez la identidad", async () => {
+    const stream = streaming();
+    const fetch = stubFetch(new Response(null, { status: 401 }), stream.response);
+    const client = new QueryClient();
+    client.setQueryData(["notifications"], {});
+    remember(client, platform);
+    const stop = watchLiveNotices(client, platform);
+    try {
+      await vi.waitFor(() => expect(fetch).toHaveBeenCalledOnce());
+      await new Promise((resolve) => setTimeout(resolve));
+      remember(client, platform);
+      await vi.waitFor(() => expect(client.getQueryState(["notifications"])?.isInvalidated).toBe(true));
+      expect(fetch).toHaveBeenCalledTimes(2);
+    } finally {
+      stop();
+    }
+  });
+
   it("al cambiar de organización abre solo para la nueva identidad confirmada", async () => {
     const next = { ...business, tenantId: "org-2" };
     const fetch = stubFetch(streaming().response, streaming().response);

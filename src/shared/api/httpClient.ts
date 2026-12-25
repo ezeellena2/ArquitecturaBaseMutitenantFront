@@ -7,7 +7,8 @@ import { resetServerClock, synchronizeServerClock } from "@/shared/time/serverCl
 interface HttpClientOptions {
   getAccessToken?: () => string | undefined;
   renewAccessToken?: () => Promise<string | undefined>;
-  onSessionExpired?: () => Promise<void> | void;
+  /** La sesión terminó. Entrega un token solo si la misma persona volvió a ingresar sin salir de la pantalla. */
+  onSessionExpired?: () => Promise<string | undefined | void> | void;
   requestTimeoutMs?: number;
 }
 
@@ -27,7 +28,7 @@ export const defaultRequestTimeoutMs = 30_000;
 
 const defaults: HttpClientOptions = {};
 let options: HttpClientOptions = defaults;
-let notifiedExpiredToken: string | undefined;
+let endedSession: { token: string; resumed: Promise<string | undefined> } | undefined;
 let renewalInFlight: Promise<string | undefined> | undefined;
 let lastRenewal: { previousToken: string; renewedToken: string } | undefined;
 
@@ -38,7 +39,7 @@ export function configureHttpClient(next: HttpClientOptions): void {
 export function resetHttpClient(): void {
   resetServerClock();
   options = defaults;
-  notifiedExpiredToken = undefined;
+  endedSession = undefined;
   renewalInFlight = undefined;
   lastRenewal = undefined;
 }
@@ -101,14 +102,18 @@ async function isSessionRejection(response: Response): Promise<boolean> {
   return code === undefined || code === sessionRejectedCode;
 }
 
-async function notifySessionExpired(expiredToken: string): Promise<void> {
-  if (!options.onSessionExpired || notifiedExpiredToken === expiredToken) return;
-  notifiedExpiredToken = expiredToken;
-  try {
-    await options.onSessionExpired();
-  } catch {
-    // Conserva el ProblemDetails original aunque falle la salida de la sesión.
+/**
+ * La sesión de ese token terminó: se avisa una sola vez, y todos sus pedidos esperan lo mismo. Si la persona vuelve a
+ * ingresar, siguen con el token nuevo; si no, cada uno conserva su 401.
+ */
+function endSession(token: string): Promise<string | undefined> {
+  if (endedSession?.token !== token) {
+    const resumed = Promise.resolve().then(() => options.onSessionExpired?.())
+      // Conserva el ProblemDetails original aunque falle la salida de la sesión.
+      .then((next) => next || undefined, () => undefined);
+    endedSession = { token, resumed };
   }
+  return endedSession.resumed;
 }
 
 async function send(
@@ -237,45 +242,43 @@ async function receive(
   { allowNotModified = false, cookieOnly = false, withTimeout = true, onUploadProgress }: ReceiveOptions = {},
 ): Promise<Response> {
   init.signal?.throwIfAborted();
-  let response: Response;
   const token = cookieOnly ? undefined : options.getAccessToken?.();
   const timeoutMs = withTimeout ? (options.requestTimeoutMs ?? defaultRequestTimeoutMs) : undefined;
 
-  try {
-    response = await send(path, init, token, cookieOnly, timeoutMs, onUploadProgress);
-  } catch (error) {
-    throwTransportError(error, init.signal);
-  }
-
-  init.signal?.throwIfAborted();
-
-  if (response.status === 401 && token && options.renewAccessToken && notifiedExpiredToken !== token) {
-    let renewedToken: string | undefined;
+  const attempt = async (accessToken: string | undefined): Promise<Response> => {
+    let received: Response;
     try {
-      renewedToken = await untilAborted(currentOrRenewedToken(token, options.renewAccessToken), init.signal);
+      received = await send(path, init, accessToken, cookieOnly, timeoutMs, onUploadProgress);
     } catch (error) {
-      init.signal?.throwIfAborted();
-      if (isAbortError(error)) throw error;
-      // El 401 original conserva su código y traceId si la sesión ya no se puede renovar.
+      throwTransportError(error, init.signal);
     }
     init.signal?.throwIfAborted();
-    if (renewedToken) {
-      if (notifiedExpiredToken !== renewedToken) {
-        try {
-          response = await send(path, init, renewedToken, cookieOnly, timeoutMs, onUploadProgress);
-        } catch (error) {
-          throwTransportError(error, init.signal);
-        }
+    return received;
+  };
+
+  let response = await attempt(token);
+
+  if (response.status === 401 && token && options.renewAccessToken) {
+    let renewedToken: string | undefined;
+    let endedToken: string | undefined = token;
+    if (endedSession?.token !== token) {
+      try {
+        renewedToken = await untilAborted(currentOrRenewedToken(token, options.renewAccessToken), init.signal);
+      } catch (error) {
         init.signal?.throwIfAborted();
-        // Con un token recién renovado, solo un 401 de autenticación es la sesión revocada en el medio; uno de negocio
-        // (por ejemplo, la invitación que pide entrar con el código) llega a la pantalla sin sacar a la persona.
-        if (response.status === 401 && await isSessionRejection(response)) {
-          await notifySessionExpired(renewedToken);
-        }
+        if (isAbortError(error)) throw error;
+        // El 401 original conserva su código y traceId si la sesión ya no se puede renovar.
       }
-    } else {
-      await notifySessionExpired(token);
+      init.signal?.throwIfAborted();
     }
+    if (renewedToken) {
+      response = await attempt(renewedToken);
+      // Con un token recién renovado, solo un 401 de autenticación es la sesión revocada en el medio; uno de negocio
+      // (por ejemplo, la invitación que pide entrar con el código) llega a la pantalla sin sacar a la persona.
+      endedToken = response.status === 401 && await isSessionRejection(response) ? renewedToken : undefined;
+    }
+    const resumedToken = endedToken && await untilAborted(endSession(endedToken), init.signal);
+    if (resumedToken) response = await attempt(resumedToken);
   }
 
   init.signal?.throwIfAborted();

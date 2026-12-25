@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
-import { render, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { server } from "@/test/mocks/server";
 import { api, resetHttpClient } from "@/shared/api/httpClient";
 import { queryClient } from "@/shared/api/queryClient";
+import { discardUnsavedWork, hasUnsavedWork, keepUnsavedWork } from "@/shared/lib/unsavedWork";
 import { AppAuthProvider } from "./AuthProvider";
+import { SessionEndedDialog } from "./SessionEndedDialog";
 import { publicSiteHost } from "@/tenancy/publicSite";
 
 const signinSilent = vi.hoisted(() => vi.fn());
@@ -14,7 +16,7 @@ const signinRedirect = vi.hoisted(() => vi.fn());
 
 vi.mock("react-oidc-context", () => ({
   AuthProvider: ({ children }: { children: ReactNode }) => children,
-  useAuth: () => ({ user: { access_token: "test-token", profile: { access: "business" } }, signinSilent, removeUser, signinRedirect }),
+  useAuth: () => ({ user: { access_token: "test-token", profile: { sub: "lucia", access: "business", tenant_id: "org-delta" } }, signinSilent, removeUser, signinRedirect }),
 }));
 
 describe("AppAuthProvider", () => {
@@ -23,6 +25,7 @@ describe("AppAuthProvider", () => {
     signinSilent.mockReset();
     removeUser.mockReset();
     signinRedirect.mockReset();
+    discardUnsavedWork();
     sessionStorage.removeItem("arquitecturabasemt.sessionExpired");
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
@@ -99,5 +102,56 @@ describe("AppAuthProvider", () => {
     expect(removeUser).toHaveBeenCalledOnce();
     expect(clear).toHaveBeenCalledOnce();
     expect(assign).not.toHaveBeenCalled();
+  });
+
+  /// Lucía carga una respuesta y su sesión termina: el servidor rechaza su token y ya no lo renueva.
+  function endWithUnsavedWork() {
+    const assign = vi.fn();
+    vi.stubGlobal("location", { origin: "http://localhost:3000", host: "localhost:3000", pathname: "/org/formularios/pedido/cargar", search: "",
+      href: "http://localhost:3000/org/formularios/pedido/cargar", assign });
+    const clear = vi.spyOn(queryClient, "clear");
+    const seen: string[] = [];
+    server.use(http.post("*/api/auth-provider", ({ request }) => {
+      seen.push(request.headers.get("authorization") ?? "");
+      return seen.at(-1) === "Bearer again-token" ? HttpResponse.json({ ok: true }) : HttpResponse.json({ code: "Http.Unauthorized" }, { status: 401 });
+    }));
+    keepUnsavedWork();
+    render(<AppAuthProvider><SessionEndedDialog /></AppAuthProvider>);
+    return { assign, clear, seen, sent: api.post("/api/auth-provider", {}).catch((error: unknown) => error) };
+  }
+
+  it("con algo sin guardar sigue sin interrumpir si otra pestaña ya volvió a ingresar con la misma cuenta", async () => {
+    signinSilent.mockImplementation(async (args?: { forceIframeAuth?: boolean }) => args?.forceIframeAuth ? { access_token: "again-token" } : null);
+    const { assign, clear, seen, sent } = endWithUnsavedWork();
+
+    await expect(sent).resolves.toEqual({ ok: true });
+    expect(seen).toEqual(["Bearer test-token", "Bearer again-token"]);
+    // Con la cookie, para el mismo acceso y la misma organización.
+    expect(signinSilent).toHaveBeenLastCalledWith({ forceIframeAuth: true, extraQueryParams: { access: "business", tenant: "org-delta" } });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(removeUser).not.toHaveBeenCalled();
+    expect(clear).not.toHaveBeenCalled();
+    expect(assign).not.toHaveBeenCalled();
+    expect(hasUnsavedWork()).toBe(true);
+  });
+
+  it("si no hay otra sesión deja la pantalla y ofrece ingresar en otra pestaña; al salir sin guardar sigue la salida de siempre", async () => {
+    signinSilent.mockResolvedValue(null);
+    removeUser.mockResolvedValue(undefined);
+    const { assign, clear, sent } = endWithUnsavedWork();
+
+    expect(await screen.findByRole("link", { name: "Ingresar de nuevo" })).toHaveAttribute("href",
+      "/login/empresa?returnUrl=%2Forg%2Fformularios%2Fpedido%2Fcargar&session=expired&resume=1");
+    expect(removeUser).not.toHaveBeenCalled();
+    expect(clear).not.toHaveBeenCalled();
+    expect(assign).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Salir sin guardar" }));
+    await expect(sent).resolves.toMatchObject({ status: 401 });
+    expect(assign).toHaveBeenCalledExactlyOnceWith("/login/empresa?returnUrl=%2Forg%2Fformularios%2Fpedido%2Fcargar&session=expired");
+    expect(removeUser).toHaveBeenCalledOnce();
+    expect(clear).toHaveBeenCalledOnce();
+    // El navegador no le vuelve a preguntar lo que ya eligió.
+    expect(hasUnsavedWork()).toBe(false);
   });
 });

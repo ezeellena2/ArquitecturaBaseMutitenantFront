@@ -2,7 +2,11 @@ import { screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { holdSession } from "@/auth/sessionHold";
+import { announceSignIn } from "@/auth/signInChannel";
+import { configureHttpClient, resetHttpClient } from "@/shared/api/httpClient";
 import { server } from "@/test/mocks/server";
+import { FakeBroadcastChannel } from "@/test/utils/broadcastChannel";
 import { asPhone } from "@/test/utils/phone";
 import { emulatedScreen } from "@/test/utils/printMedia";
 import type { FormEntry, FormEntryOption, FormEntryQuestion, FormEntrySubmitted, FormRecordDetailResponse, FormRecordNavigationRequest, SearchFormRecordsRequest } from "../api/types";
@@ -153,6 +157,38 @@ function setupRecords() {
 
 describe("carga de una respuesta · F8", () => {
   afterEach(() => { clearAllFormRecordStates(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+  it("si la sesión se cierra al enviar, espera con todo lo escrito y se envía una sola vez cuando vuelve a ingresar", async () => {
+    vi.stubGlobal("BroadcastChannel", FakeBroadcastChannel);
+    const posted: { token: string | null; key: string | null; answers: unknown }[] = [];
+    server.use(http.get(`${api}/entry`, () => HttpResponse.json(entry)), http.post(`${api}/records`, async ({ request }) => {
+      const token = request.headers.get("authorization");
+      posted.push({ token, key: request.headers.get("idempotency-key"), answers: JSON.parse(String((await request.formData()).get("answers"))) });
+      return token === "Bearer nueva" ? HttpResponse.json({ recordId: id, displayNumber: "PED-000015", submittedAtUtc: "2026-12-11T12:20:00Z", calculations: [] }, { status: 201 })
+        : HttpResponse.json({ code: "Http.Unauthorized" }, { status: 401 });
+    }));
+    try {
+      const { user } = mountForms(formsMember(["formrecords.create"], ["forms"]), `${path}/cargar`);
+      await user.type(await screen.findByRole("textbox", { name: /^Observaciones/u }), "Veinte bolsas de cemento");
+      const resume = vi.fn(async (): Promise<string | undefined> => "nueva").mockResolvedValueOnce(undefined);
+      configureHttpClient({ getAccessToken: () => "vieja", renewAccessToken: async () => undefined,
+        onSessionExpired: () => holdSession({ access: "business", account: "lucia", signInHref: "/login/empresa", resume }) });
+      await user.click(screen.getByRole("button", { name: "Enviar" }));
+
+      expect(await screen.findByRole("dialog", { name: "Tu sesión se cerró" })).toBeVisible();
+      expect(screen.getByRole("textbox", { name: /^Observaciones/u, hidden: true })).toHaveValue("Veinte bolsas de cemento");
+      announceSignIn("business", "lucia");
+
+      expect(await screen.findByRole("heading", { name: "Enviada" })).toBeVisible();
+      expect(posted.map(({ token }) => token)).toEqual(["Bearer vieja", "Bearer nueva"]);
+      expect(posted[1].answers).toEqual([{ fieldId: notes, value: "Veinte bolsas de cemento" }]);
+      expect(posted[1].key).toBe(posted[0].key);
+    } finally {
+      resetHttpClient();
+      FakeBroadcastChannel.reset();
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("mantiene lo escrito al pasar del panel a la página y pregunta antes de salir", async () => {
     setupRecords();
     server.use(http.get(`${api}/entry`, () => HttpResponse.json(entry)));

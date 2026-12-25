@@ -1,8 +1,15 @@
-import { useContext, useEffect, useRef } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
+import { Check } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "react-oidc-context";
 import { useNavigate } from "react-router";
+import { carriedResumeOtherTab, forgetResumeOtherTab } from "@/auth/resumeOtherTab";
+import { openerPath } from "@/auth/sessionHold";
+import { announceSignIn } from "@/auth/signInChannel";
 import { SessionStatusPage } from "@/auth/SessionStatusPage";
 import { AuthLayout } from "@/layouts/AuthLayout";
+import { Button } from "@/shared/ui/button";
+import { AuthStatus } from "../components/AuthStatus";
 import { BusinessAccessResult } from "../components/BusinessAccessResult";
 import { PlatformAccessResult } from "../components/PlatformAccessResult";
 import { accessOfPath, homeOf, isUnavailableCode, loginPathOf } from "@/tenancy/access";
@@ -44,18 +51,36 @@ function accessError(error: unknown) {
 }
 
 export function CallbackPage() {
+  const { t } = useTranslation("auth");
   const auth = useAuth();
   const navigate = useNavigate();
   const navigated = useRef(false);
   const host = useContext(PublicSiteHostContext) ?? globalThis.location.host;
   const storefront = siteOfHost(host).kind === "storefront";
 
+  const signedInReturn = safeReturnUrl((auth.user?.state as CallbackState | undefined)?.returnTo ?? null, "/");
+  // Ingresó para seguir en otra pestaña, que quedó esperando con algo sin guardar (`auth/sessionHold.ts`). Si allá ya eligió
+  // salir, está en el ingreso: este sigue en su lugar.
+  const [resumesOtherTab] = useState(() => carriedResumeOtherTab() && !openerPath()?.startsWith(loginPathOf("consumer")));
+
   useEffect(() => {
-    if (!auth.isAuthenticated || navigated.current) return;
+    if (!auth.isAuthenticated || !auth.user || navigated.current) return;
     navigated.current = true;
-    const state = auth.user?.state as CallbackState | undefined;
-    navigate(safeReturnUrl(state?.returnTo ?? null, "/"), { replace: true });
-  }, [auth.isAuthenticated, auth.user, navigate]);
+    announceSignIn(auth.user.profile.access, auth.user.profile.sub);
+    forgetResumeOtherTab();
+    // La que la abrió sigue sola y esta se cierra. Si ya no está, o el navegador no deja cerrarla, queda el aviso para seguir.
+    if (!resumesOtherTab) navigate(signedInReturn, { replace: true });
+    else if (openerPath()) globalThis.close();
+  }, [auth.isAuthenticated, auth.user, navigate, signedInReturn, resumesOtherTab]);
+
+  // Al recargar esta dirección ya no hay un ingreso para completar.
+  const nothingToComplete = !auth.isLoading && !auth.user && !auth.error;
+  useEffect(() => { if (nothingToComplete) navigate("/", { replace: true }); }, [navigate, nothingToComplete]);
+
+  if (auth.isAuthenticated && resumesOtherTab) return <AuthLayout access={accessOfPath(signedInReturn.split(/[?#]/u)[0] ?? signedInReturn) === "business" ? "business" : "consumer"}>
+    <AuthStatus icon={Check} tone="ok" title={t("session.resumed.title")} detail={t("session.resumed.detail")}
+      actions={<Button type="button" variant="outline" size="lg" onClick={() => { void navigate(signedInReturn, { replace: true }); }}>{t("session.resumed.stay")}</Button>} />
+  </AuthLayout>;
 
   const error = protocolError(auth.error);
   const deniedBusiness = accessError(error);

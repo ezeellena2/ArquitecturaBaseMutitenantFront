@@ -125,8 +125,9 @@ export function watchLiveNotices(client: QueryClient, scope: LiveNoticeScope): (
       return;
     }
     if (connection) return;
-    connection = new AbortController();
-    void streamNotices(client, scope, connection.signal).catch(() => {});
+    const own = connection = new AbortController();
+    // Un canal que terminó, como el de Plataforma cuando le cierran la sesión, se abre de nuevo con la identidad que vuelva.
+    void streamNotices(client, scope, own.signal).catch(() => {}).finally(() => { if (connection === own) connection = undefined; });
   };
   const unsubscribe = client.getQueryCache().subscribe(({ query, type }) => {
     if (query.queryKey[0] === currentUserQueryKey[0] && (type === "updated" || type === "removed")) synchronize();

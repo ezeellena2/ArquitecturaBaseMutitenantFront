@@ -246,6 +246,52 @@ describe("httpClient con sesión", () => {
     expect(onSessionExpired).toHaveBeenCalledOnce();
   });
 
+  it("si la persona vuelve a ingresar, los pedidos que esperaban siguen con la sesión nueva, con su cuerpo y su clave", async () => {
+    const seen: string[] = [];
+    server.use(http.post("/api/protected", async ({ request }) => {
+      const authorization = request.headers.get("authorization");
+      seen.push(`${authorization}:${await request.text()}:${request.headers.get("idempotency-key")}`);
+      return authorization === "Bearer again-token" ? HttpResponse.json({ ok: true }) : HttpResponse.json({ code: "Http.Unauthorized" }, { status: 401 });
+    }));
+    let signInAgain = (_token: string): void => {};
+    const signedIn = new Promise<string>((resolve) => { signInAgain = resolve; });
+    const renewAccessToken = vi.fn(async () => undefined);
+    const onSessionExpired = vi.fn(() => signedIn);
+    configureHttpClient({ getAccessToken: () => "old-token", renewAccessToken, onSessionExpired });
+    const send = (value: number) => api.post("/api/protected", { value }, { headers: { "idempotency-key": `key-${value}` } });
+
+    const waiting = [send(1), send(2)];
+    await waitFor(() => expect(onSessionExpired).toHaveBeenCalledOnce());
+    // Uno que sale mientras tanto espera lo mismo: no renueva ni vuelve a avisar.
+    waiting.push(send(3));
+    await waitFor(() => expect(seen).toHaveLength(3));
+    signInAgain("again-token");
+
+    await expect(Promise.all(waiting)).resolves.toEqual([{ ok: true }, { ok: true }, { ok: true }]);
+    expect(seen.slice(3).sort()).toEqual([1, 2, 3].map((value) => `Bearer again-token:{"value":${value}}:key-${value}`));
+    expect(renewAccessToken).toHaveBeenCalledOnce();
+    expect(onSessionExpired).toHaveBeenCalledOnce();
+  });
+
+  it("cortar un pedido que espera el ingreso no corta a los demás", async () => {
+    server.use(http.get("/api/protected", ({ request }) => request.headers.get("authorization") === "Bearer again-token"
+      ? HttpResponse.json({ ok: true }) : HttpResponse.json({ code: "Http.Unauthorized" }, { status: 401 })));
+    let signInAgain = (_token: string): void => {};
+    const signedIn = new Promise<string>((resolve) => { signInAgain = resolve; });
+    const onSessionExpired = vi.fn(() => signedIn);
+    configureHttpClient({ getAccessToken: () => "old-token", renewAccessToken: async () => undefined, onSessionExpired });
+    const controller = new AbortController();
+
+    const cancelled = api.get("/api/protected", { signal: controller.signal });
+    const waiting = api.get("/api/protected");
+    await waitFor(() => expect(onSessionExpired).toHaveBeenCalledOnce());
+    controller.abort();
+    await expect(cancelled).rejects.toMatchObject({ name: "AbortError" });
+    signInAgain("again-token");
+
+    await expect(waiting).resolves.toEqual({ ok: true });
+  });
+
   it("no intenta renovar una petición anónima", async () => {
     server.use(http.get("/api/protected", () => HttpResponse.json({ code: "Http.Unauthorized" }, { status: 401 })));
     const renewAccessToken = vi.fn(async () => "new-token");

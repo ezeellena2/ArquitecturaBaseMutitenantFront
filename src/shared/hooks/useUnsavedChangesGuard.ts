@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { type BlockerFunction, type Location, useBeforeUnload, useBlocker } from "react-router";
+import { isSessionHeld, useSessionHold } from "@/auth/sessionHold";
+import { hasUnsavedWork, keepUnsavedWork } from "@/shared/lib/unsavedWork";
 
 export interface UnsavedChangesGuard {
   /// Hay una salida frenada esperando respuesta: es cuando la pantalla muestra "¿Salir sin guardar?".
@@ -32,12 +34,25 @@ export function leavesEditor(current: Pick<Location, "pathname" | "search">, nex
 ///
 /// Frena lo que sale del editor según `leavesEditor`: otra ruta, u otro valor en sus `searchKeys`. En la misma ruta, otro
 /// cambio de la query string no se lleva lo escrito.
+///
+/// Si la sesión termina con cambios, la pantalla se queda hasta que la persona vuelva a ingresar (`auth/sessionHold.ts`).
+/// Mientras tanto, Atrás no hace nada: esa pregunta va primero, y una segunda la dejaría sin poder tocarse.
 export function useUnsavedChangesGuard(isDirty: boolean, searchKeys?: readonly SearchGroup[], onNavigationAttempt?: () => void): UnsavedChangesGuard {
   const allowNextRef = useRef(false);
   const leavingRef = useRef(false);
+  const askingRef = useRef(false);
+  const ignoredRef = useRef(false);
+  const held = useSessionHold() !== null;
 
   const shouldBlock = useCallback<BlockerFunction>(
     ({ currentLocation, nextLocation }) => {
+      if (isSessionHeld() && !allowNextRef.current) {
+        // Si la pregunta ya estaba abierta, espera debajo y vuelve al seguir.
+        ignoredRef.current = !askingRef.current;
+
+        return true;
+      }
+
       const leaving = leavesEditor(currentLocation, nextLocation, searchKeys);
       // Retira operaciones privadas antes de que la navegación continúe o quede bloqueada.
       if (leaving) onNavigationAttempt?.();
@@ -55,15 +70,21 @@ export function useUnsavedChangesGuard(isDirty: boolean, searchKeys?: readonly S
   const blocker = useBlocker(shouldBlock);
 
   useEffect(() => {
+    askingRef.current = blocker.state === "blocked" && !ignoredRef.current;
     if (blocker.state === "unblocked") {
       leavingRef.current = false;
+    } else if (blocker.state === "blocked" && ignoredRef.current) {
+      ignoredRef.current = false;
+      blocker.reset();
     }
-  }, [blocker.state]);
+  }, [blocker]);
+
+  useEffect(() => isDirty ? keepUnsavedWork() : undefined, [isDirty]);
 
   useBeforeUnload(
     useCallback(
       (event: BeforeUnloadEvent) => {
-        if (isDirty) {
+        if (isDirty && hasUnsavedWork()) {
           event.preventDefault();
         }
       },
@@ -72,7 +93,7 @@ export function useUnsavedChangesGuard(isDirty: boolean, searchKeys?: readonly S
   );
 
   return {
-    isBlocked: blocker.state === "blocked",
+    isBlocked: blocker.state === "blocked" && !held,
     stay: () => {
       // `ConfirmDialog` llama a `onConfirm` y enseguida a `onOpenChange(false)`, en el mismo clic, así que
       // después de "Salir sin guardar" también llega acá, con el `blocker` del render anterior, todavía "blocked".
