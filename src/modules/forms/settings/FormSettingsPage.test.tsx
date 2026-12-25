@@ -243,8 +243,133 @@ describe("Configuración de Formularios (E18)", () => {
     await user.clear(field);
     await user.type(field, "15");
     expect(screen.getByText(/organizaciones que guardaron más de 15 MB/)).toBeVisible();
-    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
-    await waitFor(() => expect(put).toHaveBeenCalledWith({ maxFileMiB: 15, version: 4 }));
-    await waitFor(() => expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled());
+    await user.click(screen.getByRole("button", { name: "Revisar cambios" }));
+    const review = await screen.findByRole("dialog", { name: "¿Guardar estos máximos?" });
+    expect(review).toHaveTextContent("Tamaño máximo de un archivoDe 25 MB a 15 MB");
+    expect(within(review).getByText(/organizaciones que guardaron más de 15 MB/)).toBeVisible();
+    expect(put).not.toHaveBeenCalled();
+    await user.click(within(review).getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(put).toHaveBeenCalledExactlyOnceWith({ maxFileMiB: 15, version: 4 }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Revisar cambios" })).toBeDisabled());
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  describe("máximos de Plataforma en pestañas", () => {
+    const api = "/api/platform/forms/settings";
+    const read = { maxFileMiB: 25, version: 4, loadsPerSpreadsheet: 3, pdfPages: 10, rereadsPerPersonPerDay: 5,
+      similarDocumentsToSuggest: 3, proposedExpiryDays: 90, discardedRetentionDays: 90 };
+    async function openPlatform(put: (body: unknown) => Response) {
+      server.use(http.get(api, () => HttpResponse.json(read)), http.put(api, async ({ request }) => put(await request.json())));
+      const view = renderRouteWithProviders("/plataforma/formularios/configuracion", {
+        as: "platform-operator",
+        me: { ...platformOperator, effectivePermissions: { ...platformOperator.effectivePermissions, platform: ["platform.settings.manage"] } },
+      });
+      await screen.findByRole("textbox", { name: settingsLabel });
+      return { ...view, user: userEvent.setup() };
+    }
+    async function write(user: ReturnType<typeof userEvent.setup>, name: string, value: string) {
+      const field = screen.getByRole("textbox", { name });
+      await user.clear(field);
+      await user.type(field, value);
+    }
+
+    it("conserva lo escrito entre pestañas y va a la del error con el foco en el campo", async () => {
+      const put = vi.fn();
+      const { user, container } = await openPlatform((body) => { put(body); return HttpResponse.json({ version: 5 }); });
+      expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual(["Archivos", "Lectura", "Plazos"]);
+      await write(user, settingsLabel, "20");
+      await user.click(screen.getByRole("tab", { name: "Lectura" }));
+      expect(screen.queryByRole("textbox", { name: settingsLabel })).toBeNull();
+      await write(user, "Formularios por planilla", "9999");
+      await user.click(screen.getByRole("tab", { name: "Plazos" }));
+      await write(user, "Borrar los descartados", "60");
+      expect(await axe(container)).toHaveNoViolations();
+
+      await user.click(screen.getByRole("button", { name: "Revisar cambios" }));
+      await waitFor(() => expect(screen.getByRole("tab", { name: "Lectura" })).toHaveAttribute("aria-selected", "true"));
+      const wrong = screen.getByRole("textbox", { name: "Formularios por planilla" });
+      await waitFor(() => expect(wrong).toHaveFocus());
+      expect(wrong).toHaveValue("9.999");
+      expect(wrong).toHaveAccessibleDescription(/Elegí un valor entre 1 y/);
+      expect(screen.queryByRole("dialog")).toBeNull();
+
+      await write(user, "Formularios por planilla", "2");
+      await user.click(screen.getByRole("button", { name: "Revisar cambios" }));
+      const review = await screen.findByRole("dialog", { name: "¿Guardar estos máximos?" });
+      expect(within(review).getAllByRole("definition").map((item) => item.textContent)).toEqual(
+        ["De 25 MB a 20 MB", "De 3 a 2", "De 90 días a 60 días"]);
+      await user.click(within(review).getByRole("button", { name: "Cancelar" }));
+      expect(put).not.toHaveBeenCalled();
+      expect(screen.getByRole("textbox", { name: "Formularios por planilla" })).toHaveValue("2");
+      await user.click(screen.getByRole("button", { name: "Descartar cambios" }));
+      expect(screen.getByRole("textbox", { name: "Formularios por planilla" })).toHaveValue("3");
+    });
+
+    it("un número que no se pudo leer sigue escrito y con su aviso al volver a la pestaña, y un plazo de 1 va en singular", async () => {
+      const put = vi.fn();
+      const { user } = await openPlatform((body) => { put(body); return HttpResponse.json({ version: 5 }); });
+      await user.click(screen.getByRole("tab", { name: "Lectura" }));
+      await write(user, "Páginas de un PDF", "12x");
+      await user.click(screen.getByRole("tab", { name: "Plazos" }));
+      await write(user, "Borrar los descartados", "1");
+      expect(screen.getByText("día")).toBeVisible();
+      await user.click(screen.getByRole("tab", { name: "Lectura" }));
+      const pages = screen.getByRole("textbox", { name: "Páginas de un PDF" });
+      expect(pages).toHaveValue("12x");
+      expect(pages).toBeInvalid();
+      expect(screen.getByRole("alert")).toBeVisible();
+      await user.click(screen.getByRole("tab", { name: "Archivos" }));
+      await user.click(screen.getByRole("button", { name: "Revisar cambios" }));
+      await waitFor(() => expect(screen.getByRole("textbox", { name: "Páginas de un PDF" })).toHaveFocus());
+      expect(screen.getByRole("textbox", { name: "Páginas de un PDF" })).toHaveValue("12x");
+      await write(user, "Páginas de un PDF", "10");
+      await user.click(screen.getByRole("button", { name: "Revisar cambios" }));
+      const review = await screen.findByRole("dialog", { name: "¿Guardar estos máximos?" });
+      expect(within(review).getAllByRole("definition").map((item) => item.textContent)).toEqual(["De 90 días a 1 día"]);
+      expect(put).not.toHaveBeenCalled();
+    });
+
+    it("un rechazo del servidor cierra la revisión y abre la pestaña del campo", async () => {
+      const { user } = await openPlatform(() => HttpResponse.json({ status: 400, code: "Forms.Settings.Invalid",
+        errors: { discardedRetentionDays: ["Elegí un plazo más largo."] } }, { status: 400 }));
+      await write(user, settingsLabel, "20");
+      await user.click(screen.getByRole("button", { name: "Revisar cambios" }));
+      await user.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Guardar cambios" }));
+      expect(await screen.findByText("Elegí un plazo más largo.")).toBeVisible();
+      expect(screen.queryByRole("dialog")).toBeNull();
+      await waitFor(() => expect(screen.getByRole("textbox", { name: "Borrar los descartados" })).toHaveFocus());
+      await user.click(screen.getByRole("tab", { name: "Archivos" }));
+      expect(screen.getByRole("textbox", { name: settingsLabel })).toHaveValue("20");
+    });
+  });
+
+  it("muestra lo elegido, el máximo y lo que rige por cada límite, y filtra por pestaña", async () => {
+    server.use(http.get(orgApi, () => HttpResponse.json({ maxFileMiB: 20, platformMaxFileMiB: 15, version: 8, pdfPages: 3, platformPdfPages: 5,
+      proposedExpiryDays: 30, platformProposedExpiryDays: 90 })));
+    const { user } = mountForms(formsMember(["forms.read", "forms.manage"]), orgRoute);
+    const file = await screen.findByRole("textbox", { name: settingsLabel });
+    expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual(["Todos", "Archivos", "Documentos"]);
+    expect(file).toHaveValue("20");
+    expect(file).toHaveAccessibleDescription(/Máximo de la plataforma:\s*15 MB Efectivo:\s*15 MB/);
+    const pdf = screen.getByRole("textbox", { name: "Páginas de un PDF" });
+    expect(pdf).toHaveAccessibleDescription(/Máximo de la plataforma:\s*5 Efectivo:\s*3/);
+    expect(screen.getByRole("textbox", { name: "Vencer los propuestos sin revisar" }))
+      .toHaveAccessibleDescription(/Máximo de la plataforma:\s*90 días Efectivo:\s*30 días/);
+    await user.clear(pdf);
+    await user.type(pdf, "4");
+    await user.click(screen.getByRole("tab", { name: "Archivos" }));
+    expect(screen.queryByRole("textbox", { name: "Páginas de un PDF" })).toBeNull();
+    await user.click(screen.getByRole("tab", { name: "Documentos" }));
+    expect(screen.queryByRole("textbox", { name: settingsLabel })).toBeNull();
+    expect(screen.getByRole("textbox", { name: "Páginas de un PDF" })).toHaveValue("4");
+    expect(screen.getByRole("textbox", { name: "Páginas de un PDF" })).toHaveAccessibleDescription(/Efectivo:\s*4/);
+    await user.clear(screen.getByRole("textbox", { name: "Páginas de un PDF" }));
+    await user.type(screen.getByRole("textbox", { name: "Páginas de un PDF" }), "4x");
+    await user.click(screen.getByRole("tab", { name: "Todos" }));
+    expect(screen.getAllByRole("textbox", { name: "Páginas de un PDF" })).toHaveLength(1);
+    expect(screen.getByRole("textbox", { name: "Páginas de un PDF" })).toHaveValue("4x");
+    await user.click(screen.getByRole("button", { name: "Descartar cambios" }));
+    expect(screen.getByRole("textbox", { name: "Páginas de un PDF" })).toHaveValue("3");
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 });

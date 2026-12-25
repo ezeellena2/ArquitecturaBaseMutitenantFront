@@ -82,7 +82,7 @@ export function RuleConditions({ id, questions, conditions, selected, errors, di
     ? t("rules.blockQuestion", { block: questionOf(question.rowsOf)?.label, question: question.label }) : question.label;
   const change = (index: number, next: FormRuleCondition) => onChange(conditions.map((value, position) => position === index ? next : value));
   return <div className="flex min-w-0 flex-col gap-3">
-    <h3 className="text-sm font-semibold">{t("rules.if")}</h3>
+    <h2 className="text-sm font-semibold">{t("rules.if")}</h2>
     {conditions.map((condition, index) => {
       const question = questionOf(condition.fieldId);
       const fieldOptions = questions.map((item) => ({ value: item.fieldId, label: nameOf(item) }));
@@ -108,7 +108,7 @@ export function RuleConditions({ id, questions, conditions, selected, errors, di
             questionOptions={questionOptions}
             onChange={(values) => change(index, { ...condition, values })} /> : null}
         </div>
-        <IconButton label={t("rules.removeCondition", { n: format.formatInteger(index + 1) })} disabled={disabled}
+        <IconButton className="max-md:size-11" label={t("rules.removeCondition", { n: format.formatInteger(index + 1) })} disabled={disabled}
           onClick={() => onChange(conditions.filter((_, position) => position !== index))}><TrashIcon /></IconButton>
       </div>;
     })}

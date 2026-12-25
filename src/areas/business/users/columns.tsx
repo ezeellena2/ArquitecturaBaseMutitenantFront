@@ -4,6 +4,9 @@ import type { TFunction } from "i18next";
 import type { SortableColumn } from "@/shared/ui/tableSort";
 import type { Column } from "@/shared/ui/DataTable";
 import type { OrganizationUserResponse } from "@/shared/api/types";
+import { Banner } from "@/shared/ui/Banner";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
+import { DialogDescription } from "@/shared/ui/dialog";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { DateText } from "@/shared/ui/format/DateText";
 import type { ReactNode } from "react";
@@ -11,7 +14,7 @@ import { repeatedNames as repeatedVisibleNames } from "@/shared/lib/repeatedName
 import { CompactIdentity, CompactPhoneRow, RowAvatar } from "@/shared/ui/app/ListRow";
 import { defineStatusTones } from "@/shared/format/statusTones";
 import { StatusBadge, StatusMark } from "@/shared/ui/format/StatusBadge";
-import { EmailText } from "@/shared/ui/format/EmailText";
+import { EmailText, TextWithEmails } from "@/shared/ui/format/EmailText";
 import { PhoneText } from "@/shared/ui/format/PhoneText";
 import type { FormatState } from "@/shared/format/useFormat";
 import { InvitationDeliveryBadge, type InvitationChannel } from "@/shared/ui/InvitationDelivery";
@@ -117,7 +120,22 @@ export function userDetails(user: OrganizationUserResponse, t: TFunction) {
   ];
 }
 
-export function removalDescription(member: OrganizationUserResponse, organizationName: string, t: TFunction) {
+/** Lo que lleva «¿Quitar a …?», desde la lista, la ficha o una propuesta: de quién se trata y, en un aviso, qué pierde. */
+export function removalConfirmation(member: OrganizationUserResponse, { name, organizationName, phone, t }: {
+  readonly name: string; readonly organizationName: string; readonly phone: boolean; readonly t: TFunction;
+}) {
+  return {
+    banner: <DetailGrid phone={phone} items={[
+      { key: "organization", label: t("common:assistantProposal.organization"), value: organizationName },
+      { key: "person", label: t("users:columns.person"), value: <TextWithEmails value={name} /> },
+    ]} />,
+    notice: <Banner tone="warning"><DialogDescription asChild><span>
+      <TextWithEmails value={removalDescription(member, organizationName, t)} />
+    </span></DialogDescription></Banner>,
+  };
+}
+
+function removalDescription(member: OrganizationUserResponse, organizationName: string, t: TFunction) {
   const managedDomain = member.hasManagedEmail && member.email ? member.email.slice(member.email.indexOf("@") + 1) : null;
   return member.state === "PendingDeletion"
     ? t("users:detail.confirm.removePendingDeletionDescription", { organization: organizationName })

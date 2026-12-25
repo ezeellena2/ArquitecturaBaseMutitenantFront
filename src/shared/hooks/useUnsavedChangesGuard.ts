@@ -14,11 +14,16 @@ export interface UnsavedChangesGuard {
   readonly allowNextNavigation: () => void;
 }
 
+/// Un grupo de la URL que separa editores: una clave de la query string, o una función que dice en qué editor cae la URL
+/// (varias pestañas de un mismo formulario dan el mismo valor, así pasar de una a otra no lo abandona).
+export type SearchGroup = string | ((search: URLSearchParams) => string);
+
 /// Si ir de `current` a `next` sale del editor: otra ruta, u otro valor en alguno de sus grupos `searchKeys` de la URL.
 /// Es lo que avisa `onNavigationAttempt`; un editor lo usa también para saber si la navegación en curso es esa salida.
-export function leavesEditor(current: Pick<Location, "pathname" | "search">, next: Pick<Location, "pathname" | "search">, searchKeys?: readonly string[]) {
-  return current.pathname !== next.pathname || (searchKeys?.some((key) =>
-    new URLSearchParams(current.search).get(key) !== new URLSearchParams(next.search).get(key)) ?? false);
+export function leavesEditor(current: Pick<Location, "pathname" | "search">, next: Pick<Location, "pathname" | "search">, searchKeys?: readonly SearchGroup[]) {
+  if (current.pathname !== next.pathname) return true;
+  const [from, to] = [new URLSearchParams(current.search), new URLSearchParams(next.search)];
+  return searchKeys?.some((group) => typeof group === "string" ? from.get(group) !== to.get(group) : group(from) !== group(to)) ?? false;
 }
 
 /// Frena la salida de una pantalla con cambios sin guardar. Las del router (un enlace, las migas, el menú, el
@@ -27,7 +32,7 @@ export function leavesEditor(current: Pick<Location, "pathname" | "search">, nex
 ///
 /// Frena lo que sale del editor según `leavesEditor`: otra ruta, u otro valor en sus `searchKeys`. En la misma ruta, otro
 /// cambio de la query string no se lleva lo escrito.
-export function useUnsavedChangesGuard(isDirty: boolean, searchKeys?: readonly string[], onNavigationAttempt?: () => void): UnsavedChangesGuard {
+export function useUnsavedChangesGuard(isDirty: boolean, searchKeys?: readonly SearchGroup[], onNavigationAttempt?: () => void): UnsavedChangesGuard {
   const allowNextRef = useRef(false);
   const leavingRef = useRef(false);
 

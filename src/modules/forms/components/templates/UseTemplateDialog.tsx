@@ -25,10 +25,12 @@ import { formTabPath } from "../../lib/formTabs";
 import { templateLibraryPath } from "../../registration";
 import { MaxLengthInput } from "../catalog/CatalogCells";
 
-export function UseTemplateDialog({ template, onClose, create }: {
+export function UseTemplateDialog({ template, onClose, create, returnFocusTo }: {
   readonly template: FormLibraryDetail;
   readonly onClose: () => void;
   readonly create?: (body: TemplateUseProposal, key: string) => ReturnType<typeof createFromTemplate>;
+  /** El ⋮ de la fila que lo abrió: la opción se fue con el menú. */
+  readonly returnFocusTo?: HTMLElement | null;
 }) {
   const { t } = useTranslation(["forms", "common", "errors"]);
   const client = useQueryClient();
@@ -38,7 +40,7 @@ export function UseTemplateDialog({ template, onClose, create }: {
   const nameInput = useRef<HTMLInputElement>(null);
   const prefixInput = useRef<HTMLInputElement>(null);
   const sending = useRef(false);
-  const restoreFocus = useRestoreFocusOnClose();
+  const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo);
   const [draft, setDraft] = useState<TemplateUseProposal | null>(null);
   const [attempted, setAttempted] = useState(false);
   const [gone, setGone] = useState(false);

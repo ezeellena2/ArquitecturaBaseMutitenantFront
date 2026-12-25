@@ -1,11 +1,12 @@
 import { Pencil, Plus } from "lucide-react";
-import { useState, type JSX } from "react";
+import { useState, type JSX, type ReactNode } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
 import { useFormat } from "@/shared/format/useFormat";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { cn } from "@/shared/lib/utils";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
@@ -79,9 +80,12 @@ function conditionValuesText(filters: CatalogFilters, condition: ConditionDraft,
  * En el teléfono (M-FRM-Catalogo-Filtros): cada condición es una tarjeta con su ⋮, que se edita en «Editar condición», y el
  * resto va en «Otras opciones».
  */
-export function FiltersEditor({ filters, editable }: { filters: CatalogFilters; editable: boolean }) {
+export function FiltersEditor({ filters, editable, headingIcon }: { filters: CatalogFilters; editable: boolean; headingIcon?: ReactNode }) {
   const { t } = useTranslation("forms");
-  const { phone } = useAppChrome();
+  const chrome = useAppChrome();
+  // En una tableta, con el menú y el panel abiertos, tres selectores por renglón no dejan leer lo elegido: va como en el teléfono.
+  const narrow = useMediaQuery("(max-width: 1023px)", { ignorePrint: true });
+  const phone = chrome.phone || narrow;
   // `trigger`: el ⋮ de la tarjeta, si se abrió desde su menú, que se va con él; el foco vuelve a ese botón al cerrar.
   const [editing, setEditing] = useState<{ condition: ConditionDraft; isNew: boolean; trigger?: HTMLElement | null } | null>(null);
   const title = t(`forms:catalog.filters.title.${filters.source}`);
@@ -100,7 +104,7 @@ export function FiltersEditor({ filters, editable }: { filters: CatalogFilters; 
   if (phone) {
     return <>
       {/* M-FRM-Catalogo-Filtros: los títulos y las tarjetas van alineados con Nombre y Descripción, dentro del margen de la página. */}
-      <Section title={title} phone="inset" action={editable ? {
+      <Section title={title} headingIcon={headingIcon} phone="inset" action={editable ? {
         label: t("forms:catalog.filters.addCondition"), disabled: !filters.canAddCondition, disabledReason: maxReason,
         onClick: () => { const condition = filters.newCondition(); if (condition) setEditing({ condition, isNew: true }); },
       } : undefined}>
@@ -117,7 +121,7 @@ export function FiltersEditor({ filters, editable }: { filters: CatalogFilters; 
     </>;
   }
 
-  return <Section title={title}>
+  return <Section title={title} headingIcon={headingIcon}>
     <SectionFields className="grid gap-3.5">
       {settings}
       {conditions.length || editable ? <div className="flex flex-col gap-2.5">

@@ -32,15 +32,18 @@ describe("Uso Business: contrato agregado sin permiso de chat", () => {
       http.get("/api/organization/assistant/settings", () => { otherReads++; return HttpResponse.json({}, { status: 501 }); }));
     orgHandler(); mountSettings(businessManager, orgPath);
     expect(await screen.findByRole("columnheader", { name: "Personas" })).toBeVisible();
-    // Asistente-Uso-Org (205): el mes se escribe como su rango, en el selector y debajo del título.
+    // V2G-Dia: la banda lleva el mes una sola vez, en su selector y como su rango (205).
+    expect(screen.getByRole("heading", { level: 1, name: "Uso del Asistente" })).toBeVisible();
     expect(screen.getByRole("combobox", { name: "Mes" })).toHaveTextContent("01/10/2026 – 31/10/2026");
-    expect(screen.getAllByText("01/10/2026 – 31/10/2026").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText("01/10/2026 – 31/10/2026")).toHaveLength(1);
     const day = within(screen.getByRole("table")).getAllByRole("row")[1];
     expect(day).toHaveTextContent("07/10/2026"); expect(within(day).getAllByRole("cell")[2]).toHaveTextContent("8"); expect(day).toHaveTextContent("USD 6,10");
     const summary = screen.getByRole("group", { name: "Resumen de uso" });
-    expect(summary).toHaveTextContent("USD 77,13 de USD 100,00"); expect(summary).toHaveTextContent("1.284 consultas"); expect(summary).toHaveTextContent("9 personas");
-    expect(within(summary).queryByText("Con la clave de la plataforma")).not.toBeInTheDocument();
-    expect(within(summary).queryByText(/50 consultas por persona por día/)).not.toBeInTheDocument();
+    expect(summary).toHaveTextContent("Costo del mesUSD 77,13"); expect(summary).toHaveTextContent("Consultas del mes1.284"); expect(summary).toHaveTextContent("Personas9");
+    expect(screen.getByText("Uso del tope mensual").parentElement).toHaveTextContent("USD 77,13 de USD 100,0077,13%");
+    const usageTable = screen.getByRole("region", { name: "Uso por día" });
+    expect(within(usageTable).getByRole("group", { name: "Uso por día o persona" })).toBeVisible(); expect(within(usageTable).getByRole("table")).toBeVisible();
+    expect(screen.queryByText("Aviso de consumo")).not.toBeInTheDocument();
     expect(within(summary).queryByRole("button")).not.toBeInTheDocument();
     expect(otherReads).toBe(0); expect(screen.queryByRole("textbox", { name: "Tu consulta" })).not.toBeInTheDocument();
     expect(await axe(screen.getByRole("main"))).toHaveNoViolations();
@@ -54,10 +57,9 @@ describe("Uso Business: contrato agregado sin permiso de chat", () => {
   it("sin presupuesto aplicable conserva costo y conteos sin inventar un tope", async () => {
     orgHandler(page(undefined, { budget: null, budgetProgress: null })); mountSettings(businessManager, orgPath);
     const summary = await screen.findByRole("group", { name: "Resumen de uso" });
-    expect(summary).toHaveTextContent("Costo"); expect(summary).toHaveTextContent("USD 77,13");
-    expect(summary).toHaveTextContent("1.284 consultas"); expect(summary).toHaveTextContent("9 personas");
-    expect(within(summary).queryByText("Tope del mes")).not.toBeInTheDocument();
-    expect(within(summary).queryByRole("progressbar")).not.toBeInTheDocument();
+    expect(summary).toHaveTextContent("Costo del mesUSD 77,13"); expect(summary).toHaveTextContent("Consultas del mes1.284"); expect(summary).toHaveTextContent("Personas9");
+    expect(screen.queryByText("Uso del tope mensual")).not.toBeInTheDocument();
+    expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
   });
   it("el mes histórico no toma financiación ni cuota de Settings/State actuales", async () => {
     let otherReads = 0;
@@ -67,15 +69,14 @@ describe("Uso Business: contrato agregado sin permiso de chat", () => {
     mountSettings(businessManager, "/org/asistente/uso?month=2026-09&groupBy=person");
     const person = within(await screen.findByRole("table")).getAllByRole("row")[1];
     expect(within(person).getAllByRole("cell")[1]).toHaveTextContent("—");
-    const summary = screen.getByRole("group", { name: "Resumen de uso" });
-    expect(within(summary).queryByText("Con la clave de la plataforma")).not.toBeInTheDocument();
-    expect(within(summary).queryByText(/consultas por persona por día/)).not.toBeInTheDocument();
+    expect(screen.queryByText("Aviso de consumo")).not.toBeInTheDocument();
     expect(otherReads).toBe(0);
   });
-  it.each([["NearLimit", 0.1, "Cerca del tope"], ["LimitReached", 0.2, "Llegó al tope"]] as const)("usa status %s incluso si la fracción contradice el umbral", async (status, fraction, text) => {
+  it.each([["NearLimit", 0.1, "Cerca del tope"], ["LimitReached", 0.2, "Llegó al tope"]] as const)("un mes pasado usa status %s incluso si la fracción contradice el umbral, sin avisar en presente", async (status, fraction, text) => {
     orgHandler(page(undefined, { budgetProgress: { fraction, status } })); mountSettings(businessManager, orgPath);
     expect(await screen.findByText(text)).toBeVisible();
     expect(screen.getByRole("progressbar", { name: "Uso del tope mensual" })).toHaveAttribute("value", String(fraction));
+    expect(screen.queryByText(/tope mensual\./)).not.toBeInTheDocument(); expect(screen.queryByText("Aviso de consumo")).not.toBeInTheDocument();
   });
   it("fracción superior a1 conserva su texto; null no se convierte en cero", async () => {
     orgHandler(page(undefined, { budgetProgress: { fraction: 1.25, status: "LimitReached" } }));
@@ -162,12 +163,39 @@ describe("Uso Business: contrato agregado sin permiso de chat", () => {
     mountSettings(businessManager, orgPath);
     expect(await screen.findByText("No tenés permiso.")).toBeVisible(); expect(screen.queryByText("Sin uso este mes")).not.toBeInTheDocument();
   });
-  it("Sin uso este mes no revela conversaciones ni inventa datos", async () => {
-    orgHandler(page([], { totalQueries: 0, peopleCount: 0, cost: { amount: 0, currency: "USD" }, budgetProgress: null }));
-    mountSettings(businessManager, orgPath);
+  it("un mes pasado sin uso no revela conversaciones ni inventa datos, y vuelve al mes en curso", async () => {
+    const months: string[] = [];
+    server.use(http.get("/api/organization/assistant/usage", ({ request }) => {
+      const month = new URL(request.url).searchParams.get("month")!; months.push(month);
+      return HttpResponse.json(page([], { month, totalQueries: 0, peopleCount: 0, cost: { amount: 0, currency: "USD" }, budget: null, budgetProgress: null }));
+    }));
+    const app = mountSettings(businessManager, orgPath);
     expect(await screen.findByText("Sin uso este mes")).toBeVisible(); expect(screen.queryByRole("table")).not.toBeInTheDocument();
-    expect(screen.getByRole("group", { name: "Resumen de uso" })).toHaveTextContent("USD 0,00 de USD 100,00");
+    expect(screen.queryByRole("group", { name: "Resumen de uso" })).not.toBeInTheDocument();
     expect(screen.queryByRole("group", { name: "Uso por día o persona" })).not.toBeInTheDocument();
+    await app.user.click(screen.getByRole("button", { name: "Volver al mes actual" }));
+    expect(await screen.findByText("Cuando haya consultas completadas vas a verlas acá.")).toBeVisible();
+    expect(months.at(-1)).not.toBe("2026-10"); expect(screen.queryByRole("button", { name: "Volver al mes actual" })).not.toBeInTheDocument();
+  });
+  it("con consumo solo de cuentas eliminadas, Por persona conserva el resumen y el camino a Por día", async () => {
+    orgHandler(page([])); mountSettings(businessManager, orgPath + "&groupBy=person");
+    expect(await screen.findByText("No hay personas para mostrar")).toBeVisible();
+    expect(screen.getByRole("group", { name: "Resumen de uso" })).toBeVisible(); expect(screen.getByRole("button", { name: "Por día" })).toBeEnabled();
+  });
+  it("al cambiar de vista, el resumen y el selector quedan mientras llegan las otras filas", async () => {
+    let release = () => {}; const pending = new Promise<void>((resolve) => { release = resolve; });
+    server.use(http.get("/api/organization/assistant/usage", async ({ request }) => {
+      if (new URL(request.url).searchParams.get("groupBy") !== "person") return HttpResponse.json(page());
+      await pending; return HttpResponse.json(page([row({ kind: "person", day: null, personId: "person-a", displayName: "Lucía Test", peopleCount: null })]));
+    }));
+    const app = mountSettings(businessManager, orgPath);
+    try {
+      await screen.findByText("07/10/2026");
+      await app.user.click(screen.getByRole("button", { name: "Por persona" }));
+      await waitFor(() => expect(screen.queryByText("07/10/2026")).not.toBeInTheDocument());
+      expect(screen.getByRole("group", { name: "Resumen de uso" })).toBeVisible(); expect(screen.getByRole("button", { name: "Por persona" })).toHaveFocus();
+    } finally { release(); }
+    expect(await screen.findByText("Lucía Test")).toBeVisible();
   });
   it("501 muestra error reintentable; una respuesta válida posterior reemplaza el error", async () => {
     let reads = 0;
@@ -175,6 +203,40 @@ describe("Uso Business: contrato agregado sin permiso de chat", () => {
     const app = mountSettings(businessManager, orgPath);
     expect(await screen.findByText("No pudimos abrir esta pantalla")).toBeVisible(); expect(screen.queryByText("Sin uso este mes")).not.toBeInTheDocument();
     await app.user.click(screen.getByRole("button", { name: "Reintentar" })); await screen.findByRole("table"); expect(reads).toBe(2);
+  });
+});
+
+describe("Tope del mes en curso (F052)", () => {
+  const usd = (amount: number) => ({ amount, currency: "USD" });
+  // Sin ?month=: la pantalla pide el mes en curso y la respuesta es de ese mes.
+  function currentHandler(overrides: Partial<AssistantUsagePageResponse>) {
+    let otherReads = 0;
+    server.use(http.get("/api/organization/assistant/settings", () => { otherReads++; return HttpResponse.json({}, { status: 500 }); }),
+      http.get("/api/organization/assistant/usage", ({ request }) => HttpResponse.json(page(undefined, { month: new URL(request.url).searchParams.get("month")!, ...overrides }))));
+    return () => otherReads;
+  }
+  it.each([
+    ["cerca, con la clave de Plataforma", "NearLimit", 0.8, usd(80), "Estás cerca del tope mensual.", "Plataforma", "Soporte de Plataforma"],
+    ["en el tope, con clave propia", "LimitReached", 1, null, "Llegaste al tope mensual. Las consultas rápidas siguen disponibles.", "Propia", "Dueños con correo verificado"],
+  ] as const)("%s", async (_, status, fraction, platformKeyCost, text, key, recipient) => {
+    const otherReads = currentHandler({ cost: usd(fraction * 100), platformKeyCost, budgetProgress: { fraction, status } });
+    mountSettings(businessManager, "/org/asistente/uso");
+    expect(await screen.findByText(text)).toBeVisible();
+    const notice = screen.getByRole("region", { name: "Aviso de consumo" });
+    expect(notice).toHaveTextContent(`Clave${key}`); expect(notice).toHaveTextContent(`Destinatario${recipient}`);
+    expect(screen.getByRole("table")).toBeVisible(); expect(otherReads()).toBe(0);
+    expect(await axe(screen.getByRole("main"))).toHaveNoViolations();
+  });
+  it("dentro del tope no hay aviso", async () => {
+    currentHandler({ platformKeyCost: usd(79.99), budgetProgress: { fraction: 0.7999, status: "WithinLimit" } });
+    mountSettings(businessManager, "/org/asistente/uso");
+    expect(await screen.findByRole("progressbar", { name: "Uso del tope mensual" })).toBeVisible();
+    expect(screen.queryByText("Estás cerca del tope mensual.")).not.toBeInTheDocument(); expect(screen.queryByText("Aviso de consumo")).not.toBeInTheDocument();
+  });
+  it("si la respuesta no dice qué clave pagó, avisa del tope sin afirmar quién paga", async () => {
+    currentHandler({ platformKeyCost: undefined, budgetProgress: { fraction: 0.9, status: "NearLimit" } });
+    mountSettings(businessManager, "/org/asistente/uso");
+    expect(await screen.findByText("Estás cerca del tope mensual.")).toBeVisible(); expect(screen.queryByText("Aviso de consumo")).not.toBeInTheDocument();
   });
 });
 
@@ -195,9 +257,9 @@ describe("Uso Platform y teléfono", () => {
     mountSettings(reader, platPath);
     expect(await screen.findByText("USD 68,20")).toBeVisible(); expect(screen.getAllByText("Grupo Prueba")).toHaveLength(2);
     const personalRow = screen.getByText("Personas").closest("tr")!;
-    expect(personalRow).toBeVisible();
-    expect(personalRow).toHaveTextContent(/de\s+USD 50,00/);
-    expect(within(personalRow).getByRole("progressbar")).toBeVisible();
+    expect(personalRow).toBeVisible(); expect(personalRow).toHaveTextContent("USD 50,00");
+    expect(screen.getByRole("region", { name: "Uso por organización y clave" })).toBeVisible();
+    expect(screen.getAllByText("Cerca del tope")).toHaveLength(1);
     expect(screen.getByText("Operadores")).toBeVisible();
     expect(await axe(screen.getByRole("main"))).toHaveNoViolations();
   });
@@ -205,8 +267,43 @@ describe("Uso Platform y teléfono", () => {
     asPhone(); server.use(http.get("/api/platform/assistant/usage", () => HttpResponse.json(platformData())));
     mountSettings(reader, platPath);
     expect(await screen.findByText("USD 68,20")).toBeVisible(); expect(screen.queryByRole("table")).not.toBeInTheDocument();
-    expect(screen.getAllByText("Grupo Prueba")).toHaveLength(2); expect(screen.queryByRole("link", { name: "Grupo Prueba" })).not.toBeInTheDocument();
+    expect(screen.getAllByText("Grupo Prueba")).toHaveLength(2); expect(screen.queryByRole("link", { name: /Grupo Prueba/ })).not.toBeInTheDocument();
+    // V2G-Consumo: la tercera tarjeta también se ve en el teléfono.
+    expect(screen.getByRole("group", { name: "Resumen de uso" })).toHaveTextContent("Organizaciones1");
     expect(await axe(screen.getByRole("main"))).toHaveNoViolations();
+  });
+  it.each([
+    ["Grupo Prueba Plataforma", "La plataforma financia USD 6,10 de esta organización."],
+    ["Grupo Prueba Propia", "USD 44,20 con clave propia. Se excluyen del costo de Plataforma."],
+    ["Personas Plataforma", "Costo agregado de Personas. El tope corresponde a todo el acceso personal."],
+    ["Operadores Plataforma", "Solo totales de operadores. No se exponen usuarios ni conversaciones."],
+  ])("la ficha de %s dice quién paga, se abre con el teclado y devuelve el foco", async (name, sentence) => {
+    server.use(http.get("/api/platform/assistant/usage", () => HttpResponse.json(platformData())));
+    const app = mountSettings(reader, platPath);
+    const trigger = await screen.findByRole("button", { name });
+    act(() => trigger.focus()); await app.user.keyboard("{Enter}");
+    const dialog = await screen.findByRole("dialog", { name: name.replace(/ (Plataforma|Propia)$/, "") });
+    expect(dialog).toHaveAccessibleDescription(sentence);
+    expect(dialog).toHaveTextContent(sentence); expect(await axe(dialog)).toHaveNoViolations();
+    await app.user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument()); expect(trigger).toHaveFocus();
+  });
+  it("390px: la ficha se abre desde la tarjeta", async () => {
+    asPhone(); server.use(http.get("/api/platform/assistant/usage", () => HttpResponse.json(platformData())));
+    const app = mountSettings(reader, platPath);
+    await app.user.click(await screen.findByRole("button", { name: "Grupo Prueba Propia" }));
+    const dialog = await screen.findByRole("dialog", { name: "Grupo Prueba" });
+    expect(dialog).toHaveTextContent("con clave propia"); expect(within(dialog).getByRole("progressbar")).toHaveAttribute("value", "0.2");
+  });
+  it.each([
+    ["solo uso", reader, true],
+    ["uso y configuración", { ...reader, moduleCapabilities: [{ ...reader.moduleCapabilities[0], canConfigure: true }] }, false],
+    ["uso y chat, aunque el módulo no esté disponible", { ...reader, effectivePermissions: { ...reader.effectivePermissions, platform: ["platform.assistant.read", "platform.assistant.use"] } }, false],
+  ] as const)("F068, %s", async (_, me, shown) => {
+    server.use(http.get("/api/platform/assistant/usage", () => HttpResponse.json(platformData())));
+    mountSettings(me as typeof reader, platPath);
+    await screen.findByText("USD 68,20");
+    expect(screen.queryAllByText("Solo consulta de uso. Sin chat ni configuración.")).toHaveLength(shown ? 1 : 0);
   });
   it("costo de plataforma ausente queda sin dato y no toma el costo combinado", async () => {
     server.use(http.get("/api/platform/assistant/usage", () => HttpResponse.json({ ...platformData(), platformKeyCost: null })));

@@ -13,6 +13,8 @@ export const cases = [
   ["organizacion/index", "base-12", "inicio-org-con-pendientes"],
   ["organizacion/usuarios", "base-12b", "usuarios-lista"],
   ["organizacion/roles", "base-12", "roles-lista"],
+  ["organizacion/usuarios-propuesta", "acciones-del-asistente", "confirmar-propuesta-quitar-a-martin-paz"],
+  ["organizacion/roles-propuesta", "acciones-del-asistente", "confirmar-propuesta-dar-de-baja-el-rol-ventas-mayoristas"],
   ["organizacion/pagina-publica", "base-12", "inicio-org-con-pendientes"],
   ["organizacion/integraciones", "mcp", "mcp-integraciones-org-con-integraciones"],
   ["organizacion/conectar-un-cliente-mcp", "mcp", "mcp-integracion-comentarios-con-comentarios"],
@@ -49,7 +51,7 @@ export const cases = [
   ["formularios/biblioteca", "22", "frm-biblioteca-con-plantillas"],
   ["formularios/corregir-y-anular", "21", "frm-respuesta-corregir-corregir"],
   ["formularios/sugerencias", "23", "frm-editor-sugerencias-sugerencias"],
-  ["formularios/configuracion", "18", "frm-config-org-sin-cambios"],
+  ["formularios/configuracion", "25", "frm-config-org-e25-documentos-recibidos"],
   ["whatsapp/conectar-un-numero", "11", "wa-admin-menu-del-numero"],
   ["whatsapp/bot-y-equipos", "11", "wa-equipos-lista"],
   ["whatsapp/contactos", "11", "wa-contactos-lista"],
@@ -58,7 +60,8 @@ export const cases = [
   ["whatsapp/mensajes", "14", "wa-mensajes-14-conversacion"],
   ["whatsapp/configuracion", "14", "wa-config-base2-sin-cambios"],
   ["whatsapp/whatsapp-de-la-plataforma", "11", "plat-wa-numero-conectado"],
-  ["asistente/preguntar", "25", "asistente-org-25-pedido-con-un-texto"],
+  ["asistente/preguntar", "8b", "asistente-org-bienvenida"],
+  ["formularios/pedir-al-asistente", "25", "asistente-org-25-pedido-con-un-texto"],
   ["asistente/conversaciones", "acciones-del-asistente", "asistente-org-acciones-invitacion-enviada"],
   ["asistente/topes-y-uso", "base-12b", "asistente-uso-org-por-persona"],
   ["asistente/configurar", "8b", "asistente-config-org-con-la-clave-de-la-plataforma"],
@@ -98,7 +101,7 @@ async function main(args) {
       );
       // El editor consulta la publicación en segundo plano; el caso de la galería no la trae.
       if (name.startsWith("formularios/condiciones-y-calculos")) entry.app.responses.push({ method: "POST",
-        path: "/api/organization/forms/00000000-0000-4000-8000-000000000066/publication-checks", status: 200, body: {
+        path: `/api/organization/forms/${new URL(entry.app.path, origin).searchParams.get("route").split("/").at(-1)}/publication-checks`, status: 200, body: {
           contentHash: "b".repeat(64), canPublish: true, nextVersionNumber: 3, hasConnectedNumber: true, hasAccountWithoutFlow: false,
           issues: [], changes: [], warnings: [], nextRecordNumber: "PED-000046", reactivates: false, componentCount: 9 } });
       if (name === "organizacion/index") entry.app.readyTexts = ["Para resolver", "Invitaciones vencidas"];

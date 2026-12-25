@@ -149,7 +149,7 @@ const menu = (name) => ({ type: "press", role: "button", name, exact: true, key:
 const fill = (name, value, extra = {}) => ({ type: "fill", role: "textbox", name, value, exact: true, ...extra });
 
 const fieldsOfProveedores = dialog("Campos de «Proveedores»");
-const openFields = (count = 2) => [click(`Agregar campos · ${count}`)];
+const openFields = (count = 2) => [click(count ? "Editar campos" : "Agregar campos")];
 const optionsOfProveedores = dialog("Opciones de «Proveedores»");
 const sortDialog = dialog("Ordenar las opciones");
 const importDialog = dialog("Importar opciones a «Proveedores»");
@@ -163,8 +163,9 @@ const listPath = "/org/formularios/catalogos";
 const editorPath = `${listPath}/c-prov`;
 const ready = { main: "main", dialog: '[role="dialog"]', alert: '[role="alertdialog"]', listbox: '[role="listbox"]', menu: '[role="menu"]' };
 const saved = "Guardamos el catálogo.";
-/** Un estado: sus respuestas, sus pasos y lo que tiene que verse; `route`, `me` y `label` si hacen falta. */
-const state = (name, responses, actions, readySelector, extra = {}) => ({ route: editorPath, ...extra, name, responses, actions, readySelector });
+/** Un estado: sus respuestas, sus pasos y lo que tiene que verse, en su pestaña del catálogo; `route`, `me` y `label` si hacen falta. */
+const state = (name, responses, actions, readySelector, { tab = "options", ...extra } = {}) =>
+  ({ route: `${editorPath}?tab=${tab}`, ...extra, name, responses, actions, readySelector });
 const zonaWithoutValues = { ...proveedores, fields: [cuit, { ...zona, valuesCount: 0 }] };
 const readOnly = { me: meOf({ manage: false }) };
 
@@ -181,34 +182,34 @@ function catalogStates() {
   const deactivatedGba = zonasItems.map((zone) => zone.id === "z-gba" ? { ...zone, isActive: false } : zone);
   return [
     base("Campos", [], 'input[aria-label="CUIT de Abrasivos del Sur"]', { readyText: "Capital" }),
-    base("Un campo recién agregado", newField, ready.main, { readyText: "Guardá el catálogo para cargar los valores de los campos nuevos." }),
+    base("Un campo recién agregado", newField, ready.main, { tab: "fields", readyText: "Guardá el catálogo para cargar los valores de los campos nuevos." }),
     base("Cambiar el tipo con errores", [...openFields(), clickIn(fieldsOfProveedores, "Zona", "button", { exact: false }),
       piece("Tipo", { within: fieldsOfProveedores }), choose("Número entero"), clickIn(fieldsOfProveedores, "Listo"), click("Guardar cambios")],
-    ready.main, { readyText: "«Zona» · Tipo: 1.097 opciones tienen un valor que no es un número entero.", responses: [api("PUT", `${catalogs}/c-prov`, notConvertible, 400)] }),
+    ready.main, { tab: "fields", readyText: "«Zona» · Tipo: 1.097 opciones tienen un valor que no es un número entero.", responses: [api("PUT", `${catalogs}/c-prov`, notConvertible, 400)] }),
     base("Una opción en uso", [click("Borrar Aceros Rosario"), clickIn(dialog("¿Borrar «Aceros Rosario»?"), "Borrar opción"), click("Guardar cambios")], ready.main,
       { readyText: "No se puede borrar: la usa otra opción. Podés darla de baja.", responses: [api("PUT", `${catalogs}/c-prov`, inUse, 409)] }),
     base("Reactivar una opción", [menu("Acciones de Aluminios Cuyo")], ready.menu, { readyText: "Reactivar" }),
-    base("En WhatsApp", [openPhoneList], 'input[type="radio"]', { readyText: "30-71234567-1 · Capital" }),
-    base("Elegir qué muestra", [openPhoneList, piece("Descripción · hasta 300")], ready.listbox, { readyText: "Código" }),
+    base("En WhatsApp", [openPhoneList], 'input[type="radio"]', { tab: "whatsapp", readyText: "30-71234567-1 · Capital" }),
+    base("Elegir qué muestra", [openPhoneList, piece("Descripción · hasta 300")], ready.listbox, { tab: "whatsapp", readyText: "Código" }),
     base("Columnas", [click("Columnas")], ready.listbox, { readyText: "CUIT" }),
     state("Nuevo catálogo", newEditor(), [], ready.main, { route: `${listPath}/nuevo`, readyText: "En WhatsApp" }),
     base("Guardado", [fill("CUIT de Aceros Rosario", "30-70988123-5"), click("Guardar cambios")], ready.main, { readyText: saved, responses: [putOk()] }),
     state("Valor de una opción dada de baja", providerEditor({ zonas: deactivatedGba }), [], 'input[aria-label="CUIT de Aceros Rosario"]', { readyText: "Gran Buenos Aires" }),
     state("Solo lectura", providerEditor({ catalog: { ...proveedores, canManage: false } }), [], ready.main, { readyTexts: ["30-71234567-1", "Exportar"], ...readOnly }),
     state("Un título que no entra", providerEditor({ catalog: titleTooLong, items: titleTooLongItems }), [openPhoneList], 'input[type="radio"]',
-      { readyText: "1 opción supera los 30 caracteres del título." }),
+      { tab: "whatsapp", readyText: "1 opción supera los 30 caracteres del título." }),
   ];
 }
 
-/** M-FRM-Catalogo-13: el editor en el teléfono; «Así lo ve quien lo recibe» es el ojo de la barra, también a 320. */
+/** M-FRM-Catalogo-13: el editor en el teléfono; «Así lo ve quien lo recibe» va debajo de «En WhatsApp». */
 function phoneCatalogStates() {
   const base = (name, actions, readySelector, extra = {}) => state(name, providerEditor(), actions, readySelector, extra);
-  const tooLong = (name, actions, readySelector, readyText) => state(name, providerEditor({ catalog: titleTooLong, items: titleTooLongItems }), actions, readySelector, { readyText });
+  const tooLong = (name, actions, readySelector, readyText) => state(name, providerEditor({ catalog: titleTooLong, items: titleTooLongItems }), actions, readySelector, { tab: "whatsapp", readyText });
   return [
     base("Campos", [], ready.main, { readyTexts: ["Abrasivos del Sur", "30-71234567-1"] }),
-    base("Elegir qué muestra", [piece("Descripción · hasta 300")], ready.listbox, { readyText: "Listo (2)" }),
+    base("Elegir qué muestra", [piece("Descripción · hasta 300")], ready.listbox, { tab: "whatsapp", readyText: "Listo (2)" }),
     tooLong("Un título que no entra", [], ready.main, "1 opción supera los 30 caracteres del título."),
-    tooLong("Un título que no entra: cómo se ve", [click("Así lo ve quien lo recibe")], ready.dialog, longTitle),
+    tooLong("Un título que no entra: cómo se ve", [{ type: "scroll", role: "heading", name: "Así lo ve quien lo recibe", exact: true, block: "start" }], ready.main, longTitle),
     base("Reactivar una opción", [menu("Acciones de Aluminios Cuyo")], ready.menu, { readyText: "Reactivar" }),
     base("Columnas", [click("Columnas")], ready.listbox, { readyText: "Listo (2)" }),
   ];
@@ -216,7 +217,7 @@ function phoneCatalogStates() {
 
 /** FRM-Catalogo-Campos: el modal «Campos de …» en la compu (125). */
 function fieldsStates() {
-  const base = (name, actions, readySelector, extra = {}) => state(name, providerEditor(), [...openFields(), ...actions], readySelector, extra);
+  const base = (name, actions, readySelector, extra = {}) => state(name, providerEditor(), [...openFields(), ...actions], readySelector, { tab: "fields", ...extra });
   const onZona = [clickIn(fieldsOfProveedores, "Zona", "button", { exact: false })];
   const combo = [...onZona, piece("Zonas", { within: fieldsOfProveedores })];
   const searching = (text) => ({ type: "fill", role: "combobox", name: "Buscar en Catálogo", value: text, exact: true });
@@ -234,12 +235,12 @@ function fieldsStates() {
       ready.dialog, { readyText: "Rango" }),
     base("Clave repetida", [clickIn(fieldsOfProveedores, "Agregar campo"), fill("Nombre", "Cuit", { within: fieldsOfProveedores })], ready.dialog, { readyText: "Ya la usa «CUIT»." }),
     state("Quitar un campo", providerEditor({ catalog: zonaWithoutValues }), [...openFields(), ...onZona, clickIn(fieldsOfProveedores, "Quitar campo")], ready.alert,
-      { readyText: "También se saca de «En WhatsApp» de este catálogo." }),
+      { tab: "fields", readyText: "También se saca de «En WhatsApp» de este catálogo." }),
     base("Quitar un campo con valores", [clickIn(fieldsOfProveedores, "Quitar campo")], ready.alert, { readyText: "Sí, quitar el campo y sus 1.097 valores" }),
-    state("20 campos", providerEditor({ catalog: { ...proveedores, fields: twentyFields } }), openFields(20), ready.dialog, { readyText: "20 de 20" }),
+    state("20 campos", providerEditor({ catalog: { ...proveedores, fields: twentyFields } }), openFields(20), ready.dialog, { tab: "fields", readyText: "20 de 20" }),
     state("Sin campos todavía", providerEditor({ catalog: { ...proveedores, fields: [], presentation: { title: ["text"], description: ["detail"] } },
-      items: provItems.map((row) => ({ ...row, fields: {} })) }), openFields(0), ready.dialog, { readyText: "1 de 20" }),
-    state("Solo lectura", providerEditor({ catalog: { ...proveedores, canManage: false } }), [click("Campos · 2")], ready.dialog, { readyText: "Obligatorio · Único", ...readOnly }),
+      items: provItems.map((row) => ({ ...row, fields: {} })) }), openFields(0), ready.dialog, { tab: "fields", readyText: "1 de 20" }),
+    state("Solo lectura", providerEditor({ catalog: { ...proveedores, canManage: false } }), [click("CUIT")], ready.dialog, { tab: "fields", readyText: "Obligatorio · Único", ...readOnly }),
   ];
 }
 
@@ -247,7 +248,7 @@ function fieldsStates() {
 function phoneFieldsStates() {
   const list = dialog("Campos");
   const onZona = [clickIn(list, "Zona", "button", { exact: false })];
-  const base = (name, actions, readySelector, extra = {}) => state(name, providerEditor(), [...openFields(), ...actions], readySelector, extra);
+  const base = (name, actions, readySelector, extra = {}) => state(name, providerEditor(), [...openFields(), ...actions], readySelector, { tab: "fields", ...extra });
   return [
     base("La lista", [], ready.dialog, { readyText: "Campos · 2 de 20" }),
     base("Un campo", [clickIn(list, "CUIT", "button", { exact: false })], ready.dialog, { readyText: "Campo 1 de 2" }),
@@ -256,7 +257,7 @@ function phoneFieldsStates() {
     base("Un campo nuevo", [clickIn(list, "Agregar campo")], ready.dialog, { readyText: "Nuevo campo" }),
     base("Elegir el tipo", [clickIn(list, "Agregar campo"), piece("Tipo", { within: dialog("Nuevo campo") })], ready.listbox, { readyText: "Número con decimales" }),
     state("Quitar un campo", providerEditor({ catalog: zonaWithoutValues }), [...openFields(), ...onZona, clickIn(dialog("Campo 2 de 2"), "Quitar campo")], ready.alert,
-      { readyText: "También se saca de «En WhatsApp» de este catálogo." }),
+      { tab: "fields", readyText: "También se saca de «En WhatsApp» de este catálogo." }),
   ];
 }
 
@@ -270,7 +271,7 @@ function optionsStates() {
     base("Elegir el estado", [...editAceros, pick("Estado", "Activa", { within: optionsOfProveedores })], ready.listbox, { readyText: "De baja" }),
     base("Agregar una opción", [click("Agregar opción")], ready.dialog, { readyText: "Nueva opción" }),
     base("Un campo nuevo", [...openFields(), clickIn(fieldsOfProveedores, "Agregar campo"), fill("Nombre", "Plazo de pago", { within: fieldsOfProveedores }),
-      clickIn(fieldsOfProveedores, "Listo"), ...editAceros], ready.dialog, { readyTexts: ["Opción 2 de 1.097", "Plazo de pago"] }),
+      clickIn(fieldsOfProveedores, "Listo"), click("Opciones", "tab"), ...editAceros], ready.dialog, { tab: "fields", readyTexts: ["Opción 2 de 1.097", "Plazo de pago"] }),
     base("Un valor de una opción dada de baja", [...editAceros, piece("Zona", { within: optionsOfProveedores })], ready.listbox, { readyText: "De baja", items: cuyoItems }),
   ];
 }

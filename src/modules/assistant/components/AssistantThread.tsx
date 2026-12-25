@@ -6,7 +6,8 @@ import type { AssistantAttachmentSummaryResponse, AssistantMessageResponse, Assi
 import { useModuleAssistantProposal } from "@/shared/modules/useModules";
 import type { ModuleAssistantProposalProps } from "@/shared/modules/types";
 import { Button } from "@/shared/ui/button";
-import { Sparkles, TriangleAlert } from "lucide-react";
+import { Banner } from "@/shared/ui/Banner";
+import { Sparkles } from "lucide-react";
 import { AssistantMarkdown } from "./AssistantMarkdown";
 import { AssistantMessageActions } from "./AssistantMessageActions";
 import { resolveAssistantLink, type AssistantLinkContext } from "../lib/assistantLinks";
@@ -31,6 +32,12 @@ interface MessageContextValue {
   retry?: { messageId: string; retryAfter?: number | null; onRetry: () => void };
 }
 const MessageContext = createContext<(MessageContextValue & { AuthoredProposal?: ComponentType<ModuleAssistantProposalProps> }) | null>(null);
+/// «✦ Asistente» arriba de cada respuesta (F037): dice quién habla sin sacarle ancho a la tabla o a la tarjeta de abajo.
+function AnswerLabel() {
+  const { t } = useTranslation("assistant");
+  return <p className="flex items-center gap-1.5 text-[0.875rem] font-semibold text-[var(--marca-tx)]"><Sparkles className="size-4" aria-hidden="true" />{t("title")}</p>;
+}
+
 function MarkdownPart() {
   const id = useAuiState((state) => state.message.id);
   const role = useAuiState((state) => state.message.role);
@@ -49,38 +56,40 @@ function Message() {
   const { AuthoredProposal } = context;
   const proposal = durable?.proposal;
   const streamError = context.turn?.start?.assistantMessageId === id ? context.turn.error : undefined;
-  return <MessagePrimitive.Root className={`flex gap-3 ${role === "user" ? "ml-auto max-w-[76%] rounded-[1rem_1rem_0.25rem_1rem] bg-[var(--marca-t)] px-3.5 py-2.5" : "w-full"}`}>
-    {role === "assistant" ? <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--marca-t)] text-[var(--marca-tx)]"><Sparkles className="size-4" aria-hidden="true" /></span> : null}
-    <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-    {role === "assistant" && context.turn?.start?.assistantMessageId === id ? <ToolStatus turn={context.turn} pending={context.turnPending} /> : null}
+  return <MessagePrimitive.Root className={`flex min-w-0 flex-col ${role === "user" ? "ml-auto max-w-[76%] gap-1.5 rounded-[1rem_1rem_0.25rem_1rem] bg-[var(--marca-t)] px-4 py-2.5 max-md:max-w-[85%]" : "w-full gap-2"}`}>
+    {role === "assistant" ? <AnswerLabel /> : null}
+    {role === "assistant" && (context.turn?.start ? context.turn.start.assistantMessageId === id : durable?.status === "Generating")
+      ? <ToolStatus turn={context.turn?.start ? context.turn : null} pending={context.turnPending} /> : null}
     <MessagePrimitive.Parts components={{ Text: MarkdownPart }} />
     {role === "user" && durable?.audio && context.links.scope.access === "business"
       ? <AssistantAudioMessage key={durable.audio.requestId} audio={durable.audio} /> : null}
     {role === "assistant" && proposal ? proposal.kind === "action" ? <AssistantActionCard proposal={proposal} />
       : AuthoredProposal && context.links.scope.access === "business" ? <AuthoredProposal proposal={proposal} /> : null : null}
     {role === "assistant" && durable?.report && context.links.scope.access === "business" ? <AssistantReportCard report={durable.report} scope={context.links.scope} /> : null}
-    {durable?.attachments.map((attachment) => <Button key={attachment.id} variant="outline" onClick={() => context.onDownload(attachment)}>{attachment.fileName}</Button>)}
+    {durable?.attachments.map((attachment) => <Button key={attachment.id} variant="outline" className="h-auto min-h-9 max-w-full max-md:min-h-11 self-start py-1.5 text-left whitespace-normal [overflow-wrap:anywhere]" onClick={() => context.onDownload(attachment)}>{attachment.fileName}</Button>)}
     {durable?.links.map((link, index) => {
       if (context.canOpenLink && !context.canOpenLink(link.routeKey)) return null;
       const target = resolveAssistantLink(link, context.links);
-      return target?.to ? <Link key={index} className="text-[var(--marca-tx)] underline" to={target.to}>{t(target.labelKey)}</Link>
-        : target?.organizationId ? <Button key={index} variant="link" onClick={() => context.links.onOpenOrganization?.(target.organizationId!)}>{t(target.labelKey, { name: target.organizationName })}</Button> : null;
+      return target?.to ? <Link key={index} className="inline-flex items-center self-start text-[0.875rem] font-semibold max-md:min-h-11 text-[var(--marca-tx)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)]" to={target.to}>{t(target.labelKey)}</Link>
+        : target?.organizationId ? <Button key={index} variant="link" className="self-start max-md:min-h-11" onClick={() => context.links.onOpenOrganization?.(target.organizationId!)}>{t(target.labelKey, { name: target.organizationName })}</Button> : null;
     })}
-    {status?.type === "incomplete" ? status.reason === "cancelled" ? <p role="status" className="text-sm text-[var(--t2)]">{t("status.stopped")}</p>
-      : <div role="alert" className="flex items-center gap-3 rounded-lg bg-[var(--peligro-banda)] px-3 py-2 text-[var(--peligro-tx)]"><TriangleAlert className="size-4 shrink-0" aria-hidden="true" /><p className="flex-1 text-sm">{streamError ? assistantStreamErrorMessage(streamError, t, context.canConfigure) : t("status.failed")}</p>
-        {context.retry?.messageId === id ? <AssistantRetryButton key={context.turn?.start?.turnId ?? id} retryAfter={context.retry.retryAfter} pending={context.pending} onRetry={context.retry.onRetry} /> : null}</div> : null}
+    {status?.type === "incomplete" ? status.reason === "cancelled" ? <Banner tone="warning">{t("status.stopped")}</Banner>
+      : <Banner tone="danger" className="flex-wrap [&>p]:basis-48" action={context.retry?.messageId === id
+        ? <AssistantRetryButton key={context.turn?.start?.turnId ?? id} retryAfter={context.retry.retryAfter} pending={context.pending} onRetry={context.retry.onRetry} /> : undefined}>
+        {streamError ? assistantStreamErrorMessage(streamError, t, context.canConfigure) : t("status.failed")}</Banner> : null}
     {role === "assistant" && status?.type !== "running" && durable?.status !== "Failed" ? <AssistantMessageActions message={durable} pending={context.pending} /> : null}
-    </div>
   </MessagePrimitive.Root>;
 }
 
 export function AssistantThread(context: MessageContextValue) {
   const { t } = useTranslation("assistant");
   const { Content: AuthoredProposal } = useModuleAssistantProposal();
+  // Una conversación reabierta con la respuesta en curso ya trae su mensaje: la espera se dice ahí, no en otro aparte.
+  const waiting = context.turnPending && !context.turn?.start && !context.messages.some((item) => item.status === "Generating");
   return <MessageContext.Provider value={{ ...context, AuthoredProposal }}>
-    <ThreadPrimitive.Root className="flex min-h-0 flex-1 flex-col" role="group" aria-label={t("title")}>
-      <ThreadPrimitive.Viewport className="flex min-h-0 flex-1 flex-col gap-6 overflow-auto p-5 md:px-8 md:py-6">
-        <div className="mt-auto flex w-full min-w-0 shrink-0 flex-col gap-6"><ThreadPrimitive.Messages components={{ Message }} />{context.turnPending && !context.turn?.start ? <ToolStatus turn={null} pending /> : null}</div>
+    <ThreadPrimitive.Root data-slot="assistant-thread" className="flex min-h-0 flex-1 flex-col" role="group" aria-label={t("title")}>
+      <ThreadPrimitive.Viewport className="flex min-h-0 flex-1 flex-col gap-6 overflow-auto px-4 py-5 md:px-8 md:py-6">
+        <div className="flex w-full min-w-0 shrink-0 flex-col gap-6"><ThreadPrimitive.Messages components={{ Message }} />{waiting ? <div className="flex flex-col gap-2"><AnswerLabel /><ToolStatus turn={null} pending /></div> : null}</div>
       </ThreadPrimitive.Viewport>
     </ThreadPrimitive.Root>
   </MessageContext.Provider>;

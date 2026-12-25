@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createActionRoles } from "./recorrido-usuario-acciones.mjs";
 import { cargarWebApi } from "./recorrido-usuario-cargar-web.mjs";
 import { pickerButton } from "./e2e-pieza.mjs";
-import { fieldName, formsApi, signOutOwnerFromHome } from "./recorrido-usuario-formularios.mjs";
+import { closeQuestion, fieldName, formsApi, questionPanel, signOutOwnerFromHome } from "./recorrido-usuario-formularios.mjs";
 import { act, apiResponse, enableModule, formsModuleName, pick, sessionOf, toggleMany } from "./recorrido-usuario-forms.mjs";
 import { createVisitCategory, libraryApi, platformTemplateApi, supervisorName } from "./test-e2e-real-biblioteca.mjs";
 import { renewRecentAuthentication } from "./platform-factor-real.mjs";
@@ -111,14 +111,14 @@ export async function runBibliotecaJourney(ctx) {
       await tab(platformPage, "Plantilla").click();
       await box(platformPage, "Prefijo sugerido").fill(visit.prefix);
       await box(platformPage, "Descripción").fill(description);
-      const questions = role(platformPage, "region", "Preguntas");
-      await button(questions, "Agregar pregunta").click();
-      await box(questions, "Pregunta").fill(visit.question);
-      await pick(platformPage, questions, "Tipo de respuesta", "Elegir de un catálogo");
-      await pick(platformPage, questions, "Catálogo", visit.catalog);
-      const required = role(questions, "checkbox", "Obligatoria");
+      await button(role(platformPage, "region", "Preguntas"), "Agregar pregunta").click();
+      const editor = questionPanel(platformPage);
+      await box(editor, "Pregunta").fill(visit.question);
+      await pick(platformPage, editor, "Tipo de respuesta", "Elegir de un catálogo");
+      await pick(platformPage, editor, "Catálogo", visit.catalog);
+      const required = role(editor, "checkbox", "Obligatoria");
       if (!await required.isChecked()) await required.click();
-      await button(questions, "Listo").click();
+      await closeQuestion(platformPage);
       await saveDraft();
       const { draft } = await read(templateApi());
       assert.equal(draft.description, description);
@@ -231,12 +231,14 @@ export async function runBibliotecaJourney(ctx) {
     },
     async () => {
       await role(page, phone ? "link" : "menuitem", "Desde una plantilla").click();
-      await role(page, "heading", categoryName).waitFor();
-      await role(page, "link", name).waitFor();
-      return "La plantilla publicada aparece en el grupo de su categoría.";
+      await button(page, name).waitFor();
+      await visible(page.getByText(categoryName, { exact: true })).waitFor();
+      return "La plantilla publicada aparece en la lista con su categoría.";
     },
     async () => {
-      await role(page, "link", name).click();
+      await button(page, name).click();
+      await role(role(page, "dialog", "La plantilla"), "link", "Ver plantilla").click();
+      await tab(page, "Reglas").click();
       await role(page, "heading", "Reglas de ejemplo").waitFor();
       await button(page, "Usar esta plantilla").waitFor();
       return "La ficha permite revisar el ejemplo y usarlo para armar una copia.";
@@ -263,11 +265,17 @@ export async function runBibliotecaJourney(ctx) {
       return "Se accede a las reglas precargadas antes de publicar el formulario.";
     },
     async () => {
-      assert.equal(await button(page, "Historial").getAttribute("aria-disabled"), "true");
+      await button(page, `Acciones de ${copyName}`).click();
+      const history = role(page, "menuitem", "Historial");
+      await history.waitFor();
+      assert.equal(await history.getAttribute("aria-disabled"), "true");
+      await page.keyboard.press("Escape");
+      await history.waitFor({ state: "hidden" });
       const rules = await cargarWebApi(page, rulesPath());
       assert.equal(rules.revision, 0);
       assert.equal(rules.suggestedRules[0].actions[0].roleId ?? null, null);
-      await button(page, "Editar la regla 1").click();
+      await button(page, "Acciones de la regla 1").click();
+      await role(page, "menuitem", "Editar").click();
       await button(page, /^Rol Sugerido:/u).waitFor();
       return "Hay una sugerencia de rol. Todavía no existe una revisión de las reglas.";
     },
@@ -293,7 +301,8 @@ export async function runBibliotecaJourney(ctx) {
       assert.equal(rules.revision, 1);
       assert.equal(rules.rules[0].actions[0].roleId, roleId);
       assert.equal(rules.suggestedRules ?? null, null);
-      await button(page, "Historial").click();
+      await button(page, `Acciones de ${copyName}`).click();
+      await role(page, "menuitem", "Historial").click();
       await button(page, /^Revisión 1(?:$| )/u).waitFor();
       return "La primera revisión quedó guardada con el rol elegido y figura en Historial.";
     },

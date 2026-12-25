@@ -1,5 +1,6 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { ReactNode } from "react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
@@ -84,19 +85,70 @@ describe("Page", () => {
     expect(band).toContainElement(screen.getByRole("button", { name: "Invitar usuario" }));
   });
 
-  it("on the phone moves the actions to a second line instead of cutting the title", () => {
+  it("moves the actions to a second line instead of squeezing the title", () => {
     renderWithProviders(
       <Page title="Configuración" actions={<><button type="button">{"Descartar cambios"}</button><button type="button">{"Guardar cambios"}</button></>}>
         <p>{"contenido"}</p>
       </Page>,
     );
 
-    // A 390 px el título quedaba en «C..». El título se reserva 12rem y los botones bajan si no entran;
-    // en la compu sigue todo en una fila. El definitivo (barra de app) es el paquete 4 de la alineación.
+    // El título se reserva 12rem en todos los anchos y los botones bajan si no entran al lado. Con `md:flex-1` la
+    // base era 0: a 768, o a 1024 con el menú abierto, quedaba una letra por renglón.
     const band = screen.getByRole("heading", { level: 1 }).closest("header");
     const titleBlock = band?.firstElementChild;
-    expect(band).toHaveClass("flex-wrap", "lg:flex-nowrap");
-    expect(titleBlock).toHaveClass("flex-[1_1_12rem]", "md:flex-1");
+    expect(band).toHaveClass("flex-wrap");
+    expect(band).not.toHaveClass("lg:flex-nowrap");
+    expect(titleBlock).toHaveClass("flex-[1_1_12rem]");
+    expect(titleBlock).not.toHaveClass("md:flex-1");
+  });
+
+  // Editor de Formularios a 768 con el menú abierto: los botones piden 597 px y hay 392.
+  it.each([true, false])("los botones de la cabecera bajan de renglón dentro del ancho disponible (con portada %s)", (covered) => {
+    renderWithProviders(
+      <Page title="Pedido" cover={covered ? { leading: "P" } : undefined} barAction={{ label: "Ver página", onClick: vi.fn() }}
+        actions={<><button type="button">{"Descartar"}</button><button type="button">{"Guardar"}</button></>}>
+        <p>{"contenido"}</p>
+      </Page>,
+    );
+
+    const row = screen.getByRole("button", { name: "Guardar" }).parentElement;
+    expect(row).toHaveClass("max-w-full", "flex-wrap");
+    // Todos en la misma fila: si «Guardar» no entra, baja solo.
+    expect(within(row!).getAllByRole("button").map((button) => button.textContent)).toEqual(["Ver página", "Descartar", "Guardar"]);
+  });
+
+  describe("con acciones en la banda y en el pie", () => {
+    const page = (cover: { phoneAction?: ReactNode } = {}) => <Page title="Pedido" summary="Borrador 5" footerActions
+      cover={{ leading: "P", actions: <><button type="button">{"Vista oficial"}</button><button type="button">{"Publicar"}</button></>, ...cover }}
+      actions={<><button type="button">{"Descartar"}</button><button type="button">{"Guardar"}</button></>}>
+      <p>{"contenido"}</p>
+    </Page>;
+    const onPhone = (content: ReactNode) => <AppChromeProvider value={{ phone: true, parent: null, subtitle: null, hideBottomNav: () => {} }}>{content}</AppChromeProvider>;
+    const buttons = (slot: string) => {
+      const box = document.querySelector<HTMLElement>(`[data-slot="${slot}"]`);
+      return within(box!).getAllByRole("button").map((button) => button.textContent);
+    };
+
+    it("en la compu, cada grupo va en su lugar, una sola vez", async () => {
+      const { container } = renderWithProviders(page());
+      expect(buttons("page-cover")).toEqual(["Vista oficial", "Publicar"]);
+      expect(buttons("page-actions")).toEqual(["Descartar", "Guardar"]);
+      expect(screen.getAllByRole("button")).toHaveLength(4);
+      expect(await axe(container)).toHaveNoViolations();
+    });
+
+    it("en el teléfono, la banda conserva las suyas y las de la pantalla van fijas abajo", async () => {
+      const { container } = renderWithProviders(onPhone(page()));
+      expect(buttons("page-cover")).toEqual(["Vista oficial", "Publicar"]);
+      expect(buttons("fixed-actions")).toEqual(["Descartar", "Guardar"]);
+      expect(document.querySelector('[data-slot="page-cover"]')).toHaveClass("flex-wrap");
+      expect(await axe(container)).toHaveNoViolations();
+    });
+
+    it("en el teléfono, `phoneAction` reemplaza a las de la banda", () => {
+      renderWithProviders(onPhone(page({ phoneAction: <button type="button">{"Publicar ahora"}</button> })));
+      expect(buttons("page-cover")).toEqual(["Publicar ahora"]);
+    });
   });
 
   it("puts extra actions in a named menu before the primary action", async () => {

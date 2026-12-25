@@ -240,7 +240,7 @@ export async function runAssistantJourney({ page, platformPage, width, env, base
     assert.equal(created.status, 201);
     // Reproduce la página de salida del bloque aprobado, sin volver a comprobar su navegación.
     await page.goto(new URL("/org/asistente/uso", base).href);
-    await page.getByRole("heading", { name: "Uso", exact: true }).waitFor();
+    await page.getByRole("heading", { name: "Uso del Asistente", exact: true }).waitFor();
     await assistantAccessCases({ page, platformPage, width, base, control, actor, ownBusinessId: created.body.id, businessEmail, operatorEmail, organizationName, login, signOut });
     return;
   }
@@ -377,15 +377,16 @@ export async function runAssistantJourney({ page, platformPage, width, env, base
   }
   const selectOwnKey = async () => {
     await page.goto(new URL("/org/asistente/configuracion", base).href);
-    await pickerButton(page, "Qué clave usa").click(); await page.getByRole("option", { name: "La nuestra", exact: true }).click();
-    await page.getByRole("textbox", { name: "Clave de Anthropic", exact: true }).waitFor();
+    await pickerButton(page, "Qué clave usa").click(); await page.getByRole("option", { name: /^La nuestra/u }).click();
+    await page.getByRole("group", { name: "Clave de Anthropic", exact: true }).waitFor();
     return "El Dueño puede elegir su clave tras el permiso explícito de Plataforma.";
   };
   if (keySaveOnly) await selectOwnKey(); else await step("E8B-50-2", selectOwnKey);
   await step("E8B-50-3", async () => {
     await page.getByRole("textbox", { name: "Consultas por persona por día", exact: true }).fill("50");
     await page.getByRole("textbox", { name: "Tope del mes", exact: true }).fill("10");
-    // Cambiar topes abandona cualquier secreto previo; se escribe la clave al finalizar la edición.
+    // La clave se escribe en su diálogo, que guarda junto con los topes: se abre al terminar de editarlos.
+    await page.getByRole("button", { name: /^(?:Cambiar|Agregar|Reemplazar clave)$/u }).click();
     await page.getByRole("textbox", { name: "Clave de Anthropic", exact: true }).fill("e2e-own-assistant-key");
     const read = await assistantApi(page, { route: `${root}/settings` }); assert.equal(read.status, 200);
     const metadata = await page.evaluate(async (settings) => {
@@ -407,7 +408,7 @@ export async function runAssistantJourney({ page, platformPage, width, env, base
     await delay(100);
     const visible = await page.evaluate(async () => {
       const { default: i18n } = await import("/src/shared/i18n/index.ts");
-      const form = document.querySelector("#assistant-settings");
+      const form = document.querySelector("#assistant-settings-general");
       const labels = new Set(["Clave de Anthropic", "Consultas por persona por día", "Tope del mes", "Modelo", "Esfuerzo", "Qué clave usa"]);
       const labelFor = (field) => field.id ? Array.from(form.querySelectorAll("label")).find((item) => item.htmlFor === field.id)?.textContent?.trim().replace(/\s*\*\s*$/, "") : null;
       const invalid = Array.from(form?.querySelectorAll("input:invalid,textarea:invalid,[aria-invalid=true]") ?? [])
@@ -452,7 +453,7 @@ export async function runAssistantJourney({ page, platformPage, width, env, base
   await step("E8B-60-3", async () => {
     await control("quotas", { ...actor, remainingMessages: 10, monthlyFraction: 0.8 });
     await page.goto(new URL("/org/asistente/uso", base).href);
-    await page.getByRole("heading", { name: "Uso", exact: true }).waitFor();
+    await page.getByRole("heading", { name: "Uso del Asistente", exact: true }).waitFor();
     await page.getByRole("group", { name: "Resumen de uso", exact: true }).waitFor();
     assert.equal(await page.getByText(toolQuestion, { exact: true }).count(), 0);
     return "Uso muestra períodos y costo agregados sin textos de conversaciones.";
@@ -473,7 +474,7 @@ export async function runAssistantJourney({ page, platformPage, width, env, base
     await page.getByText(/llegó al tope del mes del asistente/).waitFor();
     await page.getByRole("button", { name: "Ver uso", exact: true }).click();
     await page.waitForURL((url) => url.pathname === "/org/asistente/uso");
-    await page.getByRole("heading", { name: "Uso", exact: true }).waitFor();
+    await page.getByRole("heading", { name: "Uso del Asistente", exact: true }).waitFor();
     return "El presupuesto persistido bloquea IA y Ver uso abre el resumen privado.";
   });
   await assistantAccessCases({ page, platformPage, width, base, control, actor, ownBusinessId: id, businessEmail, operatorEmail, organizationName, login, signOut });

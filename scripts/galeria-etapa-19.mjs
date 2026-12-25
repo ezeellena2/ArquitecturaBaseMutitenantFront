@@ -44,6 +44,10 @@ const listbox = "[role=listbox]";
 const tooltip = "[role=tooltip]";
 const picker = (label) => ({ ...click(label), exact: false });
 const focusReason = (label) => press(label, "button", "Shift");
+/** «Agregar bloque», del ⋮ «Más para agregar» de «Preguntas». */
+const addBlock = [press("Más para agregar"), click("Agregar bloque", "menuitem")];
+/** La misma opción apagada: Enter abre su motivo. */
+const addBlockReason = [press("Más para agregar"), press("Agregar bloque", "menuitem")];
 const scrollBoard = (selector) => [{ type: "scroll", selector }];
 const defaultReference = referenceDataFixture();
 const currencyReference = get("/api/reference-data", { ...defaultReference, currencies: [...defaultReference.currencies, {
@@ -342,15 +346,15 @@ export const boardStates = {
       readyTexts: ["WhatsApp no muestra una condición con números."] }),
   ]],
   "FRM-Editor-Lineas": ["bloque", [
-    editRows("El bloque", { actions: [click("Continuar"), formEdit(block)], readyTexts: ["Preguntas de cada ítem", "Productos · ítem 1", "Mínimo"] }),
-    editRows("Recién agregado", { form: draftWithoutBlock, actions: [click("Agregar bloque")],
+    editRows("El bloque", { actions: [formEdit(block)], readyTexts: ["Preguntas de cada ítem", "Productos · ítem 1", "Mínimo"] }),
+    editRows("Recién agregado", { form: draftWithoutBlock, actions: addBlock,
       readyTexts: ["Ítems", "Mínimo", "Máximo", "Preguntas de cada ítem"] }),
-    editRows("Agregar bloque apagado", { actions: [focusReason("Agregar bloque")], readySelector: tooltip,
+    editRows("Agregar bloque apagado", { actions: addBlockReason, readySelector: tooltip,
       readyTexts: ["Agregar bloque", "Preguntas de cada ítem", "Ya hay un bloque."] }),
     editRows("Con mínimo 0", { form: { ...baseForm, questions: withQuestion(block, { required: false, rows: { minRows: 0, maxRows: 3 } }) },
       // Con el bloque abierto el teléfono salta al ítem 1 (6e15611e); «Atrás» vuelve a la pantalla que dibuja el tablero.
-      actions: [click("Continuar"), formEdit(block), click("Atrás")], readyTexts: ["Mínimo", "Máximo", "¿Agregás un ítem?"] }),
-    editRows("El bloque al final", { form: blockAtEnd, actions: goToClosing,
+      actions: [formEdit(block), click("Atrás")], readyTexts: ["Mínimo", "Máximo", "¿Agregás un ítem?"] }),
+    editRows("El bloque al final", { form: blockAtEnd, actions: [formEdit(gate), ...goToClosing],
       readyTexts: ["Tocá «Enviar» para mandar el formulario."] }),
     editRows("Un catálogo del bloque", { actions: [formEdit(product)], readyTexts: ["Se carga varias veces", catalog.name] }),
     editRows("Tipos de respuesta en el bloque", { actions: [formEdit(quantity), click("Tipo de respuesta Número")],
@@ -360,19 +364,19 @@ export const boardStates = {
     editRows("Cerca del tope de componentes", { form: { ...baseForm,
       questions: withQuestion(block, { rows: { minRows: 1, maxRows: 10 } }, conditionalForm.questions) },
       responses: [post(formApi + "/publication-checks", { ...check, componentCount: 46 })],
-      actions: [click("Publicar en WhatsApp"), { ...click("Cancelar"), waitFor: "Pasan al bloque" }, formEdit(block)],
+      actions: [click("Publicar en WhatsApp"), { ...click("Cancelar"), waitFor: "Pasan al bloque" }],
       readyTexts: ["46 de 50 componentes"] }),
-    editRows("Quitar el bloque", { actions: [click("Quitar Productos")], readyTexts: ["¿Quitar el bloque?"],
+    editRows("Quitar el bloque", { actions: [formEdit(block), click("Quitar Productos")], readyTexts: ["¿Quitar el bloque?"],
       boardActions: scrollBoard('[aria-label="¿Quitar el bloque?"]') }),
   ]],
   "M-FRM-Editor-Lineas": ["bloque", [
-    editRows("El bloque"), editRows("Agregar bloque apagado", { actions: [focusReason("Agregar bloque")], readySelector: tooltip,
+    editRows("El bloque"), editRows("Agregar bloque apagado", { actions: addBlockReason, readySelector: tooltip,
       readyTexts: ["Agregar bloque", "Preguntas de cada ítem", "Ya hay un bloque."] }),
-    editRows("Editar el bloque", { actions: [formEdit(block)], readySelector: '[role=dialog][aria-labelledby]',
+    editRows("Editar el bloque", { actions: [formEdit(block)], readySelector: "[data-slot=question-panel]",
       readyTexts: ["Mínimo", "Máximo", "Preguntas de cada ítem", name(product), name(quantity), name(subtotal)] }),
     editRows("Así lo ve: el bloque al final", { form: blockAtEnd,
       actions: [click(groupLabel), ...goToClosing], readySelector: dialog, readyTexts: ["Tocá «Enviar» para mandar el formulario."] }),
-    editRows("Quitar el bloque", { actions: [click("Quitar Productos")], readyTexts: ["¿Quitar el bloque?"] }),
+    editRows("Quitar el bloque", { actions: [formEdit(block), click("Quitar Productos")], readyTexts: ["¿Quitar el bloque?"] }),
   ]],
   "FRM-Editor-Calculo": ["calculo", [
     editFormula("La fórmula"),
@@ -412,7 +416,7 @@ export const boardStates = {
     planilla("Ordenado por Total", { actions: [openSort, ...sortableTotal, press("Columna Total", "button", "Escape")], ...sortedByTotal }),
   ]],
   "M-FRM-Respuestas-19": ["planilla", [
-    planilla("Respuestas"),
+    planilla("Respuestas", { readyTexts: [recordNumber] }),
     planilla("Filtros", { actions: [click("Filtros de respuestas")], readySelector: dialog, readyTexts: ["Todas las fechas"] }),
     planilla("Filtros: una pregunta del bloque", { actions: [openFilters(true), click("Producto Todas")],
       readySelector: listbox, readyTexts: [productNames[0]] }),

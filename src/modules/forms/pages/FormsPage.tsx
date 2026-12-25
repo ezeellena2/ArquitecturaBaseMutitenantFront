@@ -1,17 +1,20 @@
-import { useQuery, type UseQueryResult } from "@tanstack/react-query";
+import { useQuery, useQueryClient, type UseQueryResult } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
-import { Ban, BookOpen, ChevronDown, Copy, Eye, FilePlus2, Pencil, Plus, RotateCcw, Trash2 } from "lucide-react";
+import { Ban, BookOpen, ChevronDown, Copy, Eye, FilePlus2, FileText, FolderOpen, Pencil, Plus, RotateCcw, Trash2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { countOf } from "@/shared/format/countOf";
 import { useFormat } from "@/shared/format/useFormat";
+import { useListOrigin } from "@/shared/hooks/useListReturn";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
+import { useQuickDetail } from "@/shared/hooks/useQuickDetail";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
+import { repeatedNames } from "@/shared/lib/repeatedNames";
 import type { ModuleContentProps } from "@/shared/modules/types";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
-import { ListCard } from "@/shared/ui/app/ListRow";
 import { Button } from "@/shared/ui/button";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
 import { Dialog, DialogBody, DialogContent, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
@@ -19,8 +22,10 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { FilterBar, type FilterBarFilter } from "@/shared/ui/FilterBar";
 import { Page, SublineSeparator } from "@/shared/ui/Page";
 import { Pagination, type PaginationProps } from "@/shared/ui/Pagination";
+import { QuickDetail } from "@/shared/ui/QuickDetail";
 import { RowActions, type RowAction } from "@/shared/ui/RowActions";
 import { Surface } from "@/shared/ui/Surface";
+import type { SortableColumn } from "@/shared/ui/tableSort";
 import { fetchFormEntries, formEntriesQueryKey } from "../api/entry";
 import {
   fetchFormFilterCounts,
@@ -36,22 +41,28 @@ import type { FormEntryListItem, FormEntryListQuery, FormOverviewResponse, FormS
 import { fetchPendingFormApprovals, pendingFormApprovalsQueryKey } from "../api/workflow";
 import { canStartAuthoring, startAuthoring } from "../assistant/startAuthoring";
 import {
+  compactRow,
+  createApprovalColumns,
   createFormColumns,
   createFormOverviewColumns,
   createOwnEntryColumns,
-  formOverviewPhoneRow,
-  formOwnEntryPhoneRow,
+  formDetail,
+  formIdentity,
+  formLinkIdentity,
+  formOverviewSortColumns,
   formPath,
-  formPendingColumn,
-  formPendingField,
-  formPhoneRow,
+  formPendingLink,
   formReactivatePath,
+  formSortColumns,
+  formSummary,
+  lastOwnEntry,
+  ownEntrySortColumns,
 } from "../columns";
 import { CopyFormDialog } from "../components/CopyFormDialog";
 import { DeactivateFormDialog, RemoveFormDialog, RemoveFormProposalDialog } from "../components/LifecycleDialogs";
 import { isFormActivePublished, isFormDeactivated, openPublicationReason, removeDisabledReason } from "../lib/formLifecycle";
-import { canCreateFormRecords, canDecideFormApprovals, canReadFormRecords, canReadForms, formApprovalQueuePath, formEntryPath, formsPath,
-  templateLibraryPath } from "../registration";
+import { canCreateFormRecords, canDecideFormApprovals, canReadFormRecords, canReadForms, formApprovalQueuePath, formEntryPath, formRecordsPath,
+  formsPath, templateLibraryPath } from "../registration";
 
 const formFilterKeys = ["status"] as const;
 const overviewFilterKeys = ["status"] as const;
@@ -63,6 +74,7 @@ const deactivatedValue = "Deactivated";
 const allValue = "all";
 const pendingApprovalStatus = "pendingApproval";
 const noFilters = [] as const;
+const noSort: readonly SortableColumn[] = [];
 const newFormPath = `${formsPath}/nuevo`;
 
 const formsOnlySortFields = new Set(["name", "questionCount", "status", "appOnly", "updatedAtUtc"]);
@@ -106,13 +118,10 @@ function entryAction(
     disabledReason: form.canLoad ? undefined : t("forms:forms.reasons.entryOnlyCustomers") };
 }
 
-function entryPhoneButton(form: { id: string; name: string }, action: RowAction | undefined, t: TFunction, inHeader = false): ReactNode {
-  if (!action) return undefined;
-  const name = t("forms:forms.actions.entryForm", { name: form.name });
-  const className = inHeader ? "h-11 min-w-20 rounded-[0.625rem]" : undefined;
-  return action.disabledReason
-    ? <Button type="button" variant="outline" className={className} aria-label={name} disabledReason={action.disabledReason}>{action.label}</Button>
-    : <Button variant="outline" className={className} asChild><Link to={formEntryPath(form.id)} aria-label={name}>{action.label}</Link></Button>;
+/** El ⋮ de quien no ve los formularios: solo «Cargar», si puede. */
+function entryRowActions(form: Pick<FormEntryListItem, "id" | "name"> & Parameters<typeof entryAction>[0], t: TFunction, navigate: (to: string) => void): ReactNode {
+  const action = entryAction(form, t, navigate);
+  return action ? <RowActions label={t("forms:form.moreActions", { name: form.name })} title={form.name} actions={[action]} /> : null;
 }
 
 /** Lo elegido en el ⋮ de una fila que se abre sobre la lista (M-FRM-Formularios-17: «Copiar», «Dar de baja» y «Borrar»). */
@@ -134,7 +143,7 @@ function FormListActionDialog({ action, onClose }: { readonly action: FormListAc
 }
 
 /**
- * El ⋮ de una fila (FRM-Formularios-17, 261), por estado y permiso: Editar (o Ver, sin «Administrar formularios»),
+ * El ⋮ de una fila (FRM-Formularios-17, 261), por estado y permiso: Editar (o Ver formulario, sin «Administrar formularios»),
  * Reactivar, Copiar, Dar de baja y, separado y en rojo, Borrar. Sin el permiso, la opción no se dibuja; lo que el estado no
  * deja usar queda apagado con su motivo (43): Borrar con respuestas (132), con envíos abiertos o con una publicación
  * abierta; Dar de baja y Reactivar, mientras se publica. «Reactivar» lleva al formulario y abre ahí su diálogo (131).
@@ -156,7 +165,7 @@ function formRowActions(form: FormSummaryResponse, input: {
   return [
     canManage
       ? { ...option("edit"), icon: Pencil, onSelect: () => navigate(formPath(form.id)) }
-      : { ...option("view"), icon: Eye, onSelect: () => navigate(formPath(form.id)) },
+      : { ...option("view"), icon: FolderOpen, onSelect: () => navigate(formPath(form.id)) },
     { ...option("reactivate"), icon: RotateCcw, hidden: !canPublish || !isFormDeactivated(form), disabledReason: publishing,
       onSelect: () => navigate(formReactivatePath(form.id)) },
     { ...option("copy"), icon: Copy, hidden: !canManage, onSelect: (trigger) => open({ kind: "copy", form, trigger }) },
@@ -190,6 +199,7 @@ function FormsListLayout<TRow extends { id: string }>({
   canDesign,
   canAuthor,
   columns,
+  sortColumns,
   rows,
   mobileRow,
   sort,
@@ -208,6 +218,7 @@ function FormsListLayout<TRow extends { id: string }>({
   canDesign: boolean;
   canAuthor?: boolean;
   columns: readonly Column<TRow>[];
+  sortColumns: readonly SortableColumn[];
   rows: readonly TRow[];
   mobileRow: (row: TRow) => ReactNode;
   sort: string | undefined;
@@ -229,31 +240,42 @@ function FormsListLayout<TRow extends { id: string }>({
   const newLabel = t("forms:forms.new");
   const fromScratch = t("forms:templateLibrary.fromScratch");
   const fromTemplate = t("forms:templateLibrary.fromTemplate");
-  const authoring = canAuthor ? <Button asChild variant="outline">
+  const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
+  const authoring = (className?: string) => canAuthor ? <Button asChild variant="outline" className={className}>
     <Link {...startAuthoring(phone, t("forms:authoring.formPrompt"), "Form")}>{t("forms:authoring.start")}</Link>
   </Button> : null;
+  const coverButton = "min-h-11 shrink-0 bg-[var(--superficie)] text-[var(--marca-tx)] max-md:px-2 max-md:text-xs";
 
   return (
     <Page
       title={t("forms:nav.forms")}
       // Tablero FRM-Formularios «Cargando» y «Error»: sin resumen mientras la lista no llegó, aunque filter-counts respondiera.
       summary={result.isPending || result.error ? undefined : summary}
-      phoneBody="flush"
-      fab={canDesign ? { label: newLabel, onClick: () => setChooseSource(true) } : undefined}
-      actions={canDesign ? <>{authoring}<DropdownMenu>
-        <DropdownMenuTrigger asChild><Button type="button">
-          <Plus aria-hidden="true" className="size-3.5" strokeWidth={2.25} />{newLabel}<ChevronDown aria-hidden="true" className="size-3.5" />
-        </Button></DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem asChild><Link to={newFormPath}><FilePlus2 aria-hidden="true" />{fromScratch}</Link></DropdownMenuItem>
-          <DropdownMenuItem asChild><Link to={templateLibraryPath}><BookOpen aria-hidden="true" />{fromTemplate}</Link></DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu></> : undefined}
+      phoneBody="gray"
+      cover={{
+        leading: <FileText className="size-5" />,
+        phoneAction: canDesign ? <Button type="button" variant="outline" className={coverButton} onClick={() => setChooseSource(true)}>{newLabel}</Button> : undefined,
+      }}
+      actions={canDesign && !phone ? <>
+        {authoring("min-h-11 border-current/40 bg-transparent text-[var(--superficie)] hover:bg-current/10 hover:text-[var(--superficie)]")}
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild><Button type="button" variant="outline" className={coverButton}>
+            <Plus aria-hidden="true" className="size-3.5" strokeWidth={2.25} />{newLabel}<ChevronDown aria-hidden="true" className="size-3.5" />
+          </Button></DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem asChild><Link to={newFormPath}><FilePlus2 aria-hidden="true" />{fromScratch}</Link></DropdownMenuItem>
+            <DropdownMenuItem asChild><Link to={templateLibraryPath}><BookOpen aria-hidden="true" />{fromTemplate}</Link></DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </> : undefined}
     >
-      <div className="flex flex-col gap-3 md:gap-3.5">
+      <Surface className="overflow-hidden rounded-2xl max-md:mx-3 max-md:mt-3">
         {emptyList && !phone ? null : (
           <FilterBar
-            sort={emptyList ? undefined : { columns, value: sort, onChange: onSortChange }}
+            // Sin filtros ni orden que ofrecer, el teléfono lleva solo el buscador.
+            phoneTools={filterItems.length > 0 || sortColumns.length > 0 ? "compact" : "inline"}
+            className="rounded-none border-0 md:p-4"
+            sort={emptyList ? undefined : { columns: sortColumns, value: sort, onChange: onSortChange }}
             screen={t("forms:nav.forms")}
             label={t("forms:forms.filters.label")}
             searchLabel={t("forms:forms.filters.search")}
@@ -264,38 +286,37 @@ function FormsListLayout<TRow extends { id: string }>({
             onClear={onClear}
           />
         )}
-        <Surface className="overflow-hidden" phoneFlush>
-          <DataTable
-            columns={columns}
-            rows={rows}
-            rowKey={(form) => form.id}
-            sort={sort}
-            onSortChange={onSortChange}
-            mobileRow={mobileRow}
-            isLoading={result.isPending}
-            isFetching={result.isFetching}
-            error={result.error ? t("forms:forms.loadError") : undefined}
-            errorDescription={result.error ? apiErrorMessage(result.error, t) : undefined}
-            failure={result.error}
-            onRetry={() => { void result.refetch(); }}
-            emptyTitle={emptyTitle ?? (filtered ? t("forms:forms.empty.filtered") : t("forms:forms.empty.all"))}
-            emptyAction={
-              filtered ? (
-                <Button type="button" variant="outline" onClick={onClear}>
-                  {t("common:actions.clearFilters")}
-                </Button>
-              ) : undefined
-            }
-          />
-          {paginationProps && paginationProps.totalCount > 0 ? <Pagination {...paginationProps} /> : null}
-        </Surface>
-      </div>
+        <DataTable
+          preferList={narrow}
+          columns={columns}
+          rows={rows}
+          rowKey={(form) => form.id}
+          sort={sort}
+          onSortChange={onSortChange}
+          mobileRow={mobileRow}
+          isLoading={result.isPending}
+          isFetching={result.isFetching}
+          error={result.error ? t("forms:forms.loadError") : undefined}
+          errorDescription={result.error ? apiErrorMessage(result.error, t) : undefined}
+          failure={result.error}
+          onRetry={() => { void result.refetch(); }}
+          emptyTitle={emptyTitle ?? (filtered ? t("forms:forms.empty.filtered") : t("forms:forms.empty.all"))}
+          emptyAction={
+            filtered ? (
+              <Button type="button" variant="outline" onClick={onClear}>
+                {t("common:actions.clearFilters")}
+              </Button>
+            ) : undefined
+          }
+        />
+        {paginationProps && paginationProps.totalCount > 0 ? <Pagination {...paginationProps} /> : null}
+      </Surface>
       {canDesign && phone ? <Dialog open={chooseSource} onOpenChange={setChooseSource}>
         <DialogContent aria-describedby={undefined} onCloseAutoFocus={restoreFocus}>
           <DialogHeader><DialogTitle>{newLabel}</DialogTitle></DialogHeader>
           <DialogBody>
             <Button asChild variant="outline"><Link to={newFormPath}>{fromScratch}</Link></Button>
-            {authoring}
+            {authoring()}
             <Button asChild variant="outline"><Link to={templateLibraryPath}>{fromTemplate}</Link></Button>
           </DialogBody>
         </DialogContent>
@@ -335,28 +356,40 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
     meta: { silent: true },
   });
 
+  const client = useQueryClient();
+  const rows = forms.data?.items ?? [];
+  const repeated = repeatedNames(rows, (form) => form.name);
+  const label = (form: FormSummaryResponse) => repeated(form) ? `${form.name} · ${form.prefix}` : form.name;
+  const origin = useListOrigin(forms.isSuccess && !forms.isPlaceholderData && !forms.isFetching);
+  const { selection, open, close } = useQuickDetail(JSON.stringify(["forms", query, canReadRecords, canDecide]), forms.isFetching);
+  const openDetail = (form: FormSummaryResponse, trigger: HTMLElement | null) => open(form.id, trigger, rows.indexOf(form));
+  const identity = (form: FormSummaryResponse) => formIdentity(form, label(form), canDecide ? formPendingLink(form, t) : null, t, (trigger) => openDetail(form, trigger));
   const entryOf = (form: FormSummaryResponse) => canCreate && isFormActivePublished(form)
     ? entryAction(form, t, navigate) : undefined;
-  const rowActions = (form: FormSummaryResponse, phone = false) => {
-    const entry = phone ? undefined : entryOf(form);
-    const existing = canDesign || canPublish ? formRowActions(form, {
-      canManage: canDesign, canPublish, t, formatInteger: format.formatInteger, navigate, open: setListAction,
-    }) : [];
-    if (!entry && existing.length === 0) return null;
+  const rowActions = (form: FormSummaryResponse) => {
+    const entry = entryOf(form);
+    // Quien solo consulta ya tiene la ficha en el nombre: el ⋮ no diría otra cosa.
+    if (!entry && !canDesign && !canPublish) return null;
+    const viewDetail = t("common:actions.viewDetail");
     return (
-    <RowActions
-      label={t("forms:form.moreActions", { name: form.name })}
-      title={form.name}
-      actions={entry ? [entry, ...existing] : existing}
-    />
+      <RowActions
+        label={t("forms:form.moreActions", { name: label(form) })}
+        title={label(form)}
+        showMenuTitle={repeated(form)}
+        actions={[
+          { label: viewDetail, accessibleName: viewDetail, icon: Eye, onSelect: (trigger) => openDetail(form, trigger) },
+          ...(entry ? [entry] : []),
+          ...(canDesign || canPublish ? formRowActions(form, {
+            canManage: canDesign, canPublish, t, formatInteger: format.formatInteger, open: setListAction,
+            navigate: (to) => { void navigate(to, { state: origin(form.id) }); },
+          }) : []),
+        ]}
+      />
     );
   };
-  // Solo con «Ver formularios» el ⋮ diría solo «Ver», lo mismo que el clic en la fila: no va («Solo lectura» de FRM-Formularios-17).
-  const whatsAppConnected = forms.data?.items[0]?.whatsAppConnected;
-  const columns: Column<FormSummaryResponse>[] = createFormColumns(t, { canReadRecords, whatsAppConnected });
-  if (canDecide) columns.push(formPendingColumn(t));
-  if (canDesign || canPublish || forms.data?.items.some(entryOf)) {
-    columns.push({ id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: (form) => rowActions(form) });
+  const columns: Column<FormSummaryResponse>[] = createFormColumns(t, format, identity);
+  if (canDesign || canPublish || rows.some(entryOf)) {
+    columns.push({ id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: rowActions });
   }
   const effectiveSort = normalizeSort(pagination.sort, allowedSortFields, canDecide);
   const filtered = Boolean(query.status || pagination.search);
@@ -391,8 +424,9 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
       canDesign={canDesign}
       canAuthor={canStartAuthoring(me, "forms.manage")}
       columns={columns}
-      rows={forms.data?.items ?? []}
-      mobileRow={(form) => formPhoneRow(form, t, { canReadRecords, canDecide, whatsAppConnected, actions: rowActions(form, true), entry: entryPhoneButton(form, entryOf(form), t) })}
+      sortColumns={formSortColumns(t, { canReadRecords, canDecide, whatsAppConnected: rows[0]?.whatsAppConnected })}
+      rows={rows}
+      mobileRow={(form) => compactRow(identity(form), formSummary(form, t, format), rowActions(form))}
       sort={effectiveSort}
       onSortChange={pagination.setSort}
       searchValue={pagination.search ?? ""}
@@ -404,6 +438,21 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
       result={forms}
       paginationProps={paginationProps}
     />
+    {selection && !listAction && rows.some((form) => form.id === selection.id) ? <QuickDetail<FormSummaryResponse> selection={selection} onClose={close}
+      title={t("forms:form.screen")} queryKey={formsQueryKey(query)} matches={(form) => form.id === selection.id} onMissing={() => forms.refetch()}
+      // Las respuestas y lo que espera aprobación vienen en la fila y no en el formulario: se relee la misma página, que
+      // también pone al día la lista.
+      load={async (signal) => {
+        const page = await fetchForms(query, signal);
+        const form = page.items.find((item) => item.id === selection.id);
+        if (form) client.setQueryData(formsQueryKey(query), page);
+        return form;
+      }}
+      footer={(form) => <Button variant="outline" asChild className="min-h-11 max-md:w-full">
+        <Link to={formPath(form.id)} state={origin(form.id)}>{t(canDesign ? "forms:forms.actions.edit" : "forms:forms.actions.view")}</Link>
+      </Button>}>
+      {(form) => formDetail(form, label(form), t, { canReadRecords, canDecide })}
+    </QuickDetail> : null}
     {/* Con `?proposal=<id>` de un borrado que propone el asistente, la confirmación abre sobre el formulario que nombra (E17 F6). */}
     {listAction ? <FormListActionDialog action={listAction} onClose={() => setListAction(null)} /> : <RemoveFormProposalDialog canManage={canDesign} />}
   </>;
@@ -439,13 +488,10 @@ function FormsOverviewView({ me }: ModuleContentProps) {
   });
 
   const rows = overview.data?.items ?? [];
-  const columns = createFormOverviewColumns(t);
-  if (canDecide) columns.push(formPendingColumn(t));
-  const entryOf = (form: FormOverviewResponse) => canCreate ? entryAction(form, t, navigate) : undefined;
-  if (rows.some(entryOf)) columns.push({ id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: (form) => {
-    const action = entryOf(form);
-    return action ? <RowActions label={t("forms:form.moreActions", { name: form.name })} title={form.name} actions={[action]} /> : null;
-  } });
+  const identity = (form: FormOverviewResponse) => formLinkIdentity(form, formRecordsPath(form.id), canDecide ? formPendingLink(form, t) : null);
+  const rowActions = (form: FormOverviewResponse) => canCreate ? entryRowActions(form, t, navigate) : null;
+  const columns = createFormOverviewColumns(t, identity);
+  if (rows.some(rowActions)) columns.push({ id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: rowActions });
   const effectiveSort = normalizeSort(pagination.sort, validOverviewSortFields, canDecide);
   const filtered = Boolean(query.status || pagination.search);
   const noActive = !filtered && !query.search && !overview.isPlaceholderData && overview.data?.totalCount === 0;
@@ -483,8 +529,9 @@ function FormsOverviewView({ me }: ModuleContentProps) {
       summary={summary}
       canDesign={false}
       columns={columns}
+      sortColumns={formOverviewSortColumns(t, canDecide)}
       rows={rows}
-      mobileRow={(form) => formOverviewPhoneRow(form, t, entryPhoneButton(form, entryOf(form), t), canDecide)}
+      mobileRow={(form) => compactRow(identity(form), t("forms:records.phoneSummaryTotal", countOf(format, form.recordCount)), rowActions(form))}
       sort={effectiveSort}
       onSortChange={pagination.setSort}
       searchValue={pagination.search ?? ""}
@@ -516,11 +563,10 @@ function FormsOwnEntriesView({ canDecide }: { canDecide: boolean }) {
     meta: { silent: true, blocksView: true },
   });
   const rows = result.data?.items ?? [];
-  const columns = createOwnEntryColumns(t);
-  if (rows.some((row) => !row.deactivatedAtUtc)) columns.push({ id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: (form) => {
-    const action = entryAction(form, t, navigate);
-    return action ? <RowActions label={t("forms:form.moreActions", { name: form.name })} title={form.name} actions={[action]} /> : null;
-  } });
+  const identity = (form: FormEntryListItem) => formLinkIdentity(form, formRecordsPath(form.id));
+  const rowActions = (form: FormEntryListItem) => entryRowActions(form, t, navigate);
+  const columns = createOwnEntryColumns(t, identity);
+  if (rows.some(rowActions)) columns.push({ id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: rowActions });
   const filtered = Boolean(query.status || pagination.search);
   const noActive = !filtered && !result.isPlaceholderData && result.data?.totalCount === 0;
   const deactivatedPage: FormEntryListQuery = { page: 1, pageSize: 10, sort: "name", status: "deactivated" };
@@ -536,8 +582,8 @@ function FormsOwnEntriesView({ canDecide }: { canDecide: boolean }) {
       : emptyList ? t("forms:forms.summaryEmpty") : t("forms:forms.summaryActive", countOf(format, total));
 
   return <FormsListLayout<FormEntryListItem>
-    summary={summary} canDesign={false} columns={columns} rows={rows}
-    mobileRow={(form) => formOwnEntryPhoneRow(form, t, entryPhoneButton(form, entryAction(form, t, navigate), t, true))}
+    summary={summary} canDesign={false} columns={columns} sortColumns={ownEntrySortColumns(t)} rows={rows}
+    mobileRow={(form) => compactRow(identity(form), lastOwnEntry(form, t), rowActions(form))}
     sort={query.sort} onSortChange={pagination.setSort} searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch}
     filterItems={[statusFilterOf(t, query.status, (value) => filters.setFilter("status", value), [
       { value: "deactivated", label: t("forms:forms.filters.deactivated") },
@@ -548,9 +594,9 @@ function FormsOwnEntriesView({ canDecide }: { canDecide: boolean }) {
 }
 
 /**
- * Listado «Formularios» (tableros FRM-Formularios-17 y M-FRM-Formularios-17, E14 F2, E15 F2 y E17 F2):
- * con `forms.read` lee `GET /api/organization/forms` (+ `filter-counts`), con «Dados de baja» en «Estado» y el ⋮ de cada
- * fila; quien solo tiene `formrecords.read` lee `GET /api/organization/forms/overview`, filtra Activos o Dados de baja y su
+ * Listado «Formularios» (tableros LC4-V4A-Formularios y su M-, E14 F2, E15 F2 y E17 F2):
+ * con `forms.read` lee `GET /api/organization/forms` (+ `filter-counts`), con «Dados de baja» en «Estado», la ficha breve en el
+ * nombre y el ⋮ de cada fila; quien solo tiene `formrecords.read` lee `GET /api/organization/forms/overview`, filtra Activos o Dados de baja y su
  * nombre abre «Respuestas» (275).
  */
 function FormsApprovalsView({ canCreate }: { canCreate: boolean }) {
@@ -563,15 +609,11 @@ function FormsApprovalsView({ canCreate }: { canCreate: boolean }) {
     meta: { silent: true, blocksView: true },
   });
   type PendingForm = PagedPendingFormApprovals["items"][number];
-  const columns: Column<PendingForm>[] = [
-    { id: "name", header: t("forms:forms.columns.name"), type: "custom", mobile: "primary",
-      cell: (form) => <Link className="font-medium hover:underline" to={formApprovalQueuePath(form.id)}>{form.name}</Link> },
-    formPendingColumn(t, false),
-  ];
+  const identity = (form: PendingForm) => formLinkIdentity(form, formApprovalQueuePath(form.id));
   const filtered = Boolean(pagination.search);
   return <FormsListLayout
-    summary={undefined} canDesign={false} columns={columns} rows={result.data?.items ?? []}
-    mobileRow={(form) => <ListCard to={formApprovalQueuePath(form.id)} title={form.name} fields={[formPendingField(form, t, true)]} />}
+    summary={undefined} canDesign={false} columns={createApprovalColumns(t, identity)} sortColumns={noSort} rows={result.data?.items ?? []}
+    mobileRow={(form) => compactRow(identity(form), t("forms:approval.pendingCount", { count: form.pending ?? 0 }))}
     searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch}
     sort={undefined} onSortChange={pagination.setSort} filtered={filtered}
     filterItems={canCreate ? [statusFilterOf(t, pendingApprovalStatus, (value) => filters.setFilter("status", value), [

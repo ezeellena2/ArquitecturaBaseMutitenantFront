@@ -166,6 +166,36 @@ export const validationConstraints = {
       "maxLength": 500
     }
   },
+  "AssistantOperationsResponse": {
+    "version": {
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "turnTimeoutSeconds": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "providerTimeoutSeconds": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "uploadConcurrencyLimit": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "uploadQueueLimit": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "uploadQueuePerOrganization": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "uploadBodyTimeoutSeconds": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "AssistantPolicyResponse": {
     "version": {
       "minimum": 0,
@@ -4445,6 +4475,45 @@ export const validationConstraints = {
     "version": {
       "minimum": 0,
       "maximum": 4294967295
+    }
+  },
+  "UpdateAssistantOperationsHttpRequest": {
+    "version": {
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "speechModel": {
+      "maxLength": 500
+    },
+    "turnTimeoutSeconds": {
+      "minimum": 30,
+      "maximum": 900
+    },
+    "providerTimeoutSeconds": {
+      "minimum": 5,
+      "maximum": 300
+    },
+    "uploadConcurrencyLimit": {
+      "minimum": 1,
+      "maximum": 32
+    },
+    "uploadQueueLimit": {
+      "minimum": 0,
+      "maximum": 128
+    },
+    "uploadQueuePerOrganization": {
+      "minimum": 1,
+      "maximum": 32
+    },
+    "uploadBodyTimeoutSeconds": {
+      "minimum": 15,
+      "maximum": 300
+    },
+    "speechApiKey": {
+      "maxLength": 4000
+    },
+    "reason": {
+      "maxLength": 500
     }
   },
   "UpdateAssistantPolicyHttpRequest": {

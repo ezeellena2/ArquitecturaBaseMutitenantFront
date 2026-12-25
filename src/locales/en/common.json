@@ -48,6 +48,7 @@
     "totalDismissed_one": "dismissed topic",
     "totalDismissed_other": "dismissed topics",
     "empty": "No topics",
+    "detail": "Topic details",
     "rowActions": "Actions for {{topic}}",
     "review": "Mark as reviewed",
     "reviewed": "Topic reviewed.",
@@ -374,6 +375,8 @@
   },
   "assistantProposal": {
     "mark": "Assistant proposal",
+    "back": "Back to the Assistant",
+    "organization": "Organization",
     "review": "Review",
     "doubts": {
       "similar": "There's more than one similar option."

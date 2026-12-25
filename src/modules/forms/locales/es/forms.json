@@ -56,6 +56,7 @@
     "forms": "Formularios",
     "catalogs": "Catálogos",
     "templateLibrary": "Biblioteca",
+    "templateCategories": "Categorías",
     "missing": "Formularios que faltan",
     "personData": "Datos de las personas"
   },
@@ -114,7 +115,20 @@
     "create": "Crear el formulario",
     "creating": "Creando…",
     "fromScratch": "Desde cero",
-    "fromTemplate": "Desde una plantilla"
+    "fromTemplate": "Desde una plantilla",
+    "template": "Plantilla",
+    "view": "Ver plantilla",
+    "categoryMenu": "Filtrar por categoría",
+    "allCategories": "Todas las categorías",
+    "noFiltered": "Ninguna plantilla coincide con los filtros.",
+    "suggestedPrefix": "Prefijo sugerido",
+    "tabsLabel": "Partes de la plantilla",
+    "tabs": {
+      "summary": "Ficha",
+      "questions": "Preguntas",
+      "rules": "Reglas",
+      "preview": "Vista de carga"
+    }
   },
   "forms": {
     "new": "Nuevo formulario",
@@ -126,13 +140,14 @@
     "columns": {
       "name": "Formulario",
       "questionCount": "Preguntas",
-      "status": "En WhatsApp",
+      "status": "Estado",
       "appOnly": "Dónde se completa",
       "updatedAtUtc": "Último cambio",
       "recordCount": "Respuestas",
       "lastRecordNumber": "Última respuesta",
       "lastRecordAtUtc": "Recibida",
-      "actions": "Acciones"
+      "actions": "Acciones",
+      "summary": "Versión o estado"
     },
     "completion": {
       "appOnly": "Solo en la app",
@@ -155,9 +170,8 @@
     },
     "actions": {
       "entry": "Cargar",
-      "entryForm": "Cargar {{name}}",
       "edit": "Editar",
-      "view": "Ver",
+      "view": "Ver formulario",
       "copy": "Copiar",
       "deactivate": "Dar de baja",
       "reactivate": "Reactivar",
@@ -187,7 +201,8 @@
         "deprecatedAt": "Deprecados en WhatsApp el {{at}}.",
         "uncertain": "Sin confirmar en WhatsApp. Lo seguimos consultando, sin pedirlo de nuevo.",
         "needsAttention": "No se pudo deprecar en WhatsApp: lo rechazó después de cuatro intentos. No frena nada del formulario."
-      }
+      },
+      "published": "Publicado"
     },
     "empty": {
       "all": "Todavía no hay formularios.",
@@ -326,7 +341,8 @@
   },
   "records": {
     "addResponse": "Agregar respuesta",
-    "bandStatus": "Respuestas · versión {{n}} publicada",
+    "bandStatus": "Versión {{n}} publicada",
+    "ownResponses": "Mis respuestas",
     "loadError": "No pudimos cargar las respuestas.",
     "refreshError": "No pudimos actualizar las respuestas. Siguen las de antes.",
     "unanswered": "Sin respuesta",
@@ -513,8 +529,6 @@
     "save": "Guardar sugerencias",
     "saved": "Guardamos las sugerencias.",
     "add": "Agregar sugerencia",
-    "edit": "Editar sugerencia {{n}}",
-    "remove": "Quitar sugerencia {{n}}",
     "empty": "Todavía no agregaste sugerencias.",
     "unnamed": "Nueva sugerencia",
     "limit": "Podés agregar hasta {{n}} sugerencias.",
@@ -551,10 +565,10 @@
       "help": "La IA la convierte en una regla normal, que revisás antes de guardar. Después corre sin IA. Cuenta en el tope de IA del mes y en tu cupo del día.",
       "make": "Armar",
       "monthly": "Se agotó el tope de IA del mes. Armá la regla a mano.",
-      "daily": "Usaste tus {{queries}} consultas de hoy en {{organization}}. Vuelven el {{date}}, a las {{time}}, hora de {{organization}}."
+      "daily": "Usaste tus {{queries}} consultas de hoy en {{organization}}. Vuelven el {{date}}, a las {{time}}, hora de {{organization}}.",
+      "open": "Desde texto"
     },
     "edit": "Editar la regla {{n}}",
-    "remove": "Quitar la regla {{n}}",
     "name": "Regla {{n}}",
     "save": "Guardar reglas",
     "history": "Historial",
@@ -624,14 +638,36 @@
       "pdfBeforeAttachment": "Para adjuntarlo, «Armar el PDF» tiene que ir antes de este mensaje.",
       "pdfOnApproval": "El PDF existe solo al aprobar la respuesta.",
       "pdfOnReceived": "El PDF se arma al recibir la respuesta."
-    }
+    },
+    "columns": {
+      "when": "Cuando la respuesta",
+      "action": "Acción",
+      "actions": "Acciones"
+    },
+    "eventShort": {
+      "Received": "Se recibe",
+      "Approved": "Se aprueba",
+      "Rejected": "Se rechaza"
+    },
+    "rowActions": "Acciones de la regla {{n}}",
+    "menu": {
+      "edit": "Editar",
+      "up": "Subir",
+      "down": "Bajar",
+      "remove": "Quitar"
+    },
+    "moved": "La regla pasó al lugar {{n}}.",
+    "conditional": "Con condiciones",
+    "needsReview": "Para revisar"
   },
   "pdf": {
     "title": "Diseño del PDF",
     "subtitle": "Diseño del PDF · {{name}}",
     "document": "El comprobante",
     "help": "El diseño se guarda aparte del formulario y se aplica sin volver a publicarlo.",
+    "edit": "Editar",
     "discard": "Descartar",
+    "nothingToDiscard": "No hay cambios para descartar.",
     "save": "Guardar diseño",
     "saved": "Guardamos el diseño del PDF.",
     "name": "Nombre del PDF",
@@ -780,6 +816,8 @@
     "nextTooltip": "Siguiente (↓)",
     "closeTooltip": "Cerrar (Esc)",
     "version": "Versión {{n}}",
+    "companies": "Empresas: {{names}}",
+    "ownCompany": "Empresa: {{names}}",
     "position": "{{position}} de {{total}}",
     "notFound": "No encontramos esta respuesta.",
     "loadError": "No pudimos cargar la respuesta.",
@@ -852,8 +890,7 @@
       "columns": {
         "question": "Pregunta",
         "type": "Tipo",
-        "required": "Obligatoria",
-        "actions": "Acciones"
+        "required": "Obligatoria"
       },
       "types": {
         "multiUpTo": "Elegir varias, hasta {{n}}"
@@ -864,12 +901,8 @@
         "edit": "Editar {{name}}",
         "view": "Ver pregunta {{name}}",
         "remove": "Quitar {{name}}",
-        "done": "Listo"
-      },
-      "sheet": {
-        "editQuestion": "Editar pregunta",
-        "viewQuestion": "Pregunta",
-        "editTitle": "Editar título"
+        "done": "Listo",
+        "removeShort": "Quitar"
       },
       "fields": {
         "label": "Pregunta",
@@ -917,7 +950,13 @@
         "photoSize": "Cada foto, hasta {{size}} MB. Lo fija la Configuración de Formularios. {{total}}",
         "documentSize": "Cada documento, hasta {{size}} MB. Lo fija la Configuración de Formularios. {{total}}",
         "summary": "{{label}}, hasta {{max}}"
-      }
+      },
+      "emptyHint": "Agregá una pregunta para empezar.",
+      "reorder": "Cambiar el orden",
+      "reorderTitle": "Orden de preguntas",
+      "more": "Más para agregar",
+      "conditional": "Con «Mostrar si»",
+      "moved": "Ahora está en el lugar {{n}} de {{total}}."
     },
     "catalogQuestion": {
       "typeSingle": "Elegir de un catálogo",
@@ -1041,7 +1080,18 @@
       },
       "isMoney": "Es un monto",
       "currency": "Moneda",
-      "chooseCurrency": "Elegí la moneda."
+      "chooseCurrency": "Elegí la moneda.",
+      "trial": {
+        "title": "Probar cálculo",
+        "incomplete": "Completá la fórmula para probarla.",
+        "result": "Resultado",
+        "none": "Sin respuesta",
+        "missing": "Falta un dato. La carga puede continuar.",
+        "zeroDivisor": "El divisor es cero. La carga puede continuar.",
+        "outOfRange": "El número es demasiado grande. La carga puede continuar.",
+        "rounded_one": "Se redondea a {{n}} decimal; un empate va al número par.",
+        "rounded_other": "Se redondea a {{n}} decimales; un empate va al número par."
+      }
     },
     "logic": {
       "title": "Mostrar si",
@@ -1126,6 +1176,36 @@
       "minRange": "Escribí un entero de 0 a {{max}}.",
       "maxRange": "Escribí un entero de 1 a {{max}}.",
       "minGreaterThanMax": "El mínimo no puede ser mayor que el máximo."
+    },
+    "views": {
+      "label": "Partes del diseño",
+      "design": "Diseño",
+      "general": "General",
+      "questions": "Preguntas",
+      "channels": "Canales",
+      "reading": "Lectura",
+      "withErrors": "Hay algo para corregir"
+    },
+    "overview": {
+      "questions": "Preguntas",
+      "required": "Obligatorias",
+      "prefix": "Prefijo",
+      "settings": "Configuración",
+      "showIf": "Mostrar si",
+      "showIfNone": "Ninguna pregunta depende de otra",
+      "showIfCount": "{{n}} preguntas dependen de otra",
+      "assistant": "Asistente",
+      "assistantNone": "Todavía no dice cuándo ofrecerlo",
+      "assistantSet": "Dice cuándo ofrecerlo",
+      "reading": "Lectura de documentos",
+      "after": "Después de responder",
+      "rules": "Reglas",
+      "rulesDetail": "Qué pasa con cada respuesta",
+      "suggestions": "Sugerencias",
+      "suggestionsDetail": "Qué ofrecer al terminar",
+      "more": "Más acciones",
+      "copyDetail": "Un borrador nuevo con el mismo diseño",
+      "deactivateDetail": "Deja de usarse y conserva las respuestas"
     }
   },
   "publishDialog": {
@@ -1381,14 +1461,14 @@
     "summaryEmpty": "Sin catálogos",
     "usedBy_one": "{{n}} formulario",
     "usedBy_other": "{{n}} formularios",
-    "usedByLink": "Ver los formularios que usan {{name}}",
     "columns": {
       "name": "Catálogo",
       "source": "De dónde salen",
       "valueType": "Tipo de valor",
       "options": "Opciones",
       "usedBy": "Lo usan",
-      "status": "Estado"
+      "status": "Estado",
+      "summary": "Origen o estado"
     },
     "filters": {
       "label": "Filtros de catálogos",
@@ -1406,7 +1486,12 @@
       "all": "Todavía no hay catálogos.",
       "filtered": "Ningún catálogo coincide con los filtros."
     },
-    "loadError": "No pudimos cargar los catálogos."
+    "loadError": "No pudimos cargar los catálogos.",
+    "origins": {
+      "Manual": "A mano",
+      "Members": "Miembros",
+      "Contacts": "Contactos"
+    }
   },
   "catalog": {
     "deletion": {
@@ -1496,7 +1581,11 @@
       "edit": "Editar {{option}}",
       "removeNew": "Quitar {{option}}",
       "delete": "Borrar {{option}}",
-      "rowMore": "Acciones de {{option}}"
+      "rowMore": "Acciones de {{option}}",
+      "viewOptions": "Ver opciones",
+      "usedBy": "Ver usos",
+      "editCatalog": "Editar catálogo",
+      "reviewProposal": "Revisar propuesta"
     },
     "deactivateDialog": {
       "title": "¿Dar de baja «{{name}}»?",
@@ -1806,7 +1895,8 @@
       "applying": "Aplicando…",
       "waitApplying": "Esperá a que termine de aplicar.",
       "conflict": "Otra persona guardó el catálogo. Revisá de nuevo.",
-      "imported": "Importamos las opciones."
+      "imported": "Importamos las opciones.",
+      "rowNumber": "Fila {{row}}"
     },
     "filters": {
       "title": {
@@ -1975,8 +2065,7 @@
     "fieldsButton": {
       "add": "Agregar campos",
       "addLabel": "Agregar campos · {{n}}",
-      "read": "Campos",
-      "readLabel": "Campos · {{n}}"
+      "edit": "Editar campos"
     },
     "fieldValues": {
       "saveFirst": "Guardá el catálogo para cargar los valores de este campo.",
@@ -1987,13 +2076,24 @@
       "withPart": "«{{field}}» · {{part}}: {{message}}",
       "plain": "«{{field}}»: {{message}}",
       "review": "Revisar"
+    },
+    "tabs": {
+      "label": "Secciones del catálogo",
+      "summary": "Resumen",
+      "recipient": "Destinatario",
+      "whatsapp": "WhatsApp"
+    },
+    "noFields": "Todavía no hay campos.",
+    "activation": {
+      "loading": "Comprobando el catálogo…",
+      "changed": "El catálogo cambió. Revisalo y volvé a intentarlo."
     }
   },
   "personData": {
     "title": "Datos de las personas",
     "data": "Datos",
     "dataHelp": "Los datos que tiene cada persona eligen de un catálogo o son un texto. Los valores se cargan en la ficha del usuario.",
-    "dataFilters": "Ordenar los datos",
+    "dataFilters": "Buscar y ordenar datos",
     "add": "Agregar dato",
     "full": "Llegó a {{max}} datos, el máximo de una organización.",
     "empty": "Todavía no hay datos.",
@@ -2046,7 +2146,15 @@
       "inUseUnnamed_one": "Se usa en {{n}} formulario. Mientras se use, no se puede cambiar su tipo o catálogo ni darlo de baja.",
       "inUseUnnamed_other": "Se usa en {{n}} formularios. Mientras se use, no se puede cambiar su tipo o catálogo ni darlo de baja.",
       "save": "Guardar"
-    }
+    },
+    "search": "Buscar dato",
+    "noMatches": "Ningún dato coincide con la búsqueda.",
+    "activeCount_one": "{{n}} dato activo",
+    "activeCount_other": "{{n}} datos activos",
+    "detailTitle": "Detalle del dato",
+    "deactivateDescription": "Deja de verse en las personas. Sus valores se conservan y se puede reactivar.",
+    "deactivated": "Dimos de baja «{{name}}».",
+    "reactivated": "Reactivamos «{{name}}»."
   },
   "memberData": {
     "tab": "Datos",
@@ -2061,7 +2169,6 @@
   },
   "settings": {
     "documents": {
-      "title": "Documentos recibidos",
       "range": "De {{min}} a {{max}}.",
       "organizationRange": "De {{min}} a {{hardMax}}. Plataforma permite hasta {{max}}.",
       "invalid": "Elegí un valor entre {{min}} y {{max}}.",
@@ -2071,37 +2178,67 @@
         "loadsPerSpreadsheet": {
           "label": "Formularios por planilla",
           "help": "Cantidad máxima de respuestas que se pueden cargar desde una misma planilla. {{details}}",
-          "unit": "formularios"
+          "unit_one": "formulario",
+          "unit_other": "formularios"
         },
         "pdfPages": {
           "label": "Páginas de un PDF",
           "help": "Cantidad máxima de páginas que se leen de un PDF. {{details}}",
-          "unit": "páginas"
+          "unit_one": "página",
+          "unit_other": "páginas"
         },
         "rereadsPerPersonPerDay": {
           "label": "Relecturas por persona y día",
           "help": "Cantidad de veces que una persona puede pedir una nueva lectura en el día. {{details}}",
-          "unit": "relecturas"
+          "unit_one": "relectura",
+          "unit_other": "relecturas"
         },
         "similarDocumentsToSuggest": {
           "label": "Parecidos para sugerir un formulario",
           "help": "Cantidad de documentos parecidos a partir de la cual se sugiere armar un formulario. {{details}}",
-          "unit": "documentos"
+          "unit_one": "documento",
+          "unit_other": "documentos"
         },
         "proposedExpiryDays": {
           "label": "Vencer los propuestos sin revisar",
           "help": "Pasado este plazo, los documentos propuestos que sigan sin revisar vencen. Indicá el mismo plazo en la política de privacidad. {{details}}",
-          "unit": "días"
+          "unit_one": "día",
+          "unit_other": "días"
         },
         "discardedRetentionDays": {
           "label": "Borrar los descartados",
           "help": "Pasado este plazo, se borran los archivos de los documentos descartados. Indicá el mismo plazo en la política de privacidad. {{details}}",
-          "unit": "días"
+          "unit_one": "día",
+          "unit_other": "días"
         }
       }
     },
     "title": "Configuración de Formularios",
     "answerFiles": "Archivos de las respuestas",
+    "platformSummary": "Máximos para todas las organizaciones",
+    "organizationSummary": "Límites de la organización",
+    "limits": "Límites",
+    "parameter": "Parámetro",
+    "organizationValue": "Organización",
+    "maximumShort": "Máximo",
+    "effective": "Efectivo",
+    "withUnit": "{{value}} {{unit}}",
+    "periodsTitle": "Plazos de los documentos",
+    "platformNote": "En cada organización rige el menor entre su valor y este máximo. Las versiones publicadas conservan su límite.",
+    "tabs": {
+      "label": "Límites de Formularios",
+      "all": "Todos",
+      "files": "Archivos",
+      "documents": "Documentos",
+      "reading": "Lectura",
+      "periods": "Plazos"
+    },
+    "review": {
+      "open": "Revisar cambios",
+      "title": "¿Guardar estos máximos?",
+      "description": "Valen para todo el servicio. Lo que eligió cada organización se conserva.",
+      "change": "De {{before}} a {{after}}"
+    },
     "maximumFile": "Tamaño máximo de un archivo",
     "platformMaximum": "Máximo de la plataforma",
     "platformMaximumHelp": "Lo fija la plataforma. Si lo baja, vale el menor de los dos, sin cambiar lo que guardaste.",
@@ -2121,6 +2258,9 @@
   },
   "documents": {
     "title": "Documentos recibidos",
+    "count_one": "{{n}} documento",
+    "count_other": "{{n}} documentos",
+    "readState": "Lectura",
     "decisionChanged": "El documento cambió. Cerrá esta confirmación y volvé a revisarlo.",
     "previous": "Documento anterior",
     "previousTooltip": "Anterior (↑)",
@@ -2130,7 +2270,6 @@
     "form": "Formulario",
     "sender": "Quién lo mandó",
     "received": "Llegó",
-    "state": "Estado",
     "company": "Empresa",
     "summary": "Lo leído",
     "deleteAt": "Se borra",
@@ -2138,7 +2277,7 @@
     "review": "Revisar",
     "rowActions": "Acciones de {{file}}",
     "allForms": "Todos los formularios",
-    "allStates": "Todos los estados",
+    "allReadStates": "Todas las lecturas",
     "allCompanies": "Todas las empresas",
     "allSenders": "Todas las personas",
     "allDates": "Cualquier fecha",

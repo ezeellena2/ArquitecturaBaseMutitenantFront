@@ -23,7 +23,7 @@ import {
 } from "../api/records";
 import { fetchFormApprovals, formApprovalsQueryKey, formApprovalsQueryRoot } from "../api/workflow";
 import type { PagedPendingFormApprovals } from "../api/types";
-import { formRecordColumnChoices, recordWorkflowColumns } from "../columns";
+import { formRecordColumnChoices, recordWorkflowColumns } from "../components/records/columns";
 import { ExportDialog } from "../components/records/ExportDialog";
 import { ApprovalQueue } from "../components/records/ApprovalQueue";
 import { FormDashboard } from "../components/records/FormDashboard";
@@ -130,17 +130,20 @@ function WorkflowRecords({ formId, ...props }: FormRecordsShellProps & { formId:
   const resolve = showResolve && requested === "por-resolver";
   const name = columns.data?.formName ?? cached.name ?? pendingName;
   const changeView = (view: "por-aprobar" | "por-resolver" | "todas") => update({ vista: view, respuesta: undefined, abrir: undefined });
+  // El rótulo y su cantidad van como un solo texto: si no entran, la cantidad baja entera en vez de partirse.
+  const withCount = (label: string, count: number) => <>{label}{" "}<span className="whitespace-nowrap">{`(${format.formatInteger(count)})`}</span></>;
   const views = canBrowse && (canDecide || showResolve) ? (
-    <SegmentedControl aria-label={t("forms:approval.views")} options={[
-      ...(canDecide ? [{ key: "pending", label: t("forms:approval.pending"), detail: `(${format.formatInteger(total)})`,
+    <SegmentedControl fullWidth aria-label={t("forms:approval.views")} options={[
+      ...(canDecide ? [{ key: "pending", label: withCount(t("forms:approval.pending"), total),
         pressed: queue, onSelect: () => changeView("por-aprobar") }] : []),
-      ...(showResolve ? [{ key: "unresolved", label: t("forms:approval.unresolved"), detail: `(${format.formatInteger(unresolved)})`,
+      ...(showResolve ? [{ key: "unresolved", label: withCount(t("forms:approval.unresolved"), unresolved),
         pressed: resolve, onSelect: () => changeView("por-resolver") }] : []),
       { key: "all", label: t("forms:approval.all"), pressed: !queue && !resolve, onSelect: () => changeView("todas") },
     ]} />
   ) : null;
 
-  if (needsDefault) return <Page title={name ?? t("forms:form.screen")} backTo={{ to: formsPath, label: t("forms:form.backToList") }}>
+  if (needsDefault) return <Page title={name ?? t("forms:form.screen")} backTo={{ to: formsPath, label: t("forms:form.backToList") }}
+    {...formRecordHeader(t, format, columns.data, undefined)}>
     <FormSkeleton zones={1} />
   </Page>;
   if (queue) return <ApprovalQueue formId={formId} formName={name} canRead={canRead} scopeKey={recordScopeKey(me, scope)}
@@ -236,7 +239,7 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, save
 
   if (!columnsQuery.data) {
     return (
-      <Page title={cached.name ?? t("forms:form.screen")} backTo={back}>
+      <Page title={cached.name ?? t("forms:form.screen")} backTo={back} {...formRecordHeader(t, format, undefined, undefined)}>
         <FormSkeleton zones={1} />
       </Page>
     );
@@ -286,8 +289,8 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, save
     />
   );
 
-  // La bajada del teléfono: cuántas hay, cuántas de cuántas con filtros, o «Sin respuestas».
-  const phoneSummary = (emptyForm: boolean, shown: number | null) => emptyForm
+  // El resumen de la banda: cuántas hay, cuántas de cuántas con filtros, o «Sin respuestas».
+  const recordSummary = (emptyForm: boolean, shown: number | null) => emptyForm
     ? t("forms:records.phoneSummaryEmpty")
     : view.hasAnyActiveFilter && shown != null && unfilteredTotal != null
       ? t("forms:records.phoneSummaryFiltered", {
@@ -320,7 +323,7 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, save
           <Page
             title={formName}
             backTo={back}
-            {...formRecordHeader(t, format, columns, phoneSummary(!view.hasAnyActiveFilter && total === 0, total))}
+            {...formRecordHeader(t, format, columns, recordSummary(!view.hasAnyActiveFilter && total === 0, total))}
             phoneBody="gray"
             actions={actions}
             tabs={createFormTabs(t, "dashboard", handleTabChange, { records: null, dashboard: content, design: null }, tabsAccess)}
@@ -361,7 +364,7 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, save
   const addHref = formEntryPath(id);
 
   const recordsContent = <>
-    {views ? <div className="pb-3">{views}</div> : null}
+    {views ? <div className="px-3 pt-3 md:w-105 md:max-w-full md:px-0 md:pt-0 md:pb-3">{views}</div> : null}
     <FormRecordsSheet
       formId={id}
       scopeKey={scopeKey}
@@ -395,8 +398,8 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, save
     <Page
       title={formName}
       backTo={back}
-      {...formRecordHeader(t, format, columns, phoneSummary(isTrulyEmptyForm, filteredTotal))}
-      phoneBody="flush"
+      {...formRecordHeader(t, format, columns, recordSummary(isTrulyEmptyForm, filteredTotal))}
+      phoneBody="gray"
       fab={phone && canLoad === true ? { label: addLabel, to: addHref } : undefined}
       actions={(!phone && (canExport || canLoad === true)) || canLoad === false ? (
         <>
@@ -410,8 +413,8 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, save
             {t("forms:records.export.button")}
           </Button>
           ) : null}
-          {!phone && canLoad === true ? <Button type="button" disabled={entryPanelOpen} onClick={onOpenEntryPanel}>{addLabel}</Button> : null}
-          {canLoad === false ? <Button disabledReason={t("forms:forms.reasons.entryOnlyCustomers")}>{addLabel}</Button> : null}
+          {!phone && canLoad === true ? <Button type="button" variant="outline" className="text-[var(--marca-tx)]" disabled={entryPanelOpen} onClick={onOpenEntryPanel}>{addLabel}</Button> : null}
+          {canLoad === false ? <Button variant={phone ? "default" : "outline"} disabledReason={t("forms:forms.reasons.entryOnlyCustomers")}>{addLabel}</Button> : null}
         </>
       ) : undefined}
       moreActions={

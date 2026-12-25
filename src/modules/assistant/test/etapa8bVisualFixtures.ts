@@ -150,18 +150,16 @@ function galleryAdvancedModelScenario(board: string, state: string): GalleryApp 
     } };
   const page: AssistantModelPricePageResponse = { ...galleryModelPage, items: [model], totalCount: 1 };
   app.responses.push(api("GET", "/api/platform/assistant/settings", galleryPlatformSettings), api("GET", "/api/platform/assistant/models", page));
-  // 254: el diálogo va en pasos. Agregar llega a los datos técnicos con «Siguiente»; editar los lee en una grilla y
-  // «Cambiar datos técnicos» abre su paso (en el teléfono, desde la fila «Datos técnicos» y en zonas).
-  const phone = board.startsWith("M-");
+  // El diálogo tiene tres partes (Modelo, Capacidades, Límites): agregar avanza con «Siguiente»; editar abre en «Modelo»
+  // y cambia de parte con el selector.
   app.actions = adding
     ? [click("Agregar modelo"), fill("Nombre", model.name), fill("ID", model.providerModelId), fill("Precio de entrada por millón", "0,1"), fill("Precio de salida por millón", "0,5"), click("Siguiente")]
-    : [open(`Acciones de ${model.name}`, "button"), click(`Editar ${model.name}`, "menuitem")];
-  // Los pasos que no se ven quedan montados y ocultos: lo listo es el título del paso y su texto.
-  app.readySelector = adding || invalid ? '[role="dialog"] h2' : '[role="dialog"] input';
-  if (adding) app.readyText = phone ? "Paso 2 de 4" : "Paso 2 de 2";
+    : [click(`Editar ${model.name}`)];
+  // Las partes que no se ven quedan montadas y ocultas: lo listo es un control de la parte que se ve.
+  app.readySelector = adding ? '[data-part="capabilities"] [role="checkbox"]' : '[role="dialog"] input';
   if (invalid) {
-    app.actions.push(...(phone ? [click("Datos técnicos")] : []), click("Cambiar datos técnicos"), ...(phone ? [click("Siguiente")] : []),
-      fill("Salida máxima (tokens)", "1.280.000"), click(phone ? "Siguiente" : "Guardar cambios"));
+    app.actions.push(click("Límites"), fill("Salida máxima (tokens)", "1.280.000"), click("Guardar cambios"));
+    app.readySelector = '[data-part="limits"] input';
     app.readyText = "No puede superar el contexto.";
   }
   return app;
@@ -174,30 +172,36 @@ export function configurationScenario(board: string, state: string): GalleryApp 
   const prefix = platform ? "/api/platform/assistant" : "/api/organization/assistant";
   const route = `${platform ? "/plataforma" : "/org"}/asistente/configuracion`;
   const app = baseApp(scope, route);
-  app.readySelector = 'form[aria-label="Configuración"]';
+  // Plataforma reparte el formulario en secciones por `?tab=`; cada una lleva el nombre de la suya.
+  const section = (tab: "allowed" | "limits", name: string) => {
+    app.path = baseApp(scope, `${route}?tab=${tab}`).path; app.readySelector = `form[aria-label="${name}"]`;
+  };
+  app.readySelector = `form[aria-label="${platform ? "General" : "Configuración del Asistente"}"]`;
   const org: OrganizationAssistantSettingsResponse = { ...galleryOrganizationSettings };
   const plat: PlatformAssistantSettingsResponse = { ...galleryPlatformSettings };
   switch (state) {
     case "Con la clave de la plataforma": case "Configurada": break;
     case "Elegir el modelo": app.actions = [open(`Modelo ${galleryModels[0].name}`, "button")]; app.readySelector = '[role="listbox"]'; break;
-    case "Elegir los modelos permitidos": app.actions = [open(`Modelos que pueden elegir las organizaciones ${galleryModels[0].name}`, "button")]; app.readySelector = '[role="listbox"]'; break;
+    case "Elegir los modelos permitidos": section("allowed", "Modelos permitidos"); app.actions = [open(`Modelos ${galleryModels[0].name}`, "button")]; app.readySelector = '[role="listbox"]'; break;
     case "Cambios sin guardar":
       // La banda ya no dice «Cambios sin guardar» (base de la 12): el estado del tablero se ve en «Guardar cambios».
-      app.actions = platform ? [fill("Consultas por persona por día", "75")] : [open(`Modelo ${galleryModels[0].name}`, "button"), click(galleryModels[1].name, "option")];
+      if (platform) { section("limits", "Topes"); app.actions = [fill("Consultas por persona por día", "75")]; }
+      else app.actions = [open(`Modelo ${galleryModels[0].name}`, "button"), click(galleryModels[1].name, "option")];
       break;
     case "Con su clave": org.mode = "OwnKey"; break;
     case "Cambiar la clave": org.mode = "OwnKey"; app.actions = [click("Cambiar")]; app.readySelector = 'input[data-1p-ignore="true"]'; break;
-    case "Sin clave": plat.hasKey = false; plat.maskedKeySuffix = null; app.readySelector = 'input[data-1p-ignore="true"]'; break;
+    // La clave se escribe en su diálogo: sin una cargada, la pantalla la ofrece con «Agregar».
+    case "Sin clave": plat.hasKey = false; plat.maskedKeySuffix = null; app.readyText = "Sin configurar"; break;
     case "Clave rechazada": {
       org.mode = "OwnKey";
       const problem: ApiProblemDetails = { type: "about:blank", title: "Bad Request", status: 400, code: "Assistant.Settings.KeyRejected", traceId: "gallery-e8b" };
       app.responses.push(api("PUT", `${prefix}/settings`, problem, 400));
-      app.actions = [click("Cambiar"), { type: "fill", label: platform ? "Clave de la plataforma" : "Clave de Anthropic", value: secret }, click("Guardar cambios")];
+      app.actions = [click("Cambiar"), fill(platform ? "Clave de la plataforma" : "Clave de Anthropic", secret), click("Guardar cambios")];
       app.readyText = "Anthropic rechazó la clave."; break;
     }
     case "La nuestra: ningún Dueño con correo verificado":
       org.mode = "OwnKey"; org.hasAlertRecipient = false; org.hasKey = false; org.maskedKeySuffix = null;
-      app.readySelector = 'input[data-1p-ignore="true"]'; app.readyText = "algún Dueño tiene que tener un correo verificado"; break;
+      app.readyText = "algún Dueño tiene que tener un correo verificado"; break;
     case "La plataforma no habilitó su clave": org.allowOwnKey = false; app.readyText = "La de la plataforma"; break;
     case "Catálogo de modelos": case "Agregar un modelo":
       app.path = baseApp(scope, `${route}?tab=catalog`).path;
@@ -251,7 +255,7 @@ function createChatScenario(board: string, state: string): GalleryApp | undefine
       if (state === "Renombrar" || state === "Borrar") {
         app.actions.push(click(`${state}: Mi consulta`, "menuitem"));
         app.readySelector = state === "Renombrar" ? '[role="dialog"] input' : '[role="dialog"]';
-        app.readyText = state === "Renombrar" ? "Renombrar la conversación" : "Se borra para siempre, con sus adjuntos.";
+        app.readyText = state === "Renombrar" ? "Renombrar la conversación" : "Se borran para siempre los mensajes";
       }
       break;
     case "Detenida": case "Falló la respuesta": {

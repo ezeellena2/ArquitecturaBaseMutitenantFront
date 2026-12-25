@@ -9,6 +9,12 @@ import type { FormDocumentField } from "../documents/types";
 import { formatRecordValue } from "../lib/values";
 import type { ProposalPreview } from "./proposalPreview";
 
+// Las columnas toman el ancho de lo que llevan y ninguna baja de su palabra más larga; una palabra se parte solo si pasa el
+// tope de la celda. Si no entran todas, se desplaza la tabla adentro de su caja, no la página.
+const cellClass = "max-w-60 px-1.5 whitespace-normal wrap-break-word";
+// Lo mismo para los rótulos: su columna no baja de su palabra más larga.
+const labelsClass = "[&>dt]:wrap-break-word";
+
 type Question = NonNullable<ProposalPreview["questions"]>[number];
 
 export function ProposalPreviewBody({ preview, changedQuestionIds }: {
@@ -34,19 +40,19 @@ function FormPreview({ preview, changedQuestionIds }: {
   const changed = new Set(changedQuestionIds);
   const count = t("authoring.questionsCount", { count: questions.length, number: format.formatInteger(questions.length) });
   return <>
-    {preview.prefix || preview.reading ? <DetailGrid items={[
+    {preview.prefix || preview.reading ? <DetailGrid className={labelsClass} items={[
       ...(preview.prefix ? [{ key: "prefix", label: t("formEditor.fields.prefix"), value: preview.prefix }] : []),
       ...(preview.reading ? [{ key: "reading", label: t("authoring.readsDocuments"), value: <BooleanText value /> }] : []),
     ]} /> : null}
     {questions.length > 0 && <>
-      <Table aria-label={count} className="table-fixed">
+      <Table tabIndex={0} aria-label={count}>
         <TableHeader><TableRow>
-          <TableHead className="w-9 px-1">{t("authoring.number")}</TableHead>
-          <TableHead className={showSamples ? "w-1/4 whitespace-normal px-1" : "w-2/5 whitespace-normal px-1"}>{t("authoring.question")}</TableHead>
-          <TableHead className="whitespace-normal px-1">{t("authoring.type")}</TableHead>
-          <TableHead className="whitespace-normal px-1">{t("authoring.options")}</TableHead>
-          {showSamples && <TableHead className="w-1/4 whitespace-normal px-1">{t("authoring.documentSample")}</TableHead>}
-          <TableHead className="w-14 whitespace-normal px-1 [overflow-wrap:anywhere]">{t("authoring.required")}</TableHead>
+          <TableHead className={cellClass}>{t("authoring.number")}</TableHead>
+          <TableHead className={cellClass}>{t("authoring.question")}</TableHead>
+          <TableHead className={cellClass}>{t("authoring.type")}</TableHead>
+          <TableHead className={cellClass}>{t("authoring.options")}</TableHead>
+          {showSamples && <TableHead className={cellClass}>{t("authoring.documentSample")}</TableHead>}
+          <TableHead className={cellClass}>{t("authoring.required")}</TableHead>
         </TableRow></TableHeader>
         <TableBody>{questions.filter((question) => !question.rowsOf).map((question, index) => <Fragment key={question.fieldId}>
           <QuestionRow question={question} number={format.formatInteger(index + 1)} changed={changed.has(question.fieldId)}
@@ -73,7 +79,7 @@ function QuestionRow({ question, number, changed, nested, sample }: {
   const format = useFormat();
   const options = question.catalogName ? t("authoring.existingNamedCatalog", { name: question.catalogName })
     : question.catalogId ? t("authoring.existingCatalog") : question.options?.map((option) => option.label).join(", ");
-  const cell = "whitespace-normal px-1 align-top [overflow-wrap:anywhere]";
+  const cell = `${cellClass} align-top`;
   return <TableRow>
     <TableCell className={cell}>{number}</TableCell>
     <TableCell className={cell}>
@@ -110,7 +116,6 @@ function CatalogPreview({ preview }: { preview: ProposalPreview }) {
     : t("authoring.rowsCount", { count: preview.total, number: format.formatInteger(preview.total) });
   const summary = [preview.valueType && format.formatEnum("FormCatalogValueType", preview.valueType), fieldTotal, rowTotal].filter(Boolean).join(" · ");
   const remainder = Math.max(0, (preview.total ?? rows.length) - rows.length);
-  const cell = "whitespace-normal px-1 [overflow-wrap:anywhere]";
   const names = [
     { key: "code", label: code },
     ...(!combinedCode ? [{ key: "text", label: t("catalog.columns.text") }] : []),
@@ -120,14 +125,14 @@ function CatalogPreview({ preview }: { preview: ProposalPreview }) {
   ];
   return <>
     <p className="text-sm">{summary}</p>
-    {columns.size > 0 ? <DetailGrid items={names.flatMap(({ key, label }) => {
+    {columns.size > 0 ? <DetailGrid className={labelsClass} items={names.flatMap(({ key, label }) => {
       const column = columns.get(key);
       if (!column) return [];
       const value = t("authoring.column", { letter: sheetColumnName(column.column) });
       return [{ key, label, value: [value, column.header].filter(Boolean).join(" · ") }];
-    })} /> : fields.length > 0 ? <DetailGrid items={[{ key: "fields", label: t("authoring.fields"), value: fields.map((field) => field.name).join(", ") }]} /> : null}
-    {rows.length > 0 && <Table aria-label={t("authoring.sampleRows")}>
-      <TableHeader><TableRow>{names.map(({ key, label }) => <TableHead key={key} className={cell}>{label}</TableHead>)}</TableRow></TableHeader>
+    })} /> : fields.length > 0 ? <DetailGrid className={labelsClass} items={[{ key: "fields", label: t("authoring.fields"), value: fields.map((field) => field.name).join(", ") }]} /> : null}
+    {rows.length > 0 && <Table tabIndex={0} aria-label={t("authoring.sampleRows")}>
+      <TableHeader><TableRow>{names.map(({ key, label }) => <TableHead key={key} className={cellClass}>{label}</TableHead>)}</TableRow></TableHeader>
       <TableBody>{rows.map((row, index) => {
         const values = new Map(Object.entries(row.fields ?? {}));
         values.set("code", (combinedCode ? row.code ?? row.text : row.code) ?? null);
@@ -135,7 +140,7 @@ function CatalogPreview({ preview }: { preview: ProposalPreview }) {
         values.set("detail", row.detail ?? null);
         values.set("value", row.value ?? null);
         return <TableRow key={index}>{names.map(({ key }) =>
-          <TableCell key={key} className={cell}>{values.get(key) || <EmptyValue />}</TableCell>)}
+          <TableCell key={key} className={cellClass}>{values.get(key) || <EmptyValue />}</TableCell>)}
         </TableRow>;
       })}</TableBody>
     </Table>}

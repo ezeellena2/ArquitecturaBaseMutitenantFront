@@ -53,8 +53,8 @@ describe("las reglas de toda la IA en el Inicio", () => {
     expect(options.map((option) => option.textContent)).toEqual(["Borrar"]);
     const reading = reads.length;
     await app.user.click(options[0]!);
-    const dialog = await screen.findByRole("alertdialog", { name: "¿Borrar «Conversación no disponible»?" }).catch(() => screen.findByRole("dialog", { name: "¿Borrar «Conversación no disponible»?" }));
-    expect(within(dialog).getByText("Se borra para siempre. Se borran también sus archivos.")).toBeVisible();
+    const dialog = await screen.findByRole("dialog", { name: "¿Borrar la conversación?" });
+    expect(within(dialog).getByText("Se borran para siempre los mensajes, los archivos y los audios.")).toBeVisible();
     expect(reads).toHaveLength(reading);
     await app.user.click(within(dialog).getByRole("button", { name: "Borrar" }));
     await waitFor(() => expect(versions).toEqual(["7"]));
@@ -145,8 +145,8 @@ describe("las reglas de toda la IA en el Inicio", () => {
     const app = setup(false, [chat().conversation]);
     (await screen.findByRole("button", { name: "Acciones de Mi consulta" })).focus(); await app.user.keyboard("{Enter}");
     await app.user.click(await screen.findByRole("menuitem", { name: "Borrar: Mi consulta" }));
-    const dialog = await screen.findByRole("dialog", { name: "¿Borrar «Mi consulta»?" }).catch(() => screen.findByRole("alertdialog", { name: "¿Borrar «Mi consulta»?" }));
-    expect(within(dialog).getByText("Se borra para siempre. Se borran también sus archivos.")).toBeVisible();
+    const dialog = await screen.findByRole("dialog", { name: "¿Borrar la conversación?" });
+    expect(within(dialog).getByText("Se borran para siempre los mensajes, los archivos y los audios.")).toBeVisible();
   });
 
   // Sin cupo (283) no se dice el detalle del back, que no lleva números ni la zona, sino la frase del tope de siempre: el tope y la

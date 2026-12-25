@@ -3,7 +3,7 @@ import { canAttachOriginal, canReadQuestion, readingQuestionId, unavailableAutoL
 import { recordScopeKey } from "../lib/recordFilters";
 import { apiTypeOfQuestion } from "../lib/formDraft";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Copy, RotateCcw, Trash2 } from "lucide-react";
+import { Ban, CirclePlay, Copy, GitBranch, ListChecks, MoreHorizontal, ScanText, SlidersHorizontal, Sparkles, Trash2, Workflow } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams, useSearchParams } from "react-router";
@@ -14,6 +14,7 @@ import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import { useEditPage } from "@/shared/hooks/useEditPage";
+import { useListReturn } from "@/shared/hooks/useListReturn";
 import { cn } from "@/shared/lib/utils";
 import { AppIconButton } from "@/shared/ui/app/AppBar";
 import { AppBarTools } from "@/shared/ui/app/AppBarTools";
@@ -22,9 +23,9 @@ import { PhoneBand } from "@/shared/ui/app/PhoneBand";
 import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { FormField } from "@/shared/ui/FormField";
-import { FormSkeleton } from "@/shared/ui/FormSkeleton";
 import { AlertTriangleIcon, EyeIcon, InfoIcon } from "@/shared/ui/icons";
 import { InfoTip } from "@/shared/ui/InfoTip";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
@@ -45,13 +46,15 @@ import { MaxLengthInput } from "../components/catalog/CatalogCells";
 import { CatalogQuestionFields } from "../components/CatalogQuestionFields";
 import { CopyFormDialog } from "../components/CopyFormDialog";
 import { DeactivationDetailsDialog } from "../components/DeactivationDetailsDialog";
+import { DesignCard, type DesignCardRow } from "../components/design/DesignCards";
+import { DesignViewSwitch } from "../components/design/DesignViewSwitch";
+import { FormBandLoading } from "../components/FormBandLoading";
 import { FormConflictDialog } from "../components/FormConflictDialog";
 import { FormPreviewDialog, FormPreviewPhone } from "../components/FormPreviewPhone";
-import { PreviewRowsFocusContext } from "../components/previewRowsFocus";
 import { FormWhatsAppStatus } from "../components/FormWhatsAppStatus";
-import { RemoveFormDialog } from "../components/LifecycleDialogs";
+import { DeactivateFormDialog, RemoveFormDialog } from "../components/LifecycleDialogs";
 import { OfficialPreviewDialog } from "../components/OfficialPreviewDialog";
-import { PublicationBand, PublicationStatusHeader } from "../components/PublicationBand";
+import { DraftActions, PublicationBand, PublicationStatusHeader } from "../components/PublicationBand";
 import { PublishDialog } from "../components/PublishDialog";
 import { QuestionEditor, type CatalogQuestionSlotProps } from "../components/QuestionEditor";
 import { formErrorField, formFieldErrors, isShownInFormField, type FormFieldError } from "../errors";
@@ -62,14 +65,16 @@ import {
   emptyNewFormDraft,
   normalizePrefixInput,
   toCreateFormRequest,
+  toQuestionInput,
   validateFormDraft,
   type FormDraftState,
   type FormEditorItem,
 } from "../lib/formDraft";
+import { rejectedQuestionKey, serverErrorView, type FormDesignView } from "../lib/formDesignViews";
 import { formLimits } from "../lib/formLimits";
-import { removeDisabledReason } from "../lib/formLifecycle";
+import { openPublicationReason, removeDisabledReason } from "../lib/formLifecycle";
 import { formPublishDisabledReason, groupChannelIssuesByItemKey } from "../lib/formPublication";
-import { cachedFormSummary, createFormTabs, formTabPath, type FormTabKey } from "../lib/formTabs";
+import { cachedFormSummary, createFormTabs, formCover, formCoverOf, formTabPath, type FormTabKey } from "../lib/formTabs";
 import { canManageFormRules, canManageFormSuggestions, canReadFormRecords, canReadForms, formsPath } from "../registration";
 
 const audiences: readonly FormAudience[] = ["Employees", "Customers", "Both"];
@@ -83,7 +88,9 @@ function serverPlainError(error: unknown, target: "name" | "prefix" | "audience"
   return undefined;
 }
 
+/** Los datos del formulario: todos en el alta; en uno guardado, «General» o «Canales» (lienzo V4B-Editor). */
 function FormMetadataSection({
+  part = "general",
   draft,
   editable,
   isNew,
@@ -99,6 +106,7 @@ function FormMetadataSection({
   offerWhenError,
   onChange,
 }: {
+  part?: "general" | "channels";
   draft: FormDraftState;
   editable: boolean;
   isNew: boolean;
@@ -120,13 +128,14 @@ function FormMetadataSection({
     value: aud,
     label: format.formatEnum("FormAudience", aud),
   }));
+  const general = part === "general";
   const offerLabel = t("forms:formEditor.fields.offerWhen");
   const offerHelp = t(draft.appOnly ? "forms:formEditor.fields.offerAppOnly" : "forms:formEditor.fields.offerWhenHelp");
 
   return (
-    <Section title={t("forms:formEditor.section")} phone="loose">
-      <SectionFields className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
-        {editable ? (
+    <Section title={t(general ? "forms:formEditor.section" : "forms:formEditor.views.channels")} headingIcon={<SlidersHorizontal className="size-4" />}>
+      <SectionFields className="grid grid-cols-1 gap-3.5 @xl:grid-cols-2">
+        {general ? <>{editable ? (
           <FormField label={t("forms:formEditor.fields.name")} required error={nameError}>
             <MaxLengthInput
               value={draft.name}
@@ -183,9 +192,9 @@ function FormMetadataSection({
               onChange={(event) => onChange({ ...draft, prefix: normalizePrefixInput(event.target.value) })}
             />
           </FormField>
-        )}
+        )}</> : null}
 
-        {showChannel ? <FormField label={t("forms:publication.destination.label")} error={channelError}>
+        {!general && showChannel ? <FormField label={t("forms:publication.destination.label")} error={channelError}>
           <Picker
             value={draft.appOnly ? "app" : "both"}
             disabled={!editable}
@@ -209,7 +218,7 @@ function FormMetadataSection({
             }}
           />
         </FormField>
-        {showOfferWhen ? <div className="md:col-span-2">
+        {!general && showOfferWhen ? <div className="@xl:col-span-2">
           {editable && !draft.appOnly ? <FormField label={offerLabel} help={offerHelp} error={offerWhenError}>
             <Textarea value={draft.offerWhen ?? ""} maxLength={formLimits.offerWhen}
               onChange={(event) => onChange({ ...draft, offerWhen: event.target.value })} />
@@ -222,35 +231,48 @@ function FormMetadataSection({
   );
 }
 
-function FormDesignColumns({
-  phone,
-  draft,
-  children,
-}: {
-  phone: boolean;
-  draft: FormDraftState;
-  children: ReactNode;
-}) {
+/** Después de llevar a la persona a la parte con el error, el foco va al campo que hay que corregir. */
+function useFocusInvalidField() {
+  const area = useRef<HTMLDivElement>(null);
+  const [round, setRound] = useState(0);
+  useEffect(() => {
+    if (round) area.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [round]);
+  return { area, focusInvalid: () => setRound((previous) => previous + 1) };
+}
+
+/** Las preguntas con lo que las acompaña: al costado, o debajo si no entra. */
+function FormDesignColumns({ children, aside, preview }: { children: ReactNode; aside: ReactNode; preview: boolean }) {
+  return <div data-slot="form-design" className={cn("grid items-start gap-3.5",
+    aside && (preview ? "@3xl:grid-cols-[minmax(0,1fr)_21rem] @6xl:grid-cols-[minmax(0,1fr)_28rem]" : "@3xl:grid-cols-[minmax(0,5fr)_minmax(0,4fr)]"))}>
+    <div className="flex min-w-0 flex-col gap-3.5">{children}</div>
+    {aside ? <div className="flex min-w-0 flex-col gap-3.5">{aside}</div> : null}
+  </div>;
+}
+
+/** Cómo lo ve quien lo completa, al lado de la pregunta que se está editando. */
+function DraftPreview({ draft, openKey }: { draft: FormDraftState; openKey: string | null }) {
   const { t } = useTranslation("forms");
-  const [rowsOpen, setRowsOpen] = useState(false);
-  const expandedPreview = draft.items.some((item) => item.itemKind === "question"
+  const expanded = draft.items.some((item) => item.itemKind === "question"
     && (item.question.kind === "Rows" || item.question.kind === "Calculation" || Boolean(item.question.visibleIf?.length)));
-  return (
-    <div data-slot="form-design" className={cn("grid gap-3.5 lg:grid-cols-[minmax(0,1fr)_18.75rem]",
-      expandedPreview && "xl:pointer-fine:grid-cols-[minmax(0,1fr)_25rem]")}>
-      <div className="flex min-w-0 flex-col gap-3.5">
-        <PreviewRowsFocusContext value={setRowsOpen}>{children}</PreviewRowsFocusContext>
-      </div>
-      {phone ? null : (
-        <aside aria-label={t("forms:catalog.preview.title")} className="lg:sticky lg:top-0 lg:self-start">
-          <div className="flex flex-col gap-2">
-            <h2 className="text-[0.8125rem] font-semibold text-[var(--t2)]">{t("forms:catalog.preview.title")}</h2>
-            <FormPreviewPhone draft={draft} expanded={expandedPreview} focusRows={rowsOpen} />
-          </div>
-        </aside>
-      )}
-    </div>
-  );
+  return <aside aria-label={t("forms:catalog.preview.title")} className="@3xl:sticky @3xl:top-0">
+    <Section title={t("forms:catalog.preview.title")} headingIcon={<EyeIcon className="size-4" />}>
+      <SectionFields><FormPreviewPhone draft={draft} expanded={expanded} focusKey={openKey} /></SectionFields>
+    </Section>
+  </aside>;
+}
+
+/** Los tres datos de arriba de «Diseño»: preguntas, obligatorias y prefijo. */
+function DesignNumbers({ draft }: { draft: FormDraftState }) {
+  const { t } = useTranslation("forms");
+  const format = useFormat();
+  const questions = draft.items.flatMap((item) => item.itemKind === "question" && item.question.kind !== "Rows" ? [item.question] : []);
+  const required = questions.filter((question) => question.kind !== "Calculation" && toQuestionInput(question).required).length;
+  return <DetailGrid layout="stacked" className="grid-cols-3 px-1" items={[
+    { key: "questions", label: t("formEditor.overview.questions"), value: format.formatInteger(questions.length) },
+    { key: "required", label: t("formEditor.overview.required"), value: format.formatInteger(required) },
+    { key: "prefix", label: t("formEditor.overview.prefix"), value: draft.prefix || <EmptyValue /> },
+  ].map((item) => ({ ...item, compact: true, valueClassName: "text-base font-semibold tabular-nums" }))} />;
 }
 
 function PreviewBarTool({ onOpen }: { onOpen: () => void }) {
@@ -320,11 +342,13 @@ export function NewFormEditor({ catalogIntegration }: { catalogIntegration?: Cat
   const defaultSubmit = t("forms:formEditor.defaultSubmitLabel");
   const [draft, setDraft] = useState<FormDraftState>(() => emptyNewFormDraft(defaultSubmit));
   const [submitted, setSubmitted] = useState(false);
-  const [openRequest, setOpenRequest] = useState<{ key: string; round: number } | null>(null);
+  const [openRequest, setOpenRequest] = useState<{ key: string | null; round: number } | null>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [openQuestion, setOpenQuestion] = useState<string | null>(null);
 
   useBreadcrumbLeaf(t("forms:form.newTitle"));
 
+  const { area: dataArea, focusInvalid } = useFocusInvalidField();
   const createMutation = useIdempotentMutation<FormDetailResponse, CreateFormRequest>(
     (request, idempotencyKey) => createForm(request, idempotencyKey),
   );
@@ -356,11 +380,19 @@ export function NewFormEditor({ catalogIntegration }: { catalogIntegration?: Cat
     setSubmitted(true);
     if (!check.valid) {
       const firstKey = Object.keys(check.errors.byItemKey)[0] ?? null;
-      if (firstKey) setOpenRequest((prev) => ({ key: firstKey, round: (prev?.round ?? 0) + 1 }));
+      setOpenRequest((prev) => ({ key: firstKey, round: (prev?.round ?? 0) + 1 }));
+      if (!firstKey) focusInvalid();
       return;
     }
     const body = toCreateFormRequest(draft);
     createMutation.mutate(body, {
+      onError: (error) => {
+        // Lo rechazado puede estar tapado por la pregunta abierta: se abre la que corresponde, o se la cierra y se va al dato.
+        const rejected = rejectedQuestionKey(error, draft.items);
+        if (!edit.canAct() || (!rejected && !serverErrorView(error))) return;
+        setOpenRequest((prev) => ({ key: rejected, round: (prev?.round ?? 0) + 1 }));
+        if (!rejected) focusInvalid();
+      },
       onSuccess: (created) => {
         if (!edit.canAct()) return;
         queryClient.setQueryData(formQueryKey(created.id), created);
@@ -372,15 +404,18 @@ export function NewFormEditor({ catalogIntegration }: { catalogIntegration?: Cat
     });
   };
 
-  const back = { to: formsPath, label: t("forms:form.backToList") };
+  const back = { ...useListReturn(formsPath), label: t("forms:form.backToList") };
 
   return (
     <>
       <Page
         title={t("forms:form.newTitle")}
+        cover={formCover}
+        phoneBody="gray"
         backTo={back}
-        // FRM-Editor s7 y M-FRM-Editor s25: el alta ya es un borrador, con su punto bajo el título y como subtítulo de la barra.
-        status={<FormWhatsAppStatus form={newFormStatus} phone={phone} editor />}
+        // FRM-Editor s7 y M-FRM-Editor s25: el alta ya es un borrador, y lo dice su banda.
+        summary={<FormWhatsAppStatus form={newFormStatus} phone editor />}
+        footerActions
         banner={edit.banner}
         actions={
           <>
@@ -408,22 +443,25 @@ export function NewFormEditor({ catalogIntegration }: { catalogIntegration?: Cat
         {phone ? <PreviewBarTool onOpen={() => setPreviewOpen(true)} /> : null}
         {edit.formError}
         {/* Mientras se crea no se edita: lo escrito en ese rato se perdería al abrir el formulario creado. */}
-        <fieldset disabled={createMutation.isPending} className="m-0 min-w-0 border-0 p-0">
-          <FormDesignColumns phone={phone} draft={draft}>
-            <FormMetadataSection
-              draft={draft}
-              editable
-              isNew
-              prefixLocked={false}
-              nameError={validation.errors.name ?? serverPlainError(createMutation.error, "name")}
-              prefixError={validation.errors.prefix ?? serverPlainError(createMutation.error, "prefix")}
-              submitLabelError={serverPlainError(createMutation.error, "submitLabel")}
-              audienceError={serverPlainError(createMutation.error, "audience")}
-              onChange={(next) => {
-                if (createMutation.error) createMutation.reset();
-                setDraft(next);
-              }}
-            />
+        <fieldset disabled={createMutation.isPending} className="@container m-0 min-w-0 border-0 p-0 max-md:px-3 max-md:pt-3">
+          <FormDesignColumns preview={!phone || openQuestion !== null} aside={!phone || openQuestion ? <DraftPreview draft={draft} openKey={openQuestion} /> : null}>
+            {/* Con una pregunta abierta, los datos siguen montados y escondidos: conservan lo escrito y sus errores. */}
+            <div ref={dataArea} hidden={openQuestion !== null}>
+              <FormMetadataSection
+                draft={draft}
+                editable
+                isNew
+                prefixLocked={false}
+                nameError={validation.errors.name ?? serverPlainError(createMutation.error, "name")}
+                prefixError={validation.errors.prefix ?? serverPlainError(createMutation.error, "prefix")}
+                submitLabelError={serverPlainError(createMutation.error, "submitLabel")}
+                audienceError={serverPlainError(createMutation.error, "audience")}
+                onChange={(next) => {
+                  if (createMutation.error) createMutation.reset();
+                  setDraft(next);
+                }}
+              />
+            </div>
             <QuestionEditor
               items={draft.items}
               filesAvailable={filesAvailable}
@@ -432,10 +470,11 @@ export function NewFormEditor({ catalogIntegration }: { catalogIntegration?: Cat
               localErrors={validation.errors.byItemKey}
               serverErrors={serverErrs}
               dependentListsAllowed={draft.audience !== "Customers"}
-          includeCatalogKind={catalogConfig.includeCatalogKind}
+              includeCatalogKind={catalogConfig.includeCatalogKind}
               catalogDisabledReason={catalogConfig.catalogDisabledReason}
               renderCatalogFields={catalogConfig.renderCatalogFields}
               openRequest={openRequest}
+              onOpenChange={setOpenQuestion}
               onChange={(items) => {
                 if (createMutation.error) createMutation.reset();
                 setDraft({ ...draft, items });
@@ -488,8 +527,7 @@ export function SavedFormEditor({
   catalogIntegration?: CatalogEditorIntegration;
 }) {
   const { t } = useTranslation(["forms", "common", "errors"]);
-  const queryClient = useQueryClient();
-  const back = { to: formsPath, label: t("forms:form.backToList") };
+  const back = { ...useListReturn(formsPath), label: t("forms:form.backToList") };
 
   const form = useQuery({
     queryKey: formQueryKey(id),
@@ -498,11 +536,7 @@ export function SavedFormEditor({
   });
 
   if (form.isPending) {
-    return (
-      <Page title={cachedFormSummary(queryClient, id).name ?? t("forms:form.screen")} backTo={back}>
-        <FormSkeleton zones={2} />
-      </Page>
-    );
+    return <FormBandLoading id={id} title={t("forms:form.screen")} back={back} />;
   }
 
   if (!form.data) {
@@ -561,6 +595,25 @@ function LoadedFormEditor({
   );
 
   const [tab, setTab] = useState<FormTabKey>("design");
+  const [view, setView] = useState<FormDesignView>("design");
+  const [openQuestion, setOpenQuestion] = useState<string | null>(null);
+  const { area: designArea, focusInvalid } = useFocusInvalidField();
+  // Un campo rechazado o una pregunta por abrir pueden estar en una parte que no se ve: se pasa a ella.
+  const [seenError, setSeenError] = useState<unknown>(null);
+  if (saveError !== seenError) {
+    setSeenError(saveError);
+    const errorView = serverErrorView(saveError);
+    if (errorView) {
+      setView(errorView);
+      focusInvalid();
+    }
+  }
+  const openRound = editor.openRequest?.round ?? 0;
+  const [seenRound, setSeenRound] = useState(openRound);
+  if (openRound !== seenRound) {
+    setSeenRound(openRound);
+    if (openRound && view !== "questions") setView("design");
+  }
   const audienceId = useId();
   const [discardOpen, setDiscardOpen] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -572,6 +625,16 @@ function LoadedFormEditor({
   const [deactivationOpen, setDeactivationOpen] = useState(false);
   const [lifecycleAction, setLifecycleAction] = useState<EditorLifecycleAction | null>(null);
   const officialPreviewTriggerRef = useRef<HTMLElement | null>(null);
+  // Al darlo de baja desaparece «Más acciones», que tenía el foco: sigue en «Reactivar».
+  const justDeactivated = useRef(false);
+  useEffect(() => {
+    if (!deactivated || !justDeactivated.current) return;
+    justDeactivated.current = false;
+    requestAnimationFrame(() => {
+      // Si ya siguió en otra cosa, no se le saca.
+      if (document.activeElement === document.body) document.querySelector<HTMLElement>("[data-slot=publication-actions] button")?.focus();
+    });
+  }, [deactivated]);
 
   useBreadcrumbLeaf(saved.name);
 
@@ -602,49 +665,48 @@ function LoadedFormEditor({
         })
       : {};
 
-  const actionsNode =
-    editable || saved.canPublish || (!phone && hasActiveVersion) ? (
-      <PublicationBand
-        form={saved}
-        phone={phone}
-        isDirty={editor.isDirty}
-        saving={editor.saving}
-        pollingCut={publication.pollingCut}
-        unansweredAttempt={publication.unansweredAttempt}
-        repeatingAttempt={publication.repeatingAttempt}
-        onDiscardDraft={() => setDiscardOpen(true)}
-        onSaveDraft={editor.save}
-        onOpenPublish={() => setPublishOpen(true)}
-        showOfficialPreview={showOfficialPreview}
-        onOpenOfficialPreview={() => {
-          officialPreviewTriggerRef.current = null;
-          setOfficialPreviewOpen(true);
-        }}
-        onRepeatAttempt={() => {
-          void publication.repeatAttempt();
-        }}
-        onPublicationChecked={publication.onChecked}
-        onReloadForm={publication.reload}
-      />
-    ) : undefined;
+  const publicationActions = (
+    <PublicationBand
+      form={saved}
+      isDirty={editor.isDirty}
+      saving={editor.saving}
+      pollingCut={publication.pollingCut}
+      unansweredAttempt={publication.unansweredAttempt}
+      repeatingAttempt={publication.repeatingAttempt}
+      onOpenPublish={() => setPublishOpen(true)}
+      showOfficialPreview={showOfficialPreview}
+      onOpenOfficialPreview={(trigger) => {
+        officialPreviewTriggerRef.current = trigger;
+        setOfficialPreviewOpen(true);
+      }}
+      onRepeatAttempt={() => {
+        void publication.repeatAttempt();
+      }}
+      onPublicationChecked={publication.onChecked}
+      onReloadForm={publication.reload}
+    />
+  );
+  const publicationStatus = <PublicationStatusHeader form={saved} phone={phone} onOpenDeactivation={() => setDeactivationOpen(true)} />;
+  const draftActions = editable ? (
+    <DraftActions isDirty={editor.isDirty} saving={editor.saving}
+      onDiscard={saved.canPublish && saved.publication?.state === "Unconfirmed" && !editor.isDirty && !editor.saving ? undefined : () => setDiscardOpen(true)}
+      onSave={() => {
+        if (editor.save()) return;
+        setView("general");
+        focusInvalid();
+      }} />
+  ) : undefined;
 
   const openLifecycle = (kind: EditorLifecycleAction["kind"]) => (trigger: HTMLButtonElement | null) =>
     setLifecycleAction({ kind, trigger });
 
   // FRM-Editor-Baja y M-FRM-Editor-Baja: el ⋮ de un dado de baja lleva Copiar y, separado, Borrar, apagado con su motivo
-  // (132 y 211); en el teléfono, primero «Reactivar». Sin el permiso, la opción no se dibuja. La ficha no trae los envíos
+  // (132 y 211); «Reactivar» está en la banda. Sin el permiso, la opción no se dibuja. La ficha no trae los envíos
   // abiertos (se leen al abrir la ⓘ, 175): si no dejan borrar, lo dice el diálogo con el motivo de la lista.
   const moreActions = deactivated
     ? {
         label: t("forms:form.moreActions", { name: saved.name }),
         items: [
-          {
-            label: t("forms:forms.actions.reactivate"),
-            icon: RotateCcw,
-            hidden: !phone || !saved.canPublish,
-            disabledReason: reactivateReason,
-            onSelect: () => setPublishOpen(true),
-          },
           {
             label: t("forms:forms.actions.copy"),
             icon: Copy,
@@ -667,20 +729,7 @@ function LoadedFormEditor({
           },
         ],
       }
-    : phone && showOfficialPreview
-      ? {
-          label: t("forms:form.moreActions", { name: saved.name }),
-          items: [
-            {
-              label: t("forms:officialPreview.open"),
-              onSelect: (trigger: HTMLButtonElement | null) => {
-                officialPreviewTriggerRef.current = trigger;
-                setOfficialPreviewOpen(true);
-              },
-            },
-          ],
-        }
-      : undefined;
+    : undefined;
 
   const componentCount = useComponentCount(saved, draft.appOnly ?? false);
   const readingQuestions = draft.items.flatMap((item) => item.itemKind === "question" ? [item.question] : []);
@@ -690,64 +739,120 @@ function LoadedFormEditor({
   }));
   const readingBlocked = documentReading && unavailableAutoLoad(readingQuestions, documentReading)
     ? t("forms:documents.autoLoadBlocked") : saved.autoLoadBlockedReason ?? undefined;
+  const hasAssistant = me?.features.includes("assistant") ?? false;
+  const canSeeReading = Boolean(documentReading) || (hasAssistant && editable);
+  const conditional = readingQuestions.filter((question) => question.visibleIf?.length);
+  const publicationOpen = openPublicationReason(saved.publication, t, format.formatInteger);
+  const unsaved = editor.isDirty || editor.saving ? t("forms:publication.reasons.unsavedChanges") : undefined;
+
+  const settingsRows: DesignCardRow[] = [
+    { key: "showIf", icon: GitBranch, title: t("forms:formEditor.overview.showIf"),
+      detail: conditional.length === 0 ? t("forms:formEditor.overview.showIfNone")
+        : conditional.length === 1 ? conditional[0].label.trim() || t("forms:formEditor.questions.untitled")
+          : t("forms:formEditor.overview.showIfCount", { n: format.formatInteger(conditional.length) }),
+      onSelect: () => { if (conditional.length === 1) editor.requestOpen(conditional[0].localKey); else setView("questions"); } },
+    ...(hasAssistant ? [{ key: "assistant", icon: Sparkles, title: t("forms:formEditor.overview.assistant"),
+      detail: draft.appOnly ? t("forms:formEditor.fields.offerAppOnly")
+        : t(draft.offerWhen?.trim() ? "forms:formEditor.overview.assistantSet" : "forms:formEditor.overview.assistantNone"),
+      onSelect: () => setView("channels") }] : []),
+    ...(canSeeReading ? [{ key: "reading", icon: ScanText, title: t("forms:formEditor.overview.reading"),
+      detail: t(documentReading ? "forms:documents.readingEnabled" : "forms:documents.readingDisabled"),
+      onSelect: () => setView("reading") }] : []),
+  ];
+  const afterRows: DesignCardRow[] = [
+    ...(me && canManageFormRules(me) ? [{ key: "rules", icon: Workflow, title: t("forms:formEditor.overview.rules"),
+      detail: t("forms:formEditor.overview.rulesDetail"), onSelect: () => { void navigate(formTabPath(saved.id, "rules")); } }] : []),
+    ...(me && canManageFormSuggestions(me) ? [{ key: "suggestions", icon: CirclePlay, title: t("forms:formEditor.overview.suggestions"),
+      detail: t("forms:formEditor.overview.suggestionsDetail"),
+      disabledReason: draft.appOnly ? t("forms:formEditor.fields.offerAppOnly") : undefined,
+      onSelect: () => { void navigate(formTabPath(saved.id, "suggestions")); } }] : []),
+  ];
+  // Un dado de baja tiene Copiar y Borrar en su ⋮ (FRM-Editor-Baja).
+  const actionRows: DesignCardRow[] = deactivated ? [] : [
+    ...(editable ? [{ key: "copy", icon: Copy, title: t("forms:forms.actions.copy"), detail: t("forms:formEditor.overview.copyDetail"),
+      disabledReason: unsaved, onSelect: openLifecycle("copy") }] : []),
+    ...(saved.canPublish && hasActiveVersion ? [{ key: "deactivate", icon: Ban, title: t("forms:forms.actions.deactivate"),
+      detail: t("forms:formEditor.overview.deactivateDetail"), destructive: true, disabledReason: publicationOpen ?? unsaved,
+      onSelect: openLifecycle("deactivate") }] : []),
+  ];
+
+  const views: FormDesignView[] = ["design", "general", "questions", "channels", ...(canSeeReading ? ["reading" as const] : [])];
+  const shownView = views.includes(view) ? view : "design";
+  const showsQuestions = shownView === "design" || shownView === "questions";
+  const editingQuestion = showsQuestions && openQuestion !== null;
+  const metadata = {
+    draft, editable, audienceId,
+    isNew: false,
+    prefixLocked: saved.prefixLocked,
+    showChannel: saved.whatsAppConnected ?? saved.hasConnectedNumber,
+    showOfferWhen: hasAssistant,
+    channelError: serverPlainError(saveError, "appOnly"),
+    nameError: validation.errors.name ?? serverPlainError(saveError, "name"),
+    prefixError: validation.errors.prefix ?? serverPlainError(saveError, "prefix"),
+    submitLabelError: serverPlainError(saveError, "submitLabel"),
+    audienceError: serverPlainError(saveError, "audience"),
+    offerWhenError: serverPlainError(saveError, "offerWhen"),
+    onChange: editor.change,
+  };
+  const viewsWithErrors = new Set<FormDesignView>([
+    ...(metadata.nameError ?? metadata.prefixError ?? metadata.submitLabelError ?? metadata.audienceError ? ["general" as const] : []),
+    ...(metadata.channelError ?? metadata.offerWhenError ? ["channels" as const] : []),
+  ]);
   const designContent = (
-    <>
+    <div className="@container flex min-w-0 flex-col gap-3.5 max-md:px-3 max-md:pt-3">
       {phone && deactivated ? <DeactivationBarTool onOpen={() => setDeactivationOpen(true)} /> : null}
       {phone && !deactivated ? <PreviewBarTool onOpen={() => setPreviewOpen(true)} /> : null}
       {edit.formError}
-      <FormDesignColumns phone={phone} draft={draft}>
-        <FormMetadataSection
-          draft={draft}
-          editable={editable}
-          isNew={false}
-          prefixLocked={saved.prefixLocked}
-          showChannel={saved.whatsAppConnected ?? saved.hasConnectedNumber}
-          showOfferWhen={me?.features.includes("assistant")}
-          audienceId={audienceId}
-          channelError={serverPlainError(saveError, "appOnly")}
-          nameError={validation.errors.name ?? serverPlainError(saveError, "name")}
-          prefixError={validation.errors.prefix ?? serverPlainError(saveError, "prefix")}
-          submitLabelError={serverPlainError(saveError, "submitLabel")}
-          audienceError={serverPlainError(saveError, "audience")}
-          offerWhenError={serverPlainError(saveError, "offerWhen")}
-          onChange={editor.change}
-        />
-        <QuestionEditor
-          items={draft.items}
-          filesAvailable={filesAvailable}
-          maxFileMiB={saved.maxFileMiB}
-          editable={editable}
-          localErrors={validation.errors.byItemKey}
-          serverErrors={editor.serverErrors}
-          componentCount={componentCount}
-          channelIssuesByItemKey={draft.appOnly ? undefined : channelIssuesByItemKey}
-          appOnly={draft.appOnly || saved.whatsAppConnected === false}
-          dependentListsAllowed={draft.audience !== "Customers"}
-          onUseAppOnly={editable && draft.audience !== "Customers" && (saved.whatsAppConnected ?? saved.hasConnectedNumber)
-            ? () => editor.change({ ...draft, appOnly: true }) : undefined}
-          includeCatalogKind={catalogConfig.includeCatalogKind}
-          catalogDisabledReason={catalogConfig.catalogDisabledReason}
-          renderCatalogFields={catalogConfig.renderCatalogFields}
-          openRequest={editor.openRequest}
-          onChange={(items) => editor.change({ ...draft, items })}
-        />
-        {(documentReading || me?.features.includes("assistant")) && <DocumentReadingSection
-          reading={documentReading} source={saved.readingTemplate}
-          questions={readingQuestions.filter(canReadQuestion).map((question) => ({
-            id: readingQuestionId(question), label: question.label, type: apiTypeOfQuestion(question), required: question.required,
-            ...(question.catalogId && { catalog: { id: question.catalogId, label: question.catalogName ?? question.label } }),
-          }))}
-          attachments={readingAttachments}
-          allowCatalogLookup={me?.effectivePermissions.organization.includes("formcatalogs.read")}
-          onChange={editable ? (reading) => editor.change({ ...draft, reading, ...(!reading && { autoLoad: false }) }) : undefined}
-          autoLoad={{ enabled: draft.autoLoad === true, blockedReason: readingBlocked,
-            onChange: editable ? (autoLoad) => editor.change({ ...draft, autoLoad }) : undefined }}
-          form={hasActiveVersion && me ? { id: saved.id, scope: recordScopeKey(me), canReadExamples: canReadFormRecords(me) } : undefined} />}
-      </FormDesignColumns>
-    </>
+      {editingQuestion ? null : <DesignViewSwitch value={shownView} views={views} withErrors={viewsWithErrors} onChange={setView} />}
+      {shownView === "design" && !editingQuestion ? <DesignNumbers draft={draft} /> : null}
+      {/* Escondida y no desmontada: al volver de «General» sigue abierta la misma pregunta. */}
+      <div hidden={!showsQuestions}>
+        <FormDesignColumns preview={editingQuestion} aside={editingQuestion ? <DraftPreview draft={draft} openKey={openQuestion} />
+          : shownView === "design" ? <>
+            <DesignCard title={t("forms:formEditor.overview.settings")} icon={SlidersHorizontal} rows={settingsRows} />
+            <DesignCard title={t("forms:formEditor.overview.after")} icon={ListChecks} rows={afterRows} />
+            <DesignCard title={t("forms:formEditor.overview.more")} icon={MoreHorizontal} rows={actionRows} />
+          </> : null}>
+          <QuestionEditor
+            items={draft.items}
+            filesAvailable={filesAvailable}
+            maxFileMiB={saved.maxFileMiB}
+            editable={editable}
+            localErrors={validation.errors.byItemKey}
+            serverErrors={editor.serverErrors}
+            componentCount={componentCount}
+            channelIssuesByItemKey={draft.appOnly ? undefined : channelIssuesByItemKey}
+            appOnly={draft.appOnly || saved.whatsAppConnected === false}
+            dependentListsAllowed={draft.audience !== "Customers"}
+            onUseAppOnly={editable && draft.audience !== "Customers" && (saved.whatsAppConnected ?? saved.hasConnectedNumber)
+              ? () => editor.change({ ...draft, appOnly: true }) : undefined}
+            includeCatalogKind={catalogConfig.includeCatalogKind}
+            catalogDisabledReason={catalogConfig.catalogDisabledReason}
+            renderCatalogFields={catalogConfig.renderCatalogFields}
+            openRequest={editor.openRequest}
+            onOpenChange={setOpenQuestion}
+            onChange={(items) => editor.change({ ...draft, items })}
+          />
+        </FormDesignColumns>
+      </div>
+      {shownView === "general" || shownView === "channels"
+        ? <div ref={designArea}><FormMetadataSection part={shownView} {...metadata} /></div> : null}
+      {shownView === "reading" ? <DocumentReadingSection
+        reading={documentReading} source={saved.readingTemplate}
+        questions={readingQuestions.filter(canReadQuestion).map((question) => ({
+          id: readingQuestionId(question), label: question.label, type: apiTypeOfQuestion(question), required: question.required,
+          ...(question.catalogId && { catalog: { id: question.catalogId, label: question.catalogName ?? question.label } }),
+        }))}
+        attachments={readingAttachments}
+        allowCatalogLookup={me?.effectivePermissions.organization.includes("formcatalogs.read")}
+        onChange={editable ? (reading) => editor.change({ ...draft, reading, ...(!reading && { autoLoad: false }) }) : undefined}
+        autoLoad={{ enabled: draft.autoLoad === true, blockedReason: readingBlocked,
+          onChange: editable ? (autoLoad) => editor.change({ ...draft, autoLoad }) : undefined }}
+        form={hasActiveVersion && me ? { id: saved.id, scope: recordScopeKey(me), canReadExamples: canReadFormRecords(me) } : undefined} /> : null}
+    </div>
   );
 
-  const back = { to: formsPath, label: t("forms:form.backToList") };
+  const back = { ...useListReturn(formsPath), label: t("forms:form.backToList") };
   const canReadFormsFlag = me ? canReadForms(me) : true;
   const canReadRecordsFlag = me ? canReadFormRecords(me) : false;
   const cachedSummary = cachedFormSummary(queryClient, saved.id);
@@ -772,8 +877,11 @@ function LoadedFormEditor({
     <>
       <Page
         title={saved.name}
+        cover={{ ...formCoverOf(deactivated), actions: publicationActions }}
+        phoneBody="gray"
+        footerActions
         backTo={back}
-        status={<PublicationStatusHeader form={saved} phone={phone} onOpenDeactivation={() => setDeactivationOpen(true)} />}
+        summary={publicationStatus}
         banner={
           <>
             {editor.hasSideBySideConflict ? (
@@ -782,7 +890,7 @@ function LoadedFormEditor({
             {edit.banner}
           </>
         }
-        actions={actionsNode}
+        actions={draftActions}
         moreActions={moreActions}
         tabs={createFormTabs(
           t,
@@ -829,6 +937,7 @@ function LoadedFormEditor({
         onJumpToQuestion={(fieldId) => openItem((item) => item.itemKind === "question" && item.question.fieldId === fieldId)}
         onJumpToAudience={() => {
           setTab("design");
+          setView("general");
           requestAnimationFrame(() => document.getElementById(audienceId)?.focus());
         }}
         onJumpToTitle={(titleId) => openItem((item) => item.itemKind === "title" && item.title.titleId === titleId)}
@@ -852,6 +961,14 @@ function LoadedFormEditor({
       {lifecycleAction?.kind === "copy" ? (
         <CopyFormDialog form={saved} returnFocusTo={lifecycleAction.trigger} onClose={() => setLifecycleAction(null)} />
       ) : null}
+      {lifecycleAction?.kind === "deactivate" ? (
+        <DeactivateFormDialog form={saved} returnFocusTo={lifecycleAction.trigger} onClose={() => setLifecycleAction(null)}
+          onDeactivated={() => {
+            justDeactivated.current = true;
+            // La baja cambia la versión de la ficha: el borrador sigue sobre la nueva y no da un conflicto falso al guardar.
+            fetchForm(saved.id).then((fresh) => { if (edit.canAct()) editor.rebase(fresh); }, () => undefined);
+          }} />
+      ) : null}
       {lifecycleAction?.kind === "remove" ? (
         <RemoveFormDialog
           form={{ id: saved.id, name: saved.name, prefix: saved.prefix, activeVersionNumber: saved.activeVersion?.number ?? null }}
@@ -870,10 +987,10 @@ function LoadedFormEditor({
   );
 }
 
-/** Lo elegido en el ⋮ de un dado de baja que se abre sobre el formulario (FRM-Editor-Baja): Copiar o Borrar. */
+/** Lo elegido en «Más acciones», o en el ⋮ de un dado de baja (FRM-Editor-Baja), que se abre sobre el formulario. */
 interface EditorLifecycleAction {
-  readonly kind: "copy" | "remove";
-  /** El ⋮ de la banda, que recupera el foco cuando se cierra el diálogo. */
+  readonly kind: "copy" | "deactivate" | "remove";
+  /** La fila o el ⋮ de la banda, que recupera el foco cuando se cierra el diálogo. */
   readonly trigger: HTMLButtonElement | null;
 }
 

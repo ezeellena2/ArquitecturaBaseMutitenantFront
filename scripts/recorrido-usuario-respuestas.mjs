@@ -21,8 +21,8 @@ import {
 
 const definition = (id, title, expected, extra = {}) => ({ id: `RES-${id}`, title: `Respuestas · ${title}`, expected, ...extra });
 export const respuestasDefinitions = [
-  definition("01", "Revisar las respuestas", "Plataforma prende Formularios y WhatsApp y el control conecta un número sin Meta. La Dueña arma «Proveedores de repuestos» y «Pedido de repuesto» (REP), lo publica, y un cliente con «Marta Gil» en su perfil responde dos: REP-000001, sin observaciones, y REP-000002. En «Formularios», «Respuestas» dice 2 y abre la planilla; «Filtros» › «Fallas» › «Ruido» deja solo REP-000001, con su chip. En la compu, su celda de «Observaciones» dice «Sin respuesta»; su vista rápida (en el teléfono, la pantalla completa) deja vacío el control de «Observaciones» y muestra «Actividad» y «1 de 1»; «Exportar a Excel» baja un .xlsx con esa sola respuesta y sus dos fallas en una celda, y «Tablero» muestra cuántas llegaron por día y el reparto de «Fallas».", { controlled: true }),
-  definition("02", "Del catálogo a la planilla", "En la compu, «Importar» pega tres proveedores desde Excel, los revisa y los aplica (en el teléfono, se cargan con «Agregar opción»). Sin volver a publicar, el formulario que se manda ofrece las 4 opciones y la respuesta con «Aceros Rosario» llega como REP-000003: la planilla la muestra en «Proveedor» y el Excel también.", { controlled: true }),
+  definition("01", "Revisar las respuestas", "Plataforma prende Formularios y WhatsApp y el control conecta un número sin Meta. La Dueña arma «Proveedores de repuestos» y «Pedido de repuesto» (REP), lo publica, y un cliente con «Marta Gil» en su perfil responde dos: REP-000001, sin observaciones, y REP-000002. En «Formularios», la ficha del formulario dice «Respuestas» 2 y abre la planilla; «Filtros» › «Fallas» › «Ruido» deja solo REP-000001, con su chip. En la compu, su celda de «Observaciones» dice «Sin respuesta»; su vista rápida (en el teléfono, la pantalla completa) deja vacío el control de «Observaciones» y muestra «Actividad» y «1 de 1»; «Exportar a Excel» baja un .xlsx con esa sola respuesta y sus dos fallas en una celda, y «Tablero» muestra cuántas llegaron por día y el reparto de «Fallas».", { controlled: true }),
+  definition("02", "Del catálogo a la planilla", "«Importar» (en el teléfono, en el ⋮) pega tres proveedores desde Excel, los revisa y los aplica. Sin volver a publicar, el formulario que se manda ofrece las 4 opciones y la respuesta con «Aceros Rosario» llega como REP-000003: la planilla la muestra en «Proveedor» y el Excel también.", { controlled: true }),
   definition("03", "Del campo a la planilla", "El catálogo suma el campo «CUIT» y se carga el de dos proveedores. REP-000004, con «Aceros Rosario», guarda su CUIT: la planilla suma «Proveedor · CUIT», con «—» en las respuestas de antes; ordenada por esa columna, REP-000004 va primera; la respuesta muestra el dato y el Excel lleva la columna.", { controlled: true }),
   definition("04", "Un cliente con su nombre", "En la planilla, «Cargó» dice «Marta Gil» y «Es cliente», «Sí». La respuesta dice «La respondió Marta Gil por WhatsApp el …» y «Abrir conversación» abre su chat de Clientes, sin mandarle nada.", { controlled: true }),
   definition("05", "Un enlace en otra pestaña", "Con «Fallas: Ruido» y ordenada por «Cantidad», REP-000004 a pantalla completa dice «1 de 2». Su enlace, abierto en otra pestaña, no lleva los filtros privados: dice «1 de 4», y «Volver a las respuestas» muestra la planilla sin el chip y con el mismo orden.", { controlled: true }),
@@ -451,7 +451,7 @@ export function respuestasSteps(ctx, { scenario = `walkthrough-e15-${ctx.width}`
       await startCatalog(page, { name: providersCatalogName, description: "A quiénes se les piden los repuestos." });
       await addOptions(page, partsProviders.slice(0, 1).map(({ text, code, detail }) => ({ text, code, detail })), { phone });
       catalog = await createCatalog(page);
-      await draftForm(page, base, partsForm, { phone });
+      await draftForm(page, base, partsForm);
       form = await createForm(page);
       await publishForm(page, form, 1);
       conversationId = (await conversationOf(page, customer)).id;
@@ -463,12 +463,13 @@ export function respuestasSteps(ctx, { scenario = `walkthrough-e15-${ctx.width}`
       assert.equal(saved.byLabel.Observaciones?.value ?? null, null, "Las observaciones quedaron sin respuesta.");
       await sendAndAnswer();
 
-      // `revisar-las-respuestas`: de «Formularios» a la planilla por la cantidad de respuestas.
+      // `revisar-las-respuestas`: de «Formularios» a la planilla por la cantidad de respuestas, que está en la ficha del formulario.
       const list = await openForms(page, base);
       const listed = list.items.find((item) => item.id === form.id);
       assert.equal(listed?.recordCount, 2, "«Formularios» cuenta las dos respuestas.");
       assert.equal(listed.lastRecord?.displayNumber, "REP-000002", "La última respuesta es REP-000002.");
-      const count = visibleFirst(page.locator(`a[href$="${recordsRoute(form.id)}"]`));
+      await visibleFirst(page.getByRole("button", { name: form.name, exact: true })).click();
+      const count = visibleFirst(page.getByRole("dialog").locator(`a[href$="${recordsRoute(form.id)}"]`));
       assert.equal((await count.innerText()).trim(), "2", "«Respuestas» dice 2.");
       const { columns, search } = await openRecords(page, base, form, { enter: () => count.click() });
       assert.deepEqual(search.body.items.map((row) => row.displayNumber), ["REP-000002", "REP-000001"], "Sin orden elegido, la más reciente primero.");
@@ -533,14 +534,10 @@ export function respuestasSteps(ctx, { scenario = `walkthrough-e15-${ctx.width}`
       await entered();
       await openCatalog(page, base, catalog, partsProviders[0].text);
       const added = partsProviders.slice(1);
-      if (phone) {
-        await addOptions(page, added.map(({ text, code, detail }) => ({ text, code, detail })), { phone });
-        await saveCatalog(page, catalog.id);
-      } else {
-        const { dialog, review } = await reviewImport(page, catalog, { paste: tsv(["Código", "Texto", "Detalle"], added.map(({ code, text, detail }) => [code, text, detail])) });
-        assert.deepEqual(reviewCounts(review), { rowsRead: 3, unchanged: 0, errors: 0, added: 3, changed: 0, deactivated: 0 });
-        await applyImport(page, catalog, dialog);
-      }
+      const { dialog, review } = await reviewImport(page, catalog,
+        { paste: tsv(["Código", "Texto", "Detalle"], added.map(({ code, text, detail }) => [code, text, detail])), phone });
+      assert.deepEqual(reviewCounts(review), { rowsRead: 3, unchanged: 0, errors: 0, added: 3, changed: 0, deactivated: 0 });
+      await applyImport(page, catalog, dialog);
       const { saved, questions } = await sendAndAnswer({ optionsText: `${partsProviders.length} opciones` });
       assert.equal(saved.byLabel.Proveedor?.catalogName, providersCatalogName, "La respuesta dice de qué catálogo salió.");
       const { search } = await openRecords(page, base, current);
@@ -554,7 +551,7 @@ export function respuestasSteps(ctx, { scenario = `walkthrough-e15-${ctx.width}`
       } else assert.equal((await sheetCells(page))["REP-000003"].Proveedor, "Aceros Rosario");
       const excel = await exportToExcel(page, current, { phone, count: 3 });
       assert.equal(excel.records["REP-000003"]?.Proveedor, "Aceros Rosario", "El Excel tiene el proveedor importado.");
-      return `${phone ? "Tres proveedores cargados con «Agregar opción»" : "«Importar» pegó tres proveedores desde Excel («3 nuevas») y los aplicó"}; el formulario ofreció 4 opciones sin volver a publicar y REP-000003, con «Aceros Rosario», salió en la planilla y en el Excel.`;
+      return `«Importar» pegó tres proveedores desde Excel («3 nuevas») y los aplicó; el formulario ofreció 4 opciones sin volver a publicar y REP-000003, con «Aceros Rosario», salió en la planilla y en el Excel.`;
     },
     "03": async () => {
       const current = ready();

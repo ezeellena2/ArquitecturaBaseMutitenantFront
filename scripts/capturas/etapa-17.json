@@ -5562,7 +5562,7 @@
         "readySelector": "main",
         "readyTexts": [
           "Visita a cliente",
-          "Último cambio"
+          "Versión 3"
         ],
         "responses": [
           {
@@ -6007,7 +6007,7 @@
         "actions": [],
         "readySelector": "main",
         "readyTexts": [
-          "VIS-000130",
+          "Visita a cliente",
           "4 activos"
         ],
         "responses": [
@@ -6229,7 +6229,7 @@
         "actions": [],
         "readySelector": "main",
         "readyTexts": [
-          "REL-000012",
+          "Relevamiento de obra",
           "1 dado de baja"
         ],
         "responses": [
@@ -7527,7 +7527,7 @@
         "readySelector": "main",
         "readyTexts": [
           "Visita a cliente",
-          "VIS-000130"
+          "1 dado de baja"
         ],
         "responses": [
           {
@@ -7983,7 +7983,7 @@
         "readySelector": "main",
         "readyTexts": [
           "Visita a cliente",
-          "VIS-000130"
+          "1 dado de baja"
         ],
         "responses": [
           {
@@ -9359,7 +9359,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Ordenar por: Formulario, de la A a la Z",
+            "name": "Filtros de formularios",
             "exact": true
           }
         ],
@@ -9819,7 +9819,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Ordenar por: Formulario, de la A a la Z",
+            "name": "Filtros de formularios",
             "exact": true
           }
         ],
@@ -19572,7 +19572,7 @@
         "actions": [],
         "readySelector": "main",
         "readyTexts": [
-          "VIS-000130"
+          "Visita a cliente"
         ],
         "responses": [
           {
@@ -19793,7 +19793,7 @@
         "actions": [],
         "readySelector": "main",
         "readyTexts": [
-          "VIS-000130"
+          "Visita a cliente"
         ],
         "responses": [
           {
@@ -23116,6 +23116,12 @@
         "userFixture": "visual-owner",
         "now": "2026-10-16T15:00:00Z",
         "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "General",
+            "exact": true
+          },
           {
             "type": "fill",
             "role": "textbox",
@@ -28016,7 +28022,7 @@
           }
         ],
         "readySelector": "[role=\"dialog\"]",
-        "readyText": "Reactivar",
+        "readyText": "Copiar",
         "responses": [
           {
             "method": "GET",
@@ -28355,7 +28361,7 @@
           }
         ],
         "readySelector": "[role=\"dialog\"]",
-        "readyText": "Reactivar",
+        "readyText": "Copiar",
         "responses": [
           {
             "method": "GET",

@@ -4,7 +4,7 @@ import { setTimeout as wait } from "node:timers/promises";
 import { createAssistantControl } from "./assistant-real-control.mjs";
 import { assistantApi } from "./assistant-real-ui.mjs";
 import { cargarWebApi } from "./recorrido-usuario-cargar-web.mjs";
-import { chatLog, chatsApiOf, createForm, draftForm, formsApi, openChat, publishForm, saveForm, signOutOwnerFromHome } from "./recorrido-usuario-formularios.mjs";
+import { chatLog, chatsApiOf, createForm, draftForm, formsApi, openChat, openDesignView, publishForm, saveForm, signOutOwnerFromHome } from "./recorrido-usuario-formularios.mjs";
 import { act, apiResponse, enableModule, formsModuleName, pick, sessionOf } from "./recorrido-usuario-forms.mjs";
 import { safeDiagnostic } from "./recorrido-diagnostico.mjs";
 
@@ -188,8 +188,9 @@ export async function runCasosAsistenteJourney(ctx) {
       } });
       await draftForm(page, base, { name: formName, submitLabel: "Enviar pedido", prefix: "SVE23", audience: "Customers",
         questions: [{ label: "Qué hay que reparar", type: "ShortText" }],
-      }, { phone });
+      });
       form = await createForm(page);
+      await openDesignView(page, "Canales");
       await role(page, "textbox", /Cuándo lo ofrece el asistente/u).fill("Cuando solicitan cargar un pedido de servicio técnico.");
       await saveForm(page, form);
       await publishForm(page, form, 1);
@@ -254,7 +255,7 @@ export async function runCasosAsistenteJourney(ctx) {
       const loaded = await act(page, apiResponse("GET", rulesPath),
         () => page.goto(url(`/org/formularios/${form.id}/reglas`)), { status: 200 });
       const before = await loaded.json();
-      await button(page, "Armar desde un texto").click();
+      await button(page, "Desde texto").click();
       const proposal = role(page, "dialog", "Armar desde un texto");
       await role(proposal, "textbox", "Qué tiene que pasar").fill("Cuando llegue una respuesta, prepará el PDF.");
       await act(page, apiResponse("POST", `${rulesPath}/proposals`), () => button(proposal, "Armar").click(), { status: 200 });

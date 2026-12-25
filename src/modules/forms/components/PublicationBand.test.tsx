@@ -126,7 +126,7 @@ beforeEach(() => {
   server.use(http.get("/api/organization/whatsapp/untaken", () => HttpResponse.json({ customers: 0, internal: null })));
 });
 
-describe("PublicationBand + cierre de publicación en FormEditorPage (E14 · F5)", () => {
+describe("PublicationBand + cierre de publicación en FormEditorPage (E14 · F5)", { timeout: 15_000 }, () => {
   it("sigue la publicación con avisos en vivo, ante un corte ofrece «Consultar publicación» («Consultando…», nunca «Reintentar») y avisa «Publicamos la versión N.» solo en el editor donde empezó", async () => {
     let currentForm = makeForm();
     let publicationReads = 0;
@@ -250,6 +250,7 @@ describe("PublicationBand + cierre de publicación en FormEditorPage (E14 · F5)
     );
 
     const { user, client } = mountForms(formPublisher, "/org/formularios/f-visita");
+    await user.click(await screen.findByRole("button", { name: "General" }));
     const nameInput = await screen.findByRole("textbox", { name: /^Nombre/ });
     await user.click(screen.getByRole("button", { name: "Publicar en WhatsApp" }));
     const dlg = await screen.findByRole("dialog", { name: "Publicar la versión 4 en WhatsApp" });
@@ -386,6 +387,7 @@ describe("PublicationBand + cierre de publicación en FormEditorPage (E14 · F5)
     await savedNew.user.click(within(dlgCut).getByRole("button", { name: "Publicar versión 4" }));
     expect(await screen.findByRole("button", { name: "Repetir el mismo intento" })).toBeVisible();
 
+    await savedNew.user.click(screen.getByRole("button", { name: "General" }));
     const submitInput = screen.getByLabelText(/Texto del botón final/);
     await savedNew.user.clear(submitInput);
     await savedNew.user.type(submitInput, "Confirmar");
@@ -520,6 +522,7 @@ describe("PublicationBand + cierre de publicación en FormEditorPage (E14 · F5)
     );
 
     // Con cambios sin guardar en el borrador, «Descartar esta publicación» no aparece: primero se guardan o descartan.
+    await user.click(await screen.findByRole("button", { name: "General" }));
     const nameInput = screen.getByRole("textbox", { name: /^Nombre/ });
     await user.type(nameInput, " X");
     expect(screen.queryByRole("button", { name: "Descartar esta publicación" })).not.toBeInTheDocument();

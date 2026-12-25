@@ -12,6 +12,7 @@ import { now } from "@/shared/time/serverClock";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
 import { FormError } from "@/shared/ui/FormError";
+import { BooleanText } from "@/shared/ui/format/BooleanText";
 import { DateText } from "@/shared/ui/format/DateText";
 import { FormSkeleton } from "@/shared/ui/FormSkeleton";
 import { Page } from "@/shared/ui/Page";
@@ -106,7 +107,7 @@ export function DocumentPanel({ scope, id, fileName, phone, allowReading, allowB
     </>} /> : <FormSkeleton zones={2} />;
   return phone ? detail ? body : <Page title={label} backTo={back}>{body}</Page>
     : <SidePanel open label={label} title={label} onClose={onClose}
-      returnFocusTo={() => document.querySelector<HTMLElement>(`[data-document-link="${CSS.escape(id)}"]`)}
+      returnFocusTo={() => document.querySelector<HTMLElement>(`button[data-detail-id="${CSS.escape(id)}"]`)}
       headerActions={<RecordNavButtons subject="document" previousId={previousId} nextId={nextId} onSelect={onSelect} keyboardHint />}
       footer={position !== null ? t("forms:recordDetail.position", { position: format.formatInteger(position), total: format.formatInteger(total) }) : null}>
       {body}
@@ -275,11 +276,15 @@ function DocumentReview({ detail, scope, allowReading, allowBuilding, intent, in
 
   const review = <div className="flex min-w-0 flex-col gap-4">
     <div className="grid grid-cols-2 gap-3">
+      {!phoneBack && <ReadOnlyField label={t("forms:documents.readState")}><DocumentStatus document={document} /></ReadOnlyField>}
       <ReadOnlyField label={t("forms:documents.sender")}>{formatRespondentName(document.sender, t)}</ReadOnlyField>
+      <ReadOnlyField label={t("forms:documents.customer")}><BooleanText value={document.sender.kind === "Contact"} /></ReadOnlyField>
       <ReadOnlyField label={t("forms:documents.received")}><DateText value={document.receivedAtUtc} kind="dateTime" /></ReadOnlyField>
       {document.deleteAtUtc && <ReadOnlyField label={t("forms:documents.deleteAt")}><DateText value={document.deleteAtUtc} kind="dateTime" /></ReadOnlyField>}
       {document.formName && <ReadOnlyField label={t("forms:documents.form")}>{document.formName}</ReadOnlyField>}
+      {document.company && <ReadOnlyField label={t("forms:documents.company")}>{document.company.name}</ReadOnlyField>}
     </div>
+    {document.summary && <ReadOnlyField label={t("forms:documents.summary")} long>{document.summary}</ReadOnlyField>}
     {why && <p className="text-sm text-[var(--t2)]">{why}</p>}
     {document.record && <Button asChild variant="outline"><Link to={formRecordQuickViewPath(document.record.definitionId, document.record.id)}>
       {t("forms:documents.openRecord", { number: document.record.displayNumber })}

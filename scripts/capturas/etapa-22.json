@@ -10912,6 +10912,19 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002221",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002221",
+              "name": "Visita a cliente",
+              "prefix": "VIS2",
+              "activeVersion": null,
+              "publication": null,
+              "deactivated": null
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/forms/00000000-0000-4000-8000-000000002221/rules",
             "status": 200,
             "body": {
@@ -11151,6 +11164,19 @@
             "body": {
               "customers": 0,
               "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002221",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002221",
+              "name": "Visita a cliente",
+              "prefix": "VIS2",
+              "activeVersion": null,
+              "publication": null,
+              "deactivated": null
             }
           },
           {
@@ -12597,6 +12623,19 @@
             "body": {
               "customers": 0,
               "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002221",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002221",
+              "name": "Visita a cliente",
+              "prefix": "VIS2",
+              "activeVersion": null,
+              "publication": null,
+              "deactivated": null
             }
           },
           {

@@ -29,7 +29,7 @@
         "readySelector": "main",
         "readyTexts": [
           "Visita a cliente",
-          "VIS-000130"
+          "Versión 4"
         ],
         "responses": [
           {
@@ -266,7 +266,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Estado: todos",
+            "name": "Estado",
             "exact": true
           }
         ],
@@ -1614,7 +1614,7 @@
         "now": "2026-10-15T20:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "VIS-000130",
+        "readyText": "Visita a cliente",
         "responses": [
           {
             "method": "GET",
@@ -1840,7 +1840,7 @@
         "now": "2026-10-15T20:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "VIS-000130",
+        "readyText": "Visita a cliente",
         "responses": [
           {
             "method": "GET",
@@ -2784,7 +2784,7 @@
         "readySelector": "main",
         "readyTexts": [
           "Visita a cliente",
-          "24"
+          "Versión 4"
         ],
         "responses": [
           {
@@ -3021,7 +3021,7 @@
         "readySelector": "main",
         "readyTexts": [
           "Visita a cliente",
-          "24"
+          "Versión 4"
         ],
         "responses": [
           {
@@ -4364,7 +4364,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Ordenar por: Formulario, de la A a la Z",
+            "name": "Filtros de formularios",
             "exact": true
           }
         ],
@@ -4605,7 +4605,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Ordenar por: Formulario, de la A a la Z",
+            "name": "Filtros de formularios",
             "exact": true
           }
         ],

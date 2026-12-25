@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { http, HttpResponse } from "msw";
@@ -16,6 +16,7 @@ import { fixtureAuth } from "@/test/mocks/authContext";
 import { businessE6Admin, platformOperator } from "@/test/mocks/currentUsers";
 import { meHandlerFor, referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
+import { pickerName } from "@/test/picker";
 
 export const businessManager: MeResponse = { ...businessE6Admin, features: ["assistant"], effectivePermissions: { organization: ["assistant.configure"], platform: [], companies: {} } };
 export const platformManager: MeResponse = { ...platformOperator, effectivePermissions: { organization: [], platform: [], companies: {} }, moduleCapabilities: [{ key: "assistant", available: false, canConfigure: true, canReadUsage: false }] };
@@ -26,6 +27,8 @@ export const firstModel: AssistantModelPriceResponse = { id: "11111111-1111-4111
 export const secondModel: AssistantModelPriceResponse = { ...firstModel, id: "22222222-2222-4222-8222-222222222222", name: "Modelo de prueba B", providerModelId: "test-b" };
 export const organizationSettings = (): OrganizationAssistantSettingsResponse => ({ unsupportedProvider: false, mode: "PlatformKey", modelId: firstModel.id, effort: "medium", dailyMessageLimit: 50, monthlyBudget: { amount: 100, currency: "USD" }, allowOwnKey: true, hasAlertRecipient: true, retentionDays: 30, hasKey: true, maskedKeySuffix: "last", version: 10, platformKeyModels: [firstModel], ownKeyModels: [firstModel, secondModel] });
 export const platformSettings = (): PlatformAssistantSettingsResponse => ({ unsupportedProvider: false, defaultModelId: firstModel.id, allowedModelIds: [firstModel.id], effort: "medium", dailyMessageLimit: 50, monthlyOrganizationBudget: { amount: 100, currency: "USD" }, monthlyPersonalBudget: { amount: 50, currency: "USD" }, personalEnabled: false, retentionDays: 30, hasKey: true, maskedKeySuffix: "last", version: 20 });
+/** El selector de «Modelos permitidos», también con otra sección abierta (sigue montado); no la fila del resumen de General. */
+export const defaultModelPicker = () => screen.getByRole("button", { name: pickerName("Modelo por defecto"), hidden: true, expanded: false });
 export function settingsHandlers(org = organizationSettings(), platform = platformSettings()) {
   const reference = referenceDataFixture();
   server.use(http.get("/api/reference-data", () => HttpResponse.json({ ...reference, currencies: [...reference.currencies, { ...reference.currencies[0], code: "USD", name: "Dólar estadounidense", displaySymbol: "USD", symbol: "$", minorUnits: 2 }] })),

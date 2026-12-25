@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import type { AssistantModelPriceResponse } from "@/modules/assistant/api/types";
 import es from "@/modules/assistant/locales/es/assistant.json";
 import en from "@/modules/assistant/locales/en/assistant.json";
-import { modelErrorFields, modelFormSchema, modelFormValues } from "./modelForm";
+import { firstModelPart, modelErrorFields, modelFormSchema, modelFormValues, modelPartOf } from "./modelForm";
 
 const translation = createInstance();
 beforeAll(async () => { await translation.init({ lng: "es", resources: { es: { assistant: es }, en: { assistant: en } }, initAsync: false }); });
@@ -55,8 +55,8 @@ describe("formulario técnico del catálogo", () => {
   it.each([null, { amount: 0, currency: "USD" }, { amount: -1, currency: "USD" }, { amount: 1e12, currency: "USD" }, { amount: 1, currency: "ARS" }])("rechaza tarifa técnica inválida %j", (price) => {
     const next = values(); next.technical.cacheReadPricePerMillion = price; expect(parse(next).success).toBe(false);
   });
-  it("un tramo largo completo conserva seis datos y un tramo vacío se elimina con null", () => {
-    const next = values(); next.technical.longContext = tier;
+  it("un tramo largo completo conserva seis datos y sin contexto largo viaja null", () => {
+    const next = values(); next.technical.longContext = { enabled: true, ...tier };
     const result = parse(next); expect(result.success).toBe(true);
     if (!result.success) throw result.error;
     expect(result.data.technical.longContext).toEqual(tier);
@@ -64,14 +64,37 @@ describe("formulario técnico del catálogo", () => {
     if (!cleared.success) throw cleared.error;
     expect(cleared.data.technical.longContext).toBeNull();
   });
+  it("con la casilla apagada, lo que quedó escrito ni frena el guardado ni viaja, esté completo o a medias", () => {
+    for (const written of [tier, { ...tier, outputPricePerMillion: null }, { ...tier, inputTokensThreshold: 999999999 }]) {
+      const next = values(); next.technical.longContext = { enabled: false, ...written };
+      const result = parse(next); expect(result.success).toBe(true);
+      if (!result.success) throw result.error;
+      expect(result.data.technical.longContext).toBeNull();
+    }
+  });
+  it("con la casilla prendida y nada escrito, pide los seis datos", () => {
+    const next = values(); next.technical.longContext = { ...next.technical.longContext, enabled: true };
+    const result = parse(next); expect(result.success).toBe(false);
+    if (result.success) throw new Error("Un tramo vacío no puede pasar.");
+    expect(result.error.issues.map((issue) => issue.path.at(-1)).sort()).toEqual(Object.keys(tier).sort());
+  });
+  it("la casilla sale de la lectura", () => {
+    expect(modelFormValues(model).technical.longContext.enabled).toBe(false);
+    expect(modelFormValues({ ...model, technical: { ...model.technical!, longContext: tier } }).technical.longContext).toEqual({ enabled: true, ...tier });
+  });
+  it("cada campo sabe en qué parte del diálogo está y manda la primera con error", () => {
+    expect(["name", "inputPricePerMillion", "technical.efforts", "technical.supportsPdf", "technical.maxInputTokens", "technical.cacheReadPricePerMillion", "technical.longContext.inputTokensThreshold"].map(modelPartOf))
+      .toEqual(["model", "model", "capabilities", "capabilities", "limits", "limits", "limits"]);
+    expect(firstModelPart(["technical.maxInputTokens", "technical.efforts"])).toBe("capabilities"); expect(firstModelPart([])).toBeUndefined();
+  });
   it.each(["inputTokensThreshold", "inputPricePerMillion", "outputPricePerMillion", "cacheReadPricePerMillion", "cacheWrite5MinutesPricePerMillion", "cacheWrite1HourPricePerMillion"] as const)("un tramo parcial señala el dato faltante %s", (field) => {
-    const next = values(); next.technical.longContext = { ...tier, [field]: null };
+    const next = values(); next.technical.longContext = { enabled: true, ...tier, [field]: null };
     const result = parse(next); expect(result.success).toBe(false);
     if (result.success) throw new Error("Un tramo parcial no puede pasar.");
     expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ["technical", "longContext", field] })]));
   });
   it.each([200000, 200001])("el umbral %s debe ser inferior al contexto", (threshold) => {
-    const next = values(); next.technical.longContext = { ...tier, inputTokensThreshold: threshold }; expect(parse(next).success).toBe(false);
+    const next = values(); next.technical.longContext = { enabled: true, ...tier, inputTokensThreshold: threshold }; expect(parse(next).success).toBe(false);
   });
   it.each([["es", "Elegí al menos un esfuerzo."], ["en", "Select at least one effort."]])("traduce la validación en %s", (language, message) => {
     const next = values(); next.technical.efforts = [];

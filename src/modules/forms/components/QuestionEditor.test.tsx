@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { useState } from "react";
@@ -10,7 +10,6 @@ import { createQueryClient } from "@/shared/api/queryClient";
 import { AppChromeProvider } from "@/shared/ui/app/AppChrome";
 import { server } from "@/test/mocks/server";
 import { choose, pickerName } from "@/test/picker";
-import { asPhone, cardData } from "@/test/utils/phone";
 import { QuestionEditor } from "./QuestionEditor";
 import { createEmptyQuestion, splitEditorItems, type FormEditorItem } from "../lib/formDraft";
 import { formLimits } from "../lib/formLimits";
@@ -47,6 +46,13 @@ function mountEditor(initial: readonly FormEditorItem[], { editable = true, phon
       </AppProviders>,
     ),
   };
+}
+
+/** Título y bloque se agregan desde el ⋮ del encabezado. */
+async function addFromMenu(user: ReturnType<typeof userEvent.setup>, name: string) {
+  (await screen.findByRole("button", { name: "Más para agregar" })).focus();
+  await user.keyboard("{Enter}");
+  await user.click(await screen.findByRole("menuitem", { name }));
 }
 
 const savedItems: readonly FormEditorItem[] = [
@@ -96,42 +102,53 @@ const savedItems: readonly FormEditorItem[] = [
 ];
 
 describe("QuestionEditor (E14 · F3)", () => {
-  it("edita el bloque móvil en una hoja con las preguntas de sus ítems y vuelve al bloque al terminar", async () => {
+  it.each([false, true])("edita el bloque en lugar de la lista, con las preguntas de sus ítems, y vuelve a su fila al terminar (móvil: %s)", async (phone) => {
     const block = createRowsBlock("Productos");
     const initial = appendRowsQuestion(
       [{ itemKind: "question", question: block }, ...savedItems],
       block,
       { ...createEmptyQuestion("Number"), label: "Cantidad", required: true },
     );
-    const { user } = mountEditor(initial, { phone: true });
+    const { user } = mountEditor(initial, { phone });
 
-    const trigger = screen.getByRole("button", { name: "Editar Productos" });
-    await user.click(trigger);
-    const sheet = within(screen.getByRole("dialog", { name: "Productos" }));
-    expect(sheet.getByRole("textbox", { name: /^Nombre/ })).toHaveValue("Productos");
-    expect(sheet.getByRole("textbox", { name: "Mínimo" })).toHaveValue("1");
-    expect(sheet.getByRole("heading", { name: "Preguntas de cada ítem" })).toBeVisible();
-    expect(sheet.getByText("Cantidad")).toBeVisible();
-    expect(sheet.getByText("Número")).toBeVisible();
-    expect(sheet.queryByText("Cliente")).not.toBeInTheDocument();
-    expect(sheet.queryByRole("button", { name: "Cancelar" })).not.toBeInTheDocument();
+    await user.click(await screen.findByRole("button", { name: "Editar Productos" }));
+    const panel = screen.getByRole("group", { name: "Productos" });
+    expect(panel).toHaveFocus();
+    expect(within(panel).getByRole("textbox", { name: /^Nombre/ })).toHaveValue("Productos");
+    expect(within(panel).getByRole("textbox", { name: "Mínimo" })).toHaveValue("1");
+    expect(within(panel).getByRole("heading", { name: "Preguntas de cada ítem" })).toBeVisible();
+    expect(within(panel).getByRole("button", { name: "Editar Cantidad" })).toHaveAccessibleDescription("Número, Obligatoria");
+    expect(screen.queryByText("Cliente")).not.toBeInTheDocument();
 
-    await user.click(sheet.getByRole("button", { name: "Listo" }));
-    expect(trigger).toHaveFocus();
+    await user.click(within(panel).getByRole("button", { name: "Listo" }));
+    expect(screen.getByRole("button", { name: "Editar Productos" })).toHaveFocus();
   });
 
-  it("abre una pregunta en el lugar en escritorio con sus cuatro columnas de datos (263, 285), pide confirmación al cambiar el tipo de una guardada y al quitarla, y calcula start en los títulos (88)", async () => {
+  it("lista las preguntas numeradas con su tipo, abre cada una en lugar de la lista, pide confirmación al cambiar el tipo de una guardada y al quitarla, y calcula start en los títulos (88)", async () => {
     const { user } = mountEditor(savedItems);
 
     expect(await screen.findByText("Elegir varias, hasta 3")).toBeVisible();
 
-    await user.click(screen.getByRole("button", { name: "Agregar título" }));
+    await addFromMenu(user, "Agregar título");
     const titleInput = screen.getByRole("textbox", { name: /^Título/ });
     await user.type(titleInput, "Cierre");
     await user.click(screen.getByRole("button", { name: "Listo" }));
     expect(screen.getByTestId("starts")).toHaveTextContent('[{"text":"Cierre","start":2}]');
 
+    await user.click(screen.getByRole("button", { name: "Cambiar el orden" }));
+    expect(screen.getByRole("heading", { name: "Orden de preguntas" })).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Editar Cliente" })).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole("button", { name: "Listo" })).toHaveFocus());
     await user.click(screen.getByRole("button", { name: "Subir Cierre" }));
+    expect(screen.getByText("Ahora está en el lugar 2 de 3.")).toHaveAttribute("role", "status");
+    // En la punta, la flecha usada se apaga y el foco pasa a la otra.
+    await user.click(screen.getByRole("button", { name: "Subir Fallas" }));
+    await user.click(screen.getByRole("button", { name: "Subir Fallas" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Bajar Fallas" })).toHaveFocus());
+    await user.click(screen.getByRole("button", { name: "Bajar Fallas" }));
+    await user.click(screen.getByRole("button", { name: "Bajar Fallas" }));
+    await user.click(screen.getByRole("button", { name: "Listo" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Cambiar el orden" })).toHaveFocus());
     expect(screen.getByTestId("starts")).toHaveTextContent('[{"text":"Cierre","start":1}]');
 
     await user.click(screen.getByRole("button", { name: "Editar Cliente" }));
@@ -142,10 +159,13 @@ describe("QuestionEditor (E14 · F3)", () => {
     await user.click(screen.getByRole("button", { name: "Listo" }));
     expect(screen.getByText("Fecha")).toBeVisible();
 
+    await user.click(screen.getByRole("button", { name: "Editar Fallas" }));
     await user.click(screen.getByRole("button", { name: "Quitar Fallas" }));
     const removeDialog = await screen.findByRole("dialog", { name: "¿Quitar la pregunta?" });
     await user.click(within(removeDialog).getByRole("button", { name: "Quitar pregunta" }));
     expect(screen.queryByText("Fallas")).not.toBeInTheDocument();
+    // Quitada la última, el foco queda en la fila anterior y no se pierde.
+    await waitFor(() => expect(screen.getByRole("button", { name: "Editar Cierre" })).toHaveFocus());
     expect(screen.getByTestId("starts")).toHaveTextContent('[{"text":"Cierre","start":1}]');
   });
 
@@ -173,106 +193,38 @@ describe("QuestionEditor (E14 · F3)", () => {
     expect(screen.getByText(`${formLimits.questionLabel}/${formLimits.questionLabel}`)).toBeVisible();
   });
 
-  it("en el teléfono muestra tarjetas con DetailGrid y edita en hoja inferior con botones fijos abajo", async () => {
-    const restore = asPhone();
-    try {
-      const { user, container } = mountEditor(savedItems, { phone: true });
-      expect(await screen.findByText("Elegir varias, hasta 3")).toBeVisible();
-      // M-FRM-Editor: como en el escritorio, «Agregar título» va antes que «Agregar pregunta».
-      expect(screen.getAllByRole("button", { name: /^Agregar (título|pregunta)$/ }).map((button) => button.textContent)).toEqual([
-        "Agregar título",
-        "Agregar pregunta",
-      ]);
-      const cards = [...container.querySelectorAll("li")];
-      expect(cards.length).toBe(2);
-      expect(cardData(cards[1]!)).toEqual([
-        ["Tipo", "Elegir varias, hasta 3"],
-        ["Obligatoria", "Sí"],
-      ]);
-
-      await user.click(screen.getByRole("button", { name: "Editar Cliente" }));
-      const sheet = await screen.findByRole("dialog", { name: "Editar pregunta" });
-      const labelInput = within(sheet).getByRole("textbox", { name: /^Pregunta/ });
-      await user.clear(labelInput);
-      await user.type(labelInput, "Razón social");
-      await user.click(within(sheet).getByRole("button", { name: "Listo" }));
-      expect(screen.getByText("Razón social")).toBeVisible();
-    } finally {
-      restore();
-    }
+  it("solo lectura: abre la pregunta sin poder tocarla, y no ofrece agregar, ordenar ni quitar", async () => {
+    const { user } = mountEditor(savedItems, { editable: false });
+    await user.click(await screen.findByRole("button", { name: "Ver pregunta Fallas" }));
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Quitar Fallas" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Listo" }));
+    expect(screen.getAllByRole("button").map((button) => button.getAttribute("aria-label"))).toEqual(["Ver pregunta Cliente", "Ver pregunta Fallas"]);
   });
 
-  it("en el teléfono, «Listo» aplica la hoja sobre la pregunta de ahora: conserva los ids que asignó un guardado mientras estaba abierta", async () => {
-    const restore = asPhone();
-    try {
-      const fallas = savedItems[1]!.itemKind === "question" ? savedItems[1]!.question : null;
-      const unsaved: FormEditorItem = {
-        itemKind: "question",
-        question: { ...fallas!, fieldId: null, options: fallas!.options.map((option) => ({ ...option, choiceId: null })) },
-      };
-      function SavingHarness() {
-        const [items, setItems] = useState<readonly FormEditorItem[]>([unsaved]);
-        return (
-          <>
-            <QuestionEditor items={items} onChange={setItems} editable />
-            <button type="button" data-testid="saved" onClick={() => setItems([savedItems[1]!])} />
-            <output data-testid="items">{JSON.stringify(items)}</output>
-          </>
-        );
-      }
-      const user = userEvent.setup();
-      render(
-        <AppProviders client={createQueryClient({ queries: { retry: false } })} modules={moduleComposition}>
-          <AppChromeProvider value={{ phone: true, parent: null, subtitle: null, hideBottomNav: () => {} }}>
-            <SavingHarness />
-          </AppChromeProvider>
-        </AppProviders>,
-      );
-
-      await user.click(await screen.findByRole("button", { name: "Editar Fallas" }));
-      const sheet = await screen.findByRole("dialog", { name: "Editar pregunta" });
-      // Con la hoja abierta llega el 200 del guardado, que le asigna ids a la pregunta y a sus opciones.
-      fireEvent.click(screen.getByTestId("saved"));
-      const labelInput = within(sheet).getByRole("textbox", { name: /^Pregunta/ });
-      await user.clear(labelInput);
-      await user.type(labelInput, "Fallas del equipo");
-      await user.click(within(sheet).getByRole("button", { name: "Listo" }));
-
-      const [item] = JSON.parse(screen.getByTestId("items").textContent ?? "[]") as FormEditorItem[];
-      expect(item?.itemKind === "question" && item.question).toMatchObject({
-        label: "Fallas del equipo",
-        fieldId: "f2",
-        options: [{ localKey: "o1", choiceId: "c1" }, { localKey: "o2", choiceId: "c2" }],
-      });
-    } finally {
-      restore();
+  it("al confirmar el tipo conserva los ids que asignó un guardado mientras el aviso estaba abierto", async () => {
+    const unsaved = { ...createEmptyQuestion("Choice"), localKey: "q2", label: "Fallas", options: [{ localKey: "o1", choiceId: null, label: "Frío" }] };
+    function SavingHarness() {
+      const [items, setItems] = useState<readonly FormEditorItem[]>([{ itemKind: "question", question: unsaved }]);
+      return <>
+        <QuestionEditor items={items} onChange={setItems} editable />
+        <button type="button" data-testid="saved" onClick={() => setItems([savedItems[1]!])} />
+        <output data-testid="items">{JSON.stringify(items)}</output>
+      </>;
     }
+    const user = userEvent.setup();
+    render(<AppProviders client={createQueryClient({ queries: { retry: false } })} modules={moduleComposition}><SavingHarness /></AppProviders>);
+    await user.click(await screen.findByRole("button", { name: "Editar Fallas" }));
+    await choose(user, "Tipo de respuesta", "Fecha");
+    fireEvent.click(screen.getByTestId("saved"));
+    await user.click(screen.getByRole("button", { name: "Cambiar tipo" }));
+    const [item] = JSON.parse(screen.getByTestId("items").textContent ?? "[]") as FormEditorItem[];
+    expect(item?.itemKind === "question" && item.question.kind).toBe("Date");
+    expect(item?.itemKind === "question" && item.question.maxSelections).toBe("3");
   });
 });
 
 describe("Mostrar si (E19 · F2)", () => {
-  it("al cancelar en el teléfono descarta el texto y la casilla y vuelve a Editar Monto", async () => {
-    const question = { ...createEmptyQuestion("Number"), label: "Monto", required: false };
-    const { user } = mountEditor([{ itemKind: "question", question }], { phone: true });
-    const edit = screen.getByRole("button", { name: "Editar Monto" });
-    const sheet = () => within(screen.getByRole("dialog", { name: "Editar pregunta" }));
-    const required = () => sheet().getByRole("checkbox", { name: "Obligatoria" });
-    const label = () => sheet().getByRole("textbox", { name: /^Pregunta/ });
-
-    await user.click(edit);
-    await user.clear(label());
-    await user.paste("Importe");
-    await user.click(required());
-    expect(required()).toBeChecked();
-    await user.click(sheet().getByRole("button", { name: "Cancelar" }));
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(edit).toHaveFocus();
-    await user.click(edit);
-    expect(label()).toHaveValue("Monto");
-    expect(required()).not.toBeChecked();
-  });
-
   it.each([false, true])("confirma la pérdida de Mostrar si al convertir a Cálculo (móvil: %s)", async (phone) => {
     const source = { ...createEmptyQuestion(), fieldId: "motivo", clientFieldId: undefined, label: "Motivo" };
     const target = { ...createEmptyQuestion(), fieldId: phone ? "detalle" : null, label: "Detalle", visibleIf: [
@@ -318,6 +270,7 @@ describe("Mostrar si (E19 · F2)", () => {
     const { user } = mountEditor([amount, details, late].map((question) => ({ itemKind: "question", question })));
     await user.click(await screen.findByRole("button", { name: "Editar Monto" }));
     expect(screen.getByRole("button", { name: "Agregar condición" })).toHaveAccessibleDescription("No hay preguntas anteriores que sirvan.");
+    await user.click(screen.getByRole("button", { name: "Listo" }));
     await user.click(screen.getByRole("button", { name: "Editar Detalle" }));
     await user.click(screen.getByRole("button", { name: "Agregar condición" }));
     await user.click(screen.getByRole("button", { name: pickerName("Pregunta") }));
@@ -336,12 +289,15 @@ describe("Mostrar si (E19 · F2)", () => {
     ] };
     const { user } = mountEditor([photo, detail].map((question) => ({ itemKind: "question", question })), { filesAvailable: true });
     expect(await screen.findByText("Corregir")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Editar Detalle" })).toHaveAccessibleDescription(/Con «Mostrar si».*Corregir/);
     await user.click(await screen.findByRole("button", { name: "Editar Detalle" }));
     expect(screen.getByText("La pregunta se quitó, cambió de tipo o ya no está antes. Elegí otra.")).toBeVisible();
     await choose(user, "Pregunta", "Comprobante");
     expect(screen.getByRole("button", { name: "Condición está respondida" })).toBeVisible();
     expect(screen.getByText("WhatsApp no muestra una condición sobre una foto o un documento, o no puede ocultarla acá.")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Listo" }));
     expect(screen.queryByText("Corregir")).not.toBeInTheDocument();
+    expect(screen.getByText("Con «Mostrar si»")).toBeVisible();
   });
 });
 
@@ -394,17 +350,16 @@ describe("Cálculo (E19 · F3)", () => {
       expect.soft(screen.queryByRole("option", { name: "Descuento" })).not.toBeInTheDocument();
       await user.click(screen.getByRole("option", { name: "Cantidad" }));
 
-      const sheet = within(screen.getByRole("dialog"));
-      await user.type(sheet.getByRole("textbox", { name: /^Pregunta/ }), "Unidades");
-      await user.click(sheet.getByRole("button", { name: "Listo" }));
+      await user.type(screen.getByRole("textbox", { name: /^Pregunta/ }), "Unidades");
+      await user.click(screen.getByRole("button", { name: "Listo" }));
       await user.click(screen.getByRole("button", { name: "Editar Unidades" }));
       expect(within(screen.getByRole("group", { name: "Fórmula" })).getByText("Cantidad")).toBeVisible();
     });
 
     it("ofrece las preguntas exteriores y la suma del bloque en un cálculo de todo el formulario", async () => {
       const { user } = mountEditor(initial, { phone: true });
-      const sectionHeading = screen.getByRole("heading", { name: "Preguntas" });
-      await user.click(within(sectionHeading.parentElement!).getByRole("button", { name: "Agregar pregunta" }));
+      // El «+» del encabezado, antes que «Agregar pregunta» del bloque.
+      await user.click(screen.getAllByRole("button", { name: "Agregar pregunta" })[0]!);
       await choose(user, "Tipo de respuesta", "Cálculo");
       await choose(user, "Agregar dato", "Pregunta");
       await user.click(screen.getByRole("button", { name: pickerName("Pregunta") }));
@@ -418,7 +373,7 @@ describe("Cálculo (E19 · F3)", () => {
       expect(within(screen.getByRole("group", { name: "Fórmula" })).getByText("Suma de Productos · Cantidad")).toBeVisible();
     });
 
-    it("usa la nueva posición al sacar un cálculo guardado del bloque en la hoja móvil", async () => {
+    it("usa la nueva posición al sacar un cálculo guardado del bloque", async () => {
       const subtotal = { ...createEmptyQuestion("Calculation"), fieldId: "subtotal-guardado", label: "Subtotal" };
       const { user } = mountEditor(appendRowsQuestion(initial, block, subtotal), { phone: true });
       await user.click(screen.getByRole("button", { name: "Editar Subtotal" }));
@@ -451,26 +406,27 @@ describe("Cálculo (E19 · F3)", () => {
     expect(screen.queryByRole("option", { name: "Descripción" })).not.toBeInTheDocument();
   });
 
-  it("conserva la edición móvil abierta si la precisión del cálculo es inválida", async () => {
-    const restore = asPhone();
-    try {
-      const result = { ...createEmptyQuestion("Calculation"), label: "Total" };
-      const { user } = mountEditor([{ itemKind: "question", question: result }], { phone: true });
-      await user.click(await screen.findByRole("button", { name: "Editar Total" }));
-      const dialog = await screen.findByRole("dialog");
-      const field = within(dialog).getByRole("textbox", { name: "Decimales" });
-      fireEvent.change(field, { target: { value: "7" } });
-      await user.click(within(dialog).getByRole("button", { name: "Listo" }));
-      expect(dialog).toBeVisible();
-      expect(field).toHaveAttribute("aria-invalid", "true");
-      fireEvent.change(field, { target: { value: "3" } });
-      await user.click(within(dialog).getByRole("button", { name: "Listo" }));
-      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-      await user.click(screen.getByRole("button", { name: "Editar Total" }));
-      expect(within(await screen.findByRole("dialog")).getByRole("textbox", { name: "Decimales" })).toHaveValue("3");
-    } finally {
-      restore();
-    }
+  it("prueba el cálculo con valores de ejemplo: resultado con su moneda, dato faltante, divisor cero y redondeo al par, sin tocar el formulario", async () => {
+    const amount = { ...createEmptyQuestion("Number"), label: "Importe" };
+    const units = { ...createEmptyQuestion("Number"), label: "Unidades" };
+    const result = { ...createEmptyQuestion("Calculation"), label: "Precio", calculationAmount: true, calculation: {
+      decimals: 2, currency: "ARS",
+      tokens: [{ kind: "question" as const, fieldId: amount.clientFieldId! }, { kind: "op" as const, op: "/" as const }, { kind: "question" as const, fieldId: units.clientFieldId! }],
+    } };
+    const { user } = mountEditor([amount, units, result].map((question) => ({ itemKind: "question", question })));
+    await user.click(await screen.findByRole("button", { name: "Editar Precio" }));
+    const trial = within(screen.getByRole("group", { name: "Probar cálculo" }));
+    await user.type(trial.getByRole("textbox", { name: "Importe" }), "20,15");
+    expect(trial.getByText("Sin respuesta")).toBeVisible();
+    expect(trial.getByText("Falta un dato. La carga puede continuar.")).toBeVisible();
+    await user.type(trial.getByRole("textbox", { name: "Unidades" }), "2");
+    expect(trial.getByRole("status")).toHaveTextContent(/\$\s*10,08/);
+    expect(trial.getByText("Se redondea a 2 decimales; un empate va al número par.")).toBeVisible();
+    await user.clear(trial.getByRole("textbox", { name: "Unidades" }));
+    await user.type(trial.getByRole("textbox", { name: "Unidades" }), "0");
+    expect(trial.getByText("El divisor es cero. La carga puede continuar.")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Quitar pieza 3" }));
+    expect(trial.getByText("Completá la fórmula para probarla.")).toBeVisible();
   });
 
   it("compone la fórmula en el editor y obtiene los decimales de la moneda elegida", async () => {
@@ -499,18 +455,22 @@ describe("Cálculo (E19 · F3)", () => {
 describe("Bloque de preguntas (E19 · F4)", () => {
   it("abre el bloque, deriva obligatoriedad del mínimo, agrega una pregunta numerada y lo quita con confirmación", async () => {
     const { user, container } = mountEditor([]);
-    await user.click(await screen.findByRole("button", { name: "Agregar bloque" }));
-    expect(screen.getByRole("button", { name: "Agregar bloque" })).toHaveAccessibleDescription("Ya hay un bloque.");
+    await addFromMenu(user, "Agregar bloque");
     expect(screen.getByRole("textbox", { name: "Mínimo" })).toHaveValue("1");
     expect(screen.getByRole("textbox", { name: "Máximo" })).toHaveValue("20");
     const minimum = screen.getByRole("textbox", { name: "Mínimo" });
     await user.clear(minimum);
     await user.type(minimum, "0");
-    const rowsHeading = screen.getByText("Preguntas de cada ítem").closest("li")!;
-    await user.click(within(rowsHeading).getByRole("button", { name: "Agregar pregunta" }));
+    await user.click(screen.getByRole("button", { name: "Agregar pregunta" }));
     expect(screen.getByText("1.1")).toBeVisible();
     expect(screen.getByRole("checkbox", { name: "Se carga varias veces" })).toBeChecked();
     expect(await axe(container)).toHaveNoViolations();
+    await user.click(screen.getByRole("button", { name: "Listo" }));
+    screen.getByRole("button", { name: "Más para agregar" }).focus();
+    await user.keyboard("{Enter}");
+    expect(await screen.findByRole("menuitem", { name: "Agregar bloque" })).toHaveAccessibleDescription("Ya hay un bloque.");
+    await user.keyboard("{Escape}");
+    await user.click(screen.getByRole("button", { name: "Editar Bloque" }));
     await user.click(screen.getByRole("button", { name: "Quitar Bloque" }));
     const dialog = await screen.findByRole("dialog", { name: "¿Quitar el bloque?" });
     expect(within(dialog).getByText("Se quitan el bloque «Bloque» y su pregunta.")).toBeVisible();
@@ -557,6 +517,5 @@ it("elige el origen en la pieza y deriva la obligatoriedad a partir del mínimo"
   await user.clear(min);
   await user.type(min, "1");
   await user.click(screen.getByRole("button", { name: "Listo" }));
-  expect(screen.getByText("Foto, hasta 1")).toBeVisible();
-  expect(screen.getByText("Sí")).toBeVisible();
+  expect(screen.getByRole("button", { name: "Editar Pregunta sin texto" })).toHaveAccessibleDescription("Foto, hasta 1, Obligatoria");
 });

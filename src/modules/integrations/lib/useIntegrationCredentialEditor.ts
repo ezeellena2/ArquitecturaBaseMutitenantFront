@@ -9,35 +9,37 @@ import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { applyApiErrorToForm } from "@/shared/api/formErrors";
 import { useEditForm } from "@/shared/hooks/useEditForm";
 import { useMountedRef } from "@/shared/hooks/useMountedRef";
-import { credentialKey, createIntegrationCredential, credentialsKey, updateIntegrationCredential, type IntegrationCredentialCreated, type IntegrationCredentialDetail, type IntegrationScope } from "../api/credentials";
-import { credentialFormValues, credentialSchema } from "../lib/credentialForm";
-import { useIssueIntegrationCredential } from "../lib/useIssueIntegrationCredential";
+import { credentialKey, createIntegrationCredential, credentialsKey, updateIntegrationCredential, type CredentialRoleInput, type IntegrationCredentialCreated, type IntegrationCredentialDetail, type IntegrationScope } from "../api/credentials";
+import { credentialFormValues, credentialRoleInputs, credentialSchema } from "./credentialForm";
+import { useIssueIntegrationCredential } from "./useIssueIntegrationCredential";
 
 interface EditorOptions {
   credential?: IntegrationCredentialDetail;
   scope?: IntegrationScope;
   onSecret: (credential: IntegrationCredentialCreated) => void;
   onSaved?: (credential: IntegrationCredentialDetail) => void;
+  /** El servidor rechazó un dato que ya quedó marcado en su campo. */
+  onFieldError?: () => void;
   limit: ReturnType<typeof useRetryAfterCountdown>;
 }
 
 const serverFields = { name: "name", description: "description", roles: "roles", expiresInDays: "expiresInDays", reason: "reason" } as const;
 
-export function useIntegrationCredentialEditor({ credential, scope, onSaved, onSecret, limit }: EditorOptions) {
+export function useIntegrationCredentialEditor({ credential, scope, onSaved, onSecret, onFieldError, limit }: EditorOptions) {
   const { t } = useTranslation("integrations");
   const client = useQueryClient();
   const mounted = useMountedRef();
   const [failure, setFailure] = useState<unknown>();
   const { form, version, resetTo } = useEditForm({ read: credential, toValues: credentialFormValues, resolver: zodResolver(credentialSchema(t, Boolean(scope))) });
-  const create = useIssueIntegrationCredential(({ reason, ...request }: { name: string; description?: string; roles: ReturnType<typeof credentialFormValues>["roles"]; expiresInDays: number; reason?: string }, key) =>
+  const create = useIssueIntegrationCredential(({ reason, ...request }: { name: string; description?: string; roles: CredentialRoleInput[]; expiresInDays: number; reason?: string }, key) =>
     createIntegrationCredential(request, key, scope, reason));
-  const update = useMutation({ mutationFn: ({ id, ...request }: { id: string; name: string; description?: string; roles: ReturnType<typeof credentialFormValues>["roles"]; version: number }) =>
+  const update = useMutation({ mutationFn: ({ id, ...request }: { id: string; name: string; description?: string; roles: CredentialRoleInput[]; version: number }) =>
     updateIntegrationCredential(id, request), meta: { handlesError: true } });
   const pending = create.isPending || update.isPending;
   const submit = form.handleSubmit(async ({ name, description, roles, reason, expiresInDays }) => {
     if (pending || limit.isRunning || credential?.status === "revoked") return;
     setFailure(undefined);
-    const fields = { name, description: description || undefined, roles };
+    const fields = { name, description: description || undefined, roles: credentialRoleInputs(roles) };
     try {
       if (!credential) {
         const issued = await create.issue({ ...fields, expiresInDays, reason });
@@ -61,7 +63,7 @@ export function useIntegrationCredentialEditor({ credential, scope, onSaved, onS
       if (error instanceof ApiError && applyApiErrorToForm(error, form.setError, serverFields, {
         "Integrations.Credential.NameTaken": { field: "name", message: t("form.nameTaken") },
         "Integrations.Credential.OwnerRoleNotAllowed": { field: "roles", message: t("form.ownerNotAllowed") },
-      })) return;
+      })) { onFieldError?.(); return; }
       setFailure(error);
     }
   });

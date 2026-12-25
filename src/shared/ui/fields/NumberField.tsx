@@ -9,6 +9,9 @@ interface NumberFieldProps {
   value: number | null;
   onChange: (value: number | null) => void;
   onValidityChange?: (isValid: boolean) => void;
+  /** El texto que no se pudo leer, para que vuelva con su aviso si el campo se desmonta (otra pestaña de la pantalla). */
+  unread?: string;
+  onUnreadChange?: (text: string | undefined) => void;
   digits?: number;
   id?: string;
   name?: string;
@@ -27,36 +30,37 @@ interface NumberFieldProps {
 }
 
 /** Cantidad cultural; digits fija la escala si el contrato lo requiere. */
-export function NumberField({ value, onChange, onValidityChange, digits, id, name, disabled, required, placeholder,
+export function NumberField({ value, onChange, onValidityChange, unread, onUnreadChange, digits, id, name, disabled, required, placeholder,
   "aria-invalid": externalInvalid, "aria-describedby": externalDescription, "aria-label": label, unit, disabledReason }: NumberFieldProps) {
   const format = useFormat();
   const { t } = useTranslation();
   const messageId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
-  const [draft, setDraft] = useState<string | null>(null);
+  const [draft, setDraft] = useState<string | null>(unread ?? null);
   // 207: el número que se lee de dos maneras tiene su propio aviso.
-  const [problem, setProblem] = useState<"invalidNumber" | "numberAmbiguous" | null>(null);
+  const [problem, setProblem] = useState(() => unread === undefined ? null : read(unread).problem);
   const invalid = problem !== null;
-  const [touched, setTouched] = useState(false);
+  const [touched, setTouched] = useState(unread !== undefined);
   const displayed = !format.isLoading && value !== null
     ? digits === undefined ? format.formatQuantity(value) : format.formatDecimal(value, digits) : "";
   const inputValue = draft ?? displayed;
 
-  function change(input: string) {
-    setDraft(input);
+  function read(input: string): { value: number | null; problem: "invalidNumber" | "numberAmbiguous" | null } {
     try {
-      const parsed = format.parseDecimal(input);
-      inputRef.current?.setCustomValidity("");
-      setProblem(null);
-      onValidityChange?.(true);
-      onChange(parsed);
+      return { value: format.parseDecimal(input), problem: null };
     } catch (error) {
-      const next = error instanceof NumberAmbiguousError ? "numberAmbiguous" : "invalidNumber";
-      inputRef.current?.setCustomValidity(t(`fields.${next}`));
-      setProblem(next);
-      onValidityChange?.(false);
-      onChange(null);
+      return { value: null, problem: error instanceof NumberAmbiguousError ? "numberAmbiguous" : "invalidNumber" };
     }
+  }
+
+  function change(input: string) {
+    const next = read(input);
+    setDraft(input);
+    inputRef.current?.setCustomValidity(next.problem ? t(`fields.${next.problem}`) : "");
+    setProblem(next.problem);
+    onValidityChange?.(next.problem === null);
+    onUnreadChange?.(next.problem ? input : undefined);
+    onChange(next.value);
   }
 
   const showError = invalid && touched;

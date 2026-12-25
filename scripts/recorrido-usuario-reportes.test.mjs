@@ -21,7 +21,7 @@ test("los reportes tienen el paso de la verificación, en el acceso Empresa, y e
   assert.deepEqual(reportesDefinitions.map((step) => step.id), ["REP-01"]);
   const [step] = reportesDefinitions;
   assert.equal(step.title, "Reportes · Pedir un reporte y descargarlo");
-  for (const text of ["chats de WhatsApp por equipo", "«Descargar Excel»", "«Descargar CSV»", "filas en total", reportedReply])
+  for (const text of ["chats de WhatsApp por equipo", "«Excel»", "«CSV»", "«N de M filas»", reportedReply])
     assert.ok(step.expected.includes(text), text);
   assert.equal(reportesManualChecks.length, 1);
   assert.match(reportesManualChecks[0], /^Proveedor real .*visto bueno.*sin suites del back.*cuatro reportes/u);
@@ -32,7 +32,8 @@ test("los textos que espera el paso son los de la tarjeta y los del modelo falso
   assert.equal(card.name, "Reporte");
   assert.equal(card.downloadXlsx, "Descargar Excel");
   assert.equal(card.downloadCsv, "Descargar CSV");
-  assert.equal(card.total_other, "{{total}} filas en total");
+  assert.equal(card.total_other, "{{total}} filas");
+  assert.equal(card.partial_other, "{{shown}} de {{total}} filas");
   const scenario = readFileSync(path.join(back, "tools", "ArquitecturaBaseMultitenant.RealE2ESetup", "ReportScenario.cs"), "utf8");
   for (const [name, value] of [["ReportMarker", reportMarker], ["Reported", reportedReply], ["NotReported", notReportedReply],
     ["DatasetsPrefix", datasetsPrefix], ["NoDatasets", noDatasetsReply], ["DatasetsMarker", datasetsMessage.split(" ")[0]]])
@@ -66,10 +67,10 @@ test("el id del reporte sale de su lectura, y no de la descarga ni de otra ruta"
   assert.equal(reportIdOf(`https://localtest.me:5174/api/organization/assistant/proposals/${id}`), null);
 });
 
-test("«N filas en total» se lee como número, con el separador de miles de es-AR", () => {
-  assert.equal(totalOf("1 fila en total"), 1);
-  assert.equal(totalOf("128 filas en total"), 128);
-  assert.equal(totalOf("10.000 filas en total"), 10_000);
+test("el total de filas se lee como número, con el separador de miles de es-AR", () => {
+  assert.equal(totalOf("1 fila"), 1);
+  assert.equal(totalOf("7 de 128 filas"), 128);
+  assert.equal(totalOf("10.000 filas"), 10_000);
   assert.throws(() => totalOf("Cargando el reporte…"), /cuántas filas/u);
 });
 

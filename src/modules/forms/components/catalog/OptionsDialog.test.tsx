@@ -10,7 +10,7 @@ import { catalogLimits } from "../../lib/catalogLimits";
 import { formsOwner, mountForms, withoutFields } from "../../test/support";
 
 const base = "/api/organization/forms/catalogs";
-const path = "/org/formularios/catalogos/c-motivos";
+const path = "/org/formularios/catalogos/c-motivos?tab=options";
 const catalog: FormCatalogResponse = {
   id: "c-motivos", name: "Motivos de visita", description: "Por qué se visita a un cliente.", source: "Manual", valueType: "Text",
   isActive: true, usable: true, canManage: true, itemCounts: { total: 4, active: 3 }, modifiedAtUtc: "2026-11-20T13:00:00Z", version: 7, ...withoutFields(),
@@ -255,7 +255,8 @@ describe("OptionsDialog (FRM-Catalogo-Opciones)", () => {
 // E13 · F3 (FRM-Catalogo-13, FRM-Catalogo-Opciones-13 y sus teléfonos): «Proveedores» con CUIT (texto, obligatorio), Zona (de
 // «Zonas», obligatorio) y Plazo de pago (número entero); «Aislantes Norte» apunta a «Cuyo», que en «Zonas» está dada de baja.
 describe("Una columna por campo (E13)", () => {
-  const provPath = "/org/formularios/catalogos/c-proveedores";
+  const provPath = "/org/formularios/catalogos/c-proveedores?tab=options";
+  const openTab = (user: { click: (element: Element) => Promise<void> }, name: string) => user.click(screen.getByRole("tab", { name }));
   const field = (id: string, name: string, type: FormCatalogFieldDetail["type"], extra: Partial<FormCatalogFieldDetail> = {}): FormCatalogFieldDetail =>
     ({ id, key: name.toLowerCase().replace(/ /g, "_"), name, type, required: false, unique: false, isActive: true, valuesCount: 4, inUse: false, ...extra });
   const fields = [
@@ -305,7 +306,6 @@ describe("Una columna por campo (E13)", () => {
     expect(textbox("CUIT de Abrasivos del Sur")).toHaveAttribute("maxlength", "13");
     expect(textbox("Plazo de pago de Abrasivos del Sur")).toHaveValue("30");
     expect(await screen.findByRole("button", { name: "Zona de Abrasivos del Sur Capital" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Agregar campos · 3" })).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Columnas" }));
     await user.click(await screen.findByRole("option", { name: "CUIT" }));
@@ -317,12 +317,14 @@ describe("Una columna por campo (E13)", () => {
 
   it("un campo nuevo deja su columna y su fila del modal grisadas hasta guardar, con su motivo", async () => {
     const { user } = await openProveedores();
-    await user.click(screen.getByRole("button", { name: "Agregar campos · 3" }));
+    await openTab(user, "Campos");
+    await user.click(screen.getByRole("button", { name: "Editar campos" }));
     const fieldsDialog = await screen.findByRole("dialog", { name: "Campos de «Proveedores»" });
     await user.click(within(fieldsDialog).getByRole("button", { name: "Agregar campo" }));
     await user.paste("Rubro");
     await user.click(within(fieldsDialog).getByRole("button", { name: "Listo" }));
-    expect(screen.getByRole("button", { name: "Agregar campos · 4" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Rubro" })).toBeInTheDocument();
+    await openTab(user, "Opciones");
 
     const header = screen.getAllByRole("columnheader").find((cell) => within(cell).queryByText("Rubro"))!;
     expect(within(header).getByText("Rubro")).toHaveAttribute("aria-disabled", "true");
@@ -379,13 +381,16 @@ describe("Una columna por campo (E13)", () => {
         invalidCount: 1, invalidRows: [{ position: 1, itemId: "i-abr", text: "Abrasivos del Sur", reason: "invalid" }] }, { status: 400 })
       : HttpResponse.json({ version: 8, itemIdentityMap: [], fieldIdentityMap: [] }));
     const { user } = await openProveedores();
-    await user.click(screen.getByRole("button", { name: "Agregar campos · 3" }));
+    await openTab(user, "Campos");
+    await user.click(screen.getByRole("button", { name: "Editar campos" }));
     const fieldsDialog = await screen.findByRole("dialog", { name: "Campos de «Proveedores»" });
     await user.click(within(fieldsDialog).getByRole("button", { name: /Plazo de pago/ }));
     await user.click(within(fieldsDialog).getByRole("checkbox", { name: "Único" }));
     await user.click(within(fieldsDialog).getByRole("button", { name: "Listo" }));
     await user.click(saveButton());
     await waitFor(() => expect(provPuts).toHaveLength(1));
+    // Los valores que no entran se corrigen en «Opciones», que también dice el motivo.
+    await openTab(user, "Opciones");
     const plazo = () => textbox("Plazo de pago de Abrasivos del Sur");
     await waitFor(() => expect(plazo()).toHaveAccessibleDescription(/No es un valor válido\./));
 
@@ -438,7 +443,8 @@ describe("Una columna por campo (E13)", () => {
     server.use(http.get(`${base}/c-proveedores`, () => HttpResponse.json({
       ...proveedores, fields: fields.map((item) => item.id === "f-zona" ? { ...item, role: "Filter" as const } : item) })));
     const { user } = await openProveedores();
-    await user.click(screen.getByRole("button", { name: "Agregar campos · 3" }));
+    await openTab(user, "Campos");
+    await user.click(screen.getByRole("button", { name: "Editar campos" }));
     const fieldsDialog = await screen.findByRole("dialog", { name: "Campos de «Proveedores»" });
     await user.click(within(fieldsDialog).getByRole("button", { name: /Zona/ }));
     await user.click(within(fieldsDialog).getByRole("button", { name: pickerName("Papel") }));
@@ -466,7 +472,8 @@ describe("Una columna por campo (E13)", () => {
       invalidRows: [{ position: 1, itemId: "i-abr", text: "Abrasivos del Sur", reason: "invalid" }, { position: 2, itemId: "i-ace", text: "Aceros Rosario", reason: "invalid" },
         { position: 3, itemId: "i-ais", text: "Aislantes Norte", reason: "invalid" }] }, { status: 400 }));
     const { user } = await openProveedores();
-    await user.click(screen.getByRole("button", { name: "Agregar campos · 3" }));
+    await openTab(user, "Campos");
+    await user.click(screen.getByRole("button", { name: "Editar campos" }));
     const fieldsDialog = await screen.findByRole("dialog", { name: "Campos de «Proveedores»" });
     await user.click(within(fieldsDialog).getByRole("button", { name: pickerName("Tipo") }));
     await user.click(await screen.findByRole("option", { name: "Número entero" }));
@@ -474,7 +481,11 @@ describe("Una columna por campo (E13)", () => {
     await user.click(saveButton());
     await waitFor(() => expect(provPuts).toHaveLength(1));
 
-    expect(await screen.findByText("«CUIT» · Tipo: 3 opciones tienen un valor que no es un número entero.")).toBeInTheDocument();
+    const issue = "«CUIT» · Tipo: 3 opciones tienen un valor que no es un número entero.";
+    await waitFor(() => expect(screen.getByRole("button", { name: "Revisar" })).toHaveFocus());
+    expect(screen.getByRole("button", { name: "Revisar" }).closest("[role=alert]")).toHaveTextContent(issue);
+    await openTab(user, "Opciones");
+    expect(screen.getByRole("button", { name: "Revisar" }).closest("[role=alert]")).toHaveTextContent(issue);
     expect(textbox("CUIT de Abrasivos del Sur")).toHaveAccessibleDescription(/No es un valor válido\./);
     expect(textbox("CUIT de Aceros Rosario")).toHaveAccessibleDescription(/No es un valor válido\./);
     // La pantalla no tapa al servidor: se vuelve a mandar y él decide.

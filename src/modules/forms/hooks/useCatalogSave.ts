@@ -37,6 +37,9 @@ export function useCatalogSave(id: string | undefined, data: CatalogData, draft:
   // (`SavedCatalogEditor`); una relectura no la cambia (concurrencia). Después de guardar o de «Ver lo nuevo», la nueva.
   const [version, setVersion] = useState<number | undefined>(saved?.version);
   const [saveError, setSaveError] = useState<unknown>(undefined);
+  // Sube con cada guardado que no entró, lo haya frenado la pantalla o el servidor: la ficha lleva a la pestaña del error.
+  const [rejections, setRejections] = useState(0);
+  const reject = () => setRejections((round) => round + 1);
   // La revisión de un 409: abierta o no, y su vuelta, que sube con cada 409 así cada uno lee de nuevo lo guardado ahora.
   const [conflictRound, setConflictRound] = useState(0);
   const [conflictOpen, setConflictOpen] = useState(false);
@@ -91,9 +94,9 @@ export function useCatalogSave(id: string | undefined, data: CatalogData, draft:
     onSettled?: () => void): boolean {
     if (!saved || update.isPending || activation.isPending) return false;
     setSaveError(undefined);
-    if (!draft.attempt()) return false;
+    if (!draft.attempt()) { reject(); return false; }
     const request = draft.buildRequest(version, isActive, extra?.request);
-    if (!request) return false;
+    if (!request) { reject(); return false; }
     // Lo que se ve al mandar: al responder 2xx se saca solo esto y se conserva lo escrito mientras se guardaba (KAN-152).
     const sent = draft.captureSent(request);
     const sentFields = draft.fields;
@@ -108,6 +111,7 @@ export function useCatalogSave(id: string | undefined, data: CatalogData, draft:
       onError: (error) => {
         setSaveError(error);
         draft.applyServerErrors(error);
+        reject();
         if (isCatalogConflict(error)) {
           setConflictRound((round) => round + 1);
           setConflictOpen(true);
@@ -163,6 +167,7 @@ export function useCatalogSave(id: string | undefined, data: CatalogData, draft:
     save,
     saving: update.isPending,
     saveError,
+    rejections,
     rejected,
     discard,
     conflict: conflictOpen ? conflictQuery.data ?? null : null,

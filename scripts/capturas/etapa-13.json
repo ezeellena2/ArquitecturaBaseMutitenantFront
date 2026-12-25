@@ -20,7 +20,7 @@
       "label": "Campos",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -691,7 +691,7 @@
       "label": "Un campo recién agregado",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -700,7 +700,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -1400,7 +1400,7 @@
       "label": "Cambiar el tipo con errores",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -1409,7 +1409,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -2201,7 +2201,7 @@
       "label": "Una opción en uso",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -2916,7 +2916,7 @@
       "label": "Reactivar una opción",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -3595,7 +3595,7 @@
       "label": "En WhatsApp",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dwhatsapp",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -4273,7 +4273,7 @@
       "label": "Elegir qué muestra",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dwhatsapp",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -4957,7 +4957,7 @@
       "label": "Columnas",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -5960,7 +5960,7 @@
       "label": "Guardado",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -6655,7 +6655,7 @@
       "label": "Valor de una opción dada de baja",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -7314,7 +7314,7 @@
       "label": "Solo lectura",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -7986,7 +7986,7 @@
       "label": "Un título que no entra",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dwhatsapp",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -8670,7 +8670,7 @@
       "label": "Campos",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -9344,7 +9344,7 @@
       "label": "Campos",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -10018,7 +10018,7 @@
       "label": "Elegir qué muestra",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dwhatsapp",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -10696,7 +10696,7 @@
       "label": "Elegir qué muestra",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dwhatsapp",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -11374,7 +11374,7 @@
       "label": "Un título que no entra",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dwhatsapp",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -12051,7 +12051,7 @@
       "label": "Un título que no entra",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dwhatsapp",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -12728,20 +12728,21 @@
       "label": "Un título que no entra: cómo se ve",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dwhatsapp",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-28T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "Aceros y perfiles laminados para estructuras",
         "responses": [
           {
@@ -13412,20 +13413,21 @@
       "label": "Un título que no entra: cómo se ve",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dwhatsapp",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-28T14:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
+            "type": "scroll",
+            "role": "heading",
             "name": "Así lo ve quien lo recibe",
-            "exact": true
+            "exact": true,
+            "block": "start"
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "Aceros y perfiles laminados para estructuras",
         "responses": [
           {
@@ -14096,7 +14098,7 @@
       "label": "Reactivar una opción",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -14775,7 +14777,7 @@
       "label": "Reactivar una opción",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -15454,7 +15456,7 @@
       "label": "Columnas",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -16132,7 +16134,7 @@
       "label": "Columnas",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -16810,7 +16812,7 @@
       "label": "Los campos",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -16819,7 +16821,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           }
         ],
@@ -17488,7 +17490,7 @@
       "label": "Un campo de un catálogo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -17497,7 +17499,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -18176,7 +18178,7 @@
       "label": "Elegir el catálogo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -18185,7 +18187,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -18874,7 +18876,7 @@
       "label": "Buscar un catálogo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -18883,7 +18885,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -19579,7 +19581,7 @@
       "label": "Ningún catálogo coincide",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -19588,7 +19590,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -20284,7 +20286,7 @@
       "label": "Agregar un campo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -20293,7 +20295,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -20983,7 +20985,7 @@
       "label": "Elegir el tipo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -20992,7 +20994,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -21692,7 +21694,7 @@
       "label": "Un número",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -21701,7 +21703,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -22429,7 +22431,7 @@
       "label": "Clave repetida",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -22438,7 +22440,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -23128,7 +23130,7 @@
       "label": "Quitar un campo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -23137,7 +23139,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -23826,7 +23828,7 @@
       "label": "Quitar un campo con valores",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -23835,7 +23837,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -24514,7 +24516,7 @@
       "label": "20 campos",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -24523,7 +24525,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 20",
+            "name": "Editar campos",
             "exact": true
           }
         ],
@@ -25462,7 +25464,7 @@
       "label": "Sin campos todavía",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -25471,7 +25473,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 0",
+            "name": "Agregar campos",
             "exact": true
           }
         ],
@@ -26078,7 +26080,7 @@
       "label": "Solo lectura",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -26087,7 +26089,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Campos · 2",
+            "name": "CUIT",
             "exact": true
           }
         ],
@@ -26754,7 +26756,7 @@
       "label": "La lista",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -26763,7 +26765,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           }
         ],
@@ -27432,7 +27434,7 @@
       "label": "La lista",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -27441,7 +27443,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           }
         ],
@@ -28110,7 +28112,7 @@
       "label": "Un campo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -28119,7 +28121,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -28798,7 +28800,7 @@
       "label": "Un campo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -28807,7 +28809,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -29486,7 +29488,7 @@
       "label": "Un campo de un catálogo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -29495,7 +29497,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -30174,7 +30176,7 @@
       "label": "Un campo de un catálogo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -30183,7 +30185,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -30862,7 +30864,7 @@
       "label": "Elegir el catálogo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -30871,7 +30873,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -31560,7 +31562,7 @@
       "label": "Elegir el catálogo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -31569,7 +31571,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -32258,7 +32260,7 @@
       "label": "Un campo nuevo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -32267,7 +32269,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -32946,7 +32948,7 @@
       "label": "Un campo nuevo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -32955,7 +32957,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -33634,7 +33636,7 @@
       "label": "Elegir el tipo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -33643,7 +33645,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -34332,7 +34334,7 @@
       "label": "Elegir el tipo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -34341,7 +34343,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -35030,7 +35032,7 @@
       "label": "Quitar un campo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -35039,7 +35041,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -35728,7 +35730,7 @@
       "label": "Quitar un campo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -35737,7 +35739,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -36426,7 +36428,7 @@
       "label": "Editar una opción",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -37104,7 +37106,7 @@
       "label": "Elegir el estado",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -37792,7 +37794,7 @@
       "label": "Agregar una opción",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -38470,7 +38472,7 @@
       "label": "Un campo nuevo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Dfields",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -38479,7 +38481,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Agregar campos · 2",
+            "name": "Editar campos",
             "exact": true
           },
           {
@@ -38512,6 +38514,12 @@
               "role": "dialog",
               "name": "Campos de «Proveedores»"
             }
+          },
+          {
+            "type": "click",
+            "role": "tab",
+            "name": "Opciones",
+            "exact": true
           },
           {
             "type": "click",
@@ -39188,7 +39196,7 @@
       "label": "Un valor de una opción dada de baja",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -39876,7 +39884,7 @@
       "label": "La lista",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -40567,7 +40575,7 @@
       "label": "La lista",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -41258,7 +41266,7 @@
       "label": "La lista con errores",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -41973,7 +41981,7 @@
       "label": "La lista con errores",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -42688,7 +42696,7 @@
       "label": "Una opción nueva",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -43366,7 +43374,7 @@
       "label": "Una opción nueva",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -44044,7 +44052,7 @@
       "label": "Una opción guardada",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -44725,7 +44733,7 @@
       "label": "Una opción guardada",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -45406,7 +45414,7 @@
       "label": "Elegir el estado",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -46094,7 +46102,7 @@
       "label": "Elegir el estado",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -46782,7 +46790,7 @@
       "label": "Código repetido",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -47507,7 +47515,7 @@
       "label": "Código repetido",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -48232,7 +48240,7 @@
       "label": "Elegir la columna",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -49026,7 +49034,7 @@
       "label": "Por «Rubro»",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -49826,7 +49834,7 @@
       "label": "Por un número",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -50626,7 +50634,7 @@
       "label": "Por una fecha",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -51426,7 +51434,7 @@
       "label": "Por sí o no",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -52226,7 +52234,7 @@
       "label": "Por un campo de otro catálogo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -53026,7 +53034,7 @@
       "label": "Orden pendiente por «Rubro»",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -53836,7 +53844,7 @@
       "label": "Elegir la columna",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -54630,7 +54638,7 @@
       "label": "Elegir la columna",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -55424,7 +55432,7 @@
       "label": "Por «Rubro»",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -56224,7 +56232,7 @@
       "label": "Por «Rubro»",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -57024,7 +57032,7 @@
       "label": "Por un número",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -57824,7 +57832,7 @@
       "label": "Por un número",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -58624,7 +58632,7 @@
       "label": "Por una fecha",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -59424,7 +59432,7 @@
       "label": "Por una fecha",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -60224,7 +60232,7 @@
       "label": "Por sí o no",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -61024,7 +61032,7 @@
       "label": "Por sí o no",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -61824,7 +61832,7 @@
       "label": "Por un campo de otro catálogo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -62624,7 +62632,7 @@
       "label": "Por un campo de otro catálogo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -63424,7 +63432,7 @@
       "label": "Orden pendiente por «Rubro»",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -64234,7 +64242,7 @@
       "label": "Orden pendiente por «Rubro»",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -65044,7 +65052,7 @@
       "label": "Pegar: la grilla vacía, con las columnas de los campos",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -65738,7 +65746,7 @@
       "label": "Pegar: con filas, con las columnas de los campos",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2Fcatalogos%2Fc-prov%3Ftab%3Doptions",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",

@@ -64,7 +64,7 @@ function serveCopies(answer: (attempt: number, body: CopyFormRequest) => Respons
 const created = (body: CopyFormRequest) => HttpResponse.json(copied(body), { status: 201, headers: { Location: "/api/organization/forms/f-copia" } });
 
 async function openCopy(user: ReturnType<typeof mountForms>["user"]) {
-  await screen.findByRole("link", { name: "Visita a cliente" });
+  await screen.findByRole("button", { name: "Acciones de Visita a cliente" });
   screen.getByRole("button", { name: "Acciones de Visita a cliente" }).focus();
   await user.keyboard("{Enter}");
   await user.click(await screen.findByRole("menuitem", { name: "Copiar" }));
@@ -104,7 +104,7 @@ describe("Copiar (FRM-Copiar, 74)", () => {
       return HttpResponse.json({ name: "Visita a cliente (copia)", prefix: "VIS2" });
     }));
     const { container, user } = mountForms(formDesigner, listPath);
-    await screen.findByRole("link", { name: "Visita a cliente" });
+    await screen.findByRole("button", { name: "Acciones de Visita a cliente" });
     screen.getByRole("button", { name: "Acciones de Visita a cliente" }).focus();
     await user.keyboard("{Enter}");
     await user.click(await screen.findByRole("menuitem", { name: "Copiar" }));

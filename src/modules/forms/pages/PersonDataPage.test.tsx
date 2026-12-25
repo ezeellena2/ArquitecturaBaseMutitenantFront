@@ -11,6 +11,7 @@ import type { FormPersonDataRow, FormPersonDataValuesRow } from "../api/types";
 import { formsMember, mountForms } from "../test/support";
 
 const path = "/org/datos-de-las-personas";
+const peoplePath = `${path}?tab=people`;
 const base = "/api/organization/forms/person-data";
 
 /** Quien define los datos, con los permisos de Usuarios que se pidan, sin `formcatalogs.read` (el combo no lo necesita, 111). */
@@ -79,16 +80,17 @@ function serve({ data = [zona, sucursal, legajo], activeTotal }: { data?: FormPe
   );
 }
 
-const dataBox = () => screen.getByRole("region", { name: "Datos" });
-const peopleBox = () => screen.getByRole("region", { name: "Personas" });
+const dataBox = () => screen.getByRole("tabpanel", { name: "Datos" });
+const peopleBox = () => screen.getByRole("tabpanel", { name: "Personas" });
+const openMenu = async (user: ReturnType<typeof userEvent.setup>, name: string) => {
+  (await screen.findByRole("button", { name: `Acciones de ${name}` })).focus();
+  await user.keyboard("{Enter}");
+};
 const cellsOf = (container: HTMLElement, name: string) =>
   within(within(container).getByRole("cell", { name }).closest("tr")!).getAllByRole("cell").map((cell) => cell.textContent);
 
-/** Con la página asentada (las dos tablas cargadas), abre «Editar» desde el ⋮ de un dato, con el teclado. */
 async function openEdit(user: ReturnType<typeof userEvent.setup>, name: string) {
-  await within(await screen.findByRole("region", { name: "Personas" })).findByRole("cell", { name: "Juan Gómez" });
-  within(dataBox()).getByRole("button", { name: `Acciones de ${name}` }).focus();
-  await user.keyboard("{Enter}");
+  await openMenu(user, name);
   await user.click(await screen.findByRole("menuitem", { name: "Editar" }));
 }
 beforeAll(async () => { await import("./PersonDataPage"); });
@@ -97,25 +99,36 @@ beforeEach(() => {
 });
 
 describe("Datos de las personas", () => {
-  it("cada dato en su columna, «De baja» en «Estado», y las personas con una columna por dato activo y su resumen", async () => {
+  it("«Datos» es una lista de dato y tipo, con «De baja» escrito, y lo demás se lee en la ficha", async () => {
     serve();
-    const { container } = mountForms(manager, path);
+    const { container, user } = mountForms(manager, path);
 
     expect(await screen.findByRole("heading", { level: 1, name: "Datos de las personas" })).toBeVisible();
-    await within(dataBox()).findByRole("cell", { name: "Sucursal" });
-    expect(within(dataBox()).getAllByRole("columnheader").map((header) => header.textContent)).toEqual(
-      ["Dato", "Clave", "Tipo", "Catálogo", "Lo usan", "Estado", "Acciones"]);
-    // 263: el tipo y el catálogo, cada uno en su celda, nunca «De un catálogo · Zonas»; 206: «De baja» en «Estado».
-    expect(cellsOf(dataBox(), "Zona")).toEqual(["Zona", "zona", "De un catálogo", "Zonas", "Visita a cliente", "Activo", ""]);
-    expect(cellsOf(dataBox(), "Sucursal")).toEqual(["Sucursal", "sucursal", "Texto", "—", "—", "Activo", ""]);
-    expect(cellsOf(dataBox(), "Legajo")).toEqual(["Legajo", "legajo", "Texto", "—", "—", "De baja", ""]);
-    expect(within(dataBox()).queryByText(/·/)).not.toBeInTheDocument();
-    // 261: el ⋮ de cada fila, sin ✎.
-    expect(within(dataBox()).getByRole("button", { name: "Acciones de Zona" })).toBeVisible();
-    expect(within(dataBox()).queryByRole("button", { name: /Editar/ })).not.toBeInTheDocument();
+    expect(await screen.findByText("2 datos activos")).toBeVisible();
+    const zone = await within(dataBox()).findByRole("button", { name: "Zona" });
+    expect(within(dataBox()).getAllByRole("columnheader").map((header) => header.textContent)).toEqual(["Dato", "Tipo", "Acciones"]);
+    expect(zone).toHaveAccessibleDescription("Activo");
+    expect(zone.closest("tr")).toHaveTextContent("De un catálogo");
+    expect(within(dataBox()).getByRole("button", { name: "Legajo" })).toHaveAccessibleDescription("De baja");
+    // Sin la pestaña abierta no se piden los valores de las personas.
+    expect(valueRequests).toHaveLength(0);
+    expect(await axe(container)).toHaveNoViolations();
 
+    await user.click(zone);
+    const detail = await screen.findByRole("dialog", { name: "Detalle del dato" });
+    await within(detail).findByText("Visita a cliente");
+    expect(cardData(detail)).toEqual([["Dato", "Zona"], ["Clave", "zona"], ["Tipo", "De un catálogo"], ["Catálogo", "Zonas"], ["Lo usan", "Visita a cliente"], ["Estado", "Activo"]]);
+    await user.click(within(detail).getByText("Cerrar", { selector: "button" }));
+    expect(zone).toHaveFocus();
+  });
+
+  it("«Personas» es una tabla con una columna por dato activo, y la banda da su resumen; la pestaña queda en la dirección", async () => {
+    serve();
+    const { container, router, user } = mountForms(manager, path);
+    await user.click(await screen.findByRole("tab", { name: "Personas" }));
+    expect(router.state.location.search).toBe("?tab=people");
     // Precisión 8: «6 personas · 2 sin Zona», del total sin búsqueda y de lo que tiene cada dato de un catálogo.
-    expect(await within(peopleBox()).findByText("6 personas · 2 sin Zona")).toBeVisible();
+    expect(await screen.findByText("6 personas · 2 sin Zona")).toBeVisible();
     await within(peopleBox()).findByRole("cell", { name: "Sofía Herrera" });
     expect(within(peopleBox()).getAllByRole("columnheader").map((header) => header.textContent)).toEqual(["Persona↑", "Zona", "Sucursal", "Acciones"]);
     expect(cellsOf(peopleBox(), "Juan Gómez")).toEqual(["Juan Gómez", "Centro", "Casa central", ""]);
@@ -124,17 +137,69 @@ describe("Datos de las personas", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it("las dos tablas ordenan, «Lo usan» no, y «Personas» por un dato con `sortAttributeId` (264)", async () => {
+  it("busca un dato en el servidor, sin confundir «ninguno coincide» con «todavía no hay datos»", async () => {
+    serve();
+    server.use(http.get(base, ({ request }) => {
+      const url = new URL(request.url);
+      listRequests.push(url);
+      return HttpResponse.json(paged(url.searchParams.has("search") ? [] : [zona]));
+    }));
+    const { router, user } = mountForms(manager, path);
+    await user.type(await screen.findByRole("searchbox", { name: "Buscar dato" }), "zzz");
+    expect(await screen.findByText("Ningún dato coincide con la búsqueda.")).toBeVisible();
+    expect(router.state.location.search).toContain("datos.search=zzz");
+    expect(screen.getByRole("searchbox", { name: "Buscar dato" })).toHaveValue("zzz");
+  });
+
+  it("«Dar de baja» confirma y manda lo guardado con su versión; en uso, queda apagada con su motivo", async () => {
+    serve();
+    const puts: unknown[] = [];
+    server.use(http.put(`${base}/d-sucursal`, async ({ request }) => { puts.push(await request.json()); return HttpResponse.json({ version: 4 }); }));
+    const { user } = mountForms(manager, path);
+    await openMenu(user, "Zona");
+    const blocked = await screen.findByRole("menuitem", { name: "Dar de baja" });
+    expect(blocked).toHaveAttribute("aria-disabled", "true");
+    expect(blocked).toHaveAccessibleDescription(/^Se usa en 1 formulario\./u);
+    await user.keyboard("{Escape}");
+
+    await openMenu(user, "Sucursal");
+    expect(screen.queryByRole("menuitem", { name: "Reactivar" })).not.toBeInTheDocument();
+    await user.click(await screen.findByRole("menuitem", { name: "Dar de baja" }));
+    const confirm = await screen.findByRole("dialog", { name: "¿Dar de baja «Sucursal»?" });
+    expect(puts).toEqual([]);
+    await user.click(within(confirm).getByRole("button", { name: "Dar de baja" }));
+    expect(await screen.findByText("Dimos de baja «Sucursal».")).toBeVisible();
+    expect(puts).toEqual([{ name: "Sucursal", type: "Text", catalogId: null, isActive: false, version: 3, confirmValueRemoval: false }]);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("«Reactivar» va directo; si otra persona lo cambió, lo dice y vuelve a leer la lista; con el tope, queda apagada", async () => {
+    serve();
+    server.use(http.put(`${base}/d-legajo`, () => HttpResponse.json({ status: 409, code: "General.ConcurrencyConflict", detail: "Otra persona lo cambió." }, { status: 409 })));
+    const first = mountForms(manager, path);
+    await openMenu(first.user, "Legajo");
+    const before = listRequests.length;
+    await first.user.click(await screen.findByRole("menuitem", { name: "Reactivar" }));
+    expect(await screen.findByText("Otra persona lo cambió.")).toBeVisible();
+    await waitFor(() => expect(listRequests.length).toBeGreaterThan(before));
+    first.unmount();
+
+    serve({ activeTotal: 20 });
+    const second = mountForms(manager, path);
+    await waitFor(() => expect(screen.getByRole("button", { name: "Agregar dato" })).toHaveAttribute("aria-disabled", "true"));
+    await openMenu(second.user, "Legajo");
+    expect(await screen.findByRole("menuitem", { name: "Reactivar" })).toHaveAccessibleDescription("Llegó a 20 datos, el máximo de una organización.");
+  });
+
+  it("las dos listas ordenan, también por lo que se lee en la ficha, y «Personas» por un dato con `sortAttributeId` (264)", async () => {
     serve();
     const { router, user } = mountForms(manager, path);
-    await within(dataBox()).findByRole("cell", { name: "Legajo" });
-    await within(peopleBox()).findByRole("cell", { name: "Juan Gómez" });
+    await within(await screen.findByRole("tabpanel", { name: "Datos" })).findByRole("button", { name: "Legajo" });
 
     // «Datos» guarda su orden en la dirección con su prefijo, aparte del de «Personas».
     await user.click(within(within(dataBox()).getByRole("columnheader", { name: /Tipo/ })).getByRole("button"));
     await waitFor(() => expect(listRequests.filter((url) => !url.searchParams.has("status")).at(-1)?.searchParams.get("sort")).toBe("type"));
     expect(router.state.location.search).toContain("datos.sort=type");
-    expect(within(within(dataBox()).getByRole("columnheader", { name: "Lo usan" })).queryByRole("button")).not.toBeInTheDocument();
     await user.click(within(dataBox()).getByRole("button", { name: /^Ordenar por/ }));
     const dataSort = await screen.findByRole("dialog", { name: "Ordenar por" });
     await user.click(within(dataSort).getByRole("button", { name: /^Columna/ }));
@@ -143,6 +208,8 @@ describe("Datos de las personas", () => {
     await user.keyboard("{Escape}");
     await user.keyboard("{Escape}");
 
+    await user.click(screen.getByRole("tab", { name: "Personas" }));
+    await within(peopleBox()).findByRole("cell", { name: "Juan Gómez" });
     // «Personas» por «Zona»: el texto de su opción, con lo vacío al final (lo hace el servidor).
     await user.click(within(within(peopleBox()).getByRole("columnheader", { name: /Zona/ })).getByRole("button"));
     await waitFor(() => expect(valueRequests.at(-1)?.searchParams.get("sort")).toBe("attribute"));
@@ -156,45 +223,45 @@ describe("Datos de las personas", () => {
 
   it("una dirección con un dato que ya no está activo vuelve al orden por la persona, sin pedir su `sortAttributeId`", async () => {
     serve();
-    mountForms(manager, `${path}?sort=-d-legajo`);
-    await within(await screen.findByRole("region", { name: "Personas" })).findByRole("cell", { name: "Juan Gómez" });
+    mountForms(manager, `${path}?tab=people&sort=-d-legajo`);
+    await within(await screen.findByRole("tabpanel", { name: "Personas" })).findByRole("cell", { name: "Juan Gómez" });
     expect(valueRequests.every((url) => !url.searchParams.has("sortAttributeId"))).toBe(true);
     expect(valueRequests.at(-1)?.searchParams.get("sort")).toBe("name");
   });
 
   it("buscar personas cuenta las que coinciden, y si ninguna coincide lo dice", async () => {
     serve();
-    const { user } = mountForms(manager, path);
-    await within(await screen.findByRole("region", { name: "Personas" })).findByRole("cell", { name: "Juan Gómez" });
+    const { user } = mountForms(manager, peoplePath);
+    await within(await screen.findByRole("tabpanel", { name: "Personas" })).findByRole("cell", { name: "Juan Gómez" });
     await user.type(within(peopleBox()).getByRole("searchbox", { name: "Buscar personas" }), "lucía");
-    expect(await within(peopleBox()).findByText("1 persona")).toBeVisible();
+    expect(await screen.findByText("1 persona")).toBeVisible();
     expect(within(peopleBox()).getByRole("cell", { name: "Lucía Fernández" })).toBeVisible();
     await user.clear(within(peopleBox()).getByRole("searchbox", { name: "Buscar personas" }));
     await user.type(within(peopleBox()).getByRole("searchbox", { name: "Buscar personas" }), "zzz");
     expect(await within(peopleBox()).findByText("No hay personas para mostrar.")).toBeVisible();
-    expect(within(peopleBox()).getByText("0 personas")).toBeVisible();
+    expect(screen.getByText("0 personas")).toBeVisible();
   });
 
   it("sin `users.read` una línea lo dice y no pide las personas; sin `users.manage`, una persona no tiene ⋮ para editar", async () => {
     serve();
-    const first = mountForms(member(), path);
+    const first = mountForms(member(), peoplePath);
     expect(await screen.findByText("Para ver las personas necesitás «Ver usuarios».")).toBeVisible();
-    expect(screen.queryByRole("region", { name: "Personas" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("searchbox", { name: "Buscar personas" })).not.toBeInTheDocument();
     expect(valueRequests).toHaveLength(0);
     expect(await axe(first.container)).toHaveNoViolations();
     first.unmount();
 
     serve();
-    mountForms(member("users.read"), path);
-    await within(await screen.findByRole("region", { name: "Personas" })).findByRole("cell", { name: "Juan Gómez" });
+    mountForms(member("users.read"), peoplePath);
+    await within(await screen.findByRole("tabpanel", { name: "Personas" })).findByRole("cell", { name: "Juan Gómez" });
     expect(within(peopleBox()).getAllByRole("columnheader").map((header) => header.textContent)).toEqual(["Persona↑", "Zona", "Sucursal"]);
     expect(within(peopleBox()).queryByRole("button", { name: /Acciones de/ })).not.toBeInTheDocument();
   });
 
   it("con `users.manage`, el ⋮ de una persona la edita en su ficha", async () => {
     serve();
-    const { router, user } = mountForms(manager, path);
-    await within(await screen.findByRole("region", { name: "Personas" })).findByRole("cell", { name: "Paula Méndez" });
+    const { router, user } = mountForms(manager, peoplePath);
+    await within(await screen.findByRole("tabpanel", { name: "Personas" })).findByRole("cell", { name: "Paula Méndez" });
     within(peopleBox()).getByRole("button", { name: "Acciones de Paula Méndez" }).focus();
     await user.keyboard("{Enter}");
     await user.click(await screen.findByRole("menuitem", { name: "Editar" }));
@@ -204,10 +271,10 @@ describe("Datos de las personas", () => {
   it("con el tope de datos activos, «Agregar dato» queda apagado y su motivo lo dice (211)", async () => {
     serve({ activeTotal: 20 });
     const { user } = mountForms(manager, path);
-    await within(await screen.findByRole("region", { name: "Datos" })).findByRole("cell", { name: "Zona" });
+    await within(await screen.findByRole("tabpanel", { name: "Datos" })).findByRole("button", { name: "Zona" });
     // Con el motivo, el botón va dentro de su tooltip: se vuelve a buscar.
-    await waitFor(() => expect(within(dataBox()).getByRole("button", { name: "Agregar dato" })).toHaveAttribute("aria-disabled", "true"));
-    const add = within(dataBox()).getByRole("button", { name: "Agregar dato" });
+    await waitFor(() => expect(screen.getByRole("button", { name: "Agregar dato" })).toHaveAttribute("aria-disabled", "true"));
+    const add = screen.getByRole("button", { name: "Agregar dato" });
     expect(add).toHaveAccessibleDescription("Llegó a 20 datos, el máximo de una organización.");
     await user.click(add);
     expect(await screen.findByRole("tooltip")).toHaveTextContent("Llegó a 20 datos, el máximo de una organización.");
@@ -222,7 +289,7 @@ describe("Datos de las personas", () => {
       return HttpResponse.json(row("d-region", "Región norte", "region_norte", { type: "Catalog", catalogId: "c-zonas", catalogName: "Zonas" }), { status: 201 });
     }));
     const { user } = mountForms(manager, path);
-    await user.click(await within(await screen.findByRole("region", { name: "Datos" })).findByRole("button", { name: "Agregar dato" }));
+    await user.click(await screen.findByRole("button", { name: "Agregar dato" }));
     const dialog = await screen.findByRole("dialog", { name: "Agregar dato" });
     // De tres a cinco campos: el ancho normal de 560 (tablero FRM-Datos-Personas; el de 420 es para uno o dos campos).
     expect(dialog).toHaveClass("md:max-w-140");
@@ -291,25 +358,28 @@ describe("Datos de las personas", () => {
   it("sin datos lo dice, sin la tabla de personas; si no carga, «Reintentar»", async () => {
     serve({ data: [] });
     const first = mountForms(manager, path);
-    expect(await within(await screen.findByRole("region", { name: "Datos" })).findByText("Todavía no hay datos.")).toBeVisible();
-    expect(screen.queryByRole("region", { name: "Personas" })).not.toBeInTheDocument();
+    expect(await within(await screen.findByRole("tabpanel", { name: "Datos" })).findByText("Todavía no hay datos.")).toBeVisible();
+    await first.user.click(screen.getByRole("tab", { name: "Personas" }));
+    expect(within(peopleBox()).getByText("Todavía no hay datos.")).toBeVisible();
+    expect(screen.queryByRole("searchbox", { name: "Buscar personas" })).not.toBeInTheDocument();
     first.unmount();
 
     server.use(http.get(base, () => HttpResponse.json({ status: 500, code: "General.Unexpected", detail: "Algo salió mal." }, { status: 500 })));
     mountForms(manager, path);
     expect(await screen.findByText("No pudimos cargar los datos.")).toBeVisible();
     expect(screen.getByRole("button", { name: "Reintentar" })).toBeVisible();
+    expect(screen.queryByRole("tab")).not.toBeInTheDocument();
   });
 
-  it("a 390 px, «Datos» y «Personas» son pestañas de tarjetas con cada dato nombrado, sin «·» (263), y el «+» apagado abre su motivo con un toque", async () => {
+  it("a 390 px, un dato es una fila con su tipo y su ⋮, una persona es una tarjeta, y «Agregar dato» apagado abre su motivo con un toque", async () => {
     const restore = asPhone();
     try {
       serve({ activeTotal: 20 });
       const { container } = mountForms(manager, path);
       expect(await screen.findByRole("tab", { name: "Datos" })).toHaveAttribute("aria-selected", "true");
-      const zoneCard = (await screen.findByText("zona")).closest("li")!;
-      expect(cardData(zoneCard)).toEqual([["Clave", "zona"], ["Tipo", "De un catálogo"], ["Catálogo", "Zonas"], ["Estado", "Activo"]]);
-      expect(within(zoneCard).getByRole("button", { name: "Acciones de Zona" })).toBeVisible();
+      const zoneRow = (await screen.findByRole("button", { name: "Zona" })).closest("li")!;
+      expect(zoneRow).toHaveTextContent("De un catálogo");
+      expect(within(zoneRow).getByRole("button", { name: "Acciones de Zona" })).toBeVisible();
       expect(await axe(container)).toHaveNoViolations();
 
       const add = screen.getByRole("button", { name: "Agregar dato" });

@@ -199,6 +199,27 @@ describe("BusinessHomePage", () => {
       expect(within(block).getByText("Invitada 0").closest("li")).not.toHaveTextContent("Usuarios");
     } else expect(within(block).getAllByRole("columnheader").map((header) => header.textContent)).toEqual(["Pendiente", "Estado", "Desde", "Acción"]);
   });
+  // A 768 con el menú abierto, la columna de la acción partía «Reenviar» en tres renglones.
+  it("por debajo de 1280, «Para resolver» usa la fila compacta con el pendiente, su estado, la fecha y la acción", async () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(max-width: 1279px)", media: query,
+      addEventListener: () => {}, removeEventListener: () => {} }));
+    serveHome({ organization, companies: [], pending });
+    const { container } = renderRouteWithProviders("/org", { as: "visual-owner" });
+    const block = await screen.findByRole("region", { name: "Para resolver" });
+    expect(within(block).queryByRole("table")).not.toBeInTheDocument();
+    expect(within(block).getByText("Invitaciones vencidas")).toBeVisible();
+    const invitation = within(block).getByText("carla.bianchi@delta.ejemplo.com").closest("li")!;
+    expect(invitation).toHaveTextContent("Invitación vencida");
+    expect(invitation).toHaveTextContent("25/09/2026");
+    expect(within(invitation).getByRole("link", { name: "Reenviar" })).toHaveAttribute("href", "/org/usuarios?state=Expired");
+    const user = userEvent.setup();
+    const trigger = within(invitation).getByRole("button", { name: /carla\.bianchi/ });
+    await user.click(trigger);
+    expect(await screen.findByRole("dialog", { name: "Pendiente" })).toBeVisible();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(trigger).toHaveFocus());
+    expect(await axe(container)).toHaveNoViolations();
+  });
   // Tablero Inicio-Org (base de la 12): la tarjeta de Auditoría dice cuándo fue el último cambio, con fecha y hora completas,
   // nunca «hoy» ni «ayer».
   it("la tarjeta Auditoría dice la fecha y la hora completas del último cambio", async () => {

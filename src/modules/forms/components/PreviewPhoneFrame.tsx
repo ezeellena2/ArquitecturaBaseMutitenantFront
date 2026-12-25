@@ -17,7 +17,7 @@ export function PreviewPhoneFrame({ slot, expanded, busy, children }: {
     <div role="group" aria-label={t("forms:catalog.preview.title")} aria-busy={busy} data-slot={slot}
       className={cn(
         "relative mx-auto flex h-[36.25rem] w-full max-w-[18.75rem] flex-col text-[0.78125rem] text-[var(--t1)]",
-        expanded && "xl:pointer-fine:h-[clamp(36.25rem,100dvh_-_12rem,58.3333rem)] xl:pointer-fine:max-w-[25rem]",
+        expanded && "xl:pointer-fine:h-[clamp(36.25rem,100dvh_-_22rem,58.3333rem)] xl:pointer-fine:max-w-[25rem]",
       )}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <span className="absolute top-[19%] -left-1.5 h-[7%] w-1.5 rounded-l-full bg-[var(--t2)]" />

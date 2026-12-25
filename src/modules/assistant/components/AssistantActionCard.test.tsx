@@ -128,7 +128,7 @@ const card = (name: string) => waitFor(() => {
 afterEach(() => resetHttpClient());
 
 describe("AssistantActionCard", () => {
-  it("nueva: el sujeto en la banda, los demás datos en DetailGrid, el botón en la banda y el pie al cierre, sin ids", async () => {
+  it("nueva: el sujeto arriba, los demás datos en DetailGrid y el botón al pie, sin ids", async () => {
     const app = await mount(invite());
     const found = await card("Invitación de usuario");
 
@@ -366,17 +366,18 @@ describe("AssistantActionCard", () => {
     expect(within(found).queryByRole("link")).toBeNull();
   });
 
-  it("en el teléfono, el botón va en la banda con alto de 44, los datos en 2fr/3fr y el pie al cierre", async () => {
+  it("en el teléfono, el botón va al pie, con alto de 44 y a todo el ancho, y los datos en una columna", async () => {
     const restore = asPhone();
     try {
       const app = await mount(invite());
       const found = await card("Invitación de usuario");
       const link = within(found).getByRole("link", { name: "Revisar e invitar" });
 
-      expect(found.firstElementChild).toContainElement(link);
       expect(link).toHaveAttribute("data-size", "lg");
-      expect(found.querySelector("dl")).toHaveClass("grid-cols-[minmax(min-content,2fr)_3fr]");
+      expect(link).toHaveClass("w-full");
+      for (const item of found.querySelectorAll("dl > div")) expect(item).toHaveClass("col-span-2");
       expect(found.lastElementChild).toHaveAttribute("data-slot", "action-card-footer");
+      expect(found.lastElementChild).toContainElement(link);
       expect(await axe(app.container)).toHaveNoViolations();
     } finally {
       restore();

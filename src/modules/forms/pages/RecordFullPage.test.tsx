@@ -253,7 +253,9 @@ it("lee la planilla común, corrige lo propio en la misma pantalla y conserva ar
   expect(router.state.location.pathname).toBe(fullPath(rec2));
   expect(screen.queryByRole("button", { name: "Respuesta siguiente" })).not.toBeInTheDocument();
   expect(await screen.findByText(/Ya cargado · 8[46]/u)).toBeVisible();
-  await user.click(await screen.findByRole("button", { name: "Guardar corrección" }));
+  const save = await screen.findByRole("button", { name: "Guardar corrección" });
+  expect(within(save.closest<HTMLElement>("[data-slot=page-actions]")!).getByRole("button", { name: "Cancelar" })).toBeVisible();
+  await user.click(save);
   expect(await screen.findByText("Escribí el motivo.")).toBeVisible();
   expect(writes).toHaveLength(0);
   const client = screen.getByRole("textbox", { name: "Cliente" });
@@ -781,7 +783,8 @@ describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
 
       const heading = await screen.findByRole("heading", { level: 1, name: "VIS-000126" });
       expect(heading.parentElement).toHaveTextContent("VIS-000126Versión 4");
-      expect(screen.getByText("La respondió Tomás Acosta por WhatsApp el 13/10/2026, 15:30")).toBeInTheDocument();
+      const line = screen.getByText("La respondió Tomás Acosta por WhatsApp el 13/10/2026, 15:30");
+      expect(line.closest("[data-slot=page-cover]")).not.toBeNull();
       expect(await screen.findByText("2 de 3")).toBeInTheDocument();
       expect(screen.getByRole("link", { name: "Abrir conversación" }))
         .toHaveAttribute("href", `/org/whatsapp/chats/${convInternal}?inbox=internal`);
@@ -799,6 +802,37 @@ describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
       await user.click(screen.getByRole("button", { name: "Respuesta siguiente" }));
       await waitFor(() => expect(router.state.location.pathname).toBe(fullPath(rec3)));
       expect(await screen.findByRole("heading", { level: 1, name: "VIS-000123" })).toBeInTheDocument();
+    } finally {
+      undoPhone();
+    }
+  });
+
+  it("en el teléfono, el ⋮ va en la barra de arriba y Corregir, en el renglón de la posición", async () => {
+    const undoPhone = asPhone();
+    try {
+      setupHandlers();
+      server.use(http.get(`/api/organization/forms/${formId}/records/${rec2}`, () => HttpResponse.json(detail({ canCorrect: true, canVoid: true, version: 7 }))));
+      mountForms(formsMember(["formrecords.read", "formrecords.create"], ["forms"]), fullPath(rec2));
+      const more = await screen.findByRole("button", { name: "Más acciones" });
+      expect(more.closest("[data-slot=app-bar]")).not.toBeNull();
+      expect(screen.getByRole("button", { name: "Corregir" }).closest("[data-slot=app-bar]")).toBeNull();
+    } finally {
+      undoPhone();
+    }
+  });
+
+  it.each([true, false])("la banda dice si la respondió un cliente y sus empresas, que en el teléfono no están en la fila (teléfono: %s)", async (phone) => {
+    const undoPhone = phone ? asPhone() : () => {};
+    try {
+      setupHandlers();
+      server.use(http.get(`/api/organization/forms/${formId}/records/${rec2}`, () => HttpResponse.json(detail({
+        respondent: { kind: "Contact", id: tomas.id, name: "Marta Gil" },
+        companies: [{ id: "00000000-0000-4000-8000-000000000501", name: "Delta S.A." }, { id: "00000000-0000-4000-8000-000000000502", name: "Delta Sur S.R.L." }],
+      }))));
+      mountForms(reader, fullPath(rec2));
+      const cover = (await screen.findByText(/^La respondió Marta Gil/u)).closest("[data-slot=page-cover]");
+      expect(cover).toHaveTextContent("Es cliente");
+      expect(cover).toHaveTextContent("Empresas: Delta S.A., Delta Sur S.R.L.");
     } finally {
       undoPhone();
     }

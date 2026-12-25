@@ -184,7 +184,7 @@ describe("la propuesta del asistente en el editor de un catálogo (FRM-Catalogo-
       http.get(proposalUrl, () => { proposalReads += 1; return answer(); }),
       http.get(`${base}/c-motivos`, async () => { await slowDetail; return HttpResponse.json(catalog()); }),
     );
-    const { client } = mountForms(formsOwner, path);
+    const { client } = mountForms(formsOwner, `${path}&tab=options`);
     const proposalKey = assistantProposalQueryKey("p-1");
     // La propuesta ya respondió y la ficha todavía no: el editor se arma después, con las dos leídas.
     await waitFor(() => expect(client.getQueryState(proposalKey)?.status).toBe(status));
@@ -196,7 +196,7 @@ describe("la propuesta del asistente en el editor de un catálogo (FRM-Catalogo-
 
   it("una propuesta de otro catálogo no se abre: el editor sigue como siempre", async () => {
     serve(proposal({ target: { id: "c-otro", label: "Otro", version: 1 } }));
-    mountForms(formsOwner, path);
+    mountForms(formsOwner, `${path}&tab=options`);
     await screen.findByRole("textbox", { name: "Texto de Seguimiento" });
     expect(screen.queryByText("Propuesta del asistente")).not.toBeInTheDocument();
     expect(screen.queryByRole("textbox", { name: "Texto de Garantía" })).not.toBeInTheDocument();

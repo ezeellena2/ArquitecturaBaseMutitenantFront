@@ -9,7 +9,7 @@ import { baseUrl, createEnvironment } from "../recorrido-usuario-entorno.mjs";
 
 const mcpUrl = new URL("/mcp", baseUrl);
 const organizationRoute = "/api/organization/integrations";
-const settingsRoute = "/org/configuracion";
+const listRoute = "/org/configuracion/integraciones";
 const operatorEmail = "e2e-a1-operator@example.test";
 const initialPermissions = ["users.read", "users.invite", "users.manage", "roles.manage", "companies.read"];
 const viewport = { width: 1440, height: 900 };
@@ -36,8 +36,7 @@ async function setModule(page, tenantId, enabled) {
   }
 }
 
-async function copySecret(page, title) {
-  const dialog = page.getByRole("dialog", { name: title, exact: true });
+async function copySecret(page, dialog = page) {
   await dialog.getByText(mcpUrl.href, { exact: true }).waitFor();
   await dialog.getByRole("button", { name: "Copiar", exact: true }).click();
   await dialog.getByRole("status").filter({ hasText: "Copiamos el secreto." }).waitFor();
@@ -48,20 +47,23 @@ async function copySecret(page, title) {
   });
   assert.ok(/^abmi_[A-Za-z0-9_-]{8}_[A-Za-z0-9_-]{43}$/u.test(secret), "El botón copia una credencial MCP válida.");
   await dialog.getByRole("button", { name: "Listo", exact: true }).click();
-  await dialog.waitFor({ state: "hidden" });
+  if (dialog === page) await page.waitForURL((url) => url.pathname === listRoute);
+  else await dialog.waitFor({ state: "hidden" });
   assert.equal(await page.locator("code").filter({ hasText: /^abmi_/u }).count(), 0, "El secreto deja de mostrarse.");
   return secret;
 }
 
 async function createFromScreen(page, name, roleName) {
-  await page.goto(new URL(settingsRoute, baseUrl).href);
-  await page.getByRole("button", { name: "Nueva integración", exact: true }).click();
+  await page.goto(new URL(listRoute, baseUrl).href);
+  await page.getByRole("link", { name: "Nueva integración", exact: true }).click();
   await page.getByRole("textbox", { name: "Nombre", exact: true }).fill(name);
   await page.getByRole("button", { name: /^Roles de la organización/u }).click();
   await page.getByRole("option", { name: roleName, exact: true }).click();
   await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Revisar", exact: true }).click();
+  await page.getByRole("heading", { name: "Revisá el acceso", exact: true }).waitFor();
   await page.getByRole("button", { name: "Crear integración", exact: true }).click();
-  return copySecret(page, `Creamos «${name}»: copiá el secreto`);
+  return copySecret(page);
 }
 
 // El SDK negocia y llama por Streamable HTTP; el mismo transporte local que usa Chromium acepta el certificado del entorno aislado.
@@ -142,7 +144,7 @@ async function rotate(page, name) {
   await page.getByRole("button", { name: `Acciones de ${name}` }).click();
   await page.getByRole("menuitem", { name: "Rotar el secreto", exact: true }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Rotar secreto", exact: true }).click();
-  return copySecret(page, `Secreto nuevo de «${name}»`);
+  return copySecret(page, page.getByRole("dialog", { name: `Secreto nuevo de «${name}»`, exact: true }));
 }
 
 async function revoke(page, name) {
@@ -223,9 +225,14 @@ export async function runMcpRealE2E({ build = false } = {}) {
     await call(client, "submit_feedback_v1", { kind: "missing", tool: "form_catalogs_v1", detail }, "Validation.Failed");
     await call(client, "submit_feedback_v1", { kind: "missing", tool: "org_users_v1", detail: "" }, "Validation.Failed");
     assert.equal((await call(client, "submit_feedback_v1", { kind: "missing", tool: "org_users_v1", detail })).received, true);
-    await page.getByRole("link", { name, exact: true }).click();
+    await page.getByRole("button", { name, exact: true }).click();
+    await page.getByRole("link", { name: "Abrir la ficha", exact: true }).click();
     await page.getByRole("heading", { name: "Comentarios del agente", exact: true }).waitFor();
-    await page.getByText(detail, { exact: true }).waitFor();
+    await page.getByRole("button", { name: /^Le faltó algo/u }).click();
+    const comment = page.getByRole("dialog", { name: "Le faltó algo", exact: true });
+    await comment.getByText(detail, { exact: true }).waitFor();
+    await page.keyboard.press("Escape");
+    await comment.waitFor({ state: "hidden" });
 
     const newer = await rotate(page, name);
     await checkStatus(external, secret, 401);

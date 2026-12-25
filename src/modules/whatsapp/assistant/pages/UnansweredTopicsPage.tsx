@@ -1,3 +1,4 @@
+import { MessageCircleQuestion } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { notificationsQueryKey } from "@/shared/api/queryKeys";
@@ -13,7 +14,8 @@ export function UnansweredTopicsPage({ me }: ModuleContentProps) {
   const { t } = useTranslation("whatsapp");
   const format = useFormat();
   const client = useQueryClient();
-  return <ConversationTopicsPage key={me.activeTenantId} api={unansweredTopics} scope={me.activeTenantId ?? null} title={t("topics.title")}
+  return <ConversationTopicsPage key={me.activeTenantId} api={unansweredTopics} scope={me.activeTenantId ?? null} title={t("topics.title")} icon={MessageCircleQuestion}
+    tabs={[{ status: "pending", label: t("topics.all") }, { status: "unreviewed", label: t("topics.unreviewed") }]}
     help={t("topics.help")} empty={t("topics.empty")}
     requestsLabel={t("topics.questions")} lastLabel={t("topics.lastQuestion")}
     nextAction={t("topics.completeKnowledge")} nextPath={`${assistantsPath}?tab=conocimiento`}

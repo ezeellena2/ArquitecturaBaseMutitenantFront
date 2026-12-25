@@ -26,7 +26,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -380,8 +380,8 @@
         "actions": [
           {
             "type": "press",
-            "role": "combobox",
-            "name": "Modelo",
+            "role": "button",
+            "name": "Modelo Modelo de prueba A",
             "exact": true,
             "key": "Enter"
           }
@@ -740,8 +740,8 @@
         "actions": [
           {
             "type": "press",
-            "role": "combobox",
-            "name": "Modelo",
+            "role": "button",
+            "name": "Modelo Modelo de prueba A",
             "exact": true,
             "key": "Enter"
           },
@@ -752,7 +752,7 @@
             "exact": true
           }
         ],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -1079,8 +1079,7 @@
               ]
             }
           }
-        ],
-        "readyText": "Cambios sin guardar"
+        ]
       }
     },
     {
@@ -1105,7 +1104,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -1824,8 +1823,10 @@
           },
           {
             "type": "fill",
-            "label": "Clave de Anthropic",
-            "value": "e8b-fictitious-write-only-key"
+            "role": "textbox",
+            "name": "Clave de Anthropic",
+            "value": "e8b-fictitious-write-only-key",
+            "exact": true
           },
           {
             "type": "click",
@@ -1834,7 +1835,7 @@
             "exact": true
           }
         ],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -2199,7 +2200,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "input[data-1p-ignore=\"true\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -2552,7 +2553,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -8356,7 +8357,7 @@
             }
           }
         ],
-        "readyText": "Se borra para siempre, con sus adjuntos."
+        "readyText": "Se borran para siempre los mensajes"
       }
     },
     {
@@ -14471,7 +14472,7 @@
             }
           }
         ],
-        "readyText": "Se borra para siempre, con sus adjuntos."
+        "readyText": "Se borran para siempre los mensajes"
       }
     },
     {
@@ -21143,7 +21144,7 @@
             }
           }
         ],
-        "readyText": "Se borra para siempre, con sus adjuntos."
+        "readyText": "Se borran para siempre los mensajes"
       }
     },
     {
@@ -24078,7 +24079,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -24430,7 +24431,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -24782,7 +24783,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "input[data-1p-ignore=\"true\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -25135,7 +25136,7 @@
         "userFixture": "visual-owner",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Configuración del Asistente\"]",
         "responses": [
           {
             "method": "GET",
@@ -29561,7 +29562,7 @@
             }
           }
         ],
-        "readyText": "Se borra para siempre, con sus adjuntos."
+        "readyText": "Se borran para siempre los mensajes"
       }
     },
     {
@@ -34830,7 +34831,7 @@
             }
           }
         ],
-        "readyText": "Se borra para siempre, con sus adjuntos."
+        "readyText": "Se borran para siempre los mensajes"
       }
     },
     {
@@ -39830,7 +39831,7 @@
             }
           }
         ],
-        "readyText": "Se borra para siempre, con sus adjuntos."
+        "readyText": "Se borran para siempre los mensajes"
       }
     },
     {
@@ -41916,7 +41917,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -42202,7 +42203,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "input[data-1p-ignore=\"true\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -42463,7 +42464,8 @@
               "hasNext": false
             }
           }
-        ]
+        ],
+        "readyText": "Sin configurar"
       }
     },
     {
@@ -43082,13 +43084,41 @@
             "exact": true
           },
           {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Nombre",
+            "value": "Claude Haiku 5.5",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "ID",
+            "value": "claude-haiku-5-5",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Precio de entrada por millón",
+            "value": "0,1",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Precio de salida por millón",
+            "value": "0,5",
+            "exact": true
+          },
+          {
             "type": "click",
             "role": "button",
-            "name": "Avanzado: datos técnicos",
+            "name": "Siguiente",
             "exact": true
           }
         ],
-        "readySelector": "[role=\"dialog\"] input",
+        "readySelector": "[data-part=\"capabilities\"] [role=\"checkbox\"]",
         "responses": [
           {
             "method": "GET",
@@ -43379,22 +43409,9 @@
         "now": "2026-10-10T12:00:00Z",
         "actions": [
           {
-            "type": "press",
-            "role": "button",
-            "name": "Acciones de Claude Haiku 5.5",
-            "exact": true,
-            "key": "Enter"
-          },
-          {
             "type": "click",
-            "role": "menuitem",
+            "role": "button",
             "name": "Editar Claude Haiku 5.5",
-            "exact": true
-          },
-          {
-            "type": "click",
-            "role": "button",
-            "name": "Avanzado: datos técnicos",
             "exact": true
           }
         ],
@@ -43689,22 +43706,15 @@
         "now": "2026-10-10T12:00:00Z",
         "actions": [
           {
-            "type": "press",
-            "role": "button",
-            "name": "Acciones de Claude Sonnet 5.5",
-            "exact": true,
-            "key": "Enter"
-          },
-          {
             "type": "click",
-            "role": "menuitem",
+            "role": "button",
             "name": "Editar Claude Sonnet 5.5",
             "exact": true
           },
           {
             "type": "click",
             "role": "button",
-            "name": "Avanzado: datos técnicos",
+            "name": "Límites",
             "exact": true
           },
           {
@@ -43721,7 +43731,7 @@
             "exact": true
           }
         ],
-        "readySelector": "[role=\"dialog\"] input",
+        "readySelector": "[data-part=\"limits\"] input",
         "responses": [
           {
             "method": "GET",
@@ -44318,7 +44328,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -44598,7 +44608,7 @@
       "label": "Elegir los modelos permitidos",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fasistente%2Fconfiguracion",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fasistente%2Fconfiguracion%3Ftab%3Dallowed",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-operator",
@@ -44607,12 +44617,12 @@
           {
             "type": "press",
             "role": "button",
-            "name": "Modelos que pueden elegir las organizaciones",
+            "name": "Modelos Modelo de prueba A",
             "exact": true,
             "key": "Enter"
           }
         ],
-        "readySelector": "[role=\"menu\"]",
+        "readySelector": "[role=\"listbox\"]",
         "responses": [
           {
             "method": "GET",
@@ -44892,7 +44902,7 @@
       "label": "Cambios sin guardar",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fasistente%2Fconfiguracion",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fasistente%2Fconfiguracion%3Ftab%3Dlimits",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-operator",
@@ -44906,7 +44916,7 @@
             "exact": true
           }
         ],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"Topes\"]",
         "responses": [
           {
             "method": "GET",
@@ -45167,8 +45177,7 @@
               "hasNext": false
             }
           }
-        ],
-        "readyText": "Cambios sin guardar"
+        ]
       }
     },
     {
@@ -45193,7 +45202,7 @@
         "userFixture": "visual-operator",
         "now": "2026-10-10T12:00:00Z",
         "actions": [],
-        "readySelector": "input[data-1p-ignore=\"true\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -45454,7 +45463,8 @@
               "hasNext": false
             }
           }
-        ]
+        ],
+        "readyText": "Sin configurar"
       }
     },
     {
@@ -45487,8 +45497,10 @@
           },
           {
             "type": "fill",
-            "label": "Clave de la plataforma",
-            "value": "e8b-fictitious-write-only-key"
+            "role": "textbox",
+            "name": "Clave de la plataforma",
+            "value": "e8b-fictitious-write-only-key",
+            "exact": true
           },
           {
             "type": "click",
@@ -45497,7 +45509,7 @@
             "exact": true
           }
         ],
-        "readySelector": "form[aria-label=\"Configuración\"]",
+        "readySelector": "form[aria-label=\"General\"]",
         "responses": [
           {
             "method": "GET",
@@ -46390,13 +46402,41 @@
             "exact": true
           },
           {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Nombre",
+            "value": "Claude Haiku 5.5",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "ID",
+            "value": "claude-haiku-5-5",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Precio de entrada por millón",
+            "value": "0,1",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Precio de salida por millón",
+            "value": "0,5",
+            "exact": true
+          },
+          {
             "type": "click",
             "role": "button",
-            "name": "Avanzado: datos técnicos",
+            "name": "Siguiente",
             "exact": true
           }
         ],
-        "readySelector": "[role=\"dialog\"] input",
+        "readySelector": "[data-part=\"capabilities\"] [role=\"checkbox\"]",
         "responses": [
           {
             "method": "GET",
@@ -46687,22 +46727,9 @@
         "now": "2026-10-10T12:00:00Z",
         "actions": [
           {
-            "type": "press",
-            "role": "button",
-            "name": "Acciones de Claude Haiku 5.5",
-            "exact": true,
-            "key": "Enter"
-          },
-          {
             "type": "click",
-            "role": "menuitem",
+            "role": "button",
             "name": "Editar Claude Haiku 5.5",
-            "exact": true
-          },
-          {
-            "type": "click",
-            "role": "button",
-            "name": "Avanzado: datos técnicos",
             "exact": true
           }
         ],
@@ -46997,22 +47024,15 @@
         "now": "2026-10-10T12:00:00Z",
         "actions": [
           {
-            "type": "press",
-            "role": "button",
-            "name": "Acciones de Claude Sonnet 5.5",
-            "exact": true,
-            "key": "Enter"
-          },
-          {
             "type": "click",
-            "role": "menuitem",
+            "role": "button",
             "name": "Editar Claude Sonnet 5.5",
             "exact": true
           },
           {
             "type": "click",
             "role": "button",
-            "name": "Avanzado: datos técnicos",
+            "name": "Límites",
             "exact": true
           },
           {
@@ -47029,7 +47049,7 @@
             "exact": true
           }
         ],
-        "readySelector": "[role=\"dialog\"] input",
+        "readySelector": "[data-part=\"limits\"] input",
         "responses": [
           {
             "method": "GET",

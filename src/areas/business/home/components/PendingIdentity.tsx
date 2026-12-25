@@ -1,5 +1,7 @@
-import { CompactIdentity } from "@/shared/ui/app/ListRow";
+import { CompactIdentity, CompactPhoneRow } from "@/shared/ui/app/ListRow";
+import { DateText } from "@/shared/ui/format/DateText";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 import { StatusDot } from "@/shared/ui/StatusDot";
 import { DomainText, EmailText } from "@/shared/ui/format/EmailText";
 import type { OpenPending, PendingRow } from "./pendingItems";
@@ -20,4 +22,11 @@ export function PendingIdentity({ row, onOpen, phone }: { row: PendingRow; onOpe
       <StatusDot tone={row.tone} label={row.phoneState} />{urgency}
     </span> : urgency}
     onOpen={(trigger) => onOpen(row, trigger)} />;
+}
+
+/** La fila compacta de un pendiente: en el teléfono y, por debajo de 1280, en la compu. */
+export function PendingCompactRow({ row, onOpen }: { row: PendingRow; onOpen: OpenPending }) {
+  return <CompactPhoneRow identity={<PendingIdentity row={row} onOpen={onOpen} phone />}
+    summary={row.since ? <DateText value={row.since} /> : null}
+    trailing={<Link to={row.to} className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-[var(--marca-tx)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]">{row.action}</Link>} />;
 }

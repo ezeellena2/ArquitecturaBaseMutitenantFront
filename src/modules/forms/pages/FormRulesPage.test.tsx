@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
-import type { FormRulesResponse, FormRulesUpdateRequest } from "../api/types";
+import type { FormDetailResponse, FormRulesResponse, FormRulesUpdateRequest } from "../api/types";
 import { formsMember, mountForms } from "../test/support";
 
 const roleId = "10000000-0000-4000-8000-000000000001";
@@ -14,6 +14,10 @@ const api = "/api/organization/forms/f-visita/rules";
 const initial: FormRulesResponse = { name: "Visita a cliente", revision: 1, hasPublishedVersion: true, rules: [],
   questions: [{ fieldId, type: "ShortText", label: "Observaciones" }],
   selectedOptions: { roles: [], members: [], templates: [], questionOptions: [] } };
+
+const savedForm: FormDetailResponse = { id: "f-visita", name: "Visita a cliente", prefix: "VIS", prefixLocked: true, audience: "Both", submitLabel: "Enviar",
+  questions: [], titles: [], activeVersion: { id: "v-4", number: 4, publishedAtUtc: "2026-10-08T17:20:00Z" }, publication: null, canManage: true, canPublish: true,
+  hasConnectedNumber: true, hasRecords: false, modifiedAtUtc: "2026-10-08T17:20:00Z", modifiedBy: "Lucía Fernández", version: 4 };
 
 function setup(data: FormRulesResponse = initial) {
   let current = data;
@@ -31,9 +35,26 @@ function setup(data: FormRulesResponse = initial) {
   return writes;
 }
 
+const visit = (kind: "BuildPdf" | "NotifySubmitter", extra: Partial<FormRulesResponse["rules"][number]> = {}): FormRulesResponse["rules"][number] =>
+  ({ event: "Received", conditions: [], actions: [kind === "BuildPdf" ? { kind } : { kind, text: "Recibimos." }], ...extra });
+type User = ReturnType<typeof mountForms>["user"];
+async function openMenu(user: User, name: string) {
+  (await screen.findByRole("button", { name })).focus();
+  await user.keyboard("{Enter}");
+}
+async function ruleAction(user: User, n: number, action: string) {
+  await openMenu(user, `Acciones de la regla ${n}`);
+  await user.click(await screen.findByRole("menuitem", { name: action }));
+}
+async function bandAction(user: User, action: string) {
+  await openMenu(user, "Acciones de Visita a cliente");
+  return screen.findByRole("menuitem", { name: action });
+}
+
 describe("Reglas de Formularios · E21 F2", () => {
   it("oculta Respuestas y Tablero en un borrador aunque ya tenga preguntas", async () => {
     setup({ ...initial, hasPublishedVersion: false });
+    server.use(http.get("/api/organization/forms/f-visita", () => HttpResponse.json({ ...savedForm, activeVersion: null })));
     mountForms(formsMember(["formrules.manage", "formrecords.read", "forms.read"], ["forms"]), path);
     expect(await screen.findByRole("tab", { name: "Reglas" })).toBeVisible();
     expect(screen.getByRole("tab", { name: "Diseño" })).toBeVisible();
@@ -59,23 +80,85 @@ describe("Reglas de Formularios · E21 F2", () => {
     await user.click(screen.getByRole("button", { name: "Guardar reglas" }));
     await waitFor(() => expect(writes).toEqual([{ revision: 1, rules: [{ event: "Received", conditions: [],
       actions: [{ kind: "RequestApproval", roleId, submitterMayDecide: true, rejectReasonRequired: false }] }] }]));
-    expect(await screen.findByText("Pedir aprobación")).toBeVisible();
+    expect((await screen.findByRole("button", { name: "Regla 1: Se recibe" })).closest("tr")).toHaveTextContent("Pedir aprobación");
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it("lee cada regla en pasos con su ícono y guarda desde el encabezado de la caja, como el tablero", async () => {
+  it("numera cada regla con cuándo y qué hace, y la ficha la muestra entera en pasos con su ícono", async () => {
     setup({ ...initial, rules: [{ event: "Approved", conditions: [{ fieldId, operator: "answered", values: [] }],
-      actions: [{ kind: "BuildPdf" }, { kind: "NotifySubmitter", text: "Aprobada." }] }] });
-    mountForms(formsMember(["formrules.manage"], ["forms"]), path);
+      actions: [{ kind: "BuildPdf" }, { kind: "NotifySubmitter", text: "Aprobada." }] }, { event: "Received", conditions: [], actions: [{ kind: "RequestApproval", roleId }] }] });
+    const { container, user } = mountForms(formsMember(["formrules.manage"], ["forms"]), path);
     const box = await screen.findByRole("region", { name: "Reglas" });
-    expect(within(box).getByRole("button", { name: "Guardar reglas" })).toBeDisabled();
-    expect(within(box).getByRole("button", { name: "Historial" })).toBeVisible();
-    const steps = within(box).getAllByRole("list")[0];
+    expect(within(box).getAllByRole("columnheader").map((header) => header.textContent)).toEqual(["Cuando la respuesta", "Acción", "Acciones"]);
+    const first = within(box).getByRole("button", { name: "Regla 1: Se aprueba" });
+    expect(first).toHaveAccessibleDescription("Con condiciones");
+    expect(first.closest("tr")).toHaveTextContent("Armar el PDF, Avisar a quien la cargó");
+    expect(within(box).getByRole("button", { name: "Regla 2: Se recibe" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Guardar reglas" })).toBeDisabled();
+    expect(screen.getByRole("link", { name: "Volver" })).toHaveAttribute("href", "/org/formularios");
+    expect(await axe(container)).toHaveNoViolations();
+
+    await user.click(first);
+    const detail = await screen.findByRole("dialog", { name: "Regla 1" });
+    const steps = within(detail).getAllByRole("list")[0];
     const items = within(steps).getAllByRole("listitem").filter((item) => item.parentElement === steps);
     expect(items.map((item) => item.querySelector("svg")?.getAttribute("class")?.split(" ").find((name) => name.startsWith("lucide-"))))
       .toEqual(["lucide-check", "lucide-list-filter", "lucide-file", "lucide-message-square"]);
     expect(items[0]).toHaveTextContent("Al aprobarla");
     expect(items[3]).toHaveTextContent("Aprobada.");
+    await user.click(within(detail).getByText("Cerrar", { selector: "button" }));
+    expect(first).toHaveFocus();
+  });
+
+  it.each([false, true])("sube, baja y quita desde el ⋮ sin guardar hasta «Guardar reglas»: teléfono %s", async (phone) => {
+    const restore = phone ? asPhone() : undefined;
+    try {
+      const [pdf, notice, approved] = [visit("BuildPdf"), visit("NotifySubmitter"), visit("NotifySubmitter", { event: "Approved" })];
+      const writes = setup({ ...initial, rules: [pdf, notice, approved] });
+      const { container, user } = mountForms(formsMember(["formrules.manage"], ["forms"]), path);
+      await openMenu(user, "Acciones de la regla 1");
+      expect((await screen.findAllByRole("menuitem")).map((item) => item.textContent)).toEqual(["Ver detalle", "Editar", "Bajar", "Quitar"]);
+      await user.click(screen.getByRole("menuitem", { name: "Bajar" }));
+      expect(await screen.findByText("La regla pasó al lugar 2.")).toBeInTheDocument();
+      await ruleAction(user, 3, "Subir");
+      await ruleAction(user, 3, "Quitar");
+      expect(screen.getAllByRole("button", { name: /^Regla \d/u }).map((item) => item.getAttribute("aria-label"))).toEqual(["Regla 1: Se recibe", "Regla 2: Se aprueba"]);
+      expect(writes).toEqual([]);
+      expect(await axe(container)).toHaveNoViolations();
+      await user.click(screen.getByRole("button", { name: "Guardar reglas" }));
+      await waitFor(() => expect(writes).toEqual([{ revision: 1, rules: [notice, approved] }]));
+    } finally { restore?.(); }
+  });
+
+  it("editar pasa el foco a la regla y volver lo devuelve a su nombre, con lo escrito sin guardar", async () => {
+    setup({ ...initial, rules: [visit("BuildPdf"), visit("NotifySubmitter")] });
+    const { user } = mountForms(formsMember(["formrules.manage"], ["forms"]), path);
+    await ruleAction(user, 2, "Editar");
+    expect(await screen.findByRole("heading", { level: 1, name: "Regla 2" })).toBeVisible();
+    const message = screen.getByRole("textbox", { name: "Mensaje" });
+    await waitFor(() => expect(document.activeElement).toContainElement(message));
+    await user.type(message, " ¡Gracias!");
+    await user.click(screen.getByRole("link", { name: "Volver" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Regla 2: Se recibe" })).toHaveFocus());
+    expect(screen.getByRole("button", { name: "Guardar reglas" })).toBeEnabled();
+    await user.keyboard("{Enter}");
+    expect(await within(await screen.findByRole("dialog", { name: "Regla 2" })).findByText(/¡Gracias!/)).toBeVisible();
+    await user.click(screen.getByText("Cerrar", { selector: "button" }));
+    await user.click(screen.getByRole("link", { name: "Volver" }));
+    expect(await screen.findByRole("button", { name: "Salir sin guardar" })).toBeVisible();
+  });
+
+  it("la banda dice el estado de la ficha como en «Diseño» y, sin «Ver formularios», solo si está publicado", async () => {
+    setup();
+    let reads = 0;
+    server.use(http.get("/api/organization/forms/f-visita", () => { reads += 1; return HttpResponse.json(savedForm); }));
+    const first = mountForms(formsMember(["formrules.manage", "forms.read"], ["forms"]), path);
+    expect(await screen.findByText("Publicado · versión 4")).toBeVisible();
+    first.unmount();
+    reads = 0;
+    mountForms(formsMember(["formrules.manage"], ["forms"]), path);
+    expect(await screen.findByText("Publicado")).toBeVisible();
+    expect(reads).toBe(0);
   });
 
   it("lee una revisión desde Historial sin cambiar las reglas actuales", async () => {
@@ -84,7 +167,7 @@ describe("Reglas de Formularios · E21 F2", () => {
       items: [{ revision: 1, savedAtUtc: "2026-12-01T13:00:00Z", savedBy: "Lucía" }], hasNext: false, hasPrevious: false,
     })), http.get(`${api}/revisions/1`, () => HttpResponse.json({ ...initial, rules: [{ event: "Received", conditions: [], actions: [{ kind: "BuildPdf" }] }] })));
     const { user } = mountForms(formsMember(["formrules.manage"], ["forms"]), path);
-    await user.click(await screen.findByRole("button", { name: "Historial" }));
+    await user.click(await bandAction(user, "Historial"));
     const panel = await screen.findByRole("dialog", { name: "Historial de las reglas" });
     await user.click(await within(panel).findByRole("button", { name: "Revisión 1" }));
     expect(await within(panel).findByText("Armar el PDF")).toBeVisible();
@@ -100,7 +183,7 @@ describe("Reglas de Formularios · E21 F2", () => {
     };
     const writes = setup(edited);
     const { user } = mountForms(formsMember(["formrules.manage"], ["forms"]), path);
-    await user.click(await screen.findByRole("button", { name: "Editar la regla 1" }));
+    await ruleAction(user, 1, "Editar");
     expect(await screen.findByText("«Aceros Rosario» ya no está disponible.")).toBeVisible();
     const message = screen.getByRole("textbox", { name: "Mensaje" });
     await user.type(message, " ¡Gracias!");
@@ -134,7 +217,7 @@ describe("Reglas de Formularios · E21 F2", () => {
         { status: 409, headers: { "Content-Type": "application/problem+json" } }); }),
     );
     const { user } = mountForms(formsMember(["formrules.manage"], ["forms"]), path);
-    await user.click(await screen.findByRole("button", { name: "Editar la regla 1" }));
+    await ruleAction(user, 1, "Editar");
     const message = screen.getByRole("textbox", { name: "Mensaje" });
     await user.type(message, " ¡Gracias!");
     await user.click(screen.getByRole("button", { name: "Guardar reglas" }));
@@ -155,7 +238,7 @@ describe("Reglas de Formularios · E21 F2", () => {
         actions: [{ kind: "NotifySubmitter", text: "Pedido recibido." }] }],
     });
     const { user } = mountForms(formsMember(["formrules.manage"], ["forms"]), path);
-    await user.click(await screen.findByRole("button", { name: "Editar la regla 1" }));
+    await ruleAction(user, 1, "Editar");
     expect(screen.queryByText("Pregunta no disponible")).not.toBeInTheDocument();
     const message = screen.getByRole("textbox", { name: "Mensaje" });
     await user.clear(message);
@@ -175,7 +258,7 @@ describe("Reglas de Formularios · E21 F2", () => {
     };
     const writes = setup(data);
     const { user } = mountForms(formsMember(["formrules.manage"], ["forms"]), path);
-    await user.click(await screen.findByRole("button", { name: "Editar la regla 1" }));
+    await ruleAction(user, 1, "Editar");
     await user.click(screen.getByRole("button", { name: "Agregar dato" }));
     expect(screen.queryByRole("option", { name: "Cantidad" })).not.toBeInTheDocument();
     await user.click(screen.getByRole("option", { name: "Productos" }));
@@ -197,8 +280,10 @@ describe("Reglas precargadas de una plantilla", () => {
       const writes = setup(suggested);
       const { container, user } = mountForms(formsMember(["formrules.manage"], ["forms"]), path);
       const save = await screen.findByRole("button", { name: "Guardar reglas" });
-      const history = screen.getByRole("button", { name: "Historial" });
-      expect(history).toHaveAttribute("aria-disabled", "true");
+      expect(screen.getByRole("button", { name: "Regla 1: Se recibe" })).toHaveAccessibleDescription("Para revisar");
+      expect(await bandAction(user, "Historial")).toHaveAttribute("aria-disabled", "true");
+      // El primer Escape puede cerrar solo el motivo de la opción apagada.
+      await user.keyboard("{Escape}{Escape}");
       expect(save).toBeEnabled();
       await user.click(save);
       expect(await screen.findByText("Elegí un rol.")).toBeVisible();
@@ -208,7 +293,9 @@ describe("Reglas precargadas de una plantilla", () => {
       await user.click(screen.getByRole("button", { name: "Guardar reglas" }));
       await waitFor(() => expect(writes).toEqual([{ revision: 0, rules: [{ event: "Received", conditions: [],
         actions: [{ kind: "RequestApproval", roleId }] }] }]));
-      await waitFor(() => expect(screen.getByRole("button", { name: "Historial" })).not.toHaveAttribute("aria-disabled", "true"));
+      await screen.findByRole("button", { name: "Regla 1: Se recibe" });
+      expect(await bandAction(user, "Historial")).not.toHaveAttribute("aria-disabled", "true");
+      await user.keyboard("{Escape}");
       expect(await axe(container)).toHaveNoViolations();
     } finally { restore?.(); }
   });
@@ -233,36 +320,50 @@ describe("Reglas precargadas de una plantilla", () => {
     suggestedRules: [{ event: "Received", conditions: [{ fieldId, operator: "in", values: [retired, live], unavailable: true }],
       actions: [{ kind: "NotifySubmitter", text: "Se recibió la visita." }] }] });
     const { user } = mountForms(formsMember(["formrules.manage"], ["forms"]), path);
-    const save = await screen.findByRole("button", { name: "Guardar reglas" });
+    const save = () => screen.getByRole("button", { name: "Guardar reglas" });
     const picker = () => screen.getByRole("button", { name: /Valor.*Opción no disponible/u });
-    expect(screen.getByText("Opción no disponible, Norte")).toBeVisible();
-    await user.click(save);
+    await user.click(await screen.findByRole("button", { name: "Regla 1: Se recibe" }));
+    expect(await screen.findByText("Opción no disponible, Norte")).toBeVisible();
+    await user.click(screen.getByText("Cerrar", { selector: "button" }));
+    await user.click(save());
     expect(await screen.findByText("Completá esta condición.")).toBeVisible();
     expect(picker()).toBeVisible();
     expect(writes).toEqual([]);
     await user.click(picker());
     await user.click(await screen.findByRole("option", { name: "Oeste" }));
     await user.keyboard("{Escape}");
-    await user.click(save);
+    await user.click(save());
     expect(writes).toEqual([]);
     await user.click(picker());
     await user.click(await screen.findByRole("option", { name: "Opción no disponible" }));
     await user.keyboard("{Escape}");
-    await user.click(save);
+    await user.click(save());
     await waitFor(() => expect(writes).toEqual([{ revision: 0, rules: [{ event: "Received",
       conditions: [{ fieldId, operator: "in", values: [live, replacement] }], actions: [{ kind: "NotifySubmitter", text: "Se recibió la visita." }] }] }]));
   });
 
-  it("mantiene el mensaje precargado si el servidor exige Ver respuestas al guardarlo", async () => {
-    setup({ ...suggested, suggestedRules: [{ event: "Received", conditions: [],
-      actions: [{ kind: "NotifySubmitter", text: `Dato: {${fieldId}}` }] }] });
-    server.use(http.put(api, () => HttpResponse.json({ code: "Forms.Rules.RecordsReadRequired",
-      detail: "Para guardar esta regla necesitás Ver respuestas.",
-    }, { status: 403 })));
-    const { user } = mountForms(formsMember(["formrules.manage"], ["forms"]), path);
-    await user.click(await screen.findByRole("button", { name: "Guardar reglas" }));
-    expect(await screen.findByText("Para guardar esta regla necesitás Ver respuestas.")).toBeVisible();
-    expect(screen.getByText("Observaciones", { selector: "strong" })).toBeVisible();
+  it.each([false, true])("mantiene el mensaje precargado y dice el motivo si el servidor exige Ver respuestas al guardarlo (móvil: %s)", async (phone) => {
+    const restore = phone ? asPhone() : undefined;
+    try {
+      setup({ ...suggested, suggestedRules: [{ event: "Received", conditions: [],
+        actions: [{ kind: "NotifySubmitter", text: `Dato: {${fieldId}}` }] }] });
+      server.use(http.put(api, () => HttpResponse.json({ code: "Forms.Rules.RecordsReadRequired",
+        detail: "Para guardar esta regla necesitás Ver respuestas.",
+      }, { status: 403 })));
+      const { user } = mountForms(formsMember(["formrules.manage"], ["forms"]), path);
+      await user.click(await screen.findByRole("button", { name: "Guardar reglas" }));
+      expect(await screen.findByText("Para guardar esta regla necesitás Ver respuestas.")).toBeVisible();
+      await user.click(screen.getByRole("button", { name: "Regla 1: Se recibe" }));
+      expect(await screen.findByText("Observaciones", { selector: "strong" })).toBeVisible();
+      // Guardar con la regla abierta dice el motivo ahí mismo, sin tener que volver a la lista.
+      await user.keyboard("{Escape}");
+      await ruleAction(user, 1, "Editar");
+      await user.click(await screen.findByRole("button", { name: "Guardar reglas" }));
+      expect(await screen.findByText("Para guardar esta regla necesitás Ver respuestas.")).toBeVisible();
+      expect(screen.getByRole("textbox", { name: "Mensaje" })).toBeVisible();
+    } finally {
+      restore?.();
+    }
   });
 
   it("muestra el acceso prohibido sin pedir las sugerencias sin Administrar reglas", async () => {

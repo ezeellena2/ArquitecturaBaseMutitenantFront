@@ -876,6 +876,30 @@ describe("RoleEditorPage con una propuesta del asistente", () => {
     await waitFor(() => expect(screen.queryByText("Propuesta del asistente")).not.toBeInTheDocument());
   });
 
+  it.each([
+    ["crear", "/org/roles/nuevo", proposal("roles.create", newRole)],
+    ["cambiar", "/org/roles/role-custom", editRole(usersForRoles)],
+  ])("al %s, «Volver al Asistente» pregunta antes de salir y «Seguir editando» conserva lo escrito", async (_case, path, read) => {
+    const user = userEvent.setup();
+    const writes = proposalApi(read);
+    const { router } = renderRouteWithProviders(`${path}?proposal=p-1`, { as: "business-role-manager" });
+    const back = await screen.findByRole("link", { name: "Volver al Asistente" });
+    const name = screen.getByRole("textbox", { name: "Nombre" });
+    await user.type(name, " 2");
+    const written = (name as HTMLInputElement).value;
+
+    await user.click(back);
+    await user.click(within(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" })).getByRole("button", { name: "Seguir editando" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(screen.getByRole("textbox", { name: "Nombre" })).toHaveValue(written);
+    expect(router.state.location.pathname).toBe(path);
+
+    await user.click(screen.getByRole("link", { name: "Volver al Asistente" }));
+    await user.click(within(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" })).getByRole("button", { name: "Salir sin guardar" }));
+    await waitFor(() => expect(router.state.location.pathname).toBe("/org"));
+    expect([...writes.created, ...writes.put]).toEqual([]);
+  }, 10_000);
+
   it("si el rol cambió desde la propuesta, lo avisa arriba y «Lo que cambia» va sobre lo de ahora", async () => {
     // La IA preparó la propuesta sobre la versión 3; ahora es la 4.
     proposalApi(editRole(usersForRoles, { baseVersion: 3 }));
@@ -915,6 +939,7 @@ describe("RoleEditorPage con una propuesta del asistente", () => {
     await waitFor(() => expect(writes.reads).toBeGreaterThan(0));
     await screen.findByRole("table", { name: "Permisos" });
     expect(screen.queryByText("Propuesta del asistente")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Volver al Asistente" })).not.toBeInTheDocument();
     expect(screen.queryByRole("table", { name: "Lo que cambia" })).not.toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: "Nombre" })).not.toHaveValue("Coordinación");
   });

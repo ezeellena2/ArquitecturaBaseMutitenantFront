@@ -209,13 +209,13 @@ const importDialog = (name = "Proveedores") => dialog(`Importar opciones a «${n
 const moreMenu = (phone) => menu(phone ? "Acciones de Motivos de visita" : "Más acciones de las opciones");
 const sortMenuOf = (phone) => [moreMenu(phone), click("Ordenar por…", "menuitem")];
 const sortMenu = sortMenuOf(false);
-/** «Así lo ve quien lo recibe» del teléfono: el ojo de la barra, también a 320 (M-FRM-Catalogo). */
-const openPreview = () => [click("Así lo ve quien lo recibe")];
-const previewDialog = dialog("Así lo ve quien lo recibe");
+/** «Así lo ve quien lo recibe» del teléfono: debajo de los datos de su pestaña, sin botón ni diálogo. */
+const showPreview = [{ type: "scroll", role: "heading", name: "Así lo ve quien lo recibe", exact: true, block: "start" }];
 
 // ── Estados ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
 const listPath = "/org/formularios/catalogos";
-const editorPath = (id, query = "") => `${listPath}/${id}${query}`;
+/** Un catálogo guardado, en la pestaña que muestra el estado: casi todos son de sus opciones. */
+const editorPath = (id, tab = "options") => `${listPath}/${id}?tab=${tab}`;
 const ready = { main: "main", dialog: '[role="dialog"]', listbox: '[role="listbox"]', menu: '[role="menu"]' };
 const listResponses = (rows = catalogRows, counts = { all: 7, active: 6 }) => [api("GET", catalogs, paged(rows)), api("GET", `${catalogs}/filter-counts`, counts)];
 const editorResponses = (catalog, items, extra = []) => [...extra, api("GET", `${catalogs}/${catalog.id}`, catalog), api("GET", `${catalogs}/${catalog.id}/items`, paged(items, catalog.itemCounts.total))];
@@ -226,30 +226,30 @@ const filtersEditor = (catalog, preview = three, extra = []) => [...extra, api("
 const newEditor = (preview = three) => [...filterSources, api("POST", `${catalogs}/previews`, preview)];
 const saved = "Guardamos el catálogo.";
 
-/** Un estado: su ruta, sus respuestas, sus pasos y lo que tiene que verse; `me`, `hang` y `actionsAt(width)` si hacen falta. */
+/** Un estado: su ruta, sus respuestas, sus pasos y lo que tiene que verse; `me` y `hang` si hacen falta. */
 const state = (name, route, responses, actions, readySelector, extra = {}) => ({ ...extra, name, route, responses, actions, readySelector });
 
 function catalogsStates(phone) {
-  const all = state("Todos", listPath, listResponses(), [], 'a[href$="/c-prov"]');
+  const all = state("Todos", listPath, listResponses(), [], '[data-detail-id="c-prov"]');
   const empty = state("Sin coincidencias", `${listPath}?search=herramientas`, listResponses([]), [], ready.main, { readyText: "Ningún catálogo coincide con los filtros." });
   const loading = state("Cargando", listPath, listResponses(), [], ready.main, { hang: { path: `${catalogs}?**`, method: "GET" } });
   const none = state("Vacío", listPath, listResponses([], { all: 0, active: 0 }), [], ready.main, { readyText: "Todavía no hay catálogos." });
   const failed = state("Error", listPath, [api("GET", catalogs, problem(500, "General.Unexpected", "Algo salió mal."), 500), api("GET", `${catalogs}/filter-counts`, { all: 7, active: 6 })],
     [], ready.main, { readyText: "No pudimos cargar los catálogos." });
-  const sortBy = [click("Ordenar por: Catálogo, de la A a la Z")];
+  const sortBy = [click(phone ? "Filtros de catálogos" : "Ordenar por: Catálogo, de la A a la Z")];
   if (phone) {
     return [all, state("Filtros", listPath, listResponses(), [click("Filtros de catálogos")], ready.dialog, { readyText: "Origen" }), empty, loading, none, failed,
       state("Ordenar por", listPath, listResponses(), sortBy, ready.dialog, { readyText: "Columna" })];
   }
   const bySource = (name, source) => state(name, `${listPath}?source=${source}`, listResponses(catalogRows.filter((row) => row.source === source)), [],
-    `a[href$="/${catalogRows.find((row) => row.source === source).id}"]`);
+    `[data-detail-id="${catalogRows.find((row) => row.source === source).id}"]`);
   const byOptions = [...catalogRows].sort((a, b) => (a.optionsCount ?? -1) === (b.optionsCount ?? -1) ? a.name.localeCompare(b.name, "es") : (b.optionsCount ?? -1) - (a.optionsCount ?? -1));
   return [all, state("Filtro abierto", listPath, listResponses(), [click("Origen: todos")], ready.listbox, { readyText: "Todos los orígenes" }),
     bySource("Escritas a mano", "Manual"), bySource("De los miembros", "Members"), bySource("De los contactos", "Contacts"),
     empty, loading, none, failed,
     state("Filtro de estado", listPath, listResponses(), [click("Estado: todos")], ready.listbox, { readyText: "Dados de baja" }),
     state("Ordenar por abierto", listPath, listResponses(), sortBy, ready.dialog, { readyText: "Columna" }),
-    state("Ordenado por Opciones", `${listPath}?sort=-optionsCount`, listResponses(byOptions), [], 'a[href$="/c-prov"]', { readyText: "Ordenar por: Opciones, de mayor a menor" })];
+    state("Ordenado por Opciones", `${listPath}?sort=-optionsCount`, listResponses(byOptions), [], '[data-detail-id="c-prov"]', { readyText: "Ordenar por: Opciones, de mayor a menor" })];
 }
 
 /** FRM-Catalogo: el editor de un catálogo a mano y sus estados (§10), en la compu. */
@@ -260,7 +260,7 @@ function catalogStates() {
   const saveAndClose = (within) => [click("Guardar cambios"), escape(within)];
   const recargoPath = editorPath("c-recargo");
   return [
-    base("Sin cambios", [], 'input[aria-label="Texto de Seguimiento"]'),
+    base("Sin cambios", [], ':is(input[aria-label="Texto de Seguimiento"], button[aria-label="Editar Seguimiento"])'),
     base("Con cambios", edited, 'input[aria-label="Texto de Reclamo urgente"]'),
     base("Código repetido", [fill("Código de Venta nueva", "SEG"), ...saveAndClose(optionsOfMotivos)], ready.main, { readyText: "Ya está en la opción 1." }),
     base("Texto repetido", [fill("Texto de Reclamo", "Seguimiento")], ready.main, { readyText: "Otra opción tiene el mismo texto." }),
@@ -276,8 +276,8 @@ function catalogStates() {
     base("Más acciones", [menu("Más acciones de las opciones")], ready.menu, { readyText: "Generar los códigos que faltan" }),
     base("Acciones del catálogo", [menu("Acciones de Motivos de visita")], ready.menu, { readyText: "Dar de baja" }),
     base("Varias elegidas", [click("Elegir Seguimiento", "checkbox", { force: true }), click("Elegir Venta nueva", "checkbox", { force: true })], ready.main, { readyText: "2 elegidas" }),
-    base("Vista previa abierta", [click("Elegí una opción", "button", { exact: false })], 'input[type="radio"]'),
-    base("Vista previa con varias", [click("Varias")], 'input[type="checkbox"]', { readyText: "Elegí hasta 3" }),
+    state("Vista previa abierta", editorPath("c-motivos", "summary"), motivosEditor(), [click("Elegí una opción", "button", { exact: false })], 'input[type="radio"]'),
+    state("Vista previa con varias", editorPath("c-motivos", "summary"), motivosEditor(), [click("Varias")], 'input[type="checkbox"]', { readyText: "Elegí hasta 3" }),
     base("Guardando", [...edited, click("Guardar cambios")], ready.main, { readyText: "Guardando…", hang: { path: `${catalogs}/c-motivos`, method: "PUT" } }),
     base("Guardado", [...edited, click("Guardar cambios")], ready.main, { readyText: saved, responses: [putOk("c-motivos")] }),
     base("No se guardó", [...edited, click("Guardar cambios")], ready.main, { readyText: "Algo salió mal. Probá de nuevo en un rato.",
@@ -311,7 +311,7 @@ function catalogStates() {
   ];
 }
 
-/** M-FRM-Catalogo: el editor en el teléfono; la vista previa va en la barra (a 320, en su ⋮). */
+/** M-FRM-Catalogo: el editor en el teléfono; la vista previa va en «Resumen», debajo de los datos. */
 function phoneCatalogStates() {
   const path = editorPath("c-motivos");
   const base = (name, actions, readySelector, extra = {}) => state(name, path, motivosEditor(extra.responses ?? []), actions, readySelector, { ...extra, responses: undefined });
@@ -326,7 +326,7 @@ function phoneCatalogStates() {
     base("Restaurar una opción", [...deleteReclamo, menu("Acciones de Reclamo")], ready.menu, { readyText: "Restaurar" }),
     base("Reactivar una opción", [menu("Acciones de Cobranza")], ready.menu, { readyText: "Reactivar" }),
     base("Más acciones", [moreMenu(true)], ready.menu, { readyText: "Descargar la plantilla" }),
-    base("Así lo ve quien lo recibe", openPreview(), ready.dialog, { readyText: "Visita programada a un cliente actual" }),
+    state("Así lo ve quien lo recibe", editorPath("c-motivos", "summary"), motivosEditor(), showPreview, ready.main, { readyText: "Visita programada a un cliente actual" }),
     base("Dar de baja el catálogo", [menu("Acciones de Motivos de visita"), click("Dar de baja el catálogo", "menuitem")], ready.dialog, { readyText: "Sus opciones dejan de poder elegirse." }),
     base("Guardado", [...editReclamo, click("Guardar cambios")], ready.main, { readyText: saved, responses: [putOk("c-motivos")] }),
     state("Sin opciones", path, editorResponses({ ...motivos, usable: false, unusableReason: "NoActiveOptions", itemCounts: { total: 0, active: 0 } }, []), [], ready.main,
@@ -446,13 +446,12 @@ function importStates() {
 
 /** FRM-Catalogo-Filtros y su teléfono: «Supervisores», de los miembros (§10). */
 function filtersStates(phone) {
-  const path = editorPath("c-sup");
+  const path = editorPath("c-sup", "recipient");
   const base = (name, actions, readySelector, extra = {}) => state(name, path, filtersEditor(supervisores, extra.preview ?? three, extra.responses ?? []), actions, readySelector,
     { ...extra, preview: undefined, responses: undefined });
   const updating = { hang: { path: `${catalogs}/previews`, method: "POST" } };
-  const missing = state("Rol que ya no existe", editorPath("c-resp"), filtersEditor(responsables), [], ready.main, { readyText: "Ese rol ya no existe. Elegí otro." });
+  const missing = state("Rol que ya no existe", editorPath("c-resp", "recipient"), filtersEditor(responsables), [], ready.main, { readyText: "Ese rol ya no existe. Elegí otro." });
   if (phone) {
-    const preview = (width) => openPreview(width, "Acciones de Supervisores");
     const card = click("Supervisor, Jefe de obra", "button", { exact: false });
     const edit = dialog("Editar condición");
     return [
@@ -460,11 +459,11 @@ function filtersStates(phone) {
       base("Con cambios", [card, piece("Comparación", { within: edit }), choose("no tiene ninguno de"), clickIn(edit, "Listo")], ready.main, { readyText: "no tiene ninguno de" }),
       base("Acciones de una condición", [menu("Acciones de la condición Rol")], ready.menu, { readyText: "Quitar" }),
       base("Editar una condición", [card], ready.dialog, { readyText: "Editar condición" }),
-      base("Así lo ve quien lo recibe", [], ready.dialog, { actionsAt: preview, readyText: "Martín Paz" }),
-      base("Elegir a quién", [], ready.listbox, { actionsAt: (width) => [...preview(width), piece("Persona", { within: previewDialog })], readyText: "Paula Méndez" }),
-      base("Actualizando", [], '[aria-label="Actualizando la vista previa"]', { ...updating, actionsAt: preview }),
-      base("Ninguna opción", [], ready.dialog, { actionsAt: preview, readyText: "Ninguna opción", preview: noneFound }),
-      base("Más de 200", [], ready.dialog, { actionsAt: preview, readyText: "y 212 opciones más", preview: { ...three, total: 215, exceedsLimit: true } }),
+      base("Así lo ve quien lo recibe", showPreview, ready.main, { readyText: "Martín Paz" }),
+      base("Elegir a quién", [...showPreview, piece("Persona")], ready.listbox, { readyText: "Paula Méndez" }),
+      base("Actualizando", showPreview, '[aria-label="Actualizando la vista previa"]', updating),
+      base("Ninguna opción", showPreview, ready.main, { readyText: "Ninguna opción", preview: noneFound }),
+      base("Más de 200", showPreview, ready.main, { readyText: "y 212 opciones más", preview: { ...three, total: 215, exceedsLimit: true } }),
       missing,
       base("Elegir los roles", [card, pick("Valor", "Supervisor, Jefe de obra", { within: edit })], ready.listbox, { readyText: "Auditor" }),
     ];
@@ -489,14 +488,13 @@ function filtersStates(phone) {
 
 /** FRM-Catalogo-Contactos y su teléfono: «Clientes», de los contactos de WhatsApp (55). */
 function contactsStates(phone) {
-  const path = editorPath("c-clientes");
+  const path = editorPath("c-clientes", "recipient");
   const base = (name, actions, readySelector, extra = {}) => state(name, path, filtersEditor(clientes, extra.preview ?? contactsThree, extra.responses ?? []), actions, readySelector,
     { ...extra, preview: undefined, responses: undefined });
   const updating = { hang: { path: `${catalogs}/previews`, method: "POST" } };
   const noWhatsApp = state("Sin WhatsApp", path, filtersEditor({ ...clientes, usable: false, unusableReason: "ChannelUnavailable" }, contactsThree), [], ready.main,
     { readyText: "No se puede usar", me: meOf({ whatsapp: false }) });
   if (phone) {
-    const preview = (width) => openPreview(width, "Acciones de Clientes");
     const card = click("Mayorista", "button", { exact: false, nth: 0 });
     const edit = dialog("Editar condición");
     return [
@@ -507,11 +505,11 @@ function contactsStates(phone) {
       base("Acciones de una condición", [menu("Acciones de la condición Etiqueta")], ready.menu, { readyText: "Quitar" }),
       base("Editar una condición", [card], ready.dialog, { readyText: "Editar condición" }),
       base("Elegir etiquetas", [card, pick("Valor", "Mayorista", { within: edit })], ready.listbox, { readyText: "Minorista" }),
-      base("Así lo ve quien lo recibe", [], ready.dialog, { actionsAt: preview, readyText: "Almacén Don Pepe" }),
-      base("Elegir a quién", [], ready.listbox, { actionsAt: (width) => [...preview(width), piece("Cliente", { within: previewDialog })], readyText: "Ferretería Norte" }),
-      base("Actualizando", [], '[aria-label="Actualizando la vista previa"]', { ...updating, actionsAt: preview }),
-      base("Ninguna opción", [], ready.dialog, { actionsAt: preview, readyText: "Ninguna opción", preview: noneFound }),
-      base("Más de 200", [], ready.dialog, { actionsAt: preview, readyText: "y 212 opciones más", preview: { ...contactsThree, total: 215, exceedsLimit: true } }),
+      base("Así lo ve quien lo recibe", showPreview, ready.main, { readyText: "Almacén Don Pepe" }),
+      base("Elegir a quién", [...showPreview, pick("Cliente", "Sin cliente")], ready.listbox, { readyText: "Ferretería Norte" }),
+      base("Actualizando", showPreview, '[aria-label="Actualizando la vista previa"]', updating),
+      base("Ninguna opción", showPreview, ready.main, { readyText: "Ninguna opción", preview: noneFound }),
+      base("Más de 200", showPreview, ready.main, { readyText: "y 212 opciones más", preview: { ...contactsThree, total: 215, exceedsLimit: true } }),
       noWhatsApp,
     ];
   }
@@ -532,7 +530,7 @@ function contactsStates(phone) {
 
 /** FRM-Catalogo-Opciones-Propuesta y su teléfono: el editor abierto desde una propuesta del asistente (§17). */
 function proposalStates(phone) {
-  const path = editorPath("c-motivos", "?proposal=p-1");
+  const path = `${listPath}/c-motivos?proposal=p-1`;
   const withProposal = (catalog, value) => [api("GET", "/api/organization/assistant/proposals/p-1", value), ...editorResponses(catalog, proposalItems)];
   const motivosAll = { ...motivos, itemCounts: { total: 4, active: 4 } };
   const states = [
@@ -573,7 +571,7 @@ export function buildGallery() {
         const base = { id: caseId(board, entry.name, width), group, board };
         if (entry.pending) { pending.push({ ...base, viewport: viewports[width], label: entry.name, reason: entry.pending }); continue; }
         const app = { path: appPath(entry.route), captureMode: "harness", site: "main", userFixture: "visual-owner", now: galleryNow,
-          actions: entry.actionsAt ? [...entry.actions, ...entry.actionsAt(width)] : entry.actions, readySelector: entry.readySelector,
+          actions: entry.actions, readySelector: entry.readySelector,
           ...(entry.readyText ? { readyText: entry.readyText } : {}), ...(entry.readyTexts ? { readyTexts: entry.readyTexts } : {}),
           ...(entry.hang ? { hang: entry.hang } : {}),
           responses: [...shell(entry.me ?? meOf()), ...entry.responses] };

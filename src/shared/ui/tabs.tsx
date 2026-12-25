@@ -21,13 +21,26 @@ function Tabs({
   )
 }
 
-// Si las pestañas no entran, se desplaza la fila sin ensanchar la página.
+// Si las pestañas no entran, se desplaza la fila sin ensanchar la página, y la activa queda siempre a la vista.
 function TabsList({
   className,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.List>) {
+  const list = React.useRef<HTMLDivElement>(null)
+  const shown = React.useRef<Element | null>(null)
+  React.useEffect(() => {
+    const active = list.current?.querySelector<HTMLElement>("[data-state=active]") ?? null
+    // Solo al cambiar: si no, le sacaría a la persona el desplazamiento que hizo a mano.
+    if (!list.current || !active || active === shown.current) return
+    shown.current = active
+    const box = list.current.getBoundingClientRect()
+    const tab = active.getBoundingClientRect()
+    if (tab.right > box.right) list.current.scrollLeft += tab.right - box.right
+    else if (tab.left < box.left) list.current.scrollLeft -= box.left - tab.left
+  })
   return (
     <TabsPrimitive.List
+      ref={list}
       data-slot="tabs-list"
       className={cn("inline-flex h-11 w-full items-center justify-start gap-1.5 overflow-x-auto bg-transparent p-0 text-[0.875rem] max-md:grid max-md:h-[3.15625rem] max-md:auto-cols-[minmax(max-content,1fr)] max-md:grid-flow-col max-md:gap-1 max-md:[scrollbar-width:none]", className)}
       {...props}

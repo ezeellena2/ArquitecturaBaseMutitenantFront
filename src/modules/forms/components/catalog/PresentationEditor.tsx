@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useFormat } from "@/shared/format/useFormat";
 import { cn } from "@/shared/lib/utils";
@@ -19,7 +19,7 @@ export interface PresentationField { readonly id: string; readonly name: string 
  * arma la primera opción activa como el servidor (`buildPresentation`), con lo que no entra en rojo, y debajo va lo que avisó
  * el servidor al guardar (`presentationIssues`): cuántas opciones no entran y hasta tres de ejemplo. Solo lectura, apagado.
  */
-export function PresentationEditor({ value, onChange, valueType, fields, example, issues, editable, error, bare = false }: {
+export function PresentationEditor({ value, onChange, valueType, fields, example, issues, editable, error, bare = false, headingIcon }: {
   value: FormCatalogPresentationDetail;
   onChange: (value: FormCatalogPresentationDetail) => void;
   valueType: FormCatalogValueType;
@@ -33,6 +33,8 @@ export function PresentationEditor({ value, onChange, valueType, fields, example
   error?: string;
   /** Cuando va adentro de la zona plegable «En WhatsApp» de una pregunta (E14 F4), omite el `Section` exterior duplicado. */
   bare?: boolean;
+  /** El ícono de la caja en la ficha del catálogo, que va en una tarjeta también en el teléfono. */
+  headingIcon?: ReactNode;
 }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
@@ -75,7 +77,7 @@ export function PresentationEditor({ value, onChange, valueType, fields, example
   </>;
 
   if (bare) return <div className="grid gap-3.5">{controls}</div>;
-  return <Section title={t("forms:catalog.presentation.section")} phone="loose">
+  return <Section title={t("forms:catalog.presentation.section")} headingIcon={headingIcon} phone={headingIcon ? "inset" : "loose"}>
     <SectionFields className="grid gap-3.5">{controls}</SectionFields>
   </Section>;
 }

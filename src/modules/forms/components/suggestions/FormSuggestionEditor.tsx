@@ -69,7 +69,7 @@ export function FormSuggestionEditor({ id, scope, data, suggestion, assistant, d
     <RuleConditions id={id} questions={data.source.questions} selected={data.source.selectedOptions} conditions={suggestion.conditions}
       questionOptions={formSuggestionQuestionOptions} maxConditions={maxConditions} disabled={editorDisabled} errors={errors}
       onChange={(conditions) => onChange({ ...suggestion, conditions })} />
-    <h3 className="text-sm font-semibold">{t("forms:suggestions.mappings")}</h3>
+    <h2 className="text-sm font-semibold">{t("forms:suggestions.mappings")}</h2>
     {questions.isError ? <FormError message={apiErrorMessage(questions.error, t)} /> : null}
     {suggestion.mappings.map((mapping, index) => {
       const source = sourceQuestions.find((item) => item.fieldId === mapping.fromFieldId);

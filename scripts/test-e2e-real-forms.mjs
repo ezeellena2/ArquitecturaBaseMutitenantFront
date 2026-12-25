@@ -9,7 +9,7 @@ import { baseUrl, createEnvironment } from "./recorrido-usuario-entorno.mjs";
 import { plainTextBody } from "./test-e2e-real-mail.mjs";
 import {
   act, addFields, addOptions, apiResponse, applyImport, catalogsApi, catalogState, choosePlaces, createCatalog, csv, enableModule, ensureDisplayName,
-  exampleText, formsModuleName, nextPreview, openCatalog, openCatalogs, pickSample, previewRows, providerFields, reviewCounts, reviewImport,
+  exampleText, formsModuleName, nextPreview, openCatalog, openCatalogs, openCatalogTab, pickSample, previewRows, providerFields, reviewCounts, reviewImport,
   saveCatalog, sessionOf, startCatalog, toggleMany, tsv, zoneOptions,
 } from "./recorrido-usuario-forms.mjs";
 
@@ -222,6 +222,7 @@ export function formsE2ESteps({ page, platformPage, browser, env, tenantId, name
       await page.getByRole("columnheader", { name: "Valor", exact: true }).waitFor();
       const surcharge = await createCatalog(page);
       assert.equal(surcharge.valueType, "DecimalNumber");
+      await openCatalogTab(page, "Opciones");
       const saved = await items(surcharge.id);
       assert.deepEqual(saved.items.map((item) => [item.code, Number(item.value)]), surchargeOptions.map((option) => [option.code, option.canonical]));
       // El valor va en su columna, con el formato de la persona.
@@ -285,6 +286,7 @@ export function formsE2ESteps({ page, platformPage, browser, env, tenantId, name
         (request) => request.filters?.excludeRecipient === true && request.filters.conditions?.[0]?.values?.length === 2);
       assert.equal(back.body.total, 1, "Con los dos roles y la casilla, otra vez una.");
       const created = await createCatalog(page);
+      await openCatalogTab(page, "Destinatario");
       await page.reload();
       await page.getByRole("heading", { name: "Qué miembros entran", exact: true }).first().waitFor();
       const detail = await assistantApi(page, { route: `${catalogsApi}/${created.id}` });
@@ -322,6 +324,7 @@ export function formsE2ESteps({ page, platformPage, browser, env, tenantId, name
       assert.ok(tagged.body.options.some((option) => option.text === names.nora), "Nora se ve por su nombre.");
       assert.ok(tagged.body.options.some((option) => option.text === names.hugo), "Hugo se ve por su nombre.");
       const created = await createCatalog(page);
+      await openCatalogTab(page, "Destinatario");
       const fragments = phoneFragments(formsPhones);
       const main = await page.getByRole("main").innerText();
       for (const fragment of fragments) assert.ok(!main.includes(fragment), "Ningún teléfono a la vista en el catálogo.");

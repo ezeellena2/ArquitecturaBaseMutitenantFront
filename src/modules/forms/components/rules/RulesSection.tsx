@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { ArrowDown, ArrowUp, FileText, History, NotebookText, Workflow } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearchParams } from "react-router";
@@ -10,27 +11,35 @@ import { useEditPage } from "@/shared/hooks/useEditPage";
 import type { MeResponse } from "@/shared/api/types";
 import { activeOrganization } from "@/tenancy/access";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
+import { CompactIdentity, CompactPhoneRow } from "@/shared/ui/app/ListRow";
+import { Avatar } from "@/shared/ui/Avatar";
 import { Button } from "@/shared/ui/button";
+import { DataTable, type Column } from "@/shared/ui/DataTable";
 import { FormError } from "@/shared/ui/FormError";
 import { FormField } from "@/shared/ui/FormField";
 import { FormSkeleton } from "@/shared/ui/FormSkeleton";
-import { IconButton } from "@/shared/ui/IconButton";
 import { PencilIcon, TrashIcon } from "@/shared/ui/icons";
 import { DateText } from "@/shared/ui/format/DateText";
 import { Page } from "@/shared/ui/Page";
 import { Picker } from "@/shared/ui/Picker";
+import { RowActions } from "@/shared/ui/RowActions";
 import { SidePanel } from "@/shared/ui/SidePanel";
 import { Section, SectionFields } from "@/shared/ui/Section";
+import { Surface } from "@/shared/ui/Surface";
 import { toastSuccess } from "@/shared/ui/sonner";
+import { StatusDot } from "@/shared/ui/StatusDot";
 import type { FormRule, FormRulesResponse } from "../../api/types";
 import type { FormTemplateRule } from "../../api/templates";
 import { fetchFormRuleRevision, fetchFormRuleRevisions, formRulesQueryKey, updateFormRules } from "../../api/workflow";
+import { useFormBand } from "../../hooks/useFormBand";
+import { useOpenItemFocus } from "../../hooks/useOpenItemFocus";
 import { createFormTabs, formTabPath, type FormTabKey } from "../../lib/formTabs";
 import { pdfEvent, prepareRules, ruleEvents, ruleLimit, unavailableSuggestionOptions, withdrawnRuleOptions } from "../../lib/rules";
 import { canManageFormSuggestions, canReadFormRecords, canReadForms, formPdfDesignPath, formsPath, formRulesPath } from "../../registration";
 import { RuleActions } from "./RuleActions";
 import { RuleConditions } from "./RuleConditions";
-import { RuleProposalButton } from "./RuleProposalButton";
+import { RuleDetailDialog } from "./RuleDetailDialog";
+import { RuleProposalDialog } from "./RuleProposalDialog";
 import { RuleSummary } from "./RuleSummary";
 
 interface RulesProps {
@@ -98,6 +107,10 @@ export function RulesSection({ id, me, data, reload, recordCount }: RulesProps) 
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const [attempted, setAttempted] = useState(false);
+  const [detail, setDetail] = useState<{ index: number; trigger: HTMLElement | null } | null>(null);
+  const [proposing, setProposing] = useState(false);
+  const [moved, setMoved] = useState<number | null>(null);
+  const band = useFormBand(id, me, data.hasPublishedVersion);
   const read = { ...data, version: data.revision };
   const editor = useEditForm({ read, toValues: rulesToEdit });
   const rules = editor.form.watch("rules");
@@ -106,6 +119,7 @@ export function RulesSection({ id, me, data, reload, recordCount }: RulesProps) 
   const current = params.get("regla");
   const opened = current != null ? Number(current) - 1 : -1;
   const inline = Number.isSafeInteger(opened) ? rules[opened] : undefined;
+  const editorRef = useOpenItemFocus(inline ? String(opened) : undefined, opened);
   const base = formRulesPath(id);
   const history = editor.version > 0 && params.get("historial") === "1";
   const select = (position: number | null) => setParams(position === null ? {} : { regla: String(position + 1) }, { replace: true });
@@ -133,6 +147,12 @@ export function RulesSection({ id, me, data, reload, recordCount }: RulesProps) 
   }
   function replaceRule(position: number, rule: FormRule) {
     update(rules.map((item, index) => index === position ? rule : item));
+  }
+  function moveRule(from: number, to: number) {
+    const next = [...rules];
+    [next[from], next[to]] = [next[to], next[from]];
+    update(next);
+    setMoved(to);
   }
   function persist() {
     setAttempted(true);
@@ -162,7 +182,7 @@ export function RulesSection({ id, me, data, reload, recordCount }: RulesProps) 
       return found;
     };
     const conditionErrors = Object.fromEntries(Object.entries(errors("condition")).map(([position, messages]) => [position, messages.join(" ")]));
-    return <div className="flex min-w-0 flex-col gap-4">
+    return <div ref={editorRef} tabIndex={-1} className="flex min-w-0 flex-col gap-4 outline-none">
       {own.filter((issue) => issue.condition === undefined && issue.action === undefined).map(({ code }) => <FormError key={code} message={t(`forms:rules.issues.${code}`)} />)}
       <FormField label={t("forms:rules.when")}><Picker value={rule.event} disabled={save.isPending}
         options={ruleEvents.map((event) => ({ value: event, label: t(`forms:rules.event.${event}`) }))} onChange={(value) => {
@@ -177,52 +197,79 @@ export function RulesSection({ id, me, data, reload, recordCount }: RulesProps) 
   }
 
   const saveButton = <Button type="button" disabled={!isDirty && !fromTemplate} pending={save.isPending} onClick={persist}>{t("forms:rules.save")}</Button>;
+  const footer = (to: string) => <>
+    <Button variant="outline" asChild><Link to={to} replace={to === base}>{t("common:actions.back")}</Link></Button>{saveButton}
+  </>;
   const historyDisabled = fromTemplate ? t("forms:rules.templateHistory") : editor.version < 1 ? t("forms:rules.noHistory") : undefined;
   if (phone && history) return <Page title={historyTitle} backTo={rulesBack}><RulesHistory id={id} />{pageEdit.leaveDialog}</Page>;
-  if (phone && inline) return <Page title={t("forms:rules.name", { n: format.formatInteger(opened + 1) })} backTo={rulesBack}
-    actions={saveButton} banner={pageEdit.banner}>{editRule(inline, opened)}{pageEdit.leaveDialog}</Page>;
-  const limitReason = rules.length >= ruleLimit ? t("forms:rules.limit", { n: format.formatInteger(ruleLimit) }) : undefined;
-  // Tablero FRM-Editor-Reglas (y su versión de E23): en la compu, «Historial», «Armar desde un texto», «Agregar regla» y
-  // «Guardar reglas» van en el encabezado de la caja; en el teléfono (M-FRM-Reglas), «Guardar reglas» va abajo, fijo.
-  const tools = <>
-    <Button variant="outline" asChild><Link to={formPdfDesignPath(id)}>{t("forms:pdf.title")}</Link></Button>
-    <Button type="button" variant="outline" disabledReason={historyDisabled}
-      onClick={() => setParams({ historial: "1" }, { replace: true })}>{t("forms:rules.history")}</Button>
-    {me.features.includes("assistant") ? <RuleProposalButton id={id} quota={data.conversationQuota} organization={activeOrganization(me)?.name}
-      disabledReason={limitReason} onProposed={(rule) => { update([...rules, rule]); select(rules.length); }} refreshQuota={() => { void reload(); }} /> : null}
-    <Button type="button" variant="outline" disabled={save.isPending} disabledReason={limitReason}
-      onClick={() => { update([...rules, { event: "Received", conditions: [], actions: [] }]); select(rules.length); }}>{t("forms:rules.add")}</Button>
-    {phone ? null : saveButton}
-  </>;
-  const list = <Section title={t("forms:rules.title")} help={t("forms:rules.help")} tools={phone ? undefined : tools}>
-    <SectionFields className="flex flex-col gap-3">
+  if (inline) return <Page title={t("forms:rules.name", { n: format.formatInteger(opened + 1) })} backTo={rulesBack}
+    cover={phone ? undefined : { leading: format.formatInteger(opened + 1) }} summary={phone ? undefined : data.name} phoneSubtitle={data.name}
+    footerActions actions={phone ? saveButton : footer(base)} banner={pageEdit.banner}>
+    {phone ? <>{pageEdit.formError}{editRule(inline, opened)}</> : <div className="flex flex-col gap-3.5">
       {pageEdit.formError}
-      {phone ? <div className="flex flex-wrap gap-2">{tools}</div> : null}
-      {rules.length === 0 ? <span>{t("forms:rules.empty")}</span> : null}
-      {rules.map((rule, index) => {
-        const n = format.formatInteger(index + 1);
-        return <section className="flex flex-col gap-2 rounded-lg border border-[var(--borde)] p-3" key={index}>
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="text-sm font-semibold">{t("forms:rules.name", { n })}</h3>
-            <div className="flex items-center gap-1">
-              <IconButton label={t("forms:rules.edit", { n })} aria-expanded={index === opened} disabled={save.isPending}
-                onClick={() => select(index === opened ? null : index)}><PencilIcon /></IconButton>
-              <IconButton label={t("forms:rules.remove", { n })} disabled={save.isPending}
-                onClick={() => { update(rules.filter((_, position) => position !== index)); select(null); }}><TrashIcon /></IconButton>
-            </div>
-          </div>
-          {index === opened ? editRule(rule, index) : <RuleSummary rule={rule} data={data} />}
-        </section>;
-      })}
-      <SidePanel open={history} label={historyTitle} title={<h2 className="font-semibold">{historyTitle}</h2>}
-        onClose={() => setParams({}, { replace: true })}>{history ? <RulesHistory id={id} /> : null}</SidePanel>
-    </SectionFields>
-  </Section>;
+      <Surface className="rounded-2xl p-5">{editRule(inline, opened)}</Surface>
+    </div>}
+    {pageEdit.leaveDialog}
+  </Page>;
+
+  const limitReason = rules.length >= ruleLimit ? t("forms:rules.limit", { n: format.formatInteger(ruleLimit) }) : undefined;
+  const rows = rules.map((rule, index) => ({ rule, index }));
+  type Row = typeof rows[number];
+  const n = (index: number) => format.formatInteger(index + 1);
+  const identity = ({ rule, index }: Row) => <CompactIdentity id={String(index)} title={t(`forms:rules.eventShort.${rule.event}`)}
+    label={`${t("forms:rules.name", { n: n(index) })}: ${t(`forms:rules.eventShort.${rule.event}`)}`} onOpen={(trigger) => setDetail({ index, trigger })}
+    leading={<Avatar initials={n(index)} className="bg-[var(--marca-t)] text-[var(--marca-tx)]" />}
+    // La lista ya no muestra la regla entera: lo que falta completar y que solo corre en algunos casos se dicen acá.
+    status={prepared.issues.some((issue) => issue.rule === index) ? <StatusDot tone="warning" label={t("forms:rules.needsReview")} />
+      : rule.conditions.length > 0 ? <span className="text-xs text-[var(--t2)]">{t("forms:rules.conditional")}</span> : null} />;
+  const actionsOf = ({ rule }: Row) => rule.actions.map(({ kind }) => kind ? t(`forms:rules.actionKinds.${kind}`) : t("forms:rules.issues.actionRequired")).join(", ");
+  const rowActions = ({ index }: Row) => <RowActions label={t("forms:rules.rowActions", { n: n(index) })} title={t("forms:rules.name", { n: n(index) })}
+    pending={save.isPending} actions={[
+      { label: t("common:actions.viewDetail"), accessibleName: t("common:actions.viewDetail"), icon: NotebookText, onSelect: (trigger) => setDetail({ index, trigger }) },
+      { label: t("forms:rules.menu.edit"), accessibleName: t("forms:rules.menu.edit"), icon: PencilIcon, onSelect: () => select(index) },
+      { label: t("forms:rules.menu.up"), accessibleName: t("forms:rules.menu.up"), icon: ArrowUp, hidden: index === 0, onSelect: () => moveRule(index, index - 1) },
+      { label: t("forms:rules.menu.down"), accessibleName: t("forms:rules.menu.down"), icon: ArrowDown, hidden: index === rules.length - 1, onSelect: () => moveRule(index, index + 1) },
+      { label: t("forms:rules.menu.remove"), accessibleName: t("forms:rules.menu.remove"), icon: TrashIcon, destructive: true,
+        onSelect: () => { setMoved(null); update(rules.filter((_, position) => position !== index)); } },
+    ]} />;
+  const columns: Column<Row>[] = [
+    { id: "when", header: t("forms:rules.columns.when"), type: "custom", mobile: "primary", cell: identity },
+    { id: "action", header: t("forms:rules.columns.action"), type: "custom", cell: actionsOf },
+    { id: "actions", header: t("forms:rules.columns.actions"), type: "actions", cell: rowActions },
+  ];
+  // LC4-V4B-Reglas: «Desde texto» en la banda, la lista numerada y «Volver» y «Guardar reglas» en el pie. Lo que se usa de vez en
+  // cuando (el historial y el diseño del PDF) va en el ⋮ de la banda.
+  const canPropose = me.features.includes("assistant");
+  const list = <div className="flex flex-col gap-3.5 max-md:m-3">
+    {pageEdit.formError}
+    <Section title={t("forms:rules.title")} headingIcon={<Workflow className="size-4" />} help={t("forms:rules.help")}
+      action={{ label: t("forms:rules.add"), disabled: save.isPending, disabledReason: limitReason,
+        onClick: () => { update([...rules, { event: "Received", conditions: [], actions: [] }]); select(rules.length); } }}>
+      <DataTable columns={columns} rows={rows} rowKey={({ index }) => String(index)} emptyTitle={t("forms:rules.empty")}
+        mobileRow={(row) => <CompactPhoneRow identity={identity(row)} summary={actionsOf(row)} trailing={rowActions(row)} />} />
+    </Section>
+    <p role="status" className="sr-only">{moved === null ? null : t("forms:rules.moved", { n: n(moved) })}</p>
+    <SidePanel open={history} label={historyTitle} title={<h2 className="font-semibold">{historyTitle}</h2>}
+      onClose={() => setParams({}, { replace: true })}>{history ? <RulesHistory id={id} /> : null}</SidePanel>
+  </div>;
   const changeTab = (tab: FormTabKey) => { if (tab !== "rules") void navigate(formTabPath(id, tab)); };
   return <>
-    <Page title={data.name} backTo={back} actions={phone ? saveButton : undefined} banner={pageEdit.banner}
+    <Page title={data.name} backTo={back} phoneBody="gray" summary={band.summary} footerActions actions={footer(formsPath)} banner={pageEdit.banner}
+      cover={{ ...band.cover, phoneAction: canPropose ? <Button type="button" variant="outline"
+        className="min-h-11 shrink-0 bg-[var(--superficie)] px-2 text-xs text-[var(--marca-tx)]"
+        onClick={() => setProposing(true)}>{t("forms:rules.proposal.open")}</Button> : undefined }}
+      barAction={canPropose && !phone ? { label: t("forms:rules.proposal.open"), onClick: () => setProposing(true) } : undefined}
+      moreActions={{ label: t("forms:form.moreActions", { name: data.name }), items: [
+        { label: t("forms:rules.history"), icon: History, disabledReason: historyDisabled, onSelect: () => setParams({ historial: "1" }, { replace: true }) },
+        { label: t("forms:pdf.title"), icon: FileText, onSelect: () => { void navigate(formPdfDesignPath(id)); } },
+      ] }}
       tabs={createFormTabs(t, "rules", changeTab, { rules: list }, { canReadForms: canReadForms(me), canReadRecords: canReadFormRecords(me),
         canManageRules: true, canManageSuggestions: canManageFormSuggestions(me), hasPublishedVersion: data.hasPublishedVersion, recordCount })} />
+    {canPropose ? <RuleProposalDialog id={id} open={proposing} onOpenChange={setProposing}
+      quota={data.conversationQuota} organization={activeOrganization(me)?.name} disabledReason={limitReason}
+      onProposed={(rule) => { update([...rules, rule]); select(rules.length); }} refreshQuota={() => { void reload(); }} /> : null}
+    {detail && rules[detail.index] ? <RuleDetailDialog title={t("forms:rules.name", { n: n(detail.index) })} rule={rules[detail.index]} data={data}
+      trigger={detail.trigger} onClose={() => setDetail(null)} onEdit={() => { setDetail(null); select(detail.index); }} editDisabled={save.isPending} /> : null}
     {pageEdit.leaveDialog}
   </>;
 }

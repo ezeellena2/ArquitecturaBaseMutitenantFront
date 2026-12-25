@@ -189,24 +189,29 @@ it("navega desde un ítem final al cierre si se elige No y puede volver al mismo
   expect(screen.getByText("Productos · ítem 1")).toBeVisible();
 });
 
-it("con el bloque abierto en el editor muestra la pantalla de un ítem, y al cerrarlo vuelve al principio", async () => {
+it("muestra la pantalla de la pregunta abierta en el editor, la de un ítem si es del bloque, y al cerrarla vuelve al principio", async () => {
   const products = { ...createRowsBlock("Productos"), rows: { minRows: 0, maxRows: 2 } };
   const draft: FormDraftState = { ...emptyNewFormDraft("Enviar"), name: "Pedido", items: [
     { itemKind: "question", question: { ...createEmptyQuestion("ShortText"), label: "Cliente" } },
     { itemKind: "question", question: products },
-    { itemKind: "question", question: { ...createEmptyQuestion("Number"), label: "Cantidad", rowsOf: questionReferenceId(products) } },
+    { itemKind: "question", question: { ...createEmptyQuestion("Number"), label: "Cantidad", localKey: "cantidad", rowsOf: questionReferenceId(products) } },
+    { itemKind: "question", question: { ...createEmptyQuestion("LongText"), label: "Observaciones", localKey: "observaciones" } },
   ] };
   const client = createQueryClient({ queries: { retry: false } });
-  const phone = (focusRows: boolean) => <AppProviders client={client} modules={moduleComposition}>
-    <FormPreviewPhone draft={draft} focusRows={focusRows} />
+  const phone = (focusKey: string | null) => <AppProviders client={client} modules={moduleComposition}>
+    <FormPreviewPhone draft={draft} focusKey={focusKey} />
   </AppProviders>;
-  const { rerender } = render(phone(false));
+  const { rerender } = render(phone(null));
   expect(await screen.findByText("Cliente (opcional)")).toBeVisible();
 
-  rerender(phone(true));
-  expect(screen.getByText("Productos · ítem 1")).toBeVisible();
+  for (const key of [products.localKey, "cantidad"]) {
+    rerender(phone(key));
+    expect(await screen.findByText("Productos · ítem 1")).toBeVisible();
+  }
+  rerender(phone("observaciones"));
+  expect(screen.getByText("Observaciones (opcional)")).toBeVisible();
 
-  rerender(phone(false));
+  rerender(phone(null));
   expect(screen.getByText("Cliente (opcional)")).toBeVisible();
 });
 

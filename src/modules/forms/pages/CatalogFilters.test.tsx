@@ -85,7 +85,7 @@ beforeEach(() => serve());
 
 describe("Catálogo con filtros (FRM-Catalogo-Filtros y FRM-Catalogo-Contactos)", () => {
   it("abre con sus condiciones en la pieza, varias por su nombre, y la vista previa se pide sola con la persona de ejemplo", async () => {
-    const { container } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup");
+    const { container } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup?tab=recipient");
     expect(await screen.findByRole("button", { name: pickerName("Roles") })).toHaveAccessibleName(/Supervisor, Jefe de obra/);
     expect(screen.getByRole("button", { name: pickerName("Persona") })).toHaveAccessibleName(/Tomás Acosta/);
     expect(await within(phone()).findByText("Martín Paz")).toBeInTheDocument();
@@ -99,7 +99,7 @@ describe("Catálogo con filtros (FRM-Catalogo-Filtros y FRM-Catalogo-Contactos)"
   });
 
   it("al cambiar una condición o la persona, la vista previa se vuelve a pedir sola, y guardar manda los filtros y la persona", async () => {
-    const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup");
+    const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup?tab=recipient");
     await within(await screen.findByRole("group", { name: "Así lo ve quien lo recibe" })).findByText("Martín Paz");
     await user.click(screen.getAllByRole("button", { name: pickerName("Comparación") })[0]!);
     await user.click(await screen.findByRole("option", { name: "no tiene ninguno de" }));
@@ -116,17 +116,17 @@ describe("Catálogo con filtros (FRM-Catalogo-Filtros y FRM-Catalogo-Contactos)"
   it("un rechazo de una condición se ve debajo de ella, en la fila que se mandó", async () => {
     serve({ rejectPut: HttpResponse.json({ type: "about:blank", code: "Forms.Catalog.FiltersInvalid", status: 400, title: "Bad Request", traceId: "t-1",
       errors: { "conditions.1": ["Revisá esta condición."] } }, { status: 400 }) });
-    const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup");
+    const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup?tab=recipient");
     await choose(user, "Detalle", "Sin detalle");
     await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
     expect(await screen.findByText("Revisá esta condición.")).toBeInTheDocument();
     expect(puts[0]?.filters).toMatchObject({ detail: null });
   });
 
-  it("en el teléfono, cada condición es una tarjeta que se edita en «Editar condición», y la vista previa se abre desde la barra", async () => {
+  it("en el teléfono, cada condición es una tarjeta que se edita en «Editar condición», y la vista previa va debajo", async () => {
     const restore = asPhone();
     try {
-      const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup");
+      const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup?tab=recipient");
       expect(await screen.findByText("Supervisor, Jefe de obra")).toBeInTheDocument();
       expect(screen.getByText("Otras opciones")).toBeInTheDocument();
       // Cada ⋮ dice de qué condición es (accesibilidad).
@@ -138,8 +138,7 @@ describe("Catálogo con filtros (FRM-Catalogo-Filtros y FRM-Catalogo-Contactos)"
       await user.click(await screen.findByRole("option", { name: "no tiene ninguno de" }));
       await user.click(within(screen.getByRole("dialog", { name: "Editar condición" })).getByRole("button", { name: "Listo" }));
       expect(await screen.findByText("no tiene ninguno de")).toBeInTheDocument();
-      await user.click(screen.getByRole("button", { name: "Así lo ve quien lo recibe" }));
-      const preview = await screen.findByRole("dialog", { name: "Así lo ve quien lo recibe" });
+      const preview = screen.getByRole("region", { name: "Así lo ve quien lo recibe" });
       expect(within(preview).getByRole("button", { name: pickerName("Persona") })).toHaveAccessibleName(/Tomás Acosta/);
       expect(await within(preview).findByText("Martín Paz")).toBeInTheDocument();
     } finally { restore(); }
@@ -151,7 +150,7 @@ describe("Catálogo con filtros (FRM-Catalogo-Filtros y FRM-Catalogo-Contactos)"
     server.use(http.get(`${base}/sources/members`, async () => { await columnsReady; return HttpResponse.json(membersSource); }));
     const restore = asPhone();
     try {
-      const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup");
+      const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup?tab=recipient");
       expect(await screen.findByRole("button", { name: "Agregar condición" })).toBeDisabled();
       release();
       await waitFor(() => expect(screen.getByRole("button", { name: "Agregar condición" })).toBeEnabled());
@@ -163,7 +162,7 @@ describe("Catálogo con filtros (FRM-Catalogo-Filtros y FRM-Catalogo-Contactos)"
   it("en el teléfono, «Editar condición» nombra cada pieza con su rótulo, también la del valor: «Valor» y lo elegido", async () => {
     const restore = asPhone();
     try {
-      const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup");
+      const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup?tab=recipient");
       await user.click(await screen.findByText("Supervisor, Jefe de obra"));
       const dialog = await screen.findByRole("dialog", { name: "Editar condición" });
       expect(within(dialog).getByRole("button", { name: pickerName("Columna") })).toHaveAccessibleName("Columna Rol");
@@ -178,7 +177,7 @@ describe("Catálogo con filtros (FRM-Catalogo-Filtros y FRM-Catalogo-Contactos)"
       filters: { sourceVersion: 1, excludeRecipient: false, detail: "tags", sort: { column: "name", descending: false }, conditions: [{ column: "tags", operator: "hasAny", values: ["Mayorista"] }] } }) });
     const restore = asPhone();
     try {
-      const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-cli");
+      const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-cli?tab=recipient");
       await user.click(await screen.findByText("Mayorista"));
       const dialog = await screen.findByRole("dialog", { name: "Editar condición" });
       expect(within(dialog).getByRole("button", { name: pickerName("Valor") })).toHaveAccessibleName("Valor Mayorista");
@@ -187,7 +186,7 @@ describe("Catálogo con filtros (FRM-Catalogo-Filtros y FRM-Catalogo-Contactos)"
 
   it("con más de 200, la vista previa termina en «y N opciones más» con su ⓘ", async () => {
     serve({ preview: () => ({ ...three, total: 215, exceedsLimit: true }) });
-    mountForms(formsOwner, "/org/formularios/catalogos/c-sup");
+    mountForms(formsOwner, "/org/formularios/catalogos/c-sup?tab=recipient");
     expect(await screen.findByText("y 212 opciones más")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Más información sobre y 212 opciones más" }))
       .toHaveAccessibleDescription("Con estos filtros hay 215 opciones, y WhatsApp muestra hasta 200.");
@@ -195,14 +194,14 @@ describe("Catálogo con filtros (FRM-Catalogo-Filtros y FRM-Catalogo-Contactos)"
 
   it("sin opciones, el teléfono dice «Ninguna opción»", async () => {
     serve({ preview: () => ({ options: [], total: 0, exceedsLimit: false }) });
-    mountForms(formsOwner, "/org/formularios/catalogos/c-sup");
+    mountForms(formsOwner, "/org/formularios/catalogos/c-sup?tab=recipient");
     expect(await within(await screen.findByRole("group", { name: "Así lo ve quien lo recibe" })).findByText("Ninguna opción")).toBeInTheDocument();
   });
 
   it("un rol que ya no existe deja el catálogo en «No se puede usar» y la condición dice «Rol no disponible» con su error", async () => {
     serve({ detail: supervisores({ id: "c-resp", name: "Responsables de obra", usable: false, unusableReason: "RoleMissing",
       roles: [], filters: { ...supervisores().filters!, conditions: [{ column: "role", operator: "hasAny", values: ["r-borrado"] }] } }) });
-    mountForms(formsOwner, "/org/formularios/catalogos/c-resp");
+    mountForms(formsOwner, "/org/formularios/catalogos/c-resp?tab=recipient");
     expect(await screen.findByRole("button", { name: pickerName("Roles") })).toHaveAccessibleName(/Rol no disponible/);
     expect(screen.getByText("Ese rol ya no existe. Elegí otro.")).toBeInTheDocument();
     expect(screen.getByText("No se puede usar")).toBeInTheDocument();
@@ -226,7 +225,7 @@ describe("Catálogo con filtros (FRM-Catalogo-Filtros y FRM-Catalogo-Contactos)"
   });
 
   it("cambiar la columna de una condición con valores pregunta con lo que se va (162): «Cancelar» los conserva y «Cambiar» los quita", async () => {
-    const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup");
+    const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup?tab=recipient");
     expect(await screen.findByRole("button", { name: pickerName("Roles") })).toHaveAccessibleName(/Supervisor, Jefe de obra/);
     await choose(user, "Columna Rol", "Empresa");
     let dialog = await screen.findByRole("dialog", { name: "¿Cambiar a Empresa?" });
@@ -249,7 +248,7 @@ describe("Catálogo con filtros (FRM-Catalogo-Filtros y FRM-Catalogo-Contactos)"
       http.post(`${base}/previews`, () => previewsFailing ? HttpResponse.json({ status: 500, title: "Error" }, { status: 500 }) : HttpResponse.json(three)),
       http.get(`${base}/sources/members`, () => sourceFailing ? HttpResponse.json({ status: 500, title: "Error" }, { status: 500 }) : HttpResponse.json(membersSource)),
     );
-    const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup");
+    const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup?tab=recipient");
     const columnsError = "No pudimos leer las columnas para filtrar.";
     expect((await screen.findAllByRole("alert")).some((alert) => alert.textContent?.startsWith(columnsError))).toBe(true);
     expect(screen.getByRole("button", { name: "Agregar condición" })).toHaveAccessibleDescription(columnsError);
@@ -285,7 +284,7 @@ describe("Catálogo con filtros (FRM-Catalogo-Filtros y FRM-Catalogo-Contactos)"
   it("de los contactos: el cliente puede quedar «Sin cliente», y la condición elige etiquetas por su nombre", async () => {
     serve({ detail: supervisores({ id: "c-cli", name: "Clientes", source: "Contacts", roles: null, companies: null, sample: null,
       filters: { sourceVersion: 1, excludeRecipient: false, detail: "tags", sort: { column: "name", descending: false }, conditions: [{ column: "tags", operator: "hasAny", values: ["Mayorista"] }] } }) });
-    const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-cli");
+    const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-cli?tab=recipient");
     expect(await screen.findByRole("button", { name: pickerName("Cliente") })).toHaveAccessibleName(/Sin cliente/);
     expect(screen.getByRole("button", { name: pickerName("Comparación") })).toHaveAccessibleName(/tiene alguna de/);
     expect(screen.queryByText("Sin incluir a quien lo recibe")).not.toBeInTheDocument();
@@ -303,7 +302,7 @@ describe("Catálogo con filtros (FRM-Catalogo-Filtros y FRM-Catalogo-Contactos)"
         },
       }),
     });
-    mountForms(formsOwner, "/org/formularios/catalogos/c-sup");
+    mountForms(formsOwner, "/org/formularios/catalogos/c-sup?tab=recipient");
     const input = await screen.findByRole("textbox", { name: "Valor" });
     expect(input).toHaveAttribute("maxLength", "100");
     expect(screen.getByText("100/100")).toBeVisible();
@@ -321,7 +320,7 @@ describe("Catálogo con filtros (FRM-Catalogo-Filtros y FRM-Catalogo-Contactos)"
     server.use(http.get(`${base}/sample-contacts`, () => HttpResponse.json({
       ...paged([]), restrictedReason: "Forms.Catalog.CustomersPermissionRequired",
     })));
-    const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-cli");
+    const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-cli?tab=recipient");
     const preview = await screen.findByRole("group", { name: "Así lo ve quien lo recibe" });
     expect(await within(preview).findByText(restricted)).toBeVisible();
     expect(within(preview).queryByText("Ninguna opción")).not.toBeInTheDocument();
@@ -343,7 +342,7 @@ describe("Catálogo con filtros (FRM-Catalogo-Filtros y FRM-Catalogo-Contactos)"
       { memberId: "m-tomas", name: "Tomás Acosta", roles: [], companies: [] },
       { memberId: "m-martin", name: "Martín Paz", roles: [], companies: [] },
     ]))));
-    const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup");
+    const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup?tab=recipient");
     const preview = await screen.findByRole("group", { name: "Así lo ve quien lo recibe" });
     expect(await within(preview).findByText(restricted)).toBeVisible();
     expect(within(preview).queryByText("Ninguna opción")).not.toBeInTheDocument();
@@ -356,7 +355,7 @@ describe("Catálogo con filtros (FRM-Catalogo-Filtros y FRM-Catalogo-Contactos)"
 
 describe("Catálogo con filtros, la vista previa (FRM-Catalogo-Filtros y M-FRM-Catalogo-Filtros, verificación de la E12)", () => {
   it("en la compu va suelta, sin caja, con la pieza arriba y el teléfono con su franja", async () => {
-    mountForms(formsOwner, "/org/formularios/catalogos/c-sup");
+    mountForms(formsOwner, "/org/formularios/catalogos/c-sup?tab=recipient");
     expect(await within(await screen.findByRole("group", { name: "Así lo ve quien lo recibe" })).findByText("Martín Paz")).toBeInTheDocument();
     const aside = screen.getByRole("region", { name: "Así lo ve quien lo recibe" });
     expect(aside).not.toHaveClass("border");
@@ -366,9 +365,8 @@ describe("Catálogo con filtros, la vista previa (FRM-Catalogo-Filtros y M-FRM-C
   it("en el teléfono, las opciones van en una tarjeta, sin el marco del teléfono", async () => {
     const restore = asPhone();
     try {
-      const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup");
-      await user.click(await screen.findByRole("button", { name: "Así lo ve quien lo recibe" }));
-      const preview = await screen.findByRole("dialog", { name: "Así lo ve quien lo recibe" });
+      mountForms(formsOwner, "/org/formularios/catalogos/c-sup?tab=recipient");
+      const preview = await screen.findByRole("region", { name: "Así lo ve quien lo recibe" });
       expect(await within(preview).findByText("Martín Paz")).toBeInTheDocument();
       expect(preview.querySelector("[data-slot=preview-phone]")).toBeNull();
       expect(preview.querySelector("[data-slot=preview-card]")).not.toBeNull();
@@ -382,7 +380,7 @@ describe("Catálogo con filtros, las piezas y las condiciones (FRM-Catalogo-Filt
 
   it("«Sin cliente» y «Sin detalle» se tildan en su lista cuando son lo elegido", async () => {
     serve({ detail: clientes() });
-    const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-cli");
+    const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-cli?tab=recipient");
     await user.click(await screen.findByRole("button", { name: pickerName("Cliente") }));
     expect(await screen.findByRole("option", { name: /Sin cliente/ })).toHaveAttribute("aria-selected", "true");
     await user.keyboard("{Escape}");
@@ -393,7 +391,7 @@ describe("Catálogo con filtros, las piezas y las condiciones (FRM-Catalogo-Filt
   it("en el teléfono, la tarjeta de una condición pone «Comparación» y «Valor» arriba de su valor, y su hoja dice «Quitar»", async () => {
     const restore = asPhone();
     try {
-      const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup");
+      const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup?tab=recipient");
       const value = await screen.findByText("Supervisor, Jefe de obra");
       expect(value.previousElementSibling).toHaveTextContent("Valor");
       expect(screen.getAllByText("Comparación")[0].nextElementSibling).toHaveTextContent("tiene alguno de");
@@ -406,7 +404,7 @@ describe("Catálogo con filtros, las piezas y las condiciones (FRM-Catalogo-Filt
   it("en el teléfono, la lista de los valores de una condición se titula con la columna, «Roles» o «Etiquetas»", async () => {
     const restore = asPhone();
     try {
-      const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup");
+      const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup?tab=recipient");
       await user.click(await screen.findByText("Supervisor, Jefe de obra"));
       const dialog = await screen.findByRole("dialog", { name: "Editar condición" });
       await user.click(within(dialog).getByRole("button", { name: pickerName("Valor") }));
@@ -419,7 +417,7 @@ describe("Catálogo con filtros, las piezas y las condiciones (FRM-Catalogo-Filt
       roles: [], filters: { ...supervisores().filters!, conditions: [{ column: "role", operator: "hasAny", values: ["r-borrado"] }] } }) });
     const restore = asPhone();
     try {
-      mountForms(formsOwner, "/org/formularios/catalogos/c-resp");
+      mountForms(formsOwner, "/org/formularios/catalogos/c-resp?tab=recipient");
       expect(await screen.findByText("Rol no disponible")).toHaveClass("text-[var(--peligro)]");
       expect(screen.queryByRole("alert")).not.toBeInTheDocument();
       const tip = screen.getByRole("button", { name: "Más información sobre Rol no disponible" });
@@ -428,7 +426,7 @@ describe("Catálogo con filtros, las piezas y las condiciones (FRM-Catalogo-Filt
     } finally { restore(); }
   });
 
-  it("en el teléfono no repite «De los miembros» ni «De los contactos» debajo de «El catálogo» (KAN-139)", async () => {
+  it("en el teléfono no repite «De los miembros» ni «De los contactos» debajo de «El catálogo»: lo dice solo la banda (KAN-139)", async () => {
     const desktop = mountForms(formsOwner, "/org/formularios/catalogos/c-sup");
     expect(await screen.findByText("De los miembros")).toBeInTheDocument();
     desktop.unmount();
@@ -437,13 +435,13 @@ describe("Catálogo con filtros, las piezas y las condiciones (FRM-Catalogo-Filt
     try {
       const members = mountForms(formsOwner, "/org/formularios/catalogos/c-sup");
       await screen.findByRole("textbox", { name: /^Nombre/ });
-      expect(screen.queryByText("De los miembros")).not.toBeInTheDocument();
+      expect(screen.getByText("De los miembros").closest("[data-slot=page-cover]")).not.toBeNull();
       members.unmount();
 
       serve({ detail: clientes() });
       mountForms(formsOwner, "/org/formularios/catalogos/c-cli");
       await screen.findByRole("textbox", { name: /^Nombre/ });
-      expect(screen.queryByText("De los contactos")).not.toBeInTheDocument();
+      expect(screen.getByText("De los contactos de WhatsApp").closest("[data-slot=page-cover]")).not.toBeNull();
     } finally { restore(); }
   });
 });

@@ -40,6 +40,7 @@ describe("archivos en la carga web", () => {
     });
     expect(screen.getByRole("button", { name: "Quitar remito.jpg" })).toBeVisible();
     expect(screen.getByText("1 de 2")).toBeVisible();
+    expect(within(screen.getByRole("listitem")).getByText(/^4\sB$/)).toBeVisible();
 
     fireEvent.change(input, { target: { files: [jpeg("segunda.jpg"), jpeg("tercera.jpg")] } });
     expect(screen.getByRole("alert")).toHaveTextContent(/2 fotos/);
@@ -47,6 +48,18 @@ describe("archivos en la carga web", () => {
     expect(screen.getByRole("button", { name: "Quitar remito.jpg" })).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Quitar remito.jpg" }));
     expect(screen.queryByRole("button", { name: "Quitar remito.jpg" })).not.toBeInTheDocument();
+  });
+
+  it("dice cuánto pesa cada documento recién elegido, al lado de su nombre", async () => {
+    const { container } = renderWithProviders(<Editor question={{ ...photo, type: "Document", label: "Comprobantes", photoSource: undefined }} />);
+    fireEvent.change(container.querySelector("input[type=file]")!, { target: { files: [
+      new File(["12345"], "remito.pdf", { type: "application/pdf" }), new File(["123"], "factura.pdf", { type: "application/pdf" }),
+    ] } });
+    const [first, second] = screen.getAllByRole("listitem");
+    expect(first).toHaveTextContent("remito.pdf");
+    expect(await within(first!).findByText(/^5\sB$/)).toBeVisible();
+    expect(second).toHaveTextContent("factura.pdf");
+    expect(within(second!).getByText(/^3\sB$/)).toBeVisible();
   });
 
   it("usa primero la cámara en el teléfono, y Solo cámara elimina galería y arrastre", () => {

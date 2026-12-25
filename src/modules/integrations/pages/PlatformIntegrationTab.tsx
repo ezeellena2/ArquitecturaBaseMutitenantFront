@@ -1,8 +1,8 @@
 import { useQueryClient } from "@tanstack/react-query";
+import { KeyRound } from "lucide-react";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
-import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { platformAuditQueryRoot } from "@/shared/api/resourceOptions";
 import { useRetryAfterCountdown } from "@/shared/api/useRetryAfterCountdown";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
@@ -11,9 +11,8 @@ import type { ModulePlatformOrganizationTabProps } from "@/shared/modules/types"
 import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
+import { FilterBar } from "@/shared/ui/FilterBar";
 import { FormError } from "@/shared/ui/FormError";
-import { Pagination } from "@/shared/ui/Pagination";
-import { RowActions } from "@/shared/ui/RowActions";
 import { Section } from "@/shared/ui/Section";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { credentialsKey, fetchIntegrationList, integrationListKey, type IntegrationCredentialCreated, type IntegrationScope } from "../api/credentials";
@@ -21,10 +20,12 @@ import { IntegrationCredentialActions } from "../components/IntegrationCredentia
 import { IntegrationCredentialEditor } from "../components/IntegrationCredentialEditor";
 import { IntegrationList } from "../components/IntegrationList";
 import { IntegrationSecretDialog } from "../components/IntegrationSecretDialog";
+import { integrationStatuses, toIntegrationListQuery } from "../lib/listQuery";
 import { useCredentialRowActions, type CredentialAction } from "../lib/useCredentialRowActions";
 import { useIntegrationCredentialEditor } from "../lib/useIntegrationCredentialEditor";
 
-const filterKeys = [] as const;
+const filterKeys = ["status"] as const;
+const all = "all";
 
 export function PlatformIntegrationTab(props: ModulePlatformOrganizationTabProps) {
   const manage = props.me.effectivePermissions.platform.includes("platform.integrations.manage");
@@ -33,17 +34,18 @@ export function PlatformIntegrationTab(props: ModulePlatformOrganizationTabProps
 }
 
 function IntegrationTabContent({ organization, feature, manage }: ModulePlatformOrganizationTabProps & { manage: boolean }) {
-  const { t } = useTranslation("integrations");
+  const { t } = useTranslation(["integrations", "common"]);
   const client = useQueryClient();
   const scope = { tenantId: organization.id };
   const [creating, setCreating] = useState(false);
   const [action, setAction] = useState<CredentialAction | null>(null);
   const [secret, setSecret] = useState<{ credential: IntegrationCredentialCreated; rotated?: boolean; trigger?: HTMLElement | null }>();
   const rowActions = useCredentialRowActions(setAction, true);
-  const { result, paginationProps } = usePagedQuery({
-    prefix: "integrations", filterKeys, enabled: feature?.enabled !== false, toQuery: ({ page, pageSize }) => ({ page, pageSize }),
+  const list = usePagedQuery({
+    prefix: "integrations", filterKeys, enabled: feature?.enabled !== false, toQuery: toIntegrationListQuery,
     queryKey: (query) => integrationListKey(query, scope), queryFn: (query) => fetchIntegrationList(query, scope), meta: { silent: true },
   });
+  const { filters, query, result } = list;
   const disabled = feature?.enabled === false || result.error instanceof ApiError && result.error.code === "Integrations.ModuleDisabled";
   if (disabled && (creating || action || secret)) {
     setCreating(false);
@@ -56,17 +58,19 @@ function IntegrationTabContent({ organization, feature, manage }: ModulePlatform
     void client.invalidateQueries({ queryKey: platformAuditQueryRoot });
   }
   return <>
-    <Section title={t("title")} phone="inset" action={manage ? { label: t("platform.create"), onClick: () => setCreating(true),
+    <Section title={t("title")} headingIcon={<KeyRound className="size-4" />} action={manage ? { label: t("platform.create"), onClick: () => setCreating(true),
       disabled, disabledReason } : undefined}>
       <div className="p-3 md:px-4">
         {disabled ? <Banner tone="warning">{disabledReason}</Banner>
           : <p className="text-[0.8125rem] text-[var(--t2)]">{t("platform.description", { organization: organization.name })}</p>}
       </div>
       {disabled ? null : <>
-        <IntegrationList rows={result.data?.items ?? []} loading={result.isPending}
-          error={result.isError ? apiErrorMessage(result.error, t) : undefined} failure={result.error} onRetry={() => { void result.refetch(); }}
-          actions={manage ? (row) => <RowActions title={row.name} label={t("rowActions", { name: row.name })} actions={rowActions(row)} /> : undefined} />
-        {paginationProps && paginationProps.totalPages > 1 ? <Pagination {...paginationProps} label={t("pagination")} /> : null}
+        <FilterBar className="rounded-none border-0 pt-0 md:px-4" phoneTools="compact" screen={t("title")} label={t("platform.filters")} filters={[{
+          key: "status", label: t("platform.anyStatus"), menuLabel: t("columns.status"), value: query.status ?? "", active: query.status !== undefined,
+          onChange: (value) => filters.setFilter("status", value === all ? undefined : value),
+          options: [all, ...integrationStatuses].map((status) => ({ value: status, label: t(`tabs.${status}`) })),
+        }]} clearLabel={t("common:actions.clear")} onClear={filters.clear} />
+        <IntegrationList list={list} scope={scope} actions={manage ? rowActions : undefined} filtered={query.status !== undefined} onClear={filters.clear} />
       </>}
     </Section>
     {manage && !disabled && creating ? <PlatformCreateDialog scope={scope} onClose={() => setCreating(false)} onSecret={(credential) => {

@@ -1,8 +1,9 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
+import { asPhone } from "@/test/utils/phone";
 import type { FormLibraryDetail, FormLibraryItem } from "../api/templates";
 import { formsMember, mountForms } from "../test/support";
 
@@ -29,29 +30,104 @@ function serveLibrary() {
   );
 }
 
-it("agrupa las plantillas, nombra sus datos y conserva el uso propio al abrirla", async () => {
+/** Abre el ⋮ de la plantilla con el teclado. */
+async function openMenu(user: ReturnType<typeof mountForms>["user"]) {
+  (await screen.findByRole("button", { name: `Acciones de ${item.name}` })).focus();
+  await user.keyboard("{Enter}");
+  return screen.findAllByRole("menuitem");
+}
+
+it.each([false, true])("muestra plantilla y categoría, y la ficha breve lleva a la plantilla; al volver, el foco sigue en su fila (teléfono %s)", async (phone) => {
+  const restore = phone ? asPhone() : undefined;
+  try {
+    serveLibrary();
+    const { user, router, container } = mountForms(formsMember(["forms.manage"], ["forms"]), libraryPath + "?search=");
+    const name = await screen.findByRole("button", { name: item.name });
+    expect(within(name.closest<HTMLElement>(phone ? "li" : "tr")!).getByText("Ventas")).toBeVisible();
+    expect(await axe(container)).toHaveNoViolations();
+    await user.click(name);
+    const card = within(await screen.findByRole("dialog", { name: "La plantilla" }));
+    expect(await card.findByText("«Visita de noviembre» y 1 más")).toBeVisible();
+    expect(card.getByText("Empleados")).toBeVisible();
+    expect(card.getByText("Registrá el resultado de la visita.")).toBeVisible();
+    await user.click(card.getByRole("link", { name: "Ver plantilla" }));
+    await waitFor(() => expect(router.state.location.pathname).toBe(`${libraryPath}/${item.id}`));
+    await user.click(await screen.findByRole("tab", { name: "Preguntas" }));
+    await user.click(screen.getByRole("link", { name: phone ? /Volver/ : "Volver a la biblioteca" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: item.name })).toHaveFocus());
+  } finally { restore?.(); }
+});
+
+it("filtra por categoría en el servidor, la conserva en la dirección y permite limpiarla", async () => {
   serveLibrary();
-  const { user, container } = mountForms(formsMember(["forms.manage"], ["forms"]), libraryPath);
-  expect(await screen.findByRole("heading", { name: "Ventas" })).toBeVisible();
-  expect(screen.getByText("«Visita de noviembre» y 1 más")).toBeVisible();
-  expect(screen.getByText("Para quién es")).toBeVisible();
-  expect(await axe(container)).toHaveNoViolations();
-  await user.click(screen.getByRole("link", { name: item.name }));
-  expect(await screen.findByRole("heading", { name: "Reglas de ejemplo" })).toBeVisible();
-  expect(screen.getByText("Sugerido: Supervisor")).toBeVisible();
-  expect(screen.getByText("Observaciones", { selector: "strong" })).toBeVisible();
-  expect(screen.getByRole("button", { name: "Usar esta plantilla" })).toHaveAttribute("aria-disabled", "true");
-  expect(await axe(container)).toHaveNoViolations();
+  const asked: (string | null)[] = [];
+  const categories = vi.fn();
+  server.use(
+    http.get(api, ({ request }) => {
+      const category = new URL(request.url).searchParams.get("CategoryId");
+      asked.push(category);
+      const items = category === "compras" ? [] : [item];
+      return HttpResponse.json({ items, page: 1, pageSize: 10, totalCount: items.length, totalPages: 1, hasPrevious: false, hasNext: false });
+    }),
+    http.get("/api/organization/forms/template-categories", () => {
+      categories();
+      return HttpResponse.json({ items: [{ id: "ventas", name: "Ventas", position: 1 }, { id: "compras", name: "Compras", position: 2 }],
+        page: 1, pageSize: 10, totalCount: 2, totalPages: 1, hasPrevious: false, hasNext: false });
+    }),
+  );
+  const { user, router } = mountForms(formsMember(["forms.manage"], ["forms"]), libraryPath);
+  await screen.findByRole("button", { name: item.name });
+  expect(categories).not.toHaveBeenCalled();
+  await user.click(screen.getByRole("button", { name: "Categoría" }));
+  await user.click(await screen.findByRole("option", { name: "Compras" }));
+  expect(await screen.findByText("Ninguna plantilla coincide con los filtros.")).toBeVisible();
+  expect(asked).toEqual([null, "compras"]);
+  expect(router.state.location.search).toBe("?category=compras");
+  await user.click(screen.getAllByRole("button", { name: "Limpiar filtros" }).at(-1)!);
+  expect(await screen.findByRole("button", { name: item.name })).toBeVisible();
+  expect(router.state.location.search).toBe("");
+});
+
+it("usa la plantilla desde el ⋮ y devuelve el foco al cerrar", async () => {
+  serveLibrary();
+  const { user } = mountForms(formsMember(["forms.manage", "formcatalogs.manage"], ["forms"]), libraryPath);
+  expect((await openMenu(user)).map((option) => option.textContent)).toEqual(["Ver detalle", "Ver plantilla", "Usar esta plantilla"]);
+  await user.click(screen.getByRole("menuitem", { name: "Usar esta plantilla" }));
+  await screen.findByRole("dialog", { name: "Usar «Visita a cliente»" });
+  await user.keyboard("{Escape}");
+  await waitFor(() => expect(screen.getByRole("button", { name: `Acciones de ${item.name}` })).toHaveFocus());
+});
+
+it("sin administrar catálogos explica por qué no se puede usar una que los trae", async () => {
+  serveLibrary();
+  const { user } = mountForms(formsMember(["forms.manage"], ["forms"]), libraryPath);
+  await openMenu(user);
+  const use = screen.getByRole("menuitem", { name: "Usar esta plantilla" });
+  expect(use).toHaveAttribute("aria-disabled", "true");
+  expect(use).toHaveAccessibleDescription("Para usar esta plantilla necesitás administrar catálogos.");
+});
+
+it("si la plantilla se retiró, usarla desde la lista lo avisa y vuelve a leer la biblioteca", async () => {
+  serveLibrary();
+  server.use(http.get(`${api}/${item.id}`, () => {
+    server.use(http.get(api, () => HttpResponse.json({ items: [], page: 1, pageSize: 10, totalCount: 0, totalPages: 1, hasPrevious: false, hasNext: false })));
+    return HttpResponse.json({ code: "Forms.Template.NotFound" }, { status: 404 });
+  }));
+  const { user } = mountForms(formsMember(["forms.manage", "formcatalogs.manage"], ["forms"]), libraryPath);
+  await openMenu(user);
+  await user.click(screen.getByRole("menuitem", { name: "Usar esta plantilla" }));
+  expect(await screen.findByText("Esta plantilla ya no está en la biblioteca.")).toBeVisible();
+  expect(await screen.findByText("Todavía no hay plantillas.")).toBeVisible();
 });
 
 it("vuelve a pedir la búsqueda y permite limpiarla cuando ninguna plantilla coincide", async () => {
   serveLibrary();
   const { user } = mountForms(formsMember(["forms.manage"], ["forms"]), libraryPath);
-  await screen.findByRole("link", { name: item.name });
+  await screen.findByRole("button", { name: item.name });
   await user.type(screen.getByRole("searchbox", { name: "Buscar plantilla" }), "inspección");
   expect(await screen.findByText("Ninguna plantilla coincide con «inspección».")).toBeVisible();
   await user.click(screen.getByRole("button", { name: "Limpiar la búsqueda" }));
-  expect(await screen.findByRole("link", { name: item.name })).toBeVisible();
+  expect(await screen.findByRole("button", { name: item.name })).toBeVisible();
 });
 
 it("mantiene el prefijo propuesto y la clave del mismo intento al reintentar una copia", async () => {
@@ -85,7 +161,8 @@ it("avisa y vuelve a la biblioteca si se retira durante la copia", async () => {
     }),
   );
   const { user, router } = mountForms(formsMember(["forms.manage", "formcatalogs.manage"], ["forms"]), libraryPath);
-  await user.click(await screen.findByRole("link", { name: item.name }));
+  await user.click(await screen.findByRole("button", { name: item.name }));
+  await user.click(await screen.findByRole("link", { name: "Ver plantilla" }));
   await user.click(await screen.findByRole("button", { name: "Usar esta plantilla" }));
   const dialog = within(await screen.findByRole("dialog", { name: "Usar «Visita a cliente»" }));
   await user.click(await dialog.findByRole("button", { name: "Crear el formulario" }));
@@ -93,5 +170,5 @@ it("avisa y vuelve a la biblioteca si se retira durante la copia", async () => {
   await user.click(dialog.getByRole("link", { name: "Volver a la biblioteca" }));
   await waitFor(() => expect(router.state.location.pathname).toBe(libraryPath));
   expect(await screen.findByText("Todavía no hay plantillas.")).toBeVisible();
-  expect(screen.queryByRole("link", { name: item.name })).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: item.name })).not.toBeInTheDocument();
 });

@@ -252,12 +252,13 @@ function CorrectionEditor({ formId, detail, scope, compact, entry, title, onAdop
       </p>
     </div>
   </form>;
-  const actions = <div className="flex flex-wrap justify-end gap-2 max-md:grid max-md:w-full max-md:grid-cols-2">
+  // Sueltos: el pie fijo del teléfono le da su medida a cada botón.
+  const actions = <>
     <Button type="button" variant="outline" disabled={busy} onClick={requestClose}>{t("common:actions.cancel")}</Button>
     <Button form={form} type="submit" pending={busy} disabledReason={blocked} pendingLabel={t("forms:correction.saving")}>
       {wait.label ?? t("forms:correction.save")}
     </Button>
-  </div>;
+  </>;
   return <>
     {shell({ title, versionNumber: entry.versionNumber, actions, content: body, onCancel: requestClose })}
     <ConfirmDialog open={discardOpen || guard.isBlocked} title={t("forms:correction.discardTitle")}

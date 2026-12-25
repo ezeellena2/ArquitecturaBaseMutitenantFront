@@ -295,7 +295,7 @@ it("Sin configurar de otro rol conserva use y no ofrece configuración", async (
   const app = chatScenario("Asistente-Org", "Sin configurar (otro rol)")!; const mounted = mount(app);
   await actions(app, mounted.user);
   expect(screen.queryByRole("button", { name: "Revisar configuración" })).not.toBeInTheDocument();
-  expect(await screen.findByRole("heading", { name: "Inicio" })).toBeVisible();
+  expect(await screen.findByRole("heading", { level: 1, name: /^Buen día/ })).toBeVisible();
   expect(await screen.findByRole("heading", { name: "Para resolver" })).toBeVisible();
   expect(mounted.calls).toContain("GET /api/home");
 });
@@ -304,7 +304,7 @@ it.each(["Asistente-Config-Org", "Plat-Asistente-Config"])("%s rechaza clave fic
   const app = configurationScenario(board, "Clave rechazada")!; const mounted = mount(app);
   await actions(app, mounted.user);
   expect(mounted.calls).toContain(`PUT /api/${board.startsWith("Plat") ? "platform" : "organization"}/assistant/settings`);
-  expect(screen.getByLabelText(board.startsWith("Plat") ? "Clave de la plataforma" : "Clave de Anthropic", { exact: false })).toHaveValue("");
+  expect(screen.getByRole("textbox", { name: board.startsWith("Plat") ? /Clave de la plataforma/u : /Clave de Anthropic/u })).toHaveValue("");
   const caches = JSON.stringify({ query: mounted.client.getQueryCache().getAll().map((item) => item.state), mutations: mounted.client.getMutationCache().getAll().map((item) => item.state) });
   expect(caches).not.toContain("e8b-fictitious-write-only-key");
 });
@@ -336,17 +336,18 @@ it.each(["Plat-Asistente-Config", "M-Plat-Asistente-Config"].flatMap((board) =>
       const app = configurationScenario(board, state)!; const mounted = mount(app);
       await actions(app, mounted.user);
       const adding = state === "Agregar un modelo: avanzado"; const invalid = state === "Editar un modelo: error en un dato técnico";
-      const phone = board.startsWith("M-");
-      // 254: agregar llega a los datos técnicos (en el teléfono, a capacidades y esfuerzos); editar los lee en una grilla.
-      const dialog = within(screen.getByRole("dialog", { name: adding || invalid ? "Datos técnicos" : "Editar modelo" }));
+      // Agregar llega a capacidades y esfuerzos con «Siguiente»; el contexto está en «Límites».
+      const name = adding ? "Agregar modelo" : invalid ? "Editar Claude Sonnet 5.5" : "Editar Claude Haiku 5.5";
+      const dialog = within(screen.getByRole("dialog", { name }));
       expect(dialog.queryByRole("button", { name: /Avanzado/u })).not.toBeInTheDocument();
       if (adding) {
         for (const name of ["Texto", "Herramientas", "Imágenes en los adjuntos", "PDF en los adjuntos", "Pensamiento adaptativo", "Bajo", "Medio", "Alto"])
           expect(dialog.getByRole("checkbox", { name })).toHaveAttribute("aria-checked", "false");
-        if (!phone) expect(dialog.getByRole("textbox", { name: "Contexto (tokens)" })).toHaveValue("");
+        await mounted.user.click(dialog.getByRole("button", { name: "Límites" }));
+        expect(dialog.getByRole("textbox", { name: "Contexto (tokens)" })).toHaveValue("");
       } else if (!invalid) {
-        if (phone) expect(dialog.getByRole("button", { name: "Datos técnicos" })).toBeVisible();
-        else expect(dialog.getByRole("group", { name: "Datos técnicos" })).toHaveTextContent("1.000.000");
+        await mounted.user.click(dialog.getByRole("button", { name: "Límites" }));
+        expect(dialog.getByRole("textbox", { name: "Contexto (tokens)" })).toHaveValue("1.000.000");
         expect(dialog.queryByRole("alert")).not.toBeInTheDocument();
       } else {
         const cache = within(dialog.getByRole("group", { name: "Caché · por millón de tokens" }));
@@ -375,12 +376,13 @@ it.each(["Asistente-Config-Org", "M-Asistente-Config-Org"])("%s sin destinatario
     await actions(app, mounted.user);
     expect(screen.getByRole("alert")).toHaveTextContent("algún Dueño tiene que tener un correo verificado");
     expect(screen.getByRole("button", { name: "Agregar un correo" })).toBeVisible();
-    expect(screen.getByLabelText("Clave de Anthropic", { exact: false })).toHaveAttribute("type", "text");
-    expect(screen.getByLabelText("Clave de Anthropic", { exact: false })).toHaveClass("[-webkit-text-security:disc]");
-    expect(screen.getByLabelText("Clave de Anthropic", { exact: false })).toHaveAttribute("autoComplete", "off");
-    expect(screen.getByLabelText("Clave de Anthropic", { exact: false })).toHaveAttribute("data-1p-ignore", "true");
-    expect(screen.getByLabelText("Clave de Anthropic", { exact: false })).toHaveValue("");
     expect(screen.queryByRole("button", { name: "Cambiar" })).not.toBeInTheDocument();
+    await mounted.user.click(screen.getByRole("button", { name: "Agregar" }));
+    expect(screen.getByRole("textbox", { name: /Clave de Anthropic/u })).toHaveAttribute("type", "text");
+    expect(screen.getByRole("textbox", { name: /Clave de Anthropic/u })).toHaveClass("[-webkit-text-security:disc]");
+    expect(screen.getByRole("textbox", { name: /Clave de Anthropic/u })).toHaveAttribute("autoComplete", "off");
+    expect(screen.getByRole("textbox", { name: /Clave de Anthropic/u })).toHaveAttribute("data-1p-ignore", "true");
+    expect(screen.getByRole("textbox", { name: /Clave de Anthropic/u })).toHaveValue("");
   } finally { restore(); }
 });
 
@@ -471,7 +473,7 @@ it.each(["Asistente-Org", "M-Asistente-Personal"])("%s abre acciones, renombrar 
     await mounted.user.click(screen.getByRole("button", { name: "Acciones de Mi consulta" }));
     await mounted.user.click(await screen.findByRole("menuitem", { name: "Borrar: Mi consulta" }));
     expect(screen.getAllByRole("dialog")).toHaveLength(1);
-    expect(screen.getByRole("dialog", { name: "¿Borrar «Mi consulta»?" })).toBeVisible();
+    expect(screen.getByRole("dialog", { name: "¿Borrar la conversación?" })).toBeVisible();
   } finally { restore(); }
 });
 

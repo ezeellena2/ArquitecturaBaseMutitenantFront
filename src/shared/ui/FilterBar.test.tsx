@@ -56,6 +56,12 @@ describe("FilterBar", () => {
     expect(container.querySelector('[data-slot="filter-pills"]')).toContainElement(filterTrigger);
   });
 
+  it.each([true, false])("en una sola fila muestra «Buscar» y conserva el nombre completo para el lector (%s)", (singleRow) => {
+    render(<FilterBar label="Filtros" searchLabel="Buscar por nombre o número" searchValue="" onSearchChange={vi.fn()} filters={[]} onClear={vi.fn()} singleRow={singleRow} />);
+    expect(screen.getByRole("searchbox", { name: "Buscar por nombre o número" }))
+      .toHaveAttribute("placeholder", singleRow ? "Buscar" : "Buscar por nombre o número");
+  });
+
   it("dibuja la lupa y la flecha del tablero", () => {
     render(<FilterBar label="Filtros" searchLabel="Buscar" searchValue="" onSearchChange={vi.fn()} clearLabel="Limpiar" onClear={vi.fn()}
       filters={[{ key: "status", label: "Estado", menuLabel: "Filtrar por estado", value: "all", active: false, options: [{ value: "all", label: "Todos" }], onChange: vi.fn() }]} />);
@@ -183,6 +189,9 @@ describe("FilterBar", () => {
       expect(pills.lastElementChild).toBe(sortBy);
       expect(sortBy.previousElementSibling).toHaveAttribute("data-slot", "sort-separator");
       expect(sortBy).toHaveClass("ml-auto");
+      // Un orden largo baja de renglón adentro del botón, sin salirse de la barra a 768.
+      expect(pills).toHaveClass("max-w-full");
+      expect(sortBy).toHaveClass("w-max", "max-w-full", "whitespace-normal");
 
       // Sin orden elegido, o con el compuesto con que abre la lista, dice solo «Ordenar por».
       rerender(<FilterBar label="Filtros" searchLabel="Buscar" searchValue="" onSearchChange={vi.fn()} clearLabel="Limpiar" onClear={vi.fn()}

@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { History } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
@@ -8,8 +9,11 @@ import { useRetryAfterCountdown } from "@/shared/api/useRetryAfterCountdown";
 import { useDialogFailure } from "@/shared/hooks/useDialogFailure";
 import { useMountedRef } from "@/shared/hooks/useMountedRef";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
+import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
+import { DateText } from "@/shared/ui/format/DateText";
 import { FormError } from "@/shared/ui/FormError";
 import { FormField } from "@/shared/ui/FormField";
 import { Textarea } from "@/shared/ui/textarea";
@@ -77,8 +81,17 @@ export function IntegrationCredentialActions({ action, scope, onClose, onSecret,
       <DialogHeader><DialogTitle>{t(`${kind}.title`, { name: row.name })}</DialogTitle></DialogHeader>
       <form noValidate onSubmit={(event) => { event.preventDefault(); void confirm(); }} className="flex min-h-0 flex-col">
         <DialogBody>
-          <DialogDescription>{t(`${kind}.notice`)}</DialogDescription>
-          {rotating ? <IntegrationExpiryPicker value={duration} onChange={setDuration} disabled={pending || conflict} /> : null}
+          {rotating ? <>
+            <DetailGrid layout="summary" className="border-t-0" items={[
+              { key: "name", label: t("form.integration"), value: row.name },
+              { key: "expires", label: t(row.status === "expired" ? "rotate.expired" : "columns.expires"), value: <DateText value={row.expiresAtUtc} /> },
+            ]} />
+            <IntegrationExpiryPicker value={duration} onChange={setDuration} disabled={pending || conflict} />
+          </> : null}
+          <DialogDescription asChild><div><Banner tone="warning">{t(`${kind}.notice`)}</Banner></div></DialogDescription>
+          {rotating ? null : <p className="flex items-start gap-2.5 rounded-[0.625rem] border border-[var(--borde)] p-3 text-[0.8125rem] text-[var(--t2)]">
+            <History aria-hidden="true" className="size-4.5 shrink-0 text-[var(--marca-tx)]" />{t("revoke.comments")}
+          </p>}
           {scope ? <FormField label={t("form.reason")} required error={reasonError}>
             <Textarea value={reason} disabled={pending || conflict} maxLength={credentialReasonLength} onChange={(event) => { setReason(event.currentTarget.value); setReasonError(undefined); }} />
           </FormField> : null}

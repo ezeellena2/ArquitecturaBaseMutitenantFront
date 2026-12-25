@@ -86,7 +86,7 @@
   },
   "validation": { "range": "Use a number from 1 to 50.", "email": "Enter a valid email.", "between": "It has to be from {{min}} to {{max}}.", "name": "Enter a name of up to {{max}} characters.", "logo": "Use an address that starts with https://." },
   "confirmTitle": "Save the settings?",
-  "confirmDescription": "It changes how new people and organizations get in, and the usage limits. What already exists doesn't change.",
+  "confirmDescription": "These changes apply to the whole service.",
   "confirm": "Save",
   "reauthPurpose": "To save the settings",
   "readOnly": "Read only",
