@@ -140,7 +140,7 @@ export function TemplateCatalogEditor({ catalog, catalogs, editable, onChange, o
   } : null;
   return <div className="flex flex-col gap-4">
     <Section title={t("formsLibrary:catalogs")}>
-      <SectionFields className="grid gap-3 md:grid-cols-2">
+      <SectionFields className="grid grid-cols-1 gap-3 md:grid-cols-2">
         <FormField label={t("formsLibrary:name")} required><Input value={catalog.name} disabled={!editable}
           onChange={(event) => update({ name: event.target.value })} /></FormField>
         <FormField label={t("formsLibrary:catalogOrigin")} required>

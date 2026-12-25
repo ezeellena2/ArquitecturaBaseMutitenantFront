@@ -43,7 +43,7 @@ export function TemplatePdfEditor({ design, title, questions, editable, onChange
       <SectionFields className="flex flex-col gap-4">
         <FormField label={t("forms:pdf.name")} required><Input value={draft.name} disabled={!editable}
           onChange={(event) => change({ name: event.target.value })} /></FormField>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <FormField label={t("forms:pdf.style")}>
             <Picker options={styles.map((value) => ({ value, label: t(`forms:pdf.styles.${value}`) }))} value={draft.style}
               disabled={!editable} onChange={(value) => { const style = styles.find((option) => option === value); if (style) change({ style }); }} />

@@ -155,7 +155,7 @@ export function FormBuildPreview({ proposal }: { proposal: Pick<FormDocumentProp
   return <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_19rem]">
     <div className="grid min-w-0 gap-4">
       <Section title={content.name}>
-        <SectionFields className="grid gap-3 sm:grid-cols-2">
+        <SectionFields className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <ReadOnlyField label={t("formEditor.fields.prefix")}>{content.prefix}</ReadOnlyField>
           <ReadOnlyField label={t("formEditor.fields.audience")}>{format.formatEnum("FormAudience", content.audience)}</ReadOnlyField>
           <ReadOnlyField label={t("formEditor.fields.submitLabel")}>{content.submitLabel}</ReadOnlyField>

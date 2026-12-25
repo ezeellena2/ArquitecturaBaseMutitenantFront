@@ -153,7 +153,7 @@ function TemplateEditor({ read, catalogRef, pdf, reload }: {
   const template = <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1fr)_19rem]">
     <div className="flex min-w-0 flex-col gap-4">
       <Section title={t("formsLibrary:template")}>
-        <SectionFields className="grid gap-3 md:grid-cols-2">
+        <SectionFields className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <FormField label={t("formsLibrary:name")} required><Input value={draft.name ?? ""} disabled={readonly}
             maxLength={validationConstraints.FormTemplateDraft.name.maxLength} onChange={(event) => update({ name: event.target.value })} /></FormField>
           <FormField label={t("formsLibrary:category")} required><TemplateCategoryPicker value={categoryId} label={categoryName}

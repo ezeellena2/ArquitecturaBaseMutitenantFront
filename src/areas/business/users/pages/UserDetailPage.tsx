@@ -478,7 +478,7 @@ function UserDetail({ memberId, member, reload, back }: { back: { to: string; la
               options={orgRoles.map((role) => ({ value: role.id, label: role.name, description: role.description ?? undefined, disabledReason: role.grantable === false ? t("common:roleChoice.notGrantable") : undefined }))}
               value={current.roleIds} onChange={(roleIds) => changeAccess({ roleIds })} />
           </li> : <SettingsItem title={t("users:detail.organizationRoles")} detail={roleNames || t("users:detail.noRoles")} />}
-        </ul> : <SectionFields className="grid gap-4 md:grid-cols-2">
+        </ul> : <SectionFields className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {editable && isMember ? <FormField label={t("users:detail.status")}>
             <Picker value={current.isActive ? "Active" : "Inactive"} onChange={(value) => { if ((value === "Active") !== current.isActive) changeAccess({ isActive: value === "Active" }); }}
               options={[{ value: "Active", label: t("users:states.Active"), description: t("users:detail.statusActiveDescription") },

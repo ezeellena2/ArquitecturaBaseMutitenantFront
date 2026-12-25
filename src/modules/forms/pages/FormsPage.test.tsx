@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
@@ -168,6 +168,24 @@ describe("Formularios (FRM-Formularios y M-FRM-Formularios)", () => {
     // El foco abre la ayuda del motivo. Escape la cierra primero y después sale del menú.
     await user.keyboard("{Escape}{Escape}");
     await waitFor(() => expect(screen.queryByRole("menu")).not.toBeInTheDocument());
+  });
+
+  it("quien solo carga puede seguir escribiendo después de borrar una búsqueda sin resultados", async () => {
+    server.use(http.get("/api/organization/forms/entry", ({ request }) => {
+      const query = new URL(request.url).searchParams;
+      const items = query.get("search") || query.get("status") ? [] : [{ id: "f-propio", name: "Control de vehículo", ownCount: 0, canLoad: true }];
+      return HttpResponse.json({ items, page: 1, pageSize: 10, totalCount: items.length, totalPages: 1, hasPrevious: false, hasNext: false });
+    }));
+    const { user } = mountForms(formsMember(["formrecords.create"]), listPath);
+    await screen.findByRole("link", { name: "Control de vehículo" });
+    const search = screen.getByRole("searchbox", { name: "Buscar formulario" });
+    await user.type(search, "zzz");
+    expect(await screen.findByText("Ningún formulario coincide con los filtros.")).toBeVisible();
+    await user.clear(search);
+    // Hasta que sale la consulta nueva, la lista todavía muestra la búsqueda anterior: no es que no haya formularios.
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 150)); });
+    await user.type(search, "Stock");
+    expect(screen.getByRole("searchbox", { name: "Buscar formulario" })).toHaveValue("Stock");
   });
 
   it("en el teléfono, quien solo carga llega a Cargar desde el ⋮ de la fila", async () => {

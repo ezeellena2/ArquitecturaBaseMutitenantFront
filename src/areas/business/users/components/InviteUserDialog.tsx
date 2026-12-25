@@ -187,7 +187,7 @@ export function InviteUserDialog({ onClose, onInvited }: {
             <Picker multiple adornment={rolesReview?.adornment} className={rolesReview?.className} remote={orgOptions.remote}
               selectedOptions={uniqueOptions(proposed?.roles, orgOptions.knownItems.map((role) => ({ value: role.id, label: role.name })))} options={organizationRoles.map((role) => ({ value: role.id, label: role.name, description: role.description ?? undefined, disabledReason: role.grantable === false ? t("common:roleChoice.notGrantable") : undefined }))} value={roleIds.field.value} onChange={roleIds.field.onChange} placeholder={t("users:invite.noRoles")} />
           </FormField>
-          <div className="grid gap-3.5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
             <FormField label={t("users:invite.company")} warning={companyReview?.warning}>
               <Picker adornment={companyReview?.adornment} className={companyReview?.className} value={company.field.value || noCompany} onChange={(value) => {
                 const next = value === noCompany ? "" : value;

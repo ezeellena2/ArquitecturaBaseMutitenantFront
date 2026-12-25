@@ -124,7 +124,7 @@ export function OrganizationModulesTab({ organization, query, writes, onWrite, o
       <DataTable preferList={narrow} columns={columns} rows={visibleRows} rowKey={(row) => row.key} isLoading={query.isPending} isFetching={query.isFetching}
       sort={sort} onSortChange={setSort}
       mobileRow={(row) => <CompactPhoneRow identity={identity(row)}
-        summary={<>{status(row)}{contributions.get(row.key)?.description}</>} trailing={rowActions(row)} />}
+        summary={<span className="flex flex-wrap items-center gap-x-2">{status(row)}{contributions.get(row.key)?.description}</span>} trailing={rowActions(row)} />}
       error={query.error ? apiErrorMessage(query.error, t) : undefined} onRetry={() => { void query.refetch(); }} /></Surface>
     {moduleUi}
     {selection && canRead && !dialogOwner && !confirmation && rows.some((row) => row.key === selection.id)

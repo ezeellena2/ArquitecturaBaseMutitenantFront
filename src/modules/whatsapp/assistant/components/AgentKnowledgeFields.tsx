@@ -52,7 +52,7 @@ export function AgentKnowledgeFields({ knowledge, onChange }: {
         <Textarea value={value.business.description} onChange={(event) => business({ description: event.target.value })} />
       </FormField>
     </SectionFields></Section>
-    <Section title={t("assistant.knowledge.location")} phone="inset"><SectionFields className="grid gap-4 md:grid-cols-2">
+    <Section title={t("assistant.knowledge.location")} phone="inset"><SectionFields className="grid grid-cols-1 gap-4 md:grid-cols-2">
       <FormField label={t("assistant.knowledge.locationKind")}>
         <Picker value={value.location.kind} options={locations.map(({ value: kind, label }) => ({ value: kind, label: t(label) }))}
           onChange={(kind) => { if (kind === "Unknown" || kind === "Physical" || kind === "Area") location({ kind }); }} />
@@ -137,7 +137,7 @@ function HoursDay({ value, onChange }: { value: AgentHoursDay; onChange: (value:
         }} />
     </FormField>
     {value.state === "Open" ? <>
-      {value.slots.map((slot, index) => <div key={index} className="grid gap-3 md:grid-cols-2">
+      {value.slots.map((slot, index) => <div key={index} className="grid grid-cols-1 gap-3 md:grid-cols-2">
         <FormField label={t("assistant.knowledge.from")} required>
           <TimeField value={slot.from || null} onChange={(from) => changeSlot(index, { from: from ?? "" })} />
         </FormField>

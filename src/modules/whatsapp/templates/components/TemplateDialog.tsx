@@ -151,7 +151,7 @@ export function TemplateDialog({ scope, original, onClose, returnFocusTo }: {
       <DialogHeader><DialogTitle>{t("whatsapp:templates.create")}</DialogTitle></DialogHeader>
       <form noValidate onSubmit={(event) => { void submit(event); }} className="flex min-h-0 flex-col">
         <DialogBody>
-          <div className="grid gap-3.5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
             <FormField label={t("whatsapp:templates.form.name")} required error={errors.name?.message}>
               <Input autoComplete="off" maxLength={limits.name.maxLength} {...form.register("name", { onChange: () => setFailure(undefined) })} />
             </FormField>

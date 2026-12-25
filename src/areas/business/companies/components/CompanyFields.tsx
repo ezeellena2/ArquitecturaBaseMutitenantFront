@@ -29,7 +29,7 @@ export function CompanyFields({ form, onEdit, taxIdType, newNumberType }: {
   const taxNumber = useController({ control: form.control, name: "taxNumber" });
   const timeZone = useController({ control: form.control, name: "timeZoneId" });
   return <>
-    <div className={taxIdType ? "grid gap-3.5 md:grid-cols-2" : "grid gap-3.5"}>
+    <div className={taxIdType ? "grid grid-cols-1 gap-3.5 md:grid-cols-2" : "grid grid-cols-1 gap-3.5"}>
       {/* Tableros Empresas y Empresa: el nombre que falta lo dice el campo, con el texto del tablero, y no el aviso del
           navegador (el control no lleva `required`; FormField le pone `aria-required`). */}
       <FormField label={t("form.name")} required error={errors.name?.message}>
@@ -41,7 +41,7 @@ export function CompanyFields({ form, onEdit, taxIdType, newNumberType }: {
           onChange={(number) => { taxNumber.field.onChange(number); onEdit(); }} />
       </FormField> : null}
     </div>
-    <div className="grid gap-3.5 md:grid-cols-2">
+    <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
       <FormField label={t("form.timeZone")} error={errors.timeZoneId?.message}>
         <TimeZoneSelect value={timeZone.field.value} onChange={(timeZoneId) => { timeZone.field.onChange(timeZoneId); onEdit(); }}
           placeholder={t("form.organizationTimeZone")} />

@@ -29,7 +29,7 @@ export function IntegrationCredentialFields({ form, credential, scope, pending }
   const { errors } = form.formState;
   return <>
     <Section title={t("form.system")} phone={scope ? "loose" : "card"} headingIcon={scope ? undefined : <Monitor className="size-4" />}>
-      <SectionFields className="grid gap-3.5 md:grid-cols-2">
+      <SectionFields className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
         {readOnly ? <ReadOnlyField label={t("columns.name")}>{credential.name}</ReadOnlyField>
           : <FormField label={t("columns.name")} required error={errors.name?.message}>
             <Input {...form.register("name")} maxLength={credentialNameLength} disabled={pending} />
@@ -82,7 +82,7 @@ function IntegrationRoleFields({ form, credential, scope, pending }: {
     }))]);
   }
   return <Section title={t("form.ownRoles")} help={t("form.rolesHelp")} phone={scope ? "loose" : "card"} headingIcon={scope ? undefined : <ShieldCheck className="size-4" />}>
-    <SectionFields className="grid gap-3.5 md:grid-cols-2">
+    <SectionFields className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
       {credential?.status === "revoked" ? <ReadOnlyField label={t("columns.roles")}>
         {credentialRolesText(assignments, t)}
       </ReadOnlyField> : <>

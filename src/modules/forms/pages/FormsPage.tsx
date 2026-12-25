@@ -584,7 +584,7 @@ function FormsOwnEntriesView({ canDecide }: { canDecide: boolean }) {
   const columns = createOwnEntryColumns(t, identity);
   if (rows.some(rowActions)) columns.push({ id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: rowActions });
   const filtered = Boolean(query.status || pagination.search);
-  const noActive = !filtered && !result.isPlaceholderData && result.data?.totalCount === 0;
+  const noActive = !filtered && !query.search && !result.isPlaceholderData && result.data?.totalCount === 0;
   const deactivatedPage: FormEntryListQuery = { page: 1, pageSize: 10, sort: "name", status: "deactivated" };
   const deactivated = useQuery({
     queryKey: formEntriesQueryKey(deactivatedPage), queryFn: ({ signal }) => fetchFormEntries(deactivatedPage, signal),
