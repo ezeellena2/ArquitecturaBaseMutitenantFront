@@ -318,6 +318,14 @@ describe("Recuperaciones de Plataforma", () => {
   });
 });
 
+it("en el teléfono, sin las cantidades no queda una banda de color vacía", async () => {
+  asPhone(); server.use(http.get("/api/platform/recoveries/filter-counts", () => HttpResponse.json({ code: "Authorization.Forbidden" }, { status: 403 })));
+  const { container } = renderRouteWithProviders("/plataforma/recuperaciones", { as: "platform-operator" });
+  expect(await screen.findByRole("button", { name: "Pablo Ortiz" })).toBeVisible();
+  await waitFor(() => expect(container.querySelector('[data-slot="page-cover"]')).toBeNull());
+  expect(await axe(container)).toHaveNoViolations();
+});
+
 it.each([false, true])("Phone E.164 y máscaras se reservan para la revisión (móvil=%s)", async (phone) => {
   if (phone) asPhone();
   const recovery: Recovery = { ...pending, previousMethodType: "Phone", previousMethod: "•••• 2204", newMethodType: "Phone", newMethod: "+5491123456789" };

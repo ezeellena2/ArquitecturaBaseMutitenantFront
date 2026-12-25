@@ -1,12 +1,13 @@
 import { act, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
-import { Link, RouterProvider, createMemoryRouter, useNavigate } from "react-router";
+import { Link, RouterProvider, createMemoryRouter, useNavigate, useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { useUnsavedChangesGuard } from "./useUnsavedChangesGuard";
 import { configureI18n } from "@/shared/i18n";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
+import { Tabs, TabsList, TabsTrigger } from "@/shared/ui/tabs";
 import { renderWithProviders } from "@/test/utils/renderWithProviders";
 
 beforeAll(async () => {
@@ -23,6 +24,7 @@ function Editor({ searchKeys, onNavigationAttempt }: { searchKeys?: readonly str
   const guard = useUnsavedChangesGuard(dirty, searchKeys, onNavigationAttempt);
   const navigate = useNavigate();
   const { t } = useTranslation("errors");
+  const [search, setSearch] = useSearchParams();
 
   return (
     <>
@@ -31,6 +33,9 @@ function Editor({ searchKeys, onNavigationAttempt }: { searchKeys?: readonly str
       <button type="button" onClick={() => setDirty(true)}>
         {"Cambiar algo"}
       </button>
+      <Tabs value={search.get("seccion") ?? "datos"} onValueChange={(seccion) => setSearch({ seccion })}>
+        <TabsList><TabsTrigger value="datos">{"Datos"}</TabsTrigger><TabsTrigger value="permisos">{"Permisos"}</TabsTrigger></TabsList>
+      </Tabs>
       <Link to="/roles">{"Volver al listado"}</Link>
       <Link to="?seccion=permisos">{"Ir a los permisos"}</Link>
       <button
@@ -109,6 +114,24 @@ describe("useUnsavedChangesGuard", () => {
     await act(() => router.navigate(-2));
     expect(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" })).toBeVisible();
     expect(router.state.location.search).toBe("?seccion=datos&page=2");
+  });
+  // El aviso le devuelve el foco a la pestaña tocada: que lo reciba no puede volver a pedir la salida.
+  it.each(["{Enter}", "{Escape}"])("después de tocar otra pestaña, «Seguir editando» deja seguir (%s)", async (key) => {
+    const user = userEvent.setup();
+    const router = renderEditor(["/roles/abc?seccion=datos"], ["seccion"]);
+    await makeAChange();
+    const permissions = screen.getByRole("tab", { name: "Permisos" });
+    act(() => permissions.focus());
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await user.click(permissions);
+    await waitFor(() => expect(screen.getByRole("button", { name: "Seguir editando" })).toHaveFocus());
+    await user.keyboard(key);
+
+    await waitFor(() => expect(permissions).toHaveFocus());
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Datos" })).toHaveAttribute("aria-selected", "true");
+    expect(router.state.location.search).toBe("?seccion=datos");
+    expect(screen.getByText("Con cambios")).toBeInTheDocument();
   });
   it("leaves right away when there is nothing to lose", async () => {
     const router = renderEditor();

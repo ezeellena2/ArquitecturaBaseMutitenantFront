@@ -302,6 +302,17 @@ describe("RolesPage", () => {
     }
   });
 
+  it("en el teléfono, sin poder crear y con la lectura caída, no queda una banda vacía", async () => {
+    const restore = asPhone();
+    try {
+      server.use(http.get("/api/roles/paged", () => HttpResponse.json({ code: "General.Unexpected" }, { status: 500 })),
+        http.get("/api/roles/filter-counts", () => HttpResponse.json({ code: "General.Unexpected" }, { status: 500 })));
+      const { container } = renderRouteWithProviders("/org/roles", { as: "business-admin" });
+      expect(await screen.findByRole("button", { name: "Reintentar" })).toBeVisible();
+      await waitFor(() => expect(container.querySelector("[data-slot=page-cover]")).toBeNull());
+    } finally { restore(); }
+  });
+
   it("en el teléfono el alcance acompaña al nombre y la banda conserva el alta", async () => {
     const restore = asPhone();
     try {

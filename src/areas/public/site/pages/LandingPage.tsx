@@ -6,6 +6,7 @@ import { Link, useNavigate } from "react-router";
 import { cn } from "@/shared/lib/utils";
 import { Avatar } from "@/shared/ui/Avatar";
 import { Input } from "@/shared/ui/input";
+import { EmailText } from "@/shared/ui/format/EmailText";
 import { loginPathOf } from "@/tenancy/access";
 import { directoryQueryKey, fetchDirectory, type DirectoryQuery } from "../api/directory";
 import { CompanyCard } from "../components/CompanyCard";
@@ -78,7 +79,7 @@ function ProfilePreview() {
     <div className="w-full max-w-87 rounded-[1.25rem] bg-[var(--superficie)] p-3 shadow-[var(--sombra-menu)] [overflow-wrap:anywhere] md:p-4">
       <div className="flex items-center gap-3 border-b border-[var(--borde)] px-1.5 pb-3">
         <Avatar size="large" initials={t("landing.preview.initial")} className="rounded-full" />
-        <div className="min-w-0"><p className="text-sm font-semibold">{t("landing.preview.name")}</p><p className="text-xs text-[var(--t2)]">{t("landing.preview.email")}</p></div>
+        <div className="min-w-0"><p className="text-sm font-semibold">{t("landing.preview.name")}</p><p className="text-xs text-[var(--t2)]"><EmailText value={t("landing.preview.email")} /></p></div>
       </div>
       <p className="px-2 py-2.5 text-xs font-medium text-[var(--t2)]">{t("landing.preview.profiles")}</p>
       {(["personal", "group", "other"] as const).map((profile) => {

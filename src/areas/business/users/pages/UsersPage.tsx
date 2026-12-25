@@ -202,7 +202,8 @@ function UserList() {
     { id: "actions", header: t("users:columns.actions"), type: "actions", cell: rowActions },
   ];
   // «N invitaciones» del tablero: las pendientes y las vencidas.
-  const listSummary = counts.data ? <span className="max-md:text-xs">{t("users:summary", { total: format.formatInteger(counts.data.all), active: format.formatInteger(counts.data.active), invited: format.formatInteger(counts.data.invited + counts.data.expired) })}</span> : undefined;
+  const listSummary = counts.data ? <span className="max-md:text-xs">{t("users:summary", { total: format.formatInteger(counts.data.all), active: format.formatInteger(counts.data.active), invited: format.formatInteger(counts.data.invited + counts.data.expired) })}</span>
+    : counts.isError ? null : undefined;
   // Sin filtro el botón dice «Estado: todos» o «Empresa: todas» y el menú ofrece «Todos» o «Todas», como el tablero.
   const currentState = state ?? "";
 

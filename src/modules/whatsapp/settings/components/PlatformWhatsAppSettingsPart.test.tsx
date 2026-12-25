@@ -42,6 +42,7 @@ async function pick(user: ReturnType<typeof userEvent.setup>, section: HTMLEleme
 describe("Configuración de Plataforma: WhatsApp", { timeout: 15_000 }, () => {
   it("muestra los países y los plazos con sus (i), antes de «Límites de uso»; axe", async () => {
     const { container, section } = await open();
+    expect(within(section).getByRole("heading", { name: "WhatsApp" }).querySelector("svg")).toBeInTheDocument();
     expect(within(section).getByRole("button", { name: /^Países que reciben códigos/ })).toHaveTextContent("Argentina");
     expect(within(section).getByRole("textbox", { name: "Guardar los mensajes de los chats" })).toHaveValue("90");
     expect(within(section).getByRole("textbox", { name: "Guardar los mensajes de los chats" })).toHaveAccessibleDescription("De 1 a 3.650 días. Los chats del número de Plataforma.");

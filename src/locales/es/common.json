@@ -64,7 +64,6 @@
   },
   "home": {
     "title": "Inicio",
-    "addEmailNotice": "Agregá un correo para no perder el acceso si cambiás de número.",
     "addEmail": "Agregar correo"
   },
   "page": {
@@ -156,14 +155,12 @@
   "language": {
     "label": "Idioma",
     "es": "Español",
-    "en": "Inglés",
-    "saveFailed": "No pudimos guardar el idioma en tu perfil. Probá de nuevo."
+    "en": "Inglés"
   },
   "phone": {
     "label": "Número de WhatsApp",
     "country": "País: {{country}}",
-    "invalid": "Ingresá un número de celular válido.",
-    "countryNotSupported": "Todavía no mandamos códigos a números de ese país."
+    "invalid": "Ingresá un número de celular válido."
   },
   "code": {
     "label": "Código",
@@ -238,11 +235,8 @@
       "platformDetail": "Administración del servicio",
       "collapse": "Contraer el menú",
       "expand": "Expandir el menú",
-      "closeDrawer": "Cerrar menú",
-      "closeAdministration": "Cerrar Administración",
       "closePanel": "Cerrar {{name}}",
-      "loadError": "No pudimos cargar tu menú.",
-      "retryLoad": "Reintentar cargar el menú"
+      "loadError": "No pudimos cargar tu menú."
     },
     "breadcrumbs": {
       "label": "Migas de pan"
@@ -277,7 +271,6 @@
     "closed": "Cerrada",
     "inactiveMembership": "Membresía dada de baja",
     "unavailable": "No disponible",
-    "accountAndProfiles": "Tu cuenta y tus perfiles",
     "menuFor": "Menú de {{name}}",
     "myAccount": "Mi cuenta"
   },

@@ -36,10 +36,10 @@ export function FormField({ label, htmlFor, help, error, invalid, describedBy: e
   // «Criterio · Formularios»: rótulo de 12,5 a 6 del campo; en el teléfono de la app (tableros M-*, .ap-cmp .rt), de 13,5
   // con el interlineado normal. En ingreso y registro (tableros Ingreso, Registro y sus M-*), de 12,5 en cualquier tamaño.
   // La etiqueta lleva el id `<control>-label`: la pieza para elegir (262) se nombra con ella.
-  const labelText = <Label id={`${controlId}-label`} htmlFor={controlId} className={cn("gap-1! text-[0.78125rem] font-semibold text-[var(--t2)]", variant === "auth" ? "" : "max-md:text-[0.84375rem] max-md:leading-[normal]")}>
+  const labelText = <Label id={`${controlId}-label`} htmlFor={controlId} className={cn("block text-[0.78125rem] font-semibold text-[var(--t2)]", variant === "auth" ? "" : "max-md:text-[0.84375rem] max-md:leading-[normal]")}>
+    {/* Tablero «Criterio · Formularios»: el asterisco de obligatorio va en rojo, pegado a la última palabra del rótulo. */}
     {label}
-    {/* Tablero «Criterio · Formularios»: el asterisco de obligatorio va en rojo. */}
-    {required ? <span aria-hidden="true" className="text-[var(--peligro)]">{" *"}</span> : null}
+    {required ? <span aria-hidden="true" className="whitespace-nowrap text-[var(--peligro)]">{" *"}</span> : null}
   </Label>;
   // «Criterio · Formularios» (.i-ay): la (i), después del asterisco, a la misma distancia. Va fuera del rótulo: es un botón
   // (211), y adentro se sumaría al nombre del campo y tocarla le pasaría el foco.

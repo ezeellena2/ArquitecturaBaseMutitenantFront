@@ -17,7 +17,7 @@ import { DateText } from "@/shared/ui/format/DateText";
 import { FormError } from "@/shared/ui/FormError";
 import { FormField } from "@/shared/ui/FormField";
 import { Textarea } from "@/shared/ui/textarea";
-import { credentialsKey, revokeIntegrationCredential, rotateIntegrationCredential, type IntegrationCredentialCreated, type IntegrationScope } from "../api/credentials";
+import { adoptRotatedCredential, credentialsKey, revokeIntegrationCredential, rotateIntegrationCredential, type IntegrationCredentialCreated, type IntegrationScope } from "../api/credentials";
 import { credentialReasonLength, defaultExpiration } from "../lib/credentialForm";
 import { useIssueIntegrationCredential } from "../lib/useIssueIntegrationCredential";
 import type { CredentialAction } from "../lib/useCredentialRowActions";
@@ -57,7 +57,7 @@ export function IntegrationCredentialActions({ action, scope, onClose, onSecret,
     try {
       if (rotating) {
         const issued = await rotate.issue({ expiresInDays: duration, reason: cleanReason });
-        if (issued) { dialog.closeSucceeded(); onSecret(issued); }
+        if (issued) { adoptRotatedCredential(client, issued, scope); dialog.closeSucceeded(); onSecret(issued); }
       } else {
         await revoke.mutateAsync(cleanReason);
         if (mounted.current) { dialog.closeSucceeded(); onRevoked(); }

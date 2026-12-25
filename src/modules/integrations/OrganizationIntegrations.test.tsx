@@ -250,4 +250,48 @@ describe("Integraciones de organización", () => {
     expect(name).toHaveValue("Otro nombre");
     expect(sent).toEqual([{ name: "Otro nombre", roles: [{ roleId: "company-reader", companyId: "north" }], version: 9 }]);
   });
+
+  it.each([["la ficha", listPath + "/bi"], ["la lista", listPath]])("rotar y dar de baja enseguida desde %s parte de la versión nueva, sin esperar la relectura", async (_, path) => {
+    const user = userEvent.setup();
+    let rotated = false;
+    const revoked: unknown[] = [];
+    const read = (body: () => object) => () => rotated ? new Promise<never>(() => undefined) : HttpResponse.json(body());
+    server.use(http.get(base, read(() => page([integration]))), http.get(base + "/bi", read(() => integration)),
+      http.get(base + "/bi/feedback", () => HttpResponse.json(page([]))),
+      http.post(base + "/bi/rotate", () => { rotated = true; return HttpResponse.json({ ...integration, version: 10, secret }); }),
+      http.post(base + "/bi/revoke", async ({ request }) => { revoked.push(await request.json()); return new HttpResponse(null, { status: 204 }); }));
+    const { queryClient, router } = view(path);
+    const act = async (name: string, confirm = name) => {
+      (await screen.findByRole("button", { name: "Acciones de BI de ventas" })).focus();
+      await user.keyboard("{Enter}");
+      await user.click(await screen.findByRole("menuitem", { name }));
+      await user.click(within(await screen.findByRole("dialog")).getByRole("button", { name: confirm }));
+    };
+    await act("Rotar el secreto", "Rotar secreto");
+    await user.click(await screen.findByRole("button", { name: "Listo" }));
+    expectSecretNotStored(queryClient, router);
+    await act("Dar de baja");
+    await waitFor(() => expect(revoked).toEqual([{ version: 10 }]));
+  }, 15_000);
+
+  it("rotar con la ficha a medio editar conserva lo escrito y se guarda sin un conflicto falso", async () => {
+    const user = userEvent.setup();
+    let version = 9;
+    const sent: unknown[] = [];
+    server.use(http.get(base + "/bi", () => HttpResponse.json({ ...integration, version })), http.get(base + "/bi/feedback", () => HttpResponse.json(page([]))),
+      http.post(base + "/bi/rotate", () => { version = 10; return HttpResponse.json({ ...integration, version, secret }); }),
+      http.put(base + "/bi", async ({ request }) => { sent.push(await request.json()); return HttpResponse.json({ ...integration, name: "BI nuevo", version: 11 }); }));
+    view(listPath + "/bi");
+    const name = await screen.findByRole("textbox", { name: "Nombre" });
+    await user.clear(name);
+    await user.type(name, "BI nuevo");
+    screen.getByRole("button", { name: "Acciones de BI de ventas" }).focus();
+    await user.keyboard("{Enter}");
+    await user.click(await screen.findByRole("menuitem", { name: "Rotar el secreto" }));
+    await user.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Rotar secreto" }));
+    await user.click(await screen.findByRole("button", { name: "Listo" }));
+    expect(name).toHaveValue("BI nuevo");
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(sent).toEqual([expect.objectContaining({ name: "BI nuevo", version: 10 })]));
+  }, 15_000);
 });

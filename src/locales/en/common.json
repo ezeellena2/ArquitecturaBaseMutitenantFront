@@ -64,7 +64,6 @@
   },
   "home": {
     "title": "Home",
-    "addEmailNotice": "Add an email so you don't lose access if you change your number.",
     "addEmail": "Add email"
   },
   "page": {
@@ -156,14 +155,12 @@
   "language": {
     "label": "Language",
     "es": "Spanish",
-    "en": "English",
-    "saveFailed": "We couldn't save the language in your profile. Try again."
+    "en": "English"
   },
   "phone": {
     "label": "WhatsApp number",
     "country": "Country: {{country}}",
-    "invalid": "Enter a valid mobile number.",
-    "countryNotSupported": "We don't send codes to numbers from that country yet."
+    "invalid": "Enter a valid mobile number."
   },
   "code": {
     "label": "Code",
@@ -238,11 +235,8 @@
       "platformDetail": "Service administration",
       "collapse": "Collapse menu",
       "expand": "Expand menu",
-      "closeDrawer": "Close menu",
-      "closeAdministration": "Close Administration",
       "closePanel": "Close {{name}}",
-      "loadError": "We couldn't load your menu.",
-      "retryLoad": "Retry loading the menu"
+      "loadError": "We couldn't load your menu."
     },
     "breadcrumbs": {
       "label": "Breadcrumb"
@@ -277,7 +271,6 @@
     "closed": "Closed",
     "inactiveMembership": "Deactivated membership",
     "unavailable": "Unavailable",
-    "accountAndProfiles": "Your account and profiles",
     "menuFor": "{{name}}'s menu",
     "myAccount": "My account"
   },

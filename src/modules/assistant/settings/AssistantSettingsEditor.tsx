@@ -33,7 +33,7 @@ import { assistantOperationsKey, type AssistantOperationsResponse } from "../api
 import { assistantSettingsKey, updateAssistantSettings } from "../api/settings";
 import { AddModelButton, ModelCatalog } from "./ModelCatalog";
 import { ModelEditorDialog } from "./ModelEditorDialog";
-import { assistantKeyMaxLength, settingsSchema, settingsValues, turnPlaceFields, turnPlaces, whatsappLimitFields, whatsAppMaximums, type SettingsRead, type SettingsValues } from "./settingsForm";
+import { assistantKeyMaxLength, namelessModel, settingsSchema, settingsValues, turnPlaceFields, turnPlaces, whatsappLimitFields, whatsAppMaximums, type SettingsRead, type SettingsValues } from "./settingsForm";
 import { SettingsKeyDialog } from "./SettingsKeyDialog";
 import { AllowedModelsSections, EffortField, KeyAndModelSection, ModelCostSection, ModelField, OrganizationLimitsSection, PlatformLimitsSections, PlatformSummary, SettingsColumns, SettingsKeyRow, WhatsAppAndRetentionSections, type SettingsEditing, type SettingsModels } from "./SettingsFormSections";
 import { usePlatformSettingsTabs, useUsageLink } from "./settingsChrome";
@@ -79,7 +79,8 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
     meta: { silent: true },
   });
   const catalogError = catalog.error ?? savedModels.error;
-  const schema = useMemo(() => settingsSchema(t, platform, showWhatsAppLimits, showTurnPlaces), [t, platform, showWhatsAppLimits, showTurnPlaces]);
+  const loadingModels = catalog.isFetching || hydrateSelection && savedModels.isPending;
+  const schema = useMemo(() => settingsSchema(t, format, platform, showWhatsAppLimits, showTurnPlaces), [t, format, platform, showWhatsAppLimits, showTurnPlaces]);
   const { form, version, wrote, resetTo } = useEditForm({ read: settings, toValues: settingsValues, resolver: zodResolver(schema) });
   const values = useWatch({ control: form.control });
   const ownKey = !platform && values.mode === "OwnKey";
@@ -274,7 +275,7 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
   const organization = activeOrganization(me)?.name;
   const editing: SettingsEditing = { form, values: values as Partial<SettingsValues>, epoch: formEpoch, changed, currency: billingCurrency,
     onBudgetValidity: (field, valid) => { (field === "monthlyBudget" ? budgetValid : personalBudgetValid).current = valid; } };
-  const modelSource: SettingsModels = { options: platform ? catalog.items : models, known: models, remote: platform ? catalog.remote : undefined };
+  const modelSource: SettingsModels = { options: platform ? catalog.items : models, known: models, nameless: namelessModel(t, loadingModels, catalogError), remote: platform ? catalog.remote : undefined };
   const keyLabel = t(platform ? "assistant:settings.platformKey" : "assistant:settings.key");
   const newKey = modeChanged || paused || !savedHasKey;
   const keyRow = platform || ownKey ? <SettingsKeyRow label={keyLabel} saved={!newKey} onOpen={() => { void openKey(); }}
@@ -318,7 +319,7 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
     general: sectionForm("general", <SettingsColumns><KeyAndModelSection>{providerField}{keyRow}</KeyAndModelSection>
       <PlatformSummary editing={editing} models={modelSource} modelIssue={modelIssue} onOpen={openSection} /></SettingsColumns>),
     allowed: sectionForm("allowed", <AllowedModelsSections editing={editing} models={modelSource} issue={modelIssue}
-      loading={catalog.isFetching || hydrateSelection && savedModels.isPending} error={catalogError}
+      loading={loadingModels} error={catalogError}
       onRetry={() => { if (catalog.isError) void catalog.refetch(); if (savedModels.isError) void savedModels.refetch(); }} />),
     limits: sectionForm("limits", <PlatformLimitsSections editing={editing} showTurnPlaces={showTurnPlaces} />),
     retention: sectionForm("retention", <WhatsAppAndRetentionSections editing={editing} showWhatsAppLimits={showWhatsAppLimits} />),

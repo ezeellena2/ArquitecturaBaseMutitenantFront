@@ -2,6 +2,7 @@ import { Fragment, useEffect, useId, useRef, useState, type ComponentType, type 
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
+import { keepToastsAbove } from "@/shared/lib/toastClearance";
 import { cn } from "@/shared/lib/utils";
 import { AppBar, AppIconButton } from "./app/AppBar";
 import { useAppChrome } from "./app/AppChrome";
@@ -74,6 +75,8 @@ interface PageProps {
   titleAside?: ReactNode;
   /** La ayuda que sirve (116): una (i) junto al título, con su tooltip, que también se abre con un toque (211). */
   help?: string;
+  /** La segunda línea. `null` es que no hay nada que decir, por ejemplo si falló la lectura: en el teléfono, una banda que
+   * quedaría vacía no se dibuja. Mientras carga va `undefined` y la banda guarda su lugar. */
   summary?: ReactNode;
   backTo?: { to: string; label: string; state?: unknown };
   /** `actions` va en un pie fijo. Estable entre pestañas aunque una extensión gestione sus propios botones. */
@@ -131,7 +134,8 @@ export function SublineSeparator(): ReactNode {
   const { phone } = useAppChrome();
   // En el teléfono (tableros M-*, la línea de abajo del título en la barra), « · » como texto, en el gris de esa línea.
   if (phone) return <span aria-hidden="true">{" · "}</span>;
-  return <span aria-hidden="true" data-slot="subline-separator" className="mx-1.5 shrink-0 text-[var(--t3)]">{"·"}</span>;
+  // Sobre la portada, ese gris no se ve: ahí va el blanco del texto, atenuado.
+  return <span aria-hidden="true" data-slot="subline-separator" className="mx-1.5 shrink-0 text-[var(--t3)] in-data-[slot=page-cover]:text-current/60">{"·"}</span>;
 }
 
 // Los trazos quedan detrás del contenido y se atenúan hacia el texto de la izquierda.
@@ -236,6 +240,7 @@ export function Page({
   if (chrome.phone) {
     const back = backTo ?? chrome.parent ?? undefined;
     const bandActions = cover?.phoneAction ? undefined : cover?.actions;
+    const band = summary === null && !bandActions && !cover?.phoneAction ? undefined : cover;
     // La caja mide al menos el alto del marco y crece con lo que lleva: es hija flex del `main` que se desplaza y, si se
     // encogiera a su alto, la barra (`sticky`, que no sale de su caja) se iría con el scroll en una pantalla larga. Un
     // chat mide justo el alto del marco: el `main` no se desplaza, la barra queda arriba y la caja de escribir, abajo.
@@ -262,11 +267,15 @@ export function Page({
       {/* M-Avisos (.ap-cuerpo): debajo de un cartel, el cuerpo con margen arranca a 14 y no a 4. Lo decide el cartel que se
           ve: el de useEditPage es siempre un fragmento, vacío si no hay nada que avisar. */}
       <div data-slot="page-banner" className="contents">{banner}</div>
-      {cover ? <div data-slot="page-cover" className={cn(coverClass, "mx-3 mt-3", bandActions && "flex-wrap")}>
+      {band ? <div data-slot="page-cover" className={cn(coverClass, "mx-3 mt-3", bandActions && "flex-wrap")}>
         <div className={cn("min-w-0 text-[0.8125rem] wrap-anywhere", bandActions && "flex-[1_1_8rem]")}>{summary}</div>
-        {bandActions ? <div className="flex max-w-full flex-wrap items-center gap-2">{bandActions}</div> : cover.phoneAction}
+        {bandActions ? <div className="flex max-w-full flex-wrap items-center gap-2">{bandActions}</div> : band.phoneAction}
       </div> : null}
-      <AppBarLeadingToolsProvider value={leadingTools}><AppBarToolsProvider value={tools}><div className={cn(phoneBodyClasses[phoneBody], phoneBody === "padded" ? "[[data-slot=page-banner]:not(:empty)+&]:pt-3.5" : null)}>{content}</div></AppBarToolsProvider></AppBarLeadingToolsProvider>
+      <AppBarLeadingToolsProvider value={leadingTools}><AppBarToolsProvider value={tools}><div className={cn(phoneBodyClasses[phoneBody], phoneBody === "padded" ? "[[data-slot=page-banner]:not(:empty)+&]:pt-3.5" : null,
+        // Debajo de la banda, el contenido no arranca pegado a ella. El buscador compacto ya trae ese margen.
+        band && (phoneBody === "padded" || phoneBody === "flush") && "pt-3 has-[>*>[role=search]:first-child]:pt-0",
+        // El «+» flotante no tapa la última fila: se puede desplazar hasta dejarla arriba de él.
+        fab && "pb-24")}>{content}</div></AppBarToolsProvider></AppBarLeadingToolsProvider>
       {fab ? <Fab label={fab.label} onClick={fab.onClick} to={fab.to} /> : actions ? <FixedActions notice={actionsNotice}>{actions}</FixedActions> : null}
     </div>);
   }
@@ -275,8 +284,9 @@ export function Page({
       {/* «Criterio · Marco», La banda de la página (.bnd): el título crece con el contenido. */}
       <header data-slot={cover ? "page-cover" : undefined}
         className={cover ? cn(coverClass, "mx-4 mt-4 flex-wrap lg:mx-6 lg:mt-5 [&_h1]:text-2xl [&_h1]:text-[var(--superficie)] [&_[data-slot=page-subline]]:mt-1 [&_[data-slot=page-subline]]:text-[var(--superficie)]") : "flex min-h-[4.71rem] flex-wrap items-center justify-between gap-4 border-b border-[var(--borde)] bg-[var(--superficie)] px-4 py-3 lg:px-6"}>
-        {/* La base de 12rem hace bajar los botones antes de que le quiten el lugar al título. */}
-        <div className="flex min-w-0 flex-[1_1_12rem] items-center gap-3">
+        {/* La base de 12rem hace bajar los botones antes de que le quiten el lugar al título. Con la portada y el «‹», que
+            ocupan 6, son 16: el ⋮ solo todavía entra al lado. */}
+        <div className={cn("flex min-w-0 items-center gap-3", cover && backTo ? "flex-[1_1_16rem]" : "flex-[1_1_12rem]")}>
           {backTo ? (
             <Link
               to={backTo.to} state={backTo.state}
@@ -344,7 +354,7 @@ export function Page({
         <div data-slot="page-tabs" className="border-b border-[var(--borde)] px-1 [&>[role=tablist]]:-mb-px">{tabList}</div>
         <div className="pt-4">{content}</div>
       </div> : content}</div>
-      {actions && footerActions ? <footer data-slot="page-actions" className="sticky bottom-0 z-10 mt-auto flex flex-wrap justify-end gap-2 border-t border-[var(--borde)] bg-[var(--superficie)] px-4 py-3 lg:px-6 print:hidden">
+      {actions && footerActions ? <footer ref={keepToastsAbove} data-slot="page-actions" className="sticky bottom-0 z-10 mt-auto flex flex-wrap justify-end gap-2 border-t border-[var(--borde)] bg-[var(--superficie)] px-4 py-3 lg:px-6 print:hidden">
         {actions}
       </footer> : null}
     </>;

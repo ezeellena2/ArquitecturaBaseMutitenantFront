@@ -141,8 +141,8 @@ export function PlatformNumberPage() {
     return <div className="flex flex-col gap-3 max-md:mx-3 max-md:mt-3 md:gap-4">
       <Section title={t("whatsapp:numbers.platform.number")} headingIcon={<Radio className="size-4" />} tools={actions}>
         <List label={t("whatsapp:numbers.platform.number")}>
-          <ListItem icon={<PhoneIcon />} title={label} detail={since}
-            className="min-h-16 flex-wrap gap-x-2 gap-y-1 [&>span:nth-last-child(2)]:min-w-32">
+          <ListItem icon={<PhoneIcon />} title={<span className="whitespace-nowrap">{label}</span>} detail={since}
+            className="min-h-16 flex-wrap gap-x-2 gap-y-1 pr-4 [&>span:nth-last-child(2)]:min-w-64">
             {status}
           </ListItem>
         </List>
@@ -152,7 +152,7 @@ export function PlatformNumberPage() {
           <List label={t("whatsapp:numbers.platform.whatItDoes")} className="[&_li]:min-h-16">
             <ListItem icon={<ShieldCheck />} title={t("whatsapp:numbers.platform.codes")} detail={channels} />
             <ListItem icon={<Mail />} title={t("whatsapp:numbers.platform.notices")} detail={channels} />
-            <ListItem icon={<MessagesSquare />} title={t("whatsapp:numbers.platform.consultationsSwitch")}
+            <ListItem icon={<MessagesSquare />} title={t("whatsapp:numbers.platform.consultationsSwitch")} className="pr-4"
               detail={t(response.consultationsEnabled ? "whatsapp:numbers.platform.enabled" : "whatsapp:numbers.platform.disabled")}>
               {consultationSwitch}
             </ListItem>

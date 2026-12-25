@@ -51,8 +51,9 @@ export function IntegrationList({ list: { query, result, paginationProps }, scop
   const identity = (row: IntegrationCredentialRow) => <CompactIdentity id={row.id} title={label(row)} onOpen={(trigger) => show(row, trigger)}
     leading={<span aria-hidden="true" className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-[var(--s2)] text-[var(--marca-tx)]"><KeyRound className="size-4" /></span>}
     // En Plataforma no hay columna de estado: el punto alcanza para una activa; lo demás se lee.
-    status={!scope ? undefined : integrationStatus(row) !== "active" ? state(row) : <><StatusMark tones={integrationStatusTones} value="active" />
-      <EnumText enum={integrationStatusTones.enum} value="active" className="sr-only" /></>} />;
+    mark={scope && integrationStatus(row) === "active" ? <StatusMark tones={integrationStatusTones} value="active" /> : undefined}
+    status={!scope ? undefined : integrationStatus(row) !== "active" ? state(row)
+      : <EnumText enum={integrationStatusTones.enum} value="active" className="sr-only" />} />;
   const rowActions = (row: IntegrationCredentialRow): ReactNode => actions && row.status !== "revoked" ? <RowActions title={label(row)} label={t("rowActions", { name: label(row) })} actions={[
     { label: t("common:actions.viewDetail"), accessibleName: t("common:actions.viewDetail"), icon: Contact, onSelect: (trigger) => show(row, trigger) },
     { label: t("edit"), accessibleName: t("edit"), icon: Pencil, hidden: Boolean(scope),
@@ -70,7 +71,7 @@ export function IntegrationList({ list: { query, result, paginationProps }, scop
     matches: (row: { id: string }) => row.id === shown.id } : null;
   return <>
     <DataTable preferList={narrow} columns={columns} rows={rows} rowKey={(row) => row.id}
-      mobileRow={(row) => <CompactPhoneRow identity={identity(row)} summary={scope ? expires(row) : state(row)} trailing={rowActions(row) ?? <span aria-hidden="true" className={actions ? "w-11 shrink-0" : "w-2 shrink-0"} />} />}
+      mobileRow={(row) => <CompactPhoneRow identity={identity(row)} summary={scope ? expires(row) : state(row)} trailing={rowActions(row) ?? <span aria-hidden="true" className={actions ? "w-11 shrink-0 md:w-8" : "w-2 shrink-0"} />} />}
       isLoading={result.isPending} isFetching={result.isFetching} failure={result.error}
       error={result.isError ? apiErrorMessage(result.error, t) : undefined} onRetry={() => { void result.refetch(); }}
       emptyTitle={t(filtered ? "emptyFiltered" : "empty")}

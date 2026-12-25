@@ -81,7 +81,8 @@ export function PlatformToResolve() {
     ...(canRecoveries && !recoveries.isError && recoveries.data ? [{ key: "recoveries", title: t("home:toResolve.recoveriesGroup"), area: t("platformRecoveries:title"),
       total: recoveries.data.totalCount, rows: rows.filter((row) => row.kind === "recovery"), to: "/plataforma/recuperaciones?status=Pending" }] : []),
   ].filter((group) => group.total > 0);
-  return <><Surface className="overflow-hidden"><section aria-labelledby={titleId}>
+  // Va suelta en la columna del Asistente, que se desplaza: con `overflow-hidden` se achicaría y taparía sus filas.
+  return <><Surface className="shrink-0 overflow-hidden"><section aria-labelledby={titleId}>
     <div className="flex items-center gap-2 px-4 py-3"><h2 id={titleId} className="text-[0.9375rem] font-semibold text-[var(--t1)]">{t("home:toResolve.title")}</h2>
       {!loading && !error ? <span className="text-[0.8125rem] font-semibold text-[var(--t3)]"><NumberText value={groups.reduce((sum, group) => sum + group.total, 0)} /></span> : null}</div>
     {([["organizations", canOrganizations, organizations, t("home:toResolve.organizationsGroup")],

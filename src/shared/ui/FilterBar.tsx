@@ -1,11 +1,12 @@
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
-import { useId, useState, type ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ListFilter } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { ChevronDownIcon, ChevronLeftIcon, SearchIcon } from "./icons";
 import { FilterChip } from "./FilterChip";
 import { capitalize } from "@/shared/lib/text";
+import { keepToastsAbove } from "@/shared/lib/toastClearance";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
@@ -240,7 +241,7 @@ export function FilterBar({
           {compact && sort && sortableColumns(sort.columns).length > 0 ? <SortFields sort={sort} phone /> : null}
           {phoneFiltersContent}
         </div>
-        <div className="flex gap-2.5 border-t border-[var(--borde)] px-4 pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
+        <div ref={keepToastsAbove} className="flex gap-2.5 border-t border-[var(--borde)] px-4 pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
           <Button type="button" variant="outline" className="h-12 flex-1" disabled={!hasFilters} onClick={onClear}>{t("filters.clearAll")}</Button>
           <Button type="button" className="h-12 flex-1" onClick={() => setSheetOpen(false)}>{t("actions.done")}</Button>
         </div>
@@ -258,9 +259,13 @@ export function FilterBar({
       aria-label={label}
       className={cn("flex flex-col items-stretch gap-2 p-2.5 md:px-3 md:py-2.5", className)}
     >
-      <div className={cn("flex flex-col items-stretch gap-2 md:flex-row md:items-center", singleRow ? "md:flex-nowrap" : "md:flex-wrap")}>
+      <div className={cn("flex flex-col items-stretch gap-2 md:flex-row", singleRow ? "md:flex-nowrap md:items-center" : "md:flex-wrap md:items-start")}>
         {hasSearchControl ? (
-          <div className={cn("relative w-full", singleRow ? "md:w-auto md:min-w-25 md:flex-1" : "md:w-[clamp(16rem,22vw,27rem)]")}>
+          // Por debajo de 1280 pide lo que mide su ayuda (`before` la mide sin mostrarla): si no entra al lado de los filtros,
+          // bajan ellos y el buscador ocupa su renglón entero. Con un ancho fijo, a 768 quedaba cortada.
+          <div data-placeholder={searchLabel} className={cn("relative w-full text-[0.8125rem]", singleRow ? "md:w-auto md:min-w-25 md:flex-1"
+            : ["md:w-[clamp(16rem,22vw,27rem)] md:max-xl:min-w-[min(max(16rem,22vw),100%)] md:max-xl:flex-[1_1_max-content]",
+              "before:invisible before:block before:h-0 before:overflow-hidden before:pr-4 before:pl-10 before:whitespace-nowrap before:content-[attr(data-placeholder)]"])}>
             <SearchIcon
               className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[var(--t3)]"
             />
@@ -272,20 +277,20 @@ export function FilterBar({
               aria-label={searchLabel}
               // En una columna angosta (Chats) entra «Buscar»; el nombre completo queda para el lector de pantalla.
               placeholder={singleRow ? t("actions.search") : searchLabel}
-              // Sin nada escrito, la × propia del navegador igual ocupa lugar y corta «Buscar».
-              className={cn("h-9 rounded-[0.5rem] border-[var(--borde2)] bg-[var(--s2)] pl-10 text-[0.8125rem]",
-                singleRow && "pl-9 placeholder-shown:[&::-webkit-search-cancel-button]:hidden")}
+              // Sin nada escrito, la × propia del navegador igual ocupa lugar y corta el final de la ayuda.
+              className={cn("h-9 rounded-[0.5rem] border-[var(--borde2)] bg-[var(--s2)] pl-10 text-[0.8125rem] placeholder-shown:[&::-webkit-search-cancel-button]:hidden",
+                singleRow && "pl-9")}
             />
           </div>
         ) : null}
-        <div data-slot="filter-pills" className={cn("flex max-w-full items-center gap-2", singleRow ? "shrink-0 flex-nowrap" : "flex-wrap", (sort || trailing) && !singleRow && "md:flex-1")}>
+        <div data-slot="filter-pills" className={cn("flex max-w-full items-center gap-2 empty:hidden", singleRow ? "shrink-0 flex-nowrap" : "flex-wrap md:max-xl:grow-[999]", (sort || trailing) && !singleRow && "md:flex-1")}>
           {shown.map((filter) => <FilterMenu key={filter.key} filter={filter} />)}
           {more.length > 0 ? <MoreFilters filters={more} applied={applied.length} /> : null}
           {extraFilters}
           {clearLabel && hasFilters && !showDesktopChips ? <ClearButton onClick={onClear}>{clearLabel}</ClearButton> : null}
           {trailing ? <div className="flex items-center md:ml-auto">{trailing}</div> : null}
           {sort && sortableColumns(sort.columns).length > 0 ? <>
-            {filters.length > 0 || Boolean(extraFilters) || Boolean(trailing) ? <span data-slot="sort-separator" aria-hidden="true" className="hidden w-px self-stretch bg-[var(--borde)] md:block" /> : null}
+            {filters.length > 0 || Boolean(extraFilters) || Boolean(trailing) ? <SortSeparator /> : null}
             <SortBy sort={sort} phone={false} withAutoMargin={!trailing} />
           </> : null}
         </div>
@@ -400,6 +405,28 @@ function SortFields({ sort, phone }: { sort: FilterBarSort; phone: boolean }) {
   </>;
 }
 
+/// La línea entre los filtros y «Ordenar por», solo si están en el mismo renglón: con el orden abajo quedaba suelta al final
+/// del primero. Se esconde sin sacarla, porque su lugar también decide qué entra en el renglón. Se mira en cada dibujo,
+/// porque un filtro elegido cambia el largo de su botón, y cuando cambia el ancho de la barra.
+function SortSeparator() {
+  const ref = useRef<HTMLSpanElement>(null);
+  const place = () => {
+    const line = ref.current;
+    const before = line?.previousElementSibling?.getBoundingClientRect();
+    const after = line?.nextElementSibling?.getBoundingClientRect();
+    if (line && before && after) line.style.visibility = after.top > before.bottom ? "hidden" : "";
+  };
+  useLayoutEffect(place);
+  useLayoutEffect(() => {
+    const row = ref.current?.parentElement;
+    if (!row || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(place);
+    observer.observe(row);
+    return () => observer.disconnect();
+  }, []);
+  return <span ref={ref} data-slot="sort-separator" aria-hidden="true" className="hidden w-px self-stretch bg-[var(--borde)] md:block" />;
+}
+
 /// «Ordenar por» (264, «Criterio · Tablas · base 2»): dice el orden con palabras («Ordenar por: Recibida, más reciente
 /// primero») y abre la pieza con «Columna» y «Orden». En la compu va último en la barra, a la derecha; en el teléfono ocupa
 /// el ancho, arriba de la lista, y abre la pieza a pantalla completa.
@@ -426,7 +453,7 @@ function SortBy({ sort, phone, withAutoMargin = true }: { sort: FilterBarSort; p
           <DialogTitle className="min-w-0 flex-1 text-[1.25rem] leading-[1.15] font-bold tracking-[-0.02em] text-[var(--t1)]">{t("sort.by")}</DialogTitle>
         </header>
         <div className="min-h-0 overflow-y-auto pb-4"><SortFields sort={sort} phone /></div>
-        <div className="flex border-t border-[var(--borde)] px-4 pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
+        <div ref={keepToastsAbove} className="flex border-t border-[var(--borde)] px-4 pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
           <Button type="button" className="h-12 flex-1" onClick={() => setOpen(false)}>{t("actions.done")}</Button>
         </div>
       </DialogContent>

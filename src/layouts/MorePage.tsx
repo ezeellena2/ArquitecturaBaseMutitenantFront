@@ -3,6 +3,7 @@ import { initials } from "@/shared/lib/initials";
 import { Check } from "lucide-react";
 import { LogOutIcon } from "@/shared/ui/icons";
 import { useTranslation } from "react-i18next";
+import { EmailText } from "@/shared/ui/format/EmailText";
 import { Navigate, useLocation } from "react-router";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
@@ -62,7 +63,7 @@ export function MorePage() {
       <Avatar size="profile" initials={avatarInitials} muted={avatarMuted} />
       <span className="flex min-w-0 flex-1 flex-col leading-[normal]">
         <span className={personal ? "text-sm font-semibold wrap-anywhere" : "wrap-break-word text-[1.125rem] font-semibold text-[var(--t1)]"}>{nameLabel}</span>
-        {!personal && detail ? <span className="wrap-anywhere text-[0.84375rem] text-[var(--t3)]">{detail}</span> : null}
+        {!personal && detail ? <span className="wrap-anywhere text-[0.84375rem] text-[var(--t3)]"><EmailText value={detail} /></span> : null}
       </span>
       {personal && <Button variant="outline" className="min-h-11 text-[var(--marca-tx)]" onClick={() => { void signOut(); }}>{t("accessMenu.signOut")}</Button>}
     </div>
@@ -114,6 +115,6 @@ export function MorePage() {
       {!personal && <SettingsItem title={t("accessMenu.signOut")} tone="danger" onClick={() => { void signOut(); }} trailing={<span />}
         leading={<LogOutIcon className="size-4.5 shrink-0 text-[var(--peligro)]" />} />}
     </SettingsGroup>
-    {personal && <BrandSelector compact />}
+    {personal && <div className="my-4 flex justify-center"><BrandSelector compact /></div>}
   </div>;
 }

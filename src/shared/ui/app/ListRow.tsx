@@ -80,7 +80,7 @@ export function ListCard({ leading, title, fields, layout, trailing, footer, to,
     <span className={layout === "stacked" ? "contents" : "flex min-w-0 flex-1 flex-col"}>
       {heading}
       {fields.length > 0 ? <DetailGrid
-        phone layout={layout}
+        phone wholeLabels layout={layout}
         className={cn("mt-2", trailing && layout !== "stacked" ? "-mr-9" : undefined, layout === "stacked" && "col-span-2 mt-0 gap-x-2 [&_dt]:text-xs [&_dd]:mt-1 [&_dd]:text-sm")}
         items={fields.map((field) => ({ key: field.label, label: field.label, value: field.value, compact: !field.wide }))}
       /> : null}
@@ -97,34 +97,49 @@ export function ListCard({ leading, title, fields, layout, trailing, footer, to,
   </li>;
 }
 
-/** El disparador de consulta y el menú de acciones son controles hermanos. */
+/** El disparador de consulta y el menú de acciones son controles hermanos. El relleno del dato lo separa de la línea de abajo
+ *  cuando baja de renglón; al lado del nombre entra en su alto y no mueve nada. Al lado, lo lleva a la derecha la identidad,
+ *  que crece; si baja, arranca debajo del nombre, con la sangría de `CompactIdentity`. El nombre reserva 9rem con su ícono
+ *  (7,5 si es el cuadrado de 44 y no es un teléfono de 320): con menos se parte en renglones muy cortos, y un correo, en
+ *  cualquier letra. Sin nada después del dato, la fila guarda 12 a la derecha o, si otra fila de su
+ *  lista lleva ⋮, el lugar del ⋮ (44 en el teléfono y 32 desde 768, más 8 y 4): así los datos quedan en columna. Lo decide el
+ *  CSS porque `RowActions` puede no dibujar nada. */
 export function CompactPhoneRow({ identity, summary, trailing }: {
   identity: ReactNode;
   summary?: ReactNode;
   trailing?: ReactNode;
 }) {
-  return <li className="flex min-h-14 items-center gap-2 border-b border-[var(--borde)] py-1 pr-1 pl-3 last:border-none">
-    <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2">
+  return <li className="flex min-h-14 items-center gap-2 border-b border-[var(--borde)] py-1 pr-3 pl-3 last:border-none has-[>:nth-child(2)]:pr-1 [ul:has([data-slot=row-actions])_&:not(:has(>:nth-child(2)))]:pr-14 md:[ul:has([data-slot=row-actions])_&:not(:has(>:nth-child(2)))]:pr-11">
+    <div className={cn("flex min-w-0 flex-1 flex-wrap items-center gap-x-2 [&>div:first-child]:-ml-(--sangria) [&>div:first-child]:basis-[9rem] min-[22.5rem]:has-[>div>button>.size-11]:[&>div:first-child]:basis-[7.5rem]", rowIndent)}>
       {identity}
-      <span className="ml-auto min-w-0 text-right text-xs wrap-anywhere empty:hidden">{summary}</span>
+      <span className="min-w-0 py-1 text-xs wrap-anywhere empty:hidden">{summary}</span>
     </div>
     {trailing}
   </li>;
 }
 
-export function CompactIdentity({ id, leading, title, status, onOpen, label }: {
+// Lo que baja de renglón arranca donde el nombre y no debajo del ícono: la caja deja de sangría lo que mide el ícono (32, 36 o
+// 44) más los 8 de separación, y el botón la recupera. En un renglón, todo queda en su lugar.
+const identityIndent = "[--sangria:2.5rem] has-[>button>.size-9]:[--sangria:2.75rem] has-[>button>.size-11]:[--sangria:3.25rem] pl-(--sangria)";
+const rowIndent = "[--sangria:2.5rem] has-[>div>button>.size-9]:[--sangria:2.75rem] has-[>div>button>.size-11]:[--sangria:3.25rem] pl-(--sangria)";
+
+export function CompactIdentity({ id, leading, title, mark, status, onOpen, label }: {
   label?: string;
   id: string;
   leading: ReactNode;
   title: ReactNode;
+  /** El punto de lo habitual. Va dentro del nombre, después de su última palabra: aparte, junto a un nombre de dos renglones,
+   *  parecía el estado del dato de al lado. Su palabra, para el lector, va en `status`. */
+  mark?: ReactNode;
   status?: ReactNode;
   onOpen: (trigger: HTMLButtonElement) => void;
 }) {
   const statusId = useId();
-  return <div className="flex min-w-0 flex-[1_1_10rem] flex-wrap items-center gap-1.5">
+  // Un estado que solo escucha el lector no pide otro renglón.
+  return <div className={cn("flex min-w-0 flex-[1_1_10rem] flex-wrap items-center gap-1.5 has-[>span>.sr-only:only-child]:flex-nowrap", identityIndent)}>
     <button type="button" aria-haspopup="dialog" aria-label={label} aria-describedby={status ? statusId : undefined} data-detail-id={id} onClick={(event) => onOpen(event.currentTarget)}
-      className="flex min-h-11 max-w-fit min-w-0 flex-[1_1_10rem] items-center gap-2 rounded-md text-left text-sm font-semibold text-[var(--t1)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--foco)]">
-      {leading}<span className="min-w-0 wrap-anywhere">{title}</span>
+      className="-ml-(--sangria) flex min-h-11 max-w-fit min-w-0 flex-[1_1_10rem] items-center gap-2 rounded-md text-left text-sm font-semibold text-[var(--t1)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--foco)]">
+      {leading}<span className="min-w-0 wrap-anywhere">{title}{mark ? <>{"\u00a0"}<span className="ml-0.5 inline-flex align-middle">{mark}</span></> : null}</span>
     </button>
     {status ? <span id={statusId} className="inline-flex max-w-full shrink-0">{status}</span> : null}
   </div>;

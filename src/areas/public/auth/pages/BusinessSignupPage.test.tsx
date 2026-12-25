@@ -271,6 +271,7 @@ describe("BusinessSignupPage", () => {
     await waitFor(() => expect(screen.getByRole("button", { name: "Crear organización" })).toBeEnabled());
     fireEvent.click(screen.getByRole("button", { name: "Crear organización" }));
     expect(await screen.findByText("Escribí el nombre de la organización.")).toBeVisible();
+    expect(screen.getByText("Elegí la dirección de tu página.")).toBeVisible();
     expect(screen.getByText("Escribí el nombre de la primera empresa.")).toBeVisible();
     fireEvent.change(screen.getByRole("textbox", { name: "CUIT de la empresa" }), { target: { value: "301234" } });
     expect(await screen.findByText("Revisá el CUIT: son 11 números.")).toBeVisible();

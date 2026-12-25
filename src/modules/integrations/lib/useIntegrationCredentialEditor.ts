@@ -30,7 +30,7 @@ export function useIntegrationCredentialEditor({ credential, scope, onSaved, onS
   const client = useQueryClient();
   const mounted = useMountedRef();
   const [failure, setFailure] = useState<unknown>();
-  const { form, version, resetTo } = useEditForm({ read: credential, toValues: credentialFormValues, resolver: zodResolver(credentialSchema(t, Boolean(scope))) });
+  const { form, version, resetTo, wrote } = useEditForm({ read: credential, toValues: credentialFormValues, resolver: zodResolver(credentialSchema(t, Boolean(scope))) });
   const create = useIssueIntegrationCredential(({ reason, ...request }: { name: string; description?: string; roles: CredentialRoleInput[]; expiresInDays: number; reason?: string }, key) =>
     createIntegrationCredential(request, key, scope, reason));
   const update = useMutation({ mutationFn: ({ id, ...request }: { id: string; name: string; description?: string; roles: CredentialRoleInput[]; version: number }) =>
@@ -67,6 +67,6 @@ export function useIntegrationCredentialEditor({ credential, scope, onSaved, onS
       setFailure(error);
     }
   });
-  return { form, submit, pending, failure, resetTo, clearFailure: () => setFailure(undefined),
+  return { form, submit, pending, failure, resetTo, wrote, clearFailure: () => setFailure(undefined),
     errorMessage: (error: unknown) => error === undefined ? null : apiErrorMessage(error, t) };
 }

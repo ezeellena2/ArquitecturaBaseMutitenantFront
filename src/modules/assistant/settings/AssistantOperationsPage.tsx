@@ -23,10 +23,12 @@ import { NumberField } from "@/shared/ui/fields/NumberField";
 import { Picker } from "@/shared/ui/Picker";
 import { Button } from "@/shared/ui/button";
 import { toastSuccess } from "@/shared/ui/sonner";
-import { assistantModelOptions, assistantModelsRoot, fetchSavedAssistantModels } from "../api/models";
+import { assistantModelOptions, assistantModelsRoot, fetchSavedAssistantModels, isSpeechModel } from "../api/models";
 import { assistantOperationsKey, fetchAssistantOperations, updateAssistantOperations, type AssistantOperationsResponse, type UpdateAssistantOperations } from "../api/operations";
 import { assistantSettingsKey } from "../api/settings";
 import type { AssistantModelPriceResponse, PlatformAssistantSettingsResponse } from "../api/types";
+import { ModelsLoadError } from "./SettingsFormSections";
+import { integerRangeMessage, namelessModel } from "./settingsForm";
 import { usePlatformSettingsTabs, useUsageLink } from "./settingsChrome";
 import { editorGroups } from "./settingsSections";
 import { usePrivateSettingsOperation } from "./usePrivateSettingsOperation";
@@ -60,10 +62,12 @@ function OperationsEditor({ me, read, queryKey }: { me: MeResponse; read: Assist
   const { t } = useTranslation("assistant"); const format = useFormat(); const client = useQueryClient(); const { phone } = useAppChrome();
   const scope = { access: me.access, tenantId: me.activeTenantId ?? null, userId: me.id };
   const models = useResourceOptions(assistantModelOptions(scope), true);
-  const savedIds = modelFields.map((name) => read[name]).filter((value): value is string => !!value);
-  const savedModels = useQuery({ queryKey: [...assistantModelsRoot(scope), "operations-saved", savedIds],
-    queryFn: ({ signal }) => fetchSavedAssistantModels(client, scope, savedIds, models.items, signal), enabled: models.data !== undefined && savedIds.length > 0, meta: { silent: true } });
+  const saved = [...modelFields.map((name) => read[name]), read.speechModel].filter((value): value is string => !!value);
+  const savedModels = useQuery({ queryKey: [...assistantModelsRoot(scope), "operations-saved", saved],
+    queryFn: ({ signal }) => fetchSavedAssistantModels(client, scope, saved, models.items, signal), enabled: models.data !== undefined && saved.length > 0, meta: { silent: true } });
   const knownModels = [...new Map([...models.knownItems, ...(savedModels.data ?? []), ...models.items].map((model) => [model.id, model])).values()];
+  const modelsError = models.error ?? savedModels.error;
+  const nameless = namelessModel(t, models.isFetching || models.data !== undefined && saved.length > 0 && savedModels.isPending, modelsError);
   const [failure, setFailure] = useState<unknown>();
   const [advanced, setAdvanced] = useState(false);
   /// Un error adentro de «Ajustes avanzados» los abre y lleva el foco al primer campo por corregir.
@@ -137,13 +141,14 @@ function OperationsEditor({ me, read, queryKey }: { me: MeResponse; read: Assist
             error={fieldState.error?.message ?? (unavailable(name, field.value) ? t("operations.modelUnavailable") : undefined)}
             warning={field.value && !isEvaluated(name, field.value) ? t("operations.unevaluatedNotice") : undefined}>
           <Picker value={field.value ?? "none"} placeholder={t("operations.inherit")} remote={models.remote}
-            selectedOptions={field.value ? [{ value: field.value, label: knownModels.find((model) => model.id === field.value)?.name ?? field.value }] : undefined}
+            selectedOptions={field.value ? [{ value: field.value, label: knownModels.find((model) => model.id === field.value)?.name ?? nameless }] : undefined}
             options={[{ value: "none", label: t("operations.inherit"), description: t("operations.inheritNotice") }, ...optionsFor(name)]} onChange={(next) => field.onChange(next === "none" ? null : next)} />
         </FormField>} />)}
+        <ModelsLoadError error={modelsError} onRetry={() => { if (models.isError) void models.refetch(); if (savedModels.isError) void savedModels.refetch(); }} />
       </SectionFields></Section>
       <Section headingIcon={<AudioLines className="size-4" />} title={t("operations.speech")} phone="inset"><SectionFields className="flex flex-col gap-3.5">
         <Controller name="speechModel" control={form.control} render={({ field }) => <FormField label={t("operations.speechModel")} help={t("operations.speechModelHelp")} error={errors.speechModel?.message}><Picker value={field.value} remote={models.remote} placeholder={t("operations.unselected")}
-          selectedOptions={field.value ? [{ value: field.value, label: knownModels.find((model) => model.provider === "OpenAI" && model.providerModelId === field.value)?.name ?? field.value }] : undefined}
+          selectedOptions={field.value ? [{ value: field.value, label: knownModels.find((model) => isSpeechModel(model, field.value))?.name ?? nameless }] : undefined}
           options={speechOptions} onChange={(value) => { form.clearErrors("speechModel"); field.onChange(value); }} /></FormField>} />
         <Controller name="speechKeyAction" control={form.control} render={({ field }) => <FormField label={t("operations.speechKeyAction")}><Picker value={field.value} onChange={field.onChange}
           options={read.hasSpeechKey ? [{ value: "keep", label: t("operations.Keep") }, { value: "replace", label: t("operations.Replace") }, { value: "clear", label: t("operations.Remove") }]
@@ -160,8 +165,8 @@ function OperationsEditor({ me, read, queryKey }: { me: MeResponse; read: Assist
       <div id="assistant-operations-advanced" hidden={!advanced}><SectionFields className="grid gap-3.5 md:grid-cols-2 md:gap-x-5">
         {numericFields.map((name) => <Controller key={`${name}-${epoch}`} name={name} control={form.control} rules={{ validate: (value) => {
           const { minimum, maximum } = boundsOf(name);
-          return Number.isInteger(value) && value >= minimum && value <= maximum
-            && (name !== "providerTimeoutSeconds" || value <= form.getValues("turnTimeoutSeconds"))
+          if (!Number.isInteger(value) || value < minimum || value > maximum) return integerRangeMessage(t, format, boundsOf(name));
+          return (name !== "providerTimeoutSeconds" || value <= form.getValues("turnTimeoutSeconds"))
             && (name !== "uploadQueuePerOrganization" || form.getValues("uploadQueueLimit") === 0 || value <= form.getValues("uploadQueueLimit")) || t("operations.invalid");
         } }} render={({ field, fieldState }) => <FormField label={t(`operations.${name}`)} error={fieldState.error?.message}
           help={`${name in fieldHelp ? `${t(fieldHelp[name as keyof typeof fieldHelp])} ` : ""}${t("operations.range", { minimum: format.formatQuantity(boundsOf(name).minimum), maximum: format.formatQuantity(boundsOf(name).maximum) })}`} required>

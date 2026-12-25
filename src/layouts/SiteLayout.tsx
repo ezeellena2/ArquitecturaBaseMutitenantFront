@@ -98,7 +98,7 @@ export function SiteLayout({ children, variant = "landing", publicSiteName = nul
         </a>
         <PublicAccessMenu />
       </div>
-    </header> : <header className={cn("shrink-0 border-b border-[var(--borde)]", portal && "portal-header", !stackSelector && "h-15.25 md:h-18.25")}>
+    </header> : <header className={cn("shrink-0 border-b border-[var(--borde)]", (portal || legal) && "portal-header", !stackSelector && "h-15.25 md:h-18.25")}>
       <div className="mx-auto flex h-15 max-w-320 items-center px-4 md:h-18 md:gap-6 md:px-10 xl:gap-8">
         <Link to="/" className="inline-flex shrink-0 items-center gap-2.5 text-base font-bold tracking-[-0.01em] text-[var(--t1)] no-underline md:text-lg">
           {brand ? <BrandLogo /> : t("brand")}

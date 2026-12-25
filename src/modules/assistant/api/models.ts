@@ -21,22 +21,25 @@ export function assistantModelOptions(scope: AssistantScope): ResourceOptions<As
   };
 }
 
-/** Resuelve solo los IDs guardados ausentes de la página inicial, con una lectura por vez. */
+/** El modelo de transcripción se guarda con el identificador del proveedor; los demás, con su id del catálogo. */
+export const isSpeechModel = (model: AssistantModelPriceResponse, saved: string) => model.provider === "OpenAI" && model.providerModelId === saved;
+
+/** Resuelve solo los modelos guardados ausentes de la página inicial, con una lectura por vez. */
 export async function fetchSavedAssistantModels(
-  client: QueryClient, scope: AssistantScope, ids: readonly string[], firstPage: readonly AssistantModelPriceResponse[], signal: AbortSignal,
+  client: QueryClient, scope: AssistantScope, saved: readonly string[], firstPage: readonly AssistantModelPriceResponse[], signal: AbortSignal,
 ): Promise<AssistantModelPriceResponse[]> {
-  const known = new Set(firstPage.map((model) => model.id));
   const selected: AssistantModelPriceResponse[] = [];
-  for (const id of ids) {
+  for (const value of saved) {
+    const isSaved = (model: AssistantModelPriceResponse) => model.id === value || isSpeechModel(model, value);
     signal.throwIfAborted();
-    if (known.has(id)) continue;
-    const request = { page: 1, pageSize: optionPage.pageSize, search: id };
+    if (firstPage.some(isSaved)) continue;
+    const request = { page: 1, pageSize: optionPage.pageSize, search: value };
     const page = await client.fetchQuery({
       queryKey: assistantModelsKey(scope, request),
       queryFn: ({ signal: querySignal }) => fetchAssistantModels(request, querySignal),
       staleTime: 30_000,
     });
-    const model = page.items.find((item) => item.id === id);
+    const model = page.items.find(isSaved);
     if (model) selected.push(model);
   }
   signal.throwIfAborted();

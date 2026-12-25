@@ -62,11 +62,13 @@
     "addDate": "Agregar fecha",
     "date": "Fecha",
     "removeDate": "Quitar fecha",
+    "noSpecialDates": "Todavía no hay fechas especiales.",
     "products": "Productos y servicios",
     "policies": "Políticas y condiciones",
     "faq": "Preguntas frecuentes",
     "addFaq": "Agregar pregunta frecuente",
     "removeFaq": "Quitar pregunta frecuente",
+    "noFaq": "Todavía no hay preguntas frecuentes.",
     "question": "Pregunta",
     "answer": "Respuesta"
   },

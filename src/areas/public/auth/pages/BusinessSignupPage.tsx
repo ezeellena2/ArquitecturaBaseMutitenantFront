@@ -64,7 +64,7 @@ function emailFormSchema(t: TFunction) {
 function organizationFormSchema(t: TFunction, cuitType: TaxIdTypeReference | undefined) {
   return z.object({
     organizationName: z.string().trim().min(1, t("businessSignup.organizationRequired")),
-    slug: z.string().min(1, t("businessSignup.slugInvalid")),
+    slug: z.string().min(1, t("businessSignup.slugRequired")),
     firstCompanyName: z.string().trim().min(1, t("businessSignup.companyRequired")),
     taxNumber: z.string().superRefine((number, context) => {
       const message = taxIdValidationMessage(t, cuitType, number);
@@ -308,7 +308,7 @@ export function BusinessSignupPage() {
               </form>
             </OtherSignupMethods>
             <AuthLinkRow>{t("businessSignup.alreadyRegistered")}<AuthLink to={loginPathOf("business")} state={channel === "phone" && phone ? destinationNavigationState({ type: "phone", phone }) : undefined}>{t("businessSignup.loginBusiness")}</AuthLink></AuthLinkRow>
-            {brand && <AuthLinkRow><AuthLink to="/registro">{t("signup.title")}</AuthLink></AuthLinkRow>}
+            {brand && <AuthLinkRow>{t("businessSignup.noBusiness")}<AuthLink to="/registro">{t("signup.title")}</AuthLink></AuthLinkRow>}
           </section>
             : step === "code" ? <AuthCodeStep eyebrow={t("businessSignup.eyebrow")} destination={email} phone={destination.type === "phone" ? destination.phone : undefined} code={code} onBack={() => { setJourney((previous) => previous + 1); setStep("email"); setCode(""); setRequestError(null); }}
               onCodeChange={(next) => { setCode(next); setRequestError(null); }} onVerify={confirmCode} onResend={resendCode}

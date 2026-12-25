@@ -1,5 +1,4 @@
 import { useListReturn } from "@/shared/hooks/useListReturn";
-import { ConsentOrigin } from "../components/ContactParts";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -15,6 +14,7 @@ import { FilterBar } from "@/shared/ui/FilterBar";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
+import { DateText } from "@/shared/ui/format/DateText";
 import { PhoneText } from "@/shared/ui/format/PhoneText";
 import { ChatsIcon } from "../../components/icons";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
@@ -51,7 +51,7 @@ export function ContactPage(_props: ModuleContentProps) {
 
   if (contact.isPending) return <Page title={t("whatsapp:contacts.detail.loading")} backTo={back}><p role="status" className="p-4 text-[0.8125rem] text-[var(--t2)]">{t("common:states.loading")}</p></Page>;
   if (!contact.data) return isNotFoundError(contact.error)
-    ? <NotFoundPage homePath={homeOf("business")} screen={t("whatsapp:contacts.detail.title")} back={back} />
+    ? <NotFoundPage homePath={homeOf("business")} back={back} />
     : <LoadErrorPage onRetry={() => { void contact.refetch(); }} screen={t("whatsapp:contacts.detail.title")} back={back} />;
   return <ContactDetail key={contact.data.id} contact={contact.data} back={back} />;
 }
@@ -74,7 +74,9 @@ function ContactDetail({ contact, back }: { contact: WhatsAppContactResponse; ba
     contact.name ? <PhoneText key="number" value={contact.displayNumber} /> : null,
     contact.linkedToAccount ? t("whatsapp:contacts.linked") : null,
     contact.tags.length > 0 ? contact.tags.join(", ") : null,
-    <span key="consent">{t(`whatsapp:contacts.consentPhrase.${contact.consent}`)} <ConsentOrigin contact={contact} /></span>,
+    t(`whatsapp:contacts.consentPhrase.${contact.consent}`),
+    ...(contact.consentSource && contact.consentChangedAtUtc && !format.isLoading
+      ? [format.formatEnum("WhatsAppConsentSource", contact.consentSource), <DateText key="consent-date" value={contact.consentChangedAtUtc} />] : []),
   ].filter((detail) => detail !== null);
   const summary = <>{details.map((detail, index) => <span key={index}>{index > 0 ? " · " : null}{detail}</span>)}</>;
 

@@ -23,6 +23,7 @@ const locations = [
   { value: "Physical", label: "assistant.knowledge.physical" },
   { value: "Area", label: "assistant.knowledge.area" },
 ] as const;
+const emptyClass = "text-[0.8125rem] text-[var(--t2)]";
 const emptySlot: AgentSlot = { from: "", to: "", nextDay: false };
 const maxSlots = validationConstraints.ConversationKnowledgeDay.slots.maxItems;
 const maxSpecialDates = validationConstraints.ConversationKnowledgeHours.specialDates.maxItems;
@@ -84,6 +85,7 @@ export function AgentKnowledgeFields({ knowledge, onChange }: {
     <Section title={t("assistant.knowledge.specialDates")} phone="inset" action={{ label: t("assistant.knowledge.addDate"), disabled: specials.length >= maxSpecialDates,
       onClick: () => hours({ specialDates: [...specials, { ...unknownHours, date: "" }] }) }}>
       <SectionFields className="grid gap-4">
+        {specials.length === 0 ? <p className={emptyClass}>{t("assistant.knowledge.noSpecialDates")}</p> : null}
         {specials.map((day, index) => <fieldset key={index} className="grid gap-2 border-b border-[var(--borde)] pb-4">
           <FormField label={t("assistant.knowledge.date")} required>
             <DateField value={day.date || null} onChange={(date) => updateSpecial(index, { date: date ?? "" })} />
@@ -107,6 +109,7 @@ export function AgentKnowledgeFields({ knowledge, onChange }: {
     <Section title={t("assistant.knowledge.faq")} phone="inset" action={{ label: t("assistant.knowledge.addFaq"), disabled: value.faq.length >= maxFaq,
       onClick: () => change({ faq: [...value.faq, { id: createRequestUuid(), question: "", answer: "" }] }) }}>
       <SectionFields className="grid gap-4">
+        {value.faq.length === 0 ? <p className={emptyClass}>{t("assistant.knowledge.noFaq")}</p> : null}
         {value.faq.map((item) => {
           const update = (patch: Partial<typeof item>) => change({ faq: value.faq.map((row) => row.id === item.id ? { ...row, ...patch } : row) });
           return <fieldset key={item.id} className="grid gap-3 border-b border-[var(--borde)] pb-4">

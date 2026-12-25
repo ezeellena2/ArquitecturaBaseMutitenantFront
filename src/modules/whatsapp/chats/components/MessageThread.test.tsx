@@ -197,6 +197,15 @@ describe("MessageThread (multimedia con y sin texto adjunto)", () => {
     expect(screen.queryByRole("button", { name: /Descargar|Ver Foto/ })).not.toBeInTheDocument();
   });
 
+  // WA-Chats-Audio: al costado, a 768 dejaba «Mandó un audio» en cuatro renglones.
+  it.each([[{ transcript: "Quería confirmar el horario." }, "Quería confirmar el horario."], [{ transcriptionFailed: true }, "No pudimos pasar este audio a texto"]])(
+    "sin el archivo, lo que se oyó en el audio va debajo de lo que llegó (%o)", async (heard, text) => {
+      mountThread([mediaMessage({ mediaKind: "Audio", ...heard })]);
+      const bubble = (await screen.findByText("Mandó un audio")).parentElement!;
+      expect(bubble).toHaveClass("flex", "flex-col");
+      expect(bubble).toContainElement(screen.getByText(text));
+    });
+
   it("Personal solo muestra el tipo aunque lleguen metadatos de un archivo", async () => {
     mountThread([mediaMessage({
       mediaKind: "Document",

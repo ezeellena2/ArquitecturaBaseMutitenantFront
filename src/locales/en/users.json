@@ -17,8 +17,6 @@
     "companyRoles": "Company roles",
     "state": "Status",
     "expires": "Expires",
-    "expiresPrefix": "Expires",
-    "expiredPrefix": "Expired",
     "actions": "Actions",
     "companyAndMore": "{{company}} and {{count}} more"
   },

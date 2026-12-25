@@ -41,6 +41,8 @@ export interface SettingsEditing {
 export interface SettingsModels {
   options: readonly AssistantModelPriceResponse[];
   known: readonly AssistantModelPriceResponse[];
+  /** Lo que se muestra en lugar del nombre de un modelo guardado que no está en `known`. */
+  nameless: string;
   remote?: RemoteOptions;
 }
 
@@ -63,7 +65,7 @@ export function KeyAndModelSection({ children }: { children: ReactNode }) {
 export function ModelField({ editing, models, label, issue }: { editing: SettingsEditing; models: SettingsModels; label: string; issue?: string }) {
   const { form, values, changed } = editing;
   return <FormField label={label} error={form.formState.errors.modelId?.message ?? issue}>
-    <ModelSelect models={models.options} selected={models.known.find((model) => model.id === values.modelId)} remote={models.remote}
+    <ModelSelect models={models.options} selected={models.known.find((model) => model.id === values.modelId)} nameless={models.nameless} remote={models.remote}
       value={values.modelId ?? ""} onChange={(value) => { changed("modelId"); form.setValue("modelId", value, { shouldDirty: true }); }} />
   </FormField>;
 }
@@ -92,12 +94,17 @@ export function PlatformSummary({ editing, models, modelIssue, onOpen }: { editi
   const { t } = useTranslation(["assistant", "enums"]); const { values } = editing;
   const model = models.known.find((item) => item.id === values.modelId);
   return <Section headingIcon={<Boxes className={icon} />} title={t("assistant:settings.inForce")} phone="inset"><div className="divide-y divide-[var(--borde)]">
-    <SummaryRow icon={Boxes} label={t("assistant:settings.defaultModel")} value={model?.name ?? t("assistant:settings.selectModel")} issue={modelIssue} onOpen={() => onOpen("allowed")} />
+    <SummaryRow icon={Boxes} label={t("assistant:settings.defaultModel")} value={model?.name ?? (values.modelId ? models.nameless : t("assistant:settings.selectModel"))} issue={modelIssue} onOpen={() => onOpen("allowed")} />
     {values.effort ? <SummaryRow icon={Gauge} label={t("assistant:settings.effort")} value={t(`enums:AssistantEffort.${values.effort}`)} onOpen={() => onOpen("allowed")} /> : null}
     {values.dailyMessageLimit != null ? <SummaryRow icon={UserRound} label={t("assistant:settings.dailyLimit")} value={<NumberText value={values.dailyMessageLimit} />} onOpen={() => onOpen("limits")} /> : null}
     {values.monthlyBudget ? <SummaryRow icon={Coins} label={t("assistant:settings.organizationBudget")} value={<MoneyText value={values.monthlyBudget} />} onOpen={() => onOpen("limits")} /> : null}
     {values.monthlyPersonalBudget ? <SummaryRow icon={Coins} label={t("assistant:settings.personalBudget")} value={<MoneyText value={values.monthlyPersonalBudget} />} onOpen={() => onOpen("limits")} /> : null}
   </div></Section>;
+}
+
+export function ModelsLoadError({ error, onRetry }: { error: unknown; onRetry: () => void }) {
+  const { t } = useTranslation("assistant");
+  return error ? <><FormError message={apiErrorMessage(error, t)} /><Button type="button" variant="outline" onClick={onRetry}>{t("assistant:retry")}</Button></> : null;
 }
 
 export function AllowedModelsSections({ editing, models, loading, error, onRetry, issue }: {
@@ -116,11 +123,11 @@ export function AllowedModelsSections({ editing, models, loading, error, onRetry
         options={models.options.filter((model) => model.isActive || allowed.includes(model.id)).map(optionOf)}
         selectedOptions={allowed.map((id) => {
           const model = models.known.find((item) => item.id === id);
-          return model ? optionOf(model) : { value: id, label: `${id} · ${t("assistant:settings.unavailableModel")}` };
+          return model ? optionOf(model) : { value: id, label: models.nameless };
         })}
         value={allowed} placeholder={t("assistant:settings.noModels")} onChange={(ids) => { changed("allowedModelIds"); form.setValue("allowedModelIds", ids, { shouldDirty: true }); }} /></FormField>
       {loading ? <p role="status">{t("assistant:loading")}</p> : null}
-      {error ? <><FormError message={apiErrorMessage(error, t)} /><Button type="button" variant="outline" onClick={onRetry}>{t("assistant:retry")}</Button></> : null}
+      <ModelsLoadError error={error} onRetry={onRetry} />
     </SectionFields></Section>
     <Section headingIcon={<Boxes className={icon} />} title={t("assistant:settings.defaults")} phone="inset"><SectionFields className={stacked}>
       <ModelField editing={editing} models={models} label={t("assistant:settings.defaultModel")} issue={issue} />

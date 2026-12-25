@@ -51,6 +51,7 @@ describe("Ficha del contacto", () => {
     expect(await screen.findByRole("heading", { level: 1, name: "Martina López" })).toBeVisible();
     expect(screen.getByText(/Vinculado a su cuenta/)).toBeVisible();
     expect(screen.getByText(/Acepta promociones/)).toBeVisible();
+    expect(container).toHaveTextContent(/Acepta promociones · [^·]+ · \d{2}\/\d{2}\/\d{4}/);
     const tabs = screen.getByRole("tablist", { name: "Datos del contacto" });
     expect(await within(tabs).findByRole("tab", { name: /Conversaciones\s*2/ })).toBeVisible();
     expect(within(tabs).getByRole("tab", { name: /Difusiones\s*3/ })).toBeVisible();

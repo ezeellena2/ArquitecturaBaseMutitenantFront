@@ -103,7 +103,7 @@ export function ContactsPage({ me }: ModuleContentProps) {
           clearLabel={t("common:actions.clearFilters")} onClear={filters.clear} />
         <DataTable preferList={narrow} columns={columns} rows={rows} rowKey={(contact) => contact.id} sort={pagination.sort} onSortChange={pagination.setSort}
             mobileRow={(contact) => <CompactPhoneRow identity={identity(contact)} trailing={rowActions(contact)}
-              summary={<span className="inline-flex flex-wrap items-center justify-end gap-x-2">
+              summary={<span className="inline-flex flex-wrap items-center gap-x-2">
                 <StatusBadge tones={consentTones} value={contact.consent} />
                 {contact.name && <span className="whitespace-nowrap">{maskPhone(contact.displayNumber)}</span>}
               </span>} />}

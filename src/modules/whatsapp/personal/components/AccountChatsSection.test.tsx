@@ -27,6 +27,7 @@ describe("Chat de WhatsApp en Mi cuenta", () => {
     ]))));
     const { container } = mountWhatsApp(whatsappPerson, "/cuenta");
     const section = await screen.findByRole("region", { name: "Chat de WhatsApp" });
+    expect(within(section).getByRole("heading", { name: "Chat de WhatsApp" }).querySelector("svg")).toBeInTheDocument();
     expect(await within(section).findByText(/Llegan hasta el 16\/10\/2099, 09:40/)).toBeVisible();
     expect(within(section).getAllByText("Vinculado", { exact: true })).toHaveLength(2);
     expect(within(section).getByText("Solo con plantilla")).toBeVisible();

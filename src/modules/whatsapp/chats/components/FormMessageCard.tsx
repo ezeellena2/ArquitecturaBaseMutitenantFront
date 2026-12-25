@@ -406,7 +406,8 @@ function FormResponseBubble({
         >
           <FileText aria-hidden="true" className="size-4.5 shrink-0 text-[var(--marca-tx)]" />
           <strong className={cn("min-w-0 font-semibold [overflow-wrap:anywhere]", !own && !stackHeader && "flex-1")}>{headerTitle}</strong>
-          <small className={cn("text-[0.75rem] text-[var(--t2)]", stackHeader ? "col-span-2 min-w-0 [overflow-wrap:anywhere]" : "shrink-0")}>
+          {/* En una tarjeta angosta (768) baja de renglón y le deja lugar al nombre, que si no se partía: «materiale / s». */}
+          <small className={cn("text-[0.75rem] text-[var(--t2)]", stackHeader ? "col-span-2 min-w-0 [overflow-wrap:anywhere]" : own ? "shrink-0" : "max-w-[45%] shrink-0 text-right")}>
             {headerSubtitle}
           </small>
         </div>
@@ -415,7 +416,7 @@ function FormResponseBubble({
           <>
             {form.canReadValues ? (
               <>
-                {visibleItems.length > 0 ? <DetailGrid flush phone={phone} items={visibleItems} /> : null}
+                {visibleItems.length > 0 ? <DetailGrid flush wholeLabels phone={phone} items={visibleItems} /> : null}
                 {hasMore ? (
                   <div className="border-t border-[var(--borde)] px-3 py-2">
                     <Button
@@ -519,7 +520,7 @@ function FormResponseBubble({
               ) : null}
             </DialogHeader>
             <DialogBody>
-              <DetailGrid phone items={[...buildValueGridItems(values, format, labelFactory), ...fileItems(true)]} />
+              <DetailGrid phone wholeLabels items={[...buildValueGridItems(values, format, labelFactory), ...fileItems(true)]} />
             </DialogBody>
           </DialogContent>
         </Dialog>

@@ -2,7 +2,7 @@ import { invalidateLiveNotices } from "@/shared/api/liveNotices";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider, QueryObserver } from "@tanstack/react-query";
 import { HttpResponse, http } from "msw";
-import { StrictMode, type PropsWithChildren } from "react";
+import { StrictMode, Suspense, use, type PropsWithChildren, type ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { server } from "@/test/mocks/server";
 import { resetHttpClient } from "@/shared/api/httpClient";
@@ -36,19 +36,21 @@ function deferred<T>() {
   return { promise, resolve };
 }
 
-function setup(initialState = state, strict = false, initialDurable = conversation(), currentScope = scope) {
+function setup(initialState = state, strict = false, initialDurable = conversation(), currentScope = scope, wrap = (hook: ReactNode) => hook) {
   let durable = initialDurable;
   let detailReads = 0;
   const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
   server.use(http.get(assistantPath(currentScope), () => HttpResponse.json(initialState)),
     http.get(`${assistantPath(currentScope)}/conversations/chat`, () => { detailReads++; return HttpResponse.json(durable); }));
-  const wrapper = ({ children }: PropsWithChildren) => <QueryClientProvider client={client}>{strict ? <StrictMode>{children}</StrictMode> : children}</QueryClientProvider>;
+  const wrapper = ({ children }: PropsWithChildren) => <QueryClientProvider client={client}>{strict ? <StrictMode>{wrap(children)}</StrictMode> : wrap(children)}</QueryClientProvider>;
   const initialProps: { currentScope?: AssistantScope; currentConversationId?: string; enabled?: boolean } = { currentScope, enabled: true };
   const hook = renderHook(({ currentScope = scope, currentConversationId = "chat", enabled = true }) => useAssistantRuntime({ scope: currentScope, conversationId: currentConversationId, enabled }), {
     wrapper, initialProps,
   });
   return { ...hook, client, detailReads: () => detailReads, setDurable: (next: AssistantConversationResponse) => { durable = next; } };
 }
+
+function Waiting({ until }: { until: Promise<void> }) { use(until); return null; }
 
 function stream() {
   let controller!: ReadableStreamDefaultController<Uint8Array>;
@@ -577,6 +579,29 @@ describe("Assistant runtime HTTP + Query + SDK", () => {
     expect(hook.result.current.canSend).toBe(true);
     expect(hook.result.current.error).toBeNull();
     hook.unmount();
+  });
+
+  it("un corte propio del envío no queda como error", async () => {
+    // Al volver a mostrar lo que esperó, StrictMode repite los efectos: el ciclo de la conversación se cierra y se abre.
+    let waiting: Promise<void> | undefined;
+    const hook = setup(state, true, undefined, undefined, (runtime) => <Suspense fallback={null}>{runtime}{waiting ? <Waiting until={waiting} /> : null}</Suspense>);
+    await waitFor(() => expect(hook.result.current.canSend).toBe(true));
+    const reading = deferred<void>();
+    let reads = 0;
+    server.use(http.post("/api/organization/assistant/conversations/chat/messages", () => HttpResponse.json(terminal)),
+      http.get("/api/organization/assistant/conversations/chat", async () => { reads++; await reading.promise; return HttpResponse.json(conversation([message("u", "user"), terminal.message])); }));
+    let sending!: Promise<unknown>;
+    act(() => { sending = hook.result.current.send({ text: "Consulta", conversationVersion: 3 }).catch((error: unknown) => error); });
+    await waitFor(() => expect(reads).toBe(1));
+    const shown = deferred<void>();
+    waiting = shown.promise;
+    await act(async () => { hook.rerender({}); });
+    await act(async () => { shown.resolve(); await shown.promise; });
+    expect(await act(() => sending)).toMatchObject({ name: "AbortError" });
+    await act(async () => { reading.resolve(); });
+    await waitFor(() => expect(hook.result.current.messages.map((item) => item.id)).toEqual(["u", "a"]));
+    expect(hook.result.current.error).toBeNull();
+    expect(hook.result.current.canSend).toBe(true);
   });
 
   it("StrictMode y enabled false→true reactivan el mismo scope/id", async () => {

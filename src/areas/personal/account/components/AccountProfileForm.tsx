@@ -1,5 +1,4 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Globe } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { useController } from "react-hook-form";
@@ -18,6 +17,7 @@ import { Button } from "@/shared/ui/button";
 import { CultureSelect } from "@/shared/ui/fields/CultureSelect";
 import { TimeZoneSelect } from "@/shared/ui/fields/TimeZoneSelect";
 import { FormError } from "@/shared/ui/FormError";
+import { UserIcon } from "@/shared/ui/icons";
 import { FormField } from "@/shared/ui/FormField";
 import { Input } from "@/shared/ui/input";
 import { Page } from "@/shared/ui/Page";
@@ -105,11 +105,11 @@ export function AccountProfileForm({ account, children }: { account: MeResponse;
   </>;
   return <>
     <Page title={t("title")} actions={actions} footerActions phoneBody="gray" banner={edit.banner}
-      cover={{ leading: <Globe className="size-5" /> }} summary={t("preferences")}>
+      cover={{ leading: <UserIcon className="size-5" /> }} summary={t("preferences")}>
       {formError ? <div className="mb-3">{formError}</div> : null}
       <div className="grid min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-2 max-md:m-3 max-md:gap-3">
       <form id="account-profile" className="min-w-0" noValidate aria-label={t("title")} onSubmit={(event) => { void submit(event); }}>
-        <Section title={t("data")} headingIcon={<Globe className="size-4" />}>
+        <Section title={t("data")} headingIcon={<UserIcon className="size-4" />}>
           <SectionFields className="grid grid-cols-1 items-start gap-4 min-[22.5rem]:grid-cols-2 max-md:gap-3.5">
             <div className="min-w-0"><FormField label={t("name")} error={errors.firstName?.message}><Input {...form.register("firstName")} autoComplete="given-name" /></FormField></div>
             <div className="min-w-0"><FormField label={t("lastName")} error={errors.lastName?.message}><Input {...form.register("lastName")} autoComplete="family-name" /></FormField></div>

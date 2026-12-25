@@ -9,6 +9,7 @@ import { apiErrorMessage, isNotFoundError, toastActionError } from "@/shared/api
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useResourceAction } from "@/shared/hooks/useResourceAction";
 import { useFormat } from "@/shared/format/useFormat";
+import { keepToastsAbove } from "@/shared/lib/toastClearance";
 import { useConversationManagement } from "./useConversationManagement";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { AppBarTools } from "@/shared/ui/app/AppBarTools";
@@ -288,7 +289,7 @@ export function ConversationView({ scope, id, links, back, phone }: {
         disabledReason={sendFormDisabledReason} onRefresh={refresh} />)}
     </div> : null;
   const composer = assistantAttending && !readOnly
-    ? <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-[var(--borde)] bg-[var(--superficie)] px-3 py-2">
+    ? <div ref={keepToastsAbove} className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-[var(--borde)] bg-[var(--superficie)] px-3 py-2">
       <span className="inline-flex min-w-0 flex-1 items-center gap-1.5 text-xs text-[var(--t2)]">
         <Bot aria-hidden="true" className="size-4 shrink-0" />{t("chats.attention.assistantAttending")}
       </span>

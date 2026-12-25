@@ -124,7 +124,7 @@ function LegalVersionEditor({ initialKind, cultures, documents }: { initialKind:
   const title = t("platformLegal:newVersion");
   return <>
     {operation && !edit.isBlocked ? <LegalPublicationOwner key={operation.draft} operation={operation} meta={action.meta} execute={execute} /> : null}
-    <Page title={title} cover={{ leading: <FileText className="size-5" /> }} summary={<><span className="mr-2 inline-block rounded-md border border-current px-1.5 font-semibold">{t("platformLegal:draft")}</span><span>{t("platformLegal:draftSummary", { name, version: format.formatInteger(number) })}</span></>} phoneSubtitle={name}
+    <Page title={title} cover={{ leading: <FileText className="size-5" /> }} summary={<><span className="mr-1 inline-block rounded-md border border-current px-1.5 font-semibold">{t("platformLegal:draft")}</span>{" "}<span>{t("platformLegal:draftSummary", { name, version: format.formatInteger(number) })}</span></>} phoneSubtitle={name}
       backTo={{ to: "/plataforma/legales", label: t("platformLegal:backToList") }} banner={edit.banner}
       actions={<><Button type="button" variant="outline" onClick={() => { abandon(); void navigate("/plataforma/legales"); }}>{t("common:actions.cancel")}</Button><Button type="submit" form="legal-editor" pending={busy} pendingLabel={t("platformLegal:publishing")}>{t("platformLegal:publish")}</Button></>}>
       {renumbered ? <Banner tone="info">{t("platformLegal:changed")}</Banner> : null}

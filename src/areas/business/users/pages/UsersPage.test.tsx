@@ -1055,6 +1055,16 @@ describe.each([false, true])("Usuarios · identidad y permisos · teléfono %s",
   });
 });
 
+it("en el teléfono, sin poder invitar y con la lectura caída, no queda una banda vacía", async () => {
+  const restore = asPhone();
+  try {
+    server.use(...["paged", "filter-counts"].map((path) => http.get("/api/users/" + path, () => HttpResponse.json({ code: "General.Unexpected" }, { status: 500 }))));
+    const { container } = renderRouteWithProviders("/org/usuarios", { as: "business-admin" });
+    expect(await screen.findByRole("button", { name: "Reintentar" })).toBeVisible();
+    await waitFor(() => expect(container.querySelector("[data-slot=page-cover]")).toBeNull());
+  } finally { restore(); }
+});
+
 it.each(["Escape", "Listo"])("Filtros en el teléfono · %s devuelve el foco al botón", async (close) => {
   const restore = asPhone();
   try {

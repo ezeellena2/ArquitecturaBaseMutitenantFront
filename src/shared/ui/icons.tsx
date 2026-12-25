@@ -291,15 +291,6 @@ export function ChevronDownIcon(props: IconProps) {
   );
 }
 
-export function RefreshIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" />
-      <path d="M14 6h4v4" />
-    </Icon>
-  );
-}
-
 /// «Salir», como en los tableros (menú de la cuenta, «Más», Perfil-Suspendido): la puerta a la derecha y la flecha que
 /// sale hacia la izquierda.
 export function LogOutIcon(props: IconProps) {
@@ -308,22 +299,6 @@ export function LogOutIcon(props: IconProps) {
       <path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" />
       <path d="M10 16l-4-4 4-4" />
       <path d="M6 12h10" />
-    </Icon>
-  );
-}
-
-export function SettingsIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <circle cx="12" cy="12" r="3.25" />
-      <path d="M12 2.75v2" />
-      <path d="M12 19.25v2" />
-      <path d="M21.25 12h-2" />
-      <path d="M4.75 12h-2" />
-      <path d="m18.55 5.45-1.4 1.4" />
-      <path d="m6.85 17.15-1.4 1.4" />
-      <path d="m18.55 18.55-1.4-1.4" />
-      <path d="m6.85 6.85-1.4-1.4" />
     </Icon>
   );
 }
@@ -363,18 +338,6 @@ export function EyeIcon(props: IconProps) {
     <Icon {...props}>
       <path d="M2.75 12S6.25 5.75 12 5.75 21.25 12 21.25 12 17.75 18.25 12 18.25 2.75 12 2.75 12Z" />
       <circle cx="12" cy="12" r="2.75" />
-    </Icon>
-  );
-}
-
-/// Los filtros. Tres líneas de distinto largo: se lee como "acotar" sin depender de un embudo, que a este
-/// tamaño queda como una mancha.
-export function SlidersIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M4.5 6.5h15" />
-      <path d="M7.5 12h9" />
-      <path d="M10.5 17.5h3" />
     </Icon>
   );
 }
@@ -426,16 +389,6 @@ export function MailIcon(props: IconProps) {
     <Icon {...props}>
       <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
       <path d="m4 7 8 6 8-6" />
-    </Icon>
-  );
-}
-
-/// Un celular: el número de WhatsApp, en la fila de los medios de ingreso del perfil.
-export function SmartphoneIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <rect x="7" y="3" width="10" height="18" rx="2" />
-      <path d="M11 17.5h2" />
     </Icon>
   );
 }
@@ -493,27 +446,6 @@ export function CircleCheckIcon(props: IconProps) {
     <Icon {...props}>
       <circle cx="12" cy="12" r="8.5" />
       <path d="m8.5 12 2.4 2.4 4.6-4.8" />
-    </Icon>
-  );
-}
-
-/// Dos tildes: un mensaje de WhatsApp que llegó ("Entregada") o que se leyó ("Leída"), en la franja de la última
-/// invitación (tablero "Editar usuario · B"). Es la marca que la persona ya conoce de WhatsApp.
-export function CheckCheckIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="m2.5 12.5 4.5 4.5 9-10" />
-      <path d="m12 16 1 1 9-10" />
-    </Icon>
-  );
-}
-
-/// El avión de papel: un envío, como la invitación de una cuenta (tablero "Editar usuario · B").
-export function SendIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M20.5 3.5 10.5 13.5" />
-      <path d="M20.5 3.5 14 20.5l-3.5-7-7-3.5Z" />
     </Icon>
   );
 }

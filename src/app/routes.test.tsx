@@ -122,6 +122,15 @@ describe("rutas de ingreso 3a", () => {
     expect(screen.getByRole("link", { name: "Volver al inicio" })).toHaveAttribute("href", "/org");
   });
 
+  it("en una ruta inexistente sin sesión, la 404 lleva la marca, el ingreso y el pie públicos", async () => {
+    renderRouteWithProviders("/no-existe");
+    expect(await screen.findByRole("heading", { level: 1, name: "No encontramos esta página" })).toBeVisible();
+    expect(screen.getAllByRole("main")).toHaveLength(1);
+    expect(screen.getByRole("link", { name: "Ingresar" })).toHaveAttribute("href", "/login");
+    expect(screen.getByRole("link", { name: "Volver al inicio" })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: "Términos" })).toBeVisible();
+  });
+
   it("en una ruta inexistente con sesión y términos pendientes, redirige a /aceptar-terminos antes de montar el marco con la campana", async () => {
     let notificationReads = 0;
     server.use(

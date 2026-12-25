@@ -47,8 +47,12 @@ describe("FilterBar", () => {
     expect(bar).toHaveClass("md:px-3", "md:py-2.5");
     expect(searchContainer.parentElement).toHaveClass("flex-col", "md:flex-row");
     expect(searchContainer.parentElement!.firstElementChild).toBe(searchContainer);
-    // El ancho acompaña la ventana sin achicar la zona para escribir.
-    expect(searchContainer).toHaveClass("w-full", "md:w-[clamp(16rem,22vw,27rem)]");
+    // El ancho acompaña la ventana sin achicar la zona para escribir. A 768, solo en su renglón, ese ancho cortaba «Buscar por
+    // nombre, correo o teléfono»: por debajo de 1280 pide lo que mide su ayuda y, solo, lo ocupa entero. Lo que sobra de un
+    // renglón compartido sigue siendo de los filtros.
+    expect(searchContainer).toHaveClass("w-full", "md:w-[clamp(16rem,22vw,27rem)]", "md:max-xl:flex-[1_1_max-content]", "before:content-[attr(data-placeholder)]");
+    expect(searchContainer).toHaveAttribute("data-placeholder", "Buscar");
+    expect(container.querySelector('[data-slot="filter-pills"]')).toHaveClass("md:max-xl:grow-[999]", "empty:hidden");
     expect(search).toHaveClass("h-9", "pl-10", "text-[0.8125rem]", "rounded-[0.5rem]", "border-[var(--borde2)]");
     // 173: los filtros, de 32, sin negrita y con el radio de un control, nunca en pastilla.
     expect(filterTrigger).toHaveClass("h-8", "font-normal", "rounded-[0.5rem]");
@@ -58,8 +62,12 @@ describe("FilterBar", () => {
 
   it.each([true, false])("en una sola fila muestra «Buscar» y conserva el nombre completo para el lector (%s)", (singleRow) => {
     render(<FilterBar label="Filtros" searchLabel="Buscar por nombre o número" searchValue="" onSearchChange={vi.fn()} filters={[]} onClear={vi.fn()} singleRow={singleRow} />);
-    expect(screen.getByRole("searchbox", { name: "Buscar por nombre o número" }))
-      .toHaveAttribute("placeholder", singleRow ? "Buscar" : "Buscar por nombre o número");
+    const search = screen.getByRole("searchbox", { name: "Buscar por nombre o número" });
+    expect(search).toHaveAttribute("placeholder", singleRow ? "Buscar" : "Buscar por nombre o número");
+    // El hueco de la × del navegador, que sin nada escrito no se ve, también cortaba el final de la ayuda.
+    expect(search).toHaveClass("placeholder-shown:[&::-webkit-search-cancel-button]:hidden");
+    // La columna de Chats reparte su renglón a su manera, en todos los anchos.
+    if (singleRow) expect(search.parentElement).not.toHaveClass("md:max-xl:flex-[1_1_max-content]");
   });
 
   it("dibuja la lupa y la flecha del tablero", () => {
@@ -197,6 +205,18 @@ describe("FilterBar", () => {
       rerender(<FilterBar label="Filtros" searchLabel="Buscar" searchValue="" onSearchChange={vi.fn()} clearLabel="Limpiar" onClear={vi.fn()}
         filters={[filter("state", "Estado")]} sort={{ columns: sortColumns, value: undefined, onChange: vi.fn() }} />);
       expect(screen.getByRole("button", { name: "Ordenar por" })).toBeInTheDocument();
+    });
+
+    // Documentos a 1440, y varias listas a 768: con el orden en el renglón de abajo, el separador quedaba suelto al final
+    // del de los filtros. Se esconde sin sacarlo: su lugar también decide qué entra en el renglón.
+    it.each([[8, "visible"], [48, "hidden"]])("el separador se ve solo si el orden está en el renglón de los filtros (orden a %s)", (top, visibility) => {
+      const rect = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+        return new DOMRect(0, this.dataset.slot === "sort-by" ? top : 8, 100, 32);
+      });
+      const { container } = renderWithProviders(<FilterBar label="Filtros" searchLabel="Buscar" searchValue="" onSearchChange={vi.fn()} clearLabel="Limpiar" onClear={vi.fn()}
+        filters={[filter("state", "Estado")]} sort={{ columns: sortColumns, value: "name", onChange: vi.fn() }} />);
+      expect(container.querySelector('[data-slot="sort-separator"]')).toHaveStyle({ visibility });
+      rect.mockRestore();
     });
 
     it("abre «Columna» y «Orden»: una columna nueva va en su sentido útil y «Orden» lo invierte", async () => {

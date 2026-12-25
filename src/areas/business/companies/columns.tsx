@@ -40,8 +40,8 @@ export function companyIdentity(company: CompanyResponse, phone: boolean, onOpen
   const title = tax ? <>{company.name}<span className={phone ? "text-xs font-normal text-[var(--t2)]" : "sr-only"}>{` · ${tax}`}</span></> : company.name;
   return <CompactIdentity id={company.id} title={title}
     leading={<Avatar initials="" icon={<Building2 aria-hidden="true" className="size-4" />} />} onOpen={onOpen}
-    status={company.status === "Active" ? <><StatusMark tones={companyStatusTones} value={company.status} />
-      <EnumText enum="CompanyStatus" value={company.status} className="sr-only" /></> :
+    mark={company.status === "Active" ? <StatusMark tones={companyStatusTones} value={company.status} /> : undefined}
+    status={company.status === "Active" ? <EnumText enum="CompanyStatus" value={company.status} className="sr-only" /> :
       phone ? null : <StatusBadge tones={companyStatusTones} value={company.status} />} />;
 }
 
@@ -101,8 +101,8 @@ export function memberName(member: CompanyMember, t: TFunction) {
 export function memberIdentity(member: CompanyMember, name: string, phone: boolean, onOpen: (trigger: HTMLElement) => void) {
   const state = memberState(member);
   return <CompactIdentity id={member.memberId} title={<TextWithEmails value={name} />} leading={<RowAvatar name={name} />} onOpen={onOpen}
-    status={state === "Active" ? <><StatusMark tones={companyMemberStateTones} value={state} />
-      <EnumText enum="CompanyMemberState" value={state} className="sr-only" /></> :
+    mark={state === "Active" ? <StatusMark tones={companyMemberStateTones} value={state} /> : undefined}
+    status={state === "Active" ? <EnumText enum="CompanyMemberState" value={state} className="sr-only" /> :
       phone ? null : <StatusBadge tones={companyMemberStateTones} value={state} />} />;
 }
 

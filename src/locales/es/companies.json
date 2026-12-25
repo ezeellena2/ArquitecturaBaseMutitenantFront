@@ -14,7 +14,6 @@
   "create": "Crear empresa",
   "createTitle": "Crear empresa",
   "editTitle": "Editar empresa",
-  "withoutTaxId": "Sin CUIT",
   "columns": {
     "name": "Empresa",
     "taxId": "CUIT",
@@ -45,9 +44,6 @@
     "save": "Guardar cambios",
     "nameRequired": "Escribí el nombre de la empresa.",
     "organizationTimeZone": "La de la organización"
-  },
-  "validation": {
-    "taxIdPair": "Completá el tipo y el número de identificación fiscal, o dejá ambos vacíos."
   },
   "rowActions": "Acciones para {{name}}",
   "memberActions": "Acciones para {{name}}",
@@ -99,8 +95,6 @@
     "email": "Correo",
     "roles": "Roles en la empresa",
     "state": "Estado",
-    "expiresPrefix": "Vence",
-    "expiredPrefix": "Venció",
     "expires": "Vence"
   },
   "back": "Volver a Empresas",

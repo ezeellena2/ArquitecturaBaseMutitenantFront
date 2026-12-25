@@ -4,7 +4,7 @@ import { Suspense, useEffect, useRef, useState, type ComponentType } from "react
 import { useTranslation } from "react-i18next";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
 import { useParams } from "react-router";
-import { Power, RotateCw, Trash2 } from "lucide-react";
+import { Landmark, Power, RotateCw, Trash2 } from "lucide-react";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { usePermissions } from "@/auth/usePermissions";
 import { invalidateNotifications } from "@/layouts/notifications/api";
@@ -88,7 +88,7 @@ function OrganizationDetail({ id }: { id: string }) {
   const back = { ...useListReturn(moduleHome ? "/plataforma/organizaciones" : homeOf("platform")), label: t("platformTenants:detail.back") };
   if (organization.isPending) return <Page title={t("platformTenants:detail.loading")} backTo={back}><p role="status" className="p-4 text-[0.8125rem] text-[var(--t2)]">{t("common:states.loading")}</p></Page>;
   if (!organization.data) return isNotFoundError(organization.error)
-    ? <NotFoundPage homePath={homeOf("platform")} screen={t("platformTenants:detail.title")} back={back} />
+    ? <NotFoundPage homePath={homeOf("platform")} back={back} />
     : <LoadErrorPage onRetry={() => { void organization.refetch(); }} screen={t("platformTenants:detail.title")} back={back} />;
   const written = ownWrites.get(id);
   const data = written ? { ...organization.data, ...written, lastStateChange: organization.data.status === written.status ? organization.data.lastStateChange : null } : organization.data;
@@ -105,9 +105,9 @@ function OrganizationDetail({ id }: { id: string }) {
     ? t(`platformTenants:detail.why.${data.status}`, { date: format.formatDateTime(data.lastStateChange.atUtc),
       reason: data.lastStateChange.reason ? endWithPeriod(data.lastStateChange.reason) : format.formatEmpty() }) : null;
   return <>
-    <Page title={data.name} backTo={back} phoneBody="flush"
-      summary={<><StatusBadge tones={tenantStatusTones} value={data.status} />{why ? <InfoTip standalone className="ml-1" text={why} title={format.formatEnum("TenantStatus", data.status)} /> : null}<SublineSeparator /><span>{t(data.status === "PendingApproval" || data.status === "Provisioning" ? "platformTenants:detail.requested" : "platformTenants:detail.created")} <DateText value={data.createdAtUtc} /> {t(`platformTenants:detail.source.${data.source}`)}{" · "}{counts}</span></>}
-      phoneSubtitle={<><StatusBadge tones={tenantStatusTones} value={data.status} />{" · "}{counts}</>}
+    <Page title={data.name} backTo={back} phoneBody="flush" cover={{ leading: <Landmark className="size-5" /> }}
+      summary={<><StatusBadge tones={tenantStatusTones} value={data.status} className="rounded-full bg-[var(--superficie)] px-2 py-0.5" />{why ? <InfoTip standalone className="ml-1" text={why} title={format.formatEnum("TenantStatus", data.status)} /> : null}<SublineSeparator /><span>{t(data.status === "PendingApproval" || data.status === "Provisioning" ? "platformTenants:detail.requested" : "platformTenants:detail.created")} <DateText value={data.createdAtUtc} /> {t(`platformTenants:detail.source.${data.source}`)}{" · "}{counts}</span></>}
+      phoneSubtitle={t("common:navigation.platform")}
       actions={!phone && canManage ? <>{decisions.map((action) => <Button key={action} variant={action === "reject" ? "danger" : "default"} onClick={(event) => open(action, event.currentTarget)}>{t(`platformTenants:actions.${action}`)}</Button>)}{data.status === "Provisioning" ? <Button pending={retry.isPending} onClick={retryProvisioning}>{t("platformTenants:actions.retry")}</Button> : null}</> : undefined}
       moreActions={canManage ? { label: t("platformTenants:rowActions", { name: data.name }), pending: phone && retry.isPending, items: [
         ...decisions.map((action) => ({ label: t(`platformTenants:actions.${action}`), icon: actionIcons[action], hidden: !phone, destructive: action === "reject", onSelect: (trigger: HTMLButtonElement | null) => open(action, trigger) })),

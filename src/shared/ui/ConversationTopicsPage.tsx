@@ -177,8 +177,8 @@ export function ConversationTopicsPage({ api, scope, title, icon: Icon, tabs, he
   // El estado va en la fila, con su punto, solo donde la vista mezcla lo sin revisar con lo abierto.
   const identity = (item: ConversationTopic) => <CompactIdentity id={item.id} title={item.topic} onOpen={(trigger) => show(item, trigger)}
     leading={<Avatar initials="" className="bg-[var(--marca-t)] text-[var(--marca-tx)]" icon={<Icon aria-hidden="true" className="size-4" />} />}
-    status={status === "pending" ? <><StatusMark tones={topicTones} value={item.state} />
-      <span className="sr-only"><EnumText enum={topicTones.enum} value={item.state} /></span></> : null} />;
+    mark={status === "pending" ? <StatusMark tones={topicTones} value={item.state} /> : undefined}
+    status={status === "pending" ? <span className="sr-only"><EnumText enum={topicTones.enum} value={item.state} /></span> : null} />;
   const requests = (item: ConversationTopic) => summarizeRequests(item.questions);
   const columns: Column<ConversationTopic>[] = [
     { id: "topic", header: labels.topic, type: "custom", cell: identity, mobile: "primary", sortable: true },

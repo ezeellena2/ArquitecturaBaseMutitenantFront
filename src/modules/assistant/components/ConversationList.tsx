@@ -37,6 +37,8 @@ function useConversationGroup(props: ConversationListProps, saved: boolean) {
 function Group({ saved, query, ...props }: ConversationListProps & { saved: boolean; query: ReturnType<typeof useConversationGroup> }) {
   const { t } = useTranslation("assistant");
   const format = useFormat();
+  // Sin guardadas no va su título: solo, parece que falta algo.
+  if (saved && !query.isError && query.items.length === 0 && !query.hasNextPage) return null;
   return <section className="flex flex-col">
     <h2 className="flex items-center gap-1.5 border-y border-[var(--borde)] bg-[var(--s2)] px-3 py-2 text-[0.78125rem] font-semibold text-[var(--t3)]">{t(saved ? "history.saved" : "history.recent")}
       {!saved ? <InfoButton tone="inherit" label={t("history.retention", { days: format.formatInteger(props.retentionDays) })} onClick={props.onRetentionInfo} /> : null}

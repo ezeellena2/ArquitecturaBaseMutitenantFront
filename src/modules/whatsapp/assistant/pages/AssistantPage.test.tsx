@@ -67,6 +67,29 @@ describe("Asistente de WhatsApp", () => {
     expect(fixed.compareDocumentPosition(cases)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
+  it("en el teléfono, cada formulario dice para quién es y qué hace", async () => {
+    const restore = asPhone();
+    server.use(http.get(agentPath, () => HttpResponse.json(defaultAgent())),
+      http.get(attentionPath, () => HttpResponse.json(defaultAttention())),
+      http.get(`${basePath}/assistant/agent/form-options`, () => HttpResponse.json({
+        items: [{ id: "00000000-0000-4000-8000-000000000401", name: "Pedido de service", audience: "Employees" }], page: 1, pageSize: 10, totalCount: 1 })));
+    try {
+      mountWhatsApp(me(), location + "?tab=casos");
+      const card = (await screen.findByText("Pedido de service")).closest("li")!;
+      expect(cardData(card)).toEqual([["Para quién", "Internos"], ["Qué hacer", "Mandar un formulario"]]);
+    } finally { restore(); }
+  });
+
+  it("sin fechas especiales ni preguntas frecuentes, Conocimiento lo dice hasta que se agrega una", async () => {
+    server.use(http.get(agentPath, () => HttpResponse.json(defaultAgent())),
+      http.get(attentionPath, () => HttpResponse.json(defaultAttention())));
+    const { user } = mountWhatsApp(me(), location + "?tab=conocimiento");
+    expect(await screen.findByText("Todavía no hay fechas especiales.")).toBeVisible();
+    expect(screen.getByText("Todavía no hay preguntas frecuentes.")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Agregar pregunta frecuente" }));
+    expect(screen.queryByText("Todavía no hay preguntas frecuentes.")).not.toBeInTheDocument();
+  });
+
   it("consulta un caso sin guardar con lo que está en pantalla y lo mueve de lugar, sin volver al servidor", async () => {
     const [first, second] = ["Envíos", "Presupuesto"].map((name, position) => ({
       id: `00000000-0000-4000-8000-00000000030${position}`, name, when: `Pregunta por ${name}`, audience: "Customers" as const, input: "Any" as const,

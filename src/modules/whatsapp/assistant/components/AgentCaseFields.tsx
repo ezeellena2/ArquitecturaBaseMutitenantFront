@@ -5,7 +5,8 @@ import { validationConstraints } from "@/shared/api/generated/validation";
 import { useFormat } from "@/shared/format/useFormat";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
-import { CompactIdentity, CompactPhoneRow } from "@/shared/ui/app/ListRow";
+import { useAppChrome } from "@/shared/ui/app/AppChrome";
+import { CompactIdentity, CompactPhoneRow, ListCard } from "@/shared/ui/app/ListRow";
 import { Avatar } from "@/shared/ui/Avatar";
 import { Button } from "@/shared/ui/button";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
@@ -28,6 +29,7 @@ export function AgentCaseFields({ value, hasProfile, supportsDocuments, tenantId
 }) {
   const { t } = useTranslation(["whatsapp", "common"]);
   const format = useFormat();
+  const { phone } = useAppChrome();
   const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const [detail, setDetail] = useState<{ item: AgentCase; trigger: HTMLElement | null }>();
   const [edit, setEdit] = useState<{ item: AgentCase; trigger: HTMLElement | null }>();
@@ -65,12 +67,22 @@ export function AgentCaseFields({ value, hasProfile, supportsDocuments, tenantId
     { id: "action", header: t("assistant.cases.answer"), type: "custom", cell: answer },
     { id: "actions", header: t("assistant.cases.actions"), type: "actions", cell: actions },
   ];
+  const formAudience = (item: WhatsAppAgentFormOption) =>
+    t(audienceLabels[item.audience === "Employees" ? "Internal" : item.audience === "Both" ? "Both" : "Customers"]);
   const formColumns: Column<WhatsAppAgentFormOption>[] = [
     { id: "name", header: t("assistant.cases.form"), type: "text", value: (item) => item.name, mobile: "primary" },
-    { id: "audience", header: t("assistant.cases.audience"), type: "text",
-      value: (item) => t(audienceLabels[item.audience === "Employees" ? "Internal" : item.audience === "Both" ? "Both" : "Customers"]) },
+    { id: "audience", header: t("assistant.cases.audience"), type: "text", value: formAudience },
     { id: "action", header: t("assistant.cases.action"), type: "text", value: () => t(actionLabels.OfferForm) },
   ];
+  const formList = <>
+    <DataTable columns={formColumns} rows={forms.items} rowKey={(item) => item.id} isLoading={forms.isPending} failure={forms.error}
+      onRetry={forms.remote.onRetry} emptyTitle={t("assistant.cases.noForms")}
+      mobileRow={(item) => <ListCard title={item.name} className="last:border-b-0" fields={[
+        { label: t("assistant.cases.audience"), value: formAudience(item) },
+        { label: t("assistant.cases.action"), value: t(actionLabels.OfferForm) },
+      ]} />} />
+    {forms.remote.hasMore ? <Button type="button" variant="link" className="max-md:mx-4 max-md:min-h-11" onClick={forms.remote.onLoadMore}>{t("assistant.cases.moreForms")}</Button> : null}
+  </>;
   return <>
     {supportsDocuments ? <Section title={t("assistant.cases.authoring.title")} help={t("assistant.cases.authoring.help")} phone="inset">
       <DetailGrid flush items={[
@@ -86,11 +98,10 @@ export function AgentCaseFields({ value, hasProfile, supportsDocuments, tenantId
       <DataTable preferList={narrow} columns={columns} rows={cases} rowKey={(item) => item.id} emptyTitle={t("assistant.cases.empty")}
         mobileRow={(item) => <CompactPhoneRow identity={identity(item)} summary={answer(item)} trailing={actions(item)} />} />
     </Section>
-    <Section title={t("assistant.cases.forms")} phone="inset"><SectionFields>
-      <DataTable columns={formColumns} rows={forms.items} rowKey={(item) => item.id} isLoading={forms.isPending} failure={forms.error}
-        onRetry={forms.remote.onRetry} emptyTitle={t("assistant.cases.noForms")} />
-      {forms.remote.hasMore ? <Button type="button" variant="link" onClick={forms.remote.onLoadMore}>{t("assistant.cases.moreForms")}</Button> : null}
-    </SectionFields></Section>
+    <Section title={t("assistant.cases.forms")} phone="inset">
+      {/* En el teléfono cada formulario es una tarjeta, de borde a borde de la sección. */}
+      {phone ? formList : <SectionFields>{formList}</SectionFields>}
+    </Section>
     <Section title={t("assistant.cases.fallback")} phone="inset"><SectionFields>
       <p>{t(actionLabels[hasProfile ? fallback?.action.kind ?? "AnswerFromKnowledge" : "Ignore"])}</p>
       {hasProfile ? <Button type="button" variant="link" onClick={(event) => setEdit({ trigger: event.currentTarget, item: fallback ?? {

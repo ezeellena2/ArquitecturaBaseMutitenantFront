@@ -69,7 +69,8 @@ function identity(user: OrganizationUserResponse, t: TFunction, open: OpenDetail
     title={needsContact(user) && (user.email || user.phone)
       ? <>{user.displayName} <span className="font-normal text-[var(--t2)]">{"· "}{userContact(user)}</span></>
       : user.displayName || userContact(user) || <EmptyValue />}
-    status={active ? <><StatusMark tones={userStateTones} value={user.state} /><span className="sr-only">{t("users:states.Active")}</span></> : null}
+    mark={active ? <StatusMark tones={userStateTones} value={user.state} /> : undefined}
+    status={active ? <span className="sr-only">{t("users:states.Active")}</span> : null}
     onOpen={(trigger) => open(user, trigger)} />;
 }
 

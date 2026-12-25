@@ -41,6 +41,21 @@ describe("ConcurrencyBanner", () => {
     expect(screen.getByRole("alert").querySelector("strong")).toBeNull();
   });
 
+  it("una pantalla que reconoce otro conflicto muestra el mismo aviso sin el código de concurrencia", async () => {
+    const onSeeNew = vi.fn();
+    const { rerender } = render(<I18nextProvider i18n={i18n}>
+      <ConcurrencyBanner conflict={false} error={conflict} isDirty={false} onSeeNew={onSeeNew} onContinueEditing={vi.fn()} />
+    </I18nextProvider>);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+
+    rerender(<I18nextProvider i18n={i18n}>
+      <ConcurrencyBanner conflict isDirty={false} onSeeNew={onSeeNew} onContinueEditing={vi.fn()} />
+    </I18nextProvider>);
+    expect(screen.getByRole("alert")).toHaveTextContent("Otra persona cambió esto mientras lo editabas.");
+    await userEvent.click(screen.getByRole("button", { name: "Ver lo nuevo" }));
+    expect(onSeeNew).toHaveBeenCalledOnce();
+  });
+
   it("seguir editando cierra el aviso y conserva el formulario", async () => {
     const onSeeNew = vi.fn();
     function Harness() {

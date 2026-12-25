@@ -10,6 +10,9 @@ export interface DetailGridItem {
   compact?: boolean;
 }
 
+/** Más letras que cualquier palabra común («Internacionalización», 20). */
+const longWord = /\S{21}/;
+
 /**
  * La única pieza de datos de etiqueta y valor («Criterio · Tablas», decisión 291): una tabla de dos columnas con la columna
  * izquierda tintada (`1fr/2fr` en la compu, `2fr/3fr` en el teléfono). Con `flush` va de borde a borde dentro de una caja,
@@ -21,6 +24,7 @@ export function DetailGrid({
   flush = false,
   phone = false,
   layout = "table",
+  wholeLabels = false,
   className,
   "aria-label": ariaLabel,
 }: {
@@ -28,6 +32,9 @@ export function DetailGrid({
   flush?: boolean;
   phone?: boolean;
   layout?: "table" | "stacked" | "summary";
+  /** La palabra más larga de un rótulo ensancha su columna en vez de partirse. Una sin espacios de más de 20 letras se parte
+   * igual, para no dejar sin lugar al valor. */
+  wholeLabels?: boolean;
   className?: string;
   "aria-label"?: string;
 }) {
@@ -58,7 +65,9 @@ export function DetailGrid({
     {items.map((item, index) => {
       const top = index > 0 ? "border-t border-[var(--borde)]" : undefined;
       return <Fragment key={item.key}>
-        <dt className={cn("m-0 min-w-0 border-r border-[var(--borde)] bg-[var(--fila-alterna)] font-normal text-[var(--t2)] [overflow-wrap:anywhere]", padding, top)}>
+        {/* Con `anywhere`, el `min-content` de la columna mide una letra; con `break-word`, la palabra más larga. */}
+        <dt className={cn("m-0 min-w-0 border-r border-[var(--borde)] bg-[var(--fila-alterna)] font-normal text-[var(--t2)]",
+          wholeLabels && typeof item.label === "string" && !longWord.test(item.label) ? "wrap-break-word" : "[overflow-wrap:anywhere]", padding, top)}>
           {item.label}
         </dt>
         <dd className={cn("m-0 min-w-0 text-[var(--t1)] [overflow-wrap:anywhere]", padding, top, item.valueClassName)}>

@@ -22,7 +22,6 @@
     "state": "Estado",
     "actions": "Acciones",
     "never": "Nunca",
-    "expiresPrefix": "Vence el",
     "contact": "Correo o teléfono",
     "expires": "Vence"
   },
@@ -212,11 +211,9 @@
     "lastSignIn": "Último ingreso",
     "lastSignInInline": "último ingreso",
     "deleted": "Borrada el",
-    "deletedInline": "borrada el",
     "never": "Último ingreso: nunca",
     "expires": "vence el",
     "expired": "venció el",
-    "operatorInline": "operador",
     "closeSessions": "Cerrar sesiones",
     "resending": "Reenviando…",
     "why": {

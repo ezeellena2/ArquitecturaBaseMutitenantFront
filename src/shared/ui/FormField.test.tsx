@@ -102,8 +102,9 @@ describe("FormField", () => {
     render(<FormField label="Nombre" required><Input /></FormField>);
 
     expect(screen.getByText("*")).toHaveClass("text-[var(--peligro)]");
-    // Pegado al rótulo, como en el tablero: no con la separación de 8 que el rótulo usa para una casilla.
-    expect(screen.getByText("*").parentElement).toHaveClass("gap-1!");
+    // En el mismo texto que el rótulo: si ocupa dos renglones, sigue a la última palabra y no se va al borde.
+    expect(screen.getByText("*").parentElement).toHaveClass("block");
+    expect(screen.getByText("*").parentElement).not.toHaveClass("flex");
   });
 
   // Tablero Usuario: «Todos» va a la derecha del rótulo, en la misma línea.

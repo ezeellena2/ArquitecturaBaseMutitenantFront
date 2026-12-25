@@ -22,7 +22,6 @@
     "state": "State",
     "actions": "Actions",
     "never": "Never",
-    "expiresPrefix": "Expires on",
     "contact": "Email or phone",
     "expires": "Expires"
   },
@@ -212,11 +211,9 @@
     "lastSignIn": "Last sign-in",
     "lastSignInInline": "last sign-in",
     "deleted": "Deleted on",
-    "deletedInline": "deleted on",
     "never": "Last sign-in: never",
     "expires": "expires on",
     "expired": "expired on",
-    "operatorInline": "operator",
     "closeSessions": "Close sessions",
     "resending": "Resending…",
     "why": {

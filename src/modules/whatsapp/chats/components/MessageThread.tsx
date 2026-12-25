@@ -147,6 +147,8 @@ function ThreadItem({ message, perspective, phone, review, onResendForm, contact
   const sharedContact = organizationChat && message.direction === "Inbound" && message.kind === "Media" ? message.sharedContact : null;
   const MediaIcon = message.kind === "Media" && !sharedContact ? mediaIcons[message.mediaKind ?? "Other"] : null;
   const mediaText = MediaIcon ? t(`chats.thread.media.${message.mediaKind ?? "Other"}`) : null;
+  // Lo que escribió o lo que se oyó va debajo de lo que llegó (WA-Chats-Audio), nunca al costado.
+  const stacked = Boolean(message.text || (organizationScope && message.mediaKind === "Audio" && (message.transcript || message.transcriptionFailed)));
   const file = perspective.kind === "team" && fileLocation && message.file ? (
     <ChatMessageFile file={message.file} location={fileLocation} sentAt={message.createdAtUtc} outbound={message.direction === "Outbound"} />
   ) : null;
@@ -156,7 +158,8 @@ function ThreadItem({ message, perspective, phone, review, onResendForm, contact
       phone ? "rounded-[0.875rem] text-[0.9375rem] leading-[1.4]" : "rounded-[0.75rem] text-[0.84375rem] leading-[1.45]",
       own ? "rounded-tr-[0.25rem] bg-[var(--marca-t)] text-[var(--sugerencia-tx)]"
         : cn("rounded-tl-[0.25rem] bg-[var(--superficie)]", phone ? "" : "border border-[var(--borde)]"),
-      file ? "grid gap-1" : MediaIcon ? (message.text ? "flex flex-col gap-1" : "inline-flex items-center gap-2 text-[var(--t2)] italic") : null)}>
+      // Con `grid-cols-1` la columna se achica con el globo: a 768, la foto se salía.
+      file ? "grid grid-cols-1 gap-1" : MediaIcon ? (stacked ? "flex flex-col gap-1" : "inline-flex items-center gap-2 text-[var(--t2)] italic") : null)}>
       {request ? <div className="flex flex-wrap items-center gap-2">
         <MapPin aria-hidden="true" className="size-4 shrink-0" />
         <span className="flex min-w-0 flex-col">
@@ -178,13 +181,13 @@ function ThreadItem({ message, perspective, phone, review, onResendForm, contact
           <strong>{sharedContact.name}</strong>{" · "}<PhoneText value={sharedContact.phone} className="text-[var(--t2)]" />
         </span>
       </div> : file ? <>{file}{message.text ? <span>{message.text}</span> : null}</> : MediaIcon
-        ? message.text
+        ? stacked
           ? <>
             <span className="inline-flex items-center gap-2 text-[var(--t2)] italic">
               <MediaIcon aria-hidden="true" className="size-4 shrink-0 text-[var(--t3)]" />
               {mediaText}
             </span>
-            <span>{message.text}</span>
+            {message.text ? <span>{message.text}</span> : null}
           </>
           : <><MediaIcon aria-hidden="true" className="size-4 shrink-0 text-[var(--t3)]" />{mediaText}</>
         : message.text}

@@ -186,6 +186,8 @@ describe("tema aprobado", () => {
   it("V7B reserva la portada a la banda y conserva el foco sobre la marca", () => {
     expect(css).toMatch(/\[data-slot="page-cover"\]\s*\{\s*background: linear-gradient\(105deg, var\(--portada\), var\(--marca\)\)/);
     expect(css).toContain('[data-slot="page-cover"] :focus-visible');
+    // En la marca, el botón principal se confundía con el final del degradé.
+    expect(css).toMatch(/\[data-slot="page-cover"\] \[data-slot="button"\]\[data-variant="default"\]\s*\{\s*background: var\(--superficie\); color: var\(--marca-tx\)/);
     expect(css).toMatch(/\[data-slot="page-cover"\] \[data-slot="info-tip"\]\s*\{\s*color: inherit/);
     expect(css).toMatch(/\[data-slot="page-cover"\]::before\s*\{[^}]*pointer-events: none/);
   });
@@ -279,6 +281,21 @@ describe("tema aprobado", () => {
       expect(fixed, `Medidas en px en ${path.relative(srcDir, file)}: van en rem o en la escala de Tailwind (w-55)`).toEqual([]);
       expect(source, `Ícono de tamaño fijo en ${path.relative(srcDir, file)}: va con size-4`).not.toMatch(/\bsize=\{\d/);
     }
+  });
+
+  // responsive.md, «El corte de 22,5rem»: el único ancho de pantalla propio acomoda a 320 lo que a 390 ya entra. Un corte que
+  // mide su caja (`@min-[…]:`) no es de la pantalla. Los otros dos son anteriores a la regla y no se copian.
+  it("no suma otro ancho de pantalla propio que el de 22,5rem", () => {
+    const earlier: Record<string, string> = {
+      "areas/public/auth/components/PlatformFactorStep.tsx": "23.125rem",
+      "modules/whatsapp/settings/pages/WhatsAppSettingsPage.tsx": "23rem",
+    };
+    const own = filesIn(srcDir).filter((file) => /\.tsx?$/.test(file) && !/\.test\.tsx?$/.test(file)).flatMap((file) => {
+      const relative = path.relative(srcDir, file).replaceAll("\\", "/");
+      return [...readFileSync(file, "utf8").matchAll(/(?<![@\w-])(?:max|min)-\[(\d[^\]]*)\]:/g)].map((match) => match[1])
+        .filter((width) => width !== "22.5rem" && width !== earlier[relative]).map((width) => `${relative}: ${width}`);
+    });
+    expect(own).toEqual([]);
   });
 
   it("declara todos los tokens referenciados por componentes", () => {

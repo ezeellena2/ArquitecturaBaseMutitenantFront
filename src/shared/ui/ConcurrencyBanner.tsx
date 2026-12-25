@@ -16,20 +16,24 @@ export interface ConcurrencyTexts {
 }
 
 interface ConcurrencyBannerProps {
-  error: unknown;
+  /** El error del guardado: solo el 409 `General.ConcurrencyConflict` muestra el aviso. */
+  error?: unknown;
+  /** Para una pantalla que reconoce también otro conflicto: un 409 de estado o una relectura que trajo otra versión. */
+  conflict?: boolean;
   isDirty: boolean;
   onSeeNew: () => void;
   onContinueEditing: () => void;
   texts?: ConcurrencyTexts;
 }
 
-/// Solo el código de concurrencia pide elegir entre volver a cargar la ficha o conservar el draft.
-export function ConcurrencyBanner({ error, isDirty, onSeeNew, onContinueEditing, texts }: ConcurrencyBannerProps) {
+/// Con un conflicto se elige entre volver a cargar la ficha o conservar el draft. Por defecto lo dice el código de
+/// concurrencia.
+export function ConcurrencyBanner({ error, conflict = isConcurrencyConflict(error), isDirty, onSeeNew, onContinueEditing, texts }: ConcurrencyBannerProps) {
   const { t } = useTranslation("errors");
   const [confirmOpen, setConfirmOpen] = useState(false);
   const { phone } = useAppChrome();
 
-  if (!isConcurrencyConflict(error)) return null;
+  if (!conflict) return null;
 
   const message = texts?.message ?? t("concurrency.banner");
   const seeNewLabel = texts?.seeNew ?? t("concurrency.seeNew");

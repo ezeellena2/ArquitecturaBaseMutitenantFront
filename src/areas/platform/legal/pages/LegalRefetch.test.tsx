@@ -5,6 +5,7 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { changeCulture, configureI18n } from "@/shared/i18n";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
+import { asPhone } from "@/test/utils/phone";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
 import { legalDocumentsQueryKey } from "../api/legalDocuments";
 
@@ -54,6 +55,17 @@ describe("relectura legal con datos en caché", () => {
     expect(screen.queryByRole("heading", { name: "No pudimos abrir esta pantalla" })).not.toBeInTheDocument();
     await retryRefetch(page);
     expect(screen.getByRole("table")).toBe(list);
+  });
+  it("en el teléfono, sin resumen por la falla de fondo no queda una banda vacía", async () => {
+    const restore = asPhone();
+    try {
+      const page = renderRouteWithProviders("/plataforma/legales", { as: "platform-operator" });
+      const band = () => page.container.querySelector("[data-slot=page-cover]");
+      await waitFor(() => expect(band()).toHaveTextContent("2 documentos · 1 versión publicada"));
+      await failedRefetch(page);
+      expect(band()).toBeNull();
+      expect(screen.getByRole("list")).toBeVisible();
+    } finally { restore(); }
   });
   it("editor sucio conserva RHF, fecha, contenidos y salida sucia al fallar/reintentar lectura", async () => {
     const user = userEvent.setup();

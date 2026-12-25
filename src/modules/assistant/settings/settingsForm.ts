@@ -1,6 +1,7 @@
 import { validationConstraints } from "@/shared/api/generated/validation";
 import type { TFunction } from "i18next";
 import { z } from "zod";
+import type { FormatState } from "@/shared/format/useFormat";
 import type { OrganizationAssistantSettingsResponse, PlatformAssistantSettingsResponse } from "@/modules/assistant/api/types";
 
 export const assistantModelNameMaxLength = validationConstraints.CreateAssistantModelHttpRequest.name.maxLength;
@@ -28,38 +29,43 @@ export const turnPlaceFields = [
 ] as const;
 const moneySchema = (t: TFunction) => z.object({ amount: z.number(), currency: z.string() }).refine((value) => value.amount >= validationConstraints.AssistantInputMoney.amount.minimum && value.amount < validationConstraints.AssistantInputMoney.amount.exclusiveMaximum && value.currency.length > 0, t("assistant:settings.validation.money"));
 export const assistantMoneySchema = (t: TFunction) => moneySchema(t).nullable().refine((value) => value !== null, t("assistant:settings.validation.money"));
-export function settingsSchema(t: TFunction, platform: boolean, showWhatsAppLimits: boolean, showTurnPlaces = false) {
-  const positiveInteger = z.number().int(t("assistant:settings.validation.limit")).min(1, t("assistant:settings.validation.limit")).max(validationConstraints.UpdatePlatformAssistantSettingsHttpRequest.dailyMessageLimit.maximum, t("assistant:settings.validation.limit")).nullable();
-  const whatsappLimitError = t("assistant:settings.whatsappLimits.invalid");
-  const whatsappLimit = ({ minimum, maximum }: { minimum: number; maximum: number }) => z.number()
-    .int(whatsappLimitError).min(minimum, whatsappLimitError)
-    .max(maximum, whatsappLimitError).nullable();
+/** Un modelo guardado del que todavía no se sabe el nombre: dice en qué está su lectura, nunca su identificador. */
+export const namelessModel = (t: TFunction, loading: boolean, error: unknown) =>
+  t(loading ? "assistant:loading" : error ? "assistant:settings.modelNameFailed" : "assistant:settings.unavailableModel");
+interface IntegerRange { readonly minimum: number; readonly maximum: number }
+/** Dice los dos extremos: quien se pasó del máximo tiene que saber cuál es. */
+export const integerRangeMessage = (t: TFunction, { formatInteger }: Pick<FormatState, "formatInteger">, { minimum, maximum }: IntegerRange) =>
+  t("assistant:settings.validation.limit", { minimum: formatInteger(minimum), maximum: formatInteger(maximum) });
+const dailyLimitRange = { minimum: 1, maximum: platformConstraints.dailyMessageLimit.maximum };
+export function settingsSchema(t: TFunction, format: Pick<FormatState, "formatInteger">, platform: boolean, showWhatsAppLimits: boolean, showTurnPlaces = false) {
+  const rangeError = (range: IntegerRange) => integerRangeMessage(t, format, range);
+  const integerIn = (range: IntegerRange) => z.number().int(rangeError(range)).min(range.minimum, rangeError(range)).max(range.maximum, rangeError(range)).nullable();
   return z.object({ mode: z.enum(["PlatformKey", "OwnKey"]), modelId: z.string(), effort: z.enum(["low", "medium", "high"]),
-    dailyMessageLimit: positiveInteger, monthlyBudget: moneySchema(t).nullable(),
+    dailyMessageLimit: integerIn(dailyLimitRange), monthlyBudget: moneySchema(t).nullable(),
     monthlyPersonalBudget: moneySchema(t).nullable(),
     allowedModelIds: z.array(z.string()), personalEnabled: z.boolean(),
     // Las conversaciones del Inicio, de 1 a 30 días (Config-Plat-Base2): el tope que publica el contrato.
-    retentionDays: positiveInteger.refine((value) => value === null || value <= validationConstraints.UpdatePlatformAssistantSettingsHttpRequest.retentionDays.maximum, t("assistant:settings.validation.limit")),
-    maxReplyLength: whatsappLimit(whatsappLimitConstraints.maxReplyLength),
-    maxRepliesPerDay: whatsappLimit(whatsappLimitConstraints.maxRepliesPerDay),
-    maxFormOffersPerDay: whatsappLimit(whatsappLimitConstraints.maxFormOffersPerDay),
-    maxConcurrentTurnsPerOrganization: whatsappLimit(turnPlaceConstraints.maxConcurrentTurnsPerOrganization),
-    maxConcurrentPlatformKeyTurns: whatsappLimit(turnPlaceConstraints.maxConcurrentPlatformKeyTurns),
+    retentionDays: integerIn(platformConstraints.retentionDays),
+    maxReplyLength: integerIn(whatsappLimitConstraints.maxReplyLength),
+    maxRepliesPerDay: integerIn(whatsappLimitConstraints.maxRepliesPerDay),
+    maxFormOffersPerDay: integerIn(whatsappLimitConstraints.maxFormOffersPerDay),
+    maxConcurrentTurnsPerOrganization: integerIn(turnPlaceConstraints.maxConcurrentTurnsPerOrganization),
+    maxConcurrentPlatformKeyTurns: integerIn(turnPlaceConstraints.maxConcurrentPlatformKeyTurns),
     keyAction: z.enum(["keep", "replace", "clear"]),
   }).superRefine((value, ctx) => {
     if (!value.modelId) ctx.addIssue({ code: "custom", path: ["modelId"], message: t("assistant:settings.validation.model") });
-    if ((platform || value.mode === "OwnKey") && value.dailyMessageLimit === null) ctx.addIssue({ code: "custom", path: ["dailyMessageLimit"], message: t("assistant:settings.validation.limit") });
+    if ((platform || value.mode === "OwnKey") && value.dailyMessageLimit === null) ctx.addIssue({ code: "custom", path: ["dailyMessageLimit"], message: rangeError(dailyLimitRange) });
     if (platform && value.monthlyBudget === null) ctx.addIssue({ code: "custom", path: ["monthlyBudget"], message: t("assistant:settings.validation.money") });
     if (platform && value.monthlyPersonalBudget === null) ctx.addIssue({ code: "custom", path: ["monthlyPersonalBudget"], message: t("assistant:settings.validation.money") });
-    if (platform && value.retentionDays === null) ctx.addIssue({ code: "custom", path: ["retentionDays"], message: t("assistant:settings.validation.limit") });
+    if (platform && value.retentionDays === null) ctx.addIssue({ code: "custom", path: ["retentionDays"], message: rangeError(platformConstraints.retentionDays) });
     if (showWhatsAppLimits) {
       for (const { name } of whatsappLimitFields) {
-        if (value[name] === null) ctx.addIssue({ code: "custom", path: [name], message: whatsappLimitError });
+        if (value[name] === null) ctx.addIssue({ code: "custom", path: [name], message: rangeError(whatsappLimitConstraints[name]) });
       }
     }
     if (showTurnPlaces) {
       for (const { name } of turnPlaceFields) {
-        if (value[name] === null) ctx.addIssue({ code: "custom", path: [name], message: whatsappLimitError });
+        if (value[name] === null) ctx.addIssue({ code: "custom", path: [name], message: rangeError(turnPlaceConstraints[name]) });
       }
     }
   });

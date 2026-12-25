@@ -135,7 +135,7 @@ export function RoleEditorPage({ mode }: { mode: "create" | "edit" }) {
   // «Criterio · Avisos» (Pantalla de error): el rol no cargó y no hay nada que mostrar; si no existe (404),
   // «No encontramos esta página» (errores.md).
   if (!role.data) return isNotFoundError(role.error)
-    ? <NotFoundPage homePath={homeOf("business")} screen={t("roles:editorTitle")} back={back} />
+    ? <NotFoundPage homePath={homeOf("business")} back={back} />
     : <LoadErrorPage onRetry={() => { void role.refetch(); }} screen={t("roles:editorTitle")} back={back} />;
   return <RoleEditor key={role.data.id} back={back} role={role.data} groups={permissionGroups.data} reload={async () => (await role.refetch()).data} />;
 }

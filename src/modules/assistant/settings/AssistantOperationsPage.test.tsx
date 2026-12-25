@@ -66,9 +66,9 @@ it("hereda el modelo configurado y permite quitar una excepción sin exigir otro
   }));
   const app = mountSettings(platformManager, "/plataforma/asistente/configuracion?tab=operations");
   const reason = await screen.findByRole("textbox", { name: "Motivo del cambio" });
-  expect(screen.getAllByText("Usar el modelo configurado").length).toBeGreaterThanOrEqual(2);
+  expect(screen.getAllByText("El modelo configurado").length).toBeGreaterThanOrEqual(2);
   await app.user.click(screen.getByRole("button", { name: /Preparar formularios y catálogos/u }));
-  await app.user.click(await screen.findByRole("option", { name: /^Usar el modelo configurado/u }));
+  await app.user.click(await screen.findByRole("option", { name: /^El modelo configurado/u }));
   fireEvent.change(reason, { target: { value: "Volver a heredar el modelo" } });
   await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
   await waitFor(() => expect(received).toMatchObject({ authoringModelId: null, channelModelId: null, documentModelId: null }));
@@ -170,4 +170,45 @@ it("un modelo sin evaluar para la tarea lo avisa y se puede guardar igual", asyn
   fireEvent.change(reason, { target: { value: "Probar otro modelo" } });
   await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
   await waitFor(() => expect(received).toMatchObject({ channelModelId: secondModel.id }));
+});
+it("un modelo guardado nunca muestra su identificador: carga, avisa si la lista falla y se puede reintentar", async () => {
+  settingsHandlers(); let release!: () => void; const held = new Promise<void>((resolve) => { release = resolve; }); let fails = true;
+  server.use(http.get(path, () => HttpResponse.json({ ...initial, channelModelId: firstModel.id })),
+    http.get("/api/platform/assistant/models", async () => { await held;
+      return fails ? HttpResponse.json({ code: "Server.Error" }, { status: 500 }) : HttpResponse.json({ items: [firstModel], page: 1, pageSize: 10, totalCount: 1 }); }));
+  const app = mountSettings(platformManager, page); await reasonField();
+  const picker = screen.getByRole("button", { name: /^Conversaciones de WhatsApp/u });
+  const speech = screen.getByRole("button", { name: /^Modelo de transcripción/u });
+  expect(picker).toHaveTextContent("Cargando…"); expect(speech).toHaveTextContent("Cargando…");
+  release();
+  await waitFor(() => expect(picker).toHaveTextContent("Nombre sin cargar"));
+  expect(speech).toHaveTextContent("Nombre sin cargar");
+  expect(app.container).not.toHaveTextContent(firstModel.id); expect(app.container).not.toHaveTextContent(initial.speechModel!);
+  expect(screen.getByRole("alert")).toBeVisible();
+  fails = false;
+  await app.user.click(screen.getByRole("button", { name: "Reintentar" }));
+  await waitFor(() => expect(picker).toHaveTextContent(firstModel.name));
+  expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+});
+it("busca por separado los modelos guardados que no vienen en la primera página, también el de transcripción", async () => {
+  settingsHandlers();
+  const speech = { ...secondModel, id: "33333333-3333-4333-8333-333333333333", name: "Transcripción de prueba", provider: "OpenAI" as const, providerModelId: initial.speechModel!,
+    technical: { ...secondModel.technical!, supportsText: false } };
+  const searches: (string | null)[] = [];
+  server.use(http.get(path, () => HttpResponse.json({ ...initial, channelModelId: firstModel.id })),
+    http.get("/api/platform/assistant/models", ({ request }) => {
+      const search = new URL(request.url).searchParams.get("search"); searches.push(search);
+      const items = search === null ? [secondModel] : [firstModel, speech].filter((model) => model.id === search || model.providerModelId === search);
+      return HttpResponse.json({ items, page: 1, pageSize: 10, totalCount: items.length });
+    }));
+  mountSettings(platformManager, page); await reasonField();
+  await waitFor(() => expect(screen.getByRole("button", { name: /^Modelo de transcripción/u })).toHaveTextContent("Transcripción de prueba"));
+  expect(screen.getByRole("button", { name: /^Conversaciones de WhatsApp/u })).toHaveTextContent(firstModel.name);
+  expect(searches).toEqual([null, firstModel.id, initial.speechModel]);
+});
+it("Modelos permitidos tampoco muestra identificadores mientras carga la lista", async () => {
+  settingsHandlers(); server.use(http.get("/api/platform/assistant/models", () => new Promise<never>(() => undefined)));
+  const app = mountSettings(platformManager, "/plataforma/asistente/configuracion?tab=allowed");
+  expect(await screen.findByRole("button", { name: /^Modelo por defecto/u })).toHaveTextContent("Cargando…");
+  expect(app.container).not.toHaveTextContent(firstModel.id); expect(app.container).not.toHaveTextContent("No disponible");
 });

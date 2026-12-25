@@ -7,6 +7,7 @@ import { CursorTable } from "./CursorTable";
 import { DetailGrid, type DetailGridItem } from "./DetailGrid";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "./dialog";
 import { DateText } from "./format/DateText";
+import { TextWithEmails } from "./format/EmailText";
 
 type AuditListProps<T> = Pick<ComponentProps<typeof CursorTable<T>>, "emptyTitle" | "emptyAction"> & {
   list: ComponentProps<typeof CursorTable<T>>["list"] & { isPlaceholderData: boolean };
@@ -33,7 +34,7 @@ export function AuditList<T extends { id: string; occurredAtUtc: string }>({
   const emptyList = useRef<HTMLDivElement>(null);
   const restore = useRestoreFocusOnClose(Boolean(selected), phone && !list.items.length ? emptyList : selection?.trigger);
   const date = (row: T) => <DateText value={row.occurredAtUtc} kind="dateTime" />;
-  const identity = (row: T) => <CompactIdentity id={row.id} title={title(row)} label={openLabel(row, phone)}
+  const identity = (row: T) => <CompactIdentity id={row.id} title={<TextWithEmails value={title(row)} />} label={openLabel(row, phone)}
     leading={<span aria-hidden="true" className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-[var(--marca-t)] text-[var(--marca-tx)]">{icon}</span>}
     status={<span className="min-w-0 text-xs wrap-anywhere text-[var(--t2)]">{actor(row)}</span>}
     onOpen={(trigger) => open(row.id, trigger, list.items.indexOf(row))} />;

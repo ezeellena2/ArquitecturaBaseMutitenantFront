@@ -156,7 +156,7 @@ export function RolesPage() {
   const totals = counts.data?.total;
   const listSummary = roles.data ? totals
     ? t("roles:listSummary", { ...countOf(format, totals.all), organization: format.formatInteger(totals.organization), company: format.formatInteger(totals.company) })
-    : t("roles:listSummaryFallback", countOf(format, roles.data.totalCount)) : undefined;
+    : t("roles:listSummaryFallback", countOf(format, roles.data.totalCount)) : roles.isError ? null : undefined;
   const filterValue = vale ?? "";
 
   const create = canManage ? <Button asChild variant="outline" className="min-h-11 shrink-0 bg-[var(--superficie)] px-3 text-[var(--marca-tx)] max-md:px-2 max-md:text-xs">

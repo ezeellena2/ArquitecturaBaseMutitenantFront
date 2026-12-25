@@ -108,7 +108,7 @@ export function BroadcastsPage({ me }: ModuleContentProps) {
           clearLabel={t("common:actions.clearFilters")} onClear={filters.clear} />
         <DataTable preferList={narrow} columns={columns} rows={rows} rowKey={(broadcast) => broadcast.id} sort={pagination.sort} onSortChange={pagination.setSort}
             mobileRow={(broadcast) => <CompactPhoneRow identity={identity(broadcast)} trailing={rowActions(broadcast)}
-              summary={<span className="inline-flex flex-wrap items-center justify-end gap-x-2">
+              summary={<span className="inline-flex flex-wrap items-center gap-x-2">
                 <BroadcastStatusBadge broadcast={broadcast} tones={broadcastStatusTones} t={t} onPauseInfo={setPausedNotice} />
                 {broadcastDateCell(broadcast)}
               </span>} />}

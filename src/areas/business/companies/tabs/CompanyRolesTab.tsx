@@ -50,10 +50,11 @@ export function CompanyRolesTab({ roles, company }: { roles: CompanyRoles; compa
   };
   const columns = createCompanyRoleColumns(t, identity, roleActions);
 
-  return <Surface className="overflow-hidden rounded-2xl max-md:mx-3">
-    <FilterBar label={t("companies:detail.roles")} filters={[]} onClear={() => pagination.setSort("name")} phoneTools="compact"
+  return <Surface className="overflow-hidden rounded-2xl max-md:mx-3 max-md:mt-3">
+    {/* Solo ordena: en el teléfono va «Ordenar por» a la vista, sin un botón de filtro que abra una pantalla para eso. */}
+    <div className="max-md:pt-2"><FilterBar label={t("companies:detail.roles")} filters={[]} onClear={() => pagination.setSort("name")} phoneTools="none"
       sort={{ columns: [...columns, { id: "permissions", sortable: true, header: t("companies:roleColumns.permissions"), type: "integer" }],
-        value: pagination.sort, onChange: pagination.setSort }} />
+        value: pagination.sort, onChange: pagination.setSort }} /></div>
     <DataTable preferList={narrow} columns={columns} rows={rows} rowKey={(role) => role.id} sort={pagination.sort} onSortChange={pagination.setSort}
       mobileRow={(role) => <CompactPhoneRow identity={identity(role)} summary={t("companies:roleUsers", countOf(format, role.userCount))} trailing={roleActions(role)} />}
       isLoading={result.isPending} isFetching={result.isFetching} error={result.error ? apiErrorMessage(result.error, t) : undefined}

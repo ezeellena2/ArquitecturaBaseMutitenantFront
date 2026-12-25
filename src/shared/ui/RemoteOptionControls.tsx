@@ -11,13 +11,7 @@ export function RemoteOptionSearch({ remote, label }: { remote: RemoteOptions; l
   const { t } = useTranslation();
   return <div className="p-2"><Input type="search" autoFocus aria-label={label ?? t("actions.search")} placeholder={label ?? t("actions.search")}
     value={remote.search} onChange={(event) => remote.onSearch(event.target.value)}
-    onKeyDown={(event) => {
-      if (event.key === "ArrowDown") {
-        event.preventDefault();
-        event.currentTarget.closest('[data-slot="dropdown-menu-content"]')?.querySelector<HTMLElement>('[role="menuitemcheckbox"], [role="menuitemradio"]')?.focus();
-      }
-      if (event.key !== "Escape") event.stopPropagation();
-    }} /></div>;
+    onKeyDown={(event) => { if (event.key !== "Escape") event.stopPropagation(); }} /></div>;
 }
 
 export function RemoteOptionFooter({ remote }: { remote: RemoteOptions }) {

@@ -17,6 +17,7 @@ import {
   TableCell,
   TableHead,
   TableHeader,
+  TableNotice,
   TableRow,
 } from "./table";
 import { BooleanText } from "./format/BooleanText";
@@ -316,13 +317,9 @@ export function DataTable<TRow>({
         </TableRow>
       </TableHeader>
       <TableBody refreshing={refreshing}>
-        {firstLoad ? <TableRow className="border-b-0 hover:bg-transparent">
-          <TableCell colSpan={columns.length} className={cn("p-0", firstLoadHeight)}>
-            <div data-slot="first-load" className="flex h-full items-center justify-center"><Spinner /></div>
-          </TableCell>
-        </TableRow> : notice ? <TableRow className="border-b-0 hover:bg-transparent">
-          <TableCell colSpan={columns.length} className="p-0 whitespace-normal">{notice}</TableCell>
-        </TableRow> : rowGroups ? rowGroups.map((group) => <Fragment key={group.key}>
+        {firstLoad ? <TableNotice colSpan={columns.length} className={firstLoadHeight}>
+          <div data-slot="first-load" className="flex h-full items-center justify-center"><Spinner /></div>
+        </TableNotice> : notice ? <TableNotice colSpan={columns.length}>{notice}</TableNotice> : rowGroups ? rowGroups.map((group) => <Fragment key={group.key}>
           <TableRow className="hover:bg-[var(--s2)]"><TableCell colSpan={columns.length} className="bg-[var(--s2)] px-5 py-2.5">{group.header}</TableCell></TableRow>
           {group.rows.map(renderRow)}
           {group.footer ? <TableRow><TableCell colSpan={columns.length} className="bg-[var(--superficie)] px-5 py-3">{group.footer}</TableCell></TableRow> : null}

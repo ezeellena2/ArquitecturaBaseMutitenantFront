@@ -70,12 +70,12 @@ export function RecoveriesPage() {
   const summary = globalCounts.data && !globalCounts.isError ? globalCounts.data.total === 0 ? t("platformRecoveries:summaryEmpty") : t("platformRecoveries:summary", {
     requests: t("platformRecoveries:requests", { count: globalCounts.data.total, total: format.formatInteger(globalCounts.data.total) }),
     pending: t("platformRecoveries:pending", { count: pending, total: format.formatInteger(pending) }),
-  }) : undefined;
+  }) : globalCounts.isError ? null : undefined;
   const filtered = Boolean(pagination.search || query.status);
   return <>
     <Page title={t("platformRecoveries:title")} cover={{ leading: <KeyRound className="size-5" /> }} summary={summary} phoneBody="flush">
       <div className="flex flex-col gap-3 md:gap-3.5">
-        <FilterBar className="md:max-lg:[&>div>div:first-child]:w-full" sort={{ columns: columns, value: pagination.sort, onChange: pagination.setSort }} phoneTools="compact" screen={t("platformRecoveries:title")} label={t(phone ? "platformRecoveries:filters.phone" : "platformRecoveries:filters.label")} searchLabel={t("platformRecoveries:filters.search")} searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch} clearLabel={t("common:actions.clear")} onClear={filters.clear}
+        <FilterBar sort={{ columns: columns, value: pagination.sort, onChange: pagination.setSort }} phoneTools="compact" screen={t("platformRecoveries:title")} label={t(phone ? "platformRecoveries:filters.phone" : "platformRecoveries:filters.label")} searchLabel={t("platformRecoveries:filters.search")} searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch} clearLabel={t("common:actions.clear")} onClear={filters.clear}
           filters={[{ key: "status", label: t("platformRecoveries:filters.status"), menuLabel: t("platformRecoveries:filters.statusMenu"), value: query.status ?? "", active: query.status !== undefined,
             onChange: (value) => filters.setFilter("status", value === "all" ? undefined : value), options: statuses.map((value) => ({ value: value ?? "all", label: t(`platformRecoveries:filters.statuses.${value ?? "all"}`) })) }]} />
         <Surface className="overflow-hidden" phoneFlush><DataTable preferList={narrow} columns={columns} rows={rows} rowKey={(recovery) => recovery.id} openRowKey={selected?.id ?? null} mobileRow={(row) => recoveryPhoneRow(row, t, open, rowActions(row))}

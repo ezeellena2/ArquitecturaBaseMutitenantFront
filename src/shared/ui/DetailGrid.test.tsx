@@ -36,6 +36,16 @@ describe("DetailGrid (Criterio-Tablas, 291)", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
+  // Chats a 768: «¿Estaba el encargado?» partía «encargado?» aunque la tarjeta tenía lugar.
+  it("con `wholeLabels` una palabra común no se parte y una muy larga sí, para no dejar sin lugar al valor", async () => {
+    const longLabel = "MaxOrganizationChatRetentionDaysConfigurationField";
+    const { container } = render(<DetailGrid wholeLabels items={[{ key: "manager", label: "¿Estaba el encargado?", value: "Sí" }, { key: "long", label: longLabel, value: "365" }]} />);
+    expect(screen.getByText("¿Estaba el encargado?")).toHaveClass("wrap-break-word");
+    expect(screen.getByText("¿Estaba el encargado?")).not.toHaveClass("[overflow-wrap:anywhere]");
+    expect(screen.getByText(longLabel)).toHaveClass("[overflow-wrap:anywhere]");
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
   it("apila los rótulos de la fila móvil y deja compartir el renglón a los valores compactos", async () => {
     const { container } = render(<DetailGrid layout="stacked" items={[items[0]!, { ...items[1]!, compact: true }]} />);
     expect(container.querySelector("dl")).toHaveClass("grid-cols-2");

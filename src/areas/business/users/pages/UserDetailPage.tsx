@@ -119,7 +119,7 @@ export function UserDetailPage() {
   // «Criterio · Avisos» (Pantalla de error): la ficha no cargó y no hay nada que mostrar; si no existe (404),
   // «No encontramos esta página» (errores.md).
   if (user.error && (!user.data || unavailable)) return isNotFoundError(user.error)
-    ? <NotFoundPage homePath={homeOf("business")} screen={t("users:detail.title")} back={back} />
+    ? <NotFoundPage homePath={homeOf("business")} back={back} />
     : <LoadErrorPage onRetry={() => { void user.refetch(); }} screen={t("users:detail.title")} back={back} />;
   if (!user.data) return <Page backTo={back} title={t("users:detail.title")}><EmptyState title={t("users:empty.missing")} /></Page>;
   // Lo que se edita depende del estado: si cambia (aceptó la invitación, la deshabilitó otra persona, pidió la baja), la

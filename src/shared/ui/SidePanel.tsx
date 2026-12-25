@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent, useRef, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { keepToastsAbove } from "@/shared/lib/toastClearance";
 import { CloseIcon } from "./icons";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tooltip";
@@ -114,7 +115,7 @@ export function SidePanel({ open, onClose, label, title, headerActions, closeToo
         </Tabs>
       ) : <div className={body}>{children}</div>}
       {footer != null ? (
-        <footer className="shrink-0 border-t border-[var(--borde)] px-5 py-2.5 text-[0.8125rem] text-[var(--t3)] tabular-nums">{footer}</footer>
+        <footer ref={keepToastsAbove} className="shrink-0 border-t border-[var(--borde)] px-5 py-2.5 text-[0.8125rem] text-[var(--t3)] tabular-nums">{footer}</footer>
       ) : null}
     </div>
   );

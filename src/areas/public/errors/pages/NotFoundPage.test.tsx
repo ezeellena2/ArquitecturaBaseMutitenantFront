@@ -21,6 +21,13 @@ describe("NotFoundPage", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
+  it("sin sesión, el título y «Volver al inicio» van juntos y centrados en todos los anchos", () => {
+    render(<MemoryRouter><NotFoundPage homePath={homeOf("consumer")} standalone /></MemoryRouter>);
+    const title = screen.getByRole("heading", { level: 1, name: "No encontramos esta página" });
+    expect(title.parentElement).toHaveClass("items-center", "text-center");
+    expect(title.parentElement).toContainElement(screen.getByRole("link", { name: "Volver al inicio" }));
+  });
+
   it("en el teléfono lleva «No encontramos esta página» en la barra sin bajada y «Volver al inicio» (M-Error-Org e1)", async () => {
     vi.stubGlobal("innerWidth", 320);
     const restore = asPhone();

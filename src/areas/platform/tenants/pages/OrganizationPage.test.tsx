@@ -184,7 +184,7 @@ describe("Ficha de Organización", () => {
     const ana = { ...owner, id: "ana", displayName: "Ana Paz", email: "ana@example.com", lastSignInAtUtc: "2026-01-10T11:40:00Z" };
     const bruno = { ...owner, id: "bruno", displayName: "Bruno Gil", email: "bruno@example.com", lastSignInAtUtc: "2026-01-12T11:40:00Z" };
     detail({ ...organization, owners: [owner, ana, bruno] }); const user = userEvent.setup(); render(); await user.click(await screen.findByRole("tab", { name: "Dueños 3" }));
-    const names = () => within(screen.getByRole("tabpanel")).getAllByRole("row").slice(1).map((row) => within(row).getByRole("button").textContent);
+    const names = () => within(screen.getByRole("tabpanel")).getAllByRole("row").slice(1).map((row) => within(row).getByRole("button").textContent?.trim());
     expect(await within(screen.getByRole("tabpanel")).findByText("Ana Paz")).toBeVisible(); expect(names()).toEqual(["Lucía Fernández", "Ana Paz", "Bruno Gil"]);
     await user.click(screen.getByRole("button", { name: "Dueño" }));
     expect(names()).toEqual(["Ana Paz", "Bruno Gil", "Lucía Fernández"]); expect(screen.getByRole("columnheader", { name: /Dueño/ })).toHaveAttribute("aria-sort", "ascending");
@@ -214,7 +214,7 @@ describe("Ficha de Organización", () => {
   });
   it("a 390 el ⋮ abre la hoja con menuitem y el historial conserva el motivo en el detalle; axe", async () => {
     asPhone(); const user = userEvent.setup(); const { container } = render(); expect(await screen.findByRole("heading", { name: "Grupo Delta" })).toBeVisible();
-    expect(screen.getByText(/3 empresas · 11 miembros/)).toBeVisible(); const card = (await screen.findByText(history.action)).closest("li")!;
+    expect(screen.getByText(/3 empresas · 11 miembros/).closest("[data-slot=page-cover]")).toBeVisible(); const card = (await screen.findByText(history.action)).closest("li")!;
     expect(card).toHaveTextContent("20/09/2026, 11:02");
     expect(card).not.toHaveTextContent("Se resolvió el reclamo");
     await user.click(within(card).getByRole("button", { name: history.action }));

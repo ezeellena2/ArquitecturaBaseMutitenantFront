@@ -1,9 +1,12 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import type { PlatformAccountMembershipResponse } from "@/shared/api/types";
-import { ListCard } from "@/shared/ui/app/ListRow";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { usePagination } from "@/shared/hooks/usePagination";
+import { useAppChrome } from "@/shared/ui/app/AppChrome";
+import { ListCard } from "@/shared/ui/app/ListRow";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
+import { FilterBar } from "@/shared/ui/FilterBar";
 import { DateText } from "@/shared/ui/format/DateText";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { StatusDot } from "@/shared/ui/StatusDot";
@@ -16,6 +19,8 @@ const membershipCircuit: readonly PlatformAccountMembershipResponse["status"][] 
 /// Las organizaciones llegan enteras con la cuenta: ordenan en el navegador, con el orden en la dirección (264).
 export function AccountOrganizationsTab({ organizations }: { organizations: readonly PlatformAccountMembershipResponse[] }) {
   const { t } = useTranslation("platformAccounts");
+  const { phone } = useAppChrome();
+  const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const { sort, setSort } = usePagination({ prefix: "organizaciones." });
   const path = (id: string) => `/plataforma/organizaciones/${encodeURIComponent(id)}`;
   const role = (membership: PlatformAccountMembershipResponse) => membership.roleName || <EmptyValue />;
@@ -27,7 +32,10 @@ export function AccountOrganizationsTab({ organizations }: { organizations: read
     { id: "joinedAtUtc", sortable: true, header: t("detail.since"), type: "date", value: (row) => row.joinedAtUtc },
     { id: "status", sortable: true, sortAs: "status", sortValue: (row) => membershipCircuit.indexOf(row.status), header: t("detail.membershipState"), type: "custom", cell: state },
   ];
-  return <Surface phoneFlush><DataTable columns={columns} rows={sortRows(organizations, columns, sort)} rowKey={(row) => row.tenantId} emptyTitle={t("detail.organizationsEmpty")}
+  return <Surface className="overflow-hidden" phoneFlush>
+    {narrow && !phone && organizations.length > 0 ? <FilterBar label={t("detail.organizations")} filters={[]} onClear={() => setSort("")}
+      className="rounded-none border-0 md:p-4" sort={{ columns, value: sort, onChange: setSort }} /> : null}
+    <DataTable preferList={narrow} columns={columns} rows={sortRows(organizations, columns, sort)} rowKey={(row) => row.tenantId} emptyTitle={t("detail.organizationsEmpty")}
     sort={sort} onSortChange={setSort}
     // 263: en el teléfono cada organización es una tarjeta con el rol, el estado y desde cuándo, cada dato con el nombre de su
     // columna.

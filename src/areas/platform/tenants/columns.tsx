@@ -43,8 +43,8 @@ export function ownerIdentity(row: OwnerRow, open: Open<OwnerRow>, duplicate: bo
   return <CompactIdentity id={row.id}
     leading={<Avatar initials="" className={iconClass} icon={<ShieldCheck className="size-4" />} />}
     title={row.name ? <>{row.name}{duplicate && email ? <>{" · "}{email}</> : null}</> : email ?? <EmptyValue />}
-    status={row.state === "Active" ? <><StatusMark tones={ownerStatusTones} value={row.state} />
-      <span className="sr-only"><EnumText enum="PlatformOwnerState" value={row.state} /></span></> : ownerBadge(row)}
+    mark={row.state === "Active" ? <StatusMark tones={ownerStatusTones} value={row.state} /> : undefined}
+    status={row.state === "Active" ? <span className="sr-only"><EnumText enum="PlatformOwnerState" value={row.state} /></span> : ownerBadge(row)}
     onOpen={(trigger) => open(row, trigger)} />;
 }
 
@@ -75,8 +75,8 @@ function ownerOf(row: PlatformTenantResponse): ReactNode {
 
 export function organizationIdentity(row: PlatformTenantResponse, open: Open<PlatformTenantResponse>, name: string) {
   return <CompactIdentity id={row.id} leading={<Avatar initials="" className={iconClass} icon={<Landmark className="size-4" />} />}
-    title={name} status={row.status === "Active" ? <><StatusMark tones={tenantStatusTones} value={row.status} />
-      <span className="sr-only"><EnumText enum="TenantStatus" value={row.status} /></span></> : null}
+    title={name} mark={row.status === "Active" ? <StatusMark tones={tenantStatusTones} value={row.status} /> : undefined}
+    status={row.status === "Active" ? <span className="sr-only"><EnumText enum="TenantStatus" value={row.status} /></span> : null}
     onOpen={(trigger) => open(row, trigger)} />;
 }
 

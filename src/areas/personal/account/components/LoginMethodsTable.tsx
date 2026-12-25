@@ -9,6 +9,7 @@ import { CompactIdentity, CompactPhoneRow } from "@/shared/ui/app/ListRow";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { QuickDetail } from "@/shared/ui/QuickDetail";
 import { RowActions } from "@/shared/ui/RowActions";
+import { EmailText } from "@/shared/ui/format/EmailText";
 import { PhoneText } from "@/shared/ui/format/PhoneText";
 import { useFormat } from "@/shared/format/useFormat";
 import { DeleteIcon, MailIcon, ShieldCheckIcon, StarIcon, WhatsAppIcon } from "@/shared/ui/icons";
@@ -79,7 +80,7 @@ export function LoginMethodsTable({ methods, canLinkGoogle = false, refreshing =
   return <><List label={t("methods")}>
     {rows.map((method, index) => <CompactPhoneRow key={method.id}
       identity={<CompactIdentity id={method.id} leading={<span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-[var(--s2)] text-[var(--marca-tx)]"><MethodIcon method={method} /></span>}
-        title={method.type === "Google" ? t("google") : method.type === "Phone" ? <PhoneText value={method.value} /> : method.value}
+        title={method.type === "Google" ? t("google") : method.type === "Phone" ? <PhoneText value={method.value} /> : <EmailText value={method.value ?? ""} />}
         onOpen={(trigger) => open(method.id, trigger, index)} />}
       summary={methodDetail(method, t)}
       trailing={!method.isVerified || method.canMakePrimary || method.canRemove ? <MethodMenu method={method} onAction={onAction} /> : null}

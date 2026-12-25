@@ -1,3 +1,4 @@
+import { Clock3 } from "lucide-react";
 import { type Control, type FieldErrors, useController, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useFormat } from "@/shared/format/useFormat";
@@ -30,7 +31,7 @@ export function OutboxValiditySection({ control, canManage, serverSupportsOutbox
   const hasSavedValues = useWatch({ control, name: "outboxValidity" }) !== null;
   const available = hasSavedValues && serverSupportsOutbox;
   const disabledReason = canManage && !available ? t("outboxValidity.unavailable") : undefined;
-  return <Section title={t("outboxValidity.title")} help={t("outboxValidity.help")} phone="inset">
+  return <Section headingIcon={<Clock3 className="size-4" />} title={t("outboxValidity.title")} help={t("outboxValidity.help")} phone="inset">
     {/* El tablero conserva la tarjeta a todo el ancho y agrupa los campos en dos columnas angostas a la izquierda. */}
     <SectionFields className="grid gap-3.5 [&_input]:w-30 lg:max-w-159 lg:grid-cols-2 lg:gap-x-4.5 lg:pointer-fine:[&_input]:w-36.5">
       {outboxValidityFields.map((name) => {

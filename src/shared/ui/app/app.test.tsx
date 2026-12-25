@@ -18,7 +18,7 @@ describe("marco de app del teléfono", () => {
     const { rerender } = render(<MemoryRouter><AppBar title="Más" subtitle="Grupo Delta" /></MemoryRouter>);
     expect(screen.getByRole("heading", { level: 1, name: "Más" })).toHaveClass("text-[1.5rem]", "font-bold");
     expect(screen.getByText("Grupo Delta")).toHaveClass("text-[0.78125rem]", "text-[var(--t3)]");
-    expect(screen.getByRole("heading", { level: 1 }).closest("header")).toHaveClass("h-15");
+    expect(screen.getByRole("heading", { level: 1 }).closest("header")).toHaveClass("min-h-15");
 
     rerender(<MemoryRouter><AppBar title="Usuarios" subtitle="Administración" back={{ to: "/org/mas", label: "Volver a Más" }}
       actions={<AppIconButton label="Buscar"><House /></AppIconButton>} /></MemoryRouter>);
@@ -63,9 +63,13 @@ describe("marco de app del teléfono", () => {
 
     const nav = screen.getByRole("navigation", { name: "Secciones" });
     expect(nav).toHaveClass("grid", "border-t");
-    expect(screen.getByText("Inicio")).toHaveClass("wrap-anywhere");
-    // La barra reparte el ancho disponible incluso si el nombre de la sección necesita dos líneas.
-    expect(nav).toHaveStyle({ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" });
+    // Partes iguales; una palabra que no entra en la suya la ensancha en vez de partirse, y ninguna baja de 44.
+    expect(nav).toHaveClass("grid-flow-col", "auto-cols-[minmax(min-content,1fr)]");
+    // A 320 dos palabras largas no entran juntas: ahí sí se parten, con guion, y la página no se ensancha.
+    expect(nav).toHaveClass("max-[22.5rem]:auto-cols-auto");
+    expect(screen.getByText("Inicio")).toHaveClass("max-[22.5rem]:hyphens-auto", "max-[22.5rem]:wrap-anywhere");
+    expect(screen.getByText("Inicio")).not.toHaveClass("wrap-anywhere");
+    expect(screen.getByRole("link", { name: "Inicio" })).toHaveClass("min-w-11");
     expect(screen.getByRole("link", { name: "Más" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("link", { name: "Más" })).toHaveClass("text-[var(--marca-tx)]", "font-semibold");
     // 173: la inicial va en un cuadrado relleno de la marca, sin círculo ni degradé, como en la compu.
@@ -82,7 +86,8 @@ describe("marco de app del teléfono", () => {
     expect(fab).toHaveClass("fixed", "size-14", "rounded-2xl", "bg-[var(--marca)]");
     // Tableros M-Usuarios y M-Empresa (.ap-fab): a 25 de la línea de arriba de la barra de abajo (que mide 68 sin la raya
     // de inicio), no a 16.
-    expect(fab).toHaveClass("bottom-[calc(5.8125rem+env(safe-area-inset-bottom))]");
+    // Con un aviso a la vista sube a 13 por encima de él (M-WA-Difusiones); lo mide toastClearance.ts.
+    expect(fab).toHaveClass("bottom-[max(calc(5.8125rem+env(safe-area-inset-bottom)),calc(var(--sobre-los-avisos,0px)+0.8125rem))]");
     // Es `fixed`: Chrome lo repetiría en cada hoja impresa (KAN-106).
     expect(fab).toHaveClass("print:hidden");
     await userEvent.click(fab);

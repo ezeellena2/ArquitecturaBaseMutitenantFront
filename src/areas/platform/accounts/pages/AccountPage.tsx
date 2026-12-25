@@ -19,6 +19,7 @@ import { invitationPerson, useResendInvitation } from "@/shared/hooks/useResendI
 import { InvitationDeliveryBadge, InvitationSection, ResendInvitationDialog } from "@/shared/ui/InvitationDelivery";
 import { EmailText } from "@/shared/ui/format/EmailText";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
+import { initials } from "@/shared/lib/initials";
 import { endWithPeriod } from "@/shared/format/phrase";
 import { Button } from "@/shared/ui/button";
 import { DateText } from "@/shared/ui/format/DateText";
@@ -65,7 +66,7 @@ function AccountDetail({ id }: { id: string }) {
   useBreadcrumbLeaf(query.data ? accountLabel(query.data, t) : undefined);
   const back = { ...useListReturn("/plataforma/cuentas"), label: t("platformAccounts:detail.back") };
   if (query.isPending) return <Page title={t("platformAccounts:detail.loading")} backTo={back}><span role="status">{t("common:states.loading")}</span></Page>;
-  if (!query.data) return isNotFoundError(query.error) ? <NotFoundPage homePath="/plataforma" screen={t("platformAccounts:detail.title")} back={back} />
+  if (!query.data) return isNotFoundError(query.error) ? <NotFoundPage homePath="/plataforma" back={back} />
     : <LoadErrorPage onRetry={() => { void query.refetch(); }} screen={t("platformAccounts:detail.title")} back={back} />;
   const data = written ? { ...query.data, operatorVersion: written.version, operatorPermissions: written.permissions } : query.data;
   const self = currentUser?.id.toLowerCase() === data.id.toLowerCase();
@@ -154,11 +155,11 @@ function AccountView({ data, self, canManage, canOperators, canAudit, onOperator
   ]} resend={phone && canResend ? { onClick: () => confirmResend.start(), pending: busy } : undefined} />;
   return <>
     <Page title={name}
-      cover={operator ? { leading: <ShieldCheck className="size-5" /> } : undefined}
+      cover={{ leading: operator ? <ShieldCheck className="size-5" /> : initials(data.displayName, "@") }}
       banner={operator && self ? <Banner className="max-md:mx-3 max-md:mt-3">{t("platformAccounts:ownOperator")}</Banner> : undefined}
       backTo={{ ...back, label: t("platformAccounts:detail.back") }} phoneBody={operator && tab === "permissions" ? "gray" : "flush"}
-      summary={<><StatusBadge tones={accountStateTones} value={data.state} className={operator ? "rounded-full bg-[var(--superficie)] px-2 py-0.5" : undefined} />{why ? <InfoTip standalone className="ml-1" text={why} title={format.formatEnum("PlatformAccountState", data.state)} /> : null}<SublineSeparator />{operator ? operatorSummary : personSummary}</>}
-      phoneSubtitle={operator ? t("platformAccounts:platform") : <><StatusBadge tones={accountStateTones} value={data.state} />{" · "}{t(data.state === "Deleted" ? "platformAccounts:detail.deletedInline" : "platformAccounts:detail.lastSignInInline")} <DateText value={data.state === "Deleted" ? data.deletedAtUtc : data.lastSignInAtUtc} kind={data.state === "Deleted" ? "date" : "dateTime"} /></>}
+      summary={<><StatusBadge tones={accountStateTones} value={data.state} className="rounded-full bg-[var(--superficie)] px-2 py-0.5" />{why ? <InfoTip standalone className="ml-1" text={why} title={format.formatEnum("PlatformAccountState", data.state)} /> : null}<SublineSeparator />{operator ? operatorSummary : personSummary}</>}
+      phoneSubtitle={t("platformAccounts:platform")}
       actions={!phone ? <>{mutable && canOperators && operator && !invitation ? <Button variant="outline" onClick={(event) => open("permissions", event.currentTarget)}>{t("platformAccounts:operator.change")}</Button> : null}
         {canResend ? <Button variant="outline" pending={busy} pendingLabel={t("platformAccounts:detail.resending")} onClick={(event) => confirmResend.start(event.currentTarget)}>{t("platformAccounts:actions.resend")}</Button> : null}</> : undefined}
       // «Criterio · Menús»: cada opción con su ícono gris (Cuenta-Plat: candado en «Restablecer el autenticador», ✕ en «Quitar

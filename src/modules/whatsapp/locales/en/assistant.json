@@ -62,11 +62,13 @@
     "addDate": "Add date",
     "date": "Date",
     "removeDate": "Remove date",
+    "noSpecialDates": "No special dates yet.",
     "products": "Products and services",
     "policies": "Policies and terms",
     "faq": "Frequently asked questions",
     "addFaq": "Add FAQ",
     "removeFaq": "Remove FAQ",
+    "noFaq": "No FAQs yet.",
     "question": "Question",
     "answer": "Answer"
   },

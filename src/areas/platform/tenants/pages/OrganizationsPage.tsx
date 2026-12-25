@@ -100,7 +100,7 @@ export function OrganizationsPage() {
   ]} />;
   const columns: Column<PlatformTenantResponse>[] = [...createOrganizationColumns(t, identity), { id: "actions", header: t("platformTenants:columns.actions"), type: "actions", cell: rowActions }];
   const pending = globalCounts.data?.statuses.find((item) => item.status === "PendingApproval")?.count ?? 0;
-  const summary = globalCounts.data ? t("platformTenants:summary", { total: format.formatInteger(globalCounts.data.total), pending: format.formatInteger(pending), count: pending }) : undefined;
+  const summary = globalCounts.data ? t("platformTenants:summary", { total: format.formatInteger(globalCounts.data.total), pending: format.formatInteger(pending), count: pending }) : globalCounts.isError ? null : undefined;
   const filtered = Boolean(query.status || query.source || pagination.search);
   const createButton = canManage ? <Button type="button" variant="outline" onClick={() => setCreateOpen(true)}
     className="min-h-11 shrink-0 bg-[var(--superficie)] px-3 text-[var(--marca-tx)] max-md:px-2 max-md:text-xs">

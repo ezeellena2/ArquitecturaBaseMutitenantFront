@@ -1,4 +1,4 @@
-import { createContext, useContext, type ComponentType } from "react";
+import { createContext, Suspense, useContext, type ComponentType } from "react";
 import { MessagePrimitive, ThreadPrimitive, useAuiState } from "@assistant-ui/react";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
@@ -7,6 +7,7 @@ import { useModuleAssistantProposal } from "@/shared/modules/useModules";
 import type { ModuleAssistantProposalProps } from "@/shared/modules/types";
 import { Button } from "@/shared/ui/button";
 import { Banner } from "@/shared/ui/Banner";
+import { Spinner } from "@/shared/ui/Spinner";
 import { Sparkles } from "lucide-react";
 import { AssistantMarkdown } from "./AssistantMarkdown";
 import { AssistantMessageActions } from "./AssistantMessageActions";
@@ -64,7 +65,8 @@ function Message() {
     {role === "user" && durable?.audio && context.links.scope.access === "business"
       ? <AssistantAudioMessage key={durable.audio.requestId} audio={durable.audio} /> : null}
     {role === "assistant" && proposal ? proposal.kind === "action" ? <AssistantActionCard proposal={proposal} />
-      : AuthoredProposal && context.links.scope.access === "business" ? <AuthoredProposal proposal={proposal} /> : null : null}
+      // El código de la tarjeta llega al pedirlo: sin este límite, la primera propuesta escondía el Asistente entero.
+      : AuthoredProposal && context.links.scope.access === "business" ? <Suspense fallback={<Spinner className="self-start" />}><AuthoredProposal proposal={proposal} /></Suspense> : null : null}
     {role === "assistant" && durable?.report && context.links.scope.access === "business" ? <AssistantReportCard report={durable.report} scope={context.links.scope} /> : null}
     {durable?.attachments.map((attachment) => <Button key={attachment.id} variant="outline" className="h-auto min-h-9 max-w-full max-md:min-h-11 self-start py-1.5 text-left whitespace-normal [overflow-wrap:anywhere]" onClick={() => context.onDownload(attachment)}>{attachment.fileName}</Button>)}
     {durable?.links.map((link, index) => {

@@ -103,6 +103,13 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
   // Cada activación es un ciclo nuevo: una operación vieja nunca revive con el módulo.
   const lifetime = useMemo(() => new AssistantLifetime(client, [...root, "lifetime", conversationId, enabled]), [client, root, conversationId, enabled]);
   const active = useSyncExternalStore(lifetime.subscribe, lifetime.getSnapshot, lifetime.getSnapshot) && enabled;
+  // Estado y el historial son de la cuenta: pasar de una conversación a otra no corta la lectura que tengan en curso.
+  const account = useMemo(() => new AssistantLifetime(client, [...root, "account", enabled]), [client, root, enabled]);
+  useEffect(() => {
+    if (enabled) account.attach();
+    else account.close();
+    return () => account.close();
+  }, [account, enabled]);
   const subscribeTurn = useCallback(
     (listener: () => void) => client.getQueryCache().subscribe((event) => {
       if (matchQuery({ queryKey: turnKey, exact: true }, event.query)) listener();
@@ -281,14 +288,14 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
   const state = useQuery({
     queryKey: assistantStateQueryKey(identity), enabled: active,
     queryFn: async ({ signal: querySignal }) => {
-      const controller = lifetime.controller();
+      const controller = account.controller();
       try {
         const signal = AbortSignal.any([querySignal, controller.signal]);
         const result = await fetchAssistantState(identity, signal);
         signal.throwIfAborted();
-        lifetime.assertActive();
+        account.assertActive();
         return result;
-      } finally { lifetime.release(controller); }
+      } finally { account.release(controller); }
     },
     // Un State revocado vuelve al núcleo; no bloquea todo el acceso.
     meta: { silent: true },
@@ -455,9 +462,11 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
   const activeTurnId = detail.data?.activeTurnId;
   // useMutation conserva el último resultado al cambiar las props. El error
   // pertenece al scope/conversación de su operación, igual que sus datos privados.
-  const sendError = active && sendMutation.variables?.lifetime === lifetime ? sendMutation.error : null;
-  const stopError = active && stopMutation.variables?.lifetime === lifetime
-    && !(stopMutation.error instanceof DOMException && stopMutation.error.name === "AbortError") ? stopMutation.error : null;
+  // Un corte propio (AbortError) no es un error para mostrar.
+  const ownError = (mutation: typeof sendMutation | typeof stopMutation) =>
+    active && mutation.variables?.lifetime === lifetime && mutation.error?.name !== "AbortError" ? mutation.error : null;
+  const sendError = ownError(sendMutation);
+  const stopError = ownError(stopMutation);
   const sendErrorCode = active ? sendError?.code ?? turn?.error?.code : undefined;
   const blockedCode = sendErrorCode && ["Assistant.Limit.DailyReached", "Assistant.Limit.MonthlyReached",
     "Assistant.Limit.PersonalMonthlyReached", "Assistant.Settings.NotConfigured", "Assistant.Notice.AcceptanceRequired",
@@ -584,7 +593,7 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
     runtime.thread.import({ messages: [] });
   }, [runtime, lifetime, enabled]);
 
-  return { runtime, state, detail, turn, messages: exposedMessages, canSend,
+  return { runtime, account, state, detail, turn, messages: exposedMessages, canSend,
     canStop: active && (!!activeTurnId || isAssistantTurnPending(turn) && (!!turn?.start || turn?.phase === "sending")),
     isPending: active && (pendingMutations > 0 || isAssistantTurnPending(turn) || durablePending),
     error: active ? stopError ?? sendError ?? turn?.error ?? null : null,

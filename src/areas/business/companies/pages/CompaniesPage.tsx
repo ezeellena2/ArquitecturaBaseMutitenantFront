@@ -123,7 +123,8 @@ export function CompaniesPage() {
   const columns = createCompanyColumns(t, identity, rowActions);
   const listSummary = counts.data
     ? `${t("companies:summaryTotal", countOf(format, counts.data.all))} · ${t("companies:summaryActive", countOf(format, counts.data.active))}`
-    : companies.data ? t("companies:summaryFallback", countOf(format, companies.data.totalCount)) : undefined;
+    : companies.data ? t("companies:summaryFallback", countOf(format, companies.data.totalCount))
+      : counts.isError && companies.isError ? null : undefined;
 
   const create = canManage ? <Button type="button" variant="outline" className="min-h-11 shrink-0 bg-[var(--superficie)] px-3 text-[var(--marca-tx)] max-md:px-2 max-md:text-xs" onClick={openCreate}>
     {!phone ? <Plus aria-hidden="true" className="size-3.5" /> : null}{t("companies:create")}

@@ -7,14 +7,17 @@ import { usePermissions } from "@/auth/usePermissions";
 import { apiErrorMessage, isStateConflict, toastActionError } from "@/shared/api/errorMessage";
 import type { OrganizationDomainResponse, OrganizationDomainPageResponse, PlatformTenantDetailResponse } from "@/shared/api/types";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { useResourceAction } from "@/shared/hooks/useResourceAction";
 import { tenantDomainStatusTones } from "@/shared/format/statusTones";
 import { ReasonDialog } from "@/shared/platform/ReasonDialog";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
+import { FilterBar } from "@/shared/ui/FilterBar";
 import { CircleCheckIcon, TrashIcon } from "@/shared/ui/icons";
 import { RowActions } from "@/shared/ui/RowActions";
 import { Pagination, type PaginationProps } from "@/shared/ui/Pagination";
 import { Surface } from "@/shared/ui/Surface";
+import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { ListRow } from "@/shared/ui/app/ListRow";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { StatusBadge } from "@/shared/ui/format/StatusBadge";
@@ -31,6 +34,8 @@ export function OrganizationDomainTab({ organization, query, paginationProps, so
   onWrite: (domain: string, write: OwnDomainWrite) => void; onConflict: (domain: string) => void;
 }) {
   const { t } = useTranslation(["platformTenants", "common"]); const { canPlatform } = usePermissions(); const client = useQueryClient();
+  const { phone } = useAppChrome();
+  const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
   const editable = canPlatform("platform.tenants.manage") && organization.status !== "Closed";
   const rows = (query.data?.items ?? []).map((row) => ({ ...row, ...writes.get(row.domain) })).filter((row) => row.status !== "Removed");
@@ -44,7 +49,10 @@ export function OrganizationDomainTab({ organization, query, paginationProps, so
     { id: "actions", header: t("platformTenants:columns.actions"), type: "actions", cell: rowActions },
   ];
   return <>
-    <Surface phoneFlush><DataTable columns={columns} rows={rows} rowKey={(row) => row.id} isLoading={query.isPending} isFetching={query.isFetching} sort={sort} onSortChange={onSortChange}
+    <Surface className="overflow-hidden" phoneFlush>
+      {narrow && !phone && onSortChange && rows.length > 0 ? <FilterBar label={t("platformTenants:domains.title")} filters={[]} onClear={() => onSortChange("domain")}
+        className="rounded-none border-0 md:p-4" sort={{ columns, value: sort, onChange: onSortChange }} /> : null}
+      <DataTable preferList={narrow} columns={columns} rows={rows} rowKey={(row) => row.id} isLoading={query.isPending} isFetching={query.isFetching} sort={sort} onSortChange={onSortChange}
       mobileRow={(row) => <ListRow key={row.id} title={row.domain} meta={<StatusBadge tones={tenantDomainStatusTones} value={row.status} />} lines={row.status === "Pending" ? [<span key="txt" className="wrap-anywhere">{t("platformTenants:domains.txt")} <code>{row.txtRecordValue || <EmptyValue />}</code></span>] : []} trailing={rowActions(row)} />}
       error={query.error ? apiErrorMessage(query.error, t) : undefined} onRetry={() => { void query.refetch(); }} emptyTitle={t("platformTenants:domains.empty")} />{paginationProps ? <Pagination {...paginationProps} /> : null}</Surface>
     {confirmation ? <DomainReasonDialog organization={organization} confirmation={confirmation} onClose={(stale) => {

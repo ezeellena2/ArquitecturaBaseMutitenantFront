@@ -16,6 +16,7 @@ import { AuthStatus } from "../components/AuthStatus";
 import { Avatar } from "@/shared/ui/Avatar";
 import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
+import { cn } from "@/shared/lib/utils";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { DateText } from "@/shared/ui/format/DateText";
 import { FormError } from "@/shared/ui/FormError";
@@ -150,7 +151,7 @@ function InvitationFlow() {
   };
   const noteId = useId();
   const note = "border-t border-[var(--borde)] pt-4 text-sm leading-normal text-[var(--t2)]";
-  const calendar = <CalendarIcon aria-hidden="true" className="mr-2 inline size-4 text-[var(--marca-tx)]" />;
+  const summaryClass = "divide-none border-t-0 [&>div]:justify-start [&>div]:py-1 [&_dt]:min-w-23 [&_dd]:text-left";
 
   return <AuthLayout access="consumer">
     {loading ? <StatusText>{t("loading")}</StatusText>
@@ -186,12 +187,18 @@ function InvitationFlow() {
               {inviterRoles.length > 0 ? <span className="text-[0.8125rem] text-[var(--t3)]">{inviterRoles.join(", ")}</span> : null}
             </span>
           </div>
-          <DetailGrid layout="summary" className="divide-none border-t-0 [&>div]:justify-start [&>div]:py-1 [&_dt]:min-w-23 [&_dd]:text-left [&>div:has(time)]:bg-[var(--s2)] [&>div:has(time)]:px-3 [&>div:has(time)]:rounded-xl" items={[
+          <DetailGrid layout="summary" className={summaryClass} items={[
             ...(companies.length > 0 ? [{ key: "company", label: t("join.company"), value: companies.join(", "), valueClassName: "font-medium" }] : []),
             ...(roles.length > 0 ? [{ key: "roles", label: t("join.roles"), value: roles.join(", "), valueClassName: "font-medium" }] : []),
-            ...(invitation.issuedAtUtc ? [{ key: "sent", label: <>{calendar}{t("join.sent")}</>, value: <DateText value={invitation.issuedAtUtc} kind="dateTime" />, valueClassName: "font-medium" }] : []),
-            { key: "expires", label: <>{calendar}{t("join.expires")}</>, value: <DateText value={invitation.expiresAtUtc} kind="dateTime" />, valueClassName: "font-semibold" },
           ]} />
+          {/* Tablero V5B-B01 (.period): las dos fechas juntas, en un solo bloque con el calendario. */}
+          <div className="flex items-start gap-3 rounded-xl bg-[var(--s2)] px-3 py-2">
+            <CalendarIcon aria-hidden="true" className="mt-1.5 size-4 shrink-0 text-[var(--marca-tx)]" />
+            <DetailGrid layout="summary" className={cn(summaryClass, "min-w-0 flex-1 [&_dt]:min-w-15")} items={[
+              ...(invitation.issuedAtUtc ? [{ key: "sent", label: t("join.sent"), value: <DateText value={invitation.issuedAtUtc} kind="dateTime" />, valueClassName: "font-medium" }] : []),
+              { key: "expires", label: t("join.expires"), value: <DateText value={invitation.expiresAtUtc} kind="dateTime" />, valueClassName: "font-semibold" },
+            ]} />
+          </div>
           {invitation.state === "WrongSession" ? <>
             <FormError tone="warning" message={t("wrongSession", { currentEmail: invitation.currentAccountEmail ?? t("accountFallback"), email })} />
             <div className="flex flex-col gap-2.5">
