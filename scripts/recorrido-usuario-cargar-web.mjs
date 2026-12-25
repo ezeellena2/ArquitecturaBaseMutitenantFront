@@ -12,7 +12,9 @@ import {
   openForms, publishForm, questionsByLabel, recordNumber, signOutOwnerFromHome, takeChat,
 } from "./recorrido-usuario-formularios.mjs";
 import { expectRows, recordsRoute } from "./recorrido-usuario-respuestas.mjs";
+import { renewRecentAuthentication } from "./platform-factor-real.mjs";
 import { plainTextBody } from "./test-e2e-real-mail.mjs";
+import { fillOtp } from "./test-e2e-real-ui.mjs";
 
 const journey = "cargar-una-respuesta";
 export const cargarWebPhones = Object.freeze({ e2e: "+5491134567829", 1440: "+5491134567830", 390: "+5491134567831" });
@@ -47,6 +49,7 @@ export const cargarWebDefinitions = Object.freeze([
   def("08", "propias", "Lo suyo", "En la planilla propia está el envío App y un detalle ajeno devuelve 404."),
   def("09", "version", "Una versión nueva", "Cambiar de versión con la captura abierta conserva la carga y los dos ítems."),
   def("10", "ubicacion", "Ubicación de la visita", "El navegador incorpora un punto y lo muestra en el detalle privado.", true),
+  def("11", "sesion", "Tu sesión se cerró", "Si Plataforma cierra la sesión antes de enviar, lo escrito espera. Al volver a ingresar con la misma cuenta sale una sola vez.", true),
 ]);
 export const cargarWebManualChecks = Object.freeze([
   "En Android físico por USB, tomar una foto con la cámara, cargar dos ítems y usar la ubicación (docs/guides/probar-en-el-celular.md).",
@@ -123,7 +126,7 @@ async function acceptInvitation(ctx, context) {
     await button(member, "Más tarde").click({ timeout: 5_000 }).catch(() => {});
     await member.waitForURL((url) => url.pathname.startsWith("/org"));
     await ensureDisplayName(member, "Tomás", "Acosta");
-    return member;
+    return { member, email: actor };
   }
   throw new Error("No llegó la invitación al correo aislado.");
 }
@@ -213,6 +216,23 @@ async function submitAfterCut(page, form) {
   }
 }
 
+/** «Cerrar sus sesiones» de la ficha de la cuenta, en Plataforma. */
+async function closeSessions(platformPage, operator, accountId) {
+  await renewRecentAuthentication(platformPage, operator);
+  const { version } = await cargarWebApi(platformPage, `/api/platform/accounts/${accountId}`);
+  await cargarWebApi(platformPage, `/api/platform/accounts/${accountId}/revoke-sessions`,
+    { method: "POST", key: randomUUID(), body: { reason: "Prueba de la sesión cerrada", version } }, 204);
+}
+
+async function signInAgain(page, env, email) {
+  await textbox(page, "Correo electrónico").fill(email);
+  await visible(page.getByText("Tu sesión venció. Ingresá de nuevo.", { exact: true })).waitFor();
+  const before = new Set(await env.files());
+  await button(page, "Enviar código").click();
+  await fillOtp(page, await env.code(email, before));
+  await button(page, "Verificar").click();
+}
+
 async function proveDependentList(page, base, form) {
   await loadFromList(page, base, form);
   assert.equal(await pickerButton(page, "Proveedor").getAttribute("aria-disabled"), "true");
@@ -261,7 +281,7 @@ export function cargarWebSteps(ctx, { customer = cargarWebPhones[ctx.width], sce
   const phone = width === 390;
   // El prefijo sigue la forma que también reconoce la lectura de planillas de los recorridos anteriores.
   const tag = [...randomUUID().slice(0, 3)].map((hex) => String.fromCharCode(65 + Number.parseInt(hex, 16))).join("");
-  const state = { visible: page, org: null, form: null, dependent: null, member: null, ownerReceipt: null,
+  const state = { visible: page, org: null, form: null, dependent: null, member: null, memberEmail: null, ownerReceipt: null,
     receipt: null, second: null, locationForm: null, locationReceipt: null, conversationId: null };
   let memberContext;
   async function prepare() {
@@ -341,7 +361,8 @@ export function cargarWebSteps(ctx, { customer = cargarWebPhones[ctx.width], sce
     formularios: async () => {
       await openForms(page, base);
       memberContext = await page.context().browser().newContext({ ignoreHTTPSErrors: true, locale: "es-AR", viewport: page.viewportSize() });
-      state.member = await acceptInvitation(ctx, memberContext);
+      const { member, email } = await acceptInvitation(ctx, memberContext);
+      Object.assign(state, { member, memberEmail: email });
       state.visible = state.member;
       const listing = await act(state.member, apiResponse("GET", `${formsApi}/entry`),
         () => state.member.goto(new URL(formsRoute, base).href), { status: 200 });
@@ -454,6 +475,31 @@ export function cargarWebSteps(ctx, { customer = cargarWebPhones[ctx.width], sce
       assert.deepEqual([location.kind, location.latitude, location.longitude, location.accuracyMeters], ["location", -34.603723, -58.381593, 25]);
       await link.waitFor();
       return "El punto se guardó con su precisión y se puede abrir desde la respuesta propia.";
+    },
+    sesion: async () => {
+      const { member, memberEmail, form } = state;
+      const label = "Confirmar pedido";
+      const { id } = await cargarWebApi(member, "/api/me");
+      await loadFromList(member, base, form);
+      await fillOrder(member, phone);
+      await attachPhoto(member);
+      await closeSessions(platformPage, ctx.operator, id);
+      const denied = await submit(member, form, label, { status: 401 });
+      const notice = member.getByRole("dialog", { name: "Tu sesión se cerró", exact: true });
+      const [signIn] = await Promise.all([
+        memberContext.waitForEvent("page"), notice.getByRole("link", { name: "Ingresar de nuevo", exact: true }).click(),
+      ]);
+      const closed = signIn.waitForEvent("close");
+      const sent = await act(member, apiResponse("POST", writePath(form)), () => signInAgain(signIn, env, memberEmail), { status: 201, timeout: 60_000 });
+      assert.equal(sent.request().headers()["idempotency-key"], denied.request().headers()["idempotency-key"]);
+      const receipt = await sent.json();
+      assert.equal(receipt.displayNumber, recordNumber(form.prefix, 4));
+      await receiptHeading(member, receipt).waitFor();
+      await notice.waitFor({ state: "detached" });
+      await closed;
+      const detail = await readOwnDetail(member, form, receipt.recordId);
+      assert.equal(detail.values[questionsByLabel(form)[photoLabel].fieldId]?.files?.length, 1);
+      return "El envío esperó con los ítems y la foto. Al ingresar en la otra pestaña salió solo, con la misma clave, y esa pestaña se cerró.";
     },
   };
 }
