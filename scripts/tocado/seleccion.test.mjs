@@ -82,12 +82,13 @@ test("la PC deja para GitHub lo que no entra en su tiempo, pero corre siempre la
   assert.ok(pc.includes("src/shared/ui/p299.test.tsx"));
 });
 
-test("por encima del tope van las directas, una de cada parte y la galería, y cuenta las que quedan", () => {
+test("por encima del tope van las directas, una de cada parte y la galería, y nombra las que quedan", () => {
   const muchos = { "src/shared/ui/pieza.tsx": "", "src/shared/ui/pieza.test.tsx": 'import "./pieza";', "src/test/etapa9Gallery.test.tsx": "" };
   for (const parte of ["a", "b"]) for (let i = 0; i < 10; i++) muchos[`src/modules/${parte}/c${i}.test.tsx`] = 'import "@/shared/ui/pieza";';
   const s = seleccionar({ cambios: [{ ruta: "src/shared/ui/pieza.tsx" }], grafo: armarGrafo(Object.keys(muchos).sort(), (r) => muchos[r]), leer: (r) => muchos[r], tope: topes.github, duraciones: Object.fromEntries(Object.keys(muchos).map((r) => [r, 400])) });
   assert.deepEqual(s.elegidas, ["src/modules/a/c0.test.tsx", "src/modules/b/c0.test.tsx", "src/shared/ui/pieza.test.tsx", "src/test/etapa9Gallery.test.tsx"]);
-  assert.equal(s.quedan, 18);
+  assert.equal(s.quedan.length, 18);
+  assert.ok(s.quedan.includes("src/modules/a/c1.test.tsx"));
 });
 
 test("la parte de un archivo es su función, su módulo o su carpeta del núcleo", () => {

@@ -36,7 +36,7 @@ if (!cambios.length) {
 const seleccion = seleccionDe(raiz, cambios, topes.pc);
 const alSubir = seleccionDe(raiz, cambios, topes.github);
 // Acá van las más cercanas; lo demás lo corre GitHub en paralelo, y lo que tampoco entra ahí, la noche.
-Object.assign(seleccion, { sube: Math.max(0, seleccion.quedan - alSubir.quedan), quedan: alSubir.quedan });
+Object.assign(seleccion, { sube: Math.max(0, seleccion.quedan.length - alSubir.quedan.length), quedan: alSubir.quedan });
 const pruebas = [...new Set([...seleccion.siempre, ...seleccion.elegidas])].sort();
 const pasos = pasosPara({ base, arbol, cambios: cambios.map((c) => c.ruta), existe: (ruta) => existsSync(path.join(raiz, ruta)), back: existsSync(path.join(raiz, "../ArquitecturaBaseMutitenant")) });
 console.log(informar.plan({ base, cambios, seleccion, pruebas, pasos }));

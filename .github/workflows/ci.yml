@@ -34,6 +34,7 @@ jobs:
     permissions:
       contents: read
       actions: read
+      issues: read
     outputs:
       tipo: ${{ steps.plan.outputs.tipo }}
       base: ${{ steps.plan.outputs.base }}
@@ -57,6 +58,7 @@ jobs:
         env:
           ANTERIOR: ${{ github.event.before }}
           RAMA: ${{ github.head_ref || github.ref_name }}
+          BASE_DEL_PR: ${{ github.base_ref }}
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/tocado/alcance.mjs
 
@@ -242,6 +244,8 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           RESULTADO: ${{ needs.build-and-test.result }}
           TIPO: ${{ needs.alcance.outputs.tipo }}
+          BASE: ${{ needs.alcance.outputs.base }}
+          ANTERIOR: ${{ github.event.before }}
           CORRIDA: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: node scripts/tocado/aviso.mjs
 

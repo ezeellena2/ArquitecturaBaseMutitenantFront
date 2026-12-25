@@ -3,7 +3,8 @@ import { appendFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { cambiosDesde, gitEn, leerDuraciones, seleccionDe } from "./cambios.mjs";
-import { baseDeMain, buscarConstancia, clienteDe, nombreDe } from "./constancia.mjs";
+import { avisoAbierto } from "./aviso.mjs";
+import { baseDeMain, buscarConstancia, clienteDe, constanciaDe, nombreDe } from "./constancia.mjs";
 import { fuentesDelFront, huellaDelBack, loQueMira } from "./huella.mjs";
 import { partir, sumar } from "./seleccion.mjs";
 
@@ -21,7 +22,7 @@ export function revisionDelBack(refs, rama) {
 
 /**
  * Qué clase de corrida es: `nada` (ya pasó, con su enlace), `seleccion` contra `base`, o `completa`.
- * `buscar(tipo, eventos)` y `baseMain()` consultan GitHub; si fallan, se prueba.
+ * `buscar(tipo, eventos)` y `baseMain()` consultan GitHub; si fallan, se prueba. Sin saber qué verde hay antes, va todo.
  */
 export async function decidir({ evento, anterior, buscar, baseMain, avisar = () => {} }) {
   const intentar = async (consulta, siFalla) => {
@@ -34,18 +35,18 @@ export async function decidir({ evento, anterior, buscar, baseMain, avisar = () 
       : { tipo: "completa", motivo: "Pasada completa de la noche." };
   }
   if (evento === "push" && /^[0-9a-f]{40}$/.test(anterior ?? "") && !/^0+$/.test(anterior)) {
-    const { base, rojo } = await intentar(baseMain, { base: anterior, rojo: true });
-    if (!rojo) {
+    const { base, verde } = await intentar(baseMain, {});
+    if (verde) {
       const enlace = await intentar(() => buscar("verificado", ["pull_request"]));
       if (enlace) return { tipo: "nada", enlace, motivo: "Este mismo contenido ya pasó en su PR." };
     }
-    if (base) return { tipo: "seleccion", base, motivo: base === anterior ? "Lo que cambió desde el commit anterior de main." : "main venía en rojo: lo que cambió desde el último verde." };
+    if (base) return { tipo: "seleccion", base, motivo: verde ? "Lo que cambió desde el commit anterior de main." : `El commit anterior de main no está en verde: lo que cambió desde el último verde, ${base.slice(0, 9)}.` };
   }
   return { tipo: "completa", motivo: evento === "workflow_dispatch" ? "Pasada completa pedida a mano." : "No hay un commit anterior en verde para comparar." };
 }
 
 export function armarPlan(decision, seleccion, duraciones) {
-  if (decision.tipo === "nada") return { tipo: "nada", grupos: [], quedan: 0, sinPrueba: [] };
+  if (decision.tipo === "nada") return { tipo: "nada", grupos: [], quedan: [], sinPrueba: [] };
   const completa = decision.tipo === "completa" || seleccion.completa;
   const pruebas = completa ? seleccion.todas : [...new Set([...seleccion.siempre, ...seleccion.elegidas])];
   const partes = Math.min(maximoDePartes, Math.max(1, Math.ceil(sumar(pruebas, duraciones) / segundosPorParte)));
@@ -53,7 +54,7 @@ export function armarPlan(decision, seleccion, duraciones) {
     tipo: completa ? "completa" : "seleccion",
     grupos: partir(pruebas, duraciones, partes),
     total: pruebas.length,
-    quedan: completa ? 0 : seleccion.quedan,
+    quedan: completa ? [] : seleccion.quedan,
     sinPrueba: seleccion.sinPrueba,
   };
 }
@@ -64,8 +65,8 @@ export function resumen(decision, plan, seleccion) {
   if (seleccion?.completa && decision.tipo !== "completa") lineas.push(`Cambió \`${seleccion.completa}\`, del que depende todo: corren todas las pruebas.`);
   lineas.push(`${plan.total} archivos de prueba de ${seleccion.todas.length}, en ${plan.grupos.length} ${plan.grupos.length === 1 ? "parte" : "partes"}.`);
   if (plan.tipo === "seleccion") lineas.push(`${seleccion.elegidas.length} por lo que cambió y ${seleccion.siempre.length} que van siempre.`);
-  if (plan.quedan) lineas.push(`Quedan ${plan.quedan} relacionadas de lejos para la pasada de la noche.`);
   if (plan.sinPrueba.length) lineas.push("", "**Sin ninguna prueba que los mire** (solo tipos, lint y compilación):", ...plan.sinPrueba.map((ruta) => `- \`${ruta}\``));
+  if (plan.quedan.length) lineas.push(`<details><summary>Quedan ${plan.quedan.length} relacionadas de lejos para la pasada de la noche</summary>\n`, ...plan.quedan.map((ruta) => `- \`${ruta}\``), "</details>");
   return lineas.join("\n\n").replaceAll("\n\n- ", "\n- ") + "\n";
 }
 
@@ -83,7 +84,7 @@ async function principal(env) {
   const decision = await decidir({
     evento: env.GITHUB_EVENT_NAME, anterior: env.ANTERIOR, avisar,
     buscar: async (tipo, eventos) => huella && buscarConstancia(github, nombreDe(tipo, arbol, huella), eventos),
-    baseMain: () => baseDeMain(github, env.ANTERIOR),
+    baseMain: async () => baseDeMain(github, env.ANTERIOR, await avisoAbierto(github)),
   });
   let cambios = [];
   if (decision.base) {
@@ -101,10 +102,9 @@ async function principal(env) {
   const salidas = {
     tipo: plan.tipo, back, enlace: decision.enlace ?? "",
     base: decision.base ? git("rev-parse", decision.base).trim() : "",
-    constancia: huella && plan.tipo !== "nada" ? nombreDe(plan.tipo === "completa" ? "completo" : "verificado", arbol, huella) : "",
+    constancia: constanciaDe({ evento: env.GITHUB_EVENT_NAME, baseDelPr: env.BASE_DEL_PR, tipo: plan.tipo, arbol, huella }),
     partes: JSON.stringify(plan.grupos.map((pruebas, i) => ({ parte: i + 1, total, pruebas: pruebas.join(" ") }))),
   };
-  if (env.GITHUB_EVENT_NAME === "pull_request" && huella) salidas.constancia = nombreDe("verificado", arbol, huella);
   for (const [clave, valor] of Object.entries(salidas)) appendFileSync(env.GITHUB_OUTPUT, `${clave}=${valor}\n`);
   const texto = `${resumen(decision, plan, seleccion)}\nBack: \`${back}\`\n`;
   console.log(texto);

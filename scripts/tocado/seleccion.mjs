@@ -110,7 +110,7 @@ export function seleccionar({ cambios, grafo, leer, duraciones = {}, tope = tope
     todas: pruebas,
     siempre,
     elegidas: elegidas.sort(),
-    quedan: relacionadas.filter((p) => !elegidas.includes(p)).length,
+    quedan: relacionadas.filter((p) => !elegidas.includes(p)),
     sinPrueba,
   };
 }

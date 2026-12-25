@@ -34,14 +34,27 @@ export async function buscarConstancia(github, nombre, eventos, ahora = Date.now
 }
 
 /**
- * Contra qué se compara un push a main. Lo normal es el commit anterior. Si ese quedó en rojo, se compara contra el último
- * verde: así lo roto se vuelve a probar en cada push hasta que alguien lo arregle, y un cambio ajeno no tapa el rojo.
+ * El nombre de la constancia que deja una corrida en verde, o nada. Un PR sobre la rama de otro PR prueba solo su parte:
+ * lo de abajo puede estar en rojo, así que no puede dar por probado el contenido entero.
  */
-export async function baseDeMain(github, anterior) {
+export function constanciaDe({ evento, baseDelPr, tipo, arbol, huella }) {
+  if (!huella) return "";
+  if (evento === "pull_request") return baseDelPr === "main" ? nombreDe("verificado", arbol, huella) : "";
+  return tipo === "completa" ? nombreDe("completo", arbol, huella) : "";
+}
+
+/**
+ * Contra qué se compara un push a main. Lo normal es el commit anterior, si ya está en verde. Si quedó en rojo, si su corrida
+ * todavía no terminó o si hay un aviso de main en rojo, se compara contra el último verde: así lo roto se vuelve a probar en
+ * cada push hasta que alguien lo arregle, y un cambio ajeno no tapa el rojo.
+ */
+export async function baseDeMain(github, anterior, aviso) {
+  if (aviso?.base) return { base: aviso.base, verde: false };
   const corridas = async (filtro) => (await github(`actions/workflows/ci.yml/runs?branch=main&${filtro}&per_page=30`)).workflow_runs
     .filter((corrida) => corrida.event !== "pull_request");
-  const rojo = (await corridas(`head_sha=${anterior}`)).some((corrida) => corrida.status === "completed" && !["success", "skipped", "neutral"].includes(corrida.conclusion));
-  if (!rojo) return { base: anterior, rojo: false };
-  const verde = (await corridas("status=success"))[0];
-  return { base: verde?.head_sha, rojo: true };
+  const previas = await corridas(`head_sha=${anterior}`);
+  const paso = previas.some((corrida) => corrida.status === "completed" && corrida.conclusion === "success");
+  const fallo = previas.some((corrida) => corrida.status === "completed" && !["success", "skipped", "neutral"].includes(corrida.conclusion));
+  if (paso && !fallo) return { base: anterior, verde: true };
+  return { base: (await corridas("status=success"))[0]?.head_sha, verde: false };
 }

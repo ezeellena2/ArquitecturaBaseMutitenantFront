@@ -22,7 +22,7 @@ export function pasosPara({ base, arbol, cambios, existe = () => true, back = tr
   return pasos;
 }
 
-const tiempo = (segundos) => (segundos < 60 ? `${Math.round(segundos)} s` : `${Math.floor(segundos / 60)} min ${Math.round(segundos % 60)} s`);
+const tiempo = (exacto) => { const s = Math.round(exacto); return s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`; };
 const lista = (rutas, tope = 12) => [...rutas.slice(0, tope).map((ruta) => `  - ${ruta}`), ...(rutas.length > tope ? [`  - y ${rutas.length - tope} más`] : [])];
 
 // Lo que sirve de la salida de una herramienta que falló: sin colores y sin las líneas vacías.
@@ -51,7 +51,7 @@ export const informar = {
     if (seleccion.completa) lineas.push("", `Cambió ${seleccion.completa}, del que depende todo. Acá corrió una muestra; al subir, GitHub corre todas.`);
     else {
       if (seleccion.sube) lineas.push("", `Al subir, GitHub corre además ${seleccion.sube} archivos de prueba que acá no entraron en el tiempo.`);
-      if (seleccion.quedan) lineas.push("", `Quedan ${seleccion.quedan} relacionados de lejos para la pasada de la noche.`);
+      if (seleccion.quedan.length) lineas.push("", `Quedan ${seleccion.quedan.length} relacionados de lejos para la pasada de la noche. El resumen del PR los nombra.`);
     }
     if (seleccion.sinPrueba.length) lineas.push("", "Atención, ninguna prueba mira estos archivos (solo tipos y lint):", ...lista(seleccion.sinPrueba));
     if (pasos.sueltas?.length) lineas.push("", "Estos scripts tienen su prueba y nadie más la corre. Pasala a mano con node --test:", ...lista(pasos.sueltas));
