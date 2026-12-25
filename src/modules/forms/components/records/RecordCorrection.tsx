@@ -1,27 +1,31 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useEffectEvent, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
+import { useContext, useEffect, useEffectEvent, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
-import { apiErrorMessage } from "@/shared/api/errorMessage";
+import { apiErrorMessage, isOrganizationUnavailableError, isPermissionLossError } from "@/shared/api/errorMessage";
 import { validationConstraints } from "@/shared/api/generated/validation";
+import { currentUserQueryKey } from "@/shared/api/queryKeys";
+import type { MeResponse } from "@/shared/api/types";
 import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
 import { useFormat } from "@/shared/format/useFormat";
 import { useFileUpload } from "@/shared/hooks/useFileUpload";
 import { useUnsavedChangesGuard } from "@/shared/hooks/useUnsavedChangesGuard";
 import { Button } from "@/shared/ui/button";
+import { ConcurrencyBanner } from "@/shared/ui/ConcurrencyBanner";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
 import { FormError } from "@/shared/ui/FormError";
 import { FormField } from "@/shared/ui/FormField";
 import { Textarea } from "@/shared/ui/textarea";
-import { toastSuccess } from "@/shared/ui/sonner";
+import { toastError, toastSuccess } from "@/shared/ui/sonner";
 import type { FormEntryOptionSource } from "../../api/entry";
 import { formRecordsByFormQueryRoot, type FormRecordScope } from "../../api/records";
 import type { FormRecordCorrected, FormRecordCorrection, FormRecordDetailResponse } from "../../api/types";
 import { fetchFormRecordCorrection, fetchRecordCorrectionOptions, sameFormCorrectionOperation, sendFormCorrection } from "../../api/workflow";
+import { FormRecordScopeContext } from "../../hooks/formRecordScope";
 import { applyEntryDependentDefaults, useEntryDependentOptions } from "../../hooks/useEntryDependentOptions";
 import { maxAttachedBytes } from "../../hooks/useFormEntryUpload";
 import { changedEntryQuestions, useEntryServerErrors } from "../../hooks/useEntryServerErrors";
-import { refreshRecordWorkflow } from "../../hooks/useRecordWorkflow";
+import { readCurrentRecordId, refreshRecordWorkflow } from "../../hooks/useRecordWorkflow";
 import { entryProjection, entryRowValues, serializeEntry } from "../../lib/entryProjection";
 import { acceptedEntryFields, reconcileEntryDraft, validateEntryDraft } from "../../lib/entrySubmission";
 import { correctionDefinitionChanged, correctionOptionsChanged, initialCorrectionDraft, originalCorrectionValue, type CorrectionDraft } from "../../lib/recordCorrection";
@@ -32,6 +36,8 @@ import { RecordForm, RecordLoadingBars } from "./RecordForm";
 interface CorrectionShell {
   title: string;
   versionNumber: number;
+  /** El aviso de que otra persona la cambió: en la pantalla completa, donde van los carteles; en el panel, arriba de todo. */
+  banner?: ReactNode;
   actions: ReactNode;
   content: ReactNode;
   onCancel: () => void;
@@ -43,7 +49,10 @@ interface Props {
   scope: FormRecordScope;
   compact?: boolean;
   onCancel: () => void;
+  /** No se pudo abrir: la respuesta cambió o ya no está. */
   onChanged: () => void;
+  /** «Ver lo nuevo», con la respuesta vigente: la misma o la corrección que la reemplazó. */
+  onSeeNew: (recordId: string) => void;
   onSaved: (result: FormRecordCorrected) => void;
   shell: (parts: CorrectionShell) => ReactNode;
 }
@@ -56,51 +65,80 @@ const editableConflicts = new Set([
   "Request.InProgress", "Forms.Entry.VersionChanged", "Forms.Record.OptionWithdrawn", "Forms.Offer.RecipientDataMissing",
 ]);
 
-function changedRecord(error: unknown): boolean {
-  return error instanceof ApiError && ([403, 404].includes(error.status)
-    || error.status === 409 && !editableConflicts.has(error.code ?? ""));
+/** Otra persona, u otra pestaña, la corrigió, la aprobó o la anuló: quien corrige elige qué hacer con lo escrito. */
+function replacedRecord(error: unknown): error is ApiError {
+  return error instanceof ApiError && error.status === 409 && !editableConflicts.has(error.code ?? "");
 }
 
-/** La misma ficha vuelve a leer tras guardar o si la versión dejó de admitir cambios. */
+/** Le sacaron el permiso mientras corregía. Una organización que dejó de estar disponible dice su propio motivo. */
+function lostPermission(error: ApiError): boolean {
+  return error.code === "Forms.Record.NotAllowed" || isPermissionLossError(error) && !isOrganizationUnavailableError(error);
+}
+
+/** El envío no tuvo respuesta: pudo haberse guardado, y repetirlo con la misma clave lo dice. */
+function unansweredSend(error: ApiError | null): boolean {
+  return error !== null && (error.isNetworkError || error.status >= 500 || error.code === "Request.InProgress");
+}
+
+/** Al irse después de un rechazo se vuelve a leer: pudo cambiar la respuesta o el permiso. */
+function rereadAfter(client: QueryClient, formId: string, rejection: unknown) {
+  if (rejection) void refreshRecordWorkflow(client, formId);
+  if (rejection instanceof ApiError && rejection.status === 403) void client.invalidateQueries({ queryKey: currentUserQueryKey });
+}
+
+/**
+ * La corrección trabaja con lo que se leyó al abrirla. Lo que se vuelve a leer mientras tanto solo sirve para avisar que otra
+ * persona la cambió: nunca borra lo escrito ni cambia la versión que se manda (concurrencia.md).
+ */
 export function RecordCorrection(props: Props) {
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
-  const { formId, detail, scope, onChanged } = props;
+  const client = useQueryClient();
+  const { formId, detail, onChanged } = props;
+  // El alcance también es el de la apertura: si cambian los permisos, lo dice el servidor al guardar.
+  const [scope] = useState(props.scope);
   const query = useQuery({
     queryKey: [...formRecordsByFormQueryRoot(formId, scope), "correction", detail.id],
     queryFn: ({ signal }) => fetchFormRecordCorrection(formId, detail.id, signal, scope),
-    meta: { silent: true }, gcTime: 0, refetchOnWindowFocus: false,
+    meta: { silent: true }, gcTime: 0, refetchOnWindowFocus: false, refetchOnReconnect: false,
   });
-  const conflict = changedRecord(query.error);
+  const refused = !query.data && query.error instanceof ApiError && [404, 409].includes(query.error.status);
   const showChanged = useEffectEvent(onChanged);
-  useEffect(() => { if (conflict) showChanged(); }, [conflict]);
+  useEffect(() => { if (refused) showChanged(); }, [refused]);
   const title = t("forms:correction.title", { number: detail.displayNumber });
-  if (!conflict && query.data && !format.isLoading) {
-    return <CorrectionEditor {...props} entry={query.data} title={title} onAdopt={() => query.refetch()} />;
+  if (query.data && !format.isLoading) {
+    return <CorrectionEditor {...props} scope={scope} latest={query.data} readError={query.error} title={title} onAdopt={() => query.refetch()} />;
   }
+  const cancel = () => { rereadAfter(client, formId, query.error); props.onCancel(); };
   return props.shell({
-    title, versionNumber: detail.versionNumber, onCancel: props.onCancel,
-    actions: <Button type="button" variant="outline" onClick={props.onCancel}>{t("common:actions.cancel")}</Button>,
-    content: query.error && !conflict ? <div className="space-y-2"><FormError message={apiErrorMessage(query.error, t)} />
+    title, versionNumber: detail.versionNumber, onCancel: cancel,
+    actions: <Button type="button" variant="outline" onClick={cancel}>{t("common:actions.cancel")}</Button>,
+    content: query.error && !refused ? <div className="space-y-2"><FormError message={apiErrorMessage(query.error, t)} />
       <Button type="button" variant="outline" onClick={() => void query.refetch()}>{t("common:actions.retry")}</Button></div>
       : <RecordLoadingBars />,
   });
 }
 
-function CorrectionEditor({ formId, detail, scope, compact, entry, title, onAdopt, onCancel, onChanged, onSaved, shell }: Props & {
-  entry: FormRecordCorrection;
+function CorrectionEditor({ formId, detail, scope, compact, latest, title, readError, onAdopt, onCancel, onSeeNew, onSaved, shell }: Props & {
+  /** La última lectura de la corrección. La primera es la base de lo que se edita y se manda. */
+  latest: FormRecordCorrection;
   title: string;
+  /** El error de la última relectura. */
+  readError: unknown;
   /** Vuelve a leer la corrección, que llega en la versión activa del formulario. */
   onAdopt: () => Promise<{ data?: FormRecordCorrection; error: unknown }>;
 }) {
-  const { t } = useTranslation(["forms", "common", "errors"]);
+  const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
   const client = useQueryClient();
+  const readScope = useContext(FormRecordScopeContext);
   const form = useId();
   const element = useRef<HTMLFormElement>(null);
+  const [entry, setEntry] = useState(latest);
+  const [openedVersion] = useState(detail.version);
   const [draft, setDraft] = useState(() => initialCorrectionDraft(entry, detail.questions, format.formatDecimalText));
   const [dirty, setDirty] = useState(false);
-  const [discardOpen, setDiscardOpen] = useState(false);
+  const [discarding, setDiscarding] = useState<"cancel" | "seeNew" | null>(null);
   const [attempted, setAttempted] = useState(false);
   const [savingResult, setSavingResult] = useState(false);
   const [invalid, setInvalid] = useState<ReadonlySet<string>>(new Set());
@@ -113,11 +151,18 @@ function CorrectionEditor({ formId, detail, scope, compact, entry, title, onAdop
     send: (input, key, { signal, onProgress }) => sendFormCorrection(input, key, signal, onProgress),
   });
   const [switching, setSwitching] = useState(false);
-  const [adoptError, setAdoptError] = useState<ApiError | null>(null);
+  const [readFailure, setReadFailure] = useState<ApiError | null>(null);
   const failure = upload.error === dismissed ? null : upload.error;
-  const conflict = changedRecord(failure);
+  // Lo dice el 409 del guardado o una relectura, de la corrección o de la ficha que la contiene. Sin la respuesta de un
+  // envío, lo releído puede ser lo que guardó esta misma persona.
+  const changedMeanwhile = replacedRecord(readError) || latest.version !== entry.version
+    || detail.version !== openedVersion && detail.version !== entry.version;
+  const conflict = replacedRecord(upload.error) ? upload.error : changedMeanwhile && !unansweredSend(upload.error) ? "read" : null;
+  const [kept, setKept] = useState<typeof conflict>(null);
+  const saving = upload.isUploading || savingResult;
+  const showConflict = conflict !== null && conflict !== kept && !saving;
   const versionChanged = failure?.code === "Forms.Entry.VersionChanged";
-  const busy = upload.isUploading || savingResult || conflict || switching;
+  const busy = saving || switching;
   const guard = useUnsavedChangesGuard(dirty || busy, correctionQueryKeys);
   const source = useMemo<FormEntryOptionSource>(() => ({
     queryKeyRoot: [...formRecordsByFormQueryRoot(formId, scope), "correction", detail.id, entry.versionId, "options"],
@@ -142,10 +187,22 @@ function CorrectionEditor({ formId, detail, scope, compact, entry, title, onAdop
 
   const values = applyEntryDependentDefaults(dependent.defaults, projection, draft.values);
   if (values !== draft.values) setDraft({ ...draft, values });
-  const showConflict = useEffectEvent(() => {
-    void refreshRecordWorkflow(client, formId).finally(onChanged);
+
+  const describe = (error: ApiError) => lostPermission(error) ? t("forms:correction.permissionLost") : apiErrorMessage(error, t);
+  const rejected = failure && !versionChanged && !replacedRecord(failure) && !Object.keys(fieldErrors).length && !reasonError ? failure : readFailure;
+  // Se guarda desde el pie, con el formulario desplazado: lo que hay que leer está arriba.
+  const notice = showConflict ? conflict : versionChanged ? failure : rejected;
+  useEffect(() => { if (notice) element.current?.scrollIntoView?.({ block: "start" }); }, [notice]);
+
+  // Si otra lectura ya trajo la pérdida del permiso, la pantalla puede cambiar y llevarse la corrección abierta.
+  const closedByScreen = useEffectEvent(() => {
+    const granted = client.getQueryData<MeResponse>(currentUserQueryKey)?.effectivePermissions.organization;
+    if (dirty && granted && !granted.includes(scope === "all" ? "formrecords.correct" : "formrecords.create")) {
+      toastError(t("forms:correction.permissionLost"));
+    }
   });
-  useEffect(() => { if (conflict) showConflict(); }, [conflict]);
+  useEffect(() => () => closedByScreen(), []);
+
   useEffect(() => {
     if (failure?.code === "Forms.Record.OptionWithdrawn") void client.invalidateQueries({ queryKey: source.queryKeyRoot });
   }, [client, failure?.code, source]);
@@ -153,21 +210,26 @@ function CorrectionEditor({ formId, detail, scope, compact, entry, title, onAdop
   function update(change: Partial<CorrectionDraft>) {
     setDraft((current) => ({ ...current, ...change }));
     setDirty(true);
+    setReadFailure(null);
     // Un error por pregunta se va al cambiar su pregunta; los demás, con cualquier cambio.
     const questions = (["values", "files", "rows", "retained"] as const)
       .flatMap((field) => field in change ? changedEntryQuestions(draft[field], change[field]) : []);
     if (!server.hasErrors || server.clear(questions)) setDismissed(upload.error);
   }
 
-  /** Pasa a la versión nueva como la carga: conserva lo compatible y el motivo, y vuelve a validar desde cero. */
+  /**
+   * Pasa a la versión nueva del formulario como la carga: conserva lo compatible y el motivo, y vuelve a validar desde cero.
+   * La versión de la respuesta sigue siendo la que se leyó al abrir.
+   */
   async function adopt() {
     setSwitching(true);
-    setAdoptError(null);
+    setReadFailure(null);
     try {
       const { data: next, error } = await onAdopt();
-      if (error instanceof ApiError) setAdoptError(error);
+      if (error instanceof ApiError && !replacedRecord(error)) setReadFailure(error);
       if (!next || next.versionId === entry.versionId) return;
       const accepted = acceptedEntryFields(entry, next);
+      setEntry({ ...next, version: entry.version });
       setDraft((current) => ({
         ...current, ...reconcileEntryDraft(entry, next, current),
         retained: Object.fromEntries(Object.entries(current.retained).filter(([fieldId]) => accepted.has(fieldId))),
@@ -180,10 +242,31 @@ function CorrectionEditor({ formId, detail, scope, compact, entry, title, onAdop
     }
   }
 
+  function leave() {
+    rereadAfter(client, formId, upload.error ?? conflict);
+    if (guard.isBlocked) guard.leave(); else onCancel();
+  }
+
   function requestClose() {
     if (busy) return;
-    if (dirty) setDiscardOpen(true);
-    else onCancel();
+    if (dirty) setDiscarding("cancel");
+    else leave();
+  }
+
+  /** Lleva a la respuesta vigente: la pantalla se lleva la corrección. Si no se puede leer, sigue como estaba. */
+  async function seeNew() {
+    setSwitching(true);
+    setReadFailure(null);
+    try {
+      const recordId = await readCurrentRecordId(client, formId, detail.id, readScope);
+      guard.allowNextNavigation();
+      void refreshRecordWorkflow(client, formId);
+      onSeeNew(recordId);
+    } catch (error) {
+      if (error instanceof ApiError) setReadFailure(error);
+      setSwitching(false);
+      setDiscarding(null);
+    }
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -197,6 +280,7 @@ function CorrectionEditor({ formId, detail, scope, compact, entry, title, onAdop
       return;
     }
     setDismissed(upload.error);
+    setReadFailure(null);
     const serialized = serializeEntry(entry.questions, draft.values, draft.files, entryRowValues(draft.rows), draft.retained);
     const keepFileIds = projection.shown.flatMap(({ fieldId }) => draft.retained[fieldId]?.map(({ id }) => id) ?? []);
     const result = await upload.start({ formId, recordId: detail.id, scope, versionId: entry.versionId, version: entry.version, reason, ...serialized, keepFileIds });
@@ -210,7 +294,7 @@ function CorrectionEditor({ formId, detail, scope, compact, entry, title, onAdop
     }
   }
 
-  const body = <form id={form} ref={element} noValidate className="flex min-w-0 flex-col gap-3" onSubmit={(event) => void submit(event)}>
+  const body = <form id={form} ref={element} noValidate className="flex min-w-0 scroll-mt-96 flex-col gap-3" onSubmit={(event) => void submit(event)}>
     {correctionDefinitionChanged(entry, detail) ? <p role="status" className="rounded-lg border border-[var(--borde)] bg-[var(--s2)] p-3 text-sm">
       {t("forms:correction.versionChanged", { from: format.formatInteger(detail.versionNumber), to: format.formatInteger(entry.versionNumber) })}
     </p> : correctionOptionsChanged(entry, detail.values) ? <p role="status" className="rounded-lg border border-[var(--borde)] bg-[var(--s2)] p-3 text-sm">
@@ -220,9 +304,9 @@ function CorrectionEditor({ formId, detail, scope, compact, entry, title, onAdop
     {dependent.failed ? <Button type="button" variant="outline" className="self-start" onClick={dependent.retry}>{t("common:actions.retry")}</Button> : null}
     {versionChanged ? <FormError tone="warning" message={<>
       <span>{failure.detail ?? t("forms:recordEntry.versionChanged", { name: entry.name })}</span>
-      {adoptError && <span>{apiErrorMessage(adoptError, t)}</span>}
+      {readFailure && <span>{describe(readFailure)}</span>}
       <Button type="button" variant="outline" onClick={() => void adopt()} pending={switching}>{t("forms:recordEntry.adoptVersion")}</Button>
-    </>} /> : failure && !conflict && !Object.keys(fieldErrors).length && !reasonError ? <FormError message={apiErrorMessage(failure, t)} /> : null}
+    </>} /> : rejected ? <FormError message={describe(rejected)} /> : null}
     {upload.exceededLimit ? <FormError message={t("forms:recordEntry.files.errors.totalSize", { totalSize: format.formatFileSize(upload.exceededLimit) })} /> : null}
     <RecordForm mode="correction" formId={formId} entry={entry} values={draft.values} files={draft.files} rowDrafts={draft.rows} retained={draft.retained}
       disabled={busy} compact={compact} optionSource={source} dependentOptions={dependent.summaries} errors={errors} errorRequest={errorRequest}
@@ -252,18 +336,22 @@ function CorrectionEditor({ formId, detail, scope, compact, entry, title, onAdop
       </p>
     </div>
   </form>;
+  // «Ver lo nuevo» pregunta lo mismo que «Cancelar», con el diálogo de la corrección.
+  const banner = <ConcurrencyBanner conflict={showConflict} isDirty={false} onContinueEditing={() => setKept(conflict)}
+    onSeeNew={() => { if (dirty) setDiscarding("seeNew"); else if (!busy) void seeNew(); }} />;
   // Sueltos: el pie fijo del teléfono le da su medida a cada botón.
   const actions = <>
     <Button type="button" variant="outline" disabled={busy} onClick={requestClose}>{t("common:actions.cancel")}</Button>
-    <Button form={form} type="submit" pending={busy} disabledReason={blocked} pendingLabel={t("forms:correction.saving")}>
+    <Button form={form} type="submit" pending={busy} disabledReason={blocked} pendingLabel={t(saving ? "forms:correction.saving" : "common:states.loading")}>
       {wait.label ?? t("forms:correction.save")}
     </Button>
   </>;
   return <>
-    {shell({ title, versionNumber: entry.versionNumber, actions, content: body, onCancel: requestClose })}
-    <ConfirmDialog open={discardOpen || guard.isBlocked} title={t("forms:correction.discardTitle")}
+    {shell({ title, versionNumber: entry.versionNumber, banner, actions, content: body, onCancel: requestClose })}
+    <ConfirmDialog open={discarding !== null || guard.isBlocked} title={t("forms:correction.discardTitle")}
       cancelLabel={t("forms:correction.continue")} confirmLabel={t("forms:correction.discard")} destructive
-      onConfirm={() => { if (guard.isBlocked) guard.leave(); else onCancel(); }}
-      onOpenChange={(open) => { if (!open) { setDiscardOpen(false); guard.stay(); } }} />
+      pending={discarding === "seeNew" ? switching : undefined} pendingLabel={t("common:states.loading")}
+      onConfirm={() => { if (discarding === "seeNew" && !guard.isBlocked) void seeNew(); else leave(); }}
+      onOpenChange={(open) => { if (!open) { setDiscarding(null); guard.stay(); } }} />
   </>;
 }

@@ -8,6 +8,7 @@ import { isReauthenticationCancelled, useRecentAuthenticationPurpose } from "@/s
 import { useFormat } from "@/shared/format/useFormat";
 import { useCursorList } from "@/shared/hooks/useCursorList";
 import { useDialogFailure } from "@/shared/hooks/useDialogFailure";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { Button } from "@/shared/ui/button";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
@@ -30,6 +31,7 @@ import {
 export function TemplatePublication({ template }: { readonly template: PlatformTemplate }) {
   const { t } = useTranslation(["formsLibrary", "common"]);
   const format = useFormat();
+  const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const history = useCursorList(platformTemplateVersionsQueryKey(template.id),
     (after, signal) => fetchPlatformTemplateVersions(template.id, { After: after ?? undefined }, signal), { meta: { silent: true } });
   const lastPublishedAt = template.lastPublishedAtUtc ?? template.publishedVersion?.publishedAtUtc;
@@ -54,7 +56,7 @@ export function TemplatePublication({ template }: { readonly template: PlatformT
     </Section>
     {/* Sin ninguna publicación el historial estaría vacío y repetiría «Todavía no se publicó.» de arriba. */}
     {lastPublishedAt ? <Section title={t("formsLibrary:version")}>
-      <DataTable columns={columns} rows={history.items} rowKey={(item) => String(item.number)}
+      <DataTable preferList={narrow} columns={columns} rows={history.items} rowKey={(item) => String(item.number)}
         mobileRow={(row) => <ListCard title={t("formsLibrary:versionNumber", { number: format.formatInteger(row.number) })} fields={[
           { label: t("formsLibrary:publicationDate"), value: <DateText value={row.publishedAtUtc} kind="dateTime" /> },
           { label: t("formsLibrary:operator"), value: row.publishedBy },
@@ -82,7 +84,7 @@ export function TemplatePublishDialog({ template, onClose, onPublished }: {
   const failure = useDialogFailure(onClose, platformTemplatesQueryRoot,
     ["Forms.Template.NothingToPublish", "Forms.Template.NotPublished"]);
   const title = t(template.state === "Retired" ? "formsLibrary:republish" : "formsLibrary:publish");
-  useRecentAuthenticationPurpose(title);
+  useRecentAuthenticationPurpose(t(template.state === "Retired" ? "formsLibrary:reauth.republish" : "formsLibrary:reauth.publish"));
   const check = useQuery({ queryKey: ["platform", "form-template-publication-check", template.id, template.version],
     queryFn: ({ signal }) => checkTemplatePublication(template.id, signal), retry: false, gcTime: 0, meta: { silent: true } });
   const publish = useMutation({ mutationFn: (value: string) => publishPlatformTemplate(template.id, { version: template.version, reason: value }),
@@ -102,19 +104,40 @@ export function TemplatePublishDialog({ template, onClose, onPublished }: {
   const publishLabel = check.data ? t("formsLibrary:publishVersion", { number: format.formatInteger(check.data.nextVersionNumber) }) : title;
   const publishDisabledReason = check.isPending ? t("forms:publication.reasons.waitCheck") : t("formsLibrary:publicationBlocked");
   const labelOf = (issue: ApiSchemas["FormPublicationIssueResponse"]) => {
-    const question = template.draft.questions.find(({ fieldId }) => fieldId === issue.fieldId);
-    if (question) return question.label;
-    const section = template.draft.titles.find(({ titleId }) => titleId === issue.titleId);
-    if (section) return section.text;
-    const target = /^(questions|catalogs|rules)(?:\[(\d+)\]|\.(\d+))/i.exec(issue.path);
-    if (target) {
-      const index = Number(target[2] ?? target[3]);
-      if (target[1].toLowerCase() === "questions") return template.draft.questions[index]?.label || t("forms:formEditor.questions.untitled");
-      if (target[1].toLowerCase() === "catalogs") return template.draft.catalogs[index]?.name ?? t("formsLibrary:catalogs");
-      return t("forms:rules.name", { n: format.formatInteger(index + 1) });
+    const { questions, titles, catalogs } = template.draft;
+    const target = /^(questions|titles|catalogs|rules)(?:\[(\d+)\]|\.(\d+))/i.exec(issue.path);
+    const kind = target?.[1].toLowerCase();
+    const index = target ? Number(target[2] ?? target[3]) : -1;
+    const n = format.formatInteger(index + 1);
+    const question = questions.find(({ fieldId }) => fieldId === issue.fieldId);
+    if (question || kind === "questions") {
+      const label = (question ?? questions[index])?.label.trim()
+        || (kind === "questions" ? t("formsLibrary:questionNumber", { n }) : t("forms:formEditor.questions.untitled"));
+      const option = /\.options(?:(?:\[(\d+)\]|\.(\d+))|$)/i.exec(issue.path);
+      if (!option) return label;
+      const position = option[1] ?? option[2];
+      return `${label} · ${position === undefined ? t("forms:formEditor.questions.fields.options")
+        : t("forms:formEditor.questions.fields.optionLabel", { n: format.formatInteger(Number(position) + 1) })}`;
     }
-    return issue.path.toLowerCase().startsWith("pdfdesign") ? t("formsLibrary:templatePdf") : t("formsLibrary:template");
+    const section = titles.find(({ titleId }) => titleId === issue.titleId);
+    if (section || kind === "titles") {
+      return (section ?? titles[index])?.text.trim()
+        || (kind === "titles" ? t("formsLibrary:titleNumber", { n }) : t("forms:formEditor.questions.untitledSection"));
+    }
+    if (kind === "catalogs") return catalogs[index]?.name || t("formsLibrary:catalogs");
+    if (kind === "rules") return t("forms:rules.name", { n });
+    const path = issue.path.toLowerCase();
+    return path === "name" ? t("formsLibrary:name")
+      : path === "submitlabel" ? t("forms:formEditor.fields.submitLabel")
+        : path === "suggestedprefix" ? t("formsLibrary:suggestedPrefix")
+          : path === "description" ? t("formsLibrary:description")
+            : path === "questions" ? t("forms:formEditor.questions.section")
+              : path === "catalogs" ? t("formsLibrary:catalogs")
+                : path === "rules" ? t("formsLibrary:rules")
+                  : path.startsWith("pdfdesign") ? t("formsLibrary:templatePdf") : t("formsLibrary:template");
   };
+  const incompleteText = ({ path }: ApiSchemas["FormPublicationIssueResponse"]) => /^questions$/i.test(path) ? t("forms:publishDialog.issues.noQuestions")
+    : /^titles.*\.start$/i.test(path) ? t("forms:publishDialog.issues.titleNoQuestions") : t("formsLibrary:incompleteTemplateIssue");
   return <Dialog open onOpenChange={(open) => { if (!open && !publish.isPending) close(); }}>
     <DialogContent aria-describedby={undefined} showCloseButton={false} onCloseAutoFocus={restoreFocus} onOpenAutoFocus={(event) => { event.preventDefault(); cancel.current?.focus(); }}>
       <DialogHeader><DialogTitle>{title}</DialogTitle></DialogHeader>
@@ -127,9 +150,9 @@ export function TemplatePublishDialog({ template, onClose, onPublished }: {
             {issues.length ? <section className="space-y-1 rounded border border-[var(--peligro)] p-3">
               <h3 className="font-semibold">{t("formsLibrary:publicationProblems")}</h3>
               <ul className="list-disc pl-5">{issues.map((issue, index) => <li key={index}>
-                <strong className="mr-1">{labelOf(issue)}</strong>
+                <strong>{labelOf(issue)}{":"}</strong>{" "}
                 {issue.code === "Forms.Template.Invalid" ? t("formsLibrary:invalidTemplateIssue")
-                  : issue.code === "Forms.Template.Incomplete" ? t("formsLibrary:incompleteTemplateIssue")
+                  : issue.code === "Forms.Template.Incomplete" ? incompleteText(issue)
                     : t(issue.code, { ns: "errors", defaultValue: t("formsLibrary:templateIssue") })}
               </li>)}</ul>
             </section> : null}
@@ -137,7 +160,7 @@ export function TemplatePublishDialog({ template, onClose, onPublished }: {
               <h3 className="font-semibold">{t("formsLibrary:whatPublishes")}</h3>
               <p className="text-sm text-[var(--t2)]"><DateText value={check.data.draftSavedAtUtc} kind="dateTime" /></p>
               {changes.length ? <ul className="list-disc pl-5">{changes.map((change, index) => <li key={index}>
-                <span className="mr-2 font-semibold">{t(`formsLibrary:changes.${change.kind}`)}</span>{change.label}
+                <strong>{t(`formsLibrary:changes.${change.kind}`)}{":"}</strong>{" "}{change.label}
               </li>)}</ul> : <p className="text-sm">{t("formsLibrary:noChanges")}</p>}
             </section>
           </> : null}

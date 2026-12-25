@@ -146,11 +146,13 @@ export function CatalogsPage({ me }: ModuleContentProps) {
   // 300 ms de debounce, y no la anterior que queda a la vista mientras carga.
   const emptyList = !filtered && !query.search && !catalogs.isPlaceholderData && catalogs.data?.totalCount === 0;
   // «7 catálogos · 6 activos» (262); sin ninguno, «Sin catálogos». Mientras la lista carga o si falló, la banda va sin
-  // resumen, aunque filter-counts haya respondido.
-  const summary = totals && !catalogs.isPending && !catalogs.error ? totals.all === 0 ? t("forms:catalogs.summaryEmpty") : <>
-    <span>{t("forms:catalogs.summaryTotal", countOf(format, totals.all))}</span><SublineSeparator />
-    <span>{t("forms:catalogs.summaryActive", countOf(format, totals.active))}</span>
-  </> : undefined;
+  // resumen, aunque filter-counts haya respondido. Si alguno falló va `null`: en el teléfono, a quien solo consulta no le
+  // queda una banda vacía.
+  const summary = catalogs.error || (counts.isError && !totals) ? null : !totals || catalogs.isPending ? undefined
+    : totals.all === 0 ? t("forms:catalogs.summaryEmpty") : <>
+      <span>{t("forms:catalogs.summaryTotal", countOf(format, totals.all))}</span><SublineSeparator />
+      <span>{t("forms:catalogs.summaryActive", countOf(format, totals.active))}</span>
+    </>;
   const create = canManage ? <Button asChild variant="outline" className="min-h-11 shrink-0 bg-[var(--superficie)] text-[var(--marca-tx)] max-md:px-2 max-md:text-xs">
     <Link to={newCatalogPath} state={origin("")}>{phone ? null : <Plus aria-hidden="true" className="size-3.5" strokeWidth={2.25} />}{t("forms:catalogs.new")}</Link>
   </Button> : null;

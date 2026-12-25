@@ -43,7 +43,7 @@ const tabIcons: Record<SettingsTab, typeof Files> = {
   all: SlidersHorizontal, files: Files, documents: ScanText, reading: ScanText, periods: Clock3,
 };
 // El rótulo, el campo y su aviso salen de FormField: `contents` los ubica en la grilla de la fila.
-const platformRow = "grid items-center gap-x-3 gap-y-1 border-b border-[var(--borde)] px-4 py-3.5 last:border-none md:px-5 @md:grid-cols-[minmax(0,1fr)_auto] [&_input]:w-20 [&_input]:text-right [&>div]:contents [&>div>p]:col-span-full";
+const platformRow = "grid items-center gap-x-3 gap-y-1 border-b border-[var(--borde)] px-4 py-3.5 last:border-none md:px-5 @md:grid-cols-[minmax(0,1fr)_12rem] [&_input]:w-20 [&_input]:text-right [&>div]:contents [&>div>p]:col-span-full";
 const organizationColumns = "@xl:grid-cols-[minmax(0,1fr)_7rem_9rem_7rem]";
 const organizationRow = `grid grid-cols-3 items-center gap-x-3 gap-y-1 border-b border-[var(--borde)] px-4 py-3 last:border-none md:px-5 ${organizationColumns}
   [&>div]:contents [&>div>:first-child]:col-span-full [&>div>:nth-child(2)]:col-start-1 [&>div>:nth-child(2)]:row-start-3 [&>div>p]:col-span-full [&>div>p]:row-start-4

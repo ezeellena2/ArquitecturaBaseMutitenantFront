@@ -64,7 +64,7 @@ export function ReadingFields({ fields, questions, onChange, lockAll = false, al
       const selectedData = field.data ? [{ value: field.data, label: dataLabel(field.data) }] : undefined;
       const validations = isChatPrefillData(field.data) ? [] : validationsFor(question.type);
       const catalog = question.catalog;
-      return <fieldset key={field.fieldId} className="grid min-w-0 gap-3 rounded-lg border border-[var(--borde)] px-3 py-2 lg:grid-cols-2">
+      return <fieldset key={field.fieldId} className="relative grid min-w-0 grid-cols-1 gap-3 rounded-lg border border-[var(--borde)] px-3 py-2 max-md:pt-3.5 lg:grid-cols-2">
         <legend className="px-1 text-sm font-semibold">{question.label}</legend>
         <FormField label={t("documents.data")} required>
           <Picker value={field.data || null} selectedOptions={selectedData}
@@ -73,15 +73,15 @@ export function ReadingFields({ fields, questions, onChange, lockAll = false, al
             onChange={(data) => update({ ...field, data, validations: isChatPrefillData(data) ? [] : field.validations })} />
         </FormField>
         <FormField label={t("documents.validationsTitle")} help={locked.length ? t("documents.locked") : undefined}>
-          <Picker multiple value={field.validations}
+          <Picker multiple value={field.validations} placeholder={t("documents.noValidations")}
             options={validations.map((value) => ({ value, label: t(`documents.validations.${value}`),
               disabledReason: locked.includes(value) ? t("documents.locked") : undefined }))}
             onChange={(values) => update({ ...field, validations: validations.filter((rule) => values.includes(rule) || locked.includes(rule)) })} />
         </FormField>
         {catalog && <ReadingCatalogMatch catalog={catalog} value={field.catalogMatch}
           allowLookup={allowCatalogLookup} onChange={(catalogMatch) => update({ ...field, catalogMatch })} />}
-        <div className="justify-self-end">
-          <IconButton label={t("documents.removeReadingField", { name: question.label })}
+        <div className="absolute top-0 right-1 max-md:-top-2">
+          <IconButton className="max-md:size-11" label={t("documents.removeReadingField", { name: question.label })}
             disabled={locked.length > 0} onClick={() => onChange(fields.filter(({ fieldId }) => fieldId !== field.fieldId))}><Trash2 /></IconButton>
         </div>
       </fieldset>;

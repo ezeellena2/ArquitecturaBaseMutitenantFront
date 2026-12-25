@@ -222,7 +222,7 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, save
   }
 
   if (!id || (!columnsQuery.isPending && !columnsQuery.data && isNotFoundError(columnsQuery.error))) {
-    return <NotFoundPage homePath={homeOf("business")} screen={t("forms:form.screen")} back={back} />;
+    return <NotFoundPage homePath={homeOf("business")} back={back} />;
   }
 
   if (!columnsQuery.isPending && !columnsQuery.data) {
@@ -246,7 +246,7 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, save
   }
 
   if (activeVersionNumber == null) {
-    return <NotFoundPage homePath={homeOf("business")} screen={t("forms:form.screen")} back={back} />;
+    return <NotFoundPage homePath={homeOf("business")} back={back} />;
   }
 
   const columns = columnsQuery.data;

@@ -38,7 +38,7 @@ export function TemplatePdfEditor({ design, title, questions, editable, onChange
     onChange({ ...draft, ...value });
   }
 
-  return <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(20rem,2fr)_minmax(15rem,3fr)]">
+  return <div className="grid min-w-0 grid-cols-1 gap-4 max-md:m-3 lg:grid-cols-[minmax(20rem,2fr)_minmax(15rem,3fr)]">
     <Section title={t("forms:pdf.document")} phone="inset">
       <SectionFields className="flex flex-col gap-4">
         <FormField label={t("forms:pdf.name")} required><Input value={draft.name} disabled={!editable}

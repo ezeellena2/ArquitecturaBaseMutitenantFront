@@ -5,6 +5,7 @@ import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
 import { useFormat } from "@/shared/format/useFormat";
 import { Button } from "@/shared/ui/button";
 import { cn } from "@/shared/lib/utils";
+import { ChevronDownIcon } from "@/shared/ui/icons";
 import { InfoTip } from "@/shared/ui/InfoTip";
 import { loadingBlock } from "@/shared/ui/PageLoading";
 import { SegmentedControl } from "@/shared/ui/SegmentedControl";
@@ -41,7 +42,7 @@ function CatalogPhone({ header, subtitle, busy, children }: {
 
 /**
  * «Así lo ve quien lo recibe» en la compu (FRM-Catalogo): «Una opción | Varias», chico y centrado, y el teléfono. Con una, la
- * pregunta cerrada con «⌄» y, al tocarla, la lista como la dibuja WhatsApp, con «‹ Pregunta»; con varias, «Elegí hasta 3» debajo
+ * pregunta cerrada con su flecha y, al tocarla, la lista como la dibuja WhatsApp, con «‹ Pregunta»; con varias, «Elegí hasta 3» debajo
  * de «× Formulario» y las casillas en la hoja. «Enviar» va apagado hasta elegir algo. Es una vista previa: los radios y las
  * casillas imitan WhatsApp y no se mandan. El segmentado es la excepción de dos vistas de lo mismo, y los radios, la de las
  * vistas previas (picker-usage.test.ts). El rótulo es «Pregunta»: el catálogo no sabe qué pregunta lo va a usar.
@@ -95,7 +96,7 @@ export function CatalogPreviewPhone({ options, withSwitch = true }: { options: r
             <span>{question}</span>
             <button type="button" onClick={() => setOpen(true)} disabled={options.length === 0}
               className={cn("flex h-[2.125rem] items-center justify-between rounded-[0.5rem] border border-[var(--borde2)] px-2.5 text-left", chosenText ? "text-[var(--t1)]" : "text-[var(--t3)]")}>
-              {chosenText ?? t("forms:catalog.preview.choose")}<span aria-hidden="true">{"⌄"}</span>
+              {chosenText ?? t("forms:catalog.preview.choose")}<ChevronDownIcon className="size-3.5 shrink-0" />
             </button>
           </div>
           {send}

@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
-import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
@@ -593,6 +593,94 @@ describe("Formularios (FRM-Formularios y M-FRM-Formularios)", () => {
     } finally {
       restore390();
     }
+  });
+});
+
+// responsive.md: en el teléfono la banda guarda su lugar mientras carga y no se dibuja sin nada adentro.
+describe("Formularios: la banda del teléfono de quien no crea", () => {
+  const band = (container: HTMLElement) => container.querySelector<HTMLElement>("[data-slot=page-cover]");
+  const failure = () => HttpResponse.json({ status: 500, title: "Error" }, { status: 500 });
+  const ownForms = [{ id: "f-visita", name: "Visita a cliente", ownCount: 2, canLoad: true }, { id: "f-propio", name: "Control de vehículo", ownCount: 0, canLoad: true }];
+  let restore: () => void;
+  beforeEach(() => { restore = asPhone(); });
+  afterEach(() => restore());
+
+  it.each([
+    ["ve los formularios", ["forms.read"], "forms"],
+    ["solo ve respuestas", ["formrecords.read"], "forms/overview"],
+    ["solo carga", ["formrecords.create"], "forms/entry"],
+    ["solo aprueba", ["formapprovals.decide"], "forms/pending"],
+  ] as const)("si la lista no carga, a quien %s no le queda una vacía", async (_who, permissions, path) => {
+    serve();
+    server.use(http.get(`/api/organization/${path}`, failure));
+    const { container } = mountForms(formsMember(permissions), listPath);
+    expect(await screen.findByRole("button", { name: "Reintentar" })).toBeVisible();
+    expect(band(container)).toBeNull();
+  });
+
+  it("si solo falla la cuenta, la lista se ve sin una banda vacía", async () => {
+    serve();
+    server.use(http.get("/api/organization/forms/filter-counts", failure));
+    const { container } = mountForms(formReader, listPath);
+    expect(await screen.findByRole("button", { name: "Control de vehículo" })).toBeVisible();
+    await waitFor(() => expect(band(container)).toBeNull());
+  });
+
+  it("quien solo aprueba ve la lista sin banda, tampoco mientras carga", async () => {
+    let answer!: () => void;
+    const waiting = new Promise<void>((resolve) => { answer = resolve; });
+    server.use(http.get("/api/organization/forms/pending", async () => {
+      await waiting;
+      return HttpResponse.json({ items: [{ id: "f-visita", name: "Visita a cliente", pending: 1 }], page: 1, pageSize: 10, totalCount: 1,
+        totalPages: 1, hasPrevious: false, hasNext: false });
+    }));
+    const { container } = mountForms(formsMember(["formapprovals.decide"]), listPath);
+    expect(await screen.findByRole("searchbox", { name: "Buscar formulario" })).toBeVisible();
+    expect(band(container)).toBeNull();
+    answer();
+    expect(await screen.findByText("1 por aprobar")).toBeVisible();
+    expect(band(container)).toBeNull();
+  });
+
+  it("quien solo carga sigue leyendo cuántos hay mientras busca, y sin esa cuenta no queda una banda vacía", async () => {
+    let countFails = false;
+    server.use(http.get("/api/organization/forms/entry", ({ request }) => {
+      const search = new URL(request.url).searchParams.get("search");
+      if (!search && countFails) return failure();
+      const items = ownForms.filter(({ name }) => name.toLowerCase().includes(search ?? ""));
+      return HttpResponse.json({ items, page: 1, pageSize: 10, totalCount: items.length, totalPages: 1, hasPrevious: false, hasNext: false });
+    }));
+    const me = formsMember(["formrecords.create"]);
+    const { container, unmount, user } = mountForms(me, listPath);
+    await waitFor(() => expect(band(container)).toHaveTextContent("2 activos"));
+    await user.type(screen.getByRole("searchbox", { name: "Buscar formulario" }), "visita");
+    await waitFor(() => expect(screen.queryByRole("link", { name: "Control de vehículo" })).not.toBeInTheDocument());
+    expect(screen.getByRole("link", { name: "Visita a cliente" })).toBeVisible();
+    expect(band(container)).toHaveTextContent("2 activos");
+    unmount();
+
+    // Sin lo que ya había leído, la cuenta puede fallar.
+    countFails = true;
+    const searched = mountForms(me, `${listPath}?search=visita`);
+    expect(await screen.findByRole("link", { name: "Visita a cliente" })).toBeVisible();
+    await waitFor(() => expect(band(searched.container)).toBeNull());
+  });
+
+  it("quien aprueba sigue leyendo cuántos esperan mientras busca entre ellos, y no se cuentan de más en otro estado", async () => {
+    serve((url) => (url.searchParams.get("search") ? [] : [row("f-visita", "Visita a cliente", { pending: 1 })]));
+    const me = formsMember(["forms.read", "formapprovals.decide"]);
+    const { container, unmount, user } = mountForms(me, `${listPath}?status=pendingApproval`);
+    await waitFor(() => expect(band(container)).toHaveTextContent("1 formulario con algo por aprobar"));
+    await user.type(screen.getByRole("searchbox", { name: "Buscar formulario" }), "zona");
+    expect(await screen.findByText("Ningún formulario coincide con los filtros.")).toBeVisible();
+    expect(band(container)).toHaveTextContent("1 formulario con algo por aprobar");
+    unmount();
+
+    requests = [];
+    const active = mountForms(me, `${listPath}?search=zona`);
+    expect(await screen.findByText("Ningún formulario coincide con los filtros.")).toBeVisible();
+    await waitFor(() => expect(band(active.container)).toHaveTextContent("4 activos"));
+    expect(requests.map((url) => url.searchParams.get("search"))).toEqual(["zona"]);
   });
 });
 

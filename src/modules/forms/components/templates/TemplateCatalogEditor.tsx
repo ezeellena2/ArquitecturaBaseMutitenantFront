@@ -5,9 +5,14 @@ import { createRequestUuid } from "@/shared/api/requestUuid";
 import type { ApiSchemas } from "@/shared/api/types";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { useFormat } from "@/shared/format/useFormat";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
+import { useAppChrome } from "@/shared/ui/app/AppChrome";
+import { ListCard } from "@/shared/ui/app/ListRow";
 import { Button } from "@/shared/ui/button";
 import { CheckboxField } from "@/shared/ui/CheckboxField";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
+import { FilterBar } from "@/shared/ui/FilterBar";
+import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { FormField } from "@/shared/ui/FormField";
 import { TrashIcon } from "@/shared/ui/icons";
 import { Input } from "@/shared/ui/input";
@@ -39,6 +44,9 @@ export function TemplateCatalogTable({ templateId, catalogs, questions, editable
 }) {
   const { t } = useTranslation("formsLibrary");
   const format = useFormat();
+  const { phone } = useAppChrome();
+  // Con el menú abierto, una pantalla mediana no da para las cinco columnas.
+  const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const [sort, setSort] = useState("name");
   const { state: listState } = useLocation();
   const labels = new Map<string, string[]>();
@@ -54,6 +62,10 @@ export function TemplateCatalogTable({ templateId, catalogs, questions, editable
     const other = catalogs.find(({ fields }) => fields.some(({ sourceCatalogRef }) => sourceCatalogRef === catalog.catalogRef));
     if (other) return t("catalogUsedByCatalog", { name: other.name });
   };
+  const rowActions = (catalog: FormTemplateCatalog) => <RowActions label={t("catalogActions", { name: catalog.name })} title={catalog.name} actions={[{
+    label: t("removeCatalog"), accessibleName: t("removeCatalog"), icon: TrashIcon, destructive: true, disabledReason: removeReason(catalog),
+    onSelect: () => onRemove(catalog.catalogRef),
+  }]} />;
   const columns: Column<FormTemplateCatalog>[] = [
     { type: "custom", id: "name", header: t("name"), sortable: true, sortValue: (catalog) => catalog.name, mobile: "primary",
       cell: (catalog) => <Link className="font-semibold text-[var(--marca-tx)] hover:underline"
@@ -61,11 +73,7 @@ export function TemplateCatalogTable({ templateId, catalogs, questions, editable
     { type: "text", id: "source", header: t("catalogOrigin"), sortable: true, value: (catalog) => format.formatEnum("FormCatalogSource", catalog.source) },
     { type: "text", id: "question", header: t("usedQuestion"), sortable: true, value: used },
     { type: "integer", id: "options", header: t("catalogOptions"), sortable: true, value: optionsCount },
-    ...(editable ? [{ type: "actions", id: "actions", header: t("actions"), cell: (catalog) =>
-      <RowActions label={t("catalogActions", { name: catalog.name })} title={catalog.name} actions={[{
-        label: t("removeCatalog"), accessibleName: t("removeCatalog"), icon: TrashIcon, destructive: true, disabledReason: removeReason(catalog),
-        onSelect: () => onRemove(catalog.catalogRef),
-      }]} /> } satisfies Column<FormTemplateCatalog>] : []),
+    ...(editable ? [{ type: "actions", id: "actions", header: t("actions"), cell: rowActions } satisfies Column<FormTemplateCatalog>] : []),
   ];
   const descending = sort.startsWith("-");
   const sortField = sort.replace(/^-/, "");
@@ -79,11 +87,20 @@ export function TemplateCatalogTable({ templateId, catalogs, questions, editable
   });
   return <Section title={t("catalogsOfTemplate")}>
     <SectionFields className="flex flex-col gap-3">
-      {editable ? <Button type="button" variant="outline" className="self-start" onClick={onAdd}
-
-        disabledReason={catalogs.length >= validationConstraints.FormTemplateDraft.catalogs.maxItems
-          ? t("catalogLimit", { n: format.formatInteger(validationConstraints.FormTemplateDraft.catalogs.maxItems) }) : undefined}>{t("addCatalog")}</Button> : null}
-      <DataTable rows={rows} columns={columns} rowKey={(catalog) => catalog.catalogRef} emptyTitle={t("noCatalogs")}
+      <div className="flex flex-wrap items-center gap-3 empty:hidden">
+        {editable ? <Button type="button" variant="outline" onClick={onAdd}
+          disabledReason={catalogs.length >= validationConstraints.FormTemplateDraft.catalogs.maxItems
+            ? t("catalogLimit", { n: format.formatInteger(validationConstraints.FormTemplateDraft.catalogs.maxItems) }) : undefined}>{t("addCatalog")}</Button> : null}
+        {narrow && !phone && catalogs.length > 1 ? <FilterBar label={t("catalogsOfTemplate")} filters={[]} onClear={() => setSort("name")}
+          className="ml-auto border-0 md:p-0" sort={{ columns, value: sort, onChange: setSort }} /> : null}
+      </div>
+      <DataTable preferList={narrow} rows={rows} columns={columns} rowKey={(catalog) => catalog.catalogRef} emptyTitle={t("noCatalogs")}
+        mobileRow={(catalog) => <ListCard title={catalog.name || t("editCatalog")} to={platformTemplateCatalogPath(templateId, catalog.catalogRef)} state={listState}
+          trailing={editable ? rowActions(catalog) : undefined} fields={[
+            { label: t("catalogOrigin"), value: format.formatEnum("FormCatalogSource", catalog.source) },
+            { label: t("usedQuestion"), value: used(catalog) ?? <EmptyValue /> },
+            { label: t("catalogOptions"), value: catalog.source === "Manual" ? format.formatInteger(catalog.items.length) : <EmptyValue /> },
+          ]} />}
         sort={sort} onSortChange={setSort} />
     </SectionFields>
   </Section>;
@@ -159,8 +176,8 @@ export function TemplateCatalogEditor({ catalog, catalogs, editable, onChange, o
             {t("formsLibrary:addItem")}</Button> : null}
         </SectionFields>
       </Section>
-      <PresentationEditor value={catalog.presentation ?? defaultPresentation} onChange={(presentation) => update({ presentation })} fields={catalog.fields}
-        valueType={catalog.valueType} example={example} issues={{ count: 0, examples: [] }} editable={editable} />
+      <div className="max-md:mx-4"><PresentationEditor value={catalog.presentation ?? defaultPresentation} onChange={(presentation) => update({ presentation })} fields={catalog.fields}
+        valueType={catalog.valueType} example={example} issues={{ count: 0, examples: [] }} editable={editable} /></div>
     </> : null}
   </div>;
 }

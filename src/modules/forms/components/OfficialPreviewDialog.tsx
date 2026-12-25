@@ -6,6 +6,7 @@ import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
 import { useFormat } from "@/shared/format/useFormat";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
+import { keepToastsAbove } from "@/shared/lib/toastClearance";
 import { cn } from "@/shared/lib/utils";
 import { now } from "@/shared/time/serverClock";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
@@ -243,7 +244,7 @@ function OfficialPreviewSession({
         >
           {frameBox}
         </div>
-        <footer className="flex shrink-0 items-center gap-3 border-t border-[var(--borde)] bg-[var(--superficie)] px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+        <footer ref={keepToastsAbove} className="flex shrink-0 items-center gap-3 border-t border-[var(--borde)] bg-[var(--superficie)] px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           {expired || hasError ? (
             <Button
               type="button"

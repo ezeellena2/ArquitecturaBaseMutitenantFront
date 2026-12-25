@@ -541,7 +541,7 @@ export function SavedFormEditor({
 
   if (!form.data) {
     return isNotFoundError(form.error) ? (
-      <NotFoundPage homePath={homeOf("business")} screen={t("forms:form.screen")} back={back} />
+      <NotFoundPage homePath={homeOf("business")} back={back} />
     ) : (
       <LoadErrorPage
         onRetry={() => {

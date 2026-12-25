@@ -34,8 +34,9 @@ type OpenDetail = (item: FormPersonDataRow, trigger: HTMLElement) => void;
 function dataIdentity(item: FormPersonDataRow, format: FormatState, open: OpenDetail): ReactNode {
   return <CompactIdentity id={item.id} title={item.name} onOpen={(trigger) => open(item, trigger)}
     leading={<Avatar initials="" className="bg-[var(--marca-t)] text-[var(--marca-tx)]" icon={<User className="size-4" aria-hidden="true" />} />}
+    mark={item.isActive ? <StatusMark tones={personDataStatusTones} value="Active" /> : undefined}
     status={item.isActive
-      ? <><StatusMark tones={personDataStatusTones} value="Active" /><span className="sr-only">{format.formatEnum(personDataStatusTones.enum, "Active")}</span></>
+      ? <span className="sr-only">{format.formatEnum(personDataStatusTones.enum, "Active")}</span>
       : <StatusBadge tones={personDataStatusTones} value="Inactive" />} />;
 }
 

@@ -1,6 +1,6 @@
 import { screen, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
@@ -51,6 +51,23 @@ describe("Plantilla de la biblioteca (V4A-Plantilla)", () => {
       await user.click(screen.getByRole("tab", { name: "Vista de carga" }));
       expect(within(container.querySelector<HTMLElement>("[data-slot=form-preview-phone]")!).getByText("Observaciones")).toBeVisible();
     } finally { restore?.(); }
+  });
+
+  it("en una pantalla mediana, sin encabezado, los catálogos se ordenan con «Ordenar por»", async () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(max-width: 1279px)", media: query, onchange: null,
+      addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {}, dispatchEvent: () => false }));
+    try {
+      serve({ ...detail, catalogs: [...detail.catalogs, { ...detail.catalogs[0], catalogRef: "clientes", name: "Clientes" }] });
+      const { container, user } = mountForms(designer, path);
+      const names = () => screen.getAllByText(/^(Clientes|Motivos de visita)$/).map((name) => name.textContent);
+      await screen.findByText("Clientes");
+      expect(names()).toEqual(["Clientes", "Motivos de visita"]);
+      await user.click(screen.getByRole("button", { name: "Ordenar por: Catálogo, de la A a la Z" }));
+      await user.click(within(await screen.findByRole("dialog", { name: "Ordenar por" })).getByRole("button", { name: /^Orden\b/ }));
+      await user.click(await screen.findByRole("option", { name: "De la Z a la A" }));
+      expect(names()).toEqual(["Motivos de visita", "Clientes"]);
+      expect(await axe(container)).toHaveNoViolations();
+    } finally { vi.unstubAllGlobals(); }
   });
 
   it("abre en la pestaña de la dirección y en la ficha si no existe", async () => {

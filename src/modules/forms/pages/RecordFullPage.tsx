@@ -110,13 +110,15 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   });
   const { detail, navigation } = reading;
   const editing = editingId !== null && detail?.id === editingId;
+  // Al pasar a otra respuesta, la corrección era de la anterior.
+  if (editingId !== null && detail && !editing) setEditingId(null);
   const superseded = detail?.state === "Superseded" || Boolean(detail?.supersededBy);
   const retired = superseded || detail?.state === "Voided";
   const currentView = taskId ? "?vista=todas" : location.search;
-  const taskMatches = !approvals.detail.error && approvals.detail.data?.recordId.toLowerCase() === recordId.toLowerCase();
-  const { workflow, task, forbidden: workflowForbidden, deliveryHistory } = useRecordWorkflow(formId, recordId,
-    scope === "all" && !editing && !reading.forbidden && detail?.state != null, taskId ? (taskMatches ? approvals.detail.data ?? null : null) : undefined);
-  const decisions = !retired && task ? <Workflow key={task.taskId} formId={formId} task={task} canRead /> : undefined;
+  const queued = approvals.task?.recordId.toLowerCase() === recordId.toLowerCase() ? approvals.task : null;
+  const { workflow, task, setDeciding, forbidden: workflowForbidden, deliveryHistory } = useRecordWorkflow(formId, recordId,
+    scope === "all" && !editing && !reading.forbidden && detail?.state != null, taskId ? queued : undefined);
+  const decisions = !retired && task ? <Workflow key={task.taskId} formId={formId} task={task} canRead onDeciding={setDeciding} /> : undefined;
 
   // Una entrada directa no hereda la búsqueda, las personas ni las condiciones que quedaron en memoria: al volver, la
   // planilla muestra lo mismo que recorren ↑ ↓.
@@ -150,17 +152,23 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   if (editing && detail) return <RecordCorrection key={detail.id} formId={formId} scope={writeScope} detail={detail} compact={phone}
     onCancel={() => setEditingId(null)}
     onChanged={() => { setEditingId(null); setChangedId(detail.id); reading.retry(); }}
+    onSeeNew={(id) => {
+      setChangedId(detail.id);
+      if (id === detail.id) setEditingId(null);
+      // La corrección sigue a la vista hasta que llega la otra: no se ve antes la reemplazada.
+      else void navigate(recordFullHref(formId, id, currentView), { replace: true, state: recordLinkState(detail.displayNumber) });
+    }}
     onSaved={(result) => {
       setEditingId(null);
       setChangedId(null);
       void navigate(recordFullHref(formId, result.recordId, currentView), { replace: true, state: recordLinkState(result.displayNumber) });
     }}
-    shell={({ title, versionNumber, actions, content }) => {
+    shell={({ title, versionNumber, banner, actions, content }) => {
       const editedVersion = <span className={cn("text-xs font-medium", phone && "text-[var(--t2)]")}>
         {t("forms:recordDetail.version", { n: format.formatInteger(versionNumber) })}
       </span>;
       return <Page title={title} titleAside={phone ? undefined : editedVersion} phoneTitleAside={editedVersion} phoneSubtitle={false}
-        backTo={back} cover={formCover} summary={recordAnsweredLine(detail, t, format)}
+        backTo={back} cover={formCover} summary={recordAnsweredLine(detail, t, format)} banner={banner}
         phoneBody="gray" footerActions actions={actions}>{phone ? <div className="mx-3 mt-3">{content}</div> : content}</Page>;
     }} />;
 
@@ -184,7 +192,8 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
       {t("forms:recordDetail.version", { n: format.formatInteger(detail.versionNumber) })}
     </span>
     : null;
-  // La fila del teléfono no dice si es cliente ni sus empresas: van acá, con la tinta clara de la banda.
+  // La fila del teléfono no dice si es cliente ni sus empresas: van acá, con la tinta clara de la banda. Mientras carga, la
+  // banda guarda su lugar para que ↑ ↓ no se muevan; si la lectura falló, no hay nada que decir.
   const answeredLine = detail ? <span className="flex flex-wrap items-center gap-x-3 gap-y-1 [&_span]:text-current">
     <span>{recordAnsweredLine(detail, t, format)}</span>
     {detail.respondent.kind === "Contact" ? <span>{t("forms:records.columns.respondentKind")}</span> : null}
@@ -192,12 +201,13 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
       {t(scope === "own" ? "forms:recordDetail.ownCompany" : "forms:recordDetail.companies", { names: detail.companies.map(({ name }) => name).join(", ") })}
     </span> : null}
     <RecordRevisionStatus detail={detail} />
-  </span> : null;
+  </span> : reading.loadError ? null : undefined;
   const chatHref = detail && !superseded && detail.channel !== "web" ? recordConversationHref(detail.conversationId, detail.conversationInbox) : null;
   const correctButton = detail?.canCorrect && !retired
     ? <Button type="button" variant="outline" onClick={() => setEditingId(detail.id)}>{t("forms:correction.open")}</Button> : null;
   const voidMenu = <RecordVoidMenu detail={detail} formId={formId} scope={writeScope} onVoided={() => void navigate(back.to, { replace: true })} />;
-  const positionText = taskId ? approvalPosition(taskMatches ? approvals.position : undefined, format, t) : navigation
+  // Una reemplazada ya no está en la planilla: no tiene posición, ↑ ↓ ni acciones.
+  const positionText = superseded ? null : taskId ? approvalPosition(queued ? approvals.position : undefined, format, t) : navigation
     ? t("forms:recordDetail.position", { position: format.formatInteger(navigation.position), total: format.formatInteger(navigation.total) })
     : null;
   const conversation = chatHref
@@ -214,18 +224,14 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   // Sin las columnas no se puede ubicar la respuesta: el aviso de ↑ ↓ las vuelve a pedir. Un 403 o un 404 ya cambiaron la
   // pantalla más arriba.
   const columnsError = detail && columnsQuery.data === undefined ? columnsQuery.error : null;
-  const queueError = approvals.error ?? approvals.detail.error;
-  const navigationError = taskId ? isNotFoundError(queueError) ? null : queueError : reading.navigationError;
+  const navigationError = taskId ? approvals.error : reading.navigationError;
   const navError = columnsError ? <RecordNavError error={columnsError} onRetry={() => { void columnsQuery.refetch(); }} />
-    : navigationError ? <RecordNavError error={navigationError} onRetry={taskId ? () => {
-      approvals.retry();
-      if (approvals.detail.error) void approvals.detail.refetch();
-    } : reading.retryNavigation} /> : null;
+    : navigationError ? <RecordNavError error={navigationError} onRetry={taskId ? approvals.retry : reading.retryNavigation} /> : null;
   // Sobre la banda, el aviso rojo y el ⋮ gris no se leen: ahí van sobre fondo claro.
   const arrows = !superseded && <>
     {navError && !phone ? <span className="rounded-[0.5rem] bg-[var(--superficie)] px-2 py-1">{navError}</span> : navError}
-    <RecordNavButtons previousId={taskId ? taskMatches ? approvals.previousItem?.taskId ?? null : null : reading.previousId}
-      nextId={taskId ? taskMatches ? approvals.nextItem?.taskId ?? null : null : reading.nextId}
+    <RecordNavButtons previousId={taskId ? queued ? approvals.previousItem?.taskId ?? null : null : reading.previousId}
+      nextId={taskId ? queued ? approvals.nextItem?.taskId ?? null : null : reading.nextId}
       onSelect={taskId ? goToApproval : goTo} touch={phone} />
   </>;
 
@@ -234,19 +240,22 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
     const notice = <RecordRevisionNotice detail={detail} formId={formId} scope={scope} currentSearch={currentView} changed={changedId === detail.id} />;
     const proposedVoid = !taskId && writeScope === "all" && me.effectivePermissions.organization.includes("formrecords.read")
       ? <RecordVoidProposal formId={formId} detail={detail} /> : null;
+    // Cada una con su clave: con la misma, al ir y volver con ↑ ↓ queda a la vista el origen de otra respuesta.
+    const origin = <RecordOrigin key={`${detail.id}:origin`} detail={detail} />;
+    const activity = <RecordActivitySection key={`${detail.id}:activity`} detail={detail} formId={formId} workflow={workflow} deliveryHistory={deliveryHistory} />;
     body = phone ? <>
       <div className="flex flex-col gap-2.5 px-3 pt-3">
         {notice}{!retired && <WorkflowStatus approval={workflow?.approval} />}<RecordForm detail={detail} formId={formId} scopeKey={scopeKey} />
-        <RecordOrigin key={detail.id} detail={detail} />
+        {origin}
       </div>
-      <div className="px-3 pt-5"><RecordActivitySection key={detail.id} detail={detail} formId={formId} workflow={workflow} deliveryHistory={deliveryHistory} /></div>
+      <div className="px-3 pt-5">{activity}</div>
       {proposedVoid}
     </> : <>
       {notice}
       {!retired && <WorkflowStatus approval={workflow?.approval} />}
       <RecordForm detail={detail} formId={formId} scopeKey={scopeKey} />
-      <RecordOrigin key={detail.id} detail={detail} />
-      <RecordActivitySection key={detail.id} detail={detail} formId={formId} workflow={workflow} deliveryHistory={deliveryHistory} />
+      {origin}
+      {activity}
       {proposedVoid}
     </>;
   } else if (reading.loadError) {
@@ -263,7 +272,7 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
         {/* M-FRM-Respuesta (.tr-sub y .tr-nav): el renglón de la posición, ↑ ↓ y la conversación, fijo debajo
             de la barra mientras se lee; quién y cuándo van en la banda. La posición cede lugar («1 de 1 por aprobar» en dos
             renglones); si tampoco alcanza, las acciones bajan juntas y a la derecha, en vez de desplazar la pantalla de costado. */}
-        <div className="sticky top-[calc(3.75rem+env(safe-area-inset-top))] z-10 mt-3 border-y border-[var(--borde)] bg-[var(--superficie)]">
+        {superseded ? null : <div className="sticky top-[calc(3.75rem+env(safe-area-inset-top))] z-10 mt-3 border-y border-[var(--borde)] bg-[var(--superficie)]">
           <div className="flex min-h-14 flex-wrap items-center gap-2 px-4 py-2">
             {positionText || !navError ? <span className="min-w-0 flex-1 basis-19 text-[0.875rem] leading-tight text-[var(--t2)] tabular-nums">{positionText}</span> : null}
             <span className="flex flex-wrap items-center gap-2 empty:hidden [&>button]:size-11">{arrows}</span>
@@ -273,7 +282,7 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
               {download}
             </span>
           </div>
-        </div>
+        </div>}
         <AppBarTools>{voidMenu}</AppBarTools>
         {body}
       </Page>

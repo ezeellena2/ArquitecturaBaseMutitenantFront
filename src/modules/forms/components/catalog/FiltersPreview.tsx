@@ -14,6 +14,7 @@ export function FiltersPreview({ filters, bare = false }: { filters: CatalogFilt
   // Suelta, adentro de un diálogo o de una caja que ya llevan ese título.
   if (bare) return <div className="flex flex-col gap-3"><SamplePicker filters={filters} /><CatalogListCard {...list} /></div>;
   return <section aria-label={t("forms:catalog.preview.title")} className="flex flex-col gap-3 self-start">
+    <h2 className="text-[0.9375rem] font-semibold">{t("forms:catalog.preview.title")}</h2>
     <SamplePicker filters={filters} />
     <CatalogListPhone {...list} />
   </section>;

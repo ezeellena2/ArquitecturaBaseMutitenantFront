@@ -24,7 +24,7 @@ export function NewTemplateDialog({ onClose }: { onClose: () => void }) {
   const [name, setName] = useState("");
   const [category, setCategory] = useState<{ id: string; name: string } | null>(null);
   const [attempted, setAttempted] = useState(false);
-  useRecentAuthenticationPurpose(t("formsLibrary:create"));
+  useRecentAuthenticationPurpose(t("formsLibrary:reauth.create"));
   const create = useIdempotentMutation(createPlatformTemplate, {
     sameOperation: (a, b) => a.name === b.name && a.categoryId === b.categoryId,
     meta: { silent: true },

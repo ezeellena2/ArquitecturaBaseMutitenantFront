@@ -109,9 +109,10 @@ function EntryOpening(props: FlowProps) {
     actions={!query.isPending && !problem ? <Button type="button" onClick={() => void query.refetch()}>{t("common:actions.retry")}</Button> : undefined}>
     {content}
   </EntryPanel>;
-  if (isNotFoundError(query.error)) return <NotFoundPage homePath={homeOf("business")} screen={title} back={back} />;
+  if (isNotFoundError(query.error)) return <NotFoundPage homePath={homeOf("business")} back={back} />;
   if (query.isError && !problem) return <LoadErrorPage screen={title} back={back} onRetry={() => void query.refetch()} />;
-  return <Page title={title} backTo={back}>{content}</Page>;
+  // Mientras carga, la banda guarda su lugar: al llegar el formulario la pantalla no salta.
+  return <Page title={title} backTo={back} cover={query.isPending ? formCover : undefined}>{content}</Page>;
 }
 
 function DocumentEntryOpening({ scope, id }: { scope: string; id: string }) {
@@ -123,9 +124,9 @@ function DocumentEntryOpening({ scope, id }: { scope: string; id: string }) {
   const proposedEntry = reviewedDocumentProposal(proposal, detail?.document);
   const title = t("forms:documents.pass");
   const back = { to: formDocumentsPath, label: t("forms:documents.back") };
-  if (query.isPending || proposal.status === "loading") return <Page title={title} backTo={back}><FormSkeleton zones={2} /></Page>;
+  if (query.isPending || proposal.status === "loading") return <Page title={title} backTo={back} cover={formCover}><FormSkeleton zones={2} /></Page>;
   if (isNotFoundError(query.error) || detail && !documentEntryAvailable(detail)) {
-    return <NotFoundPage homePath={homeOf("business")} screen={title} back={back} />;
+    return <NotFoundPage homePath={homeOf("business")} back={back} />;
   }
   if (!detail?.entry || !detail.definitionId) {
     return <LoadErrorPage screen={title} back={back} onRetry={() => void query.refetch()} />;

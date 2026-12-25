@@ -19,12 +19,10 @@ import { Skeleton } from "@/shared/ui/skeleton";
 import { toastError, toastSuccess } from "@/shared/ui/sonner";
 import { StatusDot, type StatusTone } from "@/shared/ui/StatusDot";
 import type { FormRecordWorkflow, FormWorkflowDeliveryEvent } from "../../api/types";
-import {
-  fetchFormRecordHistory, fetchFormRecordPdf, formRecordHistoryPage, formRecordHistoryQueryKey, formRecordWorkflowQueryKey, retryFormExecution,
-} from "../../api/workflow";
+import { fetchFormRecordPdf, formRecordWorkflowQueryKey, retryFormExecution } from "../../api/workflow";
 import { FormRecordScopeContext } from "../../hooks/formRecordScope";
 import { SourceDocumentLink } from "../../documents/components/SourceDocumentLink";
-import { refreshRecordWorkflow } from "../../hooks/useRecordWorkflow";
+import { formRecordHistoryOptions, refreshRecordWorkflow } from "../../hooks/useRecordWorkflow";
 import { mergeRecordDeliveryHistory } from "../../lib/recordDeliveryHistory";
 import type { RecordActivityDetail } from "../../lib/recordForm";
 import { canManageFormRules, formRecordFullPath } from "../../registration";
@@ -82,10 +80,8 @@ export function useWorkflowActivity(formId: string | undefined, detail: RecordAc
   const pdf = useQuery({ ...pdfOptions(copy?.recordId ?? "", copy?.documentId), enabled: Boolean(copy && id) });
   const needsLegacyHistory = detail.previousRevisionId === undefined && detail.correctionReason === undefined;
   const history = useQuery({
-    queryKey: formRecordHistoryQueryKey(id, recordId, scope),
-    queryFn: ({ signal }) => fetchFormRecordHistory(id, recordId, formRecordHistoryPage, signal, scope),
+    ...formRecordHistoryOptions(id, recordId, scope),
     enabled: Boolean(needsLegacyHistory && id && recordId && (detail.correctedBy || workflow?.activity.some(({ kind }) => kind === "Correction"))),
-    meta: { silent: true },
   });
   const revisions = needsLegacyHistory && !history.error ? history.data?.items : undefined;
   const revisionIndex = revisions?.findIndex(({ id }) => id === recordId) ?? -1;

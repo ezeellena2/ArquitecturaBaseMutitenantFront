@@ -435,6 +435,17 @@ describe("Catálogos", () => {
     } finally { restore(); }
   });
 
+  it.each([["la lista", "", "Reintentar"], ["solo la cuenta", "/filter-counts", "Proveedores"]])("en el teléfono, con solo lectura, si falla %s no queda una banda vacía", async (_what, path, shown) => {
+    const restore = asPhone();
+    try {
+      serve();
+      server.use(http.get(catalogsUrl + path, () => HttpResponse.json({ status: 500, title: "Error" }, { status: 500 })));
+      const { container } = mountForms(formsReader, listPath);
+      expect(await screen.findByRole("button", { name: shown })).toBeVisible();
+      await waitFor(() => expect(container.querySelector("[data-slot=page-cover]")).toBeNull());
+    } finally { restore(); }
+  });
+
   it("al limpiar unos filtros sin coincidencias, la barra sigue mientras carga la lista entera (KAN-141)", async () => {
     serve();
     let release = () => {};

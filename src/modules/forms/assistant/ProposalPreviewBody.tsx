@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { useFormat } from "@/shared/format/useFormat";
@@ -12,16 +13,25 @@ import type { ProposalPreview } from "./proposalPreview";
 // Las columnas toman el ancho de lo que llevan y ninguna baja de su palabra más larga; una palabra se parte solo si pasa el
 // tope de la celda. Si no entran todas, se desplaza la tabla adentro de su caja, no la página.
 const cellClass = "max-w-60 px-1.5 whitespace-normal wrap-break-word";
+// Con la tarjeta angosta (el teléfono, o la tableta con las conversaciones a la vista), Obligatoria no va como columna: va con
+// su asterisco al lado de la pregunta, como en el editor.
+const wideCell = `${cellClass} hidden @lg:table-cell`;
 // Lo mismo para los rótulos: su columna no baja de su palabra más larga.
 const labelsClass = "[&>dt]:wrap-break-word";
 
 type Question = NonNullable<ProposalPreview["questions"]>[number];
 
+/** De dónde salen las opciones de la pregunta: su catálogo, o las que trae la propuesta. */
+function optionsOf(question: Question, t: TFunction<"forms">): string | undefined {
+  return question.catalogName ? t("authoring.existingNamedCatalog", { name: question.catalogName })
+    : question.catalogId ? t("authoring.existingCatalog") : question.options?.map((option) => option.label).join(", ");
+}
+
 export function ProposalPreviewBody({ preview, changedQuestionIds }: {
   preview: ProposalPreview;
   changedQuestionIds?: readonly string[];
 }) {
-  return <div className="grid min-w-0 gap-2">
+  return <div className="@container grid min-w-0 gap-2">
     {preview.description ? <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{preview.description}</p> : null}
     {preview.questions || preview.prefix ? <FormPreview preview={preview} changedQuestionIds={changedQuestionIds} />
       : <CatalogPreview preview={preview} />}
@@ -37,6 +47,7 @@ function FormPreview({ preview, changedQuestionIds }: {
   const questions = preview.questions ?? [];
   const samples = new Map(preview.samples?.flatMap((sample) => sample ? [[sample.fieldId, sample.proposed] as const] : []));
   const showSamples = !!preview.reading && questions.some((question) => samples.has(question.fieldId));
+  const showOptions = questions.some((question) => optionsOf(question, t));
   const changed = new Set(changedQuestionIds);
   const count = t("authoring.questionsCount", { count: questions.length, number: format.formatInteger(questions.length) });
   return <>
@@ -50,15 +61,15 @@ function FormPreview({ preview, changedQuestionIds }: {
           <TableHead className={cellClass}>{t("authoring.number")}</TableHead>
           <TableHead className={cellClass}>{t("authoring.question")}</TableHead>
           <TableHead className={cellClass}>{t("authoring.type")}</TableHead>
-          <TableHead className={cellClass}>{t("authoring.options")}</TableHead>
+          {showOptions && <TableHead className={cellClass}>{t("authoring.options")}</TableHead>}
           {showSamples && <TableHead className={cellClass}>{t("authoring.documentSample")}</TableHead>}
-          <TableHead className={cellClass}>{t("authoring.required")}</TableHead>
+          <TableHead className={wideCell}>{t("authoring.required")}</TableHead>
         </TableRow></TableHeader>
         <TableBody>{questions.filter((question) => !question.rowsOf).map((question, index) => <Fragment key={question.fieldId}>
-          <QuestionRow question={question} number={format.formatInteger(index + 1)} changed={changed.has(question.fieldId)}
+          <QuestionRow question={question} number={format.formatInteger(index + 1)} changed={changed.has(question.fieldId)} showOptions={showOptions}
             sample={showSamples ? samples.get(question.fieldId) ?? null : undefined} />
           {question.type === "Rows" && questions.filter((child) => child.rowsOf === question.fieldId).map((child, childIndex) =>
-            <QuestionRow key={child.fieldId} question={child} changed={changed.has(child.fieldId)} nested
+            <QuestionRow key={child.fieldId} question={child} changed={changed.has(child.fieldId)} showOptions={showOptions} nested
               number={`${format.formatInteger(index + 1)}.${format.formatInteger(childIndex + 1)}`}
               sample={showSamples ? samples.get(child.fieldId) ?? null : undefined} />)}
         </Fragment>)}</TableBody>
@@ -68,28 +79,30 @@ function FormPreview({ preview, changedQuestionIds }: {
   </>;
 }
 
-function QuestionRow({ question, number, changed, nested, sample }: {
+function QuestionRow({ question, number, changed, showOptions, nested, sample }: {
   question: Question;
   number: string;
   changed: boolean;
+  /** Alguna pregunta de la propuesta tiene opciones: la tabla lleva su columna. */
+  showOptions: boolean;
   nested?: boolean;
   sample?: FormDocumentField["proposed"];
 }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
-  const options = question.catalogName ? t("authoring.existingNamedCatalog", { name: question.catalogName })
-    : question.catalogId ? t("authoring.existingCatalog") : question.options?.map((option) => option.label).join(", ");
   const cell = `${cellClass} align-top`;
   return <TableRow>
     <TableCell className={cell}>{number}</TableCell>
     <TableCell className={cell}>
-      <span className={nested ? "block ps-2" : undefined}>{question.label}</span>
+      <span className={nested ? "block ps-2" : undefined}>{question.label}{question.required ? <span className="@lg:hidden">
+        <span aria-hidden="true" className="whitespace-nowrap text-[var(--t2)]">{" *"}</span><span className="sr-only">{`, ${t("authoring.required")}`}</span>
+      </span> : null}</span>
       {changed ? <> <span className="block text-xs text-[var(--t2)]">{t("authoring.new")}</span></> : null}
     </TableCell>
     <TableCell className={cell}>{format.formatEnum("FormQuestionType", question.type)}</TableCell>
-    <TableCell className={cell}>{options || <EmptyValue />}</TableCell>
+    {showOptions && <TableCell className={cell}>{optionsOf(question, t) || <EmptyValue />}</TableCell>}
     {sample !== undefined && <TableCell className={cell}>{sample ? formatRecordValue(sample, question, format, t) : <EmptyValue />}</TableCell>}
-    <TableCell className={cell}><BooleanText value={question.required} /></TableCell>
+    <TableCell className={`${wideCell} align-top`}><BooleanText value={question.required} /></TableCell>
   </TableRow>;
 }
 

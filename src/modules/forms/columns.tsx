@@ -86,11 +86,10 @@ export function formLinkIdentity(form: { name: string }, to: string, aside?: Rea
   </div>;
 }
 
-/** Lo habitual es un punto junto al nombre, dentro de su texto para que no baje solo de renglón; el lector dice su palabra. */
-function activeIdentity(title: string, state: string) {
+/** Lo habitual es un punto junto al nombre; el lector dice su palabra. */
+function activeIdentity(state: string) {
   return {
-    label: title,
-    title: <>{title}{"\u00a0"}<StatusDotMark tone="success" className="ml-0.5 inline-block align-middle" /></>,
+    mark: <StatusDotMark tone="success" />,
     status: <span className="sr-only">{state}</span>,
   };
 }
@@ -101,8 +100,8 @@ const isSteadyForm = (form: FormSummaryResponse) =>
 
 /** La fila de quien ve los formularios: el nombre abre la ficha breve y, al lado, el punto de publicado y lo que espera aprobación. */
 export function formIdentity(form: FormSummaryResponse, label: string, pending: ReactNode, t: TFunction, open: (trigger: HTMLElement) => void): ReactNode {
-  const active = isSteadyForm(form) ? activeIdentity(label, t("forms:forms.status.published")) : undefined;
-  return <CompactIdentity id={form.id} leading={rowIcon(FileText)} onOpen={open} title={active?.title ?? label} label={active?.label}
+  const active = isSteadyForm(form) ? activeIdentity(t("forms:forms.status.published")) : undefined;
+  return <CompactIdentity id={form.id} leading={rowIcon(FileText)} onOpen={open} title={label} mark={active?.mark}
     status={active || pending ? <>{active?.status}{pending}</> : null} />;
 }
 
@@ -237,8 +236,8 @@ export function catalogSummary(catalog: FormCatalogRow, t: TFunction): ReactNode
 }
 
 export function catalogIdentity(catalog: FormCatalogRow, label: string, format: FormatState, open: (trigger: HTMLElement) => void): ReactNode {
-  const active = catalogStatus(catalog) === "Active" ? activeIdentity(label, format.formatEnum("FormCatalogStatus", "Active")) : undefined;
-  return <CompactIdentity id={catalog.id} leading={rowIcon(Folders)} onOpen={open} title={active?.title ?? label} label={active?.label} status={active?.status} />;
+  const active = catalogStatus(catalog) === "Active" ? activeIdentity(format.formatEnum("FormCatalogStatus", "Active")) : undefined;
+  return <CompactIdentity id={catalog.id} leading={rowIcon(Folders)} onOpen={open} title={label} mark={active?.mark} status={active?.status} />;
 }
 
 export function createCatalogColumns(t: TFunction, identity: Identity<FormCatalogRow>): Column<FormCatalogRow>[] {

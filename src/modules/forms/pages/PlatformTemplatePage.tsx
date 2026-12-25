@@ -57,7 +57,7 @@ export function PlatformTemplatePage() {
     enabled: Boolean(id), meta: { silent: true, blocksView: true } });
   const back = { ...useListReturn(platformTemplateListPath), label: t("library") };
   useBreadcrumbLeaf(query.data?.draft.name ?? undefined);
-  if (!id || isNotFoundError(query.error)) return <NotFoundPage homePath="/plataforma" screen={t("template")} back={back} />;
+  if (!id || isNotFoundError(query.error)) return <NotFoundPage homePath="/plataforma" back={back} />;
   if (query.error && !query.data) return <LoadErrorPage screen={t("template")} back={back} onRetry={() => void query.refetch()} />;
   if (!query.data) return <Page title={t("template")} backTo={back} cover={cover} phoneBody="gray"><FormSkeleton zones={2} /></Page>;
   return <TemplateEditor key={id} read={query.data} catalogRef={catalogRef} pdf={pathname.endsWith("/pdf")}
@@ -92,7 +92,7 @@ function TemplateEditor({ read, catalogRef, pdf, reload }: {
   const dirty = form.form.formState.isDirty;
   const save = useMutation({ mutationFn: (body: TemplateEditorValues) => savePlatformTemplateDraft(read.id,
     { draft: templateDraftBody(body), categoryId: body.categoryId, version: form.version }), meta: { silent: true } });
-  useRecentAuthenticationPurpose(t("formsLibrary:saveDraft"));
+  useRecentAuthenticationPurpose(t(dialog?.kind === "retire" ? "formsLibrary:reauth.retire" : "formsLibrary:reauth.saveDraft"));
 
   async function reset() {
     const latest = await reload();
@@ -132,7 +132,7 @@ function TemplateEditor({ read, catalogRef, pdf, reload }: {
   const activeCatalog = catalogRef ?? localCatalog;
   const catalog = draft.catalogs.find((item) => item.catalogRef === activeCatalog);
   const back = catalogRef || pdf ? { to: platformTemplatePath(read.id), state: listState, label: t("formsLibrary:closeEditor") } : library;
-  if (catalogRef && !catalog) return <NotFoundPage homePath="/plataforma" screen={t("formsLibrary:editCatalog")} back={back} />;
+  if (catalogRef && !catalog) return <NotFoundPage homePath="/plataforma" back={back} />;
 
   function addCatalog() {
     const id = createRequestUuid();

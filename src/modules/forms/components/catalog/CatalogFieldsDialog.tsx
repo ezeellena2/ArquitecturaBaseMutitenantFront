@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { useFormat } from "@/shared/format/useFormat";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
+import { keepToastsAbove } from "@/shared/lib/toastClearance";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
 import { CheckboxField } from "@/shared/ui/CheckboxField";
@@ -239,7 +240,7 @@ export function CatalogFieldsDialog({ catalogId, catalogName, value, removedKeys
         {readOnly ? null : <Button type="button" variant="link" className="self-start text-[var(--peligro)]" onClick={dialog.removeSelected}>{t("forms:catalog.fieldsDialog.remove")}</Button>}
       </div>}
     </div>
-    {onList ? <div className="flex shrink-0 gap-2.5 border-t border-[var(--borde)] px-4 pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
+    {onList ? <div ref={keepToastsAbove} className="flex shrink-0 gap-2.5 border-t border-[var(--borde)] px-4 pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
       {readOnly ? <Button type="button" variant="outline" className="h-12 flex-1" onClick={onClose}>{t("common:actions.close")}</Button> : <>
         <Button type="button" variant="outline" className="h-12 flex-1" onClick={onClose}>{t("common:actions.cancel")}</Button>
         <Button type="button" className="h-12 flex-1" onClick={dialog.done}>{t("common:actions.done")}</Button>

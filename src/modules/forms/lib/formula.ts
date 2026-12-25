@@ -3,6 +3,9 @@ import { decimalOperation, exactDecimal, roundDecimal, type ExactDecimal } from 
 import type { FormEditorItem, FormQuestionDraft } from "./formDraft";
 import { questionReferenceId } from "./formDraftLogic";
 
+/** Los enteros que guarda el servidor en una respuesta numérica (`StructuredAnswerRules.MaxNumberIntegerDigits`). */
+export const maxNumberIntegerDigits = 15;
+
 export type FormulaOperator = Extract<FormFormulaToken, { kind: "op" }>["op"];
 type ValueToken = Extract<FormFormulaToken, { kind: "number" | "question" | "catalogField" | "rowSum" }>;
 type OperationToken = Extract<FormFormulaToken, { kind: "op" }>;
@@ -98,7 +101,7 @@ export function tryFormula(calculation: FormCalculation, data: FormulaData): For
     stack.push(next);
   }
   const exact = stack[0]!;
-  const value = roundDecimal(exact, calculation.decimals, calculation.currency ? 13 : 15);
+  const value = roundDecimal(exact, calculation.decimals, calculation.currency ? 13 : maxNumberIntegerDigits);
   return value === null ? { value, reason: "outOfRange" }
     : { value, rounded: exact.scale > calculation.decimals && exact.units % 10n ** BigInt(exact.scale - calculation.decimals) !== 0n };
 }

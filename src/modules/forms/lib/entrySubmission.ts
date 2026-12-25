@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { FormEntry, FormEntryQuestion } from "../api/types";
 import { entryProjection, entryRowValues, initialEntryRowDrafts, type EntryRowDrafts } from "./entryProjection";
 import { isEntryAnswered, selectedEntryOptions, withRetainedEntryFiles, type EntryFiles, type EntryValues } from "./recordForm";
+import { maxNumberIntegerDigits } from "./formula";
 import { isFileQuestion } from "./values";
 
 export interface EntryDraft {
@@ -35,6 +36,16 @@ export function reconcileEntryDraft(before: Pick<FormEntry, "questions">, next: 
   return { values: keep(draft.values), files: keep(draft.files), rows: initialEntryRowDrafts(next.questions, rows) };
 }
 
+/** Los decimales de la pregunta y el tope de enteros, como los cuenta el servidor: sin los ceros de los extremos. */
+function numberIssue(question: FormEntryQuestion, canonical: string, t: TFunction) {
+  const [whole, fraction = ""] = canonical.replace(/^-/, "").split(".");
+  const decimals = question.decimals ?? 0;
+  if (whole.replace(/^0+/, "").length > maxNumberIntegerDigits) return t("forms:recordEntry.numberTooLarge", { n: String(maxNumberIntegerDigits) });
+  if (fraction.replace(/0+$/, "").length > decimals) {
+    return decimals ? t("forms:formEditor.logic.decimals", { count: decimals, n: String(decimals) }) : t("forms:recordEntry.numberWithoutDecimals");
+  }
+}
+
 function answerIssue(question: FormEntryQuestion, values: EntryValues, invalid: boolean, t: TFunction) {
   const value = values[question.fieldId];
   if (value && typeof value === "object" && "kind" in value && value.problem) {
@@ -43,6 +54,9 @@ function answerIssue(question: FormEntryQuestion, values: EntryValues, invalid: 
   if (invalid) return t("forms:recordEntry.correctAnswer");
   const answered = isEntryAnswered(value);
   if (!answered && question.required) return t("forms:recordEntry.requiredAnswer");
+  if (question.type === "Number" && value && typeof value === "object" && "kind" in value && value.canonical) {
+    return numberIssue(question, value.canonical, t);
+  }
   if (answered && question.type === "Email" && !entryEmail.safeParse(value).success) return t("forms:recordEntry.emailInvalid");
   if (answered && question.type === "MultiChoice" && selectedEntryOptions(value).length < (question.minSelections ?? 0)) {
     return t("forms:recordEntry.correctAnswer");

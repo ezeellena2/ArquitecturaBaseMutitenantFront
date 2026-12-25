@@ -197,7 +197,7 @@ export function PdfDesignPage({ me }: ModuleContentProps) {
   useBreadcrumbLeaf(saved.isSuccess ? saved.data.design.name : undefined);
   const title = t("pdf.title");
   const back = { to: formRulesPath(id), label: t("rules.title") };
-  if (!id || isNotFoundError(saved.error ?? rules.error)) return <NotFoundPage homePath={homeOf("business")} screen={title} back={back} />;
+  if (!id || isNotFoundError(saved.error ?? rules.error)) return <NotFoundPage homePath={homeOf("business")} back={back} />;
   if (saved.isError || rules.isError) return <LoadErrorPage screen={title} back={back} onRetry={() => { void saved.refetch(); void rules.refetch(); }} />;
   if (!saved.data || !rules.data) return <Page title={title} backTo={back}><FormSkeleton zones={2} /></Page>;
   return <PdfEditor key={id} id={id} formName={rules.data.name} questions={rules.data.questions} current={saved.data}

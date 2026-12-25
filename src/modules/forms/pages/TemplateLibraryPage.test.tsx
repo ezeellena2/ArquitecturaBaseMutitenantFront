@@ -58,6 +58,16 @@ it.each([false, true])("muestra plantilla y categoría, y la ficha breve lleva a
   } finally { restore?.(); }
 });
 
+it("en el teléfono, si la biblioteca no carga no queda una banda vacía", async () => {
+  const restore = asPhone();
+  try {
+    server.use(http.get(api, () => HttpResponse.json({ status: 500, title: "Error" }, { status: 500 })));
+    const { container } = mountForms(formsMember(["forms.manage"], ["forms"]), libraryPath);
+    expect(await screen.findByRole("button", { name: "Reintentar" })).toBeVisible();
+    expect(container.querySelector("[data-slot=page-cover]")).toBeNull();
+  } finally { restore(); }
+});
+
 it("filtra por categoría en el servidor, la conserva en la dirección y permite limpiarla", async () => {
   serveLibrary();
   const asked: (string | null)[] = [];
