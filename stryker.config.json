@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
   "testRunner": "vitest",
-  "vitest": { "dir": "src/shared/lib" },
+  "vitest": { "dir": "src/shared/lib", "configFile": "scripts/mutantes.vitest.mjs" },
   "concurrency": 4,
   "mutate": ["src/shared/lib/**/*.ts", "!src/shared/lib/**/*.test.ts"],
   "reporters": ["html", "json", "clear-text", "progress"],

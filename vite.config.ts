@@ -38,6 +38,19 @@ function localHttps() {
   return fs.existsSync(pfx) ? { pfx, passphrase: "" } : undefined;
 }
 
+// Las pruebas que solo leen archivos (importan node:, vitest, typescript o scripts/) corren sin jsdom ni los datos de
+// prueba, todas en el mismo proceso: preparar eso tardaba más que ellas. Se deducen: no hay una lista que mantener.
+const excluidas = [...configDefaults.exclude, ".claude/**", ".local/**", "scripts/**/*.test.mjs"];
+function soloLeen(mode: string) {
+  if (mode !== "test") return [];
+  const src = path.resolve(import.meta.dirname, "src");
+  return fs.readdirSync(src, { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".test.ts")).filter((file) => {
+    const source = fs.readFileSync(path.join(src, file), "utf8");
+    if (/\b(?:document|window)\.|\bimport\(|vi\.mock\(|import\.meta\.glob/.test(source)) return false;
+    return [...source.matchAll(/^(?:import|export)\b[^"']*["']([^"']+)["']/gm)].every(([, name]) => /^(?:node:|vitest$|typescript$)|\/scripts\//.test(name));
+  }).map((file) => `src/${file.replaceAll("\\", "/")}`);
+}
+
 export default defineConfig(({ command, mode }) => ({
   plugins: [react(), tailwindcss()],
   build: {
@@ -74,9 +87,11 @@ export default defineConfig(({ command, mode }) => ({
     proxy: backendProxy(mode),
   },
   test: {
-    environment: "jsdom",
     globals: true,
-    setupFiles: "./src/test/setup.ts",
+    projects: [
+      { extends: true, test: { name: "pantallas", environment: "jsdom", setupFiles: ["./src/test/setup.ts"], exclude: [...excluidas, ...soloLeen(mode)] } },
+      { extends: true, test: { name: "archivos", environment: "node", isolate: false, include: soloLeen(mode) } },
+    ],
     css: false,
     // KAN-686: informe sin umbral; `npm test -- --coverage` lo deja en .local/cobertura.
     coverage: {
@@ -91,6 +106,6 @@ export default defineConfig(({ command, mode }) => ({
     // propios tests. Sin esta exclusión, "npm run test" corre también los de otra sesión y falla por eso.
     // Las pruebas Playwright usan node:test y navegador real, no el entorno jsdom de Vitest.
     // Los repros temporales se conservan como evidencia local y se ejecutan con config explícita.
-    exclude: [...configDefaults.exclude, ".claude/**", ".local/**", "scripts/**/*.test.mjs"],
+    exclude: excluidas,
   },
 }));
