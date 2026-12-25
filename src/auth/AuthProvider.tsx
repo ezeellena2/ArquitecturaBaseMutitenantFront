@@ -5,7 +5,7 @@ import { queryClient } from "@/shared/api/queryClient";
 import { currentUserQueryKey } from "@/shared/api/queryKeys";
 import { discardUnsavedWork, hasUnsavedWork } from "@/shared/lib/unsavedWork";
 import { authConfig } from "./authConfig";
-import { rememberExpiredSessionNotice } from "./sessionExpiredNotice";
+import { sessionExpiredNotice } from "./sessionExpiredNotice";
 import { holdSession } from "./sessionHold";
 import { rememberRecoveryAccess } from "./recoveryAccess";
 import { accessOfPath, loginPathOf, parseAccess } from "@/tenancy/access";
@@ -53,7 +53,7 @@ const httpClientOptions = {
     const resumedToken = storefront ? undefined : await keepScreen(`${loginPath}?${query}&resume=1`);
     if (resumedToken) return resumedToken;
 
-    rememberExpiredSessionNotice();
+    sessionExpiredNotice.remember();
     queryClient.clear();
     try {
       await session?.removeUser();

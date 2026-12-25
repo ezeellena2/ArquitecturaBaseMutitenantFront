@@ -3,7 +3,7 @@ import { Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "react-oidc-context";
 import { useNavigate } from "react-router";
-import { carriedResumeOtherTab, forgetResumeOtherTab } from "@/auth/resumeOtherTab";
+import { resumeOtherTab } from "@/auth/resumeOtherTab";
 import { openerPath } from "@/auth/sessionHold";
 import { announceSignIn } from "@/auth/signInChannel";
 import { SessionStatusPage } from "@/auth/SessionStatusPage";
@@ -61,13 +61,13 @@ export function CallbackPage() {
   const signedInReturn = safeReturnUrl((auth.user?.state as CallbackState | undefined)?.returnTo ?? null, "/");
   // Ingresó para seguir en otra pestaña, que quedó esperando con algo sin guardar (`auth/sessionHold.ts`). Si allá ya eligió
   // salir, está en el ingreso: este sigue en su lugar.
-  const [resumesOtherTab] = useState(() => carriedResumeOtherTab() && !openerPath()?.startsWith(loginPathOf("consumer")));
+  const [resumesOtherTab] = useState(() => resumeOtherTab.isSet() && !openerPath()?.startsWith(loginPathOf("consumer")));
 
   useEffect(() => {
     if (!auth.isAuthenticated || !auth.user || navigated.current) return;
     navigated.current = true;
     announceSignIn(auth.user.profile.access, auth.user.profile.sub);
-    forgetResumeOtherTab();
+    resumeOtherTab.forget();
     // La que la abrió sigue sola y esta se cierra. Si ya no está, o el navegador no deja cerrarla, queda el aviso para seguir.
     if (!resumesOtherTab) navigate(signedInReturn, { replace: true });
     else if (openerPath()) globalThis.close();

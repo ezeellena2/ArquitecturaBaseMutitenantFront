@@ -6,8 +6,8 @@ import { carriedLoginEmail, carryLoginEmail, emailFromNavigation, forgetLoginEma
 import { useBrand } from "@/layouts/brandContext";
 import { AccessTabs } from "../components/AccessTabs";
 import { AuthLayout } from "@/layouts/AuthLayout";
-import { rememberResumeOtherTab } from "@/auth/resumeOtherTab";
-import { carriedExpiredSessionNotice, forgetExpiredSessionNotice, rememberExpiredSessionNotice } from "@/auth/sessionExpiredNotice";
+import { resumeOtherTab } from "@/auth/resumeOtherTab";
+import { sessionExpiredNotice } from "@/auth/sessionExpiredNotice";
 import { openerPath } from "@/auth/sessionHold";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
@@ -60,7 +60,7 @@ export function LoginPage({ access, completeLogin = followAuthorize }: LoginPage
   const [initialEmail] = useState(() => emailFromNavigation(location.state) || (returnUrl ? carriedLoginEmail() : ""));
   const redirectError = searchParams.get("error");
   const [googleError, setGoogleError] = useState<string | null>(() => redirectError ?? carriedLoginRedirectError() ?? null);
-  const [sessionExpired] = useState(() => returnUrl !== undefined && (searchParams.get("session") === "expired" || carriedExpiredSessionNotice()));
+  const [sessionExpired] = useState(() => returnUrl !== undefined && (searchParams.get("session") === "expired" || sessionExpiredNotice.isSet()));
   const startedOidc = useRef(false);
   // E9: el operador probó el primer factor (código o Google) y falta el segundo. `factor=pending` solo dice que hay que
   // consultar el desafío: lo agrega la pantalla después del código, para que recargar lo vuelva a consultar, y el retorno de
@@ -106,7 +106,7 @@ export function LoginPage({ access, completeLogin = followAuthorize }: LoginPage
     const returnTo = safeReturnUrl(searchParams.get("returnUrl"), destination);
     const returnAccess = accessOfPath(returnTo.split(/[?#]/u)[0] ?? returnTo);
     // La abrió otra pestaña que espera con algo sin guardar (sessionHold): el aviso va en esta, y al ingresar se vuelve a aquella.
-    if (searchParams.get("resume") === "1" && openerPath() !== null) { rememberExpiredSessionNotice(); rememberResumeOtherTab(); }
+    if (searchParams.get("resume") === "1" && openerPath() !== null) { sessionExpiredNotice.remember(); resumeOtherTab.remember(); }
     void auth.signinRedirect({
       state: { returnTo },
       extraQueryParams: {
@@ -117,7 +117,7 @@ export function LoginPage({ access, completeLogin = followAuthorize }: LoginPage
   }, [access, auth, redirectError, returnUrl, searchParams, pending, googlePending, factorPending, googleProofExpired, initialEmail]);
 
   useEffect(() => {
-    if (returnUrl) { forgetLoginRedirectError(); forgetLoginEmail(); forgetExpiredSessionNotice(); }
+    if (returnUrl) { forgetLoginRedirectError(); forgetLoginEmail(); sessionExpiredNotice.forget(); }
   }, [returnUrl]);
 
   if (!returnUrl && !pending && !factorPending) return null;

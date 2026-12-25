@@ -5,7 +5,7 @@ import { MemoryRouter, Route, Routes } from "react-router";
 import { ErrorResponse } from "oidc-client-ts";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
-import { carriedResumeOtherTab, rememberResumeOtherTab } from "@/auth/resumeOtherTab";
+import { resumeOtherTab } from "@/auth/resumeOtherTab";
 import { configureI18n } from "@/shared/i18n";
 import { CallbackPage } from "./CallbackPage";
 import { mainSiteUrl, publicSiteHost } from "@/tenancy/publicSite";
@@ -59,7 +59,7 @@ describe("CallbackPage", () => {
     vi.stubGlobal("BroadcastChannel", FakeBroadcastChannel);
     vi.stubGlobal("opener", openerAlive ? { location: { origin: globalThis.location.origin, pathname: "/org/formularios" } } : null);
     const close = vi.spyOn(globalThis, "close").mockImplementation(() => {});
-    rememberResumeOtherTab();
+    resumeOtherTab.remember();
     const { container } = show({ isLoading: false, isAuthenticated: true, user: signedInWith({ returnTo: "/org" }) });
 
     expect(await screen.findByRole("heading", { name: "Listo, ya ingresaste" })).toBeVisible();
@@ -67,7 +67,7 @@ describe("CallbackPage", () => {
     expect(FakeBroadcastChannel.posted).toEqual([{ side: "public", account: "lucia" }]);
     expect(close).toHaveBeenCalledTimes(closed);
     // Vale para este ingreso: el próximo de esta pestaña va a su destino.
-    expect(carriedResumeOtherTab()).toBe(false);
+    expect(resumeOtherTab.isSet()).toBe(false);
     expect(await axe(container)).toHaveNoViolations();
     fireEvent.click(screen.getByRole("button", { name: "Seguir en esta pestaña" }));
     expect(await screen.findByText("Destino empresa")).toBeVisible();
@@ -88,7 +88,7 @@ describe("CallbackPage", () => {
   it("si en la otra pestaña ya eligió salir sin guardar, este ingreso sigue a su destino", async () => {
     const close = vi.spyOn(globalThis, "close").mockImplementation(() => {});
     vi.stubGlobal("opener", { location: { origin: globalThis.location.origin, pathname: "/login/empresa" } });
-    rememberResumeOtherTab();
+    resumeOtherTab.remember();
     show({ isLoading: false, isAuthenticated: true, user: signedInWith({ returnTo: "/org" }) });
     expect(await screen.findByText("Destino empresa")).toBeVisible();
     expect(close).not.toHaveBeenCalled();
