@@ -126,6 +126,10 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
       <div className="flex flex-col gap-3">{banner}{content}</div>
     </SidePanel>} />;
 
+  // En su propio renglón: al lado de los botones aplastaba el número.
+  const navError = navigationError && !notFound
+    ? <RecordNavError error={navigationError} onRetry={approval?.retry ?? reading.retryNavigation} /> : null;
+
   return (
     <SidePanel
       open
@@ -147,19 +151,19 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
           <RecordIconLink to={approval ? approvalFullHref(formId, recordId, approval.taskId) : recordFullHref(formId, recordId, currentSearch)} state={recordLinkState(number)}
             label={t("forms:recordDetail.openFull")} icon={MaximizeIcon} />
           {chatHref ? <RecordIconLink to={chatHref} label={t("forms:recordDetail.openConversation")} icon={ConversationIcon} /> : null}
-          {navigationError ? <RecordNavError error={navigationError} onRetry={approval?.retry ?? reading.retryNavigation} /> : null}
           <RecordNavButtons previousId={previousId} nextId={nextId} onSelect={onSelectRecord} keyboardHint />
           <RecordVoidMenu detail={detail} formId={formId} scope={writeScope} onVoided={close} />
         </TooltipProvider>
       )}
       closeTooltip={t("forms:recordDetail.closeTooltip")}
       subheader={detail ? <div className="space-y-2">
-        {recordAnsweredLine(detail, t, format)}
+        {navError}
+        <p>{recordAnsweredLine(detail, t, format)}</p>
         <RecordRevisionStatus detail={detail} />
         {!retired && <WorkflowStatus approval={workflow?.approval} />}
         {!retired && task ? <Workflow key={task.taskId} formId={formId} task={task} canRead onDeciding={setDeciding} onDecided={approval ? close : undefined} /> : null}
         <RecordRevisionNotice detail={detail} formId={formId} scope={scope} currentSearch={currentView} changed={changed} />
-      </div> : null}
+      </div> : navError}
       footer={approval ? approval.positionText : detail && navigation
         ? t("forms:recordDetail.position", { position: format.formatInteger(navigation.position), total: format.formatInteger(navigation.total) })
         : null}

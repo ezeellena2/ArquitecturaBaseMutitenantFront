@@ -134,10 +134,11 @@ function ApprovalReview({ formId, taskId, canRead, scopeKey, reading, onSelect }
   const { phone } = useAppChrome();
   const location = useLocation();
   const { detail, position, previousItem, nextItem } = reading;
-  // La tarea que se está corrigiendo o decidiendo no se retira por una relectura: se llevaría lo escrito.
+  // La tarea que se está corrigiendo o decidiendo no se retira por una relectura: se llevaría lo escrito. Al elegir otra,
+  // manda la elegida.
   const [held, setHeld] = useState<FormApprovalDetail | null>(null);
   const gone = isNotFoundError(detail.error);
-  const task = held ?? reading.task;
+  const task = held?.taskId.toLowerCase() === taskId.toLowerCase() ? held : reading.task;
   const previousId = previousItem?.taskId ?? null;
   const nextId = nextItem?.taskId ?? null;
   const positionText = approvalPosition(position, format, t);
@@ -154,10 +155,10 @@ function ApprovalReview({ formId, taskId, canRead, scopeKey, reading, onSelect }
       }} />;
   }
   return <SidePanel open onClose={close} label={task ? t("forms:recordDetail.dialogLabel", { number: task.displayNumber }) : t("forms:approval.review")}
-    title={task?.displayNumber} headerActions={<>
-      {reading.error && task ? <RecordNavError error={reading.error} onRetry={reading.retry} /> : null}
-      <RecordNavButtons previousId={previousId} nextId={nextId} onSelect={onSelect} keyboardHint={!phone} touch={phone} />
-    </>} closeTooltip={t("forms:recordDetail.closeTooltip")} footer={task ? positionText : undefined}
+    title={task?.displayNumber}
+    headerActions={<RecordNavButtons previousId={previousId} nextId={nextId} onSelect={onSelect} keyboardHint={!phone} touch={phone} />}
+    subheader={reading.error && task ? <RecordNavError error={reading.error} onRetry={reading.retry} /> : undefined}
+    closeTooltip={t("forms:recordDetail.closeTooltip")} footer={task ? positionText : undefined}
     returnFocusTo={() => document.querySelector<HTMLElement>(`[data-approval-link="${CSS.escape(taskId)}"] button`)
       ?? document.querySelector(`[data-approval-row="${CSS.escape(taskId)}"]`)?.closest("button") ?? null}>
     {task ? <div className="space-y-3 py-3">

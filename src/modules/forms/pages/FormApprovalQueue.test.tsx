@@ -229,22 +229,23 @@ it("una tarea que se cerró mientras se miraba dice que ya se resolvió, y un en
   expect(await screen.findByText("Esta respuesta ya no está por aprobar.")).toBeVisible();
 });
 
-/** La cola con una respuesta que se puede leer, corregir y decidir, también en su pantalla completa. */
+/** La cola con respuestas que se pueden leer, corregir y decidir, también en su pantalla completa. */
 function serveReadableQueue() {
   serveQueue(true);
-  const record: FormRecordDetailResponse = {
-    id: "record-1", displayNumber: "VIS-000130", submittedAtUtc: tasks[0].submittedAtUtc, respondent: { kind: "Member" }, canCorrect: true, version: 2,
-    formName: "Visita a cliente", versionNumber: 2, state: "PendingApproval", channel: "web", questions: [], titles: [], companies: [], values: {},
-  };
   server.use(
     http.get(`${root}/records/columns`, () => HttpResponse.json(columns)),
     http.post(`${root}/records/facets`, () => HttpResponse.json({ dimensions: [], total: 2 })),
-    http.get(`${root}/records/record-1`, () => HttpResponse.json(record)),
-    http.post(`${root}/records/record-1/navigation`, () => HttpResponse.json({ previousId: null, nextId: null, position: 1, total: 1 })),
-    http.get(`${root}/records/record-1/workflow`, () => HttpResponse.json({ activity: [], approval: { taskId: "task-1", state: "Open",
-      roleName: "Supervisión", canDecide: true, reasonRequired: true, requestedAtUtc: tasks[0].submittedAtUtc } } satisfies FormRecordWorkflow)),
-    http.get(`${root}/records/record-1/correction`, () => HttpResponse.json({ versionId: "v2", versionNumber: 2, version: 2, name: "Visita a cliente",
-      submitLabel: "Enviar", maxFileBytes: 1, questions: [], titles: [], answers: {}, rows: [], files: [] })),
+    ...tasks.flatMap(({ taskId, recordId, displayNumber, submittedAtUtc }) => [
+      http.get(`${root}/records/${recordId}`, () => HttpResponse.json({
+        id: recordId, displayNumber, submittedAtUtc, respondent: { kind: "Member" }, canCorrect: true, version: 2,
+        formName: "Visita a cliente", versionNumber: 2, state: "PendingApproval", channel: "web", questions: [], titles: [], companies: [], values: {},
+      } satisfies FormRecordDetailResponse)),
+      http.post(`${root}/records/${recordId}/navigation`, () => HttpResponse.json({ previousId: null, nextId: null, position: 1, total: 1 })),
+      http.get(`${root}/records/${recordId}/workflow`, () => HttpResponse.json({ activity: [], approval: { taskId, state: "Open",
+        roleName: "Supervisión", canDecide: true, reasonRequired: true, requestedAtUtc: submittedAtUtc } } satisfies FormRecordWorkflow)),
+      http.get(`${root}/records/${recordId}/correction`, () => HttpResponse.json({ versionId: "v2", versionNumber: 2, version: 2, name: "Visita a cliente",
+        submitLabel: "Enviar", maxFileBytes: 1, questions: [], titles: [], answers: {}, rows: [], files: [] })),
+    ]),
   );
 }
 const corrector = formsMember(["formapprovals.decide", "formrecords.read", "formrecords.correct"], ["forms"]);
@@ -271,7 +272,10 @@ it.each([
   if (afterwards) expect(await screen.findByText(afterwards)).toBeVisible();
   else {
     expect(await screen.findByRole("button", { name: "Aprobar" })).toBeVisible();
-    expect(screen.getByRole("alert")).toHaveTextContent("No pudimos cargar la anterior y la siguiente.");
+    const notice = screen.getByRole("alert");
+    expect(notice).toHaveTextContent("No pudimos cargar la anterior y la siguiente.");
+    // Al lado de los botones aplastaba el número.
+    expect(notice.closest("header")).toBeNull();
   }
 });
 
@@ -301,6 +305,70 @@ it.each([
   expect(await screen.findByText(decisionLate)).toBeVisible();
   expect(sent).toEqual([{ decision: "Reject", reason: "Falta la foto.", version: 2 }]);
   await waitFor(() => expect(screen.queryByRole("button", { name: "Rechazar" })).not.toBeInTheDocument());
+});
+
+it.each([["sin cambios", null], ["con cambios", "Dato revisado"]])("con una corrección abierta %s, elegir otra respuesta de la cola la muestra", async (_, reason) => {
+  serveReadableQueue();
+  const { user } = mountForms(corrector, `${planilla}?vista=por-aprobar&respuesta=task-1`);
+  await user.click(await screen.findByRole("button", { name: "Corregir" }));
+  const box = await screen.findByRole("textbox", { name: "Motivo de la corrección" });
+  if (reason) await user.type(box, reason);
+  await user.click(screen.getByRole("button", { name: "VIS-000131" }));
+  if (reason) await user.click(within(await screen.findByRole("dialog", { name: "¿Descartar la corrección?" })).getByRole("button", { name: "Descartar" }));
+  expect(await screen.findByRole("dialog", { name: "Respuesta VIS-000131" })).toBeVisible();
+  expect(screen.queryByRole("textbox", { name: "Motivo de la corrección" })).not.toBeInTheDocument();
+});
+
+it("en la pantalla completa, la confirmación abierta no pasa a otra respuesta", async () => {
+  serveReadableQueue();
+  const { user, router } = mountForms(corrector, `${planilla}/record-1/completa?vista=por-aprobar&respuesta=task-1`);
+  await user.click(await screen.findByRole("button", { name: "Aprobar" }));
+  expect(await screen.findByRole("dialog", { name: "¿Aprobar VIS-000130?" })).toBeVisible();
+  await act(() => router.navigate(`${planilla}/record-2/completa?vista=por-aprobar&respuesta=task-2`));
+  expect(await screen.findByRole("heading", { level: 1, name: /VIS-000131/u })).toBeInTheDocument();
+  await waitFor(() => expect(screen.queryByRole("dialog", { name: "¿Aprobar VIS-000130?" })).not.toBeInTheDocument());
+});
+
+it("el permiso perdido se avisa una sola vez: descartar después de leerlo no lo repite", async () => {
+  serveReadableQueue();
+  server.use(http.post(`${root}/records/record-1/corrections`, failWith(403, "Http.Forbidden")));
+  const { user, client } = mountForms(corrector, `${planilla}/record-1/completa`);
+  await user.click(await screen.findByRole("button", { name: "Corregir" }));
+  await user.type(await screen.findByRole("textbox", { name: "Motivo de la corrección" }), "Dato revisado");
+  await user.click(screen.getByRole("button", { name: "Guardar corrección" }));
+  const lost = "Ya no tenés permiso para corregir respuestas. La corrección no se guardó.";
+  expect(await screen.findByText(lost)).toBeVisible();
+  // Volver a la ventana relee la cuenta, que ya no trae el permiso.
+  const without = formsMember(["formapprovals.decide", "formrecords.read"], ["forms"]);
+  server.use(http.get("/api/me", () => HttpResponse.json(without)));
+  await settle(() => client.setQueryData(currentUserQueryKey, without));
+  expect(screen.getAllByText(lost)).toHaveLength(1);
+  await user.click(screen.getByRole("button", { name: "Cancelar" }));
+  await user.click(within(await screen.findByRole("dialog", { name: "¿Descartar la corrección?" })).getByRole("button", { name: "Descartar" }));
+  await settle(() => undefined);
+  expect(screen.queryByRole("textbox", { name: "Motivo de la corrección" })).not.toBeInTheDocument();
+  expect(screen.queryByText(lost)).not.toBeInTheDocument();
+});
+
+it("sin conexión, «Ver lo nuevo» lo dice y no suelta lo escrito", async () => {
+  serveReadableQueue();
+  server.use(http.post(`${root}/records/record-1/corrections`, failWith(409, "General.ConcurrencyConflict")));
+  const { user, client } = mountForms(corrector, `${planilla}/record-1/completa`);
+  await user.click(await screen.findByRole("button", { name: "Corregir" }));
+  await user.type(await screen.findByRole("textbox", { name: "Motivo de la corrección" }), "Dato revisado");
+  await user.click(screen.getByRole("button", { name: "Guardar corrección" }));
+  await user.click(await screen.findByRole("button", { name: "Ver lo nuevo" }));
+  try {
+    server.use(http.get(`${root}/records/record-1`, () => HttpResponse.error(), { once: true }));
+    // Al volver a la ventana sin conexión, la ficha queda con una lectura en pausa.
+    await settle(() => { onlineManager.setOnline(false); void client.invalidateQueries(); });
+    await user.click(within(await screen.findByRole("dialog", { name: "¿Descartar la corrección?" })).getByRole("button", { name: "Descartar" }));
+    expect(await screen.findByText(/No pudimos conectarnos/u)).toBeVisible();
+    expect(screen.queryByRole("dialog", { name: "¿Descartar la corrección?" })).not.toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Motivo de la corrección" })).toHaveValue("Dato revisado");
+  } finally {
+    onlineManager.setOnline(true);
+  }
 });
 
 it("«Ver lo nuevo» desde la cola abre la corrección que reemplazó a la respuesta, sin mostrar antes la reemplazada", async () => {

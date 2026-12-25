@@ -1,4 +1,4 @@
-import { queryOptions, useQuery, type QueryClient } from "@tanstack/react-query";
+import { queryOptions, useQuery, type DefaultError, type FetchQueryOptions, type QueryClient, type QueryKey } from "@tanstack/react-query";
 import { useState } from "react";
 import { ApiError } from "@/shared/api/ApiError";
 import { homeQueryKey, notificationsQueryKey } from "@/shared/api/queryKeys";
@@ -35,16 +35,25 @@ export function currentRevision<T extends string | null | undefined>(history: Pa
   return history?.items.find(({ superseded }) => !superseded)?.id ?? supersededBy;
 }
 
+/**
+ * Lee ahora mismo. Sin conexión falla enseguida: en pausa, quien espera quedaría con el diálogo trabado hasta que vuelva,
+ * también si ya había una lectura en pausa.
+ */
+async function readNow<T, K extends QueryKey>(client: QueryClient, options: FetchQueryOptions<T, DefaultError, T, K>): Promise<T> {
+  await client.cancelQueries({ queryKey: options.queryKey, exact: true });
+  return client.fetchQuery({ ...options, staleTime: 0, networkMode: "always" });
+}
+
 /** Vuelve a leer una respuesta y dice cuál está vigente: ella misma o la corrección que la reemplazó. */
 export async function readCurrentRecordId(client: QueryClient, formId: string, recordId: string, scope: FormRecordScope): Promise<string> {
-  const { supersededBy } = await client.fetchQuery({
+  const { supersededBy } = await readNow(client, {
     queryKey: formRecordDetailQueryKey(formId, recordId, scope),
     queryFn: ({ signal }) => fetchFormRecord(formId, recordId, signal, scope),
-    staleTime: 0, meta: { silent: true },
+    meta: { silent: true },
   });
   if (!supersededBy) return recordId;
   // Sin el historial, la que la reemplazó también dice si hay otra posterior.
-  const history = await client.fetchQuery({ ...formRecordHistoryOptions(formId, recordId, scope), staleTime: 0 }).catch(() => undefined);
+  const history = await readNow(client, formRecordHistoryOptions(formId, recordId, scope)).catch(() => undefined);
   return currentRevision(history, supersededBy);
 }
 
@@ -64,7 +73,10 @@ export function useRecordWorkflow(formId: string, recordId: string, canRead: boo
     const history = workflow.deliveryHistory;
     return { workflow, items: history?.items ?? [], nextCursor: history?.nextCursor, hasMore: history?.hasMore ?? false };
   }, { enabled: canRead && Boolean(formId && recordId), retainPreviousData: false, meta: { silent: true, blocksView: true } });
-  const [deciding, setDeciding] = useState<FormApprovalDetail | null>(null);
+  const [attempt, setDeciding] = useState<FormApprovalDetail | null>(null);
+  const ofThisRecord = (item: FormApprovalDetail | null | undefined) => item?.recordId.toLowerCase() === recordId.toLowerCase() ? item : undefined;
+  // Al pasar a otra respuesta, lo que se estaba decidiendo era de la anterior.
+  const deciding = ofThisRecord(attempt) ?? null;
   const workflow = canRead && !retiresReading(query.error) ? query.data?.pages[0]?.workflow : undefined;
   const approval = workflow?.approval;
   const taskId = approval?.canDecide && approval.state === "Open" ? approval.taskId : null;
@@ -75,7 +87,7 @@ export function useRecordWorkflow(formId: string, recordId: string, canRead: boo
   });
   const candidate = queued === undefined ? (taskId && !retiresReading(taskQuery.error) ? taskQuery.data : undefined)
     : (!approval || approval.canDecide && approval.state === "Open") ? queued : undefined;
-  const task = deciding ?? (candidate?.recordId.toLowerCase() === recordId.toLowerCase() ? candidate : undefined);
+  const task = deciding ?? ofThisRecord(candidate);
   const forbidden = canRead && query.error instanceof ApiError && query.error.status === 403;
   const deliveryHistory = workflow ? {
     items: query.items, hasMore: query.hasNextPage, isLoading: query.isFetching,

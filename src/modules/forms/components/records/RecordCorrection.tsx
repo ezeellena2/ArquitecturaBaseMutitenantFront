@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
-import { useContext, useEffect, useEffectEvent, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useContext, useEffect, useEffectEvent, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage, isOrganizationUnavailableError, isPermissionLossError } from "@/shared/api/errorMessage";
@@ -78,6 +78,14 @@ function lostPermission(error: ApiError): boolean {
 /** El envío no tuvo respuesta: pudo haberse guardado, y repetirlo con la misma clave lo dice. */
 function unansweredSend(error: ApiError | null): boolean {
   return error !== null && (error.isNetworkError || error.status >= 500 || error.code === "Request.InProgress");
+}
+
+/** Avisa si la pantalla se cierra sola. Quien sale a propósito llama antes a lo que devuelve: ya sabe por qué se cierra. */
+function useClosedByScreen(notify: () => void): () => void {
+  const onPurpose = useRef(false);
+  const closed = useEffectEvent(() => { if (!onPurpose.current) notify(); });
+  useEffect(() => () => closed(), []);
+  return useCallback(() => { onPurpose.current = true; }, []);
 }
 
 /** Al irse después de un rechazo se vuelve a leer: pudo cambiar la respuesta o el permiso. */
@@ -195,13 +203,12 @@ function CorrectionEditor({ formId, detail, scope, compact, latest, title, readE
   useEffect(() => { if (notice) element.current?.scrollIntoView?.({ block: "start" }); }, [notice]);
 
   // Si otra lectura ya trajo la pérdida del permiso, la pantalla puede cambiar y llevarse la corrección abierta.
-  const closedByScreen = useEffectEvent(() => {
+  const closing = useClosedByScreen(() => {
     const granted = client.getQueryData<MeResponse>(currentUserQueryKey)?.effectivePermissions.organization;
     if (dirty && granted && !granted.includes(scope === "all" ? "formrecords.correct" : "formrecords.create")) {
       toastError(t("forms:correction.permissionLost"));
     }
   });
-  useEffect(() => () => closedByScreen(), []);
 
   useEffect(() => {
     if (failure?.code === "Forms.Record.OptionWithdrawn") void client.invalidateQueries({ queryKey: source.queryKeyRoot });
@@ -243,6 +250,7 @@ function CorrectionEditor({ formId, detail, scope, compact, latest, title, readE
   }
 
   function leave() {
+    closing();
     rereadAfter(client, formId, upload.error ?? conflict);
     if (guard.isBlocked) guard.leave(); else onCancel();
   }
@@ -259,6 +267,7 @@ function CorrectionEditor({ formId, detail, scope, compact, latest, title, readE
     setReadFailure(null);
     try {
       const recordId = await readCurrentRecordId(client, formId, detail.id, readScope);
+      closing();
       guard.allowNextNavigation();
       void refreshRecordWorkflow(client, formId);
       onSeeNew(recordId);
@@ -285,6 +294,7 @@ function CorrectionEditor({ formId, detail, scope, compact, latest, title, readE
     const keepFileIds = projection.shown.flatMap(({ fieldId }) => draft.retained[fieldId]?.map(({ id }) => id) ?? []);
     const result = await upload.start({ formId, recordId: detail.id, scope, versionId: entry.versionId, version: entry.version, reason, ...serialized, keepFileIds });
     if (result) {
+      closing();
       setSavingResult(true);
       guard.allowNextNavigation();
       const refresh = refreshRecordWorkflow(client, formId);
