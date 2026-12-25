@@ -38,7 +38,8 @@ async function dismissSecret(page, dialogName) {
   await secret.getByRole("button", { name: "Listo", exact: true }).click();
   if (dialogName) await secret.waitFor({ state: "hidden" });
   else await page.waitForURL((url) => url.pathname === listPath);
-  assert.equal(await page.locator("code").filter({ hasText: /abmi_/u }).count(), 0, "El secreto deja de estar visible al cerrar.");
+  // La dirección cambia antes de que termine de cargar el listado: se espera a que la entrega salga de la pantalla.
+  await page.locator("code").filter({ hasText: /abmi_/u }).first().waitFor({ state: "detached" });
 }
 
 async function createCredential(page, form, api, { role, name, width }) {

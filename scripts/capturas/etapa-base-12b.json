@@ -104243,6 +104243,7 @@
                 "status": "Sent",
                 "scheduledAtUtc": null,
                 "sentAtUtc": "2026-09-25T12:00:00Z",
+                "sent": 124,
                 "delivered": 118,
                 "read": 86,
                 "replied": 12,
@@ -104347,14 +104348,6 @@
                     "status": "Delivered",
                     "failureReason": null,
                     "changedAtUtc": "2026-09-25T12:22:00Z"
-                  },
-                  {
-                    "contactId": "contact-julieta",
-                    "contactName": "Julieta Ramos",
-                    "displayNumber": "+5491155553042",
-                    "status": "Read",
-                    "failureReason": null,
-                    "changedAtUtc": "2026-09-25T12:20:00Z"
                   }
                 ],
                 "page": 1,

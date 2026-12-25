@@ -1,0 +1,94 @@
+<!doctype html><html lang="es-AR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pasada visual de cierre</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152637;background:#f4f7f9;font:15px/1.5 Inter,system-ui,sans-serif}
+header,main{padding:18px clamp(12px,3vw,40px)}header{background:#fff;border-bottom:1px solid #d5dfe5}h1{font-size:24px;margin:0}h2{font-size:19px;margin:34px 0 10px}h3{font-size:16px;margin:0}
+p{margin:4px 0;color:#46586c;max-width:110ch}small{color:#536778}
+select,button{font:inherit;color:inherit;border:1px solid #c6d2d9;border-radius:8px;background:#fff;padding:6px 10px;cursor:pointer}
+button:hover{border-color:#215dbe}:focus-visible{outline:3px solid #215dbe;outline-offset:2px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.item{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #d5dfe5;border-left:4px solid #c0392b;border-radius:8px;padding:8px 12px;margin:6px 0}
+.item strong{min-width:190px}.item span{flex:1 1 320px;overflow-wrap:anywhere}.item button{padding:2px 8px;font-size:13px}
+.screen{background:#fff;border:1px solid #d5dfe5;border-radius:10px;padding:12px 14px;margin:10px 0;content-visibility:auto;contain-intrinsic-size:auto 260px}
+.brands{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:8px}.brand>div{display:flex;gap:6px}.brand{border-top:3px solid var(--color);padding-top:4px;font-size:13px}
+.thumb{position:relative;padding:0;border-radius:5px;overflow:hidden;height:150px;width:var(--w);background:#e6ecf0;font-size:12px}.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.thumb.flag{border:2px solid #c0392b}.thumb i{position:absolute;left:3px;bottom:3px;background:#152637d9;color:#fff;font-style:normal;border-radius:4px;padding:0 5px;font-size:11px}.thumb.flag i{background:#c0392b}
+dialog{border:0;padding:0;width:min(1500px,98vw);height:97vh;max-height:none;border-radius:10px}dialog::backdrop{background:#0009}
+.view{display:flex;flex-direction:column;height:100%}.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid #d5dfe5}.bar b{flex:1}
+.stage{flex:1;overflow:auto;background:#dfe6eb;padding:12px}.frame{position:relative;margin:auto}.frame img{width:100%;display:block}.mark{position:absolute;border:2px solid #c0392b;box-shadow:0 0 0 2px #fff;pointer-events:none}
+#detail{margin:0;padding:6px 12px 6px 30px;max-height:22vh;overflow:auto;font-size:14px}#detail:empty{display:none}
+#warning{color:#8a1f13;background:#fdecea;border-left:4px solid #c0392b;padding:8px 12px;border-radius:6px}#warning:empty{display:none}.thumb.old{outline:2px dashed #8a6d1f}
+</style>
+<header><h1>Pasada visual de cierre</h1><p id="summary"></p><p id="warning" role="status"></p>
+<div class="tools"><select id="area" aria-label="Área"><option value="">Todas las áreas</option></select><select id="control" aria-label="Tipo de aviso"><option value="">Todos los avisos</option></select></div></header>
+<main><h2>Para mirar primero</h2><p>Lo que marcaron los controles automáticos. Cada botón abre la captura con el lugar señalado. Un aviso no siempre es un error: lo decide quien mira.</p><div id="findings"></div>
+<h2>Todas las pantallas</h2><p>Una fila por pantalla, con las cuatro marcas y los cuatro anchos. El borde rojo indica que hay un aviso o que la captura no salió. Sin borde no quiere decir aprobada: los controles no ven todo y hay que mirarla igual. Una captura con línea de puntos es de una corrida anterior. Los datos son ficticios.</p><div id="screens"></div>
+<h2>Sin datos de prueba</h2><p>Pantallas que esta pasada no muestra porque no tienen un caso simulado. Hay que mirarlas aparte.</p><ul id="pending"></ul></main>
+<dialog aria-label="Captura"><div class="view"><div class="bar"><b id="title"></b><a id="file" target="_blank" rel="noopener">Abrir la imagen</a><button id="prev">Anterior</button><button id="next">Siguiente</button><button id="close">Cerrar</button></div><ul id="detail"></ul><div class="stage"><div class="frame"></div></div></div></dialog>
+<script>
+const {screens,pending,widths,shots,themes,run,expected}=DATA_HERE;
+const one=s=>document.querySelector(s);
+const make=(tag,props={},...children)=>{const e=Object.assign(document.createElement(tag),props);e.append(...children);return e};
+const kinds={captura:"No salió la captura",error:"Error o dato faltante",desplazamiento:"Se desplaza de costado",palabra:"Palabra partida",superposicion:"Una cosa encima de otra",ilegible:"Texto que no se lee",recorte:"Cortado o fuera de su lugar"};
+const brandOf=id=>themes.find(t=>t.id===id),screenOf=id=>screens.find(s=>s.id===id);
+const label=s=>brandOf(s.brand).name+" · "+s.width+(s.language==="en"?" · inglés":"");
+const when=iso=>new Date(iso).toLocaleString("es-AR",{dateStyle:"short",timeStyle:"short"});
+const old=s=>Boolean(run)&&s.started!==run.started;
+const origin=s=>s.started?"Corrida del "+when(s.started)+", versión "+s.version:"Corrida anterior, sin fecha";
+const dialog=one("dialog");let current,group=[];
+function open(shot,focus){
+  current=shot;group=shots.filter(s=>s.screen===shot.screen);
+  one("#title").textContent=screenOf(shot.screen).nombre+" · "+label(shot);one("#file").href=shot.key+".jpg";
+  one("#file").hidden=Boolean(shot.missing);
+  one("#detail").replaceChildren(...(old(shot)?[make("li",{textContent:origin(shot)})]:[]),...(shot.note?[make("li",{textContent:shot.note})]:[]),...shot.findings.map(f=>make("li",{textContent:kinds[f.control]+": "+f.detail})));
+  const frame=one(".frame");frame.style.width="min(100%,"+shot.width+"px)";frame.replaceChildren(...(shot.missing?[]:[make("img",{src:shot.key+".jpg",alt:one("#title").textContent})]));
+  frame.style.aspectRatio=shot.missing?"auto":shot.width+"/"+shot.height;let target;
+  for(const f of shot.findings)if(f.rect){const m=make("div",{className:"mark"});m.style.cssText="left:"+100*(f.rect.x-3)/shot.width+"%;top:"+100*(f.rect.y-3)/shot.height+"%;width:"+100*(f.rect.width+6)/shot.width+"%;height:"+100*(f.rect.height+6)/shot.height+"%";frame.append(m);if(f===focus)target=m}
+  if(!dialog.open)dialog.showModal();one(".stage").scrollTop=0;target?.scrollIntoView({block:"center"});
+}
+const move=by=>open(group[(group.indexOf(current)+by+group.length)%group.length]);
+one("#prev").onclick=()=>move(-1);one("#next").onclick=()=>move(1);one("#close").onclick=()=>dialog.close();
+dialog.onkeydown=e=>{if(e.key==="ArrowLeft")move(-1);if(e.key==="ArrowRight")move(1)};
+function thumb(screen,brand,width,language){
+  const shot=shots.find(s=>s.screen===screen.id&&s.brand===brand&&s.width===width&&s.language===language);
+  const tag=make("i",{textContent:width+(language==="en"?" inglés":"")});
+  const b=make("button",{className:"thumb"+(shot?.findings.length?" flag":"")+(shot&&old(shot)?" old":""),disabled:!shot,title:shot?[...(old(shot)?[origin(shot)]:[]),...shot.findings.map(f=>f.detail)].join("\n"):"Todavía no se sacó"});
+  b.style.setProperty("--w",{1440:240,768:128,390:70,320:62}[width]+"px");
+  if(shot?.missing){b.append("No salió");b.onclick=()=>open(shot)}else if(shot){b.append(make("img",{loading:"lazy",src:shot.key+".jpg",alt:screen.nombre+" · "+label(shot)}));b.onclick=()=>open(shot)}else b.append("Sin sacar");
+  b.append(tag);return b;
+}
+function draw(){
+  const area=one("#area").value,control=one("#control").value,shown=screens.filter(s=>!area||s.area===area),groups=new Map();
+  // Un renglón por pantalla y tipo de aviso: una columna angosta parte muchas palabras a la vez y es un solo problema.
+  for(const screen of shown)for(const shot of shots.filter(s=>s.screen===screen.id))for(const f of shot.findings){
+    if(control&&f.control!==control)continue;const key=screen.id+"|"+f.control;
+    if(!groups.has(key))groups.set(key,{screen,control:f.control,details:new Map(),places:new Map()});
+    const group=groups.get(key);if(!group.details.has(f.text))group.details.set(f.text,f.detail);if(!group.places.has(shot))group.places.set(shot,f);
+  }
+  const order=Object.keys(kinds),items=[...groups.values()].sort((a,b)=>order.indexOf(a.control)-order.indexOf(b.control));
+  one("#findings").replaceChildren(...items.map(({screen,control,details,places})=>{const all=[...details.values()],rest=all.length-4;
+    return make("div",{className:"item"},make("strong",{textContent:screen.nombre}),make("span",{title:all.join("\n")},make("small",{textContent:kinds[control]}),make("br"),all.slice(0,4).join(" · ")+(rest>0?" · y "+rest+" más":"")),
+      ...[...places].flatMap(([shot,f])=>{
+        // Si pasa igual en las cuatro marcas alcanza con un botón por ancho.
+        const all=shot.language==="es"&&[...places.keys()].filter(s=>s.width===shot.width&&s.language==="es").length===themes.length;
+        return all&&shot.brand!==themes[0].id?[]:[make("button",{textContent:all?"Las "+themes.length+" marcas · "+shot.width:label(shot),onclick:()=>open(shot,f)})]}))}));
+  if(!items.length)one("#findings").append(make("p",{textContent:"Los controles no marcaron nada con este filtro."}));
+  one("#screens").replaceChildren(...shown.map(screen=>{
+    const brands=make("div",{className:"brands"},...themes.map(t=>{const b=make("div",{className:"brand"},t.name,make("div",{},...screen.anchos.map(w=>thumb(screen,t.id,w,"es")),...(t.id==="generico"?[768,320].filter(w=>screen.anchos.includes(w)).map(w=>thumb(screen,t.id,w,"en")):[])));b.style.setProperty("--color",t.color);return b}));
+    return make("section",{className:"screen",id:screen.id},make("h3",{},screen.nombre+" ",make("small",{textContent:screen.area+" · "+screen.id})),brands);
+  }));
+}
+for(const a of new Set(screens.map(s=>s.area)))one("#area").add(new Option(a));
+for(const [id,name] of Object.entries(kinds))one("#control").add(new Option(name,id));
+one("#area").onchange=one("#control").onchange=draw;
+const taken=shots.filter(s=>!s.missing),lost=shots.length-taken.length,before=taken.filter(old),versions=[...new Set(taken.map(s=>s.version??"sin identificar"))];
+one("#summary").textContent=(run?"Última corrida: "+when(run.started)+", versión "+run.version+". ":"")+screens.length+" pantallas. "+taken.length+" de "+expected+" capturas, "+taken.filter(s=>s.findings.length).length+" con avisos."+(pending.length?" Sin datos de prueba: "+pending.length+".":"");
+one("#warning").textContent=[
+  run&&!run.finished?"La última corrida no terminó: hizo "+run.done+" de "+run.asked+".":"",
+  lost?lost+" capturas no salieron. Están primero en la lista, con su motivo.":"",
+  shots.length<expected?(expected-shots.length)+" todavía no se sacaron.":"",
+  before.length?before.length+" capturas son de una corrida anterior y tienen una línea de puntos"+(versions.length>1?", y hay más de una versión de la app: "+versions.join(", "):"")+".":"",
+].filter(Boolean).join(" ");
+one("#pending").replaceChildren(...pending.map(p=>make("li",{textContent:p.nombre+" ("+p.area+"): "+p.motivo})));
+draw();
+</script></html>

@@ -194,6 +194,7 @@ describe("Ficha de Cuenta de Plataforma", () => {
   it("390: barra con acciones y métodos en tarjetas con sus datos nombrados, axe", async () => {
     asPhone(); const { container } = open(); await screen.findByRole("heading", { name: "Lucía Fernández", level: 1 });
     expect(screen.getByRole("button", { name: "Acciones de Lucía Fernández" })).toBeVisible();
+    expect(container.querySelector("[data-slot=page-cover]")).toHaveTextContent(/Alta el 12\/01\/2026/);
     const card = (value: string) => cardData(screen.getByText(value).closest("li")!);
     expect(card("lu•••@delta.ejemplo.com")).toEqual([["Tipo", "Correo"], ["Estado", "Sirve para ingresar"], ["Verificado el", "12/01/2026"], ["Principal", "No"], ["Administrado por", "Grupo Delta"]]);
     expect(card("•••• 4521")).toEqual([["Tipo", "WhatsApp"], ["Estado", "Ya no sirve para ingresar"], ["Verificado el", "03/02/2026"], ["Principal", "No"]]);
@@ -202,6 +203,13 @@ describe("Ficha de Cuenta de Plataforma", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
   // 263: en el teléfono, cada organización y cada evento del historial es una tarjeta con sus datos nombrados.
+  it("768: las organizaciones van en tarjetas y conservan el orden", async () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(max-width: 1279px)", media: query, addEventListener: () => {}, removeEventListener: () => {} }));
+    const user = userEvent.setup(); open(); await user.click(await screen.findByRole("tab", { name: "Organizaciones 2" }));
+    expect(screen.queryByRole("table")).not.toBeInTheDocument();
+    expect(cardData(screen.getByRole("link", { name: "Grupo Delta" }).closest("li")!).map(([label]) => label)).toEqual(["Rol", "Estado de la membresía", "Desde"]);
+    expect(screen.getByRole("button", { name: /^Ordenar por/ })).toBeVisible();
+  });
   it("390: organizaciones e historial en tarjetas con sus datos nombrados", async () => {
     asPhone(); server.use(http.get("/api/platform/audit", () => HttpResponse.json({ items: [{ id: "1", occurredAtUtc: "2026-09-27T12:02:00Z", type: "accounts", action: "Suspend", summary: "Suspendió la cuenta", target: "Lucía", actor: "Ana Gómez", actorRole: "Operador", reason: "Denuncia" }], nextCursor: null, hasMore: false })));
     const user = userEvent.setup(); open(); await user.click(await screen.findByRole("tab", { name: "Organizaciones 2" }));

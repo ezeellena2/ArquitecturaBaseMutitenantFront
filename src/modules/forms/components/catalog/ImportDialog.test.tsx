@@ -310,6 +310,15 @@ describe("ImportDialog (FRM-Catalogo-Importar)", () => {
     expect(applies[0]).toEqual(expect.objectContaining({ skipErrorRows: "true" }));
   });
 
+  it("un archivo vacío se frena antes de mandarlo, sin proponer bajas, y deja el origen destrabado", async () => {
+    const { user, dialog } = await openImport();
+    fireEvent.change(dialog.querySelector("input[type=file]")!, { target: { files: [new File([], "vacio.csv", { type: "text/csv" })] } });
+    await user.click(within(dialog).getByRole("button", { name: "Revisar" }));
+    expect(await within(dialog).findByText("El archivo está vacío. Elegí uno con opciones.")).toBeVisible();
+    expect(previews).toEqual([]);
+    expect(within(dialog).getByRole("button", { name: "Cambiar" })).not.toHaveAttribute("aria-disabled");
+  });
+
   it("un archivo de más de 10 MiB se frena antes de subir y deja el origen destrabado para elegir otro (KAN-146)", async () => {
     const mounted = await openImport();
     const { user, dialog } = mounted;

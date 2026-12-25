@@ -1,4 +1,5 @@
 import { skipToken, useIsMutating, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Sparkles } from "lucide-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate, useParams } from "react-router";
@@ -103,23 +104,25 @@ function BuildWorkspace({ id, scope }: { id: string; scope: string }) {
   const title = t("forms:documents.build.title");
   const back = { to: formDocumentsPath, label: t("forms:documents.back") };
   if (!id || isNotFoundError(detail.error) || detail.isSuccess && !eligible)
-    return <NotFoundPage homePath={homeOf("business")} screen={title} back={back} />;
+    return <NotFoundPage homePath={homeOf("business")} back={back} />;
   if (detail.isError) return <LoadErrorPage screen={title} back={back} onRetry={() => void detail.refetch()} />;
   const pending = building || create.isPending;
   const failure = proposal.error ?? create.error;
   const stale = create.error instanceof ApiError && create.error.code === "Forms.Proposal.Replaced";
   const similar = existing?.similarTemplate;
-  return <Page title={title} phoneSubtitle={detail.data?.document.fileName} backTo={back}
+  return <Page title={title} cover={{ leading: <Sparkles className="size-5" /> }} summary={detail.data?.document.fileName} backTo={back} footerActions phoneBody="gray"
     actions={existing ? <>
       <Button type="button" variant="outline" disabled={pending} onClick={() => setLeave(true)}>{t("forms:documents.build.discard")}</Button>
       {(!similar || showNew) && <Button type="button" pending={create.isPending} disabled={waits.isRunning || stale}
         onClick={() => void createDraft()}>{t("forms:documents.build.create")}</Button>}
     </> : undefined}>
-    {detail.isPending || building ? <FormSkeleton zones={2} /> : <>
-      {failure && <FormError message={apiErrorMessage(failure, t)} />}
-      {(!existing || stale) && <Button type="button" variant="outline" disabled={waits.isRunning} onClick={start}>
-        {waits.label ?? t(failure ? "common:actions.retry" : "forms:documents.build.title")}
-      </Button>}
+    {detail.isPending || building ? <div className="max-md:m-3"><FormSkeleton zones={2} /></div> : <>
+      {(failure || !existing) && <div className="flex flex-col gap-3.5 max-md:mx-4 max-md:mt-4">
+        {failure && <FormError message={apiErrorMessage(failure, t)} />}
+        {(!existing || stale) && <Button type="button" variant="outline" disabled={waits.isRunning} onClick={start}>
+          {waits.label ?? t(failure ? "common:actions.retry" : "forms:documents.build.title")}
+        </Button>}
+      </div>}
       {similar && !showNew && <Section title={t("forms:documents.build.similar")}>
         <SectionFields className="flex flex-col gap-3">
           <ReadOnlyField label={t("forms:documents.build.template")}>{similar.name}</ReadOnlyField>
@@ -152,14 +155,14 @@ export function FormBuildPreview({ proposal }: { proposal: Pick<FormDocumentProp
   return <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_19rem]">
     <div className="grid min-w-0 gap-4">
       <Section title={content.name}>
-        <SectionFields className="grid gap-3 sm:grid-cols-2">
+        <SectionFields className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <ReadOnlyField label={t("formEditor.fields.prefix")}>{content.prefix}</ReadOnlyField>
           <ReadOnlyField label={t("formEditor.fields.audience")}>{format.formatEnum("FormAudience", content.audience)}</ReadOnlyField>
           <ReadOnlyField label={t("formEditor.fields.submitLabel")}>{content.submitLabel}</ReadOnlyField>
         </SectionFields>
       </Section>
       <Section title={t("formEditor.questions.section")}><SectionFields>
-        <ol className="m-0 grid gap-3 ps-5">
+        <ol className="m-0 grid gap-3">
           {top.map((question) => <li key={question.fieldId} className="grid gap-1">
             <ReadOnlyField label={question.label}>{format.formatEnum("FormQuestionType", question.type)}</ReadOnlyField>
             {question.type === "Rows" && <ol className="grid gap-1 ps-5">{content.questions.filter(({ rowsOf }) => rowsOf === question.fieldId)

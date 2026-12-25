@@ -76,7 +76,7 @@ export function CreateOrganizationDialog({ onClose, onCreated }: { onClose: () =
       <DialogHeader><DialogTitle>{t("platformTenants:create.title")}</DialogTitle></DialogHeader>
       <form noValidate onSubmit={(event) => { void submit(event); }} className="flex min-h-0 flex-col">
         <DialogBody>
-          <div className="grid gap-3.5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
             <FormField label={t("platformTenants:create.name")} required error={form.formState.errors.name?.message}>
               <Input autoComplete="organization" maxLength={validationConstraints.CreatePlatformTenantHttpRequest.name.maxLength} {...form.register("name", { onChange: clearFailure })} />
             </FormField>
@@ -87,7 +87,7 @@ export function CreateOrganizationDialog({ onClose, onCreated }: { onClose: () =
           <FormField label={t("platformTenants:create.email")} required error={form.formState.errors.ownerEmail?.message}>
             <EmailField name={emailName} ref={emailRef} value={emailValue} onBlur={emailBlur} maxLength={validationConstraints.CreatePlatformTenantHttpRequest.ownerEmail.maxLength} onChange={(value) => { emailChange(value ?? ""); clearFailure(); }} />
           </FormField>
-          <div className="grid gap-3.5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
             <FormField label={t("platformTenants:create.culture")} error={form.formState.errors.culture?.message}>
               <CultureSelect value={culture.field.value} onChange={(value) => { culture.field.onChange(value); clearFailure(); }} placeholder={t("platformTenants:create.culture")} />
             </FormField>

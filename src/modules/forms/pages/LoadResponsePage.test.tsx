@@ -3,6 +3,7 @@ import { http, HttpResponse } from "msw";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
+import { asPhone } from "@/test/utils/phone";
 import { emulatedScreen } from "@/test/utils/printMedia";
 import type { FormEntry, FormEntryOption, FormEntryQuestion, FormEntrySubmitted, FormRecordDetailResponse, FormRecordNavigationRequest, SearchFormRecordsRequest } from "../api/types";
 import { clearAllFormRecordStates } from "../hooks/useFormRecordViewState";
@@ -168,6 +169,26 @@ describe("carga de una respuesta · F8", () => {
     expect(await screen.findByRole("heading", { name: "¿Salir sin enviar?" })).toBeVisible();
   });
 
+  it("en el teléfono, la banda guarda su lugar mientras llega el formulario", async () => {
+    const restore = asPhone();
+    try {
+      const held = deferred<void>();
+      server.use(http.get(`${api}/entry`, async () => {
+        await held.promise;
+        return HttpResponse.json(entry);
+      }));
+      mountForms(formsMember(["formrecords.create"], ["forms"]), `${path}/cargar`);
+      await screen.findByRole("heading", { level: 1, name: "Nueva respuesta" });
+      const cover = () => document.querySelector("[data-slot=page-cover]");
+      expect(cover()).toHaveTextContent(/^$/u);
+      held.resolve();
+      expect(await screen.findByRole("textbox", { name: /Observaciones/ })).toBeVisible();
+      expect(cover()).toHaveTextContent("Pedido de materiales · Versión 4");
+    } finally {
+      restore();
+    }
+  });
+
   it("mantiene la carga abierta al pasar del panel al ancho del teléfono", async () => {
     const viewport = emulatedScreen(1440);
     setupRecords();
@@ -323,6 +344,24 @@ describe("carga de una respuesta · F8", () => {
     expect(await screen.findByRole("heading", { name: "Enviada" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Ver en la planilla" })).toHaveAttribute("href", `${path}/respuestas?respuesta=record-1`);
     expect(versions).toEqual([versionId, newVersionId]);
+  });
+
+  it("en el primer intento marca el número con decimales junto con los demás errores, sin mandar nada", async () => {
+    let sends = 0;
+    server.use(
+      http.get(`${api}/entry`, () => HttpResponse.json({ ...entry, questions: [...entry.questions,
+        { fieldId: amount, label: "Cantidad", type: "Number", required: true }] } satisfies FormEntry)),
+      http.post(`${api}/records`, () => { sends++; return HttpResponse.json({}, { status: 400 }); }),
+    );
+    const { user } = mountForms(formsMember(["formrecords.create"], ["forms"]), `${path}/cargar`);
+    await user.type(await screen.findByRole("textbox", { name: /Cantidad/ }), "2,5");
+    await user.click(screen.getByRole("button", { name: "Enviar" }));
+    expect(screen.getByText("Escribí un número sin decimales.")).toBeVisible();
+    expect(screen.getByText("Completá esta respuesta.")).toBeVisible();
+    await user.clear(screen.getByRole("textbox", { name: /Cantidad/ }));
+    await user.type(screen.getByRole("textbox", { name: /Cantidad/ }), "12345678901234567890");
+    expect(screen.getByText("El número es demasiado grande: puede tener hasta 15 cifras enteras.")).toBeVisible();
+    expect(sends).toBe(0);
   });
 
   it("conserva inválida una respuesta numérica ambigua al adoptar la versión nueva", async () => {

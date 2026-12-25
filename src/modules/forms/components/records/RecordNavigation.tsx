@@ -76,9 +76,9 @@ export function RecordNavButtons({ previousId, nextId, onSelect, keyboardHint = 
 }
 
 /**
- * Lo que va junto a ↑ ↓ si no se pudo ubicar la respuesta en la lista: un aviso chico con «Reintentar» (que espera la
- * cuenta de un 429), como el de las columnas de un catálogo. La respuesta leída sigue a la vista. Va en un `span`: en la
- * pantalla completa queda dentro del renglón de las flechas.
+ * Lo que dice si no se pudo ubicar la respuesta en la lista: un aviso chico con «Reintentar» (que espera la cuenta de un
+ * 429), como el de las columnas de un catálogo. La respuesta leída sigue a la vista. En el panel va debajo de la banda, en su
+ * renglón; en la pantalla completa, junto a ↑ ↓, por eso es un `span`.
  */
 export function RecordNavError({ error, onRetry }: { readonly error: unknown; readonly onRetry: () => void }) {
   const { t } = useTranslation(["forms", "common"]);

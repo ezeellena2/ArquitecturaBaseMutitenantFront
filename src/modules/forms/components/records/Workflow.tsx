@@ -1,10 +1,11 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useEffectEvent, useId, useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
-import { apiErrorMessage, isPermissionLossError } from "@/shared/api/errorMessage";
+import { apiErrorMessage, isOrganizationUnavailableError, isPermissionLossError } from "@/shared/api/errorMessage";
 import { currentUserQueryKey } from "@/shared/api/queryKeys";
 import { validationConstraints } from "@/shared/api/generated/validation";
+import type { MeResponse } from "@/shared/api/types";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { Button } from "@/shared/ui/button";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
@@ -17,6 +18,7 @@ import { Textarea } from "@/shared/ui/textarea";
 import type { FormApprovalDecisionRequest, FormApprovalDetail, FormRecordWorkflow } from "../../api/types";
 import { decideFormApproval } from "../../api/workflow";
 import { refreshRecordWorkflow } from "../../hooks/useRecordWorkflow";
+import { canDecideFormApprovals } from "../../registration";
 
 type Decision = NonNullable<FormApprovalDecisionRequest["decision"]>;
 type Approval = NonNullable<FormRecordWorkflow["approval"]>;
@@ -38,10 +40,12 @@ export function WorkflowStatus({ approval }: { readonly approval?: Approval | nu
 const decisionClass = "max-md:h-12.5 max-md:flex-1 max-md:rounded-[0.75rem] max-md:text-[1rem]";
 
 /** La tarea autoriza decidir y da la versión que se confirma. Un conflicto obliga a abrir la decisión de nuevo. */
-export function Workflow({ formId, task, canRead, onDecided }: {
+export function Workflow({ formId, task, canRead, onDeciding, onDecided }: {
   readonly formId: string;
   readonly task: FormApprovalDetail;
   readonly canRead: boolean;
+  /** La tarea de la confirmación abierta, o `null` al cerrarla: mientras tanto, quien la muestra no la retira. */
+  readonly onDeciding: (task: FormApprovalDetail | null) => void;
   readonly onDecided?: () => void;
 }) {
   const { t } = useTranslation(["forms", "common"]);
@@ -58,12 +62,26 @@ export function Workflow({ formId, task, canRead, onDecided }: {
     sameOperation: (first, second) => first.decision === second.decision && first.version === second.version && first.reason === second.reason,
     meta: { handlesError: true }, gcTime: 0,
   });
-  const pending = mutation.isPending || refreshing;
+  const pending = mutation.isPending || mutation.isSuccess || refreshing;
   const reject = attempt?.decision === "Reject";
   const askReason = reject && attempt.task.reasonRequired;
   const reasonMissing = askReason && !reason.trim();
   const reasonRejected = mutation.error?.code === "Forms.Approval.ReasonRequired";
   const reasonError = checked && reasonMissing || reasonRejected;
+
+  const deciding = attempt?.task ?? null;
+  useEffect(() => {
+    onDeciding(deciding);
+    return () => onDeciding(null);
+  }, [deciding, onDeciding]);
+
+  // Si otra lectura ya trajo la pérdida del permiso, la pantalla cambia y se lleva el diálogo abierto. Con la decisión en
+  // viaje, lo dice su respuesta.
+  const closedByScreen = useEffectEvent(() => {
+    const me = client.getQueryData<MeResponse>(currentUserQueryKey);
+    if (attempt && !pending && me && !canDecideFormApprovals(me)) toastError(t("forms:workflow.permissionLost"));
+  });
+  useEffect(() => () => closedByScreen(), []);
 
   function begin(decision: Decision, trigger: HTMLButtonElement) {
     opener.current = trigger;
@@ -83,9 +101,9 @@ export function Workflow({ formId, task, canRead, onDecided }: {
       const result = await mutation.mutateAsync({ decision: attempt.decision, version: attempt.task.version, ...(reject && body ? { reason: body } : {}) });
       setRefreshing(true);
       await refreshRecordWorkflow(client, formId);
-      setAttempt(null);
       toastSuccess(t(`forms:recordStates.${result.state}`));
-      onDecided?.();
+      // En la cola, el diálogo se va con el panel de la tarea, que ya no está.
+      if (onDecided) onDecided(); else setAttempt(null);
     } catch (error) {
       if (!(error instanceof ApiError)) return;
       if (error.status === 403) {
@@ -96,11 +114,19 @@ export function Workflow({ formId, task, canRead, onDecided }: {
           permissionLost && client.invalidateQueries({ queryKey: currentUserQueryKey }),
         ]);
         setAttempt(null);
-        if (!permissionLost) toastError(apiErrorMessage(error, t));
+        toastError(permissionLost && !isOrganizationUnavailableError(error) ? t("forms:workflow.permissionLost") : apiErrorMessage(error, t));
         return;
       }
       if (error.status !== 409 || error.code === "Request.InProgress") return;
       setRefreshing(true);
+      if (error.code === "Forms.Approval.AlreadyDecided") {
+        // Ya no hay nada que decidir: la cola cierra la tarea antes de releerla.
+        toastError(t("forms:workflow.decisionLate"));
+        onDecided?.();
+        await refreshRecordWorkflow(client, formId);
+        setAttempt(null);
+        return;
+      }
       await refreshRecordWorkflow(client, formId);
       setAttempt(null);
       toastError(t("forms:workflow.decisionChanged"));

@@ -66,7 +66,7 @@ describe("SidePanel (pieza base, tablero FRM-Respuesta)", () => {
     await user.click(activityTab);
     expect(activityTab).toHaveAttribute("aria-selected", "true");
     expect(within(dialog).getByText("Contenido de la actividad")).toBeInTheDocument();
-    await user.keyboard("{ArrowLeft}");
+    await user.keyboard("{ArrowLeft}{Enter}");
     expect(within(dialog).getByRole("tab", { name: "Respuesta" })).toHaveAttribute("aria-selected", "true");
 
     await user.keyboard("{Escape}");

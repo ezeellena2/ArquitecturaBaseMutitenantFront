@@ -7,28 +7,31 @@ import { selectMobileBarCases } from "./e2e-completo-seleccion-movil.mjs";
 
 test("el equipo busca por correo al gestor sin nombre y selecciona sólo la opción real de su ID", async () => {
   const manager = { id: "gestor-propio", email: "gestor-propio@example.test" };
-  for (const items of [[{ id: manager.id, name: "" }], [{ id: "ajeno", name: "Otro" }], [{ id: manager.id, name: "" }, { id: "ajeno", name: "Otro" }]]) {
+  for (const width of [1440, 390]) for (const items of [[{ id: manager.id, name: "" }], [{ id: "ajeno", name: "Otro" }], [{ id: manager.id, name: "" }, { id: "ajeno", name: "Otro" }]]) {
     const calls = []; let rendered = false; let selected = false;
-    const options = { count: async () => { assert.equal(rendered, true); return items.length; }, click: async () => { selected = true; calls.push("seleccionar gestor real"); }, waitFor: async () => {} };
-    const search = { fill: async (value) => { assert.equal(value, manager.email); calls.push("buscar correo propio"); } };
-    const popup = { getByRole: (role) => { assert.equal(role, "status"); return { waitFor: async (wait) => { assert.deepEqual(wait, { state: "hidden" }); rendered = true; calls.push("opciones renderizadas"); } }; } };
-    const menu = { filter() { return this; }, last() { return this; }, locator: (selector) => { assert.equal(selector, ".."); return popup; }, getByRole: (role, query) => {
-      assert.equal(role, "menuitemcheckbox"); assert.equal(query, undefined, "No inventar un nombre para la opción vacía."); return options;
+    const options = { first: () => ({ waitFor: async () => { rendered = true; calls.push("opciones renderizadas"); } }),
+      count: async () => { assert.equal(rendered, true); return items.length; }, click: async () => { selected = true; calls.push("seleccionar gestor real"); } };
+    const list = { waitFor: async (wait) => { assert.deepEqual(wait, { state: "hidden" }); calls.push("lista cerrada"); }, getByRole: (role, query) => {
+      assert.equal(role, "option"); assert.equal(query, undefined, "No inventar un nombre para la opción vacía."); return options;
     } };
+    const search = { fill: async (value) => { assert.equal(value, manager.email); calls.push("buscar correo propio"); } };
     const response = { status: () => 200, json: async () => ({ items }) };
     const page = { waitForResponse: async (predicate) => {
       const request = { method: () => "GET" };
       assert.equal(predicate({ url: () => "https://localtest.me/api/platform/whatsapp/teams/member-options?page=1&search=" + encodeURIComponent(manager.email), request: () => request }), true);
       assert.equal(predicate({ url: () => "https://localtest.me/api/platform/whatsapp/teams/member-options?search=otra", request: () => request }), false);
       calls.push("observar búsqueda real"); return response;
-    }, getByRole: (role, query) => { if (role === "searchbox") { assert.deepEqual(query, { name: "Buscar", exact: true }); return search; } assert.equal(role, "menu"); return menu; }, keyboard: { press: async (key) => { assert.equal(key, "Escape"); calls.push("cerrar selector"); } } };
-    const picker = { focus: async () => {}, press: async (key) => assert.equal(key, "ArrowDown") };
-    const dialog = { getByRole: (role, query) => { assert.equal(role, "button"); assert.deepEqual(query, { name: "Operadores", exact: true }); return picker; } };
+    }, getByRole: (role, query) => {
+      if (role === "combobox") { assert.deepEqual(query, { name: "Buscar en Operadores", exact: true }); return search; }
+      if (role === "button") { assert.match("Listo (1)", query.name); return { count: async () => width === 390 ? 1 : 0, click: async () => calls.push("Listo") }; }
+      assert.equal(role, "listbox"); return list;
+    }, keyboard: { press: async (key) => { assert.equal(key, "Escape"); calls.push("Escape"); } } };
+    const dialog = { getByRole: (role, query) => { assert.equal(role, "button"); assert.match("Operadores Sin operadores", query.name); return { click: async () => calls.push("abrir selector") }; } };
     const choose = () => platformWhatsApp.selectPlatformWhatsAppTeamManager(page, dialog, manager);
     if (items.length === 1 && items[0].id === manager.id) {
       await choose(); assert.equal(selected, true);
-      assert.deepEqual(calls, ["observar búsqueda real", "buscar correo propio", "opciones renderizadas", "seleccionar gestor real", "cerrar selector"]);
-    } else { await assert.rejects(choose); assert.equal(selected, false); }
+      assert.deepEqual(calls, ["abrir selector", "observar búsqueda real", "buscar correo propio", "opciones renderizadas", "seleccionar gestor real", width === 390 ? "Listo" : "Escape", "lista cerrada"]);
+    } else { await assert.rejects(choose); assert.equal(selected, false); assert.equal(calls.at(-1), "Escape"); }
   }
 });
 

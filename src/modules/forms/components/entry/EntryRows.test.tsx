@@ -106,6 +106,8 @@ describe("el bloque de ítems en una carga", () => {
     expect(within(table).getByRole("alert")).toHaveTextContent("Producto: Completá esta respuesta.");
     expect(product).toHaveFocus();
     expect(await within(table).findByText("4,00")).toBeVisible();
+    // La caja de un número ocupa su columna: el rótulo, a la derecha, queda sobre ella.
+    expect(within(table).getByRole("textbox", { name: "Ítem 1 · Cantidad" }).closest("[data-entry-cell]")).toHaveClass("[&>div]:w-full");
     expect(within(table).queryByRole("textbox", { name: "Ítem 1 · Total" })).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });

@@ -124,7 +124,7 @@ export function NewBroadcastPage(_props: ModuleContentProps) {
     <p role="status" className="p-4 text-[0.8125rem] text-[var(--t2)]">{t("common:states.loading")}</p>
   </Page>;
   if (!original) return isNotFoundError(source.error)
-    ? <NotFoundPage homePath={homeOf("business")} screen={t("whatsapp:broadcasts.form.title")} back={back} />
+    ? <NotFoundPage homePath={homeOf("business")} back={back} />
     : <LoadErrorPage onRetry={() => { void source.refetch(); }} screen={t("whatsapp:broadcasts.form.title")} back={back} />;
   const template = sourceTemplate.data ?? null;
   return <BroadcastEditor key={original.id} initial={valuesFromSource(original, template)} initialTemplate={template ?? undefined} />;

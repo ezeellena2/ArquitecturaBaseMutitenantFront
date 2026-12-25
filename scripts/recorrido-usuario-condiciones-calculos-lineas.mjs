@@ -34,7 +34,7 @@ export const condicionesCalculosLineasDefinitions = Object.freeze([
   def(2, "bloque", "Un bloque", "Productos reúne sus preguntas y la vista previa abre el primer ítem."),
   def(3, "formula", "El total", "La fórmula guarda la suma de Importe como un monto y no aparece en la vista previa de WhatsApp."),
   def(4, "chat", "La respuesta en el chat", "El webhook firmado guarda tres ítems, y la tarjeta muestra los productos, la cantidad y el total.", true),
-  def(5, "planilla", "En la planilla", "Hay tres ítems y el monto oculto dice «No se mostró»."),
+  def(5, "planilla", "En la planilla", "Hay tres ítems y el monto oculto dice «No se mostró». En el teléfono, la fila muestra el total."),
   def(6, "detalle", "Los ítems", "En la respuesta están los importes, los tres ítems y el total en su moneda."),
   def(7, "tablero", "En el tablero", "El total de los cálculos se suma en ARS por período."),
 ]);
@@ -256,6 +256,11 @@ export function condicionesCalculosLineasSteps(ctx, {
       assert.equal(first.values[questions[order.amount].fieldId].kind, "hidden");
       assert.equal(first.values[questions[order.block].fieldId].count, 3);
       await expectRows(page, [state.numbers[0]], { phone });
+      if (phone) {
+        // En el teléfono, la fila lleva el total; los ítems y lo que no se mostró se ven al abrirla.
+        await visibleFirst(page.getByRole("listitem").filter({ hasText: state.numbers[0] }).getByText(new RegExp(`^${order.total} .*\\d`, "u"))).waitFor();
+        return "La fila del teléfono muestra el total del pedido; el servidor guardó tres ítems y el monto oculto.";
+      }
       await visibleFirst(page.getByText("3 ítems", { exact: true })).waitFor();
       await visibleFirst(page.getByText("No se mostró", { exact: true })).waitFor();
       return "La planilla distingue «No se mostró» y muestra «3 ítems».";

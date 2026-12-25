@@ -52,7 +52,8 @@ export function CalculationTrial({ calculation, ready, label, catalogSource }: {
   return <fieldset className="min-w-0 rounded-[0.5rem] border border-[var(--borde)] p-3">
     <legend className="px-1 text-[0.8125rem] font-semibold">{t("formEditor.calculation.trial.title")}</legend>
     {!ready ? <p className="text-[0.8125rem] text-[var(--t2)]">{t("formEditor.calculation.trial.incomplete")}</p> : <div className="flex flex-col gap-3">
-      {data.size ? <div className="grid grid-cols-1 items-end gap-3 @xs:grid-cols-2">
+      {/* Rótulo, caja y error en renglones comunes: un rótulo largo o un error no desalinean las cajas. */}
+      {data.size ? <div className="grid grid-cols-1 gap-x-3 gap-y-1.5 @xs:grid-cols-2 [&_label]:self-end [&>div]:row-span-3 [&>div]:grid [&>div]:grid-rows-subgrid">
         {[...data].map(([key, token]) => {
           const field = { value: read(key), onChange: (value: string | null) => setValues((current) => ({ ...current, [key]: value })) };
           return token.kind === "catalogField"

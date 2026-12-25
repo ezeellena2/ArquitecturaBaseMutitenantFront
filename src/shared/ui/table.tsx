@@ -8,7 +8,8 @@ function Table({ className, refreshing, ...props }: React.ComponentProps<"table"
     <div
       data-slot="table-container"
       // «Criterio · Tablas» (137): la tabla cierra abajo con la línea de su última fila, salvo que toque el borde de su caja.
-      className="relative w-full overflow-x-auto last:[&_tbody>tr:last-child]:border-b-0"
+      // Con un aviso (`TableNotice`), la caja da su ancho a la vista (`cqw`), que no crece con el de la tabla.
+      className="relative w-full overflow-x-auto has-data-[slot=table-notice]:[container-type:inline-size] last:[&_tbody>tr:last-child]:border-b-0"
     >
       <table
         data-slot="table"
@@ -38,19 +39,6 @@ function TableBody({ className, refreshing, ...props }: React.ComponentProps<"tb
       data-slot="table-body"
       inert={refreshing || undefined}
       className={cn(refreshing && "opacity-50", className)}
-      {...props}
-    />
-  )
-}
-
-function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
-  return (
-    <tfoot
-      data-slot="table-footer"
-      className={cn(
-        "border-t bg-[var(--s2)] font-medium [&>tr]:last:border-b-0",
-        className
-      )}
       {...props}
     />
   )
@@ -189,16 +177,16 @@ function TableCell({ className, pinned, style, ...props }: React.ComponentProps<
   )
 }
 
-function TableCaption({
-  className,
-  ...props
-}: React.ComponentProps<"caption">) {
+/// Lo que dice una tabla sin filas (vacía, sin coincidencias, con error o en la primera carga), debajo de sus encabezados.
+/// Ocupa lo que se ve de la tabla y no su ancho total, y queda quieto al desplazarla: en una planilla ancha, centrado en el
+/// total, caía fuera de la ventana.
+function TableNotice({ colSpan, className, children }: { colSpan: number; className?: string; children: React.ReactNode }) {
   return (
-    <caption
-      data-slot="table-caption"
-      className={cn("mt-4 text-[0.8125rem] text-muted-foreground", className)}
-      {...props}
-    />
+    <TableRow className="border-b-0 hover:bg-transparent">
+      <TableCell colSpan={colSpan} className={cn("p-0 whitespace-normal", className)}>
+        <div data-slot="table-notice" className="sticky left-0 h-full w-[100cqw]">{children}</div>
+      </TableCell>
+    </TableRow>
   )
 }
 
@@ -206,11 +194,10 @@ export {
   Table,
   TableHeader,
   TableBody,
-  TableFooter,
   TableHead,
   TableRow,
   TableCell,
-  TableCaption,
+  TableNotice,
   pinnedLayout,
   pinnedColumnLines,
   pinnedLineOf,

@@ -739,6 +739,11 @@ describe("CatalogEditorPage: los errores (errores.md)", () => {
 });
 
 describe("CatalogEditorPage, la banda y lo que la rodea (FRM-Catalogo y M-FRM-Catalogo, verificación de la E12)", () => {
+  it("al crear uno, las migas terminan en «Nuevo catálogo»", async () => {
+    mountForms(formsOwner, "/org/formularios/catalogos/nuevo");
+    await waitFor(() => expect(screen.getByRole("navigation", { name: "Migas de pan" })).toHaveTextContent("Inicio/Gestión de formularios/Catálogos/Nuevo catálogo"));
+  });
+
   it("las migas terminan en el nombre del catálogo y el estado lleva su punto de color", async () => {
     await openEditor();
     await waitFor(() => expect(screen.getByRole("navigation", { name: "Migas de pan" })).toHaveTextContent("Inicio/Gestión de formularios/Catálogos/Motivos de visita"));
@@ -946,7 +951,7 @@ describe("CatalogEditorPage, «Opciones» (FRM-Catalogo y M-FRM-Catalogo, verifi
 });
 
 describe("CatalogEditorPage, «Así lo ve quien lo recibe» (FRM-Catalogo y M-FRM-Catalogo, verificación de la E12)", () => {
-  it("en la compu va suelto: el segmentado chico y centrado, y el teléfono con su franja, «⌄» y «Enviar» apagado hasta elegir", async () => {
+  it("en la compu va suelto: el segmentado chico y centrado, y el teléfono con su franja, la flecha y «Enviar» apagado hasta elegir", async () => {
     const { user } = await openEditor();
     await openTab(user, "Resumen");
     const aside = screen.getByRole("region", { name: "Así lo ve quien lo recibe" });
@@ -955,7 +960,7 @@ describe("CatalogEditorPage, «Así lo ve quien lo recibe» (FRM-Catalogo y M-FR
     const phone = within(aside).getByRole("group", { name: "Así lo ve quien lo recibe" });
     expect(phone.querySelector("[data-slot=preview-phone-band]")).not.toBeNull();
     const choose = within(phone).getByRole("button", { name: /Elegí una opción/ });
-    expect(choose).toHaveTextContent("⌄");
+    expect(choose.querySelector("svg")).not.toBeNull();
     expect(within(phone).getByText("Enviar")).toHaveAttribute("aria-disabled", "true");
     await user.click(choose);
     expect(within(phone).getByRole("button", { name: /Pregunta/ })).toBeInTheDocument();

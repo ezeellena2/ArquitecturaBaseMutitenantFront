@@ -49,6 +49,10 @@ function violations(relative: string, rawSource: string): string[] {
     found.push("createPortal fuera de shared/ui: lo que se abre encima es `Dialog`, `Sheet` o un menú de shared/ui");
   }
   if (!normalized.endsWith(".tsx")) return found;
+  // paginado-y-listados.md: con `preferList` la tabla pasa a lista y pierde el encabezado que la ordena.
+  if (/<DataTable\b[^]*?\bpreferList\b/.test(source) && /\bonSortChange=/.test(source) && !/<FilterBar\b[^]*?\bsort=/.test(source)) {
+    found.push("tabla que ordena y pasa a lista (`preferList`) sin «Ordenar por»: va `FilterBar` con `sort`");
+  }
   for (const match of source.matchAll(/<(table|select|dialog|dl)\b/g)) {
     if (rawElementAllowed.get(normalized) === match[1]) continue;
     const replacement = match[1] === "table"
@@ -95,6 +99,10 @@ describe("pantallas armadas solo con piezas de shared/ui", () => {
     expect(violations("areas/platform/legal/Page.tsx", '<DialogContent role="alertdialog" size="sm">')).toEqual([]);
     expect(violations("shared/ui/FilterBar.tsx", '<div role="dialog"><table /></div>')).toEqual([]);
     expect(violations("areas/business/users/DataTable.tsx", "<DataTable columns={columns} /> <Select value={x} />")).toEqual([]);
+    const sortedList = "<DataTable preferList={narrow} columns={columns} sort={sort} onSortChange={setSort} />";
+    expect(violations("areas/platform/tenants/tabs/Modules.tsx", sortedList)).not.toEqual([]);
+    expect(violations("areas/platform/tenants/tabs/Modules.tsx", `<FilterBar filters={[]} sort={{ columns }} /> ${sortedList}`)).toEqual([]);
+    expect(violations("areas/platform/home/ToResolve.tsx", "<DataTable preferList={narrow} columns={columns} />")).toEqual([]);
   });
 
   it("mantiene las reglas en el código de producción", () => {

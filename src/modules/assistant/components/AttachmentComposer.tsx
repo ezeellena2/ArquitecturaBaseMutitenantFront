@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { AttachmentPrimitive, ComposerPrimitive, useAuiState } from "@assistant-ui/react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
+import { keepToastsAbove } from "@/shared/lib/toastClearance";
 import { Textarea } from "@/shared/ui/textarea";
 import { FileSizeText } from "@/shared/ui/format/FileSizeText";
 import { FormField } from "@/shared/ui/FormField";
@@ -83,7 +84,7 @@ export function AttachmentComposer({ files, limits, errorId, placeholder, unavai
   // Mientras se manda, el SDK saca los archivos de la caja; el que sube se sigue viendo, con «Subiendo…».
   const uploading = uploadingId ? files.find((item) => item.id === uploadingId) : undefined;
   const uploadingInComposer = useAuiState((state) => !!uploadingId && state.composer.attachments.some((attachment) => attachment.id === uploadingId));
-  return <div className="flex min-w-0 shrink-0 flex-col gap-2"><ComposerPrimitive.Root onSubmit={(event) => {
+  return <div ref={keepToastsAbove} className="flex min-w-0 shrink-0 flex-col gap-2"><ComposerPrimitive.Root onSubmit={(event) => {
     if (unavailable || sendBlocked || pending) { event.preventDefault(); return; }
     if (onSendAudio) { event.preventDefault(); onSendAudio(); }
     else if (!text.trim() || invalid) { event.preventDefault(); if (!text.trim()) setRequired(true); }

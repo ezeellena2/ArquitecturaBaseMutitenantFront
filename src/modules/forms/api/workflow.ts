@@ -125,11 +125,6 @@ export function fetchFormRecordHistory(
   return api.get(`${formRecordPath(id, recordId, scope)}/history${toSearch(query, true)}`, { signal });
 }
 
-export const formRecordHistoryPage = { page: 1, pageSize: 10 } as const;
-
-export const formRecordHistoryQueryKey = (id: string, recordId: string, scope: FormRecordScope) =>
-  [...formRecordsByFormQueryRoot(id, scope), "history", recordId, formRecordHistoryPage] as const;
-
 export function fetchFormRecordCorrection(id: string, recordId: string, signal?: AbortSignal, scope?: FormRecordScope): Promise<FormRecordCorrection> {
   return api.get(`${formRecordPath(id, recordId, scope)}/correction`, { signal });
 }

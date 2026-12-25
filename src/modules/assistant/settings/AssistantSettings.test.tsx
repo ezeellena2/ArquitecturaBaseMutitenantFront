@@ -242,7 +242,8 @@ describe("configuración real de gestión", () => {
     server.use(http.put("/api/organization/assistant/settings", async ({ request }) => { body = await request.json() as UpdateOrganizationAssistantSettingsRequest; return HttpResponse.json({ version: 11 }); }));
     const app = mountSettings();
     expect(await screen.findByRole("button", { name: pickerName("Qué clave usa") })).toHaveAccessibleName("Qué clave usa La nuestra");
-    expect(screen.getByRole("button", { name: pickerName("Modelo") })).toHaveTextContent(secondModel.id);
+    expect(screen.getByRole("button", { name: pickerName("Modelo") })).toHaveTextContent("No disponible");
+    expect(app.container).not.toHaveTextContent(secondModel.id);
     await app.user.click(screen.getByRole("button", { name: pickerName("Qué clave usa") }));
     expect(screen.getByRole("option", { name: /^La nuestra/u })).toHaveAttribute("aria-disabled", "true");
     await app.user.click(screen.getByRole("option", { name: /^La de la plataforma/u }));

@@ -49,7 +49,8 @@ function identity(account: Account, view: Presentation, t: TFunction) {
   return <CompactIdentity id={account.id}
     leading={<Avatar size="row" muted={!account.displayName} initials={account.displayName || isOperatorInvitation(account) ? name.trim().charAt(0).toUpperCase() : "—"} />}
     title={name ? <TextWithEmails value={accountRowLabel(account, t, view.repeated(account))} /> : <EmptyValue />}
-    status={active ? <><StatusMark tones={accountStateTones} value={account.state} /><span className="sr-only">{t("platformAccounts:filters.active")}</span></>
+    mark={active ? <StatusMark tones={accountStateTones} value={account.state} /> : undefined}
+    status={active ? <span className="sr-only">{t("platformAccounts:filters.active")}</span>
       : isOperatorInvitation(account) && account.invitationDelivery ? <span className="sr-only"><StatusBadge tones={accountStateTones} value={account.state} /></span> : undefined}
     onOpen={(trigger) => view.open(account, trigger)} />;
 }

@@ -311,11 +311,11 @@ export async function runVariosAsistentesJourney(ctx) {
       customer = await newContact(0);
       await page.goto(url(agentsRoute));
       // La navegación reinicia la sesión de la página. Esperar la fila autenticada antes de consultar la API.
-      const link = role(page, "link", ctx.isolatedSession ? organization : ctx.e23Primary.name);
-      await link.waitFor();
+      const identity = button(page, ctx.isolatedSession ? organization : ctx.e23Primary.name);
+      await identity.waitFor();
       const { items } = await cargarWebApi(page, agentsApi);
       primary = assertPrimaryAgent(items, { organization, tenantId, isolatedSession: ctx.isolatedSession, e23Primary: ctx.e23Primary });
-      assert.equal(await link.getAttribute("href"), `${agentsRoute}/${primary.id}`, "El enlace abre la ficha del principal.");
+      assert.equal(await identity.getAttribute("data-detail-id"), primary.id, "La fila es la del principal.");
       return `La lista mostró el principal «${primary.name}» antes de crear otros asistentes.`;
     },
     async () => {

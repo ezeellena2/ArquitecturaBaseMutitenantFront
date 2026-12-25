@@ -154,6 +154,21 @@ describe("DataTable", () => {
     expect(onRetry).toHaveBeenCalledOnce();
   });
 
+  // Una planilla con muchas columnas es más ancha que la ventana: lo que dice sin filas queda en lo que se ve.
+  it("en una tabla más ancha que su caja, el aro, el vacío y el error ocupan lo visible y no el ancho total", () => {
+    const wide = columns.map((column) => ({ ...column, minWidth: "40rem" }));
+    const { container, rerender } = render(<DataTable columns={wide} rows={[]} rowKey={(row) => row.id} isLoading />);
+    const expectVisible = (content: Element | null) => {
+      expect(content?.closest("[data-slot=table-notice]")).toHaveClass("sticky", "left-0", "w-[100cqw]");
+      expect(container.querySelector("[data-slot=table-container]")).toHaveClass("has-data-[slot=table-notice]:[container-type:inline-size]");
+    };
+    expectVisible(container.querySelector("[data-slot=first-load]"));
+    rerender(<DataTable columns={wide} rows={[]} rowKey={(row) => row.id} emptyTitle="Sin usuarios" />);
+    expectVisible(screen.getByText("Sin usuarios"));
+    rerender(<DataTable columns={wide} rows={[]} rowKey={(row) => row.id} error="No se pudo cargar" />);
+    expectVisible(screen.getByText("No se pudo cargar"));
+  });
+
   // «Criterio · Tablas», Cuando vuelve a leer (base de la 12): las filas quedan atenuadas y fuera de alcance, y una línea
   // corre bajo el encabezado hasta que llega lo nuevo.
   it("mientras vuelve a leer atenúa las filas, las deja fuera de alcance y corre la línea bajo el encabezado", () => {

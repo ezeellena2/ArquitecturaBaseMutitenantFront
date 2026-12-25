@@ -1,3 +1,4 @@
+import type { QueryClient } from "@tanstack/react-query";
 import { api } from "@/shared/api/httpClient";
 import { toSearch } from "@/shared/api/toSearch";
 import type { ResourceOptions } from "@/shared/api/resourceOptions";
@@ -49,6 +50,14 @@ export function integrationRoleOptions(companyId?: string, scope?: IntegrationSc
     queryFn: ({ page, pageSize, search }, signal) => api.get<ApiSchemas["PagedResultOfIntegrationRoleOption"]>(
       `${integrationsPath(scope)}/roles${toSearch({ page, pageSize, search, companyId }, true)}`, { signal }),
   };
+}
+
+/** Lo que respondió la rotación pasa a la ficha y a las listas en el momento, sin el secreto: la acción siguiente parte de
+ *  esa versión y no espera la relectura. */
+export function adoptRotatedCredential(client: QueryClient, { secret: _secret, ...rotated }: IntegrationCredentialCreated, scope?: IntegrationScope) {
+  client.setQueriesData<ApiSchemas["PagedResultOfIntegrationCredentialRow"]>({ queryKey: [...credentialsKey(scope), "list"] }, (page) =>
+    page && { ...page, items: page.items.map((row) => row.id === rotated.id ? { ...row, ...rotated } : row) });
+  if (!scope) client.setQueryData<IntegrationCredentialDetail>(credentialKey(rotated.id), (current) => current && rotated);
 }
 
 export function createIntegrationCredential(request: ApiSchemas["CreateIntegrationCredentialHttpRequest"], key: string, scope?: IntegrationScope, reason?: string) {

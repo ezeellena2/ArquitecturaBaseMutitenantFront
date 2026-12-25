@@ -102,6 +102,17 @@ describe("Page", () => {
     expect(titleBlock).not.toHaveClass("md:flex-1");
   });
 
+  // Resultados de una difusión a 768: la flecha y el ícono de la portada ocupan 6 de los 12rem, y a «empanadas» no le
+  // alcanzaba el resto. Con los dos se reservan 16 y «Duplicar» baja antes; un ⋮ solo todavía entra al lado.
+  it("con la portada y el «‹», reserva más lugar para el título", () => {
+    renderWithProviders(<MemoryRouter><Page title="20 % en empanadas" cover={{ leading: "D" }} backTo={{ to: "/org", label: "Volver" }}
+      actions={<button type="button">{"Duplicar"}</button>}><p>{"contenido"}</p></Page></MemoryRouter>);
+
+    const titleBlock = screen.getByRole("heading", { level: 1 }).closest("header")?.firstElementChild;
+    expect(titleBlock).toHaveClass("flex-[1_1_16rem]");
+    expect(titleBlock).not.toHaveClass("flex-[1_1_12rem]");
+  });
+
   // Editor de Formularios a 768 con el menú abierto: los botones piden 597 px y hay 392.
   it.each([true, false])("los botones de la cabecera bajan de renglón dentro del ancho disponible (con portada %s)", (covered) => {
     renderWithProviders(
@@ -143,6 +154,21 @@ describe("Page", () => {
       expect(buttons("fixed-actions")).toEqual(["Descartar", "Guardar"]);
       expect(document.querySelector('[data-slot="page-cover"]')).toHaveClass("flex-wrap");
       expect(await axe(container)).toHaveNoViolations();
+    });
+
+    // Recuperaciones sin sus cantidades: quedaba un rectángulo de color vacío. Mientras carga conserva su lugar, así lo de
+    // abajo no salta cuando llegan.
+    it("en el teléfono, sin nada que decir ni que hacer, la banda no se dibuja; mientras carga, guarda su lugar", () => {
+      const band = () => document.querySelector('[data-slot="page-cover"]');
+      const list = (summary?: null, phoneAction?: ReactNode) => <Page title="Recuperaciones" summary={summary} cover={{ leading: "R", phoneAction }}><p>{"contenido"}</p></Page>;
+      const { unmount } = renderWithProviders(onPhone(list(null)));
+      expect(band()).toBeNull();
+      unmount();
+      const loading = renderWithProviders(onPhone(list()));
+      expect(band()).not.toBeNull();
+      loading.unmount();
+      renderWithProviders(onPhone(list(null, <button type="button">{"Crear"}</button>)));
+      expect(band()).toContainElement(screen.getByRole("button", { name: "Crear" }));
     });
 
     it("en el teléfono, `phoneAction` reemplaza a las de la banda", () => {
@@ -259,7 +285,8 @@ describe("Page", () => {
     // «Criterio · Marco» (.bnd .res): la segunda línea va a 2 del título, y la banda mide 65.
     expect(subline).toHaveClass("mt-0.5");
     // El «·» entre el estado y el resumen, en el gris tenue y a 6 de cada lado (.bnd .res > * + *::before).
-    expect(subline?.querySelector("[data-slot=subline-separator]")).toHaveClass("mx-1.5", "text-[var(--t3)]");
+    // Sobre la portada ese gris no se veía (de 2,0 a 3,0 según la marca): ahí toma el blanco del texto, atenuado.
+    expect(subline?.querySelector("[data-slot=subline-separator]")).toHaveClass("mx-1.5", "text-[var(--t3)]", "in-data-[slot=page-cover]:text-current/60");
   });
 
   // Tablero «Criterio · Avisos»: el cartel va arriba del contenido, debajo de la banda, a todo el ancho.
@@ -350,6 +377,15 @@ describe("Page", () => {
       </AppChromeProvider>);
 
       expect(screen.getByRole("button", { name: "Más acciones" }).querySelector("svg")).toHaveClass("size-5");
+    });
+
+    it("en el teléfono, el «+» flotante deja lugar debajo de la última fila", () => {
+      renderWithProviders(<AppChromeProvider value={{ phone: true, parent: null, subtitle: null, hideBottomNav: () => {} }}>
+        <MemoryRouter><Page title="Delta S.A." phoneBody="gray" fab={{ label: "Agregar miembro", onClick: () => {} }}><p>{"lista"}</p></Page></MemoryRouter>
+      </AppChromeProvider>);
+
+      expect(screen.getByText("lista").parentElement).toHaveClass("pb-24");
+      expect(screen.getByText("lista").parentElement).not.toHaveClass("pb-6");
     });
 
     // «Criterio · Menús» (v136; M-Usuario, M-Usuarios, M-WA-Contacto): el ⋮ de la barra de una ficha o de una lista abre

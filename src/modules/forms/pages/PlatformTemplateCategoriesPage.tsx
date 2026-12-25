@@ -169,7 +169,7 @@ function CategoryConfirmation({ action, onClose, onSaved }: {
   const { category } = action;
   const del = action.kind === "delete";
   const title = t(del ? "formsLibrary:deleteCategory" : action.direction === "Up" ? "formsLibrary:moveUp" : "formsLibrary:moveDown", { name: category.name });
-  useRecentAuthenticationPurpose(title);
+  useRecentAuthenticationPurpose(t(`formsLibrary:reauth.${del ? "deleteCategory" : action.direction === "Up" ? "moveUp" : "moveDown"}`, { name: category.name }));
   return <ReasonDialog title={title} returnFocusTo={action.trigger} description={t(del ? "formsLibrary:deleteReason" : "formsLibrary:moveReason")}
     confirmLabel={del ? t("formsLibrary:deleteNamed", { name: category.name }) : t("common:actions.save")} pendingLabel={t(del ? "formsLibrary:deleting" : "formsLibrary:changingOrder")}
     queryRoot={platformTemplatesQueryRoot} onClose={onClose} destructive={del}
@@ -195,7 +195,7 @@ function CategoryForm({ category, returnFocusTo, onClose, onSaved }: {
   const [attempted, setAttempted] = useState(false);
   const failure = useDialogFailure(onClose, platformTemplatesQueryRoot);
   const title = category ? t("formsLibrary:editCategory", { name: category.name }) : t("formsLibrary:newCategory");
-  useRecentAuthenticationPurpose(title);
+  useRecentAuthenticationPurpose(category ? t("formsLibrary:reauth.editCategory", { name: category.name }) : t("formsLibrary:reauth.newCategory"));
   const save = useIdempotentMutation(async (input: { name: string; reason: string }, key) => {
     if (category) await updatePlatformTemplateCategory(category.id, { ...input, version: category.version });
     else await createPlatformTemplateCategory(input, key);

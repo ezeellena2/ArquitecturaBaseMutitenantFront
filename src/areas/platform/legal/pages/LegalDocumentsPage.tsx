@@ -72,7 +72,7 @@ export function LegalDocumentsPage() {
   const summary = documents.data && !documents.isError ? t("platformLegal:summary", {
     documents: t("platformLegal:documents", { count: rows.length, total: format.formatInteger(rows.length) }),
     versions: t("platformLegal:versions", { count: total, total: format.formatInteger(total) }),
-  }) : undefined;
+  }) : documents.isError ? null : undefined;
   return <Page title={title} cover={{ leading: <FileText className="size-5" /> }} summary={summary}
     phoneSubtitle={t("common:navigation.administration")} backTo={phone ? { to: "/plataforma/mas", label: t("platformLegal:back") } : undefined} phoneBody="flush"
     actions={<Button asChild><Link to="/plataforma/legales/nueva"><Plus aria-hidden="true" />{publish}</Link></Button>} fab={{ label: publish, to: "/plataforma/legales/nueva" }}>
@@ -83,8 +83,8 @@ export function LegalDocumentsPage() {
         mobileRow={(doc) => {
           const future = nextEffectiveVersion(doc);
           return <CompactPhoneRow identity={identity(doc)} trailing={actions(doc)}
-            summary={<span className="inline-flex flex-wrap items-center justify-end gap-x-1">
-              {doc.currentVersion != null ? t("platformLegal:currentShort", { version: format.formatInteger(doc.currentVersion) }) : <EmptyValue />}
+            summary={<span className="flex flex-col">
+              <span>{doc.currentVersion != null ? t("platformLegal:currentShort", { version: format.formatInteger(doc.currentVersion) }) : <EmptyValue />}</span>
               {future ? <span>{t("platformLegal:futureShort", { version: format.formatInteger(future.version), date: format.formatDate(future.effectiveAtUtc) })}</span> : null}
             </span>} />;
         }} />

@@ -1,10 +1,12 @@
 "use client"
 
+import { useLayoutEffect } from "react"
 import { Loader2Icon } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery"
+import { placeToasts, toastClearance } from "@/shared/lib/toastClearance"
 import { AlertTriangleIcon, CircleCheckIcon, ErrorIcon, InfoIcon } from "@/shared/ui/icons"
-import { Toaster as Sonner, toast, type ToasterProps } from "sonner"
+import { Toaster as Sonner, toast, useSonner, type ToasterProps } from "sonner"
 
 type ToastMessage = Parameters<typeof toast.success>[0]
 type ToastOptions = Parameters<typeof toast.success>[1]
@@ -55,14 +57,19 @@ export function toastErrorWithCode(message: string, copyCode: { label: string; o
   toastError(message, { action: copyCode, className: "aviso-codigo" })
 }
 
+/// Con un diálogo abierto, Radix deja sin toque todo lo de afuera, y el toque pasaba a lo que estaba debajo del aviso.
+const touchable = { pointerEvents: "auto" } as const
+
 // La app usa tema claro. Los nombres accesibles de los avisos salen de i18n;
 // las opciones del caller se mezclan sin perder el rótulo de cierre traducido.
 const Toaster = ({ toastOptions, ...props }: ToasterProps) => {
   const { t } = useTranslation()
   const phone = useMediaQuery("(max-width: 767px)")
+  const { toasts } = useSonner()
+  useLayoutEffect(() => placeToasts(toasts.length), [toasts])
 
   // Tablero M-Avisos: en el teléfono, una franja oscura abajo, a lo ancho, con el filo y el ícono del color de su tipo
-  // (210, index.css).
+  // (210, index.css). Con un pie fijo o una caja de escribir, a 13 por encima.
   if (phone) return (
     <Sonner
       theme="light"
@@ -80,7 +87,7 @@ const Toaster = ({ toastOptions, ...props }: ToasterProps) => {
         error: <ErrorIcon className="size-7" />,
         loading: <Loader2Icon className="size-5 animate-spin" />,
       }}
-      style={{ "--normal-bg": "var(--franja)", "--normal-text": "var(--superficie)", "--normal-border": "transparent", "--border-radius": "0.875rem", fontFamily: "var(--font-sans)" } as React.CSSProperties}
+      style={{ "--normal-bg": "var(--franja)", "--normal-text": "var(--superficie)", "--normal-border": "transparent", "--border-radius": "0.875rem", bottom: `max(1rem, calc(${toastClearance} + 0.8125rem))`, fontFamily: "var(--font-sans)", ...touchable } as React.CSSProperties}
       {...props}
     />
   )
@@ -113,7 +120,9 @@ const Toaster = ({ toastOptions, ...props }: ToasterProps) => {
           "--normal-border": "var(--borde2)",
           "--width": "21.25rem",
           "--border-radius": "0.625rem",
+          bottom: `max(1.25rem, calc(${toastClearance} + 0.8125rem))`,
           fontFamily: "var(--font-sans)",
+          ...touchable,
         } as React.CSSProperties
       }
       {...props}

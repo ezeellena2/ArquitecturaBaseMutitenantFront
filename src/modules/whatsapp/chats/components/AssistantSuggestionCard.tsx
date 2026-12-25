@@ -82,7 +82,7 @@ export function AssistantSuggestionCard({ scope, conversationId, suggestion, con
         </Button></DialogTrigger>
       </div>
     </div>
-    {prefill.length > 0 ? <DetailGrid items={prefill.map((item) => ({ key: item.fieldId, label: item.label, value: display(item) }))} /> : null}
+    {prefill.length > 0 ? <DetailGrid wholeLabels items={prefill.map((item) => ({ key: item.fieldId, label: item.label, value: display(item) }))} /> : null}
     </section>
       <DialogContent aria-describedby={undefined}>
         <DialogHeader><DialogTitle>{t("chats.suggestion.sendTo", { name: contactName })}</DialogTitle></DialogHeader>

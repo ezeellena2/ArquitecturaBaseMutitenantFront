@@ -8,6 +8,7 @@ import { cn } from "@/shared/lib/utils";
 import { Dialog, DialogBody, DialogContent, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import { DateField } from "@/shared/ui/fields/DateField";
 import { FormField } from "@/shared/ui/FormField";
+import { ChevronDownIcon } from "@/shared/ui/icons";
 import { Input } from "@/shared/ui/input";
 import { Textarea } from "@/shared/ui/textarea";
 import { evaluateVisibility, shareConditions, type ConditionAnswer } from "../lib/conditions";
@@ -42,7 +43,7 @@ function PreviewQuestionItem({ question, answer, onAnswer }: {
       {type === "Date" ? (
         <div className="flex h-[1.875rem] items-center justify-between rounded-[0.5rem] border border-[var(--borde2)] px-2.5 text-[var(--t3)]">
           <span>{t("forms:formEditor.preview.chooseDate")}</span>
-          <span aria-hidden="true">{"⌄"}</span>
+          <ChevronDownIcon className="size-3.5 shrink-0" />
         </div>
       ) : null}
       {type === "YesNo" ? (
@@ -60,7 +61,7 @@ function PreviewQuestionItem({ question, answer, onAnswer }: {
       {type === "Choice" ? (
         <div className="flex h-[1.875rem] items-center justify-between rounded-[0.5rem] border border-[var(--borde2)] px-2.5 text-[var(--t3)]">
           <span>{t("forms:formEditor.preview.chooseOption")}</span>
-          <span aria-hidden="true">{"⌄"}</span>
+          <ChevronDownIcon className="size-3.5 shrink-0" />
         </div>
       ) : null}
       {type === "MultiChoice" ? (
@@ -80,7 +81,7 @@ function PreviewQuestionItem({ question, answer, onAnswer }: {
           ) : (
             <div className="flex h-[1.875rem] items-center justify-between rounded-[0.5rem] border border-[var(--borde2)] px-2.5 text-[var(--t3)]">
               <span>{t("forms:formEditor.preview.chooseOptions")}</span>
-              <span aria-hidden="true">{"⌄"}</span>
+              <ChevronDownIcon className="size-3.5 shrink-0" />
             </div>
           )}
         </>

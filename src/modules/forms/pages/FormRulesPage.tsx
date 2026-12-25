@@ -22,7 +22,7 @@ export function FormRulesPage({ me }: ModuleContentProps) {
   useBreadcrumbLeaf(query.isSuccess ? query.data.name : undefined);
   const back = { to: formsPath, label: t("form.backToList") };
   const title = t("rules.title");
-  if (!id || isNotFoundError(query.error)) return <NotFoundPage homePath={homeOf("business")} screen={title} back={back} />;
+  if (!id || isNotFoundError(query.error)) return <NotFoundPage homePath={homeOf("business")} back={back} />;
   if (query.isError) return <LoadErrorPage screen={title} back={back} onRetry={() => { void query.refetch(); }} />;
   if (!query.data) return <FormBandLoading id={id} title={title} />;
   const count = canReadFormRecords(me) ? cachedFormSummary(client, id).recordCount : undefined;

@@ -1,10 +1,13 @@
-import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { onlineManager } from "@tanstack/react-query";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { expect, it } from "vitest";
 import { axe } from "vitest-axe";
+import { currentUserQueryKey } from "@/shared/api/queryKeys";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
 import { formRecordsByFormQueryRoot } from "../api/records";
+import { formApprovalsQueryRoot } from "../api/workflow";
 import type { FormApprovalDecisionRequest, FormApprovalDetail, FormApprovalItem, FormRecordColumnsResponse, FormRecordDetailResponse, FormRecordWorkflow, SearchFormRecordsRequest } from "../api/types";
 import { formsMember, mountForms } from "../test/support";
 
@@ -80,6 +83,34 @@ it("decide con el permiso de la tarea sin leer valores, y el conflicto exige vol
   expect(keys[1]).not.toBe(keys[0]);
 });
 
+it("las migas de la cola terminan en el nombre del formulario", async () => {
+  serveQueue(false);
+  mountForms(formsMember(["formapprovals.decide"], ["forms"]), `${planilla}?vista=por-aprobar&respuesta=task-1`);
+  await waitFor(() => expect(within(screen.getByRole("navigation", { name: "Migas de pan" })).getByText("Visita a cliente")).toHaveAttribute("aria-current", "page"));
+});
+
+it("en el teléfono, la banda guarda su lugar mientras carga la cola y se va si no se pudo leer", async () => {
+  const restore = asPhone();
+  try {
+    serveQueue(false);
+    let fail = () => {};
+    const held = new Promise<void>((resolve) => { fail = resolve; });
+    server.use(http.get(`${root}/approvals`, async () => {
+      await held;
+      return HttpResponse.json({ code: "General.Unexpected", status: 500 }, { status: 500 });
+    }));
+    mountForms(formsMember(["formapprovals.decide"], ["forms"]), `${planilla}?vista=por-aprobar`);
+    await screen.findByRole("heading", { level: 1 });
+    const cover = () => document.querySelector("[data-slot=page-cover]");
+    expect(cover()).toHaveTextContent(/^$/u);
+    fail();
+    expect(await screen.findByText("No pudimos cargar las respuestas.")).toBeInTheDocument();
+    expect(cover()).toBeNull();
+  } finally {
+    restore();
+  }
+});
+
 it("rechaza sólo después de completar el motivo cuando la tarea lo exige", async () => {
   serveQueue(false);
   const sent: FormApprovalDecisionRequest[] = [];
@@ -140,6 +171,259 @@ it("si pierde el permiso al decidir, cierra la confirmación y vuelve a leer los
   expect(lists).toBeGreaterThan(initial.lists);
   expect(details).toBeGreaterThan(initial.details);
   expect(screen.queryByRole("button", { name: "Aprobar" })).not.toBeInTheDocument();
+  expect(await screen.findByText(permissionLost)).toBeVisible();
+});
+
+const permissionLost = "Ya no tenés permiso para aprobar o rechazar respuestas. La decisión no se guardó.";
+
+it("si otra lectura trae la pérdida del permiso con el diálogo abierto, la pantalla cambia y lo explica una sola vez", async () => {
+  serveQueue(false);
+  server.use(
+    http.get(`${root}/own-records/columns`, () => HttpResponse.json(columns)),
+    http.post(`${root}/own-records/facets`, () => HttpResponse.json({ dimensions: [], total: 0 })),
+    http.post(`${root}/own-records/search`, () => HttpResponse.json(paged([]))),
+  );
+  const { user, client } = mountForms(formsMember(["formapprovals.decide", "formrecords.create"], ["forms"]),
+    `${planilla}?vista=por-aprobar&respuesta=task-1`);
+  const panel = await screen.findByRole("dialog", { name: /VIS-000130/u });
+  await user.click(await within(panel).findByRole("button", { name: "Aprobar" }));
+  await screen.findByRole("dialog", { name: "¿Aprobar VIS-000130?" });
+  act(() => { client.setQueryData(currentUserQueryKey, formsMember(["formrecords.create"], ["forms"])); });
+  expect(await screen.findByText(permissionLost)).toBeVisible();
+  expect(screen.getAllByText(permissionLost)).toHaveLength(1);
+  expect(screen.queryByRole("dialog", { name: "¿Aprobar VIS-000130?" })).not.toBeInTheDocument();
+});
+
+const alreadyDecided = "Esta respuesta ya se resolvió.";
+const decisionLate = `${alreadyDecided} Tu decisión no se guardó.`;
+
+it("si alguien decidió primero, lo dice y vuelve a la cola sin dar la respuesta por perdida", async () => {
+  serveQueue(false);
+  let decided = false;
+  server.use(
+    http.get(`${root}/approvals/task-1`, () => decided ? HttpResponse.json({ status: 404, code: "Forms.Approval.NotFound" }, { status: 404 })
+      : HttpResponse.json({ ...tasks[0], respondent: null, formName: "Visita a cliente", reasonRequired: true, version: 2 } satisfies FormApprovalDetail)),
+    http.post(`${root}/records/record-1/decision`, () => {
+      decided = true;
+      return HttpResponse.json({ code: "Forms.Approval.AlreadyDecided", status: 409 }, { status: 409 });
+    }),
+  );
+  const { user, router } = mountForms(formsMember(["formapprovals.decide"], ["forms"]), `${planilla}?vista=por-aprobar&respuesta=task-1`);
+  const panel = await screen.findByRole("dialog", { name: /VIS-000130/u });
+  await user.click(await within(panel).findByRole("button", { name: "Aprobar" }));
+  await user.click(within(await screen.findByRole("dialog", { name: "¿Aprobar VIS-000130?" })).getByRole("button", { name: "Aprobar" }));
+  expect(await screen.findByText(decisionLate)).toBeVisible();
+  await waitFor(() => expect(router.state.location.search).toBe("?vista=por-aprobar"));
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  expect(screen.queryByText("No encontramos esta respuesta.")).not.toBeInTheDocument();
+});
+
+it("una tarea que se cerró mientras se miraba dice que ya se resolvió, y un enlace viejo, que ya no está por aprobar", async () => {
+  serveQueue(false);
+  const { client, router } = mountForms(formsMember(["formapprovals.decide"], ["forms"]), `${planilla}?vista=por-aprobar&respuesta=task-1`);
+  await screen.findByRole("dialog", { name: /VIS-000130/u });
+  server.use(http.get(`${root}/approvals/:taskId`, () => HttpResponse.json({ status: 404, code: "Forms.Approval.NotFound" }, { status: 404 })));
+  await act(() => client.invalidateQueries());
+  expect(await screen.findByText(alreadyDecided)).toBeVisible();
+  await act(() => router.navigate(`${planilla}?vista=por-aprobar&respuesta=vieja`));
+  expect(await screen.findByText("Esta respuesta ya no está por aprobar.")).toBeVisible();
+});
+
+/** La cola con respuestas que se pueden leer, corregir y decidir, también en su pantalla completa. */
+function serveReadableQueue() {
+  serveQueue(true);
+  server.use(
+    http.get(`${root}/records/columns`, () => HttpResponse.json(columns)),
+    http.post(`${root}/records/facets`, () => HttpResponse.json({ dimensions: [], total: 2 })),
+    ...tasks.flatMap(({ taskId, recordId, displayNumber, submittedAtUtc }) => [
+      http.get(`${root}/records/${recordId}`, () => HttpResponse.json({
+        id: recordId, displayNumber, submittedAtUtc, respondent: { kind: "Member" }, canCorrect: true, version: 2,
+        formName: "Visita a cliente", versionNumber: 2, state: "PendingApproval", channel: "web", questions: [], titles: [], companies: [], values: {},
+      } satisfies FormRecordDetailResponse)),
+      http.post(`${root}/records/${recordId}/navigation`, () => HttpResponse.json({ previousId: null, nextId: null, position: 1, total: 1 })),
+      http.get(`${root}/records/${recordId}/workflow`, () => HttpResponse.json({ activity: [], approval: { taskId, state: "Open",
+        roleName: "Supervisión", canDecide: true, reasonRequired: true, requestedAtUtc: submittedAtUtc } } satisfies FormRecordWorkflow)),
+      http.get(`${root}/records/${recordId}/correction`, () => HttpResponse.json({ versionId: "v2", versionNumber: 2, version: 2, name: "Visita a cliente",
+        submitLabel: "Enviar", maxFileBytes: 1, questions: [], titles: [], answers: {}, rows: [], files: [] })),
+    ]),
+  );
+}
+const corrector = formsMember(["formapprovals.decide", "formrecords.read", "formrecords.correct"], ["forms"]);
+const failWith = (status: number, code = "General.Unexpected") => () => HttpResponse.json({ status, code }, { status });
+/** El aviso de las consultas llega a la pantalla en el turno siguiente. */
+const settle = (run: () => unknown) => act(async () => { await run(); await new Promise((resolve) => setTimeout(resolve, 20)); });
+
+it.each([
+  [404, "Forms.Approval.NotFound", alreadyDecided],
+  [403, "Forms.Approval.RoleRequired", "No pudimos cargar la respuesta."],
+  [503, "General.Unexpected", null],
+  [429, "Security.RateLimit.Exceeded", null],
+] as const)("corregir desde la cola conserva lo escrito aunque releer la tarea dé %s", async (status, code, afterwards) => {
+  serveReadableQueue();
+  const { user, client } = mountForms(corrector, `${planilla}?vista=por-aprobar&respuesta=task-1`);
+  await user.click(await screen.findByRole("button", { name: "Corregir" }));
+  await user.type(await screen.findByRole("textbox", { name: "Motivo de la corrección" }), "Dato revisado");
+  server.use(http.get(`${root}/approvals/:taskId`, failWith(status, code)));
+  await settle(() => client.invalidateQueries({ queryKey: formApprovalsQueryRoot }));
+  expect(screen.getByRole("textbox", { name: "Motivo de la corrección" })).toHaveValue("Dato revisado");
+  await user.click(screen.getByRole("button", { name: "Cancelar" }));
+  await user.click(within(await screen.findByRole("dialog", { name: "¿Descartar la corrección?" })).getByRole("button", { name: "Descartar" }));
+  // Lo definitivo se dice al terminar; una falla del momento deja la tarea a la vista, con el aviso al lado de las flechas.
+  if (afterwards) expect(await screen.findByText(afterwards)).toBeVisible();
+  else {
+    expect(await screen.findByRole("button", { name: "Aprobar" })).toBeVisible();
+    const notice = screen.getByRole("alert");
+    expect(notice).toHaveTextContent("No pudimos cargar la anterior y la siguiente.");
+    // Al lado de los botones aplastaba el número.
+    expect(notice.closest("header")).toBeNull();
+  }
+});
+
+it.each([
+  ["en la cola", `${planilla}?vista=por-aprobar&respuesta=task-1`],
+  ["en la pantalla completa de la cola", `${planilla}/record-1/completa?vista=por-aprobar&respuesta=task-1`],
+  ["en la pantalla completa desde la planilla", `${planilla}/record-1/completa`],
+])("%s, el motivo de un rechazo sigue aunque releer falle o la tarea ya no esté, y qué pasó lo dice el envío", async (_, path) => {
+  serveReadableQueue();
+  const sent: FormApprovalDecisionRequest[] = [];
+  server.use(http.post(`${root}/records/record-1/decision`, async ({ request }) => {
+    sent.push(await request.json() as FormApprovalDecisionRequest);
+    return HttpResponse.json({ code: "Forms.Approval.AlreadyDecided", status: 409 }, { status: 409 });
+  }));
+  const { user, client } = mountForms(corrector, path);
+  await user.click(await screen.findByRole("button", { name: "Rechazar" }));
+  const dialog = within(await screen.findByRole("dialog", { name: "Rechazar VIS-000130" }));
+  await user.type(dialog.getByRole("textbox", { name: /Motivo/u }), "Falta la foto.");
+  server.use(http.get(`${root}/approvals/:taskId`, failWith(503)), http.get(`${root}/records/record-1/workflow`, failWith(503)));
+  await settle(() => client.invalidateQueries());
+  server.use(http.get(`${root}/approvals/:taskId`, failWith(404, "Forms.Approval.NotFound")),
+    http.get(`${root}/records/record-1/workflow`, () => HttpResponse.json({ activity: [], approval: { taskId: "task-1", state: "Approved",
+      roleName: "Supervisión", canDecide: false, reasonRequired: true, requestedAtUtc: tasks[0].submittedAtUtc } } satisfies FormRecordWorkflow)));
+  await settle(() => client.invalidateQueries());
+  expect(dialog.getByRole("textbox", { name: /Motivo/u })).toHaveValue("Falta la foto.");
+  await user.click(dialog.getByRole("button", { name: "Rechazar" }));
+  expect(await screen.findByText(decisionLate)).toBeVisible();
+  expect(sent).toEqual([{ decision: "Reject", reason: "Falta la foto.", version: 2 }]);
+  await waitFor(() => expect(screen.queryByRole("button", { name: "Rechazar" })).not.toBeInTheDocument());
+});
+
+it.each([["sin cambios", null], ["con cambios", "Dato revisado"]])("con una corrección abierta %s, elegir otra respuesta de la cola la muestra", async (_, reason) => {
+  serveReadableQueue();
+  const { user } = mountForms(corrector, `${planilla}?vista=por-aprobar&respuesta=task-1`);
+  await user.click(await screen.findByRole("button", { name: "Corregir" }));
+  const box = await screen.findByRole("textbox", { name: "Motivo de la corrección" });
+  if (reason) await user.type(box, reason);
+  await user.click(screen.getByRole("button", { name: "VIS-000131" }));
+  if (reason) await user.click(within(await screen.findByRole("dialog", { name: "¿Descartar la corrección?" })).getByRole("button", { name: "Descartar" }));
+  expect(await screen.findByRole("dialog", { name: "Respuesta VIS-000131" })).toBeVisible();
+  expect(screen.queryByRole("textbox", { name: "Motivo de la corrección" })).not.toBeInTheDocument();
+});
+
+it("en la pantalla completa, la confirmación abierta no pasa a otra respuesta", async () => {
+  serveReadableQueue();
+  const { user, router } = mountForms(corrector, `${planilla}/record-1/completa?vista=por-aprobar&respuesta=task-1`);
+  await user.click(await screen.findByRole("button", { name: "Aprobar" }));
+  expect(await screen.findByRole("dialog", { name: "¿Aprobar VIS-000130?" })).toBeVisible();
+  await act(() => router.navigate(`${planilla}/record-2/completa?vista=por-aprobar&respuesta=task-2`));
+  expect(await screen.findByRole("heading", { level: 1, name: /VIS-000131/u })).toBeInTheDocument();
+  await waitFor(() => expect(screen.queryByRole("dialog", { name: "¿Aprobar VIS-000130?" })).not.toBeInTheDocument());
+});
+
+it("el permiso perdido se avisa una sola vez: descartar después de leerlo no lo repite", async () => {
+  serveReadableQueue();
+  server.use(http.post(`${root}/records/record-1/corrections`, failWith(403, "Http.Forbidden")));
+  const { user, client } = mountForms(corrector, `${planilla}/record-1/completa`);
+  await user.click(await screen.findByRole("button", { name: "Corregir" }));
+  await user.type(await screen.findByRole("textbox", { name: "Motivo de la corrección" }), "Dato revisado");
+  await user.click(screen.getByRole("button", { name: "Guardar corrección" }));
+  const lost = "Ya no tenés permiso para corregir respuestas. La corrección no se guardó.";
+  expect(await screen.findByText(lost)).toBeVisible();
+  // Volver a la ventana relee la cuenta, que ya no trae el permiso.
+  const without = formsMember(["formapprovals.decide", "formrecords.read"], ["forms"]);
+  server.use(http.get("/api/me", () => HttpResponse.json(without)));
+  await settle(() => client.setQueryData(currentUserQueryKey, without));
+  expect(screen.getAllByText(lost)).toHaveLength(1);
+  await user.click(screen.getByRole("button", { name: "Cancelar" }));
+  await user.click(within(await screen.findByRole("dialog", { name: "¿Descartar la corrección?" })).getByRole("button", { name: "Descartar" }));
+  await settle(() => undefined);
+  expect(screen.queryByRole("textbox", { name: "Motivo de la corrección" })).not.toBeInTheDocument();
+  expect(screen.queryByText(lost)).not.toBeInTheDocument();
+});
+
+it("sin conexión, «Ver lo nuevo» lo dice y no suelta lo escrito", async () => {
+  serveReadableQueue();
+  server.use(http.post(`${root}/records/record-1/corrections`, failWith(409, "General.ConcurrencyConflict")));
+  const { user, client } = mountForms(corrector, `${planilla}/record-1/completa`);
+  await user.click(await screen.findByRole("button", { name: "Corregir" }));
+  await user.type(await screen.findByRole("textbox", { name: "Motivo de la corrección" }), "Dato revisado");
+  await user.click(screen.getByRole("button", { name: "Guardar corrección" }));
+  await user.click(await screen.findByRole("button", { name: "Ver lo nuevo" }));
+  try {
+    server.use(http.get(`${root}/records/record-1`, () => HttpResponse.error(), { once: true }));
+    // Al volver a la ventana sin conexión, la ficha queda con una lectura en pausa.
+    await settle(() => { onlineManager.setOnline(false); void client.invalidateQueries(); });
+    await user.click(within(await screen.findByRole("dialog", { name: "¿Descartar la corrección?" })).getByRole("button", { name: "Descartar" }));
+    expect(await screen.findByText(/No pudimos conectarnos/u)).toBeVisible();
+    expect(screen.queryByRole("dialog", { name: "¿Descartar la corrección?" })).not.toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Motivo de la corrección" })).toHaveValue("Dato revisado");
+  } finally {
+    onlineManager.setOnline(true);
+  }
+});
+
+it("«Ver lo nuevo» desde la cola abre la corrección que reemplazó a la respuesta, sin mostrar antes la reemplazada", async () => {
+  serveReadableQueue();
+  const current = { id: "record-9", displayNumber: "VIS-000130", submittedAtUtc: tasks[0].submittedAtUtc, respondent: { kind: "Member" }, canCorrect: true, version: 9,
+    formName: "Visita a cliente", versionNumber: 2, state: "Received", corrected: true, correctedBy: { name: "Lucía Gil", atUtc: "2026-12-11T20:05:00Z" },
+    channel: "web", questions: [], titles: [], companies: [], values: {} } satisfies FormRecordDetailResponse;
+  server.use(
+    http.post(`${root}/records/record-1/corrections`, () => {
+      server.use(http.get(`${root}/records/record-1`, () => HttpResponse.json({ ...current, id: "record-1", state: "Superseded", supersededBy: "record-2", canCorrect: false })));
+      return HttpResponse.json({ status: 409, code: "Forms.Record.Superseded" }, { status: 409 });
+    }),
+    http.get(`${root}/records/record-1/history`, () => HttpResponse.json({ items: [{ id: "record-9", superseded: false }, { id: "record-2", superseded: true }] })),
+    http.get(`${root}/records/record-9`, () => HttpResponse.json(current)),
+    http.get(`${root}/records/record-9/workflow`, () => HttpResponse.json({ activity: [] })),
+    http.post(`${root}/records/record-9/navigation`, () => HttpResponse.json({ previousId: null, nextId: null, position: 1, total: 1 })),
+    http.post(`${root}/records/search`, () => HttpResponse.json(paged([]))),
+  );
+  const { user, router } = mountForms(corrector, `${planilla}?vista=por-aprobar&respuesta=task-1`);
+  await user.click(await screen.findByRole("button", { name: "Corregir" }));
+  await user.type(await screen.findByRole("textbox", { name: "Motivo de la corrección" }), "Dato revisado");
+  await user.click(screen.getByRole("button", { name: "Guardar corrección" }));
+  await user.click(await screen.findByRole("button", { name: "Ver lo nuevo" }));
+  const shown: string[] = [];
+  const observer = new MutationObserver(() => { if (/Reemplazada|ya no se puede corregir/u.test(document.body.textContent ?? "")) shown.push("reemplazada"); });
+  observer.observe(document.body, { childList: true, subtree: true });
+  await user.click(within(await screen.findByRole("dialog", { name: "¿Descartar la corrección?" })).getByRole("button", { name: "Descartar" }));
+  expect(await screen.findByText(/^La corrigió Lucía Gil/u)).toBeVisible();
+  observer.disconnect();
+  expect(router.state.location.search).toBe("?vista=todas&respuesta=record-9");
+  expect(shown).toEqual([]);
+});
+
+it("si se corta la conexión después de aprobar, la confirmación sigue y al repetirla dice que quedó aprobada", async () => {
+  serveReadableQueue();
+  const keys: (string | null)[] = [];
+  server.use(
+    http.post(`${root}/records/record-1/decision`, ({ request }) => {
+      keys.push(request.headers.get("Idempotency-Key"));
+      return keys.length === 1 ? HttpResponse.error() : HttpResponse.json({ version: 3, state: "Approved" });
+    }),
+    http.get(`${root}/approvals/:taskId`, ({ params }) => keys.length > 0 ? failWith(404, "Forms.Approval.NotFound")()
+      : HttpResponse.json({ ...tasks.find(({ taskId }) => taskId === params.taskId), formName: "Visita a cliente", reasonRequired: true, version: 2 })),
+  );
+  const { user, router } = mountForms(corrector, `${planilla}?vista=por-aprobar&respuesta=task-1`);
+  await user.click(await screen.findByRole("button", { name: "Aprobar" }));
+  const dialog = within(await screen.findByRole("dialog", { name: "¿Aprobar VIS-000130?" }));
+  await user.click(dialog.getByRole("button", { name: "Aprobar" }));
+  expect(await dialog.findByText("No pudimos conectarnos. Revisá tu conexión.")).toBeVisible();
+  await settle(() => { onlineManager.setOnline(false); onlineManager.setOnline(true); });
+  expect(screen.queryByText(alreadyDecided)).not.toBeInTheDocument();
+  await user.click(dialog.getByRole("button", { name: "Aprobar" }));
+  expect(await screen.findByText("Aprobada")).toBeVisible();
+  expect(keys[1]).toBe(keys[0]);
+  await waitFor(() => expect(router.state.location.search).toBe("?vista=por-aprobar"));
 });
 
 function serveFullRecord(workflow: FormRecordWorkflow) {

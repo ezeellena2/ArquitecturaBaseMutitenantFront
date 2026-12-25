@@ -3,6 +3,7 @@ import { useId, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useFormat } from "@/shared/format/useFormat";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
+import { keepToastsAbove } from "@/shared/lib/toastClearance";
 import { cn } from "@/shared/lib/utils";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
@@ -351,7 +352,7 @@ export function OptionsDialog({ editor, opening, sourceItem, onClose }: {
         <Button type="button" variant="link" className="self-start text-[var(--peligro)]" disabledReason={removeReason} onClick={removeSelected}>{t("forms:catalog.optionsDialog.remove")}</Button>
       </div>}
     </div>
-    {onList ? <div className="flex shrink-0 gap-2.5 border-t border-[var(--borde)] px-4 pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
+    {onList ? <div ref={keepToastsAbove} className="flex shrink-0 gap-2.5 border-t border-[var(--borde)] px-4 pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
       <Button type="button" variant="outline" className="h-12 flex-1" onClick={cancel}>{t("common:actions.cancel")}</Button>
       <Button type="button" className="h-12 flex-1" onClick={done}>{t("common:actions.done")}</Button>
     </div> : null}

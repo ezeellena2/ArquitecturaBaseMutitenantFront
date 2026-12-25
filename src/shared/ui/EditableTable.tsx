@@ -12,6 +12,7 @@ import {
   TableCell,
   TableHead,
   TableHeader,
+  TableNotice,
   TableRow,
 } from "./table";
 
@@ -96,11 +97,9 @@ export function EditableTable<TRow>({ columns, rows, rowKey, emptyTitle, emptyDe
       </TableHeader>
       <TableBody>
         {rows.length === 0 ? (
-          <TableRow className="border-b-0 hover:bg-transparent">
-            <TableCell colSpan={columns.length} className="p-0 whitespace-normal">
-              <EmptyState title={emptyTitle ?? t("states.empty")} description={emptyDescription} action={emptyAction} framed={false} />
-            </TableCell>
-          </TableRow>
+          <TableNotice colSpan={columns.length}>
+            <EmptyState title={emptyTitle ?? t("states.empty")} description={emptyDescription} action={emptyAction} framed={false} />
+          </TableNotice>
         ) : rows.map((row, rowIndex) => (
           <TableRow key={rowKey(row)} className="h-10">
             {columns.map((column, index) => {

@@ -157,7 +157,6 @@
     "number": "Connection",
     "since": "{{name}} · since {{date}}",
     "sinceNoName": "Since {{date}}",
-    "sinceDate": "since {{date}}",
     "whatItDoes": "Services",
     "system": "Codes, invitations and notices for accounts and organizations",
     "systemMessages_one": "{{value}} message this month",

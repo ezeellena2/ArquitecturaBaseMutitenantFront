@@ -55,7 +55,17 @@ it("permite revisar antes de que crear envíe el turno sellado y muestre el borr
   expect(within(receiver).getByText("Nueva")).toBeVisible();
   expect(within(receiver).getByText("Texto corto")).toBeVisible();
   expect(within(receiver).getByText("Sí")).toBeVisible();
-  expect(within(questions).getByRole("row", { name: /2\.1 Estado del producto.*Íntegro/ })).toBeVisible();
+  // En una tarjeta angosta no entra Obligatoria: va con la pregunta, y la columna vuelve con más ancho.
+  expect(within(receiver).getByText(", Obligatoria").parentElement).toHaveClass("@lg:hidden");
+  expect(within(questions).getByRole("columnheader", { name: "Obligatoria" })).toHaveClass("hidden", "@lg:table-cell");
+  expect(within(within(questions).getByRole("row", { name: /2\.1 Estado del producto/ })).queryByText(", Obligatoria")).not.toBeInTheDocument();
+  // Las opciones van siempre en su columna, sin una segunda línea en la celda de la pregunta (263).
+  const headers = within(questions).getAllByRole("columnheader");
+  const options = headers.findIndex((header) => header.textContent === "Opciones");
+  expect(headers[options]).not.toHaveClass("hidden");
+  const stateCells = within(within(questions).getByRole("row", { name: /2\.1 Estado del producto.*Íntegro/ })).getAllByRole("cell");
+  expect(stateCells.map((cell) => cell.textContent)).toEqual(["2.1", "Estado del producto", "Elegir una", "Íntegro", "No"]);
+  expect(stateCells[options]).toHaveTextContent("Íntegro");
   await user.click(await screen.findByRole("button", { name: "Ver cómo queda" }));
   const preview = await screen.findByRole("dialog", { name: "Cómo queda · Recepción de remitos" });
   expect(within(preview).queryByRole("table")).not.toBeInTheDocument();
@@ -69,6 +79,13 @@ it("permite revisar antes de que crear envíe el turno sellado y muestre el borr
   await waitFor(() => expect(create).toHaveBeenCalledExactlyOnceWith({ turnId, proposalId }, expect.any(String)));
   expect(await screen.findByRole("link", { name: "Abrir borrador" })).toHaveAttribute("href", expect.stringContaining(formId));
   expect(screen.queryByText("Quién lo recibió")).not.toBeInTheDocument();
+});
+
+it("sin ninguna pregunta con opciones no muestra la columna Opciones", async () => {
+  renderProposal({ ...proposal, content: { ...proposal.content, questions: proposal.content.questions.slice(0, 1) } });
+  const questions = await screen.findByRole("table", { name: "1 pregunta" });
+  expect(within(questions).getAllByRole("columnheader").map((header) => header.textContent)).toEqual(["N.º", "Pregunta", "Tipo", "Obligatoria"]);
+  expect(within(questions).getAllByRole("cell")).toHaveLength(4);
 });
 
 it("conserva la tarjeta cuando falta el turno y deja indisponible la escritura", async () => {

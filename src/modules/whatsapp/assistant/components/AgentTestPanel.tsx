@@ -25,7 +25,7 @@ export function AgentTestPanel({ agent, test, phone }: { agent: WhatsAppAgent; t
   const format = useFormat();
   const { inbox, input, messages, visible, canReadRecords } = test;
 
-  return <Section title={t("whatsapp:assistant.test.title")} phone="inset">
+  return <Section title={t("whatsapp:assistant.test.title")} phone="untitled">
     <SectionFields className="grid gap-3.5">
       <div className="max-w-xs"><AgentInboxPicker inbox={inbox} disabled={test.pending} onChange={test.selectInbox}
         disabledReason={(value) => !test.canAttend(value) ? t("whatsapp:assistant.test.noInboxPermission") : undefined} /></div>

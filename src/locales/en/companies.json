@@ -14,7 +14,6 @@
   "create": "Create company",
   "createTitle": "Create company",
   "editTitle": "Edit company",
-  "withoutTaxId": "No tax ID",
   "columns": {
     "name": "Company",
     "taxId": "Tax ID",
@@ -45,9 +44,6 @@
     "save": "Save changes",
     "nameRequired": "Enter the company name.",
     "organizationTimeZone": "The organization's"
-  },
-  "validation": {
-    "taxIdPair": "Enter both the tax ID type and number, or leave both empty."
   },
   "rowActions": "Actions for {{name}}",
   "memberActions": "Actions for {{name}}",
@@ -99,8 +95,6 @@
     "email": "Email",
     "roles": "Company roles",
     "state": "Status",
-    "expiresPrefix": "Expires",
-    "expiredPrefix": "Expired",
     "expires": "Expires"
   },
   "back": "Back to Companies",

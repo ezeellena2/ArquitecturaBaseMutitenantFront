@@ -22,7 +22,7 @@ export function AgentProfileFields({ profile, onChange }: { profile: AgentProfil
     onChange(Object.values(next).some((text) => text !== "") ? next : null);
   }
   return <Section title={t("assistant.profile.title")} phone="inset">
-    <SectionFields className="grid gap-4 md:grid-cols-2">
+    <SectionFields className="grid grid-cols-1 gap-4 md:grid-cols-2">
       <div className="md:col-span-2"><FormField label={t("assistant.profile.name")} required>
         <Input value={draft.name} onChange={(event) => change("name", event.target.value)} />
       </FormField></div>

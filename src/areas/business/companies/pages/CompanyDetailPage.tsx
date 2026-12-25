@@ -1,10 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Plus, Power } from "lucide-react";
+import { Building2, Pencil, Plus, Power } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useListOrigin, useListReturn } from "@/shared/hooks/useListReturn";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { toastSuccess } from "@/shared/ui/sonner";
+import { useCurrentUser } from "@/auth/useCurrentUser";
 import { usePermissions } from "@/auth/usePermissions";
 import { isNotFoundError, toastActionError } from "@/shared/api/errorMessage";
 import type { CompanyStatus } from "@/shared/api/types";
@@ -18,7 +20,7 @@ import { TimeZoneText } from "@/shared/ui/format/TimeZoneText";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
 import { NotFoundPage } from "@/shared/ui/NotFoundPage";
 import { Page, SublineSeparator } from "@/shared/ui/Page";
-import { homeOf } from "@/tenancy/access";
+import { activeOrganization, homeOf } from "@/tenancy/access";
 import { changeCompanyStatus, companiesQueryRoot, companyQueryKey, fetchCompany } from "../api/companies";
 import { companyStatusTones } from "../columns";
 import { AddMemberDialog } from "../components/AddMemberDialog";
@@ -49,6 +51,9 @@ export function CompanyDetailPage() {
   const id = companyId ?? "";
   const { can, canInCompany } = usePermissions();
   const { phone } = useAppChrome();
+  // Con el menú abierto, a 768 los tres botones de la banda no entran en un renglón: «Editar empresa» pasa al ⋮.
+  const editInMenu = useMediaQuery("(max-width: 1023px)", { ignorePrint: true }) || phone;
+  const { data: currentUser } = useCurrentUser();
   const queryClient = useQueryClient();
   const canManageCompany = can("companies.manage");
   // B4: quien administra solo esta empresa no abre Empresas (`companies.read`); vuelve al Inicio, de donde llegó.
@@ -91,7 +96,7 @@ export function CompanyDetailPage() {
   // «Criterio · Avisos» (Pantalla de error): la ficha no cargó y no hay nada que mostrar; si no existe (404),
   // «No encontramos esta página» (errores.md).
   if (!company.data || company.data.id !== id || company.isError) return isNotFoundError(company.error)
-    ? <NotFoundPage homePath={homeOf("business")} screen={t("companies:detail.title")} back={back} />
+    ? <NotFoundPage homePath={homeOf("business")} back={back} />
     : <LoadErrorPage onRetry={() => { void company.refetch(); }} screen={t("companies:detail.title")} back={back} />;
   const data = company.data;
   const canAdd = canManageMembers && data.status === "Active";
@@ -100,26 +105,27 @@ export function CompanyDetailPage() {
 
   return <>
     <Page title={data.name} backTo={back}
-      phoneBody="flush"
-      // Tablero M-Empresa: debajo del título, el CUIT y la zona; crear es un «+» flotante según la pestaña.
-      phoneSubtitle={<>{data.taxId ? <><TaxIdText value={data.taxId} withType />{" · "}</> : null}<TimeZoneText value={data.timeZoneId} /></>}
+      cover={{ leading: <Building2 className="size-5" /> }} phoneBody="gray"
+      // Tablero M-V2B-Miembros: debajo del título, la organización; el estado, el CUIT y la zona van en la banda. Crear es un
+      // «+» flotante según la pestaña.
+      phoneSubtitle={activeOrganization(currentUser)?.name}
       fab={tab === "members"
         ? canAdd ? { label: t("companies:actions.addMember"), onClick: () => setDialog({ kind: "addMember" }) } : undefined
         : canManageRoles ? { label: t("companies:detail.createRole"), onClick: () => { void navigate(createRolePath, { state: origin("") }); } } : undefined}
       // Tablero Empresa: el estado primero, con punto y palabra; después el CUIT y la zona, formateados.
       summary={<>
-        <StatusBadge tones={companyStatusTones} value={data.status} /><SublineSeparator />
+        <StatusBadge tones={companyStatusTones} value={data.status} className="rounded-full bg-[var(--superficie)] px-2 py-0.5" /><SublineSeparator />
         {data.taxId ? <><TaxIdText value={data.taxId} withType /><span aria-hidden="true">{" · "}</span></> : null}
         <TimeZoneText value={data.timeZoneId} />
       </>}
       actions={<>
-        {canManageCompany ? <Button type="button" variant="outline" onClick={() => setDialog({ kind: "edit" })}>{t("companies:actions.editCompany")}</Button> : null}
+        {canManageCompany && !editInMenu ? <Button type="button" variant="outline" onClick={() => setDialog({ kind: "edit" })}>{t("companies:actions.editCompany")}</Button> : null}
         {canAdd && tab === "members" ? <Button type="button" onClick={() => setDialog({ kind: "addMember" })}><Plus aria-hidden="true" className="size-3.5" strokeWidth={2.25} />{t("companies:actions.addMember")}</Button> : null}
         {canManageRoles && tab === "roles" ? <Button asChild><Link to={createRolePath} state={origin("")}><Plus aria-hidden="true" className="size-3.5" strokeWidth={2.25} />{t("companies:detail.createRole")}</Link></Button> : null}
       </>}
       // «Reactivar» va directo a la red: mientras espera, el ⋮ muestra que trabaja (115).
       moreActions={canManageCompany ? { label: t("companies:actions.more"), pending: changeCompanyState.isPending, items: [
-        { label: t("companies:actions.editCompany"), onSelect: (trigger) => setDialog({ kind: "edit", returnFocusTo: trigger }), hidden: !phone },
+        { label: t("companies:actions.editCompany"), icon: Pencil, onSelect: (trigger) => setDialog({ kind: "edit", returnFocusTo: trigger }), hidden: !editInMenu },
         // Tablero Empresa («Criterio · Menús»): «Inactivar» y «Activar» con el ícono de encender, gris.
         { label: t(data.status === "Active" ? "companies:actions.deactivate" : "companies:actions.activate"), icon: Power, destructive: data.status === "Active",
           onSelect: (trigger) => {

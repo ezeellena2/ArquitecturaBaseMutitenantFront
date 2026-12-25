@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import type { PlatformAuditEventResponse } from "@/shared/api/types";
 import { useCursorList } from "@/shared/hooks/useCursorList";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { ListCard } from "@/shared/ui/app/ListRow";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
 import { DateText } from "@/shared/ui/format/DateText";
@@ -12,6 +13,7 @@ import { accountHistoryQueryKey, fetchAccountHistory } from "../api/accounts";
 
 export function AccountHistoryTab({ id }: { id: string }) {
   const { t } = useTranslation(["platformAccounts", "common"]);
+  const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const history = useCursorList(accountHistoryQueryKey(id), (after) => fetchAccountHistory(id, after), { meta: { silent: true } });
   const columns: Column<PlatformAuditEventResponse>[] = [
     { id: "occurredAtUtc", header: t("platformAccounts:detail.historyColumns.when"), type: "dateTime", value: (row) => row.occurredAtUtc },
@@ -20,7 +22,7 @@ export function AccountHistoryTab({ id }: { id: string }) {
     { id: "reason", header: t("platformAccounts:detail.historyColumns.reason"), type: "text", value: (row) => row.reason },
   ];
   return <Surface className="overflow-hidden" phoneFlush>
-    <DataTable columns={columns} rows={history.items} rowKey={(row) => row.id}
+    <DataTable preferList={narrow} columns={columns} rows={history.items} rowKey={(row) => row.id}
       // 263: en el teléfono cada evento es una tarjeta con la fecha y hora, quién y, si lo hay, el motivo, cada dato con el
       // nombre de su columna (como M-Auditoria-Plat en M-Filas-Base2).
       mobileRow={(row) => <ListCard key={row.id} title={row.summary} fields={[

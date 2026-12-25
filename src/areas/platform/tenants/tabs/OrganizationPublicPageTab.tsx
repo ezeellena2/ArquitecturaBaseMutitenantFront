@@ -6,6 +6,7 @@ import { usePermissions } from "@/auth/usePermissions";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import type { PlatformPublicSiteResponse, PlatformTenantDetailResponse, VersionResponse } from "@/shared/api/types";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { publicPageStateTones } from "@/shared/format/statusTones";
 import { ReasonDialog } from "@/shared/platform/ReasonDialog";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
@@ -32,6 +33,7 @@ export function OrganizationPublicPageTab({ organization, query, write, onWrite,
   onWrite: (write: OwnPublicPageWrite) => void; onConflict: () => void;
 }) {
   const { t } = useTranslation(["platformTenants", "common"]); const { canPlatform } = usePermissions(); const client = useQueryClient();
+  const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
   const editable = canPlatform("platform.tenants.manage") && organization.status !== "Closed";
   const rows = query.data ? [{ ...query.data, version: write?.version ?? query.data.version }] : [];
@@ -52,7 +54,7 @@ export function OrganizationPublicPageTab({ organization, query, write, onWrite,
     { id: "actions", header: t("platformTenants:columns.actions"), type: "actions", cell: rowActions },
   ];
   return <>
-    <Surface phoneFlush><DataTable columns={columns} rows={rows} rowKey={(page) => page.slug ?? organization.id} isLoading={query.isPending} isFetching={query.isFetching}
+    <Surface className="overflow-hidden" phoneFlush><DataTable preferList={narrow} columns={columns} rows={rows} rowKey={(page) => page.slug ?? organization.id} isLoading={query.isPending} isFetching={query.isFetching}
       mobileRow={(page) => <ListCard key={page.slug ?? organization.id} title={address(page) || <EmptyValue />} fields={[
         { label: t("platformTenants:columns.status"), value: <StatusBadge tones={tones} value={state(page)} /> },
         ...(state(page) === "Published" ? [{ label: t("platformTenants:publicPage.publishedOn"), value: <DateText value={page.publishedAtUtc} /> }] : []),

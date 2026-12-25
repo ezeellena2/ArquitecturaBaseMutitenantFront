@@ -76,8 +76,6 @@
   --punto-alerta: oklch(0.72 0.15 70);
   --punto-apagado: oklch(0.75 0.01 78);
   --punto-pendiente: oklch(0.62 0.12 240);
-  /* La casilla marcada y fija de un rol de sistema en el teléfono (tablero M-Rol, .ap-chk.on.fijo, v108). */
-  --casilla-fija: oklch(0.78 0.006 78);
   /* Lo incluido o lo que no se puede dar, marcado y apagado (260 y 269): el verde de la marca, claro. */
   --casilla-incluida: oklch(0.78 0.06 140);
   /* Tableros Pagina-Publica y M-Pagina-Publica: el brillo arriba a la derecha del fondo de la página pública. */
@@ -196,6 +194,7 @@
   :root[data-brand] {
     --marca-tx: var(--marca);
     --lado-hover: var(--marca-t);
+    --casilla-incluida: color-mix(in srgb, var(--marca) 45%, var(--superficie));
     --foco-halo: color-mix(in srgb, var(--marca) 28%, transparent);
   }
   [data-brand="del-sud"] :is(.app-topbar, .portal-header, .menu-cabecera) {
@@ -374,6 +373,18 @@
   mask-image: linear-gradient(105deg, transparent 55%, currentColor 88%, transparent);
 }
 [data-slot="page-cover"] [data-slot="info-tip"] { color: inherit; }
+/* Lienzo V4B-Editor: sobre la banda, el botón principal va en blanco (en la marca se perdía con el final del degradé) y los
+   que lo acompañan, transparentes con su borde. */
+[data-slot="page-cover"] [data-slot="button"][data-variant="default"] { background: var(--superficie); color: var(--marca-tx); }
+[data-slot="page-cover"] [data-slot="button"][data-variant="default"]:hover { background: var(--s2); }
+[data-slot="page-cover"]:has([data-slot="button"][data-variant="default"]) [data-slot="button"][data-variant="outline"] {
+  border-color: color-mix(in srgb, currentColor 40%, transparent);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  color: var(--superficie);
+}
+[data-slot="page-cover"]:has([data-slot="button"][data-variant="default"]) [data-slot="button"][data-variant="outline"]:hover {
+  background: color-mix(in srgb, currentColor 20%, transparent);
+}
 [data-slot="page-cover"] :focus-visible { outline: 2px solid var(--superficie); outline-offset: 2px; }
 
 .auth-brand-panel > .brand-cover {
@@ -433,6 +444,8 @@
   min-height: 2.75rem;
   white-space: normal;
 }
+/* Dentro de la frase de una casilla, el enlace sigue el renglón. */
+.auth-content label [data-variant="link"] { display: inline; min-height: 0; }
 .auth-content .brand-access { margin-block: .1875rem .375rem; }
 .auth-content .brand-access [aria-current] { box-shadow: 0 1px .3125rem color-mix(in srgb, var(--t1) 10%, transparent); }
 .auth-content .auth-status { gap: 1rem; }
@@ -754,30 +767,36 @@ body {
   from { background-position: -67% 0; }
   to { background-position: 167% 0; }
 }
-/* En el teléfono, los avisos suben por encima de la acción fija de abajo (tablero M-Avisos). */
+/* sonner agrega su hoja al arrancar, después de esta: con el mismo peso gana la suya. Por eso las reglas de los avisos
+   empiezan con [data-sonner-toaster]. */
+/* El aviso entra y sale desde el espacio que lo separa del pie. Desde más abajo pasaba por encima del botón recién tocado:
+   con el mouse quieto ahí, sonner lo daba por señalado y no se iba más. */
+[data-sonner-toaster] [data-sonner-toast][data-y-position="bottom"]:is([data-mounted="false"], [data-removed="true"][data-swipe-out="false"]:is([data-front="true"], [data-expanded="false"])) { --y: translateY(0.75rem); }
+/* En el teléfono, los avisos suben por encima de lo fijo de abajo (tablero M-Avisos): lo mide toastClearance.ts. */
 @media (max-width: 767px) {
-  /* M-Avisos (.f-snack, a 110 del pie con la barra de 97): la franja queda a 13 de la barra de botones, que acá mide 75. */
-  body:has([data-slot="fixed-actions"]) [data-sonner-toaster][data-y-position="bottom"] { bottom: 5.5rem; }
-  /* Con la barra de abajo, la franja va por encima de ella. */
-  body:has([data-slot="bottom-nav"]) [data-sonner-toaster][data-y-position="bottom"] { bottom: 5.25rem; }
   /* 210 y .f-snack: la franja oscura de siempre, sin borde alrededor, con el filo de 3 de su tipo a la izquierda y el
      ícono del mismo color: verde lo que salió bien, rojo el error, ámbar la atención y el gris de .neu la información. */
   [data-sonner-toaster] [data-sonner-toast][data-styled="true"] { border-width: 0; border-left-width: 3px; border-left-color: var(--punto-apagado); }
   [data-sonner-toaster] [data-sonner-toast][data-type="success"] { border-left-color: var(--franja-ok); }
   [data-sonner-toaster] [data-sonner-toast][data-type="warning"] { border-left-color: var(--punto-alerta); }
   [data-sonner-toaster] [data-sonner-toast][data-type="error"] { border-left-color: var(--franja-mal); }
-  [data-sonner-toast][data-type="success"] [data-icon] { color: var(--franja-ok); }
-  [data-sonner-toast][data-type="info"] [data-icon] { color: var(--punto-apagado); }
-  [data-sonner-toast][data-type="warning"] [data-icon] { color: var(--punto-alerta); }
-  [data-sonner-toast][data-type="error"] [data-icon] { color: var(--franja-mal); }
+  [data-sonner-toaster] [data-sonner-toast][data-type="success"] [data-icon] { color: var(--franja-ok); }
+  [data-sonner-toaster] [data-sonner-toast][data-type="info"] [data-icon] { color: var(--punto-apagado); }
+  [data-sonner-toaster] [data-sonner-toast][data-type="warning"] [data-icon] { color: var(--punto-alerta); }
+  [data-sonner-toaster] [data-sonner-toast][data-type="error"] [data-icon] { color: var(--franja-mal); }
   /* .f-snack: el renglón de 1,4 y el ícono en su caja (20; el del error, 28), sin los márgenes de sonner. */
   [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-icon] { width: 1.25rem; height: 1.25rem; margin: 0; }
   [data-sonner-toaster] [data-sonner-toast][data-type="error"] [data-icon] { width: 1.75rem; height: 1.75rem; }
-  [data-sonner-toast][data-styled="true"] [data-title] { font-weight: 400; line-height: inherit; }
-  [data-sonner-toast][data-styled="true"] [data-close-button] svg { width: 1.125rem; height: 1.125rem; }
-  [data-sonner-toast][data-styled="true"] [data-button] { height: auto; padding: 0; background: transparent; color: var(--franja-accion); font-size: 0.90625rem; font-weight: 600; }
+  [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-title] { font-weight: 400; line-height: inherit; }
+  [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-close-button] svg { width: 1.125rem; height: 1.125rem; }
+  [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-button] { height: auto; padding: 0; background: transparent; color: var(--franja-accion); font-size: 0.90625rem; font-weight: 600; }
   /* .f-snack .x: la ✕ de 18, sin caja alrededor. */
-  [data-sonner-toast][data-styled="true"] [data-close-button] { position: static; order: 99; width: 1.125rem; height: 1.125rem; transform: none; border: 0; background: transparent; color: oklch(1 0 0 / 0.7); }
+  [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-close-button] { order: 99; flex: none; width: 1.125rem; height: 1.125rem; transform: none; border: 0; background: transparent; color: oklch(1 0 0 / 0.7); }
+  [data-sonner-toaster] [data-sonner-toast][data-styled="true"]:hover [data-close-button]:hover { background: transparent; }
+  /* Los dos se tocan en 44 de alto, sin encimarse. */
+  [data-sonner-toaster] [data-sonner-toast][data-styled="true"] :is([data-button], [data-close-button]) { position: relative; }
+  [data-sonner-toaster] [data-sonner-toast][data-styled="true"] :is([data-button], [data-close-button])::after { content: ""; position: absolute; inset: 50% -0.3125rem auto; height: 2.75rem; transform: translateY(-50%); }
+  [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-close-button]::after { right: -0.875rem; }
 }
 /* En la compu (tablero Avisos, .p-aviso, y 210, Avisos según el tipo): la tarjeta blanca con el borde de siempre; el tipo
    va en el filo de 3 a la izquierda y en el ícono, del mismo color: tilde verde, (i) gris, triángulo ámbar y octógono
@@ -787,21 +806,23 @@ body {
   [data-sonner-toaster] [data-sonner-toast][data-type="success"] { border-left-color: var(--aviso-ok); }
   [data-sonner-toaster] [data-sonner-toast][data-type="warning"] { border-left-color: var(--alerta); }
   [data-sonner-toaster] [data-sonner-toast][data-type="error"] { border-left-color: var(--peligro); align-items: flex-start; }
-  [data-sonner-toast][data-type="success"] [data-icon] { color: var(--aviso-ok); }
-  [data-sonner-toast][data-type="info"] [data-icon] { color: var(--t2); }
-  [data-sonner-toast][data-type="warning"] [data-icon] { color: var(--alerta); }
-  [data-sonner-toast][data-type="error"] [data-icon] { color: var(--peligro); }
-  /* El ícono en su caja de 18, sin los márgenes de sonner (su regla pesa más que [data-sonner-toast] [data-icon]). */
+  [data-sonner-toaster] [data-sonner-toast][data-type="success"] [data-icon] { color: var(--aviso-ok); }
+  [data-sonner-toaster] [data-sonner-toast][data-type="info"] [data-icon] { color: var(--t2); }
+  [data-sonner-toaster] [data-sonner-toast][data-type="warning"] [data-icon] { color: var(--alerta); }
+  [data-sonner-toaster] [data-sonner-toast][data-type="error"] [data-icon] { color: var(--peligro); }
+  /* El ícono en su caja de 18, sin los márgenes de sonner. */
   [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-icon] { width: 1.125rem; height: 1.125rem; margin: 0; }
-  [data-sonner-toast][data-styled="true"] [data-title] { font-weight: 400; line-height: normal; }
-  [data-sonner-toast][data-styled="true"] [data-button] { height: auto; padding: 0; background: transparent; color: var(--marca-tx); font-size: 0.8125rem; font-weight: 600; }
-  [data-sonner-toast][data-styled="true"] [data-close-button] { position: static; order: 99; width: 1.5rem; height: 1.5rem; transform: none; border: 0; background: transparent; color: var(--t2); }
-  [data-sonner-toast][data-styled="true"] [data-close-button] svg { width: 1rem; height: 1rem; }
+  [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-title] { font-weight: 400; line-height: normal; }
+  [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-button] { height: auto; padding: 0; background: transparent; color: var(--marca-tx); font-size: 0.8125rem; font-weight: 600; }
+  /* .p-aviso .ib: adentro, a la derecha y a la altura del primer renglón; el margen negativo no la deja agrandar el aviso. */
+  [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-close-button] { position: static; order: 99; flex: none; width: 1.5rem; height: 1.5rem; margin: -0.25rem -0.25rem -0.25rem 0; transform: none; border: 0; border-radius: 0.25rem; background: transparent; color: var(--t2); }
+  [data-sonner-toaster] [data-sonner-toast][data-styled="true"]:hover [data-close-button]:hover { background: var(--s3); }
+  [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-close-button] svg { width: 1rem; height: 1rem; }
   /* «Error del servidor» (.p-aviso .o-tt): «Copiar código» va debajo del texto, a 6 (el espacio del aviso, 10, menos 4), y
      la ✕ queda arriba a la derecha. «Reintentar» sigue al lado del texto. */
-  [data-sonner-toast][data-styled="true"].aviso-codigo { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; }
-  [data-sonner-toast][data-styled="true"].aviso-codigo [data-icon] { grid-area: 1 / 1; }
-  [data-sonner-toast][data-styled="true"].aviso-codigo [data-content] { grid-area: 1 / 2; }
-  [data-sonner-toast][data-styled="true"].aviso-codigo [data-button] { grid-area: 2 / 2; justify-self: start; margin: -0.25rem 0 0; }
-  [data-sonner-toast][data-styled="true"].aviso-codigo [data-close-button] { grid-area: 1 / 3; }
+  [data-sonner-toaster] [data-sonner-toast][data-styled="true"].aviso-codigo { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; }
+  [data-sonner-toaster] [data-sonner-toast][data-styled="true"].aviso-codigo [data-icon] { grid-area: 1 / 1; }
+  [data-sonner-toaster] [data-sonner-toast][data-styled="true"].aviso-codigo [data-content] { grid-area: 1 / 2; }
+  [data-sonner-toaster] [data-sonner-toast][data-styled="true"].aviso-codigo [data-button] { grid-area: 2 / 2; justify-self: start; margin: -0.25rem 0 0; }
+  [data-sonner-toaster] [data-sonner-toast][data-styled="true"].aviso-codigo [data-close-button] { grid-area: 1 / 3; }
 }

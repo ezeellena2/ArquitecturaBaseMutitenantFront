@@ -5,7 +5,7 @@ import { DateText } from "@/shared/ui/format/DateText";
 import { StatusDot } from "@/shared/ui/StatusDot";
 import type { FormRecordScope } from "../../api/records";
 import type { FormRecordDetailResponse } from "../../api/types";
-import { fetchFormRecordHistory, formRecordHistoryPage, formRecordHistoryQueryKey } from "../../api/workflow";
+import { currentRevision, formRecordHistoryOptions } from "../../hooks/useRecordWorkflow";
 import { recordFullHref } from "../../lib/recordFilters";
 
 export function RecordRevisionStatus({ detail }: { detail: FormRecordDetailResponse }) {
@@ -26,22 +26,20 @@ export function RecordRevisionNotice({ detail, formId, scope, currentSearch, cha
   formId: string;
   scope: FormRecordScope;
   currentSearch: string;
+  /** Alguien la cambió mientras se corregía. Si todavía se puede corregir, no hace falta decir nada. */
   changed: boolean;
 }) {
   const { t } = useTranslation("forms");
   const successor = detail.supersededBy;
   const previous = detail.state === "Superseded" || Boolean(successor);
-  const history = useQuery({
-    queryKey: formRecordHistoryQueryKey(formId, detail.id, scope),
-    queryFn: ({ signal }) => fetchFormRecordHistory(formId, detail.id, formRecordHistoryPage, signal, scope),
-    enabled: Boolean(successor), meta: { silent: true },
-  });
+  const closed = changed && !detail.canCorrect;
+  const history = useQuery({ ...formRecordHistoryOptions(formId, detail.id, scope), enabled: Boolean(successor) });
   const revision = history.data?.items.find(({ id }) => id === successor);
-  const current = history.data?.items.find(({ superseded }) => !superseded)?.id ?? successor;
-  if (!previous && !changed) return null;
+  const current = currentRevision(history.data, successor);
+  if (!previous && !closed) return null;
   return <aside role="status" className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--borde)] bg-[var(--s2)] p-3 text-sm">
-    <span>{changed ? t("forms:correction.changed") : t("forms:correction.previousNotice", { number: detail.displayNumber })}
-      {!changed && revision?.correctedAtUtc ? <>{" "}<DateText value={revision.correctedAtUtc} kind="dateTime" /></> : null}
+    <span>{closed ? t("forms:correction.changed") : t("forms:correction.previousNotice", { number: detail.displayNumber })}
+      {!closed && revision?.correctedAtUtc ? <>{" "}<DateText value={revision.correctedAtUtc} kind="dateTime" /></> : null}
     </span>
     {current ? <Link to={recordFullHref(formId, current, currentSearch)} className="font-semibold text-[var(--marca-tx)] hover:underline">
       {t("forms:correction.viewCurrent")}

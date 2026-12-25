@@ -23,7 +23,8 @@ function identity(row: Recovery, t: TFunction, open: OpenDetail, phone = false) 
 }
 
 export function recoveryPhoneRow(row: Recovery, t: TFunction, open: OpenDetail, trailing: ReactNode) {
-  return <CompactPhoneRow identity={identity(row, t, open, true)} summary={<DateText value={row.createdAtUtc} kind="dateTime" />} trailing={trailing} />;
+  // Con las cifras del mismo ancho, a 320 bajan todas las fechas; si no, una con varios unos quedaba al lado del nombre.
+  return <CompactPhoneRow identity={identity(row, t, open, true)} summary={<DateText value={row.createdAtUtc} kind="dateTime" className="max-[22.5rem]:tabular-nums" />} trailing={trailing} />;
 }
 
 export function createRecoveryColumns(t: TFunction, open: OpenDetail, actions: (row: Recovery) => ReactNode): Column<Recovery>[] {

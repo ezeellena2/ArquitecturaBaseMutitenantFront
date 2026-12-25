@@ -420,6 +420,8 @@ describe("Cálculo (E19 · F3)", () => {
     expect(trial.getByText("Sin respuesta")).toBeVisible();
     expect(trial.getByText("Falta un dato. La carga puede continuar.")).toBeVisible();
     await user.type(trial.getByRole("textbox", { name: "Unidades" }), "2");
+    // Rótulo, caja y error comparten renglones: el error de una caja no corre la otra.
+    expect(trial.getByRole("textbox", { name: "Unidades" }).parentElement!.parentElement).toHaveClass("[&>div]:grid-rows-subgrid");
     expect(trial.getByRole("status")).toHaveTextContent(/\$\s*10,08/);
     expect(trial.getByText("Se redondea a 2 decimales; un empate va al número par.")).toBeVisible();
     await user.clear(trial.getByRole("textbox", { name: "Unidades" }));

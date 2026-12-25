@@ -71,12 +71,12 @@ export function BroadcastPage({ me }: ModuleContentProps) {
 
   if (detail.isPending) return <Page title={t("whatsapp:broadcasts.detail.loading")} backTo={back}><p role="status" className="p-4 text-[0.8125rem] text-[var(--t2)]">{t("common:states.loading")}</p></Page>;
   if (!broadcast) return isNotFoundError(detail.error)
-    ? <NotFoundPage homePath={homeOf("business")} screen={t("whatsapp:broadcasts.detail.title")} back={back} />
+    ? <NotFoundPage homePath={homeOf("business")} back={back} />
     : <LoadErrorPage onRetry={() => { void detail.refetch(); }} screen={t("whatsapp:broadcasts.detail.title")} back={back} />;
 
   const name = (recipient: WhatsAppRecipientResponse) => recipient.contactName ?? (format.isLoading ? "" : format.formatPhone(recipient.displayNumber));
   // «No llegó» con su ⓘ: el motivo que informó Meta y qué hacer (tablero WA-Difusion-Resultados, «Por qué no llegó»).
-  const status = (recipient: WhatsAppRecipientResponse) => <span>
+  const status = (recipient: WhatsAppRecipientResponse) => <span className="inline-flex items-center">
     <StatusBadge tones={recipientStatusTones} value={recipient.status} />
     {recipient.status === "Failed" ? <InfoButton label={t("whatsapp:broadcasts.failure.why")} onClick={() => setFailure(recipient)} /> : null}
     {/* WA-Difusion-Resultados-Base2 (255): «Sin confirmar» lleva su (i); no se repite solo y no cuenta como mandado ni como «No llegó». */}

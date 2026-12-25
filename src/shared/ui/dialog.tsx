@@ -5,6 +5,7 @@ import { useRecentAuthentication } from "@/shared/api/recentAuthentication"
 // El rótulo de cierre sale de la traducción, también para los lectores de pantalla.
 import { useTranslation } from "react-i18next"
 
+import { keepToastsAbove, trackDialog } from "@/shared/lib/toastClearance"
 import { Button } from "@/shared/ui/button"
 import { CloseIcon } from "@/shared/ui/icons"
 
@@ -59,6 +60,7 @@ function DialogOverlay({
 const PhoneCloseContext = React.createContext(false)
 
 function DialogContent({
+  ref,
   className,
   children,
   showCloseButton = true,
@@ -77,6 +79,17 @@ function DialogContent({
 }) {
   const { t } = useTranslation()
   const concealed = React.useContext(ConcealedContext)
+  const attach = React.useCallback((element: HTMLDivElement | null) => {
+    const forget = trackDialog(element)
+    const detach = typeof ref === "function" ? ref(element) : undefined
+    if (typeof ref === "object" && ref) ref.current = element
+    return () => {
+      forget?.()
+      if (typeof detach === "function") detach()
+      else if (typeof ref === "function") ref(null)
+      else if (ref) ref.current = null
+    }
+  }, [ref])
   // Radix pone el foco en lo primero que se alcanza con Tab; si es una (i) (211), su tooltip taparía el contenido. El foco
   // va a lo que sigue, y la (i) queda un Tab atrás.
   const skipInfoTip = (event: Event) => {
@@ -93,6 +106,7 @@ function DialogContent({
     <DialogPortal data-slot="dialog-portal">
       <DialogOverlay hidden={concealed || undefined} className={concealed ? "hidden" : undefined} />
       <DialogPrimitive.Content
+        ref={attach}
         data-slot="dialog-content"
         data-concealed={concealed || undefined}
         hidden={concealed || undefined}
@@ -109,9 +123,11 @@ function DialogContent({
         )}
         {...props}
         onOpenAutoFocus={skipInfoTip}
-        // Criterio-Dialogos: se cierra con ✕, Cancelar o Escape; un clic afuera no lo cierra.
+        // Criterio-Dialogos: se cierra con ✕, Cancelar o Escape; un clic afuera no lo cierra. Un aviso va por encima del
+        // diálogo: cerrarlo o tocar «Copiar código» no es tocar afuera.
         onInteractOutside={(event) => {
-          onInteractOutside?.(event)
+          const { target } = event.detail.originalEvent
+          if (!(target instanceof Element && target.closest("[data-sonner-toaster]"))) onInteractOutside?.(event)
           event.preventDefault()
         }}
       >
@@ -183,6 +199,7 @@ function DialogFooter({
   // la versión 3»), cada uno va a lo ancho, en su orden, así la hoja nunca se desplaza de costado y el foco sigue lo que se ve.
   return (
     <div
+      ref={keepToastsAbove}
       data-slot="dialog-footer"
       className={cn(
         "sticky bottom-0 flex flex-row gap-2.5 bg-[var(--superficie)] px-5 pt-2 pb-[calc(1rem+env(safe-area-inset-bottom))] max-md:flex-wrap max-md:border-0 max-md:[&_button]:h-12 max-md:[&_button]:flex-1 max-md:[&_button]:rounded-[0.75rem] max-md:[&_button]:text-[0.9375rem] md:justify-end md:border-t md:border-[var(--borde)] md:py-3 md:[&_button]:w-auto",

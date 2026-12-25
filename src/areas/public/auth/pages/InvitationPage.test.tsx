@@ -142,7 +142,9 @@ describe("InvitationPage", () => {
       expect(heading.parentElement).toHaveTextContent("La invitación es para invitada@example.test.");
       expect(screen.getByRole("button", { name: "Aceptar invitación" })).toHaveAccessibleDescription(/Al aceptar creamos tu cuenta/);
       expect(screen.getByText("Lucía Fernández te invitó").parentElement).toHaveTextContent("Lucía Fernández te invitóDueño");
-      expect(screen.getByText("Empresa").closest("dl")).toHaveTextContent("EmpresaDelta Norte S.A.RolesSolo lecturaEnviada30/09/2026, 09:00Vence07/10/2026, 09:00");
+      expect(screen.getByText("Empresa").closest("dl")).toHaveTextContent("EmpresaDelta Norte S.A.RolesSolo lectura");
+      // Tablero V5B-B01: las dos fechas van juntas, en su bloque.
+      expect(screen.getByText("Enviada").closest("dl")).toHaveTextContent("Enviada30/09/2026, 09:00Vence07/10/2026, 09:00");
       expect(screen.getByTestId("auth-brand-panel")).toHaveTextContent("Entrás con un código por correo o por WhatsApp.");
       expect(screen.getByTestId("auth-brand-panel")).toHaveTextContent("Sin contraseñas: entrás con un código por correo o WhatsApp.");
       expect(await axe(container)).toHaveNoViolations();

@@ -7,7 +7,7 @@ import { cleanupContinuationSessions } from "./e2e-completo-continuacion.mjs";
 import { assertViewport } from "./e2e-completo-personal.mjs";
 import { openAction } from "./e2e-completo-plataforma.mjs";
 import { selectMobileBarCases } from "./e2e-completo-seleccion-movil.mjs";
-import { pickerButton, pickerSearch } from "./e2e-pieza.mjs";
+import { markOption, pickerButton, pickerSearch } from "./e2e-pieza.mjs";
 
 const definition = (number, actor, action, route, expected, covers = []) => ({
   id: "PUB-C-" + String(number).padStart(2, "0"), area: "Sitio público y Configuración", actor, action, route, expected, covers,
@@ -343,7 +343,7 @@ export async function runPublicSupplementCases(h) {
       await aPage.goto(new URL("/org/usuarios", h.base).href); await aPage.getByRole("button", { name: "Invitar usuario", exact: true }).click();
       const invite = aPage.getByRole("dialog", { name: "Invitar usuario", exact: true }); await invite.getByRole("textbox", { name: "Correo", exact: true }).fill(invitedEmail);
       await pickerButton(invite, "Empresa").click(); await aPage.getByRole("option", { name: companyA.name, exact: true }).click();
-      await invite.getByRole("button", { name: "Roles en la empresa", exact: true }).click(); await aPage.getByRole("menuitemcheckbox", { name: "Administrador", exact: true }).click(); await aPage.keyboard.press("Escape");
+      await markOption(aPage, invite, "Roles en la empresa", "Administrador");
       await clickForResponse(aPage, invite.getByRole("button", { name: "Invitar", exact: true }), "/api/users/invitations", "POST", 201); await invite.waitFor({ state: "hidden" });
       // Genera el evento de Plataforma por una acción UI legítima, sin seed de auditoría.
       await operate("Despublicar", true); await restore();

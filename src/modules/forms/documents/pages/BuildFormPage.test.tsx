@@ -7,6 +7,7 @@ import { changeCulture, configureI18n } from "@/shared/i18n";
 import { currentUsers } from "@/test/mocks/currentUsers";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
+import { asPhone } from "@/test/utils/phone";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
 
 const documentId = "00000000-0000-4000-8000-000000000034";
@@ -109,6 +110,26 @@ describe("Armar un formulario a partir de un documento", () => {
     await user.click(save);
     await waitFor(() => expect(create).toHaveBeenCalledExactlyOnceWith({ proposalId }, expect.any(String)));
     await waitFor(() => expect(router.state.location.pathname).toContain(formId));
+  });
+
+  it("en el teléfono, la banda guarda su lugar mientras carga el documento", async () => {
+    const restore = asPhone();
+    try {
+      let answer = () => {};
+      const held = new Promise<void>((resolve) => { answer = resolve; });
+      server.use(http.get(api + "/" + documentId, async () => {
+        await held;
+        return HttpResponse.json({ document: row, isReading: false, requiresEntry: false, fields: [], candidateForms: [] });
+      }));
+      renderRouteWithProviders(path + "/" + documentId + "/armar", { as: "business-admin", me: me() });
+      await screen.findByRole("heading", { level: 1, name: "Armar formulario con la IA" });
+      const cover = document.querySelector("[data-slot=page-cover]");
+      expect(cover).toHaveTextContent(/^$/u);
+      answer();
+      expect(await screen.findByText("planilla.xlsx")).toBe(cover!.firstElementChild);
+    } finally {
+      restore();
+    }
   });
 
   it("no solicita la propuesta si el documento ya no es revisable", async () => {

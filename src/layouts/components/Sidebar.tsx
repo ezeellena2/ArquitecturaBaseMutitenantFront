@@ -6,6 +6,7 @@ import { Link, useLocation } from "react-router";
 import type { AccountIdentity } from "@/auth/accountIdentity";
 import { cn } from "@/shared/lib/utils";
 import { Avatar } from "@/shared/ui/Avatar";
+import { EmailText } from "@/shared/ui/format/EmailText";
 import { findNavigationPanelEntry, modulePanelKey, type NavigationPanelKey } from "../navigation/administration";
 import type { NavigationConfig, NavigationLink } from "../navigation/types";
 import { MenuBadge } from "./MenuBadge";
@@ -139,7 +140,7 @@ export function Sidebar({ navigation, account, context, collapsed, managementOpe
     {/* «Criterio · Menús»: identidad en 13 y negrita, contacto en gris de 12 y avatar de la cuenta global. */}
     {account ? <div className={cn("flex items-center gap-2.5 border-t border-[var(--lado-borde)] py-4", collapsed ? "justify-center px-0" : "px-5.5")}>
       <Avatar initials={account.avatarInitials} muted={account.avatarMuted} />
-      {showLabels ? <span className="flex min-w-0 flex-col gap-0.5 leading-[1.3]"><span className="wrap-break-word text-[0.8125rem] font-bold text-[var(--t1)]">{account.name || t("format:emptyLabel")}</span>{account.detail ? <span className="wrap-anywhere text-[0.75rem] text-[var(--t3)]">{account.detail}</span> : null}</span> : null}
+      {showLabels ? <span className="flex min-w-0 flex-col gap-0.5 leading-[1.3]"><span className="wrap-break-word text-[0.8125rem] font-bold text-[var(--t1)]">{account.name || t("format:emptyLabel")}</span>{account.detail ? <span className="wrap-anywhere text-[0.75rem] text-[var(--t3)]"><EmailText value={account.detail} /></span> : null}</span> : null}
     </div> : null}
   </aside>;
 }

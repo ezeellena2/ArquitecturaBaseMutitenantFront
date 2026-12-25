@@ -1,11 +1,11 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import type { ApiSchemas } from "@/shared/api/types";
 import { platformOperator } from "@/test/mocks/currentUsers";
 import { server } from "@/test/mocks/server";
-import { asPhone } from "@/test/utils/phone";
+import { asPhone, cardData } from "@/test/utils/phone";
 import type { PlatformTemplate } from "../api/platformTemplates";
 import { platformTemplatePermission, platformTemplatePath, platformTemplatePdfPath } from "../platformTemplateRegistration";
 import { mountForms } from "../test/support";
@@ -277,6 +277,31 @@ it("la consulta relee la categoría y, con una búsqueda, el menú explica por q
   expect(down).toHaveAccessibleDescription("Limpiá la búsqueda para cambiar el orden.");
 });
 
+it("al publicar una plantilla incompleta dice qué falta en cada renglón", async () => {
+  const incomplete = (issuePath: string) => ({ path: issuePath, code: "Forms.Template.Incomplete" });
+  server.use(
+    http.get(path, () => HttpResponse.json(draft)),
+    http.get(path + "/versions", () => HttpResponse.json({ items: [], hasMore: false })),
+    http.post(path + "/publication-checks", () => HttpResponse.json({
+      canPublish: false, nextVersionNumber: 1, draftSavedAtUtc: "2026-12-12T13:10:00Z", changes: [],
+      issues: ["name", "submitLabel", "suggestedPrefix", "questions", "questions.6.label", "questions.7.options.1.label", "titles.4.text", "titles.5.start"].map(incomplete),
+    } satisfies ApiSchemas["FormTemplatePublicationCheckResponse"])),
+  );
+  const { user } = mountForms(operator, platformTemplatePath(id));
+  await user.click(await screen.findByRole("button", { name: "Publicar" }));
+  const problems = (await screen.findByText("Problemas")).closest("section")!;
+  expect(within(problems).getAllByRole("listitem").map((item) => item.textContent)).toEqual([
+    "Nombre: Completá este dato para publicar.",
+    "Texto del botón final: Completá este dato para publicar.",
+    "Prefijo sugerido: Completá este dato para publicar.",
+    "Preguntas: Agregá al menos una pregunta para publicar.",
+    "Pregunta 7: Completá este dato para publicar.",
+    "Pregunta 8 · Opción 2: Completá este dato para publicar.",
+    "Título 5: Completá este dato para publicar.",
+    "Título 6: No tiene preguntas debajo.",
+  ]);
+});
+
 it("V7G-05: en el teléfono publica una sola vez, conserva el motivo si se cancela la identidad y no edita el borrador", async () => {
   const restore = asPhone();
   const reasons: unknown[] = [];
@@ -305,6 +330,7 @@ it("V7G-05: en el teléfono publica una sola vez, conserva el motivo si se cance
     await user.type(within(dialog).getByRole("textbox", { name: "Motivo" }), "Aprobado");
     await user.click(await within(dialog).findByRole("button", { name: "Publicar versión 1" }));
     const identity = await screen.findByRole("dialog", { name: "Confirmá que sos vos" });
+    expect(within(identity).getByText("Para publicar la plantilla, escribí el código de tu app de autenticación.")).toBeVisible();
     expect(screen.getAllByRole("dialog")).toHaveLength(1);
     await user.click(within(identity).getByRole("button", { name: "Cancelar" }));
     const again = await screen.findByRole("dialog", { name: "Publicar" });
@@ -387,7 +413,7 @@ it("publica la primera versión con el motivo y deja visible el historial", asyn
   const { user } = mountForms(operator, platformTemplatePath(id));
   await user.click(await screen.findByRole("button", { name: "Publicar" }));
   const dialog = await screen.findByRole("dialog", { name: "Publicar" });
-  expect(await within(dialog).findByText("Qué se publica")).toBeVisible();
+  expect((await within(dialog).findByText("Qué se publica")).closest("section")!.querySelector("li")).toHaveTextContent("Agregada: Motivo");
   await user.click(within(dialog).getByRole("button", { name: "Publicar versión 1" }));
   expect(observed).toEqual([]);
   await user.type(within(dialog).getByRole("textbox", { name: "Motivo" }), "Aprobado");
@@ -594,22 +620,62 @@ it("en un borrador sin publicar dice una sola vez que no se publicó y no muestr
   expect(await axe(container)).toHaveNoViolations();
 });
 
-it("ordena los catálogos de la plantilla desde el encabezado", async () => {
+/** Abre «Catálogos» de una plantilla con dos, «Zonas» (1 opción) y «Artículos» (3), y da sus nombres en el orden en que se ven. */
+async function openTwoCatalogs() {
   const catalog = (catalogRef: string, name: string, count: number) => ({ catalogRef, name, source: "Manual" as const,
     valueType: "Text" as const, fields: [], items: Array.from({ length: count }, (_, at) => ({ code: `C${at}`, text: `Opción ${at}` })) });
   server.use(http.get(path, () => HttpResponse.json({ ...draft, draft: { ...draft.draft, catalogs: [
     catalog("30000000-0000-4000-8000-000000000001", "Zonas", 1),
     catalog("30000000-0000-4000-8000-000000000002", "Artículos", 3),
   ] } })));
-  const { user, container } = mountForms(operator, platformTemplatePath(id));
-  await user.click(await screen.findByRole("tab", { name: "Catálogos" }));
+  const view = mountForms(operator, platformTemplatePath(id));
+  await view.user.click(await screen.findByRole("tab", { name: "Catálogos" }));
   const names = () => screen.getAllByRole("link").map((link) => link.textContent).filter((text) => text === "Zonas" || text === "Artículos");
   await waitFor(() => expect(names()).toEqual(["Artículos", "Zonas"]));
+  return { ...view, names };
+}
+
+it("ordena los catálogos de la plantilla desde el encabezado", async () => {
+  const { user, container, names } = await openTwoCatalogs();
   await user.click(within(screen.getByRole("columnheader", { name: /Nombre/u })).getByRole("button"));
   expect(names()).toEqual(["Zonas", "Artículos"]);
   await user.click(within(screen.getByRole("columnheader", { name: /Opciones/u })).getByRole("button"));
   expect(names()).toEqual(["Artículos", "Zonas"]);
   expect(await axe(container)).toHaveNoViolations();
+});
+
+it("en una pantalla mediana, cada catálogo de la plantilla es una tarjeta con sus opciones y su menú", async () => {
+  const catalogRef = "30000000-0000-4000-8000-000000000001";
+  server.use(http.get(path, () => HttpResponse.json({ ...draft, draft: { ...draft.draft, catalogs: [{ catalogRef, name: "Zonas", source: "Manual",
+    valueType: "Text", fields: [], items: [{ code: "N", text: "Norte" }, { code: "S", text: "Sur" }] }] } })));
+  vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(max-width: 1279px)", media: query, onchange: null,
+    addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {}, dispatchEvent: () => false }));
+  try {
+    const { user } = mountForms(operator, platformTemplatePath(id));
+    await user.click(await screen.findByRole("tab", { name: "Catálogos" }));
+    const card = (await screen.findByRole("link", { name: "Zonas" })).closest("li") as HTMLElement;
+    expect(cardData(card)).toContainEqual(["Opciones", "2"]);
+    expect(within(card).getByRole("button", { name: /Zonas/u })).toBeVisible();
+    expect(screen.queryByRole("columnheader", { name: /Opciones/u })).not.toBeInTheDocument();
+  } finally { vi.unstubAllGlobals(); }
+});
+
+it("en una pantalla mediana, sin encabezado, los catálogos se ordenan con «Ordenar por»", async () => {
+  vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(max-width: 1279px)", media: query, onchange: null,
+    addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {}, dispatchEvent: () => false }));
+  try {
+    const { user, container, names } = await openTwoCatalogs();
+    await user.click(screen.getByRole("button", { name: "Ordenar por: Nombre, de la A a la Z" }));
+    const sort = within(await screen.findByRole("dialog", { name: "Ordenar por" }));
+    await user.click(sort.getByRole("button", { name: /^Orden\b/u }));
+    await user.click(await screen.findByRole("option", { name: "De la Z a la A" }));
+    expect(names()).toEqual(["Zonas", "Artículos"]);
+    await user.click(sort.getByRole("button", { name: /^Columna/u }));
+    expect((await screen.findAllByRole("option")).map((option) => option.textContent)).toEqual(["Nombre", "Origen", "Pregunta", "Opciones"]);
+    await user.click(screen.getByRole("option", { name: "Opciones" }));
+    expect(names()).toEqual(["Artículos", "Zonas"]);
+    expect(await axe(container)).toHaveNoViolations();
+  } finally { vi.unstubAllGlobals(); }
 });
 
 it("explica por qué Agregar regla está apagado al llegar al tope", async () => {

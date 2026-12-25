@@ -29,6 +29,7 @@ vi.mock("sonner", async (importOriginal) => {
         data-toast-radius={toastOptions?.style?.borderRadius}
         data-toast-font-size={toastOptions?.style?.fontSize}
         data-toast-shadow={toastOptions?.style?.boxShadow}
+        data-bottom={style?.bottom}
         style={style}
       >
         <span data-testid="icon-success">{icons?.success}</span>
@@ -68,6 +69,7 @@ describe("Toaster · Criterio v65", () => {
     expect((toaster as HTMLElement).style.getPropertyValue("--normal-border")).toBe("var(--borde2)");
     expect((toaster as HTMLElement).style.getPropertyValue("--normal-text")).toBe("var(--t1)");
     expect((toaster as HTMLElement).style.getPropertyValue("--success-bg")).toBe("");
+    expect(toaster).toHaveAttribute("data-bottom", "max(1.25rem, calc(var(--sobre-el-pie, 0px) + 0.8125rem))");
     // Tablero Avisos (.p-aviso): la tilde dibujada como el lienzo (círculo de 8,5 en 18, con trazo 2).
     const ok = toaster!.querySelector<SVGElement>("[data-testid='icon-success'] svg")!;
     expect(ok).toHaveClass("size-4.5");
@@ -100,6 +102,24 @@ describe("Toaster · Criterio v65", () => {
     expect(desktopCss).not.toContain("--peligro-borde");
   });
 
+  // sonner agrega su hoja al arrancar, después de index.css: con el mismo peso ganaba la suya, y la ✕ salía en un círculo
+  // afuera del aviso y «Copiar código» como un botón oscuro.
+  it("cada regla de los avisos pesa más que la de sonner", () => {
+    const rules = css.slice(css.indexOf("/* sonner agrega su hoja")).replace(/\/\*[\s\S]*?\*\//g, "").replace(/@media[^{]*\{/g, "");
+    const selectors = [...rules.matchAll(/([^{}]+)\{[^{}]*\}/g)].map((match) => match[1].trim());
+    expect(selectors.length).toBeGreaterThan(30);
+    expect(selectors.filter((selector) => !selector.startsWith("[data-sonner-toaster] [data-sonner-toast]"))).toEqual([]);
+    for (const block of [phoneCss, desktopCss]) {
+      expect(block).toMatch(/\[data-close-button\] \{ (?:position: static; )?order: 99;[^}]*transform: none; border: 0;[^}]*background: transparent;/);
+      expect(block).toMatch(/\[data-button\] \{ height: auto; padding: 0; background: transparent;/);
+    }
+  });
+
+  // Desde más abajo pasaba por encima del botón recién tocado: con el mouse quieto ahí, sonner frenaba el tiempo y no se iba.
+  it("entra y sale por el espacio que lo separa del pie, sin pasar por encima de los botones", () => {
+    expect(css).toMatch(/\[data-sonner-toast\]\[data-y-position="bottom"\]:is\(\[data-mounted="false"\], \[data-removed="true"\]\[data-swipe-out="false"\][^{]*\{ --y: translateY\(0\.75rem\); \}/);
+  });
+
   // Tablero M-Avisos: en el teléfono el aviso pasajero es una franja oscura abajo, a lo ancho, con el ícono de color.
   it("en el teléfono es una franja oscura abajo, a lo ancho", () => {
     const restore = asPhone();
@@ -121,10 +141,9 @@ describe("Toaster · Criterio v65", () => {
       const error = toaster.querySelector("[data-testid='icon-error'] svg");
       expect(error).toHaveClass("size-7");
       expect(paths(error)).toContain("m14.5 9.5-5 5");
-      // index.css: la franja va a 13 de la barra de botones (75 + 13), con el renglón de 1,4 y el ícono en su caja, sin
-      // márgenes.
-      expect(css).toContain('body:has([data-slot="fixed-actions"]) [data-sonner-toaster][data-y-position="bottom"] { bottom: 5.5rem; }');
-      expect(css).toContain('[data-sonner-toast][data-styled="true"] [data-title] { font-weight: 400; line-height: inherit; }');
+      // La franja va a 13 de la barra de botones (M-Avisos), con el renglón de 1,4 y el ícono en su caja, sin márgenes.
+      expect(toaster).toHaveAttribute("data-bottom", "max(1rem, calc(var(--sobre-el-pie, 0px) + 0.8125rem))");
+      expect(phoneCss).toContain('[data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-title] { font-weight: 400; line-height: inherit; }');
       expect(css).toContain('[data-sonner-toaster] [data-sonner-toast][data-type="error"] [data-icon] { width: 1.75rem; height: 1.75rem; }');
     } finally {
       restore();

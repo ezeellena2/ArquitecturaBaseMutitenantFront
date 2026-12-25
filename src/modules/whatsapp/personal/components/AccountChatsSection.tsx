@@ -76,7 +76,7 @@ export function AccountChatsSection() {
     { id: "notices", header: t("whatsapp:personal.accountChats.notices.label"), type: "custom", cell: notices },
     { id: "actions", header: t("account:actions"), type: "actions", cell: actions },
   ];
-  return <Section title={t("whatsapp:personal.accountChats.title")}>
+  return <Section title={t("whatsapp:personal.accountChats.title")} headingIcon={<WhatsAppIcon className="size-4" />}>
     <DataTable columns={columns} rows={rows} rowKey={(row) => row.organizationId} isLoading={result.isPending} isFetching={result.isFetching}
       failure={result.error} error={result.isError ? apiErrorMessage(result.error, t) : undefined} onRetry={() => { void result.refetch(); }}
       emptyTitle={t("whatsapp:personal.accountChats.empty")} mobileRow={(row) => {

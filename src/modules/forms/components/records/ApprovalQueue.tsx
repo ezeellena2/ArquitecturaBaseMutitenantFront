@@ -1,11 +1,12 @@
 import type { UseQueryResult } from "@tanstack/react-query";
 import { Eye } from "lucide-react";
-import { useEffect, useEffectEvent, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Navigate, useLocation } from "react-router";
 import { apiErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
 import { countOf } from "@/shared/format/countOf";
 import { useFormat } from "@/shared/format/useFormat";
+import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { ListRow } from "@/shared/ui/app/ListRow";
@@ -19,7 +20,7 @@ import { Pagination, type PaginationProps } from "@/shared/ui/Pagination";
 import { RowActions } from "@/shared/ui/RowActions";
 import { SidePanel } from "@/shared/ui/SidePanel";
 import { Surface } from "@/shared/ui/Surface";
-import type { FormApprovalItem, FormRecordColumnsResponse, PagedFormApprovalItems } from "../../api/types";
+import type { FormApprovalDetail, FormApprovalItem, FormRecordColumnsResponse, PagedFormApprovalItems } from "../../api/types";
 import { approvalPosition, useFormApprovalReading } from "../../hooks/useFormApprovalReading";
 import { useRecordArrowKeys } from "../../hooks/useRecordReading";
 import { formRecordHeader } from "../../lib/formTabs";
@@ -68,7 +69,7 @@ export function ApprovalQueue({ formId, formName, recordCount, recordColumns, ca
     </span>
   );
   const number = (row: FormApprovalItem) => (
-    <button type="button" className="font-mono font-semibold text-[var(--marca-tx)] hover:underline"
+    <button type="button" className="font-semibold tabular-nums text-[var(--marca-tx)] hover:underline"
       onClick={() => onSelect(row.taskId)}>{row.displayNumber}</button>
   );
   const peopleColumns: Column<FormApprovalItem>[] = canRead ? [
@@ -101,14 +102,17 @@ export function ApprovalQueue({ formId, formName, recordCount, recordColumns, ca
       {pagination && pagination.totalCount > 0 ? <Pagination {...pagination} /> : null}
     </Surface>
   </div>;
-  const task = reading.detail.error ? undefined : reading.detail.data;
+  const { task } = reading;
+  useBreadcrumbLeaf(task?.formName ?? formName);
   const pageTabs = tabs(content);
   const count = canRead
     ? recordCount == null ? undefined : t("forms:records.phoneSummaryTotal", countOf(format, recordCount))
     : query.data ? t("forms:approval.queueSubtitle", { n: format.formatInteger(query.data.totalCount) }) : undefined;
+  const { cover, summary } = formRecordHeader(t, format, recordColumns, count);
   return <>
     <Page title={task?.formName ?? formName ?? t("forms:approval.pending")} phoneBody="gray" tabs={pageTabs}
-      {...formRecordHeader(t, format, recordColumns, count)}
+      // Sin nada que decir, la banda guarda su lugar solo mientras carga: si la cola falló, no se dibuja.
+      cover={cover} summary={summary ?? (query.isError ? null : undefined)}
       backTo={{ to: formsPath, label: t("forms:form.backToList") }}>
       {pageTabs ? null : content}
     </Page>
@@ -130,7 +134,11 @@ function ApprovalReview({ formId, taskId, canRead, scopeKey, reading, onSelect }
   const { phone } = useAppChrome();
   const location = useLocation();
   const { detail, position, previousItem, nextItem } = reading;
-  const task = detail.error ? undefined : detail.data;
+  // La tarea que se está corrigiendo o decidiendo no se retira por una relectura: se llevaría lo escrito. Al elegir otra,
+  // manda la elegida.
+  const [held, setHeld] = useState<FormApprovalDetail | null>(null);
+  const gone = isNotFoundError(detail.error);
+  const task = held?.taskId.toLowerCase() === taskId.toLowerCase() ? held : reading.task;
   const previousId = previousItem?.taskId ?? null;
   const nextId = nextItem?.taskId ?? null;
   const positionText = approvalPosition(position, format, t);
@@ -143,21 +151,21 @@ function ApprovalReview({ formId, taskId, canRead, scopeKey, reading, onSelect }
   if (showRecord) {
     return <QuickView scopeKey={scopeKey} formId={formId} recordId={task.recordId} knownNumber={task.displayNumber}
       currentSearch={location.search} apiSort={{}} apiFilters={undefined} onSelectRecord={onSelect} onClose={close} approval={{
-        taskId, task, previousId, nextId, positionText, error: reading.error, retry: reading.retry,
+        taskId, task, previousId, nextId, positionText, error: reading.error, retry: reading.retry, onHold: setHeld,
       }} />;
   }
   return <SidePanel open onClose={close} label={task ? t("forms:recordDetail.dialogLabel", { number: task.displayNumber }) : t("forms:approval.review")}
-    title={task?.displayNumber} headerActions={<>
-      {reading.error && task ? <RecordNavError error={reading.error} onRetry={reading.retry} /> : null}
-      <RecordNavButtons previousId={previousId} nextId={nextId} onSelect={onSelect} keyboardHint={!phone} touch={phone} />
-    </>} closeTooltip={t("forms:recordDetail.closeTooltip")} footer={task ? positionText : undefined}
+    title={task?.displayNumber}
+    headerActions={<RecordNavButtons previousId={previousId} nextId={nextId} onSelect={onSelect} keyboardHint={!phone} touch={phone} />}
+    subheader={reading.error && task ? <RecordNavError error={reading.error} onRetry={reading.retry} /> : undefined}
+    closeTooltip={t("forms:recordDetail.closeTooltip")} footer={task ? positionText : undefined}
     returnFocusTo={() => document.querySelector<HTMLElement>(`[data-approval-link="${CSS.escape(taskId)}"] button`)
       ?? document.querySelector(`[data-approval-row="${CSS.escape(taskId)}"]`)?.closest("button") ?? null}>
     {task ? <div className="space-y-3 py-3">
       <p className="text-sm font-medium">{task.roleName}</p>
       <DateText value={task.submittedAtUtc} kind="dateTime" />
-      <Workflow key={task.taskId} formId={formId} task={task} canRead={false} onDecided={close} />
-    </div> : isNotFoundError(detail.error) ? <EmptyState framed={false} title={t("forms:recordDetail.notFound")}
+      <Workflow key={task.taskId} formId={formId} task={task} canRead={false} onDeciding={setHeld} onDecided={close} />
+    </div> : gone ? <EmptyState framed={false} title={t(detail.data ? "forms:workflow.alreadyDecided" : "forms:approval.notPending")}
       action={<Button type="button" variant="outline" onClick={close}>{t("forms:recordDetail.backToGrid")}</Button>} />
       : detail.error ? <EmptyState framed={false} title={t("forms:recordDetail.loadError")} description={apiErrorMessage(detail.error, t)}
         action={<Button type="button" variant="outline" onClick={() => void detail.refetch()}>{t("common:actions.retry")}</Button>} />

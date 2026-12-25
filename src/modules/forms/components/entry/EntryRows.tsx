@@ -153,7 +153,9 @@ export function EntryRows({ question, fields, draft, items, formId, versionId, o
         }
         if (receipt) return receiptCell(item?.values[field.fieldId], field, format, t);
         const describedBy = issues[position].find((issue) => issue.fieldId === field.fieldId)?.id;
-        return <div key={field.fieldId} data-entry-cell={field.fieldId} className={cn("min-w-0", !compact && "[&_[data-slot=label]]:sr-only")}>
+        // En la tabla, la caja de un número ocupa toda su columna y queda debajo de su rótulo, que va a la derecha.
+        return <div key={field.fieldId} data-entry-cell={field.fieldId}
+          className={cn("min-w-0", !compact && "[&_[data-slot=label]]:sr-only", !compact && field.type === "Number" && "[&>div]:w-full")}>
           <EntryField question={field} formId={formId} versionId={versionId} disabled={disabled}
             label={compact ? field.label : t("forms:recordEntry.rows.cell", { n, label: field.label })}
             describedBy={describedBy} value={item?.values[field.fieldId]} optionSource={optionSource}

@@ -1,4 +1,4 @@
-import { useCallback, useContext, useState } from "react";
+import { useCallback, useContext, useEffect, useState } from "react";
 import { Pencil } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router";
@@ -45,6 +45,8 @@ export interface QuickViewProps {
     positionText: string | undefined;
     error: unknown;
     retry: () => void;
+    /** La tarea que se está corrigiendo o decidiendo, o `null`: la cola no la retira mientras tanto. */
+    onHold: (task: FormApprovalDetail | null) => void;
   };
 }
 
@@ -67,7 +69,16 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
   const reading = useRecordReading({ scopeKey, formId, recordId, apiSort, apiFilters, navigationReady: !approval });
   const { detail, navigation, notFound, loadError } = reading;
   const editing = editingId !== null && detail?.id === editingId;
-  const { workflow, task, forbidden, deliveryHistory } = useRecordWorkflow(formId, recordId ?? "", !editing && !reading.forbidden && scope === "all" && detail?.state != null, approval?.task);
+  // Al pasar a otra respuesta, la corrección era de la anterior.
+  if (editingId !== null && detail && !editing) setEditingId(null);
+  const { workflow, task, deciding, setDeciding, forbidden, deliveryHistory } = useRecordWorkflow(formId, recordId ?? "",
+    !editing && !reading.forbidden && scope === "all" && detail?.state != null, approval?.task);
+  const onHold = approval?.onHold;
+  const held = editing ? approval?.task ?? null : deciding;
+  useEffect(() => {
+    onHold?.(held);
+    return () => onHold?.(null);
+  }, [held, onHold]);
   const open = recordId !== null && !reading.forbidden && !forbidden;
   const close = useCallback(() => {
     setTab("response");
@@ -88,24 +99,36 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
   const changed = changedId !== null && changedId === recordId || location.state?.correctionChangedId === recordId;
   const retired = detail?.state === "Superseded" || detail?.state === "Voided" || Boolean(detail?.supersededBy);
   const canCorrect = detail?.canCorrect && !retired;
+  // La respuesta como quedó: fuera de la cola, que ya no la tiene, o en la corrección que la reemplazó. Al pasar a otra, la
+  // corrección sigue a la vista hasta que llega: no se ve antes la reemplazada.
+  const showChanged = (id: string) => {
+    setChangedId(recordId);
+    if (approval || id !== recordId) void navigate(quickViewHref(formId, id, currentView), { replace: true, state: { correctionChangedId: recordId } });
+    else setEditingId(null);
+  };
   if (editing && detail) return <RecordCorrection key={detail.id} formId={formId} scope={writeScope} detail={detail} compact
     onCancel={() => setEditingId(null)}
     onChanged={() => {
-      setEditingId(null);
-      setChangedId(detail.id);
-      if (approval) void navigate(quickViewHref(formId, detail.id, currentView), { replace: true, state: { correctionChangedId: detail.id } });
-      else reading.retry();
+      showChanged(recordId);
+      if (!approval) reading.retry();
     }}
+    onSeeNew={showChanged}
     onSaved={(result) => {
       setEditingId(null);
       setChangedId(null);
       setTab("response");
       void navigate(quickViewHref(formId, result.recordId, currentView), { replace: true });
     }}
-    shell={({ title, versionNumber, content, actions, onCancel }) => <SidePanel open onClose={onCancel} label={title}
+    shell={({ title, versionNumber, banner, content, actions, onCancel }) => <SidePanel open onClose={onCancel} label={title}
       title={<span className="font-semibold">{title}{" "}<span className="text-xs font-medium text-[var(--t2)]">
         {t("forms:recordDetail.version", { n: format.formatInteger(versionNumber) })}</span></span>}
-      headerActions={actions} subheader={recordAnsweredLine(detail, t, format)} showCloseButton={false}>{content}</SidePanel>} />;
+      headerActions={actions} subheader={recordAnsweredLine(detail, t, format)} showCloseButton={false}>
+      <div className="flex flex-col gap-3">{banner}{content}</div>
+    </SidePanel>} />;
+
+  // En su propio renglón: al lado de los botones aplastaba el número.
+  const navError = navigationError && !notFound
+    ? <RecordNavError error={navigationError} onRetry={approval?.retry ?? reading.retryNavigation} /> : null;
 
   return (
     <SidePanel
@@ -128,19 +151,19 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
           <RecordIconLink to={approval ? approvalFullHref(formId, recordId, approval.taskId) : recordFullHref(formId, recordId, currentSearch)} state={recordLinkState(number)}
             label={t("forms:recordDetail.openFull")} icon={MaximizeIcon} />
           {chatHref ? <RecordIconLink to={chatHref} label={t("forms:recordDetail.openConversation")} icon={ConversationIcon} /> : null}
-          {navigationError ? <RecordNavError error={navigationError} onRetry={approval?.retry ?? reading.retryNavigation} /> : null}
           <RecordNavButtons previousId={previousId} nextId={nextId} onSelect={onSelectRecord} keyboardHint />
           <RecordVoidMenu detail={detail} formId={formId} scope={writeScope} onVoided={close} />
         </TooltipProvider>
       )}
       closeTooltip={t("forms:recordDetail.closeTooltip")}
       subheader={detail ? <div className="space-y-2">
-        {recordAnsweredLine(detail, t, format)}
+        {navError}
+        <p>{recordAnsweredLine(detail, t, format)}</p>
         <RecordRevisionStatus detail={detail} />
         {!retired && <WorkflowStatus approval={workflow?.approval} />}
-        {!retired && task ? <Workflow key={task.taskId} formId={formId} task={task} canRead onDecided={approval ? close : undefined} /> : null}
+        {!retired && task ? <Workflow key={task.taskId} formId={formId} task={task} canRead onDeciding={setDeciding} onDecided={approval ? close : undefined} /> : null}
         <RecordRevisionNotice detail={detail} formId={formId} scope={scope} currentSearch={currentView} changed={changed} />
-      </div> : null}
+      </div> : navError}
       footer={approval ? approval.positionText : detail && navigation
         ? t("forms:recordDetail.position", { position: format.formatInteger(navigation.position), total: format.formatInteger(navigation.total) })
         : null}

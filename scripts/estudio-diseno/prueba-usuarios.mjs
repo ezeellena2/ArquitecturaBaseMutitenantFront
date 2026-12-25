@@ -1,6 +1,7 @@
 // V7B · Galería aislada. Compila la entrada de pruebas, intercepta toda la red y usa las muestras versionadas.
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
 import { build } from "vite";
@@ -33,22 +34,31 @@ const regressions = [
   ["base-12", "inicio-org-con-pendientes"],
 ];
 
-export async function inspect(browser, entry, brand, width, task, expectedError) {
+/// Contexto sin salida a la red: la marca elegida y los archivos compilados por `prepare`. Lo comparten las matrices.
+export async function sampleContext(browser, brand, width, locale = "es-AR") {
   const viewport = { width, height: width <= 390 ? 844 : 900 };
-  const context = await browser.newContext({ ...appContextOptions(viewport), serviceWorkers: "block", locale: "es-AR" });
+  const context = await browser.newContext({ ...appContextOptions(viewport), serviceWorkers: "block", locale });
+  context.setDefaultTimeout(8500);
+  await context.addInitScript(({ value, culture, site }) => {
+    if (location.origin !== site) return;
+    sessionStorage.setItem("arquitecturabasemt.brand", value);
+    // Sin sesión, el idioma sale del que la persona eligió en este navegador. Con sesión manda el de su cuenta.
+    if (!localStorage.getItem("arquitecturabasemt.culture")) localStorage.setItem("arquitecturabasemt.culture", culture);
+  }, { value: brand, culture: locale, site: origin });
+  await context.route("**/*", route => {
+    const url = new URL(route.request().url());
+    const file = path.resolve(root, "." + decodeURIComponent(url.pathname));
+    if (url.origin !== origin || url.pathname.startsWith("/api/") || route.request().method() !== "GET" ||
+        !file.startsWith(root + path.sep) || !existsSync(file)) return route.abort();
+    return route.fulfill({ path: file });
+  });
+  return { context, open: entry => openApp(context, origin, { ...entry, viewport }) };
+}
+
+export async function inspect(browser, entry, brand, width, task, expectedError) {
+  const { context, open } = await sampleContext(browser, brand, width);
   const errors = [];
   try {
-    context.setDefaultTimeout(8500);
-    await context.addInitScript(({ value, site }) => {
-      if (location.origin === site) sessionStorage.setItem("arquitecturabasemt.brand", value);
-    }, { value: brand, site: origin });
-    await context.route("**/*", route => {
-      const url = new URL(route.request().url());
-      const file = path.resolve(root, "." + decodeURIComponent(url.pathname));
-      if (url.origin !== origin || url.pathname.startsWith("/api/") || route.request().method() !== "GET" ||
-          !file.startsWith(root + path.sep) || !existsSync(file)) return route.abort();
-      return route.fulfill({ path: file });
-    });
     context.on("page", page => page.on("pageerror", error => errors.push(error.message)));
     let matched = false;
     context.on("response", response => {
@@ -59,7 +69,7 @@ export async function inspect(browser, entry, brand, width, task, expectedError)
       }
       if (response.status() >= 400) errors.push(response.status() + " " + new URL(response.url()).pathname);
     });
-    const app = await openApp(context, origin, { ...entry, viewport });
+    const app = await open(entry);
     await app.evaluate(() => document.fonts.ready);
     assert.equal(await app.evaluate(() => document.documentElement.scrollWidth), width);
     if (task) {
@@ -180,9 +190,19 @@ async function compare(browser, brand, width, [id, stage, fixture]) {
   console.log("OK", name);
 }
 
+const versionFile = path.join(root, "version.txt");
+function sourceVersion() {
+  const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
+  return git("rev-parse", "--short", "HEAD") + (git("status", "--porcelain", "--", "src", "public") ? " con cambios sin commit" : "");
+}
+/// De qué commit salió la app compilada que se está mirando.
+export const buildVersion = () => existsSync(versionFile) ? readFileSync(versionFile, "utf8") : "sin identificar";
+
 export async function prepare() {
   mkdirSync(output, { recursive: true });
+  const version = sourceVersion();
   await build({ build: { outDir: root, rolldownOptions: { input: "src/test/etapa8VisualApp.html" } } });
+  writeFileSync(versionFile, version);
 }
 
 if (import.meta.main) {

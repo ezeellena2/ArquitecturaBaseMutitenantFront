@@ -132,6 +132,8 @@ export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCata
     }
     if (source === "file") {
       if (!file) { setOriginError(t("forms:catalog.import.fileRequired")); return; }
+      // Sin filas, reemplazar la lista daría de baja todas las opciones.
+      if (file.size === 0) { setOriginError(t("forms:catalog.import.fileEmpty")); return; }
       if (file.size > maxImportFileBytes) { setOriginError(t("forms:catalog.import.fileTooLarge")); return; }
       const next: ImportSubject = { file, fileName: file.name, mode: "Replace" };
       setSubject(next);

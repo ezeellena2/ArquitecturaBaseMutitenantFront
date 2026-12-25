@@ -14,7 +14,7 @@ const model: AssistantModelPriceResponse = { id: "model", name: "Conocido", prov
     efforts: ["high", "low"], maxInputTokens: 200000, maxOutputTokens: 4096,
     cacheReadPricePerMillion: { amount: 0.012345, currency: "USD" }, cacheWrite5MinutesPricePerMillion: { amount: 0.2, currency: "USD" }, cacheWrite1HourPricePerMillion: { amount: 0.3, currency: "USD" }, longContext: null } };
 const values = () => modelFormValues(model);
-function parse(next: ReturnType<typeof values>, language = "es") { return modelFormSchema(translation.getFixedT(language)).safeParse(next); }
+function parse(next: ReturnType<typeof values>, language = "es") { return modelFormSchema(translation.getFixedT(language), { formatInteger: String }).safeParse(next); }
 const tier = { inputTokensThreshold: 100000, inputPricePerMillion: { amount: 0.5, currency: "USD" }, outputPricePerMillion: { amount: 1, currency: "USD" },
   cacheReadPricePerMillion: { amount: 0.1, currency: "USD" }, cacheWrite5MinutesPricePerMillion: { amount: 0.6, currency: "USD" }, cacheWrite1HourPricePerMillion: { amount: 0.8, currency: "USD" } };
 

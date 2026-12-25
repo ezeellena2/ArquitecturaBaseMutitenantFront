@@ -62,6 +62,7 @@ export function OptionsSection({ editor, editable, isNew, actions, rowReview }: 
   const { phone } = useAppChrome();
   // Con el menú y el panel abiertos, en una pantalla mediana la tabla deja a la vista un pedazo del texto: van las tarjetas del teléfono.
   const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
+  const tablet = useMediaQuery("(max-width: 1023px)", { ignorePrint: true });
   const titleId = useId();
   const [deleting, setDeleting] = useState<CatalogRowView | null>(null);
   const [dialog, setDialog] = useState<OptionsDialogOpening | null>(null);
@@ -104,6 +105,7 @@ export function OptionsSection({ editor, editable, isNew, actions, rowReview }: 
   const fieldIssue = isNew || editor.fieldIssue?.invalid ? fieldsEntry.issue : null;
   const fieldsButton = isNew ? fieldsEntry.button(cn(phone && phoneButton)) : null;
 
+  const moreActions = <RowActions label={t("forms:catalog.actions.more")} title={t("forms:catalog.options")} actions={actions.more} />;
   const header = phone
     // La tarjeta de las demás pestañas (V4A-Manual): el título y «Agregar opción» en el encabezado; lo demás va
     // en el ⋮ de la banda.
@@ -117,15 +119,19 @@ export function OptionsSection({ editor, editable, isNew, actions, rowReview }: 
     // FRM-Catalogo: el encabezado arena de las cajas, como «El catálogo»; el único botón principal es «Guardar cambios».
     : <header className="flex min-h-10 flex-wrap items-center gap-1.5 border-b border-[var(--borde-cab)] bg-[var(--cab)] py-1 pr-1 pl-4">
       <h2 id={titleId} className="mr-auto text-[0.8125rem] font-semibold text-[var(--t1)]">{t("forms:catalog.options")}</h2>
-      {editable ? <>
-        <Button type="button" size="sm" variant="outline" onClick={openAdd} disabledReason={fullReason}>
-          <Plus aria-hidden="true" className="size-4" />{t("forms:catalog.actions.add")}
-        </Button>
-        {fieldsButton}
-        <Button type="button" size="sm" variant="outline" onClick={() => actions.importAction.onSelect(null)} disabledReason={actions.importAction.disabledReason}>{t("forms:catalog.actions.import")}</Button>
-      </> : fieldsButton}
-      <Button type="button" size="sm" variant="outline" onClick={actions.exportCatalog} disabledReason={actions.exportAction.disabledReason}>{t("forms:catalog.actions.export")}</Button>
-      <RowActions label={t("forms:catalog.actions.more")} title={t("forms:catalog.options")} actions={actions.more} />
+      {/* En una tableta no entran al lado del título: el ⋮ queda con él y los botones van todos debajo. */}
+      {tablet ? moreActions : null}
+      <div className={cn("flex flex-wrap items-center justify-end gap-1.5", tablet && "basis-full")}>
+        {editable ? <>
+          <Button type="button" size="sm" variant="outline" onClick={openAdd} disabledReason={fullReason}>
+            <Plus aria-hidden="true" className="size-4" />{t("forms:catalog.actions.add")}
+          </Button>
+          {fieldsButton}
+          <Button type="button" size="sm" variant="outline" onClick={() => actions.importAction.onSelect(null)} disabledReason={actions.importAction.disabledReason}>{t("forms:catalog.actions.import")}</Button>
+        </> : fieldsButton}
+        <Button type="button" size="sm" variant="outline" onClick={actions.exportCatalog} disabledReason={actions.exportAction.disabledReason}>{t("forms:catalog.actions.export")}</Button>
+        {tablet ? null : moreActions}
+      </div>
     </header>;
 
   // Un movimiento o un orden pendiente (FRM-Catalogo y FRM-Catalogo-Ordenar, .k-aviso-f): una franja suelta, blanca y sin
@@ -227,10 +233,14 @@ export function OptionsSection({ editor, editable, isNew, actions, rowReview }: 
     { label: t("forms:catalog.actions.reactivate"), accessibleName: t("forms:catalog.actions.reactivateOption", { option: label(row) }), icon: RotateCcw, hidden: row.pendingDelete || row.draft.isActive, onSelect: () => editor.edit(row.key, { isActive: true }) },
   ];
 
+  const hasMenu = (row: CatalogRowView) => rowMenu(row).some((action) => !action.hidden);
   const menuOf = (row: CatalogRowView) => {
     const menu = rowMenu(row);
-    return menu.some((action) => !action.hidden) ? <RowActions label={t("forms:catalog.actions.rowMore", { option: label(row) })} title={label(row)} actions={menu} /> : null;
+    return hasMenu(row) ? <RowActions label={t("forms:catalog.actions.rowMore", { option: label(row) })} title={label(row)} actions={menu} /> : null;
   };
+
+  // En la tabla, si alguna fila lleva ⋮, todas guardan su lugar: los botones quedan en la misma columna.
+  const menuSlot = rows.some(hasMenu);
 
   // Una por borrar (FRM-Catalogo, «Se borra al guardar»): en Acciones, solo «Se borra al guardar» en rojo y el ⋮ con «Restaurar».
   const actionsOf = (row: CatalogRowView, compact = false) => {
@@ -251,7 +261,7 @@ export function OptionsSection({ editor, editable, isNew, actions, rowReview }: 
       {row.isNew
         ? <IconButton label={t("forms:catalog.actions.removeNew", { option: label(row) })} onClick={() => editor.remove(row.key)} className={size}><TrashIcon aria-hidden="true" className="size-4" /></IconButton>
         : <IconButton label={t("forms:catalog.actions.delete", { option: label(row) })} disabledReason={deleteReason} onClick={() => setDeleting(row)} className={size}><TrashIcon aria-hidden="true" className="size-4" /></IconButton>}
-      {menuOf(row)}
+      {compact || !menuSlot ? menuOf(row) : <span className="inline-flex size-8 shrink-0 items-center justify-center">{menuOf(row)}</span>}
     </span>;
   };
 
@@ -341,10 +351,11 @@ export function OptionsSection({ editor, editable, isNew, actions, rowReview }: 
           {fieldError(row, "row")}
         </div>;
       } },
-    { id: "code", minWidth: "6rem", header: t("forms:catalog.columns.code"), cell: (row) => cellInput(row, "code") },
+    { id: "code", width: "7rem", header: t("forms:catalog.columns.code"), cell: (row) => cellInput(row, "code") },
     ...(typed ? [{ id: "value", minWidth: "8rem", header: t("forms:catalog.columns.value"), type: valueType === "Date" ? undefined : "number" as const, cell: (row: CatalogRowView) => cellInput(row, "value") }] : []),
     ...editableFieldColumns,
-    { id: "detail", minWidth: "12rem", header: t("forms:catalog.columns.detail"), cell: (row) => cellInput(row, "detail") },
+    // El detalle es el dato más largo: se lleva el lugar que sobra, sin agrandar la tabla en una pantalla mediana.
+    { id: "detail", minWidth: "12rem", className: "w-[29%]", header: t("forms:catalog.columns.detail"), cell: (row) => cellInput(row, "detail") },
     { id: "status", width: "6.5rem", header: t("forms:catalog.columns.status"), cell: status },
     { id: "actions", width: "11rem", pinned: "right", type: "actions", header: t("forms:catalog.columns.actions"), cell: (row) => actionsOf(row) },
   ];

@@ -67,6 +67,8 @@ it("la (i) de «Recientes» es la del título, en su gris, y no la roja de un pr
   const info = await screen.findByRole("button", { name: "Se borran solas a los 30 días sin actividad. Las guardadas no vencen." });
   expect(info.className).not.toContain("--peligro");
   expect(info.className).toContain("text-inherit");
+  // Sin guardadas, su título no queda solo arriba de «Recientes».
+  expect(screen.queryByRole("heading", { name: "Guardadas" })).not.toBeInTheDocument();
 });
 it("deshabilitado no consulta el historial", async () => {
   let requests = 0;

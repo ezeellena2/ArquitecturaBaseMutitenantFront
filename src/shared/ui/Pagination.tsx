@@ -48,7 +48,7 @@ export function Pagination({
   return (
     <nav
       aria-label={label ?? t("pagination.label")}
-      className={cn("flex min-h-12 flex-wrap items-center justify-between gap-3 border-t border-[var(--borde)] px-4 py-2 text-[0.75rem] text-[var(--t2)]", web ? "border-0" : "", webPhone ? "min-h-0 px-0 py-1" : "")}
+      className={cn("flex min-h-12 flex-wrap items-center justify-between gap-3 border-t border-[var(--borde)] px-4 py-2 text-[0.75rem] text-[var(--t2)]", web ? "border-0" : "", webPhone ? "min-h-0 px-3 py-1" : "")}
     >
       <p>
         {from === to

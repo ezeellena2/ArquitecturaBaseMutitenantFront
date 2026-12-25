@@ -59,10 +59,11 @@ const conversation = { id: id(6), inbox: "Customers", contactId: id(7), contactN
   tags: ["Mayorista"], linkedToAccount: false, accountId: null, windowOpenUntilUtc: "2026-10-17T13:00:00Z", lastMessageAtUtc: now,
   lastMessagePreview: "¿Hacen envíos a Córdoba?", readOnly: false, unread: false, assignedToMe: false, assignee: null, team: null,
   channel: { id: id(8), displayNumber: "+5491134567890", status: "Connected" }, version: 3, attentionMode: "Assistant", pinned: false };
-const incoming = { id: id(9), kind: "Text", direction: "Inbound", author: null, text: "¿Hacen envíos a Córdoba?", status: "Received", createdAtUtc: now };
-const reply = { ...incoming, id: id(10), direction: "Outbound", status: "Read", text: "Sí, hacemos envíos a Córdoba.", assistantActionId: id(11) };
+const incoming = { id: id(9), kind: "Text", direction: "Inbound", author: null, text: "¿Hacen envíos a Córdoba?", status: "Received", createdAtUtc: "2026-10-16T13:59:00Z" };
+const reply = { ...incoming, id: id(10), createdAtUtc: now, direction: "Outbound", status: "Read", text: "Sí, hacemos envíos a Córdoba.", assistantActionId: id(11) };
 const audio = { ...incoming, id: id(12), kind: "Media", mediaKind: "Audio", text: null, transcript: "Se rompió la heladera en la sucursal Centro." };
-function chat(texts, actions = [], changes = {}, messages = [incoming, reply], detail = {}) {
+// La página del contrato trae los mensajes del más nuevo al más viejo.
+function chat(texts, actions = [], changes = {}, messages = [reply, incoming], detail = {}) {
   const current = { ...conversation, ...changes };
   return app(chatRoute, [get(customers, { conversations: paged([current]), counts: { customers: 1, internal: 0, untaken: 1 } }),
     get(conversationApi, { conversation: current, messages: paged(messages), ...detail }), get(`${conversationApi}/forms`, { available: true, forms: paged([]) }),
@@ -116,7 +117,7 @@ const settings = { unsupportedProvider: false, defaultModelId: model.id, allowed
   retentionDays: 30, hasKey: true, maskedKeySuffix: "…efgh", version: 20, maxReplyLength: 600, maxRepliesPerDay: 30, maxFormOffersPerDay: 50 };
 const reference = referenceDataFixture();
 const platformReference = { ...reference, currencies: [...reference.currencies,
-  { code: "USD", name: "Dólar estadounidense", displaySymbol: "USD", symbol: "$", minorUnits: 2 }] };
+  { code: "USD", numericCode: "840", minorUnits: 2, symbol: "US$", displaySymbol: "US$", name: "Dólar estadounidense", namePlural: "Dólares estadounidenses", isEnabled: true, sortOrder: 2 }] };
 const platformSettings = app("/plataforma/asistente/configuracion?tab=retention", [get(`${platforms}/settings`, settings),
   get(`${platforms}/models`, paged([model])), get("/api/reference-data", platformReference)],
   ["Máximos del asistente de WhatsApp"], [], operator);
@@ -177,14 +178,14 @@ export function buildGallery() {
   pair("chat", "WA-Chats-Casos", "M-WA-Chats-Casos", "No pudo responder", needsPerson("AssistantFailed", "El asistente no pudo responder"));
   pair("chat", "WA-Chats-Casos", "M-WA-Chats-Casos", "Tope de ofrecimientos", needsPerson("DailyOfferLimit", "Llegó al tope de ofrecimientos del día"));
   add("chat", "WA-Chats-Casos", "El tope del día", needsPerson("DailyReplyLimit", "Llegó al tope de respuestas de hoy"));
-  const audioApp = chat([audio.transcript], [], {}, [audio, reply]);
+  const audioApp = chat([audio.transcript], [], {}, [reply, audio]);
   pair("chat", "WA-Chats-Audio", "M-WA-Conversacion-Asistente", "Transcripto", audioApp, "Audio transcripto");
   add("chat", "WA-Chats-Audio", "No se pudo pasar a texto", chat(["No pudimos pasar este audio a texto"], [],
     { attentionMode: "Person", needsPerson: { atUtc: now, reason: "AudioTranscriptionFailed" } }, [{ ...audio, transcript: null, transcriptionFailed: true }]));
   const linkedOffer = { id: id(13), definitionId: id(4), versionId: id(14), versionNumber: 2, name: "Pedido de service",
     prefill: [{ fieldId: id(15), label: "Equipo", value: { text: "Heladera de la sucursal Centro" } }] };
   pair("chat", "WA-Chats-Sugerencia", "M-WA-Conversacion-Asistente", "Sugerencia", chat(["Sugerencia del asistente", linkedOffer.name],
-    [], {}, [incoming, reply], { suggestions: [linkedOffer] }));
+    [], {}, [reply, incoming], { suggestions: [linkedOffer] }));
 
   for (const [area, desktop, mobile, topic] of [["whatsapp", "WA-Preguntas-Sin-Respuesta", "M-WA-Preguntas-Sin-Respuesta", whatsappTopic],
     ["forms", "FRM-Faltan", "M-FRM-Faltan", missingTopic]]) {

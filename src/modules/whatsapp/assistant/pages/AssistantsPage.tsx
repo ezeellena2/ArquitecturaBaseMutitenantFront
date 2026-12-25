@@ -76,7 +76,9 @@ export function AssistantsPage({ me }: ModuleContentProps) {
     queryKey: (query) => whatsAppAgentDirectoryKey(tenantId, query), queryFn: fetchWhatsAppAgents,
     meta: { silent: true, blocksView: true },
   });
+  // La primera lectura de la lista crea el principal de una organización nueva: la cuenta va después, o diría cero.
   const { data: counts } = useQuery({
+    enabled: result.data !== undefined,
     queryKey: whatsAppAgentCountKey(tenantId, query.search),
     queryFn: ({ signal }) => fetchWhatsAppAgentCounts(query.search, signal), meta: { silent: true },
   });
@@ -140,7 +142,8 @@ export function AssistantsPage({ me }: ModuleContentProps) {
   // Activo es lo habitual y va con el punto solo; la baja, escrita.
   const identity = (item: WhatsAppAgentListItem) => <CompactIdentity id={item.id} title={item.name} onOpen={(trigger) => show(item, trigger)}
     leading={<Avatar initials="" className="bg-[var(--marca-t)] text-[var(--marca-tx)]" icon={<Sparkles aria-hidden="true" className="size-4" />} />}
-    status={item.isActive ? <><StatusDotMark tone="success" /><span className="sr-only">{stateLabel(true)}</span></>
+    mark={item.isActive ? <StatusDotMark tone="success" /> : undefined}
+    status={item.isActive ? <span className="sr-only">{stateLabel(true)}</span>
       : <StatusDot tone="neutral" label={stateLabel(false)} />} />;
   const teamsLabel = (item: WhatsAppAgentListItem) => {
     const list = formatList(item.teams.map(({ name }) => name));

@@ -1,3 +1,4 @@
+import { Gauge } from "lucide-react";
 import { Fragment, useId } from "react";
 import { useController, useWatch, type Control, type FieldErrors } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -20,7 +21,7 @@ export function RateLimitsSection({ control, errors, onChange }: {
   const { phone } = useAppChrome();
   // Tablero Config-Plat (.lim): la tabla en su recuadro, adentro del margen de la sección; en M-Config-Plat, las filas con
   // el margen de la tarjeta.
-  return <Section title={t("rateLimits.title")} phone="inset"><SectionFields>
+  return <Section headingIcon={<Gauge className="size-4" />} title={t("rateLimits.title")} phone="inset"><SectionFields>
     <div role="group" aria-label={t("rateLimits.title")} className={phone ? "@container flex flex-col gap-3" : "@container overflow-hidden rounded-[0.625rem] border border-[var(--borde)]"}>
       {phone ? null : <div aria-hidden="true" className="hidden @min-[38rem]:grid grid-cols-[minmax(0,1fr)_8.75rem_13.75rem] gap-4 border-b border-[var(--borde-cab)] bg-[var(--cab)] px-4 py-2.5 text-[0.75rem] font-semibold text-[var(--t2)]">
         <span>{t("rateLimits.columns.limit")}</span><span>{t("rateLimits.columns.requests")}</span><span>{t("rateLimits.columns.every")}</span>

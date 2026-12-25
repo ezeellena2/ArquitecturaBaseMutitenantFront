@@ -3,6 +3,7 @@ import { Popover as PopoverPrimitive } from "radix-ui";
 import { useTranslation } from "react-i18next";
 import type { RemoteOptions } from "@/shared/hooks/useResourceOptions";
 import { summarizeChoices } from "@/shared/lib/summarizeChoices";
+import { keepToastsAbove } from "@/shared/lib/toastClearance";
 import { cn } from "@/shared/lib/utils";
 import { ChevronRight } from "lucide-react";
 import { useAppChrome } from "./app/AppChrome";
@@ -320,7 +321,7 @@ function PickerSheet({ open, title, triggerId, multiple, pickedCount, onClose, o
         </button>
       </header>
       {children}
-      {multiple ? <footer className="shrink-0 border-t border-[var(--borde)] px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+      {multiple ? <footer ref={keepToastsAbove} className="shrink-0 border-t border-[var(--borde)] px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         <Button type="button" className="h-12 w-full" onClick={onDone}>{t("picker.done", { count: pickedCount })}</Button>
       </footer> : null}
     </DialogContent>

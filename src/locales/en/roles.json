@@ -49,9 +49,7 @@
     "organization": "The whole organization",
     "organizationDescription": "Permissions for users, roles, companies, and settings.",
     "company": "Each company",
-    "companyDescription": "The permissions apply within each company.",
     "specificCompany": "One specific company",
-    "specificCompanyDescription": "The permissions apply only within the company you choose.",
     "choose": "Choose where it applies",
     "chooseForPermissions": "Choose where the role applies to see its permissions."
   },

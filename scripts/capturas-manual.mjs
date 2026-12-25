@@ -7,6 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { baseUrl, createEnvironment } from "./recorrido-usuario-entorno.mjs";
+import { pickerButton } from "./e2e-pieza.mjs";
 import { fillOtp } from "./test-e2e-real-ui.mjs";
 import { plainTextBody } from "./test-e2e-real-mail.mjs";
 
@@ -134,8 +135,8 @@ try {
     await page.getByRole("button", { name: "Invitar usuario", exact: true }).first().click();
     const dialog = page.getByRole("dialog", { name: "Invitar usuario", exact: true });
     await dialog.getByRole("textbox", { name: "Correo", exact: true }).fill(guest);
-    await dialog.getByRole("button", { name: "Roles de la organización", exact: true }).click();
-    await page.getByRole("menuitemcheckbox").filter({ hasNotText: "Dueño" }).first().click();
+    await pickerButton(dialog, "Roles de la organización").click();
+    await page.getByRole("option").filter({ hasNotText: "Dueño" }).first().click();
     await page.keyboard.press("Escape");
     before = new Set(await env.files());
     await dialog.getByRole("button", { name: "Invitar", exact: true }).click();

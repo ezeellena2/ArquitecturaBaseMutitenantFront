@@ -1,4 +1,4 @@
-import { useQuery, useQueryClient, type UseQueryResult } from "@tanstack/react-query";
+import { useQuery, useQueryClient, type QueryKey, type UseQueryResult } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
 import { Ban, BookOpen, ChevronDown, Copy, Eye, FilePlus2, FileText, FolderOpen, Pencil, Plus, RotateCcw, Trash2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -194,6 +194,28 @@ function statusFilterOf(
   };
 }
 
+/**
+ * Cuántos hay en el estado elegido, sin la búsqueda: la banda lo sigue diciendo mientras se busca. En ese caso sale de su primera
+ * página, que suele estar en la caché. Va `undefined` mientras carga y `null` si no se pudo contar.
+ */
+function useStatusTotal<TQuery extends { search?: string | null }, TPage extends { totalCount: number }>(
+  query: TQuery,
+  result: Pick<UseQueryResult<TPage>, "data" | "isPlaceholderData">,
+  firstPage: TQuery,
+  queryKey: (query: TQuery) => QueryKey,
+  fetchPage: (query: TQuery, signal?: AbortSignal) => Promise<TPage>,
+): number | null | undefined {
+  const searching = Boolean(query.search);
+  const unsearched = useQuery({
+    queryKey: queryKey(firstPage),
+    queryFn: ({ signal }) => fetchPage(firstPage, signal),
+    enabled: searching,
+    meta: { silent: true },
+  });
+  if (!searching && !result.isPlaceholderData) return result.data?.totalCount;
+  return unsearched.data?.totalCount ?? (searching && unsearched.isError ? null : undefined);
+}
+
 function FormsListLayout<TRow extends { id: string }>({
   summary,
   canDesign,
@@ -214,6 +236,7 @@ function FormsListLayout<TRow extends { id: string }>({
   paginationProps,
   emptyTitle,
 }: {
+  /** Lo que dice la banda. Mientras se cuenta va `undefined`; `null` es que no hay nada para decir. */
   summary: ReactNode;
   canDesign: boolean;
   canAuthor?: boolean;
@@ -250,7 +273,8 @@ function FormsListLayout<TRow extends { id: string }>({
     <Page
       title={t("forms:nav.forms")}
       // Tablero FRM-Formularios «Cargando» y «Error»: sin resumen mientras la lista no llegó, aunque filter-counts respondiera.
-      summary={result.isPending || result.error ? undefined : summary}
+      // Si falló va `null`: en el teléfono, a quien no crea no le queda una banda vacía.
+      summary={result.error || summary === null ? null : result.isPending ? undefined : summary}
       phoneBody="gray"
       cover={{
         leading: <FileText className="size-5" />,
@@ -406,10 +430,12 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
           <span>{t("forms:forms.summaryActive", countOf(format, counts.data.all))}</span>
           {deactivatedCount > 0 ? <><SublineSeparator /><span>{t("forms:forms.summaryDeactivated", countOf(format, deactivatedCount))}</span></> : null}
         </>
-    : undefined;
-  const pendingTotal = !query.search && !forms.isPlaceholderData ? forms.data?.totalCount : undefined;
+    : counts.isError ? null : undefined;
+  // Los que tienen algo por aprobar no están en `filter-counts`: se cuentan con su propia lista, solo si se eligió ese estado.
+  const pendingTotal = useStatusTotal(query.status === pendingApprovalStatus ? query : { ...query, search: undefined }, forms,
+    { page: 1, pageSize: 10, sort: normalizeSort(undefined, allowedSortFields, canDecide), status: query.status }, formsQueryKey, fetchForms);
   const summary = query.status !== pendingApprovalStatus ? statusSummary
-    : pendingTotal === undefined ? undefined : t("forms:approval.formsSummary", countOf(format, pendingTotal));
+    : pendingTotal == null ? pendingTotal : t("forms:approval.formsSummary", countOf(format, pendingTotal));
 
   const statusFilter = statusFilterOf(t, query.status ?? undefined, (value) => filters.setFilter("status", value), [
     { value: "Published", label: t("forms:forms.filters.published") },
@@ -479,13 +505,8 @@ function FormsOverviewView({ me }: ModuleContentProps) {
   });
 
   // El resumen cuenta los del estado elegido sin la búsqueda: «4 activos» o «1 dado de baja» (FRM-Formularios-17).
-  const statusFirstPage: FormsOverviewQuery = { page: 1, pageSize: 10, sort: "name", status: query.status };
-  const unfilteredTotal = useQuery({
-    queryKey: formsOverviewQueryKey(statusFirstPage),
-    queryFn: ({ signal }) => fetchFormsOverview(statusFirstPage, signal),
-    enabled: Boolean(query.search),
-    meta: { silent: true },
-  });
+  const total = useStatusTotal(query, overview,
+    { page: 1, pageSize: 10, sort: normalizeSort(undefined, validOverviewSortFields, canDecide), status: query.status }, formsOverviewQueryKey, fetchFormsOverview);
 
   const rows = overview.data?.items ?? [];
   const identity = (form: FormOverviewResponse) => formLinkIdentity(form, formRecordsPath(form.id), canDecide ? formPendingLink(form, t) : null);
@@ -506,18 +527,13 @@ function FormsOverviewView({ me }: ModuleContentProps) {
   });
   const hasDeactivated = (deactivated.data?.totalCount ?? 0) > 0;
   const emptyList = noActive && !hasDeactivated;
-  const total =
-    query.search || overview.isPlaceholderData ? unfilteredTotal.data?.totalCount : overview.data?.totalCount;
   // Sin activos, el resumen espera a saber si hay dados de baja, para no decir «Sin formularios» y cambiarlo enseguida.
-  const summary = total !== undefined && !(noActive && deactivated.isPending)
-    ? query.status === pendingApprovalStatus
-      ? t("forms:approval.formsSummary", countOf(format, total))
-      : query.status === deactivatedValue
-      ? t("forms:forms.summaryDeactivated", countOf(format, total))
-      : total === 0 && !hasDeactivated
-        ? t("forms:forms.summaryEmpty")
-        : t("forms:forms.summaryActive", countOf(format, total))
-    : undefined;
+  const summary = total == null ? total
+    : noActive && deactivated.isPending ? undefined
+    : query.status === pendingApprovalStatus ? t("forms:approval.formsSummary", countOf(format, total))
+    : query.status === deactivatedValue ? t("forms:forms.summaryDeactivated", countOf(format, total))
+    : total === 0 && !hasDeactivated ? t("forms:forms.summaryEmpty")
+    : t("forms:forms.summaryActive", countOf(format, total));
 
   const statusFilter = statusFilterOf(t, query.status ?? undefined, (value) => filters.setFilter("status", value), [
     { value: deactivatedValue, label: t("forms:forms.filters.deactivated") },
@@ -568,18 +584,20 @@ function FormsOwnEntriesView({ canDecide }: { canDecide: boolean }) {
   const columns = createOwnEntryColumns(t, identity);
   if (rows.some(rowActions)) columns.push({ id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: rowActions });
   const filtered = Boolean(query.status || pagination.search);
-  const noActive = !filtered && !result.isPlaceholderData && result.data?.totalCount === 0;
+  const noActive = !filtered && !query.search && !result.isPlaceholderData && result.data?.totalCount === 0;
   const deactivatedPage: FormEntryListQuery = { page: 1, pageSize: 10, sort: "name", status: "deactivated" };
   const deactivated = useQuery({
     queryKey: formEntriesQueryKey(deactivatedPage), queryFn: ({ signal }) => fetchFormEntries(deactivatedPage, signal),
     enabled: noActive, meta: { silent: true },
   });
-  const emptyList = noActive && deactivated.data?.totalCount === 0 && !canDecide;
-  const total = result.isPlaceholderData ? undefined : result.data?.totalCount;
-  const summary = total === undefined || query.search || (noActive && deactivated.isPending)
-    ? undefined
+  const nothingElse = deactivated.data?.totalCount === 0 && !canDecide;
+  const emptyList = noActive && nothingElse;
+  const total = useStatusTotal(query, result, { page: 1, pageSize: 10, sort: "name", status: query.status }, formEntriesQueryKey, fetchFormEntries);
+  const summary = total == null ? total
+    : noActive && deactivated.isPending ? undefined
     : query.status === "deactivated" ? t("forms:forms.summaryDeactivated", countOf(format, total))
-      : emptyList ? t("forms:forms.summaryEmpty") : t("forms:forms.summaryActive", countOf(format, total));
+    : total === 0 && nothingElse ? t("forms:forms.summaryEmpty")
+    : t("forms:forms.summaryActive", countOf(format, total));
 
   return <FormsListLayout<FormEntryListItem>
     summary={summary} canDesign={false} columns={columns} sortColumns={ownEntrySortColumns(t)} rows={rows}
@@ -612,7 +630,7 @@ function FormsApprovalsView({ canCreate }: { canCreate: boolean }) {
   const identity = (form: PendingForm) => formLinkIdentity(form, formApprovalQueuePath(form.id));
   const filtered = Boolean(pagination.search);
   return <FormsListLayout
-    summary={undefined} canDesign={false} columns={createApprovalColumns(t, identity)} sortColumns={noSort} rows={result.data?.items ?? []}
+    summary={null} canDesign={false} columns={createApprovalColumns(t, identity)} sortColumns={noSort} rows={result.data?.items ?? []}
     mobileRow={(form) => compactRow(identity(form), t("forms:approval.pendingCount", { count: form.pending ?? 0 }))}
     searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch}
     sort={undefined} onSortChange={pagination.setSort} filtered={filtered}

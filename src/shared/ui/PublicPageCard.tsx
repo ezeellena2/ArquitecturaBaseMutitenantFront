@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { initials } from "@/shared/lib/initials";
 import { cn } from "@/shared/lib/utils";
 import { buttonVariants } from "./button";
+import { EmailText } from "./format/EmailText";
 import { PhoneText } from "./format/PhoneText";
 import { GlobeIcon, MailIcon, MapPinIcon, PhoneIcon } from "./icons";
 
@@ -87,7 +88,7 @@ export function PublicPageCard({ page, links = false, signInHref, onSignIn, show
         <PhoneText value={contactPhone} link={links ? "tel" : undefined} className={linkClass} />
       </ContactRow> : null}
       {filled(contactEmail) ? <ContactRow linked={links} icon={MailIcon} label={t("publicPageCard.email")}>
-        {links ? <a href={`mailto:${contactEmail.trim()}`} className={linkClass}>{contactEmail.trim()}</a> : <span className={linkClass}>{contactEmail.trim()}</span>}
+        {links ? <a href={`mailto:${contactEmail.trim()}`} className={linkClass}><EmailText value={contactEmail.trim()} /></a> : <span className={linkClass}><EmailText value={contactEmail.trim()} /></span>}
       </ContactRow> : null}
       {filled(website) ? <ContactRow linked={websiteHref !== null} icon={GlobeIcon} label={t("publicPageCard.website")}>
         {websiteHref ? <a href={websiteHref} className={linkClass}>{websiteText(website)}</a> : <span className={linkClass}>{websiteText(website)}</span>}

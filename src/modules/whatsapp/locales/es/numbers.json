@@ -157,7 +157,6 @@
     "number": "Conexión",
     "since": "{{name}} · desde el {{date}}",
     "sinceNoName": "Desde el {{date}}",
-    "sinceDate": "desde el {{date}}",
     "whatItDoes": "Servicios",
     "system": "Códigos, invitaciones y avisos de la cuenta y de la organización",
     "systemMessages_one": "{{value}} mensaje este mes",

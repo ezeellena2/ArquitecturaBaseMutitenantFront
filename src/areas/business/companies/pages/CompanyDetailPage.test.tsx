@@ -1,7 +1,7 @@
 import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
-import { beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { configureI18n, changeCulture } from "@/shared/i18n";
 import { referenceDataFixture } from "@/test/mocks/handlers";
@@ -128,6 +128,20 @@ describe("CompanyDetailPage", () => {
     expect(screen.getByRole("button", { name: "Rol: todos" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Estado: todos" })).toBeVisible();
     expect(await axe(container)).toHaveNoViolations();
+  });
+  it("en la tableta, «Editar empresa» va en el ⋮ y «Agregar miembro» queda en la banda", async () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(max-width: 1023px)", media: query, addEventListener: () => {}, removeEventListener: () => {} }));
+    try {
+      const user = userEvent.setup();
+      detailApi([member]);
+      renderRouteWithProviders("/org/empresas/company-1", { as: "business-e6-admin" });
+      expect(await screen.findByRole("button", { name: "Agregar miembro" })).toBeVisible();
+      expect(screen.queryByRole("button", { name: "Editar empresa" })).not.toBeInTheDocument();
+      screen.getByRole("button", { name: "Más acciones" }).focus();
+      await user.keyboard("{Enter}");
+      await user.click(await screen.findByRole("menuitem", { name: "Editar empresa" }));
+      expect(await screen.findByRole("dialog", { name: "Editar empresa" })).toBeVisible();
+    } finally { vi.unstubAllGlobals(); }
   });
   it("tablero Empresa: pestaña Roles accesible con los roles propios de la empresa", async () => {
     const user = userEvent.setup();
@@ -1058,6 +1072,9 @@ it.each([200, 404, 500])("V7C revisión vuelve a Roles de la empresa tras consul
     );
     const { router } = renderRouteWithProviders("/org/empresas/company-1?tab=roles&roles.page=2", { as: "business-companies-reader" });
     const actions = await screen.findByRole("button", { name: /Acciones.*Solo lectura/ });
+    expect(document.querySelector("[data-slot=page-cover]")).toHaveTextContent("Activa");
+    // La pestaña solo ordena: «Ordenar por» va a la vista, sin un botón de filtro.
+    expect(screen.getByRole("button", { name: /^Ordenar por/ })).toBeVisible();
     actions.focus();
     await user.keyboard("{Enter}");
     expect(screen.queryByRole("menuitem", { name: "Editar" })).not.toBeInTheDocument();

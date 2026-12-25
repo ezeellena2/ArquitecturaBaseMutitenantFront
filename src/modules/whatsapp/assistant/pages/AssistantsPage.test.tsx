@@ -1,6 +1,6 @@
 
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
-import { http, HttpResponse } from "msw";
+import { delay, http, HttpResponse } from "msw";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
@@ -33,6 +33,16 @@ describe("Lista de asistentes de WhatsApp", () => {
     const { router } = mountWhatsApp(me(), "/org/whatsapp/asistente?probar=1");
     await waitFor(() => expect(router.state.location.pathname).toBe(assistantsPath + "/" + primary.id));
     expect(router.state.location.search).toBe("?probar=1");
+  });
+
+  it("en una organización nueva cuenta el principal que crea la primera lectura de la lista", async () => {
+    let created = false;
+    server.use(
+      http.get(agents, async () => { await delay(30); created = true; return HttpResponse.json(page([primary])); }),
+      http.get(agents + "/filter-counts", () => HttpResponse.json({ all: created ? 1 : 0, active: created ? 1 : 0, inactive: 0 })),
+    );
+    mountWhatsApp(me(), assistantsPath);
+    expect((await screen.findAllByText((_, element) => element?.textContent === "1 asistente"))[0]).toBeVisible();
   });
 
   it("protege de bajas al principal", async () => {

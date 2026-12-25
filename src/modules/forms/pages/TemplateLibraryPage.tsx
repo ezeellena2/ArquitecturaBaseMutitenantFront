@@ -93,11 +93,11 @@ export function TemplateLibraryPage({ me }: ModuleContentProps) {
 
   const category = query.CategoryId;
   const search = pagination.search;
-  const total = !result.isPlaceholderData && !result.isError ? result.data?.totalCount : undefined;
+  const total = result.isPlaceholderData ? undefined : result.data?.totalCount;
   const title = t(phone ? "forms:nav.templateLibrary" : "forms:templateLibrary.title");
   return <>
     <Page title={title} phoneBody="gray" cover={{ leading: <FileText className="size-5" /> }}
-      summary={total === undefined ? undefined
+      summary={result.isError ? null : total === undefined ? undefined
         : total === 0 && !search && !category ? t("forms:templateLibrary.noTemplates") : t("forms:templateLibrary.count", countOf(format, total))}>
       <Surface className="overflow-hidden rounded-2xl max-md:mx-3 max-md:mt-3">
         <FilterBar phoneTools="compact" className="rounded-none border-0 md:p-4" screen={title} label={title}

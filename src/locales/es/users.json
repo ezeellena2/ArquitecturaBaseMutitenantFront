@@ -17,8 +17,6 @@
     "companyRoles": "Roles en la empresa",
     "state": "Estado",
     "expires": "Vence",
-    "expiresPrefix": "Vence",
-    "expiredPrefix": "Venció",
     "actions": "Acciones",
     "companyAndMore": "{{company}} y {{count}} más"
   },

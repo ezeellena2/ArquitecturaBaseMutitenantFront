@@ -58,21 +58,23 @@ function IntegrationTabContent({ organization, feature, manage }: ModulePlatform
     void client.invalidateQueries({ queryKey: platformAuditQueryRoot });
   }
   return <>
-    <Section title={t("title")} headingIcon={<KeyRound className="size-4" />} action={manage ? { label: t("platform.create"), onClick: () => setCreating(true),
-      disabled, disabledReason } : undefined}>
-      <div className="p-3 md:px-4">
-        {disabled ? <Banner tone="warning">{disabledReason}</Banner>
-          : <p className="text-[0.8125rem] text-[var(--t2)]">{t("platform.description", { organization: organization.name })}</p>}
-      </div>
-      {disabled ? null : <>
-        <FilterBar className="rounded-none border-0 pt-0 md:px-4" phoneTools="compact" screen={t("title")} label={t("platform.filters")} filters={[{
-          key: "status", label: t("platform.anyStatus"), menuLabel: t("columns.status"), value: query.status ?? "", active: query.status !== undefined,
-          onChange: (value) => filters.setFilter("status", value === all ? undefined : value),
-          options: [all, ...integrationStatuses].map((status) => ({ value: status, label: t(`tabs.${status}`) })),
-        }]} clearLabel={t("common:actions.clear")} onClear={filters.clear} />
-        <IntegrationList list={list} scope={scope} actions={manage ? rowActions : undefined} filtered={query.status !== undefined} onClear={filters.clear} />
-      </>}
-    </Section>
+    <div className="max-md:mx-3 max-md:mb-3">
+      <Section title={t("title")} headingIcon={<KeyRound className="size-4" />} action={manage ? { label: t("platform.create"), onClick: () => setCreating(true),
+        disabled, disabledReason } : undefined}>
+        <div className="p-3 md:px-4">
+          {disabled ? <Banner tone="warning">{disabledReason}</Banner>
+            : <p className="text-[0.8125rem] text-[var(--t2)]">{t("platform.description", { organization: organization.name })}</p>}
+        </div>
+        {disabled ? null : <>
+          <FilterBar className="rounded-none border-0 pt-0 md:px-4" phoneTools="compact" screen={t("title")} label={t("platform.filters")} filters={[{
+            key: "status", label: t("platform.anyStatus"), menuLabel: t("columns.status"), value: query.status ?? "", active: query.status !== undefined,
+            onChange: (value) => filters.setFilter("status", value === all ? undefined : value),
+            options: [all, ...integrationStatuses].map((status) => ({ value: status, label: t(`tabs.${status}`) })),
+          }]} clearLabel={t("common:actions.clear")} onClear={filters.clear} />
+          <IntegrationList list={list} scope={scope} actions={manage ? rowActions : undefined} filtered={query.status !== undefined} onClear={filters.clear} />
+        </>}
+      </Section>
+    </div>
     {manage && !disabled && creating ? <PlatformCreateDialog scope={scope} onClose={() => setCreating(false)} onSecret={(credential) => {
       setCreating(false); setSecret({ credential }); refresh();
     }} /> : null}

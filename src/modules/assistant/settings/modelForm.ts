@@ -2,16 +2,18 @@ import { validationConstraints } from "@/shared/api/generated/validation";
 import type { TFunction } from "i18next";
 import type { FieldPath } from "react-hook-form";
 import { z } from "zod";
+import type { FormatState } from "@/shared/format/useFormat";
 import type { AssistantModelPriceResponse } from "@/modules/assistant/api/types";
-import { assistantModelNameMaxLength, assistantProviderModelIdMaxLength, assistantMoneySchema } from "./settingsForm";
+import { assistantModelNameMaxLength, assistantProviderModelIdMaxLength, assistantMoneySchema, integerRangeMessage } from "./settingsForm";
 
 const moneyValue = z.object({ amount: z.number(), currency: z.string() });
-export function modelFormSchema(t: TFunction) {
-  const requiredInteger = z.number().int(t("assistant:settings.validation.limit"))
-    .min(validationConstraints.AssistantModelTechnicalHttpRequest.maxInputTokens.minimum, t("assistant:settings.validation.limit")).max(validationConstraints.AssistantModelTechnicalHttpRequest.maxInputTokens.maximum, t("assistant:settings.validation.limit"))
+export const modelTokensRange = validationConstraints.AssistantModelTechnicalHttpRequest.maxInputTokens;
+export function modelFormSchema(t: TFunction, format: Pick<FormatState, "formatInteger">) {
+  const limitError = integerRangeMessage(t, format, modelTokensRange);
+  const requiredInteger = z.number().int(limitError).min(modelTokensRange.minimum, limitError).max(modelTokensRange.maximum, limitError)
     .nullable().transform((value, ctx) => {
       if (value !== null) return value;
-      ctx.addIssue({ code: "custom", message: t("assistant:settings.validation.limit") });
+      ctx.addIssue({ code: "custom", message: limitError });
       return z.NEVER;
     });
   const tariff = moneyValue.nullable().transform((value, ctx) => {

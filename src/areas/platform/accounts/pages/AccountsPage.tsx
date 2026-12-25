@@ -117,7 +117,7 @@ export function AccountsPage() {
     repeated={repeated(account)} open={view.open} placeholder={!ready} account={account} route={route} self={currentUser?.id === account.id} canManage={canManage} canInvite={canInvite} onConfirm={setConfirmation} />;
   const columns: Column<PlatformAccountResponse>[] = [...createAccountColumns(t, view), { id: "actions", header: t("platformAccounts:columns.actions"), type: "actions", cell: rowActions }];
   const suspended = globalCounts.data?.states.find((item) => item.state === "Suspended")?.count ?? 0;
-  const summary = globalCounts.data ? t("platformAccounts:summary", { total: format.formatInteger(globalCounts.data.total), suspended: format.formatInteger(suspended), count: suspended }) : undefined;
+  const summary = globalCounts.data ? t("platformAccounts:summary", { total: format.formatInteger(globalCounts.data.total), suspended: format.formatInteger(suspended), count: suspended }) : globalCounts.isError ? null : undefined;
   const filtered = Boolean(pagination.search || query.kind || query.state);
   const currentTarget = accounts.data?.items.find((account) => account.id === confirmation?.account.id);
   const stateAllowsAction = currentTarget && !isOperatorInvitation(currentTarget) && !["PendingDeletion", "Deleted"].includes(currentTarget.state)

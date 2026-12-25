@@ -47,7 +47,7 @@ export function IntegrationDetailPage() {
   const back = useIntegrationBack();
   if (read.isPending) return <PageLoading />;
   if (!read.data) return isNotFoundError(read.error)
-    ? <NotFoundPage homePath={homeOf("business")} screen={t("title")} back={back} />
+    ? <NotFoundPage homePath={homeOf("business")} back={back} />
     : <LoadErrorPage onRetry={() => { void read.refetch(); }} screen={t("title")} back={back} />;
   return <IntegrationDetail key={read.data.id} credential={read.data} reload={async () => (await read.refetch()).data} />;
 }
@@ -72,12 +72,7 @@ function IntegrationDetail({ credential, reload }: { credential: IntegrationCred
   const revoked = credential.status === "revoked";
   const canChange = !revoked && !editor.pending;
   const scopes = credentialRolesByScope(credential.roles).map(({ company }) => company ?? organization).filter(Boolean).join(", ");
-  function refresh() {
-    // Si el formulario está limpio, una acción propia puede avanzar su versión sin pedir que se descarten datos;
-    // si está sucio, conserva su base y el próximo guardado revisa la concurrencia.
-    void client.invalidateQueries({ queryKey: credentialsKey() });
-    if (!isDirty) void reload().then((fresh) => { if (fresh) editor.resetTo(fresh); });
-  }
+  function refresh() { void client.invalidateQueries({ queryKey: credentialsKey() }); }
   return <>
     <Page title={credential.name} backTo={back} banner={edit.banner} phoneBody="gray" phoneSubtitle={t("title")} footerActions
       cover={{ leading: <Plug className="size-5" /> }}
@@ -101,7 +96,11 @@ function IntegrationDetail({ credential, reload }: { credential: IntegrationCred
     </Page>
     {edit.leaveDialog}
     {action ? <IntegrationCredentialActions action={action} onClose={() => setAction(null)}
-      onSecret={(value) => { setSecret({ credential: value, trigger: action.trigger }); refresh(); }}
+      onSecret={(value) => {
+        // Rotar es una escritura propia: el formulario sigue desde la versión que respondió y conserva lo que se esté editando.
+        editor.wrote(action.row.version, value.version, undefined);
+        setSecret({ credential: value, trigger: action.trigger }); refresh();
+      }}
       onRevoked={() => { toastSuccess(t("revoke.removed", { name: credential.name })); refresh(); }} /> : null}
     {secret ? <IntegrationSecretDialog credential={secret.credential} rotated onClose={() => setSecret(undefined)} returnFocusTo={secret.trigger} /> : null}
   </>;

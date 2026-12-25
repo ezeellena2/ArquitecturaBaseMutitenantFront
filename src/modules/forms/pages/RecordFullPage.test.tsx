@@ -1,3 +1,4 @@
+import { onlineManager } from "@tanstack/react-query";
 import { act, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -14,6 +15,7 @@ import type {
   SearchFormRecordsRequest,
 } from "../api/types";
 import { clearAccessError } from "@/shared/api/accessErrorStore";
+import { currentUserQueryKey } from "@/shared/api/queryKeys";
 import { formRecordDetailQueryKey, formRecordsByFormQueryRoot } from "../api/records";
 import { clearAllFormRecordStates } from "../hooks/useFormRecordViewState";
 import { recordVoidAction } from "../lib/recordVoidProposal";
@@ -327,7 +329,7 @@ it("conserva la aprobación y el PDF de la respuesta anterior cuando vuelve a ap
   await waitFor(() => expect(pdfReads).toEqual([rec1]));
 });
 
-it("vuelve a leer después de un 409 y abre la versión que reemplazó la respuesta", async () => {
+it("un 409 no pierde lo escrito: se sigue editando o, confirmando el descarte, se abre la corrección que la reemplazó", async () => {
   setupHandlers({ scope: "own-records" });
   const base = `/api/organization/forms/${formId}/own-records`;
   let changed = false;
@@ -335,19 +337,185 @@ it("vuelve a leer después de un 409 y abre la versión que reemplazó la respue
     http.get(`${base}/${rec2}`, () => HttpResponse.json(detail({
       canCorrect: !changed, version: 7, ...(changed ? { state: "Superseded", supersededBy: rec3 } : {}),
     }))),
-    http.get(`${base}/${rec2}/correction`, () => HttpResponse.json(editVersion)),
+    http.get(`${base}/${rec2}/correction`, () => changed
+      ? HttpResponse.json({ status: 409, code: "Forms.Record.Superseded" }, { status: 409 }) : HttpResponse.json(editVersion)),
     http.post(`${base}/${rec2}/corrections`, () => {
       changed = true;
-      return HttpResponse.json({ status: 409, code: "Concurrency.Conflict" }, { status: 409 });
+      return HttpResponse.json({ status: 409, code: "Forms.Record.Superseded" }, { status: 409 });
     }),
     http.get(`${base}/${rec2}/history`, () => HttpResponse.json({ items: [{ id: rec3, superseded: false }] })),
   );
-  const { user } = mountForms(formsMember(["formrecords.create"], ["forms"]), fullPath(rec2));
+  const { user, router } = mountForms(formsMember(["formrecords.create"], ["forms"]), fullPath(rec2));
   await user.click(await screen.findByRole("button", { name: "Corregir" }));
   await user.type(await screen.findByRole("textbox", { name: "Motivo de la corrección" }), "Dato revisado");
   await user.click(screen.getByRole("button", { name: "Guardar corrección" }));
-  expect(await screen.findByText("Esta respuesta ya no se puede corregir.")).toBeVisible();
-  expect(await screen.findByRole("link", { name: "Ver la actual" })).toHaveAttribute("href", fullPath(rec3));
+  expect(await screen.findByText(changedText)).toBeVisible();
+  const reason = () => screen.getByRole("textbox", { name: "Motivo de la corrección" });
+  expect(reason()).toHaveValue("Dato revisado");
+  await user.click(screen.getByRole("button", { name: "Seguir editando" }));
+  expect(screen.queryByText(changedText)).not.toBeInTheDocument();
+  await user.type(reason(), " otra vez");
+  await user.click(screen.getByRole("button", { name: "Guardar corrección" }));
+  await user.click(await screen.findByRole("button", { name: "Ver lo nuevo" }));
+  const discard = () => screen.findByRole("dialog", { name: "¿Descartar la corrección?" });
+  await user.click(within(await discard()).getByRole("button", { name: "Seguir corrigiendo" }));
+  expect(reason()).toHaveValue("Dato revisado otra vez");
+  await user.click(screen.getByRole("button", { name: "Ver lo nuevo" }));
+  await user.click(within(await discard()).getByRole("button", { name: "Descartar" }));
+  await waitFor(() => expect(router.state.location.pathname).toBe(fullPath(rec3)));
+  expect(await screen.findByRole("heading", { level: 1, name: "VIS-000123" })).toBeVisible();
+  expect(screen.queryByText("Esta respuesta ya no se puede corregir.")).not.toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: "Ver la actual" })).not.toBeInTheDocument();
+});
+
+const changedText = "Otra persona cambió esto mientras lo editabas.";
+const ownRecords = `/api/organization/forms/${formId}/own-records`;
+const reasonField = () => screen.getByRole("textbox", { name: "Motivo de la corrección" });
+const saveCorrection = () => screen.getByRole("button", { name: "Guardar corrección" });
+/** Se corta la conexión y vuelve: lo que está a la vista se vuelve a leer. */
+const reconnect = () => act(async () => {
+  onlineManager.setOnline(false);
+  onlineManager.setOnline(true);
+  await new Promise((resolve) => setTimeout(resolve, 60));
+});
+
+/** Abre la corrección de una respuesta propia y escribe el motivo. `stored` es lo que tiene el servidor en cada pedido. */
+async function writeCorrection(stored: Partial<FormRecordDetailResponse> & { version: number }, onSend: (body: FormData, key: string | null) => Response) {
+  setupHandlers({ scope: "own-records" });
+  server.use(
+    http.get(`${ownRecords}/${rec2}`, () => HttpResponse.json(detail({ canCorrect: true, ...stored }))),
+    http.get(`${ownRecords}/${rec2}/correction`, () => HttpResponse.json({ ...editVersion, version: stored.version })),
+    http.get(`${ownRecords}/${rec2}/history`, () => HttpResponse.json({ items: [{ id: rec3, superseded: false }] })),
+    http.post(`${ownRecords}/${rec2}/corrections`, async ({ request }) => onSend(await request.formData(), request.headers.get("Idempotency-Key"))),
+  );
+  const mounted = mountForms(formsMember(["formrecords.create"], ["forms"]), fullPath(rec2));
+  await mounted.user.click(await screen.findByRole("button", { name: "Corregir" }));
+  await mounted.user.type(await screen.findByRole("textbox", { name: "Motivo de la corrección" }), "Dato revisado");
+  return mounted;
+}
+
+it("si otra persona la aprueba mientras se corrige, avisa al volver la conexión y manda la versión que se leyó al abrir", async () => {
+  const stored = { version: 7 } as Parameters<typeof writeCorrection>[0];
+  const sent: FormDataEntryValue[] = [];
+  const { user } = await writeCorrection(stored, (body) => {
+    sent.push(body.get("version")!);
+    return HttpResponse.json({ status: 409, code: "General.ConcurrencyConflict" }, { status: 409 });
+  });
+  Object.assign(stored, { version: 8, state: "Approved" });
+  await reconnect();
+  expect(await screen.findByText(changedText)).toBeVisible();
+  expect(reasonField()).toHaveValue("Dato revisado");
+  await user.click(screen.getByRole("button", { name: "Seguir editando" }));
+  await user.click(saveCorrection());
+  expect(await screen.findByText(changedText)).toBeVisible();
+  expect(sent).toEqual(["7"]);
+  // «Ver lo nuevo» relee la misma respuesta: todavía se puede corregir, ahora desde la versión nueva.
+  await user.click(screen.getByRole("button", { name: "Ver lo nuevo" }));
+  await user.click(within(await screen.findByRole("dialog", { name: "¿Descartar la corrección?" })).getByRole("button", { name: "Descartar" }));
+  expect(await screen.findByRole("button", { name: "Corregir" })).toBeVisible();
+  expect(screen.queryByText("Esta respuesta ya no se puede corregir.")).not.toBeInTheDocument();
+});
+
+it("sin la respuesta de un envío no culpa a otra persona: al repetirlo dice que quedó guardada", async () => {
+  const stored = { version: 7 } as Parameters<typeof writeCorrection>[0];
+  const keys: (string | null)[] = [];
+  const { user, client, router } = await writeCorrection(stored, (_, key) => {
+    keys.push(key);
+    if (keys.length > 1) return HttpResponse.json({ recordId: rec3, version: 9, displayNumber: "VIS-000126", submittedAtUtc: detail().submittedAtUtc, calculations: [] });
+    Object.assign(stored, { version: 8, state: "Superseded", supersededBy: rec3, canCorrect: false });
+    return HttpResponse.error();
+  });
+  await user.click(saveCorrection());
+  expect(await screen.findByText("No pudimos conectarnos. Revisá tu conexión.")).toBeVisible();
+  await reconnect();
+  await act(() => client.invalidateQueries());
+  expect(screen.queryByText(changedText)).not.toBeInTheDocument();
+  await user.click(saveCorrection());
+  await waitFor(() => expect(router.state.location.pathname).toBe(fullPath(rec3)));
+  expect(keys[1]).toBe(keys[0]);
+  expect(screen.getByText("Se corrigió VIS-000126")).toBeVisible();
+});
+
+it.each([
+  [403, "Http.Forbidden", "Ya no tenés permiso para corregir respuestas. La corrección no se guardó."],
+  [404, "Forms.Record.NotFound", "No encontramos esa respuesta."],
+])("si guardar da %s, dice por qué, lo escrito sigue ahí y al salir se vuelve a leer la ficha", async (status, code, text) => {
+  const stored = { version: 7 } as Parameters<typeof writeCorrection>[0];
+  const { user } = await writeCorrection(stored, () => {
+    stored.canCorrect = false;
+    return HttpResponse.json({ status, code, detail: status === 403 ? "No tenés permiso para realizar esta acción." : text }, { status });
+  });
+  let sessions = 0;
+  server.use(http.get("/api/me", () => { sessions++; return HttpResponse.json(formsMember(["formrecords.create"], ["forms"])); }));
+  await user.click(saveCorrection());
+  expect(await screen.findByText(text)).toBeVisible();
+  expect(reasonField()).toHaveValue("Dato revisado");
+  expect(sessions).toBe(0);
+  await user.click(screen.getByRole("button", { name: "Cancelar" }));
+  await user.click(within(await screen.findByRole("dialog", { name: "¿Descartar la corrección?" })).getByRole("button", { name: "Descartar" }));
+  await waitFor(() => expect(screen.queryByRole("button", { name: "Corregir" })).not.toBeInTheDocument());
+  expect(sessions).toBe(status === 403 ? 1 : 0);
+});
+
+it("si la pérdida del permiso llega por otra lectura y cambia la pantalla, dice que la corrección no se guardó", async () => {
+  const { client } = await writeCorrection({ version: 7 }, () => new HttpResponse(null, { status: 500 }));
+  setupHandlers();
+  act(() => { client.setQueryData(currentUserQueryKey, formsMember(["formrecords.read"], ["forms"])); });
+  expect(await screen.findByText("Ya no tenés permiso para corregir respuestas. La corrección no se guardó.")).toBeVisible();
+  expect(screen.queryByRole("textbox", { name: "Motivo de la corrección" })).not.toBeInTheDocument();
+});
+
+it("si «Ver lo nuevo» no puede leer la respuesta, lo dice y no suelta lo escrito", async () => {
+  const stored = { version: 7 } as Parameters<typeof writeCorrection>[0];
+  const { user } = await writeCorrection(stored, () => HttpResponse.json({ status: 409, code: "Forms.Record.Superseded" }, { status: 409 }));
+  await user.click(saveCorrection());
+  await user.click(await screen.findByRole("button", { name: "Ver lo nuevo" }));
+  server.use(http.get(`${ownRecords}/${rec2}`, () => HttpResponse.error()));
+  await user.click(within(await screen.findByRole("dialog", { name: "¿Descartar la corrección?" })).getByRole("button", { name: "Descartar" }));
+  expect(await screen.findByText("No pudimos conectarnos. Revisá tu conexión.")).toBeVisible();
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(reasonField()).toHaveValue("Dato revisado");
+  expect(screen.getByText(changedText)).toBeVisible();
+});
+
+it("en el teléfono el aviso va pegado a la barra, y una respuesta reemplazada no deja vacío el renglón de ↑ ↓", async () => {
+  const undoPhone = asPhone();
+  try {
+    const stored = { version: 7 } as Parameters<typeof writeCorrection>[0];
+    const { user, router } = await writeCorrection(stored, () => HttpResponse.json({ status: 409, code: "Forms.Record.Superseded" }, { status: 409 }));
+    await user.click(saveCorrection());
+    const notice = await screen.findByRole("alert");
+    expect(notice.closest("[data-slot=page-banner]")).not.toBeNull();
+    expect(within(notice).getAllByRole("button").map((button) => button.textContent)).toEqual(["Seguir editando", "Ver lo nuevo"]);
+    Object.assign(stored, { version: 8, state: "Superseded", supersededBy: rec3, canCorrect: false });
+    await user.click(screen.getByRole("button", { name: "Cancelar" }));
+    await user.click(within(await screen.findByRole("dialog", { name: "¿Descartar la corrección?" })).getByRole("button", { name: "Descartar" }));
+    expect(await screen.findByRole("link", { name: "Ver la actual" })).toBeVisible();
+    expect(router.state.location.pathname).toBe(fullPath(rec2));
+    const cover = document.querySelector("[data-slot=page-cover]")!;
+    expect(cover).toHaveTextContent("Reemplazada");
+    expect(cover.nextElementSibling!.firstElementChild).toHaveTextContent(/^Versión anterior de VIS-000126/u);
+  } finally {
+    undoPhone();
+  }
+});
+
+it("si otra pestaña la corrige, una relectura de fondo avisa sin cerrar lo que se está escribiendo", async () => {
+  setupHandlers({ scope: "own-records" });
+  const base = `/api/organization/forms/${formId}/own-records`;
+  let changed = false;
+  server.use(
+    http.get(`${base}/${rec2}`, () => HttpResponse.json(detail({ canCorrect: true, version: 7 }))),
+    http.get(`${base}/${rec2}/correction`, () => changed
+      ? HttpResponse.json({ status: 409, code: "Forms.Record.Superseded" }, { status: 409 }) : HttpResponse.json(editVersion)),
+  );
+  const { user, client } = mountForms(formsMember(["formrecords.create"], ["forms"]), fullPath(rec2));
+  await user.click(await screen.findByRole("button", { name: "Corregir" }));
+  await user.type(await screen.findByRole("textbox", { name: "Motivo de la corrección" }), "Dato revisado");
+  changed = true;
+  await act(() => client.invalidateQueries());
+  expect(await screen.findByText("Otra persona cambió esto mientras lo editabas.")).toBeVisible();
+  expect(screen.getByRole("textbox", { name: "Motivo de la corrección" })).toHaveValue("Dato revisado");
 });
 
 it.each([
@@ -379,7 +547,7 @@ it("con una versión nueva pasa a ella sin perder lo editado y guarda la correcc
   server.use(
     http.get(`${base}/${rec2}`, () => HttpResponse.json(detail({ canCorrect: true, version: 7 }))),
     http.get(`${base}/${rec2}/correction`, () => HttpResponse.json(published
-      ? { ...editVersion, versionId: "version-6", versionNumber: 6, version: 8 } : editVersion)),
+      ? { ...editVersion, versionId: "version-6", versionNumber: 6 } : editVersion)),
     http.post(`${base}/${rec2}/corrections`, async ({ request }) => {
       writes.push(await request.formData());
       if (writes.length === 1) {
@@ -404,6 +572,7 @@ it("con una versión nueva pasa a ella sin perder lo editado y guarda la correcc
   await user.click(screen.getByRole("button", { name: "Guardar corrección" }));
   await waitFor(() => expect(writes).toHaveLength(2));
   expect(writes[1]?.get("versionId")).toBe("version-6");
+  expect(writes[1]?.get("version")).toBe("7");
   expect(writes[1]?.get("reason")).toBe("Dato revisado");
   expect(writes[1]?.getAll("keepFileIds[]")).toEqual(["previous-file"]);
 });
@@ -646,6 +815,52 @@ describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
     await waitFor(() => expect(screen.getByRole("button", { name: "Respuesta anterior" })).toHaveAttribute("aria-disabled", "true"));
     expect(screen.queryByRole("link", { name: "Abrir conversación" })).not.toBeInTheDocument();
     expect(router.state.location.pathname).toBe(fullPath(rec1));
+  });
+
+  it("al ir y volver con ↑ ↓, cada respuesta muestra solo su documento de origen y quién lo revisó", async () => {
+    setupHandlers();
+    server.use(http.get(`/api/organization/forms/${formId}/records/${rec2}`, () => HttpResponse.json(detail({
+      sourceDocument: { id: "document-2", fileName: "factura-delta.pdf", reviewedBy: "Marta Gil" },
+    }))));
+    const { user } = mountForms(reader, fullPath(rec2, "?versions=4"));
+    const go = async (name: string, number: string) => {
+      await waitFor(() => expect(screen.getByRole("button", { name })).not.toHaveAttribute("aria-disabled"));
+      await user.click(screen.getByRole("button", { name }));
+      await screen.findByRole("heading", { level: 1, name: number });
+    };
+    // «Revisó», en «Cómo empezó», y el documento en su renglón de la actividad.
+    expect(await screen.findAllByText("Marta Gil")).toHaveLength(2);
+    // La segunda vuelta va entre respuestas ya leídas: ahí quedaba a la vista lo de la otra.
+    for (const _ of [1, 2]) {
+      await go("Respuesta siguiente", "VIS-000123");
+      await screen.findByRole("region", { name: "Actividad" });
+      expect(screen.queryByText("Marta Gil")).not.toBeInTheDocument();
+      expect(screen.queryByText("factura-delta.pdf")).not.toBeInTheDocument();
+      await go("Respuesta anterior", "VIS-000126");
+      expect(await screen.findAllByText("Marta Gil")).toHaveLength(2);
+    }
+  });
+
+  it("en el teléfono la banda guarda su lugar mientras carga la siguiente y se va si no se pudo leer", async () => {
+    const undoPhone = asPhone();
+    try {
+      setupHandlers();
+      let answer: (response: Response) => void = () => {};
+      const held = new Promise<Response>((resolve) => { answer = resolve; });
+      server.use(http.get(`/api/organization/forms/${formId}/records/${rec3}`, () => held));
+      const { user } = mountForms(reader, fullPath(rec2, "?versions=4"));
+      expect(await screen.findByText("2 de 3")).toBeInTheDocument();
+      const cover = () => document.querySelector("[data-slot=page-cover]");
+      expect(cover()).toHaveTextContent(/^La respondió Tomás Acosta/u);
+      await user.click(screen.getByRole("button", { name: "Respuesta siguiente" }));
+      expect(await screen.findByRole("status", { name: "Cargando…" })).toBeInTheDocument();
+      expect(cover()).toHaveTextContent(/^$/u);
+      await act(async () => { answer(HttpResponse.json({ status: 500, code: "General.Unexpected" }, { status: 500 })); await held; });
+      expect(await screen.findByText("No pudimos cargar la respuesta.")).toBeInTheDocument();
+      expect(cover()).toBeNull();
+    } finally {
+      undoPhone();
+    }
   });
 
   it("si no pudo ubicar la respuesta en la lista, la sigue mostrando y ofrece «Reintentar» junto a ↑ ↓, también en el teléfono", async () => {

@@ -6,7 +6,7 @@ import { fillOtp } from "./test-e2e-real-ui.mjs";
 import { sendWithCooldown } from "./recorrido-usuario-whatsapp.mjs";
 import { clickForResponse, invitationTokenFromMessage, requireProblem, runBusinessDependencyCase, chooseBusinessBarAction } from "./e2e-completo-negocio.mjs";
 import { selectMobileBarCases } from "./e2e-completo-seleccion-movil.mjs";
-import { pickerButton, pickerSearch } from "./e2e-pieza.mjs";
+import { markOption, pickerButton, pickerSearch } from "./e2e-pieza.mjs";
 
 const definition = (suffix, actor, action, route, expected, covers) => ({ id: `SUP-BIZ-${suffix}`, area: "Administración complementaria", actor, action, route, expected, covers, critical: true });
 export const supplementBusinessDefinitions = [
@@ -144,7 +144,7 @@ async function addCompanyToUser(h, page, memberId, company, roleName) {
   const dialog = page.getByRole("dialog", { name: "Agregar empresa", exact: true });
   await pickerButton(dialog, "Empresa").click();
   await page.getByRole("option", { name: company.name, exact: true }).click();
-  if (roleName) { await dialog.getByRole("button", { name: "Roles en la empresa", exact: true }).click(); await page.getByRole("menuitemcheckbox", { name: roleName, exact: true }).click(); await page.keyboard.press("Escape"); }
+  if (roleName) await markOption(page, dialog, "Roles en la empresa", roleName);
   await clickForResponse(page, dialog.getByRole("button", { name: "Agregar", exact: true }), `/api/users/${memberId}`, "PUT");
   await dialog.waitFor({ state: "hidden" });
 }
@@ -154,9 +154,9 @@ async function invite(h, page, email, company, { companyRole, organizationRole }
   await page.getByRole("button", { name: "Invitar usuario", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Invitar usuario", exact: true });
   await dialog.getByRole("textbox", { name: "Correo", exact: true }).fill(email);
-  if (organizationRole) { await dialog.getByRole("button", { name: "Roles de la organización", exact: true }).click(); await page.getByRole("menuitemcheckbox", { name: organizationRole, exact: true }).click(); await page.keyboard.press("Escape"); }
+  if (organizationRole) await markOption(page, dialog, "Roles de la organización", organizationRole);
   await pickerButton(dialog, "Empresa").click(); await page.getByRole("option", { name: company.name, exact: true }).click();
-  if (companyRole) { await dialog.getByRole("button", { name: "Roles en la empresa", exact: true }).click(); await page.getByRole("menuitemcheckbox", { name: companyRole, exact: true }).click(); await page.keyboard.press("Escape"); }
+  if (companyRole) await markOption(page, dialog, "Roles en la empresa", companyRole);
   const response = await clickForResponse(page, dialog.getByRole("button", { name: "Invitar", exact: true }), "/api/users/invitations", "POST", 201);
   const issued = await response.json(); await dialog.waitFor({ state: "hidden" });
   const list = await read(h, page, `/api/users/paged?search=${encodeURIComponent(email)}&pageSize=100`);
@@ -201,12 +201,11 @@ async function searchUsers(h, page, value) {
   await field.fill(value); return (await response).json();
 }
 
-async function changeCompanyMemberRoles(h, page, company, member, roleName) {
+async function changeCompanyMemberRoles(h, page, company, member, roleName, selected) {
   await page.goto(new URL(`/org/empresas/${company.id}?search=${encodeURIComponent(member.displayName)}`, h.base).href);
   await page.getByRole("button", { name: `Acciones para ${member.displayName}`, exact: true }).click(); await page.getByRole("menuitem", { name: "Cambiar roles", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: `Roles de ${member.displayName}`, exact: true });
-  await dialog.getByRole("button", { name: "Roles en la empresa", exact: true }).click();
-  await page.getByRole("menuitemcheckbox", { name: roleName, exact: true }).click(); await page.keyboard.press("Escape");
+  await markOption(page, dialog, "Roles en la empresa", roleName, selected);
   const response = await clickForResponse(page, dialog.getByRole("button", { name: "Guardar cambios", exact: true }), `/api/companies/${company.id}/members/${member.memberId}/roles`, "PUT");
   assert.equal(response.request().postDataJSON().version, member.version); await dialog.waitFor({ state: "hidden" });
 }
@@ -423,7 +422,7 @@ export async function runSupplementBusinessCases(h) {
       await as(owner.email); const original = await read(h, page, `/api/users/${member.memberId}`);
       await as(administrator.email); assert.equal((await read(h, page, "/api/me")).effectivePermissions.organization.includes("users.manage"), false);
       let list = await read(h, page, `/api/companies/${a.id}/members/paged?pageSize=100`); let target = list.items.find((item) => item.memberId === member.memberId); assert.ok(target);
-      await changeCompanyMemberRoles(h, page, a, target, readerA.name);
+      await changeCompanyMemberRoles(h, page, a, target, readerA.name, false);
       list = await read(h, page, `/api/companies/${a.id}/members/paged?pageSize=100`); target = list.items.find((item) => item.memberId === member.memberId); assert.deepEqual(target.roles, []);
       await page.goto(new URL(`/org/empresas/${a.id}?search=${encodeURIComponent(existing.email)}`, h.base).href); await page.getByRole("button", { name: `Acciones para ${target.displayName}`, exact: true }).click(); await page.getByRole("menuitem", { name: "Dar de baja", exact: true }).click();
       const removed = await clickForResponse(page, page.getByRole("dialog").getByRole("button", { name: "Quitar", exact: true }), `/api/companies/${a.id}/members/${target.memberId}/status`, "PUT"); assert.equal(removed.request().postDataJSON().version, target.version);
@@ -432,7 +431,7 @@ export async function runSupplementBusinessCases(h) {
       await as(administrator.email); await page.goto(new URL(`/org/empresas/${a.id}?search=${encodeURIComponent(existing.email)}`, h.base).href); await page.getByRole("button", { name: `Acciones para ${target.displayName}`, exact: true }).click();
       const restored = await clickForResponse(page, page.getByRole("menuitem", { name: "Reactivar", exact: true }), `/api/companies/${a.id}/members/${target.memberId}/status`, "PUT"); assert.equal(restored.request().postDataJSON().version, target.version);
       target = (await read(h, page, `/api/companies/${a.id}/members/paged?pageSize=100`)).items.find((item) => item.memberId === member.memberId); assert.equal(target.membershipStatus, "Active"); assert.deepEqual(target.roles, []);
-      await changeCompanyMemberRoles(h, page, a, target, readerA.name);
+      await changeCompanyMemberRoles(h, page, a, target, readerA.name, true);
       await as(owner.email); const final = await read(h, page, `/api/users/${member.memberId}`); assertMemberChangesStayInCompany(original, final, a.id); assert.equal(final.companies.find((company) => company.companyId === a.id).roles[0].id, readerA.id);
       return "El Administrador quitó un rol, quitó la membresía empresarial y la restauró con su rol, usando cada versión actual. La organización y la segunda empresa permanecieron idénticas.";
     });

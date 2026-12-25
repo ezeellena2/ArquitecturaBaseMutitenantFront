@@ -1,5 +1,6 @@
 import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { lazy, StrictMode, Suspense, type ReactElement, type ReactNode } from "react";
 import { MemoryRouter, useLocation } from "react-router";
 import { HttpResponse, http } from "msw";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -38,7 +39,12 @@ function Where() {
   const location = useLocation();
   return <output aria-label="ruta">{JSON.stringify([location.pathname, location.search, location.state])}</output>;
 }
-function setup(initial = state, phone = false, entry: { pathname: string; search?: string; state?: unknown } = { pathname: "/" }) {
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  const promise = new Promise<T>((done) => { resolve = done; });
+  return { promise, resolve };
+}
+function setup(initial = state, phone = false, entry: { pathname: string; search?: string; state?: unknown } = { pathname: "/" }, wrap = (view: ReactElement) => view) {
   let currentState = initial;
   let current = detail();
   const requests: SendAssistantMessageRequest[] = [];
@@ -55,7 +61,7 @@ function setup(initial = state, phone = false, entry: { pathname: string; search
       return HttpResponse.json(result);
     }));
   const view = (nextProps = props) => <MemoryRouter initialEntries={[entry]}><AppChromeProvider value={{ phone, parent: null, subtitle: null, hideBottomNav: () => {} }}>{phone ? <AssistantPhonePage {...nextProps} /> : <AssistantHome {...nextProps} />}</AppChromeProvider><Where /></MemoryRouter>;
-  const result = renderWithProviders(view());
+  const result = renderWithProviders(wrap(view()));
   return { ...result, user: userEvent.setup(), requests, created: () => created, changeState: (next: AssistantStateResponse) => { currentState = next; }, changeDetail: (next: AssistantConversationResponse) => { current = next; created = 1; }, rerenderAssistant: (next: AssistantHomeProps) => result.rerender(view(next)) };
 }
 /// El turno empieza (o no) y falla con `code`, como lo manda el back en el evento `error`.
@@ -444,6 +450,55 @@ describe("interfaz del asistente", () => {
     expect(app.created()).toBe(1);
     expect(app.requests).toEqual([{ text: "Cuántos usuarios hay", attachmentIds: [], conversationVersion: 1 }]);
     expect(await axe(app.container)).toHaveNoViolations();
+  });
+  it("crear la conversación o empezar otra no corta la lectura en curso de Estado ni del historial", async () => {
+    const app = setup();
+    const input = await screen.findByRole("textbox", { name: "Tu consulta" });
+    let held = deferred<void>();
+    server.use(http.get("/api/organization/assistant", async () => { await held.promise; return HttpResponse.json(state); }),
+      http.get("/api/organization/assistant/conversations", async ({ request }) => { await held.promise;
+        return HttpResponse.json({ items: new URL(request.url).searchParams.get("saved") === "false" ? [detail().conversation] : [], hasMore: false }); }));
+    const reread = () => act(() => { void app.queryClient.invalidateQueries({ queryKey: ["assistant"] }); });
+    reread();
+    await app.user.type(input, "Consulta");
+    await app.user.click(screen.getByRole("button", { name: "Enviar" }));
+    await screen.findByText("real", { selector: "strong" });
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    held.resolve();
+    expect(await screen.findByRole("button", { name: "Mi consulta" })).toBeVisible();
+    held = deferred<void>();
+    reread();
+    await waitFor(() => expect(app.queryClient.isFetching({ queryKey: ["assistant", "business", "org", "user", "conversations"] })).toBe(2));
+    await app.user.click(screen.getByRole("button", { name: "Nueva conversación" }));
+    held.resolve();
+    await waitFor(() => expect(app.queryClient.isFetching()).toBe(0));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Mi consulta" })).toBeVisible();
+  });
+  it("la primera propuesta espera su tarjeta en su lugar, sin esconder la conversación ni dejar un error", async () => {
+    const code = deferred<{ default: () => ReactNode }>();
+    vi.spyOn(modules, "useModuleAssistantProposal").mockReturnValue({ allowAuthoring: true, Content: lazy(() => code.promise) });
+    const app = setup(state, false, undefined, (view) => <StrictMode><Suspense fallback={<p>{"Todo tapado"}</p>}>{view}</Suspense></StrictMode>);
+    const read = deferred<void>();
+    server.use(http.post("/api/organization/assistant/conversations/chat/messages", () => {
+      const answer = message("a", "assistant", "Te preparé la propuesta.");
+      const proposed = { ...answer, proposal: { id: "p", turnId: "turn", state: "new", kind: "form", content: {} } } as AssistantMessageResponse;
+      app.changeDetail({ ...detail(), conversation: { ...detail().conversation, version: 2 }, messages: { items: [message("u", "user", "Armá un formulario"), proposed], hasMore: false } });
+      // El envío termina al releer Estado: ahí llega la tarjeta.
+      server.use(http.get("/api/organization/assistant", async () => { await read.promise; return HttpResponse.json(state); }));
+      return HttpResponse.json({ turnId: "turn", message: answer, conversationVersion: 2, usage: { inputTokens: 1, outputTokens: 1, cacheReadTokens: 0, cacheWriteTokens: 0, cost: { amount: 0, currency: "USD" }, remainingMessages: 39 } });
+    }));
+    await app.user.type(await screen.findByRole("textbox", { name: "Tu consulta" }), "Armá un formulario");
+    await app.user.click(screen.getByRole("button", { name: "Enviar" }));
+    expect(await screen.findByText("Te preparé la propuesta.")).toBeVisible();
+    await waitFor(() => expect(app.queryClient.isFetching({ queryKey: ["assistant", "business", "org", "user", "state"] })).toBe(1));
+    expect(screen.queryByText("Todo tapado")).not.toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Tu consulta" })).toBeVisible();
+    await act(async () => { code.resolve({ default: () => <p>{"Tarjeta de la propuesta"}</p> }); await code.promise; });
+    expect(await screen.findByText("Tarjeta de la propuesta")).toBeVisible();
+    read.resolve();
+    await waitFor(() => expect(app.queryClient.isFetching()).toBe(0));
+    expect(screen.queryByText("Algo salió mal. Probá de nuevo en un rato.")).not.toBeInTheDocument();
   });
   it("persiste Entendido antes de habilitar consulta o atajos", async () => {
     const app = setup({ ...state, noticeAccepted: false });

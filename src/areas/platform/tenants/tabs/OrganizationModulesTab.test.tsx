@@ -102,6 +102,37 @@ describe("Módulos de Organización", () => {
     expect(screen.getByText("Módulo B").closest("li")).toHaveTextContent("Prueba hasta 27/10/2026");
     await menuAction(user, "Módulo B", "Extender prueba"); expect(screen.getByRole("textbox", { name: "Hasta" })).toBeRequired(); expect(await axe(container)).toHaveNoViolations();
   });
+  // A 768 con el menú abierto, la tabla medía 434 px en 358 y partía «Integraciones» en cuatro renglones.
+  it("por debajo de 1280 usa la fila compacta, con el nombre, el estado y las acciones; axe", async () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(max-width: 1279px)", media: query,
+      addEventListener: () => {}, removeEventListener: () => {} }));
+    const user = userEvent.setup(); const { container } = renderTabs(); await openTab(user, "Módulos");
+    const row = (await screen.findByText("WhatsApp")).closest("li")!; expect(screen.queryByRole("table")).not.toBeInTheDocument();
+    expect(row).toHaveTextContent("Prendido"); expect(screen.getByText("Módulo B").closest("li")).toHaveTextContent("Prueba hasta 27/10/2026");
+    const name = within(row).getByRole("button", { name: "WhatsApp" }); await user.click(name);
+    expect(await within(await screen.findByRole("dialog")).findByText("Plan")).toBeVisible(); await user.keyboard("{Escape}");
+    await waitFor(() => expect(name).toHaveFocus()); expect(await axe(container)).toHaveNoViolations();
+    await menuAction(user, "WhatsApp", "Apagar"); expect(screen.getByRole("textbox", { name: "Motivo" })).toBeVisible();
+  });
+  it("por debajo de 1280, sin encabezado, «Ordenar por» ofrece las mismas columnas", async () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(max-width: 1279px)", media: query,
+      addEventListener: () => {}, removeEventListener: () => {} }));
+    const user = userEvent.setup(); renderTabs(); await openTab(user, "Módulos"); await screen.findByText("WhatsApp");
+    const names = () => screen.getAllByRole("button", { name: /^(WhatsApp|Módulo B)$/ }).map((button) => button.textContent);
+    expect(names()).toEqual(["WhatsApp", "Módulo B"]);
+    await user.click(screen.getByRole("button", { name: "Ordenar por" }));
+    await user.click(within(await screen.findByRole("dialog", { name: "Ordenar por" })).getByRole("button", { name: /^Columna/ }));
+    expect((await screen.findAllByRole("option")).map((option) => option.textContent)).toEqual(["Módulo", "Estado", "Origen"]);
+    await user.click(screen.getByRole("option", { name: "Módulo" }));
+    await waitFor(() => expect(names()).toEqual(["Módulo B", "WhatsApp"]));
+  });
+  it("con un solo módulo no ofrece ordenar", async () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(max-width: 1279px)", media: query,
+      addEventListener: () => {}, removeEventListener: () => {} }));
+    server.use(http.get("/api/platform/tenants/delta/features", () => HttpResponse.json(TestFeatures.slice(0, 1))));
+    const user = userEvent.setup(); renderTabs(); await openTab(user, "Módulos"); await screen.findByText("WhatsApp");
+    expect(screen.queryByRole("button", { name: /^Ordenar por/ })).not.toBeInTheDocument();
+  });
   it("en-US usa fecha civil del formato y textos traducidos", async () => {
     const user = userEvent.setup(); const page = renderTabs(); await screen.findByRole("heading", { name: "Grupo Delta" }); await act(async () => { page.queryClient.setQueryData(currentUserQueryKey, { ...platformOperator, culture: "en-US" }); }); await openTab(user, "Modules"); expect(await screen.findByText("Trial until 10/27/2026")).toBeVisible(); expect(screen.getByText("On")).toBeVisible(); expect(screen.getByText("Trial")).toBeVisible();
   });

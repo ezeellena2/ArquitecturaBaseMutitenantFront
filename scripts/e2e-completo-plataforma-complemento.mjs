@@ -18,7 +18,7 @@ import { journeyDate } from "./recorrido-usuario.mjs";
 import { createAssistantControl } from "./assistant-real-control.mjs";
 import { acceptAssistantNoticeFromHome } from "./assistant-real-ui.mjs";
 import { selectMobileBarCases } from "./e2e-completo-seleccion-movil.mjs";
-import { pickerButton } from "./e2e-pieza.mjs";
+import { pickerButton, pickerSearch } from "./e2e-pieza.mjs";
 
 const definition = (number, actor, action, route, expected, covers = []) => ({ id: `PLAT-C-${String(number).padStart(2, "0")}`, area: "Complemento de Plataforma", actor, action, route, expected, covers, critical: true, source: "scripts/e2e-completo-plataforma-complemento.mjs" });
 export const supplementPlatformDefinitions = [
@@ -653,11 +653,13 @@ export async function runSupplementPlatformCases(h) {
       await h.signOut(page); fullSignedIn = false; await stopConfirmingRecentAuthentication(page);
       const me = await h.login(auditPage, audit.email, "platform"); auditSignedIn = true; requireAuditOnlyActor(me);
       await auditPage.goto(url("/plataforma/auditoria")); await auditPage.getByRole("heading", { name: "Auditoría", exact: true }).waitFor();
-      if (h.width === 390) await auditPage.getByRole("button", { name: "Filtrar la auditoría", exact: true }).click();
-      else { const filter = auditPage.getByRole("button", { name: "Organización: todas", exact: true }); await filter.focus(); await filter.press("ArrowDown"); }
-      const [options] = await responsesForAction(auditPage, [(reply) => endpoint("/api/platform/audit/organizations/paged", "GET")(reply) && new URL(reply.url()).searchParams.get("search") === business.organization], () => auditPage.getByRole("searchbox", { name: "Filtrar por organización", exact: true }).fill(business.organization));
+      if (h.width === 390) {
+        await auditPage.getByRole("button", { name: "Filtrar la auditoría", exact: true }).click();
+        await pickerButton(auditPage.getByRole("dialog", { name: "Filtros", exact: true }), "Organización").click();
+      } else await auditPage.getByRole("button", { name: "Organización: todas", exact: true }).click();
+      const [options] = await responsesForAction(auditPage, [(reply) => endpoint("/api/platform/audit/organizations/paged", "GET")(reply) && new URL(reply.url()).searchParams.get("search") === business.organization], () => pickerSearch(auditPage, "Organización").fill(business.organization));
       assert.equal(options.status(), 200); assert.ok((await options.json()).items.some((item) => item.id === business.me.activeTenantId));
-      const [filtered] = await responsesForAction(auditPage, [(reply) => endpoint("/api/platform/audit", "GET")(reply) && new URL(reply.url()).searchParams.get("tenantId") === business.me.activeTenantId], () => auditPage.getByRole(h.width === 390 ? "radio" : "menuitemradio", { name: business.organization, exact: true }).click());
+      const [filtered] = await responsesForAction(auditPage, [(reply) => endpoint("/api/platform/audit", "GET")(reply) && new URL(reply.url()).searchParams.get("tenantId") === business.me.activeTenantId], () => auditPage.getByRole("option", { name: business.organization, exact: true }).click());
       assert.equal(filtered.status(), 200); assert.equal(new URL(auditPage.url()).searchParams.get("tenantId"), business.me.activeTenantId);
       await assertPlatformProblem(await h.api(auditPage, "/api/platform/tenants/paged?page=1&pageSize=10"), 403, "Http.Forbidden");
       return "Auditor real con sólo audit.read buscó la organización por selector paginado y filtró200; Organizaciones sigue403.";

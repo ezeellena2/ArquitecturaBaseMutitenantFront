@@ -8,6 +8,7 @@ import { DataTable, type Column } from "../DataTable";
 import { FilterBar } from "../FilterBar";
 import { Page } from "../Page";
 import { Pagination } from "../Pagination";
+import { StatusDotMark } from "../StatusDot";
 import { AppChromeProvider } from "./AppChrome";
 import { CompactIdentity, CompactPhoneRow, ListCard, ListRow, RowAvatar } from "./ListRow";
 
@@ -28,6 +29,40 @@ it("permite bajar el alcance sin desplazar el menú ni comprimir el estado de la
   expect(group).toHaveClass("flex-wrap");
   expect(group).toContainElement(button);
   expect(group).not.toContainElement(screen.getByRole("button", { name: "Acciones" }));
+  // El dato que baja de renglón no queda pegado a la línea de abajo; en un renglón, su relleno entra en el alto del nombre.
+  expect(screen.getByText("Organización")).toHaveClass("py-1");
+  // Baja debajo del nombre: la caja guarda la misma sangría que la identidad, que la recupera.
+  expect(group).toHaveClass("pl-(--sangria)", "[&>div:first-child]:-ml-(--sangria)");
+  expect(screen.getByText("Organización")).not.toHaveClass("ml-auto");
+});
+
+it("sin nada a la derecha, el dato no queda pegado al borde", () => {
+  const identity = <CompactIdentity id="1" title="Carla" leading="C" onOpen={vi.fn()} />;
+  render(<ul><CompactPhoneRow identity={identity} summary="27/09" /></ul>);
+  expect(screen.getByRole("listitem")).toHaveClass("pr-3", "has-[>:nth-child(2)]:pr-1", "[ul:has([data-slot=row-actions])_&:not(:has(>:nth-child(2)))]:pr-14",
+    "md:[ul:has([data-slot=row-actions])_&:not(:has(>:nth-child(2)))]:pr-11");
+});
+
+// A 320, «Falta medio de pago» quedaba debajo del ícono. Los renglones de abajo arrancan donde el nombre: el botón sale
+// hacia la izquierda lo que miden su ícono y los 8 de separación, y en un renglón todo queda igual.
+it("el estado que baja de renglón arranca debajo del nombre, mida lo que mida el ícono", () => {
+  render(<CompactIdentity id="1" title="Carla Bianchi" leading={<RowAvatar name="Carla" />} status="Invitación vencida" onOpen={vi.fn()} />);
+
+  const button = screen.getByRole("button", { name: "Carla Bianchi" });
+  expect(button).toHaveClass("-ml-(--sangria)");
+  expect(button.parentElement).toHaveClass("pl-(--sangria)", "[--sangria:2.5rem]", "has-[>button>.size-9]:[--sangria:2.75rem]",
+    "has-[>button>.size-11]:[--sangria:3.25rem]");
+});
+
+// A 320, «Conector de / stock» dejaba el punto pegado a la fecha de al lado, como si fuera el estado del vencimiento.
+it("el punto de lo habitual va dentro del nombre y su palabra la dice el lector", () => {
+  render(<CompactIdentity id="1" title="Conector de stock" leading="C" mark={<StatusDotMark tone="success" />}
+    status={<span className="sr-only">{"Activa"}</span>} onOpen={vi.fn()} />);
+
+  const button = screen.getByRole("button", { name: "CConector de stock" });
+  expect(button).toHaveAccessibleDescription("Activa");
+  expect(screen.getByText("Conector de stock").querySelector("[data-slot='status-dot']")).toBeInTheDocument();
+  expect(screen.getByText("Conector de stock").textContent).toBe("Conector de stock\u00a0");
 });
 
 const phone = { phone: true, parent: { to: "/mas", label: "Volver a Más" }, subtitle: "Administración", hideBottomNav: () => {} };

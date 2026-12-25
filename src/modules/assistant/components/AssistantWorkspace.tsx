@@ -94,7 +94,7 @@ export function AssistantWorkspace({ props, session, state }: { props: Assistant
     onClick={() => { restoreToggle.current = true; setCollapsed(!collapsed); }}>
     {collapsed ? <PanelLeft className="size-4.5" aria-hidden="true" /> : <PanelLeftClose className="size-4.5" aria-hidden="true" />}
   </Button>;
-  const history = <ConversationList toggle={phone ? undefined : historyToggle} scope={scope} lifetime={operations.lifetime} enabled={operations.active && state.noticeAccepted && code !== "Assistant.Notice.AcceptanceRequired"} selectedId={selectedId} retentionDays={state.retentionDays} onNew={() => select(null)} onSelect={select} actions={actions}
+  const history = <ConversationList toggle={phone ? undefined : historyToggle} scope={scope} lifetime={runtime.account} enabled={operations.active && state.noticeAccepted && code !== "Assistant.Notice.AcceptanceRequired"} selectedId={selectedId} retentionDays={state.retentionDays} onNew={() => select(null)} onSelect={select} actions={actions}
     onRetentionInfo={() => { setHistoryOpen(false); setRetentionOpen(true); }}
     onActions={phone ? (conversation) => { setHistoryOpen(false); setPhoneActions({ title: assistantConversationTitle(conversation, t), items: actions(conversation) }); } : undefined} />;
   const editingProposal = !!selectedId && runtime.messages.some(({ proposal }) => proposal &&

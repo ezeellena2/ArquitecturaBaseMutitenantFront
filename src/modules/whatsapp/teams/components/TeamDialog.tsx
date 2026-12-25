@@ -213,7 +213,7 @@ function TeamFormBody({ scope, team, assistantTenantId, proposed, onClose }: {
   const membersLabel = t(organization ? "whatsapp:teams.form.members" : "whatsapp:teams.form.operators");
   return <form noValidate onSubmit={(event) => { void submit(event); }} className="flex min-h-0 flex-col">
     <DialogBody>
-      <div className="grid gap-3.5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
         <div className={organization ? undefined : "md:col-span-2"}>
           <FormField label={t("whatsapp:teams.form.name")} required error={errors.name?.message}>
             <Input autoComplete="off" maxLength={nameMaxLength} {...form.register("name", { onChange: clear })} />

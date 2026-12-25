@@ -6,7 +6,7 @@ import { clickForResponse, forceBusinessLogin, requireProblem, runBusinessDepend
 import { selectMobileBarCases } from "./e2e-completo-seleccion-movil.mjs";
 import { cleanupContinuationSessions } from "./e2e-completo-continuacion.mjs";
 import { assertViewport } from "./e2e-completo-personal.mjs";
-import { pickerButton } from "./e2e-pieza.mjs";
+import { markOption, pickerButton } from "./e2e-pieza.mjs";
 
 const definition = (number, actor, action, route, expected, covers = []) => ({ id: `SUP-RO-${number}`, area: "Roles y permisos de empresa", actor, action, route, expected, covers, critical: true,
   source: "docs/features/roles.md; docs/features/organizaciones.md; docs/features/inicio.md" });
@@ -118,8 +118,7 @@ async function invite(h, page, email, company, role) {
   await dialog.getByRole("textbox", { name: "Correo", exact: true }).fill(email);
   await pickerButton(dialog, "Empresa").click();
   await page.getByRole("option", { name: company.name, exact: true }).click();
-  await dialog.getByRole("button", { name: "Roles en la empresa", exact: true }).click();
-  await page.getByRole("menuitemcheckbox", { name: role.name, exact: true }).click(); await page.keyboard.press("Escape");
+  await markOption(page, dialog, "Roles en la empresa", role.name);
   const issued = await clickForResponse(page, dialog.getByRole("button", { name: "Invitar", exact: true }), "/api/users/invitations", "POST", 201);
   const { invitationId } = await issued.json(); assert.ok(invitationId); await dialog.waitFor({ state: "hidden" });
   const list = await read(h, page, `/api/users/paged?search=${encodeURIComponent(email)}&pageSize=100`);

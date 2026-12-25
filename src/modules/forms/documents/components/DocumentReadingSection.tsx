@@ -9,6 +9,7 @@ import { ListCard } from "@/shared/ui/app/ListRow";
 import { Button } from "@/shared/ui/button";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
 import { Dialog, DialogBody, DialogContent, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
+import { FilterBar } from "@/shared/ui/FilterBar";
 import { FormError } from "@/shared/ui/FormError";
 import { FormField } from "@/shared/ui/FormField";
 import { Picker } from "@/shared/ui/Picker";
@@ -94,6 +95,7 @@ function ReadingPrecision({ form, questions }: { form: FormReference; questions:
   const format = useFormat();
   const [examples, setExamples] = useState(false);
   const [sort, setSort] = useState("-precision");
+  const { phone } = useAppChrome();
   const narrow = useMediaQuery("(max-width: 1023px)", { ignorePrint: true });
   const query = useQuery({
     queryKey: [...readingQueryRoot(form.scope, form.id), "stats"],
@@ -111,6 +113,8 @@ function ReadingPrecision({ form, questions }: { form: FormReference; questions:
   return <div className="grid gap-2">
     <h3 className="text-sm font-bold">{t("forms:documents.performance")}</h3>
     {query.data && <p>{t("forms:documents.confirmedRun", { n: format.formatInteger(query.data.confirmedRun) })}</p>}
+    {narrow && !phone && query.data && query.data.precision.length > 1 ? <FilterBar label={t("forms:documents.performance")} filters={[]}
+      onClear={() => setSort("-precision")} className="border-0 md:p-0" sort={{ columns, value: sort, onChange: setSort }} /> : null}
     <DataTable columns={columns} rows={sortRows(query.data?.precision ?? [], columns, sort)} rowKey={(row) => row.fieldId}
       preferList={narrow} mobileRow={(row) => <ListCard title={row.label} fields={[
         { label: t("forms:documents.readCount"), value: format.formatInteger(row.read) },

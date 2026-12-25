@@ -17,6 +17,7 @@ import { FormError } from "@/shared/ui/FormError";
 import { FormField } from "@/shared/ui/FormField";
 import { FormSkeleton } from "@/shared/ui/FormSkeleton";
 import { NumberField } from "@/shared/ui/fields/NumberField";
+import { WhatsAppIcon } from "@/shared/ui/icons";
 import { Picker } from "@/shared/ui/Picker";
 import { Section, SectionFields } from "@/shared/ui/Section";
 import type { PlatformWhatsAppSettingsResponse } from "../../api/types";
@@ -62,7 +63,7 @@ const valuesOf = (settings: PlatformWhatsAppSettingsResponse): PartForm => ({
 export function PlatformWhatsAppSettingsPart(props: PlatformSettingsPartProps) {
   const { t } = useTranslation(["whatsapp", "common"]);
   const settings = useQuery({ queryKey: platformWhatsAppSettingsKey, queryFn: ({ signal }) => fetchPlatformWhatsAppSettings(signal), meta: { silent: true } });
-  if (!settings.data) return <Section title={t("whatsapp:settings.platform.title")} phone="inset">
+  if (!settings.data) return <Section title={t("whatsapp:settings.platform.title")} headingIcon={<WhatsAppIcon className="size-4" />} phone="inset">
     {settings.isError ? <FormError message={apiErrorMessage(settings.error, t)} /> : <FormSkeleton zones={1} />}
   </Section>;
   return <PartEditor {...props} settings={settings.data} reload={async () => (await settings.refetch()).data} />;
@@ -93,7 +94,7 @@ function PartEditor({ settings, reload, register, onChange }: PlatformSettingsPa
   const errors = form.formState.errors;
   const help = (field: NumericField) => t(`whatsapp:settings.platform.fieldHelp.${field}`, { min: format.formatInteger(bounds[field].minimum), max: format.formatInteger(bounds[field].maximum) });
 
-  return <Section title={t("whatsapp:settings.platform.title")} help={t("whatsapp:settings.platform.help")} phone="inset">
+  return <Section title={t("whatsapp:settings.platform.title")} headingIcon={<WhatsAppIcon className="size-4" />} help={t("whatsapp:settings.platform.help")} phone="inset">
     <SectionFields className="grid gap-3.5 lg:grid-cols-2 lg:gap-x-5">
       <div className="flex flex-col lg:col-span-2">
         <FormField label={t("whatsapp:settings.platform.fields.allowedCountries")} help={t("whatsapp:settings.platform.fieldHelp.allowedCountries")} error={errors.allowedCountries?.message}>

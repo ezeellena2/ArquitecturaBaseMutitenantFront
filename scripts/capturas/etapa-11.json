@@ -655,7 +655,7 @@
               "counts": {
                 "customers": 5,
                 "internal": 2,
-                "untaken": 2
+                "untaken": 1
               }
             }
           },
@@ -7612,7 +7612,7 @@
               "counts": {
                 "customers": 5,
                 "internal": 2,
-                "untaken": 2
+                "untaken": 1
               }
             }
           },

@@ -111,7 +111,7 @@ export function createFormRecordColumns(input: {
       id: "number",
       header: t("forms:records.columns.number"),
       type: "custom",
-      width: "7.5rem",
+      width: "8.5rem",
       pinned: "left",
       mobile: "primary",
       sortable: true,

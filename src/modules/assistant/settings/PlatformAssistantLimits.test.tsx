@@ -38,7 +38,7 @@ it("muestra los tres máximos y guarda juntos los valores dentro de sus rangos",
   for (const outside of ["0", "51"]) {
     fireEvent.change(offers, { target: { value: outside } });
     await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
-    expect(await within(section).findByText("Ingresá un número entero dentro del rango indicado.")).toBeVisible();
+    expect(await within(section).findByText("Ingresá un número entero de 1 a 50.")).toBeVisible();
     expect(updates).toHaveLength(0);
   }
 
@@ -99,7 +99,7 @@ it("muestra las consultas a la vez y las guarda dentro de sus rangos (KAN-708)",
 
   fireEvent.change(perOrganization, { target: { value: "0" } });
   await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
-  expect(await within(section).findByText("Ingresá un número entero dentro del rango indicado.")).toBeVisible();
+  expect(await within(section).findByText(/^Ingresá un número entero de 1 a \d/u)).toBeVisible();
   expect(updates).toHaveLength(0);
 
   fireEvent.change(perOrganization, { target: { value: "3" } });
@@ -115,3 +115,14 @@ it("sin los topes en la respuesta (un back anterior) no muestra la sección ni l
   await screen.findByRole("region", { name: "Presupuestos" });
   expect(screen.queryByRole("region", { name: "Consultas a la vez" })).not.toBeInTheDocument();
 });
+
+it.each([["limits", "Consultas por persona por día", "999999999999", "2.147.483.647"], ["retention", "Días sin actividad para borrar una conversación", "31", "30"]])(
+  "al pasarse del máximo en %s, el error lo dice", async (tab, label, typed, maximum) => {
+    settingsHandlers();
+    const app = mountSettings(platformManager, `${page}?tab=${tab}`);
+    const field = await screen.findByRole("textbox", { name: label });
+    await waitFor(() => expect(field).not.toHaveValue(""));
+    fireEvent.change(field, { target: { value: typed } });
+    await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    expect(await screen.findByText(`Ingresá un número entero de 1 a ${maximum}.`)).toBeVisible();
+  }, 15_000);

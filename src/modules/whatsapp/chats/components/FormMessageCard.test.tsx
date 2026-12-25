@@ -117,6 +117,8 @@ describe("FormMessageCard en MessageThread (E14 · F8)", () => {
     const team = mountFormThread([message]);
     expect(await screen.findByText(notice)).toBeVisible();
     expect(screen.getByText("Respuesta original")).toBeVisible();
+    // La tarjeta es angosta a 768: el rótulo de una pregunta no se parte en medio de una palabra.
+    expect(screen.getByText("Observaciones")).toHaveClass("wrap-break-word");
     team.unmount();
     mountFormThread([message], { perspective: { kind: "person", organizationName: "La organización" } });
     expect(await screen.findByText("Respuesta original")).toBeVisible();

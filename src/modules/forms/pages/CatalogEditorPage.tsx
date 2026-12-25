@@ -206,7 +206,7 @@ function SavedCatalogEditor({ id }: { id: string }) {
   if (catalog.isPending) return <CatalogLoading id={id} />;
   if (!catalog.data) {
     return isNotFoundError(catalog.error)
-      ? <NotFoundPage homePath={homeOf("business")} screen={t("forms:catalog.screen")} back={back} />
+      ? <NotFoundPage homePath={homeOf("business")} back={back} />
       : <LoadErrorPage onRetry={() => { void catalog.refetch(); }} screen={t("forms:catalog.screen")} back={back} />;
   }
   return <LoadedCatalogEditor id={id} targets={targets} />;
@@ -522,6 +522,7 @@ function LoadedCatalogEditor({ id, targets }: { id: string; targets: CatalogProp
 function NewCatalogEditor() {
   const back = useCatalogsBack();
   const { t } = useTranslation(["forms", "common"]);
+  useBreadcrumbLeaf(t("forms:catalogs.new"));
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { phone } = useAppChrome();

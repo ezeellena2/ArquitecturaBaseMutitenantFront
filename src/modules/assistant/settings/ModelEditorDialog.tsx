@@ -23,9 +23,9 @@ import { ReadOnlyField } from "@/shared/ui/ReadOnlyField";
 import { SegmentedControl } from "@/shared/ui/SegmentedControl";
 import { assistantStateQueryKey, type AssistantScope } from "../api/assistant";
 import { assistantModelsRoot, createAssistantModel, updateAssistantModel } from "../api/models";
-import { firstModelPart, isLongContextField, modelErrorFields, modelFormSchema, modelFormValues, modelPartOf, modelParts, type ModelFormOutput, type ModelFormValues, type ModelPart } from "./modelForm";
+import { firstModelPart, isLongContextField, modelErrorFields, modelFormSchema, modelFormValues, modelPartOf, modelParts, modelTokensRange, type ModelFormOutput, type ModelFormValues, type ModelPart } from "./modelForm";
 import { ModelCapabilityFields, ModelLimitFields } from "./ModelTechnicalFields";
-import { assistantModelNameMaxLength, assistantProviderModelIdMaxLength } from "./settingsForm";
+import { assistantModelNameMaxLength, assistantProviderModelIdMaxLength, integerRangeMessage } from "./settingsForm";
 import { usePrivateSettingsOperation } from "./usePrivateSettingsOperation";
 
 /// Lo que comprueba «Siguiente» antes de pasar de parte, en un alta.
@@ -60,7 +60,7 @@ export function ModelEditorDialog({ scope, cancellationSignal, model, currency, 
   const [focusRequest, setFocusRequest] = useState<{ to: "error" | "part" } | null>(null);
   const focused = useRef<typeof focusRequest>(null);
   const [invalidFields, setInvalidFields] = useState<ReadonlySet<FieldPath<ModelFormValues>>>(new Set());
-  const schema = useMemo(() => modelFormSchema(t), [t]);
+  const schema = useMemo(() => modelFormSchema(t, format), [t, format]);
   const { form, version, wrote } = useEditForm<AssistantModelPriceResponse | undefined, ModelFormValues, ModelFormOutput>({
     read: model, resolver: zodResolver(schema), toValues: modelFormValues, shouldFocusError: false });
   const longContext = useWatch({ control: form.control, name: "technical.longContext.enabled" });
@@ -107,8 +107,8 @@ export function ModelEditorDialog({ scope, cancellationSignal, model, currency, 
   }
   /// Un texto que no se pudo leer como número o tarifa queda marcado en su campo.
   function markInvalid(fields: readonly FieldPath<ModelFormValues>[]) {
-    for (const field of fields) form.setError(field, { type: "validate", message: t(field.endsWith("Tokens") || field.endsWith("inputTokensThreshold")
-      ? "assistant:settings.validation.limit" : "assistant:settings.validation.technicalPrice") });
+    for (const field of fields) form.setError(field, { type: "validate", message: field.endsWith("Tokens") || field.endsWith("inputTokensThreshold")
+      ? integerRangeMessage(t, format, modelTokensRange) : t("assistant:settings.validation.technicalPrice") });
   }
   async function next() {
     if (part === "limits") return;

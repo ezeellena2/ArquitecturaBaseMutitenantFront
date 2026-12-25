@@ -38,12 +38,12 @@ export function TemplatePdfEditor({ design, title, questions, editable, onChange
     onChange({ ...draft, ...value });
   }
 
-  return <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(20rem,2fr)_minmax(15rem,3fr)]">
+  return <div className="grid min-w-0 grid-cols-1 gap-4 max-md:m-3 lg:grid-cols-[minmax(20rem,2fr)_minmax(15rem,3fr)]">
     <Section title={t("forms:pdf.document")} phone="inset">
       <SectionFields className="flex flex-col gap-4">
         <FormField label={t("forms:pdf.name")} required><Input value={draft.name} disabled={!editable}
           onChange={(event) => change({ name: event.target.value })} /></FormField>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <FormField label={t("forms:pdf.style")}>
             <Picker options={styles.map((value) => ({ value, label: t(`forms:pdf.styles.${value}`) }))} value={draft.style}
               disabled={!editable} onChange={(value) => { const style = styles.find((option) => option === value); if (style) change({ style }); }} />
