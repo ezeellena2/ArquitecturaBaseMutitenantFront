@@ -2,6 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useEffectEvent, useRef } from "react";
 import { useAuth } from "react-oidc-context";
 import { announceSignOut, listenForSignOutElsewhere, sideOfAccess, type SignOutSide } from "./signOutChannel";
+import { isSessionHeld } from "./sessionHold";
 import { beginSignOut, cancelSignOut, isSignOutInProgress } from "./signOutStatus";
 import type { Access } from "@/tenancy/access";
 
@@ -45,7 +46,8 @@ export function useSignOut(access?: Access) {
 /// no trae los tokens, que viven en memoria. No vuelve a avisar.
 ///
 /// Sin sesión en memoria no hay nada que cerrar, salvo la que traiga una recuperación silenciosa en curso: esa se cierra
-/// apenas llega, si es del mismo lado. Si esta pestaña ya estaba saliendo, sigue la suya.
+/// apenas llega, si es del mismo lado. Si esta pestaña ya estaba saliendo, sigue la suya. Si espera con algo sin guardar a que
+/// la persona vuelva a ingresar, su sesión ya terminó: sale otra cuenta, y lo escrito se queda (`sessionHold.ts`).
 export function useSignOutFromOtherTabs(leave: () => void = () => globalThis.location.assign("/")): void {
   const auth = useAuth();
   const queryClient = useQueryClient();
@@ -54,7 +56,7 @@ export function useSignOutFromOtherTabs(leave: () => void = () => globalThis.loc
 
   const close = useEffectEvent((side: SignOutSide) => {
     pending.current = null;
-    if (isSignOutInProgress()) return;
+    if (isSignOutInProgress() || isSessionHeld()) return;
     if (!auth.user) {
       if (recovering) pending.current = side;
       return;

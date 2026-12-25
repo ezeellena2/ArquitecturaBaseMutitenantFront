@@ -1,15 +1,4 @@
-const storageKey = "arquitecturabasemt.sessionExpired";
+import { tabFlag } from "@/shared/lib/tabFlag";
 
-export function rememberExpiredSessionNotice(): void {
-  try { globalThis.sessionStorage.setItem(storageKey, "1"); } catch { /* Sin almacenamiento disponible. */ }
-}
-
-export function takeExpiredSessionNotice(): boolean {
-  try {
-    const stored = globalThis.sessionStorage.getItem(storageKey) === "1";
-    globalThis.sessionStorage.removeItem(storageKey);
-    return stored;
-  } catch {
-    return false;
-  }
-}
+/// «Tu sesión venció. Ingresá de nuevo.», para el ingreso que se abre después de una carga de página entera.
+export const sessionExpiredNotice = tabFlag("sessionExpired");

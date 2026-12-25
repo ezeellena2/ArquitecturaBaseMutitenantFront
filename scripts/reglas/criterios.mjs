@@ -8,7 +8,6 @@ export const frozenSessionStorageAuthFiles = new Set([
   "auth/arrivalNotice.ts",
   "auth/authConfig.ts",
   "auth/recoveryAccess.ts",
-  "auth/sessionExpiredNotice.ts",
 ]);
 
 export function placeholders(value) {

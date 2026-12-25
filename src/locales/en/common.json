@@ -289,6 +289,14 @@
     "confirm": "Confirm",
     "confirming": "Confirming…"
   },
+  "sessionEnded": {
+    "title": "Your session ended",
+    "description": "Sign in again to continue. What you wrote wasn't lost.",
+    "otherAccount": "You signed in with a different account. To continue, sign in with the same one as before.",
+    "unavailable": "We couldn't take you back to where you were. The organization may be suspended or you may no longer have access.",
+    "leave": "Leave without saving",
+    "signIn": "Sign in again"
+  },
   "filters": {
     "title": "Filters",
     "clearAll": "Clear all",

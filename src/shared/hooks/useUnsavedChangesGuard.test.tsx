@@ -1,11 +1,13 @@
-import { act, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { Link, RouterProvider, createMemoryRouter, useNavigate, useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import { beforeAll, describe, expect, it, vi } from "vitest";
+import { holdSession } from "@/auth/sessionHold";
 import { useUnsavedChangesGuard } from "./useUnsavedChangesGuard";
 import { configureI18n } from "@/shared/i18n";
+import { discardUnsavedWork, hasUnsavedWork } from "@/shared/lib/unsavedWork";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
 import { Tabs, TabsList, TabsTrigger } from "@/shared/ui/tabs";
 import { renderWithProviders } from "@/test/utils/renderWithProviders";
@@ -82,6 +84,17 @@ function renderEditor(initialEntries = ["/roles/abc"], searchKeys?: readonly str
 async function makeAChange() {
   await userEvent.click(await screen.findByRole("button", { name: "Cambiar algo" }));
   expect(screen.getByText("Con cambios")).toBeInTheDocument();
+}
+
+/// La sesión termina con cambios. `leave` toca «Salir sin guardar» con el puntero de verdad: un diálogo oculto encima lo dejaría
+/// sin responder.
+function holdUntilLeaving() {
+  const result = vi.fn();
+  act(() => { void holdSession({ access: "business", account: "lucia", signInHref: "/login/empresa", resume: async () => undefined }).then(result); });
+  return { async leave() {
+    await userEvent.click(within(screen.getByRole("dialog", { name: "Tu sesión se cerró" })).getByRole("button", { name: "Salir sin guardar" }));
+    await waitFor(() => expect(result).toHaveBeenCalledExactlyOnceWith(undefined));
+  } };
 }
 
 describe("useUnsavedChangesGuard", () => {
@@ -243,5 +256,73 @@ describe("useUnsavedChangesGuard", () => {
     const whileDirty = new Event("beforeunload", { cancelable: true });
     window.dispatchEvent(whileDirty);
     expect(whileDirty.defaultPrevented).toBe(true);
+  });
+
+  it("anota lo que no se guardó mientras está en la pantalla, y al descartarlo el navegador no vuelve a preguntar", async () => {
+    renderEditor();
+    await screen.findByRole("button", { name: "Cambiar algo" });
+    expect(hasUnsavedWork()).toBe(false);
+    await makeAChange();
+    expect(hasUnsavedWork()).toBe(true);
+
+    discardUnsavedWork();
+    const leaving = new Event("beforeunload", { cancelable: true });
+    window.dispatchEvent(leaving);
+    expect(leaving.defaultPrevented).toBe(false);
+  });
+
+  it("con «Tu sesión se cerró» a la vista, Atrás no abandona ni tapa el aviso", async () => {
+    const notify = vi.fn();
+    const router = renderEditor(["/roles", "/roles/abc"], undefined, notify);
+    await makeAChange();
+    const held = holdUntilLeaving();
+    expect(await screen.findByRole("dialog", { name: "Tu sesión se cerró" })).toBeVisible();
+
+    await act(() => router.navigate(-1));
+    expect(router.state.location.pathname).toBe("/roles/abc");
+    expect(notify).not.toHaveBeenCalled();
+    await held.leave();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
+    // Después, Atrás vuelve a preguntar.
+    await act(() => router.navigate(-1));
+    expect(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" })).toBeVisible();
+  });
+
+  it("con el aviso a la vista, lo que se terminó de guardar sale de la pantalla", async () => {
+    const router = renderEditor();
+    await makeAChange();
+    const held = holdUntilLeaving();
+    expect(await screen.findByRole("dialog", { name: "Tu sesión se cerró" })).toBeVisible();
+
+    // La respuesta de un guardado aceptado antes llega con el aviso puesto.
+    act(() => screen.getByText("Guardar y pasar al siguiente").click());
+    await waitFor(() => expect(router.state.location.pathname).toBe("/roles/def"));
+    await held.leave();
+  });
+
+  it("si la pregunta ya estaba abierta, espera debajo del aviso y vuelve para contestarla", async () => {
+    const router = renderEditor(["/roles", "/roles/abc"]);
+    await makeAChange();
+    await act(() => router.navigate(-1));
+    expect(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" })).toBeVisible();
+
+    const held = holdUntilLeaving();
+    expect(await screen.findByRole("dialog", { name: "Tu sesión se cerró" })).toBeVisible();
+    await act(() => router.navigate(-1));
+    await held.leave();
+
+    expect(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" })).toBeVisible();
+    await userEvent.click(screen.getByRole("button", { name: "Seguir editando" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(router.state.location.pathname).toBe("/roles/abc");
+  });
+
+  it("al irse de la pantalla ya no queda nada anotado", async () => {
+    renderEditor();
+    await makeAChange();
+    expect(hasUnsavedWork()).toBe(true);
+    cleanup();
+    expect(hasUnsavedWork()).toBe(false);
   });
 });

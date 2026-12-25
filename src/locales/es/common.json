@@ -289,6 +289,14 @@
     "confirm": "Confirmar",
     "confirming": "Confirmando…"
   },
+  "sessionEnded": {
+    "title": "Tu sesión se cerró",
+    "description": "Ingresá de nuevo para seguir. Lo que escribiste no se perdió.",
+    "otherAccount": "Ingresaste con otra cuenta. Para seguir, ingresá con la misma de antes.",
+    "unavailable": "No pudimos volver a donde estabas. Puede que la organización esté suspendida o que ya no tengas acceso.",
+    "leave": "Salir sin guardar",
+    "signIn": "Ingresar de nuevo"
+  },
   "filters": {
     "title": "Filtros",
     "clearAll": "Limpiar todo",

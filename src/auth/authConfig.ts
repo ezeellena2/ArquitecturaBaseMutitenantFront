@@ -26,6 +26,8 @@ export function createAuthConfig(origin = globalThis.location.origin): UserManag
     userStore: new WebStorageStateStore({ store: new InMemoryWebStorage() }),
     stateStore: new WebStorageStateStore({ store: globalThis.sessionStorage }),
     automaticSilentRenew: false,
+    // Una sesión pedida en silencio nunca cambia de persona: lo que se estaba escribiendo sigue solo con su cuenta.
+    validateSubOnSilentRenew: true,
     accessTokenExpiringNotificationTimeInSeconds: 60,
   };
 }

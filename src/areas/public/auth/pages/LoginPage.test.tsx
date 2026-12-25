@@ -7,6 +7,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { takeArrivalNotice } from "@/auth/arrivalNotice";
+import { resumeOtherTab } from "@/auth/resumeOtherTab";
 import { changeCulture, configureI18n } from "@/shared/i18n";
 import { server } from "@/test/mocks/server";
 import { LoginPage } from "./LoginPage";
@@ -44,7 +45,7 @@ beforeAll(async () => {
     { code: "en-US", languageCode: "en", fallbackCulture: "es-AR", isEnabled: true, isDefault: false },
   ]);
 });
-afterEach(async () => { signinRedirect.mockClear(); signoutRedirect.mockReset(); signoutRedirect.mockResolvedValue(null); await changeCulture("es-AR"); });
+afterEach(async () => { resumeOtherTab.forget(); signinRedirect.mockClear(); signoutRedirect.mockReset(); signoutRedirect.mockResolvedValue(null); await changeCulture("es-AR"); });
 beforeEach(() => server.use(http.get("/api/auth/methods", () => HttpResponse.json({ channels: [{ key: "email", countries: [] }, { key: "google", countries: [] }] }))));
 
 function show(access: "consumer" | "business", url: string, completeLogin = vi.fn()) {
@@ -300,6 +301,31 @@ describe("LoginPage", () => {
       state: { returnTo: "/org?tab=1" },
       extraQueryParams: { access: "business", prompt: "login" },
     });
+  });
+
+  it("el ingreso que abrió otra pestaña para seguir lo recuerda hasta ingresar, y su formulario dice por qué se pide", async () => {
+    show("business", "/login/empresa?returnUrl=%2Forg%2Fformularios&session=expired&resume=1");
+
+    await waitFor(() => expect(signinRedirect).toHaveBeenCalledExactlyOnceWith({
+      state: { returnTo: "/org/formularios" },
+      extraQueryParams: { access: "business", prompt: "login" },
+    }));
+    expect(sessionStorage.getItem("arquitecturabasemt.sessionExpired")).toBe("1");
+    expect(resumeOtherTab.isSet()).toBe(true);
+  });
+
+  it("abierto desde otro sitio, el ingreso no se comporta como el de una pestaña que espera", async () => {
+    vi.stubGlobal("opener", { get location(): never { throw new DOMException("Blocked", "SecurityError"); } });
+    try {
+      show("business", "/login/empresa?returnUrl=%2Forg&resume=1");
+      await waitFor(() => expect(signinRedirect).toHaveBeenCalledOnce());
+      expect(resumeOtherTab.isSet()).toBe(false);
+    } finally { vi.unstubAllGlobals(); }
+  });
+
+  it("desde Mi cuenta, la sesión de un operador vuelve a pedir Plataforma", async () => {
+    show("consumer", "/login?returnUrl=%2Fcuenta&session=expired&access=platform");
+    await waitFor(() => expect(signinRedirect).toHaveBeenCalledExactlyOnceWith({ state: { returnTo: "/cuenta" }, extraQueryParams: { access: "platform", prompt: "login" } }));
   });
 
   it("muestra el aviso al volver al formulario empresarial tras el authorize forzado", () => {

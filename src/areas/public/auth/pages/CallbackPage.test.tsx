@@ -3,13 +3,15 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { AuthContext, type AuthContextProps } from "react-oidc-context";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { ErrorResponse } from "oidc-client-ts";
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { resumeOtherTab } from "@/auth/resumeOtherTab";
 import { configureI18n } from "@/shared/i18n";
 import { CallbackPage } from "./CallbackPage";
 import { mainSiteUrl, publicSiteHost } from "@/tenancy/publicSite";
 import { homeOf } from "@/tenancy/access";
 import { PublicSiteHostContext } from "@/tenancy/usePublicSite";
+import { FakeBroadcastChannel } from "@/test/utils/broadcastChannel";
 
 beforeAll(async () => {
   await configureI18n([
@@ -17,6 +19,10 @@ beforeAll(async () => {
     { code: "en-US", languageCode: "en", fallbackCulture: "es-AR", isEnabled: true, isDefault: false },
   ]);
 });
+
+/// Lucía, recién ingresada, con el estado que OIDC conservó.
+const signedInWith = (state: { returnTo: string }) =>
+  ({ access_token: "secreto", profile: { sub: "lucia", access: "business" }, state }) as unknown as AuthContextProps["user"];
 
 function show(auth: Partial<AuthContextProps>, host?: string) {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -38,6 +44,35 @@ function show(auth: Partial<AuthContextProps>, host?: string) {
 }
 
 describe("CallbackPage", () => {
+  afterEach(() => { FakeBroadcastChannel.reset(); sessionStorage.clear(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+
+  it("avisa quién ingresó, sin su token, y lleva a su destino", async () => {
+    vi.stubGlobal("BroadcastChannel", FakeBroadcastChannel);
+    const close = vi.spyOn(globalThis, "close").mockImplementation(() => {});
+    show({ isLoading: false, isAuthenticated: true, user: signedInWith({ returnTo: "/org" }) });
+    expect(await screen.findByText("Destino empresa")).toBeVisible();
+    expect(FakeBroadcastChannel.posted).toEqual([{ side: "public", account: "lucia" }]);
+    expect(close).not.toHaveBeenCalled();
+  });
+
+  it.each([[true, 1], [false, 0]])("el ingreso para seguir en otra pestaña se cierra solo si la que lo abrió sigue ahí (%s), y si queda abierto dice adónde volver", async (openerAlive, closed) => {
+    vi.stubGlobal("BroadcastChannel", FakeBroadcastChannel);
+    vi.stubGlobal("opener", openerAlive ? { location: { origin: globalThis.location.origin, pathname: "/org/formularios" } } : null);
+    const close = vi.spyOn(globalThis, "close").mockImplementation(() => {});
+    resumeOtherTab.remember();
+    const { container } = show({ isLoading: false, isAuthenticated: true, user: signedInWith({ returnTo: "/org" }) });
+
+    expect(await screen.findByRole("heading", { name: "Listo, ya ingresaste" })).toBeVisible();
+    expect(screen.getByText("Volvé a la pestaña anterior: lo que escribiste sigue ahí.")).toBeVisible();
+    expect(FakeBroadcastChannel.posted).toEqual([{ side: "public", account: "lucia" }]);
+    expect(close).toHaveBeenCalledTimes(closed);
+    // Vale para este ingreso: el próximo de esta pestaña va a su destino.
+    expect(resumeOtherTab.isSet()).toBe(false);
+    expect(await axe(container)).toHaveNoViolations();
+    fireEvent.click(screen.getByRole("button", { name: "Seguir en esta pestaña" }));
+    expect(await screen.findByText("Destino empresa")).toBeVisible();
+  });
+
   it("la respuesta OIDC validada dentro del error del proveedor muestra la cuenta sin empresa y permite salir", async () => {
     const signoutRedirect = vi.fn(async () => null);
     const innerError = new ErrorResponse({ error: "access_denied", error_description: "Tenancy.Access.NotMember", userState: { returnTo: "/org/usuarios" } });
@@ -48,6 +83,20 @@ describe("CallbackPage", () => {
     fireEvent.click(screen.getByRole("button", { name: "Salir" }));
     expect(await screen.findByText("Otro ingreso empresa")).toBeVisible(); expect(signoutRedirect).toHaveBeenCalledOnce();
     expect(screen.queryByText(/Tenancy\.Access/u)).not.toBeInTheDocument();
+  });
+
+  it("si en la otra pestaña ya eligió salir sin guardar, este ingreso sigue a su destino", async () => {
+    const close = vi.spyOn(globalThis, "close").mockImplementation(() => {});
+    vi.stubGlobal("opener", { location: { origin: globalThis.location.origin, pathname: "/login/empresa" } });
+    resumeOtherTab.remember();
+    show({ isLoading: false, isAuthenticated: true, user: signedInWith({ returnTo: "/org" }) });
+    expect(await screen.findByText("Destino empresa")).toBeVisible();
+    expect(close).not.toHaveBeenCalled();
+  });
+
+  it("al recargar esta dirección, sin un ingreso para completar, va al inicio", async () => {
+    show({ isLoading: false, isAuthenticated: false });
+    expect(await screen.findByText("Destino personal")).toBeVisible();
   });
 
   it.each([
@@ -139,12 +188,12 @@ describe("CallbackPage", () => {
   });
 
   it("vuelve al destino interno conservado en state, una vez autenticada", async () => {
-    show({ isLoading: false, isAuthenticated: true, user: { state: { returnTo: "/catalogo" } } as AuthContextProps["user"] });
+    show({ isLoading: false, isAuthenticated: true, user: signedInWith({ returnTo: "/catalogo" }) });
     expect(await screen.findByText("Destino catálogo")).toBeVisible();
   });
 
   it("rechaza un destino externo recibido en state", async () => {
-    show({ isLoading: false, isAuthenticated: true, user: { state: { returnTo: "https://evil.example" } } as AuthContextProps["user"] });
+    show({ isLoading: false, isAuthenticated: true, user: signedInWith({ returnTo: "https://evil.example" }) });
     expect(await screen.findByText("Destino personal")).toBeVisible();
     expect(globalThis.location.hostname).not.toBe("evil.example");
   });

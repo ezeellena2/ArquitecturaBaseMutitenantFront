@@ -3,52 +3,17 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { AuthContext, type AuthContextProps } from "react-oidc-context";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { deliverPendingMessages, FakeBroadcastChannel } from "@/test/utils/broadcastChannel";
 import { renderWithProviders } from "@/test/utils/renderWithProviders";
+import { holdSession, useSessionHold } from "./sessionHold";
 import { beginSignOut, cancelSignOut, useIsSigningOut } from "./signOutStatus";
 import { useSignOut, useSignOutFromOtherTabs } from "./useSignOut";
 
 const channelName = "arquitecturabasemt.sign-out";
 
-/// Un BroadcastChannel como el del navegador: entrega en otra tarea a los canales del mismo nombre abiertos al momento de
-/// mandar, nunca al que manda, y no guarda nada para los que se abren después.
-class FakeBroadcastChannel {
-  static readonly open = new Set<FakeBroadcastChannel>();
-  static readonly posted: unknown[] = [];
-  readonly name: string;
-  readonly received: unknown[] = [];
-  onmessage: ((event: MessageEvent) => void) | null = null;
-
-  constructor(name: string) {
-    this.name = name;
-    FakeBroadcastChannel.open.add(this);
-  }
-
-  postMessage(data: unknown): void {
-    if (!FakeBroadcastChannel.open.has(this)) throw new DOMException("The channel is closed.", "InvalidStateError");
-    FakeBroadcastChannel.posted.push(data);
-    for (const target of FakeBroadcastChannel.open) {
-      if (target === this || target.name !== this.name) continue;
-      setTimeout(() => {
-        if (!FakeBroadcastChannel.open.has(target)) return;
-        target.received.push(data);
-        target.onmessage?.(new MessageEvent("message", { data }));
-      });
-    }
-  }
-
-  close(): void {
-    FakeBroadcastChannel.open.delete(this);
-  }
-}
-
 /// Lo que haría otra pestaña del mismo navegador con su propio canal.
 function openOtherTab(): FakeBroadcastChannel {
   return new FakeBroadcastChannel(channelName);
-}
-
-/// Deja correr las entregas pendientes del canal, que salen en otra tarea.
-async function deliverPendingMessages(): Promise<void> {
-  await act(() => new Promise((resolve) => setTimeout(resolve, 10)));
 }
 
 type Session = Partial<Pick<AuthContextProps, "user" | "isLoading" | "activeNavigator" | "signoutRedirect" | "removeUser">>;
@@ -88,8 +53,7 @@ beforeEach(() => vi.stubGlobal("BroadcastChannel", FakeBroadcastChannel));
 
 afterEach(() => {
   cancelSignOut();
-  FakeBroadcastChannel.open.clear();
-  FakeBroadcastChannel.posted.length = 0;
+  FakeBroadcastChannel.reset();
   vi.unstubAllGlobals();
 });
 
@@ -173,6 +137,22 @@ describe("otra pestaña que salió cierra esta (N12)", () => {
     await deliverPendingMessages();
 
     expect(tab.leave).not.toHaveBeenCalled();
+  });
+
+  it("la que espera a que vuelva su cuenta, con algo sin guardar, no se cierra cuando sale otra", async () => {
+    const tab = renderTab(sessionOf("business"));
+    const waiting: { leave?: () => void } = {};
+    const held = renderHook(() => { waiting.leave = useSessionHold()?.leave; });
+    act(() => { void holdSession({ access: "business", account: "ana", signInHref: "/login/empresa", resume: async () => undefined }); });
+    await deliverPendingMessages();
+
+    openOtherTab().postMessage({ type: "signed-out", side: "public" });
+    await deliverPendingMessages();
+    expect(tab.leave).not.toHaveBeenCalled();
+    expect(tab.result.current.signingOut).toBe(false);
+
+    act(() => waiting.leave?.());
+    held.unmount();
   });
 
   it("durante la recuperación silenciosa, cierra la sesión que llega si es del mismo lado", async () => {
