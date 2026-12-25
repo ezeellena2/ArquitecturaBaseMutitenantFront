@@ -7,7 +7,7 @@ import { plainTextBody } from "./test-e2e-real-mail.mjs";
 import { sendWithCooldown } from "./recorrido-usuario-whatsapp.mjs";
 import { openBarMenu, chooseBarAction } from "./e2e-completo-menu-barra.mjs";
 import { selectMobileBarCases } from "./e2e-completo-seleccion-movil.mjs";
-import { pickerButton } from "./e2e-pieza.mjs";
+import { markOption, pickerButton } from "./e2e-pieza.mjs";
 
 const definition = (id, actor, action, route, expected, covers = []) => ({
   id: `BIZ-${id}`, area: "Administración y aislamiento", actor, action, route, expected, covers, critical: true,
@@ -222,17 +222,11 @@ async function invite(h, page, email, { roleName, companyName } = {}) {
   await page.getByRole("button", { name: "Invitar usuario", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Invitar usuario", exact: true });
   await dialog.getByRole("textbox", { name: "Correo", exact: true }).fill(email);
-  if (roleName) {
-    await dialog.getByRole("button", { name: "Roles de la organización", exact: true }).click();
-    await page.getByRole("menuitemcheckbox", { name: roleName, exact: true }).click();
-    await page.keyboard.press("Escape");
-  }
+  if (roleName) await markOption(page, dialog, "Roles de la organización", roleName);
   if (companyName) {
     await pickerButton(dialog, "Empresa").click();
     await page.getByRole("option", { name: companyName, exact: true }).click();
-    await dialog.getByRole("button", { name: "Roles en la empresa", exact: true }).click();
-    await page.getByRole("menuitemcheckbox", { name: "Administrador", exact: true }).click();
-    await page.keyboard.press("Escape");
+    await markOption(page, dialog, "Roles en la empresa", "Administrador");
   }
   const response = await clickForResponse(page, dialog.getByRole("button", { name: "Invitar", exact: true }), "/api/users/invitations", "POST", 201);
   const issued = await response.json();
@@ -244,18 +238,7 @@ async function invite(h, page, email, { roleName, companyName } = {}) {
   return { ...issued, memberId: member.memberId };
 }
 
-async function chooseOrganizationRole(page, width, roleName, selected = true) {
-  await page.getByRole("button", { name: /Roles de la organización/ }).click();
-  if (width === 390) {
-    const sheet = page.getByRole("dialog", { name: "Roles de la organización", exact: true });
-    await sheet.getByRole("checkbox", { name: roleName, exact: true }).setChecked(selected);
-    await sheet.getByRole("button", { name: "Listo", exact: true }).click();
-  } else {
-    const option = page.getByRole("menuitemcheckbox", { name: roleName, exact: true });
-    if (await option.getAttribute("aria-checked") !== String(selected)) await option.click();
-    await page.keyboard.press("Escape");
-  }
-}
+const chooseOrganizationRole = (page, roleName, selected) => markOption(page, page, "Roles de la organización", roleName, selected);
 
 async function switchOrganization(h, page, organization, tenantId) {
   // /org puede ser la ruta anterior y la siguiente: esperar sólo la URL permitiría leer el token anterior.
@@ -512,8 +495,7 @@ export async function runBusinessAccessRepairCases(h) {
     await run("27", ["24", "26"], async () => {
       await as(owner.email); await page.goto(new URL(`/org/empresas/${company.id}`, h.base).href);
       await page.getByRole("button", { name: `Acciones para ${partialName}`, exact: true }).click(); await page.getByRole("menuitem", { name: "Cambiar roles", exact: true }).click();
-      const dialog = page.getByRole("dialog", { name: `Roles de ${partialName}`, exact: true }); await dialog.getByRole("button", { name: "Roles en la empresa", exact: true }).click();
-      await page.getByRole("menuitemcheckbox", { name: companyRole.name, exact: true }).click(); await page.keyboard.press("Escape");
+      const dialog = page.getByRole("dialog", { name: `Roles de ${partialName}`, exact: true }); await markOption(page, dialog, "Roles en la empresa", companyRole.name);
       await clickForResponse(page, dialog.getByRole("button", { name: "Guardar cambios", exact: true }), `/api/companies/${company.id}/members/${partial.memberId}/roles`, "PUT");
       const assigned = await read(h, page, `/api/roles/${companyRole.id}`); assert.equal(assigned.userCount, 1); await page.goto(new URL(`/org/roles/${companyRole.id}`, h.base).href);
       assert.equal(await pickerButton(page, "Vale en").isDisabled(), true); await filterRolesByCompany(h, page, company);
@@ -534,7 +516,7 @@ export async function runBusinessAccessRepairCases(h) {
       await live.goto(new URL("/org/roles", h.base).href); await live.getByRole("heading", { name: "Roles y permisos", exact: true }).waitFor(); const original = await read(h, live, "/api/me"); assert.equal(original.activeTenantId, owner.me.activeTenantId); assert.equal((await h.api(live, "/api/roles/paged")).status(), 200);
       capturePage = page; const restored = await forceBusinessLogin(h, page, owner.email); currentEmail = owner.email; assert.equal(restored.id, owner.me.id);
       capturePage = live; assert.equal((await read(h, live, "/api/me")).id, original.id); assert.equal((await h.api(live, "/api/roles/paged")).status(), 200);
-      capturePage = page; await page.goto(new URL(`/org/usuarios/${cachedMember.memberId}`, h.base).href); await chooseOrganizationRole(page, h.width, cachedRole.name, false); await clickForResponse(page, page.getByRole("button", { name: "Guardar cambios", exact: true }), `/api/users/${cachedMember.memberId}`, "PUT"); assert.deepEqual((await read(h, page, `/api/users/${cachedMember.memberId}`)).roles, []);
+      capturePage = page; await page.goto(new URL(`/org/usuarios/${cachedMember.memberId}`, h.base).href); await chooseOrganizationRole(page, cachedRole.name, false); await clickForResponse(page, page.getByRole("button", { name: "Guardar cambios", exact: true }), `/api/users/${cachedMember.memberId}`, "PUT"); assert.deepEqual((await read(h, page, `/api/users/${cachedMember.memberId}`)).roles, []);
       capturePage = live; await requireProblem(await h.api(live, "/api/roles/paged"), 403, "Http.Forbidden"); const changed = await read(h, live, "/api/me"); assert.equal(changed.id, original.id); assert.equal(changed.activeTenantId, original.activeTenantId); requireOrganizationPermissions(changed, []);
       return "Pestaña viva propia conservó identidad/token y pasó Roles200→403 sin recarga ni reingreso después de retirar roles.read por UI; Me quedó sin permisos.";
     });
@@ -719,7 +701,7 @@ export async function runBusinessCases(h) {
   await run("03", ["01", "02"], async () => {
     partial = await invite(h, page, partialEmail);
     await page.goto(new URL(`/org/usuarios/${partial.memberId}`, h.base).href);
-    await chooseOrganizationRole(page, h.width, roleA.name);
+    await chooseOrganizationRole(page, roleA.name);
     await clickForResponse(page, page.getByRole("button", { name: "Guardar cambios", exact: true }), `/api/users/${partial.memberId}`, "PUT");
     const detail = await read(h, page, `/api/users/${partial.memberId}`);
     assert.deepEqual(detail.roles.map((role) => role.id), [roleA.id]);
@@ -1038,9 +1020,7 @@ export async function runBusinessCases(h) {
     await page.getByRole("button", { name: `Acciones para ${partialName}`, exact: true }).click();
     await page.getByRole("menuitem", { name: "Cambiar roles", exact: true }).click();
     const dialog = page.getByRole("dialog", { name: `Roles de ${partialName}`, exact: true });
-    await dialog.getByRole("button", { name: "Roles en la empresa", exact: true }).click();
-    await page.getByRole("menuitemcheckbox", { name: companyRole.name, exact: true }).click();
-    await page.keyboard.press("Escape");
+    await markOption(page, dialog, "Roles en la empresa", companyRole.name);
     await clickForResponse(page, dialog.getByRole("button", { name: "Guardar cambios", exact: true }), `/api/companies/${companyA.id}/members/${partial.memberId}/roles`, "PUT");
     const assigned = await read(h, page, `/api/roles/${companyRole.id}`); assert.equal(assigned.userCount, 1);
     await page.goto(new URL(`/org/roles/${companyRole.id}`, h.base).href);
@@ -1066,7 +1046,7 @@ export async function runBusinessCases(h) {
     await as(a.email);
     settingsRole = await createReadRole(h, page, `Lectura Configuración ${tag}`, "Ver la configuración", { area: "Configuración" });
     await page.goto(new URL(`/org/usuarios/${empty.memberId}`, h.base).href);
-    await chooseOrganizationRole(page, h.width, settingsRole.name);
+    await chooseOrganizationRole(page, settingsRole.name);
     await clickForResponse(page, page.getByRole("button", { name: "Guardar cambios", exact: true }), `/api/users/${empty.memberId}`, "PUT");
     const detail = await read(h, page, `/api/users/${empty.memberId}`);
     assert.deepEqual(detail.roles.map((role) => role.id), [settingsRole.id]);
@@ -1109,7 +1089,7 @@ export async function runBusinessCases(h) {
       assert.equal((await read(h, live, "/api/me")).id, original.id, "La pestaña conserva el token real del miembro, pese a la otra cookie del navegador.");
       assert.equal((await h.api(live, "/api/roles/paged")).status(), 200, "El token viejo debe seguir válido antes de revocar el permiso.");
       await page.goto(new URL(`/org/usuarios/${invitationB.memberId}`, h.base).href);
-      await chooseOrganizationRole(page, h.width, roleB.name, false);
+      await chooseOrganizationRole(page, roleB.name, false);
       await clickForResponse(page, page.getByRole("button", { name: "Guardar cambios", exact: true }), `/api/users/${invitationB.memberId}`, "PUT");
       assert.deepEqual((await read(h, page, `/api/users/${invitationB.memberId}`)).roles, []);
       await requireProblem(await h.api(live, "/api/roles/paged"), 403, "Http.Forbidden");
@@ -1127,9 +1107,7 @@ export async function runBusinessCases(h) {
     await page.getByRole("button", { name: `Acciones para ${sole.displayName}`, exact: true }).click();
     await page.getByRole("menuitem", { name: "Cambiar roles", exact: true }).click();
     const dialog = page.getByRole("dialog", { name: `Roles de ${sole.displayName}`, exact: true });
-    await dialog.getByRole("button", { name: "Roles en la empresa", exact: true }).click();
-    await page.getByRole("menuitemcheckbox", { name: "Administrador", exact: true }).click();
-    await page.keyboard.press("Escape");
+    await markOption(page, dialog, "Roles en la empresa", "Administrador", false);
     const roles = await clickForResponse(page, dialog.getByRole("button", { name: "Guardar cambios", exact: true }), `/api/companies/${companyB.id}/members/${sole.memberId}/roles`, "PUT", 409);
     const problem = await requireProblem(roles, 409, "Companies.Membership.LastCompanyAdmin");
     await dialog.getByText(problem.detail, { exact: true }).waitFor();

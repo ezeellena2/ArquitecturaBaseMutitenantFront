@@ -356,11 +356,14 @@ export async function customerWrites(org, text) {
 
 /** La conversación de ese teléfono en la bandeja (Clientes, o Internos con `inbox: "internal"`), sin mostrarlo. */
 export async function conversationOf(page, phone, { inbox = "customers" } = {}) {
-  const list = await assistantApi(page, { route: chatsApiOf(inbox) });
-  assert.equal(list.status, 200, `La bandeja respondió ${list.status}.`);
-  const conversation = list.body.conversations.items.find((item) => item.displayNumber === phone);
-  assert.ok(conversation, "La conversación de esa persona está en la bandeja.");
-  return conversation;
+  // El mensaje entra por la cola: con la máquina cargada, el chat puede tardar un momento en aparecer.
+  for (const deadline = Date.now() + 15_000; ; await pause(300)) {
+    const list = await assistantApi(page, { route: chatsApiOf(inbox) });
+    assert.equal(list.status, 200, `La bandeja respondió ${list.status}.`);
+    const conversation = list.body.conversations.items.find((item) => item.displayNumber === phone);
+    if (conversation) return conversation;
+    assert.ok(Date.now() < deadline, "La conversación de esa persona está en la bandeja.");
+  }
 }
 
 /** El chat por su dirección (en Internos, con `?inbox=internal`): su detalle y los formularios que se le pueden mandar, como los lee la pantalla. */
@@ -381,9 +384,9 @@ export async function openChat(page, base, conversationId, { inbox = "customers"
 
 export const chatLog = (page) => page.getByRole("log", { name: /^Mensajes con /u });
 
-/** En el teléfono, lo que no está a la vista va en el ⋮ de la barra (moreActions de Page). */
+/** En el teléfono, lo que no está a la vista va en el ⋮ de la barra (moreActions de Page). Mientras una acción espera su respuesta («Tomar»), no se abre (115). */
 async function barAction(page, label) {
-  await visibleFirst(page.getByRole("button", { name: /^Acciones de /u })).click();
+  await visibleFirst(page.getByRole("button", { name: /^Acciones de /u }).and(page.locator(':not([aria-busy="true"])'))).click();
   await page.getByRole("menuitem", { name: label, exact: true }).click();
 }
 

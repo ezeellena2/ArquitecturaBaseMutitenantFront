@@ -473,7 +473,7 @@ async function verifyVoidWithOpenApproval(owner, approver, roleId) {
   log("E21-anular-abierta", `${voided.displayNumber} cerró su tarea, salió de la planilla, los conteos y el Excel, y aparece con «Anulada».`);
 }
 
-/** Dos personas del rol deciden la misma respuesta: una recibe 200 y la otra 409; la pantalla avisa que la aprobación cambió. */
+/** Dos personas del rol deciden la misma respuesta: una recibe 200 y la otra 409; la pantalla avisa que otra persona ya la resolvió. */
 async function verifyConcurrentDecision(owner, approver, env, roleId, newPage) {
   const second = await newPage();
   await acceptInvitation(owner, second, env, roleId);
@@ -493,8 +493,8 @@ async function verifyConcurrentDecision(owner, approver, env, roleId, newPage) {
   assert.equal(first.state, "Approved");
   const late = await act(second, apiResponse("POST", `${record}/decision`), () => button(confirmation, "Aprobar").click(), { status: 409 });
   assert.equal((await late.json()).code, "Forms.Approval.AlreadyDecided");
-  await visible(second.getByText("La aprobación cambió. Volvé a revisar el estado antes de decidir.", { exact: true })).waitFor();
-  log("E21-decision-concurrente", `${receipt.displayNumber}: la primera decisión respondió 200 y la segunda 409 (Forms.Approval.AlreadyDecided) con «La aprobación cambió».`);
+  await visible(second.getByText("Otra persona ya resolvió esta respuesta.", { exact: true }).first()).waitFor();
+  log("E21-decision-concurrente", `${receipt.displayNumber}: la primera decisión respondió 200 y la segunda 409 (Forms.Approval.AlreadyDecided) con «Otra persona ya resolvió esta respuesta.».`);
 }
 
 /** Los escenarios que sumó la revisión de E21, en el orden en que se apoyan (cada uno con sus formularios). */

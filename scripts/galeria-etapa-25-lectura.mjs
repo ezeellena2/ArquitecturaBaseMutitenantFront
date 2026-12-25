@@ -20,11 +20,11 @@ const currencies = { catalogRef: id(2530), name: "Monedas", source: "Manual", va
 const readingFields = [
   { key: "originBank", label: "Banco o billetera de origen", validations: ["BankFromAccount"] },
   { key: "originAccount", label: "Cuenta de origen", validations: ["CbuCvu"] },
-  { key: "originName", label: "Titular de origen" },
+  { key: "originHolder", label: "Titular de origen" },
   { key: "originTaxId", label: "CUIT o CUIL de origen", validations: ["TaxId"] },
   { key: "destinationBank", label: "Banco o billetera de destino", validations: ["BankFromAccount"] },
   { key: "destinationAccount", label: "Cuenta de destino", validations: ["CbuCvu"] },
-  { key: "destinationName", label: "Titular de destino" },
+  { key: "destinationHolder", label: "Titular de destino" },
   { key: "destinationTaxId", label: "CUIT o CUIL de destino", validations: ["TaxId"] },
   { key: "amount", label: "Monto", type: "Number", required: true, validations: ["Amount"], decimals: 2, duplicate: true },
   { key: "currency", label: "Moneda", type: "Choice", catalogRef: currencies.catalogRef },
@@ -151,7 +151,7 @@ export function sentDocumentChatApp() {
   if (!source || !photo?.base64Body) throw new Error("Faltan el hilo o el archivo de ejemplo.");
 
   const { conversation, messages } = source.body;
-  const [incoming, outgoing] = messages.items;
+  const [outgoing, incoming] = messages.items;
   const fileId = id(2591);
   const actionId = id(2592);
   const submitted = { ...incoming, kind: "Media", mediaKind: "Image", text: "Te paso la transferencia de Ferretería Rosales",
@@ -187,7 +187,7 @@ export function chatSharedContactApp() {
   const responses = app.responses.map((response) => {
     if (!response.body?.messages) return response;
     const { conversation, messages } = response.body;
-    const [incoming, outgoing] = messages.items;
+    const [outgoing, incoming] = messages.items;
     const at = (time) => `2026-10-17T${time}Z`;
     const delivery = "Te preparé el formulario «Entrega de pedido» para que lo completes.";
     const form = (position, time, note) => ({

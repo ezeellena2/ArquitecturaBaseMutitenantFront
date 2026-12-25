@@ -7494,15 +7494,6 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
-                    "kind": "Text",
-                    "direction": "Inbound",
-                    "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
-                    "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
-                  },
-                  {
                     "id": "00000000-0000-4000-8000-000000002310",
                     "kind": "Text",
                     "direction": "Outbound",
@@ -7511,6 +7502,15 @@
                     "status": "Read",
                     "createdAtUtc": "2026-10-16T14:00:00Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T13:59:00Z"
                   }
                 ],
                 "page": 1,
@@ -7835,15 +7835,6 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
-                    "kind": "Text",
-                    "direction": "Inbound",
-                    "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
-                    "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
-                  },
-                  {
                     "id": "00000000-0000-4000-8000-000000002310",
                     "kind": "Text",
                     "direction": "Outbound",
@@ -7852,6 +7843,15 @@
                     "status": "Read",
                     "createdAtUtc": "2026-10-16T14:00:00Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T13:59:00Z"
                   }
                 ],
                 "page": 1,
@@ -8183,15 +8183,6 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
-                    "kind": "Text",
-                    "direction": "Inbound",
-                    "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
-                    "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
-                  },
-                  {
                     "id": "00000000-0000-4000-8000-000000002310",
                     "kind": "Text",
                     "direction": "Outbound",
@@ -8200,6 +8191,15 @@
                     "status": "Read",
                     "createdAtUtc": "2026-10-16T14:00:00Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T13:59:00Z"
                   }
                 ],
                 "page": 1,
@@ -8531,15 +8531,6 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
-                    "kind": "Text",
-                    "direction": "Inbound",
-                    "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
-                    "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
-                  },
-                  {
                     "id": "00000000-0000-4000-8000-000000002310",
                     "kind": "Text",
                     "direction": "Outbound",
@@ -8548,6 +8539,15 @@
                     "status": "Read",
                     "createdAtUtc": "2026-10-16T14:00:00Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T13:59:00Z"
                   }
                 ],
                 "page": 1,
@@ -8872,15 +8872,6 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
-                    "kind": "Text",
-                    "direction": "Inbound",
-                    "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
-                    "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
-                  },
-                  {
                     "id": "00000000-0000-4000-8000-000000002310",
                     "kind": "Text",
                     "direction": "Outbound",
@@ -8889,6 +8880,15 @@
                     "status": "Read",
                     "createdAtUtc": "2026-10-16T14:00:00Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T13:59:00Z"
                   }
                 ],
                 "page": 1,
@@ -9213,15 +9213,6 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
-                    "kind": "Text",
-                    "direction": "Inbound",
-                    "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
-                    "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
-                  },
-                  {
                     "id": "00000000-0000-4000-8000-000000002310",
                     "kind": "Text",
                     "direction": "Outbound",
@@ -9230,6 +9221,15 @@
                     "status": "Read",
                     "createdAtUtc": "2026-10-16T14:00:00Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T13:59:00Z"
                   }
                 ],
                 "page": 1,
@@ -9554,15 +9554,6 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
-                    "kind": "Text",
-                    "direction": "Inbound",
-                    "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
-                    "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
-                  },
-                  {
                     "id": "00000000-0000-4000-8000-000000002310",
                     "kind": "Text",
                     "direction": "Outbound",
@@ -9571,6 +9562,15 @@
                     "status": "Read",
                     "createdAtUtc": "2026-10-16T14:00:00Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T13:59:00Z"
                   }
                 ],
                 "page": 1,
@@ -9895,15 +9895,6 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
-                    "kind": "Text",
-                    "direction": "Inbound",
-                    "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
-                    "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
-                  },
-                  {
                     "id": "00000000-0000-4000-8000-000000002310",
                     "kind": "Text",
                     "direction": "Outbound",
@@ -9912,6 +9903,15 @@
                     "status": "Read",
                     "createdAtUtc": "2026-10-16T14:00:00Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T13:59:00Z"
                   }
                 ],
                 "page": 1,
@@ -10246,15 +10246,6 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
-                    "kind": "Text",
-                    "direction": "Inbound",
-                    "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
-                    "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
-                  },
-                  {
                     "id": "00000000-0000-4000-8000-000000002310",
                     "kind": "Text",
                     "direction": "Outbound",
@@ -10263,6 +10254,15 @@
                     "status": "Read",
                     "createdAtUtc": "2026-10-16T14:00:00Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T13:59:00Z"
                   }
                 ],
                 "page": 1,
@@ -10597,15 +10597,6 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
-                    "kind": "Text",
-                    "direction": "Inbound",
-                    "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
-                    "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
-                  },
-                  {
                     "id": "00000000-0000-4000-8000-000000002310",
                     "kind": "Text",
                     "direction": "Outbound",
@@ -10614,6 +10605,15 @@
                     "status": "Read",
                     "createdAtUtc": "2026-10-16T14:00:00Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T13:59:00Z"
                   }
                 ],
                 "page": 1,
@@ -10948,15 +10948,6 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
-                    "kind": "Text",
-                    "direction": "Inbound",
-                    "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
-                    "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
-                  },
-                  {
                     "id": "00000000-0000-4000-8000-000000002310",
                     "kind": "Text",
                     "direction": "Outbound",
@@ -10965,6 +10956,15 @@
                     "status": "Read",
                     "createdAtUtc": "2026-10-16T14:00:00Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T13:59:00Z"
                   }
                 ],
                 "page": 1,
@@ -11299,15 +11299,6 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
-                    "kind": "Text",
-                    "direction": "Inbound",
-                    "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
-                    "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
-                  },
-                  {
                     "id": "00000000-0000-4000-8000-000000002310",
                     "kind": "Text",
                     "direction": "Outbound",
@@ -11316,6 +11307,15 @@
                     "status": "Read",
                     "createdAtUtc": "2026-10-16T14:00:00Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T13:59:00Z"
                   }
                 ],
                 "page": 1,
@@ -11650,15 +11650,6 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
-                    "kind": "Text",
-                    "direction": "Inbound",
-                    "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
-                    "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
-                  },
-                  {
                     "id": "00000000-0000-4000-8000-000000002310",
                     "kind": "Text",
                     "direction": "Outbound",
@@ -11667,6 +11658,15 @@
                     "status": "Read",
                     "createdAtUtc": "2026-10-16T14:00:00Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T13:59:00Z"
                   }
                 ],
                 "page": 1,
@@ -11991,17 +11991,6 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002312",
-                    "kind": "Media",
-                    "direction": "Inbound",
-                    "author": null,
-                    "text": null,
-                    "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z",
-                    "mediaKind": "Audio",
-                    "transcript": "Se rompió la heladera en la sucursal Centro."
-                  },
-                  {
                     "id": "00000000-0000-4000-8000-000000002310",
                     "kind": "Text",
                     "direction": "Outbound",
@@ -12010,6 +11999,17 @@
                     "status": "Read",
                     "createdAtUtc": "2026-10-16T14:00:00Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002312",
+                    "kind": "Media",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": null,
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T13:59:00Z",
+                    "mediaKind": "Audio",
+                    "transcript": "Se rompió la heladera en la sucursal Centro."
                   }
                 ],
                 "page": 1,
@@ -12334,17 +12334,6 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002312",
-                    "kind": "Media",
-                    "direction": "Inbound",
-                    "author": null,
-                    "text": null,
-                    "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z",
-                    "mediaKind": "Audio",
-                    "transcript": "Se rompió la heladera en la sucursal Centro."
-                  },
-                  {
                     "id": "00000000-0000-4000-8000-000000002310",
                     "kind": "Text",
                     "direction": "Outbound",
@@ -12353,6 +12342,17 @@
                     "status": "Read",
                     "createdAtUtc": "2026-10-16T14:00:00Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002312",
+                    "kind": "Media",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": null,
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T13:59:00Z",
+                    "mediaKind": "Audio",
+                    "transcript": "Se rompió la heladera en la sucursal Centro."
                   }
                 ],
                 "page": 1,
@@ -12691,7 +12691,7 @@
                     "author": null,
                     "text": null,
                     "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z",
+                    "createdAtUtc": "2026-10-16T13:59:00Z",
                     "mediaKind": "Audio",
                     "transcript": null,
                     "transcriptionFailed": true
@@ -13020,15 +13020,6 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
-                    "kind": "Text",
-                    "direction": "Inbound",
-                    "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
-                    "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
-                  },
-                  {
                     "id": "00000000-0000-4000-8000-000000002310",
                     "kind": "Text",
                     "direction": "Outbound",
@@ -13037,6 +13028,15 @@
                     "status": "Read",
                     "createdAtUtc": "2026-10-16T14:00:00Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T13:59:00Z"
                   }
                 ],
                 "page": 1,
@@ -13380,15 +13380,6 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
-                    "kind": "Text",
-                    "direction": "Inbound",
-                    "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
-                    "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
-                  },
-                  {
                     "id": "00000000-0000-4000-8000-000000002310",
                     "kind": "Text",
                     "direction": "Outbound",
@@ -13397,6 +13388,15 @@
                     "status": "Read",
                     "createdAtUtc": "2026-10-16T14:00:00Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T13:59:00Z"
                   }
                 ],
                 "page": 1,
@@ -29158,10 +29158,14 @@
                 },
                 {
                   "code": "USD",
+                  "numericCode": "840",
+                  "minorUnits": 2,
+                  "symbol": "US$",
+                  "displaySymbol": "US$",
                   "name": "Dólar estadounidense",
-                  "displaySymbol": "USD",
-                  "symbol": "$",
-                  "minorUnits": 2
+                  "namePlural": "Dólares estadounidenses",
+                  "isEnabled": true,
+                  "sortOrder": 2
                 }
               ],
               "countries": [
@@ -29422,10 +29426,14 @@
                 },
                 {
                   "code": "USD",
+                  "numericCode": "840",
+                  "minorUnits": 2,
+                  "symbol": "US$",
+                  "displaySymbol": "US$",
                   "name": "Dólar estadounidense",
-                  "displaySymbol": "USD",
-                  "symbol": "$",
-                  "minorUnits": 2
+                  "namePlural": "Dólares estadounidenses",
+                  "isEnabled": true,
+                  "sortOrder": 2
                 }
               ],
               "countries": [
@@ -30458,15 +30466,6 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
-                    "kind": "Text",
-                    "direction": "Inbound",
-                    "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
-                    "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
-                  },
-                  {
                     "id": "00000000-0000-4000-8000-000000002310",
                     "kind": "Text",
                     "direction": "Outbound",
@@ -30475,6 +30474,15 @@
                     "status": "Read",
                     "createdAtUtc": "2026-10-16T14:00:00Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T13:59:00Z"
                   }
                 ],
                 "page": 1,
@@ -30799,15 +30807,6 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
-                    "kind": "Text",
-                    "direction": "Inbound",
-                    "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
-                    "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
-                  },
-                  {
                     "id": "00000000-0000-4000-8000-000000002310",
                     "kind": "Text",
                     "direction": "Outbound",
@@ -30816,6 +30815,15 @@
                     "status": "Read",
                     "createdAtUtc": "2026-10-16T14:00:00Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T13:59:00Z"
                   }
                 ],
                 "page": 1,
@@ -32207,10 +32215,14 @@
                 },
                 {
                   "code": "USD",
+                  "numericCode": "840",
+                  "minorUnits": 2,
+                  "symbol": "US$",
+                  "displaySymbol": "US$",
                   "name": "Dólar estadounidense",
-                  "displaySymbol": "USD",
-                  "symbol": "$",
-                  "minorUnits": 2
+                  "namePlural": "Dólares estadounidenses",
+                  "isEnabled": true,
+                  "sortOrder": 2
                 }
               ],
               "countries": [

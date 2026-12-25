@@ -920,7 +920,7 @@ test("la segunda parte de la base tiene sus pasos en orden, y lo que el preparad
   for (const step of base12bDefinitions) assert.ok(step.title.startsWith("B12B · ") && step.expected && !step.controlled);
   const titles = base12bDefinitions.map((step) => step.title.slice("B12B · ".length));
   for (const expected of ["Un rol en áreas plegables", "Un permiso ajeno da 403 con su texto", "El chat del Inicio sin cupo", "Dos subidas a la vez",
-    "Un modelo nuevo en dos pasos", "Una fecha, un porcentaje y un mes como rango", "Un aviso de cada tipo", "Elegir con la pieza", "Ordenar una tabla",
+    "Un modelo nuevo en tres partes", "Una fecha, un porcentaje y un mes como rango", "Un aviso de cada tipo", "Elegir con la pieza", "Ordenar una tabla",
     "El plazo de los chats y el nombre de los correos", "Salir con dos pestañas abiertas", "Una invitación en cada estado de entrega",
     "Un mensaje «Sin confirmar» revisado", "La clave ilegible en las dos configuraciones", "Invitar hasta el tope"]) assert.ok(titles.includes(expected), expected);
   assert.deepEqual(base12bManualChecks, []);

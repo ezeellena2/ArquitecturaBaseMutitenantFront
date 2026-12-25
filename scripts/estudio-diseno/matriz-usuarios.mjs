@@ -64,6 +64,8 @@ function setup(n, width) {
     delete app.readyText;
     delete app.readyTexts;
   }
+  // Al abrir una fila, la lista pide la ficha de esa persona.
+  if (n === 3 || n === 17) data.push(...user.items.map(row => ({ method: "GET", path: "/api/users/" + row.memberId, status: 200, body: row })));
   if (n === 4) {
     app.hang = endpoint + "?*";
     app.readySelector = '[data-slot="first-load"]';

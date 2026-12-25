@@ -9,7 +9,7 @@ import { fillOtp, accountAddMethodName } from "./test-e2e-real-ui.mjs";
 import { requireE8Control, sendWithCooldown } from "./recorrido-usuario-whatsapp.mjs";
 import { nationalPhone } from "./recorrido-usuario-e11.mjs";
 import { confirmRecentAuthentication, stopConfirmingRecentAuthentication } from "./platform-factor-real.mjs";
-import { pickerButton } from "./e2e-pieza.mjs";
+import { markOption, pickerButton } from "./e2e-pieza.mjs";
 
 const root = "/api/organization/assistant"; const platformRoot = "/api/platform/assistant";
 const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jh5kAAAAASUVORK5CYII=", "base64");
@@ -370,7 +370,7 @@ async function runAssistantCases(h, selected) {
       await prepareOwner(); companyAdmin = { email: syntheticEmail("as-admin") };
       await page.goto(url("/org/usuarios")); await page.getByRole("button", { name: "Invitar usuario", exact: true }).click(); const dialog = page.getByRole("dialog", { name: "Invitar usuario", exact: true });
       await dialog.getByRole("textbox", { name: "Correo", exact: true }).fill(companyAdmin.email); await pickerButton(dialog, "Empresa").click(); await page.getByRole("option", { name: company.name, exact: true }).click();
-      await dialog.getByRole("button", { name: "Roles en la empresa", exact: true }).click(); await page.getByRole("menuitemcheckbox", { name: "Administrador", exact: true }).click(); await page.keyboard.press("Escape");
+      await markOption(page, dialog, "Roles en la empresa", "Administrador");
       await clickForResponse(page, dialog.getByRole("button", { name: "Invitar", exact: true }), "/api/users/invitations", "POST", 201); await dialog.waitFor({ state: "hidden" });
       const me = await business(companyAdmin.email); requireProjectedAssistant(me, owner.me.activeTenantId, company.id);
       await openProjectedAssistantCompanyHome(h, page);

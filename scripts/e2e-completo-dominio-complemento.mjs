@@ -6,7 +6,7 @@ import { pickupCode } from "./test-e2e-real-mail.mjs";
 import { clickForResponse, requireProblem, runBusinessDependencyCase } from "./e2e-completo-negocio.mjs";
 import { requireSyntheticEmail } from "./e2e-completo-soporte.mjs";
 import { sendWithCooldown } from "./recorrido-usuario-whatsapp.mjs";
-import { pickerButton } from "./e2e-pieza.mjs";
+import { markOption, pickerButton } from "./e2e-pieza.mjs";
 
 const preparedDomain = "corp.example.test";
 const preparedEmail = "e2e-managed@corp.example.test";
@@ -66,8 +66,7 @@ async function addDomainBackupCompany(h, page, memberId, company, role) {
   const dialog = page.getByRole("dialog", { name: "Agregar empresa", exact: true });
   await pickerButton(dialog, "Empresa").click();
   await page.getByRole("option", { name: company.name, exact: true }).click();
-  await dialog.getByRole("button", { name: "Roles en la empresa", exact: true }).click();
-  await page.getByRole("menuitemcheckbox", { name: role.name, exact: true }).click(); await page.keyboard.press("Escape");
+  await markOption(page, dialog, "Roles en la empresa", role.name);
   await clickDomainForResponse(page, dialog.getByRole("button", { name: "Agregar", exact: true }), `/api/users/${memberId}`, "PUT");
   await dialog.waitFor({ state: "hidden" });
 }
@@ -162,7 +161,7 @@ export async function runDomainSupplementCases(h) {
       const members = await read(h, page, "/api/users/paged?page=1&pageSize=100"); memberId = members.items.find((item) => item.userId === owner.id)?.memberId; assert.ok(memberId);
       await leave(); backup = await h.registerPerson(page); session = true; await leave(); await enter(h.env.businessEmail);
       await page.goto(new URL("/org/usuarios", h.base).href); await page.getByRole("button", { name: "Invitar usuario", exact: true }).click(); const dialog = page.getByRole("dialog", { name: "Invitar usuario", exact: true });
-      await dialog.getByRole("textbox", { name: "Correo", exact: true }).fill(backup.email); await dialog.getByRole("button", { name: "Roles de la organización", exact: true }).click(); await page.getByRole("menuitemcheckbox", { name: "Dueño", exact: true }).click(); await page.keyboard.press("Escape");
+      await dialog.getByRole("textbox", { name: "Correo", exact: true }).fill(backup.email); await markOption(page, dialog, "Roles de la organización", "Dueño");
       await clickForResponse(page, dialog.getByRole("button", { name: "Invitar", exact: true }), "/api/users/invitations", "POST", 201); await dialog.waitFor({ state: "hidden" });
       const otherOwner = await enter(backup.email); assert.equal(otherOwner.activeTenantId, owner.activeTenantId); assert.ok(otherOwner.effectivePermissions.organization.includes("users.manage"));
       await prepareDomainBackupAdministration(h, page, { ownerMemberId: memberId, ownerId: owner.id, backupMe: otherOwner, backupEmail: backup.email, organizationId: owner.activeTenantId });

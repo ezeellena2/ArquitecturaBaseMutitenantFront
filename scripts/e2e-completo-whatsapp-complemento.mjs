@@ -12,7 +12,7 @@ import { assertViewport } from "./e2e-completo-personal.mjs";
 import { openBarMenu } from "./e2e-completo-menu-barra.mjs";
 import { checkByLabel } from "./platform-factor-real.mjs";
 import { selectMobileBarCases } from "./e2e-completo-seleccion-movil.mjs";
-import { pickerButton } from "./e2e-pieza.mjs";
+import { markOption, pickerButton } from "./e2e-pieza.mjs";
 
 const root = "/api/organization/whatsapp";
 const def = (id, actor, action, route, expected, covers = [], extra = {}) => ({
@@ -200,18 +200,6 @@ async function mark(page, checkbox, checked) {
   if (id && await page.locator('label[for="' + id + '"]').count()) await page.locator('label[for="' + id + '"]').click();
   else await checkbox.click();
   assert.equal(await checkbox.isChecked(), checked);
-}
-async function chooseRole(page, width, label, name, checked = true) {
-  await page.getByRole("button", { name: new RegExp("^" + label) }).click();
-  if (width === 390) {
-    const sheet = page.getByRole("dialog", { name: label, exact: true });
-    await mark(page, sheet.getByRole("checkbox", { name, exact: true }), checked);
-    await sheet.getByRole("button", { name: "Listo", exact: true }).click();
-  } else {
-    const option = page.getByRole("menuitemcheckbox", { name, exact: true });
-    if (await option.getAttribute("aria-checked") !== String(checked)) await option.click();
-    await page.keyboard.press("Escape");
-  }
 }
 async function createRole(h, page, name, permission) {
   const catalog = await read(h, page, "/api/permissions");
@@ -423,9 +411,7 @@ async function runWhatsAppSupplementPlan(h, repair, mobile = false) {
       await ownerPage.getByRole("button", { name: "Invitar usuario", exact: true }).click();
       const dialog = ownerPage.getByRole("dialog", { name: "Invitar usuario", exact: true });
       await dialog.getByRole("textbox", { name: "Correo", exact: true }).fill(agent.email);
-      await dialog.getByRole("button", { name: "Roles de la organización", exact: true }).click();
-      await ownerPage.getByRole("menuitemcheckbox", { name: customerRole.name, exact: true }).click();
-      await ownerPage.keyboard.press("Escape");
+      await markOption(ownerPage, dialog, "Roles de la organización", customerRole.name);
       const issued = await clickForResponse(ownerPage, dialog.getByRole("button", { name: "Invitar", exact: true }), "/api/users/invitations", "POST", 201);
       const invitationId = (await issued.json()).invitationId;
       const row = (await read(h, ownerPage, "/api/users/paged?search=" + encodeURIComponent(agent.email) + "&page=1&pageSize=100")).items.find((item) => item.invitationId === invitationId);
@@ -485,8 +471,8 @@ async function runWhatsAppSupplementPlan(h, repair, mobile = false) {
     await run("05", ["03"], async () => {
       await ownerLogin();
       await ownerPage.goto(new URL("/org/usuarios/" + memberId, h.base).href);
-      await chooseRole(ownerPage, h.width, "Roles de la organización", customerRole.name, false);
-      await chooseRole(ownerPage, h.width, "Roles de la organización", internalRole.name);
+      await markOption(ownerPage, ownerPage, "Roles de la organización", customerRole.name, false);
+      await markOption(ownerPage, ownerPage, "Roles de la organización", internalRole.name);
       await clickForResponse(ownerPage, ownerPage.getByRole("button", { name: "Guardar cambios", exact: true }), "/api/users/" + memberId, "PUT");
       const detail = await read(h, ownerPage, "/api/users/" + memberId);
       assert.deepEqual(detail.roles.map((role) => role.id), [internalRole.id]); assert.equal(detail.state, "Active");
@@ -582,10 +568,19 @@ async function runWhatsAppSupplementPlan(h, repair, mobile = false) {
       const before = await read(h, ownerPage, "/api/users/paged?page=1&pageSize=100");
       await ownerPage.goto(new URL("/org/usuarios/cargar-telefonos", h.base).href);
       await ownerPage.getByRole("textbox", { name: "Uno por renglón, hasta 200", exact: true }).fill(nationalPhone(invitePhone));
-      await pickerButton(ownerPage, "Empresa").click();
-      await ownerPage.getByRole("option", { name: company.name, exact: true }).click();
-      await ownerPage.getByRole("button", { name: "Roles en la empresa", exact: true }).click();
-      await ownerPage.getByRole("menuitemcheckbox", { name: "Administrador", exact: true }).click(); await ownerPage.keyboard.press("Escape");
+      if (h.width === 390) {
+        // Tablero M-WA-Telefonos: cada fila abre su hoja. La empresa se aplica al tocarla; los roles, con «Listo».
+        await ownerPage.getByRole("button", { name: "Empresa", exact: true }).click();
+        await ownerPage.getByRole("dialog", { name: "Empresa", exact: true }).getByText(company.name, { exact: true }).click();
+        await ownerPage.getByRole("button", { name: "Roles en la empresa", exact: true }).click();
+        const sheet = ownerPage.getByRole("dialog", { name: "Roles en la empresa", exact: true });
+        await sheet.getByText("Administrador", { exact: true }).click();
+        await sheet.getByRole("button", { name: "Listo", exact: true }).click();
+      } else {
+        await pickerButton(ownerPage, "Empresa").click();
+        await ownerPage.getByRole("option", { name: company.name, exact: true }).click();
+        await markOption(ownerPage, ownerPage, "Roles en la empresa", "Administrador");
+      }
       const reviewed = await clickForResponse(ownerPage, ownerPage.getByRole("button", { name: /^Revisar 1 teléfono$/u }).first(), root + "/phone-imports/preview", "POST");
       const preview = await reviewed.json(); assert.equal(preview.invites, 1); assert.equal(preview.invalid, 0);
       // B7: sin la casilla del consentimiento tildada, el back responde 400 WhatsApp.PhoneImport.ConsentRequired.

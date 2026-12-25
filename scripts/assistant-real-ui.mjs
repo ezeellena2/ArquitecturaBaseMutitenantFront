@@ -392,7 +392,7 @@ export async function runAssistantJourney({ page, platformPage, width, env, base
     const metadata = await page.evaluate(async (settings) => {
       const { settingsValues, settingsSchema } = await import("/src/modules/assistant/settings/settingsForm.ts");
       const projected = settingsValues(settings);
-      const result = settingsSchema((key) => key, false).safeParse({ ...projected, mode: "OwnKey", dailyMessageLimit: 50,
+      const result = settingsSchema((key) => key, { formatInteger: String }, false).safeParse({ ...projected, mode: "OwnKey", dailyMessageLimit: 50,
         monthlyBudget: { amount: 10, currency: settings.monthlyBudget?.currency ?? "USD" }, keyAction: "replace" });
       const fields = new Set(["mode", "modelId", "effort", "dailyMessageLimit", "monthlyBudget", "allowedModelIds", "personalEnabled", "retentionDays", "keyAction"]);
       return { effort: ["low", "medium", "high", "Low", "Medium", "High"].includes(settings.effort) ? settings.effort : "unknown",

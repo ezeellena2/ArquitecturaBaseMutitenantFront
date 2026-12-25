@@ -256,6 +256,8 @@ export async function runBibliotecaJourney(ctx) {
       assert.equal(copy.activeVersion, null);
       assert.equal(copy.name, copyName);
       await page.waitForURL(url(`${organizationRoute}/${copy.id}`));
+      // La plantilla, que también tiene «Reglas», sigue a la vista hasta que carga la copia.
+      await role(page, "heading", copyName).waitFor();
       return "La copia conserva el prefijo propuesto y llega a la organización en borrador.";
     },
     async () => {
@@ -270,6 +272,8 @@ export async function runBibliotecaJourney(ctx) {
       await history.waitFor();
       assert.equal(await history.getAttribute("aria-disabled"), "true");
       await page.keyboard.press("Escape");
+      // En el teléfono, el primer Escape cierra el motivo de la opción apagada y el segundo, la hoja.
+      if (width === 390 && await history.isVisible()) await page.keyboard.press("Escape");
       await history.waitFor({ state: "hidden" });
       const rules = await cargarWebApi(page, rulesPath());
       assert.equal(rules.revision, 0);

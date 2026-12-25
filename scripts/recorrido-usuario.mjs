@@ -118,6 +118,8 @@ export async function signOutMobile(page) {
     await backToCatalogs.click();
     await more.click();
   } else await backToMore.click();
+  // El aviso de lo último que se guardó tapa «Salir» hasta que se va.
+  await waitForTransientNotices(page);
   await page.getByRole("button", { name: "Salir", exact: true }).click();
 }
 

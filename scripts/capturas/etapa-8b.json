@@ -10471,7 +10471,8 @@
                   "version": 2,
                   "isSaved": false,
                   "createdAtUtc": "2026-10-10T12:00:00Z",
-                  "lastActivityAtUtc": "2026-10-10T12:00:00Z"
+                  "lastActivityAtUtc": "2026-10-10T12:00:00Z",
+                  "available": true
                 }
               ],
               "hasMore": false
@@ -16035,7 +16036,8 @@
                   "version": 2,
                   "isSaved": false,
                   "createdAtUtc": "2026-10-10T12:00:00Z",
-                  "lastActivityAtUtc": "2026-10-10T12:00:00Z"
+                  "lastActivityAtUtc": "2026-10-10T12:00:00Z",
+                  "available": true
                 }
               ],
               "hasMore": false
@@ -31384,7 +31386,8 @@
                   "version": 2,
                   "isSaved": false,
                   "createdAtUtc": "2026-10-10T12:00:00Z",
-                  "lastActivityAtUtc": "2026-10-10T12:00:00Z"
+                  "lastActivityAtUtc": "2026-10-10T12:00:00Z",
+                  "available": true
                 }
               ],
               "hasMore": false
@@ -36404,7 +36407,8 @@
                   "version": 2,
                   "isSaved": false,
                   "createdAtUtc": "2026-10-10T12:00:00Z",
-                  "lastActivityAtUtc": "2026-10-10T12:00:00Z"
+                  "lastActivityAtUtc": "2026-10-10T12:00:00Z",
+                  "available": true
                 }
               ],
               "hasMore": false
@@ -44063,14 +44067,14 @@
                 },
                 {
                   "code": "USD",
-                  "numericCode": "032",
+                  "numericCode": "840",
                   "minorUnits": 2,
-                  "symbol": "$",
-                  "displaySymbol": "USD",
+                  "symbol": "US$",
+                  "displaySymbol": "US$",
                   "name": "Dólar estadounidense",
-                  "namePlural": "Pesos argentinos",
+                  "namePlural": "Dólares estadounidenses",
                   "isEnabled": true,
-                  "sortOrder": 1
+                  "sortOrder": 2
                 }
               ],
               "countries": [
@@ -47381,14 +47385,14 @@
                 },
                 {
                   "code": "USD",
-                  "numericCode": "032",
+                  "numericCode": "840",
                   "minorUnits": 2,
-                  "symbol": "$",
-                  "displaySymbol": "USD",
+                  "symbol": "US$",
+                  "displaySymbol": "US$",
                   "name": "Dólar estadounidense",
-                  "namePlural": "Pesos argentinos",
+                  "namePlural": "Dólares estadounidenses",
                   "isEnabled": true,
-                  "sortOrder": 1
+                  "sortOrder": 2
                 }
               ],
               "countries": [

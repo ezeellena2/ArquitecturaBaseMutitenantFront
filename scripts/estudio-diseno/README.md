@@ -84,6 +84,18 @@ node scripts/estudio-diseno/crear.mjs Usuarios Mi-Propuesta "Mi propuesta"
 
 Adaptá ambos archivos, las notas y el manifiesto antes de presentarlos. Las rutas a los recursos compartidos se mantienen relativas al proyecto. Para más tableros de la misma página, conservá un solo manifiesto, ids únicos, coordenadas y medidas. Reiniciá el servidor tras cambiar fuentes o tokens. El catálogo descubre automáticamente cada `docs/design/estudio/<id>/canvas.json`, separado de `docs/design/lienzo/canvas*.json`. Git versiona estas fuentes, con sus revisiones y diferencias. La promoción a Diseño, la incorporación a los recorridos de etapa y la publicación son pasos explícitos.
 
+## Pasada visual de cierre
+
+`node scripts/estudio-diseno/matriz-cierre.mjs` compila la app con datos ficticios y saca una vista por pantalla en las cuatro marcas, a 1440, 768, 390 y 320, y en inglés solo en Genérico a 768 y 320. Abrí `.local/cierre/index.html`: arriba está lo que marcaron los controles y abajo una fila por pantalla. La captura muestra la pantalla entera, sin tope de largo hasta 16.000 px, y, a 768, con un panel del menú abierto, que es cuando queda menos lugar.
+
+- Los controles listan lo que se desplaza de costado, las palabras partidas, un texto o un botón encima de otro, lo que queda cortado a lo ancho o a lo alto, lo que se sale de su caja, un campo donde no se puede escribir, el texto que no se distingue del fondo, una clave sin traducir y los errores o pedidos sin respuesta simulada. No frenan la corrida. No ven todo: una pantalla sin borde rojo igual se mira.
+- Una captura que no salió figura primera en la lista, con su motivo, y el comando termina con error y muestra cómo repetirla. La hoja se rehace cada 100 capturas. Si la corrida se corta, avisa que no terminó.
+- La pasada entera borra las capturas anteriores de su carpeta y arranca de cero. Una parcial conserva las demás, que llevan una línea de puntos y su fecha y versión. `--carpeta .local/otra` guarda una prueba aparte.
+- Para repetir algunas pantallas y conservar el resto de la hoja: `--solo usuarios,frm-editor`. También se puede acotar con `--marca generico` y `--ancho 768,320`. `--paginas 6` cambia cuántas se abren a la vez y `--no-build` reutiliza la última compilación.
+- Las pantallas están en `pantallas-cierre.json`. Cada una nombra un caso de `scripts/capturas` como `etapa:id`. `ruta` abre otra pantalla con esos datos, `rutaCompu` cambia solo la dirección desde 768 y conserva los pasos, `sitio` abre la página publicada de una organización, `omitir` saltea los últimos pasos del caso, `pasos` agrega otros, `pestana` toca esa pestaña, `espera` cambia el texto que indica que está lista y `abrir768` toca antes un botón en la tableta. `cuenta` cambia datos de la persona que mira, `datos` suma respuestas de la sección `datos`, `anchos` limita los anchos y `muestraError` indica que la pantalla de error es lo esperado. `contadores` completa los pedidos del menú y del Inicio que muchos casos no traen. Las pantallas sin datos van en `pendientes`.
+
+`matriz-usuarios.mjs` y `matriz-accesos.mjs` siguen sirviendo para comparar Usuarios y Accesos con su lienzo, estado por estado.
+
 ## Comprobaciones
 
 - `node scripts/estudio-diseno/avisos.mjs` recorre estados declarados de las 61 parejas a 768 y 320 px, incluyendo controles de acciones y datos que deben ocultarse. Para una prueba dirigida agregá IDs de escritorio separados por espacios. Cada ID incluye su par.

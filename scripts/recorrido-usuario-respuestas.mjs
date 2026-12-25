@@ -598,7 +598,8 @@ export function respuestasSteps(ctx, { scenario = `walkthrough-e15-${ctx.width}`
         const cells = await sheetCells(page);
         assert.equal(cells["REP-000004"].Cargó, customerProfileName);
         assert.equal(cells["REP-000004"]["Es cliente"], "Sí");
-      } else await visibleFirst(page.getByRole("main").getByText(customerProfileName, { exact: true })).waitFor();
+      // En el teléfono, el nombre va en la segunda línea de la fila, junto a su rótulo.
+      } else await visibleFirst(page.getByRole("main").getByText(`Cliente ${customerProfileName}`, { exact: true })).waitFor();
       const messages = async () => {
         const read = await assistantApi(page, { route: `${customerChatsApi}/${conversationId}` });
         assert.equal(read.status, 200, `El chat respondió ${read.status}.`);

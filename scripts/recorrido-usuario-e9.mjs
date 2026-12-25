@@ -78,7 +78,13 @@ export async function runE9Journey({ platformPage: page, width, env, base, recor
   const openAccount = async () => {
     await page.goto(url("/plataforma/cuentas"));
     const search = "Buscar por nombre, correo o teléfono";
+    // La búsqueda relee la lista: se abre la fila recién cuando llegó filtrada.
+    const filtered = page.waitForResponse((response) => {
+      const { pathname, searchParams } = new URL(response.url());
+      return pathname === "/api/platform/accounts/paged" && searchParams.get("search") === name;
+    });
     await page.getByRole("searchbox", { name: search, exact: true }).fill(name);
+    await filtered;
     const account = await visitAccount(page, null, name);
     assert.equal(account.primaryEmail, newcomer);
     await page.getByRole("heading", { name, exact: true }).waitFor();

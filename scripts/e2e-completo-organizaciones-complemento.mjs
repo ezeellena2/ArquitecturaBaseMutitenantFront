@@ -8,7 +8,7 @@ import { sendWithCooldown } from "./recorrido-usuario-whatsapp.mjs";
 import { confirmRecentAuthentication, stopConfirmingRecentAuthentication } from "./platform-factor-real.mjs";
 import { openPublicModerationAction } from "./e2e-completo-publico-complemento.mjs";
 import { chooseBarAction } from "./e2e-completo-menu-barra.mjs";
-import { pickerButton } from "./e2e-pieza.mjs";
+import { markOption, pickerButton } from "./e2e-pieza.mjs";
 
 const def = (number, actor, action, route, expected, covers = [], extra = {}) => ({ id: `ORX-${String(number).padStart(2, "0")}`, area: "Organizaciones · complemento", actor, action, route, expected, covers, critical: true, source: "scripts/e2e-completo-organizaciones-complemento.mjs", ...extra });
 export const organizationSupplementDefinitions = [
@@ -139,7 +139,7 @@ async function invite(h, page, company, email = syntheticEmail("orx-invitado"), 
     await dialog.getByRole("textbox", { name: "Correo", exact: true }).fill(email); phase("empresa");
     await pickerButton(dialog, "Empresa").click(); await page.getByRole("option", { name: company.name, exact: true }).click();
     phase("roles");
-    if (companyRoleName) { await dialog.getByRole("button", { name: "Roles en la empresa", exact: true }).click(); await page.getByRole("menuitemcheckbox", { name: companyRoleName, exact: true }).click(); await page.keyboard.press("Escape"); }
+    if (companyRoleName) await markOption(page, dialog, "Roles en la empresa", companyRoleName);
     const before = new Set(await h.env.files()); phase("antesInvitar"); assertNoPosts(); phase("clickInvitar");
     const response = await clickForResponse(page, dialog.getByRole("button", { name: "Invitar", exact: true }), "/api/users/invitations", "POST", 201); const issued = await response.json(); await dialog.waitFor({ state: "hidden" });
     const list = await read(h, page, `/api/users/paged?search=${encodeURIComponent(email)}&pageSize=100`); const member = list.items.find((item) => item.invitationId === issued.invitationId); assert.ok(member?.memberId);

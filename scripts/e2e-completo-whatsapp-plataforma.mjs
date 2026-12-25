@@ -10,7 +10,7 @@ import { confirmRecentAuthentication, stopConfirmingRecentAuthentication } from 
 import { choosePlatformPermissions, platformPermissionTable } from "./test-e2e-real-e9.mjs";
 import { openBarMenu, chooseBarAction } from "./e2e-completo-menu-barra.mjs";
 import { selectMobileBarCases } from "./e2e-completo-seleccion-movil.mjs";
-import { pickerButton } from "./e2e-pieza.mjs";
+import { closePicker, pickerButton, pickerSearch } from "./e2e-pieza.mjs";
 
 const root = "/api/platform/whatsapp";
 const def = (id, actor, action, expected, covers = [], extra = {}) => ({
@@ -204,24 +204,24 @@ async function openPlatformTeamDialog(h, page) {
 }
 
 async function platformTeamManagerOption(page, dialog, manager) {
-  const picker = dialog.getByRole("button", { name: "Operadores", exact: true }); await picker.focus(); await picker.press("ArrowDown");
-  const menu = page.getByRole("menu").filter({ visible: true }).last();
+  await pickerButton(dialog, "Operadores").click();
   const pending = page.waitForResponse((response) => {
     const url = new URL(response.url());
     return url.pathname === root + "/teams/member-options" && url.searchParams.get("search") === manager.email && response.request().method() === "GET";
   }); void pending.catch(() => {});
-  await page.getByRole("searchbox", { name: "Buscar", exact: true }).fill(manager.email);
+  await pickerSearch(page, "Operadores").fill(manager.email);
   const response = await pending; assert.equal(response.status(), 200);
   assert.deepEqual((await response.json()).items.map(({ id }) => id), [manager.id], "La búsqueda real debe devolver sólo el ID del gestor propio.");
-  await menu.locator("..").getByRole("status").waitFor({ state: "hidden" });
-  const option = menu.getByRole("menuitemcheckbox");
+  // Cuando sale el pedido, la lista ya soltó las opciones de antes: la primera que aparece es de esta respuesta.
+  const option = page.getByRole("listbox").getByRole("option"); await option.first().waitFor();
   assert.equal(await option.count(), 1, "Sólo se selecciona la opción única del gestor identificado por la API.");
-  await option.waitFor({ state: "visible" }); return option;
+  return option;
 }
 
 export async function selectPlatformWhatsAppTeamManager(page, dialog, manager) {
-  try { const option = await platformTeamManagerOption(page, dialog, manager); await option.click(); }
-  finally { await page.keyboard.press("Escape"); }
+  let chosen = false;
+  try { const option = await platformTeamManagerOption(page, dialog, manager); await option.click(); chosen = true; }
+  finally { await (chosen ? closePicker(page) : page.keyboard.press("Escape")); }
 }
 
 export async function requirePlatformWhatsAppTeamManagerLabel(page, option) {

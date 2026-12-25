@@ -11,3 +11,20 @@ export const pickerButton = (scope, label) => scope.getByRole("button", { name: 
 
 /** El buscador de la lista abierta de la pieza con ese rótulo. */
 export const pickerSearch = (page, label) => page.getByRole("combobox", { name: `Buscar en ${label}`, exact: true });
+
+/** Cierra la lista de una pieza múltiple con lo marcado aplicado. En la compu cada opción ya se aplicó al marcarla y Escape
+ * solo cierra; en el teléfono se marca sobre una copia, que «Listo (N)» aplica y Escape descarta. */
+export async function closePicker(page) {
+  const done = page.getByRole("button", { name: /^Listo \(\d+\)$/u });
+  if (await done.count()) await done.click();
+  else await page.keyboard.press("Escape");
+  await page.getByRole("listbox").waitFor({ state: "hidden" });
+}
+
+/** Deja marcada (o sin marcar, con `selected` en false) esa opción de la pieza múltiple con ese rótulo, y cierra la lista. */
+export async function markOption(page, scope, label, name, selected = true) {
+  await pickerButton(scope, label).click();
+  const option = page.getByRole("option", { name, exact: true });
+  if (await option.getAttribute("aria-selected") !== String(selected)) await option.click();
+  await closePicker(page);
+}

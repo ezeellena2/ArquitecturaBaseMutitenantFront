@@ -80,7 +80,8 @@ async function checkFreeHomeAuthoring(page, base, width, signal) {
   const conversation = await askHomeWithoutShortcut(page, "Armame un formulario de control de estanterías.");
   const draft = page.getByText(draftName, { exact: true }).filter({ visible: true });
   await draft.first().waitFor();
-  await page.getByText(originalQuestion, { exact: true }).filter({ visible: true }).first().waitFor();
+  // Una obligatoria lleva su asterisco para la tarjeta angosta: se busca la fila y no el texto justo.
+  await page.getByRole("row", { name: new RegExp(originalQuestion, "u") }).filter({ visible: true }).first().waitFor();
   await button(page, "Crear borrador").waitFor();
 
   const proposals = async () => (await cargarWebApi(page, conversation)).messages.items
