@@ -46,11 +46,12 @@ function PersonalShortcuts({ phone }: { phone: boolean }) {
           </Link>
         </li>)}
       </List>
-      {phone && navigation.moreTo ? <Link to={navigation.moreTo} className="flex min-h-11 items-center justify-end border-t border-[var(--borde)] px-4 text-sm font-semibold text-[var(--marca-tx)]">{t("account:homeMore")}</Link> : null}
+      {phone && navigation.moreTo ? <Link to={navigation.moreTo} className="flex min-h-11 items-center justify-end border-t border-[var(--borde)] px-4 text-sm font-semibold text-[var(--marca-tx)] hover:underline">{t("account:homeMore")}</Link> : null}
     </div>
   </Page>;
 }
 
+/** Inicio del acceso personal: atajos a Mi cuenta, módulos habilitados y vista principal en compu o celular. */
 export function PersonalHomePage() {
   const { phone } = useAppChrome();
   const original = <PersonalShortcuts phone={phone} />;

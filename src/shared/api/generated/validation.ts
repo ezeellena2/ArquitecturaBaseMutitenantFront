@@ -2520,6 +2520,20 @@ export const validationConstraints = {
       "maximum": 4294967295
     }
   },
+  "OrganizationBrandResponse": {
+    "adjustments": {
+      "maxItems": 8
+    },
+    "revisions": {
+      "maxItems": 10
+    }
+  },
+  "OrganizationBrandRevisionResponse": {
+    "number": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "OrganizationDomainResponse": {
     "managedEmailCount": {
       "minimum": -2147483648,
@@ -4823,6 +4837,11 @@ export const validationConstraints = {
     "version": {
       "minimum": 0,
       "maximum": 4294967295
+    }
+  },
+  "UpdateOrganizationBrandResponse": {
+    "adjustments": {
+      "maxItems": 8
     }
   },
   "UpdateOrganizationSettingsHttpRequest": {

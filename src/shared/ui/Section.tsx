@@ -82,7 +82,7 @@ export function Section({ title, headingIcon, action, meta, tools, help, role, p
       <header className={headingIcon ? "flex min-h-13 flex-wrap items-center justify-between gap-x-2 border-b border-[var(--borde)] px-3 py-1 text-sm font-semibold md:px-5" : "flex min-h-10 items-center justify-between gap-3 border-b border-[var(--borde-cab)] bg-[var(--cab)] pr-1 pl-4 text-[0.8125rem] font-semibold text-[var(--t1)]"}>
         {titled(<h2 id={id} className={headingIcon ? "flex min-h-9 items-center gap-2" : undefined}>{headingIcon ? <span aria-hidden="true" className="text-[var(--marca-tx)]">{headingIcon}</span> : null}{title}</h2>)}
         {/* Tablero Rol (.w-cab > span): lo que cuenta la caja, en 13 y peso 500, gris claro. */}
-        {meta ? <span className="pr-3 text-[0.8125rem] font-medium text-[var(--t3)]">{meta}</span> : null}
+        {meta ? <span className="pr-3 text-[0.8125rem] font-medium text-[var(--t2)]">{meta}</span> : null}
         {action ? <Button type="button" variant={headingIcon ? "link" : "outline"} className={headingIcon ? "min-h-11 text-[var(--marca-tx)]" : undefined} size="sm" onClick={action.onClick} disabled={action.disabled} disabledReason={action.disabledReason}
           pending={action.pending} pendingLabel={action.pendingLabel}>{actionIcon}{action.label}</Button> : null}
         {tools ? <span className="flex shrink-0 flex-wrap items-center justify-end gap-2 py-1.5 pr-1">{tools}</span> : null}

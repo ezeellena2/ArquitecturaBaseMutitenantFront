@@ -5,6 +5,7 @@ import { asBrand, defaultBrand, rememberBrand, tabBrand, type Brand } from "@/sh
 import { loginPathOf } from "@/tenancy/access";
 import { BrandContext } from "./brandContext";
 
+/** Aplica la marca visual elegida en el dominio principal y sincroniza los atributos de tema del documento. */
 export function BrandProvider({ children }: { children: ReactNode }) {
   const { t } = useTranslation("common");
   const { pathname, state } = useLocation();
@@ -21,8 +22,10 @@ export function BrandProvider({ children }: { children: ReactNode }) {
     document.title = t(`branding.${brand}.name`);
     if (choice.brand) rememberBrand(choice.brand);
     document.documentElement.dataset.brand = brand;
+    document.documentElement.toggleAttribute("data-cabecera", brand === "del-sud");
     return () => {
       delete document.documentElement.dataset.brand;
+      document.documentElement.removeAttribute("data-cabecera");
       document.title = originalTitle;
     };
   }, [brand, choice.brand, t]);

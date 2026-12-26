@@ -1,0 +1,82 @@
+/* Poppins (OFL-1.1), ajustada al ancho de Inter y descargada solo cuando la organización la elige.
+   Poppins no incluye tabla OpenType `tnum`: se excluyen las cifras (U+0030-0039) del rango para que tomen
+   «Inter Variable» y mantengan cifras tabulares alineadas en tablas y montos. */
+@font-face {
+  font-family: "Brand Poppins";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  size-adjust: 95.3%;
+  src: url("@fontsource/poppins/files/poppins-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0000, U+000D, U+0020, U+00A0, U+0100-0107, U+010A-011B, U+011E-0123, U+0128-0130, U+0136-0137, U+0139-0148, U+014C-0151, U+0154-015B, U+015E-0165, U+0168-017E, U+018F, U+0192, U+01FC-01FD, U+0218-021B, U+0259, U+02BC, U+02C7, U+02C9, U+02DD, U+1E80-1E85, U+1EF2-1EF3, U+1EF8-1EF9, U+2020, U+20A8, U+20B9-20BA, U+20BD, U+2113;
+}
+
+@font-face {
+  font-family: "Brand Poppins";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  size-adjust: 95.3%;
+  src: url("@fontsource/poppins/files/poppins-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000, U+000D, U+0020-002F, U+003A-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02BC, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: "Brand Poppins";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  size-adjust: 95.3%;
+  src: url("@fontsource/poppins/files/poppins-latin-ext-500-normal.woff2") format("woff2");
+  unicode-range: U+0000, U+000D, U+0020, U+00A0, U+0100-0107, U+010A-011B, U+011E-0123, U+0128-0130, U+0136-0137, U+0139-0148, U+014C-0151, U+0154-015B, U+015E-0165, U+0168-017E, U+018F, U+0192, U+01FC-01FD, U+0218-021B, U+0259, U+02BC, U+02C7, U+02C9, U+02DD, U+1E80-1E85, U+1EF2-1EF3, U+1EF8-1EF9, U+2020, U+20A8, U+20B9-20BA, U+20BD, U+2113;
+}
+
+@font-face {
+  font-family: "Brand Poppins";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  size-adjust: 95.3%;
+  src: url("@fontsource/poppins/files/poppins-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000, U+000D, U+0020-002F, U+003A-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02BC, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: "Brand Poppins";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  size-adjust: 95.3%;
+  src: url("@fontsource/poppins/files/poppins-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0000, U+000D, U+0020, U+00A0, U+0100-0107, U+010A-011B, U+011E-0123, U+0128-0130, U+0136-0137, U+0139-0148, U+014C-0151, U+0154-015B, U+015E-0165, U+0168-017E, U+018F, U+0192, U+01FC-01FD, U+0218-021B, U+0259, U+02BC, U+02C7, U+02C9, U+02DD, U+1E80-1E85, U+1EF2-1EF3, U+1EF8-1EF9, U+2020, U+20A8, U+20B9-20BA, U+20BD, U+2113;
+}
+
+@font-face {
+  font-family: "Brand Poppins";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  size-adjust: 95.3%;
+  src: url("@fontsource/poppins/files/poppins-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000, U+000D, U+0020-002F, U+003A-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02BC, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: "Brand Poppins";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  size-adjust: 95.3%;
+  src: url("@fontsource/poppins/files/poppins-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0000, U+000D, U+0020, U+00A0, U+0100-0107, U+010A-011B, U+011E-0123, U+0128-0130, U+0136-0137, U+0139-0148, U+014C-0151, U+0154-015B, U+015E-0165, U+0168-017E, U+018F, U+0192, U+01FC-01FD, U+0218-021B, U+0259, U+02BC, U+02C7, U+02C9, U+02DD, U+1E80-1E85, U+1EF2-1EF3, U+1EF8-1EF9, U+2020, U+20A8, U+20B9-20BA, U+20BD, U+2113;
+}
+
+@font-face {
+  font-family: "Brand Poppins";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  size-adjust: 95.3%;
+  src: url("@fontsource/poppins/files/poppins-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000, U+000D, U+0020-002F, U+003A-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02BC, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}

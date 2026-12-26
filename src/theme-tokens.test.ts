@@ -119,6 +119,56 @@ function colorViolations(source: string, kind: "tsx" | "css" = "tsx"): string[] 
   return found;
 }
 
+/** Comprueba que todo fondo pintado con `--marca-boton` lleve también `--marca-boton-tx` para que el texto sea legible en colores claros. */
+function buttonTokenViolations(source: string): string[] {
+  const found: string[] = [];
+  for (const match of source.matchAll(/(["'`])(?:\\.|(?!\1)[^\\])*\bbg-\[var\(--marca-boton\)\](?:\\.|(?!\1)[^\\])*\1/g)) {
+    if (!match[0].includes("text-[var(--marca-boton-tx)]")) found.push(match[0]);
+  }
+  return found;
+}
+
+/** Comprueba que no se pinte texto `--t3` sobre encabezados `--cab` (en marcas propias cae por debajo de 4,5:1). */
+function mutedOnHeaderViolations(source: string): string[] {
+  const found: string[] = [];
+  const open = /<(div|header|th|tr|thead)\b[^>]*bg-\[var\(--cab\)\][^>]*>/g;
+  for (const match of source.matchAll(open)) {
+    const tag = match[1];
+    const start = match.index ?? 0;
+    const tagPattern = new RegExp(`<(\\/?)${tag}\\b[^>]*>`, "g");
+    tagPattern.lastIndex = start + match[0].length;
+    let depth = 1;
+    let end = source.length;
+    for (let next = tagPattern.exec(source); next; next = tagPattern.exec(source)) {
+      if (next[0].endsWith("/>")) continue;
+      depth += next[1] === "/" ? -1 : 1;
+      if (depth === 0) {
+        end = next.index + next[0].length;
+        break;
+      }
+    }
+    const block = source.slice(start, end);
+    if (block.includes("text-[var(--t3)]")) found.push(`<${tag}> con --cab usa --t3`);
+  }
+  return found;
+}
+
+/** Comprueba que los enlaces de texto en `--marca-tx` lleven `hover:underline` o `underline` para `[data-enlaces]`. */
+function brandLinkViolations(source: string): string[] {
+  const found: string[] = [];
+  const link = /<(?:Link|a)\b([^>]*)>([\s\S]*?)<\/(?:Link|a)>/g;
+  for (const match of source.matchAll(link)) {
+    const attrs = match[1];
+    const body = match[2];
+    if (!attrs.includes("text-[var(--marca-tx)]")) continue;
+    if (/\b(?:hover:underline|underline|no-underline)\b/.test(attrs)) continue;
+    if (/\baria-current=|\bbg-\[var\(--|\bsize-11\b/.test(attrs)) continue;
+    if (!body.trim() || /^<[A-Z]\w*[^>]*\/>$/.test(body.trim())) continue;
+    found.push(match[0].slice(0, 120));
+  }
+  return found;
+}
+
 describe("tema aprobado", () => {
   it("alcanza el contraste mínimo para borde de control y texto peligroso", () => {
     expect(contrast("--input", "--fondo")).toBeGreaterThanOrEqual(3);
@@ -184,12 +234,49 @@ describe("tema aprobado", () => {
   });
 
   it("V7B reserva la portada a la banda y conserva el foco sobre la marca", () => {
-    expect(css).toMatch(/\[data-slot="page-cover"\]\s*\{\s*background: linear-gradient\(105deg, var\(--portada\), var\(--marca\)\)/);
+    expect(css).toMatch(/\[data-slot="page-cover"\]\s*\{\s*background: linear-gradient\(105deg, var\(--portada\), var\(--portada-fin\)\)/);
     expect(css).toContain('[data-slot="page-cover"] :focus-visible');
     // En la marca, el botón principal se confundía con el final del degradé.
     expect(css).toMatch(/\[data-slot="page-cover"\] \[data-slot="button"\]\[data-variant="default"\]\s*\{\s*background: var\(--superficie\); color: var\(--marca-tx\)/);
     expect(css).toMatch(/\[data-slot="page-cover"\] \[data-slot="info-tip"\]\s*\{\s*color: inherit/);
     expect(css).toMatch(/\[data-slot="page-cover"\]::before\s*\{[^}]*pointer-events: none/);
+  });
+
+  it("mantiene los valores de hoy en los tokens nuevos de Marca y separa la barra de color", () => {
+    expect(token("--marca-boton")).toBe(token("--marca"));
+    expect(token("--marca-boton-h")).toBe(token("--marca-h"));
+    expect(token("--marca-boton-tx")).toBe(token("--superficie"));
+    expect(token("--marca-boton-borde")).toBe("rgba(0, 0, 0, 0)");
+    expect(token("--portada-fin")).toBe(token("--marca"));
+    expect(token("--cab-acento")).toBe(token("--marca-tx"));
+    expect(token("--cabecera-titulo")).toBe(token("--superficie"));
+    expect(css).toContain("[data-cabecera] :is(.app-topbar, .portal-header, .menu-cabecera)");
+    expect(css).toContain("[data-cabecera] .menu-cabecera .portal-logo { color: var(--cabecera-acento); }");
+    expect(css).toContain(String.raw`[data-enlaces] .text-\[var\(--marca-tx\)\].hover\:underline { text-decoration-line: underline; }`);
+    expect(css).toMatch(/\[data-slot="table-head"\]\[aria-sort\]:not\(\[aria-sort="none"\]\)\s*\{\s*color: var\(--cab-acento\);/);
+  });
+
+  it("empareja --marca-boton con --marca-boton-tx, evita --t3 sobre --cab y subraya los enlaces de texto con [data-enlaces]", () => {
+    expect(buttonTokenViolations('className="bg-[var(--marca-boton)] text-[var(--superficie)]"')).toHaveLength(1);
+    expect(buttonTokenViolations('className="bg-[var(--marca-boton)] text-[var(--marca-boton-tx)]"')).toEqual([]);
+    expect(mutedOnHeaderViolations('<div className="bg-[var(--cab)]"><small className="text-[var(--t3)]">1</small></div>')).toHaveLength(1);
+    expect(mutedOnHeaderViolations('<div className="bg-[var(--cab)]"><small className="text-[var(--t2)]">1</small></div>')).toEqual([]);
+    expect(brandLinkViolations('<Link to="/x" className="text-[var(--marca-tx)]">Ver</Link>')).toHaveLength(1);
+    expect(brandLinkViolations('<Link to="/x" className="text-[var(--marca-tx)] hover:underline">Ver</Link>')).toEqual([]);
+
+    const sourceFiles = filesIn(srcDir).filter((file) => /\.tsx?$/.test(file) && !/\.(?:test|d)\.tsx?$/.test(file));
+    const buttonProblems = sourceFiles.flatMap((file) => buttonTokenViolations(readText(file))
+      .map((problem) => `${path.relative(srcDir, file).replaceAll("\\", "/")}: ${problem}`));
+    const headerProblems = sourceFiles.flatMap((file) => mutedOnHeaderViolations(readText(file))
+      .map((problem) => `${path.relative(srcDir, file).replaceAll("\\", "/")}: ${problem}`));
+    const linkProblems = sourceFiles.flatMap((file) => brandLinkViolations(readText(file))
+      .map((problem) => `${path.relative(srcDir, file).replaceAll("\\", "/")}: ${problem}`));
+
+    expect(buttonProblems).toEqual([]);
+    expect(headerProblems).toEqual([]);
+    expect(linkProblems).toEqual([]);
+    expect(readText(path.join(srcDir, "shared/ui/Page.tsx"))).toMatch(/const barTextClass = "[^"]*text-\[var\(--marca-tx\)\][^"]*hover:underline/);
+    expect(readText(path.join(srcDir, "shared/ui/DataTable.tsx"))).not.toMatch(/data-slot="sort-hint"[^>]*text-\[var\(--t3\)\]/);
   });
 
   it("declara todos los tokens de color de tema.md", () => {

@@ -125,7 +125,7 @@ const phoneBodyClasses = {
 } as const;
 
 // Tableros M-* (.ap-txt): una acción en texto verde a la derecha de la barra.
-const barTextClass = "inline-flex h-10 shrink-0 items-center px-2.5 text-[0.96875rem] font-semibold text-[var(--marca-tx)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]";
+const barTextClass = "inline-flex h-10 shrink-0 items-center px-2.5 text-[0.96875rem] font-semibold text-[var(--marca-tx)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--foco)]";
 
 /// «Criterio · Marco» (.bnd .res y .banda-pag .res, > * + *::before): el «·» que separa los datos de la segunda línea de la
 /// banda (el estado, «Cambios sin guardar» y el resumen), en el gris tenue y a 6 de cada lado. Dentro de un mismo dato

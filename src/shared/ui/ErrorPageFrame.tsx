@@ -55,7 +55,7 @@ export function ErrorPageFrame({ icon, title, back, screen, standalone = false, 
         {announce(<Title className="mt-1.5 text-[1.375rem] font-bold leading-tight tracking-[-0.015em]">{title}</Title>)}
         {retry
           ? <button type="button" onClick={retry} className={`${pill} border border-[var(--borde2)] bg-[var(--superficie)] text-[var(--t1)]`}>{t("common:actions.retry")}</button>
-          : <Link to={action.homePath} onClick={action.onHomeClick} className={`${pill} bg-[var(--marca)] text-[var(--superficie)]`}>{t("errorPage.home")}</Link>}
+          : <Link to={action.homePath} onClick={action.onHomeClick} className={`${pill} border border-[var(--marca-boton-borde)] bg-[var(--marca-boton)] text-[var(--marca-boton-tx)]`}>{t("errorPage.home")}</Link>}
       </div>
     </div>);
   }
