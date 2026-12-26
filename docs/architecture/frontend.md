@@ -133,10 +133,9 @@ Los [formatos](../rules/formatos.md) son comunes a pantalla, correo y WhatsApp.
 
 ### UI y pantallas
 
-La fuente es el [lienzo vigente](../design/lienzo/README.md), con sus tableros Criterio
-y el tablero aprobado de la pantalla. [Tema](tema.md) define tokens y medidas.
-ADR y decisiones posteriores del usuario gobiernan conducta; el
-[complemento E8/E8b](../design/alineamiento-etapas-8-y-8b.md) registra esos ajustes.
+La fuente son los tableros Criterio y el tablero aprobado de la pantalla:
+[qué dibujo mirar](../design/lienzo/README.md#qué-dibujo-mirar). [Tema](tema.md) define tokens
+y medidas. ADR y decisiones posteriores del usuario gobiernan conducta.
 
 Armá un listado, una ficha o una edición con Page y las piezas existentes.
 Una ficha separa grupos en pestañas; con un solo grupo no muestra barra.
