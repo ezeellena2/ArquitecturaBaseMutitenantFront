@@ -13,6 +13,7 @@ import { RulesSection } from "../components/rules/RulesSection";
 import { cachedFormSummary } from "../lib/formTabs";
 import { canReadFormRecords, formsPath } from "../registration";
 
+/// Las reglas de un formulario: lee las guardadas y decide entre cargando, error o editor. Lo que se escribe vive en `RulesSection`.
 export function FormRulesPage({ me }: ModuleContentProps) {
   const { id = "" } = useParams();
   const { t } = useTranslation("forms");

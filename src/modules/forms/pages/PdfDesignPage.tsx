@@ -187,6 +187,8 @@ function PdfEditor({ id, formName, current, questions, canEditPublicPage, reload
   </>;
 }
 
+/// El diseño del PDF que arma una regla. Espera el diseño guardado y las preguntas, y recién con los dos monta el editor, que así no
+/// empieza a medias.
 export function PdfDesignPage({ me }: ModuleContentProps) {
   const { id = "" } = useParams();
   const { t } = useTranslation("forms");
