@@ -101,7 +101,8 @@ aviso de acción directa o pantalla de lectura. QueryClient reúne avisos transv
 meta.blocksView declara un bloqueo. Un ApiError conserva traceId y retryAfterSeconds.
 Una organización en mantenimiento vale para la app entera: httpClient la avisa y
 AppShell decide con `useOrganizationReload` si toma el lugar de la pantalla o, con algo
-sin guardar, lo dice un aviso. La salida es recargar o cambiar de perfil.
+sin guardar o un diálogo abierto, lo dice un aviso. La salida es recargar o cambiar de
+perfil, que se lleva los avisos del anterior.
 [Errores](../rules/errores.md) y [formularios](../rules/formularios.md) fijan cómo reintentar,
 releer tras un 409 y conservar el borrador sin mezclar operaciones de otra ficha.
 
@@ -111,7 +112,8 @@ AuthProvider conserva tokens en memoria y usa un issuer fijo. Callback, canje, r
 y logout-return corresponden al origen propio. Cambiar de acceso u organización limpia
 QueryClient y retira operaciones del contexto anterior. Si la sesión termina con algo sin
 guardar, la pantalla espera a que la misma cuenta vuelva a ingresar y sigue solo con los
-mismos datos de la organización (`tenant_revision`): si se mudaron, pide recargar.
+mismos datos de la organización (`tenant_revision`): si se mudaron, pide recargar. Al
+recargar, SessionRecovery pide el acceso y la organización que tenía esa pestaña.
 Las dos puertas comparten LoginPage: `/login` elige Persona y `/login/empresa`, Empresa.
 Plataforma solicita su access mediante accessOfPath. Un código es un paso de la pantalla,
 sin ruta propia. Un operador, después del código o de Google, completa el segundo factor en

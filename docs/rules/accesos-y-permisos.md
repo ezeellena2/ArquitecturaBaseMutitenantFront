@@ -17,7 +17,7 @@
 - **Host:** `router.tsx` elige `routesForHost(location.host)`; `routes` mantiene el dominio principal para compatibilidad. `siteOfHost` acepta el principal o exactamente un slug válido con el mismo puerto del issuer, sin IP ni niveles extra. El subdominio sólo monta `storefront/site/pages`, callback y No disponible para las demás rutas. Un host desconocido ni siquiera monta callback. No hay administración ni Cuenta privada en el subdominio; una página pública pertenece a una organización, no a una empresa.
 - **Datos publicados:** `usePublicSite()` centraliza función HTTP y query key por host (`GET /api/public-site`, alias generado). Sólo 404 con `code=PublicSite.PublicPage.NotFound` pasa a No disponible; otros 404/red/5xx conservan error normal y reintento con `apiErrorMessage`. El host nunca cambia el tenant del token.
 - **Dirección pública:** `tenancy/publicSite.ts` deriva `publicSiteHost`, `publicSiteSuffix`, `publicSiteUrl`, `mainSiteHost` y `mainSiteUrl` del issuer fijo (`VITE_AUTH_ISSUER`, por defecto `https://localtest.me:5174`). La URL real incluye esquema y puerto; `mainSiteUrl` rechaza otro origen. No se construyen dominios en tarjetas ni pantallas.
-- **Sesión en Storefront:** la CTA sin sesión usa `signinRedirect` Consumer y `state.returnTo` actual (ruta/query/hash); con sesión se oculta. Callback, silent-renew y logout-return son propios del origen. `recoveryAccess` fuerza Consumer en el subdominio y `SessionRecovery` pide iframe sin bloquear el Outlet público ni crear Personal silenciosamente. Ingreso/Registro conservan la autorización original validada, incluida la opción Creá una. `PublicAccessMenu` reutiliza los flujos centrales: Mi cuenta → principal `/cuenta`, perfil de organización → cambio Business/tenant, clear y principal `/org`; Salir → raíz propia. La cookie Platform es independiente (ADR 0044).
+- **Sesión en Storefront:** la CTA sin sesión usa `signinRedirect` Consumer y `state.returnTo` actual (ruta/query/hash); con sesión se oculta. Callback, silent-renew y logout-return son propios del origen. `recoveryAccess` fuerza Consumer en el subdominio y `SessionRecovery` pide iframe sin bloquear el Outlet público ni crear Personal silenciosamente. Ingreso/Registro conservan la autorización original validada, incluida la opción Creá una. `PublicAccessMenu` reutiliza los flujos centrales: Mi cuenta → principal `/cuenta`, perfil de organización → cambio Business/tenant, clear y principal `/org`; Salir → raíz propia. La cookie Platform es independiente (ADR 0044). En el principal, **al recargar cada pestaña vuelve a su organización**, aunque la última que se usó sea la de otra: `recoveryAccess` recuerda en `sessionStorage` el acceso y el id de la organización, nada más, y `SessionRecovery` los pide; si ya no se puede abrir, la elige el servidor. Llegar de otro sitio no es recargar: quien viene de la página pública acaba de elegir una.
 - **Receta Personal:** [personal.md](personal.md) vincula la ficha funcional del back. Consumer no lleva permisos ni roles personales; el backend decide 401 sin sesión, 403 por acceso equivocado y 404 de datos ajenos/gates. Las interacciones usan publicación, partes y copia mínima; la retención/baja corre exclusivamente en el backend.
 - **Acción:** `const { can, canInCompany } = usePermissions()`. `can("roles.manage")` lee `effectivePermissions.organization` de `/api/me`. En una empresa del grupo, `canInCompany(companyId, "company.members.manage")` lee la lista de esa empresa en `effectivePermissions.companies` (el back la llena desde B4); si la empresa no figura, la de la organización. Los códigos son una unión tipada (`OrganizationPermission` y `CompanyPermission`), copia del catálogo del back.
   - El núcleo conserva sus uniones; un módulo declara sus códigos propios en `ModuleRegistration.permissions`. La guarda `usePermissions.test.ts` compara el catálogo completo de Back con núcleo + contributors de `app/moduleComposition`, sin importar módulos concretos desde auth ni excluir sus códigos de la comparación.
@@ -27,7 +27,7 @@
 - **Cambiar de acceso u organización:** obtené `switchAccess` de `useSwitchAccess()` y llamá a `switchAccess({ access, tenantId })`.
   1. pantalla «Cambiando a …»;
   2. `signinSilent({ forceIframeAuth: true, extraQueryParams: { access, tenant } })`: `oidc-client-ts` usa el refresh token si existe e ignora esos parámetros; el iframe fuerza `authorize` para emitir el token del acceso solicitado;
-  3. solo si la selección tuvo éxito, `queryClient.clear()`. Si falló el ingreso, se conservan la caché y el acceso actuales.
+  3. solo si la selección tuvo éxito, `queryClient.clear()`, y se van los avisos del perfil anterior ([errores](errores.md)). Si falló el ingreso, se conservan la caché y el acceso actuales.
   4. el inicio del acceso nuevo, o el link que lo pidió desde «Otro acceso».
   Desde Storefront, `useProfiles` activa `useSwitchAccess({ mainSite: true })`: el paso 4 navega al principal, conservando la organización elegida.
 - **Módulos habilitados:** `GET /api/me` trae `features` del acceso activo.
@@ -45,7 +45,7 @@
 - Preguntar por roles (`user.roles.includes("TenantAdmin")`) o leer la lista plana `permissions` de `/api/me`: los permisos salen de `usePermissions`.
 - Una ruta privada sin `AccessRoute`, o un permiso de ruta declarado fuera del manifiesto (en la pantalla, en `routes.tsx` o en el menú).
 - Cambiar de acceso sin limpiar la caché.
-- Guardar el acceso o la organización en localStorage: lo sabe el token.
+- Guardar el acceso o la organización en localStorage: lo sabe el token. En `sessionStorage` va solo lo que se pide al recargar.
 
 ## Copiá de
 - `src/app/routes.tsx` y `src/layouts/navigation/business.ts` (E3–E4) · `src/tenancy/useSwitchAccess.ts` (E3) · `src/auth/usePermissions.ts` (E7) · `src/app/RequirePermission.tsx` (E7).
@@ -53,7 +53,7 @@
 - `src/tenancy/publicSite.ts`, `src/tenancy/usePublicSite.ts` y `src/tenancy/PublicAccessMenu.tsx` (E7): host, datos y menú público compartidos; `src/areas/storefront/site/pages/PublicPage.tsx` (E7): ingreso Consumer.
 
 ## Lo verifica
-- `platform-contract.test.ts` (E5), `usePermissions.test.ts` para los permisos efectivos, `routes-by-host.test.ts` para el subdominio, `AccessRoute.test.tsx` para los enlaces, `useSignOut.test.tsx` para la salida y `useOrganizationReload.test.tsx` (E10) para la organización en mantenimiento.
+- `platform-contract.test.ts` (E5), `usePermissions.test.ts` para los permisos efectivos, `routes-by-host.test.ts` para el subdominio, `AccessRoute.test.tsx` para los enlaces, `useSignOut.test.tsx` para la salida, `SessionRecovery.test.tsx` para recargar y `useOrganizationReload.test.tsx` (E10) para la organización en mantenimiento.
 - `app/otherAccess.test.tsx` y `tenancy/useSwitchAccess.test.tsx` (base de la 12, E12): el link del otro acceso, con cada acceso, y un link ajeno
 
 ## Detalle
