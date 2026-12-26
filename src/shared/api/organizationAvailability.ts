@@ -30,6 +30,19 @@ export function organizationReload(error: unknown): OrganizationReload | null {
     ? { code, organizationId: tenantId, organizationName } : null;
 }
 
+let current: string | null | undefined;
+
+/** En qué organización está la persona, o `null` si está en otro perfil. Entrega cómo salir. Lo dice `useOrganizationReload`. */
+export function enterOrganization(id: string | null): () => void {
+  current = id;
+  return () => { current = undefined; };
+}
+
+/** Si el error es de una organización en la que la persona ya no está: respondió tarde, y no se dice en ningún lado. */
+export function isFromAnotherOrganization(error: unknown): boolean {
+  return current !== undefined && error instanceof ApiError && typeof error.problem.tenantId === "string" && error.problem.tenantId !== current;
+}
+
 /**
  * Lo mismo que responde el back cuando el mantenimiento terminó y la sesión entró antes, si lo descubre el front: la persona
  * volvió a ingresar con algo sin guardar en la pantalla (`AuthProvider`).
@@ -41,10 +54,10 @@ export function organizationReloadRequired(tenantId: string, organizationName: s
 type Listener = (reload: OrganizationReload, error: ApiError) => void;
 const listeners = new Set<Listener>();
 
-/** Avisa si es uno de esos dos. Solo avisa: no cambia el error ni decide qué se ve. */
+/** Avisa si es uno de esos dos, de la organización en la que está la persona. No cambia el error ni decide qué se ve. */
 export function announceOrganizationReload(error: ApiError): void {
   const reload = organizationReload(error);
-  if (reload) for (const listener of listeners) listener(reload, error);
+  if (reload && !isFromAnotherOrganization(error)) for (const listener of listeners) listener(reload, error);
 }
 
 export function listenForOrganizationReload(listener: Listener): () => void {

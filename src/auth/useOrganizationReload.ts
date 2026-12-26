@@ -2,12 +2,11 @@ import { useContext, useEffect, useEffectEvent } from "react";
 import { AuthContext } from "react-oidc-context";
 import { clearAccessError, getAccessError, publishAccessError } from "@/shared/api/accessErrorStore";
 import type { ApiError } from "@/shared/api/ApiError";
-import { listenForOrganizationReload, organizationReload, type OrganizationReload, type OrganizationReloadCode } from "@/shared/api/organizationAvailability";
+import { enterOrganization, listenForOrganizationReload, organizationReload, type OrganizationReload, type OrganizationReloadCode } from "@/shared/api/organizationAvailability";
 import i18n from "@/shared/i18n";
 import { isDialogOpen } from "@/shared/lib/toastClearance";
 import { hasUnsavedWork } from "@/shared/lib/unsavedWork";
 import { dismissToast, toastError } from "@/shared/ui/sonner";
-import { parseAccess } from "@/tenancy/access";
 
 const noticeId = "organization-reload";
 const notices: Record<OrganizationReloadCode, string> = {
@@ -21,11 +20,10 @@ const notices: Record<OrganizationReloadCode, string> = {
 /// Nada recarga solo. Lo usa `AppShell`.
 export function useOrganizationReload(onReload: () => void): void {
   const profile = useContext(AuthContext)?.user?.profile;
-  // Solo la organización en la que está ahora: una respuesta tardía de la anterior no muestra nada.
-  const organizationId = parseAccess(profile?.access) === "business" ? profile?.tenant_id : undefined;
+  // La organización en la que está la persona, `null` en otro perfil y nada mientras no hay sesión.
+  const organizationId = profile && (typeof profile.tenant_id === "string" ? profile.tenant_id : null);
 
   const show = useEffectEvent((reload: OrganizationReload, error: ApiError) => {
-    if (reload.organizationId !== organizationId) return;
     if (!hasUnsavedWork() && !isDialogOpen()) {
       dismissToast(noticeId);
       publishAccessError(error);
@@ -39,10 +37,12 @@ export function useOrganizationReload(onReload: () => void): void {
   });
 
   useEffect(() => listenForOrganizationReload((reload, error) => show(reload, error)), []);
-  // La pantalla y el aviso son de esa organización: se van al cambiar de perfil, también si la respuesta llegó justo en el medio.
+  // Al cambiar de perfil se van la pantalla y los avisos del anterior, y lo que todavía responda su organización no se dice.
   useEffect(() => {
+    if (organizationId === undefined) return;
+    const leave = enterOrganization(organizationId);
     const shown = organizationReload(getAccessError());
     if (shown && shown.organizationId !== organizationId) clearAccessError();
-    return () => dismissToast(noticeId);
+    return () => { leave(); dismissToast(); };
   }, [organizationId]);
 }

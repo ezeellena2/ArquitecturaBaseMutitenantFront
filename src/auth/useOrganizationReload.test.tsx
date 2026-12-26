@@ -26,6 +26,7 @@ import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
 
 const maintenance = "Tenancy.Tenant.Maintenance";
 const reloadRequired = "Tenancy.Tenant.ReloadRequired";
+const dataUnavailable = "Tenancy.Tenant.DataUnavailable";
 const inMaintenance = { name: "Empresa A está en mantenimiento" };
 const unsavedNotice = "Empresa A está en mantenimiento y todavía no se puede guardar. Copiá lo que escribiste antes de recargar.";
 const finishedNotice = "Hubo un mantenimiento en Empresa A. Para guardar hay que recargar: copiá antes lo que escribiste.";
@@ -167,7 +168,7 @@ describe("de quién es el mantenimiento", () => {
       return <AppProviders client={client} authContext={auth as unknown as AuthContextProps}><RouterProvider router={router} /></AppProviders>;
     }
     render(<App />);
-    const become = (tenant: string) => { current = me("business", tenant); adopt(session()); };
+    const become = (...profile: Parameters<typeof me>) => { current = me(...profile); adopt(session()); };
     return { client, router, become, user: userEvent.setup() };
   }
 
@@ -205,10 +206,29 @@ describe("de quién es el mantenimiento", () => {
     // El rechazo de la organización anterior se publica antes de que la pantalla sepa que la sesión ya es de otra.
     await act(async () => {
       await requests["una consulta"]!(client).catch(() => undefined);
-      become("empresa-b");
+      become("business", sibling.id);
     });
     expect(await home()).toBeVisible();
     expect(screen.queryByRole("heading", { name: /mantenimiento/ })).not.toBeInTheDocument();
+  });
+
+  // Ese aviso no vence: quedaba puesto en el perfil siguiente, como si hablara de él.
+  it.each([["a otra organización", "business", sibling.id], ["a Personal", "consumer", null]] as const)("al pasar %s se va el aviso de la base que no responde, y lo que llega tarde no lo trae de vuelta", async (_name, access, tenant) => {
+    const { client, become } = renderSwitching();
+    await home();
+    answer(dataUnavailable);
+    await settle(requests["un guardado"]!(client));
+    expect(await screen.findByText(/^No pudimos acceder a los datos de la organización\./)).toBeInTheDocument();
+
+    let release = (): void => {};
+    const late = new Promise<void>((resolve) => { release = resolve; });
+    server.use(http.all(probe, async () => { await late; return organizationProblemResponse(dataUnavailable); }));
+    const lateSaves = Promise.allSettled(["un guardado", "un guardado que muestra sus errores"].map((kind) => requests[kind]!(client)));
+    act(() => become(access, tenant));
+    await waitFor(() => expect(toast.getToasts()).toHaveLength(0));
+    release();
+    await act(() => lateSaves);
+    expect(toast.getToasts()).toHaveLength(0);
   });
 
   it("deja pasar a Personal", async () => {
@@ -307,7 +327,7 @@ describe("con algo sin guardar", () => {
 
   it("la base que no responde se dice en el pedido: la pantalla se queda y no pide recargar", async () => {
     const { name, save } = await editRole();
-    server.use(http.put("/api/roles/role-custom", () => organizationProblemResponse("Tenancy.Tenant.DataUnavailable")));
+    server.use(http.put("/api/roles/role-custom", () => organizationProblemResponse(dataUnavailable)));
     await save();
     expect(await screen.findByText(/^No pudimos acceder a los datos de la organización\./)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Copiar código" })).toBeInTheDocument();
@@ -321,7 +341,7 @@ describe("con algo sin guardar", () => {
     const keys: (string | null)[] = [];
     server.use(http.get("/api/permissions", () => HttpResponse.json(permissionGroups)), http.post("/api/roles", ({ request }) => {
       keys.push(request.headers.get("Idempotency-Key"));
-      return organizationProblemResponse(keys.length === 1 ? maintenance : "Tenancy.Tenant.DataUnavailable");
+      return organizationProblemResponse(keys.length === 1 ? maintenance : dataUnavailable);
     }));
     const { queryClient } = renderRouteWithProviders("/org/roles/nuevo", { as: "business-role-manager" });
     await user.type(await screen.findByRole("textbox", { name: "Nombre" }), "Operaciones");

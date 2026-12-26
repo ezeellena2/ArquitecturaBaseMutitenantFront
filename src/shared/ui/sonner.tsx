@@ -64,8 +64,8 @@ export function toastErrorWithCode(message: string, copyCode: { label: string; o
   toastError(message, { action: copyCode, className: "aviso-codigo" })
 }
 
-/// Saca un aviso que ya no vale, por el `id` con que se mostró.
-export function dismissToast(id: string): void {
+/// Saca un aviso que ya no vale, por el `id` con que se mostró. Sin `id`, todos: los de otro perfil.
+export function dismissToast(id?: string): void {
   toast.dismiss(id)
 }
 

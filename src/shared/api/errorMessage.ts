@@ -2,7 +2,7 @@ import type { TFunction } from "i18next";
 import { toastError } from "@/shared/ui/sonner";
 import { formatWait } from "@/shared/format/countdown";
 import { ApiError } from "./ApiError";
-import { isOrganizationAvailabilityError, organizationReload } from "./organizationAvailability";
+import { isFromAnotherOrganization, isOrganizationAvailabilityError, organizationReload } from "./organizationAvailability";
 import { isReauthenticationCancelled } from "./recentAuthentication";
 
 /// Red, 5xx y 429: se avisan igual en cualquier pantalla. En una mutación los avisa el MutationCache (salvo
@@ -86,8 +86,8 @@ export function isStateConflict(error: unknown, stateConflictCodes: readonly str
 /// si ahí no hay nada que decir: no va franja ni aviso.
 export function apiErrorMessage(error: unknown, t: TFunction): string {
   // Cancelar «Confirmá que sos vos» no es un error: el formulario vuelve como estaba. La organización en mantenimiento ya la
-  // dice la app entera (`useOrganizationReload`).
-  if (isReauthenticationCancelled(error) || organizationReload(error)) return "";
+  // dice la app entera (`useOrganizationReload`), y lo que responde tarde la de antes no se dice.
+  if (isReauthenticationCancelled(error) || organizationReload(error) || isFromAnotherOrganization(error)) return "";
   if (error instanceof ApiError) {
     if (error.isNetworkError) return t("errors:network");
     if (error.code === "Security.RateLimit.Exceeded") return t("errors:rateLimitExceeded");
