@@ -118,7 +118,15 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   const queued = approvals.task?.recordId.toLowerCase() === recordId.toLowerCase() ? approvals.task : null;
   const { workflow, task, deciding, setDeciding, forbidden: workflowForbidden, deliveryHistory } = useRecordWorkflow(formId, recordId,
     scope === "all" && !editing && !reading.forbidden && detail?.state != null, taskId ? queued : undefined);
-  const decisions = (!retired || deciding !== null) && task ? <Workflow key={task.taskId} formId={formId} task={task} canRead recordChanged={retired} onDeciding={setDeciding} /> : undefined;
+  const linkedState = () => directEntry ? {} : recordLinkState(detail?.displayNumber);
+  const openCurrent = (id: string) => {
+    setChangedId(null);
+    void navigate(recordFullHref(formId, id, currentView), { replace: true, state: { ...linkedState(), correctionUpdatedId: id } });
+  };
+  /** Cerró el aviso de que otra persona la cambió mientras escribía: si la corrigió, pasa a la versión actual. */
+  const showLatest = () => { if (detail?.supersededBy) openCurrent(detail.supersededBy); };
+  const decisions = (!retired || deciding !== null) && task
+    ? <Workflow key={task.taskId} formId={formId} task={task} canRead recordChanged={retired} onDeciding={setDeciding} onRecordChanged={showLatest} /> : undefined;
 
   // Una entrada directa no hereda la búsqueda, las personas ni las condiciones que quedaron en memoria: al volver, la
   // planilla muestra lo mismo que recorren ↑ ↓.
@@ -152,20 +160,14 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   if (editing && detail) return <RecordCorrection key={detail.id} formId={formId} scope={writeScope} detail={detail} compact={phone}
     onCancel={() => setEditingId(null)}
     onChanged={({ recordId: currentId, replaced }) => {
-      const baseState = directEntry ? {} : recordLinkState(detail.displayNumber);
-      if (replaced) {
-        setChangedId(null);
-        void navigate(recordFullHref(formId, currentId, currentView), {
-          replace: true,
-          state: { ...baseState, correctionUpdatedId: currentId },
-        });
-      } else {
+      if (replaced) openCurrent(currentId);
+      else {
         setEditingId(null);
         setChangedId(detail.id);
         if (taskId) {
           void navigate(recordFullHref(formId, detail.id, currentView), {
             replace: true,
-            state: { ...baseState, correctionChangedId: detail.id },
+            state: { ...linkedState(), correctionChangedId: detail.id },
           });
         } else {
           reading.retry();
@@ -225,7 +227,8 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   const chatHref = detail && !superseded && detail.channel !== "web" ? recordConversationHref(detail.conversationId, detail.conversationInbox) : null;
   const correctButton = detail?.canCorrect && !retired
     ? <Button type="button" variant="outline" onClick={() => setEditingId(detail.id)}>{t("forms:correction.open")}</Button> : null;
-  const voidMenu = <RecordVoidMenu detail={detail} formId={formId} scope={writeScope} onVoided={() => void navigate(back.to, { replace: true })} />;
+  const voidMenu = <RecordVoidMenu detail={detail} formId={formId} scope={writeScope} onVoided={() => void navigate(back.to, { replace: true })}
+    onChanged={showLatest} />;
   // Una reemplazada ya no está en la planilla: no tiene posición, ↑ ↓ ni acciones.
   const positionText = superseded ? null : taskId ? approvalPosition(queued ? approvals.position : undefined, format, t) : navigation
     ? t("forms:recordDetail.position", { position: format.formatInteger(navigation.position), total: format.formatInteger(navigation.total) })
@@ -261,7 +264,7 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
     const updated = location.state?.correctionUpdatedId === detail.id;
     const notice = <RecordRevisionNotice detail={detail} formId={formId} scope={scope} currentSearch={currentView} changed={changed} updated={updated} />;
     const proposedVoid = !taskId && writeScope === "all" && me.effectivePermissions.organization.includes("formrecords.read")
-      ? <RecordVoidProposal formId={formId} detail={detail} /> : null;
+      ? <RecordVoidProposal formId={formId} detail={detail} onChanged={showLatest} /> : null;
     // Cada una con su clave: con la misma, al ir y volver con ↑ ↓ queda a la vista el origen de otra respuesta.
     const origin = <RecordOrigin key={`${detail.id}:origin`} detail={detail} />;
     const activity = <RecordActivitySection key={`${detail.id}:activity`} detail={detail} formId={formId} workflow={workflow} deliveryHistory={deliveryHistory} />;

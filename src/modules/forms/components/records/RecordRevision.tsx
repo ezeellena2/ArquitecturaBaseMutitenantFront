@@ -1,3 +1,7 @@
+/**
+ * Qué pasó con una respuesta que ya no es la original: quién la corrigió, si la anularon o la reemplazaron, y cómo llegar a la
+ * vigente. Lo comparten la vista rápida y la pantalla completa.
+ */
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";

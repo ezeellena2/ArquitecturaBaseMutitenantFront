@@ -17,9 +17,9 @@ import { StatusDot } from "@/shared/ui/StatusDot";
 import { Textarea } from "@/shared/ui/textarea";
 import type { FormApprovalDecisionRequest, FormApprovalDetail, FormRecordWorkflow } from "../../api/types";
 import { decideFormApproval } from "../../api/workflow";
-import { refreshRecordWorkflow } from "../../hooks/useRecordWorkflow";
-import { hasFormRecordReadForbidden } from "../../hooks/useFormRecordsForbidden";
-import { canDecideFormApprovals, canReadFormRecords } from "../../registration";
+import { lostFormRecordRead } from "../../hooks/useFormRecordsForbidden";
+import { refreshRecordWorkflow, unansweredSend } from "../../hooks/useRecordWorkflow";
+import { canDecideFormApprovals } from "../../registration";
 
 type Decision = NonNullable<FormApprovalDecisionRequest["decision"]>;
 type Approval = NonNullable<FormRecordWorkflow["approval"]>;
@@ -41,7 +41,7 @@ export function WorkflowStatus({ approval }: { readonly approval?: Approval | nu
 const decisionClass = "max-md:h-12.5 max-md:flex-1 max-md:rounded-[0.75rem] max-md:text-[1rem]";
 
 /** La tarea autoriza decidir y da la versión que se confirma. Un conflicto obliga a abrir la decisión de nuevo. */
-export function Workflow({ formId, task, canRead, recordChanged = false, onDeciding, onDecided }: {
+export function Workflow({ formId, task, canRead, recordChanged = false, onDeciding, onDecided, onRecordChanged }: {
   readonly formId: string;
   readonly task: FormApprovalDetail;
   readonly canRead: boolean;
@@ -50,6 +50,8 @@ export function Workflow({ formId, task, canRead, recordChanged = false, onDecid
   /** La tarea de la confirmación abierta, o `null` al cerrarla: mientras tanto, quien la muestra no la retira. */
   readonly onDeciding: (task: FormApprovalDetail | null) => void;
   readonly onDecided?: () => void;
+  /** Cerró el aviso de que la respuesta cambió: la pantalla muestra la versión actual. */
+  readonly onRecordChanged?: () => void;
 }) {
   const { t } = useTranslation(["forms", "common"]);
   const client = useQueryClient();
@@ -67,7 +69,9 @@ export function Workflow({ formId, task, canRead, recordChanged = false, onDecid
     meta: { handlesError: true }, gcTime: 0,
   });
   const pending = mutation.isPending || mutation.isSuccess || refreshing;
-  const blockedByChange = recordChanged || resolved !== null;
+  // Con la decisión en viaje o sin su respuesta no se sabe si se guardó: lo dice la respuesta, o repetirla.
+  const changedByOther = recordChanged && !pending && !unansweredSend(mutation.error);
+  const blockedByChange = changedByOther || resolved !== null;
   const reject = attempt?.decision === "Reject";
   const askReason = reject && attempt.task.reasonRequired;
   const reasonMissing = askReason && !reason.trim();
@@ -86,9 +90,7 @@ export function Workflow({ formId, task, canRead, recordChanged = false, onDecid
     const me = client.getQueryData<MeResponse>(currentUserQueryKey);
     if (me && !canDecideFormApprovals(me)) {
       toastError(t("forms:workflow.permissionLost"));
-    } else if (
-      canRead && ((me && !canReadFormRecords(me)) || hasFormRecordReadForbidden(client, formId))
-    ) {
+    } else if (canRead && lostFormRecordRead(client, formId, "all")) {
       toastError(t("forms:workflow.viewPermissionLost"));
     }
   });
@@ -103,12 +105,15 @@ export function Workflow({ formId, task, canRead, recordChanged = false, onDecid
     setAttempt({ decision, task });
   }
 
+  /** Después de un aviso, al cerrar se ve cómo quedó: la versión actual o, si otra persona ya la resolvió, la cola. */
   function close() {
-    const shouldExit = resolved === "late";
     setAttempt(null);
     setResolved(null);
-    if (shouldExit) onDecided?.();
-    else if (recordChanged || resolved) void refreshRecordWorkflow(client, formId);
+    if (!blockedByChange) return;
+    // Después de un 409 ya se releyó todo.
+    if (!resolved) void refreshRecordWorkflow(client, formId);
+    if (recordChanged) onRecordChanged?.();
+    else if (resolved === "late") onDecided?.();
   }
 
   async function decide(event: FormEvent) {
@@ -186,7 +191,7 @@ export function Workflow({ formId, task, canRead, recordChanged = false, onDecid
             {blockedByChange ? <FormError message={recordChanged
               ? reject ? <><span>{t("forms:workflow.responseChanged")}</span>{" "}<span>{t("forms:workflow.copyReasonHint")}</span></> : t("forms:workflow.responseChangedApprove")
               : resolved === "late"
-                ? <><span>{t("forms:workflow.decisionLate")}</span>{" "}<span>{t("forms:workflow.copyReasonHint")}</span></>
+                ? <><span>{t("forms:workflow.decisionLate")}</span>{" "}<span>{t("forms:workflow.copyReason")}</span></>
                 : <><span>{t("forms:workflow.decisionChanged")}</span>{" "}<span>{t("forms:workflow.copyReasonHint")}</span></>} />
               : mutation.error && !reasonRejected && !refreshing ? <FormError message={apiErrorMessage(mutation.error, t)} /> : null}
           </form>

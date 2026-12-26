@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
-import { useCallback, useContext, useEffect, useEffectEvent, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useContext, useEffect, useEffectEvent, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage, isOrganizationUnavailableError, isPermissionLossError } from "@/shared/api/errorMessage";
@@ -25,9 +25,9 @@ import { FormRecordScopeContext } from "../../hooks/formRecordScope";
 import { applyEntryDependentDefaults, useEntryDependentOptions } from "../../hooks/useEntryDependentOptions";
 import { maxAttachedBytes } from "../../hooks/useFormEntryUpload";
 import { changedEntryQuestions, useEntryServerErrors } from "../../hooks/useEntryServerErrors";
-import { readCurrentRecordId, refreshRecordWorkflow } from "../../hooks/useRecordWorkflow";
-import { hasFormRecordReadForbidden } from "../../hooks/useFormRecordsForbidden";
-import { canReadFormRecords } from "../../registration";
+import { useClosedByScreen } from "../../hooks/useClosedByScreen";
+import { lostFormRecordRead } from "../../hooks/useFormRecordsForbidden";
+import { readCurrentRecordId, refreshRecordWorkflow, unansweredSend } from "../../hooks/useRecordWorkflow";
 import { entryProjection, entryRowValues, serializeEntry } from "../../lib/entryProjection";
 import { acceptedEntryFields, reconcileEntryDraft, validateEntryDraft } from "../../lib/entrySubmission";
 import { correctionDefinitionChanged, correctionOptionsChanged, initialCorrectionDraft, originalCorrectionValue, type CorrectionDraft } from "../../lib/recordCorrection";
@@ -75,19 +75,6 @@ function replacedRecord(error: unknown): error is ApiError {
 /** Le sacaron el permiso mientras corregía. Una organización que dejó de estar disponible dice su propio motivo. */
 function lostPermission(error: ApiError): boolean {
   return error.code === "Forms.Record.NotAllowed" || isPermissionLossError(error) && !isOrganizationUnavailableError(error);
-}
-
-/** El envío no tuvo respuesta: pudo haberse guardado, y repetirlo con la misma clave lo dice. */
-function unansweredSend(error: ApiError | null): boolean {
-  return error !== null && (error.isNetworkError || error.status >= 500 || error.code === "Request.InProgress");
-}
-
-/** Avisa si la pantalla se cierra sola. Quien sale a propósito llama antes a lo que devuelve: ya sabe por qué se cierra. */
-function useClosedByScreen(notify: () => void): () => void {
-  const onPurpose = useRef(false);
-  const closed = useEffectEvent(() => { if (!onPurpose.current) notify(); });
-  useEffect(() => () => closed(), []);
-  return useCallback(() => { onPurpose.current = true; }, []);
 }
 
 /** Al irse después de un rechazo se vuelve a leer: pudo cambiar la respuesta o el permiso. */
@@ -245,14 +232,10 @@ function CorrectionEditor({ formId, detail, scope, compact, latest, title, readE
   // Si otra lectura ya trajo la pérdida del permiso (de corregir o de ver respuestas), la pantalla cambia y se lleva la corrección abierta.
   const closing = useClosedByScreen(() => {
     if (!dirty) return;
-    const me = client.getQueryData<MeResponse>(currentUserQueryKey);
-    const granted = me?.effectivePermissions.organization;
+    const granted = client.getQueryData<MeResponse>(currentUserQueryKey)?.effectivePermissions.organization;
     if (granted && !granted.includes(scope === "all" ? "formrecords.correct" : "formrecords.create")) {
       toastError(t("forms:correction.permissionLost"));
-    } else if (
-      (me && (readScope === "all" ? !canReadFormRecords(me) : !me.effectivePermissions.organization.includes("formrecords.create")))
-      || hasFormRecordReadForbidden(client, formId)
-    ) {
+    } else if (lostFormRecordRead(client, formId, readScope)) {
       toastError(t("forms:correction.viewPermissionLost"));
     }
   });

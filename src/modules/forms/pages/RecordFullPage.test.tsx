@@ -600,7 +600,7 @@ it("anula con un motivo y mantiene la confirmación en el alcance de respuestas 
   expect(writes).toEqual([{ version: 4, reason: "Carga duplicada" }]);
 });
 
-it("si la respuesta cambió, anular requiere volver a confirmar con la versión nueva", async () => {
+it("si la respuesta cambió, conserva el motivo, y anular requiere volver a confirmar con la versión nueva", async () => {
   setupHandlers({ scope: "own-records" });
   const path = `/api/organization/forms/${formId}/own-records/${rec2}`;
   const writes: unknown[] = [];
@@ -624,8 +624,10 @@ it("si la respuesta cambió, anular requiere volver a confirmar con la versión 
   const first = await openConfirmation();
   await user.type(within(first).getByRole("textbox", { name: "Motivo" }), "Carga duplicada");
   await user.click(within(first).getByRole("button", { name: "Anular respuesta" }));
+  expect(await within(first).findByText(/Tu anulación no se guardó/u)).toBeVisible();
+  expect(within(first).getByRole("textbox", { name: "Motivo" })).toHaveValue("Carga duplicada");
+  await user.click(within(first).getByRole("button", { name: "Cerrar" }));
   await waitFor(() => expect(first).not.toBeInTheDocument());
-  expect(await screen.findByText("La respuesta cambió.")).toBeVisible();
   const next = await openConfirmation();
   expect(within(next).getByRole("textbox", { name: "Motivo" })).toHaveValue("");
   await user.type(within(next).getByRole("textbox", { name: "Motivo" }), "Carga duplicada revisada");
@@ -1065,37 +1067,6 @@ describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
     } finally {
       undoPhone();
     }
-  });
-
-  it("si otra persona corrige la respuesta mientras se escribe el motivo de anulación, el diálogo queda abierto con el motivo", async () => {
-    setupHandlers();
-    let superseded = false;
-    server.use(
-      http.get(`/api/organization/forms/${formId}/records/${rec2}`, () => HttpResponse.json(
-        superseded ? detail({ canVoid: false, version: 8, state: "Superseded", supersededBy: rec3 })
-          : detail({ canVoid: true, version: 7, state: "Received" }),
-      )),
-      http.get(`/api/organization/forms/${formId}/records/${rec2}/workflow`, () => HttpResponse.json({ activity: [] })),
-    );
-    const { user, client } = mountForms(formsMember(["formrecords.read", "formrecords.correct"], ["forms"]), fullPath(rec2));
-    (await screen.findByRole("button", { name: "Más acciones" })).focus();
-    await user.keyboard("{Enter}");
-    await user.click(await screen.findByRole("menuitem", { name: "Anular" }));
-    const dialog = await screen.findByRole("dialog", { name: "¿Anular VIS-000126?" });
-    await user.type(within(dialog).getByRole("textbox", { name: /Motivo/u }), "Duplicada por error de carga.");
-
-    superseded = true;
-    await act(async () => { await client.invalidateQueries(); });
-
-    const stillOpen = screen.getByRole("dialog", { name: "¿Anular VIS-000126?" });
-    expect(stillOpen).toBeVisible();
-    expect(await within(stillOpen).findByRole("alert")).toHaveTextContent(/Otra persona cambió esta respuesta/u);
-    expect(within(stillOpen).getByRole("textbox", { name: /Motivo/u })).toHaveValue("Duplicada por error de carga.");
-    expect(within(stillOpen).queryByRole("button", { name: "Anular respuesta" })).not.toBeInTheDocument();
-    expect(await axe(stillOpen)).toHaveNoViolations();
-
-    await user.click(within(stillOpen).getByRole("button", { name: "Cerrar" }));
-    await waitFor(() => expect(screen.queryByRole("dialog", { name: "¿Anular VIS-000126?" })).not.toBeInTheDocument());
   });
 
   it.each([

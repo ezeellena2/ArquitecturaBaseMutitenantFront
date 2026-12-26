@@ -288,6 +288,7 @@
     "responseChanged": "Someone else changed this response while you were writing. Your decision wasn't saved.",
     "responseChangedApprove": "Someone else changed this response while you were deciding. Your decision wasn't saved. Close to see the current version.",
     "copyReasonHint": "Copy the reason if you need it and close to see the current version.",
+    "copyReason": "Copy the reason if you need it.",
     "permissionLost": "You no longer have permission to approve or reject responses. The decision wasn't saved.",
     "viewPermissionLost": "You no longer have permission to view this response. The decision wasn't saved.",
     "closed": "Closed",
@@ -346,7 +347,8 @@
     "voidDescription": "The response keeps its number and is marked voided. It no longer counts or appears in the spreadsheet export.",
     "voidConfirm": "Void response",
     "voidPending": "Voiding response…",
-    "voidResponseChanged": "Someone else changed this response while you were writing. It wasn't voided.",
+    "voidResponseChanged": "Someone else changed this response while you were writing. Your request to void it wasn't saved.",
+    "voidPermissionLost": "You no longer have permission to void responses. Your request to void it wasn't saved.",
     "voided": "{{number}} was voided",
     "includeVoided": "Include voided responses",
     "responseState": "Response status"

@@ -66,6 +66,7 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
   const [tab, setTab] = useState<"response" | "activity">("response");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [changedId, setChangedId] = useState<string | null>(null);
+  const [voiding, setVoiding] = useState(false);
   const reading = useRecordReading({ scopeKey, formId, recordId, apiSort, apiFilters, navigationReady: !approval });
   const { detail, navigation, notFound, loadError } = reading;
   const editing = editingId !== null && detail?.id === editingId;
@@ -74,7 +75,7 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
   const { workflow, task, deciding, setDeciding, forbidden, deliveryHistory } = useRecordWorkflow(formId, recordId ?? "",
     !editing && !reading.forbidden && scope === "all" && detail?.state != null, approval?.task);
   const onHold = approval?.onHold;
-  const held = editing ? approval?.task ?? null : deciding;
+  const held = editing || voiding ? approval?.task ?? null : deciding;
   useEffect(() => {
     onHold?.(held);
     return () => onHold?.(null);
@@ -107,13 +108,20 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
     if (approval || id !== recordId) void navigate(quickViewHref(formId, id, currentView), { replace: true, state: { correctionChangedId: recordId } });
     else setEditingId(null);
   };
+  const openCurrent = (id: string) => {
+    setChangedId(null);
+    void navigate(quickViewHref(formId, id, currentView), { replace: true, state: { correctionUpdatedId: id } });
+  };
+  /** Cerró el aviso de que otra persona la cambió mientras escribía: ve la versión actual. La cola ya no tiene la anterior. */
+  const showLatest = () => {
+    if (detail?.supersededBy) openCurrent(detail.supersededBy);
+    else if (approval) void navigate(quickViewHref(formId, recordId, currentView), { replace: true });
+  };
   if (editing && detail) return <RecordCorrection key={detail.id} formId={formId} scope={writeScope} detail={detail} compact
     onCancel={() => setEditingId(null)}
     onChanged={({ recordId: currentId, replaced }) => {
-      if (replaced) {
-        setChangedId(null);
-        void navigate(quickViewHref(formId, currentId, currentView), { replace: true, state: { correctionUpdatedId: currentId } });
-      } else {
+      if (replaced) openCurrent(currentId);
+      else {
         showChanged(recordId);
         if (!approval) reading.retry();
       }
@@ -158,7 +166,7 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
             label={t("forms:recordDetail.openFull")} icon={MaximizeIcon} />
           {chatHref ? <RecordIconLink to={chatHref} label={t("forms:recordDetail.openConversation")} icon={ConversationIcon} /> : null}
           <RecordNavButtons previousId={previousId} nextId={nextId} onSelect={onSelectRecord} keyboardHint />
-          <RecordVoidMenu detail={detail} formId={formId} scope={writeScope} onVoided={close} />
+          <RecordVoidMenu detail={detail} formId={formId} scope={writeScope} onVoided={close} onChanged={showLatest} onHold={setVoiding} />
         </TooltipProvider>
       )}
       closeTooltip={t("forms:recordDetail.closeTooltip")}
@@ -167,7 +175,8 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
         <p>{recordAnsweredLine(detail, t, format)}</p>
         <RecordRevisionStatus detail={detail} />
         {!retired && <WorkflowStatus approval={workflow?.approval} />}
-        {(!retired || deciding !== null) && task ? <Workflow key={task.taskId} formId={formId} task={task} canRead recordChanged={retired} onDeciding={setDeciding} onDecided={approval ? close : undefined} /> : null}
+        {(!retired || deciding !== null) && task ? <Workflow key={task.taskId} formId={formId} task={task} canRead recordChanged={retired}
+          onDeciding={setDeciding} onDecided={approval ? close : undefined} onRecordChanged={showLatest} /> : null}
         <RecordRevisionNotice detail={detail} formId={formId} scope={scope} currentSearch={currentView} changed={changed} updated={updated} />
       </div> : navError}
       footer={approval ? approval.positionText : detail && navigation

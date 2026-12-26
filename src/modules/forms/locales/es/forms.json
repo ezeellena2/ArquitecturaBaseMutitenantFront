@@ -288,6 +288,7 @@
     "responseChanged": "Otra persona cambió esta respuesta mientras escribías. Tu decisión no se guardó.",
     "responseChangedApprove": "Otra persona cambió esta respuesta mientras decidías. Tu decisión no se guardó. Cerrá para ver la versión actual.",
     "copyReasonHint": "Copiá el motivo si lo necesitás y cerrá para ver la versión actual.",
+    "copyReason": "Copiá el motivo si lo necesitás.",
     "permissionLost": "Ya no tenés permiso para aprobar o rechazar respuestas. La decisión no se guardó.",
     "viewPermissionLost": "Ya no tenés permiso para ver esta respuesta. La decisión no se guardó.",
     "closed": "Cerrada",
@@ -346,7 +347,8 @@
     "voidDescription": "Queda en la planilla como anulada con su número. Deja de contar y no sale en el Excel.",
     "voidConfirm": "Anular respuesta",
     "voidPending": "Anulando respuesta…",
-    "voidResponseChanged": "Otra persona cambió esta respuesta mientras escribías. No se anuló.",
+    "voidResponseChanged": "Otra persona cambió esta respuesta mientras escribías. Tu anulación no se guardó.",
+    "voidPermissionLost": "Ya no tenés permiso para anular respuestas. Tu anulación no se guardó.",
     "voided": "Se anuló {{number}}",
     "includeVoided": "Incluir las anuladas",
     "responseState": "Estado de la respuesta"

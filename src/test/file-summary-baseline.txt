@@ -216,9 +216,7 @@ src/modules/forms/components/records/RecordFiles.tsx
 src/modules/forms/components/records/RecordForm.tsx
 src/modules/forms/components/records/RecordNavigation.tsx
 src/modules/forms/components/records/RecordOrigin.tsx
-src/modules/forms/components/records/RecordRevision.tsx
 src/modules/forms/components/records/RecordValues.tsx
-src/modules/forms/components/records/VoidDialog.tsx
 src/modules/forms/components/records/WorkflowActivity.tsx
 src/modules/forms/components/records/columns.tsx
 src/modules/forms/components/records/recordRowsView.tsx
