@@ -1,3 +1,4 @@
+/** Las rutas de Roles y sus claves de consulta. Las de los roles cuelgan de una raíz para que un cambio refresque todo junto. */
 import type { PagedResultOfRoleResponse } from "@/shared/api/types";
 import { toSearch } from "@/shared/api/toSearch";
 import { api } from "@/shared/api/httpClient";

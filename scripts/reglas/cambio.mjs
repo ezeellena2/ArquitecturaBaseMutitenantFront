@@ -6,6 +6,7 @@ import { revisarFuente } from "./fuente.mjs";
 import { detector } from "./copias.mjs";
 import { banned, placeholders } from "./criterios.mjs";
 import { revisarBase, esBase } from "./base.mjs";
+import { faltaResumen } from "./resumen.mjs";
 
 const idioma = /^(src\/(?:modules\/[^/]+\/)?locales\/)(es|en)(\/.+\.json)$/;
 const git = (cwd, args) => execFileSync("git", ["-c","core.quotepath=false",...args],
@@ -15,7 +16,7 @@ function archivosDelCambio(raiz, revision, base) {
   const diff = git(raiz, ["diff","--no-color","--no-textconv","--no-ext-diff","--no-renames",
     "--src-prefix=a/","--dst-prefix=b/","-U9999999", ...(revision ? [base,revision] : ["--cached"]),
     "--","src/*.ts","src/*.tsx","src/locales/*.json","src/modules/*/locales/*.json",":(exclude)src/shared/api/generated/**",
-    "docs/rules/*.md","src/test/duplicate-code-baseline.txt","scripts/reglas/copias.mjs",
+    "docs/rules/*.md","src/test/*-baseline.txt","scripts/reglas/copias.mjs",
     "scripts/test-e2e-real*.mjs","scripts/recorrido-usuario*.mjs","scripts/e2e-completo*.mjs","scripts/e2e/*.mjs"]);
   const archivos = [];
   for (const parche of diff.split(/^diff --git /m)) {
@@ -143,6 +144,15 @@ function cambioDeRegla(antes, despues) {
   return criterios(antes) !== criterios(despues);
 }
 
+// Un archivo que se mueve cuenta como nuevo. Uno viejo solo avisa: un cambio de nombre en cien archivos no se traba.
+function revisarResumen({ruta,texto,nuevo}, salida) {
+  const falta = nuevo !== undefined && faltaResumen(ruta,texto);
+  if (!falta) return;
+  salida.push({ruta, linea:falta.linea, tema:"estructura-y-features", aviso:!nuevo, real:nuevo
+    ? "Escribí "+falta.donde+" para qué existe y por qué."
+    : "Ya que lo tocaste, escribí "+falta.donde+" para qué existe y borrá su línea de file-summary-baseline.txt."});
+}
+
 export function revisarCambio(raiz, archivos, revision = "HEAD") {
   const salida = [], copias = detector();
   const traducciones = new Map();
@@ -169,6 +179,7 @@ export function revisarCambio(raiz, archivos, revision = "HEAD") {
       if (!/fulfill|routeFromHAR/.test(a.texto)) continue;
     }
     revisarFuente(a, salida, copias);
+    revisarResumen(a, salida);
   }
   idiomas(raiz,traducciones,revision,salida);
   return salida;

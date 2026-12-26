@@ -1,3 +1,4 @@
+/** Qué permisos se pueden elegir según dónde vale el rol: los de una empresa no sirven en uno de la organización, ni al revés. */
 import type { PermissionGroupResponse, RoleScope } from "@/shared/api/types";
 
 export { canonicalPermissions } from "@/shared/ui/permissionAreas";

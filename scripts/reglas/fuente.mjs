@@ -1,7 +1,7 @@
 import { posix } from "node:path";
 import ts from "typescript";
 import { revisarAtributos, revisarManual, revisarTestId } from "./revision.mjs";
-import { pantalla } from "./criterios.mjs";
+import { esSoporteDePrueba, pantalla } from "./criterios.mjs";
 import { revisarDirectivas, revisarSnapshot, revisarUso } from "./controles.mjs";
 
 const tabs = new Set(["src/shared/ui/Page.tsx","src/shared/ui/SidePanel.tsx","src/modules/forms/components/catalog/ImportReview.tsx"]);
@@ -160,7 +160,7 @@ function revisarRecorrido(n,marcar) {
 export function revisarFuente({ruta,texto,antes,lineas,retiro,retiros,retirosPrimary,nuevo},salida,copias) {
   const recorrido = ruta.startsWith("scripts/");
   const test = /\.(test|spec)\.tsx?$/.test(ruta);
-  if (!recorrido && !test && (/\/test\/|[Tt]estSupport\.tsx?$/.test(ruta) || /\bfrom\s+["'](?:@\/test\/|(?:\.\.?\/)+(?:[^"']*\/)?test\/)/.test(texto))) return;
+  if (!recorrido && !test && esSoporteDePrueba(ruta,texto)) return;
   const parsear = codigo => ts.createSourceFile(ruta,codigo,ts.ScriptTarget.Latest,true);
   const fuente = parsear(texto);
   const linea = pos => fuente.getLineAndCharacterOfPosition(pos).line+1;
