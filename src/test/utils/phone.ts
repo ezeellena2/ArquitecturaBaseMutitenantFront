@@ -1,11 +1,14 @@
 import { vi } from "vitest";
 
-/// Simula un teléfono (390 px): `useMediaQuery("(max-width: 767px)")` da verdadero. Devuelve cómo deshacerlo.
+/// Simula un teléfono (390 px): coincide con toda media query `(max-width: Npx)` con `N >= 390`. Devuelve cómo deshacerlo.
 export function asPhone(): () => void {
-  vi.stubGlobal("matchMedia", (query: string) => ({
-    matches: query === "(max-width: 767px)", media: query, onchange: null,
-    addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {}, dispatchEvent: () => false,
-  }));
+  vi.stubGlobal("matchMedia", (query: string) => {
+    const max = /^\(max-width:\s*(\d+)px\)$/.exec(query.trim());
+    return {
+      matches: max !== null && Number(max[1]) >= 390, media: query, onchange: null,
+      addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {}, dispatchEvent: () => false,
+    };
+  });
   return () => vi.unstubAllGlobals();
 }
 

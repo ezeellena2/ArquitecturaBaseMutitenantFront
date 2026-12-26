@@ -1,3 +1,7 @@
+/**
+ * Los catálogos de una plantilla oficial: la lista y el editor de cada uno. No son los de una organización: viajan dentro de la
+ * plantilla y se copian al usarla, así que se editan en su borrador.
+ */
 import { useState, type ComponentProps } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
@@ -6,7 +10,6 @@ import type { ApiSchemas } from "@/shared/api/types";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { useFormat } from "@/shared/format/useFormat";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
-import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { ListCard } from "@/shared/ui/app/ListRow";
 import { Button } from "@/shared/ui/button";
 import { CheckboxField } from "@/shared/ui/CheckboxField";
@@ -44,7 +47,6 @@ export function TemplateCatalogTable({ templateId, catalogs, questions, editable
 }) {
   const { t } = useTranslation("formsLibrary");
   const format = useFormat();
-  const { phone } = useAppChrome();
   // Con el menú abierto, una pantalla mediana no da para las cinco columnas.
   const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const [sort, setSort] = useState("name");
@@ -91,8 +93,8 @@ export function TemplateCatalogTable({ templateId, catalogs, questions, editable
         {editable ? <Button type="button" variant="outline" onClick={onAdd}
           disabledReason={catalogs.length >= validationConstraints.FormTemplateDraft.catalogs.maxItems
             ? t("catalogLimit", { n: format.formatInteger(validationConstraints.FormTemplateDraft.catalogs.maxItems) }) : undefined}>{t("addCatalog")}</Button> : null}
-        {narrow && !phone && catalogs.length > 1 ? <FilterBar label={t("catalogsOfTemplate")} filters={[]} onClear={() => setSort("name")}
-          className="ml-auto border-0 md:p-0" sort={{ columns, value: sort, onChange: setSort }} /> : null}
+        {narrow && catalogs.length > 1 ? <div className="w-full md:ml-auto md:w-auto"><FilterBar label={t("catalogsOfTemplate")} filters={[]} phoneTools="none" onClear={() => setSort("name")}
+          className="border-0 md:p-0" sort={{ columns, value: sort, onChange: setSort }} /></div> : null}
       </div>
       <DataTable preferList={narrow} rows={rows} columns={columns} rowKey={(catalog) => catalog.catalogRef} emptyTitle={t("noCatalogs")}
         mobileRow={(catalog) => <ListCard title={catalog.name || t("editCatalog")} to={platformTemplateCatalogPath(templateId, catalog.catalogRef)} state={listState}

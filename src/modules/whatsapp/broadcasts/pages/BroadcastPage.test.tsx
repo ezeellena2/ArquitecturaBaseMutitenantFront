@@ -56,6 +56,32 @@ describe("Resultados de una difusión", () => {
     expect(keys[1]).not.toBe(keys[0]);
   });
 
+  it("si falla la conexión al reprogramar, lo dice en el diálogo, con las horas elegidas, y repetirlo usa la misma clave", async () => {
+    const api = "/api/organization/whatsapp/broadcasts/broadcast-sent";
+    const keys: (string | null)[] = [];
+    server.use(
+      http.get(api, () => HttpResponse.json({ broadcast: { ...sent, status: "Paused", canReschedule: true, pending: 18, version: 3,
+        pause: { reason: "WindowExpired", canResume: false, pausedAtUtc: "2026-12-15T17:05:00Z" } }, recipients: paged([]) })),
+      http.post(`${api}/reschedule`, ({ request }) => {
+        keys.push(request.headers.get("Idempotency-Key"));
+        return keys.length === 1 ? HttpResponse.error() : HttpResponse.json(scheduled);
+      }),
+    );
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones/broadcast-sent");
+    await user.click(await screen.findByRole("button", { name: "Reprogramar pendientes" }));
+    const dialog = within(await screen.findByRole("dialog"));
+    fireEvent.change(dialog.getByRole("textbox", { name: /Nuevo inicio/ }), { target: { value: "20/12/2038, 09:00" } });
+    fireEvent.change(dialog.getByRole("textbox", { name: /Enviar hasta/ }), { target: { value: "20/12/2038, 11:00" } });
+    await user.click(dialog.getByRole("button", { name: "Revisar reprogramación" }));
+    await user.click(dialog.getByRole("button", { name: "Confirmar reprogramación" }));
+    expect(await dialog.findByText("No pudimos conectarnos. Revisá tu conexión.")).toBeVisible();
+    expect(dialog.getByRole("textbox", { name: /Nuevo inicio/ })).toHaveValue("20/12/2038, 09:00");
+    await user.click(dialog.getByRole("button", { name: "Revisar reprogramación" }));
+    await user.click(dialog.getByRole("button", { name: "Confirmar reprogramación" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(keys).toEqual([keys[0], keys[0]]);
+  });
+
   // M-WA-Difusion-Resultados-Base2 (263): en el teléfono cada destinatario es una tarjeta con el número, el estado y el último
   // cambio, cada dato con su nombre; sin nombre, el número es el título y no se repite.
   it("390: cada destinatario es una tarjeta con sus datos nombrados", async () => {

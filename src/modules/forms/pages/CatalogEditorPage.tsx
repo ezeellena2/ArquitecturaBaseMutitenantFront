@@ -255,7 +255,6 @@ function LoadedCatalogEditor({ id, targets }: { id: string; targets: CatalogProp
       await discardProposedCatalog(id, version);
       return undefined;
     },
-    meta: { handlesError: true },
     onSuccess: (result, { version, reviewed }) => {
       if (!edit.canAct()) return;
       if (result) {

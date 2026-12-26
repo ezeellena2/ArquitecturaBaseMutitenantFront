@@ -10,7 +10,6 @@ import { useListReturn } from "@/shared/hooks/useListReturn";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { useQueryUpdate } from "@/shared/hooks/useQueryUpdate";
 import type { ModuleContentProps } from "@/shared/modules/types";
-import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { ListCard } from "@/shared/ui/app/ListRow";
 import { Button } from "@/shared/ui/button";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
@@ -63,7 +62,6 @@ function TemplateQuestions({ questions }: { readonly questions: FormLibraryDetai
 function TemplateCatalogs({ catalogs }: { readonly catalogs: FormLibraryDetail["catalogs"] }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
-  const { phone } = useAppChrome();
   // Con los dos menús abiertos, una pantalla mediana no da para las cuatro columnas.
   const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const [sort, setSort] = useState("name");
@@ -80,7 +78,7 @@ function TemplateCatalogs({ catalogs }: { readonly catalogs: FormLibraryDetail["
     { id: "options", header: optionsLabel, type: "integer", value: options },
   ];
   return <Section title={t("templateLibrary.includedCatalogs")} headingIcon={<FileText className="size-4" />}>
-    {narrow && !phone && catalogs.length > 1 ? <FilterBar label={t("templateLibrary.includedCatalogs")} filters={[]} onClear={() => setSort("name")}
+    {narrow && catalogs.length > 1 ? <FilterBar label={t("templateLibrary.includedCatalogs")} filters={[]} phoneTools="none" onClear={() => setSort("name")}
       className="rounded-none border-0 md:p-4" sort={{ columns, value: sort, onChange: setSort }} /> : null}
     <DataTable preferList={narrow} columns={columns} rows={sortRows(catalogs, columns, sort)} rowKey={(row) => row.catalogRef} sort={sort} onSortChange={setSort}
       emptyTitle={t("templateLibrary.noCatalogs")} mobileRow={(row) => <ListCard title={row.name} fields={[
@@ -170,6 +168,7 @@ function TemplateContent({ template, canManageCatalogs }: {
   </>;
 }
 
+/** Una plantilla de la biblioteca antes de usarla: qué pregunta, qué catálogos trae y cómo se ve. Usarla crea un formulario propio. */
 export function TemplatePage({ me }: ModuleContentProps) {
   const { t } = useTranslation("forms");
   const { id = "" } = useParams();

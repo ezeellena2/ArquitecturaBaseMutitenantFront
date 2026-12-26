@@ -24,6 +24,18 @@ function sourceFiles(directory: string): string[] {
 
 const comments = /\/\*[\s\S]*?\*\/|(?<![:"'`\\])\/\/.*$/gm;
 
+/** Encuentra el `/>` que cierra un `<FilterBar ... />`, salteando expresiones `{...}` con `=>` o JSX interno. */
+function filterBarTagEnd(source: string, start: number): number {
+  let depth = 0;
+  for (let i = start; i < source.length; i++) {
+    const ch = source[i];
+    if (ch === "{") depth++;
+    else if (ch === "}" && depth > 0) depth--;
+    else if (depth === 0 && ch === "/" && source[i + 1] === ">") return i + 2;
+  }
+  return source.length;
+}
+
 function violations(relative: string, rawSource: string): string[] {
   const normalized = relative.replaceAll("\\", "/");
   const source = rawSource.replace(comments, "");
@@ -58,6 +70,17 @@ function violations(relative: string, rawSource: string): string[] {
   // paginado-y-listados.md: con `preferList` la tabla pasa a lista y pierde el encabezado que la ordena.
   if (/<DataTable\b[^]*?\bpreferList\b/.test(source) && /\bonSortChange=/.test(source) && !/<FilterBar\b[^]*?\bsort=/.test(source)) {
     found.push("tabla que ordena y pasa a lista (`preferList`) sin «Ordenar por»: va `FilterBar` con `sort`");
+  }
+  for (const match of source.matchAll(/<FilterBar\b/g)) {
+    const end = filterBarTagEnd(source, match.index);
+    if (!/\bsort=/.test(source.slice(match.index, end))) continue;
+    const before = source.slice(Math.max(0, match.index - 200), match.index);
+    const condition = before.slice(before.lastIndexOf("{") + 1).trim();
+    // Un condicional del estilo `narrow && !phone ? <FilterBar` o `!phone && <FilterBar` esconde «Ordenar por» en el
+    // teléfono; un ternario invertido (`emptyList && !phone ? null : <FilterBar`) lo conserva en el teléfono.
+    if (/(?:\?|&&)$/.test(condition) && /!\s*phone\b/.test(condition)) {
+      found.push("«Ordenar por» escondido en el teléfono (`!phone` delante de `FilterBar` con `sort`): pasá `phoneTools=\"none\"` sin `!phone`");
+    }
   }
   for (const match of source.matchAll(/<(table|select|dialog|dl)\b/g)) {
     if (rawElementAllowed.get(normalized) === match[1]) continue;
@@ -108,6 +131,8 @@ describe("pantallas armadas solo con piezas de shared/ui", () => {
     const sortedList = "<DataTable preferList={narrow} columns={columns} sort={sort} onSortChange={setSort} />";
     expect(violations("areas/platform/tenants/tabs/Modules.tsx", sortedList)).not.toEqual([]);
     expect(violations("areas/platform/tenants/tabs/Modules.tsx", `<FilterBar filters={[]} sort={{ columns }} /> ${sortedList}`)).toEqual([]);
+    expect(violations("areas/platform/tenants/tabs/Modules.tsx", `{narrow && !phone ? <FilterBar filters={[]} onClear={() => setSort("")} sort={{ columns }} /> : null} ${sortedList}`)).not.toEqual([]);
+    expect(violations("modules/forms/pages/CatalogsPage.tsx", `{emptyList && !phone ? null : <FilterBar filters={[]} sort={{ columns }} />} ${sortedList}`)).toEqual([]);
     expect(violations("areas/platform/home/ToResolve.tsx", "<DataTable preferList={narrow} columns={columns} />")).toEqual([]);
     expect(violations("shared/ui/tabs.tsx", 'cn("flex-1 outline-none focus-visible:outline-2 focus-visible:outline-[var(--foco)]", className)')).not.toEqual([]);
     expect(violations("shared/ui/tabs.tsx", 'cn("flex-1 focus-visible:outline-2 focus-visible:outline-[var(--foco)]", className)')).toEqual([]);

@@ -4,7 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useParams, useSearchParams } from "react-router";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
-import { isPermissionLossError } from "@/shared/api/errorMessage";
+import { apiErrorMessage, isPermissionLossError } from "@/shared/api/errorMessage";
 import { AssistantProposalMark, useAssistantProposal, useDropAssistantProposal, useLoadAssistantProposalOnce, type AssistantProposal } from "@/shared/assistant-actions";
 import { useEditPage } from "@/shared/hooks/useEditPage";
 import { useListReturn } from "@/shared/hooks/useListReturn";
@@ -48,6 +48,10 @@ function currentProposal<T>(proposal: AssistantProposal<T>, tenantId: string | n
     && proposal.proposal.target?.version === version && proposal.proposal.baseVersion === version ? proposal : undefined;
 }
 
+/**
+ * La ficha de un asistente de WhatsApp, con sus cinco pestañas y la prueba. Un solo «Guardar cambios» manda dos cosas que se guardan
+ * aparte, el asistente y la atención de la organización: si falla una, la otra queda guardada y lo escrito sigue ahí.
+ */
 export function AssistantPage({ me }: ModuleContentProps) {
   const { assistantId = "" } = useParams<"assistantId">();
   const scope = [me.activeTenantId ?? null, me.id] as const;
@@ -157,6 +161,7 @@ function AssistantEditor({ me, latestAgent, latestAttention, agentKey, attention
   };
   const edit = useEditPage({
     isDirty: dirty, error: failure, onContinueEditing: () => setFailure(null),
+    errorMessage: (error) => (error ? apiErrorMessage(error, t) : null),
     onNavigationAttempt: () => pendingRequest.current?.abort(),
     onSeeNew: () => { void reload().then((next) => { if (next && mounted.current && edit.canAct()) reset(next); }); },
   });

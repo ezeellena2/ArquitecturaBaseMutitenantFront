@@ -103,7 +103,7 @@ function ContactDetail({ contact, back }: { contact: WhatsAppContactResponse; ba
       ] }}
       tabs={{ label: t("whatsapp:contacts.detail.tabs"), value: tab, onValueChange: (value) => setTab(value === "broadcasts" ? "broadcasts" : "conversations"), items: [
         { value: "conversations", label: t("whatsapp:contacts.conversations.title"), count: conversations.result.data?.totalCount, content: <Surface className="overflow-hidden" phoneFlush>
-          {narrow && !phone ? <FilterBar label={t("whatsapp:contacts.conversations.title")} filters={[]} onClear={conversations.filters.clear}
+          {narrow ? <FilterBar label={t("whatsapp:contacts.conversations.title")} filters={[]} phoneTools="none" onClear={conversations.filters.clear}
             className="rounded-none border-0 md:p-4" sort={{ columns: conversationColumns, value: conversations.pagination.sort, onChange: conversations.pagination.setSort }} /> : null}
           <DataTable preferList={narrow} columns={conversationColumns} rows={conversations.result.data?.items ?? []} rowKey={(row) => row.conversationId}
             sort={conversations.pagination.sort} onSortChange={conversations.pagination.setSort}
@@ -114,7 +114,7 @@ function ContactDetail({ contact, back }: { contact: WhatsAppContactResponse; ba
           {conversations.paginationProps ? <Pagination {...conversations.paginationProps} /> : null}
         </Surface> },
         { value: "broadcasts", label: t("whatsapp:contacts.broadcasts.title"), count: broadcasts.result.data?.totalCount, content: <Surface className="overflow-hidden" phoneFlush>
-          {narrow && !phone ? <FilterBar label={t("whatsapp:contacts.broadcasts.title")} filters={[]} onClear={broadcasts.filters.clear}
+          {narrow ? <FilterBar label={t("whatsapp:contacts.broadcasts.title")} filters={[]} phoneTools="none" onClear={broadcasts.filters.clear}
             className="rounded-none border-0 md:p-4" sort={{ columns: broadcastColumns, value: broadcasts.pagination.sort, onChange: broadcasts.pagination.setSort }} /> : null}
           <DataTable preferList={narrow} columns={broadcastColumns} rows={broadcasts.result.data?.items ?? []} rowKey={(row) => row.broadcastId}
             sort={broadcasts.pagination.sort} onSortChange={broadcasts.pagination.setSort}

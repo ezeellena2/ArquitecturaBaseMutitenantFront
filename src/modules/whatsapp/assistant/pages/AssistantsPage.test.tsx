@@ -227,4 +227,40 @@ describe("Lista de asistentes de WhatsApp", () => {
     expect(await form.findByText("Ya existe un asistente con ese nombre.")).toBeVisible();
     expect(writes).toBe(1);
   });
+
+  it("si falla el servidor al reactivar un asistente, muestra el aviso en lugar de quedar en silencio", async () => {
+    const retired = { ...support, id: "s-3", name: "Delta Obras", isActive: false };
+    server.use(
+      http.get(agents, () => HttpResponse.json(page([primary, retired]))),
+      http.get(`${agents}/${retired.id}`, () => HttpResponse.json({ ...retired, version: 4 })),
+      http.post(`${agents}/${retired.id}/reactivation`, () => HttpResponse.json({ status: 503, code: "General.Unexpected" }, { status: 503 })),
+    );
+    const { user } = mountWhatsApp(me(), assistantsPath);
+    (await screen.findByRole("button", { name: "Acciones de Delta Obras" })).focus();
+    await user.keyboard("{Enter}");
+    await user.click(await screen.findByRole("menuitem", { name: "Reactivar" }));
+    expect(await screen.findByText("Algo salió mal. Probá de nuevo en un rato.")).toBeVisible();
+  });
+
+  it("si al reactivar no se puede leer la ficha, avisa una sola vez y «Reintentar» termina de reactivarlo", async () => {
+    const retired = { ...support, id: "s-3", name: "Delta Obras", isActive: false };
+    let reads = 0;
+    const writes: unknown[] = [];
+    server.use(
+      http.get(agents, () => HttpResponse.json(page([primary, retired]))),
+      http.get(`${agents}/${retired.id}`, () => ++reads === 1 ? HttpResponse.error() : HttpResponse.json({ ...retired, version: 4 })),
+      http.post(`${agents}/${retired.id}/reactivation`, async ({ request }) => {
+        writes.push(await request.json());
+        return HttpResponse.json({ version: 5 });
+      }),
+    );
+    const { user } = mountWhatsApp(me(), assistantsPath);
+    (await screen.findByRole("button", { name: "Acciones de Delta Obras" })).focus();
+    await user.keyboard("{Enter}");
+    await user.click(await screen.findByRole("menuitem", { name: "Reactivar" }));
+    expect(await screen.findByText("No pudimos conectarnos. Revisá tu conexión.")).toBeVisible();
+    expect(screen.getAllByText("No pudimos conectarnos. Revisá tu conexión.")).toHaveLength(1);
+    await user.click(screen.getByRole("button", { name: "Reintentar" }));
+    await waitFor(() => expect(writes).toEqual([{ version: 4 }]));
+  });
 });

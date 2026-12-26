@@ -177,6 +177,29 @@ describe("CatalogEditorPage (FRM-Catalogo)", () => {
     expect(router.state.location.pathname).toBe(url);
   });
 
+  it("si se corta la conexión al aprobar un catálogo propuesto, avisa y permite reintentar", async () => {
+    let detail = catalog({ isActive: false, usable: false, isProposal: true,
+      proposal: { channel: "home", requestedAtUtc: "2026-12-10T13:30:00Z", requestedBy: "Lucía" } });
+    let attempts = 0;
+    serve({ detail });
+    server.use(
+      http.get(`${base}/c-motivos`, () => HttpResponse.json(detail)),
+      http.post(`${base}/c-motivos/approval`, () => {
+        attempts++;
+        if (attempts === 1) return HttpResponse.error();
+        detail = { ...detail, isProposal: undefined, isActive: true, usable: true, version: 8 };
+        return HttpResponse.json({ version: 8 });
+      }),
+    );
+    const { user } = await openEditor();
+    await openTab(user, "Resumen");
+    await user.click(screen.getByRole("button", { name: "Aprobar y activar" }));
+    expect(await screen.findByText("No pudimos conectarnos. Revisá tu conexión.")).toBeVisible();
+    await user.click(await screen.findByRole("button", { name: "Reintentar" }));
+    await waitFor(() => expect(screen.queryByText("Por aprobar")).not.toBeInTheDocument());
+    expect(attempts).toBe(2);
+  });
+
   it("confirma el descarte con la versión leída y lo oculta a quien no puede administrar", async () => {
     const detail = catalog({ isActive: false, usable: false, isProposal: true, canManage: false });
     serve({ detail });

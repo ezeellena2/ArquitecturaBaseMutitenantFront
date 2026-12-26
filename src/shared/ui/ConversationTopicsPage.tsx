@@ -51,6 +51,10 @@ type TopicTarget = Pick<ConversationTopic, "id" | "topic" | "version">;
 type DismissProposal = { readonly proposalId: string; readonly item: TopicTarget; readonly markApplied: () => Promise<void> };
 const confirmProposal = () => true;
 
+/**
+ * La pantalla de temas que alguien pidió y nadie pudo resolver: la comparten «Preguntas sin respuesta» de WhatsApp y «Formularios que
+ * faltan», que solo cambian los textos y adónde se resuelve cada tema.
+ */
 export function ConversationTopicsPage({ api, scope, title, icon: Icon, tabs, help, empty, requestsLabel, lastLabel, openLabel, nextAction, nextPath,
   summarizeRequests, dismissAction, afterChange, additionalActions }: {
   api: ReturnType<typeof conversationTopicsApi>; scope: string | null; title: string;
@@ -132,7 +136,6 @@ export function ConversationTopicsPage({ api, scope, title, icon: Icon, tabs, he
     setFailure(undefined);
   };
   const change = useMutation({
-    meta: { handlesError: true },
     mutationFn: ({ item, action }: { item: TopicTarget; action: TopicAction; proposed?: DismissProposal }) => api[action](item.id, { version: item.version }),
     onSuccess: async (_version, { item, action, proposed }) => {
       const index = rows.findIndex((row) => row.id === item.id);
