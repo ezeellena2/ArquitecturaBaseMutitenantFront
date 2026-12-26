@@ -219,6 +219,25 @@ describe("Toaster · Criterio v65", () => {
     expect(css.slice(0, css.indexOf("@media (min-width: 768px)"))).not.toContain("aviso-codigo");
   });
 
+  // K1: el texto de una organización en mantenimiento, o sin sus datos, ocupa varios renglones. Al lado de «Copiar código», en
+  // un teléfono de 320, quedaba en una columna de tres palabras.
+  it("con un texto largo el botón va debajo, también en el teléfono; con uno corto sigue al lado", () => {
+    const error = vi.spyOn(toast, "error");
+    const long = "Grupo Delta está en mantenimiento y todavía no se puede guardar. Copiá lo que escribiste antes de recargar.";
+    const action = { label: "Recargar", onClick: vi.fn() };
+    toastError(long, { action });
+    expect(error).toHaveBeenLastCalledWith(long, { action, className: "aviso-largo", duration: Number.POSITIVE_INFINITY, closeButton: true });
+    toastErrorWithCode(long, action);
+    expect(error).toHaveBeenLastCalledWith(long, expect.objectContaining({ className: "aviso-codigo aviso-largo" }));
+    toastError(long);
+    expect(error).toHaveBeenLastCalledWith(long, { duration: 10_000, closeButton: true });
+
+    const shared = css.slice(css.indexOf("/* Un texto largo con un botón"), css.indexOf("/* En el teléfono, los avisos suben"));
+    expect(shared).toMatch(/\.aviso-largo \{[^}]*display: grid;[^}]*grid-template-columns: auto minmax\(0, 1fr\) auto;/);
+    expect(shared).toMatch(/\.aviso-largo \[data-button\] \{[^}]*grid-area: 2 \/ 2;/);
+    expect(shared).toMatch(/\.aviso-largo \[data-close-button\] \{[^}]*grid-area: 1 \/ 3;/);
+  });
+
   it("la fachada reenvía success, info y warning y fija permanencia cuando llevan acción", () => {
     const success = vi.spyOn(toast, "success");
     const info = vi.spyOn(toast, "info");

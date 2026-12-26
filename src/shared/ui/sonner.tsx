@@ -5,6 +5,7 @@ import { Loader2Icon } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery"
 import { placeToasts, toastClearance } from "@/shared/lib/toastClearance"
+import { cn } from "@/shared/lib/utils"
 import { AlertTriangleIcon, CircleCheckIcon, ErrorIcon, InfoIcon } from "@/shared/ui/icons"
 import { Toaster as Sonner, toast, useSonner, type ToasterProps } from "sonner"
 
@@ -42,10 +43,14 @@ export function toastWarning(message: ToastMessage, options?: ToastOptions): voi
   else toast.warning(message, resolved)
 }
 
+/// Desde acá, el texto y su botón no entran bien en un renglón: el botón va debajo (`.aviso-largo` en index.css).
+const longMessage = 80
+
 /// Lo que acaba de fallar, abajo, con la ✕: se va a los 10 s; con una acción («Reintentar», «Copiar código»), queda.
 export function toastError(message: string, options?: ToastErrorOptions): void {
   toast.error(message, {
     ...options,
+    ...(options?.action && message.length > longMessage ? { className: cn(options.className, "aviso-largo") } : {}),
     duration: options?.action ? Number.POSITIVE_INFINITY : toastDurations.error,
     closeButton: true,
   })

@@ -308,7 +308,7 @@ describe("avisos de las mutaciones", () => {
     expect(sent).toHaveBeenCalledTimes(1);
     expect(toastError).toHaveBeenCalledExactlyOnceWith(
       "No pudimos acceder a los datos de la organización. Probá de nuevo en unos minutos. Si era un cambio, fijate antes si quedó guardado.",
-      expect.objectContaining({ action: expect.objectContaining({ label: "Copiar código" }), className: "aviso-codigo" }));
+      expect.objectContaining({ action: expect.objectContaining({ label: "Copiar código" }) }));
   });
 
   it("un 429 avisa sin reintentar solo", async () => {
