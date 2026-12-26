@@ -183,11 +183,11 @@ header,.dock{display:none}
 @media(max-width:767px){
  html,body{font-size:15px}
  .rail,.mast,.cover h1,.stamp,.ficha,.wide,.grid thead{display:none!important}
- header{display:flex;align-items:center;gap:6px;min-height:64px;padding:6px 16px 6px 8px;background:#fff;border-bottom:1px solid var(--edge)}
+ header{display:flex;align-items:center;gap:6px;min-height:64px;padding:6px 16px 6px 8px;background:var(--cabecera-fondo,#fff);color:var(--cabecera-texto,inherit);border-bottom:1px solid var(--cabecera-borde,var(--edge))}
  header.root{padding-left:16px}
  header .back{width:40px;height:44px;display:grid;place-items:center;flex:none}
  header strong{display:block;font-size:20px;line-height:1.2;letter-spacing:-.5px;font-weight:700}
- header small{font-size:13px;color:var(--dim)}
+ header small{font-size:13px;color:var(--cabecera-tenue,var(--dim))}
  header .icon{margin-left:auto;width:44px;height:44px;display:grid;place-items:center;flex:none}
  .page{padding:12px 12px 20px}
  .flow{gap:12px}

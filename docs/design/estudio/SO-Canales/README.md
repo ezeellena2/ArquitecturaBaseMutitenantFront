@@ -11,10 +11,10 @@
 
 ## Qué mirar
 
-1. [El Asistente y WhatsApp](capturas/1-asistente.jpg). «Enviar a soporte» es lo único que envía. Escribir «sí» no alcanza. La tarjeta dice quién lo va a ver y que después no se puede cambiar ni borrar.
-2. [La bandeja de Plataforma](capturas/2-plataforma.jpg). Solo se mira: se sigue en Jira. Las capturas se abren de a una y cada vez queda registrada; al ticket no van.
-3. [El aviso de error](capturas/3-aviso-de-error.jpg). El código se copia, no se muestra. Al enviar o cancelar, lo cargado sigue ahí.
-4. [Los topes](capturas/4-topes.jpg). Bajar un plazo borra pedidos: lo dice antes de guardar y pide el motivo.
+1. [El Asistente y WhatsApp](http://127.0.0.1:4179/?tablero=SO-Ayuda&marca=generico). «Enviar a soporte» es lo único que envía. Escribir «sí» no alcanza. La tarjeta dice quién lo va a ver y que después no se puede cambiar ni borrar.
+2. [La bandeja de Plataforma](http://127.0.0.1:4179/?tablero=Plat-SO-Pedidos&marca=generico). Solo se mira: se sigue en Jira. Las capturas se abren de a una y cada vez queda registrada; al ticket no van.
+3. [El aviso de error](http://127.0.0.1:4179/?tablero=SO-Reporte&marca=generico). El código se copia, no se muestra. Al enviar o cancelar, lo cargado sigue ahí.
+4. [Los topes](http://127.0.0.1:4179/?tablero=Plat-SO-Limites&marca=generico). Bajar un plazo borra pedidos: lo dice antes de guardar y pide el motivo.
 
 Para recorrerlos, `node scripts/estudio-diseno/servidor.mjs` y los recorridos «Soporte en los canales», de [escritorio](../../recorridos/so-canales-escritorio.json) y de [celular](../../recorridos/so-canales-telefono.json).
 

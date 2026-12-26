@@ -6,17 +6,17 @@ Partí del aspecto de hoy, después del rediseño: las medidas salen de la app r
 
 ## Las láminas
 
-Una por tema, con las dos medidas. Son la forma más rápida de mirarlos. La 5 y la 6 faltan aprobar.
+Una por tema. Se abren con el Estudio andando ([cómo](#para-probar)); en el teléfono, el mismo nombre con `M-` adelante. La 5 y la 6 faltan aprobar.
 
 | Lámina | Qué mirar | Entrega |
 |---|---|---|
-| [1 · Colores y letra](capturas/mo1-colores-y-letra.jpg) | El editor, los ejemplos, «Más colores», la letra, solo lectura y el cambio de otra persona | Primera |
-| [2 · Que siempre se lea bien](capturas/mo2-que-siempre-se-lea-bien.jpg) | Qué hace la app con un amarillo, un acento que se pierde o un encabezado oscuro, y cómo lo dice | Primera |
-| [3 · Volver atrás](capturas/mo3-volver-atras.jpg) | La de fábrica, una anterior, deshacer, un ejemplo que tapa lo que había elegido y salir sin guardar | Primera |
-| [4 · La misma aplicación con dos marcas](capturas/mo4-la-misma-aplicacion-con-dos-marcas.jpg) | Aurora, Andina, la de fábrica y cuatro a la vez | Primera, con el logo de la segunda |
-| [5 · Logo e ícono](capturas/mo5-logo-e-icono.jpg) | Subir, logo oscuro en menú oscuro, logo cuadrado, archivo que no sirve, quitar, volver al anterior y borrarlo | Segunda |
-| [6 · Página pública, correo y PDF](capturas/mo6-pagina-publica-correo-y-pdf.jpg) | La página, el correo de una regla con logo oscuro y con logo claro, el PDF, y el logo en Página pública con y sin permiso | Tercera; el logo en Página pública, segunda |
-| [7 · Pedirlo por chat](capturas/mo7-pedirlo-por-chat.jpg) | Las mismas preguntas en el Asistente, por WhatsApp y desde un programa conectado | Primera |
+| [1 · Colores y letra](http://127.0.0.1:4231/?tablero=MO-Editor&marca=generico) | El editor, los ejemplos, «Más colores», la letra, solo lectura y el cambio de otra persona | Primera |
+| [2 · Que siempre se lea bien](http://127.0.0.1:4231/?tablero=MO-Contraste&marca=generico) | Qué hace la app con un amarillo, un acento que se pierde o un encabezado oscuro, y cómo lo dice | Primera |
+| [3 · Volver atrás](http://127.0.0.1:4231/?tablero=MO-Volver&marca=generico) | La de fábrica, una anterior, deshacer, un ejemplo que tapa lo que había elegido y salir sin guardar | Primera |
+| [4 · La misma aplicación con dos marcas](http://127.0.0.1:4231/?tablero=MO-DosMarcas&marca=generico) | Aurora, Andina, la de fábrica y cuatro a la vez | Primera, con el logo de la segunda |
+| [5 · Logo e ícono](http://127.0.0.1:4231/?tablero=MO-Imagenes&marca=generico) | Subir, logo oscuro en menú oscuro, logo cuadrado, archivo que no sirve, quitar, volver al anterior y borrarlo | Segunda |
+| [6 · Página pública, correo y PDF](http://127.0.0.1:4231/?tablero=MO-Publico&marca=generico) | La página, el correo de una regla con logo oscuro y con logo claro, el PDF, y el logo en Página pública con y sin permiso | Tercera; el logo en Página pública, segunda |
+| [7 · Pedirlo por chat](http://127.0.0.1:4231/?tablero=MO-Canales&marca=generico) | Las mismas preguntas en el Asistente, por WhatsApp y desde un programa conectado | Primera |
 
 ## Para probar
 

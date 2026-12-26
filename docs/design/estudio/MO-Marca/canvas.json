@@ -244,8 +244,8 @@
       "control": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora».",
       "limite": "Nadie más ve el cambio hasta guardar. Quien solo lee ve la marca sin botones para cambiarla.",
       "revisiones": {
-        "MO-Editor": "33e45f8846ea32168fed35afc521de91f6e7635dc894264d5cab470683fbad4a",
-        "M-MO-Editor": "0b0ae5c121b767ff14e4fe737b2f15f5f1e686aace5c489a615fcc22c557d096"
+        "MO-Editor": "40d9d06a4f77a67c046aa25ad070459891a82b4bbee8917ffffaca8463a0c21a",
+        "M-MO-Editor": "79104e5212862a5116bcef44f1383798b52d8521088f67ca32a4e024f146b1c0"
       }
     },
     "MO-Contraste": {
@@ -254,8 +254,8 @@
       "control": "Elegí un amarillo y mirá los botones, los enlaces y lo elegido.",
       "limite": "La app corrige lo que no se lee con el mismo tono y lo dice. Nunca queda una pantalla ilegible ni un color rechazado sin salida.",
       "revisiones": {
-        "MO-Contraste": "61923da5d1169d35e241341cbca3b76571596a6033341dbacd22dba12c04da97",
-        "M-MO-Contraste": "e7e1ae904045a99fb5d75c4ac8bef9d1fe9ac600e84b2866c5bd6787efe91c39"
+        "MO-Contraste": "69fb1faa8003a5ecaffb2e249366836eaf7ec83f245debfa60a5e4a2ee10ccaf",
+        "M-MO-Contraste": "ab786725cd3a4cd895b89a8a6761c84b345410180a0caa1878de85edbf6bf105"
       }
     },
     "MO-Volver": {
@@ -264,8 +264,8 @@
       "control": "En «Volver atrás» usá la de fábrica o una anterior y guardá.",
       "limite": "Usar una versión la carga en la vista previa. Se aplica al guardar. Se conservan las últimas diez.",
       "revisiones": {
-        "MO-Volver": "6e4406a8cc3358a0b4665d95513f3de56cc86ab310f28630070392ea8a7f3830",
-        "M-MO-Volver": "6fc5df3836f5dade2b78f2cef53ab2fc30eabf78966d0503c735fbeb7db9ce3a"
+        "MO-Volver": "6f9e481d89e6c7bedc77078829bbeb7147d738bad4d5a6917be16f2e20989dec",
+        "M-MO-Volver": "c0c56d37f25cf4f5a624a97822afabf9fcf7afcbd8e0d8e00a3c7caa4a301acb"
       }
     },
     "MO-DosMarcas": {
@@ -274,8 +274,8 @@
       "control": "Pasá de Aurora a Andina y compará menú, barra, botones y tabla.",
       "limite": "Cambian colores, letra y logo. No cambian el lugar de las cosas, los textos ni los colores de los estados.",
       "revisiones": {
-        "MO-DosMarcas": "8d17dd5dacfa5f9b51ee147418c58882c4ae251db13358dfea6d67c6d5294a04",
-        "M-MO-DosMarcas": "31132d903742bab0f0ff006ed11c429c978cf137912bdd83285b381d6ec3ae69"
+        "MO-DosMarcas": "ac1903e65665c4de458ee86221433594d99b655d722776da60e4da2b440fb31c",
+        "M-MO-DosMarcas": "f4b6d5430331bbaebae68d892a6e0b204ffc8f68ab9b43b85b3aa9b4881c5882"
       }
     },
     "MO-Imagenes": {
@@ -298,8 +298,8 @@
       "control": "Leé las mismas tres preguntas en cada canal.",
       "limite": "La IA prepara y la persona confirma con un botón en el mismo chat. El logo se sube solo en la aplicación: hasta la segunda entrega, en Página pública.",
       "revisiones": {
-        "MO-Canales": "c22e871c0b7748a421e40f2d3000a532fed0311ae2b1837ecb62532b9fd7b308",
-        "M-MO-Canales": "7ca1de66f2484b5f9774c59cbc3d30f65fbebfacafa55c81551ed8a546926734"
+        "MO-Canales": "c67325a19e0f9e09cfca24830caaa0466fa20545e4bc7dd52bdea7a002c0d8cc",
+        "M-MO-Canales": "35f48aeb9deaa8e77c1bdb225e13179a507a94497008b4336543294132eafdbb"
       }
     }
   }

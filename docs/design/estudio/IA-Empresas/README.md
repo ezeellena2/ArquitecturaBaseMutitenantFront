@@ -175,7 +175,7 @@ Las cuatro marcas se pueden elegir en el Estudio. Los botones y ejemplos simulan
 
 ## Asistente en contexto
 
-**Aprobados por Ezequiel el 26/12/2026, los de las entregas E1 a E5.** Los de P4, P5 y P6 siguen en propuesta. Es el ícono que va en cada pantalla, los dos catálogos, WhatsApp del empleado, el botón y el operador. Tiene el aspecto de la aplicación después del rediseño. La spec y el plan están en la [base común de IA](https://github.com/ezeellena2/ArquitecturaBaseMutitenant/blob/main/docs/plans/inteligencia-artificial/etapas/ia-base-comun/spec.md). **Las capturas están en [capturas](capturas/README.md).**
+**Aprobados por Ezequiel el 26/12/2026, los de las entregas E1 a E5.** Los de P4, P5 y P6 siguen en propuesta. Es el ícono que va en cada pantalla, los dos catálogos, WhatsApp del empleado, el botón y el operador. Tiene el aspecto de la aplicación después del rediseño. La spec y el plan están en la [base común de IA](https://github.com/ezeellena2/ArquitecturaBaseMutitenant/blob/main/docs/plans/inteligencia-artificial/etapas/ia-base-comun/spec.md).
 
 | Pareja en el Estudio | Quién la usa | Entrega | Qué mirar |
 |---|---|---|---|

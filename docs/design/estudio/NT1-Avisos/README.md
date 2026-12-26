@@ -10,12 +10,12 @@ Abrí [escritorio](http://127.0.0.1:4179/?tablero=NT1-Avisos&marca=generico) o [
 
 | Mirá | Compu | Celular |
 |---|---|---|
-| Lo que ya pasó | [captura](capturas/nt1-1-novedades.jpg) | [captura](capturas/nt1-1-novedades-celular.jpg) |
-| Lo que espera a quien aprueba | [captura](capturas/nt1-2-lo-que-espera.jpg) | [captura](capturas/nt1-2-lo-que-espera-celular.jpg) |
-| La campana, con «Ver avisos» | [captura](capturas/nt1-3-campana.jpg) | la campana ya abre la pantalla |
-| Un aviso abierto | [captura](capturas/nt1-4-aviso-abierto.jpg) | [captura](capturas/nt1-4-aviso-abierto-celular.jpg) |
-| Si algo no se pudo leer: dice qué, y nunca «nada espera» | [captura](capturas/nt1-5-informacion-parcial.jpg) | [captura](capturas/nt1-5-informacion-parcial-celular.jpg) |
-| La primera vez, vacía | [captura](capturas/nt1-6-sin-novedades.jpg) | igual |
+| Lo que ya pasó | [abrir](http://127.0.0.1:4179/?tablero=NT1-Avisos&marca=generico) | [abrir](http://127.0.0.1:4179/?tablero=M-NT1-Avisos&marca=generico) |
+| Lo que espera a quien aprueba | [abrir](http://127.0.0.1:4179/?tablero=NT1-Avisos&marca=generico) | [abrir](http://127.0.0.1:4179/?tablero=M-NT1-Avisos&marca=generico) |
+| La campana, con «Ver avisos» | [abrir](http://127.0.0.1:4179/?tablero=NT1-Avisos&marca=generico) | la campana ya abre la pantalla |
+| Un aviso abierto | [abrir](http://127.0.0.1:4179/?tablero=NT1-Avisos&marca=generico) | [abrir](http://127.0.0.1:4179/?tablero=M-NT1-Avisos&marca=generico) |
+| Si algo no se pudo leer: dice qué, y nunca «nada espera» | [abrir](http://127.0.0.1:4179/?tablero=NT1-Avisos&marca=generico) | [abrir](http://127.0.0.1:4179/?tablero=M-NT1-Avisos&marca=generico) |
+| La primera vez, vacía | [abrir](http://127.0.0.1:4179/?tablero=NT1-Avisos&marca=generico) | igual |
 
 **Cambia respecto de lo aprobado:**
 
@@ -33,10 +33,10 @@ Va en la segunda etapa. **Quien aprueba o ve las respuestas puede pedir esto par
 
 | Mirá | Compu | Celular |
 |---|---|---|
-| Pedirlo | [captura](capturas/nt2-1-avisarme-si-se-demora.jpg) | [captura](capturas/nt2-1-avisarme-si-se-demora-celular.jpg) |
-| Encontrarlo después | [captura](capturas/nt2-2-en-mis-recordatorios.jpg) | [captura](capturas/nt2-2-en-mis-recordatorios-celular.jpg) |
+| Pedirlo | [abrir](http://127.0.0.1:4179/?tablero=NT2-Demora&marca=generico) | [abrir](http://127.0.0.1:4179/?tablero=M-NT2-Demora&marca=generico) |
+| Encontrarlo después | [abrir](http://127.0.0.1:4179/?tablero=NT2-Demora&marca=generico) | [abrir](http://127.0.0.1:4179/?tablero=M-NT2-Demora&marca=generico) |
 | Cambiarla, el tope y quitarla | en el Estudio, pasos 20 a 23 | pasos 18 a 21 |
-| Si dejó de andar, y por qué | [captura](capturas/nt2-3-dejaron-de-andar.jpg) | [captura](capturas/nt2-3-dejaron-de-andar-celular.jpg) |
+| Si dejó de andar, y por qué | [abrir](http://127.0.0.1:4179/?tablero=NT2-Demora&marca=generico) | [abrir](http://127.0.0.1:4179/?tablero=M-NT2-Demora&marca=generico) |
 
 En Personal y en Plataforma, Avisos sigue como en [`LC3-V5C-C09`](http://127.0.0.1:4179/?tablero=LC3-V5C-C09&marca=generico), ya aprobado: ahí no hay historial.
 
