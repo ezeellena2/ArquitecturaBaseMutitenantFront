@@ -1,4 +1,6 @@
+import { http } from "msw";
 import type { ProblemDetails } from "@/shared/api/problemDetails";
+import { server } from "./server";
 
 // Los tres 503 de una organización en mantenimiento o sin sus datos (K1 de E10-H), como los manda el back.
 // `organization-availability-contract.test.ts` los compara con los ejemplos que graba de una corrida real.
@@ -27,6 +29,14 @@ export function organizationProblem(code: OrganizationAvailabilityCode, { id, na
     tenantId: id,
     traceId: "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
   };
+}
+
+/** Los avisos en vivo se cortan al llamar a lo que devuelve: el servidor cierra el canal y contesta el error al que se abre después. */
+export function cutLiveNotices(code: OrganizationAvailabilityCode): () => void {
+  let cut = (): void => {};
+  const closed = new Promise<void>((resolve) => { cut = resolve; });
+  server.use(http.get("/api/live-notices", async () => { await closed; return organizationProblemResponse(code); }));
+  return cut;
 }
 
 /** La respuesta entera, para un handler de MSW o un `fetch` simulado. */

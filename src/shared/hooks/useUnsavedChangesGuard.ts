@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef } from "react";
 import { type BlockerFunction, type Location, useBeforeUnload, useBlocker } from "react-router";
 import { isSessionHeld, useSessionHold } from "@/auth/sessionHold";
-import { hasUnsavedWork, keepUnsavedWork } from "@/shared/lib/unsavedWork";
+import { hasUnsavedWork } from "@/shared/lib/unsavedWork";
+import { useUnsavedWork } from "./useUnsavedWork";
 
 export interface UnsavedChangesGuard {
   /// Hay una salida frenada esperando respuesta: es cuando la pantalla muestra "¿Salir sin guardar?".
@@ -79,7 +80,7 @@ export function useUnsavedChangesGuard(isDirty: boolean, searchKeys?: readonly S
     }
   }, [blocker]);
 
-  useEffect(() => isDirty ? keepUnsavedWork() : undefined, [isDirty]);
+  useUnsavedWork(isDirty);
 
   useBeforeUnload(
     useCallback(

@@ -3,6 +3,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { validationConstraints } from "@/shared/api/generated/validation";
+import { useUnsavedWork } from "@/shared/hooks/useUnsavedWork";
 import { keepToastsAbove } from "@/shared/lib/toastClearance";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
@@ -48,6 +49,7 @@ export function ChatComposer({ state, phone, sendPending, notePending, sendFormA
   const [messageDraft, setMessageDraft] = useState("");
   const [adoptedDraft, setAdoptedDraft] = useState<string | null>(null);
   const [noteDraft, setNoteDraft] = useState("");
+  useUnsavedWork(Boolean(messageDraft.trim() || noteDraft.trim()));
   const noteDraftRef = useRef("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);

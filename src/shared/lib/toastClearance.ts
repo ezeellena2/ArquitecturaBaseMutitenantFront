@@ -82,3 +82,8 @@ export function keepToastsAbove(footer: HTMLElement | null) {
 export function trackDialog(dialog: HTMLElement | null) {
   return track(dialogs, dialog);
 }
+
+/// Si hay un diálogo abierto: lo que se completa ahí se iría con la pantalla (`useOrganizationReload`).
+export function isDialogOpen(): boolean {
+  return dialogs.size > 0;
+}

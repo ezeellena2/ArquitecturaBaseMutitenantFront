@@ -4,6 +4,7 @@ import { clearAccessError, getAccessError, publishAccessError } from "@/shared/a
 import type { ApiError } from "@/shared/api/ApiError";
 import { listenForOrganizationReload, organizationReload, type OrganizationReload, type OrganizationReloadCode } from "@/shared/api/organizationAvailability";
 import i18n from "@/shared/i18n";
+import { isDialogOpen } from "@/shared/lib/toastClearance";
 import { hasUnsavedWork } from "@/shared/lib/unsavedWork";
 import { dismissToast, silenceErrorToast, toastError } from "@/shared/ui/sonner";
 import { parseAccess } from "@/tenancy/access";
@@ -16,7 +17,7 @@ const notices: Record<OrganizationReloadCode, string> = {
 
 /// Qué ve la persona cuando su organización está en mantenimiento, o ya terminó y hay que recargar: lo avisa el cliente HTTP
 /// (`organizationAvailability.ts`), venga de donde venga el pedido. Sin nada sin guardar, `OrganizationUnavailablePage` toma el
-/// lugar de la pantalla. Con algo escrito, la pantalla se queda y lo dice un solo aviso, aunque fallen varios pedidos juntos.
+/// lugar de la pantalla. Con algo escrito o un diálogo abierto, se queda y lo dice un solo aviso, aunque fallen varios pedidos.
 /// Nada recarga solo. Lo usa `AppShell`.
 export function useOrganizationReload(onReload: () => void): void {
   const profile = useContext(AuthContext)?.user?.profile;
@@ -27,7 +28,7 @@ export function useOrganizationReload(onReload: () => void): void {
     // Una pantalla que avisa todos sus errores (`meta.handlesError`) recibe el mismo: ni lo repite ni dice el de otra.
     silenceErrorToast(error.detail);
     if (reload.organizationId !== organizationId) return;
-    if (!hasUnsavedWork()) {
+    if (!hasUnsavedWork() && !isDialogOpen()) {
       dismissToast(noticeId);
       publishAccessError(error);
       return;

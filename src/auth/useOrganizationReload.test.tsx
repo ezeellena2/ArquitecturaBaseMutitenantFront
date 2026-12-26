@@ -20,7 +20,7 @@ import { toastError } from "@/shared/ui/sonner";
 import { fixtureAuth } from "@/test/mocks/authContext";
 import { businessUser } from "@/test/mocks/currentUsers";
 import { referenceDataFixture } from "@/test/mocks/handlers";
-import { organizationProblem, organizationProblemResponse } from "@/test/mocks/organizationAvailability";
+import { cutLiveNotices, organizationProblem, organizationProblemResponse } from "@/test/mocks/organizationAvailability";
 import { server } from "@/test/mocks/server";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
 
@@ -34,7 +34,7 @@ const sibling = { id: "empresa-b", name: "Empresa B" };
 
 // Las pantallas y los marcos se cargan al entrar a su ruta: acá, antes, para que cada caso entre en su tiempo.
 beforeAll(() => Promise.all([import("@/layouts/BusinessLayout"), import("@/layouts/PersonalLayout"),
-  import("@/areas/business/roles/pages/RolesPage"), import("@/areas/business/roles/pages/RoleEditorPage")]));
+  import("@/areas/business/roles/pages/RolesPage"), import("@/areas/business/roles/pages/RoleEditorPage"), import("@/areas/business/companies/pages/CompaniesPage")]));
 beforeEach(async () => {
   await configureI18n(referenceDataFixture().cultures);
   await changeCulture("es-AR");
@@ -289,6 +289,31 @@ describe("con algo sin guardar", () => {
     expect(await screen.findByRole("heading", inMaintenance)).toBeVisible();
     expect(notices()).toEqual([]);
     await waitFor(() => expect(screen.queryByText(unsavedNotice)).not.toBeInTheDocument());
+  });
+
+  // Un diálogo no pregunta al salir: lo que se estaba completando se iba con la pantalla, sin que la persona tocara nada.
+  it("con un diálogo a medio completar, el corte de los avisos en vivo avisa una vez y no se lo lleva; al cerrarlo, sigue el mantenimiento", async () => {
+    const cut = cutLiveNotices(maintenance);
+    server.use(http.get("/api/companies/paged", () => HttpResponse.json({ items: [], page: 1, pageSize: 10, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false })),
+      http.get("/api/companies/filter-counts", () => HttpResponse.json({ all: 0, active: 0, inactive: 0 })));
+    const user = userEvent.setup();
+    const { queryClient } = renderRouteWithProviders("/org/empresas", { as: "business-e6-admin" });
+    await user.click(await screen.findByRole("button", { name: "Crear empresa" }));
+    const dialog = await screen.findByRole("dialog", { name: "Crear empresa" });
+    const name = within(dialog).getByRole("textbox", { name: "Nombre" });
+    await user.type(name, "Delta Norte");
+
+    cut();
+    expect(await screen.findByText(unsavedNotice)).toBeInTheDocument();
+    answer(maintenance);
+    for (const kind of Object.keys(requests)) await settle(requests[kind]!(queryClient));
+    expect(name).toHaveValue("Delta Norte");
+    expect(notices()).toEqual([unsavedNotice]);
+
+    await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+    await settle(requests["una consulta"]!(queryClient));
+    expect(await screen.findByRole("heading", inMaintenance)).toBeVisible();
+    expect(notices()).toEqual([]);
   });
 
   it("la base que no responde se dice en el pedido: la pantalla se queda y no pide recargar", async () => {

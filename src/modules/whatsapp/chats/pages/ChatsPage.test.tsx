@@ -1,10 +1,12 @@
 import { File as FetchFile } from "node:buffer";
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
+import { toast } from "sonner";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { referenceDataFixture } from "@/test/mocks/handlers";
+import { cutLiveNotices, organizationProblemResponse } from "@/test/mocks/organizationAvailability";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
 import type {
@@ -143,6 +145,27 @@ describe("Chats de la organización", () => {
     await user.click(await screen.findByRole("option", { name: "Necesita una persona" }));
     await waitFor(() => expect(states).toContain("NeedsPerson"));
     await waitFor(() => expect(within(conversations).queryByText("Julia Ruiz")).not.toBeInTheDocument());
+  });
+
+  // K1: el mantenimiento puede empezar sin que la persona toque nada, cuando se cortan los avisos en vivo.
+  it("si la organización entra en mantenimiento, el mensaje a medio escribir queda con un solo aviso; al vaciarlo, sigue el mantenimiento", async () => {
+    inbox(row());
+    const cut = cutLiveNotices("Tenancy.Tenant.Maintenance");
+    const { user, client } = mountWhatsApp(whatsappOwner, "/org/whatsapp/chats/c-martina");
+    const composer = await screen.findByRole("textbox", { name: "Mensaje" });
+    await user.type(composer, "Te paso el presupuesto");
+    cut();
+    expect(await screen.findByText(/^Empresa A está en mantenimiento y todavía no se puede guardar\./)).toBeInTheDocument();
+    server.use(http.all(`${org}/*`, () => organizationProblemResponse("Tenancy.Tenant.Maintenance")));
+    await user.click(screen.getByRole("button", { name: "Enviar" }));
+    await act(() => client.invalidateQueries());
+    expect(composer).toHaveValue("Te paso el presupuesto");
+    expect(toast.getToasts()).toHaveLength(1);
+
+    await user.clear(composer);
+    await act(() => client.invalidateQueries());
+    expect(await screen.findByRole("heading", { name: "Empresa A está en mantenimiento" })).toBeVisible();
+    expect(toast.getToasts()).toHaveLength(0);
   });
 
   it("adopta el borrador del asistente sin reemplazar un mensaje empezado ni enviarlo", async () => {
