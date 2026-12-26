@@ -15,7 +15,7 @@
 </helmet>
 <div class="viewport" data-screen="CtxCuenta" data-case="{{scene}}"></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Le llega el enlace","Permitirlo","No se pudo guardar","Recién permitido","Sin permitir","Permitido","Recién cortado","Sin WhatsApp en la cuenta","Cambió de WhatsApp","La organización no lo prendió"],"default":"Sin permitir","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Le llega el enlace","Permitirlo","No se pudo guardar","Recién permitido","Recién permitido, sin pregunta","Sin permitir","Permitido","Recién cortado","Con dos WhatsApp","Sin WhatsApp en la cuenta","Cambió de WhatsApp","La organización no lo prendió"],"default":"Sin permitir","section":"Situación"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() { return {scene: this.props.estado} }
 }

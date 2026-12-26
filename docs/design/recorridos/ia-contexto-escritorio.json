@@ -1081,6 +1081,18 @@
       "titulo": "Mi cuenta, en Empresa · Recién permitido",
       "texto": "Seguí el camino de quien entró por una invitación y no tiene espacio Personal.",
       "resultado": "Vuelve a Mi cuenta, con el permiso a la vista. Lo que había preguntado le llega por WhatsApp.",
+      "avanzar": "Siguiente · Recién permitido, sin pregunta",
+      "ruta": "Mi cuenta / Tu Asistente por WhatsApp"
+    },
+    {
+      "tablero": "IA-CtxCuenta",
+      "tweaks": {
+        "estado": "Recién permitido, sin pregunta"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "Mi cuenta, en Empresa · Recién permitido, sin pregunta",
+      "texto": "Seguí el camino de quien entró por una invitación y no tiene espacio Personal.",
+      "resultado": "Si entró por su cuenta y no había una pregunta esperando, dice solo que ya puede preguntar.",
       "avanzar": "Siguiente · Sin permitir",
       "ruta": "Mi cuenta / Tu Asistente por WhatsApp"
     },
@@ -1117,6 +1129,18 @@
       "titulo": "Mi cuenta, en Empresa · Recién cortado",
       "texto": "Seguí el camino de quien entró por una invitación y no tiene espacio Personal.",
       "resultado": "Lo cortó: por ese WhatsApp ya no se le contesta. Lo puede permitir de nuevo.",
+      "avanzar": "Siguiente · Con dos WhatsApp",
+      "ruta": "Mi cuenta / Tu Asistente por WhatsApp"
+    },
+    {
+      "tablero": "IA-CtxCuenta",
+      "tweaks": {
+        "estado": "Con dos WhatsApp"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "Mi cuenta, en Empresa · Con dos WhatsApp",
+      "texto": "Seguí el camino de quien entró por una invitación y no tiene espacio Personal.",
+      "resultado": "El permiso es de cada teléfono: hay un renglón por cada uno, y cada uno se permite y se corta por separado.",
       "avanzar": "Siguiente · Sin WhatsApp en la cuenta",
       "ruta": "Mi cuenta / Tu Asistente por WhatsApp"
     },
