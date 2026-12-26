@@ -10,11 +10,16 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
 ├── docs/
 │   ├── architecture/
 │   ├── design/
-│   ├── rules/  fichas del arnés: README + 14 temas, incluida personal.md (receta front y ficha funcional del back)
+│   ├── rules/  fichas del arnés: README + 15 temas, incluida personal.md (receta front y ficha funcional del back)
 ├── public/
+│   └── brands/  logos y portadas de las marcas de ejemplo
 ├── scripts/
 │   ├── e2e/  registro de rutas y reglas de los recorridos
 │   ├── capturas/  casos de cada etapa
+│   ├── estudio-diseno/  el Estudio: crear, comparar y revisar tableros por marca
+│   ├── hooks/  controles antes del commit
+│   ├── reglas/  controles del cambio preparado y sus pruebas
+│   ├── tocado/  elige qué pruebas corresponden a cada cambio, en la PC y en el CI
 │   └── recorrido-lienzo/  recorrido del lienzo tablero por tablero (recorrido.mjs) y vista en vivo de una pantalla junto a su tablero (vivo.mjs)
 └── src/  ver abajo
     ├── app/
@@ -142,14 +147,23 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │   │   └── usage/
     │   ├── forms/  Gestión de formularios: registro, catálogos, editor y respuestas
     │   │   ├── api/
+    │   │   ├── assistant/  la propuesta de un formulario o un catálogo que arma el Asistente
     │   │   ├── components/
     │   │   │   ├── catalog/  el editor de un catálogo: opciones, importar, filtros y vista previa
+    │   │   │   ├── design/  las tarjetas y la vista del diseño de un formulario
     │   │   │   ├── entry/  carga web de respuestas: panel, controles, adjuntos y ubicación
     │   │   │   ├── logic/  los editores de condiciones, fórmulas y bloques de ítems (E19)
     │   │   │   ├── pdf/  vista previa y descarga de documentos de respuestas
     │   │   │   ├── personData/  «Datos de las personas» (E16): las columnas de sus tablas y el diálogo del dato
+    │   │   │   ├── questions/  la lista de preguntas y los campos de cada una
     │   │   │   ├── records/  las respuestas (E15): tablero, filtros, vista rápida, ficha, carga y exportación
-    │   │   │   └── rules/  editor y revisiones de reglas de Formularios
+    │   │   │   ├── rules/  editor y revisiones de reglas de Formularios
+    │   │   │   ├── suggestions/  qué formulario se ofrece después de otro y su historial
+    │   │   │   └── templates/  la Biblioteca: plantillas, categorías y su publicación
+    │   │   ├── documents/  documentos recibidos: lista, revisión y sus datos
+    │   │   │   ├── components/
+    │   │   │   ├── lib/
+    │   │   │   └── pages/
     │   │   ├── hooks/
     │   │   ├── lib/
     │   │   ├── locales/  textos y enums propios, aportados por registration.ts
@@ -161,6 +175,12 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │   │   └── test/
     │   └── whatsapp/  una carpeta por área, cada una con su routes.ts; registration.ts las compone
     │       ├── api/  alias del schema (types.ts) y el contador del menú (CC09)
+    │       ├── assistant/  /org/whatsapp/asistentes: la lista, la ficha y la prueba de un asistente
+    │       │   ├── api/
+    │       │   ├── components/
+    │       │   ├── hooks/
+    │       │   ├── lib/
+    │       │   └── pages/
     │       ├── bot/  /org/whatsapp/bot y /plataforma/whatsapp/bot: Configuración | Recorrido
     │       │   ├── api/
     │       │   ├── components/
@@ -196,6 +216,7 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │       │   └── signup/  SDK de Facebook y el evento WA_EMBEDDED_SIGNUP del alta embebida
     │       ├── personal/  /mensajes: las conversaciones vinculadas de la persona (solo lectura)
     │       │   ├── api/
+    │       │   ├── components/
     │       │   └── pages/
     │       ├── phones/  /org/usuarios/cargar-telefonos: invitaciones por teléfono sin revelar cuentas
     │       │   ├── api/
@@ -278,10 +299,10 @@ Decisión del usuario (2026-10-11): cada raíz de capa, área, módulo, proyecto
 | `src/areas/public/site/` | Feature site: api/ llama a la API; pages/ contiene pantallas; components/ sus piezas; tabs/ sus pestañas. | [docs/features/sitio-publico.md](../../../ArquitecturaBaseMutitenant/docs/features/sitio-publico.md) | `src/areas/public/site/api/directory.ts` | [AGENTS.md](../../src/areas/public/site/AGENTS.md) |
 | `src/areas/storefront/` | Features del acceso al sitio de una organización. | [docs/rules/estructura-y-features.md](../rules/estructura-y-features.md) | `src/areas/storefront/site/pages/PublicPage.tsx` | [AGENTS.md](../../src/areas/storefront/AGENTS.md) |
 | `src/areas/storefront/site/` | Feature site: api/ llama a la API; pages/ contiene pantallas; components/ sus piezas; tabs/ sus pestañas. | [docs/features/sitio-publico.md](../../../ArquitecturaBaseMutitenant/docs/features/sitio-publico.md) | `src/areas/storefront/site/pages/PublicPage.tsx` | [AGENTS.md](../../src/areas/storefront/site/AGENTS.md) |
-| `src/auth/` | Componentes y servicios de . | [docs/rules/accesos-y-permisos.md](../rules/accesos-y-permisos.md) | `src/auth/AccessRoute.tsx` | [AGENTS.md](../../src/auth/AGENTS.md) |
-| `src/layouts/` | Componentes y servicios de . | [docs/rules/accesos-y-permisos.md](../rules/accesos-y-permisos.md) | `src/layouts/navigation/business.ts` | [AGENTS.md](../../src/layouts/AGENTS.md) |
+| `src/auth/` | Sesión de quien entró: ingreso con OIDC, usuario, permisos y puerta de cada acceso. | [docs/rules/accesos-y-permisos.md](../rules/accesos-y-permisos.md) | `src/auth/AccessRoute.tsx` | [AGENTS.md](../../src/auth/AGENTS.md) |
+| `src/layouts/` | Marcos de cada acceso y manifiestos de rutas, menú y Más. | [docs/rules/accesos-y-permisos.md](../rules/accesos-y-permisos.md) | `src/layouts/navigation/business.ts` | [AGENTS.md](../../src/layouts/AGENTS.md) |
 | `src/layouts/notifications/` | La campana de los tres accesos y «Avisos» del teléfono: los avisos del back y la versión nueva, que arma el front. | [docs/features/identidad.md](../../../ArquitecturaBaseMutitenant/docs/features/identidad.md#la-campana) | `src/layouts/notifications/useNotifications.ts` | [AGENTS.md](../../src/layouts/notifications/AGENTS.md) |
-| `src/locales/` | Componentes y servicios de . | [docs/rules/textos-y-traducciones.md](../rules/textos-y-traducciones.md) | `src/locales/es/roles.json` | [AGENTS.md](../../src/locales/AGENTS.md) |
+| `src/locales/` | Textos de la app en español e inglés, un archivo por tema. | [docs/rules/textos-y-traducciones.md](../rules/textos-y-traducciones.md) | `src/locales/es/roles.json` | [AGENTS.md](../../src/locales/AGENTS.md) |
 | `src/modules/assistant/` | Componentes y servicios de assistant. | [docs/features/asistente.md](../../../ArquitecturaBaseMutitenant/docs/features/asistente.md) | `src/modules/assistant/registration.ts` | [AGENTS.md](../../src/modules/assistant/AGENTS.md) |
 | `src/modules/assistant/usage/` | Pantallas y componentes de uso del asistente. | [docs/features/asistente.md](../../../ArquitecturaBaseMutitenant/docs/features/asistente.md) | `src/modules/assistant/usage/AssistantUsagePage.tsx` | [AGENTS.md](../../src/modules/assistant/usage/AGENTS.md) |
 | `src/modules/forms/` | Registro, pantallas y textos de Formularios, Catálogos y respuestas. | [Formularios](../rules/formularios.md) | `src/modules/forms/registration.ts` | [AGENTS.md](../../src/modules/forms/AGENTS.md) |
@@ -306,6 +327,6 @@ Decisión del usuario (2026-10-11): cada raíz de capa, área, módulo, proyecto
 | `src/shared/ui/` | Componentes de interfaz comunes. | [docs/rules/pantallas-y-ui.md](../rules/pantallas-y-ui.md) | `src/shared/ui/DataTable.tsx` | [AGENTS.md](../../src/shared/ui/AGENTS.md) |
 | `src/shared/ui/fields/` | Controles para cargar datos. | [docs/rules/formularios.md](../rules/formularios.md) | `src/shared/ui/fields/MoneyField.tsx` | [AGENTS.md](../../src/shared/ui/fields/AGENTS.md) |
 | `src/shared/ui/format/` | Componentes para mostrar datos con formato. | [docs/rules/formatos.md](../rules/formatos.md) | `src/shared/ui/format/MoneyText.tsx` | [AGENTS.md](../../src/shared/ui/format/AGENTS.md) |
-| `src/tenancy/` | Componentes y servicios de . | [docs/rules/accesos-y-permisos.md](../rules/accesos-y-permisos.md) | `src/tenancy/AccessMenu.tsx` | [AGENTS.md](../../src/tenancy/AGENTS.md) |
+| `src/tenancy/` | Accesos, perfiles y organización activa; sitio público según el dominio. | [docs/rules/accesos-y-permisos.md](../rules/accesos-y-permisos.md) | `src/tenancy/AccessMenu.tsx` | [AGENTS.md](../../src/tenancy/AGENTS.md) |
 | `src/test/` | Setup de pruebas, servidor MSW y guardas del arnés. | [docs/rules/tests.md](../rules/tests.md) | `src/test/mocks/currentUsers.ts` | [AGENTS.md](../../src/test/AGENTS.md) |
 | `src/shared/ui/app/` | Estructura visual de la app, navegación y avisos. | [docs/rules/pantallas-y-ui.md](../rules/pantallas-y-ui.md) | `src/shared/ui/app/app.test.tsx` | [AGENTS.md](../../src/shared/ui/app/AGENTS.md) |
