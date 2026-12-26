@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { toast, type ToasterProps } from "sonner";
 import { renderWithProviders } from "@/test/utils/renderWithProviders";
 import { asPhone } from "@/test/utils/phone";
-import { Toaster, toastDurations, toastError, toastErrorWithCode, toastInfo, toastSuccess, toastWarning } from "./sonner";
+import { silenceErrorToast, Toaster, toastDurations, toastError, toastErrorWithCode, toastInfo, toastSuccess, toastWarning } from "./sonner";
 
 const css = readFileSync(path.resolve(import.meta.dirname, "../../index.css"), "utf8");
 const phoneCss = css.slice(css.indexOf("/* En el teléfono, los avisos suben"), css.indexOf("@media (min-width: 768px)"));
@@ -236,6 +236,22 @@ describe("Toaster · Criterio v65", () => {
     expect(shared).toMatch(/\.aviso-largo \{[^}]*display: grid;[^}]*grid-template-columns: auto minmax\(0, 1fr\) auto;/);
     expect(shared).toMatch(/\.aviso-largo \[data-button\] \{[^}]*grid-area: 2 \/ 2;/);
     expect(shared).toMatch(/\.aviso-largo \[data-close-button\] \{[^}]*grid-area: 1 \/ 3;/);
+  });
+
+  // K1: la organización en mantenimiento la dice la app entera; la pantalla que avisa todos sus errores no la repite.
+  it("no suma el aviso de un error que ya se dice para toda la app", () => {
+    const error = vi.spyOn(toast, "error");
+    silenceErrorToast("La organización está en mantenimiento.");
+    toastError("La organización está en mantenimiento.");
+    toastErrorWithCode("La organización está en mantenimiento.", { label: "Copiar código", onClick: vi.fn() });
+    expect(error).not.toHaveBeenCalled();
+    toastError("No se pudo copiar.");
+    toastError("La organización está en mantenimiento.", { id: "organization-reload" });
+    expect(error.mock.calls.map(([message]) => message)).toEqual(["No se pudo copiar.", "La organización está en mantenimiento."]);
+
+    silenceErrorToast();
+    toastError("La organización está en mantenimiento.");
+    expect(error).toHaveBeenCalledTimes(3);
   });
 
   it("la fachada reenvía success, info y warning y fija permanencia cuando llevan acción", () => {

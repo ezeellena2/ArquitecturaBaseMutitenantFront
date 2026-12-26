@@ -46,8 +46,17 @@ export function toastWarning(message: ToastMessage, options?: ToastOptions): voi
 /// Desde acá, el texto y su botón no entran bien en un renglón: el botón va debajo (`.aviso-largo` en index.css).
 const longMessage = 80
 
+let saidElsewhere: string | undefined
+
+/// Este error ya se dice para toda la app (la organización en mantenimiento): una pantalla que avisa todo lo que falla recibe
+/// el mismo, y su aviso no se suma. El que lo dice lleva su `id`. Sin texto, deja de valer.
+export function silenceErrorToast(message?: string): void {
+  saidElsewhere = message
+}
+
 /// Lo que acaba de fallar, abajo, con la ✕: se va a los 10 s; con una acción («Reintentar», «Copiar código»), queda.
 export function toastError(message: string, options?: ToastErrorOptions): void {
+  if (message === saidElsewhere && options?.id === undefined) return
   toast.error(message, {
     ...options,
     ...(options?.action && message.length > longMessage ? { className: cn(options.className, "aviso-largo") } : {}),

@@ -10,11 +10,13 @@ import { toast } from "sonner";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { AppProviders } from "@/app/providers";
 import { routes } from "@/app/routes";
+import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { api } from "@/shared/api/httpClient";
 import { createQueryClient } from "@/shared/api/queryClient";
 import { currentUserQueryKey } from "@/shared/api/queryKeys";
 import type { MeResponse, RoleResponse } from "@/shared/api/types";
-import { changeCulture, configureI18n } from "@/shared/i18n";
+import i18n, { changeCulture, configureI18n } from "@/shared/i18n";
+import { toastError } from "@/shared/ui/sonner";
 import { fixtureAuth } from "@/test/mocks/authContext";
 import { businessUser } from "@/test/mocks/currentUsers";
 import { referenceDataFixture } from "@/test/mocks/handlers";
@@ -42,7 +44,9 @@ beforeEach(async () => {
 const requests: Record<string, (client: QueryClient) => Promise<unknown>> = {
   "una consulta": (client) => client.fetchQuery({ queryKey: ["probe"], queryFn: () => api.get(probe) }),
   "un guardado": (client) => new MutationObserver(client, { mutationFn: () => api.put(probe, {}) }).mutate(),
-  "un guardado que muestra sus errores": (client) => new MutationObserver(client, { mutationFn: () => api.put(probe, {}), meta: { handlesError: true } }).mutate(),
+  // La pantalla avisa todo lo que falla con su propio aviso, como el editor de un formulario.
+  "un guardado que muestra sus errores": (client) => new MutationObserver(client, { mutationFn: () => api.put(probe, {}), meta: { handlesError: true },
+    onError: (error) => toastError(apiErrorMessage(error, i18n.t)) }).mutate(),
   "un pedido en crudo": () => api.response(probe, { method: "POST" }),
 };
 const settle = (request: Promise<unknown>) => act(() => request.catch(() => undefined));

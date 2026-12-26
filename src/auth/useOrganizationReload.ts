@@ -2,10 +2,11 @@ import { useContext, useEffect, useEffectEvent } from "react";
 import { AuthContext } from "react-oidc-context";
 import { publishAccessError } from "@/shared/api/accessErrorStore";
 import type { ApiError } from "@/shared/api/ApiError";
+import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { listenForOrganizationReload, type OrganizationReload, type OrganizationReloadCode } from "@/shared/api/organizationAvailability";
 import i18n from "@/shared/i18n";
 import { hasUnsavedWork } from "@/shared/lib/unsavedWork";
-import { dismissToast, toastError } from "@/shared/ui/sonner";
+import { dismissToast, silenceErrorToast, toastError } from "@/shared/ui/sonner";
 import { parseAccess } from "@/tenancy/access";
 
 const noticeId = "organization-reload";
@@ -24,6 +25,8 @@ export function useOrganizationReload(onReload: () => void): void {
   const organizationId = parseAccess(profile?.access) === "business" ? profile?.tenant_id : undefined;
 
   const show = useEffectEvent((reload: OrganizationReload, error: ApiError) => {
+    // Una pantalla que avisa todos sus errores (`meta.handlesError`) recibe el mismo: ni lo repite ni dice el de otra.
+    silenceErrorToast(apiErrorMessage(error, i18n.t));
     if (reload.organizationId !== organizationId) return;
     if (!hasUnsavedWork()) {
       dismissToast(noticeId);
@@ -39,5 +42,5 @@ export function useOrganizationReload(onReload: () => void): void {
 
   useEffect(() => listenForOrganizationReload((reload, error) => show(reload, error)), []);
   // El aviso es de esa organización: se va al cambiar de perfil.
-  useEffect(() => () => dismissToast(noticeId), [organizationId]);
+  useEffect(() => () => { dismissToast(noticeId); silenceErrorToast(); }, [organizationId]);
 }
