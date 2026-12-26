@@ -1097,4 +1097,45 @@ describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
     await user.click(within(stillOpen).getByRole("button", { name: "Cerrar" }));
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "¿Anular VIS-000126?" })).not.toBeInTheDocument());
   });
+
+  it.each([
+    ["por 403 de la lectura (compu)", "http403", false],
+    ["por 403 de la lectura (390 px)", "http403", true],
+    ["al releer permisos sin formrecords.read", "me", false],
+  ] as const)("si le sacan el permiso de ver la respuesta mientras la corrige (%s), avisa también que la corrección no se guardó", async (_, via, phone) => {
+    const undoPhone = phone ? asPhone() : () => {};
+    try {
+      setupHandlers();
+      const base = `/api/organization/forms/${formId}/records`;
+      let readRevoked = false;
+      server.use(
+        http.get(`${base}/${rec2}`, () => readRevoked
+          ? HttpResponse.json({ status: 403, code: "Authorization.Forbidden", detail: "No tenés permiso." }, { status: 403 })
+          : HttpResponse.json(detail({ canCorrect: true, version: 7 }))),
+        http.get(`${base}/${rec2}/correction`, () => HttpResponse.json(editVersion)),
+        http.get(`${ownRecords}/${rec2}/correction`, () => HttpResponse.json(editVersion)),
+        http.get(`${base}/${rec2}/workflow`, () => HttpResponse.json({ activity: [] })),
+      );
+      const initialPermissions = via === "me"
+        ? ["formrecords.read", "formrecords.create"] as const
+        : ["formrecords.read", "formrecords.correct"] as const;
+      const { user, client } = mountForms(formsMember([...initialPermissions], ["forms"]), fullPath(rec2));
+      await user.click(await screen.findByRole("button", { name: "Corregir" }));
+      await user.type(await screen.findByRole("textbox", { name: "Motivo de la corrección" }), "Cambio importante");
+
+      if (via === "http403") {
+        readRevoked = true;
+        await act(async () => { await client.invalidateQueries({ queryKey: formRecordsByFormQueryRoot(formId) }); });
+        expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+      } else {
+        setupHandlers({ scope: "own-records" });
+        act(() => { client.setQueryData(currentUserQueryKey, formsMember(["formrecords.create"], ["forms"])); });
+      }
+      const lostView = "Ya no tenés permiso para ver esta respuesta. La corrección no se guardó.";
+      expect(await screen.findByText(lostView)).toBeVisible();
+      expect(screen.getAllByText(lostView)).toHaveLength(1);
+    } finally {
+      undoPhone();
+    }
+  });
 });

@@ -769,3 +769,21 @@ it("sin conexión al rechazar conserva el motivo y al reintentar usa la misma cl
   expect(keys).toHaveLength(2);
   expect(keys[1]).toBe(keys[0]);
 });
+
+it("si le sacan el permiso de ver respuestas mientras escribe un rechazo, avisa también que la decisión no se guardó", async () => {
+  serveReadableQueue();
+  const { user, client } = mountForms(formsMember(["formrecords.read", "formapprovals.decide"], ["forms"]), `${planilla}/record-1/completa`);
+  await user.click(await screen.findByRole("button", { name: "Rechazar" }));
+  const dialog = await screen.findByRole("dialog", { name: "Rechazar VIS-000130" });
+  await user.type(within(dialog).getByRole("textbox", { name: /Motivo/u }), "Falta la foto.");
+
+  server.use(
+    http.get(`${root}/records/record-1`, () => HttpResponse.json({ status: 403, code: "Authorization.Forbidden", detail: "No tenés permiso." }, { status: 403 })),
+  );
+  await act(async () => { await client.invalidateQueries({ queryKey: formRecordsByFormQueryRoot(formId) }); });
+
+  expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+  const lostView = "Ya no tenés permiso para ver esta respuesta. La decisión no se guardó.";
+  expect(await screen.findByText(lostView)).toBeVisible();
+  expect(screen.getAllByText(lostView)).toHaveLength(1);
+});

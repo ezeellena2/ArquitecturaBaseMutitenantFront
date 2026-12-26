@@ -26,6 +26,8 @@ import { applyEntryDependentDefaults, useEntryDependentOptions } from "../../hoo
 import { maxAttachedBytes } from "../../hooks/useFormEntryUpload";
 import { changedEntryQuestions, useEntryServerErrors } from "../../hooks/useEntryServerErrors";
 import { readCurrentRecordId, refreshRecordWorkflow } from "../../hooks/useRecordWorkflow";
+import { hasFormRecordReadForbidden } from "../../hooks/useFormRecordsForbidden";
+import { canReadFormRecords } from "../../registration";
 import { entryProjection, entryRowValues, serializeEntry } from "../../lib/entryProjection";
 import { acceptedEntryFields, reconcileEntryDraft, validateEntryDraft } from "../../lib/entrySubmission";
 import { correctionDefinitionChanged, correctionOptionsChanged, initialCorrectionDraft, originalCorrectionValue, type CorrectionDraft } from "../../lib/recordCorrection";
@@ -202,11 +204,18 @@ function CorrectionEditor({ formId, detail, scope, compact, latest, title, readE
   const notice = showConflict ? conflict : versionChanged ? failure : rejected;
   useEffect(() => { if (notice) element.current?.scrollIntoView?.({ block: "start" }); }, [notice]);
 
-  // Si otra lectura ya trajo la pérdida del permiso, la pantalla puede cambiar y llevarse la corrección abierta.
+  // Si otra lectura ya trajo la pérdida del permiso (de corregir o de ver respuestas), la pantalla cambia y se lleva la corrección abierta.
   const closing = useClosedByScreen(() => {
-    const granted = client.getQueryData<MeResponse>(currentUserQueryKey)?.effectivePermissions.organization;
-    if (dirty && granted && !granted.includes(scope === "all" ? "formrecords.correct" : "formrecords.create")) {
+    if (!dirty) return;
+    const me = client.getQueryData<MeResponse>(currentUserQueryKey);
+    const granted = me?.effectivePermissions.organization;
+    if (granted && !granted.includes(scope === "all" ? "formrecords.correct" : "formrecords.create")) {
       toastError(t("forms:correction.permissionLost"));
+    } else if (
+      (me && (readScope === "all" ? !canReadFormRecords(me) : !me.effectivePermissions.organization.includes("formrecords.create")))
+      || hasFormRecordReadForbidden(client, formId)
+    ) {
+      toastError(t("forms:correction.viewPermissionLost"));
     }
   });
 

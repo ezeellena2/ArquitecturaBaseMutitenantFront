@@ -1,12 +1,24 @@
 import { useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { ApiError } from "@/shared/api/ApiError";
-import { publishAccessError } from "@/shared/api/accessErrorStore";
+import { getAccessError, publishAccessError } from "@/shared/api/accessErrorStore";
+import { isOrganizationUnavailableError, isPermissionLossError } from "@/shared/api/errorMessage";
 import { formRecordsByFormQueryRoot } from "../api/records";
 import { clearFormRecordState } from "./useFormRecordViewState";
 
 function isForbidden(error: unknown): error is ApiError {
   return error instanceof ApiError && error.status === 403;
+}
+
+function isReadPermissionLoss(error: unknown): boolean {
+  return isForbidden(error) && isPermissionLossError(error) && !isOrganizationUnavailableError(error);
+}
+
+/** Si alguna lectura de las respuestas del formulario o el acceso global ya recibió un 403 por pérdida de permiso. */
+export function hasFormRecordReadForbidden(queryClient: QueryClient, formId: string): boolean {
+  if (isReadPermissionLoss(getAccessError())) return true;
+  return queryClient.getQueryCache().findAll({ queryKey: formRecordsByFormQueryRoot(formId) })
+    .some((query) => isReadPermissionLoss(query.state.error));
 }
 
 /** Un 403 retira todo: lo privado en memoria y las consultas guardadas del formulario. */

@@ -18,7 +18,8 @@ import { Textarea } from "@/shared/ui/textarea";
 import type { FormApprovalDecisionRequest, FormApprovalDetail, FormRecordWorkflow } from "../../api/types";
 import { decideFormApproval } from "../../api/workflow";
 import { refreshRecordWorkflow } from "../../hooks/useRecordWorkflow";
-import { canDecideFormApprovals } from "../../registration";
+import { hasFormRecordReadForbidden } from "../../hooks/useFormRecordsForbidden";
+import { canDecideFormApprovals, canReadFormRecords } from "../../registration";
 
 type Decision = NonNullable<FormApprovalDecisionRequest["decision"]>;
 type Approval = NonNullable<FormRecordWorkflow["approval"]>;
@@ -79,11 +80,17 @@ export function Workflow({ formId, task, canRead, recordChanged = false, onDecid
     return () => onDeciding(null);
   }, [deciding, onDeciding]);
 
-  // Si otra lectura ya trajo la pérdida del permiso, la pantalla cambia y se lleva el diálogo abierto. Con la decisión en
-  // viaje, lo dice su respuesta.
+  // Si otra lectura ya trajo la pérdida del permiso (de aprobar o de ver respuestas), la pantalla cambia y se lleva el diálogo abierto.
   const closedByScreen = useEffectEvent(() => {
+    if (!attempt || pending || blockedByChange) return;
     const me = client.getQueryData<MeResponse>(currentUserQueryKey);
-    if (attempt && !pending && me && !canDecideFormApprovals(me)) toastError(t("forms:workflow.permissionLost"));
+    if (me && !canDecideFormApprovals(me)) {
+      toastError(t("forms:workflow.permissionLost"));
+    } else if (
+      canRead && ((me && !canReadFormRecords(me)) || hasFormRecordReadForbidden(client, formId))
+    ) {
+      toastError(t("forms:workflow.viewPermissionLost"));
+    }
   });
   useEffect(() => () => closedByScreen(), []);
 
