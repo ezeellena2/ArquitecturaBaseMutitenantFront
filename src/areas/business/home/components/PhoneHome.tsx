@@ -110,7 +110,7 @@ function ToResolveRows({ groups, onOpen }: { groups: readonly PendingRowGroup[];
           <span className="ml-auto font-semibold"><NumberText value={group.totalCount} /></span>
         </div>
         <ul>{group.rows.map((row) => <PendingCompactRow key={row.key} row={row} onOpen={onOpen} />)}</ul>
-        {group.totalCount > validationConstraints.PendingGroup.items.maxItems ? <Link to={group.to} className="ml-18 mb-1.5 mt-0.5 inline-flex items-center gap-1.5 py-2 text-[0.9375rem] font-semibold text-[var(--marca-tx)]">{t("toResolve.viewAll")}<ArrowRight aria-hidden="true" className="size-3.5" /></Link> : null}
+        {group.totalCount > validationConstraints.PendingGroup.items.maxItems ? <Link to={group.to} className="ml-18 mb-1.5 mt-0.5 inline-flex items-center gap-1.5 py-2 text-[0.9375rem] font-semibold text-[var(--marca-tx)] hover:underline">{t("toResolve.viewAll")}<ArrowRight aria-hidden="true" className="size-3.5" /></Link> : null}
       </div>)}
   </section>;
 }

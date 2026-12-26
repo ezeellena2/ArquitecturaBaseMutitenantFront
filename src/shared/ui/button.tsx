@@ -14,7 +14,7 @@ const buttonVariants = cva(
       variant: {
         // Principal: la acción que hace avanzar; una sola por pantalla o diálogo, la última a la derecha. Sólida en la marca,
         // sin degradé ni sombra, también en el teléfono (Criterio · Botones, 173).
-        default: "bg-[var(--marca)] text-[var(--superficie)] hover:bg-[var(--marca-h)]",
+        default: "border-[var(--marca-boton-borde)] bg-[var(--marca-boton)] text-[var(--marca-boton-tx)] hover:bg-[var(--marca-boton-h)]",
         // Secundario: todas las demás acciones.
         outline: "border-[var(--borde2)] bg-[var(--superficie)] text-[var(--t1)] hover:bg-[var(--s2)]",
         // Peligro: con borde en la pantalla.

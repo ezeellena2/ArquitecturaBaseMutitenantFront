@@ -7,6 +7,13 @@
   --marca-h: #00584f;
   --marca-t: #e5f0ef;
   --marca-tx: #00695e;
+  --marca-boton: var(--marca);
+  --marca-boton-h: var(--marca-h);
+  --marca-boton-tx: var(--superficie);
+  --marca-boton-borde: rgba(0, 0, 0, 0);
+  --portada-fin: var(--marca);
+  --cab-acento: var(--marca-tx);
+  --cabecera-titulo: var(--superficie);
   --lateral: #232a32;
   --lateral-titulo: #fff;
   --lateral-texto: #dee0e2;
@@ -197,10 +204,10 @@
     --casilla-incluida: color-mix(in srgb, var(--marca) 45%, var(--superficie));
     --foco-halo: color-mix(in srgb, var(--marca) 28%, transparent);
   }
-  [data-brand="del-sud"] :is(.app-topbar, .portal-header, .menu-cabecera) {
+  [data-cabecera] :is(.app-topbar, .portal-header, .menu-cabecera) {
     background-color: var(--cabecera-fondo);
     border-color: var(--cabecera-borde);
-    --t1: var(--superficie);
+    --t1: var(--cabecera-titulo);
     --t2: var(--cabecera-texto);
     --t3: var(--cabecera-tenue);
     --marca-tx: var(--cabecera-acento);
@@ -208,11 +215,25 @@
     --lado-borde: var(--cabecera-borde);
     --foco: var(--cabecera-acento);
   }
-  [data-brand="del-sud"] .menu-cabecera {
+  [data-cabecera] .menu-cabecera {
     color: var(--t1);
     margin-right: -1px;
     border-right: 1px solid var(--cabecera-borde);
   }
+  [data-cabecera] .app-topbar button[aria-haspopup="menu"] {
+    --superficie: var(--cabecera-hover);
+    --borde: var(--cabecera-borde);
+  }
+  [data-cabecera] .app-topbar [data-slot="avatar"] {
+    background-color: var(--cabecera-acento);
+    color: var(--cabecera-fondo);
+  }
+  [data-cabecera] .app-topbar button[aria-haspopup="dialog"] {
+    --marca: var(--cabecera-acento);
+    --superficie: var(--cabecera-fondo);
+  }
+  [data-cabecera] .menu-cabecera .portal-logo { color: var(--cabecera-acento); }
+  [data-enlaces] .text-\[var\(--marca-tx\)\].hover\:underline { text-decoration-line: underline; }
   [data-brand="del-sud"] :is(.menu-cabecera, .portal-header) .brand-logo img { filter: brightness(0) invert(1); }
   [data-brand="del-sud"] :is(.app-topbar, .portal-header) .brand-selector {
     --t1: var(--marca-h);
@@ -222,18 +243,6 @@
   [data-brand="del-sud"] .portal-header :is(a, button:not([aria-pressed])) {
     --s2: var(--cabecera-hover);
     --s3: var(--cabecera-hover);
-  }
-  [data-brand="del-sud"] .app-topbar button[aria-haspopup="menu"] {
-    --superficie: var(--cabecera-hover);
-    --borde: var(--cabecera-borde);
-  }
-  [data-brand="del-sud"] .app-topbar [data-slot="avatar"] {
-    background-color: var(--cabecera-acento);
-    color: var(--marca-h);
-  }
-  [data-brand="del-sud"] .app-topbar button[aria-haspopup="dialog"] {
-    --marca: var(--cabecera-acento);
-    --superficie: var(--marca-h);
   }
   [data-brand="del-sud"] .menu-panel {
     --t1: var(--lateral-titulo);
@@ -359,7 +368,7 @@
 }
 /* V7B. Solo la banda de Page usa la portada dentro del panel. */
 [data-slot="page-cover"] {
-  background: linear-gradient(105deg, var(--portada), var(--marca));
+  background: linear-gradient(105deg, var(--portada), var(--portada-fin));
   border-radius: 1rem;
 }
 [data-slot="page-cover"]::before {
@@ -375,7 +384,7 @@
 [data-slot="page-cover"] [data-slot="info-tip"] { color: inherit; }
 /* Lienzo V4B-Editor: sobre la banda, el botón principal va en blanco (en la marca se perdía con el final del degradé) y los
    que lo acompañan, transparentes con su borde. */
-[data-slot="page-cover"] [data-slot="button"][data-variant="default"] { background: var(--superficie); color: var(--marca-tx); }
+[data-slot="page-cover"] [data-slot="button"][data-variant="default"] { background: var(--superficie); color: var(--marca-tx); border-color: transparent; }
 [data-slot="page-cover"] [data-slot="button"][data-variant="default"]:hover { background: var(--s2); }
 [data-slot="page-cover"]:has([data-slot="button"][data-variant="default"]) [data-slot="button"][data-variant="outline"] {
   border-color: color-mix(in srgb, currentColor 40%, transparent);
@@ -731,7 +740,7 @@ body,
   [data-slot="table-cell"].py-2 { padding-block: 0.4286rem; }
   [data-slot="table-cell"].px-1\.5:not(.py-0), [data-slot="table-head"].px-1\.5:not(.text-right) { padding-inline: 0.75rem; }
   [data-slot="table-cell"] > a.font-medium { color: var(--marca-tx); }
-  [data-slot="table-head"][aria-sort]:not([aria-sort="none"]) { color: var(--marca-tx); }
+  [data-slot="table-head"][aria-sort]:not([aria-sort="none"]) { color: var(--cab-acento); }
   [data-slot="row-actions"].size-8 { width: 2.1429rem; height: 2.1429rem; }
   [data-slot="avatar"].size-8 { width: 2.2857rem; height: 2.2857rem; font-size: 1rem; }
   :is(button, a, input, textarea):focus-visible:not(.menu-opcion) {

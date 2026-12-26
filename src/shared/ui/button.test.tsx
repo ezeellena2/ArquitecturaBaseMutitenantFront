@@ -21,8 +21,8 @@ describe("Button · Criterio · Botones", () => {
     );
 
     const standard = screen.getByRole("button", { name: "Guardar cambios" });
-    // 173: el principal es sólido en la marca, sin degradé ni sombra, y pasa a --marca-h con el mouse.
-    expect(standard).toHaveClass("h-9", "text-[0.875rem]", "bg-[var(--marca)]", "hover:bg-[var(--marca-h)]");
+    // 173: el principal es sólido en la marca, sin degradé ni sombra, y pasa a --marca-boton-h con el mouse.
+    expect(standard).toHaveClass("h-9", "text-[0.875rem]", "border-[var(--marca-boton-borde)]", "bg-[var(--marca-boton)]", "text-[var(--marca-boton-tx)]", "hover:bg-[var(--marca-boton-h)]");
     expect(standard.className).not.toMatch(/gradient|shadow-/);
     expect(screen.getByRole("button", { name: "Agregar" })).toHaveClass("h-8", "text-[0.8125rem]", "border-[var(--borde2)]");
     expect(screen.getByRole("button", { name: "Continuar" })).toHaveClass("h-11", "text-[0.9375rem]");

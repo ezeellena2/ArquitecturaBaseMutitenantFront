@@ -28,5 +28,5 @@ export function PendingIdentity({ row, onOpen, phone }: { row: PendingRow; onOpe
 export function PendingCompactRow({ row, onOpen }: { row: PendingRow; onOpen: OpenPending }) {
   return <CompactPhoneRow identity={<PendingIdentity row={row} onOpen={onOpen} phone />}
     summary={row.since ? <DateText value={row.since} /> : null}
-    trailing={<Link to={row.to} className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-[var(--marca-tx)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]">{row.action}</Link>} />;
+    trailing={<Link to={row.to} className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-[var(--marca-tx)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--foco)]">{row.action}</Link>} />;
 }

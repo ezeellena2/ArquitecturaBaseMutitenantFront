@@ -45,11 +45,15 @@ Los enlaces personales usan `/login?marca=generico` y los de empresa `/login/emp
 | `--pdf-petroleo` | `#016869` | muestra del documento |
 | `--pdf-bordo` | `#8f2e3d` | muestra del documento |
 | `--pdf-gris` | `#61666e` | muestra del documento |
-| `--marca` | `#00695e` | botón principal (sólido), enlaces fuertes, la barra del activo del menú y el avatar |
-| `--marca-h` | `#00584f` | hover del botón principal |
+| `--marca` | `#00695e` | enlaces fuertes, la barra del activo del menú y el avatar |
+| `--marca-h` | `#00584f` | hover sobre superficies pintadas con `--marca` |
+| `--marca-boton` / `--marca-boton-h` / `--marca-boton-tx` / `--marca-boton-borde` | `var(--marca)` / `var(--marca-h)` / `var(--superficie)` / `rgba(0, 0, 0, 0)` | botón principal (sólido), su hover, su texto y su borde cuando el color es claro |
 | `--marca-t` | `#e5f0ef` | fondo tenue: sugerencia del teléfono y lo elegido (la banda ya no lleva ícono, 173); el cartel de información lo deja con la 210 |
 | `--sugerencia-tx` | `oklch(0.3 0.06 140)` | texto de la tarjeta de sugerencia del teléfono (M-Inicio-Personal) |
 | `--marca-tx` | `#00695e` | texto sobre `--marca-t` y el ítem activo del menú |
+| `--portada-fin` | `var(--marca)` | punta final del degradé de la banda de portada (`page-cover`) |
+| `--cab-acento` | `var(--marca-tx)` | texto e indicador de la columna que ordena en encabezados de tabla |
+| `--cabecera-titulo` | `var(--superficie)` | texto principal sobre una barra superior de color (`[data-cabecera]`) |
 | `--fondo` | `#f6f8fc` | fondo de la pantalla |
 | `--cab` | `#edf2f9` | encabezados gris frío de tablas, cajas y diálogos |
 | `--s2` / `--s3` | `#f6f8fb` / `#e7edf6` | superficies tenues (buscador, el paso del mouse por una opción de un segmentado) |

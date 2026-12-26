@@ -21,8 +21,10 @@ export function BrandProvider({ children }: { children: ReactNode }) {
     document.title = t(`branding.${brand}.name`);
     if (choice.brand) rememberBrand(choice.brand);
     document.documentElement.dataset.brand = brand;
+    document.documentElement.toggleAttribute("data-cabecera", brand === "del-sud");
     return () => {
       delete document.documentElement.dataset.brand;
+      document.documentElement.removeAttribute("data-cabecera");
       document.title = originalTitle;
     };
   }, [brand, choice.brand, t]);

@@ -305,7 +305,7 @@ export function OptionsDialog({ editor, opening, sourceItem, onClose }: {
       <div className="flex min-h-0 flex-col border-r border-[var(--borde)] bg-[var(--s2)]">
         <div className="flex min-h-11 shrink-0 items-center justify-between gap-3 border-b border-[var(--borde)] bg-[var(--cab)] px-3 text-[0.8125rem] font-semibold text-[var(--t2)]">
           <span id={listId}>{listTitle}</span>
-          <small className="text-[0.78125rem] font-medium text-[var(--t3)]">{listCount}</small>
+          <small className="text-[0.78125rem] font-medium text-[var(--t2)]">{listCount}</small>
         </div>
         <ul aria-labelledby={listId} className="min-h-0 flex-1 overflow-y-auto">{list.map(desktopItem)}</ul>
         <div className="shrink-0 border-t border-[var(--borde)] px-3 py-2.5">{addButton}</div>
