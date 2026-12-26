@@ -98,7 +98,7 @@ function HttpClientBridge({ children }: { children: ReactNode }) {
 
   useLayoutEffect(() => {
     session = auth;
-    if (auth.isAuthenticated) rememberRecoveryAccess(auth.user?.profile.access);
+    if (auth.isAuthenticated) rememberRecoveryAccess(auth.user?.profile.access, auth.user?.profile.tenant_id);
     configureHttpClient(httpClientOptions);
     return () => { session = undefined; };
   }, [auth]);

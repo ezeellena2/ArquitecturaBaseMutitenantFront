@@ -76,6 +76,8 @@ describe("AppAuthProvider", () => {
     await expect(api.get("/api/auth-provider")).resolves.toEqual({ ok: true });
     expect(signinSilent).toHaveBeenCalledOnce();
     expect(seen).toEqual(["Bearer test-token", "Bearer renewed-token"]);
+    // Lo que pide la pestaña al recargar: su acceso y su organización, nunca el token.
+    expect(sessionStorage.getItem("arquitecturabasemt.last-access")).toBe("business:org-delta");
   });
 
   it("limpia la sesión y la caché y abre la puerta empresa con el retorno y aviso al vencer", async () => {
