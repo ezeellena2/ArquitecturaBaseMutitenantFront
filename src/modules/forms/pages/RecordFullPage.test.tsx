@@ -1138,4 +1138,36 @@ describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
       undoPhone();
     }
   });
+
+  it("en pantalla completa (390 px), al tocar Corregir sobre una respuesta recién corregida abre la versión actual con aviso", async () => {
+    const undoPhone = asPhone();
+    try {
+      setupHandlers();
+      const base = `/api/organization/forms/${formId}/records`;
+      let superseded = false;
+      server.use(
+        http.get(`${base}/${rec2}`, () => HttpResponse.json(superseded
+          ? detail({ id: rec2, state: "Superseded", supersededBy: rec3, canCorrect: false, version: 8 })
+          : detail({ id: rec2, canCorrect: true, version: 7, values: { [qClient]: { kind: "text", text: "Cliente Viejo" }, [qNotes]: { kind: "text", text: "Viejo" } } }))),
+        http.get(`${base}/${rec2}/correction`, () => HttpResponse.json({ status: 409, code: "Forms.Record.Superseded" }, { status: 409 })),
+        http.get(`${base}/${rec2}/history`, () => HttpResponse.json({ items: [{ id: rec3, superseded: false }] })),
+        http.get(`${base}/${rec3}`, () => HttpResponse.json(detail({ id: rec3, displayNumber: "VIS-000126", corrected: true, canCorrect: true, version: 9,
+          values: { [qClient]: { kind: "text", text: "Cliente Actual" }, [qNotes]: { kind: "text", text: "Actualizado" } } }))),
+        http.get(`${base}/${rec3}/workflow`, () => HttpResponse.json({ activity: [] })),
+        http.get(`${base}/${rec2}/workflow`, () => HttpResponse.json({ activity: [] })),
+      );
+      const { user, router, container } = mountForms(formsMember(["formrecords.read", "formrecords.correct"], ["forms"]), fullPath(rec2));
+      expect(await screen.findByText("Cliente Viejo")).toBeVisible();
+      superseded = true;
+      await user.click(screen.getByRole("button", { name: "Corregir" }));
+
+      expect(await screen.findByText("Cliente Actual")).toBeVisible();
+      expect(screen.queryByText("Cliente Viejo")).not.toBeInTheDocument();
+      expect(router.state.location.pathname).toBe(fullPath(rec3));
+      expect(screen.getByText(/Otra persona corrigió esta respuesta hace instantes/u)).toBeVisible();
+      expect(await axe(container)).toHaveNoViolations();
+    } finally {
+      undoPhone();
+    }
+  });
 });

@@ -97,6 +97,7 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
   const chatHref = detail && detail.channel !== "web" ? recordConversationHref(detail.conversationId, detail.conversationInbox) : null;
   const currentView = approval ? "?vista=todas" : currentSearch;
   const changed = changedId !== null && changedId === recordId || location.state?.correctionChangedId === recordId;
+  const updated = location.state?.correctionUpdatedId === recordId;
   const retired = detail?.state === "Superseded" || detail?.state === "Voided" || Boolean(detail?.supersededBy);
   const canCorrect = detail?.canCorrect && !retired;
   // La respuesta como quedó: fuera de la cola, que ya no la tiene, o en la corrección que la reemplazó. Al pasar a otra, la
@@ -108,9 +109,14 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
   };
   if (editing && detail) return <RecordCorrection key={detail.id} formId={formId} scope={writeScope} detail={detail} compact
     onCancel={() => setEditingId(null)}
-    onChanged={() => {
-      showChanged(recordId);
-      if (!approval) reading.retry();
+    onChanged={({ recordId: currentId, replaced }) => {
+      if (replaced) {
+        setChangedId(null);
+        void navigate(quickViewHref(formId, currentId, currentView), { replace: true, state: { correctionUpdatedId: currentId } });
+      } else {
+        showChanged(recordId);
+        if (!approval) reading.retry();
+      }
     }}
     onSeeNew={showChanged}
     onSaved={(result) => {
@@ -162,7 +168,7 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
         <RecordRevisionStatus detail={detail} />
         {!retired && <WorkflowStatus approval={workflow?.approval} />}
         {(!retired || deciding !== null) && task ? <Workflow key={task.taskId} formId={formId} task={task} canRead recordChanged={retired} onDeciding={setDeciding} onDecided={approval ? close : undefined} /> : null}
-        <RecordRevisionNotice detail={detail} formId={formId} scope={scope} currentSearch={currentView} changed={changed} />
+        <RecordRevisionNotice detail={detail} formId={formId} scope={scope} currentSearch={currentView} changed={changed} updated={updated} />
       </div> : navError}
       footer={approval ? approval.positionText : detail && navigation
         ? t("forms:recordDetail.position", { position: format.formatInteger(navigation.position), total: format.formatInteger(navigation.total) })

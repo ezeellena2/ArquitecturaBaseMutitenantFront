@@ -787,3 +787,119 @@ it("si le sacan el permiso de ver respuestas mientras escribe un rechazo, avisa 
   expect(await screen.findByText(lostView)).toBeVisible();
   expect(screen.getAllByText(lostView)).toHaveLength(1);
 });
+
+it("al tocar Corregir desde Por aprobar en una respuesta recién corregida, abre la versión actual con aviso y permite corregir sobre ella", async () => {
+  serveReadableQueue();
+  let superseded = false;
+  const qClient = "q-cliente";
+  const oldDetail: FormRecordDetailResponse = {
+    id: "record-1", displayNumber: "VIS-000130", submittedAtUtc: tasks[0].submittedAtUtc, respondent: { kind: "Member" },
+    canCorrect: true, version: 2, formName: "Visita a cliente", versionNumber: 2, state: "PendingApproval", channel: "web",
+    questions: [{ fieldId: qClient, type: "ShortText", label: "Cliente", maxLength: 80, decimals: null, catalogFields: null }],
+    titles: [], companies: [], values: { [qClient]: { kind: "text", text: "Ferretería Vieja" } },
+  };
+  const currentDetail: FormRecordDetailResponse = {
+    ...oldDetail, id: "record-9", version: 9, state: "Received", corrected: true,
+    correctedBy: { name: "Lucía Gil", atUtc: "2026-12-11T20:05:00Z" },
+    values: { [qClient]: { kind: "text", text: "Ferretería Nueva" } },
+  };
+  server.use(
+    http.get(`${root}/records/record-1`, () => HttpResponse.json(superseded
+      ? { ...oldDetail, state: "Superseded", supersededBy: "record-9", canCorrect: false, version: 3 }
+      : oldDetail)),
+    http.get(`${root}/records/record-1/correction`, () => HttpResponse.json({ status: 409, code: "Forms.Record.Superseded" }, { status: 409 })),
+    http.get(`${root}/records/record-1/history`, () => HttpResponse.json({ items: [{ id: "record-9", superseded: false }] })),
+    http.get(`${root}/records/record-9`, () => HttpResponse.json(currentDetail)),
+    http.get(`${root}/records/record-9/workflow`, () => HttpResponse.json({ activity: [] })),
+    http.post(`${root}/records/record-9/navigation`, () => HttpResponse.json({ previousId: null, nextId: null, position: 1, total: 1 })),
+    http.get(`${root}/records/record-9/correction`, () => HttpResponse.json({
+      versionId: "v2", versionNumber: 2, version: 9, name: "Visita a cliente", submitLabel: "Enviar", maxFileBytes: 1,
+      questions: [{ fieldId: qClient, type: "ShortText", label: "Cliente", required: true }],
+      titles: [], answers: { [qClient]: { kind: "text", text: "Ferretería Nueva" } }, rows: [], files: [],
+    })),
+    http.post(`${root}/records/search`, () => HttpResponse.json(paged([]))),
+  );
+
+  const { user, router } = mountForms(corrector, `${planilla}?vista=por-aprobar&respuesta=task-1`);
+  expect(await screen.findByText("Ferretería Vieja")).toBeVisible();
+
+  // Segundos antes otra persona corrigió record-1 -> record-9.
+  superseded = true;
+  await user.click(screen.getByRole("button", { name: "Corregir" }));
+
+  // Termina en la versión actual (record-9) con datos actuales y aviso claro, nunca con los datos viejos.
+  expect(await screen.findByText("Ferretería Nueva")).toBeVisible();
+  expect(screen.queryByText("Ferretería Vieja")).not.toBeInTheDocument();
+  expect(router.state.location.search).toBe("?vista=todas&respuesta=record-9");
+  expect(screen.getByRole("status")).toHaveTextContent(/Otra persona corrigió esta respuesta hace instantes/u);
+
+  // Y desde ahí puede corregir sobre los datos actuales.
+  await user.click(screen.getByRole("button", { name: "Corregir" }));
+  expect(await screen.findByRole("textbox", { name: "Cliente" })).toHaveValue("Ferretería Nueva");
+});
+
+it("al tocar Corregir desde Por aprobar en una respuesta aprobada hace segundos, refresca el estado y explica que ya no se puede corregir", async () => {
+  serveReadableQueue();
+  let approved = false;
+  server.use(
+    http.get(`${root}/records/record-1`, () => HttpResponse.json({
+      id: "record-1", displayNumber: "VIS-000130", submittedAtUtc: tasks[0].submittedAtUtc, respondent: { kind: "Member" },
+      canCorrect: !approved, version: approved ? 3 : 2, formName: "Visita a cliente", versionNumber: 2,
+      state: approved ? "Approved" : "PendingApproval", channel: "web", questions: [], titles: [], companies: [], values: {},
+    } satisfies FormRecordDetailResponse)),
+    http.get(`${root}/records/record-1/correction`, () => HttpResponse.json({ status: 409, code: "Forms.Record.NotEditable" }, { status: 409 })),
+    http.post(`${root}/records/search`, () => HttpResponse.json(paged([]))),
+  );
+
+  const { user, router } = mountForms(corrector, `${planilla}?vista=por-aprobar&respuesta=task-1`);
+  await screen.findByRole("button", { name: "Corregir" });
+  approved = true;
+  await user.click(screen.getByRole("button", { name: "Corregir" }));
+
+  expect(await screen.findByText("Esta respuesta ya no se puede corregir.")).toBeVisible();
+  expect(router.state.location.search).toBe("?vista=todas&respuesta=record-1");
+  expect(screen.queryByRole("button", { name: "Corregir" })).not.toBeInTheDocument();
+});
+
+it("si falla la conexión al comprobar la versión actual tras 409 al abrir Corregir, lo dice y permite reintentar sin mostrar datos viejos", async () => {
+  serveReadableQueue();
+  let online = false;
+  server.use(
+    http.get(`${root}/records/record-1`, () => online
+      ? HttpResponse.json({
+        id: "record-1", displayNumber: "VIS-000130", submittedAtUtc: tasks[0].submittedAtUtc, respondent: { kind: "Member" },
+        canCorrect: false, version: 3, formName: "Visita a cliente", versionNumber: 2, state: "Superseded", supersededBy: "record-9",
+        channel: "web", questions: [], titles: [], companies: [], values: {},
+      } satisfies FormRecordDetailResponse)
+      : HttpResponse.json({
+        id: "record-1", displayNumber: "VIS-000130", submittedAtUtc: tasks[0].submittedAtUtc, respondent: { kind: "Member" },
+        canCorrect: true, version: 2, formName: "Visita a cliente", versionNumber: 2, state: "PendingApproval",
+        channel: "web", questions: [], titles: [], companies: [], values: {},
+      } satisfies FormRecordDetailResponse)),
+    http.get(`${root}/records/record-1/correction`, () => HttpResponse.json({ status: 409, code: "Forms.Record.Superseded" }, { status: 409 })),
+    http.get(`${root}/records/record-1/history`, () => HttpResponse.json({ items: [{ id: "record-9", superseded: false }] })),
+    http.get(`${root}/records/record-9`, () => HttpResponse.json({
+      id: "record-9", displayNumber: "VIS-000130", submittedAtUtc: tasks[0].submittedAtUtc, respondent: { kind: "Member" },
+      canCorrect: true, version: 9, formName: "Visita a cliente", versionNumber: 2, state: "Received", corrected: true,
+      channel: "web", questions: [], titles: [], companies: [], values: {},
+    } satisfies FormRecordDetailResponse)),
+    http.get(`${root}/records/record-9/workflow`, () => HttpResponse.json({ activity: [] })),
+    http.post(`${root}/records/record-9/navigation`, () => HttpResponse.json({ previousId: null, nextId: null, position: 1, total: 1 })),
+    http.post(`${root}/records/search`, () => HttpResponse.json(paged([]))),
+  );
+
+  const { user, router } = mountForms(corrector, `${planilla}?vista=por-aprobar&respuesta=task-1`);
+  await screen.findByRole("button", { name: "Corregir" });
+  server.use(http.get(`${root}/records/record-1`, () => HttpResponse.error(), { once: true }));
+  await user.click(screen.getByRole("button", { name: "Corregir" }));
+
+  expect(await screen.findByText("No pudimos conectarnos. Revisá tu conexión.")).toBeVisible();
+  expect(router.state.location.search).toBe("?vista=por-aprobar&respuesta=task-1");
+
+  online = true;
+  await user.click(screen.getByRole("button", { name: "Reintentar" }));
+  const notice = await screen.findByText(/Otra persona corrigió esta respuesta hace instantes/u);
+  expect(notice).toBeVisible();
+  expect(notice.closest("[role=status]")).not.toBeNull();
+  expect(router.state.location.search).toBe("?vista=todas&respuesta=record-9");
+});

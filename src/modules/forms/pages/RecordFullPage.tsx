@@ -151,7 +151,27 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
 
   if (editing && detail) return <RecordCorrection key={detail.id} formId={formId} scope={writeScope} detail={detail} compact={phone}
     onCancel={() => setEditingId(null)}
-    onChanged={() => { setEditingId(null); setChangedId(detail.id); reading.retry(); }}
+    onChanged={({ recordId: currentId, replaced }) => {
+      const baseState = directEntry ? {} : recordLinkState(detail.displayNumber);
+      if (replaced) {
+        setChangedId(null);
+        void navigate(recordFullHref(formId, currentId, currentView), {
+          replace: true,
+          state: { ...baseState, correctionUpdatedId: currentId },
+        });
+      } else {
+        setEditingId(null);
+        setChangedId(detail.id);
+        if (taskId) {
+          void navigate(recordFullHref(formId, detail.id, currentView), {
+            replace: true,
+            state: { ...baseState, correctionChangedId: detail.id },
+          });
+        } else {
+          reading.retry();
+        }
+      }
+    }}
     onSeeNew={(id) => {
       setChangedId(detail.id);
       if (id === detail.id) setEditingId(null);
@@ -237,7 +257,9 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
 
   let body: ReactNode;
   if (detail) {
-    const notice = <RecordRevisionNotice detail={detail} formId={formId} scope={scope} currentSearch={currentView} changed={changedId === detail.id} />;
+    const changed = changedId === detail.id || location.state?.correctionChangedId === detail.id;
+    const updated = location.state?.correctionUpdatedId === detail.id;
+    const notice = <RecordRevisionNotice detail={detail} formId={formId} scope={scope} currentSearch={currentView} changed={changed} updated={updated} />;
     const proposedVoid = !taskId && writeScope === "all" && me.effectivePermissions.organization.includes("formrecords.read")
       ? <RecordVoidProposal formId={formId} detail={detail} /> : null;
     // Cada una con su clave: con la misma, al ir y volver con ↑ ↓ queda a la vista el origen de otra respuesta.

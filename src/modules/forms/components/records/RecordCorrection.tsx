@@ -51,8 +51,8 @@ interface Props {
   scope: FormRecordScope;
   compact?: boolean;
   onCancel: () => void;
-  /** No se pudo abrir: la respuesta cambió o ya no está. */
-  onChanged: () => void;
+  /** No se pudo abrir: la respuesta cambió o ya no está; indica cuál quedó vigente y si otra la reemplazó. */
+  onChanged: (outcome: { recordId: string; replaced: boolean }) => void;
   /** «Ver lo nuevo», con la respuesta vigente: la misma o la corrección que la reemplazó. */
   onSeeNew: (recordId: string) => void;
   onSaved: (result: FormRecordCorrected) => void;
@@ -104,6 +104,7 @@ export function RecordCorrection(props: Props) {
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
   const client = useQueryClient();
+  const readScope = useContext(FormRecordScopeContext);
   const { formId, detail, onChanged } = props;
   // El alcance también es el de la apertura: si cambian los permisos, lo dice el servidor al guardar.
   const [scope] = useState(props.scope);
@@ -112,19 +113,56 @@ export function RecordCorrection(props: Props) {
     queryFn: ({ signal }) => fetchFormRecordCorrection(formId, detail.id, signal, scope),
     meta: { silent: true }, gcTime: 0, refetchOnWindowFocus: false, refetchOnReconnect: false,
   });
-  const refused = !query.data && query.error instanceof ApiError && [404, 409].includes(query.error.status);
+  const refusedStatus = !query.data && query.error instanceof ApiError && (query.error.status === 404 || query.error.status === 409)
+    ? query.error.status : null;
+  const [resolveAttempt, setResolveAttempt] = useState(0);
+  const [resolveError, setResolveError] = useState<unknown>(null);
   const showChanged = useEffectEvent(onChanged);
-  useEffect(() => { if (refused) showChanged(); }, [refused]);
+  useEffect(() => {
+    if (refusedStatus === null) return;
+    if (refusedStatus === 404) {
+      showChanged({ recordId: detail.id, replaced: false });
+      void refreshRecordWorkflow(client, formId);
+      return;
+    }
+    let cancelled = false;
+    void readCurrentRecordId(client, formId, detail.id, readScope).then(
+      (currentId) => {
+        if (cancelled) return;
+        showChanged({ recordId: currentId, replaced: currentId !== detail.id });
+        void refreshRecordWorkflow(client, formId);
+      },
+      (error: unknown) => {
+        if (cancelled) return;
+        if (error instanceof ApiError && error.status === 404) {
+          showChanged({ recordId: detail.id, replaced: false });
+          void refreshRecordWorkflow(client, formId);
+        } else {
+          setResolveError(error);
+        }
+      },
+    );
+    return () => { cancelled = true; };
+  }, [client, detail.id, formId, readScope, refusedStatus, resolveAttempt]);
   const title = t("forms:correction.title", { number: detail.displayNumber });
   if (query.data && !format.isLoading) {
     return <CorrectionEditor {...props} scope={scope} latest={query.data} readError={query.error} title={title} onAdopt={() => query.refetch()} />;
   }
-  const cancel = () => { rereadAfter(client, formId, query.error); props.onCancel(); };
+  const displayError = refusedStatus !== null ? resolveError : query.error;
+  const retry = () => {
+    if (refusedStatus !== null) {
+      setResolveError(null);
+      setResolveAttempt((attempt) => attempt + 1);
+    } else {
+      void query.refetch();
+    }
+  };
+  const cancel = () => { rereadAfter(client, formId, resolveError ?? query.error); props.onCancel(); };
   return props.shell({
     title, versionNumber: detail.versionNumber, onCancel: cancel,
     actions: <Button type="button" variant="outline" onClick={cancel}>{t("common:actions.cancel")}</Button>,
-    content: query.error && !refused ? <div className="space-y-2"><FormError message={apiErrorMessage(query.error, t)} />
-      <Button type="button" variant="outline" onClick={() => void query.refetch()}>{t("common:actions.retry")}</Button></div>
+    content: displayError ? <div className="space-y-2"><FormError message={apiErrorMessage(displayError, t)} />
+      <Button type="button" variant="outline" onClick={retry}>{t("common:actions.retry")}</Button></div>
       : <RecordLoadingBars />,
   });
 }

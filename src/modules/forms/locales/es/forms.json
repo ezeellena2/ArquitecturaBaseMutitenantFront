@@ -324,6 +324,7 @@
     "retainedFile": "Ya cargado · {{size}}",
     "saved": "Se corrigió {{number}}",
     "changed": "Esta respuesta ya no se puede corregir.",
+    "updatedJustNow": "Otra persona corrigió esta respuesta hace instantes. Estás viendo los datos actuales.",
     "permissionLost": "Ya no tenés permiso para corregir respuestas. La corrección no se guardó.",
     "viewPermissionLost": "Ya no tenés permiso para ver esta respuesta. La corrección no se guardó.",
     "previous": "Versión anterior",

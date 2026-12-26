@@ -324,6 +324,7 @@
     "retainedFile": "Already uploaded · {{size}}",
     "saved": "{{number}} was corrected",
     "changed": "This response can no longer be corrected.",
+    "updatedJustNow": "Someone else corrected this response moments ago. You're viewing the current data.",
     "permissionLost": "You no longer have permission to correct responses. The correction wasn't saved.",
     "viewPermissionLost": "You no longer have permission to view this response. The correction wasn't saved.",
     "previous": "Previous version",
