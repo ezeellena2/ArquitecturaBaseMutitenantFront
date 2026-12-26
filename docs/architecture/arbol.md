@@ -12,9 +12,14 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
 │   ├── design/
 │   ├── rules/  fichas del arnés: README + 14 temas, incluida personal.md (receta front y ficha funcional del back)
 ├── public/
+│   └── brands/  logos y portadas de las marcas de ejemplo
 ├── scripts/
 │   ├── e2e/  registro de rutas y reglas de los recorridos
 │   ├── capturas/  casos de cada etapa
+│   ├── estudio-diseno/  el Estudio: crear, comparar y revisar tableros por marca
+│   ├── hooks/  controles antes del commit
+│   ├── reglas/  controles del cambio preparado y sus pruebas
+│   ├── tocado/  elige qué pruebas corresponden a cada cambio, en la PC y en el CI
 │   └── recorrido-lienzo/  recorrido del lienzo tablero por tablero (recorrido.mjs) y vista en vivo de una pantalla junto a su tablero (vivo.mjs)
 └── src/  ver abajo
     ├── app/
@@ -142,14 +147,23 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │   │   └── usage/
     │   ├── forms/  Gestión de formularios: registro, catálogos, editor y respuestas
     │   │   ├── api/
+    │   │   ├── assistant/  la propuesta de un formulario o un catálogo que arma el Asistente
     │   │   ├── components/
     │   │   │   ├── catalog/  el editor de un catálogo: opciones, importar, filtros y vista previa
+    │   │   │   ├── design/  las tarjetas y la vista del diseño de un formulario
     │   │   │   ├── entry/  carga web de respuestas: panel, controles, adjuntos y ubicación
     │   │   │   ├── logic/  los editores de condiciones, fórmulas y bloques de ítems (E19)
     │   │   │   ├── pdf/  vista previa y descarga de documentos de respuestas
     │   │   │   ├── personData/  «Datos de las personas» (E16): las columnas de sus tablas y el diálogo del dato
+    │   │   │   ├── questions/  la lista de preguntas y los campos de cada una
     │   │   │   ├── records/  las respuestas (E15): tablero, filtros, vista rápida, ficha, carga y exportación
-    │   │   │   └── rules/  editor y revisiones de reglas de Formularios
+    │   │   │   ├── rules/  editor y revisiones de reglas de Formularios
+    │   │   │   ├── suggestions/  qué formulario se ofrece después de otro y su historial
+    │   │   │   └── templates/  la Biblioteca: plantillas, categorías y su publicación
+    │   │   ├── documents/  documentos recibidos: lista, revisión y sus datos
+    │   │   │   ├── components/
+    │   │   │   ├── lib/
+    │   │   │   └── pages/
     │   │   ├── hooks/
     │   │   ├── lib/
     │   │   ├── locales/  textos y enums propios, aportados por registration.ts
@@ -161,6 +175,12 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │   │   └── test/
     │   └── whatsapp/  una carpeta por área, cada una con su routes.ts; registration.ts las compone
     │       ├── api/  alias del schema (types.ts) y el contador del menú (CC09)
+    │       ├── assistant/  /org/whatsapp/asistentes: la lista, la ficha y la prueba de un asistente
+    │       │   ├── api/
+    │       │   ├── components/
+    │       │   ├── hooks/
+    │       │   ├── lib/
+    │       │   └── pages/
     │       ├── bot/  /org/whatsapp/bot y /plataforma/whatsapp/bot: Configuración | Recorrido
     │       │   ├── api/
     │       │   ├── components/
@@ -196,6 +216,7 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │       │   └── signup/  SDK de Facebook y el evento WA_EMBEDDED_SIGNUP del alta embebida
     │       ├── personal/  /mensajes: las conversaciones vinculadas de la persona (solo lectura)
     │       │   ├── api/
+    │       │   ├── components/
     │       │   └── pages/
     │       ├── phones/  /org/usuarios/cargar-telefonos: invitaciones por teléfono sin revelar cuentas
     │       │   ├── api/
