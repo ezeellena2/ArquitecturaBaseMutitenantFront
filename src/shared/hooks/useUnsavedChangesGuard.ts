@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 import { type BlockerFunction, type Location, useBeforeUnload, useBlocker } from "react-router";
+import { isLegalHeld, useLegalHold } from "@/auth/legalHold";
 import { isSessionHeld, useSessionHold } from "@/auth/sessionHold";
 import { hasUnsavedWork, keepUnsavedWork } from "@/shared/lib/unsavedWork";
 
@@ -42,11 +43,13 @@ export function useUnsavedChangesGuard(isDirty: boolean, searchKeys?: readonly S
   const leavingRef = useRef(false);
   const askingRef = useRef(false);
   const ignoredRef = useRef(false);
-  const held = useSessionHold() !== null;
+  const sessionHeld = useSessionHold() !== null;
+  const legalHeld = useLegalHold() !== null;
+  const held = sessionHeld || legalHeld;
 
   const shouldBlock = useCallback<BlockerFunction>(
     ({ currentLocation, nextLocation }) => {
-      if (isSessionHeld() && !allowNextRef.current) {
+      if ((isSessionHeld() || isLegalHeld()) && !allowNextRef.current) {
         // Si la pregunta ya estaba abierta, espera debajo y vuelve al seguir.
         ignoredRef.current = !askingRef.current;
 

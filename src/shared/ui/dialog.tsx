@@ -1,6 +1,7 @@
 import * as React from "react"
 import { cn } from "cn"
 import { Dialog as DialogPrimitive } from "radix-ui"
+import { useLegalHold } from "@/auth/legalHold"
 import { useSessionHold } from "@/auth/sessionHold"
 import { useRecentAuthentication } from "@/shared/api/recentAuthentication"
 // El rótulo de cierre sale de la traducción, también para los lectores de pantalla.
@@ -10,21 +11,23 @@ import { keepToastsAbove, trackDialog } from "@/shared/lib/toastClearance"
 import { Button } from "@/shared/ui/button"
 import { CloseIcon } from "@/shared/ui/icons"
 
-// Mientras se pide «Confirmá que sos vos» (E9) o volver a ingresar, el diálogo de la acción queda oculto detrás, montado,
-// con todo lo cargado y su pedido en curso; al terminar vuelve tal cual. Nunca hay un diálogo encima de otro.
+// Mientras se pide «Confirmá que sos vos» (E9), volver a ingresar o aceptar términos nuevos, el diálogo de la acción queda
+// oculto detrás, montado, con todo lo cargado y su pedido en curso; al terminar vuelve tal cual. Nunca hay un diálogo encima de otro.
 const ConcealedContext = React.createContext(false)
 
-/// El de la confirmación lleva `recentAuthentication`: es el único que se ve mientras se confirma. El de la sesión que se
-/// cerró lleva `sessionEnded` y va antes que cualquiera.
+/// El de la confirmación lleva `recentAuthentication`: es el único que se ve mientras se confirma. El de términos lleva
+/// `legalAcceptance` y va antes que la confirmación; el de la sesión que se cerró lleva `sessionEnded` y va antes que cualquiera.
 function Dialog({
   recentAuthentication = false,
+  legalAcceptance = false,
   sessionEnded = false,
   open,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Root> & { recentAuthentication?: boolean; sessionEnded?: boolean }) {
+}: React.ComponentProps<typeof DialogPrimitive.Root> & { recentAuthentication?: boolean; legalAcceptance?: boolean; sessionEnded?: boolean }) {
   const confirming = useRecentAuthentication() !== null
+  const legalBlocked = useLegalHold() !== null
   const signedOut = useSessionHold() !== null
-  const concealed = signedOut ? !sessionEnded : confirming && !recentAuthentication
+  const concealed = signedOut ? !sessionEnded : legalBlocked ? !legalAcceptance : confirming && !recentAuthentication
   // El que se abre con otro a la vista espera su turno: montado encima, aunque no se vea, le saca el foco y los toques.
   const [seen, setSeen] = React.useState(false)
   if (seen ? !open : open && !concealed) setSeen(!seen)

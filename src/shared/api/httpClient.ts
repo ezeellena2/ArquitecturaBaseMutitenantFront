@@ -1,3 +1,5 @@
+import { requestLegalAcceptance } from "@/auth/legalHold";
+import { accountErrorCodes, accountPaths } from "./accountContract";
 import { ApiError } from "./ApiError";
 import { isProblemDetails, type ProblemDetails } from "./problemDetails";
 import { reauthenticationRequiredCode, requestRecentAuthentication } from "./recentAuthentication";
@@ -257,6 +259,7 @@ async function receive(
   };
 
   let response = await attempt(token);
+  let activeToken = token;
 
   if (response.status === 401 && token && options.renewAccessToken) {
     let renewedToken: string | undefined;
@@ -272,13 +275,36 @@ async function receive(
       init.signal?.throwIfAborted();
     }
     if (renewedToken) {
+      activeToken = renewedToken;
       response = await attempt(renewedToken);
       // Con un token recién renovado, solo un 401 de autenticación es la sesión revocada en el medio; uno de negocio
       // (por ejemplo, la invitación que pide entrar con el código) llega a la pantalla sin sacar a la persona.
       endedToken = response.status === 401 && await isSessionRejection(response) ? renewedToken : undefined;
     }
     const resumedToken = endedToken && await untilAborted(endSession(endedToken), init.signal);
-    if (resumedToken) response = await attempt(resumedToken);
+    if (resumedToken) {
+      activeToken = resumedToken;
+      response = await attempt(resumedToken);
+    }
+  }
+
+  init.signal?.throwIfAborted();
+
+  // Términos nuevos con cambios sin guardar: espera a que la persona acepte en otra pestaña y repite una sola vez el
+  // mismo pedido (cuerpo, versión y clave de idempotencia), porque el back rechaza antes de registrar la clave.
+  if (response.status === 403 && !cookieOnly && path !== accountPaths.me && path !== accountPaths.acceptLegal) {
+    const { code } = await readProblem(response.clone());
+    if (code === accountErrorCodes.legalAcceptanceRequired) {
+      const waiting = requestLegalAcceptance(init.signal);
+      if (waiting) {
+        const accepted = await waiting;
+        if (accepted) {
+          const latestToken = options.getAccessToken?.();
+          const retryToken = latestToken && latestToken !== token ? latestToken : activeToken;
+          response = await attempt(retryToken);
+        }
+      }
+    }
   }
 
   init.signal?.throwIfAborted();

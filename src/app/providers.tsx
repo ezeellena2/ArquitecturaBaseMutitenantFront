@@ -9,6 +9,7 @@ import { Toaster } from "@/shared/ui/sonner";
 import { IconDefaults } from "@/shared/ui/IconDefaults";
 import { Button } from "@/shared/ui/button";
 import { AppAuthProvider } from "@/auth/AuthProvider";
+import { LegalAcceptanceDialog } from "@/auth/LegalAcceptanceDialog";
 import { SessionEndedDialog } from "@/auth/SessionEndedDialog";
 import { SignOutFromOtherTabs } from "@/auth/SignOutFromOtherTabs";
 import { AuthContext, type AuthContextProps } from "react-oidc-context";
@@ -58,6 +59,7 @@ export function AppProviders({ children, client = queryClient, authContext, modu
     {/* N12: salir en otra pestaña de este lado cierra esta, en cualquier pantalla. */}
     <SignOutFromOtherTabs />
     <SessionEndedDialog />
+    <LegalAcceptanceDialog />
   </QueryClientProvider>;
 
   return (

@@ -15,7 +15,7 @@ export function ProtectedRoute() {
   if (auth.isLoading && !auth.user) return null;
   if (!auth.isAuthenticated) {
     if (auth.user?.expired) sessionExpiredNotice.remember();
-    const loginPath = loginPathOf(recoveryAccess(location.pathname));
+    const loginPath = loginPathOf(recoveryAccess(location.pathname, undefined, location.search));
     const returnUrl = location.pathname + location.search;
     return <Navigate to={`${loginPath}?${new URLSearchParams({ returnUrl })}`} replace />;
   }

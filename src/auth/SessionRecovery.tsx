@@ -16,11 +16,11 @@ export function SessionRecovery() {
   useEffect(() => {
     if (!isRecovering || hasStarted.current) return;
     hasStarted.current = true;
-    const access = recoveryAccess(location.pathname, host);
+    const access = recoveryAccess(location.pathname, host, location.search);
     void auth.signinSilent({ ...(siteOfHost(host).kind === "storefront" ? { forceIframeAuth: true } : {}), extraQueryParams: { access } })
       .catch(() => undefined)
       .finally(() => setIsRecovering(false));
-  }, [auth, host, isRecovering, location.pathname]);
+  }, [auth, host, isRecovering, location.pathname, location.search]);
 
   return <SessionRecoveryContext.Provider value={isRecovering}><Outlet /></SessionRecoveryContext.Provider>;
 }
