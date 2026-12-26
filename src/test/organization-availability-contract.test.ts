@@ -1,0 +1,43 @@
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { z } from "zod";
+import { ApiError } from "@/shared/api/ApiError";
+import { apiErrorMessage } from "@/shared/api/errorMessage";
+import { organizationReload } from "@/shared/api/organizationAvailability";
+import i18n from "@/shared/i18n";
+import { organizationProblem, type OrganizationAvailabilityCode } from "./mocks/organizationAvailability";
+
+const codes = ["Tenancy.Tenant.Maintenance", "Tenancy.Tenant.ReloadRequired", "Tenancy.Tenant.DataUnavailable"] as const satisfies readonly OrganizationAvailabilityCode[];
+const source = path.resolve(import.meta.dirname, "../../../ArquitecturaBaseMutitenant/docs/contracts/examples/organization-availability.json");
+
+const problem = z.strictObject({
+  type: z.url(), title: z.string().min(1), status: z.literal(503), detail: z.string().min(1), code: z.enum(codes),
+  organizationName: z.string().min(1), tenantId: z.guid(), traceId: z.string().min(1),
+});
+const recording = z.strictObject({ examples: z.array(z.strictObject({
+  name: z.string(), method: z.enum(["GET", "POST", "PUT", "DELETE"]), path: z.string().startsWith("/api/"), status: z.literal(503), body: problem,
+})).min(1) });
+
+// K1 (E10-H): lo que responde de verdad el back cuando la organización está en mantenimiento, ya terminó o su base no responde.
+// El back lo graba de una corrida real; hasta que lo publique, no hay con qué comparar.
+describe.skipIf(!existsSync(source))("contrato de una organización que no está disponible", () => {
+  const bodies = () => recording.parse(JSON.parse(readFileSync(source, "utf8"))).examples.map((example) => example.body);
+
+  it.each(codes)("%s llega con la forma que lee el front y con su texto en español y en inglés", (code) => {
+    const recorded = bodies().filter((body) => body.code === code);
+    expect(new Set(recorded.map((body) => body.detail)).size).toBe(2);
+    for (const body of recorded) {
+      const error = new ApiError(503, body);
+      expect(apiErrorMessage(error, i18n.t)).toBe(body.detail);
+      expect(organizationReload(error)).toEqual(code === "Tenancy.Tenant.DataUnavailable" ? null
+        : { code, organizationId: body.tenantId, organizationName: body.organizationName });
+    }
+  });
+
+  it.each(codes)("el doble de las pruebas para %s es igual a lo grabado", (code) => {
+    const recorded = bodies();
+    const { tenantId: id, organizationName: name } = recorded[0]!;
+    expect(recorded).toContainEqual(organizationProblem(code, { id, name }));
+  });
+});
