@@ -38,6 +38,8 @@ Va en la segunda etapa. **Quien aprueba o ve las respuestas puede pedir esto par
 | Cambiarla, el tope y quitarla | en el Estudio, pasos 20 a 23 | pasos 18 a 21 |
 | Si dejó de andar, y por qué | [abrir](http://127.0.0.1:4179/?tablero=NT2-Demora&marca=generico) | [abrir](http://127.0.0.1:4179/?tablero=M-NT2-Demora&marca=generico) |
 
+**«Reanudar» va en el ⋮ de la fila,** como el resto de las acciones. El tablero lo dibuja a la vista, y en eso no manda (Ezequiel, 26/12/2026).
+
 En Personal y en Plataforma, Avisos sigue como en [`LC3-V5C-C09`](http://127.0.0.1:4179/?tablero=LC3-V5C-C09&marca=generico), ya aprobado: ahí no hay historial.
 
 En el chat y por WhatsApp se confirma con la tarjeta de la Base de IA, que se aprueba aparte.
