@@ -1,7 +1,9 @@
+import { createElement, type ReactNode } from "react";
 import type { TFunction } from "i18next";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import type { AuthMessageContent } from "./components/AuthMessage";
+import { SupportContact } from "./components/SupportContact";
 
 const errorKeys: Record<string, string> = {
   "Auth.LoginCode.Invalid": "login.codeInvalid",
@@ -30,11 +32,11 @@ export function loginCodeErrorMessage(error: ApiError, t: TFunction): string {
 /// La franja del paso del código, igual en el ingreso y en los dos registros (tablero Ingreso): el texto del código y,
 /// debajo, los intentos que quedan o lo que se puede hacer.
 export function loginCodeMessage(error: ApiError, t: TFunction): AuthMessageContent {
-  const details: string[] = [];
+  const details: ReactNode[] = [];
   if (typeof error.problem.attemptsLeft === "number") details.push(t("common:code.attemptsLeft", { count: error.problem.attemptsLeft }));
   if (error.code === "Auth.LoginCode.TooManyAttempts") details.push(t("auth:login.requestNewCode"));
   if (error.code === "Identity.Account.LockedOut") details.push(t("auth:login.tryLater"));
-  if (error.code === "Identity.Account.Suspended") details.push(t("auth:login.contactSupport"));
+  if (error.code === "Identity.Account.Suspended") details.push(createElement(SupportContact));
   return { text: loginCodeErrorMessage(error, t), details };
 }
 
