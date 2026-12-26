@@ -191,7 +191,7 @@ Las cuatro marcas se pueden elegir en el Estudio. Los botones y ejemplos simulan
 | [Conectar por MCP](http://127.0.0.1:4198/?tablero=IA-CtxConectar&marca=generico) · [Celular](http://127.0.0.1:4198/?tablero=M-IA-CtxConectar&marca=generico) | Lucía · Integraciones · 7 situaciones | E1 | Copiá la dirección, seguí los tres pasos y mirá qué ve cada credencial. |
 | [Confirmar con un botón](http://127.0.0.1:4198/?tablero=IA-CtxBoton&marca=generico) · [Celular](http://127.0.0.1:4198/?tablero=M-IA-CtxBoton&marca=generico) | Lucía · Administración · 14 situaciones | E3 | Revisá la tarjeta antes de tocar el botón. Lo delicado abre la pantalla. |
 | [Operador de Plataforma](http://127.0.0.1:4198/?tablero=IA-CtxOperador&marca=generico) · [Celular](http://127.0.0.1:4198/?tablero=M-IA-CtxOperador&marca=generico) | Martín · Plataforma · 7 situaciones | E4 | Pedí un reporte y un cambio. El motivo y el segundo factor los pone la persona. |
-| [Mi cuenta, en Empresa](http://127.0.0.1:4198/?tablero=IA-CtxCuenta&marca=generico) · [Celular](http://127.0.0.1:4198/?tablero=M-IA-CtxCuenta&marca=generico) | Bruno · Empleado · 12 situaciones | E2 · falta aprobar «Recién permitido, sin pregunta» y «Con dos WhatsApp» | Permití WhatsApp como quien entró por una invitación, desde el enlace o desde Mi cuenta, y cortalo. |
+| [Mi cuenta, en Empresa](http://127.0.0.1:4198/?tablero=IA-CtxCuenta&marca=generico) · [Celular](http://127.0.0.1:4198/?tablero=M-IA-CtxCuenta&marca=generico) | Bruno · Empleado · 12 situaciones | E2 | Permití WhatsApp como quien entró por una invitación, desde el enlace o desde Mi cuenta, y cortalo. |
 
 Lo que decide cada vista:
 
