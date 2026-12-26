@@ -1,0 +1,294 @@
+{
+  "id": "so-canales-telefono",
+  "titulo": "Soporte en los canales · Celular",
+  "orden": 9,
+  "resumen": "Aprobado el 26/12/2026: el Asistente ayuda y ofrece el pedido, Plataforma ve lo que llegó y fija los topes, y el aviso de error permite reportarlo.",
+  "pasos": [
+    {
+      "tablero": "M-SO-Ayuda",
+      "tweaks": {
+        "estado": "Primero ayuda",
+        "idioma": "Español"
+      },
+      "actor": "Lucía · Grupo Delta",
+      "titulo": "El Asistente ayuda primero",
+      "texto": "Lucía cuenta que no puede bajar la planilla. El Asistente explica cómo se hace y pregunta qué pasa.",
+      "resultado": "Todavía no ofrece el pedido.",
+      "avanzar": "Seguí al próximo ejemplo.",
+      "ruta": "/org/formularios/{id}/respuestas"
+    },
+    {
+      "tablero": "M-SO-Ayuda",
+      "tweaks": {
+        "estado": "Ofrece el pedido",
+        "idioma": "Español"
+      },
+      "actor": "Lucía · Grupo Delta",
+      "titulo": "Ofrece el pedido",
+      "texto": "Lucía dice que sigue igual. La tarjeta dice «sin enviar» y trae sus palabras, quién lo va a ver y qué datos salen.",
+      "resultado": "Tocá «Enviar a soporte». Un «sí» escrito no envía.",
+      "avanzar": "Seguí al próximo ejemplo.",
+      "ruta": "/org/formularios/{id}/respuestas"
+    },
+    {
+      "tablero": "M-SO-Ayuda",
+      "tweaks": {
+        "estado": "Enviado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía · Grupo Delta",
+      "titulo": "Soporte ya lo tiene",
+      "texto": "La tarjeta queda en una línea con el enlace al pedido.",
+      "resultado": "Dice que por ahora no llega un aviso. Un segundo toque no manda otro.",
+      "avanzar": "Seguí al próximo ejemplo.",
+      "ruta": "/org/formularios/{id}/respuestas"
+    },
+    {
+      "tablero": "M-SO-Ayuda",
+      "tweaks": {
+        "estado": "Pedido privado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía · Grupo Delta",
+      "titulo": "Uno privado se revisa en la pantalla",
+      "texto": "Lucía lo pide en privado. La tarjeta lleva a «Nuevo pedido», ya completo y con «Privado» marcado.",
+      "resultado": "No hay botón para enviarlo desde el chat.",
+      "avanzar": "Seguí al próximo ejemplo.",
+      "ruta": "/org/formularios/{id}/respuestas"
+    },
+    {
+      "tablero": "M-SO-Ayuda",
+      "tweaks": {
+        "estado": "¿En qué quedó?",
+        "idioma": "Español"
+      },
+      "actor": "Lucía · Grupo Delta",
+      "titulo": "¿En qué quedó mi pedido?",
+      "texto": "Contesta el estado y desde cuándo.",
+      "resultado": "Es el mismo dato que muestra la lista.",
+      "avanzar": "Seguí al próximo ejemplo.",
+      "ruta": "/org/formularios/{id}/respuestas"
+    },
+    {
+      "tablero": "M-SO-Ayuda",
+      "tweaks": {
+        "estado": "¿Cuántos abrimos?",
+        "idioma": "Español"
+      },
+      "actor": "Valeria · Grupo Delta",
+      "titulo": "¿Cuántos abrimos este mes?",
+      "texto": "Valeria puede ver los de todos. Recibe el total, la tabla y la planilla.",
+      "resultado": "Coincide con «De todos» filtrado por fecha.",
+      "avanzar": "Seguí al próximo ejemplo.",
+      "ruta": "/org/formularios/{id}/respuestas"
+    },
+    {
+      "tablero": "M-SO-Ayuda",
+      "tweaks": {
+        "estado": "Solo los suyos",
+        "idioma": "Español"
+      },
+      "actor": "Lucía · Grupo Delta",
+      "titulo": "La misma pregunta sin ese permiso",
+      "texto": "Contesta solo los suyos y dice qué permiso falta.",
+      "resultado": "No dice cuántos hay de los demás.",
+      "avanzar": "Seguí al próximo ejemplo.",
+      "ruta": "/org/formularios/{id}/respuestas"
+    },
+    {
+      "tablero": "M-SO-Ayuda",
+      "tweaks": {
+        "estado": "WhatsApp · Ayuda y pedido",
+        "idioma": "Español"
+      },
+      "actor": "Lucía · WhatsApp de Grupo Delta",
+      "titulo": "La misma ayuda por WhatsApp",
+      "texto": "Ayuda, pregunta en qué formulario pasa, arma el pedido y lo confirma con un botón.",
+      "resultado": "Si es privado o lleva fotos, ofrece terminarlo en la app.",
+      "avanzar": "Seguí al próximo ejemplo.",
+      "ruta": "WhatsApp"
+    },
+    {
+      "tablero": "M-SO-Ayuda",
+      "tweaks": {
+        "estado": "WhatsApp · ¿En qué quedó?",
+        "idioma": "Español"
+      },
+      "actor": "Lucía · WhatsApp de Grupo Delta",
+      "titulo": "En qué quedó, y uno privado",
+      "texto": "Contesta el estado. Un pedido privado lo manda a la app, porque ese chat lo lee quien atiende.",
+      "resultado": "No arma el privado en el chat.",
+      "avanzar": "Seguí al próximo ejemplo.",
+      "ruta": "WhatsApp"
+    },
+    {
+      "tablero": "M-Plat-SO-Pedidos",
+      "tweaks": {
+        "estado": "Todos",
+        "idioma": "Español"
+      },
+      "actor": "Martín · Plataforma",
+      "titulo": "Lo que mandó cada organización",
+      "texto": "La lista muestra el pedido, su organización y su estado, esté o no en Jira.",
+      "resultado": "Buscá, filtrá y abrí uno por el nombre.",
+      "avanzar": "Seguí al próximo ejemplo.",
+      "ruta": "/plataforma/soporte"
+    },
+    {
+      "tablero": "M-Plat-SO-Pedidos",
+      "tweaks": {
+        "estado": "Un pedido",
+        "idioma": "Español"
+      },
+      "actor": "Martín · Plataforma",
+      "titulo": "Uno abierto",
+      "texto": "El texto, las capturas y dónde estaba la persona. Se sigue en Jira, y quien lo pidió todavía no ve los comentarios.",
+      "resultado": "Queda registrado que lo abrió.",
+      "avanzar": "Seguí al próximo ejemplo.",
+      "ruta": "/plataforma/soporte/{id}"
+    },
+    {
+      "tablero": "M-Plat-SO-Pedidos",
+      "tweaks": {
+        "estado": "Un pedido privado",
+        "idioma": "Español"
+      },
+      "actor": "Martín · Plataforma",
+      "titulo": "Uno privado",
+      "texto": "Avisa quién lo puede ver en esa organización.",
+      "resultado": "El operador lo ve igual: se lo mandaron a él.",
+      "avanzar": "Seguí al próximo ejemplo.",
+      "ruta": "/plataforma/soporte/{id}"
+    },
+    {
+      "tablero": "M-Plat-SO-Pedidos",
+      "tweaks": {
+        "estado": "Falta pasarlo a Jira",
+        "idioma": "Español"
+      },
+      "actor": "Martín · Plataforma",
+      "titulo": "Lo que falta pasar",
+      "texto": "Filtra lo que espera a Jira y dice desde cuándo.",
+      "resultado": "Se vuelve a intentar solo.",
+      "avanzar": "Seguí al próximo ejemplo.",
+      "ruta": "/plataforma/soporte"
+    },
+    {
+      "tablero": "M-Plat-SO-Pedidos",
+      "tweaks": {
+        "estado": "Uno que falta pasar",
+        "idioma": "Español"
+      },
+      "actor": "Martín · Plataforma",
+      "titulo": "Uno que nació de un aviso de error",
+      "texto": "Trae el código de la falla y el aviso de que todavía no está en Jira.",
+      "resultado": "Quien lo pidió lo ve como recibido.",
+      "avanzar": "Seguí al próximo ejemplo.",
+      "ruta": "/plataforma/soporte/{id}"
+    },
+    {
+      "tablero": "M-Plat-SO-Pedidos",
+      "tweaks": {
+        "estado": "Sin pedidos",
+        "idioma": "Español"
+      },
+      "actor": "Martín · Plataforma",
+      "titulo": "Todavía no llegó ninguno",
+      "texto": "El vacío explica qué se va a ver.",
+      "resultado": "No ofrece crear uno.",
+      "avanzar": "Seguí al próximo ejemplo.",
+      "ruta": "/plataforma/soporte"
+    },
+    {
+      "tablero": "M-Plat-SO-Limites",
+      "tweaks": {
+        "estado": "Los cinco topes",
+        "idioma": "Español"
+      },
+      "actor": "Martín · Plataforma",
+      "titulo": "Los topes de Soporte",
+      "texto": "Cuántos pedidos por hora, cuántas capturas y cuánto se guarda un pedido. El plazo nuevo es «Sin cambios».",
+      "resultado": "Un pedido que nadie movió en un año se borra, aunque siga abierto.",
+      "avanzar": "Seguí al próximo ejemplo.",
+      "ruta": "/plataforma/soporte/configuracion"
+    },
+    {
+      "tablero": "M-Plat-SO-Limites",
+      "tweaks": {
+        "estado": "Un plazo más corto que el otro",
+        "idioma": "Español"
+      },
+      "actor": "Martín · Plataforma",
+      "titulo": "Un plazo no puede pisar al otro",
+      "texto": "Martín dejó «Sin cambios» en 180 días y «Después de cerrado» en 365.",
+      "resultado": "El campo explica por qué no vale. No se guarda.",
+      "avanzar": "Seguí al próximo ejemplo.",
+      "ruta": "/plataforma/soporte/configuracion"
+    },
+    {
+      "tablero": "M-Plat-SO-Limites",
+      "tweaks": {
+        "estado": "Revisar cambios",
+        "idioma": "Español"
+      },
+      "actor": "Martín · Plataforma",
+      "titulo": "Antes de guardar",
+      "texto": "Muestra qué cambia y avisa que bajar el plazo borra pedidos.",
+      "resultado": "Pide el motivo. Guardar pide además el segundo factor.",
+      "avanzar": "Seguí al próximo ejemplo.",
+      "ruta": "/plataforma/soporte/configuracion"
+    },
+    {
+      "tablero": "M-Plat-SO-Limites",
+      "tweaks": {
+        "estado": "Otra persona lo cambió",
+        "idioma": "Español"
+      },
+      "actor": "Martín · Plataforma",
+      "titulo": "Dos operadores a la vez",
+      "texto": "Otra persona guardó primero.",
+      "resultado": "Avisa y no pisa lo suyo.",
+      "avanzar": "Seguí al próximo ejemplo.",
+      "ruta": "/plataforma/soporte/configuracion"
+    },
+    {
+      "tablero": "M-SO-Reporte",
+      "tweaks": {
+        "estado": "Con Soporte",
+        "idioma": "Español"
+      },
+      "actor": "Lucía · Grupo Delta",
+      "titulo": "Reportar una falla",
+      "texto": "El aviso de siempre suma «Reportar el problema», al lado de «Copiar código».",
+      "resultado": "Tocalo para abrir el pedido.",
+      "avanzar": "Seguí al próximo ejemplo.",
+      "ruta": "Cualquier pantalla"
+    },
+    {
+      "tablero": "M-SO-Reporte",
+      "tweaks": {
+        "estado": "Pedido abierto",
+        "idioma": "Español"
+      },
+      "actor": "Lucía · Grupo Delta",
+      "titulo": "El pedido se abre encima",
+      "texto": "Trae la pantalla y el código ya puestos. Lucía completa qué pasó y elige si es privado.",
+      "resultado": "Al enviar o cancelar, la respuesta que estaba cargando sigue ahí.",
+      "avanzar": "Seguí al próximo ejemplo.",
+      "ruta": "Cualquier pantalla"
+    },
+    {
+      "tablero": "M-SO-Reporte",
+      "tweaks": {
+        "estado": "Sin Soporte",
+        "idioma": "Español"
+      },
+      "actor": "Lucía · Grupo Delta",
+      "titulo": "El aviso, sin el módulo",
+      "texto": "Queda como hoy: «Copiar código».",
+      "resultado": "No aparece nada de Soporte.",
+      "avanzar": "Seguí al próximo ejemplo.",
+      "ruta": "Cualquier pantalla"
+    }
+  ]
+}
