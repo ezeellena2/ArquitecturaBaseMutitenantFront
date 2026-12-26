@@ -1741,148 +1741,261 @@ function identidadDemo(root, inicio, caso, icon) {
 
 abrirLecturas();
 
-// Propuesta del Estudio. Cada caso es local y reproducible desde el selector de estados.
+// Propuesta del Estudio · Base común de IA, con el marco de la aplicación después del rediseño (26/12/2026).
+// Cada situación es local y se elige en el selector: no consulta, no guarda y no manda nada.
 function contextoDemo(root, inicio, caso, icon, esc) {
-  const ejemplos=[
-    ["Rol","Rol Vendedores","Lucía · Administración",[
-      ["Explicar permiso","¿Por qué este rol no puede consultar costos?","Vendedores puede consultar productos y precios. El permiso «Consultar costos» está desactivado.","Revisar cambio","Ver ayuda"],
-      ["Panel cerrado","","",""],
-      ["Revisar propuesta","Habilitá la consulta de costos.","Preparé un cambio para Vendedores. Revisá el permiso en la ficha. Afecta a las 8 personas con este rol.","Confirmar en la ficha","Cancelar"],
-      ["Versión desactualizada","¿Puedo guardar la propuesta?","Otra persona modificó este rol. Volvé a leer los permisos antes de preparar el cambio.","Actualizar ficha"],
-      ["Permiso retirado","¿Qué permisos tiene?","Tu acceso cambió. Se descartaron los datos y la propuesta de esta consulta.","Cerrar"],
-      ["Sin referencia","¿Qué podés hacer?","Puedo explicar un permiso o ayudarte a preparar un cambio. Elegí una referencia para consultar datos.","Usar esta pantalla"],
-      ["Asistente apagado","","",""]
-    ]],
-    ["Lista","Invitaciones","Lucía · Administración",[
-      ["Todas las coincidencias","¿Cuántas de estas invitaciones están pendientes?","Hay 12 invitaciones pendientes en Norte. Conté todas las que coinciden con los filtros, incluidas las de otras páginas.","Solo las seleccionadas","Cambiar filtro"],
-      ["Solo selección","¿Y entre las que marqué?","Las 2 invitaciones seleccionadas están pendientes. El total del filtro sigue siendo 12.","Usar todo el filtro"],
-      ["Filtro cambiado","¿Y ahora?","Cambiaste de Pendientes a Vencidas. La respuesta anterior quedó fuera de contexto.","Consultar vencidas"],
-      ["Sin coincidencias","¿Queda alguna vencida?","Ninguna invitación coincide con el filtro Vencidas en Norte.","Volver a pendientes"],
-      ["Cargando","¿Cuántas hay?","Consultando las invitaciones de Norte…","Cancelar consulta"],
-      ["Error de lectura","¿Cuántas hay?","No pude verificar el total. El filtro y la selección se conservaron.","Reintentar"]
-    ]],
-    ["Borrador","Formulario de alta","Lucía · Diseño",[
-      ["Borrador privado","¿Cómo puedo pedir un teléfono de contacto?","Podés marcar una pregunta de tipo Teléfono como obligatoria. Para revisar tu borrador, compartí solo la pregunta seleccionada.","Compartir pregunta","Ver guía"],
-      ["Campo compartido","Hacé obligatoria esta pregunta.","Recibí solo el tipo y el título de «Teléfono de contacto». Puedo preparar el cambio sin recibir respuestas de clientes.","Revisar cambio","Dejar de compartir"],
-      ["Revisión del campo","¿Cómo quedaría?","La pregunta pasaría de opcional a obligatoria. Aplicar el cambio mantiene el formulario en borrador.","Aplicar al borrador","Cancelar"],
-      ["Ayuda del manual","¿Cómo se publica un formulario?","En Formularios abrí el borrador, revisá las preguntas y elegí Publicar cuando esté listo. La guía se puede consultar sin compartir tu edición.","Volver al borrador"]
-    ]],
-    ["Costo","Uso de IA","Clara · Solo consumo",[
-      ["Solo consumo","¿En qué gastamos más este mes?","WhatsApp representa USD 32 de los USD 48 estimados en diciembre. Inicio suma USD 16. El informe del proveedor sigue pendiente.","Modificar tope","Ver fuente"],
-      ["Sin permiso de edición","Aumentá el tope.","Tu permiso permite ver consumo y fuentes. Para cambiar el tope necesitás que lo revise quien configura IA.","Volver al consumo"],
-      ["Plataforma","¿Cuánto lleva Plataforma este mes?","El agregado autorizado de Plataforma es de USD 120 estimados. Incluye sus operaciones propias.","Ver fuente"],
-      ["Saldo sin confirmar","¿Cuánto queda en la cuenta?","El proveedor aún no confirmó el saldo. El tope local y el gasto estimado se muestran por separado.","Volver al consumo"]
-    ]],
-    ["Canal","WhatsApp interno","Bruno · Empresa",[
-      ["Audio recibido","🎙  Invitá a Martín al equipo de Ventas.","Entendí el pedido del audio. Tenés acceso a dos empresas. Necesito que elijas dónde preparar la invitación.","Elegir empresa"],
-      ["Elegir empresa","Quiero invitarlo a Ventas.","¿En qué empresa? Cuando elijas una, te voy a pedir su correo y vas a poder revisar la invitación en Usuarios.","Delta Norte","Delta Sur"],
-      ["Continuar en WhatsApp","Quiero continuar desde WhatsApp.","Se compartirá una referencia temporal a la tarea. Para recuperarla tendrás que verificar tu cuenta y empresa. Tu conversación web queda acá.","Simular verificación","Cancelar"],
-      ["Vínculo vencido","Continuar con la invitación.","Venció la referencia. No se realizó ningún cambio. Podés volver al portal o solicitar ayuda.","Volver al portal","Pedir ayuda"],
-      ["Pase humano","Quiero hablar con una persona.","Pausé las respuestas automáticas. El equipo recibe el motivo de la consulta. Tus borradores quedan privados.","Ver espera"]
-    ]],
-    ["Origen","Herramientas conectadas","Lucía · Integraciones",[
-      ["Elegir origen","Buscá las tareas abiertas.","Hay dos fuentes autorizadas con tareas. ¿Dónde querés buscar? El pedido todavía no salió de la aplicación.","Sistema propio","MCP externo"],
-      ["Sistema propio","En nuestro sistema.","Encontré 3 tareas abiertas de Norte. Se consultó el servicio de tareas con tus permisos, sin contactar al proveedor.","Cambiar origen"],
-      ["MCP externo","En la mesa externa.","Hay 2 tareas abiertas. La consulta se limitó al conector Mesa externa de Norte.","Cambiar origen"],
-      ["MCP personalizado","¿Quién puede consultar este MCP?","La publicación Comercial permite leer código y stock en Norte. Solo está habilitada para Ventas. No incluye costos ni el catálogo completo.","Ver permisos"],
-      ["Origen desconectado","¿Cuántas quedan?","Mesa externa está desconectada. No consulté el sistema propio en su lugar.","Elegir otro origen"]
-    ]],
-    ["Datos","Stock por depósito","Bruno · Norte",[
-      ["Pedido combinado","Consultá el stock de TO-087 en Norte, revisá si tiene tareas y prepará una solicitud.","Primero voy a consultar el inventario. Para la mesa externa voy a pedirte autorización por separado.","Consultar stock"],
-      ["Stock del ERP","¿Cuántas unidades hay?","Hay 5 unidades de TO-087 en el depósito Norte. Para buscar tareas en Mesa externa se enviará solo el código TO-087 que escribiste.","Consultar Mesa externa","Terminar aquí"],
-      ["Tarea externa","Buscá TO-087 en Mesa externa.","Encontré la tarea abierta T-204. La mesa recibió solo el código. Podés iniciar un borrador interno para TO-087 sin copiar datos externos.","Preparar solicitud","Terminar aquí"],
-      ["Preparar formulario","Prepará el borrador para TO-087.","El formulario interno tiene el código que ingresaste. Falta la cantidad. Revisalo en Formularios antes de guardar.","Abrir borrador"],
-      ["Privacidad estricta","¿Qué stock tengo?","El resultado está en la tabla privada del portal. El modelo no recibió filas ni cantidades.","Ver tabla privada"],
-      ["Criterio omitido","Solo en el depósito Norte.","La consulta propuesta omitió el depósito. Se detuvo antes de consultar. ¿Querés limitarla a Norte?","Incluir depósito Norte"]
-    ]],
-    ["Persona","Mis solicitudes","Camila · Persona",[
-      ["Mi solicitud","¿Cómo va esta solicitud?","Tu solicitud sigue en revisión. No tenés que volver a enviarla.","Pedir ayuda"],
-      ["Verificar identidad","¿Cómo va mi solicitud?","Confirmá tu identidad en el portal para consultar el estado. Podés pedir atención humana sin verificarte.","Verificar en el portal","Pedir ayuda"],
-      ["Cambio de acceso","¿Puedo seguir como empresa?","Al cambiar de acceso se inicia otro contexto. No se trasladan los mensajes ni los datos de tu cuenta personal.","Seguir como persona"],
-      ["Atención humana","Quiero que me atienda una persona.","El pedido quedó en espera. El equipo recibe el motivo sin el contenido privado del trámite.","Ver espera"]
-    ]]
-  ];
-  const [key,title,actor,estados]=ejemplos.find(x=>'Ctx'+x[0]===inicio);
-  const initial=Math.max(0,estados.findIndex(e=>e[0]===caso));
-  let pos=initial, panel=!(key==='Rol'&&[1,6].includes(pos)), quitado=false, detalle=false, mensaje='', cambio=false, texto='';
-  const ruta={
-    Rol:[[2,'ayuda'],[],['ficha',0],[0],['cerrar'],[0],[]],
-    Lista:[[1,2],[0],[3],[0],[0],[0]],
-    Borrador:[[1,3],[2,0],['ficha',0],[0]],
-    Costo:[[1,'detalle'],[0],['detalle'],[0]],
-    Canal:[[1],['norte','sur'],['verificar','cerrar'],['cerrar',4],['espera']],
-    Origen:[[1,2],[0],[0],['detalle'],[0]],
-    Datos:[[1],[2,'cerrar'],[3,'cerrar'],['ficha'],['cerrar'],[0]],
-    Persona:[[3],['verificar',3],[0],['espera']]
+  const figuras={"Sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Der":"<path d=\"m9 18 6-6-6-6\"/>","Izq":"<path d=\"m15 18-6-6 6-6\"/>","Abajo":"<path d=\"m6 9 6 6 6-6\"/>","Doble":"<path d=\"m11 17-5-5 5-5\"/><path d=\"m18 17-5-5 5-5\"/>","Casa":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","Campana":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>","Escudo":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","Personas":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","Persona":"<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>","Empresa":"<path d=\"M10 12h4\"/><path d=\"M10 8h4\"/><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/>","Ajustes":"<path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>","Globo":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>","Auditoria":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","WhatsApp":"<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/>","Listo":"<path d=\"M20 6 9 17l-5-5\"/>","Arriba":"<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>","Buscar":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","Copiar":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","Llave":"<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","Afuera":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","Puntos":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"5\" r=\"1\"/><circle cx=\"12\" cy=\"19\" r=\"1\"/>","Micro":"<path d=\"M12 19v3\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\"/>","Clip":"<path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\"/>","Candado":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","Alerta":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","Reloj":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","Capas":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","Moneda":"<path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\"/><path d=\"M15 6h1v4\"/><path d=\"m6.134 14.768.866-.5 2 3.464\"/><circle cx=\"16\" cy=\"8\" r=\"6\"/>","Sumar":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\"/><line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\"/>","Mas":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Ayuda":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","Celular":"<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/>","Enchufe":"<path d=\"M12 22v-5\"/><path d=\"M15 8V2\"/><path d=\"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z\"/><path d=\"M9 8V2\"/>","Filtro":"<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>","Formulario":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","Banco":"<path d=\"M10 18v-7\"/><path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/>","Grilla":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","Planilla":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 13h2\"/><path d=\"M14 13h2\"/><path d=\"M8 17h2\"/><path d=\"M14 17h2\"/>","Leido":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","Menos":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","Editar":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Quitar":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\"/>","Pantalla":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/>","Toque":"<path d=\"M14 4.1 12 6\"/><path d=\"m5.1 8-2.9-.8\"/><path d=\"m6 12-1.9 2\"/><path d=\"M7.2 2.2 8 5.1\"/><path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\"/>"};
+  const f=(k,w=17)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+figuras[k]+'</svg>';
+  const b=(ir,t,c='',x='')=>'<button type="button" class="kx-b '+c+'" data-ir="'+ir+'" '+x+'>'+t+'</button>';
+  const q=(ir,k,nombre,c='')=>'<button type="button" class="kx-redondo '+c+'" data-ir="'+ir+'" aria-label="'+nombre+'">'+f(k,19)+'</button>';
+  // Lo que se dice
+  const yo=t=>'<div class="kx-yo">'+t+'</div>';
+  const el=(...p)=>'<div class="kx-el"><span class="kx-quien">'+f('Sparkles',15)+'Asistente</span><div class="kx-texto">'+p.join('')+'</div></div>';
+  const ver=(...l)=>'<div class="kx-ver">'+l.map(t=>'<button type="button" data-ir="cerrar">'+f('Afuera',14)+t+'</button>').join('')+'</div>';
+  const guia=t=>'<div class="kx-ver ayuda"><button type="button" data-ir="">'+f('Ayuda',14)+'Ayuda · '+t+'</button></div>';
+  const opc=(...l)=>'<div class="kx-opc">'+l.map(([t,ir,c])=>b(ir,t,c)).join('')+'</div>';
+  const pasos=(...l)=>'<ol class="kx-pasos">'+l.map(t=>'<li>'+t+'</li>').join('')+'</ol>';
+  const mini=(h,r,tot)=>'<table class="kx-mini"><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+r.map((x,i)=>'<tr class="'+(tot&&i===r.length-1?'tot':'')+'">'+x.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  const espera=t=>'<div class="kx-espera"><i class="kx-gira"></i>'+t+'</div>';
+  const vacio=(t,s,l)=>'<div class="kx-vacio"><i>'+f('Sparkles',21)+'</i><h3>'+t+'</h3><p>'+s+'</p></div><div class="kx-sug">'+l.map(([x,ir])=>b(ir,f('Ayuda',16)+x)).join('')+'</div>';
+  const tarjeta=(ico,clase,sobre,datos,efecto,pie)=>'<div class="kx-tarj"><header>'+f(ico,20)+'<div><small>'+clase+'</small><b>'+sobre+'</b></div></header><dl>'+datos.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>'+(efecto?'<p class="kx-efecto">'+f(efecto[0],15)+efecto[1]+'</p>':'')+pie+'</div>';
+  const acciones=(...l)=>'<div class="kx-acc">'+l.join('')+'</div>';
+  const hecho=t=>'<p class="kx-hecho">'+f('Listo',17)+t+'</p>', mal=t=>'<p class="kx-mal">'+f('Alerta',17)+'<span>'+t+'</span></p>';
+
+  // Lo que se ve atrás
+  const portada=(ico,t,s,boton)=>'<div class="kx-hero"><i>'+f(ico,18)+'</i><div><h1>'+t+'</h1><p>'+s+'</p></div>'+(boton?'<button type="button" data-ir="">'+boton+'</button>':'')+'</div>';
+  const ficha=(t,s,guardar)=>'<div class="kx-ficha"><button type="button" data-ir="" aria-label="Volver">'+f('Izq',16)+'</button><div style="flex:1"><h1>'+t+'</h1><p>'+s+'</p></div>'+(guardar?b('','Guardar cambios','p','disabled'):'')+'</div>';
+  const card=(t,c,extra='')=>'<section class="kx-card">'+(t?'<h2>'+t+extra+'</h2>':'')+c+'</section>';
+  const lineas=l=>'<div class="kx-lineas">'+l.map(([k,v,si])=>'<div><span>'+k+'</span><b class="'+(si?'si':'')+'">'+v+'</b></div>').join('')+'</div>';
+  const nom=(i,t,s='')=>'<div class="kx-nom"><i>'+(i.length<3?i:f(i,15))+'</i><span>'+t+(s?'<small>'+s+'</small>':'')+'</span></div>';
+  const tabla=(h,r,pie)=>'<table class="kx-t"><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+r.map(x=>'<tr class="'+(x.nueva?'nueva':'')+'">'+x.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+(pie?'<p class="kx-pie">'+pie+'</p>':'');
+  const barra=(ph,...s)=>'<div class="kx-barra"><span class="kx-busca">'+f('Buscar',15)+ph+'</span>'+s.map(x=>'<span class="kx-sel">'+x+f('Abajo',13)+'</span>').join('')+'</div>';
+  const pt=(t,c='')=>'<span class="kx-p '+c+'">'+t+'</span>';
+
+  const lados={
+    org:{org:'Grupo Delta',sub:'Organización',nav:[['Casa','Inicio'],['WhatsApp','WhatsApp','2'],['Formulario','Gestión de formularios']],fin:'Administración',menu:'Administración',
+      op:[['Personas','Gestión de usuarios','f'],['','Usuarios','hijo'],['','Roles y permisos','hijo'],0,['Empresa','Empresas'],0,['Ajustes','Configuración'],0,['Globo','Página pública'],0,['WhatsApp','WhatsApp','f'],0,['Sparkles','Asistente','f'],0,['Auditoria','Auditoría']],
+      yo:['L','Lucía Fernández','Grupo Delta','lucia.fernandez@delta.ejemplo.com'],abajo:[['Casa','Inicio'],['WhatsApp','WhatsApp'],['Sparkles','Asistente'],['Menos','Más']]},
+    plat:{org:'Plataforma',sub:'Administración del servicio',nav:[['Casa','Inicio'],['Grilla','Gestión'],['WhatsApp','WhatsApp']],fin:'Administración',on:'Gestión',menu:'Gestión',
+      op:[['Banco','Organizaciones'],0,['Personas','Cuentas'],0,['Llave','Recuperaciones']],
+      yo:['M','Martín Sosa','Plataforma','martin.sosa@plataforma.ejemplo.com'],abajo:[['Casa','Inicio'],['Grilla','Gestión'],['Sparkles','Asistente'],['Menos','Más']]},
+    per:{org:'Camila Ruiz',sub:'Mi cuenta',nav:[['Casa','Inicio'],['WhatsApp','Mensajes'],['Persona','Mi cuenta']],on:'Mi cuenta',
+      yo:['C','Camila Ruiz','Personal','camila.ruiz@ejemplo.com'],abajo:[['Casa','Inicio'],['WhatsApp','Mensajes'],['Sparkles','Asistente'],['Persona','Cuenta']]}
   };
-  const b=(k,t,c='')=>'<button type="button" class="cx-btn '+c+'" data-cx="'+k+'">'+t+'</button>';
-  const area=['Roles','Usuarios','Formularios','Asistente','WhatsApp','MCP e integraciones','Inventario','Mis gestiones'][ejemplos.findIndex(x=>x[0]===key)];
-  const fila=(a,v,on=false)=>'<div class="cx-line"><span>'+a+'</span><b class="'+(on?'cx-ok':'')+'">'+(on?icon('Check',15):'')+v+'</b></div>';
-  const seccion=(t,contenido)=>'<section class="cx-card"><h3>'+t+'</h3>'+contenido+'</section>';
-  const pausa=()=>{texto=root.querySelector('input')?.value??texto};
-  function dibujar(foco=''){
-    const [estado,pregunta,respuesta,primaria,secundaria]=estados[pos];
-    const persona=key==='Persona',plat=key==='Costo'&&pos===2,privado=key==='Rol'&&pos===4,apagado=key==='Rol'&&pos===6;
-    const nombre=plat?'Martín':actor.split(' ')[0],acceso=plat?'Plataforma':persona?'Persona':'Grupo Delta';
-    const sin=quitado||privado||key==='Rol'&&pos===5||key==='Persona'&&pos===2;
-    const actual=privado?'Roles':title;
-    const filtro=pos===2||pos===3?'Vencidas':'Pendientes';
-    const referencia={Rol:'Rol · Vendedores',Lista:'Norte · '+filtro+(pos===1?' · 2 elegidas':''),Borrador:pos===1||pos===2?'Campo · Teléfono de contacto':'Formularios · Solo ayuda',Costo:acceso+' · Diciembre',Canal:pos===0||pos===1?'Internos · Sin empresa':'Internos · Invitación',Origen:pos===3?'Publicación · Comercial':'Tareas · Norte',Datos:'TO-087 · Depósito Norte',Persona:pos===1?'Portal personal':'Solicitud 1042'}[key];
-    const origen={Rol:'Permisos del rol',Lista:'Usuarios · Invitaciones',Borrador:pos===1||pos===2?'Pregunta compartida':'Manual · Formularios',Costo:'Consumo · Registro local',Canal:'WhatsApp · Internos',Origen:['Catálogo autorizado','Herramienta interna','MCP · Mesa externa','MCP propio · Comercial','Mesa externa'][pos],Datos:['Pedido original','ERP · Inventario','MCP · Mesa externa','Formularios · Interno','Portal · Vista privada','ERP · Revisión'][pos],Persona:'Portal personal'}[key];
-    let body='';
-    if(key==='Rol') body=privado?seccion('Acceso retirado',fila('Permisos','Sin acceso')):seccion('Información del rol',fila('Nombre','Vendedores')+fila('Personas asignadas','8'))+
-      seccion('Permisos de productos',fila('Consultar productos','Habilitado',true)+fila('Consultar precios','Habilitado',true)+fila('Consultar costos',cambio?'Habilitado':pos===2?'Cambio propuesto':'Desactivado',cambio)+fila('Editar precios','Desactivado'));
-    if(key==='Lista')body=seccion('Empresa Norte',fila('Estado',filtro)+fila('Seleccionadas',pos<2?'2':'0'))+
-      seccion('Invitaciones',pos===3?fila('Sin coincidencias','0'):pos===2?fila('Filtro nuevo','Sin consultar'):fila('Ana Ruiz',filtro,pos<2)+fila('Luis Gil',filtro,pos<2)+fila('Inés Mora',filtro)+fila('Página','1 de 4'));
-    if(key==='Borrador')body=seccion('Nueva solicitud · Borrador',fila('Nombre completo','Obligatoria')+fila('Correo','Obligatoria')+fila('Teléfono de contacto',cambio?'Obligatoria':pos===2?'Cambio propuesto':'Opcional',cambio))+seccion('Visibilidad',fila('Publicación','Sin publicar')+fila('Contenido compartido',pos===1||pos===2?'1 pregunta':'Ninguno'));
-    if(key==='Costo')body=seccion('Diciembre 2026',fila('Titular',acceso)+fila('Estimación local',plat?'USD 120,00':'USD 48,00')+fila('WhatsApp',plat?'USD 90,00':'USD 32,00')+fila('Inicio',plat?'USD 30,00':'USD 16,00'))+seccion('Fuente',fila('Proveedor','Pendiente')+fila('Último cálculo','18/12/2026 · 10:30'));
-    if(key==='Canal')body=seccion('Conversación interna',fila('Cuenta','Bruno Silva')+fila('Empresa',pos<2?'Sin elegir':'Requiere verificación')+fila('Acción','Invitar a Ventas'))+seccion('Continuidad',fila('Mensajes web','Privados')+fila('Invitación','Sin enviar'));
-    if(key==='Origen')body=seccion('Herramientas en Norte',fila('Tareas','Sistema propio',pos===1)+fila('Mesa externa',pos===4?'Sin conexión':'MCP externo',pos===2)+fila('Comercial','MCP publicado',pos===3))+seccion('Alcance de la consulta',fila('Empresa','Delta Norte')+fila('Operación','Solo lectura'));
-    if(key==='Datos')body=seccion('Artículo · TO-087',fila('Descripción','Tornillo zincado')+fila('Depósito','Norte')+fila('Stock',pos===0||pos===5?'Sin consultar':'5 unidades'))+
-      seccion('Solicitud de reposición',fila('1. Inventario',pos===5?'Falta un filtro':pos===0?'Pendiente':'Consultado',pos>0&&pos<5)+fila('2. Mesa externa',[2,3].includes(pos)?'T-204':'Sin enviar',[2,3].includes(pos))+fila('3. Formulario',pos===3?'Borrador':'Sin crear'));
-    if(persona)body=seccion('Portal personal',fila('Acceso','Persona')+fila('Estado',pos===1?'Verificá tu identidad':pos===2?'Sesión cerrada':'En revisión'));
-    const sidebar='<aside class="side"><div class="logo w-mk"><strong>Portal</strong></div><div class="tenant">'+acceso+'<small>'+(plat?'Operación propia':persona?'Mi cuenta':'Organización')+'</small></div><div class="navitem">'+icon('House')+'Inicio</div><div class="navitem navOn">'+icon(persona?'Files':plat?'Coins':'Layers')+area+'</div><div class="fill"></div><div class="identity"><b>'+nombre[0]+'</b><div>'+nombre+'<small>'+acceso+'</small></div></div></aside>';
-    const head='<div class="cx-head">'+icon('PanelLeft')+'<span>'+acceso+'</span>'+icon('ChevronRight',14)+'<b>'+area+'</b><i class="fill"></i>'+(!panel&&!apagado&&!privado?b('abrir',icon('Sparkles')+'Asistente','cx-primary'):'')+'</div>';
-    const review=!panel&&!cambio&&(key==='Rol'&&pos===2||key==='Borrador'&&pos===2);
-    const task='<main class="cx-task">'+head+'<div class="cx-doc"><h1>'+actual+'</h1>'+body+(review?'<div class="cx-review"><strong>'+(key==='Rol'?'Habilitar «Consultar costos» para Vendedores':'Marcar «Teléfono de contacto» como obligatoria')+'</strong><div>'+b('cancelar','Cancelar')+b('guardar',key==='Rol'?'Guardar cambio':'Aplicar al borrador','cx-primary')+'</div></div>':'')+
-      (mensaje&&!panel?'<p role="status" class="cx-nota">'+mensaje+'</p>':'')+'</div></main>';
-    const extra=detalle?'<div class="cx-nota">'+({Rol:'Manual · Roles y permisos. Los permisos del rol se aplican a todas las personas asignadas.',Costo:'Cálculo local del 18/12/2026 a las 10:30. El importe informado por el proveedor sigue pendiente.',Origen:'Comercial · Ventas · Norte. Lectura de código y stock. Sin acceso directo a la base.'}[key]||origen)+'</div>':'';
-    const chip=sin?'<span>Sin referencia</span>':icon('Layers',16)+'<b>'+referencia+'</b>';
-    const ask=cambio&&!quitado?'¿Se aplicó el cambio?':quitado?'¿Cómo puedo consultar una pantalla?':pregunta;
-    const reply=cambio&&!quitado?'Ya aplicaste el cambio en la ficha de ejemplo.':quitado?'Elegí una referencia para hacer una consulta sobre la pantalla. También podés seguir con una pregunta general.':respuesta;
-    const opciones=cambio&&!quitado?b('cerrar','Volver a la ficha','cx-primary'):quitado?b('restaurar','Usar esta pantalla','cx-primary'):(primaria?b('primaria',primaria,'cx-primary'):'')+(secundaria?b('secundaria',secundaria):'');
-    const hilo=key==='Datos'&&!sin&&pos<4?'<ol class="cx-steps">'+['Stock · ERP','Tareas · Mesa externa','Solicitud · Formularios'].map((nombre,i)=>'<li class="'+(pos>i?'cx-done':i===pos?'cx-active':'')+'"><b>'+(pos>i?icon('Check',15):i+1)+'</b>'+nombre+'<span>'+(pos>i?['5 unidades','T-204','Borrador'][i]:i===pos?'Ahora':'Después')+'</span></li>').join('')+'</ol>':'';
-    const chat='<section class="cx-panel" aria-label="Asistente contextual"><header>'+icon('Sparkles',21)+'<h2>Asistente</h2><i class="fill"></i>'+b('cerrar',icon('ChevronLeft')+'Volver','cx-plain')+'</header>'+
-      '<div class="cx-ref">'+chip+'<i class="fill"></i>'+(!sin?b('quitar','Quitar','cx-plain'):'')+'</div>'+
-      '<div class="cx-log"><div class="cx-q">'+ask+'</div><div class="cx-by">'+icon('Sparkles',16)+' Asistente</div><p>'+reply+'</p>'+
-      (!sin?'<div class="cx-source">'+icon('ShieldCheck',15)+origen+'</div>':'')+hilo+extra+
-      '<div class="cx-actions">'+opciones+'</div>'+(mensaje?'<p role="status" class="cx-nota">'+mensaje+'</p>':'')+'</div>'+
-      '<div class="cx-foot"><div>'+b('audio','<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg><span class="cx-sr">Probar audio de ejemplo</span>','cx-round')+
-      '<input type="text" placeholder="Preguntá algo…" aria-label="Mensaje de ejemplo" value="'+esc(texto)+'">'+b('enviar',icon('ArrowUp',19)+'<span class="cx-sr">Enviar ejemplo</span>','cx-primary cx-round')+'</div><small>Simulación · Sin envíos ni consumo</small></div></section>';
-    root.innerHTML='<div class="app cx-app '+(panel?'cx-open':'')+'">'+sidebar+task+(panel?chat:'')+'</div>';
-    if(foco){
-      const target=root.querySelector(foco)||root.querySelector('.cx-log p, h1');
-      if(target){if(!target.matches('input,button'))target.tabIndex=-1;target.focus()}
-    }
+
+  const gentes={bruno:['B','Bruno Díaz','Grupo Delta','bruno.diaz@delta.ejemplo.com'],brunoPer:['B','Bruno Díaz','Personal','bruno.diaz@delta.ejemplo.com']};
+
+  // Pantallas de fondo
+  const gente=(mas=[])=>[...mas,[nom('LF','Lucía Fernández'),pt('Activo'),f('Puntos',16)],[nom('BD','Bruno Díaz'),pt('Activo'),f('Puntos',16)],[nom('AG','Ana Gómez'),pt('Activo'),f('Puntos',16)],[nom('CR','Carla Ruiz'),pt('Activo'),f('Puntos',16)],[nom('MA','marta@ejemplo.com'),pt('Invitación vencida','a'),f('Puntos',16)],[nom('LE','leo@ejemplo.com'),pt('Invitación vencida','a'),f('Puntos',16)],[nom('MP','Mateo Paz'),pt('De baja','g'),f('Puntos',16)]];
+  const usuarios=(mas,n=14,filtro='Estado: todos',solo)=>({miga:['Inicio','Gestión de usuarios','Usuarios'],on:'Usuarios',t:'Usuarios',s:'Administración',c:portada('Personas','Usuarios',n+' usuarios · 6 activos · 6 invitaciones',f('Mas',14)+'Invitar usuario')+card('',barra('Buscar por nombre o correo',filtro)+tabla(['Usuario','Estado',''],solo?gente(mas).filter(x=>x[1].includes(solo)):gente(mas),solo?'1–2 de 2':'1–7 de '+n))});
+  const tilde=(t,si)=>'<div style="justify-content:flex-start"><i class="kx-tilde '+(si?'si':'')+'">'+(si?f('Listo',13):'')+'</i><span style="color:var(--t1)">'+t+'</span></div>';
+  const rol={miga:['Inicio','Gestión de usuarios','Roles y permisos','Vendedores'],on:'Roles y permisos',t:'Vendedores',s:'Roles y permisos',atras:1,c:ficha('Vendedores','Vale en toda la organización · 3 usuarios lo tienen',1)+
+    card('Datos del rol',lineas([['Nombre','Vendedores'],['Descripción','Cargan pedidos y ven a sus compañeros']]))+card('Permisos','<div class="kx-lineas">'+[['Ver usuarios',1],['Ver empresas',1],['Ver formularios',1],['Cargar respuestas',1],['Invitar usuarios',0],['Administrar usuarios',0],['Ver auditoría',0]].map(x=>tilde(...x)).join('')+'</div>')};
+  const uso={miga:['Inicio','Asistente','Uso'],on:'Asistente',t:'Uso del Asistente',s:'Diciembre 2026',c:portada('Moneda','Uso del Asistente','Grupo Delta · Diciembre 2026')+card('Este mes',lineas([['Gastado','USD 48,00 de USD 100,00'],['Consultas','612'],['Se renueva','01/01/2027']]))+card('Uso por persona',tabla(['Persona','Costo','Consultas'],[[nom('LF','Lucía Fernández'),'USD 21,00','268'],[nom('BD','Bruno Díaz'),'USD 15,00','191'],[nom('CR','Carla Ruiz'),'USD 12,00','153']]))};
+  const orgs={miga:['Plataforma','Organizaciones'],on:'Organizaciones',t:'Organizaciones',s:'Plataforma',c:portada('Banco','Organizaciones','7 organizaciones · 3 esperan aprobación',f('Mas',14)+'Crear organización')+card('',barra('Buscar por nombre','Estado: todos')+tabla(['Organización','Estado',''],[[nom('Banco','Gamma S.A.'),pt('Espera aprobación','z'),f('Puntos',16)],[nom('Banco','Épsilon S.R.L.'),pt('Espera aprobación','z'),f('Puntos',16)],[nom('Banco','Zeta S.A.'),pt('Espera aprobación','z'),f('Puntos',16)],[nom('Banco','Grupo Delta'),pt('Activa'),f('Puntos',16)],[nom('Banco','Omega S.A.'),pt('Activa'),f('Puntos',16)],[nom('Banco','Beta S.R.L.'),pt('Suspendida','a'),f('Puntos',16)]],'1–6 de 7'))};
+  const cuenta={miga:['Inicio','Mi cuenta'],t:'Mi cuenta',s:'Personal',c:portada('Persona','Mi cuenta','Camila Ruiz')+card('Tus datos',lineas([['Nombre','Camila Ruiz'],['Correo','camila.ruiz@ejemplo.com'],['Teléfono','•••• 6203']]))+card('Tus organizaciones',tabla(['Organización','Estado'],[[nom('Banco','Grupo Delta'),pt('Miembro')],[nom('Banco','Omega S.A.'),pt('Invitación pendiente','z')]]))};
+  const formularios={miga:['Inicio','Gestión de formularios','Configuración'],lat:'Gestión de formularios',t:'Configuración',s:'Formularios',c:portada('Ajustes','Configuración de Formularios','Grupo Delta')+card('Archivos',lineas([['Tamaño máximo de cada archivo','8 MB'],['Archivos por respuesta','10']]))+card('Conservación',lineas([['Respuestas anuladas','90 días'],['Propuestas sin confirmar','30 días']]))};
+
+  // «Qué podés pedirme»
+  const et=(tipo,wa=1,mcp='')=>'<span class="kx-et"><i class="q">'+tipo+'</i><i>'+f('Pantalla',12)+'App</i>'+(wa?'<i>'+f('WhatsApp',12)+'WhatsApp</i>':'')+(mcp?'<i>'+f('Enchufe',12)+mcp+'</i>':'')+'</span>';
+  const no=t=>'<span class="kx-et"><i class="no">'+f('Info',12)+t+'</i>';
+  const cosa=(t,s,e)=>'<button type="button" class="kx-cosa" data-ir="ejemplo"><span><b>'+t+'</b><small>'+s+'</small></span>'+e+'</button>';
+  // Con todo=1 suma el permiso y MCP; con hace=1, WhatsApp y los cambios de E2 y E3; con hace=2, los cambios apagados.
+  const cosas=(todo,hace)=>{const p=t=>todo?' · Pide «'+t+'»':'',m=todo?'MCP':'',d=todo?'MCP, directo':'',w=hace===1?1:0,si=(...x)=>hace===2?x.map(([a,c])=>[a,c,no('App y WhatsApp: todavía no')+'<i>'+f('Enchufe',12)+d+'</i></span>']):hace?x:[];return [
+    ['Usuarios',[['«¿Cómo invito a alguien?»','Explica los pasos y qué permiso pide'+p('Ver usuarios'),et('Explica',w,m)],['«¿Qué invitaciones se vencieron?»','Lista invitaciones pendientes o vencidas'+p('Ver usuarios'),et('Consulta',w,m)],['«Contame las altas por mes»','Tabla y planilla de quienes siguen'+p('Ver usuarios'),et('Reporta',w,m)],...si(['«Invitá a ana@ejemplo.com como Vendedora»','Manda la invitación por correo'+p('Invitar usuarios'),et('Hace, con un botón',1,d)],['«Quitá a Bruno de la organización»','Deja todo listo en su ficha'+p('Administrar usuarios'),et('Hace, en la pantalla',1,d)])]],
+    ['Roles y permisos',[['«¿Quiénes son Vendedores?»','Dice quiénes tienen un rol'+p('Ver roles'),et('Consulta',w,m)],...si(['«Creá un rol que solo vea usuarios»','Deja el rol listo en su pantalla'+p('Administrar roles'),et('Hace, en la pantalla',1,d)])]],
+    ['Empresas',[['«¿Cuánta gente tiene Delta Norte?»','Dice las empresas y cuántas personas tiene cada una'+p('Ver empresas'),et('Consulta',w,m)]]],
+    ['Formularios',[['«Armame un formulario de entregas»','Deja un borrador para revisar'+p('Administrar formularios'),et('Hace, con un botón')],...si(['«Subí a 12 MB el tamaño de los archivos»','Cambia la configuración'+p('Administrar formularios'),et('Hace, con un botón',1,d)])]]]};
+  const listado=(l)=>l.map(([g,r])=>card(g,r.map(x=>cosa(...x)).join(''))).join('');
+  const catalogo=(cuerpo,solapa,busca='Buscar: invitar, reporte, rol…',plat)=>({miga:plat?['Plataforma','Asistente','Qué podés pedirme']:['Inicio','Qué podés pedirme'],lat:'Inicio',t:'Qué podés pedirme',s:plat?'Plataforma':'Asistente',atras:1,solo:1,c:portada('Sparkles','Qué podés pedirme',plat?'Todo lo que existe en la aplicación, por acceso':'Tocá un ejemplo para usarlo')+'<div class="kx-tabs">'+(plat?['Plataforma','Organización','Personal']:['Lo que puedo usar','Toda la organización']).map((t,i)=>'<button type="button" class="'+(i===solapa?'on':'')+'" data-ir="'+(plat?'':i?'=Toda la organización':'=Lo que puedo usar')+'">'+t+'</button>').join('')+'</div>'+card('','<div class="kx-barra"><span class="kx-busca">'+f('Buscar',15)+busca+'</span></div>')+cuerpo});
+
+  // «Conectar por MCP»
+  const direccion=card('Dirección para conectar','<div class="kx-dir"><code>https://portal.ejemplo.com/mcp</code>'+b('copiar',f('Copiar',15)+'Copiar','p')+'</div>');
+  const tres=card('Cómo se conecta','<div class="kx-tres"><div><i>1</i><b>Creá la credencial</b><p>Le ponés un nombre y elegís qué roles tiene. El secreto se ve una sola vez.</p></div><div><i>2</i><b>Pegá la dirección</b><p>En Claude, Codex u otro programa que use MCP, con el secreto como clave.</p></div><div><i>3</i><b>Probalo</b><p>Pedile «¿qué podés hacer en Grupo Delta?». Tiene que nombrar la lista de abajo.</p></div></div>');
+  const pegar=card('Configuración para pegar','<div class="kx-tabs" style="margin:12px 16px 0;padding:0 0 5px">'+['Claude Code','Claude Desktop','Codex','Otro programa'].map((t,i)=>'<button type="button" class="'+(i?'':'on')+'" data-ir="">'+t+'</button>').join('')+'</div><div style="padding:0 16px 15px"><pre class="kx-cod">claude mcp add --transport http grupo-delta https://portal.ejemplo.com/mcp \\\n  --header "Authorization: Bearer TU-SECRETO"</pre><div style="display:flex;gap:12px;align-items:center;margin-top:11px;flex-wrap:wrap">'+b('copiar2',f('Copiar',15)+'Copiar')+'<span style="color:var(--t2);font-size:13.4px;flex:1;min-width:200px">Cambiá TU-SECRETO por el que viste al crear la credencial. ¿Lo perdiste? Rotala y te da otro.</span></div></div>');
+  const anda=card('¿Está andando?','<div class="kx-dir"><span style="flex:1;min-width:180px"><b>Agente de compras</b><small style="display:block;color:var(--t2)">Último pedido: hoy, 10:42</small></span>'+b('','Volver a mirar')+'</div>');
+  const entrega=(pie)=>['Agente de compras · Secreto','<p style="color:var(--t2);margin-bottom:12px">Se muestra una sola vez. Copialo antes de cerrar.</p><div class="kx-card" style="margin:0 0 13px">'+lineas([['Secreto','int_••••••••••••'],['Dirección','portal.ejemplo.com/mcp'],['Vence','26/03/2027']])+'</div>'+pie,b('','Copiar todo')+b('','Ya lo guardé','p')];
+  const herr=(l,credencial)=>card('Qué hace',(credencial===null?'':'<div class="kx-barra"><span class="kx-busca">'+f('Buscar',15)+'Buscar</span><span class="kx-sel der">'+(credencial||'Todas las credenciales')+f('Abajo',13)+'</span></div>')+l.join(''),credencial?' <small>12 de 39</small>':' <small>39</small>');
+  const h=(t,s,tipo,no)=>'<button type="button" class="kx-cosa" data-ir="=Una herramienta"><span><b>'+t+'</b><small>'+s+'</small></span><span class="kx-et"><i class="q">'+tipo+'</i>'+(no?'<i class="no">'+no+'</i>':'')+'</span></button>';
+  const hs=no=>[h('Buscar a una persona','org_find_person_v1 · Pide «Ver usuarios»','Consulta'),h('Quiénes tienen un rol','org_role_members_v1 · Pide «Ver roles» y «Ver usuarios»','Consulta'),h('Contar personas','members_v1 · Pide «Ver usuarios»','Reporte'),h('Invitar a una persona','users_invite_v1 · Pide «Invitar usuarios»','Guarda directo',no&&'No la ve'),h('Crear un rol','roles_create_v1 · Pide «Administrar roles»','Guarda directo',no&&'No la ve')];
+  const conectar=(cuerpo)=>({miga:['Inicio','Configuración','Integraciones','Conectar por MCP'],on:'Configuración',t:'Conectar por MCP',s:'Integraciones',atras:1,solo:1,c:portada('Enchufe','Conectar por MCP','Para que un programa de afuera consulte y cargue con las mismas reglas')+cuerpo});
+  const detalle=card('Quiénes tienen un rol','<div class="kx-lineas"><div><span>Nombre técnico</span><b>org_role_members_v1</b></div><div><span>Qué hace</span><b>Consulta, no cambia nada</b></div><div><span>Permisos</span><b>Ver roles y Ver usuarios</b></div><div><span>En el Asistente</span><b>«¿Quiénes son Vendedores?»</b></div></div><div style="padding:0 16px 16px"><pre class="kx-cod">{ "name": "org_role_members_v1",\n  "arguments": { "roleId": "0f3c…", "page": 1 } }</pre></div>');
+
+  // WhatsApp
+  const g=(t,h='10:42',mia)=>'<div class="kx-g '+(mia?'mia':'')+'">'+t+'<small>'+h+(mia?f('Leido',14):'')+'</small></div>';
+  const bots=(...l)=>'<div class="kx-bots">'+l.map(([t,ir,ya])=>'<button type="button" class="'+(ya?'ya':'')+'" data-ir="'+(ir||'')+'">'+t+'</button>').join('')+'</div>';
+  const telefono=(hilo,ve,quien)=>'<section class="'+(ve?'ve':'')+'"><h2>'+f('Celular',17)+'El teléfono de '+quien.split(' ')[0]+'</h2><div class="kx-wa"><header>'+f('Izq',18)+'<i>GD</i><div><b>Grupo Delta</b><small>cuenta de empresa</small></div></header><div class="kx-hilo"><span class="kx-dia">Hoy</span>'+hilo+'</div><div class="kx-esc"><span>Mensaje</span><i>'+f('Micro',19)+'</i></div></div></section>';
+  const internos=(hilo,ve,quien,modo,pie)=>'<section class="'+(ve?'ve':'')+'"><h2>'+f('WhatsApp',17)+'Lo que ve quien atiende Internos</h2><div class="kx-int"><header><i>'+quien.split(' ').map(x=>x[0]).join('')+'</i><div><b>'+quien+'</b><small>'+(modo||'Vinculado a su cuenta')+'</small></div>'+b('',modo?'Soltar':'Tomar')+'</header><div class="kx-hil2">'+hilo+'</div><p class="kx-aca">'+f('Info',16)+(pie?pie:modo?'Mientras lo atiende una persona, el Asistente no contesta acá.':'La respuesta salió con los permisos de '+quien.split(' ')[0]+'. Está en su Asistente.')+'</p></div></section>';
+  const ent=(t,h='10:41')=>'<div class="m">'+t+'</div><small>'+h+'</small>', pri=(h='10:42 · Leído')=>'<div class="m s pri">'+f('Candado',15)+'El Asistente le respondió en privado</div><small class="s">'+h+'</small>';
+  const canal=(movil,atiende,solo,quien='Bruno Díaz',modo,pie)=>({dos:telefono(movil,!solo,quien)+internos(atiende,solo,quien,modo,pie)});
+  const enlace='<a>portal.ejemplo.com/asistente</a>';
+const llave=(t,x,si)=>'<div class="kx-llave"><div><b>'+t+'</b><small>'+x+'</small></div><i class="'+(si?'si':'')+'" role="img" aria-label="'+(si?'Prendido':'Apagado')+'"></i></div>';
+  const permitir={miga:['Inicio','Mensajes','Grupo Delta'],on:'',lat:'Mensajes',t:'Tu Asistente por WhatsApp',s:'Grupo Delta',atras:1,solo:1,c:portada('WhatsApp','Tu Asistente por WhatsApp','Grupo Delta · El teléfono terminado en 6203')+
+    card('Qué vas a poder hacer','<div class="kx-lineas">'+[['Preguntar y pedir cambios simples desde ese WhatsApp','Con los mismos permisos que tenés en Grupo Delta.'],['Lo delicado se sigue confirmando en la app','Quitar a alguien, borrar o cambiar permisos.'],['Lo podés cortar cuando quieras','Desde acá. Quien tenga ese teléfono desbloqueado puede preguntar en tu nombre.']].map(([t,x])=>'<div style="justify-content:flex-start;align-items:flex-start"><span style="color:var(--marca)">'+f('Listo',17)+'</span><span><b style="text-align:left;display:block">'+t+'</b>'+x+'</span></div>').join('')+'</div>')+
+    card('','<div style="padding:16px"><p style="margin-bottom:13px">Tus consultas las procesa un proveedor de IA; no subas datos sensibles. <a style="color:var(--marca);font-weight:600">Privacidad</a></p><div style="display:flex;gap:9px;flex-wrap:wrap">'+b('=Consulta contestada','Permitir','p')+b('','Ahora no')+'</div></div>')};
+  const cortar={miga:['Inicio','Gestión de usuarios','Usuarios','Bruno Díaz'],on:'Usuarios',t:'Bruno Díaz',s:'Usuarios',atras:1,c:ficha('Bruno Díaz','bruno.diaz@delta.ejemplo.com · Activo',1)+
+    card('Acceso',lineas([['Roles en toda la organización','Vendedores'],['Empresas','Delta Norte S.A. y Delta Sur S.R.L.']]))+
+    card('WhatsApp','<div class="kx-llave"><div><b>Puede consultar desde el teléfono terminado en 6203</b><small>Lo permitió el 26/12/2026. Si perdió el teléfono, cortalo acá: sigue siendo miembro y entra a la app como siempre.</small></div>'+b('=Consulta contestada','Cortar')+'</div>')};
+  // El operador fuera de la web
+  const canalPlat=(m,a)=>({dos:canal(m,a,0,'Martín Sosa').dos.replace('<i>GD</i><div><b>Grupo Delta</b>','<i>PO</i><div><b>Portal</b>').replace('Lo que ve quien atiende Internos','Lo que ve quien atiende Consultas').replace('Vinculado a su cuenta','Operador')});
+  const renglon=(t,x,bs)=>'<div class="kx-llave" style="flex-wrap:wrap"><div style="flex:1;min-width:210px"><b>'+t+'</b><small>'+x+'</small></div><span style="display:flex;gap:9px;flex-wrap:wrap">'+bs+'</span></div>';
+  const fuera={miga:['Plataforma','Asistente','Preguntar fuera de la web'],lat:'Inicio',tab:2,t:'Preguntar fuera de la web',s:'Asistente',atras:1,solo:1,c:portada('Celular','Preguntar fuera de la web','Solo para consultar, con tus permisos')+
+    card('Desde tu WhatsApp',renglon('El teléfono terminado en 4471','Escribile al número de Portal. Vence el 25/01/2027.',b('=Segundo factor','Renovar')+b('','Cortar')))+
+    card('Desde tu Claude u otro programa',renglon('Claude de Martín','Último pedido: hoy, 09:12. Vence el 25/01/2027.',b('=Segundo factor','Renovar')+b('','Cortar'))+'<div style="padding:0 16px 15px">'+b('=Segundo factor',f('Mas',15)+'Crear otra credencial')+'</div>')+
+    card('','<div class="kx-lineas">'+[['Permitirlo pide tu segundo factor y vence a los 30 días','El teléfono y el programa no lo piden: por eso se renueva acá.'],['Los cambios siguen en la web','Te mando el enlace a la pantalla.'],['Lo que nombra personas también','Cuentas, recuperaciones y quién hizo cada cosa.']].map(([t,x])=>'<div style="justify-content:flex-start;align-items:flex-start"><span style="color:var(--marca)">'+f('Info',17)+'</span><span><b style="text-align:left;display:block">'+t+'</b>'+x+'</span></div>').join('')+'</div>')};
+  const prender={miga:['Inicio','Asistente','Configuración'],on:'Asistente',t:'Configuración del Asistente',s:'Asistente',c:portada('Sparkles','Configuración del Asistente','Grupo Delta')+
+    card('WhatsApp de los empleados',llave('Pueden consultar y pedir cambios desde su WhatsApp','Cada uno lo permite una vez desde su cuenta. Contesta con sus permisos y gasta del tope del Asistente. Apagado, sus chats siguen como hoy.',1))+
+    card('Topes',lineas([['Consultas por persona por día','50'],['Tope del mes','USD 100,00']]))};
+
+  const invitar=(pie,x={})=>tarjeta('Sumar','Invitar a una persona',x.a||'ana@ejemplo.com',[['Rol de la organización','Vendedores'],['Empresas','<i>Sin empresas</i>']],['Info','Le llega un correo con el enlace.'],pie);
+  const pideInvitar=yo('Invitá a ana@ejemplo.com como Vendedora');
+  const personaA=[[nom('AN','ana@ejemplo.com'),pt('Invitación pendiente','z'),f('Puntos',16)]];personaA[0].nueva=1;
+
+  // Los casos que siguen siendo de P4, P5 y P6: mismo contenido, aspecto nuevo.
+  const deOtra=(miga,on,t,s,ico,cuerpo)=>({miga,on,t,s,c:portada(ico,t,s)+cuerpo});
+
+  const tableros={
+    Rol:{lado:'org',chip:'Roles · Vendedores',fondo:()=>rol,casos:[
+      ['Recién abierto',{log:vacio('¿Qué querés saber de Vendedores?','Contesto con tus permisos, sobre lo que estás viendo.',[['¿Quiénes lo tienen?','=Pregunta contestada'],['¿Cómo le saco un permiso?','=Cómo se hace'],['¿Qué pasa si lo doy de baja?','']])}],
+      ['Pregunta contestada',{log:yo('¿Quiénes lo tienen?')+el('<p>Vendedores lo tienen <b>3 personas</b>: Ana Gómez, Bruno Díaz y Carla Ruiz.</p>',ver('Ver rol','Ver usuarios'))}],
+      ['Cómo se hace',{log:yo('¿Cómo le saco un permiso?')+el('<p>En esta misma pantalla:</p>',pasos('Destildá el permiso.','Tocá «Guardar cambios».'),'<p>Cambia en el momento para los 3 usuarios que lo tienen.</p>',guia('Roles y permisos'))}],
+      ['Sin referencia',{sin:1,log:yo('¿Qué puedo pedirte?')+el('<p>Preguntame por usuarios, roles, empresas o formularios, o cómo se hace algo.</p>',opc(['Usar esta pantalla','=Recién abierto'],['Qué podés pedirme','']))}],
+      ['Permiso retirado',{log:yo('¿Y ahora quiénes lo tienen?')+el('<p>Ya no puedo ver eso.</p><p>Pedíselo a quien administra la organización.</p>')}],
+      ['Panel cerrado',{cerrado:1}],
+      ['Asistente apagado',{cerrado:1,apagado:1}]]},
+    Lista:{lado:'org',chip:'Usuarios',fondo:e=>e==='Con un filtro puesto'?usuarios([],14,'Estado: invitación vencida','vencida'):usuarios(),casos:[
+      ['Pregunta sobre el listado',{log:yo('¿Qué invitaciones se vencieron?')+el('<p><b>Dos</b>: marta@ejemplo.com, desde el 18/12, y leo@ejemplo.com, desde el 20/12.</p>',ver('Ver usuarios'))}],
+      ['Cuenta todo, no la página',{log:yo('¿Cuántos hay por estado?')+el(mini(['Estado','Usuarios'],[['Activo','6'],['Invitación pendiente','6'],['De baja','2'],['Total','14']],1),'<p style="margin-top:9px">Conté los 14, no solo los de esta página.</p>',ver('Ver usuarios'))}],
+      ['Empresa sin elegir',{log:yo('¿Cuánta gente hay en mi empresa?')+el('<p>¿De cuál?</p>',opc(['Delta Norte S.A.','=Empresa elegida'],['Delta Sur S.R.L.','']))}],
+      ['Empresa elegida',{log:yo('¿Cuánta gente hay en mi empresa?')+el('<p>¿De cuál?</p>')+yo('Delta Norte')+el('<p>En <b>Delta Norte S.A.</b> hay 12 personas.</p>',ver('Ver empresa'))}],
+      ['Consultando',{log:yo('¿Qué invitaciones se vencieron?')+'<div class="kx-el"><span class="kx-quien">'+f('Sparkles',15)+'Asistente</span>'+espera('Consultando usuarios…')+opc(['Detener','=Pregunta sobre el listado'])+'</div>'}],
+      ['No pudo leer',{log:yo('¿Qué invitaciones se vencieron?')+el('<p>No pude leerlo ahora. Probá en un rato.</p>',opc(['Probar de nuevo','=Consultando']))}],
+      ['Sin permiso',{es:'bruno',log:yo('¿Quién cambió los roles esta semana?')+el('<p>Para ver eso te falta el permiso «Ver auditoría». Pedíselo a quien administra Grupo Delta.</p>')}],
+      ['Con un filtro puesto',{filtro:'Estado: invitación vencida',log:yo('¿Cuántos son?')+el('<p>Son <b>14</b> usuarios. Conté todos, sin tu filtro. Con la invitación vencida hay <b>2</b>.</p>',ver('Ver usuarios'))}],
+      ['Todavía no lo hago',{log:yo('Creá la empresa Delta Oeste')+el('<p>Eso todavía no lo hago yo. Se hace en Empresas.</p>',ver('Ir a Empresas'))}]]},
+    Borrador:{lado:'org',chip:'Formularios · Solicitud',fondo:()=>deOtra(['Inicio','Gestión de formularios','Solicitud'],'','Solicitud','Borrador · 3 preguntas','Formulario',card('Preguntas',lineas([['Nombre completo','Obligatoria'],['Correo','Obligatoria'],['Teléfono de contacto','Opcional']]))),casos:[
+      ['Borrador privado',{log:yo('¿Cómo pido un teléfono de contacto?')+el('<p>Marcá la pregunta de tipo Teléfono como obligatoria. Todavía no vi tu borrador: si querés que lo revise, compartime la pregunta.</p>',opc(['Compartir pregunta','=Campo compartido'],['Ver guía','=Ayuda del manual']))}],
+      ['Campo compartido',{log:yo('Hacé obligatoria esta pregunta')+el('<p>Recibí solo el tipo y el título de «Teléfono de contacto». Puedo preparar el cambio.</p>',opc(['Revisar cambio','=Revisión del campo','p'],['Dejar de compartir','=Borrador privado']))}],
+      ['Revisión del campo',{log:yo('¿Cómo quedaría?')+el(tarjeta('Editar','Editar una pregunta','Teléfono de contacto',[['Obligatoria','<s>No</s> Sí']],['Info','Sigue en borrador hasta que lo publiques.'],acciones(b('','Aplicar al borrador','p'),b('=Borrador privado','Cancelar'))))}],
+      ['Ayuda del manual',{log:yo('¿Cómo se publica un formulario?')+el(pasos('Abrí el borrador.','Revisá las preguntas.','Tocá «Publicar».'),guia('Formularios'))}]]},
+    Costo:{lado:'org',chip:'Uso del Asistente',fondo:e=>e==='Plataforma'?orgs:uso,casos:[
+      ['Solo consumo',{log:yo('¿Cuánto llevamos gastado y quién usó más?')+el('<p><b>USD 48,00</b> de los USD 100,00 del mes. Quien más usó fue Lucía Fernández: USD 21,00.</p>',ver('Ver uso'))}],
+      ['Sin permiso de edición',{log:yo('Subí el tope a USD 200')+el('<p>Para cambiar el tope te falta el permiso «Configurar el asistente». Pedíselo a quien administra Grupo Delta.</p>')}],
+      ['Plataforma',{lado:'plat',chip:'Organizaciones',log:yo('¿Cuántas esperan aprobación?')+el('<p><b>Tres</b>. La más vieja es Gamma S.A., desde el 20/12.</p>',ver('Ver organizaciones'))}],
+      ['Se quedó sin cupo',{cupo:'Usaste tus 50 consultas de hoy en Grupo Delta. Vuelven el 27/12/2026, a las 00:00.',log:yo('¿Cuánto llevamos gastado?')+el('<p><b>USD 48,00</b> de los USD 100,00 del mes.</p>',ver('Ver uso'))}]]},
+    Canal:{lado:'org',casos:[
+      ['Consulta contestada',{pag:canal(g('¿Qué invitaciones se vencieron?','10:41',1)+g('Dos:\n• marta@ejemplo.com, desde el 18/12\n• leo@ejemplo.com, desde el 20/12\n\nVer en la app: '+enlace),ent('¿Qué invitaciones se vencieron?')+pri())}],
+      ['La primera vez',{pag:canal(g('¿Qué invitaciones se vencieron?','10:41',1)+g('Para contestarte con datos de Grupo Delta, permitilo una vez desde tu cuenta:\n<a>portal.ejemplo.com/mensajes/asistente</a>\n\nTu pregunta queda esperando una hora.'),ent('¿Qué invitaciones se vencieron?')+'<div class="m s">Para contestarte con datos de Grupo Delta, permitilo una vez desde tu cuenta.</div><small class="s">10:42 · Leído</small>',0,'Bruno Díaz','','Todavía no lo permitió. Lo que escriba lo ve quien atiende, como siempre.')}],
+      ['Permitir en la app',{lado:'per',es:'brunoPer',cerrado:1,pag:()=>permitir}],
+      ['Falta la empresa',{pag:canal(g('¿Cuánta gente hay en mi empresa?','10:41',1)+g('¿De cuál?')+bots(['Delta Norte S.A.','',1],['Delta Sur S.R.L.','',1])+g('Delta Norte S.A.','10:42',1)+g('En <b>Delta Norte S.A.</b> hay 12 personas.','10:43'),ent('¿Cuánta gente hay en mi empresa?')+pri()+ent('Delta Norte S.A.','10:42')+pri('10:43 · Leído'))}],
+      ['Un reporte',{pag:canal(g('Contame las altas por mes, este año','10:41',1)+g('<b>Altas por mes, 2026</b>\nEnero: 2\nMarzo: 1\nJunio: 4\nSeptiembre: 3\nDiciembre: 4\n<b>Total: 14</b>\nCuenta a quienes siguen.\n\nTabla y planilla: '+enlace),ent('Contame las altas por mes, este año')+pri())}],
+      ['Sin permiso',{pag:canal(g('¿Quién cambió los roles esta semana?','10:41',1)+g('Para ver eso te falta el permiso «Ver auditoría». Pedíselo a quien administra Grupo Delta.'),ent('¿Quién cambió los roles esta semana?')+pri())}],
+      ['Lo atiende una persona',{pag:canal(g('Quiero hablar con alguien por mi recibo','10:12',1)+g('Dale, te paso con una persona.','10:12')+g('¿Qué invitaciones se vencieron?','10:41',1)+g('Este chat lo está atendiendo una persona. Para consultarle a tu Asistente, entrá a la app:\n'+enlace),ent('Quiero hablar con alguien por mi recibo','10:12')+'<div class="m s">Dale, te paso con una persona.</div><small class="s">10:12 · Leído</small>'+ent('¿Qué invitaciones se vencieron?')+'<div class="m s">Este chat lo está atendiendo una persona. Para consultarle a tu Asistente, entrá a la app.</div><small class="s">10:42 · Leído</small>',0,'Bruno Díaz','Lo atiende Carla Ruiz')}],
+      ['El número también está en un celular',{pag:canal(g('¿Qué invitaciones se vencieron?','10:41',1)+g('Te contesté en la app:\n'+enlace),ent('¿Qué invitaciones se vencieron?')+pri(),0,'Bruno Díaz')}],
+      ['La organización lo prende',{cerrado:1,pag:()=>prender}],
+      ['Cortárselo a alguien',{cerrado:1,pag:()=>cortar}],
+      ['Lo que ve Internos',{pag:canal(g('¿Qué invitaciones se vencieron?','10:41',1)+g('Dos:\n• marta@ejemplo.com, desde el 18/12\n• leo@ejemplo.com, desde el 20/12\n\nVer en la app: '+enlace),ent('¿Qué invitaciones se vencieron?')+pri()+ent('Gracias','10:44'),1)}]]},
+    Origen:{lado:'org',chip:'Integraciones · Tareas',fondo:()=>deOtra(['Inicio','Configuración','Integraciones'],'Configuración','Integraciones','Grupo Delta · Herramientas conectadas','Enchufe',card('Herramientas',lineas([['Tareas','Sistema propio'],['Mesa externa','MCP externo'],['Comercial','MCP publicado']]))),casos:[
+      ['Elegir origen',{log:yo('Buscá las tareas abiertas')+el('<p>Hay dos lugares con tareas. ¿Dónde busco?</p>',opc(['Sistema propio','=Sistema propio'],['Mesa externa','=MCP externo']))}],
+      ['Sistema propio',{log:yo('En nuestro sistema')+el('<p>Encontré <b>3</b> tareas abiertas de Norte.</p>',opc(['Buscar en otro lado','=Elegir origen']))}],
+      ['MCP externo',{log:yo('En la mesa externa')+el('<p>Hay <b>2</b> tareas abiertas en Mesa externa.</p>',opc(['Buscar en otro lado','=Elegir origen']))}],
+      ['MCP personalizado',{log:yo('¿Quién puede usar Comercial?')+el('<p>Ventas, y solo para leer código y stock de Norte. No incluye costos.</p>',ver('Ver permisos'))}],
+      ['Origen desconectado',{log:yo('¿Cuántas quedan?')+el('<p>Mesa externa está desconectada. No busqué en otro lado en su lugar.</p>',opc(['Elegir otro lugar','=Elegir origen']))}]]},
+    Datos:{lado:'org',chip:'Inventario · TO-087',fondo:()=>deOtra(['Inicio','Inventario','TO-087'],'','TO-087','Tornillo zincado · Depósito Norte','Capas',card('Artículo',lineas([['Descripción','Tornillo zincado'],['Depósito','Norte'],['Stock','5 unidades']]))),casos:[
+      ['Pedido combinado',{log:yo('Mirá el stock de TO-087 en Norte, fijate si tiene tareas y prepará un pedido')+el('<p>Empiezo por el inventario. Para la mesa externa te voy a pedir permiso aparte.</p>',opc(['Consultar stock','=Stock del ERP','p']))}],
+      ['Stock del ERP',{log:yo('¿Cuántas unidades hay?')+el('<p>Hay <b>5</b> unidades de TO-087 en Norte. Para buscar tareas, a Mesa externa le mando solo el código.</p>',opc(['Consultar Mesa externa','=Tarea externa','p'],['Terminar acá','cerrar']))}],
+      ['Tarea externa',{log:yo('Buscá TO-087 en Mesa externa')+el('<p>Está abierta la tarea T-204. Puedo empezar el pedido interno para TO-087.</p>',opc(['Preparar pedido','=Preparar formulario','p'],['Terminar acá','cerrar']))}],
+      ['Preparar formulario',{log:yo('Prepará el pedido')+el(tarjeta('Formulario','Pedido de reposición','TO-087',[['Depósito','Norte'],['Cantidad','<i>Falta</i>']],null,acciones(b('cerrar','Completar en Formularios','p'))))}],
+      ['Privacidad estricta',{log:yo('¿Qué stock tengo?')+el('<p>Está en la tabla de esta pantalla. No le mandé las filas al proveedor de IA.</p>',ver('Ver tabla'))}],
+      ['Criterio omitido',{log:yo('Solo en el depósito Norte')+el('<p>A la consulta le faltaba el depósito y la frené antes de correrla. ¿La limito a Norte?</p>',opc(['Sí, a Norte','=Stock del ERP','p']))}]]},
+    Persona:{lado:'per',chip:'Mi cuenta',fondo:()=>cuenta,casos:[
+      ['Mi cuenta',{log:yo('¿En qué organizaciones estoy?')+el('<p>En <b>Grupo Delta</b>, como miembro. En Omega S.A. tenés una invitación pendiente.</p>',ver('Ver mis organizaciones'))}],
+      ['El aviso, la primera vez',{aviso:1,log:vacio('¿Qué querés saber de tu cuenta?','Contesto solo sobre lo tuyo.',[['¿En qué organizaciones estoy?',''],['¿Cómo cambio mi teléfono?','=Cómo se hace']])}],
+      ['Cómo se hace',{log:yo('¿Cómo cambio mi teléfono?')+el(pasos('En esta pantalla, tocá «Teléfono».','Escribí el nuevo y pedí el código.','Ponelo. El anterior deja de servir para entrar.'),guia('Mi cuenta'))}],
+      ['Es de la organización',{log:yo('¿Cuántos usuarios tiene Grupo Delta?')+el('<p>Eso se ve entrando a Grupo Delta. Acá solo veo lo de tu cuenta.</p>',opc(['Entrar a Grupo Delta','']))}]]},
+    Catalogo:{lado:'org',casos:[
+      ['Lo que puedo usar',{cerrado:1,pag:()=>catalogo(listado(cosas()),0)}],
+      ['Con los cambios prendidos',{cerrado:1,pag:()=>catalogo(listado(cosas(0,1)),0)}],
+      ['Buscar una palabra',{cerrado:1,pag:()=>catalogo(card('Usuarios',cosa('«¿Cómo <em>invit</em>o a alguien?»','Explica los pasos y qué permiso pide',et('Explica'))+cosa('«¿Qué <em>invit</em>aciones se vencieron?»','Lista <em>invit</em>aciones pendientes o vencidas',et('Consulta'))),0,'<b>invit</b>')}],
+      ['Ejemplo elegido',{chip:'Qué podés pedirme',texto:'Invitá a ana@ejemplo.com como Vendedora',pag:()=>catalogo(listado(cosas(0,1)),0),log:vacio('Cambiá lo que haga falta y mandalo','El ejemplo ya está escrito abajo. Todavía no se mandó.',[])}],
+      ['Toda la organización',{cerrado:1,pag:()=>catalogo(listado([...cosas(1,2),['WhatsApp',[['«¿Cuántos chats atendió cada equipo?»','Reporte · Pide «Ver chats de clientes»','<span class="kx-et"><i class="no">Apagado: el módulo no está prendido</i></span>']]]]),1)}],
+      ['Plataforma',{lado:'plat',cerrado:1,pag:()=>catalogo(listado([['Organizaciones',[['«¿Cuántas esperan aprobación?»','Lista organizaciones por estado · Pide «Ver organizaciones»',et('Consulta',0)],['«Aprobá Gamma S.A.»','Prepara el cambio · Pide «Administrar organizaciones»',et('Hace, en la pantalla',0)],['«¿Cuántas altas hubo por mes?»','Reporte · Pide «Ver organizaciones»',et('Reporta',0)]]],['Cuentas',[['«Buscá la cuenta de Camila Ruiz»','Estado y organizaciones · Pide «Ver cuentas»',et('Consulta',0)]]]]),0,undefined,1)}],
+      ['Plataforma, lo apagado',{lado:'plat',cerrado:1,pag:()=>catalogo(listado([['Usuarios',[['«Quitá a Bruno de la organización»','Deja todo listo en su ficha · Pide «Administrar usuarios»',no('App y WhatsApp: falta probarla con la IA real')+'<i>'+f('Enchufe',12)+'MCP, directo</i></span>'],['«Invitá a ana@ejemplo.com como Vendedora»','Manda la invitación · Pide «Invitar usuarios»',no('App y WhatsApp: falta probarla con la IA real')+'<i>'+f('Enchufe',12)+'MCP, directo</i></span>']]],['Formularios',[['«Volvé a abrir el documento de ayer»','Lo deja para revisar · Pide «Ver respuestas»',no('MCP: tiene que quedar quién lo revisó')+'<i>'+f('Pantalla',12)+'App</i><i>'+f('WhatsApp',12)+'WhatsApp</i></span>']]],['Avisos',[['«¿Qué avisos tengo sin leer?»','Lista los de quien pregunta',no('MCP: es de cada persona')+'<i>'+f('Pantalla',12)+'App</i><i>'+f('WhatsApp',12)+'WhatsApp</i></span>']]]]),1,'Buscar: invitar, reporte, rol…',1)}],
+      ['Sin resultados',{cerrado:1,pag:()=>catalogo(card('','<div style="padding:26px 18px"><b>No hay nada con «facturas»</b><p style="color:var(--t2);margin-top:4px">Puede que se haga en una pantalla y yo todavía no. Probá con otra palabra o preguntale al Asistente.</p></div>'),0,'<b>facturas</b>')}]]},
+    Conectar:{lado:'org',casos:[
+      ['Dirección y configuración',{cerrado:1,pag:()=>conectar(direccion+pegar+herr(hs()))}],
+      ['Según la credencial',{cerrado:1,pag:()=>conectar(anda+herr(hs(1),'Agente de compras'))}],
+      ['Lee y guarda a la vez',{cerrado:1,pag:()=>conectar(anda+'<div class="kx-card" style="overflow:hidden">'+mal('Esta credencial lee lo que escriben tus clientes y también guarda. Un texto de ellos podría confundir a tu programa. Más seguro: una credencial para leer y otra para guardar.')+'</div>'+herr(hs(),'Agente de compras'))}],
+      ['Una herramienta',{cerrado:1,pag:()=>conectar(detalle+direccion)}],
+      ['Sin credenciales',{cerrado:1,pag:()=>conectar(direccion+card('','<div style="padding:22px 18px"><b>Todavía no hay ninguna credencial</b><p style="color:var(--t2);margin:4px 0 14px">Sin una, la dirección no contesta. Cada programa lleva la suya, con sus propios permisos.</p>'+b('',f('Mas',15)+'Crear integración','p')+'</div>')+tres)}],
+      ['Probar al crear',{cerrado:1,propio:1,pag:()=>conectar(direccion+herr(hs())),velo:entrega('<div style="border-radius:8px;overflow:hidden">'+hecho('Anda. Ve 12 herramientas: 9 consultan y 3 guardan.')+'</div>'+b('=La prueba no llegó','Probar de nuevo','ancho','style="margin-top:10px"'))}],
+      ['La prueba no llegó',{cerrado:1,propio:1,pag:()=>conectar(direccion+herr(hs())),velo:entrega('<div style="border-radius:8px;overflow:hidden">'+mal('No pude comprobarlo. La credencial quedó creada: probá de nuevo o seguí.')+'</div>'+b('=Probar al crear','Probar de nuevo','ancho','style="margin-top:10px"'))}]]},
+    Boton:{lado:'org',chip:'Usuarios',fondo:e=>e==='Un cambio, antes y después'?formularios:e==='Cambió mientras tanto'?{...formularios,c:formularios.c.replace('8 MB','10 MB')}:usuarios(e==='Guardado'?personaA:[],e==='Guardado'?15:14),casos:[
+      ['Para confirmar',{log:pideInvitar+el('<p>Te preparé la invitación.</p>',invitar(acciones(b('=Guardando','Invitar','p'),b('=Falta un dato','Cambiar algo'),b('','Abrir en la pantalla'))))}],
+      ['Guardando',{log:pideInvitar+el('<p>Te preparé la invitación.</p>',invitar(acciones(b('=Guardado','<i class="kx-gira"></i>Invitando…','p','disabled'))))}],
+      ['Guardado',{log:pideInvitar+el('<p>Te preparé la invitación.</p>',invitar(hecho('Invité a ana@ejemplo.com.')),ver('Ver'))}],
+      ['Dos invitaciones',{log:pideInvitar+el(invitar(acciones(b('=Guardado','Invitar','p'))))+yo('Mandale también a pedro@ejemplo.com')+el('<p>Listo, quedan las dos. Cada una con su botón.</p>',invitar(acciones(b('=Guardado','Invitar','p')),{a:'pedro@ejemplo.com'}))}],
+      ['Deshacer',{log:pideInvitar+el(invitar(hecho('Invité a ana@ejemplo.com.')))+yo('Deshacé eso')+el('<p>El correo ya salió y no se puede traer de vuelta. La invitación la podés revocar en Usuarios, y el enlace deja de andar.</p>',ver('Ver usuarios'))}],
+      ['Falta un dato',{log:yo('Invitá a Ana como Vendedora')+el('<p>¿A qué correo la invito?</p>')}],
+      ['Un cambio, antes y después',{chip:'Formularios · Configuración',log:yo('Que se puedan subir archivos de hasta 12 MB')+el(tarjeta('Editar','Cambiar la configuración','Formularios',[['Tamaño máximo','<s>8 MB</s> 12 MB']],null,acciones(b('','Guardar cambio','p'),b('','Cambiar algo'),b('','Abrir en la pantalla'))))}],
+      ['Cambió mientras tanto',{chip:'Formularios · Configuración',log:yo('Que se puedan subir archivos de hasta 12 MB')+el(tarjeta('Editar','Cambiar la configuración','Formularios',[['Tamaño máximo','<s>8 MB</s> 12 MB']],null,mal('Cambió desde que te lo mostré: ahora es 10 MB. No guardé nada.')+acciones(b('=Un cambio, antes y después','Prepararlo de nuevo','larga'))))}],
+      ['Venció',{log:pideInvitar+el(invitar(mal('Esta propuesta venció. Si todavía querés hacerlo, pedímelo de nuevo.')))}],
+      ['Delicado, abre la pantalla',{log:yo('Quitá a Bruno de la organización')+el('<p>Eso se confirma en su pantalla. Te la dejo lista.</p>',tarjeta('Quitar','Quitar a una persona','Bruno Díaz',[['Rol','Vendedores'],['Empresas','Delta Norte S.A. y Delta Sur S.R.L.']],['Info','Le llega un correo y pierde el acceso.'],acciones(b('=La pantalla lista','Revisar en Usuarios','p'))))}],
+      ['La pantalla lista',{cerrado:1,velo:['Quitar a Bruno Díaz','<div class="kx-card" style="margin:0">'+lineas([['Rol','Vendedores'],['Empresa','Delta Norte S.A.']])+'</div><p style="margin-top:13px;color:var(--t2)">Pierde el acceso a Grupo Delta en el momento. Lo que cargó se conserva.</p>',b('=Delicado, abre la pantalla','Cancelar')+b('','Quitar','r')]}],
+      ['Por WhatsApp',{pag:canal(g('Invitá a ana@ejemplo.com como Vendedora','10:41',1)+g('<b>Invitar a una persona</b>\nCorreo: ana@ejemplo.com\nRol: Vendedores\nEmpresas: sin empresas\n\nLe llega un correo con el enlace.')+bots(['Invitar','=Por WhatsApp, guardado'],['Cambiar algo','']),ent('Invitá a ana@ejemplo.com como Vendedora')+pri(),0,'Lucía Fernández')}],
+      ['Por WhatsApp, guardado',{pag:canal(g('<b>Invitar a una persona</b>\nCorreo: ana@ejemplo.com\nRol: Vendedores\nEmpresas: sin empresas\n\nLe llega un correo con el enlace.','10:42')+g('Invitar','10:43',1)+g('Invité a ana@ejemplo.com.\nVer: <a>portal.ejemplo.com/usuarios</a>','10:43')+g('Invitar','10:44',1)+g('Eso ya está hecho.','10:44'),pri()+ent('Invitar','10:43')+pri('10:43 · Leído'),0,'Lucía Fernández')}],
+      ['Por WhatsApp, delicado',{pag:canal(g('Quitá a Bruno Díaz de la organización','10:41',1)+g('Quitar a alguien se confirma en la app. Te la dejé lista:\n<a>portal.ejemplo.com/usuarios/bruno</a>\n\nNo cambié nada.'),ent('Quitá a Bruno Díaz de la organización')+pri(),0,'Lucía Fernández')}]]},
+    Operador:{lado:'plat',chip:'Organizaciones',fondo:()=>orgs,casos:[
+      ['Reporte',{log:yo('¿Cuántas organizaciones se dieron de alta por mes?')+el(mini(['Mes','Altas'],[['Septiembre','1'],['Octubre','2'],['Noviembre','1'],['Diciembre','3'],['Total','7']],1),opc(['Bajar planilla','']),ver('Ver organizaciones'))}],
+      ['Cambio preparado',{log:yo('Aprobá Gamma S.A.')+el('<p>Te la dejo lista. El motivo lo escribís vos.</p>',tarjeta('Banco','Aprobar una organización','Gamma S.A.',[['Estado','<s>Espera aprobación</s> Activa'],['Pidió el alta','20/12/2026']],['Llave','Pide tu segundo factor.'],acciones(b('=La pantalla lista','Revisar en Organizaciones','p'))))}],
+      ['La pantalla lista',{cerrado:1,velo:['Aprobar Gamma S.A.','<div class="kx-card" style="margin:0">'+lineas([['Estado','Espera aprobación → Activa'],['Pidió el alta','20/12/2026']])+'</div><div class="kx-campo foco"><label>Motivo</label><div>Escribilo vos</div><small>Queda en el historial de la organización.</small></div>',b('=Cambio preparado','Cancelar')+b('=Segundo factor','Aprobar','p')]}],
+      ['Segundo factor',{cerrado:1,propio:1,velo:['Confirmá que sos vos','<p style="color:var(--t2);margin-bottom:13px">Escribí el código de tu aplicación de autenticación.</p><div class="kx-cod6"><i>4</i><i>1</i><i>9</i><i></i><i></i><i></i></div><p style="margin-top:13px;color:var(--t2)">El código nunca se le pasa al Asistente.</p>',b('=La pantalla lista','Volver')+b('','Aprobar','p','disabled')]}],
+      ['Preguntar fuera de la web',{cerrado:1,pag:()=>fuera}],
+      ['Por WhatsApp',{pag:canalPlat(g('¿Cuántas organizaciones esperan aprobación?','09:40',1)+g('Tres. La más vieja es Gamma S.A., desde el 20/12.\n\nVer en la web: <a>portal.ejemplo.com/plataforma</a>','09:41')+g('Aprobá Gamma S.A.','09:42',1)+g('Eso se confirma en la web, con tu segundo factor:\n<a>portal.ejemplo.com/plataforma</a>','09:42'),ent('¿Cuántas organizaciones esperan aprobación?','09:40')+pri('09:41 · Leído')+ent('Aprobá Gamma S.A.','09:42')+pri('09:42 · Leído'))}],
+      ['Es de una organización',{log:yo('¿Quiénes son los usuarios de Grupo Delta?')+el('<p>Eso es de la organización: lo ve su gente. Yo te puedo mostrar su ficha.</p>',opc(['Ver la ficha de Grupo Delta','cerrar']))}]]}
+  };
+
+  const clave=inicio.slice(3),tab=tableros[clave];
+  let actual=tab.casos.find(c=>c[0]===caso)?.[0]??tab.casos[0][0],abierto=null,quitado=false,dicho='';
+  const menuDe=(l,on)=>!l.menu?'':'<nav class="kx-menu" aria-label="'+l.menu+'"><b>'+l.menu+'</b>'+l.op.map(o=>o===0?'<div class="kx-raya"></div>':'<span class="kx-op '+(o[2]||'')+(o[1]===on?' on':'')+'">'+(o[0]?f(o[0],16):'')+o[1]+(o[2]==='f'?f(o[1]==='Gestión de usuarios'?'Abajo':'Der',13):'')+'</span>').join('')+'<button type="button" class="kx-pliegue" data-ir="" aria-label="Plegar el menú">'+f('Izq',14)+'</button></nav>';
+  function lateral(l,p){
+    const on=p.lat??l.on??'';
+    return '<aside class="kx-side"><div class="kx-logo">'+f('Capas',25)+'Portal</div><p class="kx-org">'+l.org+'<small>'+l.sub+'</small></p>'+l.nav.map(n=>'<div class="kx-raya" style="margin:'+(n===l.nav[0]?'0 20px 10px':'10px 20px')+'"></div><span class="kx-nav '+(n[1]===on?'on':'')+'">'+f(n[0],16)+n[1]+(n[2]||n[1]==='Gestión de formularios'||n[1]==='Gestión'?'<span>'+(n[2]||'')+f('Der',13)+'</span>':'')+'</span>').join('')+'<div class="kx-raya"></div><div class="kx-fin"></div>'+(l.fin?'<span class="kx-nav '+(on===''?'on':'')+'">'+f('Escudo',16)+l.fin+'<span>'+f('Der',13)+'</span></span>':'')+'<div class="kx-yoid"><i>'+l.yo[0]+'</i><div>'+l.yo[1]+'<small>'+l.yo[3]+'</small></div></div></aside>';
   }
-  function act(k){
-    pausa();mensaje='';detalle=false;
-    if(k==='primaria'||k==='secundaria') k=ruta[key][pos][k==='primaria'?0:1];
-    if(typeof k==='number'){pos=k;texto=''}
-    else if(k==='abrir'){panel=true;if(key==='Rol'&&pos===1)pos=0}
-    else if(k==='cerrar'||k==='ficha'){panel=false;if(k==='ficha'&&key==='Datos')mensaje='Borrador de ejemplo · TO-087 · Falta completar la cantidad en Formularios.'}
-    else if(k==='cancelar'){pos=0;mensaje='Propuesta descartada.'}
-    else if(k==='guardar'){cambio=true;pos=0;mensaje=key==='Rol'?'Ejemplo guardado. Se habilitó Consultar costos.':'Ejemplo aplicado al borrador. Sigue sin publicar.'}
-    else if(k==='quitar'||k==='restaurar'){quitado=k==='quitar';texto='';if(key==='Rol'&&pos===2||key==='Borrador'&&pos<3)pos=0}
-    else if(k==='ayuda'||k==='detalle')detalle=true;
-    else if(k==='audio'){texto=estados[pos][1].replace('🎙  ','');mensaje='Transcripción de ejemplo. No se usó el micrófono.'}
-    else if(k==='enviar'){mensaje=texto.trim()?'Esta muestra responde con las opciones del ejemplo. Elegí una para continuar.':'Escribí una pregunta o probá el audio de ejemplo.'}
-    else if(k==='verificar'){if(key==='Persona'){pos=0}else{pos=1;mensaje='Cuenta verificada en el ejemplo. Elegí la empresa.'}}
-    else if(k==='espera')mensaje='En espera de una persona. No se envió otro mensaje automático.';
-    else if(k==='norte'||k==='sur')mensaje='Delta '+(k==='norte'?'Norte':'Sur')+' · Falta el correo de Martín. No se envió la invitación.';
-    dibujar(k==='audio'?'input':mensaje?'[role=status]':!panel?'[data-cx=abrir]':'.cx-log p');
+  function dibujar(foco){
+    const e=tab.casos.find(c=>c[0]===actual)[1],l0=lados[e.lado||tab.lado],l=e.es?{...l0,yo:gentes[e.es],org:l0===lados.per?gentes[e.es][1]:l0.org}:l0;
+    let p=typeof e.pag==='function'?e.pag():e.pag??tab.fondo(actual);
+    if(p.dos)p={miga:['Inicio','WhatsApp'],lat:'WhatsApp',t:'WhatsApp',s:'',...p};
+    const panel=!p.dos&&(abierto??!e.cerrado)&&!e.apagado,chip=e.chip||tab.chip||p.t,sin=quitado||e.sin;
+    const ia=c=>e.apagado?'':'<button type="button" class="kx-ia '+(panel?'on ':'')+c+'" data-ir="'+(panel?'cerrar':'abrir')+'" aria-expanded="'+panel+'" aria-label="Preguntarle al Asistente">'+f('Sparkles',17)+'<span>Asistente</span></button>';
+    const arriba='<div class="kx-top"><nav class="kx-miga" aria-label="Dónde estás">'+p.miga.map((x,i)=>i===p.miga.length-1?'<b>'+x+'</b>':x+'<i>/</i>').join('')+'</nav>'+ia('')+'<button type="button" class="kx-redondo" data-ir="" aria-label="Avisos">'+f('Campana',18)+'<em>1</em></button><span class="kx-cuenta"><i>'+l.yo[0]+'</i><span>'+l.yo[1]+'<small>'+l.yo[2]+'</small></span>'+f('Abajo',13)+'</span></div>';
+    const telBar='<div class="kx-bar">'+(p.atras?q('','Izq','Volver'):'')+'<div><h1>'+p.t+'</h1><small>'+p.s+'</small></div>'+ia('')+'<button type="button" class="kx-redondo" data-ir="" aria-label="Avisos">'+f('Campana',20)+'<em>1</em></button></div>';
+    const abajo='<nav class="kx-abajo" aria-label="Secciones">'+l.abajo.map((x,i)=>'<span class="'+(i===(p.tab?p.tab:p.lat==='Mensajes'?1:clave==='Persona'?3:clave==='Catalogo'?2:e.lado==='plat'||tab.lado==='plat'?1:3)?'on':'')+'">'+f(x[0],20)+x[1]+'</span>').join('')+'</nav>';
+    const pie=e.aviso?'<div class="kx-pies kx-avis"><p>Tus consultas las procesa un proveedor de IA; no subas datos sensibles. <a>Privacidad</a></p>'+b('=Mi cuenta','Entendido','p ancho')+'</div>'
+      :'<div class="kx-pies">'+(e.cupo?'<p class="kx-nota">'+f('Reloj',16)+e.cupo+'</p>':'')+'<div class="kx-caja '+(e.cupo?'off':'')+'">'+q('','Clip','Adjuntar')+(e.texto?'<textarea rows="2" aria-label="Mensaje">'+esc(e.texto)+'</textarea>':'<input type="text" placeholder="Preguntá algo" aria-label="Mensaje" '+(e.cupo?'disabled':'')+'>')+((e.lado||tab.lado)==='org'?q('voz','Micro','Hablar'):'')+q('mandar','Arriba','Mandar','env')+'</div>'+(p.solo?'':b('',f('Info',14)+'Qué podés pedirme','t'))+(dicho?'<p role="status" style="font-size:13px;color:var(--t2);margin-top:7px">'+dicho+'</p>':'')+'</div>';
+    const charla=!panel?'':'<section class="kx-panel" aria-label="Asistente"><header>'+q('cerrar','Izq','Volver a la pantalla','volver')+'<h2>'+f('Sparkles',18)+'Asistente</h2>'+q('','Puntos','Opciones de la conversación')+q('cerrar','X','Cerrar','cierra')+'</header>'+
+      (sin?'<div class="kx-chip no"><b>Sin pantalla de referencia</b><button type="button" data-ir="usar">Usar esta</button></div>':'<div class="kx-chip"><span>Estás en</span><b>'+chip+'</b><button type="button" data-ir="quitar" aria-label="Quitar la referencia a esta pantalla">'+f('X',15)+'</button></div>')+
+      '<div class="kx-log">'+e.log+'</div>'+pie+'</section>';
+    const velo=e.velo?'<div class="kx-velo"><div class="kx-dlg" role="dialog" aria-modal="true" aria-label="'+e.velo[0]+'"><header><h2>'+e.velo[0]+'</h2>'+(e.propio?'':'<p>'+f('Sparkles',14)+'Propuesta del Asistente</p>')+'</header><div>'+e.velo[1]+'</div><footer>'+e.velo[2]+'</footer></div></div>':'';
+    root.innerHTML='<div class="kx'+(panel?' con':'')+'">'+(p.dos?'':lateral(l,p)+(panel||p.lat==='Inicio'||p.lat==='Gestión de formularios'?'':menuDe(l,p.on)))+'<main class="kx-main">'+
+      (p.dos?'<div class="kx-dos">'+p.dos+'</div>':arriba+telBar+'<div class="kx-fila"><div class="kx-doc">'+p.c+'</div>'+charla+'</div>'+(panel?'':abajo))+'</main>'+velo+'</div>';
+    root.querySelector('.kx-log')?.scrollTo(0,9999);
+    if(foco){const o=root.querySelector(foco);if(o){if(!o.matches('button,input'))o.tabIndex=-1;o.focus({preventScroll:true})}}
   }
-  root.addEventListener('click',e=>{const button=e.target.closest('[data-cx]');if(button)act(button.dataset.cx)});
-  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel)act('cerrar');if(e.key==='Enter'&&e.target.matches('input')&&!e.isComposing)act('enviar')});
+  function ir(k){
+    dicho='';
+    if(k[0]==='='){actual=k.slice(1);abierto=null;quitado=false;return dibujar('.kx-log,.kx-dlg')}
+    if(k==='abrir'){abierto=true;const e=tab.casos.find(c=>c[0]===actual)[1];if(!e.log)actual=tab.casos.find(c=>c[1].log&&!c[1].cerrado)?.[0]??actual;return dibujar('.kx-panel h2')}
+    if(k==='cerrar'){abierto=false;return dibujar('.kx-ia')}
+    if(k==='quitar'||k==='usar'){quitado=k==='quitar';if(k==='usar'&&tab.casos.find(c=>c[0]===actual)[1].sin)actual=tab.casos[0][0];return dibujar('.kx-chip button')}
+    if(k==='ejemplo'&&clave==='Catalogo'){actual='Ejemplo elegido';abierto=true;return dibujar('.kx-caja textarea')}
+    if(k==='voz')dicho='Muestra: acá se graba el audio. No se usó el micrófono.';
+    else if(k==='mandar')dicho='Muestra: elegí otra situación en el selector.';
+    else if(k==='copiar'||k==='copiar2')return void root.querySelector('[data-ir='+k+']')?.replaceChildren('Copiada');
+    else return;
+    dibujar('.kx-caja input');
+  }
+  root.addEventListener('click',e=>{const o=e.target.closest('[data-ir]');if(o&&o.dataset.ir)ir(o.dataset.ir)});
+  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.querySelector('.kx-panel'))ir('cerrar');if(e.key==='Enter'&&e.target.matches('input')&&!e.isComposing)ir('mandar')});
   dibujar();
 }

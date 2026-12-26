@@ -2182,7 +2182,7 @@
       "page": "contexto",
       "w": 1440,
       "h": 900,
-      "title": "01 · Rol Vendedores · Escritorio",
+      "title": "01 · Ficha de un rol · Escritorio",
       "is_interactive": true,
       "x": 0,
       "y": 0
@@ -2191,7 +2191,7 @@
       "page": "contexto",
       "w": 1440,
       "h": 900,
-      "title": "02 · Invitaciones · Escritorio",
+      "title": "02 · Listado de usuarios · Escritorio",
       "is_interactive": true,
       "x": 0,
       "y": 1080
@@ -2200,7 +2200,7 @@
       "page": "contexto",
       "w": 1440,
       "h": 900,
-      "title": "03 · Formulario de alta · Escritorio",
+      "title": "03 · Formulario en borrador · Escritorio",
       "is_interactive": true,
       "x": 0,
       "y": 2160
@@ -2209,7 +2209,7 @@
       "page": "contexto",
       "w": 1440,
       "h": 900,
-      "title": "04 · Uso de IA · Escritorio",
+      "title": "04 · Consumo y Plataforma · Escritorio",
       "is_interactive": true,
       "x": 0,
       "y": 3240
@@ -2218,7 +2218,7 @@
       "page": "contexto",
       "w": 1440,
       "h": 900,
-      "title": "05 · WhatsApp interno · Escritorio",
+      "title": "05 · WhatsApp del empleado · Escritorio",
       "is_interactive": true,
       "x": 0,
       "y": 4320
@@ -2245,7 +2245,7 @@
       "page": "contexto",
       "w": 1440,
       "h": 900,
-      "title": "08 · Mis solicitudes · Escritorio",
+      "title": "08 · Mi cuenta · Escritorio",
       "is_interactive": true,
       "x": 0,
       "y": 7560
@@ -2254,7 +2254,7 @@
       "page": "contexto",
       "w": 390,
       "h": 844,
-      "title": "01 · Rol Vendedores · Celular",
+      "title": "01 · Ficha de un rol · Celular",
       "is_interactive": true,
       "x": 1500,
       "y": 0
@@ -2263,7 +2263,7 @@
       "page": "contexto",
       "w": 390,
       "h": 844,
-      "title": "02 · Invitaciones · Celular",
+      "title": "02 · Listado de usuarios · Celular",
       "is_interactive": true,
       "x": 1500,
       "y": 1080
@@ -2272,7 +2272,7 @@
       "page": "contexto",
       "w": 390,
       "h": 844,
-      "title": "03 · Formulario de alta · Celular",
+      "title": "03 · Formulario en borrador · Celular",
       "is_interactive": true,
       "x": 1500,
       "y": 2160
@@ -2281,7 +2281,7 @@
       "page": "contexto",
       "w": 390,
       "h": 844,
-      "title": "04 · Uso de IA · Celular",
+      "title": "04 · Consumo y Plataforma · Celular",
       "is_interactive": true,
       "x": 1500,
       "y": 3240
@@ -2290,7 +2290,7 @@
       "page": "contexto",
       "w": 390,
       "h": 844,
-      "title": "05 · WhatsApp interno · Celular",
+      "title": "05 · WhatsApp del empleado · Celular",
       "is_interactive": true,
       "x": 1500,
       "y": 4320
@@ -2317,7 +2317,7 @@
       "page": "contexto",
       "w": 390,
       "h": 844,
-      "title": "08 · Mis solicitudes · Celular",
+      "title": "08 · Mi cuenta · Celular",
       "is_interactive": true,
       "x": 1500,
       "y": 7560
@@ -2483,6 +2483,78 @@
       "is_interactive": true,
       "x": 1500,
       "y": 8640
+    },
+    "IA-CtxCatalogo.dc.html": {
+      "page": "contexto",
+      "w": 1440,
+      "h": 900,
+      "title": "09 · Qué podés pedirme · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 8640
+    },
+    "M-IA-CtxCatalogo.dc.html": {
+      "page": "contexto",
+      "w": 390,
+      "h": 844,
+      "title": "09 · Qué podés pedirme · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 8640
+    },
+    "IA-CtxConectar.dc.html": {
+      "page": "contexto",
+      "w": 1440,
+      "h": 900,
+      "title": "10 · Conectar por MCP · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 9720
+    },
+    "M-IA-CtxConectar.dc.html": {
+      "page": "contexto",
+      "w": 390,
+      "h": 844,
+      "title": "10 · Conectar por MCP · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 9720
+    },
+    "IA-CtxBoton.dc.html": {
+      "page": "contexto",
+      "w": 1440,
+      "h": 900,
+      "title": "11 · Confirmar con un botón · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 10800
+    },
+    "M-IA-CtxBoton.dc.html": {
+      "page": "contexto",
+      "w": 390,
+      "h": 844,
+      "title": "11 · Confirmar con un botón · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 10800
+    },
+    "IA-CtxOperador.dc.html": {
+      "page": "contexto",
+      "w": 1440,
+      "h": 900,
+      "title": "12 · Operador de Plataforma · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 11880
+    },
+    "M-IA-CtxOperador.dc.html": {
+      "page": "contexto",
+      "w": 390,
+      "h": 844,
+      "title": "12 · Operador de Plataforma · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 11880
     }
   },
   "order": [
@@ -2753,7 +2825,15 @@
     "IA-IdCorte.dc.html",
     "M-IA-IdCorte.dc.html",
     "IA-IdOperador.dc.html",
-    "M-IA-IdOperador.dc.html"
+    "M-IA-IdOperador.dc.html",
+    "IA-CtxCatalogo.dc.html",
+    "M-IA-CtxCatalogo.dc.html",
+    "IA-CtxConectar.dc.html",
+    "M-IA-CtxConectar.dc.html",
+    "IA-CtxBoton.dc.html",
+    "M-IA-CtxBoton.dc.html",
+    "IA-CtxOperador.dc.html",
+    "M-IA-CtxOperador.dc.html"
   ],
   "notes": {
     "IA-OrgCentroMCP": {
