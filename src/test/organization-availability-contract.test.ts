@@ -1,11 +1,12 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { z } from "zod";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { organizationReload } from "@/shared/api/organizationAvailability";
-import i18n from "@/shared/i18n";
+import i18n, { changeCulture, configureI18n } from "@/shared/i18n";
+import { referenceDataFixture } from "./mocks/handlers";
 import { organizationProblem, type OrganizationAvailabilityCode } from "./mocks/organizationAvailability";
 
 const codes = ["Tenancy.Tenant.Maintenance", "Tenancy.Tenant.ReloadRequired", "Tenancy.Tenant.DataUnavailable"] as const satisfies readonly OrganizationAvailabilityCode[];
@@ -22,6 +23,7 @@ const recording = z.strictObject({ examples: z.array(z.strictObject({
 // K1 (E10-H): lo que responde de verdad el back cuando la organización está en mantenimiento, ya terminó o su base no responde.
 // Lo graba de una corrida real (`TenantAvailabilityContractTests`).
 describe("contrato de una organización que no está disponible", () => {
+  beforeAll(() => configureI18n(referenceDataFixture().cultures));
   const bodies = () => recording.parse(JSON.parse(readFileSync(source, "utf8"))).examples.map((example) => example.body);
 
   it.each(codes)("%s llega con la forma que lee el front y con su texto en español y en inglés", (code) => {
@@ -35,9 +37,10 @@ describe("contrato de una organización que no está disponible", () => {
     }
   });
 
-  it.each(codes)("el doble de las pruebas para %s es igual a lo grabado", (code) => {
-    const recorded = bodies();
+  it.each([["es-AR", "Servicio no disponible"], ["en-US", "Service unavailable"]])("el doble de las pruebas contesta lo grabado en el idioma de la app (%s)", async (culture, title) => {
+    await changeCulture(culture);
+    const recorded = bodies().filter((body) => body.title === title);
     const { tenantId: id, organizationName: name } = recorded[0]!;
-    expect(recorded).toContainEqual(organizationProblem(code, { id, name }));
+    for (const code of codes) expect(recorded).toContainEqual(organizationProblem(code, { id, name }));
   });
 });
