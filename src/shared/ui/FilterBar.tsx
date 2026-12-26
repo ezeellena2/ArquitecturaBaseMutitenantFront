@@ -437,7 +437,7 @@ function SortBy({ sort, phone, withAutoMargin = true }: { sort: FilterBarSort; p
   if (phone) return <>
     <div className="px-4 pt-1 pb-2">
       <button type="button" data-slot="sort-by" aria-haspopup="dialog" onClick={() => setOpen(true)}
-        className="flex h-11 w-full items-center justify-between gap-2 rounded-[0.625rem] border border-[var(--borde2)] px-3.5 text-left text-[0.875rem] text-[var(--t1)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]">
+        className="flex min-h-11 w-full items-center justify-between gap-2 rounded-[0.625rem] border border-[var(--borde2)] px-3.5 py-1.5 text-left text-[0.875rem] text-[var(--t1)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]">
         <span className="min-w-0 flex-1">{label}</span>
         <ChevronDownIcon aria-hidden="true" className="size-3.5 shrink-0 text-[var(--t2)]" />
       </button>

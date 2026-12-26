@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { actionErrorMessage, isConcurrencyConflict, isStateConflict } from "@/shared/api/errorMessage";
+import { actionErrorMessage, apiErrorMessage, isConcurrencyConflict, isStateConflict } from "@/shared/api/errorMessage";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useFormat } from "@/shared/format/useFormat";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
@@ -21,7 +21,7 @@ export function RescheduleBroadcastDialog({ broadcast, returnFocusTo, onClose }:
   returnFocusTo?: HTMLElement | null;
   onClose: () => void;
 }) {
-  const { t } = useTranslation(["whatsapp", "common"]);
+  const { t } = useTranslation(["whatsapp", "common", "errors"]);
   const format = useFormat();
   const queryClient = useQueryClient();
   const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo);
@@ -80,7 +80,7 @@ export function RescheduleBroadcastDialog({ broadcast, returnFocusTo, onClose }:
         {isConcurrencyConflict(save.error)
           ? <ConcurrencyBanner error={save.error} isDirty={false} onSeeNew={reload} onContinueEditing={() => setReviewing(false)}
             texts={{ message: t("whatsapp:broadcasts.window.conflict"), seeNew: update }} />
-          : save.error ? <FormError message={actionErrorMessage(save.error, t)} /> : null}
+          : save.error ? <FormError message={apiErrorMessage(save.error, t)} /> : null}
         {refresh.error && <FormError message={actionErrorMessage(refresh.error, t)} />}
       </DialogBody>
       <DialogFooter>

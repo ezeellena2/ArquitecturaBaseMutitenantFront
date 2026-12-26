@@ -259,7 +259,9 @@ describe("FilterBar", () => {
           filters={[filter("state", "Estado")]} sort={{ columns: sortColumns, value: "name", onChange: vi.fn() }} />
       </AppChromeProvider>);
       const sortBy = screen.getByRole("button", { name: "Ordenar por: Cliente, de la A a la Z" });
-      expect(sortBy).toHaveClass("w-full", "h-11");
+      expect(sortBy).toHaveClass("w-full", "min-h-11");
+      // Un orden largo baja de renglón y el botón crece: a 320 se salía del borde.
+      expect(sortBy).not.toHaveClass("h-11");
       await userEvent.click(sortBy);
       const screenPiece = await screen.findByRole("dialog", { name: "Ordenar por" });
       expect(screenPiece).toHaveAttribute("data-slot", "sort-screen");

@@ -88,10 +88,11 @@ export function AssistantsPage({ me }: ModuleContentProps) {
     enabled: selected !== undefined, staleTime: 0, meta: { silent: true },
   });
   // Reactivar es un clic sin confirmación (§9): la lista no trae la versión, así que se lee la ficha en ese momento y se
-  // manda la suya; si ya no está de baja, otra persona se adelantó y se avisa como un 409, sin escribir.
+  // manda la suya; si ya no está de baja, otra persona se adelantó y se avisa como un 409, sin escribir. Si falla esa lectura, lo
+  // avisa la reactivación, que es lo que «Reintentar» tiene que repetir.
   const shownVersion = async (id: string, active: boolean) => {
     const current = await client.fetchQuery({
-      queryKey: whatsAppAgentQueryKey(tenantId, id), queryFn: ({ signal }) => fetchWhatsAppAgent(id, signal), staleTime: 0,
+      queryKey: whatsAppAgentQueryKey(tenantId, id), queryFn: ({ signal }) => fetchWhatsAppAgent(id, signal), staleTime: 0, meta: { silent: true },
     });
     if (current.isActive === active) throw staleRow;
     return current.version;
