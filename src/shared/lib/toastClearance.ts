@@ -3,8 +3,9 @@
 export const toastClearance = "var(--sobre-el-pie, 0px)";
 
 /// El lugar que necesita un aviso con sus márgenes: si debajo de una caja que quedó a media pantalla hay más que esto (la
-/// del Asistente en el Inicio), el aviso entra ahí y no sube.
-const toastRoom = 96;
+/// del Asistente en el Inicio), el aviso entra ahí y no sube. Uno de varias líneas pide lo que mide.
+const usualRoom = 96;
+const toastMargins = 29;
 /// Lo que asoma cada aviso de atrás en la pila de sonner, que muestra tres como mucho.
 const stackedToast = 14;
 const visibleToasts = 3;
@@ -19,12 +20,16 @@ function publish(name: string, size: number) {
   if (style.getPropertyValue(name) !== value) style.setProperty(name, value);
 }
 
+/// El de adelante en la pila de avisos, si hay.
+const frontToast = () => toastCount > 0 ? document.querySelector("[data-sonner-toaster] [data-front=true]") : null;
+
 /// Mide cuánto ocupan los pies que se ven.
 export function measureToastClearance() {
   const { innerHeight } = window;
   const dialog = [...dialogs].findLast((element) => element.getBoundingClientRect().height > 0);
   // Mientras el diálogo entra o sale, su lugar no es el definitivo: se mide cuando termina (`animationend`) o se va.
   if (dialog?.getAnimations?.().some(({ playState }) => playState === "running")) return;
+  const toastRoom = Math.max(usualRoom, (frontToast()?.getBoundingClientRect().height ?? 0) + toastMargins);
   // Con un diálogo abierto, los pies que quedaron atrás no se usan. La hoja del teléfono cuenta entera, para que se lea lo
   // que pregunta, salvo que no deje lugar arriba: ahí alcanza con su pie.
   const blocks = [...footers].filter((footer) => !dialog || dialog.contains(footer));
@@ -41,9 +46,9 @@ export function measureToastClearance() {
 
 /// Hasta dónde llega la pila de avisos, con lo que tiene debajo. El «+» del teléfono sube por encima (`Fab`).
 function toastsHeight() {
-  const toaster = toastCount > 0 ? document.querySelector("[data-sonner-toaster]") : null;
-  const front = toaster?.querySelector("[data-front=true]");
-  if (!toaster || !front) return 0;
+  const front = frontToast();
+  const toaster = front?.closest("[data-sonner-toaster]");
+  if (!front || !toaster) return 0;
   return window.innerHeight - toaster.getBoundingClientRect().bottom + front.getBoundingClientRect().height
     + stackedToast * (Math.min(toastCount, visibleToasts) - 1);
 }
