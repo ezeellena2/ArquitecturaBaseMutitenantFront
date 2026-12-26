@@ -42,6 +42,10 @@ function ReferenceDataStartup({ children }: { children: ReactNode }) {
   return children;
 }
 
+/**
+ * Lo que rodea a toda la app: los textos, la sesión, los datos, los avisos y los diálogos que van encima de cualquier pantalla. Los
+ * tests y las galerías montan estos mismos, con su cliente y su sesión.
+ */
 export function AppProviders({ children, client = queryClient, authContext, modules = moduleComposition, assistantActions = assistantActionComposition }: {
   children: ReactNode; client?: QueryClient; authContext?: AuthContextProps; modules?: readonly ModuleRegistration[]; assistantActions?: readonly AssistantActionAdapter[];
 }) {

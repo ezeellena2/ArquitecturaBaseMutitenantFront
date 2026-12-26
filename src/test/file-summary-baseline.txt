@@ -1,7 +1,6 @@
 # Archivos de src/ con lógica que no decían arriba para qué existen cuando nació file-summary.test.ts. Una ruta por línea.
 # Solo baja (docs/rules/estructura-y-features.md): al tocar o mover uno, escribí su resumen y borrá su línea.
 src/app/RouteViews.tsx
-src/app/providers.tsx
 src/app/routes.tsx
 src/areas/business/audit/api/audit.ts
 src/areas/business/audit/pages/AuditPage.tsx
@@ -100,7 +99,6 @@ src/areas/public/site/pages/DirectoryPage.tsx
 src/areas/public/site/pages/LandingPage.tsx
 src/auth/AccessRoute.tsx
 src/auth/AuthProvider.tsx
-src/auth/ProtectedRoute.tsx
 src/auth/SessionStatusPage.tsx
 src/auth/authConfig.ts
 src/auth/deletionRequestStatus.ts
@@ -398,7 +396,6 @@ src/shared/api/accessErrorStore.ts
 src/shared/api/accountContract.ts
 src/shared/api/conversationTopics.ts
 src/shared/api/errorMessage.ts
-src/shared/api/httpClient.ts
 src/shared/api/invitationContract.ts
 src/shared/api/liveNotices.ts
 src/shared/api/queryClient.ts

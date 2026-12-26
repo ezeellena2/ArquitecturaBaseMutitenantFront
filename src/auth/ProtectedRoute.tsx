@@ -6,6 +6,10 @@ import { SessionStatusPage } from "./SessionStatusPage";
 import { recoveryAccess } from "./recoveryAccess";
 import { loginPathOf } from "@/tenancy/access";
 
+/**
+ * Sin sesión, manda a la puerta de ingreso del acceso que pedía la dirección, y al entrar se vuelve ahí. Mientras la sesión se
+ * recupera al recargar, espera: todavía no se sabe si hay una.
+ */
 export function ProtectedRoute() {
   const auth = useAuth();
   const location = useLocation();
