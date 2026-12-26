@@ -1,0 +1,102 @@
+{
+  "v": 3,
+  "title": "NT1 · Avisos, aprobado",
+  "launch": {
+    "view": "canvas",
+    "page": "nt1-avisos"
+  },
+  "pages": [
+    {
+      "id": "nt1-avisos",
+      "name": "N1 · Avisos, primera entrega"
+    },
+    {
+      "id": "nt2-demora",
+      "name": "N2 · Avisarme si se demora"
+    }
+  ],
+  "boards": {
+    "NT1-Avisos.dc.html": {
+      "page": "nt1-avisos",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 120,
+      "title": "Avisos · primera entrega · aprobado",
+      "is_interactive": true
+    },
+    "M-NT1-Avisos.dc.html": {
+      "page": "nt1-avisos",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 120,
+      "title": "Avisos · primera entrega · teléfono · aprobado",
+      "is_interactive": true
+    },
+    "NT2-Demora.dc.html": {
+      "page": "nt2-demora",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 120,
+      "title": "Avisarme si se demora · aprobado",
+      "is_interactive": true
+    },
+    "M-NT2-Demora.dc.html": {
+      "page": "nt2-demora",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 120,
+      "title": "Avisarme si se demora · teléfono · aprobado",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "NT1-Avisos.dc.html",
+    "M-NT1-Avisos.dc.html",
+    "NT2-Demora.dc.html",
+    "M-NT2-Demora.dc.html"
+  ],
+  "notes": {
+    "nt1": {
+      "page": "nt1-avisos",
+      "x": 60,
+      "y": 0,
+      "text": "Aprobado el 26/12/2026. Toma la lista de LC3-V3B-Bandeja y las situaciones de V3B-Bandeja, aprobadas, con el menú de E26-CM1. Muestra solo lo que va a existir en N1: sin Recordar, Preferencias, Correo ni Automatizaciones.",
+      "w": 1850,
+      "color": "blue"
+    },
+    "nt2": {
+      "page": "nt2-demora",
+      "x": 60,
+      "y": 0,
+      "w": 1850,
+      "color": "blue",
+      "text": "Aprobado el 26/12/2026. Es la regla para uno mismo: vive en Mis recordatorios (V3B-Recordatorios, aprobada), porque quien no administra no entra al editor de reglas. El editor V3B-Regla queda como está, para avisar a un rol. En el chat se confirma con la tarjeta de la Base de IA."
+    }
+  },
+  "controles": {
+    "NT1-Avisos": {
+      "spec": "N1 · docs/plans/notificaciones/etapas/n01-bandeja/spec.md",
+      "ruta": "Organización · /avisos",
+      "limite": "Si algo no se pudo leer, se dice. Nunca «no tenés avisos» por una falla.",
+      "revisiones": {
+        "NT1-Avisos": "3edb7e948fea0864bf87d7ca97e85ffbfe975cbafcc718e3de422b706c9910a8",
+        "M-NT1-Avisos": "e2be5b2b56f54ab540652cd8336461efd4bb9d13e707fad84a0831b87b8a7db2"
+      },
+      "control": "Se encuentra lo que ya pasó y se ve lo que espera a esa persona."
+    },
+    "NT2-Demora": {
+      "spec": "N2 · docs/plans/notificaciones/etapas/n02-escalamientos/spec.md",
+      "ruta": "Organización · /avisos/recordatorios",
+      "control": "Con un formulario y un plazo queda andando. Dice cuántas esperan hoy y que esas no cuentan.",
+      "limite": "Una igual no se repite. Quitarla no borra los avisos que ya llegaron.",
+      "revisiones": {
+        "NT2-Demora": "d96a156a89ca5b5003fa0d0204810e6849d01c5e0b1ae7b2af70836dbcfa1603",
+        "M-NT2-Demora": "65becf4d9bdc7ca9ccabb532e5cddd15aa315c69d27236f04871195ddb04167c"
+      }
+    }
+  }
+}
