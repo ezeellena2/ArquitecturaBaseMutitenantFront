@@ -326,4 +326,22 @@ describe("Asistente de WhatsApp", () => {
       expect(await axe(app.container)).toHaveNoViolations();
     } finally { restore(); }
   });
+
+  it.each([false, true])("si falla la conexión al guardar el asistente, muestra el aviso y conserva lo editado (teléfono: %s)", async (phone) => {
+    const restore = phone ? asPhone() : () => {};
+    try {
+      server.use(
+        http.get(agentPath, () => HttpResponse.json(defaultAgent())),
+        http.get(attentionPath, () => HttpResponse.json(defaultAttention())),
+        http.put(agentPath, () => HttpResponse.error()),
+      );
+      const app = mountWhatsApp(me(), location);
+      const name = await screen.findByRole("textbox", { name: "Nombre" });
+      fireEvent.change(name, { target: { value: "Delta Sin Red" } });
+      await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+      expect(await screen.findByText("No pudimos conectarnos. Revisá tu conexión.")).toBeVisible();
+      expect(name).toHaveValue("Delta Sin Red");
+      expect(await axe(app.container)).toHaveNoViolations();
+    } finally { restore(); }
+  });
 });

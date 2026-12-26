@@ -132,7 +132,6 @@ export function ConversationTopicsPage({ api, scope, title, icon: Icon, tabs, he
     setFailure(undefined);
   };
   const change = useMutation({
-    meta: { handlesError: true },
     mutationFn: ({ item, action }: { item: TopicTarget; action: TopicAction; proposed?: DismissProposal }) => api[action](item.id, { version: item.version }),
     onSuccess: async (_version, { item, action, proposed }) => {
       const index = rows.findIndex((row) => row.id === item.id);

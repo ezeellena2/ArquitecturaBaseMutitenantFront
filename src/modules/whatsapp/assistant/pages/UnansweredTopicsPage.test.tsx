@@ -205,3 +205,23 @@ it.each([200, 409])("confirma una propuesta por id y versión aunque el tema no 
   }
   expect(await axe(app.container)).toHaveNoViolations();
 });
+
+it("si se corta la conexión al revisar un tema, avisa y permite reintentar", async () => {
+  let attempts = 0;
+  server.use(
+    http.get(endpoint, () => HttpResponse.json({ items: [beforeReview], page: 1, pageSize: 10, totalCount: 1 })),
+    http.get(`${endpoint}/filter-counts`, () => HttpResponse.json({ pending: { topics: 1, questions: 3 }, unreviewed: { topics: 1, questions: 3 }, open: { topics: 0, questions: 0 }, dismissed: { topics: 0, questions: 0 } })),
+    http.post(`${endpoint}/${beforeReview.id}/review`, () => {
+      attempts++;
+      return attempts === 1 ? HttpResponse.error() : HttpResponse.json({ version: 2 });
+    }),
+  );
+  const app = mountWhatsApp(me(), path);
+  (await screen.findByRole("button", { name: /^Acciones de/ })).focus();
+  await app.user.keyboard("{Enter}");
+  await app.user.click(await screen.findByRole("menuitem", { name: "Marcar como revisado" }));
+  expect(await screen.findByText("No pudimos conectarnos. Revisá tu conexión.")).toBeVisible();
+  await app.user.click(await screen.findByRole("button", { name: "Reintentar" }));
+  expect(await screen.findByText("Tema revisado.")).toBeVisible();
+  expect(attempts).toBe(2);
+});

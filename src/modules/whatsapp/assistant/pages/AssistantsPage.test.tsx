@@ -227,4 +227,18 @@ describe("Lista de asistentes de WhatsApp", () => {
     expect(await form.findByText("Ya existe un asistente con ese nombre.")).toBeVisible();
     expect(writes).toBe(1);
   });
+
+  it("si falla el servidor al reactivar un asistente, muestra el aviso en lugar de quedar en silencio", async () => {
+    const retired = { ...support, id: "s-3", name: "Delta Obras", isActive: false };
+    server.use(
+      http.get(agents, () => HttpResponse.json(page([primary, retired]))),
+      http.get(`${agents}/${retired.id}`, () => HttpResponse.json({ ...retired, version: 4 })),
+      http.post(`${agents}/${retired.id}/reactivation`, () => HttpResponse.json({ status: 503, code: "General.Unexpected" }, { status: 503 })),
+    );
+    const { user } = mountWhatsApp(me(), assistantsPath);
+    (await screen.findByRole("button", { name: "Acciones de Delta Obras" })).focus();
+    await user.keyboard("{Enter}");
+    await user.click(await screen.findByRole("menuitem", { name: "Reactivar" }));
+    expect(await screen.findByText("Algo salió mal. Probá de nuevo en un rato.")).toBeVisible();
+  });
 });

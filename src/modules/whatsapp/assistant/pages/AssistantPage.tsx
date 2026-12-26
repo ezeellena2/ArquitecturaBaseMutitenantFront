@@ -4,7 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useParams, useSearchParams } from "react-router";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
-import { isPermissionLossError } from "@/shared/api/errorMessage";
+import { apiErrorMessage, isPermissionLossError } from "@/shared/api/errorMessage";
 import { AssistantProposalMark, useAssistantProposal, useDropAssistantProposal, useLoadAssistantProposalOnce, type AssistantProposal } from "@/shared/assistant-actions";
 import { useEditPage } from "@/shared/hooks/useEditPage";
 import { useListReturn } from "@/shared/hooks/useListReturn";
@@ -157,6 +157,7 @@ function AssistantEditor({ me, latestAgent, latestAttention, agentKey, attention
   };
   const edit = useEditPage({
     isDirty: dirty, error: failure, onContinueEditing: () => setFailure(null),
+    errorMessage: (error) => (error ? apiErrorMessage(error, t) : null),
     onNavigationAttempt: () => pendingRequest.current?.abort(),
     onSeeNew: () => { void reload().then((next) => { if (next && mounted.current && edit.canAct()) reset(next); }); },
   });

@@ -97,7 +97,6 @@ export function AssistantsPage({ me }: ModuleContentProps) {
     return current.version;
   };
   const changeActive = useMutation({
-    meta: { handlesError: true },
     mutationFn: async ({ item, active, version }: { item: SelectedAgent["item"]; active: boolean; version?: number; confirmed?: typeof reviewed }) =>
       setWhatsAppAgentActive(item.id, active, version ?? await shownVersion(item.id, active)),
     onSuccess: async (_, { active, confirmed }) => {
