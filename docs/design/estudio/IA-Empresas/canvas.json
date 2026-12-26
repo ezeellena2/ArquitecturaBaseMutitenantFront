@@ -2555,6 +2555,24 @@
       "is_interactive": true,
       "x": 1500,
       "y": 11880
+    },
+    "IA-CtxCuenta.dc.html": {
+      "page": "contexto",
+      "w": 1440,
+      "h": 900,
+      "title": "13 · Mi cuenta, en Empresa · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 12960
+    },
+    "M-IA-CtxCuenta.dc.html": {
+      "page": "contexto",
+      "w": 390,
+      "h": 844,
+      "title": "13 · Mi cuenta, en Empresa · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 12960
     }
   },
   "order": [
@@ -2833,7 +2851,9 @@
     "IA-CtxBoton.dc.html",
     "M-IA-CtxBoton.dc.html",
     "IA-CtxOperador.dc.html",
-    "M-IA-CtxOperador.dc.html"
+    "M-IA-CtxOperador.dc.html",
+    "IA-CtxCuenta.dc.html",
+    "M-IA-CtxCuenta.dc.html"
   ],
   "notes": {
     "IA-OrgCentroMCP": {

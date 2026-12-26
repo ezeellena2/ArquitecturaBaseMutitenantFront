@@ -1033,8 +1033,152 @@
       "titulo": "Operador de Plataforma · Es de una organización",
       "texto": "Pedí un reporte y un cambio. El motivo y el segundo factor los pone la persona.",
       "resultado": "No entra a la organización: ofrece la ficha.",
-      "avanzar": "Terminar",
+      "avanzar": "Siguiente · Le llega el enlace",
       "ruta": "Plataforma / Operador de Plataforma"
+    },
+    {
+      "tablero": "IA-CtxCuenta",
+      "tweaks": {
+        "estado": "Le llega el enlace"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "Mi cuenta, en Empresa · Le llega el enlace",
+      "texto": "Seguí el camino de quien entró por una invitación y no tiene espacio Personal.",
+      "resultado": "Bruno preguntó y todavía no lo permitió: recibe el enlace a Mi cuenta y su pregunta queda esperando.",
+      "avanzar": "Siguiente · Permitirlo",
+      "ruta": "Mi cuenta / Tu Asistente por WhatsApp"
+    },
+    {
+      "tablero": "IA-CtxCuenta",
+      "tweaks": {
+        "estado": "Permitirlo"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "Mi cuenta, en Empresa · Permitirlo",
+      "texto": "Seguí el camino de quien entró por una invitación y no tiene espacio Personal.",
+      "resultado": "Es la misma pantalla que en Personal: qué va a poder hacer, el riesgo y el aviso de la IA. Lo permite una vez.",
+      "avanzar": "Siguiente · No se pudo guardar",
+      "ruta": "Mi cuenta / Tu Asistente por WhatsApp"
+    },
+    {
+      "tablero": "IA-CtxCuenta",
+      "tweaks": {
+        "estado": "No se pudo guardar"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "Mi cuenta, en Empresa · No se pudo guardar",
+      "texto": "Seguí el camino de quien entró por una invitación y no tiene espacio Personal.",
+      "resultado": "Lo dice al lado del botón. No se pierde nada y puede probar de nuevo.",
+      "avanzar": "Siguiente · Recién permitido",
+      "ruta": "Mi cuenta / Tu Asistente por WhatsApp"
+    },
+    {
+      "tablero": "IA-CtxCuenta",
+      "tweaks": {
+        "estado": "Recién permitido"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "Mi cuenta, en Empresa · Recién permitido",
+      "texto": "Seguí el camino de quien entró por una invitación y no tiene espacio Personal.",
+      "resultado": "Vuelve a Mi cuenta, con el permiso a la vista. Lo que había preguntado le llega por WhatsApp.",
+      "avanzar": "Siguiente · Recién permitido, sin pregunta",
+      "ruta": "Mi cuenta / Tu Asistente por WhatsApp"
+    },
+    {
+      "tablero": "IA-CtxCuenta",
+      "tweaks": {
+        "estado": "Recién permitido, sin pregunta"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "Mi cuenta, en Empresa · Recién permitido, sin pregunta",
+      "texto": "Seguí el camino de quien entró por una invitación y no tiene espacio Personal.",
+      "resultado": "Si entró por su cuenta y no había una pregunta esperando, dice solo que ya puede preguntar.",
+      "avanzar": "Siguiente · Sin permitir",
+      "ruta": "Mi cuenta / Tu Asistente por WhatsApp"
+    },
+    {
+      "tablero": "IA-CtxCuenta",
+      "tweaks": {
+        "estado": "Sin permitir"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "Mi cuenta, en Empresa · Sin permitir",
+      "texto": "Seguí el camino de quien entró por una invitación y no tiene espacio Personal.",
+      "resultado": "Quien entra por su cuenta lo encuentra en Mi cuenta, sin esperar el enlace.",
+      "avanzar": "Siguiente · Permitido",
+      "ruta": "Mi cuenta / Tu Asistente por WhatsApp"
+    },
+    {
+      "tablero": "IA-CtxCuenta",
+      "tweaks": {
+        "estado": "Permitido"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "Mi cuenta, en Empresa · Permitido",
+      "texto": "Seguí el camino de quien entró por una invitación y no tiene espacio Personal.",
+      "resultado": "Ve desde cuándo, para qué teléfono y el botón para cortarlo.",
+      "avanzar": "Siguiente · Recién cortado",
+      "ruta": "Mi cuenta / Tu Asistente por WhatsApp"
+    },
+    {
+      "tablero": "IA-CtxCuenta",
+      "tweaks": {
+        "estado": "Recién cortado"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "Mi cuenta, en Empresa · Recién cortado",
+      "texto": "Seguí el camino de quien entró por una invitación y no tiene espacio Personal.",
+      "resultado": "Lo cortó: por ese WhatsApp ya no se le contesta. Lo puede permitir de nuevo.",
+      "avanzar": "Siguiente · Con dos WhatsApp",
+      "ruta": "Mi cuenta / Tu Asistente por WhatsApp"
+    },
+    {
+      "tablero": "IA-CtxCuenta",
+      "tweaks": {
+        "estado": "Con dos WhatsApp"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "Mi cuenta, en Empresa · Con dos WhatsApp",
+      "texto": "Seguí el camino de quien entró por una invitación y no tiene espacio Personal.",
+      "resultado": "El permiso es de cada teléfono: hay un renglón por cada uno, y cada uno se permite y se corta por separado.",
+      "avanzar": "Siguiente · Sin WhatsApp en la cuenta",
+      "ruta": "Mi cuenta / Tu Asistente por WhatsApp"
+    },
+    {
+      "tablero": "IA-CtxCuenta",
+      "tweaks": {
+        "estado": "Sin WhatsApp en la cuenta"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "Mi cuenta, en Empresa · Sin WhatsApp en la cuenta",
+      "texto": "Seguí el camino de quien entró por una invitación y no tiene espacio Personal.",
+      "resultado": "Primero agrega su WhatsApp en «Cómo entrás».",
+      "avanzar": "Siguiente · Cambió de WhatsApp",
+      "ruta": "Mi cuenta / Tu Asistente por WhatsApp"
+    },
+    {
+      "tablero": "IA-CtxCuenta",
+      "tweaks": {
+        "estado": "Cambió de WhatsApp"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "Mi cuenta, en Empresa · Cambió de WhatsApp",
+      "texto": "Seguí el camino de quien entró por una invitación y no tiene espacio Personal.",
+      "resultado": "El permiso no pasa solo al teléfono nuevo: lo permite de nuevo.",
+      "avanzar": "Siguiente · La organización no lo prendió",
+      "ruta": "Mi cuenta / Tu Asistente por WhatsApp"
+    },
+    {
+      "tablero": "IA-CtxCuenta",
+      "tweaks": {
+        "estado": "La organización no lo prendió"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "Mi cuenta, en Empresa · La organización no lo prendió",
+      "texto": "Seguí el camino de quien entró por una invitación y no tiene espacio Personal.",
+      "resultado": "La caja no aparece. Mi cuenta queda como hoy.",
+      "avanzar": "Terminar",
+      "ruta": "Mi cuenta / Tu Asistente por WhatsApp"
     }
   ]
 }
