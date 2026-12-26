@@ -5,10 +5,13 @@
 ## Cómo se hace
 - `api/<feature>.ts`:
   ```ts
-  import type { RoleRow, PagedResultOfRoleRow } from "@/shared/api/types";
+  // src/areas/business/roles/api/roles.ts
   export const rolesQueryKeyRoot = ["roles"] as const;
-  export const rolesQueryKey = (q: RolesQuery) => [...rolesQueryKeyRoot, q] as const;
-  export const fetchRoles = (q: RolesQuery) => api.get<PagedResultOfRoleRow>(`/api/roles?${toSearch(q)}`);
+  export const rolesQueryKey = (query: RolesQuery) => [...rolesQueryKeyRoot, query] as const;
+  export function fetchRoles(query: RolesQuery): Promise<PagedResultOfRoleResponse> {
+    const search = toSearch(query);
+    return api.get<PagedResultOfRoleResponse>(`/api/roles/paged${search ? `?${search}` : ""}`);
+  }
   ```
 - En la página: `useQuery({ queryKey, queryFn, placeholderData: keepPreviousData })`. Una mutación invalida `rolesQueryKeyRoot`. El contrato HTTP de roles incluye el nombre de empresa en `companyName` y las asignaciones incluyen `companyStatus`; no se pide un detalle por fila para mostrarlas. La clave y lectura de empresa están en `shared/api/resourceOptions` (`companyQuery`/`fetchCompany`). La ficha de cuenta de Plataforma incluye la cultura efectiva en su clave para releer los nombres traducidos cuando cambia el idioma.
 - **Datos de referencia:** `shared/referenceData` lee `GET /api/reference-data` con TanStack Query (`staleTime: Infinity`) y conserva `ETag` para revalidar. Recibe todas las filas de los cinco catálogos traducidas, con `isEnabled`: `shared/ui/fields` ofrece solo las habilitadas para entradas nuevas y `shared/format` usa también las deshabilitadas para mostrar valores guardados. Mientras cargan, los campos muestran estado de carga; si falla la primera carga, el proveedor muestra un error traducido con «Reintentar» sin dejar la app en blanco. E1 recibe JSON del back; E2, las tablas, sin cambiar la API ([diseño canónico](../../../ArquitecturaBaseMutitenant/docs/architecture/datos-de-referencia.md)).
