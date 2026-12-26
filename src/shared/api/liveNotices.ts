@@ -83,8 +83,7 @@ async function readNotices(body: ReadableStream<Uint8Array>, signal: AbortSignal
   }
 }
 
-/** Devuelve si vale abrir otro canal cuando se confirme la identidad: con la organización en mantenimiento, no. */
-async function streamNotices(client: QueryClient, scope: LiveNoticeScope, signal: AbortSignal): Promise<boolean> {
+async function streamNotices(client: QueryClient, scope: LiveNoticeScope, signal: AbortSignal): Promise<void> {
   const receive = (topic?: LiveNoticeTopic) => {
     void invalidateLiveNotices(client, scope, topic, signal);
   };
@@ -96,7 +95,7 @@ async function streamNotices(client: QueryClient, scope: LiveNoticeScope, signal
       const response = scope.access === "platform"
         ? await api.cookieResponse("/api/platform/live-notices", init)
         : await api.response("/api/live-notices", { ...init, credentials: "omit" });
-      if (response.status === 204) return true;
+      if (response.status === 204) return;
       const contentType = response.headers.get("content-type")?.split(";", 1)[0].trim().toLowerCase();
       if (response.body && contentType === "text/event-stream") {
         // Los encabezados llegan con la suscripción lista. Cubre lo ocurrido antes de abrirla o durante un corte.
@@ -105,17 +104,14 @@ async function streamNotices(client: QueryClient, scope: LiveNoticeScope, signal
       }
     } catch (error) {
       if (error instanceof ApiError) {
-        // De una organización en mantenimiento se sale recargando (`useOrganizationReload`): acá no se insiste.
-        if (organizationReload(error)) return false;
-        if (error.status === 401 || error.status === 403) return true;
+        if (error.status === 401 || error.status === 403 || organizationReload(error)) return;
         retryAfter = error.retryAfterSeconds ?? 0;
       }
     }
-    if (signal.aborted) return true;
+    if (signal.aborted) return;
     await waitForDelay(Math.max(delay, retryAfter), signal);
     delay = Math.min(delay * 2, 30);
   }
-  return true;
 }
 
 /** La identidad confirmada por /me habilita el stream. Limpiar la caché lo cancela en el acto. */
@@ -132,7 +128,7 @@ export function watchLiveNotices(client: QueryClient, scope: LiveNoticeScope): (
     if (connection) return;
     const own = connection = new AbortController();
     // Un canal que terminó, como el de Plataforma cuando le cierran la sesión, se abre de nuevo con la identidad que vuelva.
-    void streamNotices(client, scope, own.signal).catch(() => true).then((reopens) => { if (reopens && connection === own) connection = undefined; });
+    void streamNotices(client, scope, own.signal).catch(() => {}).finally(() => { if (connection === own) connection = undefined; });
   };
   const unsubscribe = client.getQueryCache().subscribe(({ query, type }) => {
     if (query.queryKey[0] === currentUserQueryKey[0] && (type === "updated" || type === "removed")) synchronize();

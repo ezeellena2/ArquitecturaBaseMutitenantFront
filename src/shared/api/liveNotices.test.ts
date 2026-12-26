@@ -154,10 +154,10 @@ describe("avisos en vivo", () => {
   });
 
   // K1: el servidor cierra el canal al empezar el mantenimiento, y el que se abre después recibe el 503.
-  it.each(["Tenancy.Tenant.Maintenance", "Tenancy.Tenant.ReloadRequired"] as const)("ante %s deja de insistir, también si se relee la identidad", async (code) => {
+  it.each(["Tenancy.Tenant.Maintenance", "Tenancy.Tenant.ReloadRequired"] as const)("ante %s deja de insistir: solo vuelve a probar si se confirma de nuevo la identidad", async (code) => {
     vi.useFakeTimers();
     const open = streaming();
-    const fetch = stubFetch(open.response, organizationProblemResponse(code), streaming().response);
+    const fetch = stubFetch(open.response, organizationProblemResponse(code), organizationProblemResponse(code));
     const client = new QueryClient();
     remember(client, business);
     const stop = watchLiveNotices(client, business);
@@ -168,7 +168,7 @@ describe("avisos en vivo", () => {
       expect(fetch).toHaveBeenCalledTimes(2);
       remember(client, business);
       await vi.advanceTimersByTimeAsync(120_000);
-      expect(fetch).toHaveBeenCalledTimes(2);
+      expect(fetch).toHaveBeenCalledTimes(3);
     } finally {
       stop();
     }
