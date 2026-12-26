@@ -36612,7 +36612,7 @@ export interface paths {
                 /** @description Service Unavailable; Assistant.Provider.Unavailable; Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
                 503: {
                     headers: {
-                        /** @description Segundos hasta el siguiente intento. */
+                        /** @description Opcional: segundos hasta el siguiente intento, iguales a retryAfter, solo cuando la respuesta incluye esa metadata. */
                         "Retry-After"?: number;
                         [name: string]: unknown;
                     };
@@ -38331,7 +38331,7 @@ export interface paths {
                 /** @description Service Unavailable; Assistant.Provider.Unavailable */
                 503: {
                     headers: {
-                        /** @description Segundos hasta el siguiente intento. */
+                        /** @description Opcional: segundos hasta el siguiente intento, iguales a retryAfter, solo cuando la respuesta incluye esa metadata. */
                         "Retry-After"?: number;
                         [name: string]: unknown;
                     };
@@ -40292,7 +40292,7 @@ export interface paths {
                 /** @description Service Unavailable; Assistant.Provider.Unavailable */
                 503: {
                     headers: {
-                        /** @description Segundos hasta el siguiente intento. */
+                        /** @description Opcional: segundos hasta el siguiente intento, iguales a retryAfter, solo cuando la respuesta incluye esa metadata. */
                         "Retry-After"?: number;
                         [name: string]: unknown;
                     };
