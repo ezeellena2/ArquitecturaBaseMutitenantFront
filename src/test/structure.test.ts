@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
+const src = path.resolve(import.meta.dirname, "..");
 const areas = path.resolve(import.meta.dirname, "../areas");
 const modules = path.resolve(import.meta.dirname, "../modules");
 
@@ -59,6 +60,14 @@ function moduleViolation(sourceFile: string, imported: string): string | null {
 // dos módulos): la regla es para el código que se publica.
 const productionFile = (file: string) => !/\.test\.tsx?$|[\\/]test[\\/]|[Tt]estSupport\.tsx?$/.test(file);
 
+// estructura-y-features.md: para subir tres carpetas o más está el alias, y lo que se exporta lleva nombre. Los apoyos de
+// `test/` quedan afuera porque algunos los carga Node desde `scripts/`, que no conoce el alias.
+function importStyleViolation(source: string): string | null {
+  if (/^export default\b|\bas default\b/m.test(source)) return "exporta sin nombre";
+  const climbing = importedModules(source).find((imported) => imported.startsWith("../../../"));
+  return climbing ? `sube tres carpetas: ${climbing}` : null;
+}
+
 describe("estructura de áreas y features", () => {
   it("no importa de un módulo a otro ni de un módulo a un área", () => {
     for (const file of sourceFiles(modules).filter(productionFile)) {
@@ -101,5 +110,20 @@ describe("estructura de áreas y features", () => {
     expect(violation(file, "@/shared/ui/button")).toBeNull();
     expect(violation(file, "../api/roles")).toBeNull();
     expect(importedModules('import { x } from "@/areas/business/users"')).toContain("@/areas/business/users");
+  });
+
+  it("usa el alias en vez de subir tres carpetas y exporta con nombre", () => {
+    const found = sourceFiles(src).filter(productionFile)
+      .map((file) => [path.relative(src, file).replaceAll("\\", "/"), importStyleViolation(readFileSync(file, "utf8"))])
+      .filter(([, violated]) => violated !== null);
+    // La instancia de i18next se importa como la de la librería: `import i18n from "@/shared/i18n"`.
+    expect(found).toEqual([["shared/i18n/index.ts", "exporta sin nombre"]]);
+  });
+
+  it("detecta un import que sube tres carpetas y una exportación sin nombre", () => {
+    expect(importStyleViolation('import { x } from "../../../test/mocks/x.ts";')).toContain("sube tres carpetas");
+    expect(importStyleViolation("export default function Page() {}")).toBe("exporta sin nombre");
+    expect(importStyleViolation("function Page() {}\nexport { Page as default };")).toBe("exporta sin nombre");
+    expect(importStyleViolation('import { x } from "../../lib/x";\nexport function Page() {}')).toBeNull();
   });
 });

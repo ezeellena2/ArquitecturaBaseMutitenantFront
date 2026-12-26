@@ -1,10 +1,10 @@
+/** Qué quiere decir cada rechazo del servidor, en un solo lugar: todos los diálogos de carpetas lo muestran igual. */
 import type { TFunction } from "i18next";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { fetchFormFolderOptions } from "../../api/folders";
 import { chunkIds } from "../../lib/catalogItemBatches";
 
-// Qué quiere decir cada rechazo del servidor, en un solo lugar: todos los diálogos de carpetas lo muestran igual.
 const codeOf = (error: unknown) => (error instanceof ApiError ? error.code : undefined);
 
 /** Dónde va lo que rechazó el servidor: debajo del nombre, debajo del ícono o, si no es de un dato, en la franja. */

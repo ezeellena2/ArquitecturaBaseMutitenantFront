@@ -1,6 +1,10 @@
 // Datos y predicados compartidos con las pruebas globales. Sin acceso al árbol de fuentes.
 export const pantalla = /\/[A-Z][^/]*Page\.(?:test|spec)\.tsx$/;
 
+/** Soporte de pruebas: lo que está en una carpeta `test/` o importa de una (galerías, fixtures, `testSupport`). */
+export const esSoporteDePrueba = (ruta, texto) => /(?:^|\/)test\/|[Tt]estSupport\.tsx?$/.test(ruta) ||
+  /\bfrom\s+["'](?:@\/test\/|(?:\.\.?\/)+(?:[^"']*\/)?test\/)/.test(texto);
+
 // Avisos efímeros de pestaña y store PKCE que sobreviven a redirecciones completas OIDC (sin tokens ni datos del servidor).
 export const frozenSessionStorageAuthFiles = new Set([
   "areas/public/auth/lib/loginEmail.ts",

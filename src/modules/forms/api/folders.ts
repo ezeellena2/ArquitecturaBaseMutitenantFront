@@ -1,3 +1,7 @@
+/**
+ * Las rutas de carpetas (E26) y sus claves de caché. El menú, los paneles y los selectores cuelgan de una sola raíz, así un guardado los
+ * refresca juntos.
+ */
 import { api } from "@/shared/api/httpClient";
 import { organizationFormPath, organizationFormsPath } from "@/shared/api/recordFiles";
 import type { ResourceOptions } from "@/shared/api/resourceOptions";
@@ -21,8 +25,6 @@ import type {
   UpdateFormFolderRequest,
 } from "./types";
 
-// Las rutas de carpetas (E26) y sus claves de caché. El menú, los paneles y los selectores cuelgan de una sola raíz, así un guardado los
-// refresca juntos.
 const base = `${organizationFormsPath}/folders`;
 const folderPath = (id: string) => `${base}/${encodeURIComponent(id)}`;
 const catalogPath = (id: string) => `${organizationFormsPath}/catalogs/${encodeURIComponent(id)}`;

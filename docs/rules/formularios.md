@@ -5,7 +5,8 @@
 ## Cómo se hace
 - Todo formulario usa react-hook-form + zod, mensajes i18n y defaultValues de lo guardado; el editor se desmonta por key si cambia su registro.
 - Diálogo: Dialog, título/campos/botonera y useRestoreFocusOnClose; se monta sólo abierto.
-- Con cambios pendientes, `useUnsavedChangesGuard` pide confirmar al abandonar el editor, incluso con Atrás. En la misma ruta solo bloquea cambios de los parámetros que identifican el editor (`searchKeys`). Al recargar pregunta el navegador. También guarda lo escrito si la sesión se cierra: la pantalla espera a que la persona vuelva a ingresar ([datos-y-api](datos-y-api.md), «Sesión vencida»). Lo que se escribe fuera de un editor y no pregunta al salir, como la caja de un chat, lo anota `useUnsavedWork`. Un diálogo no anota nada: con uno abierto, un mantenimiento tampoco saca la pantalla.
+- **Nadie pierde lo que escribió.** Sigue en pantalla si falla el guardado ([errores](errores.md)), si otra persona cambió lo mismo, si se cierra la sesión ([datos-y-api](datos-y-api.md), «Sesión vencida»), si la organización entra en mantenimiento o si llega un aviso, como términos nuevos. Si un permiso cambia y ya no se puede guardar, la pantalla dice que no se guardó. Solo lo descarta la persona: al salir del editor, también con Atrás, le pregunta `useUnsavedChangesGuard`, y al recargar, el navegador. En la misma ruta solo bloquea cambios de los parámetros que identifican el editor (`searchKeys`). Lo que se escribe fuera de un editor y no pregunta al salir, como la caja de un chat, lo anota `useUnsavedWork`. Un diálogo no anota nada: con uno abierto, un mantenimiento tampoco saca la pantalla.
+  - **Tampoco al elegir** (162, que generaliza la 113): cambiar un tipo, una acción o una opción conserva lo escrito que sigue sirviendo (el nombre, la ayuda, el mensaje), y lo que se pierde se avisa antes de cambiar, con lo que se va: «¿Cambiar a Número? Se quitan las 4 opciones.».
 - Pantalla: Page/backTo + useEditPage (409, franja y aviso al salir con cambios; la banda no dice «Cambios sin guardar») + useEditForm (borrador y versión).
 - Una Section por tema, título arena y SectionFields (16 arriba, 20 costados/abajo; relleno móvil según variante). El encabezado de una Section lleva el título y, a la derecha, su acción y un ⋮ con lo demás. Qué va a la vista y qué en el ⋮ sigue a [pantallas y UI](pantallas-y-ui.md) (209). «Opciones» de un catálogo, como en ArquitecturaBase, lleva a la vista «Agregar opción», «Agregar campos · N», «Importar» y «Exportar», y en el ⋮ la plantilla, el orden y los códigos (126). Nunca cantidades: lo que hay se ve en la tabla y en el paginado (decisión del usuario del 2026-10-26).
 - Dos columnas iguales por caja; tres sólo para datos cortos; texto largo ocupa todas. Campos simples según tipo y FormField con rótulo/error/aria-describedby. Un select toma el ancho de su opción más larga: sin anchos fijos que corten el texto.
@@ -35,13 +36,12 @@
 - Operaciones privadas retiran cuerpos/claves/callbacks al abandonar, revocar o limpiar caché, sin contextos UNSAFE_ ni inspección del router.
 - Medidas, PhoneBand, FixedActions y hojas móviles: [responsive](responsive.md); coordinación de guardado/publicación: [sitio público](../../../ArquitecturaBaseMutitenant/docs/features/sitio-publico.md).
 - **Una pantalla de ajustes se arma como Configuración** (traspaso 9): zonas a todo el ancho, una debajo de la otra, y «Guardar» en la banda, apagado sin cambios. Cada zona es una cosa que se guarda junta, como una conexión, con sus campos en el orden en que se completan y cada botón al lado de su dato (213). Sus campos siguen en columnas iguales por caja, no del ancho de lo que llevan (163; allá, PF1-A los mide por su contenido). Lo que se lee de una cuenta va en renglones de columnas fijas (el dato, el valor, su estado y su acción), la misma pieza en «Mi cuenta» y en la administración. Mientras carga, dibuja sus zonas, sin los botones de la banda (160, [datos y API](datos-y-api.md)).
-- **Ninguna elección se descarta en silencio** (162, que generaliza la 113): cambiar un tipo, una acción o una opción conserva lo escrito que sigue sirviendo (el nombre, la ayuda, el mensaje), y lo que se pierde se avisa antes de cambiar, con lo que se va: «¿Cambiar a Número? Se quitan las 4 opciones.».
 - **El tope se ve al llegar** (269): en Formularios, un texto con `maxLength` usa `MaxLengthInput`, de `modules/forms/components/catalog/CatalogCells.tsx`. Al llegar al tope muestra «35/35» adentro del campo, como el texto de una opción (KAN-167). En `Input` y `Textarea` de toda la app sigue pendiente, en el backlog del back.
 - **Un dato que sirve para dos cosas dice el estado de cada una:** «Verificado» es entrar con el número, y el chat y los avisos van aparte, con la acción que los arregla (159). Quitar va en rojo antes de confirmar, también un medio de ingreso, y las altas dicen «Agregar …».
 
 ## Prohibido
 - Diálogo sobre diálogo, tabla en diálogo (salvo la revisión y la grilla de importar opciones, E12), confirmación irreversible con ✕, la de algo que destruye sin su acción en rojo lleno, o rojo lleno en algo que no destruye, como aprobar (161).
-- Cambiar un tipo, una acción o una opción y perder lo escrito sin avisar (162).
+- Perder lo escrito sin avisar, sea por un error, un permiso, la sesión, un aviso o una elección (162).
 - Paneles/filas expandidos salvo permisos y las zonas que escribe una etapa, como las de la carga (88), las de una pregunta de catálogo, que arrancan plegadas con su resumen (145), y los pasos del alta de ARCA, con los hechos plegados y los siguientes apagados (152); columnas distintas en una caja; controles a medio ancho sin contenido.
 - Casillas sueltas, switch para guardar, ayudas no pedidas o error de formulario pasajero.
 - Input number para montos, input date crudo, opciones/decimales locales o base tomada de un GET ajeno.
@@ -51,7 +51,7 @@
 - `src/areas/business/roles/pages/RoleEditorPage.tsx` (E4) y `src/areas/personal/account/components/AccountDeletionDialog.tsx` (E4).
 
 ## Lo verifica
-- `useUnsavedChangesGuard.test.tsx` (E1) comprueba salida, descarte y navegación. `ConfirmDialog.test.tsx` (E1) comprueba el foco y la confirmación destructiva.
+- `useUnsavedChangesGuard.test.tsx` (E1) comprueba salida, descarte y navegación; `sessionHold.test.tsx` (E25), la sesión que se cierra, y `ConcurrencyBanner.test.tsx` (E1), seguir editando después de un 409. Un permiso o un aviso que llega mientras se escribe se prueba en su pantalla. `ConfirmDialog.test.tsx` (E1) comprueba el foco y la confirmación destructiva.
 - `submit-buttons.test.ts` (E7), `harness.test.ts` (E0): botones y formato/referencias; `validation-limits.test.ts` (C10): límites sin literales en áreas y módulos.
 
 ## Detalle
