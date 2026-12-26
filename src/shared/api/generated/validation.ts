@@ -563,6 +563,17 @@ export const validationConstraints = {
       "maxItems": 20
     }
   },
+  "CreateFormFolderHttpRequest": {
+    "name": {
+      "maxLength": 80
+    },
+    "icon": {
+      "maxLength": 32
+    },
+    "formIds": {
+      "maxItems": 200
+    }
+  },
   "CreateFormHttpRequest": {
     "name": {
       "maxLength": 80
@@ -723,6 +734,11 @@ export const validationConstraints = {
   "FormApprovalDecisionHttpRequest": {
     "reason": {
       "maxLength": 500
+    }
+  },
+  "FormAssignedFoldersResponse": {
+    "folderIds": {
+      "maxItems": 500
     }
   },
   "FormAuthoringCatalogContent": {
@@ -993,6 +1009,13 @@ export const validationConstraints = {
     "usedByCount": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "folders": {
+      "maxItems": 3
+    },
+    "folderCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "FormCatalogSampleContactsResponse": {
@@ -1239,6 +1262,13 @@ export const validationConstraints = {
     "ownCount": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "folders": {
+      "maxItems": 3
+    },
+    "folderCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "FormEntryLocation": {
@@ -1316,6 +1346,58 @@ export const validationConstraints = {
       "maximum": 2147483647
     },
     "deactivated": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormFolderDetailResponse": {
+    "subfolderCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "formCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "catalogCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "directFormCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "directCatalogCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormFolderMenuResponse": {
+    "folders": {
+      "maxItems": 500
+    }
+  },
+  "FormFolderPanelResponse": {
+    "catalogCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "forms": {
+      "maxItems": 100
+    },
+    "totalFormCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "subfolders": {
+      "maxItems": 499
+    }
+  },
+  "FormFolderPanelSubfolderItem": {
+    "forms": {
+      "maxItems": 100
+    },
+    "totalFormCount": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -1452,6 +1534,13 @@ export const validationConstraints = {
       "maximum": 2147483647
     },
     "pending": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "folders": {
+      "maxItems": 3
+    },
+    "folderCount": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -2125,6 +2214,13 @@ export const validationConstraints = {
     "pending": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "folders": {
+      "maxItems": 3
+    },
+    "folderCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "FormTemplateCatalog": {
@@ -2194,6 +2290,9 @@ export const validationConstraints = {
     "format": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "systemFolderKey": {
+      "maxLength": 64
     }
   },
   "FormTemplateFilterCountsResponse": {
@@ -2381,6 +2480,11 @@ export const validationConstraints = {
     "currency": {
       "minLength": 3,
       "maxLength": 3
+    }
+  },
+  "MoveFormFolderHttpRequest": {
+    "icon": {
+      "maxLength": 32
     }
   },
   "MoveFormTemplateCategoryHttpRequest": {
@@ -2889,6 +2993,42 @@ export const validationConstraints = {
     }
   },
   "PagedResultOfFormEntryOptionResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfFormFolderFormOptionRow": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfFormFolderOptionRow": {
     "page": {
       "minimum": -2147483648,
       "maximum": 2147483647
@@ -3954,6 +4094,13 @@ export const validationConstraints = {
     "pending": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "folders": {
+      "maxItems": 3
+    },
+    "folderCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "PendingGroup": {
@@ -4235,6 +4382,9 @@ export const validationConstraints = {
       "minimum": -2147483648,
       "maximum": 2147483647
     },
+    "formIds": {
+      "maxItems": 200
+    },
     "forms": {
       "maxItems": 3
     },
@@ -4456,6 +4606,11 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "UpdateAssignedFoldersHttpRequest": {
+    "folderIds": {
+      "maxItems": 500
+    }
+  },
   "UpdateAssistantConversationHttpRequest": {
     "title": {
       "maxLength": 80
@@ -4576,6 +4731,22 @@ export const validationConstraints = {
     },
     "offerWhen": {
       "maxLength": 500
+    }
+  },
+  "UpdateFormFolderFormsHttpRequest": {
+    "addFormIds": {
+      "maxItems": 200
+    },
+    "removeFormIds": {
+      "maxItems": 200
+    }
+  },
+  "UpdateFormFolderHttpRequest": {
+    "name": {
+      "maxLength": 80
+    },
+    "icon": {
+      "maxLength": 32
     }
   },
   "UpdateFormPersonDataHttpRequest": {
@@ -6049,6 +6220,12 @@ export const schemaEnums = {
     "BankFromAccount",
     "Amount",
     "Date"
+  ],
+  "FormFolderOpenTarget": [
+    "Records",
+    "Approvals",
+    "Entry",
+    "Design"
   ],
   "FormOverviewStatusFilter": [
     "Active",

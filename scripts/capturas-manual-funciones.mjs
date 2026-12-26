@@ -20,6 +20,7 @@ export const cases = [
   ["organizacion/conectar-un-cliente-mcp", "mcp", "mcp-integracion-comentarios-con-comentarios"],
   ["formularios/index", "21", "frm-formularios-21-activos"],
   ["formularios/catalogos", "13", "frm-catalogo-13-campos"],
+  ["formularios/carpetas", "21", "frm-formularios-21-activos"],
   ["formularios/publicar", "20", "frm-editor-20-en-la-app-y-por-whatsapp"],
   ["formularios/cargar", "20", "frm-cargar-respuesta-nueva-respuesta"],
   ["formularios/aprobar", "21", "frm-respuesta-aprobacion-por-aprobar"],
@@ -30,6 +31,7 @@ export const cases = [
   ["whatsapp/difusiones", "11", "wa-difusiones-lista"],
   ["asistente/index", "25", "asistente-org-25-inicio-vacio"],
   ["asistente/acciones", "acciones-del-asistente", "asistente-org-acciones-invitacion-de-usuario"],
+  ["asistente/acciones-carpetas", "acciones-del-asistente", "asistente-org-acciones-baja-de-rol"],
   ["asistente/reportes", "catalogo-y-reportes", "asistente-org-reporte-reporte-listo"],
   ["plataforma/index", "base-12", "organizaciones-lista"],
   ["plataforma/organizaciones", "mcp", "organizacion-mcp-modulos"],
@@ -104,6 +106,42 @@ async function main(args) {
         path: `/api/organization/forms/${new URL(entry.app.path, origin).searchParams.get("route").split("/").at(-1)}/publication-checks`, status: 200, body: {
           contentHash: "b".repeat(64), canPublish: true, nextVersionNumber: 3, hasConnectedNumber: true, hasAccountWithoutFlow: false,
           issues: [], changes: [], warnings: [], nextRecordNumber: "PED-000046", reactivates: false, componentCount: 9 } });
+      // La galería de la 21 es anterior a las carpetas: acá van las del ejemplo del manual, con una abierta.
+      if (name === "formularios/carpetas") {
+        const folder = (id, title, icon) => ({ id, name: title, icon, systemKey: null, version: 1 });
+        const forms = (...names) => ({ forms: names.map((title, index) => ({ id: `${title}-${index}`, name: title, openTarget: "Records", canAddRecord: true })),
+          totalFormCount: names.length, hasMoreForms: false });
+        const sales = folder("ventas", "Ventas", "💼");
+        const [row] = entry.app.responses.find(r => r.path === "/api/organization/forms").body.items;
+        const rows = [["Pedido de repuestos", [["compras", "Compras", "🛒", null], ["mayoristas", "Mayoristas", "📦", "Ventas"]]],
+          ["Reclamo de un cliente", [["ventas", "Ventas", "💼", null]]], ["Visita a cliente", [["ventas", "Ventas", "💼", null]]]];
+        entry.app.responses.unshift(
+          { method: "GET", path: "/api/organization/forms", status: 200, body: { page: 1, pageSize: 10, totalCount: rows.length, totalPages: 1, hasPrevious: false, hasNext: false,
+            items: rows.map(([title, folders], index) => ({ ...row, id: `form-${index}`, name: title, pending: 0,
+              folders: folders.map(([id, label, icon, parentName]) => ({ id, name: label, icon, parentName })), folderCount: folders.length })) } },
+          { method: "GET", path: "/api/organization/forms/filter-counts", status: 200, body: { all: rows.length, deactivated: 0 } },
+          { method: "GET", path: "/api/organization/forms/folders/menu", status: 200, body: { canManageFolders: true,
+            folders: [folder("compras", "Compras", "🛒"), folder("personas", "Recursos humanos", "👥"), sales] } },
+          { method: "GET", path: "/api/organization/forms/folders/ventas/panel", status: 200, body: { ...sales, canManage: true, catalogCount: 2,
+            ...forms("Reclamo de un cliente", "Visita a cliente"), subfolders: [
+              { ...folder("mayoristas", "Mayoristas", "📦"), ...forms("Pedido de repuestos") }, { ...folder("minoristas", "Minoristas", "🏪"), ...forms() }] } },
+        );
+        entry.app.readyTexts = ["Mayoristas"];
+        entry.app.actions = [{ type: "click", role: "button", name: "Ventas" }];
+      }
+      // La misma conversación, con el pedido de borrar una carpeta y lo que se lleva.
+      if (name === "asistente/acciones-carpetas") {
+        const title = "Borrar la carpeta Ventas";
+        entry.app = JSON.parse(JSON.stringify(entry.app)
+          .replaceAll("Baja de Ventas mayoristas", title)
+          .replaceAll("Baja de rol", "Borrado de carpeta")
+          .replace("Dá de baja el rol Ventas mayoristas, ya no lo usamos.", "Borrá la carpeta Ventas, ya no la usamos.")
+          .replace("Te preparé dar de baja el rol Ventas mayoristas. Se confirma desde Roles.", "Te preparé el borrado de la carpeta Ventas. Sus formularios y catálogos se conservan.")
+          .replaceAll('"roles.remove"', '"formfolders.remove"')
+          .replace('"label":"Ventas mayoristas"', '"label":"Ventas","detail":"2 subcarpetas, 3 formularios y 2 catálogos. Los formularios y los catálogos se conservan."'));
+        entry.app.readyText = undefined;
+        entry.app.readyTexts = ["Borrado de carpeta"];
+      }
       if (name === "organizacion/index") entry.app.readyTexts = ["Para resolver", "Invitaciones vencidas"];
       if (name === "organizacion/auditoria") {
         entry.app.path = "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fauditoria";

@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
 import type { Permissions } from "@/auth/usePermissions";
-import { useCurrentBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
+import { useCurrentBreadcrumbLeaf, useCurrentBreadcrumbTrail } from "@/shared/hooks/useBreadcrumbLeaf";
 import { findNavigationPanelEntry, isChildOfNavigationLink } from "../navigation/administration";
 import type { NavigationConfig } from "../navigation/types";
 import { canOpen } from "../navigation/visible";
@@ -14,12 +14,17 @@ export function Breadcrumbs({ navigation, permissions }: { navigation: Navigatio
   const { t } = useTranslation();
   const pathname = useLocation().pathname.replace(/\/+$/, "") || "/";
   const leaf = useCurrentBreadcrumbLeaf();
+  const trail = useCurrentBreadcrumbTrail();
   const home = navigation.breadcrumbRoot ?? navigation.links.find((link) => !link.contributed);
   if (!home) return null;
 
   const crumbs: { label: string; to?: string; current?: boolean }[] = [];
   const administration = findNavigationPanelEntry(navigation, pathname);
-  if (administration) {
+  if (trail && trail.length > 0) {
+    for (const item of trail) crumbs.push({ label: item.label, to: item.to });
+    if (leaf) crumbs.push({ label: leaf, current: true });
+    else if (crumbs.length > 0) crumbs[crumbs.length - 1] = { ...crumbs[crumbs.length - 1], current: true };
+  } else if (administration) {
     const { link, section } = administration;
     const onLink = !isChildOfNavigationLink(link, pathname);
     if (section) crumbs.push({ label: t(section.labelKey) });
@@ -44,9 +49,10 @@ export function Breadcrumbs({ navigation, permissions }: { navigation: Navigatio
       <li className="min-w-0 wrap-break-word" aria-current={pathname === home.path && crumbs.length === 0 ? "page" : undefined}>
         {pathname === home.path ? t(home.labelKey) : <Link to={home.path} className="hover:underline">{t(home.labelKey)}</Link>}
       </li>
-      {crumbs.map((crumb) => [
-        <li key={`${crumb.label}-separador`} aria-hidden="true">{"/"}</li>,
-        <li key={crumb.label} className="min-w-0 wrap-break-word" aria-current={crumb.current ? "page" : undefined}>
+      {/* Por su lugar y no por su nombre: una carpeta y su formulario pueden llamarse igual. */}
+      {crumbs.map((crumb, index) => [
+        <li key={`${index}-separador`} aria-hidden="true">{"/"}</li>,
+        <li key={index} className="min-w-0 wrap-break-word" aria-current={crumb.current ? "page" : undefined}>
           {crumb.to ? <Link to={crumb.to} className="hover:underline">{crumb.label}</Link> : crumb.label}
         </li>,
       ])}
