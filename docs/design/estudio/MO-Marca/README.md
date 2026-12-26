@@ -26,6 +26,7 @@ Desde el front, `node scripts/estudio-diseno/servidor.mjs 4231` y abrí [el edit
 - La lista de letras se ve en Inter salvo Public Sans, porque las otras todavía no están en el proyecto. En la app cada nombre va con su letra.
 - Los recuadros con línea de puntos («Sin el ajuste se vería así» y «Muestra para comparar») son para aprobar y no van en la pantalla.
 - El ícono de IA de la barra de arriba lo agrega Base de IA en todas las pantallas. Acá no está.
+- Por WhatsApp y desde un programa conectado, cómo queda se cuenta por escrito y con el enlace a la app. La foto dibujada en `MO-Canales` no va (Ezequiel, 26/12/2026).
 - El correo es el de una regla de un formulario, como sale hoy: lo manda la aplicación y no lleva botón. La invitación no cambia.
 - Los logos de Aurora, Andina y Grupo Delta son inventados.
 
