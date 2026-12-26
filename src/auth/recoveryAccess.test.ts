@@ -19,12 +19,6 @@ describe("recoveryAccess", () => {
     expect(recoveryAccess("/", mainSiteHost)).toBe("consumer");
   });
 
-  it("en el principal respeta el acceso pedido en la dirección y en storefront lo ignora", () => {
-    expect(recoveryAccess("/aceptar-terminos", mainSiteHost, "?resume=1&access=business")).toBe("business");
-    expect(recoveryAccess("/aceptar-terminos", mainSiteHost, "?resume=1&access=platform")).toBe("platform");
-    expect(recoveryAccess("/aceptar-terminos", publicSiteHost("grupo-delta"), "?resume=1&access=business")).toBe("consumer");
-  });
-
   it("recuerda la organización junto al acceso, solo su id, y la olvida al pasar a otro perfil", () => {
     rememberRecoveryAccess("business", "org-a");
     expect({ ...sessionStorage }).toEqual({ "arquitecturabasemt.last-access": "business:org-a" });
@@ -34,5 +28,11 @@ describe("recoveryAccess", () => {
     rememberRecoveryAccess("consumer", "personal");
     expect(recoveryAccess("/cuenta", mainSiteHost)).toBe("consumer");
     expect(recoveryOrganization("business")).toBeUndefined();
+  });
+
+  it("en el principal respeta el acceso pedido en la dirección y en storefront lo ignora", () => {
+    expect(recoveryAccess("/aceptar-terminos", mainSiteHost, "?resume=1&access=business")).toBe("business");
+    expect(recoveryAccess("/aceptar-terminos", mainSiteHost, "?resume=1&access=platform")).toBe("platform");
+    expect(recoveryAccess("/aceptar-terminos", publicSiteHost("grupo-delta"), "?resume=1&access=business")).toBe("consumer");
   });
 });
