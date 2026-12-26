@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { BrandLogo } from "./BrandLogo";
 import { useBrand } from "../brandContext";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -47,12 +48,14 @@ export interface SidebarProps {
   /** El panel de un módulo que está abierto (WhatsApp), uno a la vez con Gestión y Administración. */
   openModulePanel?: NavigationPanelKey | null;
   onToggleModulePanel?: (panel: NavigationPanelKey) => void;
+  /** Secciones dinámicas que los módulos ubican entre los módulos y Administración. */
+  dynamicSections?: ReactNode;
   onToggleCollapsed: () => void;
 }
 
 
 /// El menú lateral de la compu. En el teléfono no existe: la app lleva la barra de abajo y «Más» (tableros M-*).
-export function Sidebar({ navigation, account, context, collapsed, managementOpen = false, onToggleManagement, administrationOpen, onToggleAdministration, openModulePanel = null, onToggleModulePanel, onToggleCollapsed }: SidebarProps) {
+export function Sidebar({ navigation, account, context, collapsed, managementOpen = false, onToggleManagement, administrationOpen, onToggleAdministration, openModulePanel = null, onToggleModulePanel, dynamicSections, onToggleCollapsed }: SidebarProps) {
   const { t } = useTranslation();
   const brand = useBrand();
   const { pathname } = useLocation();
@@ -126,6 +129,7 @@ export function Sidebar({ navigation, account, context, collapsed, managementOpe
           </li>;
         })}
       </ul>
+      {dynamicSections}
       {/* Abajo de todo, con una línea a todo el ancho del menú y aire arriba y abajo. */}
       {navigation.administration ? <div className={cn(sidebarItemClass, "menu-pie mt-auto")}>
         <button type="button" aria-expanded={administrationOpen} aria-label={t(navigation.administration.labelKey)}

@@ -834,6 +834,86 @@
               "discardedRetentionDays": "Borrar los descartados"
             }
           }
+        },
+        "folders": {
+          "assign": {
+            "name": "Carpetas de un formulario",
+            "open": "Revisar cambios",
+            "applied": "Carpetas del formulario guardadas",
+            "appliedLink": "Ver el formulario",
+            "target": "Formulario",
+            "noPermission": "Ya no tenés el permiso «Diseñar formularios».",
+            "noTarget": "El formulario ya no está en la organización.",
+            "fields": {
+              "foldersAdded": "Se suma",
+              "foldersRemoved": "Se quita"
+            }
+          }
+        }
+      },
+      "formfolders": {
+        "create": {
+          "name": "Carpeta nueva",
+          "open": "Revisar y crear",
+          "applied": "Carpeta creada",
+          "appliedLink": "Ver la carpeta",
+          "reviewLink": "Revisar en Formularios",
+          "noPermission": "Ya no tenés el permiso «Diseñar formularios».",
+          "fields": {
+            "name": "Nombre",
+            "parentFolder": "Destino",
+            "icon": "Ícono"
+          }
+        },
+        "edit": {
+          "name": "Cambio de carpeta",
+          "open": "Revisar cambios",
+          "applied": "Carpeta cambiada",
+          "appliedLink": "Ver la carpeta",
+          "target": "Carpeta",
+          "noPermission": "Ya no tenés el permiso «Diseñar formularios».",
+          "noTarget": "La carpeta ya no está en la organización.",
+          "fields": {
+            "name": "Nombre",
+            "icon": "Ícono"
+          }
+        },
+        "move": {
+          "name": "Cambio de lugar de una carpeta",
+          "open": "Revisar y mover",
+          "applied": "Carpeta movida",
+          "appliedLink": "Ver la carpeta",
+          "target": "Carpeta",
+          "noPermission": "Ya no tenés el permiso «Diseñar formularios».",
+          "noTarget": "La carpeta ya no está en la organización.",
+          "fields": {
+            "parentFolder": "Destino",
+            "icon": "Ícono"
+          }
+        },
+        "remove": {
+          "name": "Borrado de carpeta",
+          "open": "Revisar y borrar",
+          "applied": "Carpeta borrada",
+          "target": "Carpeta",
+          "targetDetail": "Contenido",
+          "noPermission": "Ya no tenés el permiso «Diseñar formularios».",
+          "noTarget": "La carpeta ya no está en la organización."
+        },
+        "forms": {
+          "assign": {
+            "name": "Formularios de una carpeta",
+            "open": "Revisar cambios",
+            "applied": "Formularios de la carpeta guardados",
+            "appliedLink": "Ver la carpeta",
+            "target": "Carpeta",
+            "noPermission": "Ya no tenés el permiso «Diseñar formularios».",
+            "noTarget": "La carpeta ya no está en la organización.",
+            "fields": {
+              "formsAdded": "Se suma",
+              "formsRemoved": "Se quita"
+            }
+          }
         }
       },
       "formcatalogs": {
@@ -844,6 +924,21 @@
           "target": "Catálogo",
           "noPermission": "Ya no tenés el permiso «Administrar catálogos».",
           "noTarget": "El catálogo ya no está disponible para descartar."
+        },
+        "folders": {
+          "assign": {
+            "name": "Carpetas de un catálogo",
+            "open": "Revisar cambios",
+            "applied": "Carpetas del catálogo guardadas",
+            "appliedLink": "Ver el catálogo",
+            "target": "Catálogo",
+            "noPermission": "Ya no tenés el permiso «Administrar catálogos».",
+            "noTarget": "El catálogo ya no está en la organización.",
+            "fields": {
+              "foldersAdded": "Se suma",
+              "foldersRemoved": "Se quita"
+            }
+          }
         }
       },
       "catalogoptions": {

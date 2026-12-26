@@ -260,3 +260,25 @@ export type PagedFormRecordHistory = ApiSchemas["PagedResultOfFormRecordHistoryR
 export type FormRecordCorrection = ApiSchemas["FormRecordCorrectionResponse"];
 export type FormRecordCorrected = ApiSchemas["FormRecordCorrectedResponse"];
 export type FormRecordVoidRequest = ApiSchemas["FormRecordVoidHttpRequest"];
+
+// Carpetas de formularios y catálogos (E26).
+export type CreateFormFolderRequest = ApiSchemas["CreateFormFolderHttpRequest"];
+export type UpdateFormFolderRequest = ApiSchemas["UpdateFormFolderHttpRequest"];
+export type MoveFormFolderRequest = ApiSchemas["MoveFormFolderHttpRequest"];
+export type UpdateFormFolderFormsRequest = ApiSchemas["UpdateFormFolderFormsHttpRequest"];
+export type UpdateAssignedFoldersRequest = ApiSchemas["UpdateAssignedFoldersHttpRequest"];
+export type FormFolderBadge = ApiSchemas["FormFolderBadge"];
+export type FormFolderOpenTarget = ApiSchemas["FormFolderOpenTarget"];
+export type FormFolderMenuRootItem = ApiSchemas["FormFolderMenuRootItem"];
+export type FormFolderMenuResponse = ApiSchemas["FormFolderMenuResponse"];
+export type FormFolderMenuFormItem = ApiSchemas["FormFolderMenuFormItem"];
+export type FormFolderPanelSubfolderItem = ApiSchemas["FormFolderPanelSubfolderItem"];
+export type FormFolderPanelResponse = ApiSchemas["FormFolderPanelResponse"];
+export type FormFolderDetailResponse = ApiSchemas["FormFolderDetailResponse"];
+export type FormFolderCreatedResponse = ApiSchemas["FormFolderCreatedResponse"];
+export type FormFolderOptionRow = ApiSchemas["FormFolderOptionRow"];
+export type PagedResultOfFormFolderOptionRow = ApiSchemas["PagedResultOfFormFolderOptionRow"];
+export type FormFolderFormOptionRow = ApiSchemas["FormFolderFormOptionRow"];
+export type PagedResultOfFormFolderFormOptionRow = ApiSchemas["PagedResultOfFormFolderFormOptionRow"];
+export type FormAssignedFoldersResponse = ApiSchemas["FormAssignedFoldersResponse"];
+export type FormTemplateSystemFolderResponse = ApiSchemas["FormTemplateSystemFolderResponse"];

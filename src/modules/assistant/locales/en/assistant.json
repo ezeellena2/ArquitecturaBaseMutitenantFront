@@ -834,6 +834,86 @@
               "discardedRetentionDays": "Delete discarded documents"
             }
           }
+        },
+        "folders": {
+          "assign": {
+            "name": "Folders for a form",
+            "open": "Review changes",
+            "applied": "Form folders saved",
+            "appliedLink": "View form",
+            "target": "Form",
+            "noPermission": "You no longer have the “Design forms” permission.",
+            "noTarget": "The form is no longer in the organization.",
+            "fields": {
+              "foldersAdded": "Added",
+              "foldersRemoved": "Removed"
+            }
+          }
+        }
+      },
+      "formfolders": {
+        "create": {
+          "name": "New folder",
+          "open": "Review and create",
+          "applied": "Folder created",
+          "appliedLink": "View folder",
+          "reviewLink": "Review in Forms",
+          "noPermission": "You no longer have the “Design forms” permission.",
+          "fields": {
+            "name": "Name",
+            "parentFolder": "Destination",
+            "icon": "Icon"
+          }
+        },
+        "edit": {
+          "name": "Folder change",
+          "open": "Review changes",
+          "applied": "Folder changed",
+          "appliedLink": "View folder",
+          "target": "Folder",
+          "noPermission": "You no longer have the “Design forms” permission.",
+          "noTarget": "The folder is no longer in the organization.",
+          "fields": {
+            "name": "Name",
+            "icon": "Icon"
+          }
+        },
+        "move": {
+          "name": "Folder move",
+          "open": "Review and move",
+          "applied": "Folder moved",
+          "appliedLink": "View folder",
+          "target": "Folder",
+          "noPermission": "You no longer have the “Design forms” permission.",
+          "noTarget": "The folder is no longer in the organization.",
+          "fields": {
+            "parentFolder": "Destination",
+            "icon": "Icon"
+          }
+        },
+        "remove": {
+          "name": "Folder deletion",
+          "open": "Review and delete",
+          "applied": "Folder deleted",
+          "target": "Folder",
+          "targetDetail": "Contents",
+          "noPermission": "You no longer have the “Design forms” permission.",
+          "noTarget": "The folder is no longer in the organization."
+        },
+        "forms": {
+          "assign": {
+            "name": "Forms in a folder",
+            "open": "Review changes",
+            "applied": "Folder forms saved",
+            "appliedLink": "View folder",
+            "target": "Folder",
+            "noPermission": "You no longer have the “Design forms” permission.",
+            "noTarget": "The folder is no longer in the organization.",
+            "fields": {
+              "formsAdded": "Added",
+              "formsRemoved": "Removed"
+            }
+          }
         }
       },
       "formcatalogs": {
@@ -844,6 +924,21 @@
           "target": "Catalog",
           "noPermission": "You no longer have the Manage catalogs permission.",
           "noTarget": "The catalog is no longer available to discard."
+        },
+        "folders": {
+          "assign": {
+            "name": "Folders for a catalog",
+            "open": "Review changes",
+            "applied": "Catalog folders saved",
+            "appliedLink": "View catalog",
+            "target": "Catalog",
+            "noPermission": "You no longer have the “Manage catalogs” permission.",
+            "noTarget": "The catalog is no longer in the organization.",
+            "fields": {
+              "foldersAdded": "Added",
+              "foldersRemoved": "Removed"
+            }
+          }
         }
       },
       "catalogoptions": {
