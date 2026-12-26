@@ -100,7 +100,6 @@ src/areas/public/site/pages/DirectoryPage.tsx
 src/areas/public/site/pages/LandingPage.tsx
 src/auth/AccessRoute.tsx
 src/auth/AuthProvider.tsx
-src/auth/LegalAcceptanceGate.tsx
 src/auth/ProtectedRoute.tsx
 src/auth/SessionStatusPage.tsx
 src/auth/authConfig.ts

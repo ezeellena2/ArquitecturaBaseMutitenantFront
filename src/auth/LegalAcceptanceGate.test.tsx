@@ -28,7 +28,9 @@ import { clearAccessError } from "@/shared/api/accessErrorStore";
 import type { MeResponse } from "@/shared/api/types";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/shared/ui/dialog";
 import { FakeBroadcastChannel } from "@/test/utils/broadcastChannel";
+import { rereadAll } from "@/test/utils/rereadAll";
 import { announceLegalAccepted } from "./legalAcceptedChannel";
 import { dismissLegalHold } from "./legalHold";
 
@@ -331,5 +333,89 @@ describe("LegalAcceptanceGate", () => {
     expect(attempts.map((a) => a.auth)).toEqual(["Bearer vieja", "Bearer nueva", "Bearer nueva"]);
     expect(attempts[1].key).toBe(attempts[0].key);
     expect(attempts[2].key).toBe(attempts[0].key);
+  });
+
+  describe("con un motivo escrito en un diálogo, que no se anota como algo sin guardar", () => {
+    const withPending: MeResponse = { ...businessUser, pendingLegalDocuments: [{ id: "terms-v2", kind: "Terms", version: 2 }] };
+    let terms: "none" | "published" | "accepted";
+    let keys: (string | null)[];
+
+    function Rejection() {
+      const [open, setOpen] = useState(true);
+      const [reason, setReason] = useState("");
+      const send = useIdempotentMutation(
+        (body: { reason: string }, key) => api.post<{ ok: boolean }>("/api/rejection", body, { headers: { "Idempotency-Key": key } }),
+        { meta: { handlesError: true } },
+      );
+      return <>
+        <p>{open ? "Por aprobar" : "Rechazada"}</p>
+        <Dialog open={open}><DialogContent><DialogTitle>{"Rechazar"}</DialogTitle><DialogDescription>{"Escribí el motivo."}</DialogDescription>
+          <textarea aria-label="Motivo" value={reason} onChange={(event) => setReason(event.target.value)} />
+          <button type="button" onClick={() => send.mutate({ reason }, { onSuccess: () => setOpen(false) })}>{"Rechazar"}</button>
+        </DialogContent></Dialog>
+      </>;
+    }
+
+    async function writeReason() {
+      vi.stubGlobal("BroadcastChannel", FakeBroadcastChannel);
+      terms = "none";
+      keys = [];
+      server.use(
+        http.get("/api/me", () => HttpResponse.json(terms === "published" ? withPending : businessUser)),
+        http.post("/api/rejection", ({ request }) => {
+          keys.push(request.headers.get("idempotency-key"));
+          return terms === "published" ? HttpResponse.json({ code: "Legal.AcceptanceRequired", status: 403 }, { status: 403 }) : HttpResponse.json({ ok: true });
+        }),
+      );
+      const user = userEvent.setup();
+      const client = createQueryClient({ queries: { retry: false }, mutations: { retry: false } });
+      const router = createMemoryRouter([{ element: <Outlet />, children: [
+        { path: "/aceptar-terminos", element: <h1>{"Aceptar términos"}</h1> },
+        { element: <LegalAcceptanceGate />, children: [{ path: "/org/carga", element: <Rejection /> }] },
+      ] }], { initialEntries: ["/org/carga"] });
+      const view = (auth: AuthContextProps) => <AppProviders client={client} authContext={auth}><RouterProvider router={router} /></AppProviders>;
+      const { rerender } = render(view(fixtureAuth("business-admin")));
+      await user.type(await screen.findByRole("textbox", { name: "Motivo" }), "Falta la firma");
+      terms = "published";
+      return { user, client, router, renewSession: () => rerender(view(fixtureAuth("business-admin"))) };
+    }
+    const accept = () => {
+      terms = "accepted";
+      announceLegalAccepted("business", businessUser.id);
+    };
+
+    it("al enviarlo no se pierde y sale una sola vez al aceptar, aunque la sesión se renueve mientras tanto", async () => {
+      const { user, router, renewSession } = await writeReason();
+      await user.click(screen.getByRole("button", { name: "Rechazar" }));
+      expect(await screen.findByRole("dialog", { name: "Actualizamos los términos" })).toBeVisible();
+      expect(router.state.location.pathname).toBe("/org/carga");
+
+      renewSession();
+      expect(screen.getByRole("dialog", { name: "Actualizamos los términos" })).toBeVisible();
+      accept();
+      expect(await screen.findByText("Rechazada")).toBeVisible();
+      expect(keys).toHaveLength(2);
+      expect(keys[1]).toBe(keys[0]);
+    });
+
+    it("al releer la cuenta tampoco se pierde", async () => {
+      const { client, router } = await writeReason();
+      await rereadAll(client);
+      expect(await screen.findByRole("dialog", { name: "Actualizamos los términos" })).toBeVisible();
+      expect(router.state.location.pathname).toBe("/org/carga");
+      accept();
+      await waitFor(() => expect(screen.getByRole("dialog", { name: "Rechazar" })).toBeVisible());
+      expect(screen.getByRole("textbox", { name: "Motivo" })).toHaveValue("Falta la firma");
+      expect(keys).toEqual([]);
+    });
+
+    it("«Salir sin guardar» lo descarta y lleva a aceptar, sin volver a preguntar", async () => {
+      const { user, router } = await writeReason();
+      await user.click(screen.getByRole("button", { name: "Rechazar" }));
+      await user.click(await screen.findByRole("button", { name: "Salir sin guardar" }));
+      expect(await screen.findByRole("heading", { name: "Aceptar términos" })).toBeVisible();
+      expect(router.state.location.pathname).toBe("/aceptar-terminos");
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
   });
 });

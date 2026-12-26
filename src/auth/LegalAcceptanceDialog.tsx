@@ -1,4 +1,4 @@
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useEffectEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { AuthContext } from "react-oidc-context";
 import { useQueryClient } from "@tanstack/react-query";
@@ -8,6 +8,7 @@ import { accountErrorCodes, accountPaths } from "@/shared/api/accountContract";
 import { api } from "@/shared/api/httpClient";
 import { currentUserQueryKey } from "@/shared/api/queryKeys";
 import type { MeResponse } from "@/shared/api/types";
+import { isDialogOpen } from "@/shared/lib/toastClearance";
 import { discardUnsavedWork, hasUnsavedWork } from "@/shared/lib/unsavedWork";
 import { parseAccess } from "@/tenancy/access";
 import { siteOfHost } from "@/tenancy/publicSite";
@@ -21,8 +22,9 @@ export function LegalAcceptanceDialog() {
   const client = useQueryClient();
   const hold = useLegalHold();
 
-  useEffect(() => registerLegalAcceptanceHost(() => {
-    if (!hasUnsavedWork() || siteOfHost(globalThis.location.host).kind === "storefront") return null;
+  const openHold = useEffectEvent((): Promise<boolean> | null => {
+    // Lo que se completa en un diálogo no se anota: también se iría con la pantalla.
+    if (!hasUnsavedWork() && !isDialogOpen() || siteOfHost(globalThis.location.host).kind === "storefront") return null;
     const cached = client.getQueryData<MeResponse>(currentUserQueryKey);
     const profile = auth?.user?.profile;
     const access = parseAccess(profile?.access ?? cached?.access);
@@ -56,7 +58,9 @@ export function LegalAcceptanceDialog() {
         }
       },
     });
-  }), [auth, client]);
+  });
+  // Una sola vez: renovar la sesión cambia `auth`, y volver a anotarse cortaría la espera, con el pedido que tiene que seguir.
+  useEffect(() => registerLegalAcceptanceHost(() => openHold()), []);
 
   if (!hold) return null;
 

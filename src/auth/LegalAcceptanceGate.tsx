@@ -3,6 +3,7 @@ import { Navigate, Outlet, useLocation } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAccessError } from "@/shared/api/accessErrorStore";
 import { accountErrorCodes, accountPagePaths } from "@/shared/api/accountContract";
+import { isDialogOpen } from "@/shared/lib/toastClearance";
 import { useHasUnsavedWork } from "@/shared/lib/unsavedWork";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
 import { PageLoading } from "@/shared/ui/PageLoading";
@@ -10,6 +11,10 @@ import { requestLegalAcceptance, useLegalHold } from "./legalHold";
 import { useSessionHold } from "./sessionHold";
 import { currentUserQueryKey, useCurrentUser } from "./useCurrentUser";
 
+/**
+ * Con términos nuevos sin aceptar, lleva a aceptarlos antes de mostrar la pantalla: el servidor ya no contesta otra cosa. Si hay
+ * algo escrito, la pantalla se queda y los pide encima `LegalAcceptanceDialog`.
+ */
 export function LegalAcceptanceGate() {
   const location = useLocation();
   const queryClient = useQueryClient();
@@ -20,8 +25,10 @@ export function LegalAcceptanceGate() {
   const sessionHeld = useSessionHold() !== null;
   const blocked = accessError?.code === accountErrorCodes.legalAcceptanceRequired;
   const pendingLegal = (data?.pendingLegalDocuments?.length ?? 0) > 0;
-  // Con algo sin guardar, la pantalla no se desmonta: el diálogo encima deja aceptar en otra pestaña sin perder lo escrito.
-  const keepScreen = hasUnsaved || legalHold !== null || sessionHeld;
+  // Con algo sin guardar o un diálogo abierto, la pantalla no se desmonta: el aviso encima deja aceptar en otra pestaña sin perder
+  // lo escrito. Con el bloqueo ya publicado, el diálogo no cuenta: la persona eligió «Salir sin guardar» y sigue abierto detrás.
+  const hasWork = hasUnsaved || !blocked && isDialogOpen();
+  const keepScreen = hasWork || legalHold !== null || sessionHeld;
   const [legalReadFor, setLegalReadFor] = useState<typeof accessError>(null);
 
   useEffect(() => {
@@ -33,10 +40,10 @@ export function LegalAcceptanceGate() {
   }, [accessError, blocked, keepScreen, queryClient]);
 
   useEffect(() => {
-    if ((blocked || pendingLegal) && hasUnsaved && !sessionHeld && legalHold === null) {
+    if ((blocked || pendingLegal) && hasWork && !sessionHeld && legalHold === null) {
       void requestLegalAcceptance();
     }
-  }, [blocked, pendingLegal, hasUnsaved, sessionHeld, legalHold]);
+  }, [blocked, pendingLegal, hasWork, sessionHeld, legalHold]);
 
   if (keepScreen && data) return <Outlet />;
   if (isPending || (blocked && (legalReadFor !== accessError || isFetching))) return <PageLoading />;
