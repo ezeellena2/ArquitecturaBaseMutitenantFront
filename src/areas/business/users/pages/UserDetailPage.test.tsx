@@ -377,6 +377,7 @@ describe("UserDetailPage (tablero Usuario)", () => {
 
     const dialog = await screen.findByRole("dialog", { name: "¿Dar de baja a Lucía Fernández?" });
     expect(dialog).toHaveTextContent("Deja de entrar a Empresa A y a sus empresas. Su cuenta y su perfil personal siguen funcionando.");
+    expect(dialog).not.toHaveTextContent("no se puede recuperar");
     await user.click(within(dialog).getByRole("button", { name: "Dar de baja y guardar" }));
     await waitFor(() => expect(put).toEqual([{ isActive: false, roleIds: ["role-owner"], companies: [], version: 2 }]));
     expect(await screen.findByText("Guardamos los cambios de Lucía Fernández.")).toBeVisible();
@@ -406,7 +407,7 @@ describe("UserDetailPage (tablero Usuario)", () => {
     await open(user, screen.getByRole("button", { name: "Más acciones" }));
     await user.click(await screen.findByRole("menuitem", { name: "Quitar de la organización" }));
     const dialog = await screen.findByRole("dialog", { name: "¿Quitar a Lucía Fernández de Empresa A?" });
-    expect(dialog).toHaveTextContent("Deja de entrar a Empresa A y a sus empresas, y pierde sus roles. Sus correos de delta.ejemplo.com dejan de servirle para ingresar; se lo avisamos por sus otros métodos de ingreso. Su cuenta y su perfil personal siguen funcionando.");
+    expect(dialog).toHaveTextContent("Deja de entrar a Empresa A y a sus empresas, y pierde sus roles. También se borra lo que tenía guardado en privado en la organización, como sus conversaciones, y no se puede recuperar. Sus correos de delta.ejemplo.com dejan de servirle para ingresar; se lo avisamos por sus otros métodos de ingreso. Su cuenta y su perfil personal siguen funcionando.");
     // De quién se trata, en su ficha, y qué pierde, en el aviso. Sin propuesta no hay a qué Asistente volver.
     expect(cardData(dialog)).toEqual([["Organización", "Empresa A"], ["Usuario", "Lucía Fernández"]]);
     expect(within(dialog).getByRole("status")).toHaveTextContent(/^Deja de entrar a Empresa A/);
@@ -553,6 +554,9 @@ describe("UserDetailPage (tablero Usuario)", () => {
     expect(screen.queryByRole("button", { name: /^Roles de la organización( |$)/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Agregar empresa" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Acciones de Delta S.A." })).not.toBeInTheDocument();
+
+    await userEvent.setup().click(screen.getByRole("button", { name: "Quitar de la organización" }));
+    expect(await screen.findByRole("dialog", { name: /¿Quitar a Lucía/ })).toHaveAccessibleDescription(/como sus conversaciones, y no se puede recuperar/);
   });
 
   // «Criterio · Botones» y tablero Usuario (v104): «Sumar» nunca se apaga; sin empresa, el campo queda en rojo con
@@ -1227,6 +1231,7 @@ describe("UserDetailPage con una propuesta del asistente", () => {
 
     const confirm = await screen.findByRole("dialog", { name: /^¿Quitar a Lucía Fernández de / });
     expect(within(confirm).getByText("Propuesta del asistente")).toBeInTheDocument();
+    expect(confirm).toHaveAccessibleDescription(/como sus conversaciones, y no se puede recuperar/);
     await user.click(within(confirm).getByRole("button", { name: "Quitar" }));
 
     await waitFor(() => expect(router.state.location.pathname).toBe("/org/usuarios"));
