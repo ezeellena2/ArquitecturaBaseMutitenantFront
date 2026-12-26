@@ -27,13 +27,14 @@ interface Props {
   scope: FormRecordScope;
   returnFocusTo?: HTMLElement | null;
   initialReason?: string;
+  recordChanged?: boolean;
   titleAside?: ReactNode;
   formName?: string;
   onClose: () => void;
   onVoided: () => void;
 }
 
-export function VoidDialog({ formId, detail, scope, returnFocusTo, initialReason = "", titleAside, formName, onClose, onVoided }: Props) {
+export function VoidDialog({ formId, detail, scope, returnFocusTo, initialReason = "", recordChanged = false, titleAside, formName, onClose, onVoided }: Props) {
   const { t } = useTranslation(["forms", "common", "errors"]);
   const client = useQueryClient();
   const form = useId();
@@ -52,7 +53,7 @@ export function VoidDialog({ formId, detail, scope, returnFocusTo, initialReason
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (pending || wait.isRunning) return;
+    if (pending || wait.isRunning || recordChanged) return;
     setAttempted(true);
     if (!reason.trim()) { input.current?.focus(); return; }
     try {
@@ -80,18 +81,21 @@ export function VoidDialog({ formId, detail, scope, returnFocusTo, initialReason
         <DialogDescription>{formName ? <span className="mb-1 block font-semibold text-[var(--t1)]">{formName}</span> : null}
           {t("forms:correction.voidDescription")}</DialogDescription>
         <form id={form} className="space-y-3 pt-3" noValidate onSubmit={(event) => void submit(event)}>
-          <FormField label={t("forms:workflow.reason")} required error={fieldError}>
+          <FormField label={t("forms:workflow.reason")} required error={recordChanged ? undefined : fieldError}>
             <Textarea ref={input} maxLength={validationConstraints.FormRecordVoidHttpRequest.reason.maxLength} value={reason}
-              disabled={pending} onChange={(event) => { setReason(event.target.value); if (mutation.error) mutation.reset(); }} />
+              readOnly={recordChanged} disabled={pending} onChange={(event) => { setReason(event.target.value); if (mutation.error) mutation.reset(); }} />
           </FormField>
-          {mutation.error && !fieldError && !refreshing ? <FormError message={apiErrorMessage(mutation.error, t)} /> : null}
+          {recordChanged ? <FormError message={<><span>{t("forms:correction.voidResponseChanged")}</span>{" "}<span>{t("forms:workflow.copyReasonHint")}</span></>} />
+            : mutation.error && !fieldError && !refreshing ? <FormError message={apiErrorMessage(mutation.error, t)} /> : null}
         </form>
       </DialogBody>
       <DialogFooter>
-        <Button ref={cancel} type="button" variant="outline" disabled={pending} onClick={onClose}>{t("common:actions.cancel")}</Button>
-        <Button form={form} type="submit" variant="destructive" pending={pending} disabled={wait.isRunning} pendingLabel={t("forms:correction.voidPending")}>
-          {wait.label ?? t("forms:correction.voidConfirm")}
-        </Button>
+        {recordChanged ? <Button ref={cancel} type="button" variant="outline" onClick={onClose}>{t("common:actions.close")}</Button> : <>
+          <Button ref={cancel} type="button" variant="outline" disabled={pending} onClick={onClose}>{t("common:actions.cancel")}</Button>
+          <Button form={form} type="submit" variant="destructive" pending={pending} disabled={wait.isRunning} pendingLabel={t("forms:correction.voidPending")}>
+            {wait.label ?? t("forms:correction.voidConfirm")}
+          </Button>
+        </>}
       </DialogFooter>
     </DialogContent>
   </Dialog>;
@@ -104,16 +108,18 @@ export function RecordVoidMenu({ detail, formId, scope, onVoided }: {
   onVoided: () => void;
 }) {
   const { t } = useTranslation("forms");
-  const [opened, setOpened] = useState<{ recordId: string; version: number; trigger: HTMLElement | null } | null>(null);
-  if (!detail?.canVoid || detail.version == null || detail.state === "Voided" || detail.supersededBy) return null;
+  const [opened, setOpened] = useState<{ recordId: string; displayNumber: string; version: number; trigger: HTMLElement | null } | null>(null);
+  const canOpen = Boolean(detail?.canVoid && detail.version != null && detail.state !== "Voided" && !detail.supersededBy);
+  const openForCurrent = opened !== null && (!detail || opened.recordId === detail.id);
+  if (!canOpen && !openForCurrent) return null;
   const close = () => setOpened(null);
-  const version = detail.version;
   return <>
-    <RowActions label={t("forms:correction.more")} title={detail.displayNumber} actions={[{
+    {canOpen && detail ? <RowActions label={t("forms:correction.more")} title={detail.displayNumber} actions={[{
       label: t("forms:correction.void"), accessibleName: t("forms:correction.void"), icon: Ban, destructive: true,
-      onSelect: (trigger) => setOpened({ recordId: detail.id, version, trigger }),
-    }]} />
-    {opened?.recordId === detail.id ? <VoidDialog detail={{ ...detail, version: opened.version }} formId={formId} scope={scope}
+      onSelect: (trigger) => setOpened({ recordId: detail.id, displayNumber: detail.displayNumber, version: detail.version!, trigger }),
+    }]} /> : null}
+    {openForCurrent && opened ? <VoidDialog detail={{ id: opened.recordId, displayNumber: opened.displayNumber, version: opened.version }}
+      formId={formId} scope={scope} recordChanged={!canOpen}
       onClose={close} returnFocusTo={opened.trigger} onVoided={() => { close(); onVoided(); }} /> : null}
   </>;
 }

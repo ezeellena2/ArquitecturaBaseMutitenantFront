@@ -684,3 +684,88 @@ it.each([true, false])("en el teléfono cada tarea nombra quién la cargó y cu�
     restore();
   }
 });
+
+it.each([
+  ["vista rápida", `${planilla}?vista=por-aprobar&respuesta=task-1`, false],
+  ["pantalla completa", `${planilla}/record-1/completa?vista=por-aprobar&respuesta=task-1`, false],
+  ["teléfono (390 px)", `${planilla}/record-1/completa?vista=por-aprobar&respuesta=task-1`, true],
+])("si otra persona corrige la respuesta mientras se escribe el motivo del rechazo (%s), el diálogo queda abierto con el motivo y avisa qué hacer", async (_, path, phone) => {
+  const restore = phone ? asPhone() : () => {};
+  try {
+    serveReadableQueue();
+    const { user, client } = mountForms(corrector, path);
+    await user.click(await screen.findByRole("button", { name: "Rechazar" }));
+    const dialog = await screen.findByRole("dialog", { name: "Rechazar VIS-000130" });
+    const reason = within(dialog).getByRole("textbox", { name: /Motivo/u });
+    await user.type(reason, "Falta la foto del frente y la firma.");
+
+    // Otra persona corrige la respuesta en otra pestaña y la pantalla vuelve a leer.
+    server.use(
+      http.get(`${root}/records/record-1`, () => HttpResponse.json({
+        id: "record-1", displayNumber: "VIS-000130", submittedAtUtc: tasks[0].submittedAtUtc, respondent: { kind: "Member" },
+        canCorrect: false, version: 3, formName: "Visita a cliente", versionNumber: 2, state: "Superseded",
+        supersededBy: "record-9", channel: "web", questions: [], titles: [], companies: [], values: {},
+      } satisfies FormRecordDetailResponse)),
+      http.get(`${root}/records/record-1/workflow`, () => HttpResponse.json({
+        activity: [], approval: { taskId: "task-1", state: "Closed", roleName: "Supervisión", canDecide: false, reasonRequired: true, requestedAtUtc: tasks[0].submittedAtUtc },
+      } satisfies FormRecordWorkflow)),
+      http.get(`${root}/approvals/:taskId`, failWith(404, "Forms.Approval.NotFound")),
+    );
+    await settle(() => client.invalidateQueries());
+
+    // El diálogo NO se cierra solo ni borra el motivo escrito.
+    const stillOpen = screen.getByRole("dialog", { name: "Rechazar VIS-000130" });
+    expect(stillOpen).toBeVisible();
+    expect(within(stillOpen).getByRole("textbox", { name: /Motivo/u })).toHaveValue("Falta la foto del frente y la firma.");
+    expect(within(stillOpen).getByRole("alert")).toHaveTextContent(/Otra persona cambió esta respuesta/u);
+    expect(within(stillOpen).queryByRole("button", { name: "Rechazar" })).not.toBeInTheDocument();
+    expect(await axe(stillOpen)).toHaveNoViolations();
+
+    await user.click(within(stillOpen).getByRole("button", { name: "Cerrar" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Rechazar VIS-000130" })).not.toBeInTheDocument());
+  } finally {
+    restore();
+  }
+});
+
+it("si al enviar un rechazo otra persona la corrigió (409), conserva el motivo escrito para copiarlo y no envía dos veces", async () => {
+  serveReadableQueue();
+  let calls = 0;
+  server.use(http.post(`${root}/records/record-1/decision`, () => {
+    calls++;
+    return HttpResponse.json({ code: "Forms.Approval.AlreadyDecided", status: 409 }, { status: 409 });
+  }));
+  const { user } = mountForms(corrector, `${planilla}/record-1/completa`);
+  await user.click(await screen.findByRole("button", { name: "Rechazar" }));
+  const dialog = await screen.findByRole("dialog", { name: "Rechazar VIS-000130" });
+  await user.type(within(dialog).getByRole("textbox", { name: /Motivo/u }), "Falta la foto del frente.");
+  await user.dblClick(within(dialog).getByRole("button", { name: "Rechazar" }));
+
+  const stillOpen = await screen.findByRole("dialog", { name: "Rechazar VIS-000130" });
+  expect(within(stillOpen).getByRole("textbox", { name: /Motivo/u })).toHaveValue("Falta la foto del frente.");
+  expect(within(stillOpen).getByRole("alert")).toHaveTextContent(/Esta respuesta ya se resolvió\. Tu decisión no se guardó\./u);
+  expect(within(stillOpen).queryByRole("button", { name: "Rechazar" })).not.toBeInTheDocument();
+  expect(calls).toBe(1);
+  await user.click(within(stillOpen).getByRole("button", { name: "Cerrar" }));
+  await waitFor(() => expect(screen.queryByRole("dialog", { name: "Rechazar VIS-000130" })).not.toBeInTheDocument());
+});
+
+it("sin conexión al rechazar conserva el motivo y al reintentar usa la misma clave de idempotencia", async () => {
+  serveReadableQueue();
+  const keys: (string | null)[] = [];
+  server.use(http.post(`${root}/records/record-1/decision`, ({ request }) => {
+    keys.push(request.headers.get("Idempotency-Key"));
+    return keys.length === 1 ? HttpResponse.error() : HttpResponse.json({ version: 3, state: "Rejected" });
+  }));
+  const { user } = mountForms(corrector, `${planilla}/record-1/completa`);
+  await user.click(await screen.findByRole("button", { name: "Rechazar" }));
+  const dialog = await screen.findByRole("dialog", { name: "Rechazar VIS-000130" });
+  await user.type(within(dialog).getByRole("textbox", { name: /Motivo/u }), "Falta la foto.");
+  await user.click(within(dialog).getByRole("button", { name: "Rechazar" }));
+  expect(await within(dialog).findByText("No pudimos conectarnos. Revisá tu conexión.")).toBeVisible();
+  expect(within(dialog).getByRole("textbox", { name: /Motivo/u })).toHaveValue("Falta la foto.");
+  await user.click(within(dialog).getByRole("button", { name: "Rechazar" }));
+  expect(await screen.findByText("Rechazada")).toBeVisible();
+  expect(keys).toHaveLength(2);
+  expect(keys[1]).toBe(keys[0]);
+});

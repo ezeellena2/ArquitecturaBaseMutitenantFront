@@ -161,7 +161,7 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
         <p>{recordAnsweredLine(detail, t, format)}</p>
         <RecordRevisionStatus detail={detail} />
         {!retired && <WorkflowStatus approval={workflow?.approval} />}
-        {!retired && task ? <Workflow key={task.taskId} formId={formId} task={task} canRead onDeciding={setDeciding} onDecided={approval ? close : undefined} /> : null}
+        {(!retired || deciding !== null) && task ? <Workflow key={task.taskId} formId={formId} task={task} canRead recordChanged={retired} onDeciding={setDeciding} onDecided={approval ? close : undefined} /> : null}
         <RecordRevisionNotice detail={detail} formId={formId} scope={scope} currentSearch={currentView} changed={changed} />
       </div> : navError}
       footer={approval ? approval.positionText : detail && navigation

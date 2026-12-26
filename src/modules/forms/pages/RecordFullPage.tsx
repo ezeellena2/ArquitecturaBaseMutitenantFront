@@ -116,9 +116,9 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   const retired = superseded || detail?.state === "Voided";
   const currentView = taskId ? "?vista=todas" : location.search;
   const queued = approvals.task?.recordId.toLowerCase() === recordId.toLowerCase() ? approvals.task : null;
-  const { workflow, task, setDeciding, forbidden: workflowForbidden, deliveryHistory } = useRecordWorkflow(formId, recordId,
+  const { workflow, task, deciding, setDeciding, forbidden: workflowForbidden, deliveryHistory } = useRecordWorkflow(formId, recordId,
     scope === "all" && !editing && !reading.forbidden && detail?.state != null, taskId ? queued : undefined);
-  const decisions = !retired && task ? <Workflow key={task.taskId} formId={formId} task={task} canRead onDeciding={setDeciding} /> : undefined;
+  const decisions = (!retired || deciding !== null) && task ? <Workflow key={task.taskId} formId={formId} task={task} canRead recordChanged={retired} onDeciding={setDeciding} /> : undefined;
 
   // Una entrada directa no hereda la búsqueda, las personas ni las condiciones que quedaron en memoria: al volver, la
   // planilla muestra lo mismo que recorren ↑ ↓.

@@ -40,10 +40,12 @@ export function WorkflowStatus({ approval }: { readonly approval?: Approval | nu
 const decisionClass = "max-md:h-12.5 max-md:flex-1 max-md:rounded-[0.75rem] max-md:text-[1rem]";
 
 /** La tarea autoriza decidir y da la versión que se confirma. Un conflicto obliga a abrir la decisión de nuevo. */
-export function Workflow({ formId, task, canRead, onDeciding, onDecided }: {
+export function Workflow({ formId, task, canRead, recordChanged = false, onDeciding, onDecided }: {
   readonly formId: string;
   readonly task: FormApprovalDetail;
   readonly canRead: boolean;
+  /** Otra persona corrigió o anuló la respuesta mientras el diálogo estaba abierto: se conserva lo escrito y se avisa. */
+  readonly recordChanged?: boolean;
   /** La tarea de la confirmación abierta, o `null` al cerrarla: mientras tanto, quien la muestra no la retira. */
   readonly onDeciding: (task: FormApprovalDetail | null) => void;
   readonly onDecided?: () => void;
@@ -54,6 +56,7 @@ export function Workflow({ formId, task, canRead, onDeciding, onDecided }: {
   const [reason, setReason] = useState("");
   const [checked, setChecked] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [resolved, setResolved] = useState<"late" | "changed" | null>(null);
   const form = useId();
   const cancel = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
@@ -63,6 +66,7 @@ export function Workflow({ formId, task, canRead, onDeciding, onDecided }: {
     meta: { handlesError: true }, gcTime: 0,
   });
   const pending = mutation.isPending || mutation.isSuccess || refreshing;
+  const blockedByChange = recordChanged || resolved !== null;
   const reject = attempt?.decision === "Reject";
   const askReason = reject && attempt.task.reasonRequired;
   const reasonMissing = askReason && !reason.trim();
@@ -88,12 +92,21 @@ export function Workflow({ formId, task, canRead, onDeciding, onDecided }: {
     mutation.reset();
     setReason("");
     setChecked(false);
+    setResolved(null);
     setAttempt({ decision, task });
+  }
+
+  function close() {
+    const shouldExit = resolved === "late";
+    setAttempt(null);
+    setResolved(null);
+    if (shouldExit) onDecided?.();
+    else if (recordChanged || resolved) void refreshRecordWorkflow(client, formId);
   }
 
   async function decide(event: FormEvent) {
     event.preventDefault();
-    if (!attempt || pending) return;
+    if (!attempt || pending || blockedByChange) return;
     setChecked(true);
     if (reasonMissing) { reasonInput.current?.focus(); return; }
     try {
@@ -119,6 +132,12 @@ export function Workflow({ formId, task, canRead, onDeciding, onDecided }: {
       }
       if (error.status !== 409 || error.code === "Request.InProgress") return;
       setRefreshing(true);
+      if (reject) {
+        // Al rechazar ya hay texto escrito: el diálogo queda abierto para poder copiar el motivo y cerrar.
+        await refreshRecordWorkflow(client, formId);
+        setResolved(error.code === "Forms.Approval.AlreadyDecided" ? "late" : "changed");
+        return;
+      }
       if (error.code === "Forms.Approval.AlreadyDecided") {
         // Ya no hay nada que decidir: la cola cierra la tarea antes de releerla.
         toastError(t("forms:workflow.decisionLate"));
@@ -142,8 +161,8 @@ export function Workflow({ formId, task, canRead, onDeciding, onDecided }: {
       <Button type="button" variant="outline" className={decisionClass} disabled={pending} onClick={(event) => begin("Reject", event.currentTarget)}>{t("forms:workflow.reject")}</Button>
       <Button type="button" className={decisionClass} disabled={pending} onClick={(event) => begin("Approve", event.currentTarget)}>{t("forms:workflow.approve")}</Button>
     </div>
-    {attempt ? <Dialog open onOpenChange={(open) => { if (!open && !pending) setAttempt(null); }}>
-      <DialogContent aria-describedby={undefined} showCloseButton={reject && !pending}
+    {attempt ? <Dialog open onOpenChange={(open) => { if (!open && !pending) close(); }}>
+      <DialogContent aria-describedby={undefined} showCloseButton={reject && !blockedByChange && !pending}
         onOpenAutoFocus={(event) => { event.preventDefault(); cancel.current?.focus(); }}
         onCloseAutoFocus={(event) => { event.preventDefault(); opener.current?.focus(); }}>
         <DialogHeader><DialogTitle>{t(reject ? "forms:workflow.rejectTitle" : "forms:workflow.approveTitle", { number })}</DialogTitle></DialogHeader>
@@ -153,19 +172,26 @@ export function Workflow({ formId, task, canRead, onDeciding, onDecided }: {
               {person ? `${person} · ` : null}<DateText value={attempt.task.submittedAtUtc} kind="dateTime" />
             </p>
             {reject ? <FormField label={t("forms:workflow.reason")} required={askReason}
-              error={reasonError ? t("forms:workflow.reasonRequired") : undefined}>
-              <Textarea ref={reasonInput} value={reason} disabled={pending} maxLength={validationConstraints.FormApprovalDecisionHttpRequest.reason.maxLength}
+              error={reasonError && !blockedByChange ? t("forms:workflow.reasonRequired") : undefined}>
+              <Textarea ref={reasonInput} value={reason} readOnly={blockedByChange} disabled={pending} maxLength={validationConstraints.FormApprovalDecisionHttpRequest.reason.maxLength}
                 onChange={(event) => { setReason(event.target.value); if (reasonRejected) mutation.reset(); }} />
             </FormField> : null}
-            {mutation.error && !reasonRejected && !refreshing ? <FormError message={apiErrorMessage(mutation.error, t)} /> : null}
+            {blockedByChange ? <FormError message={recordChanged
+              ? reject ? <><span>{t("forms:workflow.responseChanged")}</span>{" "}<span>{t("forms:workflow.copyReasonHint")}</span></> : t("forms:workflow.responseChangedApprove")
+              : resolved === "late"
+                ? <><span>{t("forms:workflow.decisionLate")}</span>{" "}<span>{t("forms:workflow.copyReasonHint")}</span></>
+                : <><span>{t("forms:workflow.decisionChanged")}</span>{" "}<span>{t("forms:workflow.copyReasonHint")}</span></>} />
+              : mutation.error && !reasonRejected && !refreshing ? <FormError message={apiErrorMessage(mutation.error, t)} /> : null}
           </form>
         </DialogBody>
         <DialogFooter>
-          <Button ref={cancel} type="button" variant="outline" disabled={pending} onClick={() => setAttempt(null)}>{t("common:actions.cancel")}</Button>
-          <Button form={form} type="submit" variant={reject ? "destructive" : "default"} pending={pending}
-            pendingLabel={t(reject ? "forms:workflow.rejecting" : "forms:workflow.approving")}>
-            {t(reject ? "forms:workflow.reject" : "forms:workflow.approve")}
-          </Button>
+          {blockedByChange ? <Button ref={cancel} type="button" variant="outline" onClick={close}>{t("common:actions.close")}</Button> : <>
+            <Button ref={cancel} type="button" variant="outline" disabled={pending} onClick={close}>{t("common:actions.cancel")}</Button>
+            <Button form={form} type="submit" variant={reject ? "destructive" : "default"} pending={pending}
+              pendingLabel={t(reject ? "forms:workflow.rejecting" : "forms:workflow.approving")}>
+              {t(reject ? "forms:workflow.reject" : "forms:workflow.approve")}
+            </Button>
+          </>}
         </DialogFooter>
       </DialogContent>
     </Dialog> : null}

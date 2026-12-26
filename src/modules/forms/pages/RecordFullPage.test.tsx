@@ -1066,4 +1066,35 @@ describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
       undoPhone();
     }
   });
+
+  it("si otra persona corrige la respuesta mientras se escribe el motivo de anulación, el diálogo queda abierto con el motivo", async () => {
+    setupHandlers();
+    let superseded = false;
+    server.use(
+      http.get(`/api/organization/forms/${formId}/records/${rec2}`, () => HttpResponse.json(
+        superseded ? detail({ canVoid: false, version: 8, state: "Superseded", supersededBy: rec3 })
+          : detail({ canVoid: true, version: 7, state: "Received" }),
+      )),
+      http.get(`/api/organization/forms/${formId}/records/${rec2}/workflow`, () => HttpResponse.json({ activity: [] })),
+    );
+    const { user, client } = mountForms(formsMember(["formrecords.read", "formrecords.correct"], ["forms"]), fullPath(rec2));
+    (await screen.findByRole("button", { name: "Más acciones" })).focus();
+    await user.keyboard("{Enter}");
+    await user.click(await screen.findByRole("menuitem", { name: "Anular" }));
+    const dialog = await screen.findByRole("dialog", { name: "¿Anular VIS-000126?" });
+    await user.type(within(dialog).getByRole("textbox", { name: /Motivo/u }), "Duplicada por error de carga.");
+
+    superseded = true;
+    await act(async () => { await client.invalidateQueries(); });
+
+    const stillOpen = screen.getByRole("dialog", { name: "¿Anular VIS-000126?" });
+    expect(stillOpen).toBeVisible();
+    expect(await within(stillOpen).findByRole("alert")).toHaveTextContent(/Otra persona cambió esta respuesta/u);
+    expect(within(stillOpen).getByRole("textbox", { name: /Motivo/u })).toHaveValue("Duplicada por error de carga.");
+    expect(within(stillOpen).queryByRole("button", { name: "Anular respuesta" })).not.toBeInTheDocument();
+    expect(await axe(stillOpen)).toHaveNoViolations();
+
+    await user.click(within(stillOpen).getByRole("button", { name: "Cerrar" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "¿Anular VIS-000126?" })).not.toBeInTheDocument());
+  });
 });
