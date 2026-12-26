@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
+import { esSoporteDePrueba } from "../../scripts/reglas/criterios.mjs";
 
 // duplicacion.md: la lógica se escribe una vez. Busca la misma secuencia de tokens en dos lugares de `src/`, sin contar
 // espacios, comentarios, imports ni JSDoc. Las copias que ya estaban al nacer el detector están en
@@ -45,12 +46,6 @@ function allFiles(directory: string): string[] {
   });
 }
 
-/** Soporte de tests: lo que está en una carpeta `test/` o importa de una (galerías, fixtures, `testSupport`). */
-function isTestSupport(file: string, text: string): boolean {
-  return file.split("/").slice(0, -1).includes("test")
-    || /\bfrom\s+["'](?:@\/test\/|(?:\.\.?\/)+(?:[^"']*\/)?test\/)/.test(text);
-}
-
 /** Los `.ts` y `.tsx` de `src/` escritos a mano, ordenados por ruta: sin tests, su soporte ni el contrato generado. */
 function productionSources(): SourceTokens[] {
   const table: TokenTable = new Map();
@@ -59,7 +54,7 @@ function productionSources(): SourceTokens[] {
     .filter((file) => /\.tsx?$/.test(file) && !/\.test\.tsx?$/.test(file) && !file.startsWith(generated))
     .sort()
     .map((file) => ({ file, text: readText(path.join(root, file)) }))
-    .filter(({ file, text }) => !isTestSupport(file, text))
+    .filter(({ file, text }) => !esSoporteDePrueba(file, text))
     .map(({ file, text }) => tokenize(file, text, table));
 }
 

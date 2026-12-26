@@ -8,7 +8,7 @@ import { queryClient } from "@/shared/api/queryClient";
 import i18n from "@/shared/i18n";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
-import App from "./App";
+import { App } from "./App";
 
 describe("App", () => {
   beforeEach(() => { queryClient.clear(); resetHttpClient(); localStorage.clear(); });

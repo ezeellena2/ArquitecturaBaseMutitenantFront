@@ -60,6 +60,7 @@ interface RemoveVariables {
   readonly markApplied?: () => Promise<void>;
 }
 
+/** La lista de roles. Dar de baja se confirma acá, también cuando lo propone el asistente: la pregunta es la misma. */
 export function RolesPage() {
   const { t } = useTranslation(["roles", "common"]);
   const format = useFormat();

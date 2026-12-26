@@ -1,3 +1,4 @@
+/** Lleva cada propuesta del asistente sobre un rol a su pantalla de siempre, para que la persona la revise antes de guardar. */
 import type { AssistantActionAdapter } from "@/shared/assistant-actions";
 
 const rolesPath = "/org/roles";

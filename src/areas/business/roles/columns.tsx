@@ -1,3 +1,4 @@
+/** Cómo se muestra un rol en la lista. El rótulo de «Vale en» está acá porque también lo usa el editor. */
 import type { Column } from "@/shared/ui/DataTable";
 import type { RoleResponse, RoleScope } from "@/shared/api/types";
 import { RoleIdentity, RoleSummary } from "@/shared/ui/RoleSummary";
