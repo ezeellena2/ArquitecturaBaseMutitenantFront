@@ -3,7 +3,7 @@ import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import type { User } from "oidc-client-ts";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { AuthContextProps } from "react-oidc-context";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { toast } from "sonner";
@@ -153,8 +153,10 @@ describe("de quién es el mantenimiento", () => {
     const router = createMemoryRouter(routes, { initialEntries: ["/org"] });
     const session = () => ({ access_token: `${current.access}-${current.activeTenantId}`,
       profile: { sub: current.id, access: current.access, tenant_id: current.activeTenantId } }) as unknown as User;
+    let adopt: (user: User) => void = () => {};
     function App() {
       const [user, setUser] = useState(session);
+      useEffect(() => { adopt = setUser; }, []);
       const auth = { ...fixtureAuth("business-admin"), user,
         signinSilent: async ({ extraQueryParams: { access, tenant } }: { extraQueryParams: { access: MeResponse["access"]; tenant?: string } }) => {
           current = me(access, tenant ?? null);
@@ -165,7 +167,8 @@ describe("de quién es el mantenimiento", () => {
       return <AppProviders client={client} authContext={auth as unknown as AuthContextProps}><RouterProvider router={router} /></AppProviders>;
     }
     render(<App />);
-    return { client, router, user: userEvent.setup() };
+    const become = (tenant: string) => { current = me("business", tenant); adopt(session()); };
+    return { client, router, become, user: userEvent.setup() };
   }
 
   it("deja pasar a otra organización, donde ya no se ve, aunque llegue tarde una respuesta de la anterior", async () => {
@@ -193,6 +196,19 @@ describe("de quién es el mantenimiento", () => {
     await settle(requests["una consulta"]!(client));
     expect(await screen.findByRole("heading", { name: "Empresa B está en mantenimiento" })).toBeVisible();
     expect(screen.getByRole("button", { name: /Empresa A/ })).toBeVisible();
+  });
+
+  it("si la respuesta llega justo mientras cambia de organización, no queda la de antes", async () => {
+    const { client, become } = renderSwitching();
+    await home();
+    answer(maintenance);
+    // El rechazo de la organización anterior se publica antes de que la pantalla sepa que la sesión ya es de otra.
+    await act(async () => {
+      await requests["una consulta"]!(client).catch(() => undefined);
+      become("empresa-b");
+    });
+    expect(await home()).toBeVisible();
+    expect(screen.queryByRole("heading", { name: /mantenimiento/ })).not.toBeInTheDocument();
   });
 
   it("deja pasar a Personal", async () => {

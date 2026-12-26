@@ -1,9 +1,9 @@
 import { useContext, useEffect, useEffectEvent } from "react";
 import { AuthContext } from "react-oidc-context";
-import { publishAccessError } from "@/shared/api/accessErrorStore";
+import { clearAccessError, getAccessError, publishAccessError } from "@/shared/api/accessErrorStore";
 import type { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
-import { listenForOrganizationReload, type OrganizationReload, type OrganizationReloadCode } from "@/shared/api/organizationAvailability";
+import { listenForOrganizationReload, organizationReload, type OrganizationReload, type OrganizationReloadCode } from "@/shared/api/organizationAvailability";
 import i18n from "@/shared/i18n";
 import { hasUnsavedWork } from "@/shared/lib/unsavedWork";
 import { dismissToast, silenceErrorToast, toastError } from "@/shared/ui/sonner";
@@ -41,6 +41,10 @@ export function useOrganizationReload(onReload: () => void): void {
   });
 
   useEffect(() => listenForOrganizationReload((reload, error) => show(reload, error)), []);
-  // El aviso es de esa organización: se va al cambiar de perfil.
-  useEffect(() => () => { dismissToast(noticeId); silenceErrorToast(); }, [organizationId]);
+  // La pantalla y el aviso son de esa organización: se van al cambiar de perfil, también si la respuesta llegó justo en el medio.
+  useEffect(() => {
+    const shown = organizationReload(getAccessError());
+    if (shown && shown.organizationId !== organizationId) clearAccessError();
+    return () => { dismissToast(noticeId); silenceErrorToast(); };
+  }, [organizationId]);
 }
