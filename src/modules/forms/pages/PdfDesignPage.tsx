@@ -198,8 +198,10 @@ export function PdfDesignPage({ me }: ModuleContentProps) {
   const title = t("pdf.title");
   const back = { to: formRulesPath(id), label: t("rules.title") };
   if (!id || isNotFoundError(saved.error ?? rules.error)) return <NotFoundPage homePath={homeOf("business")} back={back} />;
-  if (saved.isError || rules.isError) return <LoadErrorPage screen={title} back={back} onRetry={() => { void saved.refetch(); void rules.refetch(); }} />;
-  if (!saved.data || !rules.data) return <Page title={title} backTo={back}><FormSkeleton zones={2} /></Page>;
+  // Si falla una relectura, el diseño que se estaba editando sigue a la vista.
+  if (!saved.data || !rules.data) return saved.isError || rules.isError
+    ? <LoadErrorPage screen={title} back={back} onRetry={() => { void saved.refetch(); void rules.refetch(); }} />
+    : <Page title={title} backTo={back}><FormSkeleton zones={2} /></Page>;
   return <PdfEditor key={id} id={id} formName={rules.data.name} questions={rules.data.questions} current={saved.data}
     canEditPublicPage={me.effectivePermissions.organization.includes("publicpage.manage")}
     reload={async () => { const next = await saved.refetch(); return next.isSuccess ? next.data : undefined; }} />;

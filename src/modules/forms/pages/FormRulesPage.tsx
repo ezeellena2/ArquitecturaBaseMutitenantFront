@@ -23,7 +23,8 @@ export function FormRulesPage({ me }: ModuleContentProps) {
   const back = { to: formsPath, label: t("form.backToList") };
   const title = t("rules.title");
   if (!id || isNotFoundError(query.error)) return <NotFoundPage homePath={homeOf("business")} back={back} />;
-  if (query.isError) return <LoadErrorPage screen={title} back={back} onRetry={() => { void query.refetch(); }} />;
+  // Si falla una relectura, las reglas que se estaban editando siguen a la vista.
+  if (query.isError && !query.data) return <LoadErrorPage screen={title} back={back} onRetry={() => { void query.refetch(); }} />;
   if (!query.data) return <FormBandLoading id={id} title={title} />;
   const count = canReadFormRecords(me) ? cachedFormSummary(client, id).recordCount : undefined;
   return <RulesSection key={id} id={id} me={me} data={query.data} recordCount={count}
