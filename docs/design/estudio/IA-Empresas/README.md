@@ -1,6 +1,6 @@
 # Atención, asistente y MCP · Plataforma y organizaciones
 
-**Propuesta para revisar.** 138 parejas de escritorio y teléfono. Los datos de Grupo Delta, permisos, tarifas, respuestas y pruebas son ficticios. Las opciones del Estudio cambian solo esta muestra. Las vistas aprobadas de [V3A](../V3A-WhatsApp/README.md), [V2G](../V2G-Asistente/README.md) y [T22R](../T22R-Modalidad/README.md) siguen vigentes. Los cuatro pares de SQL de T22R dependen de K0.
+**Propuesta para revisar.** 139 parejas de escritorio y teléfono. Los datos de Grupo Delta, permisos, tarifas, respuestas y pruebas son ficticios. Las opciones del Estudio cambian solo esta muestra. Las vistas aprobadas de [V3A](../V3A-WhatsApp/README.md), [V2G](../V2G-Asistente/README.md) y [T22R](../T22R-Modalidad/README.md) siguen vigentes. Los cuatro pares de SQL de T22R dependen de K0.
 
 Abrí el [Estudio](../../../../scripts/estudio-diseno/README.md) con `node scripts/estudio-diseno/servidor.mjs 4198` desde el front. Con **Probar** podés seguir los botones dentro del tablero. **Estados** permite saltar a un caso. En **Recorridos** elegí el título que empieza con IA y el dispositivo. Cada paso guiado parte de su propio ejemplo. Reiniciar el tablero descarta las elecciones locales. En la muestra se conserva el marco de [V2G](../V2G-Asistente/README.md) y el criterio de [V1E](../V1E-Sistema/guia.md). La navegación general del portal es ilustrativa.
 
@@ -171,11 +171,11 @@ Hay tres recorridos de atención, siete de Organización y cuatro de Plataforma.
 
 ## Alcance de la revisión
 
-Las cuatro marcas se pueden elegir en el Estudio. Los botones y ejemplos simulan respuestas locales. La revisión abarca los dos tamaños de cada tablero, los casos alternativos y la navegación de ejemplo. Las guías suman 1.126 pasos contando ambos dispositivos. La fuente de 1440 × 900 se redistribuye a 768 y la de 390 × 844 a 320. Quedan para revisión humana la experiencia propuesta, el acceso al ensayo, el detalle del gasto y la presentación de los filtros visibles. El servidor deberá imponer el aislamiento y la autorización. La maqueta no acredita seguridad, instalación, consumo, permisos, exactitud de respuestas ni funcionamiento con proveedores reales. La promoción, la traducción completa y la implementación quedan fuera de esta entrega.
+Las cuatro marcas se pueden elegir en el Estudio. Los botones y ejemplos simulan respuestas locales. La revisión abarca los dos tamaños de cada tablero, los casos alternativos y la navegación de ejemplo. Las guías suman 1.146 pasos contando ambos dispositivos. La fuente de 1440 × 900 se redistribuye a 768 y la de 390 × 844 a 320. Quedan para revisión humana la experiencia propuesta, el acceso al ensayo, el detalle del gasto y la presentación de los filtros visibles. El servidor deberá imponer el aislamiento y la autorización. La maqueta no acredita seguridad, instalación, consumo, permisos, exactitud de respuestas ni funcionamiento con proveedores reales. La promoción, la traducción completa y la implementación quedan fuera de esta entrega.
 
 ## Asistente en contexto
 
-**Aprobados por Ezequiel el 26/12/2026, los de las entregas E1 a E5.** Los de P4, P5 y P6 siguen en propuesta. Es el ícono que va en cada pantalla, los dos catálogos, WhatsApp del empleado, el botón y el operador. Tiene el aspecto de la aplicación después del rediseño. La spec y el plan están en la [base común de IA](https://github.com/ezeellena2/ArquitecturaBaseMutitenant/blob/main/docs/plans/inteligencia-artificial/etapas/ia-base-comun/spec.md).
+**Aprobados por Ezequiel el 26/12/2026, los de las entregas E1 a E5,** menos «Mi cuenta, en Empresa», que se dibujó después y falta aprobar. Los de P4, P5 y P6 siguen en propuesta. Es el ícono que va en cada pantalla, los dos catálogos, WhatsApp del empleado, el botón y el operador. Tiene el aspecto de la aplicación después del rediseño. La spec y el plan están en la [base común de IA](https://github.com/ezeellena2/ArquitecturaBaseMutitenant/blob/main/docs/plans/inteligencia-artificial/etapas/ia-base-comun/spec.md).
 
 | Pareja en el Estudio | Quién la usa | Entrega | Qué mirar |
 |---|---|---|---|
@@ -191,6 +191,7 @@ Las cuatro marcas se pueden elegir en el Estudio. Los botones y ejemplos simulan
 | [Conectar por MCP](http://127.0.0.1:4198/?tablero=IA-CtxConectar&marca=generico) · [Celular](http://127.0.0.1:4198/?tablero=M-IA-CtxConectar&marca=generico) | Lucía · Integraciones · 7 situaciones | E1 | Copiá la dirección, seguí los tres pasos y mirá qué ve cada credencial. |
 | [Confirmar con un botón](http://127.0.0.1:4198/?tablero=IA-CtxBoton&marca=generico) · [Celular](http://127.0.0.1:4198/?tablero=M-IA-CtxBoton&marca=generico) | Lucía · Administración · 14 situaciones | E3 | Revisá la tarjeta antes de tocar el botón. Lo delicado abre la pantalla. |
 | [Operador de Plataforma](http://127.0.0.1:4198/?tablero=IA-CtxOperador&marca=generico) · [Celular](http://127.0.0.1:4198/?tablero=M-IA-CtxOperador&marca=generico) | Martín · Plataforma · 7 situaciones | E4 | Pedí un reporte y un cambio. El motivo y el segundo factor los pone la persona. |
+| [Mi cuenta, en Empresa](http://127.0.0.1:4198/?tablero=IA-CtxCuenta&marca=generico) · [Celular](http://127.0.0.1:4198/?tablero=M-IA-CtxCuenta&marca=generico) | Bruno · Empleado · 10 situaciones | E2 · **falta aprobar** | Permití WhatsApp como quien entró por una invitación, desde el enlace o desde Mi cuenta, y cortalo. |
 
 Lo que decide cada vista:
 
@@ -198,6 +199,7 @@ Lo que decide cada vista:
 - **La referencia** («Estás en Roles · Vendedores») se puede quitar.
 - **La tarjeta** muestra todo lo que se guarda. Lo delicado no tiene botón: abre la pantalla.
 - **En Internos** se ve la pregunta y no la respuesta.
+- **El permiso de WhatsApp** usa la misma pantalla en Personal y en Empresa. En Mi cuenta, una caja dice si está permitido, para qué teléfono y desde cuándo, y deja cortarlo. Al permitirlo, avisa que la respuesta que esperaba le llega por WhatsApp; si no había una pregunta esperando, dice «Listo. Ya podés preguntar desde tu WhatsApp». Si la organización no lo prendió, la caja no aparece.
 
 IA-CtxBorrador, IA-CtxOrigen e IA-CtxDatos son de P4, P5 y P6: cambiaron solo de aspecto. Los nombres, correos y montos son ficticios, y nada consulta, guarda ni manda. Se revisaron en las cuatro marcas y a 1440, 1280, 1024, 768, 390 y 320.
 
