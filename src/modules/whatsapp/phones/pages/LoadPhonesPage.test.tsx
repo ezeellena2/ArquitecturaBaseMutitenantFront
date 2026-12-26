@@ -1,7 +1,9 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
+import { toast } from "sonner";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { organizationProblemResponse } from "@/test/mocks/organizationAvailability";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
 import type { WhatsAppPhoneImportPreviewResponse } from "../../api/types";
@@ -75,6 +77,24 @@ describe("Cargar teléfonos", () => {
     await user.click(screen.getByRole("button", { name: "Vincular y mandar 1 invitación" }));
     await waitFor(() => expect(keys).toHaveLength(2));
     expect(keys[1]).toBe(keys[0]);
+  });
+
+  // K1: los teléfonos pegados se perdían con la pantalla cuando la organización entraba en mantenimiento.
+  it("si la organización entra en mantenimiento, los teléfonos quedan con un solo aviso; al borrarlos, sigue el mantenimiento", async () => {
+    const maintenance = () => organizationProblemResponse("Tenancy.Tenant.Maintenance");
+    const { user, client } = mountWhatsApp(whatsappOwner, path);
+    const phones = await screen.findByRole("textbox", { name: "Uno por renglón, hasta 200" });
+    await user.click(phones);
+    await user.paste("11 5555-4521");
+    server.use(http.post("/api/organization/whatsapp/phone-imports/preview", maintenance), http.get("/api/organization/whatsapp/untaken", maintenance));
+    await user.click(screen.getByRole("button", { name: "Revisar 1 teléfono" }));
+    expect(await screen.findByText(/^Empresa A está en mantenimiento y todavía no se puede guardar\./)).toBeInTheDocument();
+    expect(phones).toHaveValue("11 5555-4521");
+    expect(toast.getToasts()).toHaveLength(1);
+
+    await user.clear(phones);
+    await act(() => client.invalidateQueries());
+    expect(await screen.findByRole("heading", { name: "Empresa A está en mantenimiento" })).toBeVisible();
   });
 
   // Decisión 179 (tableros WA-Telefonos y M-WA-Telefonos): para invitar, quien carga confirma el consentimiento.

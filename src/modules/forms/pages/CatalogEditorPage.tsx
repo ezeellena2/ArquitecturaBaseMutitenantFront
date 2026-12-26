@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
-import { Ban, BookOpen, Eye, MessageCircle, RotateCcw, Trash2, Users } from "lucide-react";
+import { Ban, BookOpen, Eye, Folders, MessageCircle, RotateCcw, Trash2, Users } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate, useParams } from "react-router";
@@ -45,6 +45,7 @@ import { CatalogBandStatus } from "../components/catalog/CatalogCells";
 import { CatalogConflictDialog } from "../components/catalog/CatalogConflictDialog";
 import { CatalogDeactivationConfirm } from "../components/catalog/CatalogDeactivationDialog";
 import { CatalogDeletionDialog, type CatalogDeletionTarget } from "../components/catalog/CatalogDeletionDialog";
+import { AssignFoldersDialog } from "../components/folders/AssignFoldersDialog";
 import { CatalogFieldsSection } from "../components/catalog/CatalogFieldsSection";
 import { CatalogOriginFields, type CatalogOrigin } from "../components/catalog/CatalogOriginFields";
 import { CatalogPreviewPhone, PreviewOptionsCard, type PreviewOption } from "../components/catalog/CatalogPreviewPhone";
@@ -226,6 +227,7 @@ function LoadedCatalogEditor({ id, targets }: { id: string; targets: CatalogProp
   // Las migas terminan en el nombre del catálogo, como en Rol y Usuario.
   useBreadcrumbLeaf(editor.saved?.name);
   const [deletion, setDeletion] = useState<CatalogDeletionTarget | null>(null);
+  const [foldersDialogTrigger, setFoldersDialogTrigger] = useState<HTMLElement | null | undefined>(undefined);
   const [confirmDeactivate, setConfirmDeactivate] = useState(false);
   const [discardVersion, setDiscardVersion] = useState<number | null>(null);
   // Con el ⋮ que lo abrió, si fue desde ahí: al cerrar, el foco vuelve a ese botón.
@@ -364,7 +366,13 @@ function LoadedCatalogEditor({ id, targets }: { id: string; targets: CatalogProp
     ? { label: t(phone ? "forms:catalog.actions.deactivateCatalog" : "forms:catalog.actions.deactivate"), icon: Ban, disabledReason: statusDisabledReason, onSelect: () => setConfirmDeactivate(true) }
     : { label: t("forms:catalog.actions.reactivateCatalog"), icon: RotateCcw, disabledReason: statusDisabledReason, onSelect: () => { setActive(true); } };
   const canRemove = saved.canManage && !pendingProposal && me.data?.effectivePermissions.organization.includes("formcatalogs.manage");
+  const canManageFolders = me.data?.effectivePermissions.organization.includes("forms.manage") ?? false;
   if (deletion && (!canRemove || isDirty || savingAny)) setDeletion(null);
+  const foldersItem = {
+    label: t("forms:folders.assignFolders"),
+    icon: Folders,
+    onSelect: (trigger: HTMLButtonElement | null) => setFoldersDialogTrigger(trigger),
+  };
   const removeItem = {
     label: t("forms:catalog.deletion.action"), icon: Trash2, destructive: true,
     disabledReason: savingAny ? t("forms:catalog.reasons.waitSaving") : isDirty ? t("forms:catalog.deletion.unsaved") : undefined,
@@ -378,7 +386,7 @@ function LoadedCatalogEditor({ id, targets }: { id: string; targets: CatalogProp
     disabledReason: savingAny ? t("forms:catalog.reasons.waitSaving") : undefined, onSelect: () => setDiscardVersion(saved.version) };
   const showEditActions = !phone || !pendingProposal || isDirty;
   const bandItems = [...(phone && tabs.tab === "options" ? optionsActions.bandItems : []),
-    ...(saved.canManage && !pendingProposal ? [statusItem] : []), ...(canRemove ? [removeItem] : []), ...(phone && pendingProposal && editableNow ? [discardProposalItem] : [])];
+    ...(saved.canManage && !pendingProposal ? [foldersItem, statusItem] : []), ...(canRemove ? [removeItem] : []), ...(phone && pendingProposal && editableNow ? [discardProposalItem] : [])];
   const activeCount = saved.itemCounts.active
     + editor.rows.filter((row) => row.isNew && row.draft.isActive).length
     - editor.rows.filter((row) => !row.isNew && row.pendingDelete && row.draft.isActive).length;
@@ -515,6 +523,16 @@ function LoadedCatalogEditor({ id, targets }: { id: string; targets: CatalogProp
     <CatalogDeactivationConfirm open={confirmDeactivate} onOpenChange={setConfirmDeactivate} name={saved.name} used={(saved.usedByCount ?? 0) > 0}
       pending={editor.activating}
       onConfirm={() => { if (editor.saving) return; if (!setActive(false, () => setConfirmDeactivate(false))) setConfirmDeactivate(false); }} />
+    {foldersDialogTrigger !== undefined ? (
+      <AssignFoldersDialog
+        kind="catalog"
+        targetId={id}
+        targetName={saved.name}
+        canManageFolders={canManageFolders}
+        returnFocusTo={foldersDialogTrigger}
+        onClose={() => setFoldersDialogTrigger(undefined)}
+      />
+    ) : null}
   </>;
 }
 

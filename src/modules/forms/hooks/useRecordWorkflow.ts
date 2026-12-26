@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ApiError } from "@/shared/api/ApiError";
 import { homeQueryKey, notificationsQueryKey } from "@/shared/api/queryKeys";
 import { useCursorList } from "@/shared/hooks/useCursorList";
+import { formFoldersQueryRoot } from "../api/folders";
 import { formsDefinitionsQueryRoot } from "../api/forms";
 import { fetchFormRecord, formRecordDetailQueryKey, formRecordsByFormQueryRoot, type FormRecordScope } from "../api/records";
 import type { FormApprovalDetail, PagedFormRecordHistory } from "../api/types";
@@ -10,11 +11,15 @@ import {
   fetchFormApproval, fetchFormRecordHistory, fetchFormRecordWorkflow, formApprovalQueryKey, formApprovalsQueryRoot, formRecordWorkflowQueryKey,
 } from "../api/workflow";
 
-/** Decidir, corregir o anular cambia los números de la lista, de Inicio («Para resolver») y de la campana. */
+/**
+ * Decidir, corregir o anular cambia los números de la lista, de Inicio («Para resolver») y de la campana. También el menú de carpetas: a
+ * quien solo aprueba le muestra las que tienen algo que le toca decidir.
+ */
 export function refreshRecordWorkflow(client: QueryClient, formId: string) {
   return Promise.all([
     client.invalidateQueries({ queryKey: formApprovalsQueryRoot }),
     client.invalidateQueries({ queryKey: formsDefinitionsQueryRoot }),
+    client.invalidateQueries({ queryKey: formFoldersQueryRoot }),
     client.invalidateQueries({ queryKey: formRecordsByFormQueryRoot(formId) }),
     client.invalidateQueries({ queryKey: homeQueryKey }),
     client.invalidateQueries({ queryKey: notificationsQueryKey }),

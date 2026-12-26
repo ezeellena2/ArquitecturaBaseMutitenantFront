@@ -103,6 +103,7 @@ function valuesForNewRole(searchParams: URLSearchParams): RoleForm {
   return { name: "", description: "", scope: linked ? "SpecificCompany" : null, companyId: linked ? companyId : "", permissions: [] };
 }
 
+/** Crear y cambiar un rol usan esta pantalla. Al cambiarlo espera también el catálogo, para abrir con todo lo que el rol permite. */
 export function RoleEditorPage({ mode }: { mode: "create" | "edit" }) {
   const { t } = useTranslation(["roles", "common", "companies"]);
   const { roleId } = useParams();

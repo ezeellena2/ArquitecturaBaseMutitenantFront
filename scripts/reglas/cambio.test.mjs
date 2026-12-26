@@ -245,6 +245,35 @@ test("la línea base, el umbral y el techo se comparan con la versión anterior"
   assert.equal(controlar(dir).length,1);
 });
 
+test("un archivo nuevo o movido dice arriba para qué existe, y tocar uno viejo sin resumen avisa", t => {
+  const {dir, guardar, commit, git} = repo(t);
+  const carpeta = "src/areas/business/home/", lista = "src/test/file-summary-baseline.txt";
+  const tarjeta = nombre => "export function "+nombre+"() { return null; }";
+  const resumen = "/** Muestra el saldo sin esperar los movimientos. */\n";
+  for (const nombre of ["Viejo","Movido","Ajeno"]) guardar(carpeta+nombre+".tsx",tarjeta(nombre));
+  guardar(lista,["Viejo","Movido","Ajeno"].map(n=>carpeta+n+".tsx").join("\n"));
+  assert.ok(!controlar(dir).some(h=>h.ruta === lista), "la lista puede nacer con lo que ya estaba");
+  commit();
+  guardar(carpeta+"Viejo.tsx",tarjeta("Viejo")+"\nconst filas = 3;");
+  git("mv",carpeta+"Movido.tsx",carpeta+"Mudado.tsx");
+  guardar(carpeta+"Nuevo.tsx","const filas = 3;\n"+tarjeta("Nuevo"));
+  guardar(carpeta+"Explicado.tsx",resumen+tarjeta("Explicado"));
+  guardar(carpeta+"tipos.ts","export interface Fila { id: string }");
+  const hallazgos = () => controlar(dir).map(h=>[h.ruta.split("/").pop(),h.tema,h.aviso,h.linea]);
+  const tema = "estructura-y-features";
+  assert.deepEqual(hallazgos(),[["Mudado.tsx",tema,false,1],["Nuevo.tsx",tema,false,2],["Viejo.tsx",tema,true,1]]);
+
+  // Sumarlos a la lista no alcanza: también se controla que la lista solo baje.
+  guardar(lista,["Viejo","Mudado","Nuevo","Ajeno"].map(n=>carpeta+n+".tsx").join("\n"));
+  assert.deepEqual(hallazgos().slice(3),[["file-summary-baseline.txt",tema,false,2],["file-summary-baseline.txt",tema,false,3]]);
+
+  guardar(carpeta+"Viejo.tsx",resumen+tarjeta("Viejo"));
+  guardar(carpeta+"Mudado.tsx",resumen+tarjeta("Mudado"));
+  guardar(carpeta+"Nuevo.tsx",resumen+tarjeta("Nuevo"));
+  guardar(lista,carpeta+"Ajeno.tsx");
+  assert.deepEqual(hallazgos(),[]);
+});
+
 test("también revisa renombres de pantalla, bajas de primary y el detector rápido", t => {
   const {dir, guardar, commit, git} = repo(t);
   const carpeta = "src/modules/forms/settings/";
@@ -366,7 +395,7 @@ test("revisión · los avisos no se arrastran al cambiar contenido ajeno", () =>
 
 test("revisión · solo líneas preparadas, incluso al borrar el manejo de un error", t => {
   const {dir,guardar,commit} = repo(t);
-  const base = 'function View(){\n const Part=()=> <div/>;\n return <Part/>\n}\ntry {await save()} catch {\n';
+  const base = '/** Muestra el error que llega al guardar. */ function View(){\n const Part=()=> <div/>;\n return <Part/>\n}\ntry {await save()} catch {\n';
   guardar(pagina,base+' showError()\n}\nconst a = 1;');
   commit();
   guardar(pagina,base+'}\nconst a = 2;');

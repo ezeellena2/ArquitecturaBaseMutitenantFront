@@ -11,6 +11,11 @@ describe("Banner", () => {
     expect(banner).toContainElement(screen.getByRole("button", { name: "Agregar correo" }));
   });
 
+  it("sin texto no hay cartel, como en la franja de un formulario", () => {
+    const { container } = render(<Banner tone="danger">{""}</Banner>);
+    expect(container).toBeEmptyDOMElement();
+  });
+
   // «Criterio · Avisos» (.cartel) y tableros Inicio-Personal y Usuario (.w-cartel): 44 de alto como mínimo, padding
   // 6/8/6/14, radio 10 y letra de 13.
   it("has the measures of the board's notice", () => {

@@ -1,7 +1,6 @@
 import { api } from "@/shared/api/httpClient";
 import type { ResourceOptions } from "@/shared/api/resourceOptions";
 import { toSearch } from "@/shared/api/toSearch";
-import type { ApiSchemas } from "@/shared/api/types";
 import { whatsappQueryRoot } from "../../api/untaken";
 import type {
   CheckWhatsAppNumberRequest,
@@ -62,7 +61,3 @@ export const connectPlatformNumber = (request: ConnectPlatformWhatsAppNumberRequ
   api.post<PlatformWhatsAppNumberResponse | WhatsAppNumberSelectionResponse>(platformPath, request, idempotent(key));
 export const updatePlatformNumber = (request: UpdatePlatformWhatsAppNumberRequest) => api.put<PlatformWhatsAppNumberResponse>(platformPath, request);
 export const checkPlatformNumber = (request: CheckWhatsAppNumberRequest) => api.post<PlatformWhatsAppNumberResponse>(`${platformPath}/check`, request);
-
-/** El correo de soporte de la instalación, para «Si vuelve a pasar, escribí a…» del error de Meta. */
-export const contactQueryKey = ["contact"] as const;
-export const fetchContact = (signal?: AbortSignal) => api.get<ApiSchemas["PlatformContactResponse"]>("/api/contact", { signal });

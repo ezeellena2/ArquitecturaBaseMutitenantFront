@@ -1,0 +1,261 @@
+{
+  "id": "nt1-avisos-telefono",
+  "titulo": "NT1 · Avisos, aprobado · Celular",
+  "etapa": "N1",
+  "orden": 1001,
+  "resumen": "La primera entrega de Avisos y «Avisarme si se demora». Datos ficticios. Aprobado el 26/12/2026.",
+  "pasos": [
+    {
+      "tablero": "M-NT1-Avisos",
+      "tweaks": {
+        "estado": "Novedades"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Novedades",
+      "texto": "Mirá qué pasó con las solicitudes de Lucía.",
+      "resultado": "Se encuentra lo que ya pasó, aunque ya no esté pendiente. Lo no leído va en negrita y con el punto. Las fechas, completas.",
+      "avanzar": "Mirá el resultado y seguí con el próximo caso.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-NT1-Avisos",
+      "tweaks": {
+        "estado": "Lo que espera por mí"
+      },
+      "actor": "Martín Gómez · Grupo Delta",
+      "titulo": "Lo que espera por mí",
+      "texto": "Mirá qué tiene que resolver Martín.",
+      "resultado": "Son los avisos de hoy: cuántas esperan, abiertas o no. Se van solos cuando se resuelven.",
+      "avanzar": "Mirá el resultado y seguí con el próximo caso.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-NT1-Avisos",
+      "tweaks": {
+        "estado": "Aviso abierto"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Aviso abierto",
+      "texto": "Abrí la S-082.",
+      "resultado": "Dice de qué formulario es, cuándo pasó y cuándo se borra. No dice el motivo ni quién decidió.",
+      "avanzar": "Mirá el resultado y seguí con el próximo caso.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-NT1-Avisos",
+      "tweaks": {
+        "estado": "Qué se puede hacer"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Qué se puede hacer",
+      "texto": "Tocá los tres puntos.",
+      "resultado": "Abrir, guardar o marcar como leída.",
+      "avanzar": "Mirá el resultado y seguí con el próximo caso.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-NT1-Avisos",
+      "tweaks": {
+        "estado": "Elegir qué ver"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Elegir qué ver",
+      "texto": "Tocá Filtros.",
+      "resultado": "Aprobadas, rechazadas, sin leer y guardadas. Guardadas es un filtro, no otra pestaña.",
+      "avanzar": "Mirá el resultado y seguí con el próximo caso.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-NT1-Avisos",
+      "tweaks": {
+        "estado": "Guardadas"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Guardadas",
+      "texto": "Elegí Guardadas.",
+      "resultado": "Guardar no la conserva más tiempo.",
+      "avanzar": "Mirá el resultado y seguí con el próximo caso.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-NT1-Avisos",
+      "tweaks": {
+        "estado": "Buscar una solicitud"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Buscar una solicitud",
+      "texto": "Escribí S-07.",
+      "resultado": "Busca por número y por formulario.",
+      "avanzar": "Mirá el resultado y seguí con el próximo caso.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-NT1-Avisos",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Escribí S-999.",
+      "resultado": "Dice que busca en los últimos 90 días.",
+      "avanzar": "Mirá el resultado y seguí con el próximo caso.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-NT1-Avisos",
+      "tweaks": {
+        "estado": "Un filtro sin resultados"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Un filtro sin resultados",
+      "texto": "Filtrá por Guardadas sin haber guardado ninguna.",
+      "resultado": "Dice qué filtro no encontró nada y cómo volver a ver todas.",
+      "avanzar": "Mirá el resultado y seguí con el próximo caso.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-NT1-Avisos",
+      "tweaks": {
+        "estado": "Información parcial"
+      },
+      "actor": "Martín Gómez · Grupo Delta",
+      "titulo": "Información parcial",
+      "texto": "Martín abre lo que espera por él y esa parte no se pudo leer.",
+      "resultado": "Dice qué faltó y muestra lo demás. Nunca «no tenés avisos» ni «nada espera».",
+      "avanzar": "Mirá el resultado y seguí con el próximo caso.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-NT1-Avisos",
+      "tweaks": {
+        "estado": "Sin novedades"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin novedades",
+      "texto": "Es la primera vez que entra.",
+      "resultado": "Explica qué va a aparecer.",
+      "avanzar": "Mirá el resultado y seguí con el próximo caso.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-NT1-Avisos",
+      "tweaks": {
+        "estado": "Formularios apagado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Formularios apagado",
+      "texto": "La organización apagó Formularios.",
+      "resultado": "Lo dice y aclara que las novedades vuelven. No parece que nunca hubo.",
+      "avanzar": "Mirá el resultado y seguí con el próximo caso.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-NT1-Avisos",
+      "tweaks": {
+        "estado": "Ya no se puede ver"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Ya no se puede ver",
+      "texto": "Le sacaron el acceso a la S-082 con la lista abierta.",
+      "resultado": "El aviso sale de la lista y de los contadores, sin decir nada de la solicitud.",
+      "avanzar": "Mirá el resultado y seguí con el próximo caso.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-NT1-Avisos",
+      "tweaks": {
+        "estado": "No se pudo cargar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "No se pudo cargar",
+      "texto": "Falló todo.",
+      "resultado": "No muestra contadores viejos.",
+      "avanzar": "Mirá el resultado y seguí con el próximo caso.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-NT2-Demora",
+      "tweaks": {
+        "estado": "Avisarme si se demora"
+      },
+      "actor": "Martín Gómez · Grupo Delta",
+      "titulo": "Avisarme si se demora",
+      "texto": "Elegí el formulario y el plazo.",
+      "resultado": "Queda andando. Dice cuántas hay esperando hoy y que esas no cuentan.",
+      "avanzar": "Mirá el resultado y seguí con el próximo caso.",
+      "ruta": "/avisos/recordatorios"
+    },
+    {
+      "tablero": "M-NT2-Demora",
+      "tweaks": {
+        "estado": "En mis recordatorios"
+      },
+      "actor": "Martín Gómez · Grupo Delta",
+      "titulo": "En mis recordatorios",
+      "texto": "Buscala después.",
+      "resultado": "Vive con los recordatorios propios, no en Administración.",
+      "avanzar": "Mirá el resultado y seguí con el próximo caso.",
+      "ruta": "/avisos/recordatorios"
+    },
+    {
+      "tablero": "M-NT2-Demora",
+      "tweaks": {
+        "estado": "Dejaron de andar"
+      },
+      "actor": "Martín Gómez · Grupo Delta",
+      "titulo": "Dejaron de andar",
+      "texto": "Una quedó en pausa y la otra ya no se puede avisar.",
+      "resultado": "Cada una dice por qué. La pausada se puede reanudar.",
+      "avanzar": "Mirá el resultado y seguí con el próximo caso.",
+      "ruta": "/avisos/recordatorios"
+    },
+    {
+      "tablero": "M-NT2-Demora",
+      "tweaks": {
+        "estado": "Ya la tenía"
+      },
+      "actor": "Martín Gómez · Grupo Delta",
+      "titulo": "Ya la tenía",
+      "texto": "Pedila otra vez.",
+      "resultado": "No se repite.",
+      "avanzar": "Mirá el resultado y seguí con el próximo caso.",
+      "ruta": "/avisos/recordatorios"
+    },
+    {
+      "tablero": "M-NT2-Demora",
+      "tweaks": {
+        "estado": "Llegó al tope"
+      },
+      "actor": "Martín Gómez · Grupo Delta",
+      "titulo": "Llegó al tope",
+      "texto": "Pedí una más con veinte andando.",
+      "resultado": "Dice el tope y qué hacer. No la crea.",
+      "avanzar": "Mirá el resultado y seguí con el próximo caso.",
+      "ruta": "/avisos/recordatorios"
+    },
+    {
+      "tablero": "M-NT2-Demora",
+      "tweaks": {
+        "estado": "Quitarla"
+      },
+      "actor": "Martín Gómez · Grupo Delta",
+      "titulo": "Quitarla",
+      "texto": "Dejá de recibirla.",
+      "resultado": "Los avisos que ya llegaron quedan.",
+      "avanzar": "Mirá el resultado y seguí con el próximo caso.",
+      "ruta": "/avisos/recordatorios"
+    },
+    {
+      "tablero": "M-NT2-Demora",
+      "tweaks": {
+        "estado": "Cambiarla"
+      },
+      "actor": "Martín Gómez · Grupo Delta",
+      "titulo": "Cambiarla",
+      "texto": "Tocá una que ya está andando.",
+      "resultado": "Se cambia en el mismo lugar. Las que ya esperan siguen con el plazo de antes.",
+      "avanzar": "Mirá el resultado y seguí con el próximo caso.",
+      "ruta": "/avisos/recordatorios"
+    }
+  ]
+}

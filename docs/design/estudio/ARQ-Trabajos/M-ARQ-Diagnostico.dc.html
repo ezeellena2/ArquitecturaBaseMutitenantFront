@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detalle técnico · Teléfono · Propuesta</title>
+<script src="../../lienzo/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-page="Diagnostico" data-mode="{{modo}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Al día","Con fallas","Una escucha apagada","Con anteriores a 30 días"],"default":"Al día","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals(){ return {modo:String(Math.max(0,["Al día","Con fallas","Una escucha apagada","Con anteriores a 30 días"].indexOf(this.props.estado)))} }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

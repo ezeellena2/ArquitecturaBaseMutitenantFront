@@ -4,8 +4,10 @@ import { http, HttpResponse } from "msw";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { offeredFormsQueryPart } from "@/shared/api/resourceOptions";
+import { organizationProblemResponse } from "@/test/mocks/organizationAvailability";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
+import { rereadAll } from "@/test/utils/rereadAll";
 import { formQueryKey } from "../api/forms";
 import type {
   CreateFormPublicationRequest,
@@ -477,6 +479,23 @@ describe("PublicationBand + cierre de publicación en FormEditorPage (E14 · F5)
       waitFor(() => expect(screen.queryByText("Publicando la versión 4")).not.toBeInTheDocument(), { timeout: 300 }),
     ).rejects.toThrow();
     expect(screen.getByRole("button", { name: "Publicar en WhatsApp" })).toHaveAttribute("aria-disabled", "true");
+  });
+
+  // K1: con algo sin guardar la pantalla se queda y lo dice el aviso de la app. El de la publicación se sumaba, con otra indicación.
+  it("si la organización entra en mantenimiento mientras se publica y hay cambios sin guardar, no agrega su propio aviso", async () => {
+    const publication = { id: "pub-4", state: "Publishing", versionNumber: 4 } as const;
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => HttpResponse.json(makeForm({ publication }))),
+      http.get("/api/organization/forms/f-visita/publications/pub-4", () => HttpResponse.json<FormPublicationResponse>(publication)),
+    );
+    const { user, client } = mountForms(formPublisher, "/org/formularios/f-visita");
+    await user.click(await screen.findByRole("button", { name: "General" }));
+    await user.type(await screen.findByRole("textbox", { name: /^Nombre/ }), " nuevo");
+    server.use(http.get("/api/organization/forms/f-visita/publications/pub-4", () => organizationProblemResponse("Tenancy.Tenant.Maintenance")));
+    await rereadAll(client);
+    expect(await screen.findByText(/está en mantenimiento y todavía no se puede guardar\./)).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: /^Nombre/ })).toHaveValue("Visita a cliente nuevo");
+    expect(toastMocks.error).not.toHaveBeenCalledWith("No pudimos actualizar el estado de la publicación.");
   });
 
   it("en «Sin confirmar» muestra «Descartar esta publicación» solo sin cambios sin guardar, la apaga mientras consulta y confirma con foco en «Cancelar» (225)", async () => {

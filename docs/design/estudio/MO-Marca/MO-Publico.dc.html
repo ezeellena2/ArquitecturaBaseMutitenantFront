@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MO6 · Página pública, correo y PDF · Escritorio</title>
+<script src="../../lienzo/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div id="mo" data-view="{{vista}}" data-page="Publico"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Página pública","Correo","Correo con logo claro","PDF","El logo en la app","El logo en la app, sin permiso"],"default":"Página pública","section":"Escena"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic { renderVals(){ return {vista:this.props.estado ?? "Página pública"} } }
+</script>
+<script src="./escenas.js"></script>
+<script>marca()</script>
+</body>
+</html>

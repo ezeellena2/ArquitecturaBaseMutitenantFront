@@ -72,7 +72,7 @@ describe("la sesión que termina con algo sin guardar", () => {
     const attempts: ((token: string | undefined) => void)[] = [];
     const result = vi.fn();
     render(<SessionEndedDialog />);
-    void holdSession({ access: "business", account: "lucia", signInHref, resume: () => new Promise((resolve) => { attempts.push(resolve); }) }).then(result);
+    void holdSession<string>({ access: "business", account: "lucia", signInHref, resume: () => new Promise((resolve) => { attempts.push(resolve); }) }).then(result);
     await waitFor(() => expect(attempts).toHaveLength(1));
     globalThis.dispatchEvent(new Event("online"));
     attempts[0](undefined);

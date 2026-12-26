@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avisarme si se demora · aprobado</title>
+<script src="../../lienzo/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div id="nt1" data-escena="{{escena}}" data-cel="no"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado": {"editor": "enum", "options": ["Avisarme si se demora", "En mis recordatorios", "Ya la tenía", "Llegó al tope", "Dejaron de andar", "Quitarla", "Cambiarla"], "default": "Avisarme si se demora", "section": "Situación"}, "$preview": {"width": 1440, "height": 900}}'>
+class Component extends DCLogic { renderVals(){ return {escena:this.props.estado ?? "Avisarme si se demora"} } }
+</script>
+<script src="./escenas.js"></script>
+<script>avisameSiSeDemora()</script>
+</body>
+</html>

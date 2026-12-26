@@ -2,6 +2,7 @@ import { validationConstraints } from "@/shared/api/generated/validation";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { AttachmentPrimitive, ComposerPrimitive, useAuiState } from "@assistant-ui/react";
 import { useTranslation } from "react-i18next";
+import { useUnsavedWork } from "@/shared/hooks/useUnsavedWork";
 import { Button } from "@/shared/ui/button";
 import { keepToastsAbove } from "@/shared/lib/toastClearance";
 import { Textarea } from "@/shared/ui/textarea";
@@ -51,6 +52,7 @@ function ComposerFile() {
   </li></AttachmentPrimitive.Root>;
 }
 
+/// La caja donde se le escribe al Asistente, con sus archivos y su audio. El SDK la vacía al mandar y devuelve lo escrito si no llegó.
 export function AttachmentComposer({ files, limits, errorId, placeholder, unavailable, sendBlocked = false, pending, canStop, uploadingId = null,
   allowAuthoring = false, audioControls, audioDraft, blockAttachments = false, onSendAudio, onClearDraft, onFiles, onStop }: {
   limits: AssistantAttachmentLimits;
@@ -73,6 +75,8 @@ export function AttachmentComposer({ files, limits, errorId, placeholder, unavai
   const format = useFormat();
   const text = useAuiState((state) => state.composer.text);
   const running = useAuiState((state) => state.thread.isRunning);
+  // También lo que está saliendo: el SDK lo saca de la caja y lo devuelve si no llegó.
+  useUnsavedWork(Boolean(text.trim()) || files.length > 0 || blockAttachments || Boolean(onSendAudio) || pending);
   const [required, setRequired] = useState(false);
   const invalid = files.some((item) => item.invalid);
   const attachmentLabel = t(allowAuthoring ? "attachments.addAuthoring" : "attachments.add");

@@ -5,6 +5,7 @@ import { Loader2Icon } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery"
 import { placeToasts, toastClearance } from "@/shared/lib/toastClearance"
+import { cn } from "@/shared/lib/utils"
 import { AlertTriangleIcon, CircleCheckIcon, ErrorIcon, InfoIcon } from "@/shared/ui/icons"
 import { Toaster as Sonner, toast, useSonner, type ToasterProps } from "sonner"
 
@@ -42,10 +43,16 @@ export function toastWarning(message: ToastMessage, options?: ToastOptions): voi
   else toast.warning(message, resolved)
 }
 
-/// Lo que acaba de fallar, abajo, con la ✕: se va a los 10 s; con una acción («Reintentar», «Copiar código»), queda.
+/// Desde acá, el texto y su botón no entran bien en un renglón: el botón va debajo (`.aviso-largo` en index.css).
+const longMessage = 80
+
+/// Lo que acaba de fallar, abajo, con la ✕: se va a los 10 s; con una acción («Reintentar», «Copiar código»), queda. Sin texto
+/// no hay aviso: es un error que ya dice la app entera (`apiErrorMessage`).
 export function toastError(message: string, options?: ToastErrorOptions): void {
+  if (!message) return
   toast.error(message, {
     ...options,
+    ...(options?.action && message.length > longMessage ? { className: cn(options.className, "aviso-largo") } : {}),
     duration: options?.action ? Number.POSITIVE_INFINITY : toastDurations.error,
     closeButton: true,
   })
@@ -55,6 +62,11 @@ export function toastError(message: string, options?: ToastErrorOptions): void {
 /// va debajo del texto (`.aviso-codigo` en index.css); en el teléfono, al lado, como en M-Avisos. El código no se muestra.
 export function toastErrorWithCode(message: string, copyCode: { label: string; onClick: () => void }): void {
   toastError(message, { action: copyCode, className: "aviso-codigo" })
+}
+
+/// Saca un aviso que ya no vale, por el `id` con que se mostró. Sin `id`, todos: los de otro perfil.
+export function dismissToast(id?: string): void {
+  toast.dismiss(id)
 }
 
 /// Con un diálogo abierto, Radix deja sin toque todo lo de afuera, y el toque pasaba a lo que estaba debajo del aviso.

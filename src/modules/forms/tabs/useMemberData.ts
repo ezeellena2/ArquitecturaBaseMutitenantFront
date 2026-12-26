@@ -3,6 +3,8 @@ import { useState } from "react";
 import { useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
+import { apiErrorMessage } from "@/shared/api/errorMessage";
+import { isOrganizationAvailabilityError } from "@/shared/api/organizationAvailability";
 import { useEditForm } from "@/shared/hooks/useEditForm";
 import { toastError, toastSuccess } from "@/shared/ui/sonner";
 import { catalogOffersQueryRoot } from "../api/catalogs";
@@ -102,7 +104,8 @@ export function useMemberData(memberId: string, read: FormMemberPersonDataRespon
     },
     onError: (error) => {
       if (error instanceof ApiError && (error.isNetworkError || error.status >= 500)) {
-        toastError(t("memberData.notSaved"));
+        // Sin la base de la organización no se sabe si se guardó: lo dice el back.
+        toastError(isOrganizationAvailabilityError(error) ? apiErrorMessage(error, t) : t("memberData.notSaved"));
         return;
       }
       const { fields, unmapped } = memberDataValueErrors(error, shown.definitions.map((item) => item.id));

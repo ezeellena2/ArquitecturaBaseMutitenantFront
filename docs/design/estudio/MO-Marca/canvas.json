@@ -1,0 +1,306 @@
+{
+  "v": 3,
+  "title": "Marca de cada organización · propuesta",
+  "launch": {
+    "view": "canvas",
+    "page": "mo1"
+  },
+  "pages": [
+    {
+      "id": "mo1",
+      "name": "MO1 · Colores y letra"
+    },
+    {
+      "id": "mo2",
+      "name": "MO2 · Que siempre se lea bien"
+    },
+    {
+      "id": "mo3",
+      "name": "MO3 · Volver atrás"
+    },
+    {
+      "id": "mo4",
+      "name": "MO4 · La misma aplicación con dos marcas"
+    },
+    {
+      "id": "mo5",
+      "name": "MO5 · Logo e ícono"
+    },
+    {
+      "id": "mo6",
+      "name": "MO6 · Página pública, correo y PDF"
+    },
+    {
+      "id": "mo7",
+      "name": "MO7 · Pedirlo por chat"
+    }
+  ],
+  "boards": {
+    "MO-Editor.dc.html": {
+      "page": "mo1",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 120,
+      "title": "MO1 · Colores y letra · Escritorio",
+      "is_interactive": true
+    },
+    "M-MO-Editor.dc.html": {
+      "page": "mo1",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 120,
+      "title": "MO1 · Colores y letra · Teléfono",
+      "is_interactive": true
+    },
+    "MO-Contraste.dc.html": {
+      "page": "mo2",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 120,
+      "title": "MO2 · Que siempre se lea bien · Escritorio",
+      "is_interactive": true
+    },
+    "M-MO-Contraste.dc.html": {
+      "page": "mo2",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 120,
+      "title": "MO2 · Que siempre se lea bien · Teléfono",
+      "is_interactive": true
+    },
+    "MO-Volver.dc.html": {
+      "page": "mo3",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 120,
+      "title": "MO3 · Volver atrás · Escritorio",
+      "is_interactive": true
+    },
+    "M-MO-Volver.dc.html": {
+      "page": "mo3",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 120,
+      "title": "MO3 · Volver atrás · Teléfono",
+      "is_interactive": true
+    },
+    "MO-DosMarcas.dc.html": {
+      "page": "mo4",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 120,
+      "title": "MO4 · La misma aplicación con dos marcas · Escritorio",
+      "is_interactive": true
+    },
+    "M-MO-DosMarcas.dc.html": {
+      "page": "mo4",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 120,
+      "title": "MO4 · La misma aplicación con dos marcas · Teléfono",
+      "is_interactive": true
+    },
+    "MO-Imagenes.dc.html": {
+      "page": "mo5",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 120,
+      "title": "MO5 · Logo e ícono · Escritorio",
+      "is_interactive": true
+    },
+    "M-MO-Imagenes.dc.html": {
+      "page": "mo5",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 120,
+      "title": "MO5 · Logo e ícono · Teléfono",
+      "is_interactive": true
+    },
+    "MO-Publico.dc.html": {
+      "page": "mo6",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 120,
+      "title": "MO6 · Página pública, correo y PDF · Escritorio",
+      "is_interactive": true
+    },
+    "M-MO-Publico.dc.html": {
+      "page": "mo6",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 120,
+      "title": "MO6 · Página pública, correo y PDF · Teléfono",
+      "is_interactive": true
+    },
+    "MO-Canales.dc.html": {
+      "page": "mo7",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 120,
+      "title": "MO7 · Pedirlo por chat · Escritorio",
+      "is_interactive": true
+    },
+    "M-MO-Canales.dc.html": {
+      "page": "mo7",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 120,
+      "title": "MO7 · Pedirlo por chat · Teléfono",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "MO-Editor.dc.html",
+    "M-MO-Editor.dc.html",
+    "MO-Contraste.dc.html",
+    "M-MO-Contraste.dc.html",
+    "MO-Volver.dc.html",
+    "M-MO-Volver.dc.html",
+    "MO-DosMarcas.dc.html",
+    "M-MO-DosMarcas.dc.html",
+    "MO-Imagenes.dc.html",
+    "M-MO-Imagenes.dc.html",
+    "MO-Publico.dc.html",
+    "M-MO-Publico.dc.html",
+    "MO-Canales.dc.html",
+    "M-MO-Canales.dc.html"
+  ],
+  "notes": {
+    "mo1": {
+      "page": "mo1",
+      "x": 60,
+      "y": 0,
+      "w": 1850,
+      "color": "blue",
+      "text": "MO1 · Colores y letra · Diseño aprobado por Ezequiel el 26/12/2026 · Primera entrega. Con «Probar» el editor funciona: se puede elegir cualquier color."
+    },
+    "mo2": {
+      "page": "mo2",
+      "x": 60,
+      "y": 0,
+      "w": 1850,
+      "color": "blue",
+      "text": "MO2 · Que siempre se lea bien · Diseño aprobado por Ezequiel el 26/12/2026 · Primera entrega. Los avisos aparecen solo cuando la app ajustó algo: usa otro tono, o subraya los enlaces."
+    },
+    "mo3": {
+      "page": "mo3",
+      "x": 60,
+      "y": 0,
+      "w": 1850,
+      "color": "blue",
+      "text": "MO3 · Volver atrás · Diseño aprobado por Ezequiel el 26/12/2026 · Primera entrega. «La de fábrica» está siempre al final de la lista."
+    },
+    "mo4": {
+      "page": "mo4",
+      "x": 60,
+      "y": 0,
+      "w": 1850,
+      "color": "blue",
+      "text": "MO4 · La misma aplicación con dos marcas · Diseño aprobado por Ezequiel el 26/12/2026 · Con colores y letra de la primera entrega y el logo de la segunda."
+    },
+    "mo5": {
+      "page": "mo5",
+      "x": 60,
+      "y": 0,
+      "w": 1850,
+      "color": "blue",
+      "text": "MO5 · Logo e ícono · Propuesta del 26/12/2026, sin aprobar · Segunda entrega."
+    },
+    "mo6": {
+      "page": "mo6",
+      "x": 60,
+      "y": 0,
+      "w": 1850,
+      "color": "blue",
+      "text": "MO6 · Página pública, correo y PDF · Propuesta del 26/12/2026, sin aprobar · Tercera entrega. En la app, la Página pública muestra el logo y lleva a Marca para cambiarlo."
+    },
+    "mo7": {
+      "page": "mo7",
+      "x": 60,
+      "y": 0,
+      "w": 1850,
+      "color": "blue",
+      "text": "MO7 · Pedirlo por chat · Diseño aprobado por Ezequiel el 26/12/2026 · Primera entrega. La tarjeta y sus botones son los comunes de Base de IA. Marca suma las muestras de color y la vista previa. Con la segunda entrega, la respuesta sobre el logo lleva a Marca."
+    }
+  },
+  "controles": {
+    "MO-Editor": {
+      "spec": "Marca · 293 y 294 · KAN-806",
+      "ruta": "Organización · Administración › Marca",
+      "control": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora».",
+      "limite": "Nadie más ve el cambio hasta guardar. Quien solo lee ve la marca sin botones para cambiarla.",
+      "revisiones": {
+        "MO-Editor": "40d9d06a4f77a67c046aa25ad070459891a82b4bbee8917ffffaca8463a0c21a",
+        "M-MO-Editor": "79104e5212862a5116bcef44f1383798b52d8521088f67ca32a4e024f146b1c0"
+      }
+    },
+    "MO-Contraste": {
+      "spec": "Marca · 293 y 294 · KAN-806",
+      "ruta": "Organización · Administración › Marca",
+      "control": "Elegí un amarillo y mirá los botones, los enlaces y lo elegido.",
+      "limite": "La app corrige lo que no se lee con el mismo tono y lo dice. Nunca queda una pantalla ilegible ni un color rechazado sin salida.",
+      "revisiones": {
+        "MO-Contraste": "69fb1faa8003a5ecaffb2e249366836eaf7ec83f245debfa60a5e4a2ee10ccaf",
+        "M-MO-Contraste": "ab786725cd3a4cd895b89a8a6761c84b345410180a0caa1878de85edbf6bf105"
+      }
+    },
+    "MO-Volver": {
+      "spec": "Marca · 293 y 294 · KAN-806",
+      "ruta": "Organización · Administración › Marca",
+      "control": "En «Volver atrás» usá la de fábrica o una anterior y guardá.",
+      "limite": "Usar una versión la carga en la vista previa. Se aplica al guardar. Se conservan las últimas diez.",
+      "revisiones": {
+        "MO-Volver": "6f9e481d89e6c7bedc77078829bbeb7147d738bad4d5a6917be16f2e20989dec",
+        "M-MO-Volver": "c0c56d37f25cf4f5a624a97822afabf9fcf7afcbd8e0d8e00a3c7caa4a301acb"
+      }
+    },
+    "MO-DosMarcas": {
+      "spec": "Marca · 293 y 294 · KAN-806",
+      "ruta": "Organización · Usuarios",
+      "control": "Pasá de Aurora a Andina y compará menú, barra, botones y tabla.",
+      "limite": "Cambian colores, letra y logo. No cambian el lugar de las cosas, los textos ni los colores de los estados.",
+      "revisiones": {
+        "MO-DosMarcas": "ac1903e65665c4de458ee86221433594d99b655d722776da60e4da2b440fb31c",
+        "M-MO-DosMarcas": "f4b6d5430331bbaebae68d892a6e0b204ffc8f68ab9b43b85b3aa9b4881c5882"
+      }
+    },
+    "MO-Imagenes": {
+      "spec": "Marca · 293 y 294 · KAN-806",
+      "ruta": "Organización · Administración › Marca",
+      "control": "Compará el logo en un menú claro y en uno oscuro.",
+      "limite": "El logo y el ícono se guardan al subirlos y se dice ahí mismo. Lo que esté sin guardar en los colores queda como estaba.",
+      "revisiones": {}
+    },
+    "MO-Publico": {
+      "spec": "Marca · 293 y 294 · KAN-806",
+      "ruta": "Página pública de Panadería Aurora",
+      "control": "Compará la página, el correo y el PDF de la misma organización.",
+      "limite": "La página usa la marca de su dirección, nunca la de quien la mira. El correo es el de una regla de un formulario: el remitente sigue siendo el de la aplicación.",
+      "revisiones": {}
+    },
+    "MO-Canales": {
+      "spec": "Marca · 293 y 294 · KAN-806",
+      "ruta": "Organización · Inicio, WhatsApp y MCP",
+      "control": "Leé las mismas tres preguntas en cada canal.",
+      "limite": "La IA prepara y la persona confirma con un botón en el mismo chat. El logo se sube solo en la aplicación: hasta la segunda entrega, en Página pública.",
+      "revisiones": {
+        "MO-Canales": "c67325a19e0f9e09cfca24830caaa0466fa20545e4bc7dd52bdea7a002c0d8cc",
+        "M-MO-Canales": "35f48aeb9deaa8e77c1bdb225e13179a507a94497008b4336543294132eafdbb"
+      }
+    }
+  }
+}

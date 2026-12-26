@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MO3 · Volver atrás · Escritorio</title>
+<script src="../../lienzo/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div id="mo" data-view="{{vista}}" data-page="Volver"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Versiones","De fábrica, sin guardar","Una anterior, sin guardar","Deshacer al guardar","Un ejemplo sobre lo mío","Salir sin guardar"],"default":"Versiones","section":"Escena"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic { renderVals(){ return {vista:this.props.estado ?? "Versiones"} } }
+</script>
+<script src="./escenas.js"></script>
+<script>marca()</script>
+</body>
+</html>

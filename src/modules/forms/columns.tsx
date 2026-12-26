@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { countOf } from "@/shared/format/countOf";
 import type { FormatState } from "@/shared/format/useFormat";
+import { cn } from "@/shared/lib/utils";
 import { CompactIdentity, CompactPhoneRow } from "@/shared/ui/app/ListRow";
 import { Avatar } from "@/shared/ui/Avatar";
 import type { Column } from "@/shared/ui/DataTable";
@@ -24,6 +25,7 @@ import type {
   FormSummaryResponse,
 } from "./api/types";
 import { CatalogStatusText, SourceText, ValueTypeText } from "./components/catalog/CatalogCells";
+import { FolderBadges } from "./components/folders/FolderBadges";
 import { FormWhatsAppStatus } from "./components/FormWhatsAppStatus";
 import { catalogStatus } from "./lib/catalogStatus";
 import { isFormActivePublished } from "./lib/formLifecycle";
@@ -77,11 +79,17 @@ export function formPendingLink(form: FormPendingCount, t: TFunction): ReactNode
  * La fila de quien no puede leer el diseño (solo carga, solo ve respuestas o solo aprueba): el nombre lleva directo a su
  * tarea, sin la ficha breve, que pediría el formulario.
  */
-export function formLinkIdentity(form: { name: string }, to: string, aside?: ReactNode): ReactNode {
+export function formLinkIdentity(
+  form: { name: string; folders?: FormSummaryResponse["folders"]; folderCount?: number | null },
+  to: string,
+  aside?: ReactNode,
+): ReactNode {
+  const badges = form.folders?.length ? <FolderBadges folders={form.folders} totalCount={form.folderCount} /> : null;
   return <div className="flex min-w-0 flex-[1_1_10rem] flex-wrap items-center gap-1.5">
-    <Link to={to} className="flex min-h-11 max-w-fit min-w-0 flex-[1_1_10rem] items-center gap-2 rounded-md text-sm font-semibold text-[var(--t1)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--foco)]">
+    <Link to={to} className={cn("flex min-h-11 max-w-fit min-w-0 flex-[1_1_10rem] items-center gap-2 rounded-md text-sm font-semibold text-[var(--t1)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--foco)]", badges && "basis-auto")}>
       {rowIcon(FileText)}<span className="min-w-0 wrap-anywhere">{form.name}</span>
     </Link>
+    {badges}
     {aside}
   </div>;
 }
@@ -101,8 +109,9 @@ const isSteadyForm = (form: FormSummaryResponse) =>
 /** La fila de quien ve los formularios: el nombre abre la ficha breve y, al lado, el punto de publicado y lo que espera aprobación. */
 export function formIdentity(form: FormSummaryResponse, label: string, pending: ReactNode, t: TFunction, open: (trigger: HTMLElement) => void): ReactNode {
   const active = isSteadyForm(form) ? activeIdentity(t("forms:forms.status.published")) : undefined;
+  const badges = form.folders?.length ? <FolderBadges folders={form.folders} totalCount={form.folderCount} /> : null;
   return <CompactIdentity id={form.id} leading={rowIcon(FileText)} onOpen={open} title={label} mark={active?.mark}
-    status={active || pending ? <>{active?.status}{pending}</> : null} />;
+    status={active || pending || badges ? <>{active?.status}{badges}{pending}</> : null} />;
 }
 
 /** La versión de uno publicado; las excepciones van escritas en su lugar. */
@@ -237,7 +246,9 @@ export function catalogSummary(catalog: FormCatalogRow, t: TFunction): ReactNode
 
 export function catalogIdentity(catalog: FormCatalogRow, label: string, format: FormatState, open: (trigger: HTMLElement) => void): ReactNode {
   const active = catalogStatus(catalog) === "Active" ? activeIdentity(format.formatEnum("FormCatalogStatus", "Active")) : undefined;
-  return <CompactIdentity id={catalog.id} leading={rowIcon(Folders)} onOpen={open} title={label} mark={active?.mark} status={active?.status} />;
+  const badges = catalog.folders?.length ? <FolderBadges folders={catalog.folders} totalCount={catalog.folderCount} /> : null;
+  return <CompactIdentity id={catalog.id} leading={rowIcon(Folders)} onOpen={open} title={label} mark={active?.mark}
+    status={active || badges ? <>{active?.status}{badges}</> : null} />;
 }
 
 export function createCatalogColumns(t: TFunction, identity: Identity<FormCatalogRow>): Column<FormCatalogRow>[] {

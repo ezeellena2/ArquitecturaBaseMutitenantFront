@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MO5 · Logo e ícono · Escritorio</title>
+<script src="../../lienzo/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div id="mo" data-view="{{vista}}" data-page="Imagenes"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Sin logo","Subiendo","Con logo","Logo oscuro en menú oscuro","Logo cuadrado","Archivo que no sirve","Quitar el logo","Volver al anterior","Borrar el anterior"],"default":"Sin logo","section":"Escena"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic { renderVals(){ return {vista:this.props.estado ?? "Sin logo"} } }
+</script>
+<script src="./escenas.js"></script>
+<script>marca()</script>
+</body>
+</html>

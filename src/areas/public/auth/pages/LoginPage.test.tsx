@@ -476,6 +476,26 @@ describe("LoginPage", () => {
   });
 
   it.each([
+    ["el correo que cargó Plataforma", () => HttpResponse.json({ supportEmail: "ayuda@delta.example", salesEmail: null }), "Si creés que es un error, escribinos a ayuda@delta.example."],
+    ["ninguna dirección si no hay correo", () => HttpResponse.json({ supportEmail: null, salesEmail: null }), "Si creés que es un error, contactá a soporte."],
+    ["ninguna dirección si no se pudo leer", () => new HttpResponse(null, { status: 503 }), "Si creés que es un error, contactá a soporte."],
+  ])("con la cuenta suspendida muestra %s", async (_, contact, message) => {
+    server.use(
+      http.get("/api/contact", contact),
+      http.post("/api/auth/login-code", () => HttpResponse.json({ resendAfterSeconds: 60 }, { status: 202 })),
+      http.post("/api/auth/login-code/verify", () => HttpResponse.json({ code: "Identity.Account.Suspended" }, { status: 403 })),
+    );
+    show("consumer", loginUrl);
+    fireEvent.change(screen.getByRole("textbox", { name: "Correo electrónico" }), { target: { value: "ana@example.com" } });
+    fireEvent.click(screen.getByRole("button", { name: "Enviar código" }));
+    fireEvent.paste(await screen.findByRole("textbox", { name: "Código 1" }), { clipboardData: { getData: () => "123456" } });
+    fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
+
+    expect(await screen.findByText(message, undefined, { timeout: 5000 })).toBeVisible();
+    expect(screen.queryByText(/ejemplo\.com/)).not.toBeInTheDocument();
+  });
+
+  it.each([
     ["Auth.LoginCode.Expired", "El código venció. Pedí uno nuevo."],
     ["Auth.LoginCode.TooManyAttempts", "Superaste los intentos para este código."],
     ["Identity.Account.LockedOut", "Tu cuenta está bloqueada por unos minutos por demasiados intentos fallidos."],

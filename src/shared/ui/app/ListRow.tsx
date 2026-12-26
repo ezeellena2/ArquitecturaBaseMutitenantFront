@@ -135,13 +135,14 @@ export function CompactIdentity({ id, leading, title, mark, status, onOpen, labe
   onOpen: (trigger: HTMLButtonElement) => void;
 }) {
   const statusId = useId();
-  // Un estado que solo escucha el lector no pide otro renglón.
-  return <div className={cn("flex min-w-0 flex-[1_1_10rem] flex-wrap items-center gap-1.5 has-[>span>.sr-only:only-child]:flex-nowrap", identityIndent)}>
+  // Un estado que solo escucha el lector no pide otro renglón. Lo que trae `data-own-line` (varias etiquetas) nunca le saca lugar al
+  // nombre: va al lado si entran los dos enteros, y siempre abajo en la fila compacta.
+  return <div className={cn("flex min-w-0 flex-[1_1_10rem] flex-wrap items-center gap-1.5 has-[>span>.sr-only:only-child]:flex-nowrap has-[[data-own-line]]:[&>button]:basis-auto", identityIndent)}>
     <button type="button" aria-haspopup="dialog" aria-label={label} aria-describedby={status ? statusId : undefined} data-detail-id={id} onClick={(event) => onOpen(event.currentTarget)}
       className="-ml-(--sangria) flex min-h-11 max-w-fit min-w-0 flex-[1_1_10rem] items-center gap-2 rounded-md text-left text-sm font-semibold text-[var(--t1)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--foco)]">
       {leading}<span className="min-w-0 wrap-anywhere">{title}{mark ? <>{"\u00a0"}<span className="ml-0.5 inline-flex align-middle">{mark}</span></> : null}</span>
     </button>
-    {status ? <span id={statusId} className="inline-flex max-w-full shrink-0">{status}</span> : null}
+    {status ? <span id={statusId} className="inline-flex max-w-full shrink-0 [li_&]:has-[[data-own-line]]:basis-full">{status}</span> : null}
   </div>;
 }
 

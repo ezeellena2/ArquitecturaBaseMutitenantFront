@@ -1,6 +1,7 @@
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
+import { toast } from "sonner";
 import { RouterProvider, createMemoryRouter } from "react-router";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { AppProviders } from "@/app/providers";
@@ -12,7 +13,9 @@ import { changeCulture, configureI18n } from "@/shared/i18n";
 import { fixtureAuth } from "@/test/mocks/authContext";
 import { businessE6Admin } from "@/test/mocks/currentUsers";
 import { referenceDataFixture } from "@/test/mocks/handlers";
+import { cutLiveNotices, organizationProblemResponse } from "@/test/mocks/organizationAvailability";
 import { server } from "@/test/mocks/server";
+import { rereadAll } from "@/test/utils/rereadAll";
 
 const me: MeResponse = { ...businessE6Admin, features: ["assistant"], effectivePermissions: {
   ...businessE6Admin.effectivePermissions, organization: [...businessE6Admin.effectivePermissions.organization, "assistant.use"],
@@ -37,7 +40,7 @@ function renderHome(coreStatus = 200) {
     http.get("/api/organization/assistant/conversations", () => HttpResponse.json({ items: [], hasMore: false })));
   const view = <AppProviders client={client} authContext={fixtureAuth("business-admin")}><RouterProvider router={router} /></AppProviders>;
   // El proveedor y las rutas son los reales; sólo HTTP pasa por MSW.
-  return { ...render(view), router, homeCalls: () => homeCalls, meReads: () => meReads };
+  return { ...render(view), client, router, homeCalls: () => homeCalls, meReads: () => meReads };
 }
 
 async function expectCore() {
@@ -95,4 +98,29 @@ describe("Inicio Empresa conserva el núcleo con el módulo opcional", () => {
     expect(screen.queryByRole("navigation", { name: "Áreas de la organización" })).not.toBeInTheDocument();
     expect(screen.queryByRole("region", { name: "Para resolver" })).not.toBeInTheDocument();
   });
+});
+
+// K1: el mantenimiento puede empezar sin que la persona toque nada. La consulta queda en la caja y a la vista, también si después
+// falla la relectura de la pantalla o el envío, que saca el texto de la caja hasta saber si llegó.
+it("si la organización entra en mantenimiento, la consulta a medio escribir queda con un solo aviso; al vaciarla, sigue el mantenimiento", async () => {
+  server.use(http.get("/api/organization/assistant", () => HttpResponse.json({ ...state, configured: true, noticeAccepted: true })));
+  const cut = cutLiveNotices("Tenancy.Tenant.Maintenance");
+  const { client } = renderHome();
+  const user = userEvent.setup();
+  const box = () => screen.getByRole("textbox", { name: "Tu consulta" });
+  await user.type(await screen.findByRole("textbox", { name: "Tu consulta" }), "Cuántas visitas hubo");
+  cut();
+  expect(await screen.findByText(/^Empresa A está en mantenimiento y todavía no se puede guardar\./)).toBeInTheDocument();
+
+  server.use(http.all("/api/organization/*", () => organizationProblemResponse("Tenancy.Tenant.Maintenance")));
+  await rereadAll(client);
+  expect(box()).toHaveValue("Cuántas visitas hubo");
+  await user.click(screen.getByRole("button", { name: "Enviar" }));
+  await waitFor(() => expect(box()).toHaveValue("Cuántas visitas hubo"));
+  expect(toast.getToasts()).toHaveLength(1);
+
+  await user.clear(box());
+  await act(() => client.invalidateQueries());
+  expect(await screen.findByRole("heading", { name: "Empresa A está en mantenimiento" })).toBeVisible();
+  expect(toast.getToasts()).toHaveLength(0);
 });

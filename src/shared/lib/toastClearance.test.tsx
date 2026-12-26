@@ -90,6 +90,15 @@ describe("toastClearance", () => {
     expect(clearance()).toBe("72px");
   });
 
+  // El aviso de una organización en mantenimiento, en un teléfono de 320 × 640: arriba de la hoja entraba uno de una línea, y no ese.
+  it.each([["corto", 48, "648px"], ["de varias líneas", 140, "72px"]])("arriba de la hoja va solo si entra entero: uno %s", async (_name, height, expected) => {
+    place({ toast: { top: 0, bottom: height }, "dialog-content": { top: 120, bottom: 768 }, "dialog-footer": { top: 696, bottom: 768 } });
+    render(<><Toaster />{sheet(<DialogFooter><button type="button">{"Guardar"}</button></DialogFooter>)}</>);
+    act(() => toastSuccess("Empresa A está en mantenimiento."));
+    expect(await screen.findByText("Empresa A está en mantenimiento.")).toBeInTheDocument();
+    expect(clearance()).toBe(expected);
+  });
+
   it("no mide mientras la hoja sube: espera a que termine", () => {
     const running = vi.fn(() => [{ playState: "running" }]);
     Object.defineProperty(HTMLElement.prototype, "getAnimations", { configurable: true, value: running });
