@@ -19,6 +19,15 @@ describe("recoveryAccess", () => {
     expect(recoveryAccess("/", mainSiteHost)).toBe("consumer");
   });
 
+  // En el teléfono las carpetas de formularios están en «Más»: al recargar ahí hay que seguir en la organización.
+  it.each(["/mas", "/avisos"])("al recargar %s sigue en el perfil que estaba abierto", (path) => {
+    expect(recoveryAccess(path, mainSiteHost)).toBe("consumer");
+    rememberRecoveryAccess("business", "org-a");
+    expect(recoveryAccess(path, mainSiteHost)).toBe("business");
+    rememberRecoveryAccess("consumer");
+    expect(recoveryAccess(path, mainSiteHost)).toBe("consumer");
+  });
+
   it("recuerda la organización junto al acceso, solo su id, y la olvida al pasar a otro perfil", () => {
     rememberRecoveryAccess("business", "org-a");
     expect({ ...sessionStorage }).toEqual({ "arquitecturabasemt.last-access": "business:org-a" });

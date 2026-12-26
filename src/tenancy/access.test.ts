@@ -28,15 +28,15 @@ describe("access", () => {
     expect(loginPathOf(null)).toBe("/login");
   });
 
-  it("sabe de qué acceso es cada ruta; la cuenta y los términos valen en cualquiera", () => {
+  it("sabe de qué acceso es cada ruta; la cuenta, los términos, «Más» y «Avisos» valen en cualquiera", () => {
     expect(accessOfPath("/org")).toBe("business");
     expect(accessOfPath("/org/usuarios/abc")).toBe("business");
     expect(accessOfPath("/organizaciones")).toBe("consumer");
     expect(accessOfPath("/plataforma")).toBe("platform");
     expect(accessOfPath("/plataforma/cuentas")).toBe("platform");
     expect(accessOfPath("/")).toBe("consumer");
-    expect(accessOfPath("/cuenta")).toBeNull();
-    expect(accessOfPath("/aceptar-terminos")).toBeNull();
+    for (const path of ["/cuenta", "/aceptar-terminos", "/mas", "/avisos"]) expect(accessOfPath(path)).toBeNull();
+    expect(accessOfPath("/plataforma/mas")).toBe("platform");
   });
 
   it("encuentra la organización activa de la sesión", () => {
