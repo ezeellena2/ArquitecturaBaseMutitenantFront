@@ -32,7 +32,7 @@ export function organizationReload(error: unknown): OrganizationReload | null {
 
 let current: string | null | undefined;
 
-/** En qué organización está la persona, o `null` si está en otro perfil. Entrega cómo salir. Lo dice `useOrganizationReload`. */
+/** En qué organización o espacio personal está la persona, o `null` en Plataforma. Entrega cómo salir. Lo dice `useOrganizationReload`. */
 export function enterOrganization(id: string | null): () => void {
   current = id;
   return () => { current = undefined; };

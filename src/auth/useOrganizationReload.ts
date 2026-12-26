@@ -20,7 +20,7 @@ const notices: Record<OrganizationReloadCode, string> = {
 /// Nada recarga solo. Lo usa `AppShell`.
 export function useOrganizationReload(onReload: () => void): void {
   const profile = useContext(AuthContext)?.user?.profile;
-  // La organización en la que está la persona, `null` en otro perfil y nada mientras no hay sesión.
+  // La organización en la que está la persona, o su espacio personal; `null` en Plataforma y nada mientras no hay sesión.
   const organizationId = profile && (typeof profile.tenant_id === "string" ? profile.tenant_id : null);
 
   const show = useEffectEvent((reload: OrganizationReload, error: ApiError) => {
