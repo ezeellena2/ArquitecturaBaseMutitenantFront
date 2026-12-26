@@ -15,7 +15,7 @@ Para una pantalla, el **«Copiá de» es el [tablero correspondiente del lienzo 
 
 ## Reglas del cambio
 
-Antes del commit, `scripts/hooks/pre-commit` ejecuta `node scripts/reglas/cambio.mjs`. Para activar los hooks en otro clon usá `git config core.hooksPath scripts/hooks` y las dependencias del proyecto. La salida distingue errores que frenan y avisos con archivo, línea y ficha.
+Antes del commit, `scripts/hooks/pre-commit` ejecuta `node scripts/reglas/cambio.mjs`. Los hooks se activan una vez, en las [carpetas principales](../../../ArquitecturaBaseMutitenant/scripts/hooks/README.md#instalación); en una copia de trabajo, los mismos controles los corre `node scripts/tocado.mjs`. La salida distingue errores que frenan y avisos con archivo, línea y ficha.
 
 | Caso | Qué se inspecciona | Prueba |
 |---|---|---|
@@ -40,7 +40,7 @@ Después del control estático, el hook ejecuta `node scripts/reglas/comportamie
 
 Los [12 casos del front](../../../ArquitecturaBaseMutitenant/docs/guides/reglas-del-cambio.md#los-12-casos-de-comportamiento-del-front) se suman a edición, idempotencia y porcentajes. Cada caso nuevo elige un archivo de prueba. Si faltan archivos elegidos o una prueba falla, Git frena el commit.
 
-El hook usa una sola corrida con hasta dos procesos. Si hay código sin preparar, corre sobre una copia temporal del índice. El coordinador de tickets agrega las pruebas de las fuentes modificadas dentro de la reserva a la prueba dirigida y evita repetirlas. En CI se mantiene la suite completa.
+El hook usa una sola corrida con hasta dos procesos. Si hay código sin preparar, corre sobre una copia temporal del índice. El coordinador de tickets agrega las pruebas de las fuentes modificadas dentro de la reserva a la prueba dirigida y evita repetirlas. En el PR corre [lo que toca el cambio](../rules/tests.md) y todo entero corre de noche.
 
 ## 2. Mapa de carpetas → punteros
 
