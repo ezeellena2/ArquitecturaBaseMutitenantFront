@@ -143,17 +143,18 @@ describe("interfaz del asistente", () => {
     expect(app.requests).toHaveLength(0);
   });
 
-  it("State fallido usa la pantalla común, sin detalle privado, y reintenta por UI", async () => {
+  // errores.md: la pantalla de error es para cuando no hay nada que mostrar (la primera carga, en AssistantHome.core.test.tsx). Al volver
+  // a la pestaña se relee, y el error se llevaba la caja con lo escrito.
+  it("si falla la relectura de State, la caja sigue a la vista con lo escrito, sin detalle privado", async () => {
     const app = setup();
-    await screen.findByRole("textbox", { name: "Tu consulta" });
-    let calls = 0;
-    server.use(http.get("/api/organization/assistant", () => ++calls === 1 ? HttpResponse.json({ code: "General.PrivateFailure", detail: "provider secret", traceId: "private-trace" }, { status: 503 }) : HttpResponse.json(state)));
-    await act(async () => { await app.queryClient.invalidateQueries({ queryKey: ["assistant", "business", "org", "user", "state"] }); });
-    expect(await screen.findByRole("heading", { name: "No pudimos abrir esta pantalla" })).toBeVisible();
+    await app.user.type(await screen.findByRole("textbox", { name: "Tu consulta" }), "Cuántas visitas hubo");
+    server.use(http.get("/api/organization/assistant", () => HttpResponse.json({ code: "General.PrivateFailure", detail: "provider secret", traceId: "private-trace" }, { status: 503 })));
+    const key = ["assistant", "business", "org", "user", "state"];
+    await act(async () => { await app.queryClient.invalidateQueries({ queryKey: key }); });
+    expect(app.queryClient.getQueryState(key)?.status).toBe("error");
+    expect(screen.getByRole("textbox", { name: "Tu consulta" })).toHaveValue("Cuántas visitas hubo");
+    expect(screen.queryByRole("heading", { name: "No pudimos abrir esta pantalla" })).not.toBeInTheDocument();
     expect(screen.queryByText(/provider secret|private-trace|General.PrivateFailure/)).not.toBeInTheDocument();
-    await userEvent.setup().click(screen.getByRole("button", { name: "Reintentar" }));
-    expect(await screen.findByRole("textbox", { name: "Tu consulta" })).toBeEnabled();
-    expect(calls).toBe(2);
   });
   it("en una tableta arranca con el historial plegado y permite abrirlo", async () => {
     const original = globalThis.matchMedia;

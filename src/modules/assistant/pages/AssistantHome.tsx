@@ -27,7 +27,8 @@ function AssistantSession(props: AssistantHomeProps) {
   const error = runtime.state.error ?? (isUnavailableConversation(runtime.detail.error) ? null : runtime.detail.error);
   if (error instanceof ApiError && error.status === 403) return <ForbiddenPage homePath={homeOf(scope.access)} />;
   if (error instanceof ApiError && error.status === 404) return <NotFoundPage homePath={homeOf(scope.access)} />;
-  if (error) return <AssistantCoreStatus {...props} title={t("title")} status={<LoadErrorPage screen={t("title")} onRetry={() => { void runtime.state.refetch(); if (selectedId) void runtime.detail.refetch(); }} />} />;
+  // Si falla una relectura, lo que ya se ve sigue a la vista, con lo escrito en la caja.
+  if (error && (runtime.state.isLoadingError || runtime.detail.isLoadingError)) return <AssistantCoreStatus {...props} title={t("title")} status={<LoadErrorPage screen={t("title")} onRetry={() => { void runtime.state.refetch(); if (selectedId) void runtime.detail.refetch(); }} />} />;
   if (!state) return <AssistantCoreStatus {...props} title={t("title")} status={<p role="status" className="flex items-center gap-2 px-5 py-6 text-[0.875rem] text-[var(--t2)]"><Spinner decorative className="inline-flex shrink-0 [&>span]:size-4" />{t("loading")}</p>} />;
   return <AssistantWorkspace props={props} session={session} state={state} />;
 }
