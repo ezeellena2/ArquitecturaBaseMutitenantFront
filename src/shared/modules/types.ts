@@ -166,6 +166,40 @@ export interface ModulePlatformOrganizationTabProps {
   feature?: PlatformFeatureResponse;
 }
 
+/** Estado compartido entre una sección dinámica del menú lateral y su panel contiguo. */
+export interface ModuleSidebarExtensionProps {
+  readonly me: MeResponse;
+  readonly collapsed: boolean;
+  readonly activePanelId: string | null;
+  /** Abre ese panel, o lo cierra si ya es el abierto. `trigger` es el control que recupera el foco al cerrarlo. */
+  readonly onTogglePanel: (panelId: string, trigger: HTMLElement) => void;
+}
+
+export interface ModuleDynamicPanelProps {
+  readonly me: MeResponse;
+  readonly panelId: string;
+  /** Lo cierra y le devuelve el foco al control que lo abrió. */
+  readonly onClose: () => void;
+  /** Va a una pantalla que no lleva este panel: queda el de esa pantalla y el foco no se mueve. */
+  readonly onLeave: () => void;
+}
+
+export interface ModuleMoreSectionProps {
+  readonly me: MeResponse;
+}
+
+/** Sección dinámica que un módulo suma al menú lateral (entre los módulos y Administración), su panel contiguo y su bloque en «Más». */
+export interface ModuleSidebarExtension {
+  readonly access: Access;
+  readonly guard: ModuleGuard;
+  /** React.lazy: se carga recién dentro del marco privado. */
+  readonly SidebarSection: ComponentType<ModuleSidebarExtensionProps>;
+  /** React.lazy: panel que se abre al lado del menú lateral, mutuamente excluyente con los otros paneles. */
+  readonly Panel: ComponentType<ModuleDynamicPanelProps>;
+  /** React.lazy: bloque equivalente en «Más» del teléfono. */
+  readonly MoreSection?: ComponentType<ModuleMoreSectionProps>;
+}
+
 export interface ModuleRegistration {
   id: string;
   /** Textos propios, también enums aportados al namespace compartido: por idioma y namespace, un cargador con `import()`
@@ -203,6 +237,8 @@ export interface ModuleRegistration {
   assistantActions?: readonly AssistantActionAdapter[];
   /** Tarjeta de propuesta de autoría y guarda de los adjuntos que la pueden originar. */
   assistantProposal?: { readonly canAuthor: (me: MeResponse) => boolean; readonly Content: ComponentType<ModuleAssistantProposalProps> };
+  /** Sección dinámica en el menú lateral con su propio panel contiguo (carpetas de Formularios, E26). */
+  sidebarExtension?: ModuleSidebarExtension;
 }
 
 /**

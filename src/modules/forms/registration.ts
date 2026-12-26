@@ -144,6 +144,18 @@ const MemberDataTab = lazy(() => import("./tabs/MemberDataTab").then((module) =>
 const DeactivateFormProposalDialog = lazy(() =>
   import("./components/LifecycleDialogs").then((module) => ({ default: module.DeactivateFormProposalDialog })),
 );
+const FormsFolderSidebarSection = lazy(() =>
+  import("./components/folders/FormsFolderSidebarSection").then((module) => ({ default: module.FormsFolderSidebarSection })),
+);
+const FormsFolderPanel = lazy(() =>
+  import("./components/folders/FormsFolderPanel").then((module) => ({ default: module.FormsFolderPanel })),
+);
+const FormsFolderMoreSection = lazy(() =>
+  import("./components/folders/FormsFolderMoreSection").then((module) => ({ default: module.FormsFolderMoreSection })),
+);
+const folderProposalDialog = (name: keyof typeof import("./components/folders/FolderProposalDialogs")) => lazy(() =>
+  import("./components/folders/FolderProposalDialogs").then((module) => ({ default: module[name] })),
+);
 
 const readFormsOrRecords = businessFormsGuard((me) =>
   canReadForms(me) || canReadFormRecords(me) || canCreateFormRecords(me) || canDecideFormApprovals(me));
@@ -159,6 +171,11 @@ const manageMissingForms: ModuleGuard = (me) => {
   return access === "allowed" && !me.features.includes("assistant") ? "unavailable" : access;
 };
 export const catalogPath = (id: string) => `${catalogsPath}/${encodeURIComponent(id)}`;
+/** El listado de Formularios con lo de una carpeta: ahí se ve lo que hizo una propuesta aplicada (E26). */
+const folderFormsPath = (folderId: string | undefined) => (folderId ? `${formsPath}?folder=${encodeURIComponent(folderId)}` : undefined);
+/** La carpeta que creó `POST …/folders`, por su `Location`, que la propuesta guarda al aplicarse. */
+const createdFolderPath = (location: string | null | undefined) =>
+  folderFormsPath(/\/forms\/folders\/([^/?#]+)/.exec(location ?? "")?.[1]);
 /** La ficha de una persona, en Usuarios, donde está la pestaña «Datos»; sin destino, la lista. */
 const memberPath = (target: { readonly id: string } | null | undefined) =>
   target ? `/org/usuarios/${encodeURIComponent(target.id)}` : "/org/usuarios";
@@ -179,7 +196,7 @@ export const formsUserDetailTabs: readonly ModuleUserDetailTab[] = [
  * «Datos de las personas», que con `?proposal=<id>` abre sobre el dato que nombra (E16); cargar los datos de una persona, en
  * la pestaña «Datos» de su ficha, que la ficha abre sola; dar de baja un formulario, en su diálogo sobre el Inicio, y
  * borrarlo, en la confirmación de la lista, que con `?proposal=<id>` abre sobre el formulario que nombra (E17); cambiar el
- * tamaño máximo de un archivo, en Configuración de Formularios (E18).
+ * tamaño máximo de un archivo, en Configuración de Formularios (E18); y las siete de carpetas, en sus diálogos sobre el Inicio (E26).
  */
 export const formsAssistantActions: readonly AssistantActionAdapter[] = [
   { action: dismissMissingFormAction, href: () => missingFormsPath },
@@ -241,6 +258,26 @@ export const formsAssistantActions: readonly AssistantActionAdapter[] = [
     action: "formcatalogs.discard@1",
     href: (proposal) => proposal.target ? catalogPath(proposal.target.id) : catalogsPath,
   },
+  {
+    // «Ver la carpeta»: el listado con lo suyo. Una «Sin confirmar» se revisa en Formularios, donde está el menú de carpetas.
+    action: "formfolders.create@1",
+    href: () => formsPath,
+    Dialog: folderProposalDialog("CreateFolderProposalDialog"),
+    appliedHref: ({ appliedLocation }) => createdFolderPath(appliedLocation),
+    reviewHref: formsPath,
+  },
+  { action: "formfolders.edit@1", href: () => formsPath, Dialog: folderProposalDialog("EditFolderProposalDialog"),
+    appliedHref: ({ target }) => folderFormsPath(target?.id) },
+  { action: "formfolders.move@1", href: () => formsPath, Dialog: folderProposalDialog("MoveFolderProposalDialog"),
+    appliedHref: ({ target }) => folderFormsPath(target?.id) },
+  // Borrada, la carpeta ya no se ve: la tarjeta aplicada va sin enlace.
+  { action: "formfolders.remove@1", href: () => formsPath, Dialog: folderProposalDialog("DeleteFolderProposalDialog") },
+  { action: "formfolders.forms.assign@1", href: () => formsPath, Dialog: folderProposalDialog("FolderFormsProposalDialog"),
+    appliedHref: ({ target }) => folderFormsPath(target?.id) },
+  { action: "forms.folders.assign@1", href: () => formsPath, Dialog: folderProposalDialog("FormFoldersProposalDialog"),
+    appliedHref: ({ target }) => (target ? `${formsPath}/${encodeURIComponent(target.id)}` : undefined) },
+  { action: "formcatalogs.folders.assign@1", href: () => catalogsPath, Dialog: folderProposalDialog("CatalogFoldersProposalDialog"),
+    appliedHref: ({ target }) => (target ? catalogPath(target.id) : undefined) },
 ];
 
 /** Avisos de Formularios en la campana. */
@@ -413,4 +450,11 @@ export const formsRegistration: ModuleRegistration = {
   ],
   userDetailTabs: formsUserDetailTabs,
   assistantActions: formsAssistantActions,
+  sidebarExtension: {
+    access: "business",
+    guard: readFormsOrRecords,
+    SidebarSection: FormsFolderSidebarSection,
+    Panel: FormsFolderPanel,
+    MoreSection: FormsFolderMoreSection,
+  },
 };

@@ -772,6 +772,13 @@ body {
 /* El aviso entra y sale desde el espacio que lo separa del pie. Desde más abajo pasaba por encima del botón recién tocado:
    con el mouse quieto ahí, sonner lo daba por señalado y no se iba más. */
 [data-sonner-toaster] [data-sonner-toast][data-y-position="bottom"]:is([data-mounted="false"], [data-removed="true"][data-swipe-out="false"]:is([data-front="true"], [data-expanded="false"])) { --y: translateY(0.75rem); }
+/* Un texto largo con un botón (una organización en mantenimiento o sin sus datos): el texto ocupa el ancho y el botón va
+   debajo. Al lado quedaba en una columna angosta, sobre todo en el teléfono. */
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"].aviso-largo { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; }
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"].aviso-largo [data-icon] { grid-area: 1 / 1; }
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"].aviso-largo [data-content] { grid-area: 1 / 2; }
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"].aviso-largo [data-button] { grid-area: 2 / 2; justify-self: start; margin: -0.25rem 0 0; }
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"].aviso-largo [data-close-button] { grid-area: 1 / 3; }
 /* En el teléfono, los avisos suben por encima de lo fijo de abajo (tablero M-Avisos): lo mide toastClearance.ts. */
 @media (max-width: 767px) {
   /* 210 y .f-snack: la franja oscura de siempre, sin borde alrededor, con el filo de 3 de su tipo a la izquierda y el

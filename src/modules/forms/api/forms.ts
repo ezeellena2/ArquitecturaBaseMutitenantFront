@@ -31,12 +31,12 @@ import type {
  * El listado «Formularios» (E14, E15 y E17; 79, 262 y 264): página, búsqueda, orden (incluidos los de respuestas; por el estado,
  * los dados de baja al final) y el filtro «Estado» sin cantidades, con «Dados de baja» (`Deactivated`); `All` son los activos.
  */
-export type FormsQuery = PagedRequest & { status?: FormStatusFilter };
+export type FormsQuery = PagedRequest & { status?: FormStatusFilter; folderId?: string; withoutFolder?: boolean };
 /**
  * El listado «Formularios» cuando quien consulta tiene `formrecords.read` sin `forms.read` (`GET /api/organization/forms/overview`,
  * E15), con el filtro «Activos» o «Dados de baja» (E17); sin `status`, todos.
  */
-export type FormsOverviewQuery = PagedRequest & { status?: FormOverviewStatusFilter };
+export type FormsOverviewQuery = PagedRequest & { status?: FormOverviewStatusFilter; folderId?: string; withoutFolder?: boolean };
 /** Los formularios que usan un catálogo (`GET /api/organization/forms/catalogs/{id}/used-by`, pide `forms.read`). */
 export type CatalogUsedByQuery = PagedRequest;
 
@@ -60,16 +60,16 @@ export const catalogUsedByQueryKey = (catalogId: string, query: CatalogUsedByQue
 
 const publicationPath = (id: string, publicationId: string) => `${formPath(id)}/publications/${encodeURIComponent(publicationId)}`;
 
-export function fetchForms({ page, pageSize, sort, search, status }: FormsQuery, signal?: AbortSignal): Promise<PagedResultOfFormSummaryResponse> {
-  return api.get(`${base}?${toSearch({ page, pageSize, sort, search, status })}`, { signal });
+export function fetchForms({ page, pageSize, sort, search, status, folderId, withoutFolder }: FormsQuery, signal?: AbortSignal): Promise<PagedResultOfFormSummaryResponse> {
+  return api.get(`${base}?${toSearch({ page, pageSize, sort, search, status, folderId, withoutFolder: withoutFolder || undefined })}`, { signal });
 }
 
 /** Formularios publicados con el nombre de su versión activa para quien solo tiene `formrecords.read` (E15, 79), y su baja (E17). */
 export function fetchFormsOverview(
-  { page, pageSize, sort, search, status }: FormsOverviewQuery,
+  { page, pageSize, sort, search, status, folderId, withoutFolder }: FormsOverviewQuery,
   signal?: AbortSignal,
 ): Promise<PagedResultOfFormOverviewResponse> {
-  return api.get(`${base}/overview?${toSearch({ page, pageSize, sort, search, status })}`, { signal });
+  return api.get(`${base}/overview?${toSearch({ page, pageSize, sort, search, status, folderId, withoutFolder: withoutFolder || undefined })}`, { signal });
 }
 
 /** `{ all, deactivated }` para el resumen del listado («4 activos · 1 dado de baja», 262). */

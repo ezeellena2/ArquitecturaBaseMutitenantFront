@@ -3,7 +3,7 @@ import { canAttachOriginal, canReadQuestion, readingQuestionId, unavailableAutoL
 import { recordScopeKey } from "../lib/recordFilters";
 import { apiTypeOfQuestion } from "../lib/formDraft";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Ban, CirclePlay, Copy, GitBranch, ListChecks, MoreHorizontal, ScanText, SlidersHorizontal, Sparkles, Trash2, Workflow } from "lucide-react";
+import { Ban, CirclePlay, Copy, Folders, GitBranch, ListChecks, MoreHorizontal, ScanText, SlidersHorizontal, Sparkles, Trash2, Workflow } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams, useSearchParams } from "react-router";
@@ -45,6 +45,7 @@ import { formReactivateParam } from "../columns";
 import { MaxLengthInput } from "../components/catalog/CatalogCells";
 import { CatalogQuestionFields } from "../components/CatalogQuestionFields";
 import { CopyFormDialog } from "../components/CopyFormDialog";
+import { AssignFoldersDialog } from "../components/folders/AssignFoldersDialog";
 import { DeactivationDetailsDialog } from "../components/DeactivationDetailsDialog";
 import { DesignCard, type DesignCardRow } from "../components/design/DesignCards";
 import { DesignViewSwitch } from "../components/design/DesignViewSwitch";
@@ -75,6 +76,7 @@ import { formLimits } from "../lib/formLimits";
 import { openPublicationReason, removeDisabledReason } from "../lib/formLifecycle";
 import { formPublishDisabledReason, groupChannelIssuesByItemKey } from "../lib/formPublication";
 import { cachedFormSummary, createFormTabs, formCover, formCoverOf, formTabPath, type FormTabKey } from "../lib/formTabs";
+import { useFolderBreadcrumb } from "../lib/folderNavigation";
 import { canManageFormRules, canManageFormSuggestions, canReadFormRecords, canReadForms, formsPath } from "../registration";
 
 const audiences: readonly FormAudience[] = ["Employees", "Customers", "Both"];
@@ -597,6 +599,7 @@ function LoadedFormEditor({
   const [tab, setTab] = useState<FormTabKey>("design");
   const [view, setView] = useState<FormDesignView>("design");
   const [openQuestion, setOpenQuestion] = useState<string | null>(null);
+  const [foldersDialogTrigger, setFoldersDialogTrigger] = useState<HTMLElement | null | undefined>(undefined);
   const { area: designArea, focusInvalid } = useFocusInvalidField();
   // Un campo rechazado o una pregunta por abrir pueden estar en una parte que no se ve: se pasa a ella.
   const [seenError, setSeenError] = useState<unknown>(null);
@@ -637,6 +640,7 @@ function LoadedFormEditor({
   }, [deactivated]);
 
   useBreadcrumbLeaf(saved.name);
+  useFolderBreadcrumb();
 
   // El pedido de abrir «Reactivar» vale una vez: se saca de la dirección para que volver o recargar no lo repita.
   useEffect(() => {
@@ -708,6 +712,12 @@ function LoadedFormEditor({
         label: t("forms:form.moreActions", { name: saved.name }),
         items: [
           {
+            label: t("forms:folders.assignFolders"),
+            icon: Folders,
+            hidden: !editable,
+            onSelect: (trigger: HTMLButtonElement | null) => setFoldersDialogTrigger(trigger),
+          },
+          {
             label: t("forms:forms.actions.copy"),
             icon: Copy,
             hidden: !editable,
@@ -769,6 +779,8 @@ function LoadedFormEditor({
   ];
   // Un dado de baja tiene Copiar y Borrar en su ⋮ (FRM-Editor-Baja).
   const actionRows: DesignCardRow[] = deactivated ? [] : [
+    ...(editable ? [{ key: "folders", icon: Folders, title: t("forms:folders.assignFolders"), detail: t("forms:folders.section"),
+      onSelect: (trigger: HTMLButtonElement | null) => setFoldersDialogTrigger(trigger) }] : []),
     ...(editable ? [{ key: "copy", icon: Copy, title: t("forms:forms.actions.copy"), detail: t("forms:formEditor.overview.copyDetail"),
       disabledReason: unsaved, onSelect: openLifecycle("copy") }] : []),
     ...(saved.canPublish && hasActiveVersion ? [{ key: "deactivate", icon: Ban, title: t("forms:forms.actions.deactivate"),
@@ -909,6 +921,16 @@ function LoadedFormEditor({
         )}
       />
       {edit.leaveDialog}
+      {foldersDialogTrigger !== undefined ? (
+        <AssignFoldersDialog
+          kind="form"
+          targetId={saved.id}
+          targetName={saved.name}
+          canManageFolders={editable}
+          returnFocusTo={foldersDialogTrigger}
+          onClose={() => setFoldersDialogTrigger(undefined)}
+        />
+      ) : null}
       <ConfirmDialog
         open={discardOpen}
         onOpenChange={setDiscardOpen}

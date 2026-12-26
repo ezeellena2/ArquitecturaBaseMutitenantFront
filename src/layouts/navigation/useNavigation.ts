@@ -22,11 +22,11 @@ export function composeNavigation(config: NavigationConfig, access: Access, me: 
   const base = settingsAvailable && panel ? { ...config, administration: { ...panel, links: panel.links.map((link) =>
     link.moduleOrganizationSettings ? { ...link, permission: undefined } : link) } } : config;
   const visible = visibleNavigation(base, permissions);
-  const contributions = me?.access === access ? modules.flatMap((module) => module.routes)
-    .flatMap((route) => {
+  const contributions = me?.access === access ? modules.flatMap((module) => module.routes.map((route) => ({ route, moduleId: module.id })))
+    .flatMap(({ route, moduleId }) => {
       if (route.access !== access || !route.navigation) return [];
       const state = route.guard(me);
-      return state === "unavailable" ? [] : [{ route, allowed: state === "allowed" }];
+      return state === "unavailable" ? [] : [{ route, moduleId, allowed: state === "allowed" }];
     }) : [];
   const phoneOnly: BottomNavigationSection[] = [];
   const phoneOnlyLinks: NavigationLink[] = [];
@@ -35,9 +35,9 @@ export function composeNavigation(config: NavigationConfig, access: Access, me: 
   const panels: NavigationModulePanel[] = [];
   const sections: NavigationSection[] = [];
   const administration: NavigationLink[] = [];
-  for (const { route, allowed } of contributions) {
+  for (const { route, moduleId, allowed } of contributions) {
     const nav = route.navigation!;
-    const link: NavigationLink = { path: route.path, labelKey: nav.labelKey, icon: nav.icon, contributed: true, allowed,
+    const link: NavigationLink = { path: route.path, labelKey: nav.labelKey, icon: nav.icon, contributed: true, moduleId, allowed,
       ...(nav.panelGroup ? { panelGroup: nav.panelGroup } : {}),
       ...(nav.phoneLabelKey ? { phoneLabelKey: nav.phoneLabelKey } : {}), ...(nav.Badge ? { Badge: nav.Badge } : {}) };
     const phoneSection = { link, icon: nav.phoneIcon ?? nav.icon };

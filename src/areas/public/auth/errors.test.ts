@@ -1,6 +1,8 @@
+import { createElement } from "react";
 import type { TFunction } from "i18next";
 import { describe, expect, it } from "vitest";
 import { ApiError } from "@/shared/api/ApiError";
+import { SupportContact } from "./components/SupportContact";
 import { businessSignupErrorField, loginCodeErrorKey, loginCodeMessage } from "./errors";
 
 describe("errores del código de ingreso", () => {
@@ -43,7 +45,7 @@ describe("mensaje del código", () => {
     ["Auth.LoginCode.Expired", {}, "login.codeExpired", []],
     ["Auth.LoginCode.TooManyAttempts", {}, "login.tooManyAttempts", ["auth:login.requestNewCode"]],
     ["Identity.Account.LockedOut", {}, "login.accountLocked", ["auth:login.tryLater"]],
-    ["Identity.Account.Suspended", {}, "login.accountSuspended", ["auth:login.contactSupport"]],
+    ["Identity.Account.Suspended", {}, "login.accountSuspended", [createElement(SupportContact)]],
   ])("%s dice su texto y sus líneas de abajo", (code, extra, text, details) => {
     expect(loginCodeMessage(new ApiError(400, { code, ...extra }), t)).toEqual({ text, details });
   });

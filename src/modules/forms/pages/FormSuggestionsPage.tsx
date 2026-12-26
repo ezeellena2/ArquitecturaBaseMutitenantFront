@@ -4,15 +4,13 @@ import { useParams } from "react-router";
 import { isNotFoundError } from "@/shared/api/errorMessage";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import type { ModuleContentProps } from "@/shared/modules/types";
-import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
-import { NotFoundPage } from "@/shared/ui/NotFoundPage";
-import { homeOf } from "@/tenancy/access";
 import { fetchFormSuggestions, formSuggestionsQueryKey } from "../api/suggestions";
-import { FormBandLoading } from "../components/FormBandLoading";
+import { FormTabStatus } from "../components/FormTabStatus";
 import { FormSuggestionsSection } from "../components/suggestions/FormSuggestionsSection";
 import { cachedFormSummary } from "../lib/formTabs";
-import { canReadFormRecords, formsPath } from "../registration";
+import { canReadFormRecords } from "../registration";
 
+/// Qué formulario ofrece WhatsApp después de responder este: lee lo guardado y monta el editor, `FormSuggestionsSection`.
 export function FormSuggestionsPage({ me }: ModuleContentProps) {
   const { id = "" } = useParams();
   const { t } = useTranslation("forms");
@@ -21,11 +19,7 @@ export function FormSuggestionsPage({ me }: ModuleContentProps) {
   const query = useQuery({ queryKey: [...formSuggestionsQueryKey(id), scope], queryFn: ({ signal }) => fetchFormSuggestions(id, signal),
     enabled: Boolean(id), meta: { silent: true, blocksView: true } });
   useBreadcrumbLeaf(query.data?.source.name);
-  const back = { to: formsPath, label: t("form.backToList") };
-  const title = t("form.tabs.suggestions");
-  if (!id || isNotFoundError(query.error)) return <NotFoundPage homePath={homeOf("business")} back={back} />;
-  if (query.isError && !query.data) return <LoadErrorPage screen={title} back={back} onRetry={() => { void query.refetch(); }} />;
-  if (!query.data) return <FormBandLoading id={id} title={title} />;
+  if (!query.data || isNotFoundError(query.error)) return <FormTabStatus id={id} title={t("form.tabs.suggestions")} query={query} />;
   const count = canReadFormRecords(me) ? cachedFormSummary(client, id).recordCount : undefined;
   return <FormSuggestionsSection key={`${scope}:${id}`} id={id} me={me} data={query.data} recordCount={count}
     reload={async () => { const next = await query.refetch(); return next.isSuccess ? next.data : undefined; }} />;

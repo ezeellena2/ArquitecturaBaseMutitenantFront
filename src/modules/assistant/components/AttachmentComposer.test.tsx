@@ -2,6 +2,7 @@ import { fireEvent, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ComponentProps } from "react";
 import { describe, expect, it, vi } from "vitest";
+import { hasUnsavedWork } from "@/shared/lib/unsavedWork";
 import { renderWithProviders } from "@/test/utils/renderWithProviders";
 import { AssistantRuntimeProvider, useExternalStoreRuntime, type ThreadMessageLike } from "@assistant-ui/react";
 import { AttachmentComposer as Composer } from "./AttachmentComposer";
@@ -56,6 +57,25 @@ describe("disponibilidad y espera del compositor", () => {
     await user.click(stopping);
     expect(stop).toHaveBeenCalledOnce();
     expect(screen.queryByRole("button", { name: "Enviar" })).not.toBeInTheDocument();
+  });
+
+  // Si la pantalla se va por su cuenta (la sesión que se cierra, un mantenimiento), esto se perdía sin aviso.
+  it("anota lo que tiene la caja hasta que se vacía: el texto, los archivos, el audio y lo que está saliendo", async () => {
+    const user = userEvent.setup();
+    const app = renderWithProviders(<AttachmentComposer {...props} />);
+    const input = screen.getByRole("textbox", { name: "Tu consulta" });
+    expect(hasUnsavedWork()).toBe(false);
+    await user.type(input, "Una consulta");
+    expect(hasUnsavedWork()).toBe(true);
+    await user.clear(input);
+    expect(hasUnsavedWork()).toBe(false);
+    const files = [{ id: "a", file: new File(["pdf"], "a.pdf", { type: "application/pdf" }) }];
+    for (const held of [{ files }, { blockAttachments: true }, { onSendAudio: () => {} }, { pending: true }]) {
+      app.rerender(<AttachmentComposer {...props} {...held} />);
+      expect(hasUnsavedWork()).toBe(true);
+      app.rerender(<AttachmentComposer {...props} />);
+      expect(hasUnsavedWork()).toBe(false);
+    }
   });
 
   it("Tab sigue el orden de la fila: adjuntar, escribir, grabar y mandar", async () => {

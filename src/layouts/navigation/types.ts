@@ -35,6 +35,8 @@ export interface NavigationLink extends AppRoute {
   icon: IconComponent;
   /** La aporta un módulo: no es el Inicio del acceso aunque quede primera. */
   contributed?: boolean;
+  /** Cuál la aporta. El panel que abre su sección del menú sigue a la vista en las fichas de esa opción. */
+  moduleId?: string;
   /** Grupo dentro de un panel de módulo: entre dos grupos visibles distintos va una línea divisoria sin título (275). */
   panelGroup?: string;
   /** El contador que acompaña la opción (los chats sin tomar). */

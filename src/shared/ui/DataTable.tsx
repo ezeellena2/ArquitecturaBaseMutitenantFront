@@ -97,6 +97,7 @@ export interface DataTableProps<TRow> {
   isLoading?: boolean;
   /** `placeholderData` mantiene filas previas durante una nueva consulta. */
   isFetching?: boolean;
+  /** Lo que falló. Sin texto (`apiErrorMessage`, si ya lo dice la app entera) dice «Algo salió mal»: igual no cargó. */
   error?: string;
   errorDescription?: string;
   onRetry?: () => void;
@@ -238,11 +239,12 @@ export function DataTable<TRow>({
   assertOneMobilePrimary(columns);
 
   const list = (phone || preferList) && mobileRow;
-  const firstLoad = !error && isLoading === true;
+  const failed = error !== undefined;
+  const firstLoad = !failed && isLoading === true;
   // El aviso de una lista vacía o que no cargó. En la compu va en la tabla, debajo de sus encabezados y sin recuadro
   // propio («Criterio · Tablas», «Ninguno coincide»; tablero Roles); en una lista del teléfono, solo.
-  const notice = error
-    ? <EmptyState title={error} description={errorDescription} action={onRetry ? <Button type="button" variant="outline" disabled={limit.isRunning} onClick={onRetry}>{limit.label ?? t("actions.retry")}</Button> : undefined} framed={Boolean(list)} />
+  const notice = failed
+    ? <EmptyState title={error || t("states.error")} description={errorDescription} action={onRetry ? <Button type="button" variant="outline" disabled={limit.isRunning} onClick={onRetry}>{limit.label ?? t("actions.retry")}</Button> : undefined} framed={Boolean(list)} />
     : rows.length === 0 && !isLoading ? <EmptyState title={emptyTitle ?? t("states.empty")} description={emptyDescription} action={emptyAction} framed={Boolean(list)} />
       : null;
   // La primera carga de una lista del teléfono: el aro en el lugar de la lista, debajo de la barra (160).

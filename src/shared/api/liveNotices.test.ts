@@ -1,5 +1,6 @@
 import { QueryClient, QueryObserver } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { organizationProblemResponse } from "@/test/mocks/organizationAvailability";
 import { configureHttpClient, resetHttpClient } from "./httpClient";
 import { currentUserQueryKey } from "./queryKeys";
 import { watchLiveNotices, type LiveNoticeScope } from "./liveNotices";
@@ -29,6 +30,7 @@ function stubFetch(...responses: Response[]) {
 
 afterEach(() => {
   resetHttpClient();
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
   vi.useRealTimers();
 });
@@ -38,7 +40,7 @@ describe("avisos en vivo", () => {
     const stream = streaming();
     const fetch = stubFetch(stream.response);
     const client = new QueryClient();
-    const keys = [["whatsapp", "chats"], ["assistant", "business", "org-1", "actor-1", "detail"], ["forms", "definitions"], ["notifications"]];
+    const keys = [["whatsapp", "chats"], ["assistant", "business", "org-1", "actor-1", "detail"], ["forms", "definitions"], ["forms", "folders"], ["notifications"]];
     for (const key of keys) client.setQueryData(key, {});
     remember(client, business);
     const stop = watchLiveNotices(client, business);
@@ -51,13 +53,74 @@ describe("avisos en vivo", () => {
       for (const key of keys) client.setQueryData(key, {});
       stream.send(': comentario\r\nevent: notice\r\ndata: {"topic":"notifications",');
       stream.send('"id":"opaque"}\r\n\r\nevent: notice\ndata: {"topic":"unexpected","id":"opaque"}\n\n');
-      await vi.waitFor(() => expect(client.getQueryState(keys[3]!)?.isInvalidated).toBe(true));
+      // Un aviso personal puede ser algo para aprobar: relee también el menú de carpetas, que a quien aprueba se lo muestra.
+      await vi.waitFor(() => expect(keys.slice(3).every((key) => client.getQueryState(key)?.isInvalidated)).toBe(true));
       expect(keys.slice(0, 3).every((key) => !client.getQueryState(key)?.isInvalidated)).toBe(true);
+      for (const key of keys) client.setQueryData(key, {});
       stream.send('event: resync\ndata: {}\n\n');
       await vi.waitFor(() => expect(keys.every((key) => client.getQueryState(key)?.isInvalidated)).toBe(true));
     } finally {
       stop();
     }
+  });
+
+  it.each([{ random: 0, wait: 500 }, { random: 1, wait: 3_000 }])(
+    "junta los avisos seguidos de Formularios en una sola relectura a los $wait ms y no demora los otros temas", async ({ random, wait }) => {
+      vi.useFakeTimers();
+      vi.spyOn(Math, "random").mockReturnValue(random);
+      const stream = streaming();
+      stubFetch(stream.response);
+      const client = new QueryClient();
+      remember(client, business);
+      const chats = ["whatsapp", "chats"];
+      client.setQueryData(chats, {});
+      const readFolders = vi.fn(() => Promise.resolve({}));
+      const unsubscribe = new QueryObserver(client, { queryKey: ["forms", "folders", "menu"], queryFn: readFolders }).subscribe(() => {});
+      const notice = (topic: string) => stream.send(`event: notice\ndata: {"topic":"${topic}","id":"org-1"}\n\n`);
+      const stop = watchLiveNotices(client, business);
+      try {
+        await vi.advanceTimersByTimeAsync(0);
+        readFolders.mockClear();
+        client.setQueryData(chats, {});
+        for (let index = 0; index < 10; index++) {
+          notice("forms");
+          await vi.advanceTimersByTimeAsync(1);
+        }
+        notice("whatsapp");
+        await vi.advanceTimersByTimeAsync(0);
+        expect(client.getQueryState(chats)?.isInvalidated).toBe(true);
+        await vi.advanceTimersByTimeAsync(wait - 11);
+        expect(readFolders).not.toHaveBeenCalled();
+        await vi.advanceTimersByTimeAsync(1);
+        expect(readFolders).toHaveBeenCalledOnce();
+        await vi.advanceTimersByTimeAsync(10_000);
+        expect(readFolders).toHaveBeenCalledOnce();
+
+        // El que llega después de la ventana abre otra.
+        notice("forms");
+        await vi.advanceTimersByTimeAsync(wait);
+        expect(readFolders).toHaveBeenCalledTimes(2);
+      } finally {
+        stop();
+        unsubscribe();
+      }
+    });
+
+  it("al cortar el canal no relee los formularios que esperaban su ventana", async () => {
+    vi.useFakeTimers();
+    const stream = streaming();
+    stubFetch(stream.response);
+    const client = new QueryClient();
+    const folders = ["forms", "folders"];
+    remember(client, business);
+    const stop = watchLiveNotices(client, business);
+    await vi.advanceTimersByTimeAsync(0);
+    client.setQueryData(folders, {});
+    stream.send('event: notice\ndata: {"topic":"forms","id":"org-1"}\n\n');
+    await vi.advanceTimersByTimeAsync(100);
+    stop();
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(client.getQueryState(folders)?.isInvalidated).toBe(false);
   });
 
   it("recarga documentos y Campana cuando termina una lectura", async () => {
@@ -147,6 +210,46 @@ describe("avisos en vivo", () => {
       remember(client, platform);
       await vi.waitFor(() => expect(client.getQueryState(["notifications"])?.isInvalidated).toBe(true));
       expect(fetch).toHaveBeenCalledTimes(2);
+    } finally {
+      stop();
+    }
+  });
+
+  // K1: el servidor cierra el canal al empezar el mantenimiento, y el que se abre después recibe el 503.
+  it.each(["Tenancy.Tenant.Maintenance", "Tenancy.Tenant.ReloadRequired"] as const)("ante %s deja de insistir: solo vuelve a probar si se confirma de nuevo la identidad", async (code) => {
+    vi.useFakeTimers();
+    const open = streaming();
+    const fetch = stubFetch(open.response, organizationProblemResponse(code), organizationProblemResponse(code));
+    const client = new QueryClient();
+    remember(client, business);
+    const stop = watchLiveNotices(client, business);
+    try {
+      await vi.advanceTimersByTimeAsync(0);
+      open.close();
+      await vi.advanceTimersByTimeAsync(120_000);
+      expect(fetch).toHaveBeenCalledTimes(2);
+      remember(client, business);
+      await vi.advanceTimersByTimeAsync(120_000);
+      expect(fetch).toHaveBeenCalledTimes(3);
+    } finally {
+      stop();
+    }
+  });
+
+  it("si la base de la organización no responde sigue probando, con espera creciente", async () => {
+    vi.useFakeTimers();
+    const unavailable = () => organizationProblemResponse("Tenancy.Tenant.DataUnavailable");
+    const fetch = stubFetch(unavailable(), unavailable(), unavailable(), streaming().response);
+    const client = new QueryClient();
+    client.setQueryData(["notifications"], {});
+    remember(client, business);
+    const stop = watchLiveNotices(client, business);
+    try {
+      for (const [seconds, calls] of [[0, 1], [1, 2], [2, 3], [3, 3], [1, 4]] as const) {
+        await vi.advanceTimersByTimeAsync(seconds * 1_000);
+        expect(fetch).toHaveBeenCalledTimes(calls);
+      }
+      expect(client.getQueryState(["notifications"])?.isInvalidated).toBe(true);
     } finally {
       stop();
     }

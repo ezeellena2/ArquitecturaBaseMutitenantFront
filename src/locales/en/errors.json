@@ -7,6 +7,7 @@
   "copyCode": "Copy code",
   "codeCopied": "Code copied",
   "codeCopyFailed": "The code could not be copied.",
+  "reload": "Reload",
   "errorPage": {
     "home": "Back to home",
     "backTo": "Back to {{name}}",
@@ -27,6 +28,11 @@
       "closedTitle": "{{organizationName}} is closed",
       "closedDescription": "This organization is no longer available. Your other profiles still work.",
       "closedWithoutAlternative": "This organization is no longer available.",
+      "maintenanceTitle": "{{organizationName}} is under maintenance",
+      "maintenanceDescription": "No one in this organization can sign in right now. Try again in a few minutes. Your other profiles still work.",
+      "maintenanceWithoutAlternative": "No one in this organization can sign in right now. Try again in a few minutes.",
+      "reloadTitle": "Maintenance is over at {{organizationName}}",
+      "reloadDescription": "Reload to see the latest data.",
       "otherProfile": "Choose another profile"
     }
   },
@@ -38,6 +44,10 @@
     "banner": "Someone else changed this while you were editing it.",
     "seeNew": "See what's new",
     "continueEditing": "Keep editing"
+  },
+  "unsavedReload": {
+    "maintenance": "{{organizationName}} is under maintenance, so you can't save yet. Copy what you wrote before you reload.",
+    "finished": "{{organizationName}} went through maintenance. You need to reload before you can save: copy what you wrote first."
   },
   "unsaved": {
     "title": "Leave without saving?",

@@ -2,6 +2,7 @@ import { MutationObserver, type QueryMeta } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { beforeAll, afterEach, describe, expect, it, vi } from "vitest";
 import i18n, { configureI18n } from "@/shared/i18n";
+import { organizationProblem } from "@/test/mocks/organizationAvailability";
 import { ApiError } from "./ApiError";
 import { clearAccessError, getAccessError } from "./accessErrorStore";
 import { actionErrorMessage } from "./errorMessage";
@@ -85,6 +86,26 @@ describe("queryClient", () => {
     await options.action.onClick();
     expect(writeText).toHaveBeenCalledWith("trace-abc-123");
     expect(toastSuccess).toHaveBeenCalledWith(i18n.t("codeCopied", { ns: "errors" }));
+  });
+
+  // K1: la base de la organización no responde. Es un 5xx de ese pedido, con el texto que tradujo el back.
+  it("avisa la base de la organización que no responde con su texto y «Copiar código»", async () => {
+    const toastError = vi.spyOn(toast, "error");
+    await failQuery("data-unavailable", new ApiError(503, organizationProblem("Tenancy.Tenant.DataUnavailable")));
+    expect(toastError).toHaveBeenCalledExactlyOnceWith(
+      "No pudimos acceder a los datos de la organización. Probá de nuevo en unos minutos. Si era un cambio, fijate antes si quedó guardado.",
+      expect.objectContaining({ action: expect.objectContaining({ label: "Copiar código" }) }));
+  });
+
+  it.each(["Tenancy.Tenant.Maintenance", "Tenancy.Tenant.ReloadRequired"] as const)("no repite %s, que ya resolvió la app entera", async (code) => {
+    const toastError = vi.spyOn(toast, "error");
+    clearAccessError();
+    const error = new ApiError(503, organizationProblem(code));
+    await failQuery(code, error);
+    await new MutationObserver(queryClient, { mutationFn: () => Promise.reject(error) }).mutate().catch(() => undefined);
+    expect(toastError).not.toHaveBeenCalled();
+    expect(getAccessError()).toBeNull();
+    expect(actionErrorMessage(error, i18n.t)).toBeNull();
   });
 
   it("muestra un 429 sin reintento automático y conserva retryAfterSeconds", async () => {
@@ -277,6 +298,17 @@ describe("avisos de las mutaciones", () => {
       // Tablero Avisos, «Error del servidor»: en la compu, el botón va debajo del texto (sonner.tsx, `toastErrorWithCode`).
       className: "aviso-codigo",
     }));
+  });
+
+  it("la base de la organización que no responde se avisa con su texto, sin volver a enviar", async () => {
+    const toastError = vi.spyOn(toast, "error");
+    const sent = vi.fn().mockRejectedValue(new ApiError(503, organizationProblem("Tenancy.Tenant.DataUnavailable")));
+    await observe(sent).mutate().catch(() => undefined);
+
+    expect(sent).toHaveBeenCalledTimes(1);
+    expect(toastError).toHaveBeenCalledExactlyOnceWith(
+      "No pudimos acceder a los datos de la organización. Probá de nuevo en unos minutos. Si era un cambio, fijate antes si quedó guardado.",
+      expect.objectContaining({ action: expect.objectContaining({ label: "Copiar código" }) }));
   });
 
   it("un 429 avisa sin reintentar solo", async () => {
