@@ -922,7 +922,7 @@ describe("CatalogEditorPage, «Opciones» (FRM-Catalogo y M-FRM-Catalogo, verifi
       await user.click(screen.getByRole("button", { name: "Acciones de Motivos de visita" }));
       const menu = await screen.findByRole("menu", { name: "Acciones de Motivos de visita" });
       expect(within(menu).getAllByRole("menuitem").map((entry) => entry.textContent)).toEqual(
-        ["Importar", "Exportar", "Descargar la plantilla", "Ordenar por…", "Generar los códigos que faltan", "Dar de baja el catálogo", "Borrar catálogo"]);
+        ["Importar", "Exportar", "Descargar la plantilla", "Ordenar por…", "Generar los códigos que faltan", "Carpetas…", "Dar de baja el catálogo", "Borrar catálogo"]);
     } finally { restore(); }
   });
 

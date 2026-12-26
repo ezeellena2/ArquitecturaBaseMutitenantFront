@@ -549,7 +549,7 @@ describe("Dar de baja y reactivar desde la lista", () => {
   it("lee la versión, conserva lo guardado, frena el doble clic y devuelve el foco al ⋮", async () => {
     serveToggle();
     const { user } = mountForms(ownerWithForms, listPath);
-    expect(await options(user)).toEqual(["Ver detalle", "Ver usos", "Editar catálogo", "Dar de baja", "Borrar catálogo"]);
+    expect(await options(user)).toEqual(["Ver detalle", "Carpetas…", "Ver usos", "Editar catálogo", "Dar de baja", "Borrar catálogo"]);
     await user.click(screen.getByRole("menuitem", { name: "Dar de baja" }));
     const confirm = within(await screen.findByRole("dialog", { name: "¿Dar de baja «Sedes»?" }));
     expect(await confirm.findByText(/Los formularios publicados que lo usan/)).toBeVisible();
@@ -558,7 +558,7 @@ describe("Dar de baja y reactivar desde la lista", () => {
     expect(writes).toHaveBeenCalledExactlyOnceWith({ version: 8, isActive: false, name: "Sedes", description: "Las sedes" });
     await waitFor(() => expect(screen.getByRole("button", { name: "Sedes" }).closest("tr")).toHaveTextContent("De baja"));
     await waitFor(() => expect(screen.getByRole("button", { name: "Acciones de Sedes" })).toHaveFocus());
-    expect(await options(user)).toEqual(["Ver detalle", "Ver usos", "Ver catálogo", "Reactivar", "Borrar catálogo"]);
+    expect(await options(user)).toEqual(["Ver detalle", "Carpetas…", "Ver usos", "Ver catálogo", "Reactivar", "Borrar catálogo"]);
   });
 
   it.each([{ name: "Oficinas" }, { isActive: false }])("si otra persona lo cambió antes de confirmar (%j), no lo da de baja", async (patch) => {

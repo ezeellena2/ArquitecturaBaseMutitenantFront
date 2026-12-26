@@ -35,8 +35,13 @@ import type {
 
 const base = "/api/organization/forms/catalogs";
 
-/** El listado: el orden de la URL (264), la búsqueda, el origen y el estado. */
-export type CatalogsQuery = PagedRequest & { source?: FormCatalogSourceFilter; status?: FormCatalogStatusFilter };
+/** El listado: el orden de la URL (264), la búsqueda, el origen, el estado y la carpeta (E26). */
+export type CatalogsQuery = PagedRequest & {
+  source?: FormCatalogSourceFilter;
+  status?: FormCatalogStatusFilter;
+  folderId?: string;
+  withoutFolder?: boolean;
+};
 /**
  * Las opciones de un catálogo: de a páginas, con búsqueda y el estado; su orden es el del catálogo. `ids` (E13, hasta 100)
  * trae solo esas, para nombrar las opciones de una fuente.
@@ -70,7 +75,13 @@ const paged = ({ page, pageSize, sort, search }: PagedRequest) => ({ page, pageS
 const catalogPath = (id: string) => `${base}/${encodeURIComponent(id)}`;
 
 export function fetchCatalogs(query: CatalogsQuery, signal?: AbortSignal): Promise<PagedResultOfFormCatalogRow> {
-  return api.get(`${base}?${toSearch({ ...paged(query), source: query.source, status: query.status })}`, { signal });
+  return api.get(`${base}?${toSearch({
+    ...paged(query),
+    source: query.source,
+    status: query.status,
+    folderId: query.folderId,
+    withoutFolder: query.withoutFolder || undefined,
+  })}`, { signal });
 }
 
 /** Solo el resumen del listado («7 catálogos · 6 activos», 262). */

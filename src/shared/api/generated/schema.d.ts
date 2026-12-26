@@ -17548,6 +17548,8 @@ export interface paths {
                     page?: number;
                     pageSize?: 10 | 20 | 50 | 100;
                     search?: string;
+                    folderId?: string;
+                    withoutFolder?: boolean;
                 };
                 header?: never;
                 path?: never;
@@ -17564,7 +17566,7 @@ export interface paths {
                         "application/json": components["schemas"]["PagedResultOfPendingFormApprovalsResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed */
+                /** @description Bad Request; Validation.Failed; Forms.Folder.InvalidFilter */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -18551,6 +18553,8 @@ export interface paths {
                     Search?: string;
                     Source?: components["schemas"]["FormCatalogSourceFilter"];
                     Status?: components["schemas"]["FormCatalogStatusFilter"];
+                    folderId?: string;
+                    withoutFolder?: boolean;
                 };
                 header?: never;
                 path?: never;
@@ -18567,7 +18571,7 @@ export interface paths {
                         "application/json": components["schemas"]["PagedResultOfFormCatalogRow"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed */
+                /** @description Bad Request; Forms.Folder.InvalidFilter; Validation.Failed */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -19156,6 +19160,202 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/organization/forms/catalogs/{id}/folders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Carpetas de formularios y catálogos en dos niveles (E26). Carpetas asignadas al catálogo y su token de revisión determinístico. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormAssignedFoldersResponse"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Catalog.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        /** @description Carpetas de formularios y catálogos en dos niveles (E26). Reemplaza las carpetas asignadas al catálogo validando la revisión, sin afectar la evidencia de uso 320. */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateAssignedFoldersHttpRequest"];
+                    "text/json": components["schemas"]["UpdateAssignedFoldersHttpRequest"];
+                    "application/*+json": components["schemas"]["UpdateAssignedFoldersHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormAssignedFoldersResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Folder.NotFound; Forms.Catalog.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; General.ConcurrencyConflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/organization/forms/catalogs/{id}/deletion": {
         parameters: {
             query?: never;
@@ -19351,6 +19551,7 @@ export interface paths {
                             length?: number;
                             /** Format: uuid */
                             publicationId?: null | string;
+                            formIds?: null | string[];
                             forms?: null | components["schemas"]["FormCatalogFieldUsage"][];
                             issues?: null | components["schemas"]["FormPublicationIssueResponse"][];
                             /** Format: int32 */
@@ -21577,6 +21778,7 @@ export interface paths {
                             length?: number;
                             /** Format: uuid */
                             publicationId?: null | string;
+                            formIds?: null | string[];
                             forms?: null | components["schemas"]["FormCatalogFieldUsage"][];
                             issues?: null | components["schemas"]["FormPublicationIssueResponse"][];
                             /** Format: int32 */
@@ -22884,6 +23086,7 @@ export interface paths {
                             length?: number;
                             /** Format: uuid */
                             publicationId?: null | string;
+                            formIds?: null | string[];
                             forms?: null | components["schemas"]["FormCatalogFieldUsage"][];
                             issues?: null | components["schemas"]["FormPublicationIssueResponse"][];
                             /** Format: int32 */
@@ -23128,7 +23331,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Forms.Document.NotFound; Forms.Proposal.NotFound; Forms.Template.NotFound */
+                /** @description Not Found; Http.NotFound; Forms.Document.NotFound; Forms.Proposal.NotFound; Forms.Folder.NotFound; Forms.Template.NotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -23137,7 +23340,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; Forms.Document.AlreadyResolved; Forms.Proposal.Replaced; Forms.Definition.PrefixTaken; Request.InProgress */
+                /** @description Conflict; Forms.Document.AlreadyResolved; Forms.Proposal.Replaced; Forms.Definition.PrefixTaken; Forms.Folder.LimitReached; Forms.Folder.NameTaken; Forms.Folder.SystemDestinationRequired; Request.InProgress */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -23208,6 +23411,8 @@ export interface paths {
                     search?: string;
                     status?: "active" | "deactivated";
                     sort?: "name" | "-name" | "ownCount" | "-ownCount" | "lastOwnNumber" | "-lastOwnNumber" | "lastOwnAtUtc" | "-lastOwnAtUtc";
+                    folderId?: string;
+                    withoutFolder?: boolean;
                 };
                 header?: never;
                 path?: never;
@@ -23224,7 +23429,7 @@ export interface paths {
                         "application/json": components["schemas"]["PagedResultOfFormEntryListItemResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed */
+                /** @description Bad Request; Validation.Failed; Forms.Folder.InvalidFilter */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -23659,6 +23864,7 @@ export interface paths {
                             length?: number;
                             /** Format: uuid */
                             publicationId?: null | string;
+                            formIds?: null | string[];
                             forms?: null | components["schemas"]["FormCatalogFieldUsage"][];
                             issues?: null | components["schemas"]["FormPublicationIssueResponse"][];
                             /** Format: int32 */
@@ -25136,6 +25342,7 @@ export interface paths {
                             length?: number;
                             /** Format: uuid */
                             publicationId?: null | string;
+                            formIds?: null | string[];
                             forms?: null | components["schemas"]["FormCatalogFieldUsage"][];
                             issues?: null | components["schemas"]["FormPublicationIssueResponse"][];
                             /** Format: int32 */
@@ -25326,6 +25533,1048 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/folders/menu": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Carpetas de formularios y catálogos en dos niveles (E26). Carpetas raíz visibles en el riel lateral según permisos efectivos (CM5). */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormFolderMenuResponse"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/folders/{id}/panel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Carpetas de formularios y catálogos en dos niveles (E26). Panel de una carpeta raíz con sus formularios activos publicados, subcarpetas y destino de apertura por permiso. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormFolderPanelResponse"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Folder.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/folders/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Carpetas de formularios y catálogos en dos niveles (E26). Selector paginado para filtros y asignación. Nunca expone nombres ni cantidades de formularios. */
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: 10 | 20 | 50 | 100;
+                    search?: string;
+                    scope?: "forms" | "catalogs";
+                    RootsOnly?: boolean;
+                    ExcludeFolderId?: string;
+                    Ids?: string[];
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PagedResultOfFormFolderOptionRow"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/folders/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Carpetas de formularios y catálogos en dos niveles (E26). Detalle administrativo con recuentos del subárbol para editar, mover o confirmar borrado. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormFolderDetailResponse"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Folder.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        /** @description Carpetas de formularios y catálogos en dos niveles (E26). Cambia nombre y/o emoji con control de concurrencia optimista. */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateFormFolderHttpRequest"];
+                    "text/json": components["schemas"]["UpdateFormFolderHttpRequest"];
+                    "application/*+json": components["schemas"]["UpdateFormFolderHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VersionResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed; Forms.Folder.IconInvalid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Folder.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; General.ConcurrencyConflict; Forms.Folder.NameTaken */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        /** @description Carpetas de formularios y catálogos en dos niveles (E26). Borra la carpeta (y sus subcarpetas si es raíz) y sus vínculos, conservando formularios y catálogos. */
+        delete: {
+            parameters: {
+                query?: {
+                    version?: number;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Folder.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; General.ConcurrencyConflict; Forms.Folder.SystemProtected */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/folders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Carpetas de formularios y catálogos en dos niveles (E26). Crea una carpeta raíz o subcarpeta con emoji único opcional (📁 por defecto) y formularios iniciales. */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description UUID por operación. Reusar la misma key y cuerpo para reintentar; otra key representa otra operación. */
+                    "Idempotency-Key": string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CreateFormFolderHttpRequest"];
+                    "text/json": components["schemas"]["CreateFormFolderHttpRequest"];
+                    "application/*+json": components["schemas"]["CreateFormFolderHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormFolderCreatedResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed; Request.IdempotencyKeyRequired; Forms.Folder.IconInvalid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Folder.NotFound; Forms.Definition.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; Request.InProgress; Forms.Folder.NameTaken; Forms.Folder.LimitReached; Forms.Folder.MaxDepthExceeded */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unprocessable Entity; Request.IdempotencyKeyReused */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/folders/{id}/parent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Carpetas de formularios y catálogos en dos niveles (E26). Mueve la carpeta al primer nivel o dentro de otra carpeta raíz. Bloquea ciclos, tercer nivel y carpetas del sistema. */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["MoveFormFolderHttpRequest"];
+                    "text/json": components["schemas"]["MoveFormFolderHttpRequest"];
+                    "application/*+json": components["schemas"]["MoveFormFolderHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VersionResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed; Forms.Folder.IconInvalid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Folder.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; General.ConcurrencyConflict; Forms.Folder.NameTaken; Forms.Folder.MaxDepthExceeded; Forms.Folder.HasSubfolders; Forms.Folder.CannotMoveIntoSelf; Forms.Folder.SystemProtected */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/folders/{id}/forms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Carpetas de formularios y catálogos en dos niveles (E26). Formularios asignables de la organización con búsqueda y paginado. */
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: 10 | 20 | 50 | 100;
+                    search?: string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PagedResultOfFormFolderFormOptionRow"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Folder.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        /** @description Carpetas de formularios y catálogos en dos niveles (E26). Agrega o quita formularios en la carpeta con versión optimista. */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateFormFolderFormsHttpRequest"];
+                    "text/json": components["schemas"]["UpdateFormFolderFormsHttpRequest"];
+                    "application/*+json": components["schemas"]["UpdateFormFolderFormsHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VersionResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Folder.NotFound; Forms.Definition.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; General.ConcurrencyConflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -28850,6 +30099,8 @@ export interface paths {
                     page?: number;
                     pageSize?: 10 | 20 | 50 | 100;
                     search?: string;
+                    FolderId?: string;
+                    WithoutFolder?: boolean;
                 };
                 header?: never;
                 path: {
@@ -28957,6 +30208,8 @@ export interface paths {
                     page?: number;
                     pageSize?: 10 | 20 | 50 | 100;
                     search?: string;
+                    FolderId?: string;
+                    WithoutFolder?: boolean;
                 };
                 header?: never;
                 path: {
@@ -29064,6 +30317,8 @@ export interface paths {
                     page?: number;
                     pageSize?: 10 | 20 | 50 | 100;
                     search?: string;
+                    FolderId?: string;
+                    WithoutFolder?: boolean;
                 };
                 header?: never;
                 path: {
@@ -29171,6 +30426,8 @@ export interface paths {
                     page?: number;
                     pageSize?: 10 | 20 | 50 | 100;
                     search?: string;
+                    FolderId?: string;
+                    WithoutFolder?: boolean;
                 };
                 header?: never;
                 path: {
@@ -29856,6 +31113,8 @@ export interface paths {
                     Sort?: string;
                     Search?: string;
                     Status?: components["schemas"]["FormStatusFilter"];
+                    folderId?: string;
+                    withoutFolder?: boolean;
                 };
                 header?: never;
                 path?: never;
@@ -29872,7 +31131,7 @@ export interface paths {
                         "application/json": components["schemas"]["PagedResultOfFormSummaryResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed */
+                /** @description Bad Request; Validation.Failed; Forms.Folder.InvalidFilter */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -30085,6 +31344,8 @@ export interface paths {
                     Sort?: string;
                     Search?: string;
                     Status?: components["schemas"]["FormOverviewStatusFilter"];
+                    folderId?: string;
+                    withoutFolder?: boolean;
                 };
                 header?: never;
                 path?: never;
@@ -30101,7 +31362,7 @@ export interface paths {
                         "application/json": components["schemas"]["PagedResultOfFormOverviewResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed */
+                /** @description Bad Request; Validation.Failed; Forms.Folder.InvalidFilter */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -30456,6 +31717,202 @@ export interface paths {
                 };
             };
         };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/{id}/folders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Carpetas de formularios y catálogos en dos niveles (E26). Carpetas asignadas al formulario y su token de revisión determinístico. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormAssignedFoldersResponse"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        /** @description Carpetas de formularios y catálogos en dos niveles (E26). Reemplaza las carpetas asignadas al formulario validando la revisión. */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateAssignedFoldersHttpRequest"];
+                    "text/json": components["schemas"]["UpdateAssignedFoldersHttpRequest"];
+                    "application/*+json": components["schemas"]["UpdateAssignedFoldersHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormAssignedFoldersResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Folder.NotFound; Forms.Definition.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; General.ConcurrencyConflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -33154,7 +34611,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Forms.Template.NotFound; Forms.Definition.NotFound */
+                /** @description Not Found; Http.NotFound; Forms.Template.NotFound; Forms.Definition.NotFound; Forms.Folder.NotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -33163,7 +34620,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; Request.InProgress; Forms.Definition.PrefixTaken */
+                /** @description Conflict; Request.InProgress; Forms.Definition.PrefixTaken; Forms.Folder.LimitReached; Forms.Folder.NameTaken; Forms.Folder.SystemDestinationRequired */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -57251,6 +58708,15 @@ export interface components {
             templateId?: null | string;
             name?: null | string;
             prefix?: null | string;
+            /** Format: uuid */
+            folderId?: null | string;
+        };
+        CreateFormFolderHttpRequest: {
+            name?: null | string;
+            /** Format: uuid */
+            parentFolderId?: null | string;
+            icon?: null | string;
+            formIds?: null | string[];
         };
         CreateFormFromAssistantHttpRequest: {
             /** Format: uuid */
@@ -57559,6 +59025,16 @@ export interface components {
         };
         /** @enum {string} */
         FormApprovalState: "Open" | "Approved" | "Rejected" | "Closed";
+        /**
+         * @description Las carpetas de un formulario o catálogo. `Revision` es la que manda la pantalla y `Version`, el mismo conjunto
+         *     como número, la que piden las acciones del Asistente y MCP: las dos salen de las carpetas, nunca del diseño.
+         */
+        FormAssignedFoldersResponse: {
+            revision: string;
+            folderIds: string[];
+            /** Format: uint32 */
+            version: number;
+        };
         /**
          * @description Para quién es el formulario (E14, decisión 50): empleados, clientes o ambos; va en el borrador y se sella con la versión.
          * @enum {string}
@@ -58059,6 +59535,9 @@ export interface components {
             /** Format: int32 */
             usedByCount?: null | number;
             isProposal?: boolean;
+            folders?: components["schemas"]["FormFolderBadge"][];
+            /** Format: int32 */
+            folderCount?: number;
         };
         FormCatalogSample: {
             /** Format: uuid */
@@ -58525,6 +60004,9 @@ export interface components {
             /** Format: int32 */
             ownCount: number;
             lastOwn?: null | components["schemas"]["FormEntryLastOwnResponse"];
+            folders?: components["schemas"]["FormFolderBadge"][];
+            /** Format: int32 */
+            folderCount?: number;
         };
         FormEntryLocation: {
             latitude: number;
@@ -58634,6 +60116,120 @@ export interface components {
         };
         /** @enum {string} */
         FormFixedValidation: "CbuCvu" | "TaxId" | "BankFromAccount" | "Amount" | "Date";
+        FormFolderBadge: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            icon: string;
+            parentName?: null | string;
+        };
+        FormFolderCreatedResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            parentFolderId?: null | string;
+            name: string;
+            icon: string;
+            systemKey?: null | string;
+            /** Format: uint32 */
+            version: number;
+        };
+        FormFolderDetailResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            parentFolderId?: null | string;
+            parentName?: null | string;
+            name: string;
+            icon: string;
+            systemKey?: null | string;
+            /** Format: uint32 */
+            version: number;
+            /** Format: int32 */
+            subfolderCount: number;
+            /** Format: int32 */
+            formCount: number;
+            /** Format: int32 */
+            catalogCount: number;
+            /** Format: int32 */
+            directFormCount: number;
+            /** Format: int32 */
+            directCatalogCount: number;
+            canMove: boolean;
+            canDelete: boolean;
+        };
+        FormFolderFormOptionRow: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            status: components["schemas"]["FormStatus"];
+            assigned: boolean;
+        };
+        FormFolderMenuFormItem: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            openTarget: components["schemas"]["FormFolderOpenTarget"];
+            canAddRecord: boolean;
+        };
+        FormFolderMenuResponse: {
+            canManageFolders: boolean;
+            folders: components["schemas"]["FormFolderMenuRootItem"][];
+        };
+        FormFolderMenuRootItem: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            icon: string;
+            systemKey?: null | string;
+            /** Format: uint32 */
+            version: number;
+        };
+        /**
+         * @description Destino al abrir un formulario desde el menú de carpetas según el permiso efectivo (CM5).
+         * @enum {string}
+         */
+        FormFolderOpenTarget: "Records" | "Approvals" | "Entry" | "Design";
+        FormFolderOptionRow: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            parentFolderId?: null | string;
+            parentName?: null | string;
+            name: string;
+            icon: string;
+            systemKey?: null | string;
+        };
+        FormFolderPanelResponse: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            icon: string;
+            systemKey?: null | string;
+            /** Format: uint32 */
+            version: number;
+            canManage: boolean;
+            /** Format: int32 */
+            catalogCount?: null | number;
+            forms: components["schemas"]["FormFolderMenuFormItem"][];
+            /** Format: int32 */
+            totalFormCount: number;
+            hasMoreForms: boolean;
+            subfolders: components["schemas"]["FormFolderPanelSubfolderItem"][];
+        };
+        FormFolderPanelSubfolderItem: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            icon: string;
+            systemKey?: null | string;
+            /** Format: uint32 */
+            version: number;
+            forms: components["schemas"]["FormFolderMenuFormItem"][];
+            /** Format: int32 */
+            totalFormCount: number;
+            hasMoreForms: boolean;
+        };
         FormFormulaCatalogFieldToken: {
             /** Format: uuid */
             fieldId: string;
@@ -58823,6 +60419,9 @@ export interface components {
             whatsAppConnected?: boolean;
             /** Format: int32 */
             pending?: null | number;
+            folders?: components["schemas"]["FormFolderBadge"][];
+            /** Format: int32 */
+            folderCount?: number;
         };
         /** @enum {null|string} */
         FormOverviewStatusFilter: "Active" | "Deactivated" | null | "pendingApproval";
@@ -60050,6 +61649,9 @@ export interface components {
             whatsAppConnected?: boolean;
             /** Format: int32 */
             pending?: null | number;
+            folders?: components["schemas"]["FormFolderBadge"][];
+            /** Format: int32 */
+            folderCount?: number;
         };
         FormTemplateAnswerFilter: {
             /** Format: uuid */
@@ -60147,6 +61749,8 @@ export interface components {
              */
             format: number;
             reading?: null | components["schemas"]["FormReadingResponse"];
+            /** @description Clave de carpeta del sistema para estándares (E26); ausente en plantillas comunes (ADR 0060). */
+            systemFolderKey?: null | string;
         };
         FormTemplateEmailRecipient: {
             kind: components["schemas"]["FormEmailRecipientKind"];
@@ -60273,9 +61877,17 @@ export interface components {
         };
         /** @enum {string} */
         FormTemplateState: "Draft" | "Published" | "Retired";
+        FormTemplateSystemFolderResponse: {
+            systemKey: string;
+            /** Format: uuid */
+            folderId?: null | string;
+            name: string;
+            icon: string;
+        };
         FormTemplateUseProposalResponse: {
             name: string;
             prefix: string;
+            systemFolder?: null | components["schemas"]["FormTemplateSystemFolderResponse"];
         };
         FormTemplateUseResponse: {
             /** Format: uuid */
@@ -60697,6 +62309,13 @@ export interface components {
             /** Format: decimal */
             amount: number;
             currency: string;
+        };
+        MoveFormFolderHttpRequest: {
+            /** Format: uuid */
+            parentFolderId?: null | string;
+            icon?: null | string;
+            /** Format: uint32 */
+            version?: null | number;
         };
         MoveFormTemplateCategoryHttpRequest: {
             direction: components["schemas"]["FormCatalogMoveDirection"];
@@ -61230,6 +62849,34 @@ export interface components {
         /** @description Representa una página y el total de resultados para que el consumidor pueda mostrar navegación anterior y siguiente. */
         PagedResultOfFormEntryOptionResponse: {
             items: components["schemas"]["FormEntryOptionResponse"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+            /** Format: int32 */
+            totalPages?: number;
+            hasPrevious?: boolean;
+            hasNext?: boolean;
+        };
+        /** @description Representa una página y el total de resultados para que el consumidor pueda mostrar navegación anterior y siguiente. */
+        PagedResultOfFormFolderFormOptionRow: {
+            items: components["schemas"]["FormFolderFormOptionRow"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+            /** Format: int32 */
+            totalPages?: number;
+            hasPrevious?: boolean;
+            hasNext?: boolean;
+        };
+        /** @description Representa una página y el total de resultados para que el consumidor pueda mostrar navegación anterior y siguiente. */
+        PagedResultOfFormFolderOptionRow: {
+            items: components["schemas"]["FormFolderOptionRow"][];
             /** Format: int32 */
             page: number;
             /** Format: int32 */
@@ -62069,6 +63716,9 @@ export interface components {
             name: string;
             /** Format: int32 */
             pending: number;
+            folders?: components["schemas"]["FormFolderBadge"][];
+            /** Format: int32 */
+            folderCount?: number;
         };
         /** @description Un tipo de pendiente y su ámbito: total real y primeras filas ordenadas en SQL. */
         PendingGroup: {
@@ -62859,6 +64509,7 @@ export interface components {
             length?: number;
             /** Format: uuid */
             publicationId?: null | string;
+            formIds?: null | string[];
             forms?: null | components["schemas"]["FormCatalogFieldUsage"][];
             issues?: null | components["schemas"]["FormPublicationIssueResponse"][];
             /** Format: int32 */
@@ -63361,6 +65012,10 @@ export interface components {
         };
         /** @enum {string} */
         UnansweredTopicState: "Unreviewed" | "Open" | "Dismissed";
+        UpdateAssignedFoldersHttpRequest: {
+            revision?: null | string;
+            folderIds?: null | string[];
+        };
         UpdateAssistantConversationHttpRequest: {
             title?: null | string;
             isSaved?: null | boolean;
@@ -63473,6 +65128,18 @@ export interface components {
             offerWhen?: null | string;
             reading?: null | components["schemas"]["FormReadingHttpInput"];
             autoLoad?: null | boolean;
+        };
+        UpdateFormFolderFormsHttpRequest: {
+            /** Format: uint32 */
+            version?: null | number;
+            addFormIds?: null | string[];
+            removeFormIds?: null | string[];
+        };
+        UpdateFormFolderHttpRequest: {
+            name?: null | string;
+            icon?: null | string;
+            /** Format: uint32 */
+            version?: null | number;
         };
         /**
          * @description Guardar un dato de las personas con la versión leída (E16): la clave no viaja, porque no cambia. Cambiar el tipo o el catálogo
@@ -63744,6 +65411,8 @@ export interface components {
         UseFormTemplateHttpRequest: {
             name?: null | string;
             prefix?: null | string;
+            /** Format: uuid */
+            folderId?: null | string;
         };
         /**
          * @description Describe el ciclo de vida de una cuenta: activa, suspendida, con baja pendiente o eliminada. Permite

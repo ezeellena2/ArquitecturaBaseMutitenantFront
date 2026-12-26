@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
@@ -89,6 +89,16 @@ describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
     release();
     await screen.findByRole("group", { name: "Partes del diseño" });
     expect(container.querySelector("[data-slot=page-cover]")).toBeInTheDocument();
+  });
+
+  it("si se entró desde una carpeta, las migas la nombran, también después de sacar un parámetro de la dirección", async () => {
+    server.use(http.get("/api/organization/forms/f-visita", () => HttpResponse.json(makeForm())), http.get("/api/organization/forms/folders/menu", () =>
+      HttpResponse.json({ canManageFolders: false, folders: [{ id: "f-ventas", name: "Ventas", icon: "💼", systemKey: null, version: 1 }] })));
+    const { router } = mountForms(formReader, "/org");
+    await screen.findByRole("heading", { level: 1 });
+    await act(() => router.navigate("/org/formularios/f-visita?reactivate=1", { state: { fromFolder: { organizationId: "empresa-a", rootId: "f-ventas", rootName: "Ventas" } } }));
+    await waitFor(() => expect(router.state.location.search).toBe(""));
+    expect(screen.getByRole("navigation", { name: "Migas de pan" })).toHaveTextContent("Inicio/Ventas/Visita a cliente");
   });
 
   it("en el teléfono deja de ofrecer la vista oficial de una versión previa cuando se apaga WhatsApp", async () => {
@@ -931,7 +941,8 @@ describe("El formulario dado de baja (E17 · F5)", { timeout: 20_000 }, () => {
     screen.getByRole("button", { name: "Acciones de Visita a cliente" }).focus();
     await user.keyboard("{Enter}");
     const menu = await screen.findByRole("menu");
-    expect(within(menu).getAllByRole("menuitem")).toHaveLength(2);
+    expect(within(menu).getAllByRole("menuitem")).toHaveLength(3);
+    expect(within(menu).getByRole("menuitem", { name: "Carpetas…" })).not.toHaveAttribute("aria-disabled");
     expect(within(menu).getByRole("menuitem", { name: "Copiar" })).not.toHaveAttribute("aria-disabled");
     expect(within(menu).getByRole("menuitem", { name: "Borrar" })).toHaveAttribute("aria-disabled", "true");
     expect(within(menu).getByRole("menuitem", { name: "Borrar" })).toHaveAccessibleDescription("Tiene respuestas y no se puede borrar.");
@@ -978,7 +989,8 @@ describe("El formulario dado de baja (E17 · F5)", { timeout: 20_000 }, () => {
 
       await user.click(screen.getByRole("button", { name: "Acciones de Visita a cliente" }));
       const sheet = await screen.findByRole("dialog", { name: "Visita a cliente" });
-      expect(within(sheet).getAllByRole("menuitem")).toHaveLength(2);
+      expect(within(sheet).getAllByRole("menuitem")).toHaveLength(3);
+      expect(within(sheet).getByRole("menuitem", { name: "Carpetas…" })).not.toHaveAttribute("aria-disabled");
       expect(within(sheet).getByRole("menuitem", { name: "Copiar" })).not.toHaveAttribute("aria-disabled");
       const remove = within(sheet).getByRole("menuitem", { name: "Borrar" });
       expect(remove).toHaveAttribute("aria-disabled", "true");

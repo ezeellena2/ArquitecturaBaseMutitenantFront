@@ -44,9 +44,10 @@ export async function invalidateLiveNotices(client: QueryClient, scope: LiveNoti
   const keys: Record<LiveNoticeTopic, readonly QueryKey[]> = {
     whatsapp: [["whatsapp", "chats"], ["whatsapp", "personal"], ["whatsapp", "untaken"], ["whatsapp", "platform", "untaken"]],
     assistant: ["state", "conversations", "detail"].map((part) => [...assistant, part]),
-    forms: [["forms", "definitions"]],
+    forms: [["forms", "definitions"], ["forms", "folders"]],
     "form-documents": [["forms", "documents"]],
-    notifications: [notificationsQueryKey],
+    // Una respuesta para aprobar llega como aviso personal y puede sumar su carpeta al menú de quien decide.
+    notifications: [notificationsQueryKey, ["forms", "folders"]],
   };
   const requests = (topic ? [topic] : topics).flatMap((affected) => keys[affected].map((queryKey) => refresh(client, queryKey, signal)));
   if (!topic || topic === "forms") requests.push(invalidateOfferedForms(client));
@@ -83,9 +84,29 @@ async function readNotices(body: ReadableStream<Uint8Array>, signal: AbortSignal
   }
 }
 
+/**
+ * Un cambio de Formularios avisa a toda la organización en el mismo instante, y ordenar carpetas manda muchos seguidos. Cada
+ * pestaña espera entre medio segundo y tres, al azar, y vuelve a leer una sola vez lo que llegó en ese rato.
+ */
+function gatherFormsNotices(refreshForms: () => void, signal: AbortSignal): () => Promise<void> {
+  let waiting = false;
+  return async () => {
+    if (waiting) return;
+    waiting = true;
+    await waitForDelay(0.5 + Math.random() * 2.5, signal);
+    waiting = false;
+    refreshForms();
+  };
+}
+
 async function streamNotices(client: QueryClient, scope: LiveNoticeScope, signal: AbortSignal): Promise<void> {
-  const receive = (topic?: LiveNoticeTopic) => {
+  const refreshNow = (topic?: LiveNoticeTopic) => {
     void invalidateLiveNotices(client, scope, topic, signal);
+  };
+  const gatherForms = gatherFormsNotices(() => refreshNow("forms"), signal);
+  const receive = (topic?: LiveNoticeTopic) => {
+    if (topic === "forms") void gatherForms().catch(() => {});
+    else refreshNow(topic);
   };
   const init = { headers: { accept: "text/event-stream" }, signal, cache: "no-store", redirect: "error" } as const;
   let delay = 1;

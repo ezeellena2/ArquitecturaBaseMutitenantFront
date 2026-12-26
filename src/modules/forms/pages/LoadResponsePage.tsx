@@ -41,6 +41,7 @@ import { documentEntryAvailable, documentEntryDraft, retainedDocumentFile } from
 import type { FormDocumentDetail, FormDocumentRecorded } from "../documents/types";
 import { noDocumentProposalFields, recordDocumentAction, reviewedDocumentProposal, type ReadyDocumentProposal } from "../documents/lib/documentProposal";
 import { formCover } from "../lib/formTabs";
+import { useFolderBreadcrumb } from "../lib/folderNavigation";
 import { recordScopeKey, recordsReturnHref } from "../lib/recordFilters";
 import { canCreateFormRecords, formDocumentsPath, formEntryPath, formsPath } from "../registration";
 import { FormRecordsPage } from "./FormRecordsPage";
@@ -54,6 +55,7 @@ export function LoadResponsePage({ me }: ModuleContentProps) {
 
 /** Las rutas de carga y planilla tienen el mismo dueño montado: «Pantalla completa» conserva hasta el intento de subida. */
 function EntryWorkspace({ formId, me }: ModuleContentProps & { readonly formId: string }) {
+  useFolderBreadcrumb();
   const location = useLocation();
   const navigate = useNavigate();
   const page = useMatch({ path: `${formsPath}/:id/cargar`, end: true }) !== null;

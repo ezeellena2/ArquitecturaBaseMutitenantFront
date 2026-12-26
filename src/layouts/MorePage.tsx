@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { BrandSelector } from "./components/BrandSelector";
 import { initials } from "@/shared/lib/initials";
 import { Check } from "lucide-react";
@@ -12,6 +13,7 @@ import { AppBar } from "@/shared/ui/app/AppBar";
 import { Button } from "@/shared/ui/button";
 import { Avatar } from "@/shared/ui/Avatar";
 import { GroupTitle, SettingsGroup, SettingsItem } from "@/shared/ui/app/SettingsGroup";
+import { useModuleSidebarExtensions } from "@/shared/modules/useModules";
 import { useProfiles } from "@/tenancy/useProfiles";
 import { platformNavigation } from "./navigation/platform";
 import { useNavigation } from "./navigation/useNavigation";
@@ -29,6 +31,7 @@ export function MorePage() {
   const { data: user } = useCurrentUser();
   const { nameLabel, detail, avatarInitials, avatarMuted, access, profiles, signOut, status } = useProfiles();
   const composedNavigation = useNavigation(access ?? "consumer");
+  const sidebarExtensions = useModuleSidebarExtensions(access ?? undefined);
   const permissions = usePermissions();
   const navigation = visibleNavigation(composedNavigation, permissions);
   const { pathname } = useLocation();
@@ -109,6 +112,12 @@ export function MorePage() {
         {section.links.map((entry) => <SettingsItem key={entry.path} title={t(entry.phoneLabelKey ?? entry.labelKey)} to={entry.path} />)}
       </SettingsGroup>
     </div>)}
+
+    {sidebarExtensions.some((ext) => ext.MoreSection) ? (
+      <Suspense fallback={null}>
+        {sidebarExtensions.map((ext) => ext.MoreSection ? <ext.MoreSection key={ext.id} me={ext.me} /> : null)}
+      </Suspense>
+    ) : null}
 
     <SettingsGroup label={t("accessMenu.myAccount")} className="mt-4">
       <SettingsItem title={t("accessMenu.myAccount")} to="/cuenta" />

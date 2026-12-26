@@ -81,3 +81,16 @@ export function useModulePlatformOrganizationTabs() {
   return me?.access === "platform" ? registry.flatMap((module) =>
     (module.platformOrganizationTabs ?? []).flatMap((tab) => tab.guard(me) === "allowed" ? [{ ...tab, moduleId: module.id, me }] : [])) : [];
 }
+
+/** Secciones dinámicas que los módulos suman al menú lateral y a «Más» en el acceso activo. */
+export function useModuleSidebarExtensions(access: Access | undefined) {
+  const registry = useModuleRegistry();
+  const { data: me } = useCurrentUser();
+  if (!access || !me || me.access !== access) return [];
+  return registry.flatMap((module) => {
+    const ext = module.sidebarExtension;
+    return ext && ext.access === access && ext.guard(me) === "allowed"
+      ? [{ id: module.id, me, ...ext }]
+      : [];
+  });
+}
