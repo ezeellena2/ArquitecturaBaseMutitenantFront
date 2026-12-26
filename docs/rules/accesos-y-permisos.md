@@ -33,7 +33,7 @@
 - **Módulos habilitados:** `GET /api/me` trae `features` del acceso activo.
   - `usePermissions().hasFeature("x")` muestra u oculta.
   - Las rutas y los enlaces de un módulo declaran `feature` además de `permission`. Apagado, el enlace no aparece y la ruta muestra `NotFoundPage`, como el 404 del back.
-- **Términos nuevos:** si una respuesta trae `Legal.AcceptanceRequired`, se muestra la pantalla de aceptación, que bloquea.
+- **Términos nuevos:** si una respuesta trae `Legal.AcceptanceRequired`, se muestra la pantalla de aceptación, que bloquea. Con algo sin guardar o un diálogo abierto, la pantalla se queda: `LegalAcceptanceDialog` ofrece aceptar en otra pestaña y, cuando acepta la misma cuenta, los pedidos que esperaban siguen una vez, con su cuerpo y su clave (`auth/legalHold.ts`).
 - **La cuenta** (`/cuenta`) es de la identidad y conserva el acceso actual: persona, empresa o plataforma.
 - El `companyId` sale de la URL (`/org/empresas/:companyId`, con `useParams`, como `RequirePermission` y `CompanyDetailPage`); nunca hay una "empresa activa" guardada.
 - **Inicio de Plataforma con módulo (E8b A2):** la compu conserva Inicio en `/plataforma`. En el teléfono, la barra usa Organizaciones (`/plataforma/organizaciones`), Asistente y Cuentas según permisos, más Más; `/plataforma` lleva con `replace` a la primera sección permitida de esa barra. El registro neutral decide qué módulos contribuyen; no se agrega una pestaña Inicio vacía ni se adelantan las Consultas de E11. Sin contribución de Inicio se conserva la entrada histórica y su selección por permiso.

@@ -17,11 +17,11 @@ function remembered(): (string | undefined)[] {
 }
 
 /** Preferencia para pedir una sesión nueva. La autorización sigue en los claims emitidos por el backend. */
-export function recoveryAccess(path: string, host = globalThis.location.host): Access {
+export function recoveryAccess(path: string, host = globalThis.location.host, search = ""): Access {
   // El host público no toma el acceso privado guardado: siempre recupera Personal, sin crearlo en silencio.
   if (siteOfHost(host).kind === "storefront") return "consumer";
-  // La cuenta y los términos valen en cualquier acceso: se pide el que tenía la sesión.
-  return accessOfPath(path) ?? parseAccess(remembered()[0]) ?? "consumer";
+  // La cuenta y los términos valen en cualquier acceso: se pide el de la dirección, si lo trae, o el que tenía la sesión.
+  return accessOfPath(path) ?? parseAccess(new URLSearchParams(search).get("access")) ?? parseAccess(remembered()[0]) ?? "consumer";
 }
 
 /**

@@ -9,6 +9,7 @@ import { Toaster } from "@/shared/ui/sonner";
 import { IconDefaults } from "@/shared/ui/IconDefaults";
 import { Button } from "@/shared/ui/button";
 import { AppAuthProvider } from "@/auth/AuthProvider";
+import { LegalAcceptanceDialog } from "@/auth/LegalAcceptanceDialog";
 import { SessionEndedDialog } from "@/auth/SessionEndedDialog";
 import { SignOutFromOtherTabs } from "@/auth/SignOutFromOtherTabs";
 import { AuthContext, type AuthContextProps } from "react-oidc-context";
@@ -41,6 +42,10 @@ function ReferenceDataStartup({ children }: { children: ReactNode }) {
   return children;
 }
 
+/**
+ * Lo que rodea a toda la app: los textos, la sesión, los datos, los avisos y los diálogos que van encima de cualquier pantalla. Los
+ * tests y las galerías montan estos mismos, con su cliente y su sesión.
+ */
 export function AppProviders({ children, client = queryClient, authContext, modules = moduleComposition, assistantActions = assistantActionComposition }: {
   children: ReactNode; client?: QueryClient; authContext?: AuthContextProps; modules?: readonly ModuleRegistration[]; assistantActions?: readonly AssistantActionAdapter[];
 }) {
@@ -58,6 +63,7 @@ export function AppProviders({ children, client = queryClient, authContext, modu
     {/* N12: salir en otra pestaña de este lado cierra esta, en cualquier pantalla. */}
     <SignOutFromOtherTabs />
     <SessionEndedDialog />
+    <LegalAcceptanceDialog />
   </QueryClientProvider>;
 
   return (

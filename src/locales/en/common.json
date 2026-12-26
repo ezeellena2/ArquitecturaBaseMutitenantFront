@@ -297,6 +297,14 @@
     "leave": "Leave without saving",
     "signIn": "Sign in again"
   },
+  "legalHold": {
+    "title": "We updated the terms",
+    "description": "Accept the updated terms to continue. What you wrote wasn't lost.",
+    "otherAccount": "You accepted with a different account. To continue, accept with the same one as before.",
+    "stillPending": "The updated terms still need to be accepted. Check the other tab and accept again.",
+    "leave": "Leave without saving",
+    "accept": "Accept terms"
+  },
   "filters": {
     "title": "Filters",
     "clearAll": "Clear all",

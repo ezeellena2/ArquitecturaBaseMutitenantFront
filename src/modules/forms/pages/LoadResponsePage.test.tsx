@@ -2,6 +2,7 @@ import { act, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { announceLegalAccepted } from "@/auth/legalAcceptedChannel";
 import { holdSession } from "@/auth/sessionHold";
 import { announceSignIn } from "@/auth/signInChannel";
 import { configureHttpClient, resetHttpClient } from "@/shared/api/httpClient";
@@ -260,6 +261,41 @@ describe("carga de una respuesta · F8", () => {
       expect(posted[1].key).toBe(posted[0].key);
     } finally {
       resetHttpClient();
+      FakeBroadcastChannel.reset();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("si se publican términos nuevos al enviar, conserva lo escrito y envía una sola vez al aceptarlos", async () => {
+    vi.stubGlobal("BroadcastChannel", FakeBroadcastChannel);
+    const me = formsMember(["formrecords.create"], ["forms"]);
+    let accepted = false;
+    const posted: { key: string | null; answers: unknown }[] = [];
+    server.use(
+      http.get(`${api}/entry`, () => HttpResponse.json(entry)),
+      http.post(`${api}/records`, async ({ request }) => {
+        posted.push({ key: request.headers.get("idempotency-key"), answers: JSON.parse(String((await request.formData()).get("answers"))) });
+        return accepted
+          ? HttpResponse.json({ recordId: id, displayNumber: "PED-000015", submittedAtUtc: "2026-12-11T12:20:00Z", calculations: [] }, { status: 201 })
+          : HttpResponse.json({ code: "Legal.AcceptanceRequired", status: 403 }, { status: 403 });
+      }),
+    );
+    try {
+      const { user } = mountForms(me, `${path}/cargar`);
+      server.use(http.get("/api/me", () => HttpResponse.json(accepted ? me : { ...me, pendingLegalDocuments: [{ id: "terms-v2", kind: "Terms", version: 2 }] })));
+      await user.type(await screen.findByRole("textbox", { name: /^Observaciones/u }), "Veinte bolsas de cemento");
+      await user.click(screen.getByRole("button", { name: "Enviar" }));
+
+      expect(await screen.findByRole("dialog", { name: "Actualizamos los términos" })).toBeVisible();
+      expect(screen.getByRole("textbox", { name: /^Observaciones/u, hidden: true })).toHaveValue("Veinte bolsas de cemento");
+      accepted = true;
+      announceLegalAccepted("business", me.id);
+
+      expect(await screen.findByRole("heading", { name: "Enviada" })).toBeVisible();
+      expect(posted).toHaveLength(2);
+      expect(posted[1].answers).toEqual([{ fieldId: notes, value: "Veinte bolsas de cemento" }]);
+      expect(posted[1].key).toBe(posted[0].key);
+    } finally {
       FakeBroadcastChannel.reset();
       vi.unstubAllGlobals();
     }

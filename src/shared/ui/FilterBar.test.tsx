@@ -1,9 +1,12 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { configureI18n } from "@/shared/i18n";
+import { asPhone } from "@/test/utils/phone";
 import { renderWithProviders } from "@/test/utils/renderWithProviders";
+import { AppBarToolsProvider } from "./app/AppBarTools";
 import { AppChromeProvider } from "./app/AppChrome";
 import { FilterBar, type FilterBarFilter } from "./FilterBar";
 
@@ -266,5 +269,32 @@ describe("FilterBar", () => {
       expect(within(screenPiece).getByText("Columna")).toBeInTheDocument();
       expect(within(screenPiece).getByRole("button", { name: "Listo" })).toBeInTheDocument();
     });
+  });
+
+  it("en el teléfono (390 px), el buscador que se despliega desde la barra marca el foco visible en su caja", async () => {
+    const restore = asPhone();
+    try {
+      const user = userEvent.setup();
+      function PhoneSearchHost() {
+        const [tools, setTools] = useState<HTMLDivElement | null>(null);
+        return <AppChromeProvider value={{ phone: true, parent: null, subtitle: null, hideBottomNav: () => {} }}>
+          <div ref={setTools} />
+          <AppBarToolsProvider value={tools}>
+            <FilterBar label="Filtros" searchLabel="Buscar usuarios" searchValue="" onSearchChange={vi.fn()} filters={[]} onClear={vi.fn()} />
+          </AppBarToolsProvider>
+        </AppChromeProvider>;
+      }
+      const { container } = renderWithProviders(<PhoneSearchHost />);
+      await user.click(screen.getByRole("button", { name: "Buscar usuarios" }));
+      const search = await screen.findByRole("searchbox", { name: "Buscar usuarios" });
+      expect(search.closest("label")).toHaveClass(
+        "focus-within:outline-2",
+        "focus-within:-outline-offset-2",
+        "focus-within:outline-[var(--foco)]",
+      );
+      expect(await axe(container)).toHaveNoViolations();
+    } finally {
+      restore();
+    }
   });
 });

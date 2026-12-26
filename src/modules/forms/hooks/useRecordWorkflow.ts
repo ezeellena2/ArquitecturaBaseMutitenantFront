@@ -62,6 +62,14 @@ export async function readCurrentRecordId(client: QueryClient, formId: string, r
   return currentRevision(history, supersededBy);
 }
 
+/**
+ * Un envío sin respuesta (decidir, corregir o anular) pudo haberse guardado: lo que se relee después puede ser de esta misma
+ * persona, y repetirlo con la misma clave lo dice.
+ */
+export function unansweredSend(error: ApiError | null): boolean {
+  return error !== null && (error.isNetworkError || error.status >= 500 || error.code === "Request.InProgress");
+}
+
 /** Un 401, un 403 o un 404 retira lo leído. Otra falla al releer (la red, un 5xx, un 429) lo deja a la vista. */
 export function retiresReading(error: unknown): boolean {
   return error instanceof ApiError && [401, 403, 404].includes(error.status);

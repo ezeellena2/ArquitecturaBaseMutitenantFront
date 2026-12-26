@@ -38,4 +38,10 @@ describe("recoveryAccess", () => {
     expect(recoveryAccess("/cuenta", mainSiteHost)).toBe("consumer");
     expect(recoveryOrganization("business")).toBeUndefined();
   });
+
+  it("en el principal respeta el acceso pedido en la dirección y en storefront lo ignora", () => {
+    expect(recoveryAccess("/aceptar-terminos", mainSiteHost, "?resume=1&access=business")).toBe("business");
+    expect(recoveryAccess("/aceptar-terminos", mainSiteHost, "?resume=1&access=platform")).toBe("platform");
+    expect(recoveryAccess("/aceptar-terminos", publicSiteHost("grupo-delta"), "?resume=1&access=business")).toBe("consumer");
+  });
 });

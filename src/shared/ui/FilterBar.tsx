@@ -210,7 +210,7 @@ export function FilterBar({
       </AppIconButton> : null}
     </AppBarTools>}
     {hasSearchControl && searchOpen && phoneTools === "search-and-filter" ? <div className="px-4 pt-1 pb-2">
-      <label className="flex h-11.5 items-center gap-2.5 rounded-[0.75rem] bg-[var(--s3)] px-3.5 text-[var(--t3)]">
+      <label className="flex h-11.5 items-center gap-2.5 rounded-[0.75rem] bg-[var(--s3)] px-3.5 text-[var(--t3)] focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-[var(--foco)]">
         <SearchIcon className="size-4.5 shrink-0" />
         <input type="search" autoFocus value={searchValue} maxLength={searchMaxLength} onChange={(event) => onSearchChange!(event.target.value)} aria-label={searchLabel} placeholder={searchLabel}
           className="min-w-0 flex-1 bg-transparent text-[0.96875rem] text-[var(--t1)] outline-none placeholder:text-[var(--t3)]" />

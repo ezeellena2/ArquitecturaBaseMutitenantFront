@@ -81,7 +81,7 @@ export function SidePanel({ open, onClose, label, title, headerActions, closeToo
   if (!open) return null;
 
   const closeLabel = t("actions.close");
-  const body = "min-h-0 flex-1 overflow-y-auto px-5 pt-3.5 pb-5 outline-none";
+  const body = "min-h-0 flex-1 overflow-y-auto px-5 pt-3.5 pb-5";
 
   return (
     // Un `div` y no un `aside`: axe no admite `role="dialog"` en un `aside`.

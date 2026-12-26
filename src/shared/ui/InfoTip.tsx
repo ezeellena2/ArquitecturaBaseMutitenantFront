@@ -24,7 +24,7 @@ export function InfoTip({ id, text, title, className, standalone = false }: { id
   const textId = id ?? generatedId;
   const icon = <Info aria-hidden="true" strokeWidth={2} className="size-3.5" />;
   // El área que se toca llega a 44 × 44 en el teléfono sin mover nada (187).
-  const base = cn("relative inline-flex shrink-0 cursor-default items-center justify-center rounded-full align-middle text-[var(--t3)] outline-none focus-visible:outline-2 focus-visible:outline-[var(--foco)]",
+  const base = cn("relative inline-flex shrink-0 cursor-default items-center justify-center rounded-full align-middle text-[var(--t3)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]",
     phone && "after:absolute after:-inset-3.75", className);
 
   if (standalone) return <InformativeTooltip text={text}>

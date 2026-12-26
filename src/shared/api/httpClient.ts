@@ -1,3 +1,5 @@
+import { requestLegalAcceptance } from "@/auth/legalHold";
+import { accountErrorCodes, accountPaths } from "./accountContract";
 import { ApiError } from "./ApiError";
 import { announceOrganizationReload } from "./organizationAvailability";
 import { isProblemDetails, type ProblemDetails } from "./problemDetails";
@@ -7,6 +9,7 @@ import { resetServerClock, synchronizeServerClock } from "@/shared/time/serverCl
 
 // Por acá pasan todos los pedidos a la Api: les pone la sesión y el idioma, renueva la sesión una vez si venció y convierte cada
 // respuesta fallida en un `ApiError`.
+
 interface HttpClientOptions {
   getAccessToken?: () => string | undefined;
   renewAccessToken?: () => Promise<string | undefined>;
@@ -269,6 +272,7 @@ async function receive(
   };
 
   let response = await attempt(token);
+  let activeToken = token;
 
   if (response.status === 401 && token && options.renewAccessToken) {
     let renewedToken: string | undefined;
@@ -284,6 +288,7 @@ async function receive(
       init.signal?.throwIfAborted();
     }
     if (renewedToken) {
+      activeToken = renewedToken;
       response = await attempt(renewedToken);
       // Con un token recién renovado, solo un 401 de autenticación es la sesión revocada en el medio; uno de negocio
       // (por ejemplo, la invitación que pide entrar con el código) llega a la pantalla sin sacar a la persona.
@@ -291,7 +296,29 @@ async function receive(
     }
     const resumed = endedToken && await untilAborted(endSession(endedToken), init.signal);
     if (resumed instanceof ApiError) throw announced(resumed);
-    if (resumed) response = await attempt(resumed);
+    if (resumed) {
+      activeToken = resumed;
+      response = await attempt(resumed);
+    }
+  }
+
+  init.signal?.throwIfAborted();
+
+  // Términos nuevos con cambios sin guardar: espera a que la persona acepte en otra pestaña y repite una sola vez el
+  // mismo pedido (cuerpo, versión y clave de idempotencia), porque el back rechaza antes de registrar la clave.
+  if (response.status === 403 && !cookieOnly && path !== accountPaths.me && path !== accountPaths.acceptLegal) {
+    const { code } = await readProblem(response.clone());
+    if (code === accountErrorCodes.legalAcceptanceRequired) {
+      const waiting = requestLegalAcceptance(init.signal);
+      if (waiting) {
+        const accepted = await waiting;
+        if (accepted) {
+          const latestToken = options.getAccessToken?.();
+          const retryToken = latestToken && latestToken !== token ? latestToken : activeToken;
+          response = await attempt(retryToken);
+        }
+      }
+    }
   }
 
   init.signal?.throwIfAborted();

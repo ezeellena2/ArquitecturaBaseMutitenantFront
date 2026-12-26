@@ -15,6 +15,9 @@
     "accepting": "Accepting…",
     "acceptRequired": "Accept the Terms and Privacy Policy.",
     "signOut": "Sign out",
-    "title": "We updated the terms"
+    "title": "We updated the terms",
+    "resumedTitle": "You accepted the terms",
+    "resumedDetail": "Go back to the previous tab: what you wrote is still there.",
+    "resumedStay": "Continue in this tab"
   }
 }

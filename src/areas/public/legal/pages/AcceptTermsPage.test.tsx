@@ -3,18 +3,22 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { HttpResponse, http } from "msw";
 import { RouterProvider, createMemoryRouter } from "react-router";
-import { beforeEach, expect, it } from "vitest";
+import { beforeAll, beforeEach, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { AppProviders } from "@/app/providers";
 import { routes } from "@/app/routes";
+import { listenForLegalAccepted } from "@/auth/legalAcceptedChannel";
+import { resumeLegalTab } from "@/auth/resumeLegalTab";
 import { createQueryClient } from "@/shared/api/queryClient";
 import { configureI18n, changeCulture } from "@/shared/i18n";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { fixtureAuth } from "@/test/mocks/authContext";
 import { consumerWithoutOrganizations, currentUsers } from "@/test/mocks/currentUsers";
 import { server } from "@/test/mocks/server";
+import { deliverPendingMessages, FakeBroadcastChannel } from "@/test/utils/broadcastChannel";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
 
+beforeAll(async () => { await import("./AcceptTermsPage"); });
 beforeEach(async () => { await configureI18n(referenceDataFixture().cultures); await changeCulture("es-AR"); });
 
 it("al entrar directo permite reintentar si falla la sesión y solo ofrece aceptar cuando hay documentos", async () => {
@@ -108,4 +112,56 @@ it("V7E conserva el aviso de conflicto al recibir la nueva versión por 409", as
   await user.click(screen.getByRole("button", { name: "Aceptar y seguir" }));
   expect(await screen.findByText("Aceptá los Términos y la Política de privacidad.")).toBeVisible();
   expect(writes).toBe(1);
+});
+
+it("abierta desde otra pestaña con cambios sin guardar, avisa y se cierra al aceptar", async () => {
+  vi.stubGlobal("BroadcastChannel", FakeBroadcastChannel);
+  const close = vi.spyOn(globalThis, "close").mockImplementation(() => {});
+  const opener = { location: { origin: globalThis.location.origin, pathname: "/org/formularios/1/cargar" } };
+  Object.defineProperty(globalThis, "opener", { value: opener, configurable: true });
+  const announced: string[] = [];
+  const stop = listenForLegalAccepted("consumer", (id) => announced.push(id));
+  try {
+    const user = userEvent.setup();
+    server.use(http.post("/api/legal/accept", () => {
+      server.use(http.get("/api/me", () => HttpResponse.json(consumerWithoutOrganizations)));
+      return new HttpResponse(null, { status: 204 });
+    }));
+    renderRouteWithProviders("/aceptar-terminos?resume=1", { as: "consumer-new-terms" });
+    await user.click(await screen.findByRole("checkbox"));
+    await user.click(screen.getByRole("button", { name: "Aceptar y seguir" }));
+    expect(await screen.findByRole("heading", { name: "Listo, ya aceptaste los términos" })).toBeVisible();
+    await deliverPendingMessages();
+    expect(announced).toEqual([consumerWithoutOrganizations.id]);
+    expect(close).toHaveBeenCalledOnce();
+    expect(resumeLegalTab.isSet()).toBe(false);
+  } finally {
+    stop();
+    resumeLegalTab.forget();
+    Object.defineProperty(globalThis, "opener", { value: null, configurable: true });
+    FakeBroadcastChannel.reset();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  }
+});
+
+it("si la pestaña que abrió ya estaba en aceptar términos o era de otro sitio, sigue a destino sin cerrarse", async () => {
+  const close = vi.spyOn(globalThis, "close").mockImplementation(() => {});
+  Object.defineProperty(globalThis, "opener", { value: { location: { origin: "https://otro.test", pathname: "/" } }, configurable: true });
+  try {
+    const user = userEvent.setup();
+    server.use(http.post("/api/legal/accept", () => {
+      server.use(http.get("/api/me", () => HttpResponse.json(consumerWithoutOrganizations)));
+      return new HttpResponse(null, { status: 204 });
+    }));
+    const { router } = renderRouteWithProviders("/aceptar-terminos?resume=1", { as: "consumer-new-terms" });
+    await user.click(await screen.findByRole("checkbox"));
+    await user.click(screen.getByRole("button", { name: "Aceptar y seguir" }));
+    await waitFor(() => expect(router.state.location.pathname).toBe("/"));
+    expect(close).not.toHaveBeenCalled();
+  } finally {
+    resumeLegalTab.forget();
+    Object.defineProperty(globalThis, "opener", { value: null, configurable: true });
+    vi.restoreAllMocks();
+  }
 });

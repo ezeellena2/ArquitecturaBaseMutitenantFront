@@ -1,12 +1,31 @@
 import { useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { ApiError } from "@/shared/api/ApiError";
-import { publishAccessError } from "@/shared/api/accessErrorStore";
-import { formRecordsByFormQueryRoot } from "../api/records";
+import { getAccessError, publishAccessError } from "@/shared/api/accessErrorStore";
+import { isOrganizationUnavailableError, isPermissionLossError } from "@/shared/api/errorMessage";
+import { currentUserQueryKey } from "@/shared/api/queryKeys";
+import type { MeResponse } from "@/shared/api/types";
+import { formRecordsByFormQueryRoot, type FormRecordScope } from "../api/records";
+import { canCreateFormRecords, canReadFormRecords } from "../registration";
 import { clearFormRecordState } from "./useFormRecordViewState";
 
 function isForbidden(error: unknown): error is ApiError {
   return error instanceof ApiError && error.status === 403;
+}
+
+function isReadPermissionLoss(error: unknown): boolean {
+  return isForbidden(error) && isPermissionLossError(error) && !isOrganizationUnavailableError(error);
+}
+
+/**
+ * Si ya no puede ver las respuestas del formulario: lo dicen sus permisos recién leídos o el 403 de una lectura. Con eso la
+ * pantalla se va, y lo que se estaba escribiendo no se guardó.
+ */
+export function lostFormRecordRead(queryClient: QueryClient, formId: string, scope: FormRecordScope): boolean {
+  const me = queryClient.getQueryData<MeResponse>(currentUserQueryKey);
+  if (me && !(scope === "all" ? canReadFormRecords(me) : canCreateFormRecords(me))) return true;
+  return isReadPermissionLoss(getAccessError()) || queryClient.getQueryCache().findAll({ queryKey: formRecordsByFormQueryRoot(formId) })
+    .some((query) => isReadPermissionLoss(query.state.error));
 }
 
 /** Un 403 retira todo: lo privado en memoria y las consultas guardadas del formulario. */

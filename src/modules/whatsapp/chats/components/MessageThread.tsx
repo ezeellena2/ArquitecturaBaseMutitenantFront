@@ -241,7 +241,7 @@ export function UncertainFooter({ message, review }: { message: WhatsAppChatMess
     {reviewed ? <span className="px-1 text-[0.71875rem] text-[var(--t3)]">{reviewed}</span>
       : review ? <span className="px-1 text-[0.71875rem]">
         <button type="button" disabled={review.pendingId === message.id} onClick={() => review.onReview(message)}
-          className="cursor-pointer font-semibold text-[var(--marca-tx)] underline outline-none focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)] disabled:cursor-default disabled:opacity-60">
+          className="cursor-pointer font-semibold text-[var(--marca-tx)] underline focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)] disabled:cursor-default disabled:opacity-60">
           {t("chats.thread.markReviewed")}
         </button>
       </span> : null}

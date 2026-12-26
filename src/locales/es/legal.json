@@ -15,6 +15,9 @@
     "accepting": "Aceptando…",
     "acceptRequired": "Aceptá los Términos y la Política de privacidad.",
     "signOut": "Salir",
-    "title": "Actualizamos los términos"
+    "title": "Actualizamos los términos",
+    "resumedTitle": "Listo, ya aceptaste los términos",
+    "resumedDetail": "Volvé a la pestaña anterior: lo que escribiste sigue ahí.",
+    "resumedStay": "Seguir en esta pestaña"
   }
 }

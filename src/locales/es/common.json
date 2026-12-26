@@ -297,6 +297,14 @@
     "leave": "Salir sin guardar",
     "signIn": "Ingresar de nuevo"
   },
+  "legalHold": {
+    "title": "Actualizamos los términos",
+    "description": "Aceptá los términos nuevos para seguir. Lo que escribiste no se perdió.",
+    "otherAccount": "Aceptaste con otra cuenta. Para seguir, aceptá con la misma de antes.",
+    "stillPending": "Todavía falta aceptar los términos vigentes. Revisá la otra pestaña y volvé a aceptar.",
+    "leave": "Salir sin guardar",
+    "accept": "Aceptar términos"
+  },
   "filters": {
     "title": "Filtros",
     "clearAll": "Limpiar todo",

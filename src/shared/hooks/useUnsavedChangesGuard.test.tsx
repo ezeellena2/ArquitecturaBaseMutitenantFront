@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Link, RouterProvider, createMemoryRouter, useNavigate, useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import { beforeAll, describe, expect, it, vi } from "vitest";
+import { holdLegalAcceptance } from "@/auth/legalHold";
 import { holdSession } from "@/auth/sessionHold";
 import { useUnsavedChangesGuard } from "./useUnsavedChangesGuard";
 import { configureI18n } from "@/shared/i18n";
@@ -324,5 +325,22 @@ describe("useUnsavedChangesGuard", () => {
     expect(hasUnsavedWork()).toBe(true);
     cleanup();
     expect(hasUnsavedWork()).toBe(false);
+  });
+
+  it("con «Actualizamos los términos» a la vista, Atrás no abandona ni tapa el aviso", async () => {
+    const notify = vi.fn();
+    const router = renderEditor(["/roles", "/roles/abc"], undefined, notify);
+    await makeAChange();
+    const result = vi.fn();
+    act(() => { void holdLegalAcceptance({ access: "business", account: "lucia", acceptHref: "/aceptar-terminos?resume=1&access=business", check: async () => "pending" }).then(result); });
+    expect(await screen.findByRole("dialog", { name: "Actualizamos los términos" })).toBeVisible();
+
+    await act(() => router.navigate(-1));
+    expect(router.state.location.pathname).toBe("/roles/abc");
+    expect(notify).not.toHaveBeenCalled();
+
+    await userEvent.click(within(screen.getByRole("dialog", { name: "Actualizamos los términos" })).getByRole("button", { name: "Salir sin guardar" }));
+    await waitFor(() => expect(result).toHaveBeenCalledExactlyOnceWith(false));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 });

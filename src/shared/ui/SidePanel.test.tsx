@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { act, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -107,6 +107,23 @@ describe("SidePanel (pieza base, tablero FRM-Respuesta)", () => {
     await user.click(screen.getByRole("button", { name: "Abrir respuesta" }));
     await user.click(within(screen.getByRole("dialog", { name: "Respuesta VIS-000126" })).getByRole("button", { name: "Cerrar" }));
     expect(screen.getByRole("link", { name: "VIS-000126" })).toHaveFocus();
+  });
+
+  it("el contenido de cada pestaña conserva el contorno de foco visible al entrar con teclado", async () => {
+    const user = userEvent.setup();
+    const { container } = renderWithProviders(<PanelHarness initialOpen />);
+    const dialog = screen.getByRole("dialog", { name: "Respuesta VIS-000126" });
+    act(() => within(dialog).getByRole("tab", { name: "Respuesta" }).focus());
+    await user.keyboard("{Tab}");
+    const panel = within(dialog).getByRole("tabpanel", { name: "Respuesta" });
+    expect(panel).toHaveFocus();
+    expect(panel).toHaveClass(
+      "focus-visible:outline-2",
+      "focus-visible:-outline-offset-2",
+      "focus-visible:outline-[var(--foco)]",
+    );
+    expect(panel).not.toHaveClass("outline-none");
+    expect(await axe(container)).toHaveNoViolations();
   });
 
   it("no tiene violaciones de accesibilidad (axe)", async () => {

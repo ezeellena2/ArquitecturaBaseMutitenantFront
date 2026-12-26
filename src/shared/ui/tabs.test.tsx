@@ -3,6 +3,8 @@ import userEvent from "@testing-library/user-event";
 import { Suspense, use, useState } from "react";
 import { createMemoryRouter, Link, MemoryRouter, RouterProvider, useNavigate } from "react-router";
 import { describe, expect, it, vi } from "vitest";
+import { axe } from "vitest-axe";
+import { asPhone } from "@/test/utils/phone";
 import { useUnsavedChangesGuard } from "@/shared/hooks/useUnsavedChangesGuard";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { Page } from "./Page";
@@ -116,6 +118,29 @@ describe("Tabs · Criterio · Marco", () => {
     await user.keyboard(key);
     expect(roles).toHaveAttribute("aria-selected", "true");
     expect(screen.getByText("Lista de roles")).toBeVisible();
+  });
+
+  it.each([false, true])("al entrar con Tab al contenido de una pestaña, el panel muestra contorno de foco visible (teléfono: %s)", async (phone) => {
+    const restore = phone ? asPhone() : () => {};
+    try {
+      const user = userEvent.setup();
+      const { container } = render(<CompanyGroups />);
+      act(() => screen.getByRole("tab", { name: "Miembros 6" }).focus());
+      await user.keyboard("{Tab}");
+      const panel = screen.getByRole("tabpanel", { name: "Miembros 6" });
+      expect(panel).toHaveFocus();
+      expect(panel).toHaveClass(
+        "rounded-[0.5rem]",
+        "focus-visible:outline-2",
+        "focus-visible:-outline-offset-2",
+        "focus-visible:outline-[var(--foco)]",
+      );
+      // En Tailwind 4 apagaría también el `outline-2` del foco (`ui-usage.test.ts`).
+      expect(panel).not.toHaveClass("outline-none");
+      expect(await axe(container)).toHaveNoViolations();
+    } finally {
+      restore();
+    }
   });
 
   describe("al abrir una que cambia de pantalla", () => {

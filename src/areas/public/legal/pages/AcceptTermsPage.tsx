@@ -1,18 +1,23 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { TFunction } from "i18next";
-import { ExternalLink, FileText } from "lucide-react";
-import { useLayoutEffect, useMemo, useState } from "react";
+import { Check, ExternalLink, FileText } from "lucide-react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import { Trans, useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
+import { announceLegalAccepted } from "@/auth/legalAcceptedChannel";
+import { resumeLegalTab } from "@/auth/resumeLegalTab";
+import { openerPath } from "@/auth/sessionHold";
 import { currentUserQueryKey, useCurrentUser } from "@/auth/useCurrentUser";
 import { useSignOut } from "@/auth/useSignOut";
 import { AuthEyebrow } from "@/layouts/components/AuthEyebrow";
+import { AuthStatus } from "@/layouts/components/AuthStatus";
 import { LogOutIcon } from "@/shared/ui/icons";
 import { AuthLayout } from "@/layouts/AuthLayout";
 import { ApiError } from "@/shared/api/ApiError";
+import { accountPagePaths } from "@/shared/api/accountContract";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { clearAccessError } from "@/shared/api/accessErrorStore";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
@@ -44,6 +49,15 @@ export function AcceptTermsPage() {
   // La casilla no se vuelve a revisar al tocarla: el aviso se va con el cambio (`clearErrors`) y vuelve solo al enviar.
   const form = useForm<AcceptForm>({ resolver: zodResolver(schema), defaultValues: { accepted: false }, reValidateMode: "onSubmit" });
   const [failure, setFailure] = useState<string | null>(null);
+  // Abierta desde otra pestaña que espera con algo sin guardar (`auth/legalHold.ts`). Si allá ya eligió salir sin guardar,
+  // quedó en esta misma dirección: esta sigue a destino.
+  const [resumesOtherTab] = useState(() => {
+    const requested = new URLSearchParams(location.search).get("resume") === "1";
+    const opener = openerPath();
+    return (requested || resumeLegalTab.isSet()) && opener !== null && !opener?.startsWith(accountPagePaths.acceptLegal);
+  });
+  const [resumed, setResumed] = useState(false);
+  const announced = useRef(false);
   const request = useIdempotentMutation((value: AcceptLegalRequest, key) => acceptLegalDocuments(value, key), { meta: { handlesError: true } });
   const fallback = homeOf(data?.access ?? "consumer");
   const candidate: unknown = location.state?.returnTo;
@@ -54,6 +68,17 @@ export function AcceptTermsPage() {
   const revision = JSON.stringify([data?.id, documents.map(({ id, version }) => [id, version])]);
   const { resetField } = form;
   useLayoutEffect(() => { resetField("accepted"); }, [revision, resetField]);
+  useEffect(() => {
+    if (resumesOtherTab && !resumed) resumeLegalTab.remember();
+  }, [resumesOtherTab, resumed]);
+  useEffect(() => {
+    if (!data || documents.length > 0 || !resumesOtherTab || resumed || announced.current) return;
+    announced.current = true;
+    clearAccessError();
+    announceLegalAccepted(data.access, data.id);
+    resumeLegalTab.forget();
+    if (openerPath()) globalThis.close();
+  }, [data, documents.length, resumesOtherTab, resumed]);
   const terms = documents.find((document) => document.kind === "Terms");
   const privacy = documents.find((document) => document.kind === "Privacy");
   const acceptError = form.formState.errors.accepted?.message;
@@ -64,7 +89,14 @@ export function AcceptTermsPage() {
       onSuccess: async () => {
         clearAccessError();
         await queryClient.invalidateQueries({ queryKey: currentUserQueryKey });
-        void navigate(returnTo, { replace: true });
+        if (data) announceLegalAccepted(data.access, data.id);
+        if (resumesOtherTab) {
+          resumeLegalTab.forget();
+          setResumed(true);
+          if (openerPath()) globalThis.close();
+        } else {
+          void navigate(returnTo, { replace: true });
+        }
       },
       onError: (error) => {
         setFailure(apiErrorMessage(error, t));
@@ -78,6 +110,12 @@ export function AcceptTermsPage() {
   }
   if (isPending) return <PageLoading />;
   if (!data) return <LoadErrorPage standalone onRetry={() => { void refetch(); }} />;
+  if (resumed || (resumesOtherTab && documents.length === 0)) {
+    return <AuthLayout access={data.access === "business" ? "business" : "consumer"} brandPanel="blank">
+      <AuthStatus icon={Check} tone="ok" title={t("legal:accept.resumedTitle")} detail={t("legal:accept.resumedDetail")}
+        actions={<Button type="button" variant="outline" size="lg" onClick={() => { void navigate(returnTo, { replace: true }); }}>{t("legal:accept.resumedStay")}</Button>} />
+    </AuthLayout>;
+  }
   if (documents.length === 0) { clearAccessError(); return <Navigate to={returnTo} replace />; }
   return <AuthLayout access={data.access === "business" ? "business" : "consumer"} brandPanel="blank">
     <form noValidate className="flex flex-col gap-5.5" onSubmit={(event) => { void submit(event); }}>

@@ -600,7 +600,7 @@ it("anula con un motivo y mantiene la confirmación en el alcance de respuestas 
   expect(writes).toEqual([{ version: 4, reason: "Carga duplicada" }]);
 });
 
-it("si la respuesta cambió, anular requiere volver a confirmar con la versión nueva", async () => {
+it("si la respuesta cambió, conserva el motivo, y anular requiere volver a confirmar con la versión nueva", async () => {
   setupHandlers({ scope: "own-records" });
   const path = `/api/organization/forms/${formId}/own-records/${rec2}`;
   const writes: unknown[] = [];
@@ -624,8 +624,10 @@ it("si la respuesta cambió, anular requiere volver a confirmar con la versión 
   const first = await openConfirmation();
   await user.type(within(first).getByRole("textbox", { name: "Motivo" }), "Carga duplicada");
   await user.click(within(first).getByRole("button", { name: "Anular respuesta" }));
+  expect(await within(first).findByText(/Tu anulación no se guardó/u)).toBeVisible();
+  expect(within(first).getByRole("textbox", { name: "Motivo" })).toHaveValue("Carga duplicada");
+  await user.click(within(first).getByRole("button", { name: "Cerrar" }));
   await waitFor(() => expect(first).not.toBeInTheDocument());
-  expect(await screen.findByText("La respuesta cambió.")).toBeVisible();
   const next = await openConfirmation();
   expect(within(next).getByRole("textbox", { name: "Motivo" })).toHaveValue("");
   await user.type(within(next).getByRole("textbox", { name: "Motivo" }), "Carga duplicada revisada");
@@ -1061,6 +1063,79 @@ describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
       expect(await screen.findByText("No encontramos esta respuesta.")).toBeInTheDocument();
       const heading = await screen.findByRole("heading", { level: 1, name: "Respuesta" });
       await waitFor(() => expect(heading.closest("[data-slot=app-bar-title]")).toHaveTextContent("Visita a cliente"));
+      expect(await axe(container)).toHaveNoViolations();
+    } finally {
+      undoPhone();
+    }
+  });
+
+  it.each([
+    ["por 403 de la lectura (compu)", "http403", false],
+    ["por 403 de la lectura (390 px)", "http403", true],
+    ["al releer permisos sin formrecords.read", "me", false],
+  ] as const)("si le sacan el permiso de ver la respuesta mientras la corrige (%s), avisa también que la corrección no se guardó", async (_, via, phone) => {
+    const undoPhone = phone ? asPhone() : () => {};
+    try {
+      setupHandlers();
+      const base = `/api/organization/forms/${formId}/records`;
+      let readRevoked = false;
+      server.use(
+        http.get(`${base}/${rec2}`, () => readRevoked
+          ? HttpResponse.json({ status: 403, code: "Authorization.Forbidden", detail: "No tenés permiso." }, { status: 403 })
+          : HttpResponse.json(detail({ canCorrect: true, version: 7 }))),
+        http.get(`${base}/${rec2}/correction`, () => HttpResponse.json(editVersion)),
+        http.get(`${ownRecords}/${rec2}/correction`, () => HttpResponse.json(editVersion)),
+        http.get(`${base}/${rec2}/workflow`, () => HttpResponse.json({ activity: [] })),
+      );
+      const initialPermissions = via === "me"
+        ? ["formrecords.read", "formrecords.create"] as const
+        : ["formrecords.read", "formrecords.correct"] as const;
+      const { user, client } = mountForms(formsMember([...initialPermissions], ["forms"]), fullPath(rec2));
+      await user.click(await screen.findByRole("button", { name: "Corregir" }));
+      await user.type(await screen.findByRole("textbox", { name: "Motivo de la corrección" }), "Cambio importante");
+
+      if (via === "http403") {
+        readRevoked = true;
+        await act(async () => { await client.invalidateQueries({ queryKey: formRecordsByFormQueryRoot(formId) }); });
+        expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+      } else {
+        setupHandlers({ scope: "own-records" });
+        act(() => { client.setQueryData(currentUserQueryKey, formsMember(["formrecords.create"], ["forms"])); });
+      }
+      const lostView = "Ya no tenés permiso para ver esta respuesta. La corrección no se guardó.";
+      expect(await screen.findByText(lostView)).toBeVisible();
+      expect(screen.getAllByText(lostView)).toHaveLength(1);
+    } finally {
+      undoPhone();
+    }
+  });
+
+  it("en pantalla completa (390 px), al tocar Corregir sobre una respuesta recién corregida abre la versión actual con aviso", async () => {
+    const undoPhone = asPhone();
+    try {
+      setupHandlers();
+      const base = `/api/organization/forms/${formId}/records`;
+      let superseded = false;
+      server.use(
+        http.get(`${base}/${rec2}`, () => HttpResponse.json(superseded
+          ? detail({ id: rec2, state: "Superseded", supersededBy: rec3, canCorrect: false, version: 8 })
+          : detail({ id: rec2, canCorrect: true, version: 7, values: { [qClient]: { kind: "text", text: "Cliente Viejo" }, [qNotes]: { kind: "text", text: "Viejo" } } }))),
+        http.get(`${base}/${rec2}/correction`, () => HttpResponse.json({ status: 409, code: "Forms.Record.Superseded" }, { status: 409 })),
+        http.get(`${base}/${rec2}/history`, () => HttpResponse.json({ items: [{ id: rec3, superseded: false }] })),
+        http.get(`${base}/${rec3}`, () => HttpResponse.json(detail({ id: rec3, displayNumber: "VIS-000126", corrected: true, canCorrect: true, version: 9,
+          values: { [qClient]: { kind: "text", text: "Cliente Actual" }, [qNotes]: { kind: "text", text: "Actualizado" } } }))),
+        http.get(`${base}/${rec3}/workflow`, () => HttpResponse.json({ activity: [] })),
+        http.get(`${base}/${rec2}/workflow`, () => HttpResponse.json({ activity: [] })),
+      );
+      const { user, router, container } = mountForms(formsMember(["formrecords.read", "formrecords.correct"], ["forms"]), fullPath(rec2));
+      expect(await screen.findByText("Cliente Viejo")).toBeVisible();
+      superseded = true;
+      await user.click(screen.getByRole("button", { name: "Corregir" }));
+
+      expect(await screen.findByText("Cliente Actual")).toBeVisible();
+      expect(screen.queryByText("Cliente Viejo")).not.toBeInTheDocument();
+      expect(router.state.location.pathname).toBe(fullPath(rec3));
+      expect(screen.getByText(/Otra persona corrigió esta respuesta hace instantes/u)).toBeVisible();
       expect(await axe(container)).toHaveNoViolations();
     } finally {
       undoPhone();

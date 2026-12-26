@@ -18,14 +18,14 @@ export function SessionRecovery() {
   useEffect(() => {
     if (!isRecovering || hasStarted.current) return;
     hasStarted.current = true;
-    const access = recoveryAccess(location.pathname, host);
+    const access = recoveryAccess(location.pathname, host, location.search);
     // Si la organización de la pestaña ya no se puede abrir (la quitaron, entró otra cuenta), la elige el servidor.
     const recover = (tenant?: string): Promise<unknown> => auth
       .signinSilent({ ...(siteOfHost(host).kind === "storefront" ? { forceIframeAuth: true } : {}), extraQueryParams: tenant ? { access, tenant } : { access } })
       .catch(() => null)
       .then((user) => user ?? (tenant ? recover() : null));
     void recover(recoveryOrganization(access)).finally(() => setIsRecovering(false));
-  }, [auth, host, isRecovering, location.pathname]);
+  }, [auth, host, isRecovering, location.pathname, location.search]);
 
   return <SessionRecoveryContext.Provider value={isRecovering}><Outlet /></SessionRecoveryContext.Provider>;
 }

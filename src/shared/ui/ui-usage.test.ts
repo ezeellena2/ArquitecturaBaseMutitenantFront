@@ -40,6 +40,12 @@ function violations(relative: string, rawSource: string): string[] {
       found.push(`${name}() del navegador: va \`ConfirmDialog\` o un aviso`);
     }
   }
+  // accesibilidad.md: en Tailwind 4, `outline-none` apaga también el `outline-2` del foco en el mismo elemento, y no se ve.
+  for (const [, classes] of source.matchAll(/["'`]([^"'`]*)["'`]/g)) {
+    if (/(?:^|\s)outline-none(?:\s|$)/.test(classes) && /(?:^|\s)focus(?:-visible|-within)?:outline-2(?:\s|$)/.test(classes)) {
+      found.push("`outline-none` junto al contorno del foco (`focus-visible:outline-2`): lo apaga y no se ve");
+    }
+  }
   if (inSharedUi) return found;
 
   if (/(?:from\s*|import\s*\(?\s*)["'](?:radix-ui|@radix-ui\/[^"']+|vaul|cmdk)["']/.test(source)) {
@@ -103,6 +109,9 @@ describe("pantallas armadas solo con piezas de shared/ui", () => {
     expect(violations("areas/platform/tenants/tabs/Modules.tsx", sortedList)).not.toEqual([]);
     expect(violations("areas/platform/tenants/tabs/Modules.tsx", `<FilterBar filters={[]} sort={{ columns }} /> ${sortedList}`)).toEqual([]);
     expect(violations("areas/platform/home/ToResolve.tsx", "<DataTable preferList={narrow} columns={columns} />")).toEqual([]);
+    expect(violations("shared/ui/tabs.tsx", 'cn("flex-1 outline-none focus-visible:outline-2 focus-visible:outline-[var(--foco)]", className)')).not.toEqual([]);
+    expect(violations("shared/ui/tabs.tsx", 'cn("flex-1 focus-visible:outline-2 focus-visible:outline-[var(--foco)]", className)')).toEqual([]);
+    expect(violations("shared/ui/Row.tsx", '<a className="after:absolute focus-visible:outline-none focus-visible:after:outline-2" />')).toEqual([]);
   });
 
   it("mantiene las reglas en el código de producción", () => {

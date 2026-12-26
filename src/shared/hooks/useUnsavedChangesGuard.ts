@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 import { type BlockerFunction, type Location, useBeforeUnload, useBlocker } from "react-router";
+import { isLegalHeld, useLegalHold } from "@/auth/legalHold";
 import { isSessionHeld, useSessionHold } from "@/auth/sessionHold";
 import { hasUnsavedWork } from "@/shared/lib/unsavedWork";
 import { useUnsavedWork } from "./useUnsavedWork";
@@ -36,18 +37,21 @@ export function leavesEditor(current: Pick<Location, "pathname" | "search">, nex
 /// Frena lo que sale del editor según `leavesEditor`: otra ruta, u otro valor en sus `searchKeys`. En la misma ruta, otro
 /// cambio de la query string no se lleva lo escrito.
 ///
-/// Si la sesión termina con cambios, la pantalla se queda hasta que la persona vuelva a ingresar (`auth/sessionHold.ts`).
-/// Mientras tanto, Atrás no hace nada: esa pregunta va primero, y una segunda la dejaría sin poder tocarse.
+/// Si la sesión termina con cambios, o se publican términos nuevos, la pantalla se queda hasta que la persona vuelva a ingresar
+/// (`auth/sessionHold.ts`) o los acepte (`auth/legalHold.ts`). Mientras tanto, Atrás no hace nada: esa pregunta va primero, y una
+/// segunda la dejaría sin poder tocarse.
 export function useUnsavedChangesGuard(isDirty: boolean, searchKeys?: readonly SearchGroup[], onNavigationAttempt?: () => void): UnsavedChangesGuard {
   const allowNextRef = useRef(false);
   const leavingRef = useRef(false);
   const askingRef = useRef(false);
   const ignoredRef = useRef(false);
-  const held = useSessionHold() !== null;
+  const sessionHeld = useSessionHold() !== null;
+  const legalHeld = useLegalHold() !== null;
+  const held = sessionHeld || legalHeld;
 
   const shouldBlock = useCallback<BlockerFunction>(
     ({ currentLocation, nextLocation }) => {
-      if (isSessionHeld() && !allowNextRef.current) {
+      if ((isSessionHeld() || isLegalHeld()) && !allowNextRef.current) {
         // Si la pregunta ya estaba abierta, espera debajo y vuelve al seguir.
         ignoredRef.current = !askingRef.current;
 
