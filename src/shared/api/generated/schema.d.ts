@@ -51074,6 +51074,220 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/organization/brand": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Devuelve los colores, la letra, los ajustes de contraste calculados y hasta diez versiones guardadas de la marca de la organización activa. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["OrganizationBrandResponse"];
+                        "application/json": components["schemas"]["OrganizationBrandResponse"];
+                        "text/json": components["schemas"]["OrganizationBrandResponse"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Tenancy.Tenant.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        /** @description Guarda los colores y la letra de la marca de la organización activa. Un color legible o corregido nunca se rechaza; solo fallan un código mal escrito o una letra desconocida. */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateOrganizationBrandHttpRequest"];
+                    "text/json": components["schemas"]["UpdateOrganizationBrandHttpRequest"];
+                    "application/*+json": components["schemas"]["UpdateOrganizationBrandHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["UpdateOrganizationBrandResponse"];
+                        "application/json": components["schemas"]["UpdateOrganizationBrandResponse"];
+                        "text/json": components["schemas"]["UpdateOrganizationBrandResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed; Branding.Brand.ColorInvalid; Branding.Brand.FontUnknown */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Tenancy.Tenant.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; General.ConcurrencyConflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Tenancy.Tenant.Maintenance; Tenancy.Tenant.ReloadRequired; Tenancy.Tenant.DataUnavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/organization/settings/domains": {
         parameters: {
             query?: never;
@@ -58244,6 +58458,20 @@ export interface components {
             /** @description Filas organization o personal Platform con presupuesto mensual positivo aplicable: costo confirmado o estimado registrado del mismo ámbito/financiador/mes dividido por snapshot histórico reflejado en monthlyBudget, sin reservas ni Settings actuales. PlatformKey usa tope Plataforma; OwnKey su tope propio, sin sumar topes. Fracción sin recorte; NearLimit desde 80%, LimitReached desde 1. Presupuesto cero/null y fila operator null. */
             budgetProgress: null | components["schemas"]["AssistantBudgetProgressResponse"];
         };
+        BrandAdjustmentResponse: {
+            piece: string;
+            reason: string;
+            chosen: string;
+            used: string;
+        };
+        BrandColorsHttpInput: {
+            primary?: null | string;
+            menu?: null | string;
+            menuAccent?: null | string;
+            topBar?: null | string;
+            header?: null | string;
+            alternateRow?: null | string;
+        };
         /** @description Recibe los datos de la primera organización y empresa sin imprimir datos fiscales en logs. */
         BusinessSignupHttpRequest: {
             organizationName?: null | string;
@@ -62292,6 +62520,7 @@ export interface components {
             maskedPrimaryPhone?: null | string;
             /** @description País de la organización empresarial activa, desde su cultura del catálogo; no es la región personal. */
             organizationCountryCode?: null | string;
+            organizationBrand?: null | components["schemas"]["OrganizationBrandSummary"];
             /** Format: uint32 */
             version?: number;
             needsPersonalLoginMethod?: boolean;
@@ -62403,6 +62632,43 @@ export interface components {
             actorDisplayName?: null | string;
             changes: components["schemas"]["OrganizationAuditChangeResponse"][];
             actorEmail?: null | components["schemas"]["Email"];
+        };
+        /** @description Modelos de salida del contrato HTTP de la marca de una organización y su resumen en /api/me. */
+        OrganizationBrandColorsResponse: {
+            primary?: null | string;
+            menu?: null | string;
+            menuAccent?: null | string;
+            topBar?: null | string;
+            header?: null | string;
+            alternateRow?: null | string;
+        };
+        OrganizationBrandResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uint32 */
+            version: number;
+            colors: components["schemas"]["OrganizationBrandColorsResponse"];
+            font: string;
+            adjustments: components["schemas"]["BrandAdjustmentResponse"][];
+            /** Format: date-time */
+            savedAtUtc?: null | string;
+            savedBy?: null | string;
+            revisions: components["schemas"]["OrganizationBrandRevisionResponse"][];
+        };
+        OrganizationBrandRevisionResponse: {
+            /** Format: int32 */
+            number: number;
+            colors: components["schemas"]["OrganizationBrandColorsResponse"];
+            font: string;
+            /** Format: date-time */
+            savedAtUtc: string;
+            savedBy: string;
+        };
+        OrganizationBrandSummary: {
+            /** Format: uint32 */
+            version: number;
+            colors: components["schemas"]["OrganizationBrandColorsResponse"];
+            font: string;
         };
         /** @description Un dominio de correo de la organización; ManagedEmailCount cuenta los correos verificados de ese dominio que administra. */
         OrganizationDomainResponse: {
@@ -65219,6 +65485,18 @@ export interface components {
             apiKey?: null | string;
             /** Format: uint32 */
             version?: null | number;
+        };
+        /** @description Entrada HTTP para actualizar los colores y la letra de la marca de la organización. */
+        UpdateOrganizationBrandHttpRequest: {
+            colors?: null | components["schemas"]["BrandColorsHttpInput"];
+            font?: null | string;
+            /** Format: uint32 */
+            version?: null | number;
+        };
+        UpdateOrganizationBrandResponse: {
+            /** Format: uint32 */
+            version: number;
+            adjustments: components["schemas"]["BrandAdjustmentResponse"][];
         };
         UpdateOrganizationSettingsHttpRequest: {
             name?: null | string;
