@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useId, useState, type FormEvent } from "react";
+import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ResourceOptions } from "@/shared/api/resourceOptions";
 import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
@@ -8,6 +8,7 @@ import { countOf } from "@/shared/format/countOf";
 import { useFormat } from "@/shared/format/useFormat";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
+import { useSingleSend } from "@/shared/hooks/useSingleSend";
 import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
@@ -79,6 +80,7 @@ export function FolderFormDialog({ mode, parentFolder = null, folder, proposal, 
   const client = useQueryClient();
   const formId = useId();
   const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo);
+  const once = useSingleSend();
 
   const [base, setBase] = useState({ name: folder?.name ?? "", icon: folder?.icon || folderEmoji, version: folder?.version });
   const fields = useFolderFields(proposal ?? base);
@@ -122,9 +124,8 @@ export function FolderFormDialog({ mode, parentFolder = null, folder, proposal, 
     void client.invalidateQueries({ queryKey: formPickerResource.queryKeyRoot });
   }
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (saving || wait.isRunning || closed || reload.changed || folder && !isDirty || !fields.validate(event.currentTarget)) return;
+  async function submit(form: HTMLFormElement) {
+    if (saving || wait.isRunning || closed || reload.changed || folder && !isDirty || !fields.validate(form)) return;
     setMissingForms(0);
     try {
       if (folder) {
@@ -167,7 +168,8 @@ export function FolderFormDialog({ mode, parentFolder = null, folder, proposal, 
               {proposal?.changedSince && !closed ? <Banner tone="warning">{t("forms:folders.dialogs.changedSince")}</Banner> : null}
               <FormError message={missingForms > 0 ? t("forms:folders.dialogs.formsMissing", countOf(format, missingForms)) : errors.general} />
               {closed ? null : (
-                <form id={formId} noValidate className="flex flex-col gap-3.5" onSubmit={(event) => void submit(event)}>
+                <form id={formId} noValidate className="flex flex-col gap-3.5"
+                  onSubmit={(event) => { event.preventDefault(); void once(() => submit(event.currentTarget)); }}>
                   {folder?.systemKey ? <FormError tone="info" message={t("forms:folders.systemNote")} /> : null}
                   {place ? (
                     <div className="flex flex-col gap-1.5">

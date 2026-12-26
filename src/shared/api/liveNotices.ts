@@ -4,7 +4,7 @@ import { waitForDelay } from "@/shared/lib/waitForDelay";
 import { ApiError } from "./ApiError";
 import { api } from "./httpClient";
 import { organizationReload } from "./organizationAvailability";
-import { currentUserQueryKey, notificationsQueryKey } from "./queryKeys";
+import { currentUserQueryKey, homeQueryKey, notificationsQueryKey } from "./queryKeys";
 import { invalidateOfferedForms } from "./resourceOptions";
 import { SseFrames } from "./sse";
 import type { MeResponse } from "./types";
@@ -52,6 +52,8 @@ export async function invalidateLiveNotices(client: QueryClient, scope: LiveNoti
   const requests = (topic ? [topic] : topics).flatMap((affected) => keys[affected].map((queryKey) => refresh(client, queryKey, signal)));
   if (!topic || topic === "forms") requests.push(invalidateOfferedForms(client));
   if (topic === "form-documents") requests.push(refresh(client, notificationsQueryKey, signal));
+  // «Para resolver» del Inicio cambia con lo mismo. Al conectarse no: volvería a pedir el Inicio que se está abriendo.
+  if (topic === "notifications") requests.push(refresh(client, homeQueryKey, signal));
   await Promise.all(requests);
 }
 

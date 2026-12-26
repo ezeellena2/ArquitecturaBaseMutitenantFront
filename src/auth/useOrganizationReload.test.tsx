@@ -183,7 +183,8 @@ describe("de quién es el mantenimiento", () => {
     await settle(requests["una consulta"]!(client));
 
     await user.click(await screen.findByRole("button", { name: /Empresa B/ }));
-    expect(within(await home()).getByText("Empresa B")).toBeVisible();
+    // Con la PC cargada el menú puede llegar a verse un instante con la anterior, hasta que se lee la sesión nueva.
+    await waitFor(async () => expect(within(await home()).getByText("Empresa B")).toBeVisible());
     expect(router.state.location.pathname).toBe("/org");
     expect(screen.queryByRole("heading", { name: /mantenimiento/ })).not.toBeInTheDocument();
 

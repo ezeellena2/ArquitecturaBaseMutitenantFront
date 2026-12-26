@@ -8,6 +8,7 @@ import { countOf } from "@/shared/format/countOf";
 import { useFormat } from "@/shared/format/useFormat";
 import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
+import { useSingleSend } from "@/shared/hooks/useSingleSend";
 import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
 import { Dialog, DialogBody, DialogContent, DialogFooter } from "@/shared/ui/dialog";
@@ -63,6 +64,7 @@ export function FolderFormsDialog({ folder, proposal, onClose, returnFocusTo }: 
   const format = useFormat();
   const client = useQueryClient();
   const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo);
+  const once = useSingleSend();
 
   const [version, setVersion] = useState(folder.version);
   const [search, setSearch] = useState("");
@@ -206,7 +208,7 @@ export function FolderFormsDialog({ folder, proposal, onClose, returnFocusTo }: 
               disabledReason={reload.changed ? t("forms:folders.dialogs.conflictReason") : undefined}
               pending={saving}
               pendingLabel={t("forms:folders.dialogs.saving")}
-              onClick={() => void submit()}
+              onClick={() => void once(submit)}
             >
               {wait.label ?? t("common:actions.save")}
             </Button>

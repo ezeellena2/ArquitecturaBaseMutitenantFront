@@ -510,6 +510,45 @@ describe("«¿Borrar…?»", () => {
   });
 });
 
+// El segundo toque puede llegar antes de que la pantalla dibuje «Guardando…»: con otro pedido, el que sobra vuelve con un conflicto falso.
+describe("dos toques seguidos en el botón final", () => {
+  const folder = detail({ canMove: true });
+  const pick = async (user: UserEvent) => { await user.click(await screen.findByRole("checkbox", { name: "Pedido" })); };
+  const mark = async (user: UserEvent) => { await user.click(await screen.findByRole("checkbox", { name: "Área 01" })); };
+  const visit = { kind: "form", targetId: "f-visita", targetName: "Visita a cliente", canManageFolders: true } as const;
+  it.each([
+    ["«Crear carpeta»", "Crear carpeta", (user: UserEvent) => user.type(nameField(), "Obras"), () => <FolderFormDialog mode="create" onClose={vi.fn()} />],
+    ["«Guardar» al editar", "Guardar", (user: UserEvent) => user.type(nameField(), " interior"), () => <FolderFormDialog mode="edit" folder={folder} onClose={vi.fn()} />],
+    ["«Mover»", "Mover", (user: UserEvent) => choose(user, "Destino", "Adentro de «Área 01»"),
+      () => <MoveFolderDialog folder={{ ...folder, parentFolderId: null, parentName: null, systemKey: null }} onClose={vi.fn()} />],
+    ["«Borrar carpeta»", "Borrar carpeta", async () => { await screen.findByText("Subcarpetas"); }, () => <DeleteFolderDialog folder={folder} onClose={vi.fn()} />],
+    ["«Guardar» en los formularios", "Guardar", pick, () => <FolderFormsDialog folder={folder} onClose={vi.fn()} />],
+    ["«Guardar» en las carpetas", "Guardar", mark, () => <AssignFoldersDialog {...visit} onClose={vi.fn()} />],
+  ])("%s manda un solo pedido", async (_, name, prepare, dialogOf) => {
+    serveFolderOptions();
+    serveDetail(() => HttpResponse.json(folder));
+    const sent: string[] = [];
+    server.use(
+      http.get(`${url}/f-ventas/forms`, () => HttpResponse.json({ items: [{ id: "f-pedido", name: "Pedido", status: "Published", assigned: false }],
+        page: 1, pageSize: 20, totalCount: 1, totalPages: 1, hasPrevious: false, hasNext: false })),
+      http.get(`${formsUrl}/f-visita/folders`, () => HttpResponse.json({ revision: "rev-1", folderIds: [], version: 11 })),
+      ...[http.post, http.put, http.delete].map((method) => method(/\/api\/organization\/forms\//, async ({ request }) => {
+        sent.push(request.method);
+        await new Promise((resolve) => { setTimeout(resolve, 20); });
+        return HttpResponse.json({ ...folder, revision: "rev-2", folderIds: [] }, { status: request.method === "POST" ? 201 : 200 });
+      })),
+    );
+    const { user } = await mount(dialogOf());
+    await prepare(user);
+    const final = button(name);
+    await waitFor(() => expect(final).toBeEnabled());
+    act(() => { final.click(); final.click(); });
+    await waitFor(() => expect(sent).not.toHaveLength(0));
+    await act(() => new Promise((resolve) => { setTimeout(resolve, 60); }));
+    expect(sent).toHaveLength(1);
+  });
+});
+
 describe("si al volver a leer la carpeta ya no existe", () => {
   const rename = async (user: UserEvent) => {
     await user.type(nameField(), " interior");

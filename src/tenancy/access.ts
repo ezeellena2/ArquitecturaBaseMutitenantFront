@@ -1,3 +1,4 @@
+import { notificationsPath } from "@/layouts/notifications/paths";
 import { accountPagePaths } from "@/shared/api/accountContract";
 import type { ApiSchemas, MeResponse, OrganizationSummary } from "@/shared/api/types";
 
@@ -38,12 +39,15 @@ function isUnder(path: string, root: string): boolean {
   return path === root || path.startsWith(`${root}/`);
 }
 
-/// El acceso al que pertenece una ruta, para recuperar la sesión tras F5 o mandar a la puerta correcta. `null` en la
-/// cuenta y en la aceptación de términos, que valen en cualquier acceso: ahí manda el que tenía la sesión.
+/// La cuenta, los términos y, en el teléfono, «Más» y «Avisos»: la misma dirección muestra lo del acceso que está abierto.
+const anyAccessPaths: readonly string[] = [accountPagePaths.account, accountPagePaths.acceptLegal, "/mas", notificationsPath];
+
+/// El acceso al que pertenece una ruta, para recuperar la sesión tras F5 o mandar a la puerta correcta. `null` en las que
+/// valen en cualquier acceso: ahí manda el que tenía la sesión.
 export function accessOfPath(path: string): Access | null {
   if (isUnder(path, homes.business)) return "business";
   if (isUnder(path, homes.platform)) return "platform";
-  if (path === accountPagePaths.account || path === accountPagePaths.acceptLegal) return null;
+  if (anyAccessPaths.includes(path)) return null;
   return "consumer";
 }
 
