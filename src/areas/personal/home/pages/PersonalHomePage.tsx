@@ -51,6 +51,7 @@ function PersonalShortcuts({ phone }: { phone: boolean }) {
   </Page>;
 }
 
+/** Inicio del acceso personal: atajos a Mi cuenta, módulos habilitados y vista principal en compu o celular. */
 export function PersonalHomePage() {
   const { phone } = useAppChrome();
   const original = <PersonalShortcuts phone={phone} />;

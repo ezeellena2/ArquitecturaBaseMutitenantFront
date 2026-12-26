@@ -5,6 +5,7 @@ import { asBrand, defaultBrand, rememberBrand, tabBrand, type Brand } from "@/sh
 import { loginPathOf } from "@/tenancy/access";
 import { BrandContext } from "./brandContext";
 
+/** Aplica la marca visual elegida en el dominio principal y sincroniza los atributos de tema del documento. */
 export function BrandProvider({ children }: { children: ReactNode }) {
   const { t } = useTranslation("common");
   const { pathname, state } = useLocation();

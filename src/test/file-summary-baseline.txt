@@ -9,8 +9,6 @@ src/areas/business/companies/columns.tsx
 src/areas/business/companies/errors.ts
 src/areas/business/companies/pages/CompaniesPage.tsx
 src/areas/business/home/components/HomeCards.tsx
-src/areas/business/home/components/PendingIdentity.tsx
-src/areas/business/home/components/PhoneHome.tsx
 src/areas/business/home/components/pendingItems.ts
 src/areas/business/public-page/api/publicPage.ts
 src/areas/business/public-page/pages/PublicPagePage.tsx
@@ -28,7 +26,6 @@ src/areas/personal/account/components/DeletionRequestedPage.tsx
 src/areas/personal/account/components/LoginMethodsTable.tsx
 src/areas/personal/account/components/VerifyLoginMethodDialog.tsx
 src/areas/personal/account/pages/AccountPage.tsx
-src/areas/personal/home/pages/PersonalHomePage.tsx
 src/areas/platform/accounts/api/accounts.ts
 src/areas/platform/accounts/api/operators.ts
 src/areas/platform/accounts/columns.tsx
@@ -109,7 +106,6 @@ src/auth/usePermissions.ts
 src/layouts/AccountLayout.tsx
 src/layouts/AppErrorBoundary.tsx
 src/layouts/AuthLayout.tsx
-src/layouts/BrandProvider.tsx
 src/layouts/BusinessLayout.tsx
 src/layouts/PersonalLayout.tsx
 src/layouts/PlatformLayout.tsx
@@ -426,10 +422,8 @@ src/shared/ui/StatusDot.tsx
 src/shared/ui/app/AppBarTools.tsx
 src/shared/ui/app/AppNotices.tsx
 src/shared/ui/app/ChoiceSheet.tsx
-src/shared/ui/app/Fab.tsx
 src/shared/ui/app/HomeMenuButton.tsx
 src/shared/ui/app/SettingsGroup.tsx
-src/shared/ui/button.tsx
 src/shared/ui/checkbox.tsx
 src/shared/ui/dropdown-menu.tsx
 src/shared/ui/fields/taxIdValidation.ts

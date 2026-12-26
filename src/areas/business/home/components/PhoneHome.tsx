@@ -1,3 +1,4 @@
+/** Inicio de la organización en el celular: accesos rápidos, pendientes «Para resolver» y empresas. */
 import { ArrowRight } from "lucide-react";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";

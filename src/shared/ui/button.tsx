@@ -43,6 +43,7 @@ const buttonVariants = cva(
   }
 )
 
+/** Botón estándar del sistema con variantes, estado pendiente con aro y motivo accesible al estar apagado. */
 function Button({
   className,
   variant = "default",

@@ -10,6 +10,7 @@ export function PendingTitle({ row }: { row: PendingRow }) {
   return row.area === "settings" ? <DomainText value={row.title} /> : <EmailText value={row.title} />;
 }
 
+/** Identidad y estado de un pendiente del inicio de la organización, en compu y en celular. */
 export function PendingIdentity({ row, onOpen, phone }: { row: PendingRow; onOpen: OpenPending; phone?: boolean }) {
   const { t } = useTranslation("home");
   const urgency = row.tone === "danger" ? <strong className="text-xs text-[var(--peligro)]">{t("urgent")}</strong> : null;
