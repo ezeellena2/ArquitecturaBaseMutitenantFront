@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
@@ -20,8 +20,8 @@ const recording = z.strictObject({ examples: z.array(z.strictObject({
 })).min(1) });
 
 // K1 (E10-H): lo que responde de verdad el back cuando la organización está en mantenimiento, ya terminó o su base no responde.
-// El back lo graba de una corrida real; hasta que lo publique, no hay con qué comparar.
-describe.skipIf(!existsSync(source))("contrato de una organización que no está disponible", () => {
+// Lo graba de una corrida real (`TenantAvailabilityContractTests`).
+describe("contrato de una organización que no está disponible", () => {
   const bodies = () => recording.parse(JSON.parse(readFileSync(source, "utf8"))).examples.map((example) => example.body);
 
   it.each(codes)("%s llega con la forma que lee el front y con su texto en español y en inglés", (code) => {
