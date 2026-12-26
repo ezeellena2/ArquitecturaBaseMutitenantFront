@@ -1,0 +1,41 @@
+import { ApiError } from "./ApiError";
+
+// Una organización en mantenimiento (K1 de E10-H): mientras se mudan sus datos, todo su acceso de empresa responde 503, y al
+// terminar, también la sesión que entró antes. Esos dos errores valen para la app entera y no para un pedido: el cliente HTTP
+// los avisa acá, vengan de una consulta, un guardado, un pedido en crudo o los avisos en vivo, y qué ve la persona lo decide
+// `useOrganizationReload` (auth). Si lo que falla es la base, se dice donde ocurre, como cualquier 5xx.
+const reloadCodes = ["Tenancy.Tenant.Maintenance", "Tenancy.Tenant.ReloadRequired"] as const;
+
+export type OrganizationReloadCode = (typeof reloadCodes)[number];
+
+/** Los 503 que dicen su texto, el que ya tradujo el back, en lugar de «Algo salió mal». */
+export const organizationAvailabilityCodes: ReadonlySet<string> = new Set([...reloadCodes, "Tenancy.Tenant.DataUnavailable"]);
+
+export interface OrganizationReload {
+  readonly code: OrganizationReloadCode;
+  readonly organizationId: string;
+  readonly organizationName: string;
+}
+
+/** De qué organización habla uno de esos dos errores, o `null` si es otro. */
+export function organizationReload(error: unknown): OrganizationReload | null {
+  if (!(error instanceof ApiError)) return null;
+  const code = reloadCodes.find((known) => known === error.code);
+  const { tenantId, organizationName } = error.problem;
+  return code && typeof tenantId === "string" && typeof organizationName === "string"
+    ? { code, organizationId: tenantId, organizationName } : null;
+}
+
+type Listener = (reload: OrganizationReload, error: ApiError) => void;
+const listeners = new Set<Listener>();
+
+/** Avisa si es uno de esos dos. Solo avisa: no cambia el error ni decide qué se ve. */
+export function announceOrganizationReload(error: ApiError): void {
+  const reload = organizationReload(error);
+  if (reload) for (const listener of listeners) listener(reload, error);
+}
+
+export function listenForOrganizationReload(listener: Listener): () => void {
+  listeners.add(listener);
+  return () => { listeners.delete(listener); };
+}

@@ -57,6 +57,11 @@ export function toastErrorWithCode(message: string, copyCode: { label: string; o
   toastError(message, { action: copyCode, className: "aviso-codigo" })
 }
 
+/// Saca un aviso que ya no vale, por el `id` con que se mostró.
+export function dismissToast(id: string): void {
+  toast.dismiss(id)
+}
+
 /// Con un diálogo abierto, Radix deja sin toque todo lo de afuera, y el toque pasaba a lo que estaba debajo del aviso.
 const touchable = { pointerEvents: "auto" } as const
 

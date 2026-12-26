@@ -2,6 +2,7 @@ import type { TFunction } from "i18next";
 import { toastError } from "@/shared/ui/sonner";
 import { formatWait } from "@/shared/format/countdown";
 import { ApiError } from "./ApiError";
+import { organizationAvailabilityCodes } from "./organizationAvailability";
 import { isReauthenticationCancelled } from "./recentAuthentication";
 
 /// Red, 5xx y 429: se avisan igual en cualquier pantalla. En una mutación los avisa el MutationCache (salvo
@@ -81,7 +82,8 @@ export function isStateConflict(error: unknown, stateConflictCodes: readonly str
 
 /// El texto de un error donde pasó, en el idioma de la persona («Criterio · Avisos y errores»): sin conexión y 5xx con
 /// el texto común; lo demás, también un 429, con el `detail` que ya tradujo el back («Esperá un minuto antes de volver a
-/// invitar…»). Nunca el `message` crudo ni un código técnico.
+/// invitar…»). Un 503 de la organización también dice el suyo: qué pasa con sus datos y qué hacer. Nunca el `message` crudo
+/// ni un código técnico.
 export function apiErrorMessage(error: unknown, t: TFunction): string {
   // Cancelar «Confirmá que sos vos» no es un error: el formulario vuelve como estaba, sin franja.
   if (isReauthenticationCancelled(error)) return "";
@@ -89,7 +91,7 @@ export function apiErrorMessage(error: unknown, t: TFunction): string {
     if (error.isNetworkError) return t("errors:network");
     if (error.code === "Security.RateLimit.Exceeded") return t("errors:rateLimitExceeded");
     if (error.code === "Outbox.Delivery.Expired") return t("errors:Outbox.Delivery.Expired");
-    if (error.status >= 500) return t("errors:server");
+    if (error.status >= 500) return (error.code && organizationAvailabilityCodes.has(error.code) && error.detail) || t("errors:server");
     if (error.detail) return error.detail;
     if (error.status === 429) return t("errors:rateLimited");
   }

@@ -1,4 +1,5 @@
 import { ApiError } from "./ApiError";
+import { announceOrganizationReload } from "./organizationAvailability";
 import { isProblemDetails, type ProblemDetails } from "./problemDetails";
 import { reauthenticationRequiredCode, requestRecentAuthentication } from "./recentAuthentication";
 import { effectiveCulture } from "@/shared/i18n";
@@ -7,8 +8,11 @@ import { resetServerClock, synchronizeServerClock } from "@/shared/time/serverCl
 interface HttpClientOptions {
   getAccessToken?: () => string | undefined;
   renewAccessToken?: () => Promise<string | undefined>;
-  /** La sesión terminó. Entrega un token solo si la misma persona volvió a ingresar sin salir de la pantalla. */
-  onSessionExpired?: () => Promise<string | undefined | void> | void;
+  /**
+   * La sesión de ese token terminó. Entrega uno nuevo solo si la misma persona volvió a ingresar sin salir de la pantalla. Si
+   * volvió y la pantalla igual no puede seguir, entrega el error con el que fallan los pedidos que esperaban, sin repetirse.
+   */
+  onSessionExpired?: (endedToken: string) => Promise<string | ApiError | undefined | void> | void;
   requestTimeoutMs?: number;
 }
 
@@ -28,7 +32,7 @@ export const defaultRequestTimeoutMs = 30_000;
 
 const defaults: HttpClientOptions = {};
 let options: HttpClientOptions = defaults;
-let endedSession: { token: string; resumed: Promise<string | undefined> } | undefined;
+let endedSession: { token: string; resumed: Promise<string | ApiError | undefined> } | undefined;
 let renewalInFlight: Promise<string | undefined> | undefined;
 let lastRenewal: { previousToken: string; renewedToken: string } | undefined;
 
@@ -104,16 +108,22 @@ async function isSessionRejection(response: Response): Promise<boolean> {
 
 /**
  * La sesión de ese token terminó: se avisa una sola vez, y todos sus pedidos esperan lo mismo. Si la persona vuelve a
- * ingresar, siguen con el token nuevo; si no, cada uno conserva su 401.
+ * ingresar, siguen con el token nuevo o fallan con el error que se entregó; si no, cada uno conserva su 401.
  */
-function endSession(token: string): Promise<string | undefined> {
+function endSession(token: string): Promise<string | ApiError | undefined> {
   if (endedSession?.token !== token) {
-    const resumed = Promise.resolve().then(() => options.onSessionExpired?.())
+    const resumed = Promise.resolve().then(() => options.onSessionExpired?.(token))
       // Conserva el ProblemDetails original aunque falle la salida de la sesión.
       .then((next) => next || undefined, () => undefined);
     endedSession = { token, resumed };
   }
   return endedSession.resumed;
+}
+
+/** Una organización en mantenimiento vale para la app entera. Acá solo se avisa: qué se ve lo decide `useOrganizationReload`. */
+function announced(error: ApiError): ApiError {
+  announceOrganizationReload(error);
+  return error;
 }
 
 async function send(
@@ -277,8 +287,9 @@ async function receive(
       // (por ejemplo, la invitación que pide entrar con el código) llega a la pantalla sin sacar a la persona.
       endedToken = response.status === 401 && await isSessionRejection(response) ? renewedToken : undefined;
     }
-    const resumedToken = endedToken && await untilAborted(endSession(endedToken), init.signal);
-    if (resumedToken) response = await attempt(resumedToken);
+    const resumed = endedToken && await untilAborted(endSession(endedToken), init.signal);
+    if (resumed instanceof ApiError) throw announced(resumed);
+    if (resumed) response = await attempt(resumed);
   }
 
   init.signal?.throwIfAborted();
@@ -289,8 +300,8 @@ async function receive(
     init.signal?.throwIfAborted();
     const retryAfter = response.headers.get("retry-after");
     const seconds = retryAfter && /^\d+$/.test(retryAfter) ? Number(retryAfter) : undefined;
-    throw new ApiError(response.status, typeof seconds === "number" && Number.isFinite(seconds)
-      ? { ...problem, retryAfter: seconds } : problem);
+    throw announced(new ApiError(response.status, typeof seconds === "number" && Number.isFinite(seconds)
+      ? { ...problem, retryAfter: seconds } : problem));
   }
 
   return response;
