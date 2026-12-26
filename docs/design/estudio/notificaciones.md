@@ -2,6 +2,8 @@
 
 Decisión visual del 17/12/2026. En **Recorridos** elegí **Notificaciones · 01–61** para ver las pantallas en orden en [escritorio](../recorridos/avisos-v3-escritorio.json) o [celular](../recorridos/avisos-v3-telefono.json). Cambiá entre Genérico, Nexobyte, Tower Travel y Del Sud. Corresponden a 122 tableros y 488 vistas principales. Los [antecedentes NT](NT-Bandeja/canvas.json) conservan sus propios estados.
 
+**Aprobado el 26/12/2026.** [NT1-Avisos](NT1-Avisos/README.md): la primera entrega de Avisos con el menú de hoy, y «Avisarme si se demora». Con esto no falta aprobar ninguna.
+
 ## Siete recorridos entre áreas
 
 En **Notificaciones · Integraciones** elegí [escritorio](../recorridos/avisos-cruces-escritorio.json) o [celular](../recorridos/avisos-cruces-telefono.json). Los paréntesis indican el paso de la tanda original para contrastar un caso puntual. Los 71 pasos reutilizan estados aprobados. Al avanzar cambia el ejemplo, incluso si coincide una referencia. Una maqueta no comparte credenciales, expedientes ni efectos con otra. Las dependencias reales se prueban en las etapas del programa.

@@ -2,7 +2,7 @@
 
 **Listas compactas.** [Usuarios de Organización](../design/estudio/Usuarios-Compacta/README.md) fija identidad, menú y detalle en las cuatro marcas. Usá los tokens de la marca para selección, foco y controles. El punto de activo y el riesgo conservan su significado semántico en todas las paletas. Comprobá contraste de texto, íconos y foco sobre selección y sobre la hoja. Las medidas están en [responsive](../rules/responsive.md).
 
-La fuente de cada pantalla es el [lienzo vigente "Sistema visual · Multitenant"](../design/lienzo/README.md): mandan los ocho tableros «Criterio» y, para cada pantalla, su tablero validado, sobre cualquier descripción textual. Estos tokens van en `src/index.css` como variables CSS, y los componentes los usan siempre por nombre, nunca con el valor. Reemplaza los colores, la marca y el menú lateral de `../ArquitecturaBaseFront/docs/design/visual-baseline.md`. La densidad compacta, la banda de título, los listados y las migas siguen como dice la sección "UI y pantallas" de [`frontend.md`](frontend.md).
+Mandan los ocho tableros «Criterio» y, para cada pantalla, [su tablero aprobado](../design/lienzo/README.md#qué-dibujo-mirar), sobre cualquier descripción textual. Estos tokens van en `src/index.css` como variables CSS, y los componentes los usan siempre por nombre, nunca con el valor. Reemplaza los colores, la marca y el menú lateral de `../ArquitecturaBaseFront/docs/design/visual-baseline.md`. La densidad compacta, la banda de título, los listados y las migas siguen como dice la sección "UI y pantallas" de [`frontend.md`](frontend.md).
 
 ## Comparar las cuatro marcas en el Estudio
 

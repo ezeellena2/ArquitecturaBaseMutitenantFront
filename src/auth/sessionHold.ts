@@ -14,12 +14,12 @@ export interface SessionHold {
   readonly leave: () => void;
 }
 
-interface HoldOptions {
+interface HoldOptions<TSession> {
   readonly access: Access;
   readonly account: string;
   readonly signInHref: string;
-  /** Pide la sesión con la cookie del navegador. Entrega el token, o nada si no hay una de la misma cuenta. */
-  readonly resume: () => Promise<string | undefined>;
+  /** Pide la sesión con la cookie del navegador. No entrega nada si no hay una de la misma cuenta. */
+  readonly resume: () => Promise<TSession | undefined>;
 }
 
 let current: SessionHold | null = null;
@@ -30,11 +30,11 @@ function publish(next: SessionHold | null): void {
   for (const listener of listeners) listener();
 }
 
-/// Espera a que la misma cuenta vuelva a ingresar y entrega su token, o nada si la persona sale sin guardar. Primero prueba sin
+/// Espera a que la misma cuenta vuelva a ingresar y entrega su sesión, o nada si la persona sale sin guardar. Primero prueba sin
 /// avisar: otra pestaña pudo haber ingresado de nuevo. Después se entera por el aviso de la otra pestaña. Prueba también al
 /// volver a esta, por si ese aviso se perdió, y al volver la conexión: un corte mientras se renovaba el token parece una sesión
 /// terminada.
-export function holdSession({ access, account, signInHref, resume }: HoldOptions): Promise<string | undefined> {
+export function holdSession<TSession>({ access, account, signInHref, resume }: HoldOptions<TSession>): Promise<TSession | undefined> {
   return new Promise((resolve) => {
     let waiting = true;
     // La cookie del navegador es de otra cuenta: hasta que vuelva la de esta pantalla, no se pide nada con ella.
@@ -42,21 +42,21 @@ export function holdSession({ access, account, signInHref, resume }: HoldOptions
     let attempts = Promise.resolve();
     const show = (failure: SessionHold["failure"]) => publish({ signInHref, leave: () => finish(), failure });
 
-    function finish(token?: string) {
+    function finish(session?: TSession) {
       if (!waiting) return;
       waiting = false;
       stopListening();
       document.removeEventListener("visibilitychange", onReturn);
       globalThis.removeEventListener("online", onReturn);
       publish(null);
-      resolve(token);
+      resolve(session);
     }
 
     // De a un intento: el ingreso que llega durante otro prueba después, porque aquel pudo salir antes.
     function tryResume(): Promise<void> {
       attempts = attempts.then(async () => {
-        const token = waiting ? await resume().catch(() => undefined) : undefined;
-        if (token) finish(token);
+        const session = waiting ? await resume().catch(() => undefined) : undefined;
+        if (session) finish(session);
       });
       return attempts;
     }

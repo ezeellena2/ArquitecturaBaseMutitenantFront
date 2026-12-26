@@ -28,7 +28,7 @@ src/
 │   ├── personal/           Inicio y Mi cuenta; features B2C del producto
 │   ├── business/           administración de organización y empresas
 │   └── platform/           backoffice
-├── modules/                módulos quitables, hoy assistant/, whatsapp/ y forms/
+├── modules/                módulos quitables: assistant/, forms/, integrations/ y whatsapp/
 ├── shared/
 │   ├── modules/            contratos neutrales de registro y contribución
 │   ├── api/                httpClient, QueryClient, errores y tipos
@@ -55,8 +55,8 @@ Copiá [Roles](../../src/areas/business/roles/AGENTS.md) para un recurso nuevo.
 ## 3. Rutas
 
 Declarar una ruta una vez en `layouts/navigation/<área>.ts` permite reutilizar camino,
-permiso, rótulo e ícono en el menú, Más y el router. La página del núcleo usa lazyPage
-y RequirePermission. AccessRoute y la aceptación de legales permanecen por encima.
+permiso, rótulo e ícono en el menú, Más y el router. Una página del marco se carga con `lazyFramedPage` (muestra la
+banda mientras llega) y una pública, con `lazyPage`; la del marco lleva además `RequirePermission`. AccessRoute y la aceptación de legales permanecen por encima.
 Las rutas de interfaz van en español: Persona inicia en `/`, Empresa en `/org`
 y Plataforma en `/plataforma`. `tenancy/access.ts` concentra inicios y puertas;
 no se reconstruyen desde un rol ni desde la última pantalla visitada.
@@ -99,6 +99,10 @@ Los límites y estados están en [paginado y listados](../rules/paginado-y-lista
 Los errores se deciden por code. Cada error tiene un solo lugar: campo, franja de formulario,
 aviso de acción directa o pantalla de lectura. QueryClient reúne avisos transversales;
 meta.blocksView declara un bloqueo. Un ApiError conserva traceId y retryAfterSeconds.
+Una organización en mantenimiento vale para la app entera: httpClient la avisa y
+AppShell decide con `useOrganizationReload` si toma el lugar de la pantalla o, con algo
+sin guardar o un diálogo abierto, lo dice un aviso. La salida es recargar o cambiar de
+perfil, que se lleva los avisos del anterior.
 [Errores](../rules/errores.md) y [formularios](../rules/formularios.md) fijan cómo reintentar,
 releer tras un 409 y conservar el borrador sin mezclar operaciones de otra ficha.
 
@@ -106,7 +110,10 @@ releer tras un 409 y conservar el borrador sin mezclar operaciones de otra ficha
 
 AuthProvider conserva tokens en memoria y usa un issuer fijo. Callback, canje, renovación
 y logout-return corresponden al origen propio. Cambiar de acceso u organización limpia
-QueryClient y retira operaciones del contexto anterior.
+QueryClient y retira operaciones del contexto anterior. Si la sesión termina con algo sin
+guardar, la pantalla espera a que la misma cuenta vuelva a ingresar y sigue solo con los
+mismos datos de la organización (`tenant_revision`): si se mudaron, pide recargar. Al
+recargar, SessionRecovery pide el acceso y la organización que tenía esa pestaña.
 Las dos puertas comparten LoginPage: `/login` elige Persona y `/login/empresa`, Empresa.
 Plataforma solicita su access mediante accessOfPath. Un código es un paso de la pantalla,
 sin ruta propia. Un operador, después del código o de Google, completa el segundo factor en
@@ -133,10 +140,9 @@ Los [formatos](../rules/formatos.md) son comunes a pantalla, correo y WhatsApp.
 
 ### UI y pantallas
 
-La fuente es el [lienzo vigente](../design/lienzo/README.md), con sus tableros Criterio
-y el tablero aprobado de la pantalla. [Tema](tema.md) define tokens y medidas.
-ADR y decisiones posteriores del usuario gobiernan conducta; el
-[complemento E8/E8b](../design/alineamiento-etapas-8-y-8b.md) registra esos ajustes.
+La fuente son los tableros Criterio y el tablero aprobado de la pantalla:
+[qué dibujo mirar](../design/lienzo/README.md#qué-dibujo-mirar). [Tema](tema.md) define tokens
+y medidas. ADR y decisiones posteriores del usuario gobiernan conducta.
 
 Armá un listado, una ficha o una edición con Page y las piezas existentes.
 Una ficha separa grupos en pestañas; con un solo grupo no muestra barra.

@@ -1,0 +1,188 @@
+{
+  "id": "ms-entrega1-escritorio",
+  "titulo": "Módulos · Entrega 1 · Escritorio",
+  "orden": 902.5,
+  "resumen": "Ver, pedir y responder, sin precio. MS-E1-Modulos y MS-E1-Catalogo se aprobaron el 26/12/2026 en Genérico. Las demás ya estaban aprobadas. Nada se guarda.",
+  "pasos": [
+    {
+      "tablero": "MS-E1-Modulos",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Qué tenemos y hasta cuándo",
+      "texto": "Lucía entra en Administración → Módulos. Punto verde es prendido. La segunda columna dice hasta cuándo.",
+      "resultado": "Se entiende qué hay prendido y hasta qué día sin abrir nada.",
+      "avanzar": "Abrí el menú de Formularios.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-E1-Modulos",
+      "tweaks": {
+        "estado": "Acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Pedir uno",
+      "texto": "El menú de Formularios ofrece ver el detalle y pedirlo.",
+      "resultado": "Solo aparece lo que se puede hacer hoy.",
+      "avanzar": "Tocá Pedir.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-Pedir",
+      "tweaks": {
+        "estado": "Pedir"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pedir · Confirmar",
+      "texto": "Pantalla ya aprobada. Pide una confirmación, sin cargo.",
+      "resultado": "Queda un solo pedido.",
+      "avanzar": "Volvé a la lista.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-E1-Modulos",
+      "tweaks": {
+        "estado": "Pedido enviado: detalle"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Pedido enviado",
+      "texto": "La fila dice «Pedido enviado» y el detalle, desde cuándo.",
+      "resultado": "Se puede cancelar mientras espera.",
+      "avanzar": "Pasá a Plataforma.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-E1-Catalogo",
+      "tweaks": {
+        "estado": "Vista de referencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Catálogo · Qué se ofrece",
+      "texto": "Martín ve los cuatro módulos, cuáles se ofrecen, cuántas organizaciones los usan y cuál tiene un pedido.",
+      "resultado": "Sabe a quiénes afecta antes de cambiar algo.",
+      "avanzar": "Mirá qué pasa al dejar de ofrecer uno.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "MS-E1-Catalogo",
+      "tweaks": {
+        "estado": "Dejar de ofrecer con un pedido esperando"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Catálogo · Dejar de ofrecer",
+      "texto": "Antes de guardar dice que cinco lo usan hasta su fecha, que después no van a poder pedirlo y que hay un pedido esperando.",
+      "resultado": "Pide motivo, y al guardar, el código.",
+      "avanzar": "Andá a los pedidos.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "MS-Pedidos",
+      "tweaks": {
+        "estado": "Aprobar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Aprobar",
+      "texto": "Pantalla ya aprobada. Motivo interno y último día opcional.",
+      "resultado": "Prende el módulo sin cobrar.",
+      "avanzar": "Compará con rechazar.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "MS-Pedidos",
+      "tweaks": {
+        "estado": "Rechazar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pedidos · Rechazar",
+      "texto": "Pantalla ya aprobada. Un solo texto, el que lee la organización.",
+      "resultado": "La nota interna no sale de Plataforma.",
+      "avanzar": "Volvé con Lucía.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "MS-E1-Modulos",
+      "tweaks": {
+        "estado": "Aprobado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Aprobado",
+      "texto": "Formularios quedó prendido hasta el 31/03/2027.",
+      "resultado": "Se puede pedir seguir antes de esa fecha.",
+      "avanzar": "Mirá el otro resultado.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-E1-Modulos",
+      "tweaks": {
+        "estado": "Pedido rechazado: detalle"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Rechazado",
+      "texto": "El detalle muestra el motivo que escribió Plataforma.",
+      "resultado": "Se puede volver a pedir.",
+      "avanzar": "Mirá qué pasa cuando termina.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-E1-Modulos",
+      "tweaks": {
+        "estado": "Terminó: detalle"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Terminó",
+      "texto": "Dice qué día terminó y qué pasa mientras está apagado: nadie puede ver las respuestas, y quedan guardadas.",
+      "resultado": "No promete una fecha de borrado.",
+      "avanzar": "Mirá los otros casos.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-E1-Modulos",
+      "tweaks": {
+        "estado": "Dos vías: detalle"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · Dos vías",
+      "texto": "Integraciones está por una cortesía y por un pedido aprobado.",
+      "resultado": "Vale la fecha que termina más tarde.",
+      "avanzar": "Seguí con un corte del servicio.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-E1-Modulos",
+      "tweaks": {
+        "estado": "No disponible por ahora: detalle"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulos · No disponible por ahora",
+      "texto": "Un corte de emergencia no es un módulo apagado.",
+      "resultado": "La organización sabe que no perdió nada.",
+      "avanzar": "Entrá con otra persona.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-E1-Modulos",
+      "tweaks": {
+        "estado": "Solo ver"
+      },
+      "actor": "Carla Ruiz · Grupo Delta",
+      "titulo": "Módulos · Solo ver",
+      "texto": "Carla tiene «Ver módulos». Ve lo mismo, sin menú de acciones, y a quién pedirle.",
+      "resultado": "Puede contestar hasta cuándo, y no pedir.",
+      "avanzar": "Cerrá con la ficha de Plataforma.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "MS-Organizacion",
+      "tweaks": {
+        "estado": "Fuentes independientes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Organización · Orígenes",
+      "texto": "Pantalla ya aprobada. En esta entrega no aparece Topes.",
+      "resultado": "Se ve por qué vía está prendido cada módulo.",
+      "avanzar": "Fin del recorrido.",
+      "ruta": "/plataforma/organizaciones/…"
+    }
+  ]
+}

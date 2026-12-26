@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { useBreadcrumbLeaf, useCurrentBreadcrumbLeaf } from "./useBreadcrumbLeaf";
+import { useBreadcrumbLeaf, useBreadcrumbTrail, useCurrentBreadcrumbLeaf, useCurrentBreadcrumbTrail } from "./useBreadcrumbLeaf";
 
 // La pantalla que escribe la hoja y las migas que la leen son componentes distintos, así que se montan
 // por separado: leer en el mismo componente que escribe no probaría que el aviso llega a otro.
@@ -35,5 +35,17 @@ describe("useBreadcrumbLeaf", () => {
     writer.unmount();
 
     expect(reader.result.current).toBeUndefined();
+  });
+
+  it("al cerrarse un panel quedan las migas de la pantalla que sigue abierta", () => {
+    const leaf = renderHook(() => useCurrentBreadcrumbLeaf());
+    const trail = renderHook(() => useCurrentBreadcrumbTrail());
+    renderHook(() => { useBreadcrumbLeaf("Pedido de materiales"); useBreadcrumbTrail([{ label: "Ventas" }]); });
+    const panel = renderHook(() => { useBreadcrumbLeaf("Nueva respuesta"); useBreadcrumbTrail([{ label: "Compras" }]); });
+    expect([leaf.result.current, trail.result.current]).toEqual(["Nueva respuesta", [{ label: "Compras" }]]);
+
+    panel.unmount();
+
+    expect([leaf.result.current, trail.result.current]).toEqual(["Pedido de materiales", [{ label: "Ventas" }]]);
   });
 });

@@ -1,7 +1,7 @@
-import { sideOfAccess } from "./signOutChannel";
-
 /// Aceptar términos avisa a las demás pestañas del mismo origen, para que siga la que se quedó esperando con algo sin guardar
 /// (`legalHold.ts`). Lleva la cuenta y su lado, el público o el de Plataforma, sin tokens ni datos sensibles.
+import { sideOfAccess } from "./signOutChannel";
+
 const channelName = "arquitecturabasemt.legal-accepted";
 
 export function announceLegalAccepted(access: unknown, account: string): void {

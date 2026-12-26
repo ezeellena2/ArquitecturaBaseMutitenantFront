@@ -36,4 +36,8 @@ export const formLimits = {
   maxDecimals: 6,
   /** Límite de archivos de WhatsApp por respuesta (E18). */
   filesPerResponse: 10,
+  /** Largo máximo del nombre de una carpeta (E26). */
+  folderName: validationConstraints.CreateFormFolderHttpRequest.name.maxLength,
+  /** Cuántos formularios se suman o se sacan de una carpeta en un guardado (E26); al crearla rige el mismo tope. */
+  folderForms: validationConstraints.UpdateFormFolderFormsHttpRequest.addFormIds.maxItems,
 } as const;

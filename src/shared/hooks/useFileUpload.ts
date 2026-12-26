@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { UploadProgress } from "@/shared/api/httpClient";
+import { organizationReload } from "@/shared/api/organizationAvailability";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { sameList } from "@/shared/lib/sameList";
 
@@ -63,6 +64,7 @@ export function useFileUpload<TInput, TResult>(options: FileUploadOptions<TInput
     progress: mutation.isPending ? progress : null,
     isUploading: mutation.isPending,
     exceededLimit,
-    error: mutation.variables?.signal.aborted ? null : mutation.error,
+    // La organización en mantenimiento ya la dice la app entera, y el envío no hizo nada: la vista queda como estaba.
+    error: mutation.variables?.signal.aborted || organizationReload(mutation.error) ? null : mutation.error,
   };
 }

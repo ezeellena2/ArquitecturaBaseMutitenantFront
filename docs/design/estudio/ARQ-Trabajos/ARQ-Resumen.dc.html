@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qué está trabado · Escritorio · Propuesta</title>
+<script src="../../lienzo/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-page="Resumen" data-mode="{{modo}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Con problemas","Todas","Todo al día","Sin coincidencias","Cargando","Error recuperable","Sin permiso","Detalle de Archivos","Correos frenados","Detalle, en la entrega 3"],"default":"Con problemas","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals(){ return {modo:String(Math.max(0,["Con problemas","Todas","Todo al día","Sin coincidencias","Cargando","Error recuperable","Sin permiso","Detalle de Archivos","Correos frenados","Detalle, en la entrega 3"].indexOf(this.props.estado)))} }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

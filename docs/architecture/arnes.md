@@ -11,11 +11,11 @@
 | 2. Punteros | `AGENTS.md` + `CLAUDE.md` en cada carpeta del mapa (§2), de 1 a 3 líneas |
 | 3. Verificación | tests de Vitest, `oxlint`, `tsc` estricto, `format-usage.test.ts`, `parity.test.ts`, `theme-tokens.test.ts`, `harness.test.ts`, `ui-usage.test.ts`, `text-props.test.ts`, `error-usage.test.ts` |
 
-Para una pantalla, el **«Copiá de» es el [tablero correspondiente del lienzo versionado](../design/lienzo/README.md)**; prevalece sobre cualquier descripción textual. Los archivos de código de la columna «Copiá de» muestran la convención de implementación cuando ya existen.
+Para una pantalla, el **«Copiá de» es [su tablero aprobado](../design/lienzo/README.md#qué-dibujo-mirar)**; prevalece sobre cualquier descripción textual. Los archivos de código de la columna «Copiá de» muestran la convención de implementación cuando ya existen.
 
 ## Reglas del cambio
 
-Antes del commit, `scripts/hooks/pre-commit` ejecuta `node scripts/reglas/cambio.mjs`. Para activar los hooks en otro clon usá `git config core.hooksPath scripts/hooks` y las dependencias del proyecto. La salida distingue errores que frenan y avisos con archivo, línea y ficha.
+Antes del commit, `scripts/hooks/pre-commit` ejecuta `node scripts/reglas/cambio.mjs`. Los hooks se activan una vez, en las [carpetas principales](../../../ArquitecturaBaseMutitenant/scripts/hooks/README.md#instalación); en una copia de trabajo, los mismos controles los corre `node scripts/tocado.mjs`. La salida distingue errores que frenan y avisos con archivo, línea y ficha.
 
 | Caso | Qué se inspecciona | Prueba |
 |---|---|---|
@@ -40,7 +40,7 @@ Después del control estático, el hook ejecuta `node scripts/reglas/comportamie
 
 Los [12 casos del front](../../../ArquitecturaBaseMutitenant/docs/guides/reglas-del-cambio.md#los-12-casos-de-comportamiento-del-front) se suman a edición, idempotencia y porcentajes. Cada caso nuevo elige un archivo de prueba. Si faltan archivos elegidos o una prueba falla, Git frena el commit.
 
-El hook usa una sola corrida con hasta dos procesos. Si hay código sin preparar, corre sobre una copia temporal del índice. El coordinador de tickets agrega las pruebas de las fuentes modificadas dentro de la reserva a la prueba dirigida y evita repetirlas. En CI se mantiene la suite completa.
+El hook usa una sola corrida con hasta dos procesos. Si hay código sin preparar, corre sobre una copia temporal del índice. El coordinador de tickets agrega las pruebas de las fuentes modificadas dentro de la reserva a la prueba dirigida y evita repetirlas. En el PR corre [lo que toca el cambio](../rules/tests.md) y todo entero corre de noche.
 
 ## 2. Mapa de carpetas → punteros
 
@@ -63,6 +63,6 @@ El CI del front baja el back al lado, en `../ArquitecturaBaseMutitenant` (la ram
 
 ## 5. Cadencia de verificación
 
-Cada cambio coherente se cierra con un test focal rojo/verde cuando hay lógica y con las comprobaciones de build y lint del alcance afectado en verde antes del commit. La puerta de etapa ejecuta `npm run build`, `npm run lint`, `npm test` y `npm run contracts:check` completos. El CI, con el back bajado al lado (ADR 0016), prueba en cada PR lo que toca el cambio y todo entero de noche ([tests](../rules/tests.md)). La puerta de etapa conserva además el E2E real desde E3a y la comparación visual con el tablero aprobado. Para una pantalla nueva, los tests cubren solo los estados y recorridos que realmente existen, además de los controles críticos aplicables de [tests](../rules/tests.md).
+Cada cambio coherente se cierra con un test focal rojo/verde cuando hay lógica y con las comprobaciones de build y lint del alcance afectado en verde antes del commit. Una etapa los corre completos una vez, en la revisión de «Código listo»: `npm run build`, `npm run lint`, `npm test` y `npm run contracts:check`. El CI, con el back bajado al lado (ADR 0016), prueba en cada PR lo que toca el cambio y todo entero de noche ([tests](../rules/tests.md)). Su verificación suma el E2E real y la comparación visual con el tablero aprobado. Para una pantalla nueva, los tests cubren solo los estados y recorridos que realmente existen, además de los controles críticos aplicables de [tests](../rules/tests.md).
 
-Mantenimiento: igual que en el back ([arnes.md §6](../../../ArquitecturaBaseMutitenant/docs/architecture/arnes.md#6-mantenimiento)), salvo la puerta de documentación a ciegas, que no forma parte de la puerta de etapa: la documentación se verifica con `realinear-docs --detectar` en 0.
+Mantenimiento: igual que en el back ([arnes.md §6](../../../ArquitecturaBaseMutitenant/docs/architecture/arnes.md#6-mantenimiento)). La documentación se verifica con `realinear-docs --detectar` en 0.

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MO2 · Que siempre se lea bien · Teléfono</title>
+<script src="../../lienzo/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div id="mo" data-view="{{vista}}" data-page="Contraste"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Amarillo en los botones","Azul con letra blanca","Acento que no se ve","Menú claro","Encabezados oscuros"],"default":"Amarillo en los botones","section":"Escena"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals(){ return {vista:this.props.estado ?? "Amarillo en los botones"} } }
+</script>
+<script src="./escenas.js"></script>
+<script>marca()</script>
+</body>
+</html>

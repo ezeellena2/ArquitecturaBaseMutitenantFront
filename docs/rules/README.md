@@ -8,14 +8,14 @@ El [arnés del cambio](../architecture/arnes.md#reglas-del-cambio) avisa antes d
 
 | Ficha | Tema |
 |---|---|
-| [estructura-y-features](estructura-y-features.md) | áreas, features, qué va en cada carpeta |
+| [estructura-y-features](estructura-y-features.md) | áreas, features, qué va en cada carpeta y el resumen que lleva cada archivo |
 | [duplicacion](duplicacion.md) | la lógica una vez: piezas de `shared/`, `duplicate-code.test.ts` y su línea base, que solo baja |
 | [datos-y-api](datos-y-api.md) | httpClient, TanStack Query, tipos generados |
 | [errores](errores.md) | `ApiError`, decidir por `code`, errores de formulario |
 | [formatos](formatos.md) | fechas, números, moneda, %, vacíos |
 | [telefonos](telefonos.md) | `PhoneField` (país con bandera, búsqueda, formato al escribir) y `PhoneText` |
 | [paginado-y-listados](paginado-y-listados.md) | `usePagedQuery`, `DataTable`, filtros, cursor |
-| [formularios](formularios.md) | diálogo o pantalla, fields, validación |
+| [formularios](formularios.md) | diálogo o pantalla, fields, validación y que nadie pierda lo que escribió |
 | [textos-y-traducciones](textos-y-traducciones.md) | i18n, namespaces, voseo, enums |
 | [accesos-y-permisos](accesos-y-permisos.md) | accesos B2C, B2B y plataforma, rutas por host, `AccessRoute`, `usePermissions`, módulos |
 | [personal](personal.md) | receta de módulos B2C, navegación declarativa y límites de interacción con empresas |

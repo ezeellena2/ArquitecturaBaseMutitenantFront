@@ -760,21 +760,21 @@ describe("Formularios: el ciclo de vida en la lista (E17)", () => {
       expect(within(relevamientoRow).getByRole("img", { name: "Se deprecan en WhatsApp cuando venzan los 2 envíos abiertos." })).toBeVisible();
       expect(await axe(container)).toHaveNoViolations();
 
-      expect(await openRowMenu(user, "Entrega de pedido")).toEqual([["Ver detalle", null], ["Editar", null], ["Copiar", null], ["Dar de baja", null], ["Borrar", null]]);
+      expect(await openRowMenu(user, "Entrega de pedido")).toEqual([["Ver detalle", null], ["Editar", null], ["Carpetas…", null], ["Copiar", null], ["Dar de baja", null], ["Borrar", null]]);
       await closeRowMenu(user);
       expect(await openRowMenu(user, "Inspección de obra")).toEqual([
-        ["Ver detalle", null], ["Editar", null], ["Copiar", null], ["Dar de baja", null], ["Borrar", "Tiene envíos abiertos y no se puede borrar."],
+        ["Ver detalle", null], ["Editar", null], ["Carpetas…", null], ["Copiar", null], ["Dar de baja", null], ["Borrar", "Tiene envíos abiertos y no se puede borrar."],
       ]);
       await closeRowMenu(user);
-      expect(await openRowMenu(user, "Reclamo")).toEqual([["Ver detalle", null], ["Editar", null], ["Copiar", null], ["Borrar", null]]);
+      expect(await openRowMenu(user, "Reclamo")).toEqual([["Ver detalle", null], ["Editar", null], ["Carpetas…", null], ["Copiar", null], ["Borrar", null]]);
       await closeRowMenu(user);
       expect(await openRowMenu(user, "Relevamiento de obra")).toEqual([
-        ["Ver detalle", null], ["Editar", null], ["Reactivar", null], ["Copiar", null], ["Borrar", "Tiene respuestas y no se puede borrar."],
+        ["Ver detalle", null], ["Editar", null], ["Carpetas…", null], ["Reactivar", null], ["Copiar", null], ["Borrar", "Tiene respuestas y no se puede borrar."],
       ]);
       await closeRowMenu(user);
       // Mientras se publica, Dar de baja espera; Borrar dice primero las respuestas, que no se resuelven esperando.
       expect(await openRowMenu(user, "Visita a cliente")).toEqual([
-        ["Ver detalle", null], ["Editar", null], ["Copiar", null], ["Dar de baja", "Se está publicando la versión 4."], ["Borrar", "Tiene respuestas y no se puede borrar."],
+        ["Ver detalle", null], ["Editar", null], ["Carpetas…", null], ["Copiar", null], ["Dar de baja", "Se está publicando la versión 4."], ["Borrar", "Tiene respuestas y no se puede borrar."],
       ]);
       expect(await axe(container)).toHaveNoViolations();
     } finally {
@@ -858,7 +858,7 @@ describe("Formularios: el ciclo de vida en la lista (E17)", () => {
     const reactivatingRow = screen.getByRole("button", { name: "Control de vehículo" }).closest("tr")!;
     expect(within(reactivatingRow).getByText("Publicando la versión 3")).toBeVisible();
     expect(await openRowMenu(user, "Control de vehículo")).toEqual([
-      ["Ver detalle", null], ["Editar", null], ["Reactivar", "Se está publicando la versión 3."], ["Copiar", null], ["Borrar", "Se está publicando la versión 3."],
+      ["Ver detalle", null], ["Editar", null], ["Carpetas…", null], ["Reactivar", "Se está publicando la versión 3."], ["Copiar", null], ["Borrar", "Se está publicando la versión 3."],
     ]);
     await user.click(screen.getByRole("menuitem", { name: "Reactivar" }));
     expect(router.state.location.pathname).toBe(listPath);
@@ -884,7 +884,7 @@ describe("Formularios: el ciclo de vida en la lista (E17)", () => {
 
       await user.click(within(card).getByRole("button", { name: "Acciones de Relevamiento de obra" }));
       const sheet = await screen.findByRole("dialog", { name: "Relevamiento de obra" });
-      expect(optionsOf(sheet)).toEqual([["Ver detalle", null], ["Editar", null], ["Reactivar", null], ["Copiar", null], ["Borrar", "Tiene respuestas y no se puede borrar."]]);
+      expect(optionsOf(sheet)).toEqual([["Ver detalle", null], ["Editar", null], ["Carpetas…", null], ["Reactivar", null], ["Copiar", null], ["Borrar", "Tiene respuestas y no se puede borrar."]]);
       const remove = within(sheet).getByRole("menuitem", { name: "Borrar" });
       expect(remove).toHaveAttribute("aria-disabled", "true");
       expect(remove).toHaveAccessibleDescription("Tiene respuestas y no se puede borrar.");

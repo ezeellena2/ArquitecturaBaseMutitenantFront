@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 if git diff --cached --quiet -- 'src/*.ts' 'src/*.tsx' 'src/locales/*.json' 'src/modules/*/locales/*.json' ':(exclude)src/shared/api/generated/**' \
-  'docs/rules/*.md' 'src/test/duplicate-code-baseline.txt' 'scripts/reglas/copias.mjs' \
+  'docs/rules/*.md' 'src/test/*-baseline.txt' 'scripts/reglas/copias.mjs' \
   'scripts/test-e2e-real*.mjs' 'scripts/recorrido-usuario*.mjs' 'scripts/e2e-completo*.mjs' 'scripts/e2e/*.mjs'; then
   exit 0
 fi

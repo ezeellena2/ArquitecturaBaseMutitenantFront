@@ -1,7 +1,8 @@
+/// Lo que se perdería si la pantalla se va. Lo anota `useUnsavedWork` mientras hay algo sin guardar o sin mandar, y con eso la
+/// pantalla se queda al terminar la sesión (`auth/sessionHold.ts`), en un mantenimiento (`auth/useOrganizationReload.ts`) o al
+/// publicarse términos nuevos (`auth/legalHold.ts`).
 import { useSyncExternalStore } from "react";
 
-/// Lo que se perdería si la pantalla se va. Lo anota `useUnsavedChangesGuard` mientras hay cambios sin guardar, y al terminar
-/// la sesión o publicarse términos nuevos decide si la pantalla se queda (`auth/sessionHold.ts`, `auth/legalHold.ts`).
 const pending = new Set<object>();
 const listeners = new Set<() => void>();
 

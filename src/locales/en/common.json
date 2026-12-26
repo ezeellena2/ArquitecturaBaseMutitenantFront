@@ -400,5 +400,28 @@
       "addedIn": "Added in {{where}}",
       "removedIn": "Removed in {{where}}"
     }
+  },
+  "emojiPicker": {
+    "title": "Choose an icon",
+    "change": "Change icon",
+    "changeNamed": "Change icon ({{emoji}})",
+    "search": "Search icons",
+    "groups": "Groups",
+    "icons": "Icons",
+    "loading": "Loading the icons",
+    "loadFailed": "We couldn't load the icons.",
+    "noMatches": "No icons match “{{search}}”.",
+    "choose": "Choose"
+  },
+  "emojiGroups": {
+    "objects": "Objects",
+    "places": "Travel and places",
+    "nature": "Animals and nature",
+    "food": "Food and drink",
+    "activities": "Activities",
+    "people": "People",
+    "faces": "Faces",
+    "symbols": "Symbols",
+    "flags": "Flags"
   }
 }

@@ -6,11 +6,12 @@ import { server } from "@/test/mocks/server";
 import { readCurrentRecordId, refreshRecordWorkflow } from "./useRecordWorkflow";
 
 describe("refreshRecordWorkflow", () => {
-  it("al decidir, vuelve a leer Inicio y la campana además de la lista", async () => {
+  it("al decidir, vuelve a leer Inicio, la campana y el menú de carpetas además de la lista", async () => {
     const client = new QueryClient();
     client.setQueryData(homeQueryKey, { pending: 3 });
     client.setQueryData(notificationsQueryKey, { unread: 3 });
     client.setQueryData(["forms", "definitions", "overview"], { items: [] });
+    client.setQueryData(["forms", "folders", "menu"], { folders: [] });
     client.setQueryData(["unrelated"], { value: 1 });
 
     await refreshRecordWorkflow(client, "form-1");
@@ -18,6 +19,7 @@ describe("refreshRecordWorkflow", () => {
     expect(client.getQueryState(homeQueryKey)?.isInvalidated).toBe(true);
     expect(client.getQueryState(notificationsQueryKey)?.isInvalidated).toBe(true);
     expect(client.getQueryState(["forms", "definitions", "overview"])?.isInvalidated).toBe(true);
+    expect(client.getQueryState(["forms", "folders", "menu"])?.isInvalidated).toBe(true);
     expect(client.getQueryState(["unrelated"])?.isInvalidated).toBe(false);
   });
 });
