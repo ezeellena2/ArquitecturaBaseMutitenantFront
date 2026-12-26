@@ -29,6 +29,7 @@ function stubFetch(...responses: Response[]) {
 
 afterEach(() => {
   resetHttpClient();
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
   vi.useRealTimers();
 });
@@ -38,7 +39,7 @@ describe("avisos en vivo", () => {
     const stream = streaming();
     const fetch = stubFetch(stream.response);
     const client = new QueryClient();
-    const keys = [["whatsapp", "chats"], ["assistant", "business", "org-1", "actor-1", "detail"], ["forms", "definitions"], ["notifications"]];
+    const keys = [["whatsapp", "chats"], ["assistant", "business", "org-1", "actor-1", "detail"], ["forms", "definitions"], ["forms", "folders"], ["notifications"]];
     for (const key of keys) client.setQueryData(key, {});
     remember(client, business);
     const stop = watchLiveNotices(client, business);
@@ -51,13 +52,73 @@ describe("avisos en vivo", () => {
       for (const key of keys) client.setQueryData(key, {});
       stream.send(': comentario\r\nevent: notice\r\ndata: {"topic":"notifications",');
       stream.send('"id":"opaque"}\r\n\r\nevent: notice\ndata: {"topic":"unexpected","id":"opaque"}\n\n');
-      await vi.waitFor(() => expect(client.getQueryState(keys[3]!)?.isInvalidated).toBe(true));
-      expect(keys.slice(0, 3).every((key) => !client.getQueryState(key)?.isInvalidated)).toBe(true);
+      await vi.waitFor(() => expect(client.getQueryState(keys[4]!)?.isInvalidated).toBe(true));
+      expect(keys.slice(0, 4).every((key) => !client.getQueryState(key)?.isInvalidated)).toBe(true);
+      for (const key of keys) client.setQueryData(key, {});
       stream.send('event: resync\ndata: {}\n\n');
       await vi.waitFor(() => expect(keys.every((key) => client.getQueryState(key)?.isInvalidated)).toBe(true));
     } finally {
       stop();
     }
+  });
+
+  it.each([{ random: 0, wait: 500 }, { random: 1, wait: 3_000 }])(
+    "junta los avisos seguidos de Formularios en una sola relectura a los $wait ms y no demora los otros temas", async ({ random, wait }) => {
+      vi.useFakeTimers();
+      vi.spyOn(Math, "random").mockReturnValue(random);
+      const stream = streaming();
+      stubFetch(stream.response);
+      const client = new QueryClient();
+      remember(client, business);
+      const chats = ["whatsapp", "chats"];
+      client.setQueryData(chats, {});
+      const readFolders = vi.fn(() => Promise.resolve({}));
+      const unsubscribe = new QueryObserver(client, { queryKey: ["forms", "folders", "menu"], queryFn: readFolders }).subscribe(() => {});
+      const notice = (topic: string) => stream.send(`event: notice\ndata: {"topic":"${topic}","id":"org-1"}\n\n`);
+      const stop = watchLiveNotices(client, business);
+      try {
+        await vi.advanceTimersByTimeAsync(0);
+        readFolders.mockClear();
+        client.setQueryData(chats, {});
+        for (let index = 0; index < 10; index++) {
+          notice("forms");
+          await vi.advanceTimersByTimeAsync(1);
+        }
+        notice("whatsapp");
+        await vi.advanceTimersByTimeAsync(0);
+        expect(client.getQueryState(chats)?.isInvalidated).toBe(true);
+        await vi.advanceTimersByTimeAsync(wait - 11);
+        expect(readFolders).not.toHaveBeenCalled();
+        await vi.advanceTimersByTimeAsync(1);
+        expect(readFolders).toHaveBeenCalledOnce();
+        await vi.advanceTimersByTimeAsync(10_000);
+        expect(readFolders).toHaveBeenCalledOnce();
+
+        // El que llega después de la ventana abre otra.
+        notice("forms");
+        await vi.advanceTimersByTimeAsync(wait);
+        expect(readFolders).toHaveBeenCalledTimes(2);
+      } finally {
+        stop();
+        unsubscribe();
+      }
+    });
+
+  it("al cortar el canal no relee los formularios que esperaban su ventana", async () => {
+    vi.useFakeTimers();
+    const stream = streaming();
+    stubFetch(stream.response);
+    const client = new QueryClient();
+    const folders = ["forms", "folders"];
+    remember(client, business);
+    const stop = watchLiveNotices(client, business);
+    await vi.advanceTimersByTimeAsync(0);
+    client.setQueryData(folders, {});
+    stream.send('event: notice\ndata: {"topic":"forms","id":"org-1"}\n\n');
+    await vi.advanceTimersByTimeAsync(100);
+    stop();
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(client.getQueryState(folders)?.isInvalidated).toBe(false);
   });
 
   it("recarga documentos y Campana cuando termina una lectura", async () => {

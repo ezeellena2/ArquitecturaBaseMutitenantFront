@@ -5,7 +5,8 @@ import { MemoryRouter } from "react-router";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { permissionsOf } from "@/auth/usePermissions";
 import { configureI18n } from "@/shared/i18n";
-import type { ModuleRegistration, ModuleRouteNavigation } from "@/shared/modules/types";
+import type { ModuleDynamicPanelProps, ModuleRegistration, ModuleRouteNavigation, ModuleSidebarExtensionProps } from "@/shared/modules/types";
+import { ModuleRegistryContext } from "@/shared/modules/useModules";
 import { AppAccountsIcon, HomeIcon, ShieldCheckIcon } from "@/shared/ui/icons";
 import { businessE6Admin, consumerWithoutOrganizations, platformOperator } from "@/test/mocks/currentUsers";
 import { PrivateLayoutFrame } from "../PrivateLayoutFrame";
@@ -16,7 +17,8 @@ import { composeNavigation } from "./useNavigation";
 
 const viewport = vi.hoisted(() => ({ mobile: false }));
 vi.mock("@/shared/hooks/useMediaQuery", () => ({ useMediaQuery: () => viewport.mobile }));
-vi.mock("@/auth/useCurrentUser", () => ({ useCurrentUser: () => ({ data: businessE6Admin }) }));
+const session = vi.hoisted(() => ({ tenantId: "empresa-a" }));
+vi.mock("@/auth/useCurrentUser", () => ({ useCurrentUser: () => ({ data: { ...businessE6Admin, activeTenantId: session.tenantId } }) }));
 vi.mock("@/auth/useLiveNotices", () => ({ useLiveNotices: vi.fn() }));
 vi.mock("@/tenancy/AccessMenu", () => ({ AccessMenu: () => <button type="button">{"Cuenta"}</button> }));
 // La cantidad sale de NumberText, que espera el catálogo: acá basta el número tal cual.
@@ -24,7 +26,7 @@ vi.mock("@/shared/ui/format/NumberText", () => ({ NumberText: ({ value }: { valu
 beforeAll(async () => {
   await configureI18n([{ code: "es-AR", languageCode: "es", fallbackCulture: null, isEnabled: true, isDefault: true }]);
 });
-afterEach(() => { viewport.mobile = false; });
+afterEach(() => { viewport.mobile = false; session.tenantId = "empresa-a"; });
 
 const Two = ({ children }: { children: (count: number) => ReactNode }) => children(2);
 const panel = { labelKey: "Atención", icon: ShieldCheckIcon, Badge: Two };
@@ -47,6 +49,24 @@ const phoneOnly: ModuleRegistration = { id: "phone-only", routes: [
 ] };
 const modules = [daily, phoneOnly];
 const paths = (sections: readonly { link: { path: string } }[] | undefined) => sections?.map((section) => section.link.path);
+
+// Una sección que un módulo dibuja en el menú, con su panel al lado, como las carpetas de Formularios. El id es el de un
+// módulo con textos, que el marco espera antes de dibujar.
+const zones: ModuleRegistration = { id: "forms", routes: [], sidebarExtension: { access: "business", guard: () => "allowed",
+  SidebarSection: ({ activePanelId, onTogglePanel }: ModuleSidebarExtensionProps) => <button type="button" aria-expanded={activePanelId === "a"}
+    onClick={(event) => onTogglePanel("a", event.currentTarget)}>{"Zona"}</button>,
+  Panel: ({ onClose, onLeave }: ModuleDynamicPanelProps) => <nav aria-label="Panel de la zona">
+    <button type="button" onClick={onClose}>{"Cerrar"}</button>
+    <button type="button" onClick={onLeave}>{"Ir al listado"}</button>
+  </nav>,
+} };
+function WithZone() {
+  const navigation = composeNavigation(businessNavigation, "business", businessE6Admin, permissionsOf(businessE6Admin), modules);
+  return <ModuleRegistryContext.Provider value={[zones]}><MemoryRouter initialEntries={["/org/a/chats"]}>
+    <PrivateLayoutFrame navigation={navigation} scope="business"><h1>{"Chats"}</h1></PrivateLayoutFrame>
+  </MemoryRouter></ModuleRegistryContext.Provider>;
+}
+const openPanels = () => ["Atención", "Panel de la zona"].filter((name) => screen.queryByRole("navigation", { name }) !== null);
 
 describe("paneles y menús de los módulos", () => {
   it("la barra del teléfono lleva el Inicio, lo solo del teléfono, el núcleo y al final lo del módulo (M-WA-Chats, M-Mas-Plat, M-WA-Mensajes)", () => {
@@ -79,6 +99,38 @@ describe("paneles y menús de los módulos", () => {
     expect(screen.getByRole("navigation", { name: "Migas de pan" })).toHaveTextContent("Inicio/Atención/Chats");
     await userEvent.click(item);
     expect(screen.queryByRole("navigation", { name: "Atención" })).not.toBeInTheDocument();
+  });
+
+  it("la sección de un módulo abre su panel, uno a la vez con los del menú, y al cerrarlo devuelve el foco (E26-CM1)", async () => {
+    render(<WithZone />);
+    const zone = screen.getByRole("button", { name: "Zona" });
+    expect(openPanels()).toEqual(["Atención"]);
+
+    await userEvent.click(zone);
+    expect(openPanels()).toEqual(["Panel de la zona"]);
+    await userEvent.click(screen.getByRole("button", { name: "Cerrar" }));
+    expect(openPanels()).toEqual([]);
+    expect(zone).toHaveFocus();
+
+    // Ir a una pantalla deja el panel de esa pantalla, y abrir otro lo reemplaza sin volver al que lo abrió.
+    await userEvent.click(zone);
+    await userEvent.click(screen.getByRole("button", { name: "Ir al listado" }));
+    expect(openPanels()).toEqual(["Atención"]);
+    await userEvent.click(zone);
+    await userEvent.click(screen.getByRole("button", { name: "Atención 2" }));
+    expect(openPanels()).toEqual(["Atención"]);
+    expect(zone).not.toHaveFocus();
+  });
+
+  it("el panel de una sección no pasa a otra organización, aunque el marco siga montado", async () => {
+    const { rerender } = render(<WithZone />);
+    await userEvent.click(screen.getByRole("button", { name: "Zona" }));
+    expect(openPanels()).toEqual(["Panel de la zona"]);
+
+    session.tenantId = "empresa-b";
+    rerender(<WithZone />);
+    expect(openPanels()).toEqual([]);
+    expect(screen.getByRole("button", { name: "Zona" })).toHaveAttribute("aria-expanded", "false");
   });
 
   it("en el teléfono el contador va en la sección de la barra (M-WA-Chats)", async () => {

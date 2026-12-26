@@ -65,6 +65,9 @@ export const handlers: RequestHandler[] = [
   http.get("/api/home", () => HttpResponse.json({ organization: null, companies: [], pending: [] })),
   // La campana de los tres accesos, como la responde el back hasta la B1: sin avisos. Cada test con avisos la reemplaza.
   http.get("/api/notifications", () => HttpResponse.json({ items: [], unread: 0 })),
+  // El menú y el selector de carpetas de Formularios (E26): vacíos por defecto; cada test con carpetas los reemplaza.
+  http.get("/api/organization/forms/folders/menu", () => HttpResponse.json({ canManageFolders: false, folders: [] })),
+  http.get("/api/organization/forms/folders/options", () => HttpResponse.json({ items: [], page: 1, pageSize: 20, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false })),
   // Los permisos de un operador con lo que incluye cada uno (260); quien pide los tiene todos.
   http.get("/api/platform/permissions", () => HttpResponse.json(platformPermissionsFixture())),
   // La sección «WhatsApp» de Plataforma › Configuración, que el módulo suma a la pantalla del núcleo.

@@ -28,17 +28,22 @@ import { canStartAuthoring, startAuthoring } from "../assistant/startAuthoring";
 import { catalogDetail, catalogIdentity, catalogPath, catalogSortColumns, catalogSummary, catalogUsedByPath, compactRow, createCatalogColumns } from "../columns";
 import { CatalogDeactivationDialog, type CatalogDeactivationTarget } from "../components/catalog/CatalogDeactivationDialog";
 import { CatalogDeletionDialog, type CatalogDeletionTarget } from "../components/catalog/CatalogDeletionDialog";
+import { AssignFoldersDialog } from "../components/folders/AssignFoldersDialog";
+import { parseFolderFilter, useFolderFilter } from "../components/folders/useFolderFilter";
 import { isCatalogAsSeen, refreshCatalogs, toggleCatalogActive, type CatalogSeen } from "../lib/catalogActivation";
 import { catalogsPath } from "../registration";
 
-const catalogFilterKeys = ["source", "status"] as const;
+const catalogFilterKeys = ["source", "status", "folder"] as const;
 // Los filtros del tablero FRM-Catalogos, en su orden: todos primero y después cada origen o cada estado (262), sin cantidades.
 const sources: readonly FormCatalogSource[] = ["Manual", "Members", "Contacts"];
 const statuses = ["Active", "Inactive"] as const;
 const allValue = "all";
 const newCatalogPath = `${catalogsPath}/nuevo`;
 
-type CatalogDialog = { kind: "deactivate"; target: CatalogDeactivationTarget } | { kind: "remove"; target: CatalogDeletionTarget };
+type CatalogDialog =
+  | { kind: "deactivate"; target: CatalogDeactivationTarget }
+  | { kind: "remove"; target: CatalogDeletionTarget }
+  | { kind: "folders"; target: { id: string; name: string; trigger: HTMLElement | null } };
 /** La fila que se cambió, para devolverle el foco cuando la lista termina de releerse. */
 interface ChangedRow { readonly id: string; readonly index: number; readonly trigger: HTMLElement | null }
 
@@ -55,14 +60,17 @@ export function CatalogsPage({ me }: ModuleContentProps) {
   const navigate = useNavigate();
   const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const canManage = me.effectivePermissions.organization.includes("formcatalogs.manage");
+  const canManageFolders = me.effectivePermissions.organization.includes("forms.manage");
   const canReadForms = me.effectivePermissions.organization.includes("forms.read");
   const { filters, pagination, query, result: catalogs, paginationProps } = usePagedQuery({
     filterKeys: catalogFilterKeys, defaultSort: "name",
     toQuery: (page, values): CatalogsQuery => ({ ...page,
       source: sources.find((source) => source === values.source),
-      status: statuses.find((status) => status === values.status) }),
+      status: statuses.find((status) => status === values.status),
+      ...parseFolderFilter(values.folder) }),
     queryKey: catalogsQueryKey, queryFn: fetchCatalogs, meta: { silent: true, blocksView: true },
   });
+  const folderFilter = useFolderFilter("catalogs", filters.values.folder, (value) => filters.setFilter("folder", value));
   const counts = useQuery({ queryKey: catalogFilterCountsQueryKey, queryFn: ({ signal }) => fetchCatalogFilterCounts(signal), meta: { silent: true } });
   const rows = catalogs.data?.items ?? [];
   const repeated = repeatedNames(rows, (row) => row.name);
@@ -122,6 +130,11 @@ export function CatalogsPage({ me }: ModuleContentProps) {
     return <RowActions label={t("forms:catalog.actions.catalogMore", { name: label(row) })} title={label(row)} showMenuTitle={repeated(row)}
       pending={reactivate.isPending && reactivate.variables.seen.id === id} actions={[
         option(t("common:actions.viewDetail"), { icon: Eye, onSelect: (trigger) => openDetail(row, trigger) }),
+        option(t("forms:folders.assignFolders"), {
+          icon: Folders,
+          hidden: !saved,
+          onSelect: (trigger) => setDialog({ kind: "folders", target: { id, name: label(row), trigger } }),
+        }),
         option(t("forms:catalog.actions.usedBy"), { icon: Link2, hidden: !saved || !canReadForms, onSelect: () => openCatalog(row, catalogUsedByPath(id)) }),
         saved && isActive
           ? option(t("forms:catalog.actions.editCatalog"), { icon: Pencil, onSelect: () => openCatalog(row) })
@@ -138,7 +151,7 @@ export function CatalogsPage({ me }: ModuleContentProps) {
   const columns: Column<FormCatalogRow>[] = createCatalogColumns(t, identity);
   if (canManage) columns.push({ id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: rowActions });
 
-  const filtered = Boolean(query.source || query.status || pagination.search);
+  const filtered = Boolean(query.source || query.status || query.folderId || query.withoutFolder || pagination.search);
   const totals = counts.data;
   // Sin ningún catálogo no hay nada que buscar, filtrar ni ordenar: en la compu no va la barra; en el teléfono quedan el
   // buscador y «Filtros», sin «Ordenar por». Lo dice la lista, que sin filtros cuenta todos: el resumen de `filter-counts`
@@ -177,6 +190,7 @@ export function CatalogsPage({ me }: ModuleContentProps) {
                 onChange: (value) => filters.setFilter("status", value === allValue ? undefined : value),
                 options: [{ value: allValue, label: t("forms:catalogs.filters.allStatuses") },
                   { value: "Active", label: t("forms:catalogs.filters.active") }, { value: "Inactive", label: t("forms:catalogs.filters.inactive") }] },
+              folderFilter,
             ]}
             clearLabel={t("common:actions.clearFilters")} onClear={filters.clear} />}
           <DataTable preferList={narrow} columns={columns} rows={rows} rowKey={(catalog) => catalog.id} sort={pagination.sort} onSortChange={pagination.setSort}
@@ -218,5 +232,8 @@ export function CatalogsPage({ me }: ModuleContentProps) {
       onDone={() => changed(dialog.target.id, dialog.target.trigger)} /> : null}
     {canManage && dialog?.kind === "remove" ? <CatalogDeletionDialog target={dialog.target} onClose={() => setDialog(null)}
       onDeleted={() => changed(dialog.target.id, null)} /> : null}
+    {canManage && dialog?.kind === "folders" ? <AssignFoldersDialog kind="catalog" targetId={dialog.target.id} targetName={dialog.target.name}
+      canManageFolders={canManageFolders} returnFocusTo={dialog.target.trigger}
+      onClose={() => { changed(dialog.target.id, dialog.target.trigger); setDialog(null); }} /> : null}
   </>;
 }

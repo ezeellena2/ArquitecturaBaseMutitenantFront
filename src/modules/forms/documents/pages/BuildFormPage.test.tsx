@@ -7,8 +7,10 @@ import { changeCulture, configureI18n } from "@/shared/i18n";
 import { currentUsers } from "@/test/mocks/currentUsers";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
+import { choose } from "@/test/picker";
 import { asPhone } from "@/test/utils/phone";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
+import { serveFolderOptions } from "../../test/folders";
 
 const documentId = "00000000-0000-4000-8000-000000000034";
 const proposalId = "00000000-0000-4000-8000-000000000035";
@@ -38,7 +40,8 @@ beforeEach(async () => {
 });
 
 describe("Armar un formulario a partir de un documento", () => {
-  it("puede reintentar la propuesta y usar una plantilla sin entrar por la copia de Biblioteca", async () => {
+  it("puede reintentar la propuesta y usar una plantilla, en la carpeta elegida, sin entrar por la copia de Biblioteca", async () => {
+    serveFolderOptions();
     let attempts = 0;
     const create = vi.fn();
     const oldTemplateRequest = vi.fn();
@@ -73,9 +76,10 @@ describe("Armar un formulario a partir de un documento", () => {
     const dialog = await screen.findByRole("dialog");
     await waitFor(() => expect(dialog).toHaveTextContent("Inventario"));
     const confirm = await within(dialog).findByRole("button", { name: /usar|crear/i });
+    await choose(user, "Carpeta destino", "Área 01");
     await user.click(confirm);
     await waitFor(() => expect(create).toHaveBeenCalledExactlyOnceWith({
-      name: "Inventario de taller", prefix: "INV", templateId, proposalId,
+      name: "Inventario de taller", prefix: "INV", templateId, proposalId, folderId: "f-area-1",
     }));
     expect(oldTemplateRequest).not.toHaveBeenCalled();
   });

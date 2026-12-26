@@ -46,6 +46,7 @@ import type {
   FormDeactivationResponse,
   FormDetailResponse,
   FormFilterCountsResponse,
+  FormFolderBadge,
   FormLastRecordSummaryResponse,
   FormLifecycleResponse,
   FormOverviewResponse,
@@ -98,6 +99,14 @@ const retirementSchema = z.strictObject({
   deprecatedAtUtc: utc.nullable().optional(),
 }) satisfies z.ZodType<FormRetirementResponse>;
 
+/** Las carpetas de la fila (E26): hasta tres y cuántas son. */
+const rowFoldersSchema = z.array(z.strictObject({
+  id: z.guid(),
+  name: z.string(),
+  icon: z.string(),
+  parentName: z.string().nullable().optional(),
+})) satisfies z.ZodType<FormFolderBadge[]>;
+
 const formSummarySchema = z.strictObject({
   id: z.guid(),
   name: z.string(),
@@ -119,6 +128,8 @@ const formSummarySchema = z.strictObject({
   appOnly: z.boolean().optional(),
   whatsAppConnected: z.boolean().optional(),
   pending: z.number().int().nonnegative().nullable().optional(),
+  folders: rowFoldersSchema.optional(),
+  folderCount: z.number().int().nonnegative().optional(),
 }) satisfies z.ZodType<FormSummaryResponse>;
 
 const formOverviewSchema = z.strictObject({
@@ -132,6 +143,8 @@ const formOverviewSchema = z.strictObject({
   appOnly: z.boolean().optional(),
   whatsAppConnected: z.boolean().optional(),
   pending: z.number().int().nonnegative().nullable().optional(),
+  folders: rowFoldersSchema.optional(),
+  folderCount: z.number().int().nonnegative().optional(),
 }) satisfies z.ZodType<FormOverviewResponse>;
 
 const filterCountsSchema = z.strictObject({

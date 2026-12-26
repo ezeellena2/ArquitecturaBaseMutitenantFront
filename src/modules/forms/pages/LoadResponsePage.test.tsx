@@ -1,6 +1,6 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { holdSession } from "@/auth/sessionHold";
 import { announceSignIn } from "@/auth/signInChannel";
@@ -50,6 +50,8 @@ function deferred<T>() {
   const promise = new Promise<T>((complete) => { resolve = complete; });
   return { promise, resolve };
 }
+
+beforeAll(async () => { await import("./LoadResponsePage"); });
 
 describe("listas dependientes en la carga", () => {
   function capture(posted: unknown[]) {
@@ -144,8 +146,7 @@ describe("listas dependientes en la carga", () => {
   });
 });
 
-function setupRecords() {
-  const own = `${api}/own-records`;
+function setupRecords(own = `${api}/own-records`) {
   server.use(
     http.get(`${own}/columns`, () => HttpResponse.json({ formName: entry.name, prefix: "PED", activeVersionNumber: 4,
       canLoad: true, columns: [], versions: [4], searchLabels: [] })),
@@ -154,6 +155,69 @@ function setupRecords() {
       hasNext: false, hasPrevious: false })),
   );
 }
+
+describe("las migas de la carpeta desde la que se entró (CM1)", () => {
+  const crumbs = () => screen.getByRole("navigation", { name: "Migas de pan" });
+  const fromVisitas = { organizationId: "empresa-a", rootId: "f-ventas", rootName: "Ventas", subfolderId: "f-visitas", subfolderName: "Visitas" };
+
+  /** Entra como desde el panel de la carpeta: la ruta lleva de dónde se vino. */
+  async function enter(permissions: Parameters<typeof formsMember>[0], to: string, fromFolder = fromVisitas) {
+    const mounted = mountForms(formsMember(permissions, ["forms"]), "/org");
+    await screen.findByRole("heading", { level: 1 });
+    await act(() => mounted.router.navigate(to, { state: { fromFolder } }));
+    return mounted;
+  }
+
+  it.each([
+    ["solo ve respuestas", ["formrecords.read"], `${path}/respuestas`],
+    ["ve respuestas y administra reglas", ["formrecords.read", "formrules.manage"], `${path}/respuestas`],
+    ["ve lo que cargó", ["formrecords.create"], `${path}/respuestas`],
+    ["carga", ["formrecords.create"], `${path}/cargar`],
+    ["aprueba", ["formapprovals.decide"], `${path}/respuestas?vista=por-aprobar&respuesta=task-1`],
+  ] as const)("quien %s las ve", async (_who, permissions, to) => {
+    setupRecords();
+    setupRecords(`${api}/records`);
+    const task = { taskId: "task-1", recordId: "record-1", displayNumber: "PED-000001", submittedAtUtc: "2026-12-11T19:15:00Z", roleName: "Supervisión", respondent: null };
+    server.use(
+      http.get(`${api}/entry`, () => HttpResponse.json(entry)),
+      http.post("/api/organization/forms/documents/facets", () => HttpResponse.json({ total: 0, states: [], forms: [], companies: [] })),
+      http.get(`${api}/approvals`, () => HttpResponse.json({ items: [task], page: 1, pageSize: 10, totalCount: 1, totalPages: 1, hasPrevious: false, hasNext: false })),
+      http.get(`${api}/approvals/task-1`, () => HttpResponse.json({ ...task, formName: entry.name, reasonRequired: true, version: 1 })),
+      http.get(`${api}/approvals/task-1/continuation`, () => HttpResponse.json({ items: [], position: 1, total: 1 })),
+    );
+    await enter(permissions, to);
+    await waitFor(() => expect(crumbs()).toHaveTextContent("Inicio/Ventas/Visitas/Pedido de materiales"));
+  });
+
+  it("siguen al filtrar la planilla, al cerrar el panel de carga y al pasarlo a pantalla completa", async () => {
+    setupRecords();
+    server.use(http.get(`${api}/entry`, () => HttpResponse.json(entry)));
+    const { user, router } = await enter(["formrecords.create"], `${path}/respuestas`);
+    const whole = "Inicio/Ventas/Visitas/Pedido de materiales";
+    await waitFor(() => expect(crumbs()).toHaveTextContent(whole));
+    // Ordenar o filtrar reemplaza la dirección sin repetir de dónde se vino.
+    await act(() => router.navigate({ search: "?sort=number" }, { replace: true }));
+    await user.click(await screen.findByRole("button", { name: "Agregar respuesta" }));
+    const panel = await screen.findByRole("dialog", { name: "Nueva respuesta" });
+    await within(panel).findByRole("textbox", { name: /Observaciones/ });
+    await user.click(within(panel).getByRole("button", { name: "Cancelar" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Nueva respuesta" })).not.toBeInTheDocument());
+    expect(crumbs()).toHaveTextContent(whole);
+
+    await user.click(screen.getByRole("button", { name: "Agregar respuesta" }));
+    await user.click(await screen.findByRole("button", { name: "Pantalla completa" }));
+    await waitFor(() => expect(router.state.location.pathname).toBe(`${path}/cargar`));
+    await screen.findByRole("textbox", { name: /Observaciones/ });
+    expect(crumbs()).toHaveTextContent(whole);
+  });
+
+  it.each([["empresa-a", true], ["otra-empresa", false]] as const)("con el historial de la organización %s nombra la carpeta: %s", async (organizationId, shown) => {
+    server.use(http.get(`${api}/entry`, () => HttpResponse.json({ code: "Forms.Definition.NotFound" }, { status: 404 })));
+    await enter(["formrecords.create"], `${path}/cargar`, { ...fromVisitas, organizationId });
+    expect(await screen.findByRole("heading", { level: 1, name: "No encontramos esta página" })).toBeVisible();
+    expect(crumbs().textContent?.includes("Ventas")).toBe(shown);
+  });
+});
 
 describe("carga de una respuesta · F8", () => {
   afterEach(() => { clearAllFormRecordStates(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });

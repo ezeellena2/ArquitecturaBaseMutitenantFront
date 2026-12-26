@@ -366,6 +366,32 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "fields": []
   },
   {
+    "id": "formcatalogs.folders.assign",
+    "version": 1,
+    "kind": "edit",
+    "requirement": {
+      "kind": "organization",
+      "permission": "formcatalogs.manage"
+    },
+    "module": "forms",
+    "saveRoute": "PUT api/organization/forms/catalogs/{id}/folders",
+    "confirmation": "dialog",
+    "screen": "catalogEditor",
+    "effect": "none",
+    "target": {
+      "readRoute": "GET api/organization/forms/catalogs/{id}"
+    },
+    "fieldsFromTarget": false,
+    "fields": [
+      {
+        "name": "folders",
+        "type": "choices",
+        "required": true,
+        "maxItems": 500
+      }
+    ]
+  },
+  {
     "id": "formdocuments.discard",
     "version": 1,
     "kind": "other",
@@ -418,6 +444,148 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "effect": "none",
     "target": {
       "readRoute": "GET api/organization/forms/documents/{id}"
+    },
+    "fieldsFromTarget": false,
+    "fields": []
+  },
+  {
+    "id": "formfolders.create",
+    "version": 1,
+    "kind": "create",
+    "requirement": {
+      "kind": "organization",
+      "permission": "forms.manage"
+    },
+    "module": "forms",
+    "saveRoute": "POST api/organization/forms/folders",
+    "confirmation": "dialog",
+    "screen": "forms",
+    "effect": "none",
+    "fieldsFromTarget": false,
+    "fields": [
+      {
+        "name": "name",
+        "type": "text",
+        "required": true,
+        "maxLength": 80
+      },
+      {
+        "name": "parentFolder",
+        "type": "choice",
+        "required": false
+      },
+      {
+        "name": "icon",
+        "type": "text",
+        "required": false,
+        "maxLength": 32
+      }
+    ]
+  },
+  {
+    "id": "formfolders.edit",
+    "version": 1,
+    "kind": "edit",
+    "requirement": {
+      "kind": "organization",
+      "permission": "forms.manage"
+    },
+    "module": "forms",
+    "saveRoute": "PUT api/organization/forms/folders/{id}",
+    "confirmation": "dialog",
+    "screen": "forms",
+    "effect": "none",
+    "target": {
+      "readRoute": "GET api/organization/forms/folders/{id}"
+    },
+    "fieldsFromTarget": false,
+    "fields": [
+      {
+        "name": "name",
+        "type": "text",
+        "required": true,
+        "maxLength": 80
+      },
+      {
+        "name": "icon",
+        "type": "text",
+        "required": false,
+        "maxLength": 32
+      }
+    ]
+  },
+  {
+    "id": "formfolders.forms.assign",
+    "version": 1,
+    "kind": "edit",
+    "requirement": {
+      "kind": "organization",
+      "permission": "forms.manage"
+    },
+    "module": "forms",
+    "saveRoute": "PUT api/organization/forms/folders/{id}/forms",
+    "confirmation": "dialog",
+    "screen": "forms",
+    "effect": "none",
+    "target": {
+      "readRoute": "GET api/organization/forms/folders/{id}"
+    },
+    "fieldsFromTarget": false,
+    "fields": [
+      {
+        "name": "forms",
+        "type": "choices",
+        "required": true,
+        "maxItems": 200
+      }
+    ]
+  },
+  {
+    "id": "formfolders.move",
+    "version": 1,
+    "kind": "edit",
+    "requirement": {
+      "kind": "organization",
+      "permission": "forms.manage"
+    },
+    "module": "forms",
+    "saveRoute": "PUT api/organization/forms/folders/{id}/parent",
+    "confirmation": "dialog",
+    "screen": "forms",
+    "effect": "none",
+    "target": {
+      "readRoute": "GET api/organization/forms/folders/{id}"
+    },
+    "fieldsFromTarget": false,
+    "fields": [
+      {
+        "name": "parentFolder",
+        "type": "choice",
+        "required": false
+      },
+      {
+        "name": "icon",
+        "type": "text",
+        "required": false,
+        "maxLength": 32
+      }
+    ]
+  },
+  {
+    "id": "formfolders.remove",
+    "version": 1,
+    "kind": "remove",
+    "requirement": {
+      "kind": "organization",
+      "permission": "forms.manage"
+    },
+    "module": "forms",
+    "saveRoute": "DELETE api/organization/forms/folders/{id}",
+    "confirmation": "removeConfirmation",
+    "screen": "forms",
+    "effect": "none",
+    "target": {
+      "readRoute": "GET api/organization/forms/folders/{id}"
     },
     "fieldsFromTarget": false,
     "fields": []
@@ -572,6 +740,32 @@ export const assistantActions: readonly AssistantActionContract[] = [
     },
     "fieldsFromTarget": false,
     "fields": []
+  },
+  {
+    "id": "forms.folders.assign",
+    "version": 1,
+    "kind": "edit",
+    "requirement": {
+      "kind": "organization",
+      "permission": "forms.manage"
+    },
+    "module": "forms",
+    "saveRoute": "PUT api/organization/forms/{id}/folders",
+    "confirmation": "dialog",
+    "screen": "forms",
+    "effect": "none",
+    "target": {
+      "readRoute": "GET api/organization/forms/{id}"
+    },
+    "fieldsFromTarget": false,
+    "fields": [
+      {
+        "name": "folders",
+        "type": "choices",
+        "required": true,
+        "maxItems": 500
+      }
+    ]
   },
   {
     "id": "forms.remove",
@@ -1004,14 +1198,21 @@ export const assistantActionKeys = [
   "assistants.remove@1",
   "catalogoptions.edit@1",
   "formcatalogs.discard@1",
+  "formcatalogs.folders.assign@1",
   "formdocuments.discard@1",
   "formdocuments.record@1",
   "formdocuments.reopen@1",
+  "formfolders.create@1",
+  "formfolders.edit@1",
+  "formfolders.forms.assign@1",
+  "formfolders.move@1",
+  "formfolders.remove@1",
   "formpersondata.create@1",
   "formpersondata.edit@1",
   "formpersondata.values.edit@1",
   "formrecords.void@1",
   "forms.deactivate@1",
+  "forms.folders.assign@1",
   "forms.remove@1",
   "forms.settings.edit@1",
   "forms.settings.edit@2",

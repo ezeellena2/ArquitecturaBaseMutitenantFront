@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Outlet, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
 import { useLiveNotices } from "@/auth/useLiveNotices";
@@ -10,7 +10,7 @@ import { SessionStatusPage } from "@/auth/SessionStatusPage";
 import { useLocalStorage } from "@/shared/hooks/useLocalStorage";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { cn } from "@/shared/lib/utils";
-import { useModuleTexts } from "@/shared/modules/useModules";
+import { useModuleSidebarExtensions, useModuleTexts } from "@/shared/modules/useModules";
 import { AppBarBellProvider } from "@/shared/ui/app/AppBar";
 import { AppChromeProvider, type AppChrome } from "@/shared/ui/app/AppChrome";
 import { BottomNav, BottomNavBadge } from "@/shared/ui/app/BottomNav";
@@ -61,6 +61,32 @@ function useScrollKeysToContent(shell: RefObject<HTMLElement | null>, content: R
   }, [shell, content]);
 }
 
+/// El panel que abre una sección de un módulo, como una carpeta, uno a la vez con los del menú. Va con la organización: al
+/// pasar a otra, el marco puede seguir montado y el de la anterior no puede quedar. Al cerrarlo, el foco vuelve a quien lo abrió.
+function useDynamicPanel(tenantId: string | null) {
+  const [opened, setOpened] = useState<{ tenantId: string | null; extensionId: string; panelId: string } | null>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const panel = opened?.tenantId === tenantId ? opened : null;
+  // Después de cerrarlo y no en el momento: si lo cierra un diálogo suyo, hasta que se va no suelta el foco.
+  useEffect(() => {
+    if (panel === null) opener.current?.focus();
+  }, [panel]);
+  // Lo cierra sin mover el foco: se abre otro panel o se va a otra pantalla.
+  const drop = useCallback(() => {
+    opener.current = null;
+    setOpened(null);
+  }, []);
+  return {
+    panel,
+    drop,
+    close: () => setOpened(null),
+    toggle: (extensionId: string, panelId: string, trigger: HTMLElement) => {
+      opener.current = trigger;
+      setOpened(panel?.extensionId === extensionId && panel.panelId === panelId ? null : { tenantId, extensionId, panelId });
+    },
+  };
+}
+
 export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayoutFrameProps) {
   // Antes que nada: todo lo privado se pinta acá adentro, y varias piezas traducen claves de los módulos.
   useModuleTexts();
@@ -79,14 +105,23 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
   const { pathname } = useLocation();
   const cleanPath = pathname.replace(/\/+$/, "") || "/";
   const panelEntry = findNavigationPanelEntry(navigation, cleanPath);
+  const sidebarExtensions = useModuleSidebarExtensions(scope === "personal" ? "consumer" : scope);
   const [toggledPanel, setToggledPanel] = useState<{ pathname: string; panel: NavigationPanelKey | null; trigger?: HTMLButtonElement } | null>(null);
+  const { panel: dynamicPanel, toggle: toggleDynamicPanel, close: closeDynamicPanel, drop: dropDynamicPanel } = useDynamicPanel(user?.activeTenantId ?? null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const activeDynamicExtension = dynamicPanel
+    ? sidebarExtensions.find((ext) => ext.id === dynamicPanel.extensionId) ?? null
+    : null;
   const selectedPanel = toggledPanel?.pathname === pathname ? toggledPanel.panel : panelEntry?.panel ?? null;
-  const openPanel = selectedPanel && navigationPanel(shownNavigation, selectedPanel) ? selectedPanel : null;
-  const togglePanel = (panel: NavigationPanelKey) => setToggledPanel({ pathname, panel: openPanel === panel ? null : panel });
+  const openPanel = activeDynamicExtension ? null : (selectedPanel && navigationPanel(shownNavigation, selectedPanel) ? selectedPanel : null);
+  const togglePanel = (panel: NavigationPanelKey) => {
+    dropDynamicPanel();
+    setToggledPanel({ pathname, panel: openPanel === panel ? null : panel });
+  };
   const openAdministration = useCallback((trigger: HTMLButtonElement) => {
+    dropDynamicPanel();
     setToggledPanel({ pathname, panel: "administration", trigger });
-  }, [pathname, setToggledPanel]);
+  }, [dropDynamicPanel, pathname, setToggledPanel]);
   useEffect(() => {
     if (toggledPanel?.pathname === pathname && toggledPanel.trigger?.isConnected && openPanel === "administration") {
       closeRef.current?.focus();
@@ -186,9 +221,40 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
         onToggleAdministration={() => togglePanel("administration")}
         openModulePanel={openPanel?.startsWith("module:") ? openPanel : null}
         onToggleModulePanel={togglePanel}
+        dynamicSections={sidebarExtensions.length > 0 ? (
+          <Suspense fallback={null}>
+            {sidebarExtensions.map((ext) => (
+              <ext.SidebarSection
+                key={ext.id}
+                me={ext.me}
+                collapsed={collapsed}
+                activePanelId={dynamicPanel?.extensionId === ext.id ? dynamicPanel.panelId : null}
+                onTogglePanel={(panelId, trigger) => {
+                  setToggledPanel({ pathname, panel: null });
+                  toggleDynamicPanel(ext.id, panelId, trigger);
+                }}
+              />
+            ))}
+          </Suspense>
+        ) : undefined}
         onToggleCollapsed={() => setCollapsed((value) => !value)}
       />}
-      {!isMobile && <AdminPanel closeRef={closeRef} panel={openPanel ? navigationPanel(shownNavigation, openPanel) : null} open={openPanel !== null}
+      {!isMobile && activeDynamicExtension && dynamicPanel ? (
+        <Suspense fallback={null}>
+          <activeDynamicExtension.Panel
+            key={dynamicPanel.panelId}
+            me={activeDynamicExtension.me}
+            panelId={dynamicPanel.panelId}
+            onClose={closeDynamicPanel}
+            onLeave={() => {
+              dropDynamicPanel();
+              // La pantalla a la que va muestra su propio panel, también si ya se estaba en ella.
+              setToggledPanel(null);
+            }}
+          />
+        </Suspense>
+      ) : null}
+      {!isMobile && !activeDynamicExtension && <AdminPanel closeRef={closeRef} panel={openPanel ? navigationPanel(shownNavigation, openPanel) : null} open={openPanel !== null}
         currentLink={panelEntry?.panel === openPanel ? panelEntry.link : null}
         onClose={() => {
           setToggledPanel({ pathname, panel: null });

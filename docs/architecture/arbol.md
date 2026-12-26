@@ -152,6 +152,7 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │   │   │   ├── catalog/  el editor de un catálogo: opciones, importar, filtros y vista previa
     │   │   │   ├── design/  las tarjetas y la vista del diseño de un formulario
     │   │   │   ├── entry/  carga web de respuestas: panel, controles, adjuntos y ubicación
+    │   │   │   ├── folders/  las carpetas (E26): el menú, el panel, la hoja del teléfono y sus diálogos
     │   │   │   ├── logic/  los editores de condiciones, fórmulas y bloques de ítems (E19)
     │   │   │   ├── pdf/  vista previa y descarga de documentos de respuestas
     │   │   │   ├── personData/  «Datos de las personas» (E16): las columnas de sus tablas y el diálogo del dato
@@ -256,6 +257,7 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │   ├── time/  zona efectiva de cuenta/empresa/organización
     │   └── ui/  solo primitivas shadcn independientes de la base y piezas nuevas sin dependencias posteriores; al copiarlas, --color-* pasa a los tokens de tema.md
     │       ├── app/  el marco de app del teléfono (tableros M-*, «Criterio · Marco y pantallas»)
+    │       ├── emojis/  los emojis que se pueden elegir y su búsqueda en los dos idiomas; se descargan al abrir el selector
     │       ├── fields/  cómo se CARGA cada dato (parsea la cultura y emite el contrato)
     │       └── format/  cómo se VE cada dato (siempre por acá)
     ├── tenancy/  accesos (B2C / B2B / plataforma)

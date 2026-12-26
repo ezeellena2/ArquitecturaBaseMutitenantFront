@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient, type QueryKey, type UseQueryResult } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
-import { Ban, BookOpen, ChevronDown, Copy, Eye, FilePlus2, FileText, FolderOpen, Pencil, Plus, RotateCcw, Trash2 } from "lucide-react";
+import { Ban, BookOpen, ChevronDown, Copy, Eye, FilePlus2, FileText, FolderOpen, Folders, Pencil, Plus, RotateCcw, Trash2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearchParams } from "react-router";
@@ -59,13 +59,16 @@ import {
   ownEntrySortColumns,
 } from "../columns";
 import { CopyFormDialog } from "../components/CopyFormDialog";
+import { AssignFoldersDialog } from "../components/folders/AssignFoldersDialog";
+import { parseFolderFilter, useFolderFilter, type FolderFilterParams } from "../components/folders/useFolderFilter";
 import { DeactivateFormDialog, RemoveFormDialog, RemoveFormProposalDialog } from "../components/LifecycleDialogs";
 import { isFormActivePublished, isFormDeactivated, openPublicationReason, removeDisabledReason } from "../lib/formLifecycle";
 import { canCreateFormRecords, canDecideFormApprovals, canReadFormRecords, canReadForms, formApprovalQueuePath, formEntryPath, formRecordsPath,
   formsPath, templateLibraryPath } from "../registration";
 
-const formFilterKeys = ["status"] as const;
-const overviewFilterKeys = ["status"] as const;
+const formFilterKeys = ["status", "folder"] as const;
+const overviewFilterKeys = ["status", "folder"] as const;
+const approvalOnlyFilterKeys = ["folder"] as const;
 /** «Estado» (79 y 262): sin nada elegido, los activos (publicados y borradores); «Dados de baja», aparte (E17). */
 const statusFilters = ["Published", "Drafts", "Deactivated"] as const;
 /** Quien solo ve respuestas filtra Activos o Dados de baja (E17): si no, no llegaría a las respuestas de un dado de baja. */
@@ -73,7 +76,6 @@ const overviewStatusFilters = ["Deactivated"] as const;
 const deactivatedValue = "Deactivated";
 const allValue = "all";
 const pendingApprovalStatus = "pendingApproval";
-const noFilters = [] as const;
 const noSort: readonly SortableColumn[] = [];
 const newFormPath = `${formsPath}/nuevo`;
 
@@ -126,7 +128,7 @@ function entryRowActions(form: Pick<FormEntryListItem, "id" | "name"> & Paramete
 
 /** Lo elegido en el ⋮ de una fila que se abre sobre la lista (M-FRM-Formularios-17: «Copiar», «Dar de baja» y «Borrar»). */
 interface FormListAction {
-  readonly kind: "copy" | "deactivate" | "remove";
+  readonly kind: "copy" | "deactivate" | "remove" | "folders";
   readonly form: FormSummaryResponse;
   /** El ⋮ de la fila, que recupera el foco cuando se cierra el diálogo. */
   readonly trigger: HTMLButtonElement | null;
@@ -136,7 +138,23 @@ interface FormListAction {
  * El diálogo de lo elegido en el ⋮, sobre la lista, con `listAction` y su cierre: «Dar de baja» y «Borrar», LifecycleDialogs
  * (E17 F3), con el foco de vuelta en el ⋮ de la fila; «Copiar», CopyFormDialog (E17 F4), que al terminar abre la copia.
  */
-function FormListActionDialog({ action, onClose }: { readonly action: FormListAction; readonly onClose: () => void }): ReactNode {
+function FormListActionDialog({ action, canManageFolders, onClose }: {
+  readonly action: FormListAction;
+  readonly canManageFolders: boolean;
+  readonly onClose: () => void;
+}): ReactNode {
+  if (action.kind === "folders") {
+    return (
+      <AssignFoldersDialog
+        kind="form"
+        targetId={action.form.id}
+        targetName={action.form.name}
+        canManageFolders={canManageFolders}
+        returnFocusTo={action.trigger}
+        onClose={onClose}
+      />
+    );
+  }
   if (action.kind === "deactivate") return <DeactivateFormDialog form={action.form} returnFocusTo={action.trigger} onClose={onClose} />;
   if (action.kind === "remove") return <RemoveFormDialog form={action.form} returnFocusTo={action.trigger} onClose={onClose} />;
   return <CopyFormDialog form={action.form} returnFocusTo={action.trigger} onClose={onClose} />;
@@ -166,6 +184,13 @@ function formRowActions(form: FormSummaryResponse, input: {
     canManage
       ? { ...option("edit"), icon: Pencil, onSelect: () => navigate(formPath(form.id)) }
       : { ...option("view"), icon: FolderOpen, onSelect: () => navigate(formPath(form.id)) },
+    {
+      label: t("forms:folders.assignFolders"),
+      accessibleName: t("forms:folders.assignFolders"),
+      icon: Folders,
+      hidden: !canManage,
+      onSelect: (trigger) => open({ kind: "folders", form, trigger }),
+    },
     { ...option("reactivate"), icon: RotateCcw, hidden: !canPublish || !isFormDeactivated(form), disabledReason: publishing,
       onSelect: () => navigate(formReactivatePath(form.id)) },
     { ...option("copy"), icon: Copy, hidden: !canManage, onSelect: (trigger) => open({ kind: "copy", form, trigger }) },
@@ -195,25 +220,25 @@ function statusFilterOf(
 }
 
 /**
- * Cuántos hay en el estado elegido, sin la búsqueda: la banda lo sigue diciendo mientras se busca. En ese caso sale de su primera
- * página, que suele estar en la caché. Va `undefined` mientras carga y `null` si no se pudo contar.
+ * Cuántos hay en el estado elegido, sin la búsqueda ni la carpeta: la banda lo sigue diciendo mientras se busca o se filtra. En
+ * ese caso sale de su primera página, que suele estar en la caché. Va `undefined` mientras carga y `null` si no se pudo contar.
  */
-function useStatusTotal<TQuery extends { search?: string | null }, TPage extends { totalCount: number }>(
+function useStatusTotal<TQuery extends { search?: string | null } & FolderFilterParams, TPage extends { totalCount: number }>(
   query: TQuery,
   result: Pick<UseQueryResult<TPage>, "data" | "isPlaceholderData">,
   firstPage: TQuery,
   queryKey: (query: TQuery) => QueryKey,
   fetchPage: (query: TQuery, signal?: AbortSignal) => Promise<TPage>,
 ): number | null | undefined {
-  const searching = Boolean(query.search);
-  const unsearched = useQuery({
+  const narrowed = Boolean(query.search || query.folderId || query.withoutFolder);
+  const whole = useQuery({
     queryKey: queryKey(firstPage),
     queryFn: ({ signal }) => fetchPage(firstPage, signal),
-    enabled: searching,
+    enabled: narrowed,
     meta: { silent: true },
   });
-  if (!searching && !result.isPlaceholderData) return result.data?.totalCount;
-  return unsearched.data?.totalCount ?? (searching && unsearched.isError ? null : undefined);
+  if (!narrowed && !result.isPlaceholderData) return result.data?.totalCount;
+  return whole.data?.totalCount ?? (narrowed && whole.isError ? null : undefined);
 }
 
 function FormsListLayout<TRow extends { id: string }>({
@@ -296,8 +321,7 @@ function FormsListLayout<TRow extends { id: string }>({
       <Surface className="overflow-hidden rounded-2xl max-md:mx-3 max-md:mt-3">
         {emptyList && !phone ? null : (
           <FilterBar
-            // Sin filtros ni orden que ofrecer, el teléfono lleva solo el buscador.
-            phoneTools={filterItems.length > 0 || sortColumns.length > 0 ? "compact" : "inline"}
+            phoneTools="compact"
             className="rounded-none border-0 md:p-4"
             sort={emptyList ? undefined : { columns: sortColumns, value: sort, onChange: onSortChange }}
             screen={t("forms:nav.forms")}
@@ -368,11 +392,13 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
       ...page,
       sort: normalizeSort(page.sort, allowedSortFields, canDecide),
       status: canDecide && values.status === pendingApprovalStatus ? pendingApprovalStatus : statusFilters.find((entry) => entry === values.status),
+      ...parseFolderFilter(values.folder),
     }),
     queryKey: formsQueryKey,
     queryFn: fetchForms,
     meta: { silent: true, blocksView: true },
   });
+  const folderFilter = useFolderFilter("forms", filters.values.folder, (value) => filters.setFilter("folder", value));
 
   const counts = useQuery({
     queryKey: formFilterCountsQueryKey,
@@ -416,7 +442,7 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
     columns.push({ id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: rowActions });
   }
   const effectiveSort = normalizeSort(pagination.sort, allowedSortFields, canDecide);
-  const filtered = Boolean(query.status || pagination.search);
+  const filtered = Boolean(query.status || query.folderId || query.withoutFolder || pagination.search);
   const deactivatedCount = counts.data?.deactivated ?? 0;
   // Sin activos pero con dados de baja, la barra queda: es por donde se llega a ellos (E17).
   const emptyList = !filtered && !query.search && !forms.isPlaceholderData && forms.data?.totalCount === 0 && deactivatedCount === 0;
@@ -432,7 +458,7 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
         </>
     : counts.isError ? null : undefined;
   // Los que tienen algo por aprobar no están en `filter-counts`: se cuentan con su propia lista, solo si se eligió ese estado.
-  const pendingTotal = useStatusTotal(query.status === pendingApprovalStatus ? query : { ...query, search: undefined }, forms,
+  const pendingTotal = useStatusTotal(query.status === pendingApprovalStatus ? query : {}, forms,
     { page: 1, pageSize: 10, sort: normalizeSort(undefined, allowedSortFields, canDecide), status: query.status }, formsQueryKey, fetchForms);
   const summary = query.status !== pendingApprovalStatus ? statusSummary
     : pendingTotal == null ? pendingTotal : t("forms:approval.formsSummary", countOf(format, pendingTotal));
@@ -457,7 +483,7 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
       onSortChange={pagination.setSort}
       searchValue={pagination.search ?? ""}
       onSearchChange={pagination.setSearch}
-      filterItems={[statusFilter]}
+      filterItems={[statusFilter, folderFilter]}
       filtered={filtered}
       emptyList={emptyList}
       onClear={filters.clear}
@@ -480,7 +506,7 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
       {(form) => formDetail(form, label(form), t, { canReadRecords, canDecide })}
     </QuickDetail> : null}
     {/* Con `?proposal=<id>` de un borrado que propone el asistente, la confirmación abre sobre el formulario que nombra (E17 F6). */}
-    {listAction ? <FormListActionDialog action={listAction} onClose={() => setListAction(null)} /> : <RemoveFormProposalDialog canManage={canDesign} />}
+    {listAction ? <FormListActionDialog action={listAction} canManageFolders={canDesign} onClose={() => setListAction(null)} /> : <RemoveFormProposalDialog canManage={canDesign} />}
   </>;
 }
 
@@ -498,11 +524,13 @@ function FormsOverviewView({ me }: ModuleContentProps) {
       ...page,
       sort: normalizeSort(page.sort, validOverviewSortFields, canDecide),
       status: canDecide && values.status === pendingApprovalStatus ? pendingApprovalStatus : overviewStatusFilters.find((entry) => entry === values.status),
+      ...parseFolderFilter(values.folder),
     }),
     queryKey: formsOverviewQueryKey,
     queryFn: fetchFormsOverview,
     meta: { silent: true, blocksView: true },
   });
+  const folderFilter = useFolderFilter("forms", filters.values.folder, (value) => filters.setFilter("folder", value));
 
   // El resumen cuenta los del estado elegido sin la búsqueda: «4 activos» o «1 dado de baja» (FRM-Formularios-17).
   const total = useStatusTotal(query, overview,
@@ -514,7 +542,7 @@ function FormsOverviewView({ me }: ModuleContentProps) {
   const columns = createFormOverviewColumns(t, identity);
   if (rows.some(rowActions)) columns.push({ id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: rowActions });
   const effectiveSort = normalizeSort(pagination.sort, validOverviewSortFields, canDecide);
-  const filtered = Boolean(query.status || pagination.search);
+  const filtered = Boolean(query.status || query.folderId || query.withoutFolder || pagination.search);
   const noActive = !filtered && !query.search && !overview.isPlaceholderData && overview.data?.totalCount === 0;
   // Sin activos, la barra se va solo si tampoco hay dados de baja: sin `filter-counts`, lo pregunta la primera página de
   // «Dados de baja», la misma que se lee al elegirlo (E17).
@@ -552,7 +580,7 @@ function FormsOverviewView({ me }: ModuleContentProps) {
       onSortChange={pagination.setSort}
       searchValue={pagination.search ?? ""}
       onSearchChange={pagination.setSearch}
-      filterItems={[statusFilter]}
+      filterItems={[statusFilter, folderFilter]}
       filtered={filtered}
       emptyList={emptyList}
       onClear={filters.clear}
@@ -573,17 +601,19 @@ function FormsOwnEntriesView({ canDecide }: { canDecide: boolean }) {
       ...page,
       sort: ownSorts.find((sort) => sort === page.sort) ?? "name",
       status: values.status === "deactivated" ? "deactivated" : undefined,
+      ...parseFolderFilter(values.folder),
     }),
     queryKey: formEntriesQueryKey,
     queryFn: fetchFormEntries,
     meta: { silent: true, blocksView: true },
   });
+  const folderFilter = useFolderFilter("forms", filters.values.folder, (value) => filters.setFilter("folder", value));
   const rows = result.data?.items ?? [];
   const identity = (form: FormEntryListItem) => formLinkIdentity(form, formRecordsPath(form.id));
   const rowActions = (form: FormEntryListItem) => entryRowActions(form, t, navigate);
   const columns = createOwnEntryColumns(t, identity);
   if (rows.some(rowActions)) columns.push({ id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: rowActions });
-  const filtered = Boolean(query.status || pagination.search);
+  const filtered = Boolean(query.status || query.folderId || query.withoutFolder || pagination.search);
   const noActive = !filtered && !query.search && !result.isPlaceholderData && result.data?.totalCount === 0;
   const deactivatedPage: FormEntryListQuery = { page: 1, pageSize: 10, sort: "name", status: "deactivated" };
   const deactivated = useQuery({
@@ -606,7 +636,7 @@ function FormsOwnEntriesView({ canDecide }: { canDecide: boolean }) {
     filterItems={[statusFilterOf(t, query.status, (value) => filters.setFilter("status", value), [
       { value: "deactivated", label: t("forms:forms.filters.deactivated") },
       ...pendingFilter(t, canDecide),
-    ])]}
+    ]), folderFilter]}
     filtered={filtered} emptyList={emptyList} onClear={filters.clear} result={result} paginationProps={paginationProps}
   />;
 }
@@ -619,27 +649,36 @@ function FormsOwnEntriesView({ canDecide }: { canDecide: boolean }) {
  */
 function FormsApprovalsView({ canCreate }: { canCreate: boolean }) {
   const { t } = useTranslation(["forms", "common"]);
-  const { filters, pagination, result, paginationProps } = usePagedQuery({
-    filterKeys: canCreate ? overviewFilterKeys : noFilters,
-    toQuery: ({ page, pageSize, search }): FormWorkflowSearchQuery => ({ page, pageSize, search }),
+  const { filters, pagination, query, result, paginationProps } = usePagedQuery({
+    filterKeys: canCreate ? overviewFilterKeys : approvalOnlyFilterKeys,
+    toQuery: ({ page, pageSize, search }, values): FormWorkflowSearchQuery => ({
+      page,
+      pageSize,
+      search,
+      ...parseFolderFilter(values.folder),
+    }),
     queryKey: pendingFormApprovalsQueryKey,
     queryFn: fetchPendingFormApprovals,
     meta: { silent: true, blocksView: true },
   });
+  const folderFilter = useFolderFilter("forms", filters.values.folder, (value) => filters.setFilter("folder", value));
   type PendingForm = PagedPendingFormApprovals["items"][number];
   const identity = (form: PendingForm) => formLinkIdentity(form, formApprovalQueuePath(form.id));
-  const filtered = Boolean(pagination.search);
+  const filtered = Boolean(query.folderId || query.withoutFolder || pagination.search);
   return <FormsListLayout
     summary={null} canDesign={false} columns={createApprovalColumns(t, identity)} sortColumns={noSort} rows={result.data?.items ?? []}
     mobileRow={(form) => compactRow(identity(form), t("forms:approval.pendingCount", { count: form.pending ?? 0 }))}
     searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch}
     sort={undefined} onSortChange={pagination.setSort} filtered={filtered}
-    filterItems={canCreate ? [statusFilterOf(t, pendingApprovalStatus, (value) => filters.setFilter("status", value), [
-      { value: "deactivated", label: t("forms:forms.filters.deactivated") }, ...pendingFilter(t, true),
-    ])] : []}
+    filterItems={[
+      ...(canCreate ? [statusFilterOf(t, pendingApprovalStatus, (value) => filters.setFilter("status", value), [
+        { value: "deactivated", label: t("forms:forms.filters.deactivated") }, ...pendingFilter(t, true),
+      ])] : []),
+      folderFilter,
+    ]}
     emptyList={!canCreate && !filtered && !result.isPlaceholderData && result.data?.totalCount === 0}
     emptyTitle={!filtered ? t("forms:approval.noPending") : undefined}
-    onClear={() => pagination.setSearch("")} result={result} paginationProps={paginationProps}
+    onClear={filters.clear} result={result} paginationProps={paginationProps}
   />;
 }
 
