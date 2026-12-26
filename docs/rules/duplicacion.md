@@ -8,6 +8,7 @@
   - leer una fecha o un número escritos: `shared/format/parsers.ts`;
   - listados: `usePagedQuery`, `useCursorList`, `DataTable`, `LoadMore` y, por cursor con tabla, `CursorTable` ([paginado-y-listados](paginado-y-listados.md));
   - ediciones y altas: `useEditForm`, `useEditPage`, `useIdempotentMutation` y `useResourceAction` ([datos-y-api](datos-y-api.md), [formularios](formularios.md));
+  - el botón final de un diálogo: `useSingleSend`, para que dos toques seguidos no manden dos pedidos;
   - elegir de una lista: `Picker`; confirmar con un motivo en Plataforma: `ReasonDialog`;
   - un archivo que el servidor arma en el momento (el Excel de las respuestas, el de un reporte): `useBlobDownload`, con el doble clic y el desmontaje resueltos;
   - utilidades: `shared/lib/` (portapapeles, descargas, `orderLike`, `sameList`).

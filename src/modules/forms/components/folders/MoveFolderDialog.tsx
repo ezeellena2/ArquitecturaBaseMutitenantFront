@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useId, useMemo, useState, type FormEvent } from "react";
+import { useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
@@ -7,6 +7,7 @@ import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
 import { useAssistantProposalFieldReview } from "@/shared/assistant-actions";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
+import { useSingleSend } from "@/shared/hooks/useSingleSend";
 import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
@@ -67,6 +68,7 @@ export function MoveFolderDialog({ folder, proposal, onClose, onMoved, returnFoc
   const client = useQueryClient();
   const formId = useId();
   const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo);
+  const once = useSingleSend();
   const review = useAssistantProposalFieldReview();
 
   const placeOf = (parentFolderId: string | null | undefined, name: string | null | undefined, icon?: string | null): FolderPlace[] =>
@@ -106,8 +108,7 @@ export function MoveFolderDialog({ folder, proposal, onClose, onMoved, returnFoc
     label: t("forms:folders.dialogs.moveInside", { name: place.name }), icon: place.icon ? <Emoji emoji={place.icon} className="size-4.5" /> : undefined });
   const chosen = roots.knownItems.find((item) => item.id === destination) ?? places.find((place) => place.id === destination);
 
-  async function submit(event: FormEvent) {
-    event.preventDefault();
+  async function submit() {
     if (saving || wait.isRunning || reload.changed || reload.gone || !isDirty) return;
     const parentFolderId = destination === menuValue ? null : destination;
     try {
@@ -140,7 +141,7 @@ export function MoveFolderDialog({ folder, proposal, onClose, onMoved, returnFoc
           {proposal?.changedSince && !reload.gone ? <Banner tone="warning">{t("forms:folders.dialogs.changedSince")}</Banner> : null}
           <FormError message={failure && !destinationError ? apiErrorMessage(failure, t) : null} />
           {folder.systemKey ? <FormError tone="info" message={t("forms:folders.systemLocked")} /> : reload.gone ? null : (
-            <form id={formId} noValidate className="flex flex-col gap-3.5" onSubmit={(event) => void submit(event)}>
+            <form id={formId} noValidate className="flex flex-col gap-3.5" onSubmit={(event) => { event.preventDefault(); void once(submit); }}>
               <FormField label={t("forms:folders.dialogs.moveDestination")} error={destinationError} warning={doubt?.warning}>
                 <Picker
                   value={destination}

@@ -5,6 +5,7 @@ import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
 import { useFormat } from "@/shared/format/useFormat";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
+import { useSingleSend } from "@/shared/hooks/useSingleSend";
 import { Button } from "@/shared/ui/button";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { Dialog, DialogBody, DialogContent, DialogFooter } from "@/shared/ui/dialog";
@@ -38,6 +39,7 @@ export function DeleteFolderDialog({ folder, proposed = false, onClose, onDelete
   const format = useFormat();
   const client = useQueryClient();
   const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo);
+  const once = useSingleSend();
   const cancel = useRef<HTMLButtonElement>(null);
 
   const detail = useQuery({
@@ -109,7 +111,7 @@ export function DeleteFolderDialog({ folder, proposed = false, onClose, onDelete
               disabledReason={reload.changed ? t("forms:folders.dialogs.conflictReason") : undefined}
               pending={remove.isPending}
               pendingLabel={t("forms:folders.dialogs.deleting")}
-              onClick={() => void confirmDelete()}
+              onClick={() => void once(confirmDelete)}
             >
               {wait.label ?? t("forms:folders.dialogs.deleteConfirm")}
             </Button>

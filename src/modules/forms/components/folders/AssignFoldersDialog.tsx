@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
-import { Fragment, useId, useMemo, useState, type FormEvent } from "react";
+import { Fragment, useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
@@ -8,6 +8,7 @@ import { countOf } from "@/shared/format/countOf";
 import { useFormat } from "@/shared/format/useFormat";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
+import { useSingleSend } from "@/shared/hooks/useSingleSend";
 import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
 import { Dialog, DialogBody, DialogContent, DialogFooter } from "@/shared/ui/dialog";
@@ -59,6 +60,7 @@ export function AssignFoldersDialog({ kind, targetId, targetName, canManageFolde
   const format = useFormat();
   const client = useQueryClient();
   const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo);
+  const once = useSingleSend();
   const createFormId = useId();
   const catalog = kind === "catalog";
 
@@ -183,10 +185,11 @@ export function AssignFoldersDialog({ kind, targetId, targetName, canManageFolde
     void invalidateFolderCaches(client);
   }
 
-  function submitCreate(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (create.isPending || createWait.isRunning || !fields.validate(event.currentTarget)) return;
-    create.mutate({ name: fields.name, icon: fields.icon, parentFolderId: null }, { onSuccess: onCreated });
+  async function submitCreate(form: HTMLFormElement) {
+    if (create.isPending || createWait.isRunning || !fields.validate(form)) return;
+    // Si falla, el motivo queda en los campos (`createErrors`).
+    const folder = await create.mutateAsync({ name: fields.name, icon: fields.icon, parentFolderId: null }).catch(() => null);
+    if (folder) onCreated(folder);
   }
 
   const assignView = (
@@ -241,7 +244,7 @@ export function AssignFoldersDialog({ kind, targetId, targetName, canManageFolde
             disabledReason={reload.changed ? t("forms:folders.dialogs.conflictReason") : undefined}
             pending={saving}
             pendingLabel={t("forms:folders.dialogs.saving")}
-            onClick={() => void submit()}
+            onClick={() => void once(submit)}
           >
             {wait.label ?? t("common:actions.save")}
           </Button>
@@ -256,7 +259,8 @@ export function AssignFoldersDialog({ kind, targetId, targetName, canManageFolde
       <FolderDialogHeader title={t("forms:folders.dialogs.createTitle")} />
       <DialogBody>
         <FormError message={createErrors.general} />
-        <form id={createFormId} noValidate className="flex flex-col gap-3.5" onSubmit={submitCreate}>
+        <form id={createFormId} noValidate className="flex flex-col gap-3.5"
+          onSubmit={(event) => { event.preventDefault(); void once(() => submitCreate(event.currentTarget)); }}>
           <FolderFields fields={fields} saving={create.isPending} errors={createErrors} onEdit={clearCreateError} />
         </form>
       </DialogBody>
