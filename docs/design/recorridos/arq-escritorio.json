@@ -1,0 +1,245 @@
+{
+  "titulo": "ARQ · Trabajos de Plataforma · Escritorio",
+  "pasos": [
+    {
+      "tablero": "ARQ-Horarios.dc.html",
+      "titulo": "Horarios",
+      "actor": "Operador de Plataforma",
+      "texto": "Los trabajos instalados, con cómo terminó cada uno y cuándo vuelve a correr. Es el listado aprobado JP1-Tareas en su lugar nuevo, con nombres más claros, una columna para el resultado y primero lo que requiere atención.",
+      "tweaks": {
+        "estado": "Uno a medias"
+      },
+      "avanzar": "Tocá Limpieza de límites de uso y mirá qué pasó y si hay que hacer algo. Después, Qué está trabado.",
+      "resultado": "Los trabajos instalados, con cómo terminó cada uno y cuándo vuelve a correr. Es el listado aprobado JP1-Tareas en su lugar nuevo, con nombres más claros, una columna para el resultado y primero lo que requiere atención.",
+      "ruta": "Plataforma / Administración / Trabajos"
+    },
+    {
+      "tablero": "ARQ-Horarios.dc.html",
+      "titulo": "Horarios · Todas las palabras",
+      "actor": "Operador de Plataforma",
+      "texto": "Los trabajos instalados, con cómo terminó cada uno y cuándo vuelve a correr. Es el listado aprobado JP1-Tareas en su lugar nuevo, con nombres más claros, una columna para el resultado y primero lo que requiere atención.",
+      "tweaks": {
+        "estado": "Todas las palabras"
+      },
+      "avanzar": "Seguí con el próximo estado.",
+      "resultado": "Se entiende sin mirar el color.",
+      "ruta": "Plataforma / Administración / Trabajos"
+    },
+    {
+      "tablero": "ARQ-Horarios.dc.html",
+      "titulo": "Horarios · Ficha de un trabajo",
+      "actor": "Operador de Plataforma",
+      "texto": "Los trabajos instalados, con cómo terminó cada uno y cuándo vuelve a correr. Es el listado aprobado JP1-Tareas en su lugar nuevo, con nombres más claros, una columna para el resultado y primero lo que requiere atención.",
+      "tweaks": {
+        "estado": "Ficha de un trabajo"
+      },
+      "avanzar": "Seguí con el próximo estado.",
+      "resultado": "Se entiende sin mirar el color.",
+      "ruta": "Plataforma / Administración / Trabajos"
+    },
+    {
+      "tablero": "ARQ-Resumen.dc.html",
+      "titulo": "Qué está trabado",
+      "actor": "Operador de Plataforma",
+      "texto": "Qué función se frenó, desde cuándo, a cuántos les pega y qué hacer, para todo el servicio y sin nombrar organizaciones.",
+      "tweaks": {
+        "estado": "Con problemas"
+      },
+      "avanzar": "Tocá Archivos y leé qué pasa mientras tanto. Después, Detalle técnico.",
+      "resultado": "Qué función se frenó, desde cuándo, a cuántos les pega y qué hacer, para todo el servicio y sin nombrar organizaciones.",
+      "ruta": "Plataforma / Administración / Trabajos"
+    },
+    {
+      "tablero": "ARQ-Resumen.dc.html",
+      "titulo": "Qué está trabado · Correos frenados",
+      "actor": "Operador de Plataforma",
+      "texto": "Qué función se frenó, desde cuándo, a cuántos les pega y qué hacer, para todo el servicio y sin nombrar organizaciones.",
+      "tweaks": {
+        "estado": "Correos frenados"
+      },
+      "avanzar": "Seguí con el próximo estado.",
+      "resultado": "Se entiende sin mirar el color.",
+      "ruta": "Plataforma / Administración / Trabajos"
+    },
+    {
+      "tablero": "ARQ-Resumen.dc.html",
+      "titulo": "Qué está trabado · Todo al día",
+      "actor": "Operador de Plataforma",
+      "texto": "Qué función se frenó, desde cuándo, a cuántos les pega y qué hacer, para todo el servicio y sin nombrar organizaciones.",
+      "tweaks": {
+        "estado": "Todo al día"
+      },
+      "avanzar": "Seguí con el próximo estado.",
+      "resultado": "Se entiende sin mirar el color.",
+      "ruta": "Plataforma / Administración / Trabajos"
+    },
+    {
+      "tablero": "ARQ-Resumen.dc.html",
+      "titulo": "Qué está trabado · Error recuperable",
+      "actor": "Operador de Plataforma",
+      "texto": "Qué función se frenó, desde cuándo, a cuántos les pega y qué hacer, para todo el servicio y sin nombrar organizaciones.",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "avanzar": "Seguí con el próximo estado.",
+      "resultado": "Se entiende sin mirar el color.",
+      "ruta": "Plataforma / Administración / Trabajos"
+    },
+    {
+      "tablero": "ARQ-Resumen.dc.html",
+      "titulo": "Qué está trabado · Detalle, en la entrega 3",
+      "actor": "Operador de Plataforma",
+      "texto": "Qué función se frenó, desde cuándo, a cuántos les pega y qué hacer, para todo el servicio y sin nombrar organizaciones.",
+      "tweaks": {
+        "estado": "Detalle, en la entrega 3"
+      },
+      "avanzar": "Seguí con el próximo estado.",
+      "resultado": "Se entiende sin mirar el color.",
+      "ruta": "Plataforma / Administración / Trabajos"
+    },
+    {
+      "tablero": "ARQ-Diagnostico.dc.html",
+      "titulo": "Detalle técnico",
+      "actor": "Operador de Plataforma",
+      "texto": "Qué mensaje tiene problemas y qué escucha la copia que contestó, para quien mantiene el servicio. Lo que no se mide lo dice.",
+      "tweaks": {
+        "estado": "Al día"
+      },
+      "avanzar": "Volvé a Trabajos.",
+      "resultado": "Qué mensaje tiene problemas y qué escucha la copia que contestó, para quien mantiene el servicio. Lo que no se mide lo dice.",
+      "ruta": "Plataforma / Administración / Trabajos / Detalle técnico"
+    },
+    {
+      "tablero": "ARQ-Diagnostico.dc.html",
+      "titulo": "Detalle técnico · Una escucha apagada",
+      "actor": "Operador de Plataforma",
+      "texto": "Qué mensaje tiene problemas y qué escucha la copia que contestó, para quien mantiene el servicio. Lo que no se mide lo dice.",
+      "tweaks": {
+        "estado": "Una escucha apagada"
+      },
+      "avanzar": "Seguí con el próximo estado.",
+      "resultado": "Se entiende sin mirar el color.",
+      "ruta": "Plataforma / Administración / Trabajos / Detalle técnico"
+    },
+    {
+      "tablero": "ARQ-Inicio.dc.html",
+      "titulo": "El renglón en Inicio",
+      "actor": "Operador de Plataforma",
+      "texto": "Inicio de Plataforma como es hoy, con un grupo nuevo arriba de Para resolver. Dice qué es lo más urgente y cuántas cosas más hay. Sin nada para mirar, no aparece.",
+      "tweaks": {
+        "estado": "Con algo para mirar"
+      },
+      "avanzar": "Tocá Revisar y llegá a Qué está trabado.",
+      "resultado": "Inicio de Plataforma como es hoy, con un grupo nuevo arriba de Para resolver. Dice qué es lo más urgente y cuántas cosas más hay. Sin nada para mirar, no aparece.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "ARQ-Inicio.dc.html",
+      "titulo": "El renglón en Inicio · Correo caído",
+      "actor": "Operador de Plataforma",
+      "texto": "Inicio de Plataforma como es hoy, con un grupo nuevo arriba de Para resolver. Dice qué es lo más urgente y cuántas cosas más hay. Sin nada para mirar, no aparece.",
+      "tweaks": {
+        "estado": "Correo caído"
+      },
+      "avanzar": "Seguí con el próximo estado.",
+      "resultado": "Se entiende sin mirar el color.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "ARQ-Colas.dc.html",
+      "titulo": "Una organización",
+      "actor": "Operador de Plataforma",
+      "texto": "Los casos de una sola organización, después de elegirla y decir por qué. Queda registrado.",
+      "tweaks": {
+        "estado": "Con casos"
+      },
+      "avanzar": "Tocá Difusión D42.",
+      "resultado": "Los casos de una sola organización, después de elegirla y decir por qué. Queda registrado.",
+      "ruta": "Plataforma / Administración / Trabajos / Organización"
+    },
+    {
+      "tablero": "ARQ-Colas.dc.html",
+      "titulo": "Una organización · Elegir organización",
+      "actor": "Operador de Plataforma",
+      "texto": "Los casos de una sola organización, después de elegirla y decir por qué. Queda registrado.",
+      "tweaks": {
+        "estado": "Elegir organización"
+      },
+      "avanzar": "Seguí con el próximo estado.",
+      "resultado": "Se entiende sin mirar el color.",
+      "ruta": "Plataforma / Administración / Trabajos / Organización"
+    },
+    {
+      "tablero": "ARQ-Operacion.dc.html",
+      "titulo": "Un caso",
+      "actor": "Operador de Plataforma",
+      "texto": "Qué pasó en orden, qué se sabe, qué no se puede afirmar y qué hacer. Aceptado por Meta no quiere decir que llegó.",
+      "tweaks": {
+        "estado": "Difusión en pausa"
+      },
+      "avanzar": "Tocá Ver los envíos.",
+      "resultado": "Qué pasó en orden, qué se sabe, qué no se puede afirmar y qué hacer. Aceptado por Meta no quiere decir que llegó.",
+      "ruta": "Plataforma / Administración / Trabajos / Organización / Caso"
+    },
+    {
+      "tablero": "ARQ-Operacion.dc.html",
+      "titulo": "Un caso · Aviso sin destinatario",
+      "actor": "Operador de Plataforma",
+      "texto": "Qué pasó en orden, qué se sabe, qué no se puede afirmar y qué hacer. Aceptado por Meta no quiere decir que llegó.",
+      "tweaks": {
+        "estado": "Aviso sin destinatario"
+      },
+      "avanzar": "Seguí con el próximo estado.",
+      "resultado": "Se entiende sin mirar el color.",
+      "ruta": "Plataforma / Administración / Trabajos / Organización / Caso"
+    },
+    {
+      "tablero": "ARQ-Operacion.dc.html",
+      "titulo": "Un caso · Lote de archivos",
+      "actor": "Operador de Plataforma",
+      "texto": "Qué pasó en orden, qué se sabe, qué no se puede afirmar y qué hacer. Aceptado por Meta no quiere decir que llegó.",
+      "tweaks": {
+        "estado": "Lote de archivos"
+      },
+      "avanzar": "Seguí con el próximo estado.",
+      "resultado": "Se entiende sin mirar el color.",
+      "ruta": "Plataforma / Administración / Trabajos / Organización / Caso"
+    },
+    {
+      "tablero": "ARQ-Salidas.dc.html",
+      "titulo": "Envíos de una difusión",
+      "actor": "Operador de Plataforma",
+      "texto": "Cada envío con una referencia, sin teléfonos ni nombres.",
+      "tweaks": {
+        "estado": "Todos"
+      },
+      "avanzar": "Filtrá por Sin confirmar y volvé al caso.",
+      "resultado": "Cada envío con una referencia, sin teléfonos ni nombres.",
+      "ruta": "Plataforma / Administración / Trabajos / Organización / Caso / Envíos"
+    },
+    {
+      "tablero": "ARQ-Revisar.dc.html",
+      "titulo": "Revisar un lote",
+      "actor": "Operador de Plataforma",
+      "texto": "Para después. Hoy no se sabe qué archivo falló: se rehace en su entrega.",
+      "tweaks": {
+        "estado": "Revisión"
+      },
+      "avanzar": "Mirá qué se sabe del 100, cerrá y revisá la selección del 099.",
+      "resultado": "Para después. Hoy no se sabe qué archivo falló: se rehace en su entrega.",
+      "ruta": "Plataforma / Administración / Trabajos / Organización / Caso / Revisar"
+    },
+    {
+      "tablero": "ARQ-Confirmar.dc.html",
+      "titulo": "Volver a pedir un borrado",
+      "actor": "Operador de Plataforma",
+      "texto": "Para después. Se confirma el motivo y el alcance. Que se haya pedido no quiere decir que ya se borró.",
+      "tweaks": {
+        "estado": "Confirmación"
+      },
+      "avanzar": "Marcá que lo revisaste, confirmá y consultá el resultado.",
+      "resultado": "Para después. Se confirma el motivo y el alcance. Que se haya pedido no quiere decir que ya se borró.",
+      "ruta": "Plataforma / Administración / Trabajos / Organización / Caso / Confirmar"
+    }
+  ]
+}

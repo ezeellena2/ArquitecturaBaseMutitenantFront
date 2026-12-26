@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volver a pedir un borrado · Teléfono · Propuesta</title>
+<script src="../../lienzo/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-page="Confirmar" data-mode="{{modo}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Confirmación","Cambió el lote","Pedido recibido","Resultado"],"default":"Confirmación","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals(){ return {modo:String(Math.max(0,["Confirmación","Cambió el lote","Pedido recibido","Resultado"].indexOf(this.props.estado)))} }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>
