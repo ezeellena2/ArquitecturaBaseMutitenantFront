@@ -175,7 +175,7 @@ Las cuatro marcas se pueden elegir en el Estudio. Los botones y ejemplos simulan
 
 ## Asistente en contexto
 
-**Aprobados por Ezequiel el 26/12/2026, los de las entregas E1 a E5,** menos «Mi cuenta, en Empresa», que se dibujó después y falta aprobar. Los de P4, P5 y P6 siguen en propuesta. Es el ícono que va en cada pantalla, los dos catálogos, WhatsApp del empleado, el botón y el operador. Tiene el aspecto de la aplicación después del rediseño. La spec y el plan están en la [base común de IA](https://github.com/ezeellena2/ArquitecturaBaseMutitenant/blob/main/docs/plans/inteligencia-artificial/etapas/ia-base-comun/spec.md).
+**Aprobados por Ezequiel el 26/12/2026, los de las entregas E1 a E5.** Los de P4, P5 y P6 siguen en propuesta. Es el ícono que va en cada pantalla, los dos catálogos, WhatsApp del empleado, el botón y el operador. Tiene el aspecto de la aplicación después del rediseño. La spec y el plan están en la [base común de IA](https://github.com/ezeellena2/ArquitecturaBaseMutitenant/blob/main/docs/plans/inteligencia-artificial/etapas/ia-base-comun/spec.md).
 
 | Pareja en el Estudio | Quién la usa | Entrega | Qué mirar |
 |---|---|---|---|
@@ -191,7 +191,7 @@ Las cuatro marcas se pueden elegir en el Estudio. Los botones y ejemplos simulan
 | [Conectar por MCP](http://127.0.0.1:4198/?tablero=IA-CtxConectar&marca=generico) · [Celular](http://127.0.0.1:4198/?tablero=M-IA-CtxConectar&marca=generico) | Lucía · Integraciones · 7 situaciones | E1 | Copiá la dirección, seguí los tres pasos y mirá qué ve cada credencial. |
 | [Confirmar con un botón](http://127.0.0.1:4198/?tablero=IA-CtxBoton&marca=generico) · [Celular](http://127.0.0.1:4198/?tablero=M-IA-CtxBoton&marca=generico) | Lucía · Administración · 14 situaciones | E3 | Revisá la tarjeta antes de tocar el botón. Lo delicado abre la pantalla. |
 | [Operador de Plataforma](http://127.0.0.1:4198/?tablero=IA-CtxOperador&marca=generico) · [Celular](http://127.0.0.1:4198/?tablero=M-IA-CtxOperador&marca=generico) | Martín · Plataforma · 7 situaciones | E4 | Pedí un reporte y un cambio. El motivo y el segundo factor los pone la persona. |
-| [Mi cuenta, en Empresa](http://127.0.0.1:4198/?tablero=IA-CtxCuenta&marca=generico) · [Celular](http://127.0.0.1:4198/?tablero=M-IA-CtxCuenta&marca=generico) | Bruno · Empleado · 10 situaciones | E2 · **falta aprobar** | Permití WhatsApp como quien entró por una invitación, desde el enlace o desde Mi cuenta, y cortalo. |
+| [Mi cuenta, en Empresa](http://127.0.0.1:4198/?tablero=IA-CtxCuenta&marca=generico) · [Celular](http://127.0.0.1:4198/?tablero=M-IA-CtxCuenta&marca=generico) | Bruno · Empleado · 10 situaciones | E2 | Permití WhatsApp como quien entró por una invitación, desde el enlace o desde Mi cuenta, y cortalo. |
 
 Lo que decide cada vista:
 
