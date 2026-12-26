@@ -135,6 +135,8 @@ describe("Tabs · Criterio · Marco", () => {
         "focus-visible:-outline-offset-2",
         "focus-visible:outline-[var(--foco)]",
       );
+      // En Tailwind 4 apagaría también el `outline-2` del foco (`ui-usage.test.ts`).
+      expect(panel).not.toHaveClass("outline-none");
       expect(await axe(container)).toHaveNoViolations();
     } finally {
       restore();

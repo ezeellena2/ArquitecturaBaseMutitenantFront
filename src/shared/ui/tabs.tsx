@@ -133,7 +133,7 @@ function TabsContent({
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
-      className={cn("flex-1 rounded-[0.5rem] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--foco)]", className)}
+      className={cn("flex-1 rounded-[0.5rem] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--foco)]", className)}
       {...props}
     />
   )

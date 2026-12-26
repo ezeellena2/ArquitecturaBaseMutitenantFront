@@ -122,6 +122,7 @@ describe("SidePanel (pieza base, tablero FRM-Respuesta)", () => {
       "focus-visible:-outline-offset-2",
       "focus-visible:outline-[var(--foco)]",
     );
+    expect(panel).not.toHaveClass("outline-none");
     expect(await axe(container)).toHaveNoViolations();
   });
 
