@@ -2,7 +2,6 @@ import { useContext, useEffect, useEffectEvent } from "react";
 import { AuthContext } from "react-oidc-context";
 import { clearAccessError, getAccessError, publishAccessError } from "@/shared/api/accessErrorStore";
 import type { ApiError } from "@/shared/api/ApiError";
-import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { listenForOrganizationReload, organizationReload, type OrganizationReload, type OrganizationReloadCode } from "@/shared/api/organizationAvailability";
 import i18n from "@/shared/i18n";
 import { hasUnsavedWork } from "@/shared/lib/unsavedWork";
@@ -26,7 +25,7 @@ export function useOrganizationReload(onReload: () => void): void {
 
   const show = useEffectEvent((reload: OrganizationReload, error: ApiError) => {
     // Una pantalla que avisa todos sus errores (`meta.handlesError`) recibe el mismo: ni lo repite ni dice el de otra.
-    silenceErrorToast(apiErrorMessage(error, i18n.t));
+    silenceErrorToast(error.detail);
     if (reload.organizationId !== organizationId) return;
     if (!hasUnsavedWork()) {
       dismissToast(noticeId);
