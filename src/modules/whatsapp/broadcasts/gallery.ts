@@ -1,4 +1,4 @@
-import { referenceDataFixture } from "../../../test/mocks/handlers.ts";
+import { referenceDataFixture } from "@/test/mocks/handlers";
 import type { WhatsAppBroadcastResponse, WhatsAppRecipientResponse, WhatsAppTemplateOptionResponse } from "../api/types";
 import { api, click, fill, galleryApp, galleryCase, page, press, type GalleryAction, type GalleryCase, type GalleryPending, pickIn } from "../test/gallery";
 

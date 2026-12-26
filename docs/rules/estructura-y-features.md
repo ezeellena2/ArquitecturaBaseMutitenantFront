@@ -23,7 +23,7 @@ Las carpetas que la feature no necesita no se crean (`audit/` tiene solo `api/` 
 - **La portada no carga lo privado** (KAN-91): los marcos (`BusinessLayout`, `PersonalLayout`, `PlatformLayout` y `AccountLayout`) se usan con `layouts/lazyLayouts.tsx`, y los inicios con `BusinessHomeRoute`, `PersonalHomeRoute` y `PlatformHomeRoute` de `app/RouteViews.tsx`. Los textos de los módulos van como cargadores en su `registration.ts` ([textos-y-traducciones](textos-y-traducciones.md)). Si algo que carga `main.tsx` los importa directo, falla `src/test/public-entry.test.ts`.
 - **Cada paquete de entrada tiene un tope** (KAN-692): JS y CSS con gzip de la portada (410 kB), el ingreso (500 kB) y la app de la organización (440 kB), lo medido el 2026-12-13 más un 10 %. Lo mide `npm run tamano` y frena el paso «Compilar el paquete y medirlo» del CI. Si da rojo, primero se carga aparte lo que sumó; subir un tope en `scripts/tamano.mjs` lleva el motivo en el mensaje del commit.
 - Si dos features necesitan lo mismo, se mueve a `shared/` (por ejemplo `shared/account/`, que usan Mi cuenta y el Inicio personal); no se importa de la otra feature.
-- Imports con alias `@/`. `import type` para los tipos.
+- Imports con alias `@/`, nunca subiendo tres carpetas o más. `import type` para los tipos. Todo se exporta con nombre, sin `export default`: así se llama igual en todos lados y se lo encuentra buscando. La única excepción es `shared/i18n`, que se importa como la librería.
 - **El resumen de cada archivo:** el que tiene lógica dice arriba, en una o dos líneas, para qué existe y por qué. No repite el nombre ni cuenta lo que ya se lee. Va en `/** … */`, que el editor muestra al pasar el cursor, sobre lo que el archivo exporta con su nombre; si exporta varias cosas, en la primera línea. Sirve «Convierte el instante canónico del backend para SDKs que requieren Date. No elige una zona ni un reloj local»; no sirve «Lee un instante UTC». Los archivos viejos sin resumen están en `src/test/file-summary-baseline.txt`: al tocar o mover uno, escribí el suyo y borrá su línea.
 
 ### Módulos opcionales (E8b)
@@ -49,7 +49,7 @@ Las carpetas que la feature no necesita no se crean (`audit/` tiene solo `api/` 
 
 ## Lo verifica
 - El arnés del cambio avisa al tocar una declaración de página con nombre terminado en Page en pages de áreas o módulos. Lo prueba `scripts/reglas/cambio.test.mjs` (arneses posteriores a E25). Revisar también identidad por canal, revocación, diálogos, rutas distintas, contexto obsoleto, voz, navegación móvil y módulo apagado. El aviso no certifica la experiencia.
-- `structure.test.ts` (E0): ninguna feature importa otra ni un área otra, y ningún módulo importa otro módulo ni un área (sus tests sí, para componerlos)
+- `structure.test.ts` (E0): ninguna feature importa otra ni un área otra, y ningún módulo importa otro módulo ni un área (sus tests sí, para componerlos). Tampoco se suben tres carpetas ni se exporta sin nombre, salvo en `shared/i18n` y en los apoyos de pruebas.
 - `file-summary.test.ts` (E0): cada archivo de `src/` con funciones o clases tiene su resumen, de cinco palabras o más, salvo los tests, lo generado y los de la lista, que solo baja. El arnés frena antes uno nuevo o movido y avisa al tocar uno viejo. Si el resumen sirve, lo mira la revisión.
 
 ## Detalle

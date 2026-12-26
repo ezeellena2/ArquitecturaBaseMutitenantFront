@@ -1,6 +1,5 @@
 # Archivos de src/ con lógica que no decían arriba para qué existen cuando nació file-summary.test.ts. Una ruta por línea.
 # Solo baja (docs/rules/estructura-y-features.md): al tocar o mover uno, escribí su resumen y borrá su línea.
-src/App.tsx
 src/app/RouteViews.tsx
 src/app/providers.tsx
 src/app/routes.tsx
