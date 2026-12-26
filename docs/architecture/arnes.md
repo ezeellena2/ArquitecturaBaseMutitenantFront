@@ -11,7 +11,7 @@
 | 2. Punteros | `AGENTS.md` + `CLAUDE.md` en cada carpeta del mapa (§2), de 1 a 3 líneas |
 | 3. Verificación | tests de Vitest, `oxlint`, `tsc` estricto, `format-usage.test.ts`, `parity.test.ts`, `theme-tokens.test.ts`, `harness.test.ts`, `ui-usage.test.ts`, `text-props.test.ts`, `error-usage.test.ts` |
 
-Para una pantalla, el **«Copiá de» es el [tablero correspondiente del lienzo versionado](../design/lienzo/README.md)**; prevalece sobre cualquier descripción textual. Los archivos de código de la columna «Copiá de» muestran la convención de implementación cuando ya existen.
+Para una pantalla, el **«Copiá de» es [su tablero aprobado](../design/lienzo/README.md#qué-dibujo-mirar)**; prevalece sobre cualquier descripción textual. Los archivos de código de la columna «Copiá de» muestran la convención de implementación cuando ya existen.
 
 ## Reglas del cambio
 
@@ -63,6 +63,6 @@ El CI del front baja el back al lado, en `../ArquitecturaBaseMutitenant` (la ram
 
 ## 5. Cadencia de verificación
 
-Cada cambio coherente se cierra con un test focal rojo/verde cuando hay lógica y con las comprobaciones de build y lint del alcance afectado en verde antes del commit. La puerta de etapa ejecuta `npm run build`, `npm run lint`, `npm test` y `npm run contracts:check` completos. El CI, con el back bajado al lado (ADR 0016), prueba en cada PR lo que toca el cambio y todo entero de noche ([tests](../rules/tests.md)). La puerta de etapa conserva además el E2E real desde E3a y la comparación visual con el tablero aprobado. Para una pantalla nueva, los tests cubren solo los estados y recorridos que realmente existen, además de los controles críticos aplicables de [tests](../rules/tests.md).
+Cada cambio coherente se cierra con un test focal rojo/verde cuando hay lógica y con las comprobaciones de build y lint del alcance afectado en verde antes del commit. Una etapa los corre completos una vez, en la revisión de «Código listo»: `npm run build`, `npm run lint`, `npm test` y `npm run contracts:check`. El CI, con el back bajado al lado (ADR 0016), prueba en cada PR lo que toca el cambio y todo entero de noche ([tests](../rules/tests.md)). Su verificación suma el E2E real y la comparación visual con el tablero aprobado. Para una pantalla nueva, los tests cubren solo los estados y recorridos que realmente existen, además de los controles críticos aplicables de [tests](../rules/tests.md).
 
-Mantenimiento: igual que en el back ([arnes.md §6](../../../ArquitecturaBaseMutitenant/docs/architecture/arnes.md#6-mantenimiento)), salvo la puerta de documentación a ciegas, que no forma parte de la puerta de etapa: la documentación se verifica con `realinear-docs --detectar` en 0.
+Mantenimiento: igual que en el back ([arnes.md §6](../../../ArquitecturaBaseMutitenant/docs/architecture/arnes.md#6-mantenimiento)). La documentación se verifica con `realinear-docs --detectar` en 0.
