@@ -6,6 +6,7 @@ import { HttpResponse, http } from "msw";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { renderWithProviders } from "@/test/utils/renderWithProviders";
+import { rereadAll } from "@/test/utils/rereadAll";
 import { server } from "@/test/mocks/server";
 import { resetHttpClient } from "@/shared/api/httpClient";
 import type { AssistantAttachmentSummaryResponse, AssistantConversationResponse, AssistantMessageResponse, AssistantQuickResponse, AssistantStateResponse, AssistantTurnResultResponse, SendAssistantMessageRequest } from "@/modules/assistant/api/types";
@@ -150,7 +151,7 @@ describe("interfaz del asistente", () => {
     await app.user.type(await screen.findByRole("textbox", { name: "Tu consulta" }), "Cuántas visitas hubo");
     server.use(http.get("/api/organization/assistant", () => HttpResponse.json({ code: "General.PrivateFailure", detail: "provider secret", traceId: "private-trace" }, { status: 503 })));
     const key = ["assistant", "business", "org", "user", "state"];
-    await act(async () => { await app.queryClient.invalidateQueries({ queryKey: key }); });
+    await rereadAll(app.queryClient);
     expect(app.queryClient.getQueryState(key)?.status).toBe("error");
     expect(screen.getByRole("textbox", { name: "Tu consulta" })).toHaveValue("Cuántas visitas hubo");
     expect(screen.queryByRole("heading", { name: "No pudimos abrir esta pantalla" })).not.toBeInTheDocument();

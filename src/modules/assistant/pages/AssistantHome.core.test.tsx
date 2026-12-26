@@ -15,6 +15,7 @@ import { businessE6Admin } from "@/test/mocks/currentUsers";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { cutLiveNotices, organizationProblemResponse } from "@/test/mocks/organizationAvailability";
 import { server } from "@/test/mocks/server";
+import { rereadAll } from "@/test/utils/rereadAll";
 
 const me: MeResponse = { ...businessE6Admin, features: ["assistant"], effectivePermissions: {
   ...businessE6Admin.effectivePermissions, organization: [...businessE6Admin.effectivePermissions.organization, "assistant.use"],
@@ -112,7 +113,7 @@ it("si la organización entra en mantenimiento, la consulta a medio escribir que
   expect(await screen.findByText(/^Empresa A está en mantenimiento y todavía no se puede guardar\./)).toBeInTheDocument();
 
   server.use(http.all("/api/organization/*", () => organizationProblemResponse("Tenancy.Tenant.Maintenance")));
-  await act(() => client.invalidateQueries());
+  await rereadAll(client);
   expect(box()).toHaveValue("Cuántas visitas hubo");
   await user.click(screen.getByRole("button", { name: "Enviar" }));
   await waitFor(() => expect(box()).toHaveValue("Cuántas visitas hubo"));

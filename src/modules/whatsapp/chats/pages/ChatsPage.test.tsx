@@ -9,6 +9,7 @@ import { referenceDataFixture } from "@/test/mocks/handlers";
 import { cutLiveNotices, organizationProblemResponse } from "@/test/mocks/organizationAvailability";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
+import { rereadAll } from "@/test/utils/rereadAll";
 import type {
   WhatsAppChatMessageResponse, WhatsAppConversationListResponse, WhatsAppConversationResponse, WhatsAppConversationRowResponse, WhatsAppTemplateOptionResponse,
 } from "../../api/types";
@@ -158,8 +159,8 @@ describe("Chats de la organización", () => {
     expect(await screen.findByText(/^Empresa A está en mantenimiento y todavía no se puede guardar\./)).toBeInTheDocument();
     server.use(http.all(`${org}/*`, () => organizationProblemResponse("Tenancy.Tenant.Maintenance")));
     await user.click(screen.getByRole("button", { name: "Enviar" }));
-    await act(() => client.invalidateQueries());
-    expect(composer).toHaveValue("Te paso el presupuesto");
+    await rereadAll(client);
+    expect(screen.getByRole("textbox", { name: "Mensaje" })).toHaveValue("Te paso el presupuesto");
     expect(toast.getToasts()).toHaveLength(1);
 
     await user.clear(composer);
