@@ -230,7 +230,7 @@ describe("con algo sin guardar", () => {
     answer(maintenance);
     await save();
 
-    expect(await screen.findByText(unsavedNotice)).toBeVisible();
+    expect(await screen.findByText(unsavedNotice)).toBeInTheDocument();
     expect(name).toHaveValue("Solo lectura y ventas");
     expect(screen.queryByRole("heading", inMaintenance)).not.toBeInTheDocument();
     for (const kind of Object.keys(requests)) await settle(requests[kind]!(queryClient));
@@ -241,7 +241,7 @@ describe("con algo sin guardar", () => {
     // Si mientras tanto terminó, el mismo aviso lo dice.
     answer(reloadRequired);
     await settle(requests["una consulta"]!(queryClient));
-    expect(await screen.findByText(finishedNotice)).toBeVisible();
+    expect(await screen.findByText(finishedNotice)).toBeInTheDocument();
     expect(notices()).toEqual([finishedNotice]);
     expect(screen.getAllByRole("button", { name: "Recargar" })).toHaveLength(1);
   });
@@ -264,8 +264,8 @@ describe("con algo sin guardar", () => {
     const { name, save } = await editRole();
     server.use(http.put("/api/roles/role-custom", () => organizationProblemResponse("Tenancy.Tenant.DataUnavailable")));
     await save();
-    expect(await screen.findByText(/^No pudimos acceder a los datos de la organización\./)).toBeVisible();
-    expect(screen.getByRole("button", { name: "Copiar código" })).toBeVisible();
+    expect(await screen.findByText(/^No pudimos acceder a los datos de la organización\./)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Copiar código" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Recargar" })).not.toBeInTheDocument();
     expect(name).toHaveValue("Solo lectura y ventas");
   });

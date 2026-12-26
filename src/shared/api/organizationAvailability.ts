@@ -1,3 +1,4 @@
+import i18n from "@/shared/i18n";
 import { ApiError } from "./ApiError";
 
 // Una organización en mantenimiento (K1 de E10-H): mientras se mudan sus datos, todo su acceso de empresa responde 503, y al
@@ -24,6 +25,16 @@ export function organizationReload(error: unknown): OrganizationReload | null {
   const { tenantId, organizationName } = error.problem;
   return code && typeof tenantId === "string" && typeof organizationName === "string"
     ? { code, organizationId: tenantId, organizationName } : null;
+}
+
+/**
+ * Lo mismo que responde el back cuando el mantenimiento terminó y la sesión entró antes, si lo descubre el front: la persona
+ * volvió a ingresar con algo sin guardar en la pantalla (`AuthProvider`).
+ */
+export function organizationReloadRequired(tenantId: string, organizationName: string): ApiError {
+  return new ApiError(503, {
+    code: "Tenancy.Tenant.ReloadRequired", tenantId, organizationName, detail: i18n.t("errors:unsavedReload.finished", { organizationName }),
+  });
 }
 
 type Listener = (reload: OrganizationReload, error: ApiError) => void;
