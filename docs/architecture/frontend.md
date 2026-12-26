@@ -28,7 +28,7 @@ src/
 │   ├── personal/           Inicio y Mi cuenta; features B2C del producto
 │   ├── business/           administración de organización y empresas
 │   └── platform/           backoffice
-├── modules/                módulos quitables, hoy assistant/, whatsapp/ y forms/
+├── modules/                módulos quitables: assistant/, forms/, integrations/ y whatsapp/
 ├── shared/
 │   ├── modules/            contratos neutrales de registro y contribución
 │   ├── api/                httpClient, QueryClient, errores y tipos
@@ -55,8 +55,8 @@ Copiá [Roles](../../src/areas/business/roles/AGENTS.md) para un recurso nuevo.
 ## 3. Rutas
 
 Declarar una ruta una vez en `layouts/navigation/<área>.ts` permite reutilizar camino,
-permiso, rótulo e ícono en el menú, Más y el router. La página del núcleo usa lazyPage
-y RequirePermission. AccessRoute y la aceptación de legales permanecen por encima.
+permiso, rótulo e ícono en el menú, Más y el router. Una página del marco se carga con `lazyFramedPage` (muestra la
+banda mientras llega) y una pública, con `lazyPage`; la del marco lleva además `RequirePermission`. AccessRoute y la aceptación de legales permanecen por encima.
 Las rutas de interfaz van en español: Persona inicia en `/`, Empresa en `/org`
 y Plataforma en `/plataforma`. `tenancy/access.ts` concentra inicios y puertas;
 no se reconstruyen desde un rol ni desde la última pantalla visitada.
