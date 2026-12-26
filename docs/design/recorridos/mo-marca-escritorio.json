@@ -1,0 +1,606 @@
+{
+  "id": "mo-marca-escritorio",
+  "titulo": "Marca de cada organización · Escritorio",
+  "orden": 2700,
+  "resumen": "MO1–MO7 de KAN-806. Ezequiel aprobó el 26/12/2026 los de la primera entrega: MO1 a MO4 y MO7. MO5 y MO6 siguen sin aprobar.",
+  "pasos": [
+    {
+      "tablero": "MO-Editor",
+      "tweaks": {
+        "estado": "De fábrica"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "Nadie más ve el cambio hasta guardar. Quien solo lee ve la marca sin botones para cambiarla.",
+      "titulo": "MO1 · Colores y letra · De fábrica",
+      "texto": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora».",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora»."
+    },
+    {
+      "tablero": "MO-Editor",
+      "tweaks": {
+        "estado": "Eligiendo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "Nadie más ve el cambio hasta guardar. Quien solo lee ve la marca sin botones para cambiarla.",
+      "titulo": "MO1 · Colores y letra · Eligiendo",
+      "texto": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora».",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora»."
+    },
+    {
+      "tablero": "MO-Editor",
+      "tweaks": {
+        "estado": "Más colores"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "Nadie más ve el cambio hasta guardar. Quien solo lee ve la marca sin botones para cambiarla.",
+      "titulo": "MO1 · Colores y letra · Más colores",
+      "texto": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora».",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora»."
+    },
+    {
+      "tablero": "MO-Editor",
+      "tweaks": {
+        "estado": "Letra abierta"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "Nadie más ve el cambio hasta guardar. Quien solo lee ve la marca sin botones para cambiarla.",
+      "titulo": "MO1 · Colores y letra · Letra abierta",
+      "texto": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora».",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora»."
+    },
+    {
+      "tablero": "MO-Editor",
+      "tweaks": {
+        "estado": "Guardada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "Nadie más ve el cambio hasta guardar. Quien solo lee ve la marca sin botones para cambiarla.",
+      "titulo": "MO1 · Colores y letra · Guardada",
+      "texto": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora».",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora»."
+    },
+    {
+      "tablero": "MO-Editor",
+      "tweaks": {
+        "estado": "Solo lectura"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "Nadie más ve el cambio hasta guardar. Quien solo lee ve la marca sin botones para cambiarla.",
+      "titulo": "MO1 · Colores y letra · Solo lectura",
+      "texto": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora».",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora»."
+    },
+    {
+      "tablero": "MO-Editor",
+      "tweaks": {
+        "estado": "Otra persona la cambió"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "Nadie más ve el cambio hasta guardar. Quien solo lee ve la marca sin botones para cambiarla.",
+      "titulo": "MO1 · Colores y letra · Otra persona la cambió",
+      "texto": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora».",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora»."
+    },
+    {
+      "tablero": "MO-Editor",
+      "tweaks": {
+        "estado": "Código que no es un color"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "Nadie más ve el cambio hasta guardar. Quien solo lee ve la marca sin botones para cambiarla.",
+      "titulo": "MO1 · Colores y letra · Código que no es un color",
+      "texto": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora».",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora»."
+    },
+    {
+      "tablero": "MO-Editor",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "Nadie más ve el cambio hasta guardar. Quien solo lee ve la marca sin botones para cambiarla.",
+      "titulo": "MO1 · Colores y letra · Cargando",
+      "texto": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora».",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora»."
+    },
+    {
+      "tablero": "MO-Editor",
+      "tweaks": {
+        "estado": "No se pudo leer"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "Nadie más ve el cambio hasta guardar. Quien solo lee ve la marca sin botones para cambiarla.",
+      "titulo": "MO1 · Colores y letra · No se pudo leer",
+      "texto": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora».",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora»."
+    },
+    {
+      "tablero": "MO-Editor",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "Nadie más ve el cambio hasta guardar. Quien solo lee ve la marca sin botones para cambiarla.",
+      "titulo": "MO1 · Colores y letra · Sin permiso",
+      "texto": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora».",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Elegí un ejemplo o un color y mirá la vista previa. Compará «Nueva» con «La de ahora»."
+    },
+    {
+      "tablero": "MO-Contraste",
+      "tweaks": {
+        "estado": "Amarillo en los botones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "La app corrige lo que no se lee con el mismo tono y lo dice. Nunca queda una pantalla ilegible ni un color rechazado sin salida.",
+      "titulo": "MO2 · Que siempre se lea bien · Amarillo en los botones",
+      "texto": "Elegí un amarillo y mirá los botones, los enlaces y lo elegido.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Elegí un amarillo y mirá los botones, los enlaces y lo elegido."
+    },
+    {
+      "tablero": "MO-Contraste",
+      "tweaks": {
+        "estado": "Azul con letra blanca"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "La app corrige lo que no se lee con el mismo tono y lo dice. Nunca queda una pantalla ilegible ni un color rechazado sin salida.",
+      "titulo": "MO2 · Que siempre se lea bien · Azul con letra blanca",
+      "texto": "Elegí un amarillo y mirá los botones, los enlaces y lo elegido.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Elegí un amarillo y mirá los botones, los enlaces y lo elegido."
+    },
+    {
+      "tablero": "MO-Contraste",
+      "tweaks": {
+        "estado": "Acento que no se ve"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "La app corrige lo que no se lee con el mismo tono y lo dice. Nunca queda una pantalla ilegible ni un color rechazado sin salida.",
+      "titulo": "MO2 · Que siempre se lea bien · Acento que no se ve",
+      "texto": "Elegí un amarillo y mirá los botones, los enlaces y lo elegido.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Elegí un amarillo y mirá los botones, los enlaces y lo elegido."
+    },
+    {
+      "tablero": "MO-Contraste",
+      "tweaks": {
+        "estado": "Menú claro"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "La app corrige lo que no se lee con el mismo tono y lo dice. Nunca queda una pantalla ilegible ni un color rechazado sin salida.",
+      "titulo": "MO2 · Que siempre se lea bien · Menú claro",
+      "texto": "Elegí un amarillo y mirá los botones, los enlaces y lo elegido.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Elegí un amarillo y mirá los botones, los enlaces y lo elegido."
+    },
+    {
+      "tablero": "MO-Contraste",
+      "tweaks": {
+        "estado": "Encabezados oscuros"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "La app corrige lo que no se lee con el mismo tono y lo dice. Nunca queda una pantalla ilegible ni un color rechazado sin salida.",
+      "titulo": "MO2 · Que siempre se lea bien · Encabezados oscuros",
+      "texto": "Elegí un amarillo y mirá los botones, los enlaces y lo elegido.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Elegí un amarillo y mirá los botones, los enlaces y lo elegido."
+    },
+    {
+      "tablero": "MO-Volver",
+      "tweaks": {
+        "estado": "Versiones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "Usar una versión la carga en la vista previa. Se aplica al guardar. Se conservan las últimas diez.",
+      "titulo": "MO3 · Volver atrás · Versiones",
+      "texto": "En «Volver atrás» usá la de fábrica o una anterior y guardá.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "En «Volver atrás» usá la de fábrica o una anterior y guardá."
+    },
+    {
+      "tablero": "MO-Volver",
+      "tweaks": {
+        "estado": "De fábrica, sin guardar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "Usar una versión la carga en la vista previa. Se aplica al guardar. Se conservan las últimas diez.",
+      "titulo": "MO3 · Volver atrás · De fábrica, sin guardar",
+      "texto": "En «Volver atrás» usá la de fábrica o una anterior y guardá.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "En «Volver atrás» usá la de fábrica o una anterior y guardá."
+    },
+    {
+      "tablero": "MO-Volver",
+      "tweaks": {
+        "estado": "Una anterior, sin guardar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "Usar una versión la carga en la vista previa. Se aplica al guardar. Se conservan las últimas diez.",
+      "titulo": "MO3 · Volver atrás · Una anterior, sin guardar",
+      "texto": "En «Volver atrás» usá la de fábrica o una anterior y guardá.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "En «Volver atrás» usá la de fábrica o una anterior y guardá."
+    },
+    {
+      "tablero": "MO-Volver",
+      "tweaks": {
+        "estado": "Deshacer al guardar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "Usar una versión la carga en la vista previa. Se aplica al guardar. Se conservan las últimas diez.",
+      "titulo": "MO3 · Volver atrás · Deshacer al guardar",
+      "texto": "En «Volver atrás» usá la de fábrica o una anterior y guardá.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "En «Volver atrás» usá la de fábrica o una anterior y guardá."
+    },
+    {
+      "tablero": "MO-Volver",
+      "tweaks": {
+        "estado": "Un ejemplo sobre lo mío"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "Usar una versión la carga en la vista previa. Se aplica al guardar. Se conservan las últimas diez.",
+      "titulo": "MO3 · Volver atrás · Un ejemplo sobre lo mío",
+      "texto": "En «Volver atrás» usá la de fábrica o una anterior y guardá.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "En «Volver atrás» usá la de fábrica o una anterior y guardá."
+    },
+    {
+      "tablero": "MO-Volver",
+      "tweaks": {
+        "estado": "Salir sin guardar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "Usar una versión la carga en la vista previa. Se aplica al guardar. Se conservan las últimas diez.",
+      "titulo": "MO3 · Volver atrás · Salir sin guardar",
+      "texto": "En «Volver atrás» usá la de fábrica o una anterior y guardá.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "En «Volver atrás» usá la de fábrica o una anterior y guardá."
+    },
+    {
+      "tablero": "MO-DosMarcas",
+      "tweaks": {
+        "estado": "Aurora"
+      },
+      "actor": "Lucía Fernández · con dos organizaciones",
+      "resultado": "Cambian colores, letra y logo. No cambian el lugar de las cosas, los textos ni los colores de los estados.",
+      "titulo": "MO4 · La misma aplicación con dos marcas · Aurora",
+      "texto": "Pasá de Aurora a Andina y compará menú, barra, botones y tabla.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Usuarios",
+      "accion": "Pasá de Aurora a Andina y compará menú, barra, botones y tabla."
+    },
+    {
+      "tablero": "MO-DosMarcas",
+      "tweaks": {
+        "estado": "Andina"
+      },
+      "actor": "Lucía Fernández · con dos organizaciones",
+      "resultado": "Cambian colores, letra y logo. No cambian el lugar de las cosas, los textos ni los colores de los estados.",
+      "titulo": "MO4 · La misma aplicación con dos marcas · Andina",
+      "texto": "Pasá de Aurora a Andina y compará menú, barra, botones y tabla.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Usuarios",
+      "accion": "Pasá de Aurora a Andina y compará menú, barra, botones y tabla."
+    },
+    {
+      "tablero": "MO-DosMarcas",
+      "tweaks": {
+        "estado": "De fábrica"
+      },
+      "actor": "Lucía Fernández · con dos organizaciones",
+      "resultado": "Cambian colores, letra y logo. No cambian el lugar de las cosas, los textos ni los colores de los estados.",
+      "titulo": "MO4 · La misma aplicación con dos marcas · De fábrica",
+      "texto": "Pasá de Aurora a Andina y compará menú, barra, botones y tabla.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Usuarios",
+      "accion": "Pasá de Aurora a Andina y compará menú, barra, botones y tabla."
+    },
+    {
+      "tablero": "MO-DosMarcas",
+      "tweaks": {
+        "estado": "Cuatro a la vez"
+      },
+      "actor": "Lucía Fernández · con dos organizaciones",
+      "resultado": "Cambian colores, letra y logo. No cambian el lugar de las cosas, los textos ni los colores de los estados.",
+      "titulo": "MO4 · La misma aplicación con dos marcas · Cuatro a la vez",
+      "texto": "Pasá de Aurora a Andina y compará menú, barra, botones y tabla.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Usuarios",
+      "accion": "Pasá de Aurora a Andina y compará menú, barra, botones y tabla."
+    },
+    {
+      "tablero": "MO-Imagenes",
+      "tweaks": {
+        "estado": "Sin logo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "El logo y el ícono se guardan al subirlos y se dice ahí mismo. Lo que esté sin guardar en los colores queda como estaba.",
+      "titulo": "MO5 · Logo e ícono · Sin logo",
+      "texto": "Compará el logo en un menú claro y en uno oscuro.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Compará el logo en un menú claro y en uno oscuro."
+    },
+    {
+      "tablero": "MO-Imagenes",
+      "tweaks": {
+        "estado": "Subiendo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "El logo y el ícono se guardan al subirlos y se dice ahí mismo. Lo que esté sin guardar en los colores queda como estaba.",
+      "titulo": "MO5 · Logo e ícono · Subiendo",
+      "texto": "Compará el logo en un menú claro y en uno oscuro.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Compará el logo en un menú claro y en uno oscuro."
+    },
+    {
+      "tablero": "MO-Imagenes",
+      "tweaks": {
+        "estado": "Con logo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "El logo y el ícono se guardan al subirlos y se dice ahí mismo. Lo que esté sin guardar en los colores queda como estaba.",
+      "titulo": "MO5 · Logo e ícono · Con logo",
+      "texto": "Compará el logo en un menú claro y en uno oscuro.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Compará el logo en un menú claro y en uno oscuro."
+    },
+    {
+      "tablero": "MO-Imagenes",
+      "tweaks": {
+        "estado": "Logo oscuro en menú oscuro"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "El logo y el ícono se guardan al subirlos y se dice ahí mismo. Lo que esté sin guardar en los colores queda como estaba.",
+      "titulo": "MO5 · Logo e ícono · Logo oscuro en menú oscuro",
+      "texto": "Compará el logo en un menú claro y en uno oscuro.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Compará el logo en un menú claro y en uno oscuro."
+    },
+    {
+      "tablero": "MO-Imagenes",
+      "tweaks": {
+        "estado": "Logo cuadrado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "El logo y el ícono se guardan al subirlos y se dice ahí mismo. Lo que esté sin guardar en los colores queda como estaba.",
+      "titulo": "MO5 · Logo e ícono · Logo cuadrado",
+      "texto": "Compará el logo en un menú claro y en uno oscuro.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Compará el logo en un menú claro y en uno oscuro."
+    },
+    {
+      "tablero": "MO-Imagenes",
+      "tweaks": {
+        "estado": "Archivo que no sirve"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "El logo y el ícono se guardan al subirlos y se dice ahí mismo. Lo que esté sin guardar en los colores queda como estaba.",
+      "titulo": "MO5 · Logo e ícono · Archivo que no sirve",
+      "texto": "Compará el logo en un menú claro y en uno oscuro.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Compará el logo en un menú claro y en uno oscuro."
+    },
+    {
+      "tablero": "MO-Imagenes",
+      "tweaks": {
+        "estado": "Quitar el logo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "El logo y el ícono se guardan al subirlos y se dice ahí mismo. Lo que esté sin guardar en los colores queda como estaba.",
+      "titulo": "MO5 · Logo e ícono · Quitar el logo",
+      "texto": "Compará el logo en un menú claro y en uno oscuro.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Compará el logo en un menú claro y en uno oscuro."
+    },
+    {
+      "tablero": "MO-Imagenes",
+      "tweaks": {
+        "estado": "Volver al anterior"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "El logo y el ícono se guardan al subirlos y se dice ahí mismo. Lo que esté sin guardar en los colores queda como estaba.",
+      "titulo": "MO5 · Logo e ícono · Volver al anterior",
+      "texto": "Compará el logo en un menú claro y en uno oscuro.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Compará el logo en un menú claro y en uno oscuro."
+    },
+    {
+      "tablero": "MO-Imagenes",
+      "tweaks": {
+        "estado": "Borrar el anterior"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · administra la configuración",
+      "resultado": "El logo y el ícono se guardan al subirlos y se dice ahí mismo. Lo que esté sin guardar en los colores queda como estaba.",
+      "titulo": "MO5 · Logo e ícono · Borrar el anterior",
+      "texto": "Compará el logo en un menú claro y en uno oscuro.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Administración › Marca",
+      "accion": "Compará el logo en un menú claro y en uno oscuro."
+    },
+    {
+      "tablero": "MO-Publico",
+      "tweaks": {
+        "estado": "Página pública"
+      },
+      "actor": "Una persona de afuera, sin cuenta",
+      "resultado": "La página usa la marca de su dirección, nunca la de quien la mira. El correo es el de una regla de un formulario: el remitente sigue siendo el de la aplicación.",
+      "titulo": "MO6 · Página pública, correo y PDF · Página pública",
+      "texto": "Compará la página, el correo y el PDF de la misma organización.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Página pública de Panadería Aurora",
+      "accion": "Compará la página, el correo y el PDF de la misma organización."
+    },
+    {
+      "tablero": "MO-Publico",
+      "tweaks": {
+        "estado": "Correo"
+      },
+      "actor": "Una persona de afuera, sin cuenta",
+      "resultado": "La página usa la marca de su dirección, nunca la de quien la mira. El correo es el de una regla de un formulario: el remitente sigue siendo el de la aplicación.",
+      "titulo": "MO6 · Página pública, correo y PDF · Correo",
+      "texto": "Compará la página, el correo y el PDF de la misma organización.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Página pública de Panadería Aurora",
+      "accion": "Compará la página, el correo y el PDF de la misma organización."
+    },
+    {
+      "tablero": "MO-Publico",
+      "tweaks": {
+        "estado": "Correo con logo claro"
+      },
+      "actor": "Una persona de afuera, sin cuenta",
+      "resultado": "La página usa la marca de su dirección, nunca la de quien la mira. El correo es el de una regla de un formulario: el remitente sigue siendo el de la aplicación.",
+      "titulo": "MO6 · Página pública, correo y PDF · Correo con logo claro",
+      "texto": "Compará la página, el correo y el PDF de la misma organización.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Página pública de Panadería Aurora",
+      "accion": "Compará la página, el correo y el PDF de la misma organización."
+    },
+    {
+      "tablero": "MO-Publico",
+      "tweaks": {
+        "estado": "PDF"
+      },
+      "actor": "Una persona de afuera, sin cuenta",
+      "resultado": "La página usa la marca de su dirección, nunca la de quien la mira. El correo es el de una regla de un formulario: el remitente sigue siendo el de la aplicación.",
+      "titulo": "MO6 · Página pública, correo y PDF · PDF",
+      "texto": "Compará la página, el correo y el PDF de la misma organización.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Página pública de Panadería Aurora",
+      "accion": "Compará la página, el correo y el PDF de la misma organización."
+    },
+    {
+      "tablero": "MO-Publico",
+      "tweaks": {
+        "estado": "El logo en la app"
+      },
+      "actor": "Una persona de afuera, sin cuenta",
+      "resultado": "La página usa la marca de su dirección, nunca la de quien la mira. El correo es el de una regla de un formulario: el remitente sigue siendo el de la aplicación.",
+      "titulo": "MO6 · Página pública, correo y PDF · El logo en la app",
+      "texto": "Compará la página, el correo y el PDF de la misma organización.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Página pública de Panadería Aurora",
+      "accion": "Compará la página, el correo y el PDF de la misma organización."
+    },
+    {
+      "tablero": "MO-Publico",
+      "tweaks": {
+        "estado": "El logo en la app, sin permiso"
+      },
+      "actor": "Una persona de afuera, sin cuenta",
+      "resultado": "La página usa la marca de su dirección, nunca la de quien la mira. El correo es el de una regla de un formulario: el remitente sigue siendo el de la aplicación.",
+      "titulo": "MO6 · Página pública, correo y PDF · El logo en la app, sin permiso",
+      "texto": "Compará la página, el correo y el PDF de la misma organización.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Página pública de Panadería Aurora",
+      "accion": "Compará la página, el correo y el PDF de la misma organización."
+    },
+    {
+      "tablero": "MO-Canales",
+      "tweaks": {
+        "estado": "Asistente"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La IA prepara y la persona confirma con un botón en el mismo chat. El logo se sube solo en la aplicación: hasta la segunda entrega, en Página pública.",
+      "titulo": "MO7 · Pedirlo por chat · Asistente",
+      "texto": "Leé las mismas tres preguntas en cada canal.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Inicio, WhatsApp y MCP",
+      "accion": "Leé las mismas tres preguntas en cada canal."
+    },
+    {
+      "tablero": "MO-Canales",
+      "tweaks": {
+        "estado": "Asistente, ya aplicado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La IA prepara y la persona confirma con un botón en el mismo chat. El logo se sube solo en la aplicación: hasta la segunda entrega, en Página pública.",
+      "titulo": "MO7 · Pedirlo por chat · Asistente, ya aplicado",
+      "texto": "Leé las mismas tres preguntas en cada canal.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Inicio, WhatsApp y MCP",
+      "accion": "Leé las mismas tres preguntas en cada canal."
+    },
+    {
+      "tablero": "MO-Canales",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La IA prepara y la persona confirma con un botón en el mismo chat. El logo se sube solo en la aplicación: hasta la segunda entrega, en Página pública.",
+      "titulo": "MO7 · Pedirlo por chat · WhatsApp",
+      "texto": "Leé las mismas tres preguntas en cada canal.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Inicio, WhatsApp y MCP",
+      "accion": "Leé las mismas tres preguntas en cada canal."
+    },
+    {
+      "tablero": "MO-Canales",
+      "tweaks": {
+        "estado": "Programa conectado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La IA prepara y la persona confirma con un botón en el mismo chat. El logo se sube solo en la aplicación: hasta la segunda entrega, en Página pública.",
+      "titulo": "MO7 · Pedirlo por chat · Programa conectado",
+      "texto": "Leé las mismas tres preguntas en cada canal.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Inicio, WhatsApp y MCP",
+      "accion": "Leé las mismas tres preguntas en cada canal."
+    },
+    {
+      "tablero": "MO-Canales",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La IA prepara y la persona confirma con un botón en el mismo chat. El logo se sube solo en la aplicación: hasta la segunda entrega, en Página pública.",
+      "titulo": "MO7 · Pedirlo por chat · Sin permiso",
+      "texto": "Leé las mismas tres preguntas en cada canal.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Inicio, WhatsApp y MCP",
+      "accion": "Leé las mismas tres preguntas en cada canal."
+    }
+  ]
+}

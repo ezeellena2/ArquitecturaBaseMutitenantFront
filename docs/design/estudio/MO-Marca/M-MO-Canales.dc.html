@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MO7 · Pedirlo por chat · Teléfono</title>
+<script src="../../lienzo/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div id="mo" data-view="{{vista}}" data-page="Canales"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Asistente","Asistente, ya aplicado","WhatsApp","Programa conectado","Sin permiso"],"default":"Asistente","section":"Escena"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals(){ return {vista:this.props.estado ?? "Asistente"} } }
+</script>
+<script src="./escenas.js"></script>
+<script>marca()</script>
+</body>
+</html>
