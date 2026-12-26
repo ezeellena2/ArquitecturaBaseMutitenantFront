@@ -41,7 +41,8 @@ describe("avisos en vivo", () => {
     const fetch = stubFetch(stream.response);
     const client = new QueryClient();
     const keys = [["whatsapp", "chats"], ["assistant", "business", "org-1", "actor-1", "detail"], ["forms", "definitions"], ["forms", "folders"], ["notifications"]];
-    for (const key of keys) client.setQueryData(key, {});
+    const home = ["organization-home"];
+    for (const key of [...keys, home]) client.setQueryData(key, {});
     remember(client, business);
     const stop = watchLiveNotices(client, business);
     try {
@@ -50,11 +51,13 @@ describe("avisos en vivo", () => {
       expect(request.credentials).toBe("omit");
       expect(new Headers(request.headers).get("authorization")).toBe("Bearer memory-only");
       await vi.waitFor(() => expect(keys.every((key) => client.getQueryState(key)?.isInvalidated)).toBe(true));
+      // El Inicio se está abriendo cuando el canal se conecta: no se pide dos veces.
+      expect(client.getQueryState(home)?.isInvalidated).toBe(false);
       for (const key of keys) client.setQueryData(key, {});
       stream.send(': comentario\r\nevent: notice\r\ndata: {"topic":"notifications",');
       stream.send('"id":"opaque"}\r\n\r\nevent: notice\ndata: {"topic":"unexpected","id":"opaque"}\n\n');
-      // Un aviso personal puede ser algo para aprobar: relee también el menú de carpetas, que a quien aprueba se lo muestra.
-      await vi.waitFor(() => expect(keys.slice(3).every((key) => client.getQueryState(key)?.isInvalidated)).toBe(true));
+      // Un aviso personal puede ser algo para aprobar: relee también «Para resolver» y el menú de carpetas, que a quien aprueba se lo muestra.
+      await vi.waitFor(() => expect([...keys.slice(3), home].every((key) => client.getQueryState(key)?.isInvalidated)).toBe(true));
       expect(keys.slice(0, 3).every((key) => !client.getQueryState(key)?.isInvalidated)).toBe(true);
       for (const key of keys) client.setQueryData(key, {});
       stream.send('event: resync\ndata: {}\n\n');
