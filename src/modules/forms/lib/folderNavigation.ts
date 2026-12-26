@@ -1,3 +1,4 @@
+/** Qué pantalla abre un formulario desde una carpeta y cómo esa pantalla recuerda de cuál se vino. */
 import type { QueryClient } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import { useLocation } from "react-router";
@@ -12,7 +13,6 @@ import { formPath } from "../columns";
 import { useCurrentFolderNames } from "../components/folders/useFolders";
 import { formApprovalQueuePath, formEntryPath, formRecordsPath } from "../registration";
 
-// Qué pantalla abre un formulario desde una carpeta y cómo esa pantalla recuerda de cuál se vino.
 export interface FolderBreadcrumbContext {
   /** La organización donde se armó: el historial del navegador sigue vivo al cambiar de organización. */
   readonly organizationId: string | null;

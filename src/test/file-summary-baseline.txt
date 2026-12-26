@@ -16,7 +16,6 @@ src/areas/business/home/components/pendingItems.ts
 src/areas/business/public-page/api/publicPage.ts
 src/areas/business/public-page/pages/PublicPagePage.tsx
 src/areas/business/settings/api/settings.ts
-src/areas/business/settings/pages/SettingsPage.tsx
 src/areas/business/users/api/users.ts
 src/areas/business/users/columns.tsx
 src/areas/business/users/lib/access.ts
@@ -93,7 +92,6 @@ src/areas/public/auth/pages/InvitationPage.tsx
 src/areas/public/auth/pages/LoginPage.tsx
 src/areas/public/auth/pages/RecoverAccountPage.tsx
 src/areas/public/auth/pages/SignupPage.tsx
-src/areas/public/errors/pages/OrganizationUnavailablePage.tsx
 src/areas/public/legal/api/acceptance.ts
 src/areas/public/legal/api/legal.ts
 src/areas/public/legal/pages/LegalDocumentPage.tsx
@@ -104,7 +102,6 @@ src/auth/AccessRoute.tsx
 src/auth/AuthProvider.tsx
 src/auth/LegalAcceptanceGate.tsx
 src/auth/ProtectedRoute.tsx
-src/auth/SessionRecovery.tsx
 src/auth/SessionStatusPage.tsx
 src/auth/authConfig.ts
 src/auth/deletionRequestStatus.ts
@@ -150,7 +147,6 @@ src/modules/assistant/components/AssistantNotice.tsx
 src/modules/assistant/components/AssistantRetryButton.tsx
 src/modules/assistant/components/AssistantThread.tsx
 src/modules/assistant/components/AssistantWorkspace.tsx
-src/modules/assistant/components/AttachmentComposer.tsx
 src/modules/assistant/components/AudioRecorder.tsx
 src/modules/assistant/components/ConversationDialog.tsx
 src/modules/assistant/components/ConversationList.tsx
@@ -161,7 +157,6 @@ src/modules/assistant/hooks/useAssistantSession.ts
 src/modules/assistant/lib/assistantFiles.ts
 src/modules/assistant/lib/assistantLinks.ts
 src/modules/assistant/lib/audioRecording.ts
-src/modules/assistant/pages/AssistantHome.tsx
 src/modules/assistant/pages/RegisteredAssistant.tsx
 src/modules/assistant/policy/OrganizationAssistantPolicy.tsx
 src/modules/assistant/registration.ts
@@ -244,7 +239,6 @@ src/modules/forms/components/templates/TemplatePublication.tsx
 src/modules/forms/components/templates/TemplateRulesEditor.tsx
 src/modules/forms/components/templates/TemplateUsage.tsx
 src/modules/forms/components/templates/UseTemplateByIdDialog.tsx
-src/modules/forms/components/templates/UseTemplateDialog.tsx
 src/modules/forms/documents/api.ts
 src/modules/forms/documents/components/DocumentBadge.tsx
 src/modules/forms/documents/components/DocumentPanel.tsx
@@ -293,12 +287,9 @@ src/modules/forms/lib/settingsProposal.ts
 src/modules/forms/lib/templateDraft.ts
 src/modules/forms/lib/values.ts
 src/modules/forms/pages/FormRecordsPage.tsx
-src/modules/forms/pages/FormRulesPage.tsx
-src/modules/forms/pages/FormSuggestionsPage.tsx
 src/modules/forms/pages/FormsPage.tsx
 src/modules/forms/pages/LoadResponsePage.tsx
 src/modules/forms/pages/MissingFormsPage.tsx
-src/modules/forms/pages/PdfDesignPage.tsx
 src/modules/forms/pages/PlatformTemplateCategoriesPage.tsx
 src/modules/forms/pages/PlatformTemplatePage.tsx
 src/modules/forms/pages/PlatformTemplatesPage.tsx

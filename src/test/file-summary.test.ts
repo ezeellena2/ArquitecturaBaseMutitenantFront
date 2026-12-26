@@ -7,7 +7,7 @@ import { faltaResumen } from "../../scripts/reglas/resumen.mjs";
 // están en `file-summary-baseline.txt`, que solo baja. Es la misma regla que controla `FileSummaryTests` en el back.
 
 /** Cuántos archivos tenía la lista el día que nació el control. Solo baja. */
-const baselineCeiling = 486;
+const baselineCeiling = 477;
 
 const baselineName = "file-summary-baseline.txt";
 const root = path.resolve(import.meta.dirname, "../..");

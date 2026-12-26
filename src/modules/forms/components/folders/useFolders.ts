@@ -1,9 +1,9 @@
+/** Las lecturas del menú y del contenido de una carpeta. Las comparten la compu y el teléfono, para que muestren lo mismo. */
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { isNotFoundError, isPermissionLossError } from "@/shared/api/errorMessage";
 import { fetchFormFolderMenu, fetchFormFolderPanel, formFolderMenuQueryKey, formFolderPanelQueryKey } from "../../api/folders";
 import type { FormFolderMenuResponse } from "../../api/types";
 
-// Las lecturas del menú y del contenido de una carpeta. Las comparten la compu y el teléfono, para que muestren lo mismo.
 const noFolders: FormFolderMenuResponse = { canManageFolders: false, folders: [] };
 
 /**

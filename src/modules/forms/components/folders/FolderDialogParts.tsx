@@ -1,3 +1,6 @@
+/**
+ * Las piezas que comparten los diálogos de carpetas (encabezado, avisos, buscador y casillas), para que todos se vean y respondan igual.
+ */
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { apiErrorMessage } from "@/shared/api/errorMessage";

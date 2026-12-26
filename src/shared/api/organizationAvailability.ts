@@ -1,9 +1,11 @@
+/**
+ * Una organización en mantenimiento (K1 de E10-H): mientras se mudan sus datos, todo su acceso de empresa responde 503, y al terminar,
+ * también la sesión que entró antes. Esos dos errores valen para la app entera y no para un pedido: el cliente HTTP los avisa acá, vengan
+ * de una consulta, un guardado, un pedido en crudo o los avisos en vivo, y qué ve la persona lo decide `useOrganizationReload` (auth). Si
+ * lo que falla es la base, se dice donde ocurre, como cualquier 5xx.
+ */
 import { ApiError } from "./ApiError";
 
-// Una organización en mantenimiento (K1 de E10-H): mientras se mudan sus datos, todo su acceso de empresa responde 503, y al
-// terminar, también la sesión que entró antes. Esos dos errores valen para la app entera y no para un pedido: el cliente HTTP
-// los avisa acá, vengan de una consulta, un guardado, un pedido en crudo o los avisos en vivo, y qué ve la persona lo decide
-// `useOrganizationReload` (auth). Si lo que falla es la base, se dice donde ocurre, como cualquier 5xx.
 const reloadCodes = ["Tenancy.Tenant.Maintenance", "Tenancy.Tenant.ReloadRequired"] as const;
 
 export type OrganizationReloadCode = (typeof reloadCodes)[number];
