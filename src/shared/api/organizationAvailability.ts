@@ -1,4 +1,3 @@
-import i18n from "@/shared/i18n";
 import { ApiError } from "./ApiError";
 
 // Una organización en mantenimiento (K1 de E10-H): mientras se mudan sus datos, todo su acceso de empresa responde 503, y al
@@ -9,8 +8,12 @@ const reloadCodes = ["Tenancy.Tenant.Maintenance", "Tenancy.Tenant.ReloadRequire
 
 export type OrganizationReloadCode = (typeof reloadCodes)[number];
 
-/** Los 503 que dicen su texto, el que ya tradujo el back, en lugar de «Algo salió mal». */
-export const organizationAvailabilityCodes: ReadonlySet<string> = new Set([...reloadCodes, "Tenancy.Tenant.DataUnavailable"]);
+const codes: ReadonlySet<string | undefined> = new Set([...reloadCodes, "Tenancy.Tenant.DataUnavailable"]);
+
+/** Uno de los tres 503 de la organización: nunca es «Algo salió mal» ni el texto propio de una pantalla (`apiErrorMessage`). */
+export function isOrganizationAvailabilityError(error: unknown): error is ApiError {
+  return error instanceof ApiError && codes.has(error.code);
+}
 
 export interface OrganizationReload {
   readonly code: OrganizationReloadCode;
@@ -32,9 +35,7 @@ export function organizationReload(error: unknown): OrganizationReload | null {
  * volvió a ingresar con algo sin guardar en la pantalla (`AuthProvider`).
  */
 export function organizationReloadRequired(tenantId: string, organizationName: string): ApiError {
-  return new ApiError(503, {
-    code: "Tenancy.Tenant.ReloadRequired", tenantId, organizationName, detail: i18n.t("errors:unsavedReload.finished", { organizationName }),
-  });
+  return new ApiError(503, { code: "Tenancy.Tenant.ReloadRequired", tenantId, organizationName });
 }
 
 type Listener = (reload: OrganizationReload, error: ApiError) => void;

@@ -277,7 +277,7 @@ function SettingsEditor({ settings, loadError, reload, children }: {
           </div> : null}
           {domains.isError ? <Banner tone="danger" action={<Button type="button" variant="link" size="sm"
             disabled={domains.isFetching} onClick={() => { void domains.refetch(); }}>{t("common:actions.retry")}</Button>}>
-            {apiErrorMessage(domains.error, t)}
+            {apiErrorMessage(domains.error, t) || t("common:states.error")}
           </Banner> : null}
           {domains.isPending ? <p role="status" className="p-4 text-[0.8125rem] text-[var(--t2)]">{t("common:states.loading")}</p>
             // Tableros Configuracion (.o-dom-vacio) y M-Configuracion-Dominio (.ap-it.apag): en el teléfono, una fila apagada.

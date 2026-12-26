@@ -5,7 +5,6 @@ import { toastError, toastErrorWithCode, toastSuccess } from "@/shared/ui/sonner
 import { ApiError } from "./ApiError";
 import { clearAccessError, getAccessError, publishAccessError } from "./accessErrorStore";
 import { apiErrorMessage, isGenericApiError, isOrganizationUnavailableError, isPermissionLossError, rateLimitMessage } from "./errorMessage";
-import { organizationReload } from "./organizationAvailability";
 import { currentUserQueryKey } from "./queryKeys";
 import type { MeResponse } from "./types";
 
@@ -96,8 +95,8 @@ export function createQueryClient(defaultOptions: DefaultOptions = appDefaults):
         }
         if (query.meta?.silent === true) return;
 
-        // La pantalla dueña del acceso resuelve estos estados, y `useOrganizationReload`, la organización en mantenimiento.
-        if (error.status === 401 || error.status === 403 || organizationReload(error)) return;
+        // La pantalla dueña del acceso resuelve estos estados.
+        if (error.status === 401 || error.status === 403) return;
 
         // Las queries no tienen un botón iniciador para mostrar la cuenta regresiva de un 429.
         if (isGenericApiError(error)) toastGenericError(error, () => void query.fetch());
@@ -120,9 +119,8 @@ export function createQueryClient(defaultOptions: DefaultOptions = appDefaults):
           void client.invalidateQueries();
           return;
         }
-        // Los errores de negocio los muestra la pantalla, en el formulario o en su aviso (actionErrorMessage). La organización en
-        // mantenimiento vale para la app entera, y ya la avisó el cliente HTTP (`useOrganizationReload`).
-        if (mutation.meta?.handlesError === true || !isGenericApiError(error) || organizationReload(error)) return;
+        // Los errores de negocio los muestra la pantalla, en el formulario o en su aviso (actionErrorMessage).
+        if (mutation.meta?.handlesError === true || !isGenericApiError(error)) return;
         // P2 (E9): la pantalla que dice el límite en el lugar de la acción, con su cuenta, no repite el aviso abajo.
         if (error.status === 429 && mutation.meta?.handlesRateLimit === true) return;
         // «Reintentar» repite la misma mutación con lo mismo: la clave idempotente se conserva ante red y 5xx, y

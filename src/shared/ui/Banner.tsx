@@ -32,8 +32,10 @@ const icons: Record<Tone, ComponentType<{ className?: string; strokeWidth?: numb
 /// Un aviso con su ícono, en el cuerpo de la pantalla o de un diálogo: el cartel de «Criterio · Avisos». Lo usan el
 /// inicio y Mi cuenta (falta un correo propio), la invitación aceptada (el mismo aviso), la ficha de Usuario (pidió la
 /// baja de su cuenta), el 409 de una edición en la compu (ConcurrencyBanner) y, en la compu, el error de guardado de una
-/// ficha (`useEditPage`) y el de los permisos de un rol (tableros Usuario y Rol, .w-cartel.o-prob).
+/// ficha (`useEditPage`) y el de los permisos de un rol (tableros Usuario y Rol, .w-cartel.o-prob). Sin texto no hay cartel,
+/// como en `FormError`.
 export function Banner({ tone = "info", action, role, className, children }: BannerProps & { className?: string }) {
+  if (!children) return null;
   const Icon = icons[tone];
 
   return (

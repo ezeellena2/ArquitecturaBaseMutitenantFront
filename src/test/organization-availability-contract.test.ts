@@ -31,9 +31,10 @@ describe("contrato de una organización que no está disponible", () => {
     expect(new Set(recorded.map((body) => body.detail)).size).toBe(2);
     for (const body of recorded) {
       const error = new ApiError(503, body);
-      expect(apiErrorMessage(error, i18n.t)).toBe(body.detail);
-      expect(organizationReload(error)).toEqual(code === "Tenancy.Tenant.DataUnavailable" ? null
-        : { code, organizationId: body.tenantId, organizationName: body.organizationName });
+      // El mantenimiento lo dice la app entera, con su propio texto; la base que no responde, la pantalla, con el del back.
+      const ofThePage = code === "Tenancy.Tenant.DataUnavailable";
+      expect(apiErrorMessage(error, i18n.t)).toBe(ofThePage ? body.detail : "");
+      expect(organizationReload(error)).toEqual(ofThePage ? null : { code, organizationId: body.tenantId, organizationName: body.organizationName });
     }
   });
 

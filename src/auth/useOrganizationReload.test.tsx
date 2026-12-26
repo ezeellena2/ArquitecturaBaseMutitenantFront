@@ -20,7 +20,7 @@ import { toastError } from "@/shared/ui/sonner";
 import { fixtureAuth } from "@/test/mocks/authContext";
 import { businessUser } from "@/test/mocks/currentUsers";
 import { referenceDataFixture } from "@/test/mocks/handlers";
-import { cutLiveNotices, organizationProblem, organizationProblemResponse } from "@/test/mocks/organizationAvailability";
+import { cutLiveNotices, organizationProblemResponse } from "@/test/mocks/organizationAvailability";
 import { server } from "@/test/mocks/server";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
 
@@ -77,17 +77,6 @@ describe("la organización de la pantalla entra en mantenimiento, sin nada sin g
     server.use(http.get("/api/roles/*", () => organizationProblemResponse(maintenance)));
     renderRouteWithProviders("/org/roles", { as: "business-role-manager" });
     expect(await screen.findByRole("heading", inMaintenance)).toBeVisible();
-  });
-
-  // Sin texto del back, el aviso de una pantalla sería el común de cualquier 5xx, y ese no se puede callar.
-  it("no calla otros errores si el mantenimiento llega sin su texto", async () => {
-    const { queryClient } = renderRouteWithProviders("/org", { as: "business-admin" });
-    await home();
-    server.use(http.all(probe, () => HttpResponse.json({ ...organizationProblem(maintenance), detail: undefined }, { status: 503 })));
-    await settle(requests["un guardado"]!(queryClient));
-    expect(await screen.findByRole("heading", inMaintenance)).toBeVisible();
-    act(() => toastError("Algo salió mal. Probá de nuevo en un rato."));
-    expect(toast.getToasts()).toHaveLength(1);
   });
 
   it("si ya terminó, dice que hay que recargar", async () => {
