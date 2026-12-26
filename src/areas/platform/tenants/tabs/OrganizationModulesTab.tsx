@@ -40,6 +40,10 @@ interface Confirmation { feature: PlatformFeatureResponse; action: ModuleAction;
 /// El circuito del estado de un módulo (264), en el orden de su enum.
 const moduleStates = ["On", "Trial", "Off"] as const;
 
+/**
+ * «Módulos» de una organización: prender, dar una prueba o apagar cada uno, con motivo. Lo escrito acá manda sobre una relectura que
+ * llega tarde (`writes`), y cada módulo puede sumar su detalle y sus acciones.
+ */
 export function OrganizationModulesTab({ organization, query, writes, onWrite, onConflict, moduleWrites, onModuleWrite, onModuleConflict }: {
   organization: PlatformTenantDetailResponse; query: UseQueryResult<PlatformFeatureResponse[]>; writes: ReadonlyMap<string, OwnFeatureWrite>;
   onWrite: (key: string, write: OwnFeatureWrite) => void; onConflict: (key: string) => void;

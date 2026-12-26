@@ -27,6 +27,10 @@ interface Confirmation { domain: OrganizationDomainResponse; trigger: HTMLElemen
 interface VerifyOperation { id: string; domain: string; version: number; reason: string }
 const conflicts = ["Settings.TenantDomain.AlreadyVerified", "Settings.TenantDomain.NotFound"] as const;
 
+/**
+ * «Dominio verificado» de una organización: verificar o quitar cada dominio, con motivo. Lo escrito en esta pantalla manda sobre
+ * una relectura que llega tarde (`writes`), así la próxima acción usa la versión que vale.
+ */
 export function OrganizationDomainTab({ organization, query, paginationProps, sort, onSortChange, writes, onWrite, onConflict }: {
   organization: PlatformTenantDetailResponse; query: UseQueryResult<OrganizationDomainPageResponse>; paginationProps?: PaginationProps; writes: ReadonlyMap<string, OwnDomainWrite>;
   sort?: string; onSortChange?: (sort: string) => void;

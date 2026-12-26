@@ -48,6 +48,10 @@ const confirmRemoval = () => true;
 /** La fila mostraba otro estado: alguien ya lo cambió, como un 409. */
 const staleRow = new Error("stale-row");
 
+/**
+ * Los asistentes de WhatsApp de la organización: cuál es el principal y en qué equipos contesta cada uno. Desde acá se crean, se dan de
+ * baja y se reactivan, con la versión de su ficha, que la lista no trae.
+ */
 export function AssistantsPage({ me }: ModuleContentProps) {
   const tenantId = me.activeTenantId ?? null;
   const { t } = useTranslation(["whatsapp", "common", "errors"]);

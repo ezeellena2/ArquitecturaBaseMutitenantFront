@@ -48,6 +48,10 @@ function currentProposal<T>(proposal: AssistantProposal<T>, tenantId: string | n
     && proposal.proposal.target?.version === version && proposal.proposal.baseVersion === version ? proposal : undefined;
 }
 
+/**
+ * La ficha de un asistente de WhatsApp, con sus cinco pestañas y la prueba. Un solo «Guardar cambios» manda dos cosas que se guardan
+ * aparte, el asistente y la atención de la organización: si falla una, la otra queda guardada y lo escrito sigue ahí.
+ */
 export function AssistantPage({ me }: ModuleContentProps) {
   const { assistantId = "" } = useParams<"assistantId">();
   const scope = [me.activeTenantId ?? null, me.id] as const;

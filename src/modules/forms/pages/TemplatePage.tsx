@@ -168,6 +168,7 @@ function TemplateContent({ template, canManageCatalogs }: {
   </>;
 }
 
+/** Una plantilla de la biblioteca antes de usarla: qué pregunta, qué catálogos trae y cómo se ve. Usarla crea un formulario propio. */
 export function TemplatePage({ me }: ModuleContentProps) {
   const { t } = useTranslation("forms");
   const { id = "" } = useParams();

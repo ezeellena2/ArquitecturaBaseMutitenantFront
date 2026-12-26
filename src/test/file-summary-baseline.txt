@@ -64,9 +64,7 @@ src/areas/platform/tenants/api/tenants.ts
 src/areas/platform/tenants/columns.tsx
 src/areas/platform/tenants/pages/OrganizationPage.tsx
 src/areas/platform/tenants/pages/OrganizationsPage.tsx
-src/areas/platform/tenants/tabs/OrganizationDomainTab.tsx
 src/areas/platform/tenants/tabs/OrganizationHistoryTab.tsx
-src/areas/platform/tenants/tabs/OrganizationModulesTab.tsx
 src/areas/platform/tenants/tabs/OrganizationOwnersTab.tsx
 src/areas/platform/tenants/tabs/OrganizationPublicPageTab.tsx
 src/areas/platform/tenants/tabs/useOrganizationHistory.ts
@@ -231,7 +229,6 @@ src/modules/forms/components/suggestions/FormSuggestionEditor.tsx
 src/modules/forms/components/suggestions/FormSuggestionsHistory.tsx
 src/modules/forms/components/suggestions/FormSuggestionsSection.tsx
 src/modules/forms/components/templates/NewTemplateDialog.tsx
-src/modules/forms/components/templates/TemplateCatalogEditor.tsx
 src/modules/forms/components/templates/TemplateCatalogQuestion.tsx
 src/modules/forms/components/templates/TemplateCategoryPicker.tsx
 src/modules/forms/components/templates/TemplatePdfEditor.tsx
@@ -243,7 +240,6 @@ src/modules/forms/documents/api.ts
 src/modules/forms/documents/components/DocumentBadge.tsx
 src/modules/forms/documents/components/DocumentPanel.tsx
 src/modules/forms/documents/components/DocumentPreview.tsx
-src/modules/forms/documents/components/DocumentReadingSection.tsx
 src/modules/forms/documents/components/DocumentStatus.tsx
 src/modules/forms/documents/components/ReadingFields.tsx
 src/modules/forms/documents/components/SourceDocumentLink.tsx
@@ -293,7 +289,6 @@ src/modules/forms/pages/MissingFormsPage.tsx
 src/modules/forms/pages/PlatformTemplateCategoriesPage.tsx
 src/modules/forms/pages/PlatformTemplatePage.tsx
 src/modules/forms/pages/PlatformTemplatesPage.tsx
-src/modules/forms/pages/TemplatePage.tsx
 src/modules/forms/platformTemplateRegistration.ts
 src/modules/forms/registration.ts
 src/modules/forms/settings/FormSettingsPage.tsx
@@ -336,8 +331,6 @@ src/modules/whatsapp/assistant/components/UnansweredTopicsBadge.tsx
 src/modules/whatsapp/assistant/hooks/useAgentTest.ts
 src/modules/whatsapp/assistant/lib/agentDraft.ts
 src/modules/whatsapp/assistant/lib/agentProposal.ts
-src/modules/whatsapp/assistant/pages/AssistantPage.tsx
-src/modules/whatsapp/assistant/pages/AssistantsPage.tsx
 src/modules/whatsapp/assistant/pages/UnansweredTopicsPage.tsx
 src/modules/whatsapp/assistant/paths.ts
 src/modules/whatsapp/assistant/routes.ts
@@ -348,7 +341,6 @@ src/modules/whatsapp/broadcasts/api/broadcasts.ts
 src/modules/whatsapp/broadcasts/columns.tsx
 src/modules/whatsapp/broadcasts/components/BroadcastPreview.tsx
 src/modules/whatsapp/broadcasts/components/BroadcastWindow.tsx
-src/modules/whatsapp/broadcasts/components/RescheduleBroadcastDialog.tsx
 src/modules/whatsapp/broadcasts/errors.ts
 src/modules/whatsapp/broadcasts/lib/broadcastText.ts
 src/modules/whatsapp/broadcasts/pages/BroadcastsPage.tsx
@@ -431,8 +423,6 @@ src/shared/referenceData/referenceData.ts
 src/shared/time/serverClock.ts
 src/shared/ui/Avatar.tsx
 src/shared/ui/ConversationTopicsBadge.tsx
-src/shared/ui/ConversationTopicsPage.tsx
-src/shared/ui/FilterBar.tsx
 src/shared/ui/FormError.tsx
 src/shared/ui/InvitationDelivery.tsx
 src/shared/ui/RemoteOptionControls.tsx

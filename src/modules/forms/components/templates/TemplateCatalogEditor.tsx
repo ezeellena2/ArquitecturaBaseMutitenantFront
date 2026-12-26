@@ -1,3 +1,7 @@
+/**
+ * Los catálogos de una plantilla oficial: la lista y el editor de cada uno. No son los de una organización: viajan dentro de la
+ * plantilla y se copian al usarla, así que se editan en su borrador.
+ */
 import { useState, type ComponentProps } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";

@@ -40,6 +40,10 @@ type Props = {
   allowCatalogLookup?: boolean;
 };
 
+/**
+ * Cómo lee la IA los documentos de un formulario: qué se le dice, qué dato encuentra repetidos y si carga sola. Muestra también cómo
+ * viene leyendo, para decidir si puede cargar sin revisión.
+ */
 export function DocumentReadingSection({ reading, questions, attachments = [], onChange, autoLoad, source, form, lockAll, allowCatalogLookup }: Props) {
   const { t } = useTranslation("forms");
   const format = useFormat();

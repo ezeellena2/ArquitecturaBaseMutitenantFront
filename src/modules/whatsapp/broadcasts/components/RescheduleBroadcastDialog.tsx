@@ -16,6 +16,10 @@ import { broadcastsQueryRoot, fetchBroadcast, rescheduleBroadcast } from "../api
 import { broadcastWindow } from "../lib/broadcastWindow";
 import { BroadcastWindowFields, BroadcastWindowSummary } from "./BroadcastWindow";
 
+/**
+ * Vuelve a programar solo los pendientes de una difusión vencida, con una revisión antes de confirmar: los ya aceptados no se mandan otra
+ * vez. Las horas elegidas siguen ahí si falla el envío o si otra persona la cambió.
+ */
 export function RescheduleBroadcastDialog({ broadcast, returnFocusTo, onClose }: {
   broadcast: WhatsAppBroadcastResponse;
   returnFocusTo?: HTMLElement | null;

@@ -132,6 +132,10 @@ function FilterField({ filter, phone }: { filter: FilterBarFilter; phone: boolea
   </div>;
 }
 
+/**
+ * El buscador y los filtros de un listado: en la compu, una fila con lo aplicado en chips; en el teléfono, íconos en la barra que
+ * abren «Filtros» a pantalla completa. También da «Ordenar por» cuando la tabla pasa a lista y pierde el encabezado que la ordena.
+ */
 export function FilterBar({
   label,
   searchLabel,
