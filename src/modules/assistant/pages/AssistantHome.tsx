@@ -13,6 +13,8 @@ import { isUnavailableConversation } from "../errors";
 import type { AssistantHomeProps } from "./assistantHomeProps";
 export type { AssistantHomeProps } from "./assistantHomeProps";
 
+/// La entrada al Asistente en cualquier acceso. Decide qué va si está apagado, sin permiso, cargando o con error; la conversación la
+/// arma `AssistantWorkspace`. La `key` empieza de cero al cambiar de perfil, así nada pasa de una organización a otra.
 export function AssistantHome(props: AssistantHomeProps) {
   if (!props.enabled) return null;
   return <AssistantSession key={`${props.scope.access}:${props.scope.tenantId}:${props.scope.userId}`} {...props} />;

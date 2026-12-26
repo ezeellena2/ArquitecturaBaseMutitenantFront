@@ -5,6 +5,8 @@ import { reauthenticationRequiredCode, requestRecentAuthentication } from "./rec
 import { effectiveCulture } from "@/shared/i18n";
 import { resetServerClock, synchronizeServerClock } from "@/shared/time/serverClock";
 
+// Por acá pasan todos los pedidos a la Api: les pone la sesión y el idioma, renueva la sesión una vez si venció y convierte cada
+// respuesta fallida en un `ApiError`.
 interface HttpClientOptions {
   getAccessToken?: () => string | undefined;
   renewAccessToken?: () => Promise<string | undefined>;

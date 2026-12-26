@@ -6,6 +6,8 @@ import { recoveryAccess, recoveryOrganization } from "./recoveryAccess";
 import { siteOfHost } from "@/tenancy/publicSite";
 import { PublicSiteHostContext } from "@/tenancy/usePublicSite";
 
+/// La sesión no se guarda en el navegador: al recargar se pide de nuevo, con el acceso y la organización que tenía la pestaña, y
+/// recién ahí se decide qué ruta mostrar.
 export function SessionRecovery() {
   const auth = useAuth();
   const location = useLocation();

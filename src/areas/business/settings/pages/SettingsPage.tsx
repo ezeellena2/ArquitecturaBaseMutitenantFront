@@ -73,6 +73,7 @@ function valuesFromSettings(settings: OrganizationSettingsResponse): SettingsFor
   return { name: settings.name, defaultCulture: settings.defaultCulture, defaultTimeZoneId: settings.defaultTimeZoneId, defaultCurrency: settings.defaultCurrency };
 }
 
+/// La configuración de la organización y, abajo, la parte de cada módulo habilitado, que se ve con su propio permiso.
 export function SettingsPage() {
   const { t } = useTranslation("settings");
   const { can } = usePermissions();

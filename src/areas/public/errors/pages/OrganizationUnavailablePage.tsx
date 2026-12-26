@@ -66,6 +66,8 @@ const states: Record<UnavailableCode | OrganizationReloadCode, State> = {
   },
 };
 
+/// Lo que ve quien está en una organización que no puede usar: suspendida, en revisión, dada de baja o en mantenimiento. Ofrece
+/// sus otros perfiles y salir, así nadie queda encerrado por lo que le pasa a una sola.
 export function OrganizationUnavailablePage({ code, organizationName, organizationId, onReload }: {
   organizationName: string;
   organizationId: string;

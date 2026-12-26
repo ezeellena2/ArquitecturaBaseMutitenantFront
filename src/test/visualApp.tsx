@@ -17,6 +17,7 @@ import { PlatformReasonCapture } from "./PlatformReasonCapture";
 import "@fontsource-variable/inter";
 import "@/index.css";
 
+// La app de verdad con datos simulados, para las capturas y las galerías: la dirección elige quién mira, en qué ruta y en qué estado.
 const params = new URLSearchParams(window.location.search);
 const fixture = params.get("as") ?? "visual-personal";
 if (!(fixture in currentUsers)) throw new Error(`Fixture visual desconocido: ${fixture}`);

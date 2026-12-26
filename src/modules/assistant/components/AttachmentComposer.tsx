@@ -52,6 +52,7 @@ function ComposerFile() {
   </li></AttachmentPrimitive.Root>;
 }
 
+/// La caja donde se le escribe al Asistente, con sus archivos y su audio. El SDK la vacía al mandar y devuelve lo escrito si no llegó.
 export function AttachmentComposer({ files, limits, errorId, placeholder, unavailable, sendBlocked = false, pending, canStop, uploadingId = null,
   allowAuthoring = false, audioControls, audioDraft, blockAttachments = false, onSendAudio, onClearDraft, onFiles, onStop }: {
   limits: AssistantAttachmentLimits;
