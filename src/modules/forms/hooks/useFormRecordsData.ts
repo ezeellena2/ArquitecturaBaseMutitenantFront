@@ -1,6 +1,7 @@
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { organizationReload } from "@/shared/api/organizationAvailability";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { toastError } from "@/shared/ui/sonner";
 import {
@@ -136,7 +137,8 @@ export function useFormRecordsData({ scopeKey, formId, view, activeTab, filtersM
   const hasPreviousRows = searchQuery.data !== undefined || previousPage !== undefined;
   const lastNotifiedErrorAt = useRef<number>(0);
   useEffect(() => {
-    if (!searchQuery.isError || !hasPreviousRows || forbiddenError) return;
+    // La organización en mantenimiento ya la dice la app entera.
+    if (!searchQuery.isError || !hasPreviousRows || forbiddenError || organizationReload(searchQuery.error)) return;
     if (searchQuery.errorUpdatedAt === lastNotifiedErrorAt.current) return;
     lastNotifiedErrorAt.current = searchQuery.errorUpdatedAt;
     toastError(t("forms:records.refreshError"), {

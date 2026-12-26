@@ -7,6 +7,7 @@
   "copyCode": "Copiar código",
   "codeCopied": "Código copiado",
   "codeCopyFailed": "No se pudo copiar el código.",
+  "reload": "Recargar",
   "errorPage": {
     "home": "Volver al inicio",
     "backTo": "Volver a {{name}}",
@@ -27,6 +28,11 @@
       "closedTitle": "{{organizationName}} está cerrada",
       "closedDescription": "La organización ya no está disponible. Tus otros perfiles siguen funcionando.",
       "closedWithoutAlternative": "La organización ya no está disponible.",
+      "maintenanceTitle": "{{organizationName}} está en mantenimiento",
+      "maintenanceDescription": "Nadie de la organización puede entrar por ahora. Probá de nuevo en unos minutos. Tus otros perfiles siguen funcionando.",
+      "maintenanceWithoutAlternative": "Nadie de la organización puede entrar por ahora. Probá de nuevo en unos minutos.",
+      "reloadTitle": "Terminó el mantenimiento de {{organizationName}}",
+      "reloadDescription": "Recargá para ver los datos al día.",
       "otherProfile": "Elegí otro perfil"
     }
   },
@@ -38,6 +44,10 @@
     "banner": "Otra persona cambió esto mientras lo editabas.",
     "seeNew": "Ver lo nuevo",
     "continueEditing": "Seguir editando"
+  },
+  "unsavedReload": {
+    "maintenance": "{{organizationName}} está en mantenimiento y todavía no se puede guardar. Copiá lo que escribiste antes de recargar.",
+    "finished": "Hubo un mantenimiento en {{organizationName}}. Para guardar hay que recargar: copiá antes lo que escribiste."
   },
   "unsaved": {
     "title": "¿Salir sin guardar?",

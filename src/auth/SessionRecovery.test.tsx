@@ -3,9 +3,10 @@ import { StrictMode } from "react";
 import type { User } from "oidc-client-ts";
 import type { AuthContextProps } from "react-oidc-context";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ProtectedRoute } from "./ProtectedRoute";
 import { AccessRoute } from "./AccessRoute";
+import { rememberRecoveryAccess } from "./recoveryAccess";
 import { SessionRecovery } from "./SessionRecovery";
 import { publicSiteHost } from "@/tenancy/publicSite";
 import { PublicSiteHostContext } from "@/tenancy/usePublicSite";
@@ -51,9 +52,45 @@ describe("SessionRecovery", () => {
     auth.signinRedirect.mockClear();
     sessionStorage.clear();
   });
+  afterEach(() => vi.unstubAllGlobals());
+
+  /** Lo que entrega el servidor al entrar como empresa en esa organización. */
+  async function enter(tenant: string): Promise<User> {
+    auth.user = { access_token: tenant, profile: { access: "business", tenant_id: tenant } } as unknown as User;
+    auth.isAuthenticated = true;
+    return auth.user;
+  }
+
+  // Con dos pestañas en organizaciones distintas, el servidor elige la última que se usó: «Recargar» abría la otra en la misma dirección.
+  it("al recargar pide la organización de esta pestaña", async () => {
+    rememberRecoveryAccess("business", "org-a");
+    signinSilent.mockImplementation(() => enter("org-a"));
+    renderPrivateRoute();
+    expect(await screen.findByRole("main", { name: "Inicio de organización" })).toBeInTheDocument();
+    expect(signinSilent).toHaveBeenCalledExactlyOnceWith({ extraQueryParams: { access: "business", tenant: "org-a" } });
+  });
+
+  // La quitaron de la organización o entró otra cuenta. OIDC no rechaza: entrega `null`.
+  it("si la organización de la pestaña ya no se puede abrir, entra igual con la que elige el servidor", async () => {
+    rememberRecoveryAccess("business", "org-a");
+    signinSilent.mockResolvedValueOnce(null).mockImplementationOnce(() => enter("org-b"));
+    const router = renderPrivateRoute();
+    expect(await screen.findByRole("main", { name: "Inicio de organización" })).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe("/org");
+    expect(signinSilent.mock.calls).toEqual([[{ extraQueryParams: { access: "business", tenant: "org-a" } }], [{ extraQueryParams: { access: "business" } }]]);
+  });
+
+  // Desde la página pública se elige otra organización y se sigue en el principal, en la misma pestaña.
+  it("al llegar de otro sitio no pide la que tenía antes la pestaña", async () => {
+    vi.stubGlobal("performance", { now: () => 0, getEntriesByType: () => [{ type: "navigate" }] });
+    rememberRecoveryAccess("business", "org-a");
+    signinSilent.mockImplementation(() => new Promise<User>(() => undefined));
+    renderPrivateRoute();
+    await waitFor(() => expect(signinSilent).toHaveBeenCalledExactlyOnceWith({ extraQueryParams: { access: "business" } }));
+  });
 
   it.each(["business", "platform"])("en storefront pide Consumer y muestra la página mientras recupera la cookie previa %s", async (lastAccess) => {
-    sessionStorage.setItem("arquitecturabasemt.last-access", lastAccess);
+    rememberRecoveryAccess(lastAccess, "org-a");
     let complete!: (user: User) => void;
     signinSilent.mockImplementation(() => new Promise<User>((resolve) => { complete = resolve; }));
     const router = createMemoryRouter([{ element: <SessionRecovery />, children: [

@@ -17,6 +17,7 @@ import { PlatformReasonCapture } from "./PlatformReasonCapture";
 import "@fontsource-variable/inter";
 import "@/index.css";
 
+// La app de verdad con datos simulados, para las capturas y las galerías: la dirección elige quién mira, en qué ruta y en qué estado.
 const params = new URLSearchParams(window.location.search);
 const fixture = params.get("as") ?? "visual-personal";
 if (!(fixture in currentUsers)) throw new Error(`Fixture visual desconocido: ${fixture}`);
@@ -24,17 +25,19 @@ const route = params.get("route") ?? "/";
 if (!route.startsWith("/") || route.startsWith("//")) throw new Error("Ruta visual inválida");
 const as = fixture as CurrentUserFixture;
 const unavailable = params.get("unavailable");
-const unavailableCodes = {
-  suspended: "Tenancy.Tenant.Suspended",
-  pending: "Tenancy.Tenant.PendingApproval",
-  closed: "Tenancy.Tenant.Closed",
+const unavailableStates = {
+  suspended: [403, "Tenancy.Tenant.Suspended"],
+  pending: [403, "Tenancy.Tenant.PendingApproval"],
+  closed: [403, "Tenancy.Tenant.Closed"],
+  maintenance: [503, "Tenancy.Tenant.Maintenance"],
+  reload: [503, "Tenancy.Tenant.ReloadRequired"],
 } as const;
 if (unavailable) {
-  const code = unavailableCodes[unavailable as keyof typeof unavailableCodes];
+  const state = unavailableStates[unavailable as keyof typeof unavailableStates];
   const current = currentUsers[as];
   const organization = current.organizations.find((item) => item.id === current.activeTenantId);
-  if (!code || !organization) throw new Error("Estado visual de organización inválido");
-  publishAccessError(new ApiError(403, { code, tenantId: organization.id, organizationName: organization.name }));
+  if (!state || !organization) throw new Error("Estado visual de organización inválido");
+  publishAccessError(new ApiError(state[0], { code: state[1], tenantId: organization.id, organizationName: organization.name }));
 }
 const session = params.get("session");
 const sessionPages = {

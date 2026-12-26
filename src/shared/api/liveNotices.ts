@@ -3,6 +3,7 @@ import type { Access } from "@/tenancy/access";
 import { waitForDelay } from "@/shared/lib/waitForDelay";
 import { ApiError } from "./ApiError";
 import { api } from "./httpClient";
+import { organizationReload } from "./organizationAvailability";
 import { currentUserQueryKey, notificationsQueryKey } from "./queryKeys";
 import { invalidateOfferedForms } from "./resourceOptions";
 import { SseFrames } from "./sse";
@@ -103,7 +104,7 @@ async function streamNotices(client: QueryClient, scope: LiveNoticeScope, signal
       }
     } catch (error) {
       if (error instanceof ApiError) {
-        if (error.status === 401 || error.status === 403) return;
+        if (error.status === 401 || error.status === 403 || organizationReload(error)) return;
         retryAfter = error.retryAfterSeconds ?? 0;
       }
     }

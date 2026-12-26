@@ -1,10 +1,12 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
 import { emulatedScreen } from "@/test/utils/printMedia";
+import { rereadAll } from "@/test/utils/rereadAll";
 import type { FormPdfDesign, FormPdfDesignUpdateRequest, FormRulesResponse } from "../api/types";
+import { formPdfDesignQueryKey, formRulesQueryKey } from "../api/workflow";
 import { formsMember, mountForms } from "../test/support";
 
 vi.mock("@/shared/lib/pdfRendering", () => ({
@@ -16,6 +18,8 @@ const block = "10000000-0000-4000-8000-000000000001";
 const design: FormPdfDesign = { name: "Comprobante", style: "Classic", includeOrganizationHeader: true,
   sections: [{ title: "La visita", fieldIds: [] }], includePhotos: false, includeApprover: true, signatures: [] };
 
+// La pantalla se carga al entrar: acá, antes, para que la primera prueba entre en su tiempo.
+beforeAll(() => import("./PdfDesignPage"));
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 function open(save: () => Response = () => HttpResponse.json({ revision: 4 })) {
@@ -124,6 +128,17 @@ describe("en el teléfono", () => {
     await user.click(await screen.findByRole("menuitem", { name: "Descartar" }));
     await waitFor(() => expect(name).toHaveValue("Comprobante"));
   });
+});
+
+// errores.md: la pantalla de error es para cuando no hay nada que mostrar. Al volver a la pestaña se relee, y se llevaba lo editado.
+it("si falla una relectura, el diseño que se estaba editando sigue a la vista con lo escrito", async () => {
+  const { client, user } = open();
+  await user.type(await screen.findByRole("textbox", { name: /Nombre del PDF/ }), " de visita");
+  const failed = () => new HttpResponse(null, { status: 503 });
+  server.use(http.get(`${root}/pdf-design`, failed), http.get(`${root}/rules`, failed));
+  await rereadAll(client);
+  for (const key of [formPdfDesignQueryKey("f-visita"), formRulesQueryKey("f-visita")]) expect(client.getQueryState(key)?.status).toBe("error");
+  expect(screen.getByRole("textbox", { name: /Nombre del PDF/ })).toHaveValue("Comprobante de visita");
 });
 
 it("arma el PDF de ejemplo sin guardar y elige un bloque entero en la pieza", async () => {
