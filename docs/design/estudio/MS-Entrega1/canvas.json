@@ -1,0 +1,86 @@
+{
+  "v": 3,
+  "title": "Módulos · Entrega 1 · Ver y pedir",
+  "launch": {
+    "view": "canvas",
+    "page": "entrega-1"
+  },
+  "pages": [
+    {
+      "id": "entrega-1",
+      "name": "Ver y pedir, sin precio"
+    }
+  ],
+  "boards": {
+    "MS-E1-Modulos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Módulos · Entrega 1 · Escritorio",
+      "is_interactive": true,
+      "page": "entrega-1",
+      "x": 0,
+      "y": 0
+    },
+    "M-MS-E1-Modulos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Módulos · Entrega 1 · Celular",
+      "is_interactive": true,
+      "page": "entrega-1",
+      "x": 1510,
+      "y": 0
+    },
+    "MS-E1-Catalogo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Catálogo de módulos · Entrega 1 · Escritorio",
+      "is_interactive": true,
+      "page": "entrega-1",
+      "x": 0,
+      "y": 1100
+    },
+    "M-MS-E1-Catalogo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Catálogo de módulos · Entrega 1 · Celular",
+      "is_interactive": true,
+      "page": "entrega-1",
+      "x": 1510,
+      "y": 1100
+    }
+  },
+  "notes": {
+    "MS-E1-Modulos": {
+      "page": "entrega-1",
+      "x": 0,
+      "y": 920,
+      "w": 1900,
+      "h": 128,
+      "text": "Aprobado el 26/12/2026 en Genérico · Es LC2-MS-Modulos con el marco de MS-Modulos. Donde iba el precio va hasta cuándo está prendido. Pedir, pedir para seguir y cancelar abren MS-Pedir, ya aprobado"
+    },
+    "MS-E1-Catalogo": {
+      "page": "entrega-1",
+      "x": 0,
+      "y": 2020,
+      "w": 1900,
+      "h": 128,
+      "text": "Aprobado el 26/12/2026 en Genérico · Es LC2-MS-Catalogo con el marco de MS-Catalogo. Donde iba el precio va cuántas organizaciones lo usan. La oferta tiene un casillero en lugar de cuatro. Ver pedidos abre LC2-MS-Pedidos, ya aprobado"
+    }
+  },
+  "controles": {
+    "MS-E1-Modulos": {
+      "spec": "Módulos y suscripciones · Entrega 1 · Módulos",
+      "ruta": "/org/modulos",
+      "control": "Compará la lista, el menú y el detalle de Formularios en Pedido enviado, Rechazado, Cancelado, Terminó y Lo apagó Plataforma. Ningún importe ni acción de una entrega posterior.",
+      "limite": "Lucía Fernández y Carla Ruiz · Grupo Delta · Carla solo ve, sin menú de acciones. Datos ficticios.",
+      "revisiones": {}
+    },
+    "MS-E1-Catalogo": {
+      "spec": "Módulos y suscripciones · Entrega 1 · Catálogo",
+      "ruta": "/plataforma/modulos",
+      "control": "Cambiar la oferta pide motivo. Dejar de ofrecer dice cuántas lo usan, qué pasa cuando termine su fecha y qué hacer con el pedido que espera.",
+      "limite": "Martín Sosa · Plataforma · Quien solo lee no tiene menú. Datos ficticios.",
+      "revisiones": {}
+    }
+  }
+}
