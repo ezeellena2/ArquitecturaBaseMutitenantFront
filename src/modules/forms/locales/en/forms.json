@@ -2460,6 +2460,7 @@
     "menuLoadError": "We couldn't load the folders.",
     "menuRetry": "We couldn't load the folders. Retry",
     "notFound": "This folder no longer exists.",
+    "notInMenu": "This folder is no longer in your menu.",
     "fields": {
       "name": "Name",
       "icon": "Icon",

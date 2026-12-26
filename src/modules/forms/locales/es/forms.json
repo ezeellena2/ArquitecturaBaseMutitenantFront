@@ -2460,6 +2460,7 @@
     "menuLoadError": "No pudimos cargar las carpetas.",
     "menuRetry": "No pudimos cargar las carpetas. Reintentar",
     "notFound": "Esta carpeta ya no existe.",
+    "notInMenu": "Esta carpeta ya no está en tu menú.",
     "fields": {
       "name": "Nombre",
       "icon": "Ícono",

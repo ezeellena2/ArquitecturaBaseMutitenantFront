@@ -196,7 +196,7 @@ export function FolderPanelContent({ reading, onClose, ...contents }: FolderPane
   if (reading.withdrawn === "gone") {
     return (
       <div role="status" className="flex flex-col items-start gap-2 px-5.5 py-4 text-sm text-[var(--t2)]">
-        <p>{t("forms:folders.notFound")}</p>
+        <p>{t("forms:folders.notInMenu")}</p>
         <Button type="button" variant="outline" size="sm" className="max-md:h-11" onClick={onClose}>{t("common:actions.close")}</Button>
       </div>
     );

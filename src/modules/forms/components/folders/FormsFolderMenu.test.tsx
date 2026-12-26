@@ -292,7 +292,7 @@ describe("panel de una carpeta", () => {
 
     folders.failure = () => problem(404, "Forms.Folder.NotFound");
     await reread();
-    expect(await screen.findByText("Esta carpeta ya no existe.")).toBeVisible();
+    expect(await screen.findByText("Esta carpeta ya no está en tu menú.")).toBeVisible();
     expect(screen.queryByRole("button", { name: "Acciones de Ventas" })).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Cerrar" }));
     expect(onClose).toHaveBeenCalledOnce();
@@ -354,7 +354,7 @@ describe("el panel de una carpeta en el marco", () => {
     await user.click(await screen.findByRole("button", { name: "Borrar carpeta" }));
     await waitFor(() => expect(screen.queryByRole("button", { name: "Ventas" })).not.toBeInTheDocument());
     expect(screen.queryByRole("navigation", { name: "Ventas" })).not.toBeInTheDocument();
-    expect(screen.queryByText("Esta carpeta ya no existe.")).not.toBeInTheDocument();
+    expect(screen.queryByText("Esta carpeta ya no está en tu menú.")).not.toBeInTheDocument();
   });
 
   it("al ir al listado deja el panel de Gestión de formularios, también si ya se estaba ahí", async () => {
@@ -511,6 +511,6 @@ describe("carpetas en «Más», en el teléfono", () => {
 
     folders.roots = [];
     await reread();
-    expect(await within(sheet).findByText("Esta carpeta ya no existe.")).toBeVisible();
+    expect(await within(sheet).findByText("Esta carpeta ya no está en tu menú.")).toBeVisible();
   });
 });
