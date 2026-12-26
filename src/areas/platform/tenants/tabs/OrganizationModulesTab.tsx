@@ -15,7 +15,6 @@ import { ReasonDialog } from "@/shared/platform/ReasonDialog";
 import { ModuleOrganizationUi } from "@/shared/modules/ModuleRegistry";
 import type { ModuleOrganizationUi as OrganizationUi } from "@/shared/modules/types";
 import { useModuleRegistry } from "@/shared/modules/useModules";
-import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
 import { FilterBar } from "@/shared/ui/FilterBar";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
@@ -48,7 +47,6 @@ export function OrganizationModulesTab({ organization, query, writes, onWrite, o
 }) {
   const { t } = useTranslation(["platformTenants", "common"]);
   const { canPlatform } = usePermissions(); const client = useQueryClient(); const format = useFormat();
-  const { phone } = useAppChrome();
   const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   // Los módulos llegan enteros: ordenan en el navegador, con el orden en la dirección (264).
   const { sort, setSort } = usePagination({ prefix: "modulos." });
@@ -119,7 +117,7 @@ export function OrganizationModulesTab({ organization, query, writes, onWrite, o
   const visibleRows = sortRows(rows, columns, sort);
   return <>
     <Surface className="overflow-hidden" phoneFlush>
-      {narrow && !phone && rows.length > 1 ? <FilterBar label={t("platformTenants:modules.title")} filters={[]} onClear={() => setSort("")}
+      {narrow && rows.length > 1 ? <FilterBar label={t("platformTenants:modules.title")} filters={[]} phoneTools="none" onClear={() => setSort("")}
         className="rounded-none border-0 md:p-4" sort={{ columns, value: sort, onChange: setSort }} /> : null}
       <DataTable preferList={narrow} columns={columns} rows={visibleRows} rowKey={(row) => row.key} isLoading={query.isPending} isFetching={query.isFetching}
       sort={sort} onSortChange={setSort}

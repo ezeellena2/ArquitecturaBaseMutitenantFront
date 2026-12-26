@@ -3,7 +3,6 @@ import { Link } from "react-router";
 import type { PlatformAccountMembershipResponse } from "@/shared/api/types";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { usePagination } from "@/shared/hooks/usePagination";
-import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { ListCard } from "@/shared/ui/app/ListRow";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
 import { FilterBar } from "@/shared/ui/FilterBar";
@@ -19,7 +18,6 @@ const membershipCircuit: readonly PlatformAccountMembershipResponse["status"][] 
 /// Las organizaciones llegan enteras con la cuenta: ordenan en el navegador, con el orden en la dirección (264).
 export function AccountOrganizationsTab({ organizations }: { organizations: readonly PlatformAccountMembershipResponse[] }) {
   const { t } = useTranslation("platformAccounts");
-  const { phone } = useAppChrome();
   const narrow = useMediaQuery("(max-width: 1279px)", { ignorePrint: true });
   const { sort, setSort } = usePagination({ prefix: "organizaciones." });
   const path = (id: string) => `/plataforma/organizaciones/${encodeURIComponent(id)}`;
@@ -33,7 +31,7 @@ export function AccountOrganizationsTab({ organizations }: { organizations: read
     { id: "status", sortable: true, sortAs: "status", sortValue: (row) => membershipCircuit.indexOf(row.status), header: t("detail.membershipState"), type: "custom", cell: state },
   ];
   return <Surface className="overflow-hidden" phoneFlush>
-    {narrow && !phone && organizations.length > 0 ? <FilterBar label={t("detail.organizations")} filters={[]} onClear={() => setSort("")}
+    {narrow && organizations.length > 0 ? <FilterBar label={t("detail.organizations")} filters={[]} phoneTools="none" onClear={() => setSort("")}
       className="rounded-none border-0 md:p-4" sort={{ columns, value: sort, onChange: setSort }} /> : null}
     <DataTable preferList={narrow} columns={columns} rows={sortRows(organizations, columns, sort)} rowKey={(row) => row.tenantId} emptyTitle={t("detail.organizationsEmpty")}
     sort={sort} onSortChange={setSort}

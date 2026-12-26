@@ -195,6 +195,7 @@ describe("Ficha del contacto", () => {
     contactApi(() => ({ ...martina, linkedToAccount: false }));
     const { container, user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/contactos/contact-martina");
     expect(await screen.findByRole("link", { name: "Abrir chat" })).toBeVisible();
+    expect(screen.getByRole("button", { name: /^Ordenar por/ })).toBeVisible();
     expect(screen.queryByText(/Vinculado a su cuenta/)).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Editar contacto" })).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
