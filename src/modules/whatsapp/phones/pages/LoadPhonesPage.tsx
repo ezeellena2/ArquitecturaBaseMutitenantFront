@@ -16,6 +16,7 @@ import { useRetryAfterCountdown } from "@/shared/api/useRetryAfterCountdown";
 import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
+import { useUnsavedWork } from "@/shared/hooks/useUnsavedWork";
 import { phoneCountryOptions } from "@/shared/phone/countries";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
@@ -92,6 +93,7 @@ export function LoadPhonesPage() {
   useBreadcrumbLeaf(t("whatsapp:phones.breadcrumb"));
   const schema = useMemo(() => loadPhonesSchema(t), [t]);
   const form = useForm<LoadPhonesForm>({ resolver: zodResolver(schema), defaultValues: { text: "", companyId: "", roleIds: [] } });
+  useUnsavedWork(form.formState.isDirty);
   const company = useController({ control: form.control, name: "companyId" });
   const roleIds = useController({ control: form.control, name: "roleIds" });
   const text = useWatch({ control: form.control, name: "text" });

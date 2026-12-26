@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { mainSiteHost, publicSiteHost } from "@/tenancy/publicSite";
-import { recoveryAccess, rememberRecoveryAccess } from "./recoveryAccess";
+import { recoveryAccess, recoveryOrganization, rememberRecoveryAccess } from "./recoveryAccess";
 
 describe("recoveryAccess", () => {
   beforeEach(() => sessionStorage.clear());
@@ -17,5 +17,16 @@ describe("recoveryAccess", () => {
     expect(recoveryAccess("/cuenta", mainSiteHost)).toBe("platform");
     expect(recoveryAccess("/org", mainSiteHost)).toBe("business");
     expect(recoveryAccess("/", mainSiteHost)).toBe("consumer");
+  });
+
+  it("recuerda la organización junto al acceso, solo su id, y la olvida al pasar a otro perfil", () => {
+    rememberRecoveryAccess("business", "org-a");
+    expect({ ...sessionStorage }).toEqual({ "arquitecturabasemt.last-access": "business:org-a" });
+    expect(recoveryAccess("/cuenta", mainSiteHost)).toBe("business");
+    expect(recoveryOrganization("business")).toBe("org-a");
+    expect(recoveryOrganization("consumer")).toBeUndefined();
+    rememberRecoveryAccess("consumer", "personal");
+    expect(recoveryAccess("/cuenta", mainSiteHost)).toBe("consumer");
+    expect(recoveryOrganization("business")).toBeUndefined();
   });
 });

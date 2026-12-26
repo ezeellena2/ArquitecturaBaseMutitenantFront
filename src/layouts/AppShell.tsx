@@ -5,9 +5,11 @@ import { Outlet, useLocation } from "react-router";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { takeArrivalNotice, type ArrivalNotice } from "@/auth/arrivalNotice";
 import { authCallbackPath } from "@/auth/authConfig";
+import { useOrganizationReload } from "@/auth/useOrganizationReload";
 import { ForbiddenPage } from "@/areas/public/errors/pages/ForbiddenPage";
 import { OrganizationUnavailablePage } from "@/areas/public/errors/pages/OrganizationUnavailablePage";
-import { clearAccessError, useAccessError } from "@/shared/api/accessErrorStore";
+import { clearAccessError, getAccessError, useAccessError } from "@/shared/api/accessErrorStore";
+import { organizationReload } from "@/shared/api/organizationAvailability";
 import { AppErrorBoundary } from "./AppErrorBoundary";
 import { OfflineBanner } from "./components/OfflineBanner";
 import { NewVersionProvider, type NewVersion } from "./notifications/newVersion";
@@ -35,6 +37,7 @@ function ArrivalNoticeText({ notice }: { notice: ArrivalNotice }) {
 export function AppShell({ children, onReload = reloadPage }: AppShellProps) {
   const auth = useContext(AuthContext);
   const accessError = useAccessError();
+  useOrganizationReload(onReload);
   const deletionDate = useDeletionRequestedDate();
   const { pathname } = useLocation();
   const previousPathname = useRef(pathname);
@@ -50,7 +53,8 @@ export function AppShell({ children, onReload = reloadPage }: AppShellProps) {
   useEffect(() => {
     if (previousPathname.current !== pathname) {
       previousPathname.current = pathname;
-      clearAccessError();
+      // De una organización en mantenimiento se sale recargando o cambiando de perfil, no yendo a otra ruta.
+      if (!organizationReload(getAccessError())) clearAccessError();
     }
   }, [pathname]);
 
@@ -88,12 +92,14 @@ export function AppShell({ children, onReload = reloadPage }: AppShellProps) {
   const authenticatedAccess = auth?.isAuthenticated ? parseAccess(auth.user?.profile.access) : null;
   const access = authenticatedAccess ?? "consumer";
   const code = accessError?.code;
+  const reload = organizationReload(accessError);
   const organizationName = accessError?.problem.organizationName;
   const tenantId = accessError?.problem.tenantId;
   const forbiddenOrganizationName = typeof organizationName === "string" ? organizationName : undefined;
   const content = deletionDate ? <DeletionRequestedPage date={deletionDate} />
     : isUnavailableCode(code) && typeof organizationName === "string" && typeof tenantId === "string"
       ? <OrganizationUnavailablePage code={code} organizationName={organizationName} organizationId={tenantId} />
+      : reload ? <OrganizationUnavailablePage {...reload} onReload={onReload} />
       : accessError && code !== "Legal.AcceptanceRequired"
         ? authenticatedAccess === "business"
           ? <LazyBusinessLayout><ForbiddenPage organizationName={forbiddenOrganizationName} homePath={homeOf("business")} /></LazyBusinessLayout>

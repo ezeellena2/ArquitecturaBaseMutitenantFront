@@ -1,10 +1,12 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
+import { rereadAll } from "@/test/utils/rereadAll";
 import type { FormDetailResponse, FormRulesResponse, FormRulesUpdateRequest } from "../api/types";
+import { formRulesQueryKey } from "../api/workflow";
 import { formsMember, mountForms } from "../test/support";
 
 const roleId = "10000000-0000-4000-8000-000000000001";
@@ -50,6 +52,9 @@ async function bandAction(user: User, action: string) {
   await openMenu(user, "Acciones de Visita a cliente");
   return screen.findByRole("menuitem", { name: action });
 }
+
+// La pantalla se carga al entrar: acá, antes, para que la primera prueba entre en su tiempo.
+beforeAll(() => import("./FormRulesPage"));
 
 describe("Reglas de Formularios · E21 F2", () => {
   it("oculta Respuestas y Tablero en un borrador aunque ya tenga preguntas", async () => {
@@ -146,6 +151,18 @@ describe("Reglas de Formularios · E21 F2", () => {
     await user.click(screen.getByText("Cerrar", { selector: "button" }));
     await user.click(screen.getByRole("link", { name: "Volver" }));
     expect(await screen.findByRole("button", { name: "Salir sin guardar" })).toBeVisible();
+  });
+
+  // errores.md: la pantalla de error es para cuando no hay nada que mostrar. Al volver a la pestaña se relee, y se llevaba lo editado.
+  it("si falla una relectura, la regla que se estaba editando sigue a la vista con lo escrito", async () => {
+    setup({ ...initial, rules: [visit("NotifySubmitter")] });
+    const { client, user } = mountForms(formsMember(["formrules.manage"], ["forms"]), path);
+    await ruleAction(user, 1, "Editar");
+    await user.type(await screen.findByRole("textbox", { name: "Mensaje" }), " ¡Gracias!");
+    server.use(http.get(api, () => new HttpResponse(null, { status: 503 })));
+    await rereadAll(client);
+    expect(client.getQueryState(formRulesQueryKey("f-visita"))?.status).toBe("error");
+    expect(screen.getByRole("textbox", { name: "Mensaje" })).toHaveTextContent("¡Gracias!");
   });
 
   it("la banda dice el estado de la ficha como en «Diseño» y, sin «Ver formularios», solo si está publicado", async () => {

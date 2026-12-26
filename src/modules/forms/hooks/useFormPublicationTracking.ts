@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage, isPermissionLossError } from "@/shared/api/errorMessage";
+import { organizationReload } from "@/shared/api/organizationAvailability";
 import { invalidateOfferedForms } from "@/shared/api/resourceOptions";
 import { retryWhileInProgress } from "@/shared/api/useIdempotentMutation";
 import { useFormat } from "@/shared/format/useFormat";
@@ -121,7 +122,8 @@ export function useFormPublicationTracking(saved: FormDetailResponse, canAct: ()
       onFailure: (err) => {
         if (!canAct() || trackedPublicationId === null || isPermissionLossError(err)) return;
         setPollingCut(true);
-        toastError(t("forms:publication.toasts.pollingCut"));
+        // La organización en mantenimiento ya la dice la app entera.
+        if (!organizationReload(err)) toastError(t("forms:publication.toasts.pollingCut"));
       },
     };
   });

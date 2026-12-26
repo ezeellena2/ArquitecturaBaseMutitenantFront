@@ -1,5 +1,6 @@
 import { QueryClient, QueryObserver } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { organizationProblemResponse } from "@/test/mocks/organizationAvailability";
 import { configureHttpClient, resetHttpClient } from "./httpClient";
 import { currentUserQueryKey } from "./queryKeys";
 import { watchLiveNotices, type LiveNoticeScope } from "./liveNotices";
@@ -147,6 +148,46 @@ describe("avisos en vivo", () => {
       remember(client, platform);
       await vi.waitFor(() => expect(client.getQueryState(["notifications"])?.isInvalidated).toBe(true));
       expect(fetch).toHaveBeenCalledTimes(2);
+    } finally {
+      stop();
+    }
+  });
+
+  // K1: el servidor cierra el canal al empezar el mantenimiento, y el que se abre después recibe el 503.
+  it.each(["Tenancy.Tenant.Maintenance", "Tenancy.Tenant.ReloadRequired"] as const)("ante %s deja de insistir: solo vuelve a probar si se confirma de nuevo la identidad", async (code) => {
+    vi.useFakeTimers();
+    const open = streaming();
+    const fetch = stubFetch(open.response, organizationProblemResponse(code), organizationProblemResponse(code));
+    const client = new QueryClient();
+    remember(client, business);
+    const stop = watchLiveNotices(client, business);
+    try {
+      await vi.advanceTimersByTimeAsync(0);
+      open.close();
+      await vi.advanceTimersByTimeAsync(120_000);
+      expect(fetch).toHaveBeenCalledTimes(2);
+      remember(client, business);
+      await vi.advanceTimersByTimeAsync(120_000);
+      expect(fetch).toHaveBeenCalledTimes(3);
+    } finally {
+      stop();
+    }
+  });
+
+  it("si la base de la organización no responde sigue probando, con espera creciente", async () => {
+    vi.useFakeTimers();
+    const unavailable = () => organizationProblemResponse("Tenancy.Tenant.DataUnavailable");
+    const fetch = stubFetch(unavailable(), unavailable(), unavailable(), streaming().response);
+    const client = new QueryClient();
+    client.setQueryData(["notifications"], {});
+    remember(client, business);
+    const stop = watchLiveNotices(client, business);
+    try {
+      for (const [seconds, calls] of [[0, 1], [1, 2], [2, 3], [3, 3], [1, 4]] as const) {
+        await vi.advanceTimersByTimeAsync(seconds * 1_000);
+        expect(fetch).toHaveBeenCalledTimes(calls);
+      }
+      expect(client.getQueryState(["notifications"])?.isInvalidated).toBe(true);
     } finally {
       stop();
     }

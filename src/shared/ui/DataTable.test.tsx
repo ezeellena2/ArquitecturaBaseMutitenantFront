@@ -32,9 +32,10 @@ vi.mock("react-i18next", () => ({
     t: (key: string) => ({
       "actions.retry": "Reintentar",
       "states.empty": "No hay nada para mostrar",
+      "states.error": "Algo salió mal",
       "states.loading": "Cargando…",
       "format:emptyLabel": "Sin dato",
-    })[key as "actions.retry" | "states.empty" | "states.loading" | "format:emptyLabel"] ?? key,
+    })[key as "actions.retry" | "states.empty" | "states.error" | "states.loading" | "format:emptyLabel"] ?? key,
   }),
 }));
 
@@ -152,6 +153,15 @@ describe("DataTable", () => {
     expect(screen.getByText("Código 123")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Reintentar" }));
     expect(onRetry).toHaveBeenCalledOnce();
+  });
+
+  // Un error que ya dice la app entera llega sin texto (`apiErrorMessage`): la tabla no cargó, no es que no haya datos.
+  it("un error sin texto también dice que no cargó, con «Reintentar», y no que no hay nada", () => {
+    render(<DataTable columns={columns} rows={[]} rowKey={(row) => row.id} isLoading error="" onRetry={vi.fn()} emptyTitle="Sin usuarios" />);
+    expect(screen.getByText("Algo salió mal")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Reintentar" })).toBeInTheDocument();
+    expect(screen.queryByText("Sin usuarios")).not.toBeInTheDocument();
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 
   // Una planilla con muchas columnas es más ancha que la ventana: lo que dice sin filas queda en lo que se ve.

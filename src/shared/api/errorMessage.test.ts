@@ -1,6 +1,7 @@
 import { toast } from "sonner";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import i18n, { configureI18n } from "@/shared/i18n";
+import { organizationProblem } from "@/test/mocks/organizationAvailability";
 import { ApiError } from "./ApiError";
 import { actionErrorMessage, apiErrorMessage, isConcurrencyConflict, isGenericApiError, isStateConflict, toastActionError } from "./errorMessage";
 
@@ -20,6 +21,11 @@ describe("apiErrorMessage", () => {
   it.each([
     ["sin conexión", ApiError.network(), "No pudimos conectarnos. Revisá tu conexión."],
     ["un 5xx, aunque traiga detail", new ApiError(500, { code: "General.Unexpected", detail: "NullReferenceException", traceId: "t-1" }), "Algo salió mal. Probá de nuevo en un rato."],
+    ["la base de la organización que no responde", new ApiError(503, organizationProblem("Tenancy.Tenant.DataUnavailable")),
+      "No pudimos acceder a los datos de la organización. Probá de nuevo en unos minutos. Si era un cambio, fijate antes si quedó guardado."],
+    ["la organización en mantenimiento, que ya la dice la app entera", new ApiError(503, organizationProblem("Tenancy.Tenant.Maintenance")), ""],
+    ["el mantenimiento que ya terminó, igual", new ApiError(503, organizationProblem("Tenancy.Tenant.ReloadRequired")), ""],
+    ["un 503 de la organización sin su texto", ApiError.client(503, "Tenancy.Tenant.DataUnavailable"), "Algo salió mal. Probá de nuevo en un rato."],
     ["un 429 sin detail", new ApiError(429, { code: "Http.TooManyRequests", retryAfter: 42 }), "Hiciste muchos pedidos seguidos. Probá de nuevo en unos segundos."],
     ["un 429 con el motivo del back", new ApiError(429, { code: "Auth.LoginCode.ResendTooSoon", detail: "Esperá para pedir otro código." }), "Esperá para pedir otro código."],
     ["un error de negocio, con el detail que tradujo el back", new ApiError(409, { code: "Roles.Role.AlreadyExists", detail: "Ya existe un rol con ese nombre." }), "Ya existe un rol con ese nombre."],
