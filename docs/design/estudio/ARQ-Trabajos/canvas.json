@@ -1,0 +1,316 @@
+{
+  "v": 3,
+  "title": "Plataforma · Trabajos · Propuesta",
+  "launch": {
+    "view": "canvas",
+    "page": "ARQ-1"
+  },
+  "pages": [
+    {
+      "id": "ARQ-1",
+      "name": "01 · Ver"
+    },
+    {
+      "id": "ARQ-3",
+      "name": "02 · Casos de una organización"
+    },
+    {
+      "id": "ARQ-4",
+      "name": "03 · Intervenir, para después"
+    }
+  ],
+  "boards": {
+    "ARQ-Horarios.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Horarios · Escritorio",
+      "is_interactive": true,
+      "page": "ARQ-1",
+      "x": 0,
+      "y": 0
+    },
+    "ARQ-Resumen.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Qué está trabado · Escritorio",
+      "is_interactive": true,
+      "page": "ARQ-1",
+      "x": 0,
+      "y": 1130
+    },
+    "ARQ-Diagnostico.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Detalle técnico · Escritorio",
+      "is_interactive": true,
+      "page": "ARQ-1",
+      "x": 0,
+      "y": 2260
+    },
+    "ARQ-Inicio.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "El renglón en Inicio · Escritorio",
+      "is_interactive": true,
+      "page": "ARQ-1",
+      "x": 0,
+      "y": 3390
+    },
+    "ARQ-Colas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Una organización · Escritorio",
+      "is_interactive": true,
+      "page": "ARQ-3",
+      "x": 0,
+      "y": 0
+    },
+    "ARQ-Operacion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Un caso · Escritorio",
+      "is_interactive": true,
+      "page": "ARQ-3",
+      "x": 0,
+      "y": 1130
+    },
+    "ARQ-Salidas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Envíos de una difusión · Escritorio",
+      "is_interactive": true,
+      "page": "ARQ-3",
+      "x": 0,
+      "y": 2260
+    },
+    "ARQ-Revisar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Revisar un lote · Escritorio",
+      "is_interactive": true,
+      "page": "ARQ-4",
+      "x": 0,
+      "y": 0
+    },
+    "ARQ-Confirmar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "Volver a pedir un borrado · Escritorio",
+      "is_interactive": true,
+      "page": "ARQ-4",
+      "x": 0,
+      "y": 1130
+    },
+    "M-ARQ-Horarios.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Horarios · Teléfono",
+      "is_interactive": true,
+      "page": "ARQ-1",
+      "x": 1500,
+      "y": 0
+    },
+    "M-ARQ-Resumen.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Qué está trabado · Teléfono",
+      "is_interactive": true,
+      "page": "ARQ-1",
+      "x": 1500,
+      "y": 1130
+    },
+    "M-ARQ-Diagnostico.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Detalle técnico · Teléfono",
+      "is_interactive": true,
+      "page": "ARQ-1",
+      "x": 1500,
+      "y": 2260
+    },
+    "M-ARQ-Inicio.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "El renglón en Inicio · Teléfono",
+      "is_interactive": true,
+      "page": "ARQ-1",
+      "x": 1500,
+      "y": 3390
+    },
+    "M-ARQ-Colas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Una organización · Teléfono",
+      "is_interactive": true,
+      "page": "ARQ-3",
+      "x": 1500,
+      "y": 0
+    },
+    "M-ARQ-Operacion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Un caso · Teléfono",
+      "is_interactive": true,
+      "page": "ARQ-3",
+      "x": 1500,
+      "y": 1130
+    },
+    "M-ARQ-Salidas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Envíos de una difusión · Teléfono",
+      "is_interactive": true,
+      "page": "ARQ-3",
+      "x": 1500,
+      "y": 2260
+    },
+    "M-ARQ-Revisar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Revisar un lote · Teléfono",
+      "is_interactive": true,
+      "page": "ARQ-4",
+      "x": 1500,
+      "y": 0
+    },
+    "M-ARQ-Confirmar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "Volver a pedir un borrado · Teléfono",
+      "is_interactive": true,
+      "page": "ARQ-4",
+      "x": 1500,
+      "y": 1130
+    }
+  },
+  "notes": {
+    "ARQ-Horarios": {
+      "page": "ARQ-1",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 115,
+      "text": "1. Entrega 1. Los trabajos instalados, con cómo terminó cada uno y cuándo vuelve a correr. Es el listado aprobado JP1-Tareas en su lugar nuevo, con nombres más claros, una columna para el resultado y primero lo que requiere atención. Permiso platform.jobs.read. Datos ficticios. Marco, medidas y piezas de la app al 26/12/2026. Aprobada el 26/12/2026 en Genérico."
+    },
+    "ARQ-Resumen": {
+      "page": "ARQ-1",
+      "x": 0,
+      "y": 2050,
+      "w": 1890,
+      "h": 115,
+      "text": "2. Entrega 1. Qué función se frenó, desde cuándo, a cuántos les pega y qué hacer, para todo el servicio y sin nombrar organizaciones. Permiso platform.jobs.read. Datos ficticios. Marco, medidas y piezas de la app al 26/12/2026. Aprobada el 26/12/2026 en Genérico."
+    },
+    "ARQ-Diagnostico": {
+      "page": "ARQ-1",
+      "x": 0,
+      "y": 3180,
+      "w": 1890,
+      "h": 115,
+      "text": "3. Entrega 1. Qué mensaje tiene problemas y qué escucha la copia que contestó, para quien mantiene el servicio. Lo que no se mide lo dice. Permiso platform.jobs.read. Datos ficticios. Marco, medidas y piezas de la app al 26/12/2026. Aprobada el 26/12/2026 en Genérico."
+    },
+    "ARQ-Inicio": {
+      "page": "ARQ-1",
+      "x": 0,
+      "y": 4310,
+      "w": 1890,
+      "h": 115,
+      "text": "4. Entrega 1. Inicio de Plataforma como es hoy, con un grupo nuevo arriba de Para resolver. Dice qué es lo más urgente y cuántas cosas más hay. Sin nada para mirar, no aparece. Permiso platform.jobs.read. Datos ficticios. Marco, medidas y piezas de la app al 26/12/2026. Aprobada el 26/12/2026 en Genérico."
+    },
+    "ARQ-Colas": {
+      "page": "ARQ-3",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 115,
+      "text": "5. Entrega 3. Los casos de una sola organización, después de elegirla y decir por qué. Queda registrado. Permiso platform.jobs.inspect. Datos ficticios. Marco, medidas y piezas de la app al 26/12/2026. Aprobada el 26/12/2026 en Genérico."
+    },
+    "ARQ-Operacion": {
+      "page": "ARQ-3",
+      "x": 0,
+      "y": 2050,
+      "w": 1890,
+      "h": 115,
+      "text": "6. Entrega 3. Qué pasó en orden, qué se sabe, qué no se puede afirmar y qué hacer. Aceptado por Meta no quiere decir que llegó. Permiso platform.jobs.inspect. Datos ficticios. Marco, medidas y piezas de la app al 26/12/2026. Aprobada el 26/12/2026 en Genérico."
+    },
+    "ARQ-Salidas": {
+      "page": "ARQ-3",
+      "x": 0,
+      "y": 3180,
+      "w": 1890,
+      "h": 115,
+      "text": "7. Entrega 3. Cada envío con una referencia, sin teléfonos ni nombres. Permiso platform.jobs.inspect. Datos ficticios. Marco, medidas y piezas de la app al 26/12/2026. Aprobada el 26/12/2026 en Genérico."
+    },
+    "ARQ-Revisar": {
+      "page": "ARQ-4",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 115,
+      "text": "8. Entrega 4. Para después. Hoy no se sabe qué archivo falló: se rehace en su entrega. Permiso platform.jobs.recover. Datos ficticios. Marco, medidas y piezas de la app al 26/12/2026. Dibujado para después: se pone al día y se aprueba en su entrega."
+    },
+    "ARQ-Confirmar": {
+      "page": "ARQ-4",
+      "x": 0,
+      "y": 2050,
+      "w": 1890,
+      "h": 115,
+      "text": "9. Entrega 4. Para después. Se confirma el motivo y el alcance. Que se haya pedido no quiere decir que ya se borró. Permiso platform.jobs.recover. Datos ficticios. Marco, medidas y piezas de la app al 26/12/2026. Dibujado para después: se pone al día y se aprueba en su entrega."
+    }
+  },
+  "controles": {
+    "ARQ-Horarios": {
+      "spec": "Trabajos de Plataforma · entrega 1",
+      "ruta": "Plataforma / Administración / Trabajos",
+      "control": "Los trabajos instalados, con cómo terminó cada uno y cuándo vuelve a correr. Es el listado aprobado JP1-Tareas en su lugar nuevo, con nombres más claros, una columna para el resultado y primero lo que requiere atención.",
+      "limite": "Simulación sin conexión, solo para revisión visual."
+    },
+    "ARQ-Resumen": {
+      "spec": "Trabajos de Plataforma · entrega 1",
+      "ruta": "Plataforma / Administración / Trabajos",
+      "control": "Qué función se frenó, desde cuándo, a cuántos les pega y qué hacer, para todo el servicio y sin nombrar organizaciones.",
+      "limite": "Simulación sin conexión, solo para revisión visual."
+    },
+    "ARQ-Diagnostico": {
+      "spec": "Trabajos de Plataforma · entrega 1",
+      "ruta": "Plataforma / Administración / Trabajos / Detalle técnico",
+      "control": "Qué mensaje tiene problemas y qué escucha la copia que contestó, para quien mantiene el servicio. Lo que no se mide lo dice.",
+      "limite": "Simulación sin conexión, solo para revisión visual."
+    },
+    "ARQ-Inicio": {
+      "spec": "Trabajos de Plataforma · entrega 1",
+      "ruta": "Plataforma / Inicio",
+      "control": "Inicio de Plataforma como es hoy, con un grupo nuevo arriba de Para resolver. Dice qué es lo más urgente y cuántas cosas más hay. Sin nada para mirar, no aparece.",
+      "limite": "Simulación sin conexión, solo para revisión visual."
+    },
+    "ARQ-Colas": {
+      "spec": "Trabajos de Plataforma · entrega 3",
+      "ruta": "Plataforma / Administración / Trabajos / Organización",
+      "control": "Los casos de una sola organización, después de elegirla y decir por qué. Queda registrado.",
+      "limite": "Simulación sin conexión, solo para revisión visual."
+    },
+    "ARQ-Operacion": {
+      "spec": "Trabajos de Plataforma · entrega 3",
+      "ruta": "Plataforma / Administración / Trabajos / Organización / Caso",
+      "control": "Qué pasó en orden, qué se sabe, qué no se puede afirmar y qué hacer. Aceptado por Meta no quiere decir que llegó.",
+      "limite": "Simulación sin conexión, solo para revisión visual."
+    },
+    "ARQ-Salidas": {
+      "spec": "Trabajos de Plataforma · entrega 3",
+      "ruta": "Plataforma / Administración / Trabajos / Organización / Caso / Envíos",
+      "control": "Cada envío con una referencia, sin teléfonos ni nombres.",
+      "limite": "Simulación sin conexión, solo para revisión visual."
+    },
+    "ARQ-Revisar": {
+      "spec": "Trabajos de Plataforma · entrega 4",
+      "ruta": "Plataforma / Administración / Trabajos / Organización / Caso / Revisar",
+      "control": "Para después. Hoy no se sabe qué archivo falló: se rehace en su entrega.",
+      "limite": "Simulación sin conexión, solo para revisión visual."
+    },
+    "ARQ-Confirmar": {
+      "spec": "Trabajos de Plataforma · entrega 4",
+      "ruta": "Plataforma / Administración / Trabajos / Organización / Caso / Confirmar",
+      "control": "Para después. Se confirma el motivo y el alcance. Que se haya pedido no quiere decir que ya se borró.",
+      "limite": "Simulación sin conexión, solo para revisión visual."
+    }
+  }
+}

@@ -1,68 +1,44 @@
 {
   "id": "ia-contexto-escritorio",
-  "titulo": "IA · Asistente contextual · Escritorio",
+  "titulo": "IA · Asistente en cada pantalla · Escritorio",
   "orden": 830,
   "resumen": "Propuesta · Datos de ejemplo. Sin consultas, micrófono, gasto ni cambios reales.",
   "pasos": [
     {
       "tablero": "IA-CtxRol",
       "tweaks": {
-        "estado": "Explicar permiso"
+        "estado": "Recién abierto"
       },
       "actor": "Lucía · Administración",
-      "titulo": "Rol Vendedores · Explicar permiso",
-      "texto": "Preguntá por el permiso de este rol. Revisá el cambio en la ficha antes de guardarlo.",
-      "resultado": "Vendedores puede consultar productos y precios. El permiso «Consultar costos» está desactivado.",
-      "avanzar": "Siguiente · Panel cerrado",
-      "ruta": "Organización / Rol Vendedores"
+      "titulo": "Ficha de un rol · Recién abierto",
+      "texto": "Tocá el ícono y preguntá sobre el rol que estás viendo. Quitá la referencia con la ✕.",
+      "resultado": "Dice dónde estás y propone tres preguntas de esa pantalla. No gastó nada.",
+      "avanzar": "Siguiente · Pregunta contestada",
+      "ruta": "Organización / Ficha de un rol"
     },
     {
       "tablero": "IA-CtxRol",
       "tweaks": {
-        "estado": "Panel cerrado"
+        "estado": "Pregunta contestada"
       },
       "actor": "Lucía · Administración",
-      "titulo": "Rol Vendedores · Panel cerrado",
-      "texto": "Preguntá por el permiso de este rol. Revisá el cambio en la ficha antes de guardarlo.",
-      "resultado": "Se ve el rol y el botón Asistente. Abrilo y regresá con Volver.",
-      "avanzar": "Siguiente · Revisar propuesta",
-      "ruta": "Organización / Rol Vendedores"
+      "titulo": "Ficha de un rol · Pregunta contestada",
+      "texto": "Tocá el ícono y preguntá sobre el rol que estás viendo. Quitá la referencia con la ✕.",
+      "resultado": "Nombra a las tres personas y deja el enlace al rol y a los usuarios.",
+      "avanzar": "Siguiente · Cómo se hace",
+      "ruta": "Organización / Ficha de un rol"
     },
     {
       "tablero": "IA-CtxRol",
       "tweaks": {
-        "estado": "Revisar propuesta"
+        "estado": "Cómo se hace"
       },
       "actor": "Lucía · Administración",
-      "titulo": "Rol Vendedores · Revisar propuesta",
-      "texto": "Preguntá por el permiso de este rol. Revisá el cambio en la ficha antes de guardarlo.",
-      "resultado": "Preparé un cambio para Vendedores. Revisá el permiso en la ficha. Afecta a las 8 personas con este rol.",
-      "avanzar": "Siguiente · Versión desactualizada",
-      "ruta": "Organización / Rol Vendedores"
-    },
-    {
-      "tablero": "IA-CtxRol",
-      "tweaks": {
-        "estado": "Versión desactualizada"
-      },
-      "actor": "Lucía · Administración",
-      "titulo": "Rol Vendedores · Versión desactualizada",
-      "texto": "Preguntá por el permiso de este rol. Revisá el cambio en la ficha antes de guardarlo.",
-      "resultado": "Otra persona modificó este rol. Volvé a leer los permisos antes de preparar el cambio.",
-      "avanzar": "Siguiente · Permiso retirado",
-      "ruta": "Organización / Rol Vendedores"
-    },
-    {
-      "tablero": "IA-CtxRol",
-      "tweaks": {
-        "estado": "Permiso retirado"
-      },
-      "actor": "Lucía · Administración",
-      "titulo": "Rol Vendedores · Permiso retirado",
-      "texto": "Preguntá por el permiso de este rol. Revisá el cambio en la ficha antes de guardarlo.",
-      "resultado": "Tu acceso cambió. Se descartaron los datos y la propuesta de esta consulta.",
+      "titulo": "Ficha de un rol · Cómo se hace",
+      "texto": "Tocá el ícono y preguntá sobre el rol que estás viendo. Quitá la referencia con la ✕.",
+      "resultado": "Explica los pasos de esa pantalla, con la ayuda.",
       "avanzar": "Siguiente · Sin referencia",
-      "ruta": "Organización / Rol Vendedores"
+      "ruta": "Organización / Ficha de un rol"
     },
     {
       "tablero": "IA-CtxRol",
@@ -70,11 +46,35 @@
         "estado": "Sin referencia"
       },
       "actor": "Lucía · Administración",
-      "titulo": "Rol Vendedores · Sin referencia",
-      "texto": "Preguntá por el permiso de este rol. Revisá el cambio en la ficha antes de guardarlo.",
-      "resultado": "Puedo explicar un permiso o ayudarte a preparar un cambio. Elegí una referencia para consultar datos.",
+      "titulo": "Ficha de un rol · Sin referencia",
+      "texto": "Tocá el ícono y preguntá sobre el rol que estás viendo. Quitá la referencia con la ✕.",
+      "resultado": "Sin la referencia contesta en general. Se puede volver a usar la pantalla.",
+      "avanzar": "Siguiente · Permiso retirado",
+      "ruta": "Organización / Ficha de un rol"
+    },
+    {
+      "tablero": "IA-CtxRol",
+      "tweaks": {
+        "estado": "Permiso retirado"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Ficha de un rol · Permiso retirado",
+      "texto": "Tocá el ícono y preguntá sobre el rol que estás viendo. Quitá la referencia con la ✕.",
+      "resultado": "No muestra el dato ni dice por qué dejó de verse. Dice a quién pedírselo.",
+      "avanzar": "Siguiente · Panel cerrado",
+      "ruta": "Organización / Ficha de un rol"
+    },
+    {
+      "tablero": "IA-CtxRol",
+      "tweaks": {
+        "estado": "Panel cerrado"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Ficha de un rol · Panel cerrado",
+      "texto": "Tocá el ícono y preguntá sobre el rol que estás viendo. Quitá la referencia con la ✕.",
+      "resultado": "Se ve la ficha, con el ícono arriba y el menú completo. Tocalo para abrir el panel.",
       "avanzar": "Siguiente · Asistente apagado",
-      "ruta": "Organización / Rol Vendedores"
+      "ruta": "Organización / Ficha de un rol"
     },
     {
       "tablero": "IA-CtxRol",
@@ -82,239 +82,347 @@
         "estado": "Asistente apagado"
       },
       "actor": "Lucía · Administración",
-      "titulo": "Rol Vendedores · Asistente apagado",
-      "texto": "Preguntá por el permiso de este rol. Revisá el cambio en la ficha antes de guardarlo.",
-      "resultado": "La ficha se puede consultar sin el botón Asistente.",
-      "avanzar": "Siguiente · Todas las coincidencias",
-      "ruta": "Organización / Rol Vendedores"
+      "titulo": "Ficha de un rol · Asistente apagado",
+      "texto": "Tocá el ícono y preguntá sobre el rol que estás viendo. Quitá la referencia con la ✕.",
+      "resultado": "No hay ícono y la pantalla anda igual.",
+      "avanzar": "Siguiente · Pregunta sobre el listado",
+      "ruta": "Organización / Ficha de un rol"
     },
     {
       "tablero": "IA-CtxLista",
       "tweaks": {
-        "estado": "Todas las coincidencias"
+        "estado": "Pregunta sobre el listado"
       },
       "actor": "Lucía · Administración",
-      "titulo": "Invitaciones · Todas las coincidencias",
-      "texto": "Contá las invitaciones del filtro completo. Distinguí página y selección. Cambiá el filtro y verificá qué se consulta.",
-      "resultado": "Hay 12 invitaciones pendientes en Norte. Conté todas las que coinciden con los filtros, incluidas las de otras páginas.",
-      "avanzar": "Siguiente · Solo selección",
-      "ruta": "Organización / Invitaciones"
+      "titulo": "Listado de usuarios · Pregunta sobre el listado",
+      "texto": "Preguntá sobre el listado. Fijate que cuenta todo y que pregunta la empresa si hace falta.",
+      "resultado": "Lista las dos invitaciones vencidas, con su fecha.",
+      "avanzar": "Siguiente · Cuenta todo, no la página",
+      "ruta": "Organización / Listado de usuarios"
     },
     {
       "tablero": "IA-CtxLista",
       "tweaks": {
-        "estado": "Solo selección"
+        "estado": "Cuenta todo, no la página"
       },
       "actor": "Lucía · Administración",
-      "titulo": "Invitaciones · Solo selección",
-      "texto": "Contá las invitaciones del filtro completo. Distinguí página y selección. Cambiá el filtro y verificá qué se consulta.",
-      "resultado": "Las 2 invitaciones seleccionadas están pendientes. El total del filtro sigue siendo 12.",
-      "avanzar": "Siguiente · Filtro cambiado",
-      "ruta": "Organización / Invitaciones"
+      "titulo": "Listado de usuarios · Cuenta todo, no la página",
+      "texto": "Preguntá sobre el listado. Fijate que cuenta todo y que pregunta la empresa si hace falta.",
+      "resultado": "Cuenta los 14, no los 7 de la página.",
+      "avanzar": "Siguiente · Empresa sin elegir",
+      "ruta": "Organización / Listado de usuarios"
     },
     {
       "tablero": "IA-CtxLista",
       "tweaks": {
-        "estado": "Filtro cambiado"
+        "estado": "Empresa sin elegir"
       },
       "actor": "Lucía · Administración",
-      "titulo": "Invitaciones · Filtro cambiado",
-      "texto": "Contá las invitaciones del filtro completo. Distinguí página y selección. Cambiá el filtro y verificá qué se consulta.",
-      "resultado": "Cambiaste de Pendientes a Vencidas. La respuesta anterior quedó fuera de contexto.",
-      "avanzar": "Siguiente · Sin coincidencias",
-      "ruta": "Organización / Invitaciones"
+      "titulo": "Listado de usuarios · Empresa sin elegir",
+      "texto": "Preguntá sobre el listado. Fijate que cuenta todo y que pregunta la empresa si hace falta.",
+      "resultado": "Ve dos empresas y no dijo cuál: pregunta antes de contestar, con botones.",
+      "avanzar": "Siguiente · Empresa elegida",
+      "ruta": "Organización / Listado de usuarios"
     },
     {
       "tablero": "IA-CtxLista",
       "tweaks": {
-        "estado": "Sin coincidencias"
+        "estado": "Empresa elegida"
       },
       "actor": "Lucía · Administración",
-      "titulo": "Invitaciones · Sin coincidencias",
-      "texto": "Contá las invitaciones del filtro completo. Distinguí página y selección. Cambiá el filtro y verificá qué se consulta.",
-      "resultado": "Ninguna invitación coincide con el filtro Vencidas en Norte.",
-      "avanzar": "Siguiente · Cargando",
-      "ruta": "Organización / Invitaciones"
+      "titulo": "Listado de usuarios · Empresa elegida",
+      "texto": "Preguntá sobre el listado. Fijate que cuenta todo y que pregunta la empresa si hace falta.",
+      "resultado": "Contesta nombrando la empresa que se usó.",
+      "avanzar": "Siguiente · Consultando",
+      "ruta": "Organización / Listado de usuarios"
     },
     {
       "tablero": "IA-CtxLista",
       "tweaks": {
-        "estado": "Cargando"
+        "estado": "Consultando"
       },
       "actor": "Lucía · Administración",
-      "titulo": "Invitaciones · Cargando",
-      "texto": "Contá las invitaciones del filtro completo. Distinguí página y selección. Cambiá el filtro y verificá qué se consulta.",
-      "resultado": "Consultando las invitaciones de Norte…",
-      "avanzar": "Siguiente · Error de lectura",
-      "ruta": "Organización / Invitaciones"
+      "titulo": "Listado de usuarios · Consultando",
+      "texto": "Preguntá sobre el listado. Fijate que cuenta todo y que pregunta la empresa si hace falta.",
+      "resultado": "Dice qué está consultando y se puede detener.",
+      "avanzar": "Siguiente · No pudo leer",
+      "ruta": "Organización / Listado de usuarios"
     },
     {
       "tablero": "IA-CtxLista",
       "tweaks": {
-        "estado": "Error de lectura"
+        "estado": "No pudo leer"
       },
       "actor": "Lucía · Administración",
-      "titulo": "Invitaciones · Error de lectura",
-      "texto": "Contá las invitaciones del filtro completo. Distinguí página y selección. Cambiá el filtro y verificá qué se consulta.",
-      "resultado": "No pude verificar el total. El filtro y la selección se conservaron.",
+      "titulo": "Listado de usuarios · No pudo leer",
+      "texto": "Preguntá sobre el listado. Fijate que cuenta todo y que pregunta la empresa si hace falta.",
+      "resultado": "Avisa que no pudo leer. No dice que no hay.",
+      "avanzar": "Siguiente · Sin permiso",
+      "ruta": "Organización / Listado de usuarios"
+    },
+    {
+      "tablero": "IA-CtxLista",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Listado de usuarios · Sin permiso",
+      "texto": "Preguntá sobre el listado. Fijate que cuenta todo y que pregunta la empresa si hace falta.",
+      "resultado": "Bruno no tiene el permiso: se lo nombra y le dice a quién pedírselo.",
+      "avanzar": "Siguiente · Con un filtro puesto",
+      "ruta": "Organización / Listado de usuarios"
+    },
+    {
+      "tablero": "IA-CtxLista",
+      "tweaks": {
+        "estado": "Con un filtro puesto"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Listado de usuarios · Con un filtro puesto",
+      "texto": "Preguntá sobre el listado. Fijate que cuenta todo y que pregunta la empresa si hace falta.",
+      "resultado": "Hay un filtro puesto: cuenta todos y lo aclara.",
+      "avanzar": "Siguiente · Todavía no lo hago",
+      "ruta": "Organización / Listado de usuarios"
+    },
+    {
+      "tablero": "IA-CtxLista",
+      "tweaks": {
+        "estado": "Todavía no lo hago"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Listado de usuarios · Todavía no lo hago",
+      "texto": "Preguntá sobre el listado. Fijate que cuenta todo y que pregunta la empresa si hace falta.",
+      "resultado": "La app lo hace y la IA todavía no: lo dice y lleva a la pantalla.",
       "avanzar": "Siguiente · Borrador privado",
-      "ruta": "Organización / Invitaciones"
+      "ruta": "Organización / Listado de usuarios"
     },
     {
       "tablero": "IA-CtxBorrador",
       "tweaks": {
         "estado": "Borrador privado"
       },
-      "actor": "Lucía · Diseño",
-      "titulo": "Formulario de alta · Borrador privado",
-      "texto": "Compartí solo el campo elegido. Compará la propuesta con el borrador y volvé sin publicarlo.",
-      "resultado": "Podés marcar una pregunta de tipo Teléfono como obligatoria. Para revisar tu borrador, compartí solo la pregunta seleccionada.",
+      "actor": "Lucía · Formularios",
+      "titulo": "Formulario en borrador · Borrador privado",
+      "texto": "Queda para P4: solo cambia el aspecto.",
+      "resultado": "No vio el borrador hasta que se comparte una pregunta.",
       "avanzar": "Siguiente · Campo compartido",
-      "ruta": "Organización / Formulario de alta"
+      "ruta": "Organización / Formulario en borrador"
     },
     {
       "tablero": "IA-CtxBorrador",
       "tweaks": {
         "estado": "Campo compartido"
       },
-      "actor": "Lucía · Diseño",
-      "titulo": "Formulario de alta · Campo compartido",
-      "texto": "Compartí solo el campo elegido. Compará la propuesta con el borrador y volvé sin publicarlo.",
-      "resultado": "Recibí solo el tipo y el título de «Teléfono de contacto». Puedo preparar el cambio sin recibir respuestas de clientes.",
+      "actor": "Lucía · Formularios",
+      "titulo": "Formulario en borrador · Campo compartido",
+      "texto": "Queda para P4: solo cambia el aspecto.",
+      "resultado": "Recibió solo el tipo y el título de esa pregunta.",
       "avanzar": "Siguiente · Revisión del campo",
-      "ruta": "Organización / Formulario de alta"
+      "ruta": "Organización / Formulario en borrador"
     },
     {
       "tablero": "IA-CtxBorrador",
       "tweaks": {
         "estado": "Revisión del campo"
       },
-      "actor": "Lucía · Diseño",
-      "titulo": "Formulario de alta · Revisión del campo",
-      "texto": "Compartí solo el campo elegido. Compará la propuesta con el borrador y volvé sin publicarlo.",
-      "resultado": "La pregunta pasaría de opcional a obligatoria. Aplicar el cambio mantiene el formulario en borrador.",
+      "actor": "Lucía · Formularios",
+      "titulo": "Formulario en borrador · Revisión del campo",
+      "texto": "Queda para P4: solo cambia el aspecto.",
+      "resultado": "La tarjeta muestra el antes y el después. Sigue en borrador.",
       "avanzar": "Siguiente · Ayuda del manual",
-      "ruta": "Organización / Formulario de alta"
+      "ruta": "Organización / Formulario en borrador"
     },
     {
       "tablero": "IA-CtxBorrador",
       "tweaks": {
         "estado": "Ayuda del manual"
       },
-      "actor": "Lucía · Diseño",
-      "titulo": "Formulario de alta · Ayuda del manual",
-      "texto": "Compartí solo el campo elegido. Compará la propuesta con el borrador y volvé sin publicarlo.",
-      "resultado": "En Formularios abrí el borrador, revisá las preguntas y elegí Publicar cuando esté listo. La guía se puede consultar sin compartir tu edición.",
+      "actor": "Lucía · Formularios",
+      "titulo": "Formulario en borrador · Ayuda del manual",
+      "texto": "Queda para P4: solo cambia el aspecto.",
+      "resultado": "Explica los pasos con la ayuda.",
       "avanzar": "Siguiente · Solo consumo",
-      "ruta": "Organización / Formulario de alta"
+      "ruta": "Organización / Formulario en borrador"
     },
     {
       "tablero": "IA-CtxCosto",
       "tweaks": {
         "estado": "Solo consumo"
       },
-      "actor": "Clara · Solo consumo",
-      "titulo": "Uso de IA · Solo consumo",
-      "texto": "Explicá el gasto del período. Probá el límite del permiso de consulta y distinguí al operador de Plataforma.",
-      "resultado": "WhatsApp representa USD 32 de los USD 48 estimados en diciembre. Inicio suma USD 16. El informe del proveedor sigue pendiente.",
+      "actor": "Lucía · Consumo",
+      "titulo": "Consumo y Plataforma · Solo consumo",
+      "texto": "Preguntá por el gasto, pedí algo sin permiso y mirá lo mismo como operador.",
+      "resultado": "Dice cuánto va del tope y quién usó más.",
       "avanzar": "Siguiente · Sin permiso de edición",
-      "ruta": "Organización / Uso de IA"
+      "ruta": "Organización / Consumo y Plataforma"
     },
     {
       "tablero": "IA-CtxCosto",
       "tweaks": {
         "estado": "Sin permiso de edición"
       },
-      "actor": "Clara · Solo consumo",
-      "titulo": "Uso de IA · Sin permiso de edición",
-      "texto": "Explicá el gasto del período. Probá el límite del permiso de consulta y distinguí al operador de Plataforma.",
-      "resultado": "Tu permiso permite ver consumo y fuentes. Para cambiar el tope necesitás que lo revise quien configura IA.",
+      "actor": "Lucía · Consumo",
+      "titulo": "Consumo y Plataforma · Sin permiso de edición",
+      "texto": "Preguntá por el gasto, pedí algo sin permiso y mirá lo mismo como operador.",
+      "resultado": "No puede cambiar el tope y dice qué permiso falta.",
       "avanzar": "Siguiente · Plataforma",
-      "ruta": "Organización / Uso de IA"
+      "ruta": "Organización / Consumo y Plataforma"
     },
     {
       "tablero": "IA-CtxCosto",
       "tweaks": {
         "estado": "Plataforma"
       },
-      "actor": "Martín · Operador",
-      "titulo": "Uso de IA · Plataforma",
-      "texto": "Explicá el gasto del período. Probá el límite del permiso de consulta y distinguí al operador de Plataforma.",
-      "resultado": "El agregado autorizado de Plataforma es de USD 120 estimados. Incluye sus operaciones propias.",
-      "avanzar": "Siguiente · Saldo sin confirmar",
-      "ruta": "Plataforma / Uso de IA"
+      "actor": "Lucía · Consumo",
+      "titulo": "Consumo y Plataforma · Plataforma",
+      "texto": "Preguntá por el gasto, pedí algo sin permiso y mirá lo mismo como operador.",
+      "resultado": "El operador pregunta parado en Organizaciones y ve el total y la más vieja.",
+      "avanzar": "Siguiente · Se quedó sin cupo",
+      "ruta": "Organización / Consumo y Plataforma"
     },
     {
       "tablero": "IA-CtxCosto",
       "tweaks": {
-        "estado": "Saldo sin confirmar"
+        "estado": "Se quedó sin cupo"
       },
-      "actor": "Clara · Solo consumo",
-      "titulo": "Uso de IA · Saldo sin confirmar",
-      "texto": "Explicá el gasto del período. Probá el límite del permiso de consulta y distinguí al operador de Plataforma.",
-      "resultado": "El proveedor aún no confirmó el saldo. El tope local y el gasto estimado se muestran por separado.",
-      "avanzar": "Siguiente · Audio recibido",
-      "ruta": "Organización / Uso de IA"
+      "actor": "Lucía · Consumo",
+      "titulo": "Consumo y Plataforma · Se quedó sin cupo",
+      "texto": "Preguntá por el gasto, pedí algo sin permiso y mirá lo mismo como operador.",
+      "resultado": "Se terminó el cupo del día: la caja queda apagada y dice cuándo vuelve.",
+      "avanzar": "Siguiente · Consulta contestada",
+      "ruta": "Organización / Consumo y Plataforma"
     },
     {
       "tablero": "IA-CtxCanal",
       "tweaks": {
-        "estado": "Audio recibido"
+        "estado": "Consulta contestada"
       },
-      "actor": "Bruno · Empresa",
-      "titulo": "WhatsApp interno · Audio recibido",
-      "texto": "Revisá la transcripción del audio de ejemplo. Revisá empresa y alcance antes de continuar.",
-      "resultado": "Entendí el pedido del audio. Tenés acceso a dos empresas. Necesito que elijas dónde preparar la invitación.",
-      "avanzar": "Siguiente · Elegir empresa",
-      "ruta": "Organización / WhatsApp interno"
+      "actor": "Bruno · Empleado",
+      "titulo": "WhatsApp del empleado · Consulta contestada",
+      "texto": "Mirá qué recibe el empleado y qué ve quien atiende Internos.",
+      "resultado": "Bruno recibe la respuesta. Internos ve la pregunta y que se le respondió en privado.",
+      "avanzar": "Siguiente · La primera vez",
+      "ruta": "WhatsApp / WhatsApp del empleado"
     },
     {
       "tablero": "IA-CtxCanal",
       "tweaks": {
-        "estado": "Elegir empresa"
+        "estado": "La primera vez"
       },
-      "actor": "Bruno · Empresa",
-      "titulo": "WhatsApp interno · Elegir empresa",
-      "texto": "Revisá la transcripción del audio de ejemplo. Revisá empresa y alcance antes de continuar.",
-      "resultado": "¿En qué empresa? Cuando elijas una, te voy a pedir su correo y vas a poder revisar la invitación en Usuarios.",
-      "avanzar": "Siguiente · Continuar en WhatsApp",
-      "ruta": "Organización / WhatsApp interno"
+      "actor": "Bruno · Empleado",
+      "titulo": "WhatsApp del empleado · La primera vez",
+      "texto": "Mirá qué recibe el empleado y qué ve quien atiende Internos.",
+      "resultado": "Todavía no lo permitió: recibe el enlace y su pregunta queda esperando.",
+      "avanzar": "Siguiente · Permitir en la app",
+      "ruta": "WhatsApp / WhatsApp del empleado"
     },
     {
       "tablero": "IA-CtxCanal",
       "tweaks": {
-        "estado": "Continuar en WhatsApp"
+        "estado": "Permitir en la app"
       },
-      "actor": "Bruno · Empresa",
-      "titulo": "WhatsApp interno · Continuar en WhatsApp",
-      "texto": "Revisá la transcripción del audio de ejemplo. Revisá empresa y alcance antes de continuar.",
-      "resultado": "Se compartirá una referencia temporal a la tarea. Para recuperarla tendrás que verificar tu cuenta y empresa. Tu conversación web queda acá.",
-      "avanzar": "Siguiente · Vínculo vencido",
-      "ruta": "Organización / WhatsApp interno"
+      "actor": "Bruno · Empleado",
+      "titulo": "WhatsApp del empleado · Permitir en la app",
+      "texto": "Mirá qué recibe el empleado y qué ve quien atiende Internos.",
+      "resultado": "En su cuenta ve qué va a poder hacer y el aviso de la IA, y lo permite una vez.",
+      "avanzar": "Siguiente · Falta la empresa",
+      "ruta": "WhatsApp / WhatsApp del empleado"
     },
     {
       "tablero": "IA-CtxCanal",
       "tweaks": {
-        "estado": "Vínculo vencido"
+        "estado": "Falta la empresa"
       },
-      "actor": "Bruno · Empresa",
-      "titulo": "WhatsApp interno · Vínculo vencido",
-      "texto": "Revisá la transcripción del audio de ejemplo. Revisá empresa y alcance antes de continuar.",
-      "resultado": "Venció la referencia. No se realizó ningún cambio. Podés volver al portal o solicitar ayuda.",
-      "avanzar": "Siguiente · Pase humano",
-      "ruta": "Organización / WhatsApp interno"
+      "actor": "Bruno · Empleado",
+      "titulo": "WhatsApp del empleado · Falta la empresa",
+      "texto": "Mirá qué recibe el empleado y qué ve quien atiende Internos.",
+      "resultado": "Pregunta de qué empresa, con botones, y sigue con esa.",
+      "avanzar": "Siguiente · Un reporte",
+      "ruta": "WhatsApp / WhatsApp del empleado"
     },
     {
       "tablero": "IA-CtxCanal",
       "tweaks": {
-        "estado": "Pase humano"
+        "estado": "Un reporte"
       },
-      "actor": "Bruno · Empresa",
-      "titulo": "WhatsApp interno · Pase humano",
-      "texto": "Revisá la transcripción del audio de ejemplo. Revisá empresa y alcance antes de continuar.",
-      "resultado": "Pausé las respuestas automáticas. El equipo recibe el motivo de la consulta. Tus borradores quedan privados.",
+      "actor": "Bruno · Empleado",
+      "titulo": "WhatsApp del empleado · Un reporte",
+      "texto": "Mirá qué recibe el empleado y qué ve quien atiende Internos.",
+      "resultado": "Recibe el resumen y el enlace a la tabla y la planilla.",
+      "avanzar": "Siguiente · Sin permiso",
+      "ruta": "WhatsApp / WhatsApp del empleado"
+    },
+    {
+      "tablero": "IA-CtxCanal",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "WhatsApp del empleado · Sin permiso",
+      "texto": "Mirá qué recibe el empleado y qué ve quien atiende Internos.",
+      "resultado": "Le nombra el permiso que falta y a quién pedírselo.",
+      "avanzar": "Siguiente · Lo atiende una persona",
+      "ruta": "WhatsApp / WhatsApp del empleado"
+    },
+    {
+      "tablero": "IA-CtxCanal",
+      "tweaks": {
+        "estado": "Lo atiende una persona"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "WhatsApp del empleado · Lo atiende una persona",
+      "texto": "Mirá qué recibe el empleado y qué ve quien atiende Internos.",
+      "resultado": "Pidió hablar con alguien: mientras lo atienden, su Asistente avisa y espera.",
+      "avanzar": "Siguiente · El número también está en un celular",
+      "ruta": "WhatsApp / WhatsApp del empleado"
+    },
+    {
+      "tablero": "IA-CtxCanal",
+      "tweaks": {
+        "estado": "El número también está en un celular"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "WhatsApp del empleado · El número también está en un celular",
+      "texto": "Mirá qué recibe el empleado y qué ve quien atiende Internos.",
+      "resultado": "Quien tiene ese celular lee los chats: por WhatsApp va solo el enlace.",
+      "avanzar": "Siguiente · La organización lo prende",
+      "ruta": "WhatsApp / WhatsApp del empleado"
+    },
+    {
+      "tablero": "IA-CtxCanal",
+      "tweaks": {
+        "estado": "La organización lo prende"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "WhatsApp del empleado · La organización lo prende",
+      "texto": "Mirá qué recibe el empleado y qué ve quien atiende Internos.",
+      "resultado": "Un administrador decide si los empleados pueden usarlo.",
+      "avanzar": "Siguiente · Cortárselo a alguien",
+      "ruta": "WhatsApp / WhatsApp del empleado"
+    },
+    {
+      "tablero": "IA-CtxCanal",
+      "tweaks": {
+        "estado": "Cortárselo a alguien"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "WhatsApp del empleado · Cortárselo a alguien",
+      "texto": "Mirá qué recibe el empleado y qué ve quien atiende Internos.",
+      "resultado": "Si perdió el teléfono, quien administra usuarios lo corta sin dar de baja a la persona.",
+      "avanzar": "Siguiente · Lo que ve Internos",
+      "ruta": "WhatsApp / WhatsApp del empleado"
+    },
+    {
+      "tablero": "IA-CtxCanal",
+      "tweaks": {
+        "estado": "Lo que ve Internos"
+      },
+      "actor": "Bruno · Empleado",
+      "titulo": "WhatsApp del empleado · Lo que ve Internos",
+      "texto": "Mirá qué recibe el empleado y qué ve quien atiende Internos.",
+      "resultado": "Quien atiende ve la pregunta y no el contenido de la respuesta.",
       "avanzar": "Siguiente · Elegir origen",
-      "ruta": "Organización / WhatsApp interno"
+      "ruta": "WhatsApp / WhatsApp del empleado"
     },
     {
       "tablero": "IA-CtxOrigen",
@@ -323,8 +431,8 @@
       },
       "actor": "Lucía · Integraciones",
       "titulo": "Herramientas conectadas · Elegir origen",
-      "texto": "Diferenciá catálogo propio, MCP externo y publicación. Resolvé un nombre repetido antes de enviar datos.",
-      "resultado": "Hay dos fuentes autorizadas con tareas. ¿Dónde querés buscar? El pedido todavía no salió de la aplicación.",
+      "texto": "Queda para P5: solo cambia el aspecto.",
+      "resultado": "Pregunta dónde buscar antes de mandar nada.",
       "avanzar": "Siguiente · Sistema propio",
       "ruta": "Organización / Herramientas conectadas"
     },
@@ -335,8 +443,8 @@
       },
       "actor": "Lucía · Integraciones",
       "titulo": "Herramientas conectadas · Sistema propio",
-      "texto": "Diferenciá catálogo propio, MCP externo y publicación. Resolvé un nombre repetido antes de enviar datos.",
-      "resultado": "Encontré 3 tareas abiertas de Norte. Se consultó el servicio de tareas con tus permisos, sin contactar al proveedor.",
+      "texto": "Queda para P5: solo cambia el aspecto.",
+      "resultado": "Busca solo en el sistema propio.",
       "avanzar": "Siguiente · MCP externo",
       "ruta": "Organización / Herramientas conectadas"
     },
@@ -347,8 +455,8 @@
       },
       "actor": "Lucía · Integraciones",
       "titulo": "Herramientas conectadas · MCP externo",
-      "texto": "Diferenciá catálogo propio, MCP externo y publicación. Resolvé un nombre repetido antes de enviar datos.",
-      "resultado": "Hay 2 tareas abiertas. La consulta se limitó al conector Mesa externa de Norte.",
+      "texto": "Queda para P5: solo cambia el aspecto.",
+      "resultado": "Busca solo en Mesa externa.",
       "avanzar": "Siguiente · MCP personalizado",
       "ruta": "Organización / Herramientas conectadas"
     },
@@ -359,8 +467,8 @@
       },
       "actor": "Lucía · Integraciones",
       "titulo": "Herramientas conectadas · MCP personalizado",
-      "texto": "Diferenciá catálogo propio, MCP externo y publicación. Resolvé un nombre repetido antes de enviar datos.",
-      "resultado": "La publicación Comercial permite leer código y stock en Norte. Solo está habilitada para Ventas. No incluye costos ni el catálogo completo.",
+      "texto": "Queda para P5: solo cambia el aspecto.",
+      "resultado": "Dice quién puede usarla y qué lee.",
       "avanzar": "Siguiente · Origen desconectado",
       "ruta": "Organización / Herramientas conectadas"
     },
@@ -371,8 +479,8 @@
       },
       "actor": "Lucía · Integraciones",
       "titulo": "Herramientas conectadas · Origen desconectado",
-      "texto": "Diferenciá catálogo propio, MCP externo y publicación. Resolvé un nombre repetido antes de enviar datos.",
-      "resultado": "Mesa externa está desconectada. No consulté el sistema propio en su lugar.",
+      "texto": "Queda para P5: solo cambia el aspecto.",
+      "resultado": "Avisa que está desconectada y no busca en otro lado.",
       "avanzar": "Siguiente · Pedido combinado",
       "ruta": "Organización / Herramientas conectadas"
     },
@@ -383,8 +491,8 @@
       },
       "actor": "Bruno · Norte",
       "titulo": "Stock por depósito · Pedido combinado",
-      "texto": "Seguí el pedido que combina datos, tareas y formulario. Confirmá cada destino y verificá las fuentes por separado.",
-      "resultado": "Primero voy a consultar el inventario. Para la mesa externa voy a pedirte autorización por separado.",
+      "texto": "Queda para P6: solo cambia el aspecto.",
+      "resultado": "Arma el orden y avisa qué pide permiso aparte.",
       "avanzar": "Siguiente · Stock del ERP",
       "ruta": "Organización / Stock por depósito"
     },
@@ -395,8 +503,8 @@
       },
       "actor": "Bruno · Norte",
       "titulo": "Stock por depósito · Stock del ERP",
-      "texto": "Seguí el pedido que combina datos, tareas y formulario. Confirmá cada destino y verificá las fuentes por separado.",
-      "resultado": "Hay 5 unidades de TO-087 en el depósito Norte. Para buscar tareas en Mesa externa se enviará solo el código TO-087 que escribiste.",
+      "texto": "Queda para P6: solo cambia el aspecto.",
+      "resultado": "Muestra las unidades y qué se mandaría afuera.",
       "avanzar": "Siguiente · Tarea externa",
       "ruta": "Organización / Stock por depósito"
     },
@@ -407,8 +515,8 @@
       },
       "actor": "Bruno · Norte",
       "titulo": "Stock por depósito · Tarea externa",
-      "texto": "Seguí el pedido que combina datos, tareas y formulario. Confirmá cada destino y verificá las fuentes por separado.",
-      "resultado": "Encontré la tarea abierta T-204. La mesa recibió solo el código. Podés iniciar un borrador interno para TO-087 sin copiar datos externos.",
+      "texto": "Queda para P6: solo cambia el aspecto.",
+      "resultado": "Encontró la tarea con solo el código.",
       "avanzar": "Siguiente · Preparar formulario",
       "ruta": "Organización / Stock por depósito"
     },
@@ -419,8 +527,8 @@
       },
       "actor": "Bruno · Norte",
       "titulo": "Stock por depósito · Preparar formulario",
-      "texto": "Seguí el pedido que combina datos, tareas y formulario. Confirmá cada destino y verificá las fuentes por separado.",
-      "resultado": "El formulario interno tiene el código que ingresaste. Falta la cantidad. Revisalo en Formularios antes de guardar.",
+      "texto": "Queda para P6: solo cambia el aspecto.",
+      "resultado": "El pedido queda armado y falta la cantidad.",
       "avanzar": "Siguiente · Privacidad estricta",
       "ruta": "Organización / Stock por depósito"
     },
@@ -431,8 +539,8 @@
       },
       "actor": "Bruno · Norte",
       "titulo": "Stock por depósito · Privacidad estricta",
-      "texto": "Seguí el pedido que combina datos, tareas y formulario. Confirmá cada destino y verificá las fuentes por separado.",
-      "resultado": "El resultado está en la tabla privada del portal. El modelo no recibió filas ni cantidades.",
+      "texto": "Queda para P6: solo cambia el aspecto.",
+      "resultado": "El dato queda en la pantalla y no va al proveedor.",
       "avanzar": "Siguiente · Criterio omitido",
       "ruta": "Organización / Stock por depósito"
     },
@@ -443,58 +551,490 @@
       },
       "actor": "Bruno · Norte",
       "titulo": "Stock por depósito · Criterio omitido",
-      "texto": "Seguí el pedido que combina datos, tareas y formulario. Confirmá cada destino y verificá las fuentes por separado.",
-      "resultado": "La consulta propuesta omitió el depósito. Se detuvo antes de consultar. ¿Querés limitarla a Norte?",
-      "avanzar": "Siguiente · Mi solicitud",
+      "texto": "Queda para P6: solo cambia el aspecto.",
+      "resultado": "Frena la consulta porque le faltaba el depósito.",
+      "avanzar": "Siguiente · Mi cuenta",
       "ruta": "Organización / Stock por depósito"
     },
     {
       "tablero": "IA-CtxPersona",
       "tweaks": {
-        "estado": "Mi solicitud"
+        "estado": "Mi cuenta"
       },
-      "actor": "Camila · Persona",
-      "titulo": "Mis solicitudes · Mi solicitud",
-      "texto": "Consultá solo una solicitud propia. Cambiá de acceso, probá la verificación y el pase humano sin revelar contenido.",
-      "resultado": "Tu solicitud sigue en revisión. No tenés que volver a enviarla.",
-      "avanzar": "Siguiente · Verificar identidad",
-      "ruta": "Persona / Mis solicitudes"
+      "actor": "Camila · Personal",
+      "titulo": "Mi cuenta · Mi cuenta",
+      "texto": "Preguntá sobre tu cuenta. Lo de una organización no se ve desde acá.",
+      "resultado": "Contesta sobre sus organizaciones, en su cuenta.",
+      "avanzar": "Siguiente · El aviso, la primera vez",
+      "ruta": "Personal / Mi cuenta"
     },
     {
       "tablero": "IA-CtxPersona",
       "tweaks": {
-        "estado": "Verificar identidad"
+        "estado": "El aviso, la primera vez"
       },
-      "actor": "Camila · Persona",
-      "titulo": "Mis solicitudes · Verificar identidad",
-      "texto": "Consultá solo una solicitud propia. Cambiá de acceso, probá la verificación y el pase humano sin revelar contenido.",
-      "resultado": "Confirmá tu identidad en el portal para consultar el estado. Podés pedir atención humana sin verificarte.",
-      "avanzar": "Siguiente · Cambio de acceso",
-      "ruta": "Persona / Mis solicitudes"
+      "actor": "Camila · Personal",
+      "titulo": "Mi cuenta · El aviso, la primera vez",
+      "texto": "Preguntá sobre tu cuenta. Lo de una organización no se ve desde acá.",
+      "resultado": "La primera vez acepta el aviso antes de preguntar.",
+      "avanzar": "Siguiente · Cómo se hace",
+      "ruta": "Personal / Mi cuenta"
     },
     {
       "tablero": "IA-CtxPersona",
       "tweaks": {
-        "estado": "Cambio de acceso"
+        "estado": "Cómo se hace"
       },
-      "actor": "Camila · Persona",
-      "titulo": "Mis solicitudes · Cambio de acceso",
-      "texto": "Consultá solo una solicitud propia. Cambiá de acceso, probá la verificación y el pase humano sin revelar contenido.",
-      "resultado": "Al cambiar de acceso se inicia otro contexto. No se trasladan los mensajes ni los datos de tu cuenta personal.",
-      "avanzar": "Siguiente · Atención humana",
-      "ruta": "Persona / Mis solicitudes"
+      "actor": "Camila · Personal",
+      "titulo": "Mi cuenta · Cómo se hace",
+      "texto": "Preguntá sobre tu cuenta. Lo de una organización no se ve desde acá.",
+      "resultado": "Explica los pasos para cambiar el teléfono.",
+      "avanzar": "Siguiente · Es de la organización",
+      "ruta": "Personal / Mi cuenta"
     },
     {
       "tablero": "IA-CtxPersona",
       "tweaks": {
-        "estado": "Atención humana"
+        "estado": "Es de la organización"
       },
-      "actor": "Camila · Persona",
-      "titulo": "Mis solicitudes · Atención humana",
-      "texto": "Consultá solo una solicitud propia. Cambiá de acceso, probá la verificación y el pase humano sin revelar contenido.",
-      "resultado": "El pedido quedó en espera. El equipo recibe el motivo sin el contenido privado del trámite.",
-      "avanzar": "Finalizar",
-      "ruta": "Persona / Mis solicitudes"
+      "actor": "Camila · Personal",
+      "titulo": "Mi cuenta · Es de la organización",
+      "texto": "Preguntá sobre tu cuenta. Lo de una organización no se ve desde acá.",
+      "resultado": "Lo de la organización se ve entrando a ella.",
+      "avanzar": "Siguiente · Lo que puedo usar",
+      "ruta": "Personal / Mi cuenta"
+    },
+    {
+      "tablero": "IA-CtxCatalogo",
+      "tweaks": {
+        "estado": "Lo que puedo usar"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Qué podés pedirme · Lo que puedo usar",
+      "texto": "Buscá qué se puede pedir y tocá un ejemplo: queda escrito, sin mandarse.",
+      "resultado": "Lo que anda en la primera entrega, en la app: explica, consulta y reporta.",
+      "avanzar": "Siguiente · Con los cambios prendidos",
+      "ruta": "Organización / Qué podés pedirme"
+    },
+    {
+      "tablero": "IA-CtxCatalogo",
+      "tweaks": {
+        "estado": "Con los cambios prendidos"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Qué podés pedirme · Con los cambios prendidos",
+      "texto": "Buscá qué se puede pedir y tocá un ejemplo: queda escrito, sin mandarse.",
+      "resultado": "Cuando llegan WhatsApp y los cambios, se suman con cómo se confirma cada uno.",
+      "avanzar": "Siguiente · Buscar una palabra",
+      "ruta": "Organización / Qué podés pedirme"
+    },
+    {
+      "tablero": "IA-CtxCatalogo",
+      "tweaks": {
+        "estado": "Buscar una palabra"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Qué podés pedirme · Buscar una palabra",
+      "texto": "Buscá qué se puede pedir y tocá un ejemplo: queda escrito, sin mandarse.",
+      "resultado": "El buscador encuentra consultas y ayuda.",
+      "avanzar": "Siguiente · Ejemplo elegido",
+      "ruta": "Organización / Qué podés pedirme"
+    },
+    {
+      "tablero": "IA-CtxCatalogo",
+      "tweaks": {
+        "estado": "Ejemplo elegido"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Qué podés pedirme · Ejemplo elegido",
+      "texto": "Buscá qué se puede pedir y tocá un ejemplo: queda escrito, sin mandarse.",
+      "resultado": "El ejemplo quedó escrito en la caja. Falta mandarlo.",
+      "avanzar": "Siguiente · Toda la organización",
+      "ruta": "Organización / Qué podés pedirme"
+    },
+    {
+      "tablero": "IA-CtxCatalogo",
+      "tweaks": {
+        "estado": "Toda la organización"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Qué podés pedirme · Toda la organización",
+      "texto": "Buscá qué se puede pedir y tocá un ejemplo: queda escrito, sin mandarse.",
+      "resultado": "Suma qué permiso pide cada cosa, MCP y lo que todavía está apagado.",
+      "avanzar": "Siguiente · Plataforma",
+      "ruta": "Organización / Qué podés pedirme"
+    },
+    {
+      "tablero": "IA-CtxCatalogo",
+      "tweaks": {
+        "estado": "Plataforma"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Qué podés pedirme · Plataforma",
+      "texto": "Buscá qué se puede pedir y tocá un ejemplo: queda escrito, sin mandarse.",
+      "resultado": "El operador ve todo lo que existe, por acceso.",
+      "avanzar": "Siguiente · Plataforma, lo apagado",
+      "ruta": "Organización / Qué podés pedirme"
+    },
+    {
+      "tablero": "IA-CtxCatalogo",
+      "tweaks": {
+        "estado": "Plataforma, lo apagado"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Qué podés pedirme · Plataforma, lo apagado",
+      "texto": "Buscá qué se puede pedir y tocá un ejemplo: queda escrito, sin mandarse.",
+      "resultado": "Lo apagado o lo que no sale por un canal, con su motivo.",
+      "avanzar": "Siguiente · Sin resultados",
+      "ruta": "Organización / Qué podés pedirme"
+    },
+    {
+      "tablero": "IA-CtxCatalogo",
+      "tweaks": {
+        "estado": "Sin resultados"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Qué podés pedirme · Sin resultados",
+      "texto": "Buscá qué se puede pedir y tocá un ejemplo: queda escrito, sin mandarse.",
+      "resultado": "No dice que no existe: puede hacerse en una pantalla.",
+      "avanzar": "Siguiente · Dirección y configuración",
+      "ruta": "Organización / Qué podés pedirme"
+    },
+    {
+      "tablero": "IA-CtxConectar",
+      "tweaks": {
+        "estado": "Dirección y configuración"
+      },
+      "actor": "Lucía · Integraciones",
+      "titulo": "Conectar por MCP · Dirección y configuración",
+      "texto": "Copiá la dirección, seguí los tres pasos y mirá qué ve cada credencial.",
+      "resultado": "La dirección y la configuración lista para pegar, por programa.",
+      "avanzar": "Siguiente · Según la credencial",
+      "ruta": "Organización / Conectar por MCP"
+    },
+    {
+      "tablero": "IA-CtxConectar",
+      "tweaks": {
+        "estado": "Según la credencial"
+      },
+      "actor": "Lucía · Integraciones",
+      "titulo": "Conectar por MCP · Según la credencial",
+      "texto": "Copiá la dirección, seguí los tres pasos y mirá qué ve cada credencial.",
+      "resultado": "Cuándo fue el último pedido y qué ve o no ve esa credencial.",
+      "avanzar": "Siguiente · Lee y guarda a la vez",
+      "ruta": "Organización / Conectar por MCP"
+    },
+    {
+      "tablero": "IA-CtxConectar",
+      "tweaks": {
+        "estado": "Lee y guarda a la vez"
+      },
+      "actor": "Lucía · Integraciones",
+      "titulo": "Conectar por MCP · Lee y guarda a la vez",
+      "texto": "Copiá la dirección, seguí los tres pasos y mirá qué ve cada credencial.",
+      "resultado": "Avisa que conviene separar la credencial que lee textos de clientes de la que guarda.",
+      "avanzar": "Siguiente · Una herramienta",
+      "ruta": "Organización / Conectar por MCP"
+    },
+    {
+      "tablero": "IA-CtxConectar",
+      "tweaks": {
+        "estado": "Una herramienta"
+      },
+      "actor": "Lucía · Integraciones",
+      "titulo": "Conectar por MCP · Una herramienta",
+      "texto": "Copiá la dirección, seguí los tres pasos y mirá qué ve cada credencial.",
+      "resultado": "Qué hace, qué permiso pide y un ejemplo de llamada.",
+      "avanzar": "Siguiente · Sin credenciales",
+      "ruta": "Organización / Conectar por MCP"
+    },
+    {
+      "tablero": "IA-CtxConectar",
+      "tweaks": {
+        "estado": "Sin credenciales"
+      },
+      "actor": "Lucía · Integraciones",
+      "titulo": "Conectar por MCP · Sin credenciales",
+      "texto": "Copiá la dirección, seguí los tres pasos y mirá qué ve cada credencial.",
+      "resultado": "Todavía no hay credenciales: ofrece crear la primera y dice cómo sigue.",
+      "avanzar": "Siguiente · Probar al crear",
+      "ruta": "Organización / Conectar por MCP"
+    },
+    {
+      "tablero": "IA-CtxConectar",
+      "tweaks": {
+        "estado": "Probar al crear"
+      },
+      "actor": "Lucía · Integraciones",
+      "titulo": "Conectar por MCP · Probar al crear",
+      "texto": "Copiá la dirección, seguí los tres pasos y mirá qué ve cada credencial.",
+      "resultado": "Antes de cerrar el secreto se prueba: dice cuántas herramientas ve.",
+      "avanzar": "Siguiente · La prueba no llegó",
+      "ruta": "Organización / Conectar por MCP"
+    },
+    {
+      "tablero": "IA-CtxConectar",
+      "tweaks": {
+        "estado": "La prueba no llegó"
+      },
+      "actor": "Lucía · Integraciones",
+      "titulo": "Conectar por MCP · La prueba no llegó",
+      "texto": "Copiá la dirección, seguí los tres pasos y mirá qué ve cada credencial.",
+      "resultado": "Si no pudo probar, la credencial igual quedó creada.",
+      "avanzar": "Siguiente · Para confirmar",
+      "ruta": "Organización / Conectar por MCP"
+    },
+    {
+      "tablero": "IA-CtxBoton",
+      "tweaks": {
+        "estado": "Para confirmar"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Confirmar con un botón · Para confirmar",
+      "texto": "Revisá la tarjeta antes de tocar el botón. Lo delicado abre la pantalla.",
+      "resultado": "La tarjeta muestra todo lo que se va a guardar. Nada se guardó todavía.",
+      "avanzar": "Siguiente · Guardando",
+      "ruta": "Organización / Confirmar con un botón"
+    },
+    {
+      "tablero": "IA-CtxBoton",
+      "tweaks": {
+        "estado": "Guardando"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Confirmar con un botón · Guardando",
+      "texto": "Revisá la tarjeta antes de tocar el botón. Lo delicado abre la pantalla.",
+      "resultado": "El botón espera. Un segundo toque no repite.",
+      "avanzar": "Siguiente · Guardado",
+      "ruta": "Organización / Confirmar con un botón"
+    },
+    {
+      "tablero": "IA-CtxBoton",
+      "tweaks": {
+        "estado": "Guardado"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Confirmar con un botón · Guardado",
+      "texto": "Revisá la tarjeta antes de tocar el botón. Lo delicado abre la pantalla.",
+      "resultado": "Dice qué hizo y la invitación aparece en el listado.",
+      "avanzar": "Siguiente · Dos invitaciones",
+      "ruta": "Organización / Confirmar con un botón"
+    },
+    {
+      "tablero": "IA-CtxBoton",
+      "tweaks": {
+        "estado": "Dos invitaciones"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Confirmar con un botón · Dos invitaciones",
+      "texto": "Revisá la tarjeta antes de tocar el botón. Lo delicado abre la pantalla.",
+      "resultado": "Son dos personas: quedan las dos, cada una con su botón.",
+      "avanzar": "Siguiente · Deshacer",
+      "ruta": "Organización / Confirmar con un botón"
+    },
+    {
+      "tablero": "IA-CtxBoton",
+      "tweaks": {
+        "estado": "Deshacer"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Confirmar con un botón · Deshacer",
+      "texto": "Revisá la tarjeta antes de tocar el botón. Lo delicado abre la pantalla.",
+      "resultado": "Dice qué se puede deshacer y qué no.",
+      "avanzar": "Siguiente · Falta un dato",
+      "ruta": "Organización / Confirmar con un botón"
+    },
+    {
+      "tablero": "IA-CtxBoton",
+      "tweaks": {
+        "estado": "Falta un dato"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Confirmar con un botón · Falta un dato",
+      "texto": "Revisá la tarjeta antes de tocar el botón. Lo delicado abre la pantalla.",
+      "resultado": "Falta el correo: lo pregunta y no inventa uno.",
+      "avanzar": "Siguiente · Un cambio, antes y después",
+      "ruta": "Organización / Confirmar con un botón"
+    },
+    {
+      "tablero": "IA-CtxBoton",
+      "tweaks": {
+        "estado": "Un cambio, antes y después"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Confirmar con un botón · Un cambio, antes y después",
+      "texto": "Revisá la tarjeta antes de tocar el botón. Lo delicado abre la pantalla.",
+      "resultado": "Muestra el valor de antes y el nuevo.",
+      "avanzar": "Siguiente · Cambió mientras tanto",
+      "ruta": "Organización / Confirmar con un botón"
+    },
+    {
+      "tablero": "IA-CtxBoton",
+      "tweaks": {
+        "estado": "Cambió mientras tanto"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Confirmar con un botón · Cambió mientras tanto",
+      "texto": "Revisá la tarjeta antes de tocar el botón. Lo delicado abre la pantalla.",
+      "resultado": "Otra persona lo cambió: no guarda y ofrece prepararlo de nuevo.",
+      "avanzar": "Siguiente · Venció",
+      "ruta": "Organización / Confirmar con un botón"
+    },
+    {
+      "tablero": "IA-CtxBoton",
+      "tweaks": {
+        "estado": "Venció"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Confirmar con un botón · Venció",
+      "texto": "Revisá la tarjeta antes de tocar el botón. Lo delicado abre la pantalla.",
+      "resultado": "Pasaron 24 horas: hay que pedirla de nuevo.",
+      "avanzar": "Siguiente · Delicado, abre la pantalla",
+      "ruta": "Organización / Confirmar con un botón"
+    },
+    {
+      "tablero": "IA-CtxBoton",
+      "tweaks": {
+        "estado": "Delicado, abre la pantalla"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Confirmar con un botón · Delicado, abre la pantalla",
+      "texto": "Revisá la tarjeta antes de tocar el botón. Lo delicado abre la pantalla.",
+      "resultado": "Quitar a alguien no tiene botón en el chat: abre la pantalla.",
+      "avanzar": "Siguiente · La pantalla lista",
+      "ruta": "Organización / Confirmar con un botón"
+    },
+    {
+      "tablero": "IA-CtxBoton",
+      "tweaks": {
+        "estado": "La pantalla lista"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Confirmar con un botón · La pantalla lista",
+      "texto": "Revisá la tarjeta antes de tocar el botón. Lo delicado abre la pantalla.",
+      "resultado": "La pantalla llega completa. Todavía no se quitó a nadie.",
+      "avanzar": "Siguiente · Por WhatsApp",
+      "ruta": "Organización / Confirmar con un botón"
+    },
+    {
+      "tablero": "IA-CtxBoton",
+      "tweaks": {
+        "estado": "Por WhatsApp"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Confirmar con un botón · Por WhatsApp",
+      "texto": "Revisá la tarjeta antes de tocar el botón. Lo delicado abre la pantalla.",
+      "resultado": "Los mismos datos, con dos botones, en WhatsApp.",
+      "avanzar": "Siguiente · Por WhatsApp, guardado",
+      "ruta": "Organización / Confirmar con un botón"
+    },
+    {
+      "tablero": "IA-CtxBoton",
+      "tweaks": {
+        "estado": "Por WhatsApp, guardado"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Confirmar con un botón · Por WhatsApp, guardado",
+      "texto": "Revisá la tarjeta antes de tocar el botón. Lo delicado abre la pantalla.",
+      "resultado": "Guardó una vez. El segundo toque dice que ya está hecho.",
+      "avanzar": "Siguiente · Por WhatsApp, delicado",
+      "ruta": "Organización / Confirmar con un botón"
+    },
+    {
+      "tablero": "IA-CtxBoton",
+      "tweaks": {
+        "estado": "Por WhatsApp, delicado"
+      },
+      "actor": "Lucía · Administración",
+      "titulo": "Confirmar con un botón · Por WhatsApp, delicado",
+      "texto": "Revisá la tarjeta antes de tocar el botón. Lo delicado abre la pantalla.",
+      "resultado": "Lo delicado manda el enlace y no cambia nada.",
+      "avanzar": "Siguiente · Reporte",
+      "ruta": "Organización / Confirmar con un botón"
+    },
+    {
+      "tablero": "IA-CtxOperador",
+      "tweaks": {
+        "estado": "Reporte"
+      },
+      "actor": "Martín · Plataforma",
+      "titulo": "Operador de Plataforma · Reporte",
+      "texto": "Pedí un reporte y un cambio. El motivo y el segundo factor los pone la persona.",
+      "resultado": "Altas por mes con su total y la planilla.",
+      "avanzar": "Siguiente · Cambio preparado",
+      "ruta": "Plataforma / Operador de Plataforma"
+    },
+    {
+      "tablero": "IA-CtxOperador",
+      "tweaks": {
+        "estado": "Cambio preparado"
+      },
+      "actor": "Martín · Plataforma",
+      "titulo": "Operador de Plataforma · Cambio preparado",
+      "texto": "Pedí un reporte y un cambio. El motivo y el segundo factor los pone la persona.",
+      "resultado": "El cambio queda preparado. El motivo no se completa solo.",
+      "avanzar": "Siguiente · La pantalla lista",
+      "ruta": "Plataforma / Operador de Plataforma"
+    },
+    {
+      "tablero": "IA-CtxOperador",
+      "tweaks": {
+        "estado": "La pantalla lista"
+      },
+      "actor": "Martín · Plataforma",
+      "titulo": "Operador de Plataforma · La pantalla lista",
+      "texto": "Pedí un reporte y un cambio. El motivo y el segundo factor los pone la persona.",
+      "resultado": "La pantalla llega completa, con el motivo vacío.",
+      "avanzar": "Siguiente · Segundo factor",
+      "ruta": "Plataforma / Operador de Plataforma"
+    },
+    {
+      "tablero": "IA-CtxOperador",
+      "tweaks": {
+        "estado": "Segundo factor"
+      },
+      "actor": "Martín · Plataforma",
+      "titulo": "Operador de Plataforma · Segundo factor",
+      "texto": "Pedí un reporte y un cambio. El motivo y el segundo factor los pone la persona.",
+      "resultado": "Pide el código de la persona. Nunca pasa por el chat.",
+      "avanzar": "Siguiente · Preguntar fuera de la web",
+      "ruta": "Plataforma / Operador de Plataforma"
+    },
+    {
+      "tablero": "IA-CtxOperador",
+      "tweaks": {
+        "estado": "Preguntar fuera de la web"
+      },
+      "actor": "Martín · Plataforma",
+      "titulo": "Operador de Plataforma · Preguntar fuera de la web",
+      "texto": "Pedí un reporte y un cambio. El motivo y el segundo factor los pone la persona.",
+      "resultado": "Lo permite con su segundo factor, por 30 días, y lo corta cuando quiere.",
+      "avanzar": "Siguiente · Por WhatsApp",
+      "ruta": "Plataforma / Operador de Plataforma"
+    },
+    {
+      "tablero": "IA-CtxOperador",
+      "tweaks": {
+        "estado": "Por WhatsApp"
+      },
+      "actor": "Martín · Plataforma",
+      "titulo": "Operador de Plataforma · Por WhatsApp",
+      "texto": "Pedí un reporte y un cambio. El motivo y el segundo factor los pone la persona.",
+      "resultado": "Consulta desde su teléfono. Un cambio le devuelve el enlace a la web.",
+      "avanzar": "Siguiente · Es de una organización",
+      "ruta": "Plataforma / Operador de Plataforma"
+    },
+    {
+      "tablero": "IA-CtxOperador",
+      "tweaks": {
+        "estado": "Es de una organización"
+      },
+      "actor": "Martín · Plataforma",
+      "titulo": "Operador de Plataforma · Es de una organización",
+      "texto": "Pedí un reporte y un cambio. El motivo y el segundo factor los pone la persona.",
+      "resultado": "No entra a la organización: ofrece la ficha.",
+      "avanzar": "Terminar",
+      "ruta": "Plataforma / Operador de Plataforma"
     }
   ]
 }

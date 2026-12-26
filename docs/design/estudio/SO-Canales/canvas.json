@@ -1,0 +1,162 @@
+{
+  "v": 3,
+  "title": "Soporte en los canales · Aprobado",
+  "launch": {
+    "view": "canvas",
+    "page": "canales"
+  },
+  "pages": [
+    {
+      "id": "canales",
+      "name": "S1 · Pedir y ver"
+    }
+  ],
+  "order": [
+    "SO-Ayuda.dc.html",
+    "M-SO-Ayuda.dc.html",
+    "Plat-SO-Pedidos.dc.html",
+    "M-Plat-SO-Pedidos.dc.html",
+    "Plat-SO-Limites.dc.html",
+    "M-Plat-SO-Limites.dc.html",
+    "SO-Reporte.dc.html",
+    "M-SO-Reporte.dc.html"
+  ],
+  "boards": {
+    "SO-Ayuda.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "01 · El Asistente ayuda y ofrece el pedido · Escritorio",
+      "is_interactive": true,
+      "page": "canales",
+      "x": 0,
+      "y": 0
+    },
+    "M-SO-Ayuda.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "01 · El Asistente ayuda y ofrece el pedido · Celular",
+      "is_interactive": true,
+      "page": "canales",
+      "x": 1500,
+      "y": 0
+    },
+    "Plat-SO-Pedidos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Los pedidos que ve Plataforma · Escritorio",
+      "is_interactive": true,
+      "page": "canales",
+      "x": 0,
+      "y": 1160
+    },
+    "M-Plat-SO-Pedidos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "02 · Los pedidos que ve Plataforma · Celular",
+      "is_interactive": true,
+      "page": "canales",
+      "x": 1500,
+      "y": 1160
+    },
+    "Plat-SO-Limites.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Los topes que fija Plataforma · Escritorio",
+      "is_interactive": true,
+      "page": "canales",
+      "x": 0,
+      "y": 2320
+    },
+    "M-Plat-SO-Limites.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "03 · Los topes que fija Plataforma · Celular",
+      "is_interactive": true,
+      "page": "canales",
+      "x": 1500,
+      "y": 2320
+    },
+    "SO-Reporte.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "04 · Reportar una falla desde el aviso · Escritorio",
+      "is_interactive": true,
+      "page": "canales",
+      "x": 0,
+      "y": 3480
+    },
+    "M-SO-Reporte.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "04 · Reportar una falla desde el aviso · Celular",
+      "is_interactive": true,
+      "page": "canales",
+      "x": 1500,
+      "y": 3480
+    }
+  },
+  "notes": {
+    "SO-Ayuda": {
+      "page": "canales",
+      "x": 0,
+      "y": 930,
+      "w": 1890,
+      "h": 130,
+      "text": "Aprobado el 26/12/2026 · El Asistente ayuda y ofrece el pedido. Primero ayuda. Ofrece el pedido con lo que la persona ya contó y no inventa nada. Solo el botón envía. Privado: abre la pantalla. Sin lectura total: contesta solo lo suyo."
+    },
+    "Plat-SO-Pedidos": {
+      "page": "canales",
+      "x": 0,
+      "y": 2090,
+      "w": 1890,
+      "h": 130,
+      "text": "Aprobado el 26/12/2026 · Los pedidos que ve Plataforma. Lo que cada organización mandó, esté o no en Jira. Solo se mira: se sigue en Jira. Uno sin pasar a Jira se ve igual, con su aviso. Abrir deja registro."
+    },
+    "Plat-SO-Limites": {
+      "page": "canales",
+      "x": 0,
+      "y": 3250,
+      "w": 1890,
+      "h": 130,
+      "text": "Aprobado el 26/12/2026 · Los topes que fija Plataforma. Pone al día V3F-Limites: suma el plazo sin cambios, que vale en cualquier estado. El plazo sin cambios nunca es menor que el de cerrado. Bajar un plazo avisa que borra y pide motivo."
+    },
+    "SO-Reporte": {
+      "page": "canales",
+      "x": 0,
+      "y": 4410,
+      "w": 1890,
+      "h": 130,
+      "text": "Aprobado el 26/12/2026 · Reportar una falla desde el aviso. Suma «Reportar el problema» al aviso que ya existe. Se abre encima, sin perder lo que se estaba cargando. El código no se muestra. Sin Soporte o sin permiso queda como hoy."
+    }
+  },
+  "controles": {
+    "SO-Ayuda": {
+      "spec": "soporte.md · S1",
+      "ruta": "/org/formularios/{id}/respuestas · Asistente",
+      "control": "Primero ayuda. Ofrece el pedido con lo que la persona ya contó y no inventa nada. Solo el botón envía.",
+      "limite": "Privado: abre la pantalla. Sin lectura total: contesta solo lo suyo.",
+      "revisiones": {}
+    },
+    "Plat-SO-Pedidos": {
+      "spec": "soporte.md · S1",
+      "ruta": "/plataforma/soporte",
+      "control": "Lo que cada organización mandó, esté o no en Jira. Solo se mira: se sigue en Jira.",
+      "limite": "Uno sin pasar a Jira se ve igual, con su aviso. Abrir deja registro.",
+      "revisiones": {}
+    },
+    "Plat-SO-Limites": {
+      "spec": "soporte.md · S1",
+      "ruta": "/plataforma/soporte/configuracion",
+      "control": "Pone al día V3F-Limites: suma el plazo sin cambios, que vale en cualquier estado.",
+      "limite": "El plazo sin cambios nunca es menor que el de cerrado. Bajar un plazo avisa que borra y pide motivo.",
+      "revisiones": {}
+    },
+    "SO-Reporte": {
+      "spec": "soporte.md · S1",
+      "ruta": "Cualquier pantalla · aviso de error",
+      "control": "Suma «Reportar el problema» al aviso que ya existe. Se abre encima, sin perder lo que se estaba cargando. El código no se muestra.",
+      "limite": "Sin Soporte o sin permiso queda como hoy.",
+      "revisiones": {}
+    }
+  }
+}

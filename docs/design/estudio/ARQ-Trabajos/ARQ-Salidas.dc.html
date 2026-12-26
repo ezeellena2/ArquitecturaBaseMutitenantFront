@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Envíos de una difusión · Escritorio · Propuesta</title>
+<script src="../../lienzo/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-page="Salidas" data-mode="{{modo}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Todos","Sin confirmar","Pendientes","Aceptados"],"default":"Todos","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals(){ return {modo:String(Math.max(0,["Todos","Sin confirmar","Pendientes","Aceptados"].indexOf(this.props.estado)))} }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>
