@@ -62882,6 +62882,7 @@ export interface components {
             intervalMinutes?: null | number;
             /** Format: int32 */
             minuteOfHour?: null | number;
+            /** Format: time */
             timeOfDay?: null | string;
             timeZoneId: string;
         };

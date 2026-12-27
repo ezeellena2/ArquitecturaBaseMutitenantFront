@@ -16,6 +16,7 @@ describe("contrato de lectura de Trabajos de Plataforma", () => {
     expect(firstPriority).toBe(20);
     expect(jobs.filter(job => job.needsAttention)).toHaveLength(attention);
     expect(jobs.map(job => job.state)).toEqual(["failed", "late", "partial", "skipped", "noData", "completed", "running"]);
+    expect(jobs.find(row => row.state === "noData")?.schedule.timeOfDay).toBe("01:05:00");
     expect(jobs.find(row => row.state === "noData")?.lastRun).toBeNull();
     expect(jobs.find(row => row.state === "noData")?.lastExecutionAtUtc).toBe("2026-12-26T01:05:00Z");
     const detail = await api.get<ScheduledJobDetailResponse>(schedules + "/files.safety-net");

@@ -34,7 +34,7 @@ const keyMismatch = execution(487, "skipped", {
 const inProgress = execution(488, "running", { startedAtUtc: "2026-12-26T12:35:00Z", finishedAtUtc: null });
 
 const daily = {
-  schedule: { kind: "daily", timeOfDay: "03:35", minuteOfHour: null, intervalMinutes: null, timeZoneId: "UTC" },
+  schedule: { kind: "daily", timeOfDay: "03:35:00", minuteOfHour: null, intervalMinutes: null, timeZoneId: "UTC" },
   nextRunAtUtc: "2026-12-27T03:35:00Z", lastCompletedAtUtc, failuresLast30Days: 0,
   editable: false, notEditableReason: "Todavía no se puede cambiar desde acá.",
 } as const;
@@ -81,7 +81,7 @@ export const scheduledJobsFixture: ScheduledJobsResponse = {
     counters, templates,
     { ...daily, id: "notifications.read-cleanup", purpose: "Olvida qué avisos se abrieron hace más de 90 días.", name: "Limpieza de avisos leídos",
       function: { key: "notifications", name: "Avisos de la campana" }, state: "noData", needsAttention: false,
-      lastRun: null, lastExecutionAtUtc: "2026-12-26T01:05:00Z", lastCompletedAtUtc: null, schedule: { ...daily.schedule, timeOfDay: "01:05" },
+      lastRun: null, lastExecutionAtUtc: "2026-12-26T01:05:00Z", lastCompletedAtUtc: null, schedule: { ...daily.schedule, timeOfDay: "01:05:00" },
       nextRunAtUtc: "2026-12-27T01:05:00Z", meanwhile: "Un aviso muy viejo puede volver a verse sin leer.", nextStep: noAction },
     outbox, invitations,
   ],
