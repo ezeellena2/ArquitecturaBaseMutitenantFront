@@ -293,7 +293,7 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
       aria-label={t(sidePanel.buttonLabelKey)}
       onClick={toggleSidePanel}
       className={cn(
-        "inline-flex size-10 shrink-0 items-center justify-center rounded-[0.625rem] border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)]",
+        "relative inline-flex size-10 shrink-0 items-center justify-center rounded-[0.625rem] border transition-colors after:absolute after:-inset-0.75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)]",
         sidePanelOpen
           ? "border-[var(--marca)] bg-[var(--marca)] text-[var(--superficie)]"
           : "border-[var(--marca)] bg-[var(--marca-t)] text-[var(--marca-tx)]",
@@ -365,7 +365,7 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
           Sin contorno: es la pantalla entera, y el foco visible lo muestran los controles de adentro. */}
       <div className={isMobile ? "contents" : "flex min-h-0 min-w-0 flex-1 flex-col"}>
         {!isMobile && <Topbar breadcrumbs={<Breadcrumbs navigation={navigation} permissions={permissions} />} panelTrigger={desktopPanelTrigger} bell={<NotificationBell />} />}
-        <div className={isMobile ? "contents" : cn("relative flex min-h-0 min-w-0 flex-1", sideBySidePanel && "[--ancho-panel-modulo:25rem]")}>
+        <div className={isMobile ? "contents" : cn("relative flex min-h-0 min-w-0 flex-1", sideBySidePanel && "[--ancho-panel-modulo:25rem] lg:pointer-fine:[--ancho-panel-modulo:28.5714rem]")}>
           {/* Tapado entero por el panel, en el teléfono: ni Tab ni el lector de pantalla entran a lo que no se ve. */}
           <main ref={contentRef} tabIndex={-1} inert={isMobile && sidePanelOpen} className={cn(
             "relative min-h-0 flex-1 overflow-y-auto outline-none print:overflow-visible",
@@ -376,9 +376,10 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
           {sidePanelOpen && sidePanel ? (
             <div ref={sidePanelRef} data-slot="module-panel" className={cn(
               "flex min-h-0 flex-col bg-[var(--superficie)] print:hidden",
-              isMobile ? "fixed inset-0 z-40"
-                : isOverlayPanel ? "absolute inset-y-0 right-0 z-30 w-[25rem] max-w-full border-l border-[var(--borde)]"
-                : "w-[25rem] shrink-0 border-l border-[var(--borde)]",
+              // 400 en cualquier pantalla (tablero IA-CtxRol): desde 1024 con mouse, 1 rem son 14. Al lado, es lo que publica
+              // `--ancho-panel-modulo`.
+              isMobile ? "fixed inset-0 z-40" : "w-[25rem] border-l border-[var(--borde)] lg:pointer-fine:w-[28.5714rem]",
+              !isMobile && (isOverlayPanel ? "absolute inset-y-0 right-0 z-30 max-w-full" : "shrink-0"),
             )}>
               <Suspense fallback={<div className="flex flex-1 items-center justify-center p-6"><Spinner /></div>}>
                 <sidePanel.Content key={sidePanelScopeKey} me={sidePanel.me} onClose={closeSidePanel} onUnavailable={closeSidePanel} />

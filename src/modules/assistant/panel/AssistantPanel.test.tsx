@@ -341,6 +341,39 @@ describe("AssistantPanel · ícono en cada pantalla (E1a · F3)", () => {
     await waitFor(() => expect(screen.getByRole("button", { name: "Preguntarle al Asistente" })).toHaveFocus());
   });
 
+  // El dibujo queda del tamaño del tablero y se agranda lo que se toca, hasta 44. Se mide desde adentro del borde: a uno de 40
+  // con borde de 1 le van 3 por lado.
+  it("en el teléfono, sus botones chicos se tocan en 44", async () => {
+    asPhone();
+    const app = mountPanel("/org/roles/role-1");
+    const zone = (button: HTMLElement) => button.className.split(" ").filter((name) => name.includes("after:")).map((name) => name.replace("max-md:", ""));
+    const trigger = screen.getByRole("button", { name: "Preguntarle al Asistente" });
+    expect(trigger).toHaveClass("size-10", "relative");
+    expect(zone(trigger)).toEqual(["after:absolute", "after:-inset-0.75"]);
+
+    const panel = await openPanel(app);
+    const back = within(panel).getByRole("button", { name: "Volver a la pantalla" });
+    expect(back).toHaveClass("size-10", "relative");
+    expect(zone(back)).toEqual(["after:absolute", "after:-inset-0.75"]);
+    expect(within(panel).getByRole("button", { name: "Opciones de la conversación" })).toHaveClass("max-md:size-11");
+    const detach = await within(panel).findByRole("button", { name: "Quitar la referencia a esta pantalla" });
+    expect(detach).toHaveClass("size-7.5", "relative");
+    expect(zone(detach)).toEqual(["after:absolute", "after:-inset-1.75"]);
+    const suggestion = within(panel).getByRole("button", { name: "¿Quiénes tienen este rol?" });
+    expect(suggestion).toHaveClass("min-h-10.5", "relative");
+    expect(zone(suggestion)).toEqual(["after:absolute", "after:inset-x-0", "after:-inset-y-0.5"]);
+    await app.user.click(detach);
+    const reattach = within(panel).getByRole("button", { name: "Usar esta" });
+    expect(reattach).toHaveClass("min-h-7.5", "relative");
+    expect(zone(reattach)).toEqual(["after:absolute", "after:inset-x-0", "after:-inset-y-1.75"]);
+
+    await app.user.click(within(panel).getByRole("textbox", { name: "Tu consulta" }));
+    await app.user.keyboard("Hola{Enter}");
+    const link = await within(panel).findByRole("link", { name: "Ver rol" });
+    expect(link).toHaveClass("max-md:min-h-10", "relative");
+    expect(zone(link)).toEqual(["after:absolute", "after:inset-x-0", "after:-inset-y-0.75"]);
+  });
+
   it("en la compu, la pantalla de al lado sigue en uso con el panel abierto", async () => {
     const app = mountPanel("/org/roles/role-1");
     await openPanel(app);
@@ -590,7 +623,9 @@ describe("AssistantPanel · con una respuesta abierta al costado (E1a · correcc
 
   const answer = () => screen.queryByRole("dialog", { name: "Respuesta VIS-000126" });
   const assistant = () => screen.queryByRole("region", { name: "Asistente" });
-  const room = "[--ancho-panel-modulo:25rem]";
+  // 400 en cualquier pantalla (tablero IA-CtxRol): desde 1024 con mouse, 1 rem son 14.
+  const width400 = ["w-[25rem]", "lg:pointer-fine:w-[28.5714rem]"];
+  const room = ["[--ancho-panel-modulo:25rem]", "lg:pointer-fine:[--ancho-panel-modulo:28.5714rem]"];
   async function openBoth(width: number, first: "asistente" | "respuesta") {
     atWidth(width);
     const app = mountPanel("/org/formularios/form-1/respuestas");
@@ -606,7 +641,8 @@ describe("AssistantPanel · con una respuesta abierta al costado (E1a · correcc
   ] as const)("a %i, abriendo primero %s, van uno al lado del otro y Esc cierra primero la respuesta", async (width, first) => {
     const app = await openBoth(width, first);
     // El marco publica el ancho del Asistente alrededor de los dos y la respuesta se corre eso.
-    expect(screen.getByRole("main").parentElement).toHaveClass(room);
+    expect(screen.getByRole("main").parentElement).toHaveClass(...room);
+    expect(assistant()?.parentElement).toHaveClass(...width400);
     expect(answer()).toHaveClass("right-[var(--ancho-panel-modulo,0px)]");
 
     await app.user.keyboard("{Escape}");
@@ -614,14 +650,15 @@ describe("AssistantPanel · con una respuesta abierta al costado (E1a · correcc
     expect(assistant()).toBeVisible();
     await app.user.keyboard("{Escape}");
     await waitFor(() => expect(assistant()).not.toBeInTheDocument());
-    expect(screen.getByRole("main").parentElement).not.toHaveClass(room);
+    expect(screen.getByRole("main").parentElement).not.toHaveClass(room[0]!);
   });
 
   it.each([
     [1279, "asistente"], [1024, "asistente"], [1024, "respuesta"], [768, "asistente"],
   ] as const)("a %i, abriendo primero %s, el Asistente va encima y Esc lo cierra a él primero", async (width, first) => {
     const app = await openBoth(width, first);
-    expect(screen.getByRole("main").parentElement).not.toHaveClass(room);
+    expect(screen.getByRole("main").parentElement).not.toHaveClass(room[0]!);
+    expect(assistant()?.parentElement).toHaveClass(...width400);
 
     await app.user.keyboard("{Escape}");
     await waitFor(() => expect(assistant()).not.toBeInTheDocument());

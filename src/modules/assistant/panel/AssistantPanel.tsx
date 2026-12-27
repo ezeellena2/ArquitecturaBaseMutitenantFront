@@ -37,7 +37,7 @@ function ScreenReferenceChip({ resolved, detached, onDetach, onReattach }: {
         <button
           type="button"
           onClick={onReattach}
-          className="inline-flex min-h-7.5 shrink-0 items-center rounded-md px-2 text-[0.8125rem] font-semibold text-[var(--marca-tx)] hover:bg-[var(--marca-t)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]"
+          className="relative inline-flex min-h-7.5 shrink-0 items-center rounded-md px-2 text-[0.8125rem] font-semibold text-[var(--marca-tx)] hover:bg-[var(--marca-t)] focus-visible:outline-2 focus-visible:outline-[var(--foco)] max-md:after:absolute max-md:after:inset-x-0 max-md:after:-inset-y-1.75"
         >
           {t("panel.useThis")}
         </button>
@@ -52,7 +52,7 @@ function ScreenReferenceChip({ resolved, detached, onDetach, onReattach }: {
         type="button"
         aria-label={t("panel.detach")}
         onClick={onDetach}
-        className="inline-flex size-7.5 shrink-0 items-center justify-center rounded-md text-current hover:bg-[var(--s2)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]"
+        className="relative inline-flex size-7.5 shrink-0 items-center justify-center rounded-md text-current hover:bg-[var(--s2)] focus-visible:outline-2 focus-visible:outline-[var(--foco)] max-md:after:absolute max-md:after:-inset-1.75"
       >
         <CloseIcon className="size-4" />
       </button>
@@ -92,7 +92,7 @@ function PanelEmptyState({ resolved, detached, contextEnabled, personal, disable
               variant="outline"
               disabled={disabled}
               onClick={() => onAsk(ask)}
-              className="h-auto min-h-10.5 justify-start gap-2.5 rounded-[0.5625rem] border-[var(--borde)] px-3.5 py-2 text-left text-[0.875rem] font-medium whitespace-normal text-[var(--t1)] hover:border-[var(--marca)] hover:bg-[var(--marca-t)]"
+              className="relative h-auto min-h-10.5 justify-start max-md:after:absolute max-md:after:inset-x-0 max-md:after:-inset-y-0.5 gap-2.5 rounded-[0.5625rem] border-[var(--borde)] px-3.5 py-2 text-left text-[0.875rem] font-medium whitespace-normal text-[var(--t1)] hover:border-[var(--marca)] hover:bg-[var(--marca-t)]"
             >
               <Sparkles className="size-4 shrink-0 text-[var(--marca)]" aria-hidden="true" />
               <span>{ask}</span>
@@ -168,7 +168,7 @@ export function AssistantPanel({ me, onClose, onUnavailable }: ModuleSidePanelPr
   const header = (
     <header className="flex min-h-12.5 shrink-0 items-center gap-1.5 border-b border-[var(--borde)] px-2.5 md:px-3">
       {phone ? (
-        <Button type="button" variant="icon" size="icon" className="size-10" aria-label={t("panel.backToScreen")} onClick={onClose}>
+        <Button type="button" variant="icon" size="icon" className="relative size-10 max-md:after:absolute max-md:after:-inset-0.75" aria-label={t("panel.backToScreen")} onClick={onClose}>
           <ChevronLeft className="size-5.5" aria-hidden="true" />
         </Button>
       ) : null}

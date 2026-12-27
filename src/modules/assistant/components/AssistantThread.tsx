@@ -81,7 +81,7 @@ function Message() {
       <div className="mt-1 flex flex-wrap gap-2">
         {durable.sources.filter((item): item is typeof item & { path: string } => Boolean(item.path?.startsWith("/"))).slice(0, 3).map((item, index) => (
           <Link key={`${item.screen}-${index}`} to={item.path}
-            className="inline-flex min-h-8.5 items-center gap-1.5 rounded-lg border border-[var(--borde)] bg-[var(--superficie)] px-2.5 text-[0.8125rem] font-semibold text-[var(--marca-tx)] hover:bg-[var(--marca-t)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)] max-md:min-h-10">
+            className="relative inline-flex min-h-8.5 items-center gap-1.5 rounded-lg border border-[var(--borde)] bg-[var(--superficie)] px-2.5 text-[0.8125rem] font-semibold text-[var(--marca-tx)] hover:bg-[var(--marca-t)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)] max-md:min-h-10 max-md:after:absolute max-md:after:inset-x-0 max-md:after:-inset-y-0.75">
             {item.label}
           </Link>
         ))}
