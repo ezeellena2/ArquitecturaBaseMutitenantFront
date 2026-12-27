@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { focusManager, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -25,6 +25,35 @@ function wrapperWithClient() {
 }
 
 describe("useCursorList", () => {
+  it("con refresco explícito relee al abrir incluso con caché vigente y deja la pestaña quieta al retomar", async () => {
+    const { client, Wrapper } = wrapperWithClient();
+    const key = ["historial"];
+    client.setQueryDefaults(key, { staleTime: 30_000 });
+    const fetchPage = vi.fn(async () => ({ items: [1], hasMore: false }));
+    const open = () => renderHook(() => useCursorList(key, fetchPage, { explicitRefresh: true }), { wrapper: Wrapper });
+    const first = open();
+    await waitFor(() => expect(first.result.current.items).toEqual([1]));
+    first.unmount();
+    const second = open();
+    try {
+      await waitFor(() => expect(fetchPage).toHaveBeenCalledTimes(2));
+      await act(async () => { await client.invalidateQueries({ queryKey: key, refetchType: "none" }); });
+      await act(async () => {
+        focusManager.setFocused(false);
+        focusManager.setFocused(true);
+        window.dispatchEvent(new Event("offline"));
+        window.dispatchEvent(new Event("online"));
+      });
+      expect(fetchPage).toHaveBeenCalledTimes(2);
+      await act(async () => { await second.result.current.refetch(); });
+      expect(fetchPage).toHaveBeenCalledTimes(3);
+    } finally {
+      second.unmount();
+      focusManager.setFocused(undefined);
+      client.clear();
+    }
+  });
+
   it("no lee hasta habilitar y entrega la señal cancelable a cada página", async () => {
     const fetchPage = vi.fn(async (_after: string | null, signal: AbortSignal) => ({ items: [{ id: signal.aborted ? "cancelado" : "primera" }], hasMore: false }));
     const { client, Wrapper } = wrapperWithClient();

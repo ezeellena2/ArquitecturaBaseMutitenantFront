@@ -1,0 +1,68 @@
+/// El servidor explica cada resultado y la próxima ejecución fija la hora en la zona del operador.
+import { useTranslation } from "react-i18next";
+import type { JobExecutionResponse, ScheduledJobDetailResponse } from "@/shared/api/types";
+import { useFormat } from "@/shared/format/useFormat";
+import { JobState } from "@/shared/platform/JobState";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
+import { DateText } from "@/shared/ui/format/DateText";
+
+export function RunOutcome({ run }: { run: JobExecutionResponse }) {
+  const { t } = useTranslation("platformJobs");
+  const { formatInteger } = useFormat();
+  const { reason, reasonText, affected, failedScopes, unit } = run;
+  const handOver = reason === "handOverFailed" || reason === "processingDisabled" || reason === "keyRingMismatch";
+  const total = affected == null ? null : formatInteger(affected);
+  return <div className="flex flex-col gap-1">
+    {reasonText && <span>{reasonText}</span>}
+    {total != null && <span>
+      {handOver ? t("handedOver") : t("processed")}{" · "}<span>{run.limitReached ? t("over", { total }) : total}{unit ? " " + unit : null}</span>
+    </span>}
+    {failedScopes != null && <span>{t(handOver ? "handOverFailures" : "scopeFailures", {
+      count: failedScopes, total: formatInteger(failedScopes),
+    })}</span>}
+    {run.hasPendingWork && <span>{t("pending")}</span>}
+    {!reasonText && total == null && failedScopes == null && !run.hasPendingWork && <JobState state={run.outcome} />}
+  </div>;
+}
+
+function Frequency({ job }: { job: ScheduledJobDetailResponse }) {
+  const { t } = useTranslation("platformJobs");
+  const { formatInteger, formatTime } = useFormat();
+  const { kind, intervalMinutes } = job.schedule;
+  if (kind === "interval" && intervalMinutes != null) {
+    return t("interval", { count: intervalMinutes, total: formatInteger(intervalMinutes) });
+  }
+  if (kind === "hourly") return t("hourly");
+  if (kind === "daily" && job.nextRunAtUtc) return t("daily", { time: formatTime(job.nextRunAtUtc) });
+  return null;
+}
+
+export function JobDetails({ job }: { job: ScheduledJobDetailResponse }) {
+  const { t } = useTranslation("platformJobs");
+  const { formatInteger } = useFormat();
+  const { lastRun, work, failuresLast30Days: failures } = job;
+  return <DetailGrid layout="summary" items={[
+    { key: "result", label: t("state"), value: <>
+      <JobState state={job.state} needsAttention={job.needsAttention} />
+      {lastRun?.startedAtUtc && <>{" · "}<DateText kind="dateTime" value={lastRun.startedAtUtc} /></>}
+    </> },
+    { key: "happened", label: t("happened"), value: lastRun ? <>
+      <RunOutcome run={lastRun} />
+      <span className="text-[var(--t2)]">{t("run", { number: formatInteger(lastRun.number) })}</span>
+    </> : t("noRecord") },
+    ...(job.needsAttention ? [
+      { key: "meanwhile", label: t("meanwhile"), value: job.meanwhile },
+      { key: "nextStep", label: t("nextStep"), value: job.nextStep },
+    ] : []),
+    { key: "next", label: t("next"), value: <>
+      <DateText kind="dateTime" value={job.nextRunAtUtc} />
+      <span className="block text-[var(--t2)]"><Frequency job={job} /></span>
+    </> },
+    ...(job.needsAttention ? [{ key: "complete", label: t("completedAt"), value: <>
+      <DateText kind="dateTime" value={job.lastCompletedAtUtc} />{" · "}{t("failures", { count: failures, total: formatInteger(failures) })}
+    </> }] : []),
+    { key: "purpose", label: t("purpose"), value: job.purpose },
+    { key: "function", label: t("function"), value: <>{job.function.name}{work && <>{" · "}<JobState state={work.state} /></>}</> },
+    ...(job.notEditableReason ? [{ key: "change", label: t("editable"), value: job.notEditableReason }] : []),
+  ]} />;
+}

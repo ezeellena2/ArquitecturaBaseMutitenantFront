@@ -106,6 +106,10 @@
       "name": "Ver la auditoría",
       "description": "Los eventos de seguridad de todo el servicio."
     },
+    "platform.jobs.read": {
+      "name": "Ver trabajos",
+      "description": "Consultar los horarios, el historial, qué está trabado y el detalle técnico de las colas."
+    },
     "platform.settings.read": {
       "name": "Ver la configuración",
       "description": "Consultar los valores actuales de la configuración de Plataforma."
@@ -121,6 +125,7 @@
     "platform.recoveries": "Recuperaciones",
     "platform.legal": "Documentos legales",
     "platform.operators": "Operadores",
+    "platform.jobs": "Trabajos",
     "platform.audit": "Auditoría",
     "platform.settings": "Configuración"
   },

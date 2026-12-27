@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { validateManifest } from "./capturar-etapa.mjs";
 import { cases, selectCases } from "./capturas-manual-funciones.mjs";
 
 test("cada foto tiene un caso de la aplicación, sin capturar el lienzo ni una credencial", () => {
@@ -20,4 +22,12 @@ test("se puede recapturar solo una tarea y los nombres erróneos no lanzan el na
   assert.deepEqual(selectCases(["formularios/cargar"]).map(([page])=>page), ["formularios/cargar"]);
   assert.throws(()=>selectCases(["formularios/otra"]), /desconocida/);
   assert.deepEqual(selectCases([]), cases);
+});
+
+test("los estados del manual de Trabajos existen en los tableros aprobados del Estudio", () => {
+  const stage = "paneles-trabajos";
+  const root = fileURLToPath(new URL("../docs/design/estudio/ARQ-Trabajos/", import.meta.url));
+  const manifest = JSON.parse(readFileSync(new URL("./capturas/etapa-" + stage + ".json", import.meta.url)));
+  validateManifest(manifest, root);
+  assert.deepEqual(cases.filter(([, name]) => name === stage).map(([, , id]) => id), manifest.cases.map(entry => entry.id));
 });

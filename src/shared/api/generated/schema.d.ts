@@ -47728,6 +47728,295 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/platform/scheduled-jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Horarios instalados, última corrida y próxima ejecución. Requiere platform.jobs.read. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ScheduledJobsResponse"];
+                        "application/json": components["schemas"]["ScheduledJobsResponse"];
+                        "text/json": components["schemas"]["ScheduledJobsResponse"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/scheduled-jobs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Detalle de un trabajo y estado de su función si tiene cola. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ScheduledJobDetailResponse"];
+                        "application/json": components["schemas"]["ScheduledJobDetailResponse"];
+                        "text/json": components["schemas"]["ScheduledJobDetailResponse"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Platform.ScheduledJob.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/scheduled-jobs/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Historial de a diez corridas, filtrado por trabajo, número y atención. Continuá con nextCursor. */
+        get: {
+            parameters: {
+                query?: {
+                    jobId?: string;
+                    number?: number;
+                    attention?: boolean;
+                    cursor?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CursorResultOfScheduledJobRunResponse"];
+                        "application/json": components["schemas"]["CursorResultOfScheduledJobRunResponse"];
+                        "text/json": components["schemas"]["CursorResultOfScheduledJobRunResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Platform.ScheduledJob.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/platform/settings": {
         parameters: {
             query?: never;
@@ -47899,6 +48188,176 @@ export interface paths {
                 };
             };
         };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/stuck-work": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Demoras y fallas por función, sin identificar organizaciones ni personas. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["StuckWorkResponse"];
+                        "application/json": components["schemas"]["StuckWorkResponse"];
+                        "text/json": components["schemas"]["StuckWorkResponse"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/stuck-work/technical": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Escuchas de esta copia y mensajes con problemas por contrato. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["TechnicalWorkResponse"];
+                        "application/json": components["schemas"]["TechnicalWorkResponse"];
+                        "text/json": components["schemas"]["TechnicalWorkResponse"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -58897,6 +59356,12 @@ export interface components {
             nextCursor?: null | string;
             hasMore: boolean;
         };
+        /** @description Resultado por cursor, sin conteo total sobre tablas que solo crecen. */
+        CursorResultOfScheduledJobRunResponse: {
+            items: components["schemas"]["ScheduledJobRunResponse"][];
+            nextCursor?: null | string;
+            hasMore: boolean;
+        };
         /** @enum {string} */
         DayOfWeek: "Sunday" | "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday";
         DeleteFormTemplateCategoryHttpRequest: {
@@ -62191,6 +62656,50 @@ export interface components {
             email?: null | string;
             permissions?: null | string[];
         };
+        /** @description Una ejecución sin datos de cuentas ni de organizaciones. El motivo se traduce antes de entregarlo. */
+        JobExecutionResponse: {
+            /** Format: int64 */
+            number: number;
+            /** Format: date-time */
+            startedAtUtc?: null | string;
+            /** Format: date-time */
+            finishedAtUtc?: null | string;
+            outcome: components["schemas"]["WorkState"];
+            reason?: null | components["schemas"]["JobRunReason"];
+            reasonText?: null | string;
+            /** Format: int32 */
+            failedScopes?: null | number;
+            /** Format: int64 */
+            affected?: null | number;
+            unit?: null | string;
+            hasPendingWork: boolean;
+            limitReached: boolean;
+        };
+        JobFunctionResponse: {
+            key: string;
+            name: string;
+        };
+        /**
+         * @description Permite distinguir lo previsto por el calendario de una corrida pedida por un operador.
+         * @enum {string}
+         */
+        JobRunOrigin: "scheduled" | "manual";
+        /** @enum {null|string} */
+        JobRunReason: "alreadyRunning" | "processingDisabled" | "keyRingMismatch" | "handOverFailed" | "scopesFailed" | "timeBudgetExhausted" | "interrupted" | "executionFailed" | "notStarted" | null;
+        /**
+         * @description Frecuencias que se pueden explicar sin publicar la expresión interna del calendario.
+         * @enum {string}
+         */
+        JobScheduleKind: "interval" | "hourly" | "daily" | "custom";
+        JobScheduleResponse: {
+            kind: components["schemas"]["JobScheduleKind"];
+            /** Format: int32 */
+            intervalMinutes?: null | number;
+            /** Format: int32 */
+            minuteOfHour?: null | number;
+            timeOfDay?: null | string;
+            timeZoneId: string;
+        };
         JsonElement: unknown;
         /**
          * @description Identifica el documento y la versión exacta que una persona acepta. El servicio los compara con la versión
@@ -64788,6 +65297,78 @@ export interface components {
             /** Format: uint32 */
             knowledgeVersion?: null | number;
         };
+        /** @description La ficha conserva los campos de la lista y solo enlaza la función si tiene cola. */
+        ScheduledJobDetailResponse: {
+            id: string;
+            name: string;
+            function: components["schemas"]["JobFunctionResponse"];
+            schedule: components["schemas"]["JobScheduleResponse"];
+            state: components["schemas"]["WorkState"];
+            needsAttention: boolean;
+            meanwhile: string;
+            nextStep: string;
+            lastRun?: null | components["schemas"]["JobExecutionResponse"];
+            /** Format: date-time */
+            lastCompletedAtUtc?: null | string;
+            /** Format: int32 */
+            failuresLast30Days: number;
+            /** Format: date-time */
+            nextRunAtUtc?: null | string;
+            editable: boolean;
+            notEditableReason?: null | string;
+            purpose: string;
+            work?: null | components["schemas"]["WorkFunctionResponse"];
+        };
+        ScheduledJobResponse: {
+            id: string;
+            name: string;
+            purpose: string;
+            function: components["schemas"]["JobFunctionResponse"];
+            schedule: components["schemas"]["JobScheduleResponse"];
+            state: components["schemas"]["WorkState"];
+            needsAttention: boolean;
+            meanwhile: string;
+            nextStep: string;
+            lastRun?: null | components["schemas"]["JobExecutionResponse"];
+            /** Format: date-time */
+            lastCompletedAtUtc?: null | string;
+            /** Format: int32 */
+            failuresLast30Days: number;
+            /** Format: date-time */
+            nextRunAtUtc?: null | string;
+            editable: boolean;
+            notEditableReason?: null | string;
+        };
+        ScheduledJobRunResponse: {
+            jobId: string;
+            jobName: string;
+            origin: components["schemas"]["JobRunOrigin"];
+            /** Format: int64 */
+            number: number;
+            /** Format: date-time */
+            startedAtUtc?: null | string;
+            /** Format: date-time */
+            finishedAtUtc?: null | string;
+            outcome: components["schemas"]["WorkState"];
+            reason?: null | components["schemas"]["JobRunReason"];
+            reasonText?: null | string;
+            /** Format: int32 */
+            failedScopes?: null | number;
+            /** Format: int64 */
+            affected?: null | number;
+            unit?: null | string;
+            hasPendingWork: boolean;
+            limitReached: boolean;
+        };
+        ScheduledJobsResponse: {
+            /** Format: date-time */
+            observedAtUtc: string;
+            /** Format: int32 */
+            attention: number;
+            /** Format: int32 */
+            firstPriority?: null | number;
+            jobs: components["schemas"]["ScheduledJobResponse"][];
+        };
         /**
          * @description Búsqueda paginada de la planilla de respuestas (E15, decisión 264): `sort` es `number`, `submittedAtUtc`,
          *     `respondentKind`, `channel`, `field` (con `sortFieldId`) o `catalogField` (con los dos ids), con `-` delante el otro sentido.
@@ -64894,6 +65475,19 @@ export interface components {
             size: number;
             hasThumbnail: boolean;
         };
+        /** @description Estado agregado por función. Las cantidades desconocidas quedan ausentes, separadas del cero medido. */
+        StuckWorkResponse: {
+            /** Format: date-time */
+            observedAtUtc: string;
+            /** Format: int32 */
+            attention: number;
+            /** Format: int32 */
+            firstPriority?: null | number;
+            /** Format: int32 */
+            older: number;
+            limitReached: boolean;
+            functions: components["schemas"]["WorkFunctionResponse"][];
+        };
         /** @description Exactamente uno de email/phone. Sin channel se conserva correo; email exige channel=email o ausente. Phone exige canal registrado de tipo Phone. País ISO desde referencias; número se interpreta como celular y se normaliza a E.164. */
         SubmitAccountRecoveryHttpRequest: ({
             email?: null | string;
@@ -64924,6 +65518,20 @@ export interface components {
             isEnabled: boolean;
             /** Format: int32 */
             sortOrder?: null | number;
+        };
+        /** @description Solo informa las escuchas de la copia consultada, sin nombres de servidor ni datos de conexión. */
+        TechnicalWorkResponse: {
+            /** Format: date-time */
+            observedAtUtc: string;
+            version: string;
+            /** Format: date-time */
+            startedAtUtc: string;
+            publisherConnected: boolean;
+            queues: components["schemas"]["WorkQueueResponse"][];
+            messages: components["schemas"]["WorkMessageResponse"][];
+            /** Format: int32 */
+            older: number;
+            limitReached: boolean;
         };
         /** @enum {string} */
         TenantDomainStatus: "Pending" | "Verified" | "Removed";
@@ -66470,6 +67078,62 @@ export interface components {
             object?: null | string;
             entry?: null | unknown[];
         };
+        WorkBreakdownResponse: {
+            state: components["schemas"]["WorkState"];
+            /** Format: int32 */
+            items: number;
+            limitReached: boolean;
+            /** Format: date-time */
+            sinceUtc?: null | string;
+        };
+        WorkFunctionResponse: {
+            key: string;
+            name: string;
+            includes: string;
+            measurement: string;
+            state: components["schemas"]["WorkState"];
+            needsAttention: boolean;
+            noticed: boolean;
+            /** Format: date-time */
+            sinceUtc?: null | string;
+            /** Format: int32 */
+            items: number;
+            unit: string;
+            limitReached: boolean;
+            /** Format: int32 */
+            organizations?: null | number;
+            /** Format: int32 */
+            people?: null | number;
+            meanwhile: string;
+            nextStep: string;
+            breakdown: components["schemas"]["WorkBreakdownResponse"][];
+            jobs: components["schemas"]["WorkJobResponse"][];
+        };
+        WorkJobResponse: {
+            id: string;
+            name: string;
+        };
+        WorkMessageResponse: {
+            contract: string;
+            queue: string;
+            functionName: string;
+            state: components["schemas"]["WorkState"];
+            /** Format: int32 */
+            items: number;
+            limitReached: boolean;
+            /** Format: date-time */
+            sinceUtc?: null | string;
+        };
+        WorkQueueResponse: {
+            queue: string;
+            enabled: boolean;
+            listening: boolean;
+        };
+        /**
+         * @description Estado de una corrida, del horario que la espera o de una función con trabajo en cola.
+         * @enum {string}
+         */
+        WorkState: "completed" | "upToDate" | "requested" | "running" | "retrying" | "partial" | "skipped" | "late" | "failed" | "review" | "noData";
     };
     responses: never;
     parameters: never;

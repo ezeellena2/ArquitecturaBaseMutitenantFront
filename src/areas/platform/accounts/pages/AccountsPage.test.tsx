@@ -366,7 +366,7 @@ describe("Cuentas de Plataforma", () => {
     renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" }); await user.click(await screen.findByRole("button", { name: "Invitar operador" }));
     await user.type(screen.getByRole("textbox", { name: "Correo" }), "new@example.com");
     const areas = await screen.findAllByRole("button", { name: /^Abrir o cerrar / });
-    expect(areas).toHaveLength(11); for (const area of areas) expect(area).toHaveAttribute("aria-expanded", "false");
+    expect(areas).toHaveLength(12); for (const area of areas) expect(area).toHaveAttribute("aria-expanded", "false");
     await user.click(screen.getByRole("button", { name: "Abrir o cerrar Cuentas" })); await user.click(screen.getByRole("button", { name: "Abrir o cerrar WhatsApp" }));
     expect(screen.getByRole("checkbox", { name: "Ver cuentas" })).toHaveAccessibleDescription("Buscar cuentas y ver su ficha.");
     await user.click(screen.getByRole("checkbox", { name: "Ver cuentas" })); await user.click(screen.getByRole("checkbox", { name: "Atender consultas" }));
@@ -645,7 +645,7 @@ describe("Cuentas de Plataforma", () => {
     const areas = await screen.findAllByRole("button", { name: /^Abrir o cerrar / }); expect(await axe(document.body)).toHaveNoViolations();
     for (const area of areas) await user.click(area);
     const permissions = screen.getAllByRole("checkbox").filter((box) => !box.getAttribute("aria-label")?.startsWith("Todos los permisos de"));
-    expect(permissions).toHaveLength(18); for (const permission of permissions) expect(permission).not.toHaveAccessibleDescription("");
+    expect(permissions).toHaveLength(19); for (const permission of permissions) expect(permission).not.toHaveAccessibleDescription("");
     expect(await axe(screen.getByRole("dialog"))).toHaveNoViolations();
   // Límite de 10 s: abre todas las áreas y corre axe dos veces.
   }, 10_000);

@@ -47,6 +47,8 @@ export const cases = [
   ["plataforma/moderacion-y-dominios", "base-12", "organizacion-suspendida"],
   ["plataforma/documentos-legales", "base-12b", "legales-tablero"],
   ["plataforma/auditoria", "base-12b", "auditoria-plat-tablero"],
+  ["plataforma/trabajos", "paneles-trabajos", "trabajos-horarios"],
+  ["plataforma/trabajos-trabados", "paneles-trabajos", "trabajos-trabados"],
   ["plataforma/configuracion", "base-12b", "config-plat-sin-cambios"],
   ["formularios/datos-de-las-personas", "16", "frm-datos-personas-los-datos"],
   ["formularios/dar-de-baja-y-copiar", "17", "frm-dar-de-baja-sin-envios-abiertos"],
@@ -101,6 +103,13 @@ async function main(args) {
         { method: "POST", path: "/api/organization/forms/documents/facets", status: 200, body: { total: 0, states: [], forms: [], companies: [] } },
         { method: "GET", path: "/api/platform/whatsapp/untaken", status: 200, body: { untaken: 0 } },
       );
+      if (stage === "paneles-trabajos") {
+        const { scheduledJobsFixture, stuckWorkFixture } = await import("../src/test/mocks/platformJobFixtures.ts");
+        entry.app.responses.push(
+          { method: "GET", path: "/api/platform/scheduled-jobs", status: 200, body: scheduledJobsFixture },
+          { method: "GET", path: "/api/platform/stuck-work", status: 200, body: stuckWorkFixture },
+        );
+      }
       // El editor consulta la publicación en segundo plano; el caso de la galería no la trae.
       if (name.startsWith("formularios/condiciones-y-calculos")) entry.app.responses.push({ method: "POST",
         path: `/api/organization/forms/${new URL(entry.app.path, origin).searchParams.get("route").split("/").at(-1)}/publication-checks`, status: 200, body: {
