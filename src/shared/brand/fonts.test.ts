@@ -1,9 +1,8 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { brotliDecompressSync } from "node:zlib";
 import { describe, expect, it, vi } from "vitest";
 import {
-  brandFontDefinition,
   brandFontKeys,
   brandFonts,
   brandFontStack,
@@ -17,6 +16,7 @@ import {
 const brandDir = import.meta.dirname;
 const frontRoot = path.resolve(brandDir, "../../..");
 const nodeModulesDir = path.join(frontRoot, "node_modules");
+const interFile = path.join(nodeModulesDir, "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2");
 const backBrandFontCs = path.resolve(
   frontRoot,
   "../ArquitecturaBaseMutitenant/src/ArquitecturaBaseMultitenant.Domain/Branding/BrandFont.cs",
@@ -258,6 +258,8 @@ interface ParsedFace {
   weightMin: number;
   weightMax: number;
   sizeAdjust: number;
+  /** Lo que fija el alto de un renglón, en porcentaje del cuerpo: `ascent-override`, `descent-override` y `line-gap-override`. */
+  line?: { ascent: number; descent: number; gap: number };
   filePath: string;
   ranges: [number, number][];
 }
@@ -278,7 +280,7 @@ function parseFontFaces(cssPath: string): ParsedFace[] {
   for (const block of css.matchAll(/@font-face\s*\{([^}]+)\}/g)) {
     const body = block[1];
     const weightMatch = /font-weight:\s*(\d+)(?:\s+(\d+))?\s*;/.exec(body);
-    const adjustMatch = /size-adjust:\s*([\d.]+)%\s*;/.exec(body);
+    const percent = (name: string) => Number(new RegExp(`(?<![\\w-])${name}:\\s*([\\d.]+)%\\s*;`).exec(body)?.[1] ?? NaN);
     const urlMatch = /url\(["']?([^"')]+)["']?\)/.exec(body);
     const rangeMatch = /unicode-range:\s*([^;]+);/.exec(body);
     if (!weightMatch || !urlMatch || !rangeMatch) continue;
@@ -287,7 +289,8 @@ function parseFontFaces(cssPath: string): ParsedFace[] {
     faces.push({
       weightMin,
       weightMax,
-      sizeAdjust: adjustMatch ? Number(adjustMatch[1]) : 100,
+      sizeAdjust: percent("size-adjust"),
+      line: { ascent: percent("ascent-override"), descent: percent("descent-override"), gap: percent("line-gap-override") },
       filePath: path.join(nodeModulesDir, urlMatch[1]),
       ranges: parseUnicodeRanges(rangeMatch[1]),
     });
@@ -337,20 +340,27 @@ function loadFaceMetrics(face: ParsedFace): FontFaceMetrics {
   return built;
 }
 
-function measureStack(faces: readonly FontFaceMetrics[], fallback: FontFaceMetrics, text: string, weight: number, tabular: boolean): number {
-  let total = 0;
-  for (const ch of text) {
-    const cp = ch.codePointAt(0)!;
-    let width: number | null = null;
-    for (const face of faces) {
-      width = face.advanceOf(cp, weight, tabular);
-      if (width !== null) break;
-    }
-    width ??= fallback.advanceOf(cp, weight, tabular);
-    if (width === null) throw new Error(`Falta glifo para U+${cp.toString(16)}`);
-    total += width;
+/** Lo que mide un carácter con la letra elegida, o con Inter si la elegida no lo trae. */
+function advanceWith(faces: readonly FontFaceMetrics[], fallback: FontFaceMetrics, codePoint: number, weight: number, tabular: boolean): number {
+  for (const face of [...faces, fallback]) {
+    const width = face.advanceOf(codePoint, weight, tabular);
+    if (width !== null) return width;
   }
-  return total;
+  throw new Error(`Falta glifo para U+${codePoint.toString(16)}`);
+}
+
+/** Cuántas veces aparece cada carácter en los textos de la app, en los dos idiomas: el ancho de todos juntos es la suma. */
+function appLetters(): Map<number, number> {
+  const letters = new Map<number, number>();
+  const count = (value: unknown): void => {
+    if (typeof value === "string") {
+      for (const letter of value.replace(/\{\{[^}]*\}\}|<[^>]*>/g, "")) letters.set(letter.codePointAt(0)!, (letters.get(letter.codePointAt(0)!) ?? 0) + 1);
+    } else if (value && typeof value === "object") Object.values(value).forEach(count);
+  };
+  for (const file of readdirSync(path.join(frontRoot, "src"), { recursive: true, encoding: "utf8" })) {
+    if (/(?:^|[\\/])locales[\\/](?:es|en)[\\/][^\\/]+\.json$/.test(file)) count(JSON.parse(readFileSync(path.join(frontRoot, "src", file), "utf8")));
+  }
+  return letters;
 }
 
 describe("letras de Marca (F4)", () => {
@@ -419,7 +429,7 @@ describe("letras de Marca (F4)", () => {
     }
   });
 
-  it("declara cada hoja con archivos locales, font-display swap y el mismo size-adjust", () => {
+  it("declara cada hoja con archivos locales, font-display swap y sus medidas", () => {
     for (const font of brandFonts) {
       if (!font.stylesheet) continue;
       const cssPath = path.join(brandDir, font.stylesheet);
@@ -430,48 +440,55 @@ describe("letras de Marca (F4)", () => {
       expect(css).toContain(`font-family: "${font.family}"`);
       expect(css).toContain("font-display: swap;");
       for (const face of faces) {
-        expect(face.sizeAdjust).toBe(font.sizeAdjust);
+        expect(face.sizeAdjust, `${font.key} no declara size-adjust`).toBeGreaterThan(0);
         expect(existsSync(face.filePath), `Falta archivo ${face.filePath}`).toBe(true);
       }
     }
   });
 
-  it("mantiene las siete letras dentro del 1 % del ancho de Inter ya ajustada y con cifras tabulares iguales", () => {
+  // El alto de un renglón sale de estas tres medidas: sin ellas, al llegar la letra la pantalla cambiaba de alto.
+  it("mide el mismo renglón que Inter con cualquiera de las siete", () => {
+    const inter = readWoff2Tables(interFile);
+    const em = inter.get("head")!.readUInt16BE(18) / 100;
+    const [ascent, descent, gap] = [4, 6, 8].map((offset) => Math.abs(inter.get("hhea")!.readInt16BE(offset)) / em);
+    for (const font of brandFonts.filter((entry) => entry.stylesheet !== null)) {
+      for (const { line, sizeAdjust, weightMin } of parseFontFaces(path.join(brandDir, font.stylesheet!))) {
+        const face = `${font.key} desde ${weightMin}`;
+        // El navegador también escala estas medidas con `size-adjust`.
+        expect.soft(line!.ascent * sizeAdjust / 100, `${face}: ascent-override`).toBeCloseTo(ascent, 1);
+        expect.soft(line!.descent * sizeAdjust / 100, `${face}: descent-override`).toBeCloseTo(descent, 1);
+        expect.soft(line!.gap, `${face}: line-gap-override`).toBe(gap);
+      }
+    }
+  });
+
+  it("mantiene las siete letras dentro del 1 % del ancho de Inter en las cuatro gruesas, y con cifras tabulares iguales", () => {
     const interFallback = loadFaceMetrics({
       weightMin: 100,
       weightMax: 900,
       sizeAdjust: 100,
-      filePath: path.join(nodeModulesDir, "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"),
+      filePath: interFile,
       ranges: [[0x0000, 0x00ff], [0x2000, 0x206f], [0x20ac, 0x20ac], [0x2191, 0x2193], [0x2212, 0x2215]],
     });
-
-    const sample = [
-      "Configuración de organización · Gestión de usuarios, roles y permisos · Guardar cambios",
-      "Administración · Página pública · Formularios · Catálogos · Respuestas · Auditoría",
-      "Organization settings · Manage users, roles and permissions · Save changes · Cancel",
-    ].join(" ");
-
-    const inter400 = measureStack([interFallback], interFallback, sample, 400, false);
-    const inter600 = measureStack([interFallback], interFallback, sample, 600, false);
+    const letters = [...appLetters()].filter(([codePoint]) => interFallback.advanceOf(codePoint, 400, false) !== null);
+    expect(letters.reduce((total, [, times]) => total + times, 0)).toBeGreaterThan(50_000);
+    const measure = (stack: readonly FontFaceMetrics[], weight: number) =>
+      letters.reduce((total, [codePoint, times]) => total + times * advanceWith(stack, interFallback, codePoint, weight, false), 0);
 
     for (const font of brandFonts) {
       const parsed = font.stylesheet ? parseFontFaces(path.join(brandDir, font.stylesheet)) : [];
-      for (const weight of [400, 600]) {
+      for (const weight of [400, 500, 600, 700]) {
         const active = parsed
           .filter((face) => weight >= face.weightMin && weight <= face.weightMax)
           .map(loadFaceMetrics);
         const stack = active.length > 0 ? active : [interFallback];
 
-        const baseline = weight === 400 ? inter400 : inter600;
-        const measured = measureStack(stack, interFallback, sample, weight, false);
-        const diffPercent = Math.abs((measured - baseline) / baseline) * 100;
-        expect(
-          diffPercent,
-          `${font.key} peso ${weight} difiere ${diffPercent.toFixed(2)} % de Inter (máximo 1 %)`,
-        ).toBeLessThanOrEqual(1);
+        const difference = (measure(stack, weight) / measure([interFallback], weight) - 1) * 100;
+        expect.soft(Math.abs(difference), `${font.key} peso ${weight} difiere ${difference.toFixed(2)} % de Inter (máximo 1 %)`)
+          .toBeLessThanOrEqual(1);
 
         const digitWidths = Array.from({ length: 10 }, (_, digit) =>
-          measureStack(stack, interFallback, String(digit), weight, true),
+          advanceWith(stack, interFallback, 0x30 + digit, weight, true),
         );
         const spread = Math.max(...digitWidths) - Math.min(...digitWidths);
         expect(
@@ -479,7 +496,6 @@ describe("letras de Marca (F4)", () => {
           `${font.key} peso ${weight} tiene cifras tabulares desparejas (diferencia ${spread.toFixed(4)} em)`,
         ).toBeLessThan(1e-4);
       }
-      expect(brandFontDefinition(font.key).sizeAdjust).toBe(font.sizeAdjust);
     }
   });
 });

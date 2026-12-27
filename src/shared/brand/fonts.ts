@@ -1,4 +1,4 @@
-/** Catálogo cerrado de las siete letras de Marca, con su `size-adjust` frente a Inter y carga bajo demanda. */
+/** Catálogo cerrado de las siete letras de Marca y su carga bajo demanda. Cada hoja la ajusta al ancho y al alto de Inter. */
 
 export const brandFontKeys = [
   "inter",
@@ -18,8 +18,6 @@ export interface BrandFontDefinition {
   readonly key: BrandFontKey;
   readonly label: string;
   readonly family: string;
-  /** Porcentaje de `size-adjust` aplicado en `@font-face` para igualar el ancho horizontal de Inter dentro del 1 %. */
-  readonly sizeAdjust: number;
   readonly packageName: string;
   readonly stylesheet: string | null;
   readonly license: "OFL-1.1";
@@ -34,7 +32,6 @@ export const brandFonts: readonly BrandFontDefinition[] = [
     key: "inter",
     label: "Inter",
     family: "Inter Variable",
-    sizeAdjust: 100,
     packageName: "@fontsource-variable/inter",
     stylesheet: null,
     license: "OFL-1.1",
@@ -43,7 +40,6 @@ export const brandFonts: readonly BrandFontDefinition[] = [
     key: "public-sans",
     label: "Public Sans",
     family: "Brand Public Sans",
-    sizeAdjust: 103.5,
     packageName: "@fontsource-variable/public-sans",
     stylesheet: "public-sans.css",
     license: "OFL-1.1",
@@ -52,7 +48,6 @@ export const brandFonts: readonly BrandFontDefinition[] = [
     key: "ibm-plex-sans",
     label: "IBM Plex Sans",
     family: "Brand IBM Plex Sans",
-    sizeAdjust: 105.4,
     packageName: "@fontsource-variable/ibm-plex-sans",
     stylesheet: "ibm-plex-sans.css",
     license: "OFL-1.1",
@@ -61,7 +56,6 @@ export const brandFonts: readonly BrandFontDefinition[] = [
     key: "source-sans-3",
     label: "Source Sans 3",
     family: "Brand Source Sans 3",
-    sizeAdjust: 114.6,
     packageName: "@fontsource-variable/source-sans-3",
     stylesheet: "source-sans-3.css",
     license: "OFL-1.1",
@@ -70,7 +64,6 @@ export const brandFonts: readonly BrandFontDefinition[] = [
     key: "hanken-grotesk",
     label: "Hanken Grotesk",
     family: "Brand Hanken Grotesk",
-    sizeAdjust: 106.4,
     packageName: "@fontsource-variable/hanken-grotesk",
     stylesheet: "hanken-grotesk.css",
     license: "OFL-1.1",
@@ -79,7 +72,6 @@ export const brandFonts: readonly BrandFontDefinition[] = [
     key: "nunito-sans",
     label: "Nunito Sans",
     family: "Brand Nunito Sans",
-    sizeAdjust: 106.8,
     packageName: "@fontsource-variable/nunito-sans",
     stylesheet: "nunito-sans.css",
     license: "OFL-1.1",
@@ -88,7 +80,6 @@ export const brandFonts: readonly BrandFontDefinition[] = [
     key: "poppins",
     label: "Poppins",
     family: "Brand Poppins",
-    sizeAdjust: 95.3,
     packageName: "@fontsource/poppins",
     stylesheet: "poppins.css",
     license: "OFL-1.1",
