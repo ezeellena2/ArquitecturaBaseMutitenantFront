@@ -208,7 +208,7 @@
         "deprecated": "Ya deprecados en WhatsApp.",
         "deprecatedAt": "Deprecados en WhatsApp el {{at}}.",
         "uncertain": "Sin confirmar en WhatsApp. Lo seguimos consultando, sin pedirlo de nuevo.",
-        "needsAttention": "No se pudo deprecar en WhatsApp: lo rechazó después de cuatro intentos. No frena nada del formulario."
+        "needsAttention": "No se pudo deprecar en WhatsApp: lo rechazó o no lo confirmó después de varios intentos. No frena nada del formulario."
       },
       "published": "Publicado"
     },
@@ -250,7 +250,7 @@
       "uncertain": "Sin confirmar en WhatsApp",
       "uncertainHelp": "Lo seguimos consultando, sin pedirlo de nuevo.",
       "needsAttention": "No se pudo deprecar en WhatsApp",
-      "needsAttentionHelp": "WhatsApp lo rechazó después de cuatro intentos. No frena nada del formulario."
+      "needsAttentionHelp": "WhatsApp lo rechazó o no lo confirmó después de varios intentos. No frena nada del formulario."
     }
   },
   "approval": {

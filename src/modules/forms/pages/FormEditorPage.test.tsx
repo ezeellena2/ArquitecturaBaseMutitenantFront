@@ -901,7 +901,7 @@ describe("El formulario dado de baja (E17 · F5)", { timeout: 20_000 }, () => {
     // Sin confirmar y «No se pudo»: van al lado, con su ⓘ de ayuda, sin la ⓘ que abre el detalle.
     for (const [state, label, help] of [
       ["Uncertain", "Sin confirmar en WhatsApp", "Lo seguimos consultando, sin pedirlo de nuevo."],
-      ["NeedsAttention", "No se pudo deprecar en WhatsApp", "WhatsApp lo rechazó después de cuatro intentos. No frena nada del formulario."],
+      ["NeedsAttention", "No se pudo deprecar en WhatsApp", "WhatsApp lo rechazó o no lo confirmó después de varios intentos. No frena nada del formulario."],
     ] as const) {
       form = deactivatedForm({ retirement: { state } });
       const mounted = mountForms(formDesigner, "/org/formularios/f-visita");
