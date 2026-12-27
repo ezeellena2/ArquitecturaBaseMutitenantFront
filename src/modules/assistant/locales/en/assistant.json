@@ -114,7 +114,8 @@
     "keyUnreadable": "We couldn't read the saved key: replace it.",
     "unsupportedProvider": "The connection is paused: the saved provider isn't available in this version. Save the settings to discard it.",
     "platformUnavailable": "The assistant isn't available for now.",
-    "reportTimeout": "The query took too long. Try a narrower filter."
+    "reportTimeout": "The query took too long. Try a narrower filter.",
+    "accessRevoked": "You no longer have permission to see that."
   },
   "cancel": "Cancel",
   "quick": {

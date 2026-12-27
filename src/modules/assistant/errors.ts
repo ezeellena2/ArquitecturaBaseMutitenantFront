@@ -20,6 +20,8 @@ const streamTexts: Readonly<Record<string, string>> = {
   "Assistant.Provider.PlatformUnavailable": "streamErrors.platformUnavailable",
   // Un reporte que pasó el `statement_timeout`: corta el turno, y la persona tiene que acotar el filtro, no repetirlo igual.
   [reportQueryTimeoutCode]: "streamErrors.reportTimeout",
+  // Le sacaron el permiso, o apagaron el módulo, mientras contestaba (IA-02): el back corta y lo que falta no llega.
+  "Assistant.Turn.AccessRevoked": "streamErrors.accessRevoked",
 };
 
 /// Lo que arregla quien paga: la clave rechazada o ilegible, el cupo de su cuenta y el proveedor desconocido. Con la clave de

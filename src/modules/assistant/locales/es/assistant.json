@@ -114,7 +114,8 @@
     "keyUnreadable": "No pudimos leer la clave guardada: reemplazala.",
     "unsupportedProvider": "La conexión está pausada: el proveedor guardado no está disponible en esta versión. Guardá la configuración para descartarlo.",
     "platformUnavailable": "El asistente no está disponible por ahora.",
-    "reportTimeout": "La consulta tardó demasiado. Probá con un filtro más acotado."
+    "reportTimeout": "La consulta tardó demasiado. Probá con un filtro más acotado.",
+    "accessRevoked": "Ya no tenés permiso para ver eso."
   },
   "cancel": "Cancelar",
   "quick": {

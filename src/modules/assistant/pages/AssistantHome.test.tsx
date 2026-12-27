@@ -298,6 +298,8 @@ describe("interfaz del asistente", () => {
     { code: "Assistant.Provider.ModelRejected", fixer: "El proveedor no aceptó el modelo, el archivo o el pedido.", other: "El proveedor no aceptó el modelo, el archivo o el pedido." },
     { code: "Assistant.Provider.Rejected", fixer: "El proveedor rechazó el pedido.", other: "El proveedor rechazó el pedido." },
     { code: "Assistant.Provider.PlatformUnavailable", fixer: forNow.es, other: forNow.es },
+    // Le sacaron el permiso mientras contestaba: lo que faltaba no llega y la conversación sigue.
+    { code: "Assistant.Turn.AccessRevoked", fixer: "Ya no tenés permiso para ver eso.", other: "Ya no tenés permiso para ver eso." },
   ].flatMap((row) => [true, false].map((canConfigure) => ({ code: row.code, canConfigure, text: canConfigure ? row.fixer : row.other }))))("la falla $code, con canConfigure $canConfigure, dice su texto sin Reintentar", async ({ code, canConfigure, text }) => {
     const app = setup({ ...state, canConfigure });
     failTurn(app, code);
