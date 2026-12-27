@@ -139,13 +139,14 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
   }, [sidePanelOpen, closeSidePanel, sidePanelScopeKey]);
   useEffect(() => {
     if (!sidePanelOpen) return;
+    // En `window`, después de lo que la pantalla tenga abierto (que escucha en `document`): Esc cierra de a uno.
     function onKeyDown(event: KeyboardEvent) {
       if (event.key !== "Escape" || event.defaultPrevented) return;
       event.preventDefault();
       closeSidePanel();
     }
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [sidePanelOpen, closeSidePanel]);
   // En el teléfono el panel tapa la pantalla: irse a otra lo cierra. Donde no hay ícono (el Inicio), en cualquier ancho. Se
   // cierra al irse y no solo mientras tanto: si no, al volver se abriría solo.
@@ -261,7 +262,8 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
     hideActiveSection,
     homePath: home?.path ?? navigation.breadcrumbRoot?.path ?? null,
     markHome,
-  }), [isMobile, navigation.moreTo, navigation.breadcrumbRoot?.path, routePanel, onHome, onMore, bottomSection, panelEntry, context?.title, routeTitle, childBackTo, childBackLabel, scope, greeting, organization?.name, coverBell, hideBottomNav, hideActiveSection, home?.path, markHome, t, openAdministration, shownNavigation.administration]);
+    coveredByModulePanel: sidePanelOpen && !sideBySidePanel,
+  }), [isMobile, sidePanelOpen, sideBySidePanel, navigation.moreTo, navigation.breadcrumbRoot?.path, routePanel, onHome, onMore, bottomSection, panelEntry, context?.title, routeTitle, childBackTo, childBackLabel, scope, greeting, organization?.name, coverBell, hideBottomNav, hideActiveSection, home?.path, markHome, t, openAdministration, shownNavigation.administration]);
   // Tableros M-Campana*: en el teléfono, la campana va en la barra de cada pantalla de primer nivel y lleva a «Avisos».
   const phoneBell = useMemo(() => <PhoneNotificationBell to={scope === "platform" ? platformNotificationsPath : notificationsPath} />, [scope]);
   const desktopPanelTrigger = showSidePanel && sidePanel ? (
@@ -362,7 +364,7 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
           Sin contorno: es la pantalla entera, y el foco visible lo muestran los controles de adentro. */}
       <div className={isMobile ? "contents" : "flex min-h-0 min-w-0 flex-1 flex-col"}>
         {!isMobile && <Topbar breadcrumbs={<Breadcrumbs navigation={navigation} permissions={permissions} />} panelTrigger={desktopPanelTrigger} bell={<NotificationBell />} />}
-        <div className={isMobile ? "contents" : "relative flex min-h-0 min-w-0 flex-1"}>
+        <div className={isMobile ? "contents" : cn("relative flex min-h-0 min-w-0 flex-1", sideBySidePanel && "[--ancho-panel-modulo:25rem]")}>
           {/* Tapado entero por el panel, en el teléfono: ni Tab ni el lector de pantalla entran a lo que no se ve. */}
           <main ref={contentRef} tabIndex={-1} inert={isMobile && sidePanelOpen} className={cn(
             "relative min-h-0 flex-1 overflow-y-auto outline-none print:overflow-visible",

@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { StrictMode } from "react";
+import { StrictMode, useState } from "react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { http, HttpResponse } from "msw";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -14,13 +14,14 @@ import { createQueryClient } from "@/shared/api/queryClient";
 import type { MeResponse } from "@/shared/api/types";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import { Page } from "@/shared/ui/Page";
+import { SidePanel } from "@/shared/ui/SidePanel";
 import { mainSiteHost } from "@/tenancy/publicSite";
 import { PublicSiteHostContext } from "@/tenancy/usePublicSite";
 import { fixtureAuth } from "@/test/mocks/authContext";
 import { businessE6Admin } from "@/test/mocks/currentUsers";
 import { meHandlerFor } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
-import { asPhone } from "@/test/utils/phone";
+import { asPhone, atWidth } from "@/test/utils/phone";
 import { assistantRegistration } from "../registration";
 
 const baseState: AssistantStateResponse = {
@@ -64,6 +65,17 @@ function RoleDetailStub() {
   );
 }
 
+/** Una pantalla que abre lo suyo al costado, como las respuestas de un formulario. */
+function AnswersStub() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Page title="Respuestas">
+      <button type="button" onClick={() => setOpen(true)}>{"Abrir respuesta"}</button>
+      <SidePanel open={open} onClose={() => setOpen(false)} label="Respuesta VIS-000126"><p>{"Contenido"}</p></SidePanel>
+    </Page>
+  );
+}
+
 function mountPanel(path: string, me: MeResponse = businessWithAssistant, client = createQueryClient({ queries: { retry: false }, mutations: { retry: false } })) {
   server.use(meHandlerFor(me));
   client.setQueryData(currentUserQueryKey, me);
@@ -76,6 +88,7 @@ function mountPanel(path: string, me: MeResponse = businessWithAssistant, client
           { path: "/org", element: <Page title="Inicio"><p>{"Inicio"}</p></Page> },
           { path: "/org/roles/:id", element: <RoleDetailStub /> },
           { path: "/org/usuarios", element: <Page title="Usuarios"><p>{"Listado"}</p></Page> },
+          { path: "/org/formularios/:id/respuestas", element: <AnswersStub /> },
         ],
       },
     ],
@@ -557,5 +570,53 @@ describe("AssistantPanel · cerrarlo no pierde la charla (E1a · corrección 9)"
 
     await openPanel(app);
     expect(await screen.findByText("Lo tienen 3 personas.")).toBeVisible();
+  });
+});
+
+describe("AssistantPanel · con una respuesta abierta al costado (E1a · corrección 12)", () => {
+  beforeAll(async () => {
+    await import("./AssistantPanel");
+  });
+
+  const answer = () => screen.queryByRole("dialog", { name: "Respuesta VIS-000126" });
+  const assistant = () => screen.queryByRole("region", { name: "Asistente" });
+  const room = "[--ancho-panel-modulo:25rem]";
+  async function openBoth(width: number, first: "asistente" | "respuesta") {
+    atWidth(width);
+    const app = mountPanel("/org/formularios/form-1/respuestas");
+    const openAnswer = () => app.user.click(screen.getByRole("button", { name: "Abrir respuesta" }));
+    if (first === "respuesta") await openAnswer();
+    await openPanel(app);
+    if (first === "asistente") await openAnswer();
+    return app;
+  }
+
+  it.each([
+    [1440, "asistente"], [1440, "respuesta"], [1280, "asistente"], [1280, "respuesta"],
+  ] as const)("a %i, abriendo primero %s, van uno al lado del otro y Esc cierra primero la respuesta", async (width, first) => {
+    const app = await openBoth(width, first);
+    // El marco publica el ancho del Asistente alrededor de los dos y la respuesta se corre eso.
+    expect(screen.getByRole("main").parentElement).toHaveClass(room);
+    expect(answer()).toHaveClass("right-[var(--ancho-panel-modulo,0px)]");
+
+    await app.user.keyboard("{Escape}");
+    expect(answer()).not.toBeInTheDocument();
+    expect(assistant()).toBeVisible();
+    await app.user.keyboard("{Escape}");
+    await waitFor(() => expect(assistant()).not.toBeInTheDocument());
+    expect(screen.getByRole("main").parentElement).not.toHaveClass(room);
+  });
+
+  it.each([
+    [1279, "asistente"], [1024, "asistente"], [1024, "respuesta"], [768, "asistente"],
+  ] as const)("a %i, abriendo primero %s, el Asistente va encima y Esc lo cierra a él primero", async (width, first) => {
+    const app = await openBoth(width, first);
+    expect(screen.getByRole("main").parentElement).not.toHaveClass(room);
+
+    await app.user.keyboard("{Escape}");
+    await waitFor(() => expect(assistant()).not.toBeInTheDocument());
+    expect(answer()).toBeVisible();
+    await app.user.keyboard("{Escape}");
+    expect(answer()).not.toBeInTheDocument();
   });
 });

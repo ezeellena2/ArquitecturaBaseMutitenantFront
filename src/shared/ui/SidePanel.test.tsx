@@ -4,6 +4,7 @@ import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { renderWithProviders } from "@/test/utils/renderWithProviders";
+import { AppChromeProvider } from "./app/AppChrome";
 import { SidePanel } from "./SidePanel";
 
 function PanelHarness({ initialOpen = false, onCloseSpy, returnToRow = false }: {
@@ -98,6 +99,25 @@ describe("SidePanel (pieza base, tablero FRM-Respuesta)", () => {
     expect(onCloseSpy).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(search).toHaveFocus();
+  });
+
+  // Entre 768 y 1279 el Asistente va encima y lo tapa, también su ✕: Esc es del que está adelante.
+  it("tapado por el panel de un módulo, le deja el Esc y no lo da por usado", async () => {
+    const onCloseSpy = vi.fn();
+    const seen: boolean[] = [];
+    const listen = (event: KeyboardEvent) => { seen.push(event.defaultPrevented); };
+    window.addEventListener("keydown", listen);
+    const user = userEvent.setup();
+    renderWithProviders(<AppChromeProvider value={{ phone: false, parent: null, subtitle: null, hideBottomNav: () => {}, coveredByModulePanel: true }}>
+      <PanelHarness initialOpen onCloseSpy={onCloseSpy} />
+    </AppChromeProvider>);
+
+    await user.keyboard("{Escape}");
+    window.removeEventListener("keydown", listen);
+
+    expect(onCloseSpy).not.toHaveBeenCalled();
+    expect(seen).toEqual([false]);
+    expect(screen.getByRole("dialog", { name: "Respuesta VIS-000126" })).toBeInTheDocument();
   });
 
   it("devuelve el foco a la fila que se leía cuando quien lo abrió no es la fila", async () => {

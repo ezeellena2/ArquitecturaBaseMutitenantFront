@@ -23,6 +23,9 @@ export interface AppChrome {
   /** Una pantalla del Inicio (la ficha de la empresa de quien la administra sola, M-Empresa) marca Inicio en la barra de
    *  abajo, aunque no sea el Inicio mismo. */
   markHome?: (marked: boolean) => void;
+  /** El panel de un módulo (el Asistente) está encima de la pantalla, no al lado: lo que ella abre al costado queda atrás y le
+   *  deja el Esc. */
+  coveredByModulePanel?: boolean;
 }
 
 const AppChromeContext = createContext<AppChrome>({ phone: false, parent: null, subtitle: null, hideBottomNav: () => {} });
