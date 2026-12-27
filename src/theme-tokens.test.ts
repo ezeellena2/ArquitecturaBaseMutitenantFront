@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
+import { compile } from "tailwindcss";
 import { brands } from "./shared/lib/brand";
 import { describe, expect, it } from "vitest";
 
@@ -119,6 +120,78 @@ function colorViolations(source: string, kind: "tsx" | "css" = "tsx"): string[] 
   return found;
 }
 
+/** Comprueba que todo fondo pintado con `--marca-boton` lleve también `--marca-boton-tx` para que el texto sea legible en colores claros. */
+function buttonTokenViolations(source: string): string[] {
+  const found: string[] = [];
+  for (const match of source.matchAll(/(["'`])(?:\\.|(?!\1)[^\\])*\bbg-\[var\(--marca-boton\)\](?:\\.|(?!\1)[^\\])*\1/g)) {
+    if (!match[0].includes("text-[var(--marca-boton-tx)]")) found.push(match[0]);
+  }
+  return found;
+}
+
+/** Comprueba que no se pinte texto `--t3` sobre encabezados `--cab` (en marcas propias cae por debajo de 4,5:1). */
+function mutedOnHeaderViolations(source: string): string[] {
+  const found: string[] = [];
+  const open = /<(div|header|th|tr|thead)\b[^>]*bg-\[var\(--cab\)\][^>]*>/g;
+  for (const match of source.matchAll(open)) {
+    const tag = match[1];
+    const start = match.index ?? 0;
+    const tagPattern = new RegExp(`<(\\/?)${tag}\\b[^>]*>`, "g");
+    tagPattern.lastIndex = start + match[0].length;
+    let depth = 1;
+    let end = source.length;
+    for (let next = tagPattern.exec(source); next; next = tagPattern.exec(source)) {
+      if (next[0].endsWith("/>")) continue;
+      depth += next[1] === "/" ? -1 : 1;
+      if (depth === 0) {
+        end = next.index + next[0].length;
+        break;
+      }
+    }
+    const block = source.slice(start, end);
+    if (block.includes("text-[var(--t3)]")) found.push(`<${tag}> con --cab usa --t3`);
+  }
+  return found;
+}
+
+/**
+ * Comprueba que cada forma de pintar un encabezado (`bg-[var(--cab)]`, sola o con su variante) tenga su regla en index.css, que
+ * le da al texto de marca el color que se lee ahí. Lo de adentro suele venir de otro componente: mirar el bloque no alcanza.
+ */
+function headerAccentViolations(source: string, styles: string): string[] {
+  const painted = new Set([...source.matchAll(/(?<![\w:-])((?:[\w-]+:)*)bg-(?:\[var\(--cab\)\]|\(--cab\))/g)].map((match) => match[0]));
+  return [...painted].filter((name) => {
+    const selector = `.${name.replace(/[^\w-]/g, (character) => `\\${character}`)}`;
+    return !styles.includes(`${selector} { --marca-tx: var(--cab-acento); }`);
+  });
+}
+
+/** Comprueba que los enlaces de texto en `--marca-tx` lleven `hover:underline` o `underline` para `[data-enlaces]`. */
+function brandLinkViolations(source: string): string[] {
+  const found: string[] = [];
+  const link = /<(?:Link|a)\b([^>]*)>([\s\S]*?)<\/(?:Link|a)>/g;
+  for (const match of source.matchAll(link)) {
+    const attrs = match[1];
+    const body = match[2];
+    if (!attrs.includes("text-[var(--marca-tx)]")) continue;
+    if (/\b(?:hover:underline|underline|no-underline)\b/.test(attrs)) continue;
+    if (/\baria-current=|\bbg-\[var\(--|\bsize-11\b/.test(attrs)) continue;
+    if (!body.trim() || /^<[A-Z]\w*[^>]*\/>$/.test(body.trim())) continue;
+    found.push(match[0].slice(0, 120));
+  }
+  return found;
+}
+
+/**
+ * Comprueba que un botón al que otra pieza le da el color de la marca (`[&>[data-variant=outline]]:text-[…]`) lleve al lado su
+ * subrayado para `[data-enlaces]`: no tiene la clase que busca la regla de los enlaces.
+ */
+function inheritedLinkViolations(source: string): string[] {
+  const painted = /(?<![\w:-])((?:[\w-]+:)*)\[&((?:[^[\]]|\[[^\]]*\])+)\]:text-\[var\(--marca-tx\)\]/g;
+  return [...source.matchAll(painted)].map((match) => `${match[1]}[[data-enlaces]_&${match[2]}]:underline`)
+    .filter((underlined) => !source.includes(underlined));
+}
+
 describe("tema aprobado", () => {
   it("alcanza el contraste mínimo para borde de control y texto peligroso", () => {
     expect(contrast("--input", "--fondo")).toBeGreaterThanOrEqual(3);
@@ -184,12 +257,82 @@ describe("tema aprobado", () => {
   });
 
   it("V7B reserva la portada a la banda y conserva el foco sobre la marca", () => {
-    expect(css).toMatch(/\[data-slot="page-cover"\]\s*\{\s*background: linear-gradient\(105deg, var\(--portada\), var\(--marca\)\)/);
+    expect(css).toMatch(/\[data-slot="page-cover"\]\s*\{\s*background: linear-gradient\(105deg, var\(--portada\), var\(--portada-fin\)\)/);
     expect(css).toContain('[data-slot="page-cover"] :focus-visible');
     // En la marca, el botón principal se confundía con el final del degradé.
     expect(css).toMatch(/\[data-slot="page-cover"\] \[data-slot="button"\]\[data-variant="default"\]\s*\{\s*background: var\(--superficie\); color: var\(--marca-tx\)/);
     expect(css).toMatch(/\[data-slot="page-cover"\] \[data-slot="info-tip"\]\s*\{\s*color: inherit/);
     expect(css).toMatch(/\[data-slot="page-cover"\]::before\s*\{[^}]*pointer-events: none/);
+  });
+
+  it("mantiene los valores de hoy en los tokens nuevos de Marca y separa la barra de color", () => {
+    expect(token("--marca-boton")).toBe(token("--marca"));
+    expect(token("--marca-boton-h")).toBe(token("--marca-h"));
+    expect(token("--marca-boton-tx")).toBe(token("--superficie"));
+    expect(token("--marca-boton-borde")).toBe("rgba(0, 0, 0, 0)");
+    expect(token("--portada-fin")).toBe(token("--marca"));
+    expect(token("--cab-acento")).toBe(token("--marca-tx"));
+    expect(token("--cabecera-titulo")).toBe(token("--superficie"));
+    expect(css).toContain("[data-cabecera] :is(.app-topbar, .portal-header, .menu-cabecera)");
+    expect(css).toContain("[data-cabecera] .menu-cabecera .portal-logo { color: var(--cabecera-acento); }");
+    expect(css).toContain(String.raw`[data-enlaces] .text-\[var\(--marca-tx\)\].hover\:underline { text-decoration-line: underline; }`);
+    expect(css).toMatch(/\[data-slot="table-head"\]\[aria-sort\]:not\(\[aria-sort="none"\]\)\s*\{\s*color: var\(--cab-acento\);/);
+  });
+
+  // Con un encabezado de color propio, `--marca-tx` cae a 3,2:1 sobre `--cab`: «Propuesta del asistente» en un título,
+  // «Descargar la plantilla» o «Agregar filtro».
+  it("lee el texto de marca sobre un encabezado con --cab-acento", () => {
+    const rule = String.raw`.bg-\[var\(--cab\)\] { --marca-tx: var(--cab-acento); }`;
+    expect(headerAccentViolations('className="bg-[var(--cab)]"', rule)).toEqual([]);
+    expect(headerAccentViolations('className="bg-[var(--cab)]"', "")).toEqual(["bg-[var(--cab)]"]);
+    expect(headerAccentViolations('className="max-md:bg-[var(--cab)] hover:bg-(--cab)"', rule)).toHaveLength(2);
+
+    const sources = filesIn(srcDir).filter((file) => /\.tsx?$/.test(file) && !/\.(?:test|d)\.tsx?$/.test(file)).map(readText);
+    expect(headerAccentViolations(sources.join("\n"), css), "Falta su regla en index.css, al lado de las otras").toEqual([]);
+  });
+
+  it("empareja --marca-boton con --marca-boton-tx, evita --t3 sobre --cab y subraya los enlaces de texto con [data-enlaces]", () => {
+    expect(buttonTokenViolations('className="bg-[var(--marca-boton)] text-[var(--superficie)]"')).toHaveLength(1);
+    expect(buttonTokenViolations('className="bg-[var(--marca-boton)] text-[var(--marca-boton-tx)]"')).toEqual([]);
+    expect(mutedOnHeaderViolations('<div className="bg-[var(--cab)]"><small className="text-[var(--t3)]">1</small></div>')).toHaveLength(1);
+    expect(mutedOnHeaderViolations('<div className="bg-[var(--cab)]"><small className="text-[var(--t2)]">1</small></div>')).toEqual([]);
+    expect(brandLinkViolations('<Link to="/x" className="text-[var(--marca-tx)]">Ver</Link>')).toHaveLength(1);
+    expect(brandLinkViolations('<Link to="/x" className="text-[var(--marca-tx)] hover:underline">Ver</Link>')).toEqual([]);
+
+    const sourceFiles = filesIn(srcDir).filter((file) => /\.tsx?$/.test(file) && !/\.(?:test|d)\.tsx?$/.test(file));
+    const buttonProblems = sourceFiles.flatMap((file) => buttonTokenViolations(readText(file))
+      .map((problem) => `${path.relative(srcDir, file).replaceAll("\\", "/")}: ${problem}`));
+    const headerProblems = sourceFiles.flatMap((file) => mutedOnHeaderViolations(readText(file))
+      .map((problem) => `${path.relative(srcDir, file).replaceAll("\\", "/")}: ${problem}`));
+    const linkProblems = sourceFiles.flatMap((file) => brandLinkViolations(readText(file))
+      .map((problem) => `${path.relative(srcDir, file).replaceAll("\\", "/")}: ${problem}`));
+
+    expect(buttonProblems).toEqual([]);
+    expect(headerProblems).toEqual([]);
+    expect(linkProblems).toEqual([]);
+    // Los que se vuelven texto sin ser un enlace: el botón de una fila en el celular y la acción de un aviso en la compu.
+    expect(inheritedLinkViolations('className="max-md:[&>[data-variant=outline]]:text-[var(--marca-tx)]"'))
+      .toEqual(["max-md:[[data-enlaces]_&>[data-variant=outline]]:underline"]);
+    expect(sourceFiles.flatMap((file) => inheritedLinkViolations(readText(file)))).toEqual([]);
+    expect(css).toContain('@media (width >= 48rem) { [data-enlaces] [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-button] { text-decoration-line: underline; } }');
+    expect(readText(path.join(srcDir, "shared/ui/Page.tsx"))).toMatch(/const barTextClass = "[^"]*text-\[var\(--marca-tx\)\][^"]*hover:underline/);
+    expect(readText(path.join(srcDir, "shared/ui/DataTable.tsx"))).not.toMatch(/data-slot="sort-hint"[^>]*text-\[var\(--t3\)\]/);
+  });
+
+  // La marca cambia la letra escribiendo `--font-sans`. En un `@theme inline`, Tailwind copia el valor en lugar de nombrar la
+  // variable, y la app entera se queda en Inter aunque la variable cambie. Por eso se mira la hoja ya compilada.
+  it("toma de --font-sans la letra de toda la app", async () => {
+    const compiled = (await compile(css, {
+      base: srcDir,
+      loadStylesheet: async (id) => {
+        const file = path.resolve(srcDir, "../node_modules", id, "index.css");
+        return { path: file, base: path.dirname(file), content: readText(file) };
+      },
+    })).build(["font-sans"]);
+    const value = (pattern: RegExp) => pattern.exec(compiled)?.[1].trim();
+    expect(value(/--default-font-family:([^;]+);/)).toBe("var(--font-sans)");
+    expect(value(/\.font-sans\s*\{\s*font-family:([^;]+);/)).toBe("var(--font-sans)");
+    expect(value(/--font-sans:([^;]+);/)).toMatch(/^"Inter Variable", Inter,/);
   });
 
   it("declara todos los tokens de color de tema.md", () => {

@@ -10,6 +10,7 @@ export function PendingTitle({ row }: { row: PendingRow }) {
   return row.area === "settings" ? <DomainText value={row.title} /> : <EmailText value={row.title} />;
 }
 
+/** Identidad y estado de un pendiente del inicio de la organización, en compu y en celular. */
 export function PendingIdentity({ row, onOpen, phone }: { row: PendingRow; onOpen: OpenPending; phone?: boolean }) {
   const { t } = useTranslation("home");
   const urgency = row.tone === "danger" ? <strong className="text-xs text-[var(--peligro)]">{t("urgent")}</strong> : null;
@@ -28,5 +29,5 @@ export function PendingIdentity({ row, onOpen, phone }: { row: PendingRow; onOpe
 export function PendingCompactRow({ row, onOpen }: { row: PendingRow; onOpen: OpenPending }) {
   return <CompactPhoneRow identity={<PendingIdentity row={row} onOpen={onOpen} phone />}
     summary={row.since ? <DateText value={row.since} /> : null}
-    trailing={<Link to={row.to} className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-[var(--marca-tx)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]">{row.action}</Link>} />;
+    trailing={<Link to={row.to} className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-[var(--marca-tx)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--foco)]">{row.action}</Link>} />;
 }

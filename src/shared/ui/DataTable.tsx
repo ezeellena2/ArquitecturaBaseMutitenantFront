@@ -341,8 +341,8 @@ function SortButton<TRow>({ column, direction, onClick }: { column: Column<TRow>
   const sorted = direction === "ascending" || direction === "descending";
   // La ↕ de las demás se dibuja con CSS: no es texto del encabezado, solo una pista al pasar el mouse o con el foco.
   const arrow = sorted
-    ? <span data-slot="sort-arrow" aria-hidden="true" className={cn(numeric ? "mr-1" : "ml-1", "font-bold text-[var(--marca-tx)]")}>{direction === "ascending" ? "↑" : "↓"}</span>
-    : <span data-slot="sort-hint" aria-hidden="true" className={cn(numeric ? "mr-1" : "ml-1", "font-normal text-[var(--t3)] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 before:content-['↕']")} />;
+    ? <span data-slot="sort-arrow" aria-hidden="true" className={cn(numeric ? "mr-1" : "ml-1", "font-bold text-[var(--cab-acento)]")}>{direction === "ascending" ? "↑" : "↓"}</span>
+    : <span data-slot="sort-hint" aria-hidden="true" className={cn(numeric ? "mr-1" : "ml-1", "font-normal text-[var(--t2)] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 before:content-['↕']")} />;
   return <button type="button" onClick={onClick}
     className="group relative -mx-1 inline-flex items-center rounded-[0.375rem] px-1 text-[0.8125rem] font-semibold normal-case hover:text-[var(--t1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)] after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2">
     {numeric ? arrow : null}

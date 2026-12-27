@@ -192,7 +192,7 @@ export function CatalogFieldsDialog({ catalogId, catalogName, value, removedKeys
       <div className="flex min-h-0 flex-col border-r border-[var(--borde)] bg-[var(--s2)]">
         <div className="flex min-h-11 shrink-0 items-center justify-between gap-3 border-b border-[var(--borde)] bg-[var(--cab)] px-3 text-[0.8125rem] font-semibold text-[var(--t2)]">
           <span id={listId}>{t("forms:catalog.fieldsDialog.list")}</span>
-          {readOnly ? null : <small className="text-[0.78125rem] font-medium text-[var(--t3)]">{listCount}</small>}
+          {readOnly ? null : <small className="text-[0.78125rem] font-medium text-[var(--t2)]">{listCount}</small>}
         </div>
         <DesktopFieldsList list={list} selectedKey={selected?.localKey ?? null} readOnly={readOnly} labelledBy={listId} onSelect={dialog.select} onMove={dialog.moveSelected} />
         {readOnly ? null : <div className="shrink-0 border-t border-[var(--borde)] px-3 py-2.5">

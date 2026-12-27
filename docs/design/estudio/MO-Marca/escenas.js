@@ -1,6 +1,6 @@
 // MO · Marca de cada organización. Maqueta del Estudio: los datos son ficticios y nada se guarda.
 // <regla> Regla de colores. Entra lo que la persona elige y sale lo que pinta la app, siempre legible. Es la referencia de
-// docs/plans/marca/casos-de-color.json en el back: enteros de 0 a 255 y pasos de 1 %, para que C# y TypeScript den lo mismo.
+// docs/contracts/brand-palette.json en el back: enteros de 0 a 255 y pasos de 1 %, para que C# y TypeScript den lo mismo.
 const FABRICA={principal:"#00695E",menu:"#232A32",acento:"#A3C9C5",barra:"#FFFFFF",encabezados:"#EDF2F9",filas:"#F9FBFE"}
 const BLANCO="#FFFFFF",NEGRO="#000000",T1="#17253A",T2="#46556C",T3="#606D81",S3="#E7EDF6",FONDO="#F6F8FC"
 const ESTADOS={ok:"#006533",alerta:"#8E5400",peligro:"#D32E34"},TEXTO=4.5,LINEA=3,DISTINGUE=1.8

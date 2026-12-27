@@ -271,14 +271,14 @@ describe("DataTable", () => {
     expect(header).toHaveAttribute("aria-sort", "ascending");
     const up = within(header).getByText("↑");
     expect(up).toHaveAttribute("aria-hidden", "true");
-    expect(up).toHaveClass("text-[var(--marca-tx)]");
+    expect(up).toHaveClass("text-[var(--cab-acento)]");
     expect(up.previousSibling).toHaveTextContent("Nombre");
     const button = within(header).getByRole("button", { name: "Nombre" });
     expect(button).toHaveClass("after:h-11");
 
     // La ↕ es una pista de CSS, no texto del encabezado.
     const idle = screen.getByRole("columnheader", { name: /Fecha/ }).querySelector('[data-slot="sort-hint"]');
-    expect(idle).toHaveClass("opacity-0", "group-hover:opacity-100", "group-focus-visible:opacity-100", "before:content-['↕']");
+    expect(idle).toHaveClass("text-[var(--t2)]", "opacity-0", "group-hover:opacity-100", "group-focus-visible:opacity-100", "before:content-['↕']");
     expect(screen.getByRole("columnheader", { name: /Fecha/ })).toHaveTextContent(/^Fecha$/);
 
     rerender(<DataTable columns={withNumber} rows={rows} rowKey={(row) => row.id} sort="-points" onSortChange={vi.fn()} />);

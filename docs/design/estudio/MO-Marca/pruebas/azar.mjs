@@ -1,4 +1,4 @@
-// Marcas al azar, con semilla: cada par de casos-de-color.json tiene que leerse. Uso: azar.mjs [semilla] [cantidad].
+// Marcas al azar, con semilla: cada par de brand-palette.json tiene que leerse. Uso: azar.mjs [semilla] [cantidad].
 import { readFileSync } from "node:fs";
 import { casos, contraste, derivar, mezcla } from "./regla.mjs";
 
