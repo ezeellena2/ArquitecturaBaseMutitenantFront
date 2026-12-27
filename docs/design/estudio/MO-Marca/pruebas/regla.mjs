@@ -10,7 +10,7 @@ export const { derivar, contraste, mezcla } = new Function(
   `${escenas.slice(inicio, fin)}\nreturn { derivar, contraste, mezcla };`)();
 
 /** Los casos y los pares que comparten los dos repos. */
-export const casos = new URL("../../../../../../ArquitecturaBaseMutitenant/docs/plans/marca/casos-de-color.json", import.meta.url);
+export const casos = new URL("../../../../../../ArquitecturaBaseMutitenant/docs/contracts/brand-palette.json", import.meta.url);
 
 /** Marcas difíciles: claras, medias, extremas, con menú o barra de color y con encabezados oscuros. */
 export const dificiles = {
@@ -24,4 +24,6 @@ export const dificiles = {
   cielo: { principal: "#00529A", menu: "#FFFFFF", acento: "#08B6D4", barra: "#00529A" },
   rojo: { principal: "#E53935", menu: "#B71C1C", encabezados: "#E53935", filas: "#FFCDD2", barra: "#FFCDD2" },
   naranja: { principal: "#F57C00", menu: "#3E2723", barra: "#F57C00" },
+  celeste: { principal: "#2F80ED", encabezados: "#A4C2F4", filas: "#FFF3C4" },
+  noche: { principal: "#1B3A7A", menu: "#122256", acento: "#FF9CC6" },
 };

@@ -1,7 +1,9 @@
 // Pinta la app real con marcas difíciles y mide el contraste de cada texto. Falla si alguno queda por debajo del mínimo y antes
 // no lo estaba. Con un color casi negro falla también si un enlace se distingue de los textos solo por el color, o si se subraya
 // algo que no es un enlace de texto (un nombre de un listado, unas iniciales, un botón). Se corre desde la carpeta
-// del front: node docs/design/estudio/MO-Marca/pruebas/contraste.mjs [todas | pantallas] [anchos] [páginas a la vez]
+// del front: node docs/design/estudio/MO-Marca/pruebas/contraste.mjs [todas | pantallas | dialogos] [anchos] [páginas a la vez] [filtro]
+// Con «dialogos» abre, en Empresa, los casos de las galerías que muestran un diálogo, un panel o un menú; el filtro elige por nombre.
+import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { derivar, dificiles } from "./regla.mjs";
@@ -19,23 +21,9 @@ const anchos = (process.argv[3] ?? "1440,390").split(",").map(Number);
 // Con la PC cargada, cinco páginas a la vez vencen al abrirse: ahí conviene bajar a dos.
 const juntas = Number(process.argv[4] ?? 5);
 
-// Lo que la primera entrega cambia en los estilos (spec-parte-colores.md, «La barra de arriba de color»). Cuando F1 esté en la app,
-// esto se saca y se mide lo que hay.
-const SIMULADO = String.raw`
-*, *::before, *::after { transition: none !important; animation: none !important; }
-.brand-selector { display: none !important; }
-[data-slot="button"][data-variant="default"]:not([data-slot="page-cover"] *) { background: var(--marca-boton, var(--marca)); color: var(--marca-boton-tx, #fff); border: 1px solid var(--marca-boton-borde, transparent); }
-[data-slot="table-head"][aria-sort]:not([aria-sort="none"]) { color: var(--cab-acento, var(--marca-tx)) !important; }
-[data-slot="page-cover"] { background: linear-gradient(105deg, var(--portada), var(--portada-fin, var(--marca))) !important; }
-[data-cabecera] :is(.app-topbar, .portal-header, .menu-cabecera) { background-color: var(--cabecera-fondo); border-color: var(--cabecera-borde); --t1: var(--cabecera-titulo); --t2: var(--cabecera-texto); --t3: var(--cabecera-tenue); --marca-tx: var(--cabecera-acento); --lado-hover: var(--cabecera-hover); --lado-borde: var(--cabecera-borde); --foco: var(--cabecera-acento); }
-[data-cabecera] .menu-cabecera { color: var(--t1); margin-right: -1px; border-right: 1px solid var(--cabecera-borde); }
-[data-cabecera] .app-topbar button[aria-haspopup="menu"] { --superficie: var(--cabecera-hover); --borde: var(--cabecera-borde); }
-[data-cabecera] .app-topbar [data-slot="avatar"] { background-color: var(--cabecera-acento); color: var(--cabecera-fondo); }
-[data-cabecera] .app-topbar button[aria-haspopup="dialog"] { --marca: var(--cabecera-acento); --superficie: var(--cabecera-fondo); }
-[data-cabecera] .menu-cabecera .portal-logo { color: var(--cabecera-acento); }
-/* La primera es la regla. La segunda hace de los tres enlaces que hoy no llevan \`hover:underline\` y F1 se la suma. */
-[data-enlaces] .text-\[var\(--marca-tx\)\].hover\:underline { text-decoration-line: underline; }
-[data-enlaces] :is(a, button).text-\[var\(--marca-tx\)\].font-semibold:not(nav *, [data-slot="button"], [aria-current], [aria-pressed]) { text-decoration-line: underline; }`;
+// Sin animaciones y sin el selector de muestras, que con la marca de la organización sale de adentro de la app.
+const QUIETO = `*, *::before, *::after { transition: none !important; animation: none !important; }
+.brand-selector { display: none !important; }`;
 
 /** Corre en la página: cada texto visible con su contraste, contando la transparencia y todos los fondos que tiene debajo. */
 function medir() {
@@ -140,8 +128,24 @@ const pintar = (pagina, marca) => {
   }, [v, pideSubrayar(marca)]).then(() => pagina.waitForTimeout(60));
 };
 
+/** Los casos de Empresa que abren algo encima de la pantalla. Van con menos marcas: son más de mil. */
+function casosConDialogo() {
+  const filtro = new RegExp(process.argv[5] ?? "");
+  const casos = new Map(readdirSync("scripts/capturas").flatMap(archivo =>
+    JSON.parse(readFileSync(`scripts/capturas/${archivo}`, "utf8")).cases.map(caso => [caso.id, caso])));
+  return [...casos.values()].filter(({ id, app, viewport }) => filtro.test(id) && anchos.includes(viewport?.width)
+    && app.responses?.find(r => r.path === "/api/me" && r.method === "GET")?.body?.access === "business"
+    && /dialog|menu|panel|listbox|"click"/i.test(JSON.stringify([app.readySelector, app.actions, app.readyHeading])))
+    .map(caso => ({ pantalla: { id: caso.id }, ancho: caso.viewport.width, entrada: () => structuredClone(caso) }));
+}
+
+const conDialogos = pedidas === "dialogos";
+const marcas = Object.entries(dificiles).filter(([nombre]) => !conDialogos || ["amarillo", "rojo", "celeste", "negro", "gris"].includes(nombre));
 const navegador = await chromium.launch();
-const cola = pantallas.flatMap(id => anchos.map(ancho => ({ pantalla: list.pantallas.find(p => p.id === id) ?? { id }, ancho })));
+const cola = conDialogos ? casosConDialogo() : pantallas.flatMap(id => anchos.map(ancho => {
+  const pantalla = list.pantallas.find(p => p.id === id) ?? { id };
+  return { pantalla, ancho, entrada: () => entryOf(pantalla, ancho) };
+}));
 const bajos = [];
 const soloColor = [];
 const subrayadosDeMas = [];
@@ -150,16 +154,16 @@ let medidos = 0;
 let enlacesMirados = 0;
 async function siguiente() {
   while (cola.length) {
-    const { pantalla, ancho } = cola.shift();
+    const { pantalla, ancho, entrada } = cola.shift();
     const { context, open } = await sampleContext(navegador, "generico", ancho);
     try {
-      const pagina = await open(entryOf(pantalla, ancho));
+      const pagina = await open(entrada());
       await pagina.waitForTimeout(250);
-      await pagina.addStyleTag({ content: SIMULADO });
+      await pagina.addStyleTag({ content: QUIETO });
       await pintar(pagina, {});
       const deAntes = new Set((await pagina.evaluate(medir)).filter(t => t.peor < t.minimo).map(t => t.clave));
       const yaSubrayados = new Set((await pagina.evaluate(mirarEnlaces)).deMas);
-      for (const [nombre, marca] of Object.entries(dificiles)) {
+      for (const [nombre, marca] of marcas) {
         await pintar(pagina, marca);
         const textos = await pagina.evaluate(medir);
         medidos += textos.length;
@@ -182,4 +186,5 @@ await navegador.close();
 console.log(`${medidos} textos medidos, ${bajos.length} nuevos por debajo del mínimo y ${errores.length} pantallas sin medir.`);
 console.log(`${enlacesMirados} enlaces mirados con un color casi negro: ${soloColor.length} se distinguen solo por el color y ${subrayadosDeMas.length} cosas se subrayan de más.`);
 for (const renglon of [...errores, ...bajos.slice(0, 40), ...soloColor.slice(0, 40), ...subrayadosDeMas.slice(0, 40)]) console.log(`· ${renglon}`);
-if (bajos.length || soloColor.length || subrayadosDeMas.length || errores.length || !medidos) process.exitCode = 1;
+// En las galerías hay casos que piden una respuesta en vivo del Asistente y acá no abren: se listan y no fallan.
+if (bajos.length || soloColor.length || subrayadosDeMas.length || errores.length && !conDialogos || !medidos) process.exitCode = 1;

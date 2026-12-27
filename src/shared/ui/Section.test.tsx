@@ -75,8 +75,8 @@ describe("Section", () => {
   it("en la compu, lo que cuenta la caja va gris a la derecha del título", () => {
     render(<Section title="Permisos" meta="1 de 2 elegidos"><p>{"Miembros"}</p></Section>);
 
-    // Tablero Rol (.w-cab > span): en 13 y peso 500, gris claro.
-    expect(screen.getByText("1 de 2 elegidos")).toHaveClass("text-[0.8125rem]", "font-medium", "text-[var(--t3)]");
+    // Sobre --cab el texto secundario usa --t2 para conservar 4,5:1 en cualquier marca.
+    expect(screen.getByText("1 de 2 elegidos")).toHaveClass("text-[0.8125rem]", "font-medium", "text-[var(--t2)]");
     // Tablero Rol (.w-cab > span): sin botón, lo que cuenta la caja queda a 16 del borde (4 del encabezado y 12 suyos).
     expect(screen.getByText("1 de 2 elegidos")).toHaveClass("pr-3");
   });

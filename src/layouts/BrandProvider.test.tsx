@@ -46,10 +46,13 @@ it.each([["nexobyte", "Nexobyte"], ["tower-travel", "Tower Travel"], ["del-sud",
     const first = show("/login?marca=" + key);
     expect(screen.getByRole("button", { name })).toHaveAttribute("aria-pressed", "true");
     expect(document.title).toBe(name);
+    expect(document.documentElement.hasAttribute("data-cabecera")).toBe(key === "del-sud");
     first.unmount();
     expect(document.documentElement).not.toHaveAttribute("data-brand");
+    expect(document.documentElement).not.toHaveAttribute("data-cabecera");
     show("/login?returnUrl=%2Finvitacion");
     expect(document.documentElement).toHaveAttribute("data-brand", key);
+    expect(document.documentElement.hasAttribute("data-cabecera")).toBe(key === "del-sud");
   },
 );
 

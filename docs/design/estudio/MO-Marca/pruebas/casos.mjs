@@ -1,4 +1,4 @@
-// Arma casos-de-color.json: qué elige la persona, qué pinta la app, qué se le avisa y qué pares tienen que leerse.
+// Arma docs/contracts/brand-palette.json, del back: qué elige la persona, qué pinta la app, qué se le avisa y qué pares tienen que leerse.
 // Sin nada, comprueba que el del back esté al día. Con --escribir, lo escribe.
 import { readFileSync, writeFileSync } from "node:fs";
 import { casos as destino, derivar } from "./regla.mjs";
@@ -65,7 +65,7 @@ const casos = MARCAS.map(([name, marca]) => {
 const tokens = [...new Set(casos.flatMap(caso => Object.keys(caso.tokens)))].sort();
 const lineas = lista => lista.map(x => `    ${JSON.stringify(x)}`).join(",\n");
 const texto = `{
-  "about": "Casos de la regla de colores de Marca. El back (C#) y el front (TypeScript) tienen que dar exactamente estos tokens y estos avisos. Los genera pruebas/casos.mjs de MO-Marca, en el front. Al programar pasa a docs/contracts/brand-palette.json.",
+  "about": "Casos de la regla de colores de Marca. El back (C#) y el front (TypeScript) tienen que dar exactamente estos tokens y estos avisos. Los genera pruebas/casos.mjs de MO-Marca, en el front.",
   "contrast": { "text": 4.5, "graphic": 3 },
   "rounding": "Al entero más cercano y, en la mitad, hacia arriba: Math.round en TypeScript y MidpointRounding.AwayFromZero en C#.",
   "tokens": ${JSON.stringify(tokens)},

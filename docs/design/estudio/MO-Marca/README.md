@@ -23,7 +23,7 @@ Una por tema. Se abren con el Estudio andando ([cómo](#para-probar)); en el tel
 Desde el front, `node scripts/estudio-diseno/servidor.mjs 4231` y abrí [el editor en escritorio](http://127.0.0.1:4231/?tablero=MO-Editor&marca=generico) o [en teléfono](http://127.0.0.1:4231/?tablero=M-MO-Editor&marca=generico). Con **Probar** el editor funciona: elegí cualquier color, mirá la vista previa, guardá, deshacé o usá una versión anterior. Nada se guarda. En **Estados** están las 46 situaciones y en **Recorridos**, los dos de Marca.
 
 - El selector de marca del Estudio no cambia estos tableros: cada uno muestra las suyas.
-- La lista de letras se ve en Inter salvo Public Sans, porque las otras todavía no están en el proyecto. En la app cada nombre va con su letra.
+- La lista de letras se ve en Inter salvo Public Sans, porque al dibujarla las otras no estaban en el proyecto. En la app cada nombre va con su letra, y los números de Poppins, con la de Inter.
 - Los recuadros con línea de puntos («Sin el ajuste se vería así» y «Muestra para comparar») son para aprobar y no van en la pantalla.
 - El ícono de IA de la barra de arriba lo agrega Base de IA en todas las pantallas. Acá no está.
 - Por WhatsApp y desde un programa conectado, cómo queda se cuenta por escrito y con el enlace a la app. La foto dibujada en `MO-Canales` no va (Ezequiel, 26/12/2026).
@@ -32,12 +32,13 @@ Desde el front, `node scripts/estudio-diseno/servidor.mjs 4231` y abrí [el edit
 
 ## La regla de colores
 
-`escenas.js` trae, entre `<regla>` y `</regla>`, la cuenta que convierte lo que la persona elige en lo que pinta la app. Es el prototipo que se probó sobre pantallas reales y la fuente de `casos-de-color.json` en el back, que trae también los 22 pares de contraste. No es código del producto: al programar se escribe en cada repo y se compara con esos casos.
+`escenas.js` trae, entre `<regla>` y `</regla>`, la cuenta que convierte lo que la persona elige en lo que pinta la app. Es el prototipo que se probó sobre pantallas reales y la fuente de `docs/contracts/brand-palette.json` en el back, que trae también los 22 pares de contraste. No es código del producto: al programar se escribe en cada repo y se compara con esos casos.
 
 Las pruebas están en `pruebas/` y se corren desde la carpeta del front:
 
 | Prueba | Qué hace |
 |---|---|
-| `node docs/design/estudio/MO-Marca/pruebas/contraste.mjs` | Pinta quince pantallas de la app real, a 1440 y 390, con diez marcas difíciles, y mide cada texto. Con un color casi negro, mira además que ningún enlace se distinga solo por el color y que no se subraye nada más. Usa la app que deja compilada `scripts/estudio-diseno/matriz-cierre.mjs` al correr sin `--no-build`. Tarda alrededor de un minuto. Con la PC cargada las páginas vencen al abrirse: `contraste.mjs todas 1440 2` mira un ancho y dos páginas a la vez. Es la que hay que pasar antes de dar por buena la F2: ahí se saca lo que hoy simula |
+| `node docs/design/estudio/MO-Marca/pruebas/contraste.mjs` | Pinta quince pantallas de la app real, a 1440 y 390, con doce marcas difíciles, y mide cada texto. Con un color casi negro, mira además que ningún enlace se distinga solo por el color y que no se subraya nada más. Usa la app que deja compilada `scripts/estudio-diseno/matriz-cierre.mjs` al correr sin `--no-build`. Tarda alrededor de un minuto. Con la PC cargada las páginas vencen al abrirse: `contraste.mjs todas 1440 2` mira un ancho y dos páginas a la vez |
+| `node docs/design/estudio/MO-Marca/pruebas/contraste.mjs dialogos` | Lo mismo con los diálogos, los paneles y los menús abiertos de las galerías, en Empresa. Tarda unos diez minutos; un cuarto argumento filtra por nombre. Las dos hay que pasarlas antes de dar por buena la F2 |
 | `node docs/design/estudio/MO-Marca/pruebas/azar.mjs 7 4000` | Cuatro mil marcas al azar contra los 22 pares |
-| `node docs/design/estudio/MO-Marca/pruebas/casos.mjs` | Comprueba que `casos-de-color.json` esté al día. Con `--escribir`, lo rehace |
+| `node docs/design/estudio/MO-Marca/pruebas/casos.mjs` | Comprueba que `brand-palette.json` esté al día. Con `--escribir`, lo rehace |
