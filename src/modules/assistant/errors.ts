@@ -77,6 +77,14 @@ export function assistantLimitRefusal(error: unknown): AssistantLimitRefusal | n
   return { limit: "daily", dailyLimit: typeof dailyLimit === "number" ? dailyLimit : undefined, dailyResetAtUtc: typeof dailyResetAtUtc === "string" ? dailyResetAtUtc : undefined };
 }
 
+/// Apagaron el módulo con el Asistente abierto: sus rutas dejan de existir. Un 404 de los suyos (`Assistant.*`) es de una
+/// conversación o de un archivo, y sigue su camino.
+const moduleGone: ReadonlySet<string> = new Set(["Http.NotFound", "Features.Module.NotFound"]);
+
+export function isAssistantGone(error: unknown): boolean {
+  return error instanceof ApiError && error.status === 404 && error.code !== undefined && moduleGone.has(error.code);
+}
+
 /// Una conversación que esta versión no puede leer (0064 §6): su GET responde 409 y se puede borrar.
 export function isUnavailableConversation(error: unknown): boolean {
   return error instanceof ApiError && error.code === "Assistant.Conversation.Unavailable";

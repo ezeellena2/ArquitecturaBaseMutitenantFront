@@ -112,6 +112,26 @@ async function openPanel(app: ReturnType<typeof mountPanel>) {
   return screen.findByRole("region", { name: "Asistente" });
 }
 
+const openBox = async (app: ReturnType<typeof mountPanel>) => within(await openPanel(app)).findByRole("textbox", { name: "Tu consulta" });
+/** Pregunta y espera la respuesta, con su «Ver rol». */
+async function ask(app: ReturnType<typeof mountPanel>, text = "Hola") {
+  const box = await openBox(app);
+  await app.user.click(box);
+  await app.user.keyboard(`${text}{Enter}`);
+  await screen.findByRole("link", { name: "Ver rol" });
+  await waitFor(() => expect(box).toBeEnabled());
+  return box;
+}
+async function closePanel(app: ReturnType<typeof mountPanel>) {
+  await app.user.keyboard("{Escape}");
+  await waitFor(() => expect(screen.queryByRole("region", { name: "Asistente" })).not.toBeInTheDocument());
+}
+async function choose(app: ReturnType<typeof mountPanel>, option: string) {
+  screen.getByRole("button", { name: "Opciones de la conversación" }).focus();
+  await app.user.keyboard("{Enter}");
+  await app.user.click(await screen.findByRole("menuitem", { name: option }));
+}
+
 const conversation = {
   id: "conv-1",
   title: "Roles",
@@ -340,26 +360,6 @@ describe("AssistantPanel · cerrarlo no pierde la charla (E1a · corrección 9)"
   beforeAll(async () => {
     await import("./AssistantPanel");
   });
-
-  const openBox = async (app: ReturnType<typeof mountPanel>) => within(await openPanel(app)).findByRole("textbox", { name: "Tu consulta" });
-  /** Pregunta y espera la respuesta, con su «Ver rol». */
-  async function ask(app: ReturnType<typeof mountPanel>, text = "Hola") {
-    const box = await openBox(app);
-    await app.user.click(box);
-    await app.user.keyboard(`${text}{Enter}`);
-    await screen.findByRole("link", { name: "Ver rol" });
-    await waitFor(() => expect(box).toBeEnabled());
-    return box;
-  }
-  async function closePanel(app: ReturnType<typeof mountPanel>) {
-    await app.user.keyboard("{Escape}");
-    await waitFor(() => expect(screen.queryByRole("region", { name: "Asistente" })).not.toBeInTheDocument());
-  }
-  async function choose(app: ReturnType<typeof mountPanel>, option: string) {
-    screen.getByRole("button", { name: "Opciones de la conversación" }).focus();
-    await app.user.keyboard("{Enter}");
-    await app.user.click(await screen.findByRole("menuitem", { name: option }));
-  }
 
   it.each([
     ["otra pantalla", "/org/usuarios"],
@@ -622,5 +622,49 @@ describe("AssistantPanel · con una respuesta abierta al costado (E1a · correcc
     expect(answer()).toBeVisible();
     await app.user.keyboard("{Escape}");
     expect(answer()).not.toBeInTheDocument();
+  });
+});
+
+describe("AssistantPanel · le apagan el módulo con el panel abierto (E1a)", () => {
+  beforeAll(async () => {
+    await import("./AssistantPanel");
+  });
+
+  /** Lo que contesta el servidor desde que el módulo no está: ninguna de sus rutas existe, y `/api/me` ya no lo trae. */
+  function turnOff(code: string) {
+    const gone = () => HttpResponse.json({ code, detail: "No encontramos lo que buscás." }, { status: 404 });
+    server.use(http.all("/api/organization/assistant", gone), http.all("/api/organization/assistant/*", gone),
+      meHandlerFor({ ...businessWithAssistant, features: [] }));
+  }
+  async function expectGone() {
+    await waitFor(() => expect(screen.queryByRole("region", { name: "Asistente" })).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Preguntarle al Asistente" })).not.toBeInTheDocument());
+    expect(screen.queryByText("No encontramos lo que buscás.")).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Vendedores" })).toBeVisible();
+  }
+
+  it.each(["Http.NotFound", "Features.Module.NotFound"])("al mandar la primera consulta (%s) se cierra y se va el ícono", async (code) => {
+    const app = mountPanel("/org/roles/role-1");
+    await app.user.click(await openBox(app));
+    await app.user.keyboard("Hola");
+    turnOff(code);
+    await app.user.keyboard("{Enter}");
+    await expectGone();
+  });
+
+  it("al seguir una conversación también", async () => {
+    const app = mountPanel("/org/roles/role-1");
+    await app.user.click(await ask(app));
+    turnOff("Features.Module.NotFound");
+    await app.user.keyboard("y ahora{Enter}");
+    await expectGone();
+  });
+
+  it("al guardar la conversación también", async () => {
+    const app = mountPanel("/org/roles/role-1");
+    await ask(app);
+    turnOff("Http.NotFound");
+    await choose(app, "Guardar: Roles");
+    await expectGone();
   });
 });

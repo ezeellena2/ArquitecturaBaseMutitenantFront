@@ -29,7 +29,7 @@ import {
 } from "../lib/assistantFiles";
 import { type ConversationDialogState } from "../components/ConversationDialog";
 import type { AssistantHomeProps } from "../pages/assistantHomeProps";
-import { assistantLimitRefusal, assistantUploadRefusal, isUnavailableConversation, type AssistantLimitRefusal } from "../errors";
+import { assistantLimitRefusal, assistantUploadRefusal, isAssistantGone, isUnavailableConversation, type AssistantLimitRefusal } from "../errors";
 import { assistantConversationTitle } from "../lib/conversationTitle";
 import { forgetPanelConversation, readPanelMemory, rememberInPanel, type PanelMemory } from "../lib/panelMemory";
 
@@ -428,6 +428,7 @@ export function useAssistantSession(props: AssistantHomeProps) {
     const expected = assistantConversationQueryKey(scope, selectedId ?? "");
     if (expected.slice(0, 6).some((part, index) => part !== queryKey[index])) return;
     if (!selectedId || !operations.lifetime.getSnapshot() || !(error instanceof ApiError) || error.status !== 404) return;
+    if (isAssistantGone(error)) { recoverUnavailable(); return; }
     toastError(apiErrorMessage(error, t));
     // El historial nuevo debe tener su dueño activo antes de la relectura.
     flushSync(() => select(null));
@@ -438,7 +439,9 @@ export function useAssistantSession(props: AssistantHomeProps) {
   // La conversación abierta y ya leída, la que se guarda, renombra, exporta o borra desde su ⋮.
   const openConversation = configured && selectedId && detail?.conversation.id === selectedId && !isUnavailableConversation(runtime.detail.error)
     ? detail.conversation : undefined;
-  const unavailable = runtime.state.error instanceof ApiError && [403, 404].includes(runtime.state.error.status);
+  // Estado lo dice al releerlo; un envío o una acción, apenas vuelve.
+  const unavailable = runtime.state.error instanceof ApiError && [403, 404].includes(runtime.state.error.status)
+    || isAssistantGone(runtime.error) || isAssistantGone(operations.error);
   useEffect(() => { if (unavailable) recoverUnavailable(); }, [unavailable]);
   useEffect(() => client.getQueryCache().subscribe((event) => {
     if (event.type === "updated" && event.action.type === "error") recoverConversation(event.query.queryKey, event.query.state.error);
