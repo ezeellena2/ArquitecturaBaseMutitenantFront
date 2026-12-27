@@ -91,6 +91,11 @@ function mountPanel(path: string, me: MeResponse = businessWithAssistant) {
   return { ...view, client, router, user: userEvent.setup() };
 }
 
+async function openPanel(app: ReturnType<typeof mountPanel>) {
+  await app.user.click(screen.getByRole("button", { name: "Preguntarle al Asistente" }));
+  return screen.findByRole("region", { name: "Asistente" });
+}
+
 let stateCalls = 0;
 let sentBodies: SendAssistantMessageRequest[] = [];
 
@@ -240,6 +245,25 @@ describe("AssistantPanel · ícono en cada pantalla (E1a · F3)", () => {
     await app.user.type(box, "Hola{Enter}");
     await waitFor(() => expect(sentBodies).toHaveLength(1));
     expect(sentBodies[0]?.context).toBeUndefined();
+  });
+
+  // Tecla por tecla: al pegar el texto no se veía que el marco se llevaba el foco con el primer espacio.
+  it.each([["la compu", false], ["el celular", true]] as const)("en %s, una frase escrita en la caja queda entera", async (_, phone) => {
+    if (phone) asPhone();
+    const app = mountPanel("/org/roles/role-1");
+    const box = await within(await openPanel(app)).findByRole("textbox", { name: "Tu consulta" });
+    await app.user.click(box);
+    await app.user.keyboard("hola que tal");
+    expect(box).toHaveValue("hola que tal");
+    expect(box).toHaveFocus();
+  });
+
+  it.each(["{Home}", "{End}", "{ArrowUp}", "{ArrowDown}"])("en la caja, %s mueve el cursor y no se lleva el foco", async (key) => {
+    const app = mountPanel("/org/roles/role-1");
+    const box = await within(await openPanel(app)).findByRole("textbox", { name: "Tu consulta" });
+    await app.user.click(box);
+    await app.user.keyboard(`hola${key}`);
+    expect(box).toHaveFocus();
   });
 
   it("en el teléfono muestra el ícono en la barra incluso con ‹, abre a pantalla completa y oculta la barra inferior", async () => {

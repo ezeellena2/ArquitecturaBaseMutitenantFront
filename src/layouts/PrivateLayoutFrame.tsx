@@ -36,6 +36,8 @@ interface PrivateLayoutFrameProps {
 
 // Las teclas con las que el navegador mueve una página. Con Ctrl, Alt o Cmd son atajos de otra cosa.
 const scrollKeys = new Set(["PageUp", "PageDown", "Home", "End", "ArrowUp", "ArrowDown", " "]);
+// Lo que se queda con esas teclas aunque esté fuera del contenido: el panel de un módulo, que se desplaza solo, y un campo.
+const keepsScrollKeys = '[data-slot="module-panel"], input, textarea, select, [contenteditable]:not([contenteditable="false"])';
 
 /// «Criterio · Menús» (213): las teclas que mueven la pantalla mueven el contenido aunque el foco esté en el menú. Con
 /// el alto de la pantalla (`h-svh`), el que se desplaza es `main`, así que Re Pág, Av Pág, Inicio, Fin, Espacio y las
@@ -43,9 +45,9 @@ const scrollKeys = new Set(["PageUp", "PageDown", "Home", "End", "ArrowUp", "Arr
 /// (al abrir una pantalla, o cuando se fue el botón que lo tenía). La tecla le pasa el foco a `main` y el navegador, que
 /// mira el foco recién después de avisarle a la página, mueve el contenido con esa misma tecla.
 ///
-/// Lo que ya tiene la tecla se queda con ella: un control que la usó (`defaultPrevented`), un botón con Espacio y todo lo
-/// que está adentro del contenido o fuera del armazón, como un diálogo o un menú abierto, donde un campo, un desplegable
-/// o una lista siguen siendo los que la reciben.
+/// Lo que ya tiene la tecla se queda con ella: un control que la usó (`defaultPrevented`), un botón con Espacio, un campo
+/// donde se escribe, el panel de un módulo y todo lo que está adentro del contenido o fuera del armazón, como un diálogo o
+/// un menú abierto, donde un campo, un desplegable o una lista siguen siendo los que la reciben.
 function useScrollKeysToContent(shell: RefObject<HTMLElement | null>, content: RefObject<HTMLElement | null>) {
   useEffect(() => {
     function handOver(event: KeyboardEvent) {
@@ -53,7 +55,7 @@ function useScrollKeysToContent(shell: RefObject<HTMLElement | null>, content: R
       const main = content.current;
       const focused = document.activeElement;
       if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || !scrollKeys.has(event.key)
-        || frame === null || main === null || main.contains(focused)) return;
+        || frame === null || main === null || main.contains(focused) || focused?.closest(keepsScrollKeys)) return;
       const outsideContent = focused === null || focused === document.body || frame.contains(focused);
       if (outsideContent && !(event.key === " " && focused?.closest("button"))) main.focus({ preventScroll: true });
     }
@@ -348,7 +350,7 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
             {children ?? <Outlet />}
           </main>
           {sidePanelOpen && sidePanel ? (
-            <div className={cn(
+            <div data-slot="module-panel" className={cn(
               "flex min-h-0 flex-col bg-[var(--superficie)] print:hidden",
               isMobile ? "fixed inset-0 z-40"
                 : isOverlayPanel ? "absolute inset-y-0 right-0 z-30 w-[25rem] max-w-full border-l border-[var(--borde)]"
