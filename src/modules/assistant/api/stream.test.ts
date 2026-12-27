@@ -52,6 +52,26 @@ describe("Assistant wire SSE", () => {
     expect(events).toEqual([{ event: "done", data: withProposal }]);
   });
 
+  it("conserva label en tool y context, sources y choices en done, y sigue andando sin ellos", async () => {
+    const toolWithLabel = { turnId: "turn", toolKey: "org_users", state: "running" as const, labelKey: "Tool.org_users", label: "Consultando usuarios…" };
+    const toolWithoutLabel = { turnId: "turn", toolKey: "org_roles", state: "complete" as const, labelKey: "Tool.org_roles" };
+    const enriched: AssistantTurnResultResponse = {
+      ...result,
+      message: {
+        ...result.message,
+        context: { screen: "business.roles.detail", record: { type: "role", id: "role-1" }, filtered: true },
+        sources: [{ screen: "business.users", label: "Ver usuarios", path: "/org/usuarios" }],
+        choices: [{ id: "c1", label: "Delta Norte S.A." }],
+      },
+    };
+    const events = await collect(response(frame("tool", toolWithLabel) + frame("tool", toolWithoutLabel) + frame("done", enriched)));
+    expect(events).toEqual([
+      { event: "tool", data: toolWithLabel },
+      { event: "tool", data: toolWithoutLabel },
+      { event: "done", data: enriched },
+    ]);
+  });
+
   it("soporta LF y CR y conserva secuencias repetidas para el reducer", async () => {
     const delta = { turnId: "turn", sequence: 7, text: "a" };
     const text = frame("delta", delta).replaceAll("\r\n", "\n") + frame("delta", delta).replaceAll("\r\n", "\r") + frame("done", result);

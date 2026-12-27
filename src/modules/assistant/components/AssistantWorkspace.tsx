@@ -1,6 +1,7 @@
+/** Comparte el espacio de conversación del Asistente entre el Inicio y el panel lateral (hilo, caja, audio, avisos y topes). */
 import { Trans, useTranslation } from "react-i18next";
 import { AssistantRuntimeProvider } from "@assistant-ui/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { AssistantAuthoringKind } from "@/modules/assistant/api/types";
 import { useLocation } from "react-router";
 import { ApiError } from "@/shared/api/ApiError";
@@ -34,7 +35,17 @@ import type { AssistantHomeProps } from "../pages/assistantHomeProps";
 import type { AssistantStateResponse } from "../api/types";
 import type { useAssistantSession } from "../hooks/useAssistantSession";
 
-export function AssistantWorkspace({ props, session, state }: { props: AssistantHomeProps; session: ReturnType<typeof useAssistantSession>; state: AssistantStateResponse }) {
+export interface AssistantWorkspacePanel {
+  readonly topSlot?: ReactNode;
+  readonly emptyState: (disabled: boolean) => ReactNode;
+}
+
+export function AssistantWorkspace({ props, session, state, panel }: {
+  props: AssistantHomeProps;
+  session: ReturnType<typeof useAssistantSession>;
+  state: AssistantStateResponse;
+  panel?: AssistantWorkspacePanel;
+}) {
   const { t } = useTranslation("assistant");
   const { scope, format, phone, selectedId, generation, collapsed, setCollapsed, historyOpen, setHistoryOpen, retentionOpen, setRetentionOpen, phoneActions, setPhoneActions, historyTrigger, restoreHistory, restoreRetention, restoreActions, dialog, dialogPending, files, fileError, fileErrorId, invalidFiles, hasAttachmentError, uploadingId, operations, runtime, select, quick, actions, download, retryFailed, acceptNotice, confirmDialog, closeDialog, setFileError, prepareAuthoring, clearAuthoring, currentAuthoringKind } = session;
   const location = useLocation();
@@ -190,10 +201,30 @@ export function AssistantWorkspace({ props, session, state }: { props: Assistant
     : selectedId ? <>
       {readOnlyDeleted ? <div className="w-full min-w-0 shrink-0 px-4 pt-4 md:px-5"><Banner tone="info">{t("history.deletedAccountNotice")}</Banner></div> : null}
       <AssistantThread turn={runtime.turn} turnPending={runtime.isPending} messages={runtime.messages} links={{ scope, hasPermission: props.hasPermission, organizationIds: props.organizationIds, organizationNames: props.organizationNames, onOpenOrganization: props.onOpenOrganization }} canOpenLink={props.canOpenLink} pending={busy} canConfigure={state.canConfigure}
-        onDownload={download} retry={runtime.messages.at(-1)?.status === "Failed" && runtime.canSend && canRetryAssistantFailure(runtime.turn?.error) ? { messageId: runtime.messages.at(-1)!.id, retryAfter: runtime.turn?.error?.retryAfter, onRetry: retryFailed } : undefined} />
+        onDownload={download} onSelectChoice={(choice) => { void session.sendText(choice.label); }} retry={runtime.messages.at(-1)?.status === "Failed" && runtime.canSend && canRetryAssistantFailure(runtime.turn?.error) ? { messageId: runtime.messages.at(-1)!.id, retryAfter: runtime.turn?.error?.retryAfter, onRetry: retryFailed } : undefined} />
+    </>
+    : panel ? <>
+      {limitReached ?? (remaining ? <div className="px-4 pt-3"><Banner tone="info">{remaining}</Banner></div> : null)}
+      {panel.emptyState(busy || notice || limited)}
     </>
     : welcome;
   const writable = configured && !unreadable && !readOnlyDeleted;
+  const footer = <div className={cn("flex w-full min-w-0 shrink-0 flex-col gap-2.5 empty:hidden", panel ? "border-t border-[var(--borde)] px-3.5 py-3" : "px-4 pt-4 pb-4 md:px-5")}>
+    {actionError && !dialog && !notice ? <FormError message={actionError} /> : null}
+    {runtimeError ? <FormError message={runtimeError} /> : null}
+    {runtime.error instanceof ApiError && runtime.error.isNetworkError ? <Button variant="link" className="self-start" onClick={() => { void runtime.retryNetwork().catch(() => undefined); }}>{t("retry")}</Button> : null}
+    {writable && !limited ? <>{limitNotice}{composer}{attachmentError}{selectedId && remaining ? <p className="text-center text-sm text-[var(--t2)]">{remaining}</p> : null}</> : null}
+    {writable && selectedId ? limitReached : null}
+  </div>;
+  if (panel) {
+    return <AssistantRuntimeProvider runtime={runtime.runtime}>
+      {configured && !notice ? panel.topSlot : null}
+      {body}
+      {footer}
+      {notice ? <AssistantNotice pending={operations.pending} error={actionError} onAccept={acceptNotice} onPrivacy={props.onPrivacy} /> : null}
+      {dialog && !notice ? <ConversationDialog value={dialog} pending={dialogPending} error={actionError} audio={scope.access === "business"} onClose={closeDialog} onConfirm={confirmDialog} /> : null}
+    </AssistantRuntimeProvider>;
+  }
   return <AssistantRuntimeProvider runtime={runtime.runtime}><div className="relative flex min-h-0 flex-1 overflow-hidden text-[var(--t1)] md:gap-3.5">
     {!phone && !collapsed ? <aside aria-label={t("history.title")} className="flex min-h-0 w-66 shrink-0 flex-col md:pb-4 lg:w-80 lg:pb-5 xl:w-104">{history}</aside> : null}
     <section aria-label={t("title")} className={cn("flex min-h-0 min-w-0 flex-1 flex-col md:gap-3.5 md:pb-4 lg:pb-5", !phone && !conversing && "overflow-auto")}>
@@ -202,13 +233,7 @@ export function AssistantWorkspace({ props, session, state }: { props: Assistant
         className={cn("flex min-w-0 flex-col", phone ? "min-h-0 flex-1" : "overflow-hidden rounded-[var(--radius-card)] border border-[var(--borde)] bg-[var(--superficie)]", !phone && (conversing ? "min-h-0 flex-1" : "shrink-0"))}>
         {bar}
         {body}
-        <div className="flex w-full min-w-0 shrink-0 flex-col gap-2.5 px-4 pt-4 pb-4 empty:hidden md:px-5">
-          {actionError && !dialog && !notice ? <FormError message={actionError} /> : null}
-          {runtimeError ? <FormError message={runtimeError} /> : null}
-          {runtime.error instanceof ApiError && runtime.error.isNetworkError ? <Button variant="link" className="self-start" onClick={() => { void runtime.retryNetwork().catch(() => undefined); }}>{t("retry")}</Button> : null}
-          {writable && !limited ? <>{limitNotice}{composer}{attachmentError}{selectedId && remaining ? <p className="text-center text-sm text-[var(--t2)]">{remaining}</p> : null}</> : null}
-          {writable && selectedId ? limitReached : null}
-        </div>
+        {footer}
       </div>
       {!phone && !conversing ? props.children : null}
     </section>

@@ -140,6 +140,7 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │   │   │   ├── en/
     │   │   │   └── es/
     │   │   ├── pages/
+    │   │   ├── panel/  panel contextual del Asistente para consultar sobre la pantalla actual (Base común de IA)
     │   │   ├── policy/
     │   │   ├── runtime/
     │   │   ├── settings/
@@ -246,6 +247,7 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │   │   ├── generated/  NO SE EDITA A MANO
     │   │   └── httpClient.ts  cliente HTTP común
     │   ├── assistant-actions/  registro de adaptadores y useAssistantProposal: el módulo del asistente y las áreas se hablan solo por acá (ADR 0068)
+    │   ├── assistant-context/  contexto de pantalla, registro, filtros y borrador para el ícono del Asistente (Base común de IA)
     │   ├── format/  ÚNICO lugar que formatea (formatos.md)
     │   ├── hooks/  de la base solo los hooks sin dependencias de etapas posteriores; cada uno con su test
     │   ├── i18n/
@@ -306,6 +308,7 @@ Decisión del usuario (2026-10-11): cada raíz de capa, área, módulo, proyecto
 | `src/layouts/notifications/` | La campana de los tres accesos y «Avisos» del teléfono: los avisos del back y la versión nueva, que arma el front. | [docs/features/identidad.md](../../../ArquitecturaBaseMutitenant/docs/features/identidad.md#la-campana) | `src/layouts/notifications/useNotifications.ts` | [AGENTS.md](../../src/layouts/notifications/AGENTS.md) |
 | `src/locales/` | Textos de la app en español e inglés, un archivo por tema. | [docs/rules/textos-y-traducciones.md](../rules/textos-y-traducciones.md) | `src/locales/es/roles.json` | [AGENTS.md](../../src/locales/AGENTS.md) |
 | `src/modules/assistant/` | Módulo Asistente: conversación, tarjetas, configuración y uso. | [docs/features/asistente.md](../../../ArquitecturaBaseMutitenant/docs/features/asistente.md) | `src/modules/assistant/registration.ts` | [AGENTS.md](../../src/modules/assistant/AGENTS.md) |
+| `src/modules/assistant/panel/` | Panel contextual del Asistente en el marco privado, con referencia a la pantalla y sugerencias. | [docs/features/asistente.md](../../../ArquitecturaBaseMutitenant/docs/features/asistente.md) | `src/modules/assistant/panel/AssistantPanel.tsx` | [AGENTS.md](../../src/modules/assistant/panel/AGENTS.md) |
 | `src/modules/assistant/usage/` | Pantallas y componentes de uso del asistente. | [docs/features/asistente.md](../../../ArquitecturaBaseMutitenant/docs/features/asistente.md) | `src/modules/assistant/usage/AssistantUsagePage.tsx` | [AGENTS.md](../../src/modules/assistant/usage/AGENTS.md) |
 | `src/modules/forms/` | Registro, pantallas y textos de Formularios, Catálogos y respuestas. | [Formularios](../rules/formularios.md) | `src/modules/forms/registration.ts` | [AGENTS.md](../../src/modules/forms/AGENTS.md) |
 | `src/modules/forms/components/entry/` | Carga web de respuestas, con el mismo borrador en página y panel (E20). | [Formularios](../rules/formularios.md) | `src/modules/forms/components/entry/EntryField.tsx` | [AGENTS.md](../../src/modules/forms/components/entry/AGENTS.md) |
@@ -319,6 +322,7 @@ Decisión del usuario (2026-10-11): cada raíz de capa, área, módulo, proyecto
 | `src/shared/account/` | Diálogos para agregar o cambiar un método de ingreso y cerrar sesiones, comunes a Mi cuenta en los tres accesos. | [docs/rules/formularios.md](../rules/formularios.md) | `src/shared/account/AddLoginMethodDialog.tsx` | [AGENTS.md](../../src/shared/account/AGENTS.md) |
 | `src/shared/api/` | Cliente HTTP, contratos generados y alias tipados. | [docs/rules/datos-y-api.md](../rules/datos-y-api.md) | `src/shared/api/ApiError.ts` | [AGENTS.md](../../src/shared/api/AGENTS.md) |
 | `src/shared/assistant-actions/` | Registro de adaptadores y `useAssistantProposal` de las acciones del asistente (ADR 0068). | [docs/rules/datos-y-api.md](../rules/datos-y-api.md) | `src/shared/assistant-actions/useAssistantProposal.ts` | [AGENTS.md](../../src/shared/assistant-actions/AGENTS.md) |
+| `src/shared/assistant-context/` | Resolución de pantalla, registro, filtros activos y borrador para el ícono del Asistente. | [docs/rules/estructura-y-features.md](../rules/estructura-y-features.md) | `src/shared/assistant-context/matchScreen.ts` | [AGENTS.md](../../src/shared/assistant-context/AGENTS.md) |
 | `src/shared/format/` | Formateadores de datos visibles. | [docs/rules/formatos.md](../rules/formatos.md) | `src/shared/format/cultureName.ts` | [AGENTS.md](../../src/shared/format/AGENTS.md) |
 | `src/shared/hooks/` | Hooks comunes: listados paginados, filtros en la dirección, esperas y descargas. | [docs/rules/paginado-y-listados.md](../rules/paginado-y-listados.md) | `src/shared/hooks/usePagedQuery.ts` | [AGENTS.md](../../src/shared/hooks/AGENTS.md) |
 | `src/shared/modules/` | Manifiestos, registro y disponibilidad de módulos opcionales. | [docs/rules/estructura-y-features.md](../rules/estructura-y-features.md) | `src/shared/modules/ModuleRegistry.tsx` | [AGENTS.md](../../src/shared/modules/AGENTS.md) |

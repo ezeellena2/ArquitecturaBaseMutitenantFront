@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
-import type { AssistantRouteKey } from "../api/types";
+import type { AssistantMessageContextInput, AssistantRouteKey } from "../api/types";
 import type { AssistantScope } from "../api/assistant";
 
 export interface AssistantHomeProps {
   scope: AssistantScope;
   enabled: boolean;
+  /** Contexto de pantalla vigente al enviar una pregunta desde el panel contextual; ausente en Inicio. */
+  getContext?: () => AssistantMessageContextInput | undefined;
   /** El núcleo compone bienvenida, indicadores y Para resolver. */
   welcome?: ReactNode;
   /** Avisos del núcleo que siguen visibles con una conversación abierta. */

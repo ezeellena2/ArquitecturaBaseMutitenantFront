@@ -1,0 +1,77 @@
+/** Combina el catálogo de pantallas, la miga, los filtros y el borrador para armar el contexto del panel abierto. */
+import { useMemo, useSyncExternalStore } from "react";
+import { useLocation } from "react-router";
+import { assistantScreens, type AssistantScreenContract } from "@/shared/api/generated/assistant-screens";
+import { useCurrentBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
+import { useHasUnsavedPageWork } from "@/shared/lib/unsavedWork";
+import type { Access } from "@/tenancy/access";
+import {
+  currentAssistantContextOverride,
+  hasAssistantActiveFilters,
+  subscribeAssistantActiveFilters,
+  subscribeAssistantContextOverrides,
+  type AssistantScreenContextPayload,
+} from "./assistantContextState";
+import { matchAssistantScreen, type AssistantContextRecord } from "./matchScreen";
+
+export interface ResolvedAssistantContext {
+  readonly screen: AssistantScreenContract;
+  readonly screenName: string;
+  readonly chipLabel: string;
+  readonly leafName?: string;
+  readonly asks: readonly string[];
+  readonly record?: AssistantContextRecord;
+  readonly filtered: boolean;
+  readonly unsaved: boolean;
+  readonly requestContext: AssistantScreenContextPayload;
+}
+
+export function useResolvedAssistantContext(
+  access: Access | undefined,
+  language: string,
+): ResolvedAssistantContext | null {
+  const { pathname, search } = useLocation();
+  const breadcrumbLeaf = useCurrentBreadcrumbLeaf();
+  const filtered = useSyncExternalStore(subscribeAssistantActiveFilters, hasAssistantActiveFilters, hasAssistantActiveFilters);
+  const unsaved = useHasUnsavedPageWork();
+  const override = useSyncExternalStore(subscribeAssistantContextOverrides, currentAssistantContextOverride, currentAssistantContextOverride);
+  const lang: "es" | "en" = language.toLowerCase().startsWith("en") ? "en" : "es";
+
+  return useMemo(() => {
+    if (!access) return null;
+    const matched = matchAssistantScreen(access, pathname, search);
+    const screen = override?.screen
+      ? assistantScreens.find((item) => item.access === access && item.key === override.screen) ?? matched?.screen ?? null
+      : matched?.screen ?? null;
+    if (!screen) return null;
+
+    const record = override?.record !== undefined
+      ? (override.record ?? undefined)
+      : matched?.record;
+    const texts = screen.texts[lang] ?? screen.texts.es;
+    const screenName = texts.name;
+    const leaf = record && breadcrumbLeaf && breadcrumbLeaf.trim() && breadcrumbLeaf.trim() !== screenName
+      ? breadcrumbLeaf.trim()
+      : undefined;
+    const chipLabel = leaf ? `${screenName} · ${leaf}` : screenName;
+
+    const requestContext: AssistantScreenContextPayload = {
+      screen: screen.key,
+      ...(record ? { record } : {}),
+      ...(filtered ? { filtered: true } : {}),
+      ...(unsaved ? { unsaved: true } : {}),
+    };
+
+    return {
+      screen,
+      screenName,
+      chipLabel,
+      ...(leaf ? { leafName: leaf } : {}),
+      asks: texts.asks,
+      ...(record ? { record } : {}),
+      filtered,
+      unsaved,
+      requestContext,
+    };
+  }, [access, pathname, search, override, lang, breadcrumbLeaf, filtered, unsaved]);
+}

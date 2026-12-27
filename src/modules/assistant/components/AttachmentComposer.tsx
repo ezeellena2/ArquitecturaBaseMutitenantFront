@@ -75,8 +75,8 @@ export function AttachmentComposer({ files, limits, errorId, placeholder, unavai
   const format = useFormat();
   const text = useAuiState((state) => state.composer.text);
   const running = useAuiState((state) => state.thread.isRunning);
-  // También lo que está saliendo: el SDK lo saca de la caja y lo devuelve si no llegó.
-  useUnsavedWork(Boolean(text.trim()) || files.length > 0 || blockAttachments || Boolean(onSendAudio) || pending);
+  // También lo que está saliendo: el SDK lo saca de la caja y lo devuelve si no llegó. No cuenta como borrador de la pantalla de atrás.
+  useUnsavedWork(Boolean(text.trim()) || files.length > 0 || blockAttachments || Boolean(onSendAudio) || pending, { assistantContext: false });
   const [required, setRequired] = useState(false);
   const invalid = files.some((item) => item.invalid);
   const attachmentLabel = t(allowAuthoring ? "attachments.addAuthoring" : "attachments.add");

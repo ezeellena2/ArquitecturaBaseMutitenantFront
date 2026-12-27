@@ -32,6 +32,7 @@ import type { AssistantHomeProps } from "../pages/assistantHomeProps";
 import { assistantLimitRefusal, assistantUploadRefusal, type AssistantLimitRefusal } from "../errors";
 import { assistantConversationTitle } from "../lib/conversationTitle";
 
+/** Coordina el estado vivo de una conversación del Asistente (turnos, adjuntos, contexto, diálogos y permisos). */
 export function useAssistantSession(props: AssistantHomeProps) {
   const { access, tenantId, userId } = props.scope;
   const scope = useMemo(() => ({ access, tenantId, userId }), [access, tenantId, userId]);
@@ -120,6 +121,8 @@ export function useAssistantSession(props: AssistantHomeProps) {
   } });
   const latest = useRef(runtime);
   useLayoutEffect(() => { latest.current = runtime; });
+  const getContextRef = useRef(props.getContext);
+  useLayoutEffect(() => { getContextRef.current = props.getContext; });
   const detail = runtime.detail.data;
   const state = runtime.state.data;
   const root = assistantQueryKeyRoot(scope);
@@ -220,8 +223,10 @@ export function useAssistantSession(props: AssistantHomeProps) {
         }
         context.assertActive();
         if (!delivered) {
+          const screenContext = getContextRef.current?.();
           const request: SendAssistantMessageRequest = { text, attachmentIds: uploads.flatMap((item) => item.attachmentId ? [item.attachmentId] : []),
-            conversationVersion: current.conversation.version, ...(audioRequestId ? { audioRequestId } : {}), ...(authoringKind ? { authoringKind } : {}) };
+            conversationVersion: current.conversation.version, ...(audioRequestId ? { audioRequestId } : {}), ...(authoringKind ? { authoringKind } : {}),
+            ...(screenContext ? { context: screenContext } : {}) };
           const sentIds = new Set(chosen.map((item) => item.id));
           const uploaded = client.getQueryData<Record<string, AssistantAttachmentSummaryResponse>>(pendingKey(id));
           const pickedId = chosen.length === 1 ? chosen[0]?.id : undefined;
@@ -428,5 +433,16 @@ export function useAssistantSession(props: AssistantHomeProps) {
     });
   }
 
-  return { scope, t, format, phone, selectedId, generation, collapsed, setCollapsed, historyOpen, setHistoryOpen, retentionOpen, setRetentionOpen, phoneActions, setPhoneActions, historyTrigger, restoreHistory, restoreRetention, restoreActions, dialog, dialogPending, files, fileError, fileErrorId, invalidFiles, hasAttachmentError, uploadingId, operations, runtime, state, select, quick, actions, download, retryFailed, acceptNotice, confirmDialog, closeDialog, unavailable, setFileError, canAuthor, prepareAuthoring, clearAuthoring, currentAuthoringKind, sendAudio };
+  function sendText(text: string): Promise<boolean> {
+    const trimmed = text.trim();
+    const current = latest.current;
+    if (!trimmed || !operations.lifetime.getSnapshot() || !current.state.data?.configured || !current.state.data.noticeAccepted
+      || current.state.data.remainingMessages === 0 || current.state.data.monthlyBudgetProgress?.status === "LimitReached"
+      || current.state.data.monthlyLimitReached || current.detail.data?.conversation.hasDeletedAccount || current.isPending || operations.pending) {
+      return Promise.resolve(false);
+    }
+    return send(trimmed, [], undefined, undefined);
+  }
+
+  return { scope, t, format, phone, selectedId, generation, collapsed, setCollapsed, historyOpen, setHistoryOpen, retentionOpen, setRetentionOpen, phoneActions, setPhoneActions, historyTrigger, restoreHistory, restoreRetention, restoreActions, dialog, dialogPending, files, fileError, fileErrorId, invalidFiles, hasAttachmentError, uploadingId, operations, runtime, state, select, quick, actions, download, retryFailed, acceptNotice, confirmDialog, closeDialog, unavailable, setFileError, canAuthor, prepareAuthoring, clearAuthoring, currentAuthoringKind, sendAudio, sendText };
 }

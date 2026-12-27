@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from "react";
 import { useSearchParams } from "react-router";
+import { useReportActiveFilters } from "@/shared/assistant-context/assistantContextState";
 import { useQueryUpdate } from "./useQueryUpdate";
 
 export interface Filters<K extends string> {
@@ -37,6 +38,7 @@ export function useFilters<K extends string>(keys: readonly K[], prefix = ""): F
   );
 
   const active = useMemo(() => keys.filter((key) => values[key] !== undefined), [keys, values]);
+  useReportActiveFilters(active.length > 0);
 
   const setFilter = useCallback(
     (key: K, value: string | undefined) => update({ [`${prefix}${key}`]: value, [`${prefix}page`]: undefined }),

@@ -5,10 +5,14 @@ import { cn } from "@/shared/lib/utils";
 import { useHostedNotices } from "./AppNotices";
 
 const AppBarBellContext = createContext<ReactNode>(null);
+const AppBarPanelContext = createContext<ReactNode>(null);
 
 /** La campana de la barra (tableros M-Cuentas, M-WA-Chats, M-Mas-Plat…): la pone el marco y la barra la dibuja al final,
  *  en las pantallas de primer nivel, las que no llevan ‹. */
 export const AppBarBellProvider = AppBarBellContext.Provider;
+
+/** Acción del panel lateral contextual en la barra móvil (tablero M-IA-CtxRol): aparece antes de la campana en todas las pantallas admitidas. */
+export const AppBarPanelProvider = AppBarPanelContext.Provider;
 
 /** La letra más chica a la que baja el título de la barra para entrar entero. */
 const smallestTitle = 16;
@@ -58,6 +62,7 @@ export function AppBar({ title, titleHelp, titleAside, subtitle, back, actions, 
 }) {
   const notices = useHostedNotices();
   const bell = useContext(AppBarBellContext);
+  const panelTrigger = useContext(AppBarPanelContext);
   const titleRef = useFittedTitle(title, Boolean(back));
   const heading = <h1 ref={titleRef} className={cn("truncate font-bold tracking-[-0.02em] text-[var(--t1)]", back ? "text-[1.25rem]" : "text-[1.5rem]", "leading-[1.15]")}>{title}</h1>;
   return <><header data-slot="app-bar" className={cn("sticky top-0 z-20 box-content flex min-h-15 shrink-0 items-center gap-1 bg-[var(--superficie)] pt-[env(safe-area-inset-top)] pr-1.5 print:[&>*:not([data-slot=app-bar-title])]:hidden", back ? "pl-1" : "pl-4")}>
@@ -78,6 +83,7 @@ export function AppBar({ title, titleHelp, titleAside, subtitle, back, actions, 
       {subtitle ? <span className="block text-[0.78125rem] leading-[normal] font-medium text-[var(--t3)] [overflow-wrap:anywhere]">{subtitle}</span> : null}
     </div>
     {actions ? <div className="flex shrink-0 items-center">{actions}</div> : null}
+    {panelTrigger}
     {back ? null : bell}
   </header>
   {notices ? <div data-slot="app-notices" className="shrink-0">{notices}</div> : null}</>;
