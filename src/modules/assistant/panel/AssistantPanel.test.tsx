@@ -432,6 +432,17 @@ describe("AssistantPanel · cerrarlo no pierde la charla (E1a · corrección 9)"
     expect(screen.queryByRole("region", { name: "Asistente" })).not.toBeInTheDocument();
   });
 
+  it("en el teléfono deja libres la hora y la barra de gestos, y en la compu no suma ese margen", async () => {
+    const margins = ["pt-[env(safe-area-inset-top)]", "pb-[env(safe-area-inset-bottom)]"];
+    const restore = asPhone();
+    const phone = mountPanel("/org/usuarios");
+    expect((await openPanel(phone)).parentElement).toHaveClass("fixed", "inset-0", ...margins);
+    phone.unmount();
+    restore();
+    const desktop = (await openPanel(mountPanel("/org/usuarios"))).parentElement;
+    for (const margin of margins) expect(desktop).not.toHaveClass(margin);
+  });
+
   it("en la compu, «Ver rol» lleva al rol y el panel sigue al costado con la charla", async () => {
     const app = mountPanel("/org/usuarios");
     await ask(app);

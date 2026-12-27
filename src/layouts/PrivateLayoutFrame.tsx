@@ -378,7 +378,7 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
               "flex min-h-0 flex-col bg-[var(--superficie)] print:hidden",
               // 400 en cualquier pantalla (tablero IA-CtxRol): desde 1024 con mouse, 1 rem son 14. Al lado, es lo que publica
               // `--ancho-panel-modulo`.
-              isMobile ? "fixed inset-0 z-40" : "w-[25rem] border-l border-[var(--borde)] lg:pointer-fine:w-[28.5714rem]",
+              isMobile ? "fixed inset-0 z-40 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]" : "w-[25rem] border-l border-[var(--borde)] lg:pointer-fine:w-[28.5714rem]",
               !isMobile && (isOverlayPanel ? "absolute inset-y-0 right-0 z-30 max-w-full" : "shrink-0"),
             )}>
               <Suspense fallback={<div className="flex flex-1 items-center justify-center p-6"><Spinner /></div>}>
