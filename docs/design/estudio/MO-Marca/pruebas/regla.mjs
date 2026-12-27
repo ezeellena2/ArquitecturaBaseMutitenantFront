@@ -24,4 +24,6 @@ export const dificiles = {
   cielo: { principal: "#00529A", menu: "#FFFFFF", acento: "#08B6D4", barra: "#00529A" },
   rojo: { principal: "#E53935", menu: "#B71C1C", encabezados: "#E53935", filas: "#FFCDD2", barra: "#FFCDD2" },
   naranja: { principal: "#F57C00", menu: "#3E2723", barra: "#F57C00" },
+  celeste: { principal: "#2F80ED", encabezados: "#A4C2F4", filas: "#FFF3C4" },
+  noche: { principal: "#1B3A7A", menu: "#122256", acento: "#FF9CC6" },
 };
