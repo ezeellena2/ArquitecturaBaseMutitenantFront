@@ -58464,6 +58464,7 @@ export interface components {
             chosen: string;
             used: string;
         };
+        /** @description Los colores que elige la organización, cada uno en `#RRGGBB`. `null` es «Automático»: lo calcula la regla. */
         BrandColorsHttpInput: {
             primary?: null | string;
             menu?: null | string;
@@ -62633,7 +62634,7 @@ export interface components {
             changes: components["schemas"]["OrganizationAuditChangeResponse"][];
             actorEmail?: null | components["schemas"]["Email"];
         };
-        /** @description Modelos de salida del contrato HTTP de la marca de una organización y su resumen en /api/me. */
+        /** @description Los colores que eligió la organización, cada uno en `#RRGGBB`. `null` es «Automático»: lo calcula la regla. */
         OrganizationBrandColorsResponse: {
             primary?: null | string;
             menu?: null | string;
