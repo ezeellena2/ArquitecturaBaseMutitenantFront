@@ -281,6 +281,29 @@ describe("AssistantPanel · ícono en cada pantalla (E1a · F3)", () => {
     expect(screen.getByRole("navigation", { name: "Secciones" })).toBeVisible();
   });
 
+  it("en el teléfono, lo que tapa queda fuera del teclado y del lector hasta cerrarlo, y el foco vuelve al ícono", async () => {
+    asPhone();
+    const app = mountPanel("/org/roles/role-1");
+    const main = screen.getByRole("main");
+    expect(main).not.toHaveAttribute("inert");
+
+    const panel = await openPanel(app);
+    expect(main).toHaveAttribute("inert");
+    expect(main).not.toContainElement(panel);
+    expect(panel.closest("[inert]")).toBeNull();
+    expect(await axe(app.container)).toHaveNoViolations();
+
+    await app.user.keyboard("{Escape}");
+    await waitFor(() => expect(main).not.toHaveAttribute("inert"));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Preguntarle al Asistente" })).toHaveFocus());
+  });
+
+  it("en la compu, la pantalla de al lado sigue en uso con el panel abierto", async () => {
+    const app = mountPanel("/org/roles/role-1");
+    await openPanel(app);
+    expect(screen.getByRole("main")).not.toHaveAttribute("inert");
+  });
+
   it("al cambiar de organización el panel se cierra sin dejar nada a la vista", async () => {
     const app = mountPanel("/org/roles/role-1");
     await app.user.click(screen.getByRole("button", { name: "Preguntarle al Asistente" }));

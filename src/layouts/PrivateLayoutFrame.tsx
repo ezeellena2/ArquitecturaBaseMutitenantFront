@@ -363,7 +363,8 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
       <div className={isMobile ? "contents" : "flex min-h-0 min-w-0 flex-1 flex-col"}>
         {!isMobile && <Topbar breadcrumbs={<Breadcrumbs navigation={navigation} permissions={permissions} />} panelTrigger={desktopPanelTrigger} bell={<NotificationBell />} />}
         <div className={isMobile ? "contents" : "relative flex min-h-0 min-w-0 flex-1"}>
-          <main ref={contentRef} tabIndex={-1} className={cn(
+          {/* Tapado entero por el panel, en el teléfono: ni Tab ni el lector de pantalla entran a lo que no se ve. */}
+          <main ref={contentRef} tabIndex={-1} inert={isMobile && sidePanelOpen} className={cn(
             "relative min-h-0 flex-1 overflow-y-auto outline-none print:overflow-visible",
             isMobile ? "flex flex-col" : "scroll-pt-14 bg-[var(--fondo)]",
           )}>
