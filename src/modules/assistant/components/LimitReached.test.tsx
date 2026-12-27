@@ -11,7 +11,7 @@ import { LimitReached } from "./LimitReached";
 // Tableros Asistente-Org-Base2, -Personal-Base2 y -Plat-Base2 (271): el cupo del día dice que fue el cupo y cuándo vuelve.
 const state = { configured: true, canConfigure: true, models: [], quickQueries: [], dailyLimit: 50, dailyResetAtUtc: "2026-11-24T03:00:00Z", remainingMessages: 0,
   noticeVersion: "v1", noticeAccepted: true, retentionDays: 30, maxAttachmentBytes: 1, maxAttachments: 5, monthlyBudgetProgress: null,
-  monthlyLimitReached: false, monthlyResetAtUtc: null,
+  monthlyLimitReached: false, monthlyResetAtUtc: null, context: true,
   dailyResetTimeZoneId: "America/Argentina/Buenos_Aires" } as AssistantStateResponse;
 // La organización corta en su zona (271): medianoche de Madrid, que en el perfil de Buenos Aires son las 20:00 del día anterior.
 const inMadrid = { ...state, dailyResetAtUtc: "2026-11-23T23:00:00Z", dailyResetTimeZoneId: "Europe/Madrid" } as AssistantStateResponse;

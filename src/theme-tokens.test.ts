@@ -49,6 +49,12 @@ function contrast(first: string, second: string, palette = css): number {
   return (values[0] + 0.05) / (values[1] + 0.05);
 }
 
+/** Los colores que ve un elemento: cada variable de su regla se resuelve con lo que hereda, como en el navegador. */
+function inherit(rule: string, parent: string): string {
+  const own = [...rule.matchAll(/(--[a-z][a-z0-9-]*):/g)].map(([, name]) => `${name}: ${token(name, `${rule}\n${parent}`)};`);
+  return `${own.join("\n")}\n${parent}`;
+}
+
 function filesIn(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const file = path.join(dir, entry.name);
@@ -235,6 +241,54 @@ describe("tema aprobado", () => {
       expect(contrast("--lateral-titulo", "--lateral", palette)).toBeGreaterThanOrEqual(4.5);
     }
     if (brand === "nexobyte") expect(contrast("--detalle", "--portada", palette)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  // E1a, corrección 11. En Del Sud la barra de arriba es azul y cambia el texto de la marca, no su tinte: el botón del
+  // Asistente quedaba celeste sobre celeste (1,14). Cerrado es texto sobre tinte; abierto, al revés, relleno de la marca.
+  const coloredBar = (selector: string) => css.split(`[data-cabecera] ${selector} {`)[1].split("}")[0];
+  const pageOf = (brand: string) => inherit(css.split(`:root[data-brand="${brand}"] {`)[1].split("}")[0] + css.split(":root[data-brand] {")[1].split("}")[0], css);
+  const triggerRule = '.app-topbar [data-slot="panel-trigger"]';
+  const barRule = ":is(.app-topbar, .portal-header, .menu-cabecera)";
+
+  it.each(brands)("en %s se leen el botón del Asistente, cerrado y abierto, y su panel", (brand) => {
+    const page = pageOf(brand);
+    const button = brand === "del-sud" ? inherit(coloredBar(triggerRule), inherit(coloredBar(barRule), page)) : page;
+
+    expect(contrast("--marca-tx", "--marca-t", button), "cerrado").toBeGreaterThanOrEqual(4.5);
+    expect(contrast("--superficie", "--marca", button), "abierto").toBeGreaterThanOrEqual(4.5);
+    expect(contrast("--marca", "--superficie", button), "el borde").toBeGreaterThanOrEqual(3);
+    for (const [text, background] of [["--marca-tx", "--marca-t"], ["--t2", "--superficie"], ["--t2", "--s2"], ["--t1", "--superficie"]]) {
+      expect(contrast(text, background, page), `panel: ${text} / ${background}`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  // Con un color propio, el back garantiza `--cabecera-acento` en 4,5 sobre el fondo y el `hover` de la barra
+  // (BrandPaletteRule): alcanza con que el botón no tome ningún color de otro lado, en ninguna marca.
+  it("con una barra de color propio, el botón del Asistente sale entero de los colores de la barra", () => {
+    const own = ["fondo", "hover", "acento"].map((name, index) => `--cabecera-${name}: #00000${index};`).join("\n");
+    const button = inherit(coloredBar(triggerRule), inherit(coloredBar(barRule), `${own}\n${pageOf("nexobyte")}`));
+
+    expect(["--marca-tx", "--marca-t", "--marca", "--superficie"].map((name) => token(name, button)))
+      .toEqual(["#000002", "#000001", "#000002", "#000000"]);
+  });
+
+  // E1a, corrección 10. Entre 768 y 1180, con un segundo menú abierto, a la barra le quedan de 350 a 690 px, y el Asistente, la
+  // campana y tu menú se apretaban hasta partir tu nombre letra por letra. Esta es la cuenta de flexbox con los números de
+  // index.css; los renglones de verdad se miran en un navegador.
+  it.each([[768, 3], [820, 3], [900, 2], [1100, 2], [1180, 2]])("a %i con el segundo menú, la barra de arriba no pasa de %i renglones y deja lugar para tu nombre", (viewport, rows) => {
+    const rem = (pattern: RegExp) => Number(pattern.exec(css)?.[1]);
+    const ownRowForCrumbs = rem(/@container app-topbar \(max-width: ([\d.]+)rem\) \{\s*\.app-topbar > :first-child/);
+    const accountBasis = rem(/\.app-topbar > :last-child \{ max-width: none; flex: 1 1 ([\d.]+)(?:rem)?;/);
+    const tightBrands = rem(/@container app-topbar \(max-width: ([\d.]+)rem\) \{\s*\.compact\.brand-selector/);
+    // Los menús, de Sidebar y AdminPanel; el relleno y la separación, de Topbar. Desde 1024 con mouse, 1 rem son 14.
+    const desktop = viewport >= 1024;
+    const width = viewport / (desktop ? 14 : 16) - (desktop ? 15.875 + 16.4375 : 11.5 + 12) - 2 * 1.375;
+    const brandsWidth = 0.5 + (width <= tightBrands ? 4 * 1.95 : 4 * 2.35 + 3 * 0.2);
+    const beside = brandsWidth + 0.75 + accountBasis <= width;
+
+    expect(width).toBeLessThanOrEqual(ownRowForCrumbs);
+    expect(beside ? 2 : 3).toBeLessThanOrEqual(rows);
+    expect(beside ? width - brandsWidth - 0.75 : width).toBeGreaterThanOrEqual(20);
   });
 
   it("mantiene el contraste del menú grafito, la selección, el foco y la tabla", () => {

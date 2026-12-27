@@ -2,7 +2,7 @@ import { createContext, Suspense, useContext, type ComponentType } from "react";
 import { MessagePrimitive, ThreadPrimitive, useAuiState } from "@assistant-ui/react";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
-import type { AssistantAttachmentSummaryResponse, AssistantMessageResponse, AssistantRouteKey } from "@/modules/assistant/api/types";
+import type { AssistantAttachmentSummaryResponse, AssistantMessageChoiceResponse, AssistantMessageResponse, AssistantRouteKey } from "@/modules/assistant/api/types";
 import { useModuleAssistantProposal } from "@/shared/modules/useModules";
 import type { ModuleAssistantProposalProps } from "@/shared/modules/types";
 import { Button } from "@/shared/ui/button";
@@ -30,6 +30,8 @@ interface MessageContextValue {
   /// Si quien mira puede configurar el asistente: decide el texto de lo que arregla quien paga (0064 §7).
   canConfigure: boolean;
   onDownload: (attachment: AssistantAttachmentSummaryResponse) => void;
+  /** Envía una opción tocable devuelta por el Asistente como próximo mensaje de la conversación. */
+  onSelectChoice?: (choice: AssistantMessageChoiceResponse) => void;
   retry?: { messageId: string; retryAfter?: number | null; onRetry: () => void };
 }
 const MessageContext = createContext<(MessageContextValue & { AuthoredProposal?: ComponentType<ModuleAssistantProposalProps> }) | null>(null);
@@ -75,6 +77,26 @@ function Message() {
       return target?.to ? <Link key={index} className="inline-flex items-center self-start text-[0.875rem] font-semibold max-md:min-h-11 text-[var(--marca-tx)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)]" to={target.to}>{t(target.labelKey)}</Link>
         : target?.organizationId ? <Button key={index} variant="link" className="self-start max-md:min-h-11" onClick={() => context.links.onOpenOrganization?.(target.organizationId!)}>{t(target.labelKey, { name: target.organizationName })}</Button> : null;
     })}
+    {role === "assistant" && durable?.sources && durable.sources.some((item) => item.path?.startsWith("/")) ? (
+      <div className="mt-1 flex flex-wrap gap-2">
+        {durable.sources.filter((item): item is typeof item & { path: string } => Boolean(item.path?.startsWith("/"))).slice(0, 3).map((item, index) => (
+          <Link key={`${item.screen}-${index}`} to={item.path}
+            className="relative inline-flex min-h-8.5 items-center gap-1.5 rounded-lg border border-[var(--borde)] bg-[var(--superficie)] px-2.5 text-[0.8125rem] font-semibold text-[var(--marca-tx)] hover:bg-[var(--marca-t)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)] max-md:min-h-10 max-md:after:absolute max-md:after:inset-x-0 max-md:after:-inset-y-0.75">
+            {item.label}
+          </Link>
+        ))}
+      </div>
+    ) : null}
+    {role === "assistant" && context.onSelectChoice && durable?.choices && durable.choices.length > 0 && status?.type !== "running" ? (
+      <div className="mt-1 flex flex-wrap gap-2">
+        {durable.choices.map((item) => (
+          <Button key={item.id} type="button" variant="outline" size="sm" disabled={context.pending}
+            className="min-h-9.5 max-md:min-h-11" onClick={() => context.onSelectChoice?.(item)}>
+            {item.label}
+          </Button>
+        ))}
+      </div>
+    ) : null}
     {status?.type === "incomplete" ? status.reason === "cancelled" ? <Banner tone="warning">{t("status.stopped")}</Banner>
       : <Banner tone="danger" className="flex-wrap [&>p]:basis-48" action={context.retry?.messageId === id
         ? <AssistantRetryButton key={context.turn?.start?.turnId ?? id} retryAfter={context.retry.retryAfter} pending={context.pending} onRetry={context.retry.onRetry} /> : undefined}>
@@ -83,6 +105,7 @@ function Message() {
   </MessagePrimitive.Root>;
 }
 
+/** Dibuja el hilo de mensajes del Asistente con adjuntos, reportes, fuentes «Ver…», opciones y estado del turno. */
 export function AssistantThread(context: MessageContextValue) {
   const { t } = useTranslation("assistant");
   const { Content: AuthoredProposal } = useModuleAssistantProposal();

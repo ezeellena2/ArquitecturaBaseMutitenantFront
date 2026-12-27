@@ -1,5 +1,7 @@
+/** Convierte los enlaces que devuelve la IA en pantallas de la app: solo las conocidas, con permiso y con un identificador válido. */
 import { toSearch } from "@/shared/api/toSearch";
 import type { AssistantLinkResponse, AssistantRouteKey } from "@/modules/assistant/api/types";
+import { isUuid } from "@/shared/lib/uuid";
 import { homeOf } from "@/tenancy/access";
 import type { AssistantScope } from "../api/assistant";
 
@@ -58,8 +60,6 @@ export function moduleLinkPath(routeKey: AssistantRouteKey): string | null {
   return isRoutable(routeKey) && routes[routeKey].module ? routes[routeKey].path : null;
 }
 
-const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
 export function resolveAssistantLink(link: AssistantLinkResponse, context: AssistantLinkContext): { to?: string; organizationId?: string; organizationName?: string; labelKey: string } | null {
   if (!isRoutable(link.routeKey)) return null;
   const route = routes[link.routeKey];
@@ -67,11 +67,11 @@ export function resolveAssistantLink(link: AssistantLinkResponse, context: Assis
   if (link.routeKey === "personal.organizations") {
     const tenantId = link.parameters.tenantId;
     const name = tenantId ? context.organizationNames?.[tenantId] : undefined;
-    return tenantId && uuid.test(tenantId) && context.organizationIds?.includes(tenantId) && context.onOpenOrganization
+    return isUuid(tenantId) && context.organizationIds?.includes(tenantId) && context.onOpenOrganization
       ? { organizationId: tenantId, ...(name ? { organizationName: name } : {}), labelKey: name ? "links.personal.organization" : "links.personal.organizations" } : null;
   }
   const id = route.id ? link.parameters[route.id] : null;
-  if (id && !uuid.test(id)) return null;
+  if (id && !isUuid(id)) return null;
   const query: Record<string, string | number> = { ...route.query };
   if (!id && link.routeKey !== "business.forms.documents") {
     const status = link.query.status;

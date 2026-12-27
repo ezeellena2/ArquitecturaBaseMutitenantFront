@@ -116,3 +116,15 @@ it.each([
   expect(screen.getByRole("status")).toHaveTextContent(failed);
   expect(app.container.textContent).not.toMatch(/Tool\.report|tools\./);
 });
+
+it("muestra el texto label enviado por el servidor para lecturas nuevas sin lista cerrada, y cae al texto genérico si falta", async () => {
+  const withServerLabel: AssistantToolEventResponse = {
+    turnId: "turn", toolKey: "org_branches", labelKey: "Tool.org_branches", state: "running", label: "Consultando sucursales…",
+  };
+  const app = await mount([withServerLabel], "es");
+  expect(screen.getByRole("status")).toHaveTextContent("Consultando sucursales…");
+  app.update([{ ...withServerLabel, state: "complete" }]);
+  expect(screen.getByRole("status")).toHaveTextContent("Información consultada");
+  app.update([{ turnId: "turn", toolKey: "org_branches", labelKey: "Tool.org_branches", state: "running" }]);
+  expect(screen.getByRole("status")).toHaveTextContent("Consultando información…");
+});

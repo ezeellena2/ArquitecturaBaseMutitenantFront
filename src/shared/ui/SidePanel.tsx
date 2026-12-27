@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useRef, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { keepToastsAbove } from "@/shared/lib/toastClearance";
+import { useAppChrome } from "./app/AppChrome";
 import { CloseIcon } from "./icons";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tooltip";
@@ -44,10 +45,12 @@ export interface SidePanelProps {
  * la vista y en uso lo de la izquierda, así que no es modal: no atrapa el foco ni lleva `aria-modal`. Al abrirse toma el
  * foco (el lector dice su nombre); se cierra con la ✕ o Esc y le devuelve el foco a la fila que se leía o a lo que lo
  * tenía. Arriba, la banda arena con el título y las acciones; debajo, la línea gris, las pestañas y el pie. Solo en la
- * compu: en el teléfono lo que se lee va en su pantalla.
+ * compu: en el teléfono lo que se lee va en su pantalla. Con el Asistente abierto al costado se corre su ancho, que publica
+ * el marco (`--ancho-panel-modulo`), y se ven los dos; donde el Asistente va encima, espera su turno para cerrarse con Esc.
  */
 export function SidePanel({ open, onClose, label, title, headerActions, closeTooltip, showCloseButton = true, subheader, tabs, footer, returnFocusTo, children }: SidePanelProps) {
   const { t } = useTranslation();
+  const { coveredByModulePanel = false } = useAppChrome();
   const panelRef = useRef<HTMLDivElement>(null);
   // La fila que se lee cambia con ↑ ↓ mientras el panel sigue abierto: al cerrar vale la última.
   const resolveReturnFocus = useEffectEvent(() => returnFocusTo?.() ?? null);
@@ -67,7 +70,7 @@ export function SidePanel({ open, onClose, label, title, headerActions, closeToo
   }, [open]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || coveredByModulePanel) return;
     const close = (event: KeyboardEvent) => {
       // Lo que ya usó el Esc (un menú, un desplegable, un tooltip) lo cierra primero.
       if (event.key !== "Escape" || event.defaultPrevented) return;
@@ -76,7 +79,7 @@ export function SidePanel({ open, onClose, label, title, headerActions, closeToo
     };
     document.addEventListener("keydown", close);
     return () => document.removeEventListener("keydown", close);
-  }, [open, onClose]);
+  }, [open, coveredByModulePanel, onClose]);
 
   if (!open) return null;
 
@@ -86,7 +89,7 @@ export function SidePanel({ open, onClose, label, title, headerActions, closeToo
   return (
     // Un `div` y no un `aside`: axe no admite `role="dialog"` en un `aside`.
     <div ref={panelRef} role="dialog" aria-label={label} tabIndex={-1}
-      className="fixed top-13 right-0 bottom-0 z-30 flex w-140 max-w-full flex-col border-l border-[var(--borde)] bg-[var(--superficie)] text-[0.8125rem] text-[var(--t1)] outline-none">
+      className="fixed top-[var(--alto-barra,3.25rem)] right-[var(--ancho-panel-modulo,0px)] bottom-0 z-30 flex w-140 max-w-full flex-col border-l border-[var(--borde)] bg-[var(--superficie)] text-[0.8125rem] text-[var(--t1)] outline-none">
       <header className="flex min-h-14 shrink-0 items-center gap-2 border-b border-[var(--borde-cab)] bg-[var(--cab)] pr-3 pl-5">
         <div className="min-w-0 flex-1 py-2 wrap-break-word">{title}</div>
         {headerActions}

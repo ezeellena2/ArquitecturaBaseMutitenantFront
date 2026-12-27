@@ -1,3 +1,4 @@
+/** Decide por el código de cada falla qué dice el Asistente y si ofrece «Reintentar», avisa junto a la caja o se cierra. */
 import type { TFunction } from "i18next";
 import type { AssistantErrorEventResponse } from "@/modules/assistant/api/types";
 import { ApiError } from "@/shared/api/ApiError";
@@ -20,6 +21,8 @@ const streamTexts: Readonly<Record<string, string>> = {
   "Assistant.Provider.PlatformUnavailable": "streamErrors.platformUnavailable",
   // Un reporte que pasó el `statement_timeout`: corta el turno, y la persona tiene que acotar el filtro, no repetirlo igual.
   [reportQueryTimeoutCode]: "streamErrors.reportTimeout",
+  // Le sacaron el permiso, o apagaron el módulo, mientras contestaba (IA-02): el back corta y lo que falta no llega.
+  "Assistant.Turn.AccessRevoked": "streamErrors.accessRevoked",
 };
 
 /// Lo que arregla quien paga: la clave rechazada o ilegible, el cupo de su cuenta y el proveedor desconocido. Con la clave de
@@ -73,6 +76,14 @@ export function assistantLimitRefusal(error: unknown): AssistantLimitRefusal | n
   if (error.code !== "Assistant.Limit.DailyReached") return null;
   const { dailyLimit, dailyResetAtUtc } = error.problem;
   return { limit: "daily", dailyLimit: typeof dailyLimit === "number" ? dailyLimit : undefined, dailyResetAtUtc: typeof dailyResetAtUtc === "string" ? dailyResetAtUtc : undefined };
+}
+
+/// Apagaron el módulo con el Asistente abierto: sus rutas dejan de existir. Un 404 de los suyos (`Assistant.*`) es de una
+/// conversación o de un archivo, y sigue su camino.
+const moduleGone: ReadonlySet<string> = new Set(["Http.NotFound", "Features.Module.NotFound"]);
+
+export function isAssistantGone(error: unknown): boolean {
+  return error instanceof ApiError && error.status === 404 && error.code !== undefined && moduleGone.has(error.code);
 }
 
 /// Una conversación que esta versión no puede leer (0064 §6): su GET responde 409 y se puede borrar.
