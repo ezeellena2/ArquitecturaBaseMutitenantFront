@@ -23,7 +23,7 @@ Una por tema. Se abren con el Estudio andando ([cómo](#para-probar)); en el tel
 Desde el front, `node scripts/estudio-diseno/servidor.mjs 4231` y abrí [el editor en escritorio](http://127.0.0.1:4231/?tablero=MO-Editor&marca=generico) o [en teléfono](http://127.0.0.1:4231/?tablero=M-MO-Editor&marca=generico). Con **Probar** el editor funciona: elegí cualquier color, mirá la vista previa, guardá, deshacé o usá una versión anterior. Nada se guarda. En **Estados** están las 46 situaciones y en **Recorridos**, los dos de Marca.
 
 - El selector de marca del Estudio no cambia estos tableros: cada uno muestra las suyas.
-- La lista de letras se ve en Inter salvo Public Sans, porque las otras todavía no están en el proyecto. En la app cada nombre va con su letra.
+- La lista de letras se ve en Inter salvo Public Sans, porque al dibujarla las otras no estaban en el proyecto. En la app cada nombre va con su letra, y los números de Poppins, con la de Inter.
 - Los recuadros con línea de puntos («Sin el ajuste se vería así» y «Muestra para comparar») son para aprobar y no van en la pantalla.
 - El ícono de IA de la barra de arriba lo agrega Base de IA en todas las pantallas. Acá no está.
 - Por WhatsApp y desde un programa conectado, cómo queda se cuenta por escrito y con el enlace a la app. La foto dibujada en `MO-Canales` no va (Ezequiel, 26/12/2026).
