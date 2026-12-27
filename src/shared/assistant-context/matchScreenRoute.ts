@@ -73,6 +73,12 @@ export function tryMatchRouteTemplate(
   return { score, ...(id ? { id } : {}), ...(parentId ? { parentId } : {}) };
 }
 
+/** Las claves de la dirección con las que una ruta dice en qué registro está, como la carpeta de un listado. */
+export function recordQueryKeys(routeTemplate: string): readonly string[] {
+  const [, routeQuery] = routeTemplate.split("?", 2);
+  return routeQuery ? [...new URLSearchParams(routeQuery)].filter(([, value]) => parsePlaceholder(value)).map(([key]) => key) : [];
+}
+
 export function splitPathname(pathname: string): readonly string[] {
   return splitPath(pathname);
 }

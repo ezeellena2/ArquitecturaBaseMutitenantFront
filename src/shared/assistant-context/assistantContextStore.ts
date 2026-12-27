@@ -4,15 +4,17 @@ import { useLocation } from "react-router";
 import { assistantScreens, type AssistantScreenContract } from "@/shared/api/generated/assistant-screens";
 import { useCurrentBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import { useHasUnsavedPageWork } from "@/shared/lib/unsavedWork";
+import { isUuid } from "@/shared/lib/uuid";
 import type { Access } from "@/tenancy/access";
 import {
+  assistantActiveFilters,
   currentAssistantContextOverride,
-  hasAssistantActiveFilters,
   subscribeAssistantActiveFilters,
   subscribeAssistantContextOverrides,
   type AssistantScreenContextPayload,
 } from "./assistantContextState";
 import { matchAssistantScreen, type AssistantContextRecord } from "./matchScreen";
+import { recordQueryKeys } from "./matchScreenRoute";
 
 export interface ResolvedAssistantContext {
   readonly screen: AssistantScreenContract;
@@ -32,7 +34,7 @@ export function useResolvedAssistantContext(
 ): ResolvedAssistantContext | null {
   const { pathname, search } = useLocation();
   const breadcrumbLeaf = useCurrentBreadcrumbLeaf();
-  const filtered = useSyncExternalStore(subscribeAssistantActiveFilters, hasAssistantActiveFilters, hasAssistantActiveFilters);
+  const activeFilters = useSyncExternalStore(subscribeAssistantActiveFilters, assistantActiveFilters, assistantActiveFilters);
   const unsaved = useHasUnsavedPageWork();
   const override = useSyncExternalStore(subscribeAssistantContextOverrides, currentAssistantContextOverride, currentAssistantContextOverride);
   const lang: "es" | "en" = language.toLowerCase().startsWith("en") ? "en" : "es";
@@ -54,6 +56,11 @@ export function useResolvedAssistantContext(
       ? breadcrumbLeaf.trim()
       : undefined;
     const chipLabel = leaf ? `${screenName} · ${leaf}` : screenName;
+    // La clave que dice en qué registro está la pantalla no filtra nada: es la carpeta que se está mirando. Sí filtra si no
+    // trae un identificador, como «Sin carpeta».
+    const recordKeys = matched ? recordQueryKeys(matched.screen.route) : [];
+    const params = new URLSearchParams(search);
+    const filtered = activeFilters.some((key) => !(recordKeys.includes(key) && isUuid(params.get(key))));
 
     const requestContext: AssistantScreenContextPayload = {
       screen: screen.key,
@@ -73,5 +80,5 @@ export function useResolvedAssistantContext(
       unsaved,
       requestContext,
     };
-  }, [access, pathname, search, override, lang, breadcrumbLeaf, filtered, unsaved]);
+  }, [access, pathname, search, override, lang, breadcrumbLeaf, activeFilters, unsaved]);
 }

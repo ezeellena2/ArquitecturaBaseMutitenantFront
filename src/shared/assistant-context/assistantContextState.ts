@@ -30,10 +30,12 @@ export function currentAssistantContextOverride(): AssistantContextOverride | un
   return overrides.at(-1)?.value;
 }
 
-const activeFilterSources = new Set<object>();
+const filterSources = new Set<readonly string[]>();
+let activeFilters: readonly string[] = [];
 const filterListeners = new Set<() => void>();
 
 function notifyFilters(): void {
+  activeFilters = [...filterSources].flat();
   for (const listener of filterListeners) listener();
 }
 
@@ -42,8 +44,9 @@ export function subscribeAssistantActiveFilters(listener: () => void): () => voi
   return () => { filterListeners.delete(listener); };
 }
 
-export function hasAssistantActiveFilters(): boolean {
-  return activeFilterSources.size > 0;
+/** Las claves de la dirección que filtran lo que se ve. Se quedan en el navegador: al servidor va solo si hay un filtro. */
+export function assistantActiveFilters(): readonly string[] {
+  return activeFilters;
 }
 
 /** Permite a una pantalla declarar un registro activo cuando su identificador no vive en la dirección (p. ej., detalle en panel). */
@@ -61,15 +64,16 @@ export function useAssistantContext(override: AssistantContextOverride | null | 
   }, [serialized]);
 }
 
-/** Informa al contexto compartido si un listado tiene al menos un filtro puesto, sin exponer jamás qué filtro ni qué valor. */
-export function useReportActiveFilters(active: boolean): void {
+/** Informa al contexto compartido qué filtros de un listado están puestos, por su clave en la dirección y nunca su valor. */
+export function useReportActiveFilters(keys: readonly string[]): void {
+  const serialized = keys.join("&");
   useEffect(() => {
-    if (!active) return;
-    const token = {};
-    activeFilterSources.add(token);
+    if (!serialized) return;
+    const source = serialized.split("&");
+    filterSources.add(source);
     notifyFilters();
     return () => {
-      if (activeFilterSources.delete(token)) notifyFilters();
+      if (filterSources.delete(source)) notifyFilters();
     };
-  }, [active]);
+  }, [serialized]);
 }

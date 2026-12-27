@@ -38,7 +38,7 @@ export function useFilters<K extends string>(keys: readonly K[], prefix = ""): F
   );
 
   const active = useMemo(() => keys.filter((key) => values[key] !== undefined), [keys, values]);
-  useReportActiveFilters(active.length > 0);
+  useReportActiveFilters(active.map((key) => `${prefix}${key}`));
 
   const setFilter = useCallback(
     (key: K, value: string | undefined) => update({ [`${prefix}${key}`]: value, [`${prefix}page`]: undefined }),

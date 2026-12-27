@@ -51,7 +51,10 @@ describe("matchAssistantScreen", () => {
   });
 });
 
-function Probe({ access, language = "es", leaf, override, dirty, assistantDirty, filterKeys }: {
+const folderId = "01900000-0000-7000-8000-000000000009";
+const formFilters = ["status", "folder"];
+
+function Probe({ access, language = "es", leaf, override, dirty, assistantDirty, filterKeys, filterPrefix }: {
   access: Access;
   language?: string;
   leaf?: string;
@@ -59,12 +62,13 @@ function Probe({ access, language = "es", leaf, override, dirty, assistantDirty,
   dirty?: boolean;
   assistantDirty?: boolean;
   filterKeys?: readonly string[];
+  filterPrefix?: string;
 }) {
   useBreadcrumbLeaf(leaf);
   useAssistantContext(override);
   useUnsavedWork(Boolean(dirty));
   useUnsavedWork(Boolean(assistantDirty), { assistantContext: false });
-  useFilters(filterKeys ?? []);
+  useFilters(filterKeys ?? [], filterPrefix);
   const resolved = useResolvedAssistantContext(access, language);
   return <pre data-testid="resolved">{JSON.stringify(resolved)}</pre>;
 }
@@ -86,6 +90,25 @@ describe("useResolvedAssistantContext", () => {
       filtered: true,
       unsaved: true,
     });
+  });
+
+  // La carpeta es a la vez un filtro del listado y el registro de la pantalla: parada en una, no hay nada filtrado.
+  it.each([
+    ["una carpeta sin otro filtro", `/org/formularios?folder=${folderId}`, "", undefined],
+    ["una carpeta con un estado", `/org/formularios?folder=${folderId}&status=Published`, "", true],
+    ["«Sin carpeta»", "/org/formularios?folder=none", "", true],
+    ["Catálogos con una carpeta", `/org/formularios/catalogos?folder=${folderId}`, "", true],
+    ["el listado con un estado", "/org/formularios?status=Published", "", true],
+    ["el listado sin nada", "/org/formularios", "", undefined],
+    ["otra lista de la misma pantalla, con su propio filtro", `/org/formularios?folder=${folderId}&historial-folder=${folderId}`, "historial-", true],
+  ])("%s: filtered es lo que espera la IA", (_, entry, prefix, expected) => {
+    render(
+      <MemoryRouter initialEntries={[entry]}>
+        <Probe access="business" filterKeys={formFilters} filterPrefix={prefix} />
+      </MemoryRouter>,
+    );
+    const data = JSON.parse(screen.getByTestId("resolved").textContent ?? "null");
+    expect(data.requestContext.filtered).toBe(expected);
   });
 
   it("no marca unsaved cuando el único borrador es del propio compositor del Asistente", () => {
