@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
+import { compile } from "tailwindcss";
 import { brands } from "./shared/lib/brand";
 import { describe, expect, it } from "vitest";
 
@@ -277,6 +278,22 @@ describe("tema aprobado", () => {
     expect(linkProblems).toEqual([]);
     expect(readText(path.join(srcDir, "shared/ui/Page.tsx"))).toMatch(/const barTextClass = "[^"]*text-\[var\(--marca-tx\)\][^"]*hover:underline/);
     expect(readText(path.join(srcDir, "shared/ui/DataTable.tsx"))).not.toMatch(/data-slot="sort-hint"[^>]*text-\[var\(--t3\)\]/);
+  });
+
+  // La marca cambia la letra escribiendo `--font-sans`. En un `@theme inline`, Tailwind copia el valor en lugar de nombrar la
+  // variable, y la app entera se queda en Inter aunque la variable cambie. Por eso se mira la hoja ya compilada.
+  it("toma de --font-sans la letra de toda la app", async () => {
+    const compiled = (await compile(css, {
+      base: srcDir,
+      loadStylesheet: async (id) => {
+        const file = path.resolve(srcDir, "../node_modules", id, "index.css");
+        return { path: file, base: path.dirname(file), content: readText(file) };
+      },
+    })).build(["font-sans"]);
+    const value = (pattern: RegExp) => pattern.exec(compiled)?.[1].trim();
+    expect(value(/--default-font-family:([^;]+);/)).toBe("var(--font-sans)");
+    expect(value(/\.font-sans\s*\{\s*font-family:([^;]+);/)).toBe("var(--font-sans)");
+    expect(value(/--font-sans:([^;]+);/)).toMatch(/^"Inter Variable", Inter,/);
   });
 
   it("declara todos los tokens de color de tema.md", () => {

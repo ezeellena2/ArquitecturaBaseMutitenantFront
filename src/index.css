@@ -489,8 +489,12 @@
 }
 @media print { .brand-selector { display: none; } }
 
-@theme inline {
+/* La letra sigue a la variable, para que la marca la pueda cambiar: con `inline`, Tailwind copia el valor. */
+@theme {
   --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
