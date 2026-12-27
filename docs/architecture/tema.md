@@ -8,7 +8,7 @@ Mandan los ocho tableros «Criterio» y, para cada pantalla, [su tablero aprobad
 
 Con la [biblioteca V1E](../design/estudio/V1E-Sistema/guia.md) contrastá el mismo acceso y estado en `generico`, `nexobyte`, `tower-travel` y `del-sud`. Compará las reglas de `src/index.css` con el adaptador del Estudio. En Del Sud verificá especialmente cabecera azul, lateral claro, logo y selección. Original conserva la fuente histórica. La variante de marca deja intactos permisos, secuencia, mensajes, importes y estados.
 
-Usá `--marca` para la acción y los tokens de foco y estado para su función. Reservá `--portada` y `--detalle` para los usos definidos en ingreso. Al revisar una propuesta respetá por separado la identidad del sitio público, los documentos emitidos y las plantillas de comunicación. Una captura de marca del Estudio nunca redefine esos recursos.
+Usá `--marca-boton` con `--marca-boton-tx` para el botón principal, `--marca` para lo marcado, `--marca-tx` para un enlace, y los tokens de foco y estado para su función. Reservá `--portada` y `--detalle` para los usos definidos en ingreso. Al revisar una propuesta respetá por separado la identidad del sitio público, los documentos emitidos y las plantillas de comunicación. Una captura de marca del Estudio nunca redefine esos recursos.
 
 ## Colores
 
@@ -52,7 +52,7 @@ Los enlaces personales usan `/login?marca=generico` y los de empresa `/login/emp
 | `--sugerencia-tx` | `oklch(0.3 0.06 140)` | texto de la tarjeta de sugerencia del teléfono (M-Inicio-Personal) |
 | `--marca-tx` | `#00695e` | texto sobre `--marca-t` y el ítem activo del menú |
 | `--portada-fin` | `var(--marca)` | punta final del degradé de la banda de portada (`page-cover`) |
-| `--cab-acento` | `var(--marca-tx)` | texto e indicador de la columna que ordena en encabezados de tabla |
+| `--cab-acento` | `var(--marca-tx)` | todo texto de marca sobre un encabezado `--cab`, también la columna que ordena. Ahí adentro `--marca-tx` ya vale esto: lo da una regla de `index.css` |
 | `--cabecera-titulo` | `var(--superficie)` | texto principal sobre una barra superior de color (`[data-cabecera]`) |
 | `--fondo` | `#f6f8fc` | fondo de la pantalla |
 | `--cab` | `#edf2f9` | encabezados gris frío de tablas, cajas y diálogos |
@@ -105,9 +105,10 @@ El estado es un **punto de 8 px y la palabra, sin fondo** («Criterio · Tablas 
 - **Sin sombras, salvo en menús, desplegables y tooltips** (173): la profundidad la dan el borde de 1 px y el escalón de luz entre el fondo y la superficie. Queda `--sombra-menu`, en los menús, los desplegables y los tooltips; salieron las de las tarjetas, los botones, los diálogos, el aviso de abajo, la flecha del menú lateral, las hojas, la franja y el «+» del teléfono, la tarjeta de la página pública y la del directorio. Un anillo de foco o un borde dibujado con `box-shadow` (`0 0 0 1px`, `inset`) no es una sombra y queda. `theme-tokens.test.ts` frena otra.
 - Tarjetas (filtros y tablas) con radio de 16 px (7 en la compu), borde `--borde` y sin sombra.
 - **Cajas de un formulario** («Criterio · Formularios», `.caja2`; `Section`): borde `--borde`, radio de 12 px y sin sombra; el encabezado gris frío de 40 lleva la línea `--borde-cab` y el botón chico a 4 del borde.
-- Botones normales de 36 px y 14 px de texto; los compactos, de 32 px y 13 px. Ambos usan radio de 8 px, que es **el radio de un control**. El principal es sólido en `--marca`, sin degradé ni sombra, y `--marca-h` al pasar el mouse (173); el botón que confirma algo que destruye es sólido en `--peligro` (161).
+- Botones normales de 36 px y 14 px de texto; los compactos, de 32 px y 13 px. Ambos usan radio de 8 px, que es **el radio de un control**. El principal es sólido en `--marca-boton`, con el texto en `--marca-boton-tx`, sin degradé ni sombra, y `--marca-boton-h` al pasar el mouse (173); el botón que confirma algo que destruye es sólido en `--peligro` (161).
 - **Filtros, etiquetas y contadores** (173): los filtros y las etiquetas, con el radio de un control, nunca en pastilla; un contador (el de una pestaña, el de una opción del menú) va como texto, sin fondo. El número de la campana es un cuadrado chico con el mismo radio.
 - **Tablas:** si queda poco espacio entre los 768 y los 1280 px de pantalla, las columnas se reparten por contenido y, si hace falta, se desplaza solo la tabla. El encabezado sobre `--cab`, filas alternadas (`--fila-alterna` desde la primera) y encabezados que bajan de línea en lugar de pisarse. **Entre columnas va una línea fina** del tono de la que separa las filas, en el encabezado y en el cuerpo. Es una sombra interior de la celda y no un borde, así una columna fija se la lleva al desplazar. La última fila conserva su línea, salvo que la tabla toque el borde de su caja (137).
+- **Letra:** la de toda la app sale de `--font-sans`, Inter. Las otras seis que va a poder elegir una organización están en `src/shared/brand/`, ajustadas al ancho y al alto de Inter, y su licencia se publica en `licencias-letras.txt`.
 - **Marca:** el nombre del producto, en 700, sin cuadrado ni degradé (173). El menú lateral usa `--lateral-acento` y las pantallas públicas usan `--t1`. Reemplaza el cuadrado con degradé de `--marca` a `--marca-2` y su sombra.
 - **Banda de la página:** el título y su segunda línea, sin ícono de la sección; una pantalla interna lleva «‹» antes del título (173).
 - **Avatar:** un cuadrado chico con la inicial, relleno de `--marca` y la letra blanca en 600, con radio de 6: 32 en la barra de arriba y en el pie del menú (173). En el lateral grafito los tonos se invierten. Sin círculo ni degradé. En la cabecera de tu menú y en las filas del teléfono conserva su medida, también cuadrado (radio de 8 hasta 44 y de 12 más grande); el de una invitación sin cuenta, gris.
