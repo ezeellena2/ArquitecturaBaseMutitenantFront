@@ -46,7 +46,7 @@ function ScreenReferenceChip({ resolved, detached, onDetach, onReattach }: {
   }
   return (
     <div className="mx-3.5 mt-3 flex min-h-9.5 shrink-0 items-center gap-2 rounded-lg bg-[var(--marca-t)] py-1.5 pl-3 pr-1.5 text-[0.8125rem] text-[var(--marca-tx)]">
-      <span className="shrink-0 opacity-85">{t("panel.inScreen")}</span>
+      <span className="shrink-0">{t("panel.inScreen")}</span>
       <strong className="min-w-0 flex-1 font-semibold [overflow-wrap:anywhere]">{resolved.chipLabel}</strong>
       <button
         type="button"

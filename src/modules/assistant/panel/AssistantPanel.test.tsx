@@ -214,10 +214,14 @@ describe("AssistantPanel · ícono en cada pantalla (E1a · F3)", () => {
     await app.user.type(input, "Borrador sin guardar");
 
     const trigger = screen.getByRole("button", { name: "Preguntarle al Asistente" });
+    // Por acá lo encuentra la regla de la barra azul (`theme-tokens.test.ts` mide sus colores).
+    expect(trigger).toHaveAttribute("data-slot", "panel-trigger");
     await app.user.click(trigger);
 
     const panel = await screen.findByRole("region", { name: "Asistente" });
     expect(await within(panel).findByText("Estás en")).toBeVisible();
+    // Atenuado quedaba por debajo de 4,5:1 sobre el tinte de la marca.
+    expect(within(panel).getByText("Estás en").className).not.toMatch(/opacity-/);
     expect(within(panel).getByText("Rol · Vendedores")).toBeVisible();
     expect(within(panel).getByText("¿Qué querés saber de Vendedores?")).toBeVisible();
     expect(input).toHaveValue("Borrador sin guardar");

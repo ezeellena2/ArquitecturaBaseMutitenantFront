@@ -250,6 +250,13 @@
     box-shadow: inset 0.2143rem 0 var(--lateral-indicador);
   }
   [data-brand="del-sud"] :is(.menu-lateral, .menu-panel) .menu-activo::before { display: none; }
+  /* El botón del Asistente, sobre la barra de color: el tinte, el relleno y su texto salen de la barra. Aparte de la campana,
+     que solo cambia dos. */
+  [data-brand="del-sud"] .app-topbar [data-slot="panel-trigger"] {
+    --marca-t: var(--cabecera-hover);
+    --marca: var(--cabecera-acento);
+    --superficie: var(--cabecera-fondo);
+  }
   [data-brand="tower-travel"] .menu-lateral .menu-activo svg:first-child { color: var(--lateral-acento); }
   [data-brand="del-sud"] .auth-column { box-shadow: inset .55rem 0 var(--detalle); }
   [data-brand] .auth-content h1 {

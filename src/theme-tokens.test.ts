@@ -48,6 +48,12 @@ function contrast(first: string, second: string, palette = css): number {
   return (values[0] + 0.05) / (values[1] + 0.05);
 }
 
+/** Los colores que ve un elemento: cada variable de su regla se resuelve con lo que hereda, como en el navegador. */
+function inherit(rule: string, parent: string): string {
+  const own = [...rule.matchAll(/(--[a-z][a-z0-9-]*):/g)].map(([, name]) => `${name}: ${token(name, `${rule}\n${parent}`)};`);
+  return `${own.join("\n")}\n${parent}`;
+}
+
 function filesIn(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const file = path.join(dir, entry.name);
@@ -162,6 +168,25 @@ describe("tema aprobado", () => {
       expect(contrast("--lateral-titulo", "--lateral", palette)).toBeGreaterThanOrEqual(4.5);
     }
     if (brand === "nexobyte") expect(contrast("--detalle", "--portada", palette)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  // E1a, corrección 11. En Del Sud la barra de arriba es azul y cambia el texto de la marca, no su tinte: el botón del
+  // Asistente quedaba celeste sobre celeste (1,14). Cerrado es texto sobre tinte; abierto, al revés, relleno de la marca.
+  it.each(brands)("en %s se leen el botón del Asistente, cerrado y abierto, y su panel", (brand) => {
+    const ownRule = (selector: string) => {
+      const start = [`[data-brand="${brand}"] ${selector} {`, `[data-cabecera] ${selector} {`].find((candidate) => css.includes(candidate));
+      return start && brand === "del-sud" ? css.split(start)[1].split("}")[0] : "";
+    };
+    const page = inherit(css.split(`:root[data-brand="${brand}"] {`)[1].split("}")[0] + css.split(":root[data-brand] {")[1].split("}")[0], css);
+    const topbar = inherit(ownRule(":is(.app-topbar, .portal-header, .menu-cabecera)"), page);
+    const button = inherit(ownRule('.app-topbar [data-slot="panel-trigger"]'), topbar);
+
+    expect(contrast("--marca-tx", "--marca-t", button), "cerrado").toBeGreaterThanOrEqual(4.5);
+    expect(contrast("--superficie", "--marca", button), "abierto").toBeGreaterThanOrEqual(4.5);
+    expect(contrast("--marca", brand === "del-sud" ? "--cabecera-fondo" : "--superficie", button), "el borde").toBeGreaterThanOrEqual(3);
+    for (const [text, background] of [["--marca-tx", "--marca-t"], ["--t2", "--superficie"], ["--t2", "--s2"], ["--t1", "--superficie"]]) {
+      expect(contrast(text, background, page), `panel: ${text} / ${background}`).toBeGreaterThanOrEqual(4.5);
+    }
   });
 
   // E1a, corrección 10. Entre 768 y 1180, con un segundo menú abierto, a la barra le quedan de 350 a 690 px, y el Asistente, la

@@ -270,6 +270,7 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
     <button
       ref={sidePanelTriggerRef}
       type="button"
+      data-slot="panel-trigger"
       aria-expanded={sidePanelOpen}
       aria-label={t(sidePanel.buttonLabelKey)}
       onClick={toggleSidePanel}
