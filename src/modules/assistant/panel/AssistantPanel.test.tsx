@@ -242,16 +242,21 @@ describe("AssistantPanel · ícono en cada pantalla (E1a · F3)", () => {
     expect(await within(panel).findByText("Estás en")).toBeVisible();
     // Atenuado quedaba por debajo de 4,5:1 sobre el tinte de la marca.
     expect(within(panel).getByText("Estás en").className).not.toMatch(/opacity-/);
-    expect(within(panel).getByText("Rol · Vendedores")).toBeVisible();
+    expect(within(panel).getByText("Roles · Vendedores")).toBeVisible();
     expect(within(panel).getByText("¿Qué querés saber de Vendedores?")).toBeVisible();
+    expect(within(panel).getByText("Contesto con tus permisos, sobre lo que estás viendo.")).toBeVisible();
+    // La caja del panel es angosta: el texto largo del Inicio ocupaba dos renglones.
+    expect(within(panel).getByRole("textbox", { name: "Tu consulta" })).toHaveAttribute("placeholder", "Preguntá algo");
     expect(input).toHaveValue("Borrador sin guardar");
     expect(await axe(app.container)).toHaveNoViolations();
 
     // Quitar y volver a usar la referencia a la pantalla.
     await app.user.click(within(panel).getByRole("button", { name: "Quitar la referencia a esta pantalla" }));
     expect(within(panel).getByText("Sin pantalla de referencia")).toBeVisible();
+    // Sin la referencia no promete contestar sobre la pantalla.
+    expect(within(panel).getByText("Contesto con tus permisos.")).toBeVisible();
     await app.user.click(within(panel).getByRole("button", { name: "Usar esta" }));
-    expect(within(panel).getByText("Rol · Vendedores")).toBeVisible();
+    expect(within(panel).getByText("Roles · Vendedores")).toBeVisible();
 
     // Tocar una pregunta sugerida envía el contexto de pantalla con el registro.
     const suggestion = within(panel).getByRole("button", { name: "¿Quiénes tienen este rol?" });
@@ -277,6 +282,7 @@ describe("AssistantPanel · ícono en cada pantalla (E1a · F3)", () => {
     const panel = await screen.findByRole("region", { name: "Asistente" });
     const box = await within(panel).findByRole("textbox", { name: "Tu consulta" });
     expect(within(panel).queryByText("Estás en")).not.toBeInTheDocument();
+    expect(within(panel).getByText("Contesto con tus permisos.")).toBeVisible();
     await app.user.type(box, "Hola{Enter}");
     await waitFor(() => expect(sentBodies).toHaveLength(1));
     expect(sentBodies[0]?.context).toBeUndefined();

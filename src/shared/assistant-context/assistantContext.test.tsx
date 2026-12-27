@@ -81,7 +81,7 @@ describe("useResolvedAssistantContext", () => {
       </MemoryRouter>,
     );
     const data = JSON.parse(screen.getByTestId("resolved").textContent ?? "null");
-    expect(data.chipLabel).toBe("Rol · Vendedores");
+    expect(data.chipLabel).toBe("Roles · Vendedores");
     expect(data.leafName).toBe("Vendedores");
     expect(data.asks.length).toBeGreaterThan(0);
     expect(data.requestContext).toEqual({
@@ -90,6 +90,20 @@ describe("useResolvedAssistantContext", () => {
       filtered: true,
       unsaved: true,
     });
+  });
+
+  // Tablero IA-CtxRol: la ficha se nombra por su listado. «Rol» queda para el enlace «Ver rol», que arma el servidor.
+  it.each([
+    ["business", "/org/roles/role-42", "es", "Vendedores", "Roles · Vendedores"],
+    ["business", "/org/roles/role-42", "en", "Sales", "Roles · Sales"],
+    ["business", "/org/empresas/company-1", "es", "Delta Norte", "Empresas · Delta Norte"],
+    ["platform", "/plataforma/organizaciones/tenant-1", "en", "Delta Group", "Organizations · Delta Group"],
+    ["business", "/org/usuarios/member-1", "es", undefined, "Usuarios"],
+    ["business", "/org/usuarios", "es", undefined, "Usuarios"],
+    ["business", "/org/roles/nuevo", "es", undefined, "Nuevo rol"],
+  ] as const)("%s %s en %s con «%s» dice «%s»", (access, entry, language, leaf, expected) => {
+    render(<MemoryRouter initialEntries={[entry]}><Probe access={access} language={language} leaf={leaf} /></MemoryRouter>);
+    expect(JSON.parse(screen.getByTestId("resolved").textContent ?? "null").chipLabel).toBe(expected);
   });
 
   // La carpeta es a la vez un filtro del listado y el registro de la pantalla: parada en una, no hay nada filtrado.

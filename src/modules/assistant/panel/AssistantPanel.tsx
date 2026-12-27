@@ -69,11 +69,11 @@ function PanelEmptyState({ resolved, detached, contextEnabled, personal, disable
   onAsk: (prompt: string) => void;
 }) {
   const { t } = useTranslation("assistant");
-  const title = !detached && contextEnabled && resolved?.leafName
-    ? t("panel.askAbout", { name: resolved.leafName })
-    : t("panel.askTitle");
-  const subtitle = personal ? t("panel.askPersonalSubtitle") : t("panel.askSubtitle");
-  const asks = !detached && contextEnabled && resolved ? resolved.asks.slice(0, 3) : [];
+  // Lo que se dice de la pantalla vale solo si la pregunta la lleva: con el contexto prendido y sin quitar la referencia.
+  const screen = !detached && contextEnabled ? resolved : null;
+  const title = screen?.leafName ? t("panel.askAbout", { name: screen.leafName }) : t("panel.askTitle");
+  const subtitle = personal ? t("panel.askPersonalSubtitle") : screen ? t("panel.askSubtitle") : t("panel.askPlainSubtitle");
+  const asks = screen?.asks.slice(0, 3) ?? [];
   return (
     <div className="flex flex-1 flex-col gap-4 overflow-auto px-4 py-5">
       <div className="mt-2">

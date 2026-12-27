@@ -16,6 +16,9 @@ import {
 import { matchAssistantScreen, type AssistantContextRecord } from "./matchScreen";
 import { recordQueryKeys } from "./matchScreenRoute";
 
+// La ficha de algo se declara con la clave de su listado y este final: `business.roles` y `business.roles.detail`.
+const detailSuffix = ".detail";
+
 export interface ResolvedAssistantContext {
   readonly screen: AssistantScreenContract;
   readonly screenName: string;
@@ -55,7 +58,12 @@ export function useResolvedAssistantContext(
     const leaf = record && breadcrumbLeaf && breadcrumbLeaf.trim() && breadcrumbLeaf.trim() !== screenName
       ? breadcrumbLeaf.trim()
       : undefined;
-    const chipLabel = leaf ? `${screenName} · ${leaf}` : screenName;
+    // «Estás en Roles · Vendedores»: la ficha se nombra por su listado, y su nombre propio queda para el enlace «Ver rol».
+    const list = screen.key.endsWith(detailSuffix)
+      ? assistantScreens.find((item) => item.access === access && item.key === screen.key.slice(0, -detailSuffix.length))
+      : undefined;
+    const placeName = list ? (list.texts[lang] ?? list.texts.es).name : screenName;
+    const chipLabel = leaf ? `${placeName} · ${leaf}` : placeName;
     // La clave que dice en qué registro está la pantalla no filtra nada: es la carpeta que se está mirando. Sí filtra si no
     // trae un identificador, como «Sin carpeta».
     const recordKeys = matched ? recordQueryKeys(matched.screen.route) : [];

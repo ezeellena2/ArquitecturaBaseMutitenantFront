@@ -88,6 +88,7 @@
     "askTitle": "¿Qué querés saber?",
     "askAbout": "¿Qué querés saber de {{name}}?",
     "askSubtitle": "Contesto con tus permisos, sobre lo que estás viendo.",
+    "askPlainSubtitle": "Contesto con tus permisos.",
     "askPersonalSubtitle": "Contesto solo sobre lo tuyo."
   },
   "policy": {

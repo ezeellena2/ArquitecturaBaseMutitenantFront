@@ -108,7 +108,7 @@ export function AssistantWorkspace({ props, session, state, panel }: {
     onActions={phone ? (conversation) => { setHistoryOpen(false); setPhoneActions({ title: assistantConversationTitle(conversation, t), items: actions(conversation) }); } : undefined} />;
   const editingProposal = !!selectedId && runtime.messages.some(({ proposal }) => proposal &&
     (proposal.kind === "action" ? !phone : proposal.state === "new"));
-  const placeholder = editingProposal ? t("composer.proposalPlaceholder") : phone ? t("composer.phonePlaceholder")
+  const placeholder = editingProposal ? t("composer.proposalPlaceholder") : phone || panel ? t("composer.phonePlaceholder")
     : t(`composer.${scope.access}Placeholder`, { organization: props.organizationName ?? t("composer.organization") });
   const unavailable = !configured || limited || notice || !!selectedId && !runtime.canSend && !runtime.isPending;
   const composer = <AttachmentComposer key={generation} limits={state} files={files} errorId={hasAttachmentError ? fileErrorId : undefined}
