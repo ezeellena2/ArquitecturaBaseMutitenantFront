@@ -1,3 +1,4 @@
+/** Decide por el código de cada falla qué dice el Asistente y si ofrece «Reintentar», avisa junto a la caja o se cierra. */
 import type { TFunction } from "i18next";
 import type { AssistantErrorEventResponse } from "@/modules/assistant/api/types";
 import { ApiError } from "@/shared/api/ApiError";

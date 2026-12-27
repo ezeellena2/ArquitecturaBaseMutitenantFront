@@ -1,3 +1,4 @@
+/** Convierte los enlaces que devuelve la IA en pantallas de la app: solo las conocidas, con permiso y con un identificador válido. */
 import { toSearch } from "@/shared/api/toSearch";
 import type { AssistantLinkResponse, AssistantRouteKey } from "@/modules/assistant/api/types";
 import { isUuid } from "@/shared/lib/uuid";

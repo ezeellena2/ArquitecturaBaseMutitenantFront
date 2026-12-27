@@ -142,9 +142,7 @@ src/modules/assistant/components/AudioRecorder.tsx
 src/modules/assistant/components/ConversationDialog.tsx
 src/modules/assistant/components/ConversationList.tsx
 src/modules/assistant/components/NotConfigured.tsx
-src/modules/assistant/errors.ts
 src/modules/assistant/lib/assistantFiles.ts
-src/modules/assistant/lib/assistantLinks.ts
 src/modules/assistant/lib/audioRecording.ts
 src/modules/assistant/pages/RegisteredAssistant.tsx
 src/modules/assistant/policy/OrganizationAssistantPolicy.tsx
