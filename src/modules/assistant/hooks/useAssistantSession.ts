@@ -47,10 +47,10 @@ export function useAssistantSession(props: AssistantHomeProps) {
   // atrás o elegir otra no la repone. Si ya no existe o es ajena, su 404 sigue el camino de siempre (`recoverConversation`).
   const location = useLocation();
   const navigate = useNavigate();
-  const { remembers = false } = props;
-  const remember = (change: Partial<PanelMemory>) => { if (remembers) rememberInPanel(client, scope, change); };
+  const { aside = false } = props;
+  const remember = (change: Partial<PanelMemory>) => { if (aside) rememberInPanel(client, scope, change); };
   const [selectedId, setSelectedId] = useState<string | null>(() => takeAssistantConversation(location.state).conversationId
-    ?? (remembers ? readPanelMemory(client, scope).conversationId : null));
+    ?? (aside ? readPanelMemory(client, scope).conversationId : null));
   const forgetReturn = useEffectEvent(() => {
     const { conversationId, rest } = takeAssistantConversation(location.state);
     if (!conversationId) return;
@@ -93,7 +93,7 @@ export function useAssistantSession(props: AssistantHomeProps) {
   const invalidFiles = files.filter((item) => item.invalid);
   const hasAttachmentError = invalidFiles.length > 0 || !!fileError;
   const operations = useAssistantOperations(scope, generation);
-  const runtime = useAssistantRuntime({ scope, conversationId: selectedId, enabled: true, ui: {
+  const runtime = useAssistantRuntime({ scope, conversationId: selectedId, enabled: true, blocksView: !aside, ui: {
     onNew: async (message) => {
       const current = latest.current;
       if (!operations.lifetime.getSnapshot() || !current.state.data?.configured || !current.state.data.noticeAccepted || current.state.data.remainingMessages === 0 || current.state.data.monthlyBudgetProgress?.status === "LimitReached" || current.state.data.monthlyLimitReached || current.detail.data?.conversation.hasDeletedAccount || current.isPending || operations.pending) throw new MessageNotSentError();
@@ -138,7 +138,7 @@ export function useAssistantSession(props: AssistantHomeProps) {
   }), [operations.lifetime]);
   useEffect(() => () => { client.removeQueries({ queryKey: assistantQueryKeyRoot(scope) }); }, [client, scope]);
   const restoreText = useEffectEvent(() => {
-    if (remembers) latest.current.runtime.thread.composer.setText(readPanelMemory(client, scope).text);
+    if (aside) latest.current.runtime.thread.composer.setText(readPanelMemory(client, scope).text);
   });
   useEffect(() => { restoreText(); }, []);
   function select(id: string | null) {

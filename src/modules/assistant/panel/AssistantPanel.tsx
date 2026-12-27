@@ -138,7 +138,7 @@ export function AssistantPanel({ me, onClose, onUnavailable }: ModuleSidePanelPr
   );
   const homeProps: AssistantHomeProps = {
     enabled: true,
-    remembers: true,
+    aside: true,
     scope,
     getContext: () => stateRef.current?.context === false || detachedRef.current ? undefined : resolvedRef.current?.requestContext,
     onUnavailable: () => {

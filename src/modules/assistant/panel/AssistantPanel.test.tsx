@@ -10,6 +10,7 @@ import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { PrivateLayoutFrame } from "@/layouts/PrivateLayoutFrame";
 import { businessNavigation } from "@/layouts/navigation/business";
 import type { AssistantMessageResponse, AssistantStateResponse, SendAssistantMessageRequest } from "@/modules/assistant/api/types";
+import { clearAccessError, getAccessError } from "@/shared/api/accessErrorStore";
 import { createQueryClient } from "@/shared/api/queryClient";
 import type { MeResponse } from "@/shared/api/types";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
@@ -22,6 +23,7 @@ import { businessE6Admin } from "@/test/mocks/currentUsers";
 import { meHandlerFor } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
 import { asPhone, atWidth } from "@/test/utils/phone";
+import { rereadAll } from "@/test/utils/rereadAll";
 import { assistantRegistration } from "../registration";
 
 const baseState: AssistantStateResponse = {
@@ -205,6 +207,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  clearAccessError();
 });
 
 describe("AssistantPanel · ícono en cada pantalla (E1a · F3)", () => {
@@ -395,6 +398,9 @@ describe("AssistantPanel · ícono en cada pantalla (E1a · F3)", () => {
   });
 });
 
+// Escriben tecla por tecla y abren el panel dos o tres veces: con la máquina cargada pasan de los 5 segundos.
+const longTrip = 15_000;
+
 describe("AssistantPanel · cerrarlo no pierde la charla (E1a · corrección 9)", () => {
   beforeAll(async () => {
     await import("./AssistantPanel");
@@ -451,7 +457,7 @@ describe("AssistantPanel · cerrarlo no pierde la charla (E1a · corrección 9)"
     await app.user.keyboard("{Enter}");
     await waitFor(() => expect(sentBodies.map((body) => body.text)).toEqual(["Hola", "y cuántos son de Norte"]));
     expect(created).toBe(1);
-  }, 15_000);
+  }, longTrip);
 
   it("lo escrito vuelve aunque todavía no haya una conversación", async () => {
     const app = mountPanel("/org/roles/role-1");
@@ -480,7 +486,7 @@ describe("AssistantPanel · cerrarlo no pierde la charla (E1a · corrección 9)"
     await waitFor(() => expect(box).toBeEnabled());
     await closePanel(app);
     expect(await openBox(app)).toHaveValue("");
-  }, 15_000);
+  }, longTrip);
 
   it("«Nueva conversación» empieza de cero, también después de cerrar y abrir", async () => {
     const app = mountPanel("/org/roles/role-1");
@@ -541,7 +547,7 @@ describe("AssistantPanel · cerrarlo no pierde la charla (E1a · corrección 9)"
     expect(await openBox(app)).toHaveValue("");
     expect(await screen.findByText("¿Qué querés saber de Vendedores?")).toBeVisible();
     expect(screen.queryByText("No encontramos esa conversación.")).not.toBeInTheDocument();
-  }, 15_000);
+  }, longTrip);
 
   it("si la conversación ya no está, avisa una vez y empieza de cero", async () => {
     const app = mountPanel("/org/roles/role-1");
@@ -701,6 +707,18 @@ describe("AssistantPanel · le apagan el módulo con el panel abierto (E1a)", ()
     turnOff("Features.Module.NotFound");
     await app.user.keyboard("y ahora{Enter}");
     await expectGone();
+  });
+
+  // Se quedó sin permiso para el Asistente y no para la pantalla: se cierra él, y lo que estaba mirando sigue ahí.
+  it("si le sacan el permiso del Asistente, se cierra sin llevarse la pantalla de al lado", async () => {
+    const app = mountPanel("/org/roles/role-1");
+    await ask(app);
+    const forbidden = () => HttpResponse.json({ code: "Http.Forbidden", detail: "No tenés permiso." }, { status: 403 });
+    server.use(http.all("/api/organization/assistant", forbidden), http.all("/api/organization/assistant/*", forbidden),
+      meHandlerFor({ ...businessWithAssistant, effectivePermissions: businessE6Admin.effectivePermissions }));
+    await rereadAll(app.client);
+    await expectGone();
+    expect(getAccessError()).toBeNull();
   });
 
   it("al guardar la conversación también", async () => {
