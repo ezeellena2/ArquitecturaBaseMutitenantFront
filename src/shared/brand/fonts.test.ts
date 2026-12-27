@@ -391,6 +391,17 @@ describe("letras de Marca (F4)", () => {
     }
   });
 
+  // La OFL pide que cada copia lleve el aviso de su autor y la licencia. Los `.woff2` traen solo el aviso.
+  it("publica con la app el aviso y la licencia de las siete", () => {
+    const flat = (text: string) => text.replace(/\s+/g, " ").trim();
+    const published = flat(readFileSync(path.join(frontRoot, "public/licencias-letras.txt"), "utf8"));
+    for (const font of brandFonts) {
+      const license = readFileSync(path.join(nodeModulesDir, font.packageName, "LICENSE"), "utf8");
+      expect(published, `Falta el aviso de ${font.label}`).toContain(`${font.label} ${flat(license.split("\n")[0])}`);
+      expect(published, `Falta la licencia de ${font.label}`).toContain(flat(license.slice(license.indexOf("SIL OPEN FONT LICENSE"))));
+    }
+  });
+
   it("descarga solo la letra elegida, conserva Inter sin pedir red y reintenta si falla", async () => {
     const spies: Record<DynamicBrandFontKey, ReturnType<typeof vi.fn<() => Promise<unknown>>>> = {
       "public-sans": vi.fn(async () => ({})),
