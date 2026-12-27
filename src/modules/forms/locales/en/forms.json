@@ -208,7 +208,7 @@
         "deprecated": "Already deprecated on WhatsApp.",
         "deprecatedAt": "Deprecated on WhatsApp on {{at}}.",
         "uncertain": "Unconfirmed on WhatsApp. We keep checking without asking again.",
-        "needsAttention": "Couldn't deprecate on WhatsApp: it was rejected after four attempts. Nothing about the form is blocked."
+        "needsAttention": "Couldn't deprecate on WhatsApp: it was rejected or not confirmed after several attempts. Nothing about the form is blocked."
       },
       "published": "Published"
     },
@@ -250,7 +250,7 @@
       "uncertain": "Unconfirmed on WhatsApp",
       "uncertainHelp": "We keep checking without asking again.",
       "needsAttention": "Couldn't deprecate on WhatsApp",
-      "needsAttentionHelp": "WhatsApp rejected it after four attempts. Nothing about the form is blocked."
+      "needsAttentionHelp": "WhatsApp rejected it or didn't confirm it after several attempts. Nothing about the form is blocked."
     }
   },
   "approval": {
