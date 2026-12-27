@@ -164,6 +164,25 @@ describe("tema aprobado", () => {
     if (brand === "nexobyte") expect(contrast("--detalle", "--portada", palette)).toBeGreaterThanOrEqual(4.5);
   });
 
+  // E1a, corrección 10. Entre 768 y 1180, con un segundo menú abierto, a la barra le quedan de 350 a 690 px, y el Asistente, la
+  // campana y tu menú se apretaban hasta partir tu nombre letra por letra. Esta es la cuenta de flexbox con los números de
+  // index.css; los renglones de verdad se miran en un navegador.
+  it.each([[768, 3], [820, 3], [900, 2], [1100, 2], [1180, 2]])("a %i con el segundo menú, la barra de arriba no pasa de %i renglones y deja lugar para tu nombre", (viewport, rows) => {
+    const rem = (pattern: RegExp) => Number(pattern.exec(css)?.[1]);
+    const ownRowForCrumbs = rem(/@container app-topbar \(max-width: ([\d.]+)rem\) \{\s*\.app-topbar > :first-child/);
+    const accountBasis = rem(/\.app-topbar > :last-child \{ max-width: none; flex: 1 1 ([\d.]+)(?:rem)?;/);
+    const tightBrands = rem(/@container app-topbar \(max-width: ([\d.]+)rem\) \{\s*\.compact\.brand-selector/);
+    // Los menús, de Sidebar y AdminPanel; el relleno y la separación, de Topbar. Desde 1024 con mouse, 1 rem son 14.
+    const desktop = viewport >= 1024;
+    const width = viewport / (desktop ? 14 : 16) - (desktop ? 15.875 + 16.4375 : 11.5 + 12) - 2 * 1.375;
+    const brandsWidth = 0.5 + (width <= tightBrands ? 4 * 1.95 : 4 * 2.35 + 3 * 0.2);
+    const beside = brandsWidth + 0.75 + accountBasis <= width;
+
+    expect(width).toBeLessThanOrEqual(ownRowForCrumbs);
+    expect(beside ? 2 : 3).toBeLessThanOrEqual(rows);
+    expect(beside ? width - brandsWidth - 0.75 : width).toBeGreaterThanOrEqual(20);
+  });
+
   it("mantiene el contraste del menú grafito, la selección, el foco y la tabla", () => {
     for (const background of ["--lateral", "--lateral-hover", "--lateral-activo"]) {
       for (const foreground of ["--lateral-texto", "--lateral-tenue", "--lateral-acento", "--lateral-seleccion"]) {

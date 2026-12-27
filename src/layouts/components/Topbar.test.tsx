@@ -29,4 +29,27 @@ describe("Topbar", () => {
     expect(screen.getByText("Inicio").compareDocumentPosition(screen.getByRole("button", { name: "Avisos" })))
       .toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
+
+  // Ocupa más de un renglón si no entra (E1a, corrección 10): lo que una pantalla abre al costado empieza donde termina.
+  it("le dice su alto al marco y lo actualiza cuando cambia", () => {
+    let resized = () => {};
+    vi.stubGlobal("ResizeObserver", class {
+      constructor(callback: () => void) { resized = callback; }
+      observe() {}
+      disconnect() {}
+    });
+    let height = 78;
+    const rect = vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(() => ({ height }) as DOMRect);
+    try {
+      const { container } = render(<Topbar />);
+      resized();
+      expect(container.style.getPropertyValue("--alto-barra")).toBe("78px");
+      height = 52;
+      resized();
+      expect(container.style.getPropertyValue("--alto-barra")).toBe("52px");
+    } finally {
+      rect.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  });
 });

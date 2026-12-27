@@ -286,9 +286,11 @@
 }
 .app-topbar > :first-child { flex: 1 1 0; }
 .app-topbar > :last-child { flex-shrink: 0; }
-@container app-topbar (max-width: 40rem) {
+/* Con un segundo menú abierto, entre 768 y 1180, las migas van en su renglón. El Asistente, la campana y tu menú siguen al
+   lado de las marcas solo si les quedan 20,5rem; si no, bajan al suyo en vez de apretarse hasta partir tu nombre por letra. */
+@container app-topbar (max-width: 50rem) {
   .app-topbar > :first-child { flex-basis: 100%; margin-top: .6rem; }
-  .app-topbar > :last-child { max-width: none; flex: 1 1 0; justify-content: flex-end; }
+  .app-topbar > :last-child { max-width: none; flex: 1 1 20.5rem; justify-content: flex-end; }
   .app-topbar > .brand-selector { margin-bottom: .4rem; }
 }
 .brand-selector button, .brand-access > * {
@@ -321,7 +323,7 @@
 [data-swatch="tower-travel"] { background: linear-gradient(110deg, #122256 50%, #e82173 50%); }
 [data-swatch="del-sud"] { background: linear-gradient(110deg, #00529a 50%, #19c2d8 50%); }
 .compact.brand-selector button { width: 2.35rem; min-height: 2.35rem; padding: 0; }
-@container app-topbar (max-width: 23rem) {
+@container app-topbar (max-width: 32rem) {
   .compact.brand-selector { gap: 0; }
   .compact.brand-selector button { width: 1.95rem; }
 }

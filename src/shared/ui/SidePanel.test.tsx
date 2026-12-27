@@ -59,6 +59,8 @@ describe("SidePanel (pieza base, tablero FRM-Respuesta)", () => {
     const dialog = screen.getByRole("dialog", { name: "Respuesta VIS-000126" });
     expect(dialog).toHaveFocus();
     expect(dialog).not.toHaveAttribute("aria-modal");
+    // Debajo de la barra, que puede ocupar más de un renglón (`Topbar` publica su alto).
+    expect(dialog).toHaveClass("top-[var(--alto-barra,3.25rem)]");
     expect(within(dialog).getByText("La respondió Tomás Acosta por WhatsApp el 13/10/2026, 15:30")).toBeInTheDocument();
     expect(within(dialog).getByText("2 de 4")).toBeInTheDocument();
     expect(within(dialog).getByText("Contenido de la respuesta")).toBeInTheDocument();

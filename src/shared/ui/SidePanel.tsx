@@ -89,7 +89,7 @@ export function SidePanel({ open, onClose, label, title, headerActions, closeToo
   return (
     // Un `div` y no un `aside`: axe no admite `role="dialog"` en un `aside`.
     <div ref={panelRef} role="dialog" aria-label={label} tabIndex={-1}
-      className="fixed top-13 right-[var(--ancho-panel-modulo,0px)] bottom-0 z-30 flex w-140 max-w-full flex-col border-l border-[var(--borde)] bg-[var(--superficie)] text-[0.8125rem] text-[var(--t1)] outline-none">
+      className="fixed top-[var(--alto-barra,3.25rem)] right-[var(--ancho-panel-modulo,0px)] bottom-0 z-30 flex w-140 max-w-full flex-col border-l border-[var(--borde)] bg-[var(--superficie)] text-[0.8125rem] text-[var(--t1)] outline-none">
       <header className="flex min-h-14 shrink-0 items-center gap-2 border-b border-[var(--borde-cab)] bg-[var(--cab)] pr-3 pl-5">
         <div className="min-w-0 flex-1 py-2 wrap-break-word">{title}</div>
         {headerActions}
