@@ -78,6 +78,7 @@
   "title": "Asistente",
   "panel": {
     "open": "Preguntarle al Asistente",
+    "options": "Opciones de la conversación",
     "close": "Cerrar",
     "backToScreen": "Volver a la pantalla",
     "inScreen": "Estás en",

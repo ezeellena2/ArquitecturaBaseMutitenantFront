@@ -127,6 +127,7 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
   const sidePanelScopeKey = `${currentAccess ?? ""}:${user?.activeTenantId ?? ""}:${user?.id ?? ""}`;
   const [sidePanelSession, setSidePanelSession] = useState<string | null>(null);
   const sidePanelOpen = showSidePanel && sidePanelSession === sidePanelScopeKey;
+  const sidePanelRef = useRef<HTMLDivElement>(null);
   const sidePanelTriggerRef = useRef<HTMLButtonElement>(null);
   const closeSidePanel = useCallback(() => {
     setSidePanelSession(null);
@@ -146,6 +147,25 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [sidePanelOpen, closeSidePanel]);
+  // En el teléfono el panel tapa la pantalla: irse a otra lo cierra. Donde no hay ícono (el Inicio), en cualquier ancho. Se
+  // cierra al irse y no solo mientras tanto: si no, al volver se abriría solo.
+  const sidePanelScreen = showSidePanel ? pathname : null;
+  const [lastSidePanelScreen, setLastSidePanelScreen] = useState(sidePanelScreen);
+  if (lastSidePanelScreen !== sidePanelScreen) {
+    setLastSidePanelScreen(sidePanelScreen);
+    if (isMobile || sidePanelScreen === null) setSidePanelSession(null);
+  }
+  // Un enlace del panel también lo cierra si lleva a la pantalla que está debajo: ahí la dirección no cambia. Se escucha en
+  // `window`, después del enrutador; el enlace que no tomó (`defaultPrevented`) abre otra pestaña y deja esta como está.
+  useEffect(() => {
+    if (!isMobile || !sidePanelOpen) return;
+    function onClick(event: MouseEvent) {
+      const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+      if (event.defaultPrevented && link && sidePanelRef.current?.contains(link)) closeSidePanel();
+    }
+    window.addEventListener("click", onClick);
+    return () => window.removeEventListener("click", onClick);
+  }, [isMobile, sidePanelOpen, closeSidePanel]);
   const sideBySidePanel = !isMobile && !isOverlayPanel && sidePanelOpen;
   const [toggledPanel, setToggledPanel] = useState<{ pathname: string; panel: NavigationPanelKey | null; trigger?: HTMLButtonElement } | null>(null);
   const detailOf = panelEntry && isChildOfNavigationLink(panelEntry.link, cleanPath) ? panelEntry.link.moduleId : undefined;
@@ -350,7 +370,7 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
             {children ?? <Outlet />}
           </main>
           {sidePanelOpen && sidePanel ? (
-            <div data-slot="module-panel" className={cn(
+            <div ref={sidePanelRef} data-slot="module-panel" className={cn(
               "flex min-h-0 flex-col bg-[var(--superficie)] print:hidden",
               isMobile ? "fixed inset-0 z-40"
                 : isOverlayPanel ? "absolute inset-y-0 right-0 z-30 w-[25rem] max-w-full border-l border-[var(--borde)]"

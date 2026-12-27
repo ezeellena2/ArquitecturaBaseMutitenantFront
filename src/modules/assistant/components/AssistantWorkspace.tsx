@@ -47,15 +47,13 @@ export function AssistantWorkspace({ props, session, state, panel }: {
   panel?: AssistantWorkspacePanel;
 }) {
   const { t } = useTranslation("assistant");
-  const { scope, format, phone, selectedId, generation, collapsed, setCollapsed, historyOpen, setHistoryOpen, retentionOpen, setRetentionOpen, phoneActions, setPhoneActions, historyTrigger, restoreHistory, restoreRetention, restoreActions, dialog, dialogPending, files, fileError, fileErrorId, invalidFiles, hasAttachmentError, uploadingId, operations, runtime, select, quick, actions, download, retryFailed, acceptNotice, confirmDialog, closeDialog, setFileError, prepareAuthoring, clearAuthoring, currentAuthoringKind } = session;
+  const { scope, format, phone, selectedId, blockedCode: code, configured, openConversation, generation, collapsed, setCollapsed, historyOpen, setHistoryOpen, retentionOpen, setRetentionOpen, phoneActions, setPhoneActions, historyTrigger, restoreHistory, restoreRetention, restoreActions, dialog, dialogPending, files, fileError, fileErrorId, invalidFiles, hasAttachmentError, uploadingId, operations, runtime, select, quick, actions, download, retryFailed, acceptNotice, confirmDialog, closeDialog, setFileError, prepareAuthoring, clearAuthoring, currentAuthoringKind } = session;
   const location = useLocation();
   const prefilled = useRef<string | undefined>(undefined);
   const [recorded, setRecorded] = useState<{ generation: number; audio: DraftAudio; authoringKind?: AssistantAuthoringKind }>();
   const recordingIntent = useRef<{ generation: number; kind?: AssistantAuthoringKind } | undefined>(undefined);
   const [recordingGeneration, setRecordingGeneration] = useState<number>();
   const audio = scope.access === "business" && state.audioRecording && recorded?.generation === generation ? recorded.audio : undefined;
-  const code = runtime.blockedCode ?? (operations.error instanceof ApiError ? operations.error.code : null);
-  const configured = state.configured && code !== "Assistant.Settings.NotConfigured";
   const personal = scope.access === "consumer";
   const monthlyResetFromError = [operations.error, runtime.error]
     .find((item): item is ApiError => item instanceof ApiError && item.code === "Assistant.Limit.PersonalMonthlyReached")
@@ -133,6 +131,7 @@ export function AssistantWorkspace({ props, session, state, panel }: {
       </div>
       <Button type="button" variant="outline" size="sm" className="max-md:min-h-11" disabled={busy} onClick={() => setRecorded(undefined)}>{t("audio.remove")}</Button>
     </div> : undefined}
+    onWrite={session.rememberText}
     onClearDraft={clearAuthoring}
     onSendAudio={audio ? () => { void session.sendAudio(audio.requestId, recorded?.authoringKind).then((sent) => {
       if (sent) setRecorded((current) => current?.audio.requestId === audio.requestId ? undefined : current);
@@ -165,7 +164,6 @@ export function AssistantWorkspace({ props, session, state, panel }: {
   // V7F: sin una conversación abierta, el Inicio es la tarjeta del Asistente con lo demás debajo; con una, la tarjeta toma
   // todo el alto y el hilo se desplaza adentro. La caja de escribir vive en el pie de la tarjeta en los dos casos.
   const conversing = configured && !!selectedId;
-  const current = conversing && !unreadable && runtime.detail.data?.conversation.id === selectedId ? runtime.detail.data?.conversation : undefined;
   const bar = <div className="flex min-h-13 shrink-0 items-center gap-1 border-b border-[var(--borde)] px-2 md:px-3">
     {phone ? <button ref={historyTrigger} type="button" onClick={() => setHistoryOpen(true)}
       className="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-lg px-2 text-left text-[0.9375rem] font-semibold text-[var(--t2)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]">
@@ -175,7 +173,7 @@ export function AssistantWorkspace({ props, session, state, panel }: {
       <h2 className="min-w-0 flex-1 px-2 text-[0.9375rem] font-semibold">{t("title")}</h2>
     </>}
     {phone || collapsed ? <AppIconButton label={t("history.new")} className="text-[var(--marca-tx)] md:size-9" onClick={() => select(null)}><SquarePen className="size-5" aria-hidden="true" /></AppIconButton> : null}
-    {current ? <RowActions label={t("history.currentActions")} title={assistantConversationTitle(current, t)} actions={actions(current)} /> : null}
+    {openConversation ? <RowActions label={t("history.currentActions")} title={assistantConversationTitle(openConversation, t)} actions={actions(openConversation)} /> : null}
   </div>;
   const welcomeContext = scope.access === "platform" ? t("common:navigation.platform") : props.organizationName;
   const welcome = <div className={cn("flex min-w-0 flex-col gap-4 px-4 pt-8 md:px-5", phone && "min-h-0 flex-1 overflow-auto pb-4", limited && !phone && "pb-5")}>

@@ -1,5 +1,6 @@
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { StrictMode } from "react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { http, HttpResponse } from "msw";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -8,7 +9,7 @@ import { AppProviders } from "@/app/providers";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { PrivateLayoutFrame } from "@/layouts/PrivateLayoutFrame";
 import { businessNavigation } from "@/layouts/navigation/business";
-import type { AssistantStateResponse, SendAssistantMessageRequest } from "@/modules/assistant/api/types";
+import type { AssistantMessageResponse, AssistantStateResponse, SendAssistantMessageRequest } from "@/modules/assistant/api/types";
 import { createQueryClient } from "@/shared/api/queryClient";
 import type { MeResponse } from "@/shared/api/types";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
@@ -63,9 +64,8 @@ function RoleDetailStub() {
   );
 }
 
-function mountPanel(path: string, me: MeResponse = businessWithAssistant) {
+function mountPanel(path: string, me: MeResponse = businessWithAssistant, client = createQueryClient({ queries: { retry: false }, mutations: { retry: false } })) {
   server.use(meHandlerFor(me));
-  const client = createQueryClient({ queries: { retry: false }, mutations: { retry: false } });
   client.setQueryData(currentUserQueryKey, me);
   const auth = fixtureAuth("business-e6-admin");
   const router = createMemoryRouter(
@@ -81,12 +81,15 @@ function mountPanel(path: string, me: MeResponse = businessWithAssistant) {
     ],
     { initialEntries: [path] },
   );
+  // Como `main.tsx`: en desarrollo cada efecto corre dos veces, y lo que el panel recuerda tiene que sobrevivir a eso.
   const view = render(
-    <PublicSiteHostContext.Provider value={mainSiteHost}>
-      <AppProviders client={client} authContext={auth} modules={[assistantRegistration]}>
-        <RouterProvider router={router} />
-      </AppProviders>
-    </PublicSiteHostContext.Provider>,
+    <StrictMode>
+      <PublicSiteHostContext.Provider value={mainSiteHost}>
+        <AppProviders client={client} authContext={auth} modules={[assistantRegistration]}>
+          <RouterProvider router={router} />
+        </AppProviders>
+      </PublicSiteHostContext.Provider>
+    </StrictMode>,
   );
   return { ...view, client, router, user: userEvent.setup() };
 }
@@ -96,12 +99,40 @@ async function openPanel(app: ReturnType<typeof mountPanel>) {
   return screen.findByRole("region", { name: "Asistente" });
 }
 
+const conversation = {
+  id: "conv-1",
+  title: "Roles",
+  isSaved: false,
+  version: 1,
+  createdAtUtc: "2026-12-26T12:00:00Z",
+  lastActivityAtUtc: "2026-12-26T12:00:00Z",
+  available: true,
+  hasDeletedAccount: false,
+};
+
+const answer: AssistantMessageResponse = {
+  id: "a1",
+  role: "assistant",
+  text: "Lo tienen 3 personas.",
+  status: "Complete",
+  createdAtUtc: "2026-12-26T12:00:01Z",
+  version: 1,
+  attachments: [],
+  links: [],
+  sources: [{ screen: "business.roles.detail", label: "Ver rol", path: "/org/roles/role-1" }],
+};
+
 let stateCalls = 0;
+let created = 0;
 let sentBodies: SendAssistantMessageRequest[] = [];
+/** Lo que el servidor guardó de la conversación: se vuelve a leer cada vez que se abre. */
+let stored: AssistantMessageResponse[] = [];
 
 beforeEach(() => {
   stateCalls = 0;
+  created = 0;
   sentBodies = [];
+  stored = [];
   Element.prototype.scrollTo = vi.fn();
   server.use(
     http.get("/api/organization/assistant", () => {
@@ -109,55 +140,22 @@ beforeEach(() => {
       return HttpResponse.json(baseState);
     }),
     http.get("/api/organization/assistant/conversations", () => HttpResponse.json({ items: [], hasMore: false })),
-    http.post("/api/organization/assistant/conversations", () =>
-      HttpResponse.json(
-        {
-          id: "conv-1",
-          title: null,
-          isSaved: false,
-          version: 1,
-          createdAtUtc: "2026-12-26T12:00:00Z",
-          lastActivityAtUtc: "2026-12-26T12:00:00Z",
-          available: true,
-          hasDeletedAccount: false,
-        },
-        { status: 201 },
-      ),
-    ),
+    http.post("/api/organization/assistant/conversations", () => {
+      created++;
+      return HttpResponse.json({ ...conversation, title: null }, { status: 201 });
+    }),
     http.get("/api/organization/assistant/conversations/conv-1", () =>
-      HttpResponse.json({
-        conversation: {
-          id: "conv-1",
-          title: "Roles",
-          isSaved: false,
-          version: 1,
-          createdAtUtc: "2026-12-26T12:00:00Z",
-          lastActivityAtUtc: "2026-12-26T12:00:00Z",
-          available: true,
-          hasDeletedAccount: false,
-        },
-        messages: { items: [], hasMore: false },
-        activeTurnId: null,
-      }),
-    ),
+      HttpResponse.json({ conversation, messages: { items: stored, hasMore: false }, activeTurnId: null })),
     http.post("/api/organization/assistant/conversations/conv-1/messages", async ({ request }) => {
-      sentBodies.push((await request.json()) as SendAssistantMessageRequest);
+      const body = (await request.json()) as SendAssistantMessageRequest;
+      sentBodies.push(body);
+      stored = [{ ...answer, id: "u1", role: "user", text: body.text ?? "", createdAtUtc: "2026-12-26T12:00:00Z", sources: [] }, answer];
       const sse = [
         `event: start\ndata: ${JSON.stringify({ turnId: "t1", userMessageId: "u1", assistantMessageId: "a1", conversationVersion: 2 })}\n\n`,
         `event: done\ndata: ${JSON.stringify({
           turnId: "t1",
           conversationVersion: 2,
-          message: {
-            id: "a1",
-            role: "assistant",
-            text: "Lo tienen 3 personas.",
-            status: "Complete",
-            createdAtUtc: "2026-12-26T12:00:01Z",
-            version: 1,
-            attachments: [],
-            links: [],
-            sources: [{ screen: "business.roles.detail", label: "Ver rol", path: "/org/roles/role-1" }],
-          },
+          message: answer,
           usage: {
             inputTokens: 10,
             outputTokens: 5,
@@ -295,5 +293,246 @@ describe("AssistantPanel · ícono en cada pantalla (E1a · F3)", () => {
       });
     });
     await waitFor(() => expect(screen.queryByRole("region", { name: "Asistente" })).not.toBeInTheDocument());
+  });
+});
+
+describe("AssistantPanel · cerrarlo no pierde la charla (E1a · corrección 9)", () => {
+  beforeAll(async () => {
+    await import("./AssistantPanel");
+  });
+
+  const openBox = async (app: ReturnType<typeof mountPanel>) => within(await openPanel(app)).findByRole("textbox", { name: "Tu consulta" });
+  /** Pregunta y espera la respuesta, con su «Ver rol». */
+  async function ask(app: ReturnType<typeof mountPanel>, text = "Hola") {
+    const box = await openBox(app);
+    await app.user.click(box);
+    await app.user.keyboard(`${text}{Enter}`);
+    await screen.findByRole("link", { name: "Ver rol" });
+    await waitFor(() => expect(box).toBeEnabled());
+    return box;
+  }
+  async function closePanel(app: ReturnType<typeof mountPanel>) {
+    await app.user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("region", { name: "Asistente" })).not.toBeInTheDocument());
+  }
+  async function choose(app: ReturnType<typeof mountPanel>, option: string) {
+    screen.getByRole("button", { name: "Opciones de la conversación" }).focus();
+    await app.user.keyboard("{Enter}");
+    await app.user.click(await screen.findByRole("menuitem", { name: option }));
+  }
+
+  it.each([
+    ["otra pantalla", "/org/usuarios"],
+    ["la misma ficha, donde la dirección no cambia", "/org/roles/role-1"],
+  ])("en el teléfono, «Ver rol» desde %s cierra el panel y deja ver el rol", async (_, path) => {
+    asPhone();
+    const app = mountPanel(path);
+    await ask(app);
+
+    await app.user.click(screen.getByRole("link", { name: "Ver rol" }));
+
+    await waitFor(() => expect(screen.queryByRole("region", { name: "Asistente" })).not.toBeInTheDocument());
+    expect(app.router.state.location.pathname).toBe("/org/roles/role-1");
+    expect(await screen.findByRole("heading", { name: "Vendedores" })).toBeVisible();
+    await waitFor(() => expect(screen.getByRole("button", { name: "Preguntarle al Asistente" })).toHaveFocus());
+  });
+
+  it("en el teléfono, ir a otra pantalla por otro camino también lo cierra, y no se vuelve a abrir solo", async () => {
+    asPhone();
+    const app = mountPanel("/org/usuarios");
+    await openPanel(app);
+    await act(() => app.router.navigate("/org/roles/role-1"));
+    await waitFor(() => expect(screen.queryByRole("region", { name: "Asistente" })).not.toBeInTheDocument());
+    await act(() => app.router.navigate("/org/usuarios"));
+    expect(screen.queryByRole("region", { name: "Asistente" })).not.toBeInTheDocument();
+  });
+
+  it("en la compu, «Ver rol» lleva al rol y el panel sigue al costado con la charla", async () => {
+    const app = mountPanel("/org/usuarios");
+    await ask(app);
+    await app.user.click(screen.getByRole("link", { name: "Ver rol" }));
+    expect(await screen.findByRole("heading", { name: "Vendedores" })).toBeVisible();
+    expect(screen.getByRole("region", { name: "Asistente" })).toBeVisible();
+    expect(screen.getByText("Lo tienen 3 personas.")).toBeVisible();
+  });
+
+  it.each([["la compu", false], ["el celular", true]] as const)("en %s, al cerrar y volver a abrir siguen la charla y lo escrito", async (_, phone) => {
+    if (phone) asPhone();
+    const app = mountPanel("/org/roles/role-1");
+    await app.user.click(await ask(app));
+    await app.user.keyboard("y cuántos son de Norte");
+    await closePanel(app);
+
+    const box = await openBox(app);
+
+    expect(await screen.findByText("Lo tienen 3 personas.")).toBeVisible();
+    expect(box).toHaveValue("y cuántos son de Norte");
+    await waitFor(() => expect(box).toBeEnabled());
+    await app.user.click(box);
+    await app.user.keyboard("{Enter}");
+    await waitFor(() => expect(sentBodies.map((body) => body.text)).toEqual(["Hola", "y cuántos son de Norte"]));
+    expect(created).toBe(1);
+  }, 15_000);
+
+  it("lo escrito vuelve aunque todavía no haya una conversación", async () => {
+    const app = mountPanel("/org/roles/role-1");
+    await app.user.click(await openBox(app));
+    await app.user.keyboard("a medio escribir");
+    await closePanel(app);
+    expect(await openBox(app)).toHaveValue("a medio escribir");
+    expect(created).toBe(0);
+  });
+
+  it("lo que se mandó no vuelve a la caja, y una sugerencia no se lleva lo escrito", async () => {
+    const app = mountPanel("/org/roles/role-1");
+    await app.user.click(await openBox(app));
+    await app.user.keyboard("borrador");
+    await app.user.click(screen.getByRole("button", { name: "¿Quiénes tienen este rol?" }));
+    const link = await screen.findByRole("link", { name: "Ver rol" });
+    expect(link).toBeVisible();
+    await closePanel(app);
+
+    const box = await openBox(app);
+    expect(box).toHaveValue("borrador");
+    await waitFor(() => expect(box).toBeEnabled());
+    await app.user.click(box);
+    await app.user.keyboard("{Enter}");
+    await waitFor(() => expect(sentBodies.at(-1)?.text).toBe("borrador"));
+    await waitFor(() => expect(box).toBeEnabled());
+    await closePanel(app);
+    expect(await openBox(app)).toHaveValue("");
+  }, 15_000);
+
+  it("«Nueva conversación» empieza de cero, también después de cerrar y abrir", async () => {
+    const app = mountPanel("/org/roles/role-1");
+    await app.user.click(await ask(app));
+    await app.user.keyboard("a medias");
+    await choose(app, "Nueva conversación");
+    expect(await screen.findByText("¿Qué querés saber de Vendedores?")).toBeVisible();
+    expect(screen.getByRole("textbox", { name: "Tu consulta" })).toHaveValue("");
+    expect(screen.getByRole("button", { name: "Opciones de la conversación" })).toHaveFocus();
+    await closePanel(app);
+
+    expect(await openBox(app)).toHaveValue("");
+    expect(screen.getByText("¿Qué querés saber de Vendedores?")).toBeVisible();
+    expect(screen.queryByText("Lo tienen 3 personas.")).not.toBeInTheDocument();
+  });
+
+  it("el ⋮ ofrece lo mismo que el Inicio para la conversación abierta, y sin una, solo empezar", async () => {
+    const app = mountPanel("/org/roles/role-1");
+    await openBox(app);
+    const options = screen.getByRole("button", { name: "Opciones de la conversación" });
+    options.focus();
+    await app.user.keyboard("{Enter}");
+    expect((await screen.findAllByRole("menuitem")).map((item) => item.textContent)).toEqual(["Nueva conversación"]);
+    await app.user.keyboard("{Escape}");
+    // Esc cierra el menú y no el panel.
+    expect(screen.getByRole("region", { name: "Asistente" })).toBeVisible();
+
+    await app.user.click(screen.getByRole("textbox", { name: "Tu consulta" }));
+    await app.user.keyboard("Hola{Enter}");
+    await screen.findByRole("link", { name: "Ver rol" });
+    options.focus();
+    await app.user.keyboard("{Enter}");
+    expect((await screen.findAllByRole("menuitem")).map((item) => item.textContent))
+      .toEqual(["Nueva conversación", "Guardar", "Renombrar", "Exportar en Markdown", "Exportar en PDF", "Borrar"]);
+  });
+
+  it("en el teléfono, el ⋮ abre su hoja con el nombre de la conversación, y borrarla la olvida", async () => {
+    asPhone();
+    const deleted: string[] = [];
+    server.use(http.delete("/api/organization/assistant/conversations/conv-1", ({ request }) => {
+      deleted.push(new URL(request.url).search);
+      return new HttpResponse(null, { status: 204 });
+    }));
+    const app = mountPanel("/org/roles/role-1");
+    await app.user.click(await ask(app));
+    await app.user.keyboard("a medias");
+    await app.user.click(screen.getByRole("button", { name: "Opciones de la conversación" }));
+    const sheet = await screen.findByRole("dialog", { name: "Roles" });
+    await app.user.click(within(sheet).getByRole("menuitem", { name: "Borrar: Roles" }));
+    const dialog = await screen.findByRole("dialog", { name: "¿Borrar la conversación?" });
+    await app.user.click(within(dialog).getByRole("button", { name: "Borrar" }));
+    expect(await screen.findByText("Borraste la conversación.")).toBeVisible();
+    expect(deleted).toEqual(["?version=1"]);
+
+    // Se pide otra vez solo si el panel todavía la recuerda.
+    server.use(http.get("/api/organization/assistant/conversations/conv-1", () => HttpResponse.json({ code: "Assistant.Conversation.NotFound", detail: "No encontramos esa conversación." }, { status: 404 })));
+    await app.user.click(screen.getByRole("button", { name: "Volver a la pantalla" }));
+    expect(await openBox(app)).toHaveValue("");
+    expect(await screen.findByText("¿Qué querés saber de Vendedores?")).toBeVisible();
+    expect(screen.queryByText("No encontramos esa conversación.")).not.toBeInTheDocument();
+  }, 15_000);
+
+  it("si la conversación ya no está, avisa una vez y empieza de cero", async () => {
+    const app = mountPanel("/org/roles/role-1");
+    await app.user.click(await ask(app));
+    await app.user.keyboard("a medias");
+    await closePanel(app);
+    let reads = 0;
+    server.use(http.get("/api/organization/assistant/conversations/conv-1", () => {
+      reads++;
+      return HttpResponse.json({ code: "Assistant.Conversation.NotFound", detail: "No encontramos esa conversación." }, { status: 404 });
+    }));
+
+    await openPanel(app);
+    expect(await screen.findByText("No encontramos esa conversación.")).toBeVisible();
+    expect(await screen.findByText("¿Qué querés saber de Vendedores?")).toBeVisible();
+    expect(screen.getByRole("textbox", { name: "Tu consulta" })).toHaveValue("");
+    const once = reads;
+    await closePanel(app);
+    expect(await openBox(app)).toHaveValue("");
+    expect(reads).toBe(once);
+  });
+
+  it("si no puede releer la conversación, lo dice con «Reintentar» y no muestra una charla vacía", async () => {
+    const app = mountPanel("/org/roles/role-1");
+    await ask(app);
+    await closePanel(app);
+    server.use(http.get("/api/organization/assistant/conversations/conv-1", () => HttpResponse.json({ code: "Server.Unexpected", traceId: "t" }, { status: 503 }), { once: true }));
+
+    await openPanel(app);
+    await app.user.click(await screen.findByRole("button", { name: "Reintentar" }));
+    expect(await screen.findByText("Lo tienen 3 personas.")).toBeVisible();
+  });
+
+  it("en otra organización no aparece nada", async () => {
+    const app = mountPanel("/org/roles/role-1");
+    await app.user.click(await ask(app));
+    await app.user.keyboard("solo de esta");
+    act(() => { app.client.setQueryData(currentUserQueryKey, { ...businessWithAssistant, activeTenantId: "other-tenant-id" }); });
+    await waitFor(() => expect(screen.queryByRole("region", { name: "Asistente" })).not.toBeInTheDocument());
+
+    expect(await openBox(app)).toHaveValue("");
+    expect(screen.getByText("¿Qué querés saber de Vendedores?")).toBeVisible();
+    expect(screen.queryByText("Lo tienen 3 personas.")).not.toBeInTheDocument();
+  });
+
+  it("cambiar de perfil o salir lo olvida", async () => {
+    const app = mountPanel("/org/roles/role-1");
+    await app.user.click(await ask(app));
+    await app.user.keyboard("antes de salir");
+    app.unmount();
+    // Lo que corren los dos (`useSwitchAccess` y `useSignOut`).
+    app.client.clear();
+
+    const again = mountPanel("/org/roles/role-1", businessWithAssistant, app.client);
+    expect(await openBox(again)).toHaveValue("");
+    expect(screen.getByText("¿Qué querés saber de Vendedores?")).toBeVisible();
+    expect(screen.queryByText("Lo tienen 3 personas.")).not.toBeInTheDocument();
+  });
+
+  it("al volver del Inicio no se abre solo, y al abrirlo sigue la charla", async () => {
+    const app = mountPanel("/org/roles/role-1");
+    await ask(app);
+    await act(() => app.router.navigate("/org"));
+    expect(await screen.findByRole("heading", { name: "Inicio" })).toBeVisible();
+    expect(screen.queryByRole("region", { name: "Asistente" })).not.toBeInTheDocument();
+    await act(() => app.router.navigate("/org/usuarios"));
+    expect(await screen.findByRole("heading", { name: "Usuarios" })).toBeVisible();
+    expect(screen.queryByRole("region", { name: "Asistente" })).not.toBeInTheDocument();
+
+    await openPanel(app);
+    expect(await screen.findByText("Lo tienen 3 personas.")).toBeVisible();
   });
 });

@@ -7,6 +7,8 @@ export interface AssistantHomeProps {
   enabled: boolean;
   /** Contexto de pantalla vigente al enviar una pregunta desde el panel contextual; ausente en Inicio. */
   getContext?: () => AssistantMessageContextInput | undefined;
+  /** El panel sigue donde quedó al volver a abrirlo (`lib/panelMemory.ts`). El Inicio no lo pide: empieza de cero. */
+  remembers?: boolean;
   /** El núcleo compone bienvenida, indicadores y Para resolver. */
   welcome?: ReactNode;
   /** Avisos del núcleo que siguen visibles con una conversación abierta. */

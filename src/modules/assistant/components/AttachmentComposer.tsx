@@ -54,7 +54,7 @@ function ComposerFile() {
 
 /// La caja donde se le escribe al Asistente, con sus archivos y su audio. El SDK la vacía al mandar y devuelve lo escrito si no llegó.
 export function AttachmentComposer({ files, limits, errorId, placeholder, unavailable, sendBlocked = false, pending, canStop, uploadingId = null,
-  allowAuthoring = false, audioControls, audioDraft, blockAttachments = false, onSendAudio, onClearDraft, onFiles, onStop }: {
+  allowAuthoring = false, audioControls, audioDraft, blockAttachments = false, onSendAudio, onWrite, onClearDraft, onFiles, onStop }: {
   limits: AssistantAttachmentLimits;
   placeholder: string;
   errorId?: string;
@@ -68,6 +68,8 @@ export function AttachmentComposer({ files, limits, errorId, placeholder, unavai
   audioDraft?: ReactNode;
   blockAttachments?: boolean;
   onSendAudio?: () => void;
+  /** Lo que la persona va escribiendo. No avisa cuando la caja se vacía sola, al mandar o al cerrarse. */
+  onWrite?: (text: string) => void;
   onClearDraft?: () => void;
   onFiles: (files: File[]) => void; onStop: () => void;
 }) {
@@ -106,7 +108,7 @@ export function AttachmentComposer({ files, limits, errorId, placeholder, unavai
       {blockAttachments ? null : <Button type="button" variant="icon" size="icon" className={toolClass} aria-label={attachmentLabel} title={attachmentHint}
         disabled={cannotAttach} onClick={() => fileInput.current?.click()}><Paperclip className="size-5" /></Button>}
       <div className={blockAttachments ? "hidden" : "min-w-0 flex-1 [&_label]:sr-only"}><FormField label={t("composer.label")} error={required && !onSendAudio ? t("composer.required") : undefined}>
-        <ComposerPrimitive.Input asChild addAttachmentOnPaste={false} onChange={(event) => { setRequired(false); if (!event.currentTarget.value.trim()) onClearDraft?.(); }} onKeyDown={(event) => {
+        <ComposerPrimitive.Input asChild addAttachmentOnPaste={false} onChange={(event) => { setRequired(false); onWrite?.(event.currentTarget.value); if (!event.currentTarget.value.trim()) onClearDraft?.(); }} onKeyDown={(event) => {
           if (event.key !== "Enter" || event.shiftKey) return;
           if (unavailable || sendBlocked || pending) { event.preventDefault(); return; }
           if (onSendAudio) { event.preventDefault(); onSendAudio(); }

@@ -25,7 +25,7 @@ const emptyMessages: AssistantMessageResponse[] = [];
  *  página. Como el centinela de `AssistantLifetime`, viven sin plazo: los borra la limpieza del efecto al cerrar o cambiar
  *  la conversación, y `queryClient.clear()` al cambiar de acceso o salir. Las escrituras con función solo cambian una
  *  entrada que ya existe (sin ella devuelven `undefined` y Query no crea nada), así que pueden seguir con `setQueryData`. */
-function setRuntimeData<T>(client: QueryClient, queryKey: QueryKey, data: T): void {
+export function setRuntimeData<T>(client: QueryClient, queryKey: QueryKey, data: T): void {
   client.getQueryCache().build(client, client.defaultQueryOptions({ queryKey, gcTime: Infinity }));
   client.setQueryData<T>(queryKey, data);
 }

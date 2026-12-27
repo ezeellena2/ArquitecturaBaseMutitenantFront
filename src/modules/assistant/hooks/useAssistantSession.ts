@@ -29,8 +29,9 @@ import {
 } from "../lib/assistantFiles";
 import { type ConversationDialogState } from "../components/ConversationDialog";
 import type { AssistantHomeProps } from "../pages/assistantHomeProps";
-import { assistantLimitRefusal, assistantUploadRefusal, type AssistantLimitRefusal } from "../errors";
+import { assistantLimitRefusal, assistantUploadRefusal, isUnavailableConversation, type AssistantLimitRefusal } from "../errors";
 import { assistantConversationTitle } from "../lib/conversationTitle";
+import { forgetPanelConversation, readPanelMemory, rememberInPanel, type PanelMemory } from "../lib/panelMemory";
 
 /** Coordina el estado vivo de una conversación del Asistente (turnos, adjuntos, contexto, diálogos y permisos). */
 export function useAssistantSession(props: AssistantHomeProps) {
@@ -46,10 +47,15 @@ export function useAssistantSession(props: AssistantHomeProps) {
   // atrás o elegir otra no la repone. Si ya no existe o es ajena, su 404 sigue el camino de siempre (`recoverConversation`).
   const location = useLocation();
   const navigate = useNavigate();
-  const [selectedId, setSelectedId] = useState<string | null>(() => takeAssistantConversation(location.state).conversationId);
+  const { remembers = false } = props;
+  const remember = (change: Partial<PanelMemory>) => { if (remembers) rememberInPanel(client, scope, change); };
+  const [selectedId, setSelectedId] = useState<string | null>(() => takeAssistantConversation(location.state).conversationId
+    ?? (remembers ? readPanelMemory(client, scope).conversationId : null));
   const forgetReturn = useEffectEvent(() => {
     const { conversationId, rest } = takeAssistantConversation(location.state);
-    if (conversationId) void navigate(location, { replace: true, state: rest });
+    if (!conversationId) return;
+    remember({ conversationId });
+    void navigate(location, { replace: true, state: rest });
   });
   useEffect(() => { forgetReturn(); }, []);
   const [generation, setGeneration] = useState(0);
@@ -131,7 +137,12 @@ export function useAssistantSession(props: AssistantHomeProps) {
     if (!operations.lifetime.getSnapshot()) { clearAuthoring(); changeFiles([]); void latest.current.runtime.thread.composer.reset(); setDialog(null); dialogSubmission.current = null; setDialogPending(false); setPhoneActions(null); setFileError(null); setUploadingId(null); }
   }), [operations.lifetime]);
   useEffect(() => () => { client.removeQueries({ queryKey: assistantQueryKeyRoot(scope) }); }, [client, scope]);
+  const restoreText = useEffectEvent(() => {
+    if (remembers) latest.current.runtime.thread.composer.setText(readPanelMemory(client, scope).text);
+  });
+  useEffect(() => { restoreText(); }, []);
   function select(id: string | null) {
+    remember({ conversationId: id, text: "" });
     operations.lifetime.close();
     setGeneration((value) => value + 1);
     setSelectedId(id);
@@ -162,6 +173,7 @@ export function useAssistantSession(props: AssistantHomeProps) {
     // conversación real antes de entregar exactamente un primer mensaje.
     flushSync(() => setSelectedId(id));
     context.assertActive();
+    remember({ conversationId: id });
   }
   const fire = (work: (context: AssistantConversationOperationContext) => Promise<void>, conversationId?: string | null) => { void operations.run(work, conversationId).catch(() => undefined); };
   async function invalidateHistory(context: AssistantOperationContext) {
@@ -243,6 +255,8 @@ export function useAssistantSession(props: AssistantHomeProps) {
             // sólo esa consulta; conserva cualquier edición/archivo posterior.
             const composer = latest.current.runtime.thread.composer;
             if (composer.getState().text.trim() === text) composer.setText("");
+            // Se olvida recién acá: si se cierra antes de que el servidor la reciba, lo escrito no se pierde.
+            remember({ text: composer.getState().text });
             const attachments = composer.getState().attachments;
             for (let index = attachments.length - 1; index >= 0; index--) if (sentIds.has(attachments[index]!.id)) void composer.getAttachmentByIndex(index).remove().catch(() => undefined);
           }, example); }
@@ -381,6 +395,7 @@ export function useAssistantSession(props: AssistantHomeProps) {
         assertDialog();
         toastSuccess(t("history.deleteDone"));
         operations.retireConversation(original.conversation.id);
+        forgetPanelConversation(client, scope, original.conversation.id);
         client.removeQueries({ queryKey: [...root, "detail", original.conversation.id] });
         if (selectedId === original.conversation.id) {
           // Publica la selección vacía y limpia runtime/streams/previews antes
@@ -418,6 +433,11 @@ export function useAssistantSession(props: AssistantHomeProps) {
     flushSync(() => select(null));
     void client.invalidateQueries({ queryKey: [...root, "conversations"] });
   });
+  const blockedCode = runtime.blockedCode ?? (operations.error instanceof ApiError ? operations.error.code : null);
+  const configured = state?.configured === true && blockedCode !== "Assistant.Settings.NotConfigured";
+  // La conversación abierta y ya leída, la que se guarda, renombra, exporta o borra desde su ⋮.
+  const openConversation = configured && selectedId && detail?.conversation.id === selectedId && !isUnavailableConversation(runtime.detail.error)
+    ? detail.conversation : undefined;
   const unavailable = runtime.state.error instanceof ApiError && [403, 404].includes(runtime.state.error.status);
   useEffect(() => { if (unavailable) recoverUnavailable(); }, [unavailable]);
   useEffect(() => client.getQueryCache().subscribe((event) => {
@@ -444,5 +464,6 @@ export function useAssistantSession(props: AssistantHomeProps) {
     return send(trimmed, [], undefined, undefined);
   }
 
-  return { scope, t, format, phone, selectedId, generation, collapsed, setCollapsed, historyOpen, setHistoryOpen, retentionOpen, setRetentionOpen, phoneActions, setPhoneActions, historyTrigger, restoreHistory, restoreRetention, restoreActions, dialog, dialogPending, files, fileError, fileErrorId, invalidFiles, hasAttachmentError, uploadingId, operations, runtime, state, select, quick, actions, download, retryFailed, acceptNotice, confirmDialog, closeDialog, unavailable, setFileError, canAuthor, prepareAuthoring, clearAuthoring, currentAuthoringKind, sendAudio, sendText };
+  return { scope, t, format, phone, selectedId, blockedCode, configured, openConversation, generation, collapsed, setCollapsed, historyOpen, setHistoryOpen, retentionOpen, setRetentionOpen, phoneActions, setPhoneActions, historyTrigger, restoreHistory, restoreRetention, restoreActions, dialog, dialogPending, files, fileError, fileErrorId, invalidFiles, hasAttachmentError, uploadingId, operations, runtime, state, select, quick, actions, download, retryFailed, acceptNotice, confirmDialog, closeDialog, unavailable, setFileError, canAuthor, prepareAuthoring, clearAuthoring, currentAuthoringKind, sendAudio, sendText,
+    rememberText: (text: string) => remember({ text }) };
 }

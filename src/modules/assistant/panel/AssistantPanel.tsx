@@ -10,14 +10,17 @@ import type { ModuleSidePanelProps } from "@/shared/modules/types";
 import { useModuleRegistry } from "@/shared/modules/useModules";
 import { Button } from "@/shared/ui/button";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
+import { RowActions } from "@/shared/ui/RowActions";
 import { Spinner } from "@/shared/ui/Spinner";
 import { CloseIcon } from "@/shared/ui/icons";
 import { activeOrganization } from "@/tenancy/access";
 import { useProfiles } from "@/tenancy/useProfiles";
 import type { AssistantStateResponse } from "../api/types";
 import { AssistantWorkspace } from "../components/AssistantWorkspace";
+import { isUnavailableConversation } from "../errors";
 import { useAssistantSession } from "../hooks/useAssistantSession";
 import { moduleLinkPath } from "../lib/assistantLinks";
+import { assistantConversationTitle } from "../lib/conversationTitle";
 import type { AssistantHomeProps } from "../pages/assistantHomeProps";
 
 function ScreenReferenceChip({ resolved, detached, onDetach, onReattach }: {
@@ -135,6 +138,7 @@ export function AssistantPanel({ me, onClose, onUnavailable }: ModuleSidePanelPr
   );
   const homeProps: AssistantHomeProps = {
     enabled: true,
+    remembers: true,
     scope,
     getContext: () => stateRef.current?.context === false || detachedRef.current ? undefined : resolvedRef.current?.requestContext,
     onUnavailable: () => {
@@ -154,12 +158,13 @@ export function AssistantPanel({ me, onClose, onUnavailable }: ModuleSidePanelPr
 
   const session = useAssistantSession(homeProps);
   useLayoutEffect(() => { stateRef.current = session.state; }, [session.state]);
-  const { runtime, state, select, phone } = session;
+  const { runtime, state, select, phone, openConversation } = session;
 
   if (status) return <div className="fixed inset-0 z-[100]">{status}</div>;
   if (!session.operations.active || session.unavailable) return null;
 
-  const loadError = runtime.state.error ?? runtime.detail.error;
+  // Una conversación que esta versión no puede leer lo dice en el hilo (0064 §6): no es que falló la carga.
+  const loadFailed = runtime.state.isLoadingError || (runtime.detail.isLoadingError && !isUnavailableConversation(runtime.detail.error));
   const header = (
     <header className="flex min-h-12.5 shrink-0 items-center gap-1.5 border-b border-[var(--borde)] px-2.5 md:px-3">
       {phone ? (
@@ -171,9 +176,10 @@ export function AssistantPanel({ me, onClose, onUnavailable }: ModuleSidePanelPr
         <Sparkles className="size-4.5 shrink-0 text-[var(--marca)]" aria-hidden="true" />
         <span className="[overflow-wrap:anywhere]">{t("title")}</span>
       </h2>
-      <Button type="button" variant="icon" size="icon" className="size-9 max-md:size-10" aria-label={t("history.new")} title={t("history.new")} onClick={() => select(null)}>
-        <SquarePen className="size-4.5" aria-hidden="true" />
-      </Button>
+      <RowActions label={t("panel.options")} title={openConversation ? assistantConversationTitle(openConversation, t) : undefined} actions={[
+        { label: t("history.new"), accessibleName: t("history.new"), icon: SquarePen, onSelect: () => select(null) },
+        ...(openConversation ? session.actions(openConversation) : []),
+      ]} />
       {!phone ? (
         <Button type="button" variant="icon" size="icon" className="size-9" aria-label={t("common:actions.close")} title={t("common:actions.close")} onClick={onClose}>
           <CloseIcon className="size-4.5" />
@@ -185,15 +191,13 @@ export function AssistantPanel({ me, onClose, onUnavailable }: ModuleSidePanelPr
   return (
     <section aria-label={t("title")} className="flex min-h-0 flex-1 flex-col text-[var(--t1)]">
       {header}
-      {!state ? (
-        loadError ? (
-          <LoadErrorPage screen={t("title")} onRetry={() => { void runtime.state.refetch(); }} />
-        ) : (
-          <p role="status" className="flex flex-1 items-center justify-center gap-2 px-5 py-6 text-[0.875rem] text-[var(--t2)]">
-            <Spinner decorative className="inline-flex shrink-0 [&>span]:size-4" />
-            {t("loading")}
-          </p>
-        )
+      {loadFailed ? (
+        <LoadErrorPage screen={t("title")} onRetry={() => { void runtime.state.refetch(); if (session.selectedId) void runtime.detail.refetch(); }} />
+      ) : !state ? (
+        <p role="status" className="flex flex-1 items-center justify-center gap-2 px-5 py-6 text-[0.875rem] text-[var(--t2)]">
+          <Spinner decorative className="inline-flex shrink-0 [&>span]:size-4" />
+          {t("loading")}
+        </p>
       ) : (
         <AssistantWorkspace
           props={homeProps}

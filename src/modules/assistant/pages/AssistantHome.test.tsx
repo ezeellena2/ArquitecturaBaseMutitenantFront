@@ -17,6 +17,7 @@ import { AssistantPhonePage } from "./AssistantPhonePage";
 import { changeCulture, configureI18n } from "@/shared/i18n";
 import * as modules from "@/shared/modules/useModules";
 import { referenceDataFixture } from "@/test/mocks/handlers";
+import { readPanelMemory, rememberInPanel } from "../lib/panelMemory";
 
 vi.mock("../lib/audioRecording", () => ({
   audioRecordingType: (available: unknown) => available ? "audio/webm" : undefined,
@@ -1293,6 +1294,23 @@ describe("guardar y borrar avisan al terminar", () => {
     expect(screen.queryByText("Borraste la conversación.")).not.toBeInTheDocument();
     await app.user.click(within(dialog).getByRole("button", { name: "Borrar" }));
     expect(await screen.findByText("Borraste la conversación.")).toBeVisible();
+  });
+  // Lo que el panel recuerda es suyo: el Inicio empieza de cero y no lo pisa, pero una conversación borrada no vuelve ahí.
+  it("el Inicio no abre ni cambia lo que recuerda el panel, y borrar esa conversación la saca de ahí", async () => {
+    const app = setup();
+    app.changeDetail(detail());
+    rememberInPanel(app.queryClient, props.scope, { conversationId: "chat", text: "a medias en el panel" });
+    server.use(http.delete("/api/organization/assistant/conversations/chat", () => new HttpResponse(null, { status: 204 })));
+    const input = await screen.findByRole("textbox", { name: "Tu consulta" });
+    expect(input).toHaveValue("");
+    expect(screen.getByRole("heading", { name: "¿Qué querés consultar?" })).toBeVisible();
+    await app.user.type(input, "otra cosa");
+    expect(readPanelMemory(app.queryClient, props.scope)).toEqual({ conversationId: "chat", text: "a medias en el panel" });
+
+    await choose(app, "Borrar");
+    await app.user.click(within(await screen.findByRole("dialog", { name: "¿Borrar la conversación?" })).getByRole("button", { name: "Borrar" }));
+    expect(await screen.findByText("Borraste la conversación.")).toBeVisible();
+    expect(readPanelMemory(app.queryClient, props.scope)).toEqual({ conversationId: null, text: "" });
   });
   it("el ⋮ de la barra ofrece las acciones de la conversación abierta", async () => {
     const app = setup();

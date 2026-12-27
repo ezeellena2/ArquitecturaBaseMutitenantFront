@@ -78,6 +78,7 @@
   "title": "Assistant",
   "panel": {
     "open": "Ask the Assistant",
+    "options": "Conversation options",
     "close": "Close",
     "backToScreen": "Back to screen",
     "inScreen": "You're on",
