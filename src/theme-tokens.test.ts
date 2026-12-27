@@ -154,6 +154,18 @@ function mutedOnHeaderViolations(source: string): string[] {
   return found;
 }
 
+/**
+ * Comprueba que cada forma de pintar un encabezado (`bg-[var(--cab)]`, sola o con su variante) tenga su regla en index.css, que
+ * le da al texto de marca el color que se lee ahí. Lo de adentro suele venir de otro componente: mirar el bloque no alcanza.
+ */
+function headerAccentViolations(source: string, styles: string): string[] {
+  const painted = new Set([...source.matchAll(/(?<![\w:-])((?:[\w-]+:)*)bg-(?:\[var\(--cab\)\]|\(--cab\))/g)].map((match) => match[0]));
+  return [...painted].filter((name) => {
+    const selector = `.${name.replace(/[^\w-]/g, (character) => `\\${character}`)}`;
+    return !styles.includes(`${selector} { --marca-tx: var(--cab-acento); }`);
+  });
+}
+
 /** Comprueba que los enlaces de texto en `--marca-tx` lleven `hover:underline` o `underline` para `[data-enlaces]`. */
 function brandLinkViolations(source: string): string[] {
   const found: string[] = [];
@@ -255,6 +267,18 @@ describe("tema aprobado", () => {
     expect(css).toContain("[data-cabecera] .menu-cabecera .portal-logo { color: var(--cabecera-acento); }");
     expect(css).toContain(String.raw`[data-enlaces] .text-\[var\(--marca-tx\)\].hover\:underline { text-decoration-line: underline; }`);
     expect(css).toMatch(/\[data-slot="table-head"\]\[aria-sort\]:not\(\[aria-sort="none"\]\)\s*\{\s*color: var\(--cab-acento\);/);
+  });
+
+  // Con un encabezado de color propio, `--marca-tx` cae a 3,2:1 sobre `--cab`: «Propuesta del asistente» en un título,
+  // «Descargar la plantilla» o «Agregar filtro».
+  it("lee el texto de marca sobre un encabezado con --cab-acento", () => {
+    const rule = String.raw`.bg-\[var\(--cab\)\] { --marca-tx: var(--cab-acento); }`;
+    expect(headerAccentViolations('className="bg-[var(--cab)]"', rule)).toEqual([]);
+    expect(headerAccentViolations('className="bg-[var(--cab)]"', "")).toEqual(["bg-[var(--cab)]"]);
+    expect(headerAccentViolations('className="max-md:bg-[var(--cab)] hover:bg-(--cab)"', rule)).toHaveLength(2);
+
+    const sources = filesIn(srcDir).filter((file) => /\.tsx?$/.test(file) && !/\.(?:test|d)\.tsx?$/.test(file)).map(readText);
+    expect(headerAccentViolations(sources.join("\n"), css), "Falta su regla en index.css, al lado de las otras").toEqual([]);
   });
 
   it("empareja --marca-boton con --marca-boton-tx, evita --t3 sobre --cab y subraya los enlaces de texto con [data-enlaces]", () => {

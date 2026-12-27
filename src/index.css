@@ -234,6 +234,9 @@
   }
   [data-cabecera] .menu-cabecera .portal-logo { color: var(--cabecera-acento); }
   [data-enlaces] .text-\[var\(--marca-tx\)\].hover\:underline { text-decoration-line: underline; }
+  /* Sobre un encabezado, el texto de marca usa su par: con un encabezado de color propio, `--marca-tx` no se lee. */
+  .bg-\[var\(--cab\)\] { --marca-tx: var(--cab-acento); }
+  @media (width >= 48rem) { .md\:bg-\[var\(--cab\)\] { --marca-tx: var(--cab-acento); } }
   [data-brand="del-sud"] :is(.menu-cabecera, .portal-header) .brand-logo img { filter: brightness(0) invert(1); }
   [data-brand="del-sud"] :is(.app-topbar, .portal-header) .brand-selector {
     --t1: var(--marca-h);
