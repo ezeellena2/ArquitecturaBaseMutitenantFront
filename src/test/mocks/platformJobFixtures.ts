@@ -70,7 +70,7 @@ const outbox: ScheduledJobResponse = {
 };
 
 export const scheduledJobsFixture: ScheduledJobsResponse = {
-  observedAtUtc, attention: 4, firstPriority: 30,
+  observedAtUtc, attention: 4, firstPriority: 20,
   jobs: [
     files,
     { ...daily, id: "identity.retention", purpose: "Borra códigos, ingresos y sesiones vencidos.", name: "Limpieza de códigos y sesiones",
@@ -80,7 +80,7 @@ export const scheduledJobsFixture: ScheduledJobsResponse = {
     counters, templates,
     { ...daily, id: "notifications.read-cleanup", purpose: "Olvida qué avisos se abrieron hace más de 90 días.", name: "Limpieza de avisos leídos",
       function: { key: "notifications", name: "Avisos de la campana" }, state: "noData", needsAttention: false,
-      lastRun: null, lastCompletedAtUtc: null, schedule: { ...daily.schedule, timeOfDay: "01:05" },
+      lastRun: null, lastExecutionAtUtc: "2026-12-26T01:05:00Z", lastCompletedAtUtc: null, schedule: { ...daily.schedule, timeOfDay: "01:05" },
       nextRunAtUtc: "2026-12-27T01:05:00Z", meanwhile: "Un aviso muy viejo puede volver a verse sin leer.", nextStep: noAction },
     outbox, invitations,
   ],
@@ -137,7 +137,7 @@ const waiting = {
   measurement: "Revisamos los pedidos en cola. No comprobamos el resultado final de cada uno.",
   needsAttention: true, noticed: true, sinceUtc, limitReached: false, people: null, organizations: null, jobs: [] };
 export const stuckWorkFixture: StuckWorkResponse = {
-  observedAtUtc, attention: 3, firstPriority: 10, older: 1, limitReached: false,
+  observedAtUtc, attention: 3, firstPriority: -90, older: 1, limitReached: false,
   functions: [
     backlog({ ...waiting, key: "whatsapp.broadcasts", name: "Difusiones", includes: "Promociones y envíos a muchos",
       measurement: "Revisamos la cola y las difusiones en pausa que pueden continuar. Excluimos las organizaciones suspendidas o con WhatsApp apagado.",

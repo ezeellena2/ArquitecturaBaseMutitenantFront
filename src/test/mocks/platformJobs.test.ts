@@ -13,10 +13,11 @@ describe("contrato de lectura de Trabajos de Plataforma", () => {
   it("distingue una corrida fallida, una demorada y un trabajo del que aún no se recibió información", async () => {
     server.use(...platformJobsHandlers());
     const { jobs, attention, firstPriority } = await api.get<ScheduledJobsResponse>(schedules);
-    expect(firstPriority).toBe(30);
+    expect(firstPriority).toBe(20);
     expect(jobs.filter(job => job.needsAttention)).toHaveLength(attention);
     expect(jobs.map(job => job.state)).toEqual(["failed", "late", "partial", "skipped", "noData", "completed", "running"]);
     expect(jobs.find(row => row.state === "noData")?.lastRun).toBeNull();
+    expect(jobs.find(row => row.state === "noData")?.lastExecutionAtUtc).toBe("2026-12-26T01:05:00Z");
     const detail = await api.get<ScheduledJobDetailResponse>(schedules + "/files.safety-net");
     expect(jobs.find(job => job.id === detail.id)?.purpose).toBe(detail.purpose);
     expect(detail.purpose).toContain("archivos");
@@ -59,7 +60,7 @@ describe("contrato de lectura de Trabajos de Plataforma", () => {
   it("distingue los límites, cantidades desconocidas y lo de otra versión, sin mostrar el contrato técnico en el resumen", async () => {
     server.use(...platformJobsHandlers());
     const summary = await api.get<StuckWorkResponse>(work);
-    expect(summary.firstPriority).toBe(10);
+    expect(summary.firstPriority).toBe(-90);
     expect(summary.functions.every(row => row.measurement.length > 0)).toBe(true);
     expect(summary.functions.filter(row => row.needsAttention)).toHaveLength(summary.attention);
     expect(summary.functions.find(row => row.key === "deliveries")).toMatchObject({ items: 1000, limitReached: true, people: null });

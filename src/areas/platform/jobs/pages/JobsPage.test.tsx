@@ -69,6 +69,24 @@ describe("Horarios de Plataforma", () => {
     await waitFor(() => expect(screen.getByRole("button", { name: counter })).toHaveFocus());
   });
 
+  it("muestra la fecha conocida por el calendario sin inventar un número para una versión anterior", async () => {
+    const user = userEvent.setup();
+    const lastExecutionAtUtc = "2026-12-23T15:30:00Z";
+    const row = { ...scheduledJobsFixture.jobs.find(item => item.state === "noData")!, lastExecutionAtUtc };
+    server.use(
+      http.get("/api/platform/scheduled-jobs", () => HttpResponse.json({ ...scheduledJobsFixture, jobs: [row], attention: 0, firstPriority: null })),
+      http.get("/api/platform/scheduled-jobs/" + row.id, () => HttpResponse.json({ ...row, work: null })),
+    );
+    const { container } = renderRouteWithProviders(path, baseline);
+    const button = await screen.findByRole("button", { name: row.name });
+    expect(container.querySelector('time[datetime="' + lastExecutionAtUtc + '"]')).toBeVisible();
+    await user.click(button);
+    const dialog = await screen.findByRole("dialog");
+    await within(dialog).findByText("Sin datos");
+    expect(dialog.querySelector('time[datetime="' + lastExecutionAtUtc + '"]')).toBeVisible();
+    expect(within(dialog).queryByText(/Ejecución [0-9]/)).toBeNull();
+  });
+
   it("busca por propósito sin abrir las fichas y distingue una búsqueda sin resultados", async () => {
     const read = vi.fn(() => HttpResponse.error());
     server.use(http.get("/api/platform/scheduled-jobs/:id", read));

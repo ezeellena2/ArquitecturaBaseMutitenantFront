@@ -42,7 +42,7 @@ function firstAlert({ work, jobs }: ReturnType<typeof useJobsOverview>): WorkAle
     if (item) return { kind: "jobs", data: { id: item.key, name: item.name, state: item.state, createdAtUtc: item.sinceUtc ?? null, total, to: "/plataforma/trabajos/trabados" } };
   }
   const item = jobs.jobs[0];
-  if (item && jobs.firstPriority != null) return { kind: "jobs", data: { id: item.id, name: item.name, state: item.state, createdAtUtc: item.lastRun?.startedAtUtc ?? null, total, to: "/plataforma/trabajos" } };
+  if (item && jobs.firstPriority != null) return { kind: "jobs", data: { id: item.id, name: item.name, state: item.state, createdAtUtc: item.lastExecutionAtUtc ?? item.lastRun?.startedAtUtc ?? null, total, to: "/plataforma/trabajos" } };
 }
 
 /** Bloque del núcleo de Plataforma: el módulo recibe únicamente su contenido. */

@@ -57,7 +57,7 @@ export function Schedules({ data, scope, refreshing, refresh }: {
     { id: "name", header: t("job"), type: "custom", mobile: "primary", sortable: true, sortValue: job => job.name,
       className: "py-0", cell: identity },
     { id: "state", header: t("state"), type: "custom", sortable: true, sortValue: job => t(`states.${job.state}`), cell: result },
-    { id: "last", header: t("last"), type: "dateTime", sortable: true, value: job => job.lastRun?.startedAtUtc },
+    { id: "last", header: t("last"), type: "dateTime", sortable: true, value: job => job.lastExecutionAtUtc ?? job.lastRun?.startedAtUtc },
     { id: "next", header: t("next"), type: "dateTime", sortable: true, value: job => job.nextRunAtUtc },
   ];
   const rows = sortRows(filtered, columns, sort);
@@ -80,7 +80,7 @@ export function Schedules({ data, scope, refreshing, refresh }: {
         emptyAction={restricted ? <Button variant="outline" onClick={clear}>{t("clearFilters")}</Button> : undefined}
         mobileRow={job => <CompactPhoneRow identity={identity(job)} summary={<span className="flex flex-col gap-1">
           {result(job)}
-          <span>{t("last")}{" · "}<DateText value={job.lastRun?.startedAtUtc} kind="dateTime" /></span>
+          <span>{t("last")}{" · "}<DateText value={job.lastExecutionAtUtc ?? job.lastRun?.startedAtUtc} kind="dateTime" /></span>
           <span>{t("next")}{" · "}<DateText value={job.nextRunAtUtc} kind="dateTime" /></span>
         </span>} />} />
       {rows.length > 0 && <p className="border-t border-[var(--borde)] px-4 py-3 text-sm text-[var(--t2)]">

@@ -41,10 +41,11 @@ export function JobDetails({ job }: { job: ScheduledJobDetailResponse }) {
   const { t } = useTranslation("platformJobs");
   const { formatInteger } = useFormat();
   const { lastRun, work, failuresLast30Days: failures } = job;
+  const lastExecution = job.lastExecutionAtUtc ?? lastRun?.startedAtUtc;
   return <DetailGrid layout="summary" items={[
     { key: "result", label: t("state"), value: <>
       <JobState state={job.state} needsAttention={job.needsAttention} />
-      {lastRun?.startedAtUtc && <>{" · "}<DateText kind="dateTime" value={lastRun.startedAtUtc} /></>}
+      {lastExecution && <>{" · "}<DateText kind="dateTime" value={lastExecution} /></>}
     </> },
     { key: "happened", label: t("happened"), value: lastRun ? <>
       <RunOutcome run={lastRun} />
