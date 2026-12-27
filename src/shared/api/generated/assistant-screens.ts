@@ -1080,8 +1080,10 @@ export const assistantScreens: readonly AssistantScreenContract[] = [
     "key": "business.settings",
     "access": "business",
     "route": "/org/configuracion",
-    "permissions": [
-      "settings.read"
+    "permissions": [],
+    "anyOfPermissions": [
+      "settings.read",
+      "integrations.manage"
     ],
     "helpTopics": [
       "business.settings"
