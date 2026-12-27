@@ -115,6 +115,12 @@ export const validationConstraints = {
     "version": {
       "minimum": 0,
       "maximum": 4294967295
+    },
+    "sources": {
+      "maxItems": 3
+    },
+    "choices": {
+      "maxItems": 10
     }
   },
   "AssistantModelLongContextHttpRequest": {

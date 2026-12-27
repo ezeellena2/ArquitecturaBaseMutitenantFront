@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
-import { assistantActionsSource, assistantActionsTarget, contractPaths, renderAssistantActions, renderContracts, renderValidationContracts, validationTarget } from "./generate-contracts.mjs";
+import { assistantActionsSource, assistantActionsTarget, assistantScreenRoutesTarget, assistantScreensSource, assistantScreensTarget, contractPaths, renderAssistantActions, renderAssistantScreenRoutes, renderAssistantScreens, renderContracts, renderValidationContracts, validationTarget } from "./generate-contracts.mjs";
 
 export async function checkContracts({ source, target }, ci = process.env.CI === "true") {
   const backendRoot = path.dirname(path.dirname(path.dirname(source)));
@@ -23,6 +23,14 @@ export async function checkContracts({ source, target }, ci = process.env.CI ===
     const actionsTarget = assistantActionsTarget(target);
     const actions = existsSync(actionsTarget) ? readFileSync(actionsTarget, "utf8").replace(/\r\n/g, "\n") : "";
     if (actions !== renderAssistantActions(assistantActionsSource(source))) throw new Error("Generated assistant-actions.ts is stale. Run npm run contracts.");
+  }
+  if (existsSync(assistantScreensSource(source))) {
+    const screensTarget = assistantScreensTarget(target);
+    const screens = existsSync(screensTarget) ? readFileSync(screensTarget, "utf8").replace(/\r\n/g, "\n") : "";
+    if (screens !== renderAssistantScreens(assistantScreensSource(source))) throw new Error("Generated assistant-screens.ts is stale. Run npm run contracts.");
+    const routesTarget = assistantScreenRoutesTarget(target);
+    const screenRoutes = existsSync(routesTarget) ? readFileSync(routesTarget, "utf8").replace(/\r\n/g, "\n") : "";
+    if (screenRoutes !== renderAssistantScreenRoutes(assistantScreensSource(source))) throw new Error("Generated assistant-screen-routes.ts is stale. Run npm run contracts.");
   }
   const { checked, problems } = checkContractExamples(source);
   if (problems.length) throw new Error(`Exported contract examples don't match openapi.json:\n${problems.join("\n")}`);
