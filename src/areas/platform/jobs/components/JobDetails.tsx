@@ -5,20 +5,21 @@ import { useFormat } from "@/shared/format/useFormat";
 import { JobState } from "@/shared/platform/JobState";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { DateText } from "@/shared/ui/format/DateText";
+import { useCountLabel } from "./useCountLabel";
 
 export function RunOutcome({ run }: { run: JobExecutionResponse }) {
   const { t } = useTranslation("platformJobs");
-  const { formatInteger } = useFormat();
+  const label = useCountLabel();
   const { reason, reasonText, affected, failedScopes, unit } = run;
   const handOver = reason === "handOverFailed" || reason === "processingDisabled" || reason === "keyRingMismatch";
-  const total = affected == null ? null : formatInteger(affected);
+  const total = affected == null ? null : label(affected, run.limitReached).n;
   return <div className="flex flex-col gap-1">
     {reasonText && <span>{reasonText}</span>}
     {total != null && <span>
-      {handOver ? t("handedOver") : t("processed")}{" · "}<span>{run.limitReached ? t("over", { total }) : total}{unit ? " " + unit : null}</span>
+      {handOver ? t("handedOver") : t("processed")}{" · "}<span>{total}{unit ? " " + unit : null}</span>
     </span>}
     {failedScopes != null && <span>{t(handOver ? "handOverFailures" : "scopeFailures", {
-      count: failedScopes, total: formatInteger(failedScopes),
+      count: failedScopes, total: label(failedScopes, run.failedScopesLimitReached).n,
     })}</span>}
     {run.hasPendingWork && <span>{t("pending")}</span>}
     {!reasonText && total == null && failedScopes == null && !run.hasPendingWork && <JobState state={run.outcome} />}

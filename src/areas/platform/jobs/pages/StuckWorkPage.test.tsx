@@ -52,6 +52,26 @@ describe("Qué está trabado", () => {
     expect(await screen.findByText("Cuentas y bajas")).toBeVisible();
   });
 
+  it.each([false, true])("aplica el tope por separado a personas y organizaciones en la lista y la ficha (%s)", async exceeded => {
+    const user = userEvent.setup();
+    const functions = stuckWorkFixture.functions.map(row => {
+      if (row.key === "whatsapp.broadcasts") return { ...row, people: 1000, peopleLimitReached: exceeded };
+      if (row.key === "files") return { ...row, items: 1000, unit: "archivos", limitReached: true,
+        organizations: 1000, organizationsLimitReached: exceeded };
+      return row;
+    });
+    server.use(http.get(api, () => HttpResponse.json({ ...stuckWorkFixture, functions })));
+    renderRouteWithProviders(path, operator);
+    expect(await screen.findByText("1 difusión")).toBeVisible();
+    expect(screen.getByText("más de 1.000 archivos")).toBeVisible();
+    const files = within(screen.getByRole("row", { name: /más de 1\.000 archivos/ }));
+    expect(files.getByText(exceeded ? "más de 1.000 organizaciones" : "1.000 organizaciones")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Difusiones" }));
+    const detail = within(await screen.findByRole("dialog"));
+    expect(await detail.findByText("1 difusión")).toBeVisible();
+    expect(detail.getByText(exceeded ? "más de 1.000 personas" : "1.000 personas")).toBeVisible();
+  });
+
   it("busca también lo que incluye una función fuera del filtro y lo restaura al borrar", async () => {
     const user = userEvent.setup();
     const healthy = upToDateWorkFixture.functions.find(row => row.key === "deliveries")!;

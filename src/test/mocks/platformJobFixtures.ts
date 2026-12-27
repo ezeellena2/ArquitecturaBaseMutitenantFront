@@ -13,7 +13,8 @@ const retry = "Nada por ahora. A la próxima vuelve a probar. Si mañana sigue i
 function execution(number: number, outcome: WorkState, fields: Partial<JobExecutionResponse> = {}): JobExecutionResponse {
   return {
     number, outcome, startedAtUtc: "2026-12-26T03:35:00Z", finishedAtUtc: "2026-12-26T03:35:09Z",
-    reason: null, reasonText: null, failedScopes: null, affected: null, unit: null, hasPendingWork: false, limitReached: false,
+    reason: null, reasonText: null, failedScopes: null, failedScopesLimitReached: false, affected: null, unit: null,
+    hasPendingWork: false, limitReached: false,
     ...fields,
   };
 }
@@ -135,7 +136,8 @@ function backlog(row: Omit<WorkFunctionResponse, "breakdown">): WorkFunctionResp
 
 const waiting = {
   measurement: "Revisamos los pedidos en cola. No comprobamos el resultado final de cada uno.",
-  needsAttention: true, noticed: true, sinceUtc, limitReached: false, people: null, organizations: null, jobs: [] };
+  needsAttention: true, noticed: true, sinceUtc, limitReached: false,
+  people: null, peopleLimitReached: false, organizations: null, organizationsLimitReached: false, jobs: [] };
 export const stuckWorkFixture: StuckWorkResponse = {
   observedAtUtc, attention: 3, firstPriority: -90, older: 1, limitReached: false,
   functions: [
@@ -145,7 +147,7 @@ export const stuckWorkFixture: StuckWorkResponse = {
       meanwhile: "3 personas no recibieron la difusión.", nextStep: "Revisá el resultado antes de volver a enviarla." }),
     backlog({ ...waiting, ...outbox.function, includes: "Códigos, invitaciones y avisos", state: "late",
       measurement: "Revisamos la cola, los envíos que esperan hace más de diez minutos y los que vencieron sin salir en las últimas 24 horas.",
-      items: 1000, limitReached: true, unit: "envíos", jobs: [{ id: outbox.id, name: outbox.name }],
+      items: 1000, limitReached: true, organizations: 1000, organizationsLimitReached: true, unit: "envíos", jobs: [{ id: outbox.id, name: outbox.name }],
       meanwhile: "Hay gente que no recibe códigos ni avisos.", nextStep: "Avisale ya a quien mantiene el servicio." }),
     backlog({ ...waiting, ...files.function, includes: "Fotos, audios y documentos que ya no se usan", state: "failed",
       measurement: "Revisamos la cola y los archivos liberados hace más de una hora que siguen guardados.",

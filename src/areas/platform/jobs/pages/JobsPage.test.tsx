@@ -152,6 +152,29 @@ describe("Horarios de Plataforma", () => {
     }
   });
 
+  it.each([false, true])("aplica el tope por separado a los traspasos fallidos en la ficha y el historial (%s)", async exceeded => {
+    const user = userEvent.setup();
+    const job = scheduledJobsFixture.jobs.find(item => item.name === templates)!;
+    const lastRun = { ...job.lastRun!, number: 484, outcome: "partial", reason: "handOverFailed", reasonText: null,
+      affected: 0, unit: "cuentas", limitReached: false, failedScopes: 1000, failedScopesLimitReached: exceeded };
+    const run = { ...lastRun, jobId: job.id, jobName: job.name, origin: "scheduled" };
+    server.use(
+      http.get("/api/platform/scheduled-jobs/" + job.id, () => HttpResponse.json({ ...job, state: "partial", lastRun, work: null })),
+      http.get("/api/platform/scheduled-jobs/runs", () => HttpResponse.json({ items: [run], nextCursor: null, hasMore: false })),
+    );
+    renderRouteWithProviders(path, baseline);
+    await user.click(await screen.findByRole("button", { name: templates }));
+    const expected = exceeded ? "más de 1.000 traspasos fallidos" : "1.000 traspasos fallidos";
+    const jobDetail = within(await screen.findByRole("dialog"));
+    expect(await jobDetail.findByText("0 cuentas")).toBeVisible();
+    expect(jobDetail.getByText(expected)).toBeVisible();
+    await user.click(jobDetail.getByRole("link", { name: "Ver historial" }));
+    await user.click(await screen.findByRole("button", { name: "Ejecución 484" }));
+    const runDetail = within(await screen.findByRole("dialog"));
+    expect(await runDetail.findByText("0 cuentas")).toBeVisible();
+    expect(runDetail.getByText(expected)).toBeVisible();
+  });
+
   it("al quitar el permiso no conserva la ficha abierta ni lee el historial con Auditoría sola", async () => {
     const user = userEvent.setup();
     const view = renderRouteWithProviders(path, baseline);

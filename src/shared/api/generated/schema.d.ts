@@ -48234,15 +48234,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -48312,15 +48303,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -62876,6 +62858,7 @@ export interface components {
             unit?: null | string;
             hasPendingWork: boolean;
             limitReached: boolean;
+            failedScopesLimitReached: boolean;
         };
         JobFunctionResponse: {
             key: string;
@@ -65603,6 +65586,7 @@ export interface components {
             unit?: null | string;
             hasPendingWork: boolean;
             limitReached: boolean;
+            failedScopesLimitReached: boolean;
         };
         ScheduledJobsResponse: {
             /** Format: date-time */
@@ -67364,6 +67348,8 @@ export interface components {
             nextStep: string;
             breakdown: components["schemas"]["WorkBreakdownResponse"][];
             jobs: components["schemas"]["WorkJobResponse"][];
+            peopleLimitReached: boolean;
+            organizationsLimitReached: boolean;
         };
         WorkJobResponse: {
             id: string;
