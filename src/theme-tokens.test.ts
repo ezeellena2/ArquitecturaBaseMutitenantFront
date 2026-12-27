@@ -182,6 +182,16 @@ function brandLinkViolations(source: string): string[] {
   return found;
 }
 
+/**
+ * Comprueba que un botón al que otra pieza le da el color de la marca (`[&>[data-variant=outline]]:text-[…]`) lleve al lado su
+ * subrayado para `[data-enlaces]`: no tiene la clase que busca la regla de los enlaces.
+ */
+function inheritedLinkViolations(source: string): string[] {
+  const painted = /(?<![\w:-])((?:[\w-]+:)*)\[&((?:[^[\]]|\[[^\]]*\])+)\]:text-\[var\(--marca-tx\)\]/g;
+  return [...source.matchAll(painted)].map((match) => `${match[1]}[[data-enlaces]_&${match[2]}]:underline`)
+    .filter((underlined) => !source.includes(underlined));
+}
+
 describe("tema aprobado", () => {
   it("alcanza el contraste mínimo para borde de control y texto peligroso", () => {
     expect(contrast("--input", "--fondo")).toBeGreaterThanOrEqual(3);
@@ -300,6 +310,11 @@ describe("tema aprobado", () => {
     expect(buttonProblems).toEqual([]);
     expect(headerProblems).toEqual([]);
     expect(linkProblems).toEqual([]);
+    // Los que se vuelven texto sin ser un enlace: el botón de una fila en el celular y la acción de un aviso en la compu.
+    expect(inheritedLinkViolations('className="max-md:[&>[data-variant=outline]]:text-[var(--marca-tx)]"'))
+      .toEqual(["max-md:[[data-enlaces]_&>[data-variant=outline]]:underline"]);
+    expect(sourceFiles.flatMap((file) => inheritedLinkViolations(readText(file)))).toEqual([]);
+    expect(css).toMatch(/\n {2}\[data-enlaces\] \[data-sonner-toaster\] \[data-sonner-toast\]\[data-styled="true"\] \[data-button\] \{ text-decoration-line: underline; \}/);
     expect(readText(path.join(srcDir, "shared/ui/Page.tsx"))).toMatch(/const barTextClass = "[^"]*text-\[var\(--marca-tx\)\][^"]*hover:underline/);
     expect(readText(path.join(srcDir, "shared/ui/DataTable.tsx"))).not.toMatch(/data-slot="sort-hint"[^>]*text-\[var\(--t3\)\]/);
   });
