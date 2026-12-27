@@ -29,8 +29,8 @@ function ScreenReferenceChip({ resolved, detached, onDetach, onReattach }: {
   const { t } = useTranslation("assistant");
   if (detached) {
     return (
-      <div className="mx-3.5 mt-3 flex min-h-9.5 shrink-0 items-center gap-2 rounded-lg border border-dashed border-[var(--borde2)] bg-[var(--s2)] pl-3 pr-1.5 text-[0.8125rem] text-[var(--t2)]">
-        <span className="min-w-0 flex-1 truncate font-medium">{t("panel.noScreen")}</span>
+      <div className="mx-3.5 mt-3 flex min-h-9.5 shrink-0 items-center gap-2 rounded-lg border border-dashed border-[var(--borde2)] bg-[var(--s2)] py-1.5 pl-3 pr-1.5 text-[0.8125rem] text-[var(--t2)]">
+        <span className="min-w-0 flex-1 font-medium [overflow-wrap:anywhere]">{t("panel.noScreen")}</span>
         <button
           type="button"
           onClick={onReattach}
@@ -42,9 +42,9 @@ function ScreenReferenceChip({ resolved, detached, onDetach, onReattach }: {
     );
   }
   return (
-    <div className="mx-3.5 mt-3 flex min-h-9.5 shrink-0 items-center gap-2 rounded-lg bg-[var(--marca-t)] pl-3 pr-1.5 text-[0.8125rem] text-[var(--marca-tx)]">
+    <div className="mx-3.5 mt-3 flex min-h-9.5 shrink-0 items-center gap-2 rounded-lg bg-[var(--marca-t)] py-1.5 pl-3 pr-1.5 text-[0.8125rem] text-[var(--marca-tx)]">
       <span className="shrink-0 opacity-85">{t("panel.inScreen")}</span>
-      <strong className="min-w-0 flex-1 truncate font-semibold">{resolved.chipLabel}</strong>
+      <strong className="min-w-0 flex-1 font-semibold [overflow-wrap:anywhere]">{resolved.chipLabel}</strong>
       <button
         type="button"
         aria-label={t("panel.detach")}
@@ -169,7 +169,7 @@ export function AssistantPanel({ me, onClose, onUnavailable }: ModuleSidePanelPr
       ) : null}
       <h2 ref={headingRef} tabIndex={-1} className="flex min-w-0 flex-1 items-center gap-2 px-1 text-[0.96875rem] font-semibold outline-none">
         <Sparkles className="size-4.5 shrink-0 text-[var(--marca)]" aria-hidden="true" />
-        <span className="truncate">{t("title")}</span>
+        <span className="[overflow-wrap:anywhere]">{t("title")}</span>
       </h2>
       <Button type="button" variant="icon" size="icon" className="size-9 max-md:size-10" aria-label={t("history.new")} title={t("history.new")} onClick={() => select(null)}>
         <SquarePen className="size-4.5" aria-hidden="true" />
