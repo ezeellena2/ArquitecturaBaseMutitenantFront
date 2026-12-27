@@ -234,6 +234,8 @@
   }
   [data-cabecera] .menu-cabecera .portal-logo { color: var(--cabecera-acento); }
   [data-enlaces] .text-\[var\(--marca-tx\)\].hover\:underline { text-decoration-line: underline; }
+  /* La acción de un aviso, en la compu: en el teléfono va en un color propio, sobre la franja oscura. */
+  @media (width >= 48rem) { [data-enlaces] [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-button] { text-decoration-line: underline; } }
   /* Sobre un encabezado, el texto de marca usa su par: con un encabezado de color propio, `--marca-tx` no se lee. */
   .bg-\[var\(--cab\)\] { --marca-tx: var(--cab-acento); }
   @media (width >= 48rem) { .md\:bg-\[var\(--cab\)\] { --marca-tx: var(--cab-acento); } }
@@ -837,7 +839,6 @@ body {
   [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-icon] { width: 1.125rem; height: 1.125rem; margin: 0; }
   [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-title] { font-weight: 400; line-height: normal; }
   [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-button] { height: auto; padding: 0; background: transparent; color: var(--marca-tx); font-size: 0.8125rem; font-weight: 600; }
-  [data-enlaces] [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-button] { text-decoration-line: underline; }
   /* .p-aviso .ib: adentro, a la derecha y a la altura del primer renglón; el margen negativo no la deja agrandar el aviso. */
   [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-close-button] { position: static; order: 99; flex: none; width: 1.5rem; height: 1.5rem; margin: -0.25rem -0.25rem -0.25rem 0; transform: none; border: 0; border-radius: 0.25rem; background: transparent; color: var(--t2); }
   [data-sonner-toaster] [data-sonner-toast][data-styled="true"]:hover [data-close-button]:hover { background: var(--s3); }

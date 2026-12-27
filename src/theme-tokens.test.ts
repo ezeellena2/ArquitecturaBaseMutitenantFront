@@ -314,7 +314,7 @@ describe("tema aprobado", () => {
     expect(inheritedLinkViolations('className="max-md:[&>[data-variant=outline]]:text-[var(--marca-tx)]"'))
       .toEqual(["max-md:[[data-enlaces]_&>[data-variant=outline]]:underline"]);
     expect(sourceFiles.flatMap((file) => inheritedLinkViolations(readText(file)))).toEqual([]);
-    expect(css).toMatch(/\n {2}\[data-enlaces\] \[data-sonner-toaster\] \[data-sonner-toast\]\[data-styled="true"\] \[data-button\] \{ text-decoration-line: underline; \}/);
+    expect(css).toContain('@media (width >= 48rem) { [data-enlaces] [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-button] { text-decoration-line: underline; } }');
     expect(readText(path.join(srcDir, "shared/ui/Page.tsx"))).toMatch(/const barTextClass = "[^"]*text-\[var\(--marca-tx\)\][^"]*hover:underline/);
     expect(readText(path.join(srcDir, "shared/ui/DataTable.tsx"))).not.toMatch(/data-slot="sort-hint"[^>]*text-\[var\(--t3\)\]/);
   });
