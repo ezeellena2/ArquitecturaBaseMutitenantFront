@@ -5,6 +5,7 @@ import { http, HttpResponse } from "msw";
 import { describe, expect, it, vi } from "vitest";
 import { AppProviders } from "@/app/providers";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
+import { invalidateLiveNotices } from "@/shared/api/liveNotices";
 import { createQueryClient } from "@/shared/api/queryClient";
 import { getAccessError } from "@/shared/api/accessErrorStore";
 import type { ApiSchemas, MeResponse } from "@/shared/api/types";
@@ -27,6 +28,31 @@ function mount(permissions = platformOperator.effectivePermissions.platform) {
 const recoveryPage = (items: ApiSchemas["PlatformRecoveryResponse"][]): ApiSchemas["PagedResultOfPlatformRecoveryResponse"] => ({ items, page: 1, pageSize: 100, totalCount: items.length, totalPages: items.length ? 1 : 0, hasPrevious: false, hasNext: false });
 
 describe("Para resolver del núcleo de Plataforma", () => {
+  it("un aviso actualiza Para resolver en el Inicio abierto solo para el operador que puede gestionar", async () => {
+    let reads = 0;
+    let pending = false;
+    server.use(http.get("/api/platform/modules/requests/paged", () => {
+      reads++;
+      const items = pending ? [{ id: "p1", organizationName: "Taller", organizationSlug: "taller",
+        key: "forms", moduleName: "Formularios", state: "Pending", requestedAtUtc: "2026-12-27T12:00:00Z" }] : [];
+      return HttpResponse.json({ items, page: 1, totalCount: items.length });
+    }));
+    const { client } = mount(["platform.modules.read", "platform.modules.manage"]);
+    const scope = { access: "platform", tenantId: null, userId: platformOperator.id } as const;
+    await waitFor(() => expect(reads === 1 && client.isFetching() === 0).toBe(true));
+    pending = true;
+    await act(() => invalidateLiveNotices(client, { ...scope, userId: "otro" }, "notifications"));
+    expect(reads).toBe(1);
+    await act(() => invalidateLiveNotices(client, scope, "notifications"));
+    expect(await screen.findByText("Taller · taller · Formularios")).toBeVisible();
+    expect(reads).toBe(2);
+    act(() => { client.setQueryData(currentUserQueryKey, { ...platformOperator, effectivePermissions: {
+      platform: ["platform.modules.read"], organization: [], companies: {} } }); });
+    await waitFor(() => expect(screen.queryByText(/Taller/)).not.toBeInTheDocument());
+    await act(() => invalidateLiveNotices(client, scope, "notifications"));
+    expect(reads).toBe(2);
+  });
+
   it("revisa el grupo de módulos solo con permiso de gestión", async () => {
     server.use(http.get("/api/platform/modules/requests/paged", ({ request }) => {
       const query = new URL(request.url).searchParams;

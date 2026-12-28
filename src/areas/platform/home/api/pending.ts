@@ -4,8 +4,6 @@ import { api } from "@/shared/api/httpClient";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import type { ApiSchemas } from "@/shared/api/types";
 
-export const platformPendingQueryKey = (userId: string | undefined, area: "organizations" | "recoveries" | "modules") => ["platform-home", userId, "pending", area] as const;
-
 /** Una sola vista previa con el total y el orden decididos por el servidor. */
 export async function fetchPendingOrganizations(signal: AbortSignal): Promise<ApiSchemas["PagedResultOfPlatformTenantResponse"]> {
     const query = new URLSearchParams({ status: "PendingApproval", sort: "-createdAtUtc", page: "1", pageSize: String(validationConstraints.PendingGroup.items.maxItems) });

@@ -25,7 +25,8 @@ import { useQuickDetail } from "@/shared/hooks/useQuickDetail";
 import { Button } from "@/shared/ui/button";
 import { FormError } from "@/shared/ui/FormError";
 import { ForbiddenState } from "@/shared/ui/ForbiddenPage";
-import { fetchPendingModules, fetchPendingOrganizations, fetchPendingRecoveries, platformPendingQueryKey } from "../api/pending";
+import { platformPendingQueryKey } from "@/shared/api/queryKeys";
+import { fetchPendingModules, fetchPendingOrganizations, fetchPendingRecoveries } from "../api/pending";
 
 type DetailRow = { kind: "organization"; data: PlatformTenantResponse } | { kind: "recovery"; data: PlatformRecoveryResponse }
   | { kind: "module"; data: PlatformModuleRequestResponse };
