@@ -16,7 +16,7 @@ const tones = defineStatusTones("OrganizationModuleState", {
   On: "success", Off: "neutral", Requested: "pending", Rejected: "warning",
 });
 
-function ModuleIcon({ id, large }: { id: string; large?: boolean }) {
+export function ModuleIcon({ id, large }: { id: string; large?: boolean }) {
   const Icon = useModuleRegistry().find((entry) => entry.id === id)?.catalogIcon ?? GridIcon;
   return <span aria-hidden="true" className={large
     ? "grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--marca-t)] text-[var(--marca-tx)]"

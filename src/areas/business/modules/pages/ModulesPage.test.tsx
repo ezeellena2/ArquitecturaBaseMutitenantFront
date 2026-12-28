@@ -24,7 +24,7 @@ const decision = { ...pending, decidedAtUtc: "2026-12-28T14:00:00Z" };
 const me = { ...businessE6Admin, features: [] };
 const readOnly = { ...me, permissions: ["modules.read"], effectivePermissions: { platform: [], organization: ["modules.read"], companies: {} } };
 const show = (user = me) => renderRouteWithProviders("/org/modulos", { as: "business-e6-admin", me: user });
-const trigger = () => screen.findByRole("button", { name: /Agenda/ });
+const trigger = () => screen.findByRole("button", { name: /Ver detalle de Agenda/ });
 
 function serve(row: OrganizationModuleResponse) {
   server.use(http.get(path, () => HttpResponse.json([row])));
@@ -147,15 +147,106 @@ describe("Módulos de la organización", () => {
     serve({ ...off, name: "Pedidos", description: "Texto de otra organización." });
     const other = { ...me, activeTenantId: "empresa-b", organizations: [{ ...me.organizations[0], id: "empresa-b", name: "Empresa B" }] };
     act(() => { queryClient.setQueryData(currentUserQueryKey, other); });
-    expect(await screen.findByRole("button", { name: /Pedidos/ })).toBeVisible();
+    expect(await screen.findByRole("button", { name: /Ver detalle de Pedidos/ })).toBeVisible();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.queryByText("Agenda")).not.toBeInTheDocument();
     expect(screen.queryByText(off.description)).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: /Pedidos/ }));
+    await userEvent.click(screen.getByRole("button", { name: /Ver detalle de Pedidos/ }));
     expect(await screen.findByText("Texto de otra organización.")).toBeVisible();
     act(() => { queryClient.setQueryData(currentUserQueryKey, businessWithoutPermissions); });
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(screen.queryByText("Pedidos")).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Módulos" })).not.toBeInTheDocument();
+  });
+
+  const asked: OrganizationModuleResponse = { ...off, state: "Requested", request: pending, can: ["cancelRequest"] };
+
+  async function confirm(action = "Pedir") {
+    (await screen.findByRole("button", { name: "Acciones de Agenda" })).focus();
+    await userEvent.keyboard("{Enter}");
+    await userEvent.click(await screen.findByRole("menuitem", { name: action }));
+    const dialog = await screen.findByRole("dialog", { name: action === "Cancelar pedido" ? "¿Cancelar el pedido?" : "Pedir un módulo" });
+    return within(dialog).findByRole("button", { name: action === "Cancelar pedido" ? action : "Pedir" });
+  }
+
+  it("conserva la clave al reintentar un doble toque y permite cancelar con la versión vigente", async () => {
+    const keys: (string | null)[] = [];
+    let row = off;
+    let deleted = "";
+    server.use(http.get(path, () => HttpResponse.json([row])),
+      http.post(path + "/new-module/requests", async ({ request }) => {
+        keys.push(request.headers.get("Idempotency-Key"));
+        if (keys.length === 1) return new HttpResponse(null, { status: 503 });
+        row = asked;
+        return HttpResponse.json({ id: pending.id }, { status: 201 });
+      }),
+      http.delete(path + "/requests/p1", ({ request }) => {
+        deleted = request.url;
+        row = off;
+        return new HttpResponse(null, { status: 204 });
+      }));
+    show();
+    const button = await screen.findByRole("button", { name: "Acciones de Agenda" });
+    const send = await confirm();
+    expect(screen.getByText(/sin cargo/)).toBeVisible();
+    expect(screen.getByText(/te llega por correo/)).toBeVisible();
+    expect(await axe(screen.getByRole("dialog"))).toHaveNoViolations();
+    act(() => { send.click(); send.click(); });
+    const retry = await screen.findByRole("button", { name: "Reintentar" });
+    expect(keys).toHaveLength(1);
+    expect(keys[0]).toBeTruthy();
+    await userEvent.click(retry);
+    expect(await screen.findByRole("dialog", { name: "Pedido enviado" })).toBeVisible();
+    expect(keys).toEqual([keys[0], keys[0]]);
+    await userEvent.click(await screen.findByRole("button", { name: "Cancelar pedido" }));
+    expect(await screen.findByRole("dialog", { name: "¿Cancelar el pedido?" })).toBeVisible();
+    expect(deleted).toBe("");
+    await userEvent.click(screen.getByRole("button", { name: "Cancelar pedido" }));
+    expect(await screen.findByRole("dialog", { name: "Pedido cancelado" })).toBeVisible();
+    expect(deleted).toMatch(/requests\/p1\?version=0$/);
+    await userEvent.click(screen.getByRole("button", { name: "Volver a Módulos" }));
+    await waitFor(() => expect(button).toHaveFocus());
+    expect(await screen.findByText("Se puede pedir")).toBeVisible();
+  });
+
+  it.each([
+    ["AlreadyPending", "Ya hay un pedido pendiente", "Ver pedido"],
+    ["NotAllowed", "Ya no se ofrece Agenda", "Volver a Módulos"],
+  ])("explica el conflicto %s sin reenviar la operación", async (code, title, back) => {
+    let row = off;
+    server.use(http.get(path, () => HttpResponse.json([row])),
+      http.post(path + "/new-module/requests", () => {
+        row = code === "AlreadyPending" ? asked : { ...off, offered: false, can: [] };
+        return HttpResponse.json({ status: 409, code: "Features.Request." + code, traceId: "test" }, { status: 409 });
+      }));
+    show();
+    await userEvent.click(await confirm());
+    expect(await screen.findByRole("dialog", { name: title })).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Reintentar" })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: back }));
+    if (code === "AlreadyPending") expect(await screen.findByText(/revisando/)).toBeVisible();
+    else await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  });
+
+  it("para seguir aclara la fecha vigente, omite el aviso de correo sin dirección y cierra al perder el permiso", async () => {
+    serve(active);
+    const { queryClient } = show({ ...me, email: null });
+    await confirm("Pedir para seguir");
+    expect(screen.getByText(/Hoy lo tenés hasta el .*2027.*seguir después/)).toBeVisible();
+    expect(screen.queryByText(/te llega por correo/)).not.toBeInTheDocument();
+    act(() => { queryClient.setQueryData(currentUserQueryKey, readOnly); });
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    await userEvent.click(await trigger());
+    expect(await screen.findByText(active.description)).toBeVisible();
+    expect(screen.queryByRole("button", { name: /Pedir/ })).not.toBeInTheDocument();
+  });
+
+  it("el retiro de la oferta permite cancelar el pedido de la organización mientras espera", async () => {
+    serve({ ...asked, offered: false });
+    show();
+    expect(await confirm("Cancelar pedido")).toBeEnabled();
+    await userEvent.click(screen.getByRole("button", { name: "Volver" }));
+    await userEvent.click(await trigger());
+    expect(await screen.findByText(/dejó de ofrecerlo/)).toBeVisible();
   });
 });

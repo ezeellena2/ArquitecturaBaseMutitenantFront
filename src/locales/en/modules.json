@@ -49,7 +49,9 @@
     "again": "Request again",
     "cancel": "Cancel request",
     "view": "View request",
-    "back": "Back to Modules"
+    "back": "Back to Modules",
+    "header": "Actions",
+    "menu": "Actions for {{module}}"
   },
   "request": {
     "title": "Request a module",
@@ -73,6 +75,13 @@
     "canceledHint": "The request for {{module}} for {{organization}} was withdrawn.",
     "permissions": "Each person needs permission to use {{module}}. Grant it in Roles.",
     "continueHint": "Request continued access before that date to avoid an interruption.",
-    "cannotContinue": "You can’t request access beyond that date right now."
+    "cannotContinue": "You can’t request access beyond that date right now.",
+    "sending": "Sending request…",
+    "denied": "Your permission changed. The operation was not completed.",
+    "changed": "The request changed or was already resolved. Check its current status in Modules.",
+    "unavailable": "This module is no longer available for this request.",
+    "unsuccessful": "Couldn’t send the request",
+    "cancelFailed": "Couldn’t cancel the request",
+    "expired": "This proposal is no longer available."
   }
 }
