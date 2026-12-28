@@ -1,3 +1,4 @@
+/** Comparte las rutas y los estados de cuenta para mantener el mismo contrato en Personal y Empresa. */
 import type { PendingDeletionState } from "./types";
 import type { ProblemDetails } from "./problemDetails";
 
@@ -11,6 +12,7 @@ export const accountPaths = {
   google: "/api/me/external/google",
   acceptLegal: "/api/legal/accept",
   deletion: "/api/me/deletion",
+  dataExport: "/api/me/data-export",
   pendingDeletion: "/api/auth/deletion/pending",
   cancelDeletion: "/api/auth/deletion/cancel",
 } as const;
