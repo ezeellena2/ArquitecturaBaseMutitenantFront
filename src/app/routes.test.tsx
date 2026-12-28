@@ -181,10 +181,10 @@ function platformRouter(path: string, pages: PlatformPages = testPages, account:
 
 describe("las rutas del marco de Plataforma", () => {
   it("T23d monta Configuración junto a Organizaciones, Cuentas, Recuperaciones, Legales y Auditoría lazy", async () => {
-    expect(Object.keys(platformPages)).toEqual(["organizations", "organization", "accounts", "account", "recoveries", "legal", "newLegal", "audit", "settings"]);
+    expect(Object.keys(platformPages)).toEqual(["organizations", "organization", "accounts", "account", "recoveries", "moduleCatalog", "legal", "newLegal", "audit", "settings"]);
     const available = createPlatformPageRoutes(platformPages);
-    expect(available).toHaveLength(10);
-    expect(available[9].children?.[0]).toMatchObject({ path: platformOrganizationsRoute.path, lazy: platformPages.organizations });
+    expect(available).toHaveLength(11);
+    expect(available[10].children?.[0]).toMatchObject({ path: platformOrganizationsRoute.path, lazy: platformPages.organizations });
     expect(available[0].children?.[0]).toMatchObject({ index: true, lazy: platformPages.organizations });
     const page = platformPages.organizations;
     expect(typeof page).toBe("function");
@@ -205,7 +205,7 @@ describe("las rutas del marco de Plataforma", () => {
     const recoveries = platformPages.recoveries;
     expect(typeof recoveries).toBe("function");
     if (typeof recoveries === "function") expect(await recoveries()).toHaveProperty("Component");
-    for (const [index, name] of [[5, "legal"], [6, "newLegal"], [7, "audit"], [8, "settings"]] as const) {
+    for (const [index, name] of [[5, "moduleCatalog"], [6, "legal"], [7, "newLegal"], [8, "audit"], [9, "settings"]] as const) {
       expect(available[index].children?.[0]).toMatchObject({ path: platformRoutes[name].path, lazy: platformPages[name] });
       const page = platformPages[name];
       expect(typeof page).toBe("function");
@@ -219,6 +219,7 @@ describe("las rutas del marco de Plataforma", () => {
       "/plataforma/cuentas": "platform.accounts.read",
       "/plataforma/cuentas/:id": "platform.accounts.read",
       "/plataforma/recuperaciones": "platform.recoveries.manage",
+      "/plataforma/modulos": "platform.modules.read",
       "/plataforma/legales": "platform.legal.manage",
       "/plataforma/legales/nueva": "platform.legal.manage",
       "/plataforma/auditoria": "platform.audit.read",

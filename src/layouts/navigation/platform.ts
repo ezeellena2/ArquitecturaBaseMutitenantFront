@@ -9,6 +9,7 @@ export const platformRoutes = {
   accounts: { path: "/plataforma/cuentas", platformPermission: "platform.accounts.read", labelKey: "navigation.accounts", icon: UsersIcon },
   account: { path: "/plataforma/cuentas/:id", platformPermission: "platform.accounts.read" },
   recoveries: { path: "/plataforma/recuperaciones", platformPermission: "platform.recoveries.manage", labelKey: "navigation.recoveries", icon: KeyIcon },
+  moduleCatalog: { path: "/plataforma/modulos", platformPermission: "platform.modules.read", labelKey: "navigation.moduleCatalog", icon: GridIcon },
   legal: { path: "/plataforma/legales", platformPermission: "platform.legal.manage", labelKey: "navigation.legalDocuments", icon: DocumentIcon },
   newLegal: { path: "/plataforma/legales/nueva", platformPermission: "platform.legal.manage" },
   audit: { path: "/plataforma/auditoria", platformPermission: "platform.audit.read", labelKey: "navigation.audit", icon: ClipboardIcon },
@@ -30,6 +31,7 @@ export const platformNavigation: NavigationConfig = {
   management: {
     labelKey: "navigation.management", icon: GridIcon,
     links: [platformRoutes.organizations, platformRoutes.accounts, platformRoutes.recoveries],
+    sections: [{ labelKey: "navigation.modules", icon: GridIcon, links: [platformRoutes.moduleCatalog] }],
   },
   administration: {
     labelKey: "navigation.administration", icon: ShieldCheckIcon,

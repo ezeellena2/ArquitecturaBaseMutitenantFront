@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, type MutationMeta, type QueryKey } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
-import { useRef, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { useController, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
@@ -11,14 +11,15 @@ import { applyApiErrorToForm, type CodeFieldMapping } from "@/shared/api/formErr
 import { useDialogFailure } from "@/shared/hooks/useDialogFailure";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { Button } from "@/shared/ui/button";
+import { CheckboxField } from "@/shared/ui/CheckboxField";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import { DateField } from "@/shared/ui/fields/DateField";
 import { FormError } from "@/shared/ui/FormError";
 import { FormField } from "@/shared/ui/FormField";
 import { Textarea } from "@/shared/ui/textarea";
 
-export interface ReasonDialogValues { reason: string; expiresOn?: string }
-export type ReasonDialogField = keyof ReasonDialogValues;
+export interface ReasonDialogValues { reason: string; expiresOn?: string; checked?: boolean }
+export type ReasonDialogField = "reason" | "expiresOn";
 
 export interface ReasonDialogProps<TData> {
   title: string;
@@ -36,6 +37,7 @@ export interface ReasonDialogProps<TData> {
   errorMessage?: (error: unknown) => string | null;
   blockedReason?: ReactNode;
   meta?: MutationMeta;
+  checkbox?: { label: string; initial: boolean; help: string; notice: (checked: boolean) => ReactNode };
   date?: { initialValue?: string | null };
   /** La ✕ en la hoja del teléfono, como las de operador de M-Cuenta-Plat; en la compu ninguna lleva ✕. */
   phoneCloseButton?: boolean;
@@ -56,7 +58,7 @@ const serverFields: Record<string, keyof ReasonForm> = { reason: "reason", expir
 /** Confirmación con motivo de Plataforma (§11). Se monta sólo abierta. El caller recibe la respuesta original antes
  * del cierre: la versión de esa respuesta es la base siguiente, aunque la relectura de fondo tenga otra. */
 export function ReasonDialog<TData>({ title, description, confirmLabel, pendingLabel, destructive, onClose, returnFocusTo,
-  queryRoot, stateConflictCodes, codeFieldMap, errorMessage, blockedReason, meta, date, phoneCloseButton = false, mutationFn, onSuccess }: ReasonDialogProps<TData>) {
+  queryRoot, stateConflictCodes, codeFieldMap, errorMessage, blockedReason, meta, checkbox, date, phoneCloseButton = false, mutationFn, onSuccess }: ReasonDialogProps<TData>) {
   const { t } = useTranslation("common");
   const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo);
   const { failure, clear, fail, close, closeSucceeded } = useDialogFailure(onClose, queryRoot, stateConflictCodes);
@@ -65,6 +67,7 @@ export function ReasonDialog<TData>({ title, description, confirmLabel, pendingL
     defaultValues: { reason: "", expiresOn: date?.initialValue ?? null },
   });
   const until = useController({ control: form.control, name: "expiresOn" });
+  const [checked, setChecked] = useState(checkbox?.initial ?? false);
   const blocked = Boolean(blockedReason);
   // «Criterio · Decisiones» (161): el foco arranca en «Cancelar».
   const cancel = useRef<HTMLButtonElement>(null);
@@ -82,9 +85,9 @@ export function ReasonDialog<TData>({ title, description, confirmLabel, pendingL
     onError: rejected,
   });
   const submit = form.handleSubmit((values) => {
-    if (blocked) return;
+    if (blocked || action.isPending) return;
     clear();
-    action.mutate({ reason: values.reason, ...(date && values.expiresOn ? { expiresOn: values.expiresOn } : {}) });
+    action.mutate({ reason: values.reason, ...(checkbox ? { checked } : {}), ...(date && values.expiresOn ? { expiresOn: values.expiresOn } : {}) });
   });
 
   return <Dialog open onOpenChange={(open) => { if (!open) close(); }}>
@@ -96,6 +99,8 @@ export function ReasonDialog<TData>({ title, description, confirmLabel, pendingL
           {blocked ? <FormError message={blockedReason} /> : null}
           <DialogDescription>{description}</DialogDescription>
           {!blocked ? <>
+            {checkbox ? <CheckboxField label={checkbox.label} checked={checked} disabled={action.isPending} help={checkbox.help}
+              onCheckedChange={(value) => { setChecked(value); clear(); }} /> : null}
             {date ? <FormField label={t("reasonDialog.until")} required error={form.formState.errors.expiresOn?.message}>
               <DateField required name={until.field.name} value={until.field.value} disabled={action.isPending}
                 invalidMessage={form.formState.errors.expiresOn ? null : t("reasonDialog.dateInvalid")} onChange={(value) => {
@@ -106,6 +111,7 @@ export function ReasonDialog<TData>({ title, description, confirmLabel, pendingL
               <Textarea {...form.register("reason", { onChange: clear })} disabled={action.isPending} />
             </FormField>
           </> : null}
+          {!blocked && checkbox ? checkbox.notice(checked) : null}
           <FormError message={errorMessage ? errorMessage(failure) : actionErrorMessage(failure, t)} />
         </DialogBody>
         <DialogFooter>
